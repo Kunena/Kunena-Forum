@@ -1480,7 +1480,18 @@ class UserController extends KunenaController
             $status = 0;
         }
 
-        $me         = KunenaUserHelper::getMyself();
+        $me = KunenaUserHelper::getMyself();
+
+        // The rule of the profile: not for a guest (who got "Status saved") nor a banned member (who may not edit his profile).
+        $refused = $me->tryAuthorise('edit', null, false);
+
+        if ($refused) {
+            $this->app->enqueueMessage($refused->getMessage(), 'error');
+            $this->setRedirectBack();
+
+            return;
+        }
+
         $me->status = $status;
 
         $saved = false;
@@ -1516,8 +1527,20 @@ class UserController extends KunenaController
         }
 
         // The column is varchar(191): cut longer texts instead of failing the save.
-        $status_text     = mb_substr($this->app->getInput()->post->getString('status_text', ''), 0, 191);
-        $me              = KunenaUserHelper::getMyself();
+        $status_text = mb_substr($this->app->getInput()->post->getString('status_text', ''), 0, 191);
+        $me          = KunenaUserHelper::getMyself();
+
+        // The rule of the profile: a banned member may not edit his profile, and the text of his status is shown with his posts as
+        // his personal text is (a guest got "Status saved").
+        $refused = $me->tryAuthorise('edit', null, false);
+
+        if ($refused) {
+            $this->app->enqueueMessage($refused->getMessage(), 'error');
+            $this->setRedirectBack();
+
+            return;
+        }
+
         $me->status_text = $status_text;
 
         $saved = false;

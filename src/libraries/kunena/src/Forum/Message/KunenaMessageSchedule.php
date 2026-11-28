@@ -22,6 +22,7 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Log\Log;
 use Joomla\CMS\Uri\Uri;
 use Joomla\Database\ParameterType;
+use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Throwable;
@@ -111,6 +112,12 @@ abstract class KunenaMessageSchedule
      */
     public static function publishDue(int $now, int $limit = 50): array
     {
+        // Not in read-only mode (a maintenance): nobody may reply then, so each due reply was taken for the run and its schedule
+        // cleared, and it stayed unapproved for good. The replies wait for the end of the read-only mode.
+        if (KunenaConfig::getInstance()->readOnly) {
+            return ['published' => 0, 'skipped' => 0];
+        }
+
         $db    = Factory::getContainer()->get('DatabaseDriver');
         $query = $db->createQuery()
             ->select($db->quoteName('id'))

@@ -350,6 +350,24 @@ class KunenaMessageScheduleTest extends IntegrationTestCase implements DBTestInt
         $this->assertSame(2, (int) $this->fetchAll('SELECT hold FROM #__kunena_messages WHERE id = ' . self::REPLY)[0]['hold']);
     }
 
+    /**
+     * In read-only mode (maintenance) the run publishes nothing and the schedule stays: the reply was taken for the run, then the
+     * right to reply (none in read-only mode) failed, and the reply stayed unapproved for good, also after the maintenance.
+     */
+    public function testInReadOnlyModeTheScheduleStays(): void
+    {
+        $this->seed(self::NOW - 60);
+
+        $config   = KunenaConfig::getInstance();
+        $property = new ReflectionProperty(KunenaConfig::class, 'config');
+        $values   = $property->getValue($config);
+        $values['readOnly'] = 1;
+        $property->setValue($config, $values);
+
+        $this->assertSame(['published' => 0, 'skipped' => 0], KunenaMessageSchedule::publishDue(self::NOW));
+        $this->assertEquals($this->unpublished(self::NOW - 60, 0), $this->state());
+    }
+
     public function testAReplyWhichIsNotDueIsLeftAlone(): void
     {
         $this->seed(self::NOW + 3600);

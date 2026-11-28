@@ -70,6 +70,24 @@ describe('Kunena backend tools: prune', () => {
     hold('sticky').should('eq', 0);
   });
 
+  // An empty field of the days was 0 days: the date was now, and every topic which is not sticky was deleted, also the recent one.
+  it('prunes nothing when the days are empty', () => {
+    cy.doAdministratorLogin();
+    cy.request(`${admin}&view=tools&layout=prune`).then((page) => {
+      const token = /name="([0-9a-f]{32})" value="1"/.exec(page.body)[1];
+
+      return cy.request({
+        method: 'POST',
+        url: `${admin}&task=tools.prune`,
+        form: true,
+        body: { 'prune_forum[]': ids.category, pruneDays: '', controlOptions: 'all', keepsticky: 1, trashDelete: 0, [token]: '1' },
+        followRedirect: false,
+      });
+    });
+    hold('old').should('eq', 0);
+    hold('recent').should('eq', 0);
+  });
+
   it('deletes the old topics for ever with their messages, ratings and tags', () => {
     const count = (sql) => cy.task('queryDB', sql).then((rows) => Number(rows[0].n));
     cy.then(() => cy.task('queryDB', `INSERT INTO #__kunena_rate (topic_id, userid, rate, time) VALUES (${ids.old}, 798, 4, NOW())`));

@@ -201,8 +201,17 @@ class ToolsController extends FormController
             return;
         }
 
-        // Convert days to seconds for timestamp functions...
-        $pruneDays = $this->input->getInt('pruneDays', 36500);
+        // Convert days to seconds for timestamp functions... At least one day: an empty field or a text is 0 (the default is for
+        // a missing field only), so the date was now and every topic of the categories was pruned (a negative number: the future).
+        $pruneDays = $this->input->getInt('pruneDays', 0);
+
+        if ($pruneDays < 1) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_A_PRUNE_DAYS_INVALID'), 'error');
+            $this->setRedirect(KunenaRoute::_($this->baseurl . '&layout=prune', false));
+
+            return;
+        }
+
         $pruneDate = Factory::getDate()->toUnix() - ($pruneDays * 86400);
 
         $trashDelete = $this->input->getInt('trashDelete', 0);

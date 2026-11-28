@@ -154,8 +154,11 @@ class HtmlView extends BaseHtmlView
         // Build the html select list
         $this->selectMod = HTMLHelper::_('select.genericlist', $yesnoMod, 'moderator', 'class="form-select" aria-invalid="false"', 'value', 'text', $this->user->moderator);
 
-        // Make the select list for the moderator flag
-        $yesnoOrder [] = HTMLHelper::_('select.option', '0', Text::_('COM_KUNENA_USER_ORDER_ASC'));
+        // The order of the messages, with the values of the profile of the site (KunenaUser::getMessageOrdering()): 0 the order
+        // of the forum, 1 the last post first, 2 the first post first. 0 was "first post first" here, so with the forum on "last
+        // post first" the choice gave the opposite, and the choice 2 of a user was lost at each save.
+        $yesnoOrder [] = HTMLHelper::_('select.option', '0', Text::_('JDEFAULT'));
+        $yesnoOrder [] = HTMLHelper::_('select.option', '2', Text::_('COM_KUNENA_USER_ORDER_ASC'));
         $yesnoOrder [] = HTMLHelper::_('select.option', '1', Text::_('COM_KUNENA_USER_ORDER_DESC'));
 
         // Build the html select list

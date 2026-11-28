@@ -158,7 +158,8 @@ class UserController extends FormController
             $user->canSubscribe          = $this->app->getInput()->getInt('cansubscribe');
             $user->userListtime          = $this->app->getInput()->getInt('userlisttime');
             $user->view                  = $newView;
-            $user->ordering              = $newOrder;
+            // One of the choices of the profile (0 the order of the forum, 1 the last post first, 2 the first post first).
+            $user->ordering              = \in_array($newOrder, [0, 1, 2], true) ? $newOrder : 0;
             $user->rank                  = $newRank;
 
             if ($deleteAvatar === 1) {

@@ -15,6 +15,7 @@ namespace Kunena\Tests\Unit\Libraries\Kunena\Api;
 use Kunena\Forum\Libraries\Api\KunenaApiReply;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\User\KunenaUser;
+use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use ReflectionClass;
@@ -205,5 +206,17 @@ class KunenaApiReplyTest extends UnitTestCase
         } finally {
             $instance->setValue(null, $saved);
         }
+    }
+
+    /**
+     * The answer of the flood protection tells the seconds which are left, as the form of the site: it gave the whole window ("wait 30
+     * seconds" 25 seconds after the last post). (The reply needs a whole forum: its code is read.)
+     */
+    public function testTheFloodAnswerHasTheSecondsLeft(): void
+    {
+        $source = Files::read('src/libraries/kunena/src/Api/KunenaApiReply.php');
+
+        $this->assertStringContainsString("Text::sprintf('COM_KUNENA_POST_TOPIC_FLOOD', KunenaFloodPolicy::secondsToWait(\$now, (int) \$config->floodProtection, [\$lastPost]))", $source);
+        $this->assertStringNotContainsString("Text::sprintf('COM_KUNENA_POST_TOPIC_FLOOD', (int) \$config->floodProtection)", $source);
     }
 }

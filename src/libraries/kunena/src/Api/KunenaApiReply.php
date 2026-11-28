@@ -277,8 +277,11 @@ abstract class KunenaApiReply
         $moderator         = $me->isModerator($category);
         $now               = Factory::getDate()->toUnix();
 
-        if (self::isFlood(self::lastPostTime((int) $me->userid), $now, (int) $config->floodProtection, $moderator)) {
-            throw new RuntimeException(Text::sprintf('COM_KUNENA_POST_TOPIC_FLOOD', (int) $config->floodProtection), 429);
+        $lastPost = self::lastPostTime((int) $me->userid);
+
+        // The seconds which are left, as the form of the site: the answer gave the whole window ("wait 30 seconds" 25 seconds later).
+        if (self::isFlood($lastPost, $now, (int) $config->floodProtection, $moderator)) {
+            throw new RuntimeException(Text::sprintf('COM_KUNENA_POST_TOPIC_FLOOD', KunenaFloodPolicy::secondsToWait($now, (int) $config->floodProtection, [$lastPost])), 429);
         }
 
         if (self::isDuplicate((int) $topic->last_post_userid, (string) $topic->last_post_message, (int) $topic->last_post_time, (int) $me->userid, $fields['message'], $now)) {

@@ -467,4 +467,20 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
 
         return $old;
     }
+
+    /**
+     * A reply without a subject is indexed with the subject of its topic: the adapter read the subject of the message whose id is
+     * the id of the topic (topics and messages have ids of their own), so the reply had the subject of another message, maybe of a
+     * category which the reader may not see.
+     */
+    public function testAReplyWithoutSubjectHasTheSubjectOfItsTopic(): void
+    {
+        $this->insertRow('#__kunena_topics', ['id' => 70, 'category_id' => 2, 'subject' => 'The subject of the topic']);
+        $this->insertRow('#__kunena_messages', ['id' => 70, 'parent' => 0, 'thread' => 71, 'catid' => 3, 'subject' => 'A message of another topic', 'time' => 1000]);
+
+        $plugin = (new ReflectionClass(Kunena::class))->newInstanceWithoutConstructor();
+        $plugin->setDatabase($this->getDBDriver());
+
+        $this->assertSame('The subject of the topic', (new \ReflectionMethod(Kunena::class, 'getThreadSubject'))->invoke($plugin, 70));
+    }
 }

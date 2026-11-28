@@ -755,8 +755,10 @@ final class Kunena extends Adapter implements SubscriberInterface
 
         $db    = $this->getDatabase();
         $query = $db->createQuery();
+        // The topic: the thread of a message is the id of its topic, not of a message (the subject of the message with that id,
+        // of another topic, maybe of a category which the reader may not see, was the title of the reply).
         $query->select('subject')
-            ->from('#__kunena_messages')
+            ->from('#__kunena_topics')
             ->where('id = ' . $threadId);
         $db->setQuery($query);
 

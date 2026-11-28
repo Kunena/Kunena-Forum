@@ -212,6 +212,16 @@ class Kunena extends PrivacyPlugin implements SubscriberInterface, DatabaseAware
         // Delete Kunena User Profile
         KunenaHelper::deleteUserData('#__kunena_users', 'userid', $user->id);
 
+        // And the files of his uploaded avatar, as the deletion of the user does (plugin System - Kunena): Joomla's removal keeps
+        // the account, so that deletion does not run, and his photo stayed at its address in the media folder.
+        foreach (glob(JPATH_ROOT . '/media/kunena/avatars/users/avatar' . (int) $user->id . '.*') ?: [] as $file) {
+            @unlink($file);
+        }
+
+        foreach (glob(JPATH_ROOT . '/media/kunena/avatars/resized/size*/users/avatar' . (int) $user->id . '.*') ?: [] as $file) {
+            @unlink($file);
+        }
+
         // Delete User Category / Topic subscriptions, User Topic / Message Read status
         KunenaHelper::deleteUserData('#__kunena_user_categories', 'user_id', $user->id);
         KunenaHelper::deleteUserData('#__kunena_user_topics', 'user_id', $user->id);

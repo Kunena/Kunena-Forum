@@ -168,6 +168,51 @@ class RemoveDataKarmaTest extends IntegrationTestCase implements DBTestInterface
     }
 
     /**
+     * His uploaded avatar (and its resized copies) is deleted with his profile: the removal only deleted the row of the profile, and
+     * the photo stayed at its address in the media folder (Joomla's removal keeps the account, so the deletion of the user, which
+     * deletes the files, does not run).
+     */
+    public function testTheFilesOfHisAvatarAreDeleted(): void
+    {
+        $id    = 99999991;
+        $files = [
+            JPATH_ROOT . '/media/kunena/avatars/users/avatar' . $id . '.png',
+            JPATH_ROOT . '/media/kunena/avatars/resized/size36/users/avatar' . $id . '.png',
+        ];
+        $other = JPATH_ROOT . '/media/kunena/avatars/users/avatar' . ($id + 1) . '.png';
+
+        try {
+            foreach (array_merge($files, [$other]) as $file) {
+                if (!is_dir(\dirname($file))) {
+                    mkdir(\dirname($file), 0755, true);
+                }
+
+                file_put_contents($file, 'x');
+            }
+
+            $user     = new User();
+            $user->id = $id;
+
+            $event = $this->createStub(RemoveDataEvent::class);
+            $event->method('getUser')->willReturn($user);
+
+            (new ReflectionClass(Kunena::class))->newInstanceWithoutConstructor()->onPrivacyRemoveData($event);
+
+            foreach ($files as $file) {
+                $this->assertFileDoesNotExist($file);
+            }
+
+            $this->assertFileExists($other, 'The avatar of another user stays.');
+        } finally {
+            foreach (array_merge($files, [$other]) as $file) {
+                if (is_file($file)) {
+                    unlink($file);
+                }
+            }
+        }
+    }
+
+    /**
      * The export of the data of a user has what the removal deletes: also the karma he gave and his subscriptions and
      * favourites, of categories and of topics. They were left out.
      */

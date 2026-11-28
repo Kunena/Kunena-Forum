@@ -215,4 +215,20 @@ class KunenaDiagnosticsRepairsTest extends IntegrationTestCase implements DBTest
         $this->assertSame(2, (int) $this->fetchAll('SELECT hold FROM #__kunena_topics WHERE id = 40')[0]['hold']);
         $this->assertSame(0, KunenaDiagnostics::count('topicShownEmpty'));
     }
+
+    /**
+     * A poll whose topic is gone but which another topic shows is no orphan: the fix of topicPollMismatch gives it that topic. The
+     * delete of pollOrphaned took it (with no guard on the topics which show it), and the topic lost its poll and its votes.
+     */
+    public function testAPollWhichATopicShowsIsNoOrphan(): void
+    {
+        $this->insertRow('#__kunena_topics', ['id' => 50, 'category_id' => 2, 'subject' => 'Shows the poll', 'poll_id' => 6]);
+        $this->insertRow('#__kunena_polls', ['id' => 6, 'title' => 'Poll', 'threadid' => 999]);
+        $this->insertRow('#__kunena_polls', ['id' => 7, 'title' => 'Orphan', 'threadid' => 998]);
+
+        $this->assertSame(1, KunenaDiagnostics::count('pollOrphaned'));
+        KunenaDiagnostics::delete('pollOrphaned');
+
+        $this->assertSame([6], array_map('intval', array_column($this->fetchAll('SELECT id FROM #__kunena_polls ORDER BY id'), 'id')));
+    }
 }

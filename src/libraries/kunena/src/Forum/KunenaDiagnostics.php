@@ -248,7 +248,9 @@ abstract class KunenaDiagnostics
      */
     protected static function delete_pollOrphaned(): string
     {
-        return "DELETE a FROM #__kunena_polls AS a LEFT JOIN #__kunena_topics AS t ON t.id=a.threadid WHERE t.id IS NULL";
+        // Not a poll which a topic shows (as delete_pollTopicMismatch()): fix_topicPollMismatch() gives it that topic. It was deleted,
+        // and the topic lost its poll and its votes.
+        return "DELETE a FROM #__kunena_polls AS a LEFT JOIN #__kunena_topics AS t ON t.id=a.threadid LEFT JOIN #__kunena_topics AS tt ON tt.poll_id=a.id WHERE t.id IS NULL AND tt.id IS NULL";
     }
 
     /**
@@ -2525,7 +2527,7 @@ abstract class KunenaDiagnostics
         // Query to find polls which do not belong in any existing topic
         $db    = Factory::getContainer()->get('DatabaseDriver');
         $query = $db->createQuery();
-        $query->from("#__kunena_polls AS a")->leftJoin("#__kunena_topics AS t ON t.id=a.threadid")->where("t.id IS NULL");
+        $query->from("#__kunena_polls AS a")->leftJoin("#__kunena_topics AS t ON t.id=a.threadid")->leftJoin("#__kunena_topics AS tt ON tt.poll_id=a.id")->where("t.id IS NULL AND tt.id IS NULL");
 
         return $query;
     }

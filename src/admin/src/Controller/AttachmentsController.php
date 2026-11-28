@@ -79,6 +79,8 @@ class AttachmentsController extends FormController
             return;
         }
 
+        $failed = false;
+
         foreach ($cid as $id) {
             $attachment = KunenaAttachmentHelper::get($id);
 
@@ -106,10 +108,25 @@ class AttachmentsController extends FormController
                 $message->message = $messageText;
             }
 
-            $message->save();
+            // The message deletes the file when it is saved: a save which fails keeps it (the page said it was deleted, or showed
+            // the error page of the exception).
+            try {
+                $saved = $message->save();
+                $error = Text::_('JERROR_AN_ERROR_HAS_OCCURRED');
+            } catch (Exception $e) {
+                $saved = false;
+                $error = $e->getMessage();
+            }
+
+            if (!$saved) {
+                $failed = true;
+                $this->app->enqueueMessage($error, 'error');
+            }
         }
 
-        $this->app->enqueueMessage(Text::_('COM_KUNENA_ATTACHMENTS_DELETED_SUCCESSFULLY'), 'success');
+        if (!$failed) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_ATTACHMENTS_DELETED_SUCCESSFULLY'), 'success');
+        }
         $this->setRedirect(KunenaRoute::_($this->baseurl, false));
     }
 

@@ -113,7 +113,9 @@ class UserAttachmentsDisplay extends KunenaControllerDisplay
         $this->total      = $finder->count();
         $this->pagination = new KunenaPagination($this->total, $start, $limit);
 
-        if (!$this->config->showImgFilesManageProfile || !$this->me->exists() && !$this->config->pubProfile) {
+        // The files of a member for himself and the moderators, as the tab of his profile (UserItem::getTabs()): the address of
+        // the page gave the list of the files of any member, also to the guests.
+        if (!$this->config->showImgFilesManageProfile || !$this->profile->isMyself() && !$this->me->isModerator()) {
             throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_ATTACHMENT_NO_ACCESS'), 403);
         }
 

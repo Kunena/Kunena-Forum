@@ -149,7 +149,15 @@ class UserController extends FormController
             $user->location              = trim($this->app->getInput()->getString('location'));
             $user->gender                = $this->app->getInput()->getInt('gender', '');
             $user->websitename           = $this->app->getInput()->getString('websitename');
-            $user->websiteurl            = $this->app->getInput()->getString('websiteurl');
+            // The address has 50 characters in the database, as on the site: a longer one is not saved and the admin is told (the
+            // save cleared the address of the user and said it was saved).
+            $websiteurl = trim((string) $this->app->getInput()->getString('websiteurl'));
+
+            if (mb_strlen($websiteurl) > 50) {
+                $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_PROFILE_WEBSITE_TOO_LONG', 50), 'warning');
+            } else {
+                $user->websiteurl = $websiteurl;
+            }
             $user->hideEmail             = $this->app->getInput()->getInt('hidemail');
             $user->showOnline            = $this->app->getInput()->getInt('showonline');
             // The form of the backend has no such field: the choice of the user stays (every save of an administrator set it to 0,

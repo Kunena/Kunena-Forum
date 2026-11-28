@@ -36,4 +36,17 @@ describe('Kunena backend user edit: the choices of the user', () => {
     cy.get('.alert-success, joomla-alert[type="success"]').should('exist');
     choices().should('deep.equal', { view: 'threaded', ordering: 2 });
   });
+
+  // An address of a website longer than its 50 characters is not saved, as on the site, and the admin is told: the save cleared
+  // the address of the user and said it was saved.
+  it('keeps the address of the website when the new one is too long', () => {
+    cy.then(() => cy.task('queryDB', `UPDATE #__kunena_users SET websiteurl = 'https://www.kunena.org' WHERE userid = ${ids.user}`));
+    cy.then(() => cy.visit(`${admin}&view=user&layout=edit&userid=${ids.user}`));
+    cy.get('#social-url').invoke('removeAttr', 'maxlength').invoke('val', `https://www.example.com/${'a'.repeat(60)}`);
+    cy.get('#toolbar-apply button, .button-apply').first().click();
+    cy.contains('is longer than 50 characters').should('exist');
+    cy.then(() => cy.task('queryDB', `SELECT websiteurl FROM #__kunena_users WHERE userid = ${ids.user}`)).then((rows) => {
+      expect(rows[0].websiteurl, 'the address of the website').to.eq('https://www.kunena.org');
+    });
+  });
 });

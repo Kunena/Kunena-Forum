@@ -768,8 +768,10 @@ class KunenaAttachment extends KunenaDatabaseObject
         $protect = (bool) KunenaConfig::getInstance()->attachmentProtection;
 
         // Use direct URLs to the KunenaAttachments if protection is turned off and file wasn't protected (a private file always
-        // goes through the forum, which checks who may read it; the file of an anonymous message too: its folder names the user).
-        if (!$protect && !((int) $this->protected & self::PROTECTION_PRIVATE) && !$this->isOfAnonymousMessage()) {
+        // goes through the forum, which checks who may read it; the file of an anonymous message too: its folder names the user). A
+        // file stored while the protection was on (protected 1, a random name without an extension) also after the switch: its
+        // direct address skipped the rights of its message.
+        if (!$protect && (int) $this->protected === self::PROTECTION_NONE && !$this->isOfAnonymousMessage()) {
             $file      = $this->folder . '/' . $this->filename;
             $fileThumb = $this->folder . '/thumb/' . $this->filename;
 

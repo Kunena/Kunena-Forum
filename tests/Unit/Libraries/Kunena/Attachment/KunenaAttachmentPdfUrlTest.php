@@ -153,4 +153,19 @@ class KunenaAttachmentPdfUrlTest extends UnitTestCase
 
         $this->assertSame('https://example.com/forum/' . self::FOLDER . '/' . self::FILENAME, $url);
     }
+
+    /**
+     * A file which was stored while the protection was on (protected 1: a random name without an extension) goes through the forum
+     * also after the protection was switched off: its direct address skipped the rights of its message, and the web server sent a
+     * file without a type, which a browser may take for a page.
+     */
+    public function testAFileStoredProtectedGoesThroughTheForumWithoutTheProtection(): void
+    {
+        $attachment            = $this->pdf(false);
+        $attachment->protected = KunenaAttachment::PROTECTION_PUBLIC;
+
+        $url = $attachment->getUrl();
+
+        $this->assertSame('/forum/index.php?option=com_kunena&view=attachment&id=77&format=raw', $url);
+    }
 }

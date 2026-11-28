@@ -147,7 +147,9 @@ class AttachmentsModel extends ListModel
     {
         $this->_db->setQuery($query, $limitstart, $limit);
         $ids     = $this->_db->loadColumn();
-        $results = KunenaAttachmentHelper::getById($ids);
+        // Every file of the page, as the total counts them: the right to read a file of the site left out the uploads of the
+        // others which wait for their message and the files of a message which is gone (a page of 20 had fewer rows).
+        $results = KunenaAttachmentHelper::getById($ids, 'none');
         $userids = [];
         $mesids  = [];
 

@@ -22,6 +22,8 @@ describe('Kunena backend user edit: the choices of the user', () => {
   afterEach(() => {
     cy.then(() => {
       if (ids.user) {
+        // The file of the test of the avatar, also when the test failed.
+        cy.task('deleteRelativePath', `media/kunena/avatars/users/avatar${ids.user}.png`);
         cy.task('queryDB', `DELETE FROM #__kunena_users WHERE userid = ${ids.user}`);
         cy.task('queryDB', `DELETE FROM #__user_usergroup_map WHERE user_id = ${ids.user}`);
         cy.task('queryDB', `DELETE FROM #__users WHERE id = ${ids.user}`);
@@ -48,5 +50,21 @@ describe('Kunena backend user edit: the choices of the user', () => {
     cy.then(() => cy.task('queryDB', `SELECT websiteurl FROM #__kunena_users WHERE userid = ${ids.user}`)).then((rows) => {
       expect(rows[0].websiteurl, 'the address of the website').to.eq('https://www.kunena.org');
     });
+  });
+
+  // The delete of his avatar deletes the file of his upload, as on the site: the file stayed in the media folder.
+  it('deletes the file of the avatar which he uploaded', () => {
+    const file = () => `E:/www/apache/htdocs/tests/media/kunena/avatars/users/avatar${ids.user}.png`;
+
+    cy.then(() => cy.writeFile(file(), 'x'));
+    cy.then(() => cy.task('queryDB', `UPDATE #__kunena_users SET avatar = 'users/avatar${ids.user}.png' WHERE userid = ${ids.user}`));
+    cy.then(() => cy.visit(`${admin}&view=user&layout=edit&userid=${ids.user}`));
+    cy.get('#deleteAvatar').check({ force: true });
+    cy.get('#toolbar-apply button, .button-apply').first().click();
+    cy.get('.alert-success, joomla-alert[type="success"]').should('exist');
+    cy.then(() => cy.task('queryDB', `SELECT avatar FROM #__kunena_users WHERE userid = ${ids.user}`)).then((rows) => {
+      expect(rows[0].avatar, 'the avatar of the profile').to.eq('');
+    });
+    cy.then(() => cy.readFile(file()).should('not.exist'));
   });
 });

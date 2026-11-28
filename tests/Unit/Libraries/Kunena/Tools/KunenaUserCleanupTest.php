@@ -13,6 +13,7 @@
 namespace Kunena\Tests\Unit\Libraries\Kunena\Tools;
 
 use Kunena\Forum\Libraries\Tools\KunenaUserCleanup as C;
+use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 
 /**
@@ -50,5 +51,21 @@ class KunenaUserCleanupTest extends UnitTestCase
     {
         $this->assertNull(C::summary(0));
         $this->assertNull(C::summary(-3));
+    }
+
+    /**
+     * "Move to the trash" leaves the messages which are deleted already: they were counted as trashed again, and a message deleted
+     * with its topic (3) became deleted on its own (2), which the restore of the topic left deleted. "Delete for good" still takes
+     * them. (The messages need the database: the code is read.)
+     */
+    public function testTheTrashLeavesTheDeletedMessages(): void
+    {
+        $source = str_replace("\r\n", "\n", Files::read('src/libraries/kunena/src/Tools/KunenaUserCleanup.php'));
+
+        $check = strpos($source, "if (\$options['messages'] !== self::MESSAGES_DELETE && (int) \$message->hold >= KunenaForum::DELETED) {\n                    continue;");
+        $trash = strpos($source, '$message->publish(KunenaForum::DELETED)');
+
+        $this->assertNotFalse($check);
+        $this->assertLessThan($trash, $check);
     }
 }

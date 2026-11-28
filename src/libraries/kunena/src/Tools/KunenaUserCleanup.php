@@ -285,6 +285,12 @@ class KunenaUserCleanup
 
         if ($options['messages'] !== self::MESSAGES_KEEP) {
             foreach (self::messages($userid) as $message) {
+                // The trash leaves the messages which are deleted already: they were counted as trashed again, and one deleted with
+                // its topic (3) became deleted on its own (2), so the restore of the topic left it deleted.
+                if ($options['messages'] !== self::MESSAGES_DELETE && (int) $message->hold >= KunenaForum::DELETED) {
+                    continue;
+                }
+
                 try {
                     $ok = $options['messages'] === self::MESSAGES_DELETE ? $message->delete() : $message->publish(KunenaForum::DELETED);
                 } catch (Throwable $e) {

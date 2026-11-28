@@ -238,7 +238,8 @@ class KunenaSampleData
 
         // Only insert sample/default data if table is empty: before the first insert into it. The check ran for each insert, so of the
         // three categories only the section went in (the table was not empty any more), and the welcome topic had no category.
-        $empty = [];
+        $empty    = [];
+        $inserted = [];
 
         foreach ($queries as $query) {
             if (!isset($empty[$query[0]])) {
@@ -249,7 +250,12 @@ class KunenaSampleData
                 $empty[$query[0]] = !$db->loadObject();
             }
 
-            if ($empty[$query[0]]) {
+            // The welcome topic only with the categories of the sample data: on a forum which has its own categories it went into
+            // the category 2, whatever that was, without its counters.
+            $welcome = \in_array($query[0], ['kunena_messages', 'kunena_messages_text', 'kunena_topics'], true);
+
+            if ($empty[$query[0]] && (!$welcome || !empty($empty['kunena_categories']))) {
+                $inserted[$query[0]] = true;
                 $db->setQuery($query[1]);
 
                 try {
@@ -278,18 +284,20 @@ class KunenaSampleData
             throw new KunenaException($e->getMessage(), $e->getCode());
         }
 
-        // Update number of posts of the user linked to the welcome message
-        $query = $db->createQuery();
-        $query->update($db->quoteName('#__kunena_users'))
-            ->set($db->quoteName('posts') . ' = 1')
-            ->where($db->quoteName('userid') . ' = ' . $db->quote($my->id));
+        // The welcome message is a post of the user who installs: one more, when it went in (his count was set to 1).
+        if (!empty($inserted['kunena_messages'])) {
+            $query = $db->createQuery();
+            $query->update($db->quoteName('#__kunena_users'))
+                ->set($db->quoteName('posts') . ' = ' . $db->quoteName('posts') . ' + 1')
+                ->where($db->quoteName('userid') . ' = ' . $db->quote($my->id));
 
-        $db->setQuery($query);
+            $db->setQuery($query);
 
-        try {
-            $db->execute();
-        } catch (ExecutionFailureException $e) {
-            throw new KunenaException($e->getMessage(), $e->getCode());
+            try {
+                $db->execute();
+            } catch (ExecutionFailureException $e) {
+                throw new KunenaException($e->getMessage(), $e->getCode());
+            }
         }
 
         $query = $db->createQuery();

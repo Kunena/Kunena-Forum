@@ -114,4 +114,22 @@ class KunenaSampleDataTest extends IntegrationTestCase implements DBTestInterfac
             array_map('intval', array_column($this->fetchAll('SELECT id FROM #__kunena_categories ORDER BY id'), 'id'))
         );
     }
+
+    /**
+     * On a forum which has its categories but no post yet: the welcome topic goes in only with the categories of the sample data (it
+     * went into the category 2 of the forum, whatever that category was, without its counters), and the count of the posts of the
+     * user who installs is his own (it was set to 1: an administrator of 800 posts had 1).
+     */
+    public function testAForumWithItsCategoriesKeepsThemAndThePostsOfTheUser(): void
+    {
+        $this->insertRow('#__kunena_categories', ['id' => 5, 'parentid' => 0, 'name' => 'Our section', 'alias' => 'our-section', 'published' => 1]);
+        $this->insertRow('#__kunena_users', ['userid' => 42, 'posts' => 800]);
+
+        KunenaSampleData::installSampleData();
+
+        $this->assertSame([5], array_map('intval', array_column($this->fetchAll('SELECT id FROM #__kunena_categories ORDER BY id'), 'id')));
+        $this->assertSame(0, (int) $this->fetchAll('SELECT COUNT(*) AS n FROM #__kunena_messages')[0]['n']);
+        $this->assertSame(0, (int) $this->fetchAll('SELECT COUNT(*) AS n FROM #__kunena_topics')[0]['n']);
+        $this->assertSame(800, (int) $this->fetchAll('SELECT posts FROM #__kunena_users WHERE userid = 42')[0]['posts']);
+    }
 }

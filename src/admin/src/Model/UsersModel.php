@@ -251,11 +251,12 @@ class UsersModel extends ListModel
         $query = $db->createQuery();
 
         // Select the required fields from the table.
-        // We construct a composedBanned here to we can correctly sort of banned status
+        // We construct a composedBanned here to we can correctly sort of banned status: the end of the ban, as the column of the list
+        // (KunenaUser::isBanned()), not the block of Joomla (an account which waits for its activation was a ban for ever).
         $query->select(
             $this->getState(
                 'list.select',
-                'a.id, CASE WHEN a.block = 1 THEN "9999-12-31 23:59:59" ELSE ku.banned END AS composedBanned'
+                'a.id, ku.banned AS composedBanned'
             )
         );
         $query->from($db->quoteName('#__users', 'a'));
@@ -308,8 +309,9 @@ class UsersModel extends ListModel
             $now      = new Date();
             $nullDate = $db->quote('1000-01-01 00:00:00');
 
-            // We create a composedBanned here to be able to filter on this composed field
-            $composedBannedCondition = 'CASE WHEN a.block = 1 THEN "9999-12-31 23:59:59" ELSE ku.banned END';
+            // The end of the ban, as the column of the list: a user blocked in Joomla (not activated yet, blocked in the users of
+            // Joomla) was listed as banned, with the icon "not banned", and was missing from the users who are not banned.
+            $composedBannedCondition = 'ku.banned';
 
             if ($filter) {
                 // Banned = the ban has not expired yet (an expired ban is listed with the users who are not banned).
@@ -321,8 +323,9 @@ class UsersModel extends ListModel
 
         $filter = $this->getState('filter.moderator');
 
+        // A user without a profile of the forum yet (no row) is no moderator: the filter "No" left him out.
         if ($filter !== '') {
-            $query->where('ku.moderator =' . (int) $filter);
+            $query->where((int) $filter ? 'ku.moderator = 1' : '(ku.moderator = 0 OR ku.moderator IS NULL)');
         }
 
         // Filter by Joomla user group (direct membership only, one row per user).

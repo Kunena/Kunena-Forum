@@ -212,6 +212,20 @@ class ExportDataOfOthersTest extends IntegrationTestCase implements DBTestInterf
     }
 
     /**
+     * His votes, numbered by their poll: a row of the voters has no id (its key is the poll and the user), and the export read
+     * one, with a warning for every vote (in the file of the export when the errors are shown).
+     */
+    public function testHisVotesAreExportedByTheirPoll(): void
+    {
+        $this->insertRow('#__kunena_polls', ['id' => 3, 'title' => 'A poll', 'threadid' => 1]);
+        $this->insertRow('#__kunena_polls_users', ['pollid' => 3, 'userid' => self::USER, 'votes' => 1, 'lasttime' => '2026-01-01 00:00:00', 'lastvote' => 1]);
+
+        $polls = $this->export()['items']['kunena_user_polls'] ?? [];
+
+        $this->assertSame(['A poll'], array_column($polls, 'title'));
+    }
+
+    /**
      * Every domain once: the topics which he started and the rows of his topics (subscriptions, favourites) had the same name.
      */
     public function testEveryDomainHasANameOfItsOwn(): void

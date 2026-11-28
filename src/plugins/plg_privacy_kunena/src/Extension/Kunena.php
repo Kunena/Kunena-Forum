@@ -476,7 +476,8 @@ class Kunena extends PrivacyPlugin implements SubscriberInterface, DatabaseAware
         foreach ($items as $item) {
             $data = KunenaHelper::processUserData($item, $excluded, $redacted);
 
-            $domain->addItem($this->createItemFromArray($data, $data['id']));
+            // By its poll: a row of the voters has no id (the key is the poll and the user), it gave a warning for every vote.
+            $domain->addItem($this->createItemFromArray($data, (int) $data['pollid']));
         }
 
         return $domain;

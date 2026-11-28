@@ -17,7 +17,8 @@ namespace Kunena\Forum\Site;
 
 use Joomla\CMS\Language\Text;
 
-$content = $this->execute('Statistics/WhoIsOnline');
+// The list of the forum index (there is no controller "Statistics/WhoIsOnline": the page was the error "The page does not exist").
+$content = $this->execute('Widget/WhoIsOnline');
 
 $this->addBreadcrumb(
     Text::_('COM_KUNENA_MENU_STATISTICS_WHOSONLINE'),

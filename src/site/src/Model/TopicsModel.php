@@ -377,7 +377,9 @@ class TopicsModel extends KunenaModel
                 }
 
                 $allowed = implode(',', array_keys($allowed));
-                $hold    = '2';
+                // The topics deleted in the backend (2) and in the forum (3, the delete of a topic), as the page of the list: the feed
+                // of the deleted topics had the first ones only.
+                $hold    = '2,3';
                 $where   = "AND tt.category_id IN ({$allowed})";
                 break;
             case 'replies':

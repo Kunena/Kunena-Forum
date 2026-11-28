@@ -1916,7 +1916,8 @@ class KunenaCategory extends KunenaDatabaseObject
      * @param   int                $time         The time: the topics of a last post before it.
      * @param   string             $where        More conditions (SQL which starts with AND), from the prune of the tools.
      * @param   int                $limit        The most topics.
-     * @param   bool               $skipDeleted  Leave out the deleted topics (the trash).
+     * @param   bool               $skipDeleted  Leave out the deleted topics (the trash): 2 and 3, which the trash gives (it took
+     *                                           them again, the oldest first, and trashed nothing new past its limit).
      *
      * @return  int[]
      *
@@ -1928,7 +1929,7 @@ class KunenaCategory extends KunenaDatabaseObject
             ->select($db->quoteName('id'))
             ->from($db->quoteName('#__kunena_topics', 'tt'))
             ->where($db->quoteName('tt.category_id') . ' = ' . $catid)
-            ->where($db->quoteName('tt.last_post_time') . ' < ' . $time . ($skipDeleted ? ' AND ' . $db->quoteName('tt.hold') . ' != 2' : '') . ' ' . $where)
+            ->where($db->quoteName('tt.last_post_time') . ' < ' . $time . ($skipDeleted ? ' AND ' . $db->quoteName('tt.hold') . ' NOT IN (2, 3)' : '') . ' ' . $where)
             ->order($db->quoteName('tt.last_post_time') . ' ASC');
         $query->setLimit($limit);
 

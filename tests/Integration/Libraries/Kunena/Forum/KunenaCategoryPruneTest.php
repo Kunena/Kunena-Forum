@@ -58,4 +58,17 @@ class KunenaCategoryPruneTest extends IntegrationTestCase implements DBTestInter
 
         $this->assertSame([1], $ids);
     }
+
+    /**
+     * The topics which the trash of the forum deleted (hold 3, as the delete of a topic): they were taken again, the oldest first,
+     * so a prune of a category with more old topics than its limit took the same deleted topics at every run.
+     */
+    public function testTheTrashLeavesTheTopicsWhichItDeleted(): void
+    {
+        $this->topic(5, 2, 300 * self::DAY, 3);
+
+        $ids = KunenaCategory::getOldTopicIds($this->getDBDriver(), 2, self::NOW - 30 * self::DAY, '', 1, true);
+
+        $this->assertSame([1], $ids);
+    }
 }

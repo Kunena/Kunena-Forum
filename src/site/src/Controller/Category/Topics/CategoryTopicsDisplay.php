@@ -208,6 +208,15 @@ class CategoryTopicsDisplay extends KunenaControllerDisplay
 
         list($this->total, $this->topics) = KunenaTopicHelper::getLatestTopics($catid, $limitstart, $limit, $params);
 
+        // The topics of the page which the pagination shows: it takes the start of a page (start=25 with 20 a page is 20, a start
+        // after the last topic is the last page), the list was read from the start of the address, so a topic was on no page and
+        // another on two, and the page of the links was not the one of the topics.
+        $this->pagination = new KunenaPagination($this->total, $limitstart, $limit);
+
+        if ((int) $this->pagination->limitstart !== $limitstart) {
+            list($this->total, $this->topics) = KunenaTopicHelper::getLatestTopics($catid, (int) $this->pagination->limitstart, $limit, $params);
+        }
+
         // The Joomla content plugins of the modules of a list of topics (the system plugin of Kunena chooses the targets): at the top of
         // the page, and between the topics (kunena_topic_<n>).
         WidgetModule::prepareWith('kunena_top', 'topic_list_default');
@@ -256,7 +265,6 @@ class CategoryTopicsDisplay extends KunenaControllerDisplay
             $this->moderators = KunenaAccess::withoutBanned($this->category->getModerators(false));
         }
 
-        $this->pagination = new KunenaPagination($this->total, $limitstart, $limit);
         $this->pagination->setDisplayedPages(5);
     }
 

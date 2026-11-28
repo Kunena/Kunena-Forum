@@ -434,14 +434,28 @@
 
 		['remove-all', 'insert-all', 'set-secure-all'].forEach((id) => show(byId(id), false));
 
-		// The files of the text, then the files of the list which are not in the text
+		// The files of the list of this form (in the order of the text, then the others): the text also has the files of the posts
+		// which it quotes, and "Remove all" deleted them from those posts (for a moderator, or the author of the quoted post).
+		const listed = new Set(listedFiles().map((file) => Number(file.id)));
+
+		fileButtons().forEach((button) => {
+			const data = buttonData.get(button);
+			const fileId = Number(data?.result?.data?.id || data?.file_id);
+
+			if (Number.isInteger(fileId) && fileId > 0) {
+				listed.add(fileId);
+			}
+		});
+
 		const attachmentRegex = /\[attachment=([0-9]+)\]([^[\]]+)\[\/attachment\]/g;
 		const attachments = [];
 		const content = editorText();
 		let match;
 
 		while ((match = attachmentRegex.exec(content)) !== null) {
-			attachments.push({ id: parseInt(match[1], 10), filename: match[2] });
+			if (listed.has(parseInt(match[1], 10)) && !attachments.some((a) => a.id === parseInt(match[1], 10))) {
+				attachments.push({ id: parseInt(match[1], 10), filename: match[2] });
+			}
 		}
 
 		fileButtons().forEach((button) => {

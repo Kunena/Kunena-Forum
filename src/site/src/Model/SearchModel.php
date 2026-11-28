@@ -121,12 +121,14 @@ class SearchModel extends KunenaModel
             $mode = 'recent';
         }
 
+        // seeDeleted: the deleted posts of the categories where the user sees them (KunenaAccess::filterSeeDeleted()).
         $params     = [
             'mode'        => $mode,
             'childforums' => $this->getState('query.childforums'),
             'where'       => $this->buildWhere(),
             'orderby'     => $this->buildOrderBy(),
             'starttime'   => -1,
+            'seeDeleted'  => true,
         ];
         $limitstart                         = $this->getState('list.start');
         $limit                              = $this->getState('list.limit');

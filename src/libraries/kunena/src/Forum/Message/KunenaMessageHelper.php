@@ -291,6 +291,13 @@ abstract class KunenaMessageHelper
             }
         }
 
+        // The deleted messages of the categories where the user sees them ("Show deleted messages"), when the caller asks for it (the
+        // search): the right to restore is that of every moderator, and the search showed the text of the deleted posts which the
+        // topic refuses him (the lists of the deleted topics and messages filter them so already).
+        if ($mode === 'deleted' && !empty($params['seeDeleted'])) {
+            $catlist = KunenaAccess::getInstance()->filterSeeDeleted($catlist, KunenaUserHelper::getMyself());
+        }
+
         if (\count($catlist) > 0) {
             $allowed = implode(',', array_map('intval', array_keys($catlist)));
             $query->where($db->quoteName('m.catid') . ' IN (' . $allowed . ')');

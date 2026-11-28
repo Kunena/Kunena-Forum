@@ -2069,7 +2069,8 @@ class KunenaUser
                     return '';
                 }
 
-                return '<a href="mailto:' . $this->email . '" data-bs-toggle="tooltip" data-placement="right" title="' . $this->escape($this->email) . '">' . KunenaIcons::email() . '</a>';
+                // Escaped in the href too, as in the title: an address of an integration or an import is not checked by Joomla.
+                return '<a href="mailto:' . $this->escape($this->email) . '" data-bs-toggle="tooltip" data-placement="right" title="' . $this->escape($this->email) . '">' . KunenaIcons::email() . '</a>';
                 break;
             case 'profile':
                 if (!$this->userid) {

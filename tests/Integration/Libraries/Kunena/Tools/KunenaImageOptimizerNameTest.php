@@ -136,4 +136,36 @@ class KunenaImageOptimizerNameTest extends IntegrationTestCase implements DBTest
         $this->assertFileExists(JPATH_ROOT . '/' . $this->folder . '/holiday-1.webp');
         $this->assertFileDoesNotExist(JPATH_ROOT . '/' . $this->folder . '/holiday.png');
     }
+
+    /**
+     * An update of the row which fails keeps the old file: the name of the WebP is one character longer (".webp"), a name of 190
+     * characters does not fit in the column, and the error came after the old file was deleted (the row named a file which was gone,
+     * and the run stopped with an error).
+     */
+    public function testAFailedUpdateKeepsTheOldFile(): void
+    {
+        $name = str_repeat('a', 186) . '.png';
+        $this->image(JPATH_ROOT . '/' . $this->folder . '/' . $name, 400, 300, [30, 200, 30], 'png');
+        $this->insertRow('#__kunena_attachments', [
+            'id' => 3, 'mesid' => 12, 'userid' => 42, 'folder' => $this->folder, 'filetype' => 'image/png', 'filename' => $name, 'filename_real' => 'short.png',
+            'size' => (int) filesize(JPATH_ROOT . '/' . $this->folder . '/' . $name), 'hash' => '',
+        ]);
+
+        // The column of a site (create_tables.utf8.sql; the schema of the tests has 255) and the strict mode of a site of Joomla (the
+        // tests run without it): a value too long for its column is an error.
+        $this->getDBDriver()->setQuery('ALTER TABLE #__kunena_attachments MODIFY filename varchar(190) NOT NULL')->execute();
+        $this->getDBDriver()->setQuery("SET SESSION sql_mode = 'STRICT_TRANS_TABLES'")->execute();
+
+        try {
+            $result = KunenaImageOptimizer::optimizeOnSite([3], true);
+        } finally {
+            $this->getDBDriver()->setQuery("SET SESSION sql_mode = ''")->execute();
+            $this->getDBDriver()->setQuery('ALTER TABLE #__kunena_attachments MODIFY filename varchar(255) NOT NULL')->execute();
+        }
+
+        $this->assertSame(['done' => 0, 'failed' => 1], array_intersect_key($result, ['done' => 0, 'failed' => 0]));
+        $this->assertSame($name, $this->fetchAll('SELECT filename FROM #__kunena_attachments WHERE id = 3')[0]['filename']);
+        $this->assertFileExists(JPATH_ROOT . '/' . $this->folder . '/' . $name);
+        $this->assertFileDoesNotExist(JPATH_ROOT . '/' . $this->folder . '/' . str_repeat('a', 186) . '.webp');
+    }
 }

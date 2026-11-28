@@ -263,10 +263,6 @@ class KunenaImageOptimizer
                 continue;
             }
 
-            if ($target !== $path) {
-                @unlink($path);
-            }
-
             $filetype = $toType === $type ? (string) $row['filetype'] : 'image/webp';
             $real     = $toType === $type ? (string) $row['filename_real'] : self::rename((string) $row['filename_real'], 'webp');
             $hash     = (string) md5_file($target);
@@ -284,7 +280,24 @@ class KunenaImageOptimizer
                 ->bind(':filetype', $filetype)
                 ->bind(':hash', $hash)
                 ->bind(':id', $id, ParameterType::INTEGER);
-            $db->setQuery($query)->execute();
+
+            // The row first, then the old file: an update which failed (a name longer than the column) ended the run after the old
+            // file was deleted, and the row named a file which was gone.
+            try {
+                $db->setQuery($query)->execute();
+            } catch (Throwable $e) {
+                if ($target !== $path) {
+                    @unlink($target);
+                }
+
+                $result['failed']++;
+
+                continue;
+            }
+
+            if ($target !== $path) {
+                @unlink($path);
+            }
 
             $result['done']++;
             $result['saved'] += $row['bytes'] - $newSize;

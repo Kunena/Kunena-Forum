@@ -52,8 +52,22 @@ class KunenaSettingsSnapshotTest extends UnitTestCase
         $this->assertNull(S::read('{"settings": {"a": 1}}'));
         $this->assertNull(S::read('not json'));
         $this->assertNull(S::read(str_repeat(' ', S::MAX_FILE + 1)));
-        // A list or an object is no value of a setting.
-        $this->assertSame(['a' => 1], S::read('{"kunena": "8.0", "settings": {"a": 1, "b": [1], "c": {"x": 1}}}'));
+        // An object or a list of lists is no value of a setting.
+        $this->assertSame(['a' => 1], S::read('{"kunena": "8.0", "settings": {"a": 1, "c": {"x": 1}, "d": [[1]]}}'));
+    }
+
+    /**
+     * The settings with several choices (latestCategory, rssIncludedCategories, rssExcludedCategories) are lists: the import
+     * dropped them without a word, and the export had them as changed while they had their default (["0"] and "0").
+     */
+    public function testTheSettingsWithSeveralChoices(): void
+    {
+        $this->assertSame(['latestCategory' => ['3', '5']], S::read('{"kunena": "8.0", "settings": {"latestCategory": ["3", "5"]}}'));
+        $this->assertSame([], S::changed(['latestCategory' => ['0']], ['latestCategory' => '0']));
+        $this->assertSame(
+            ['latestCategory' => ['from' => ['0'], 'to' => ['3', '5']]],
+            S::preview(['latestCategory' => ['3', '5']], ['latestCategory' => ['0']])['changes']
+        );
     }
 
     public function testThePreviewOfAnImport(): void

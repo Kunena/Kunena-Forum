@@ -80,6 +80,12 @@ class KunenaSettingsSnapshot
             return $value ? '1' : '0';
         }
 
+        // The choices of a list with several choices (latestCategory, rssIncludedCategories...): their default is "0", the value
+        // ["0"] was "changed" in every export.
+        if (self::isList($value)) {
+            return implode(',', array_map(static fn ($item) => trim((string) $item), $value));
+        }
+
         if (\is_array($value) || \is_object($value)) {
             return (string) json_encode($value);
         }
@@ -158,8 +164,23 @@ class KunenaSettingsSnapshot
             return null;
         }
 
-        // Only plain values: a setting is never a list or an object in a snapshot.
-        return array_filter($data['settings'], static fn ($value) => \is_scalar($value) || $value === null);
+        // Plain values, and the lists of plain values of the settings with several choices (an export has them: they were dropped
+        // without a word, neither changed nor "ignored").
+        return array_filter($data['settings'], static fn ($value) => \is_scalar($value) || $value === null || self::isList($value));
+    }
+
+    /**
+     * A list of plain values: the value of a setting with several choices.
+     *
+     * @param   mixed  $value  The value.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    private static function isList(mixed $value): bool
+    {
+        return \is_array($value) && array_is_list($value) && $value === array_filter($value, 'is_scalar');
     }
 
     /**

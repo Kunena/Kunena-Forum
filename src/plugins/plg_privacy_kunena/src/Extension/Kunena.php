@@ -100,7 +100,7 @@ class Kunena extends PrivacyPlugin implements SubscriberInterface, DatabaseAware
 
         if ($user->authorise('core.admin')) {
             $status->canRemove = false;
-            $status->reason    = Text::_('PLG_PRIVACY_USER_ERROR_CANNOT_REMOVE_SUPER_USER');
+            $status->reason    = Text::_('PLG_PRIVACY_KUNENA_ERROR_CANNOT_REMOVE_SUPER_USER');
         }
 
         $event->addResult($status);

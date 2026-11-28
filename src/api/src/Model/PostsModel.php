@@ -49,10 +49,13 @@ class PostsModel extends ApiListModel
             // A topic which the user may not read gives nothing.
             $topic = KunenaTopicHelper::get($topicId);
             $finder->where('a.thread', '=', $topic->exists() && (int) $topic->hold === 0 && $topic->isAuthorised('read') ? $topicId : 0);
-            $finder->order('time', 1);
+            $finder->order('time', 1)->order('id', 1);
         } else {
-            $finder->order('time', -1);
+            $finder->order('time', -1)->order('id', -1);
         }
+
+        // With the id after the time: posts of the same second came in another order with each page (imports, merges, fast
+        // replies), so a post was on two pages and another on none.
 
         $total = $finder->count();
         $items = $finder->start($start)->limit($limit)->find();

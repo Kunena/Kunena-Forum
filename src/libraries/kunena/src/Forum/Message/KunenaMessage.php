@@ -2686,6 +2686,29 @@ class KunenaMessage extends KunenaDatabaseObject
     }
 
     /**
+     * The mentions of an approved message. A message which was published before (notified: an edit sent it back to review) had its
+     * mentions mailed then: only the users which the edit added are told, from the version before the edit (none when the history
+     * is off). Every mentioned user got the e-mail again at each approval.
+     *
+     * @param   bool  $publishedBefore  The message was notified before this approval (read before the approval marks it).
+     *
+     * @return  int  The number of e-mails which were sent.
+     *
+     * @since   Kunena 8.0
+     */
+    public function sendApprovalMentionNotifications(bool $publishedBefore): int
+    {
+        $old = '';
+
+        if ($publishedBefore) {
+            $versions = KunenaMessageHistory::getVersions((int) $this->id);
+            $old      = $versions ? (string) end($versions)->message : (string) $this->message;
+        }
+
+        return $this->sendMentionNotifications($old);
+    }
+
+    /**
      * Send an e-mail to the users who are mentioned in the message: the ones who are not mentioned in the old text (an edit
      * does not send the e-mail again), are not the author, may read the message and want the e-mail.
      *

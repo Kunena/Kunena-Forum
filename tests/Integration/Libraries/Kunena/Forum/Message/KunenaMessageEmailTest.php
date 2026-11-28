@@ -343,6 +343,47 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
     }
 
     /**
+     * A message which was published before and which an edit sent back to review: its approval tells the users whom the edit added,
+     * not again those whom the version before the edit mentioned (they got the e-mail at the first publication, and again at each
+     * approval).
+     */
+    public function testTheApprovalOfAnEditedMessageTellsOnlyTheNewMentions(): void
+    {
+        $this->seed('Hello ' . $this->mention());
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_messages SET notified = 1 WHERE id = ' . self::REPLY)->execute();
+        $this->insertRow('#__kunena_messages_history', ['message_id' => self::REPLY, 'edited_by' => self::AUTHOR, 'edited_time' => 1200, 'subject' => 'Topic', 'message' => 'Hello ' . $this->mention()]);
+
+        KunenaMessageHelper::get(self::REPLY, true)->sendApprovalMentionNotifications(true);
+
+        $this->assertSame([], $this->mails);
+    }
+
+    /**
+     * The first approval tells every mentioned user, also when the approval has marked the message notified already (the state from
+     * before the approval decides, not the flag of the message at that time).
+     */
+    public function testTheFirstApprovalTellsTheMentionedUsers(): void
+    {
+        $this->seed('Hello ' . $this->mention());
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_messages SET notified = 1 WHERE id = ' . self::REPLY)->execute();
+
+        KunenaMessageHelper::get(self::REPLY, true)->sendApprovalMentionNotifications(false);
+
+        $this->assertSame(['anna@forum.example'], array_column($this->mails, 0));
+    }
+
+    public function testTheApprovalOfAnEditedMessageTellsTheUserWhomTheEditAdded(): void
+    {
+        $this->seed('Hello ' . $this->mention());
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_messages SET notified = 1 WHERE id = ' . self::REPLY)->execute();
+        $this->insertRow('#__kunena_messages_history', ['message_id' => self::REPLY, 'edited_by' => self::AUTHOR, 'edited_time' => 1200, 'subject' => 'Topic', 'message' => 'Hello']);
+
+        KunenaMessageHelper::get(self::REPLY, true)->sendApprovalMentionNotifications(true);
+
+        $this->assertSame(['anna@forum.example'], array_column($this->mails, 0));
+    }
+
+    /**
      * A user who ignores the author is not told that the author mentioned him.
      */
     public function testAUserWhoIgnoresTheAuthorGetsNoMentionEmail(): void

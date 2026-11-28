@@ -101,9 +101,9 @@ class KunenaMessageNotifiedTest extends IntegrationTestCase implements DBTestInt
         $source = Files::read('src/site/src/Controllers/TopicsController.php');
 
         $this->assertSame(1, preg_match('/public function approve_posts\(\)\s*\{(.*?)\n    \}/s', $source, $posts));
-        $this->assertMatchesRegularExpression('/if \(!\$message->notified\) \{\s*\$message->processNotification\(/', $posts[1]);
+        $this->assertMatchesRegularExpression('/\$publishedBefore = \(bool\) \$message->notified;\s*if \(!\$publishedBefore\) \{\s*\$message->processNotification\(/', $posts[1]);
 
         $this->assertSame(1, preg_match('/public function approve\(\)\s*\{(.*?)\n    \}/s', $source, $topics));
-        $this->assertMatchesRegularExpression('/if \(!KunenaMessageHelper::get\(\$topic->first_post_id\)->notified\) \{\s*\$topic->sendNotification\(/', $topics[1]);
+        $this->assertMatchesRegularExpression('/\$publishedBefore = \(bool\) KunenaMessageHelper::get\(\$topic->first_post_id\)->notified;\s*if \(!\$publishedBefore\) \{\s*\$topic->sendNotification\(/', $topics[1]);
     }
 }

@@ -362,12 +362,14 @@ class TopicsController extends KunenaController
 
                     // The subscribers are told about a message once, as in the approval of one message: a topic which an edit
                     // of its first post sent back to review was mailed to all of them again.
-                    if (!KunenaMessageHelper::get($topic->first_post_id)->notified) {
+                    $publishedBefore = (bool) KunenaMessageHelper::get($topic->first_post_id)->notified;
+
+                    if (!$publishedBefore) {
                         $topic->sendNotification(null, $wasUnapproved);
                     }
 
                     // The users mentioned in its first post: a message which waits for approval tells none of them.
-                    KunenaMessageHelper::get($topic->first_post_id, true)->sendMentionNotifications();
+                    KunenaMessageHelper::get($topic->first_post_id, true)->sendApprovalMentionNotifications($publishedBefore);
                 } catch (Exception $e) {
                     $this->app->enqueueMessage($e->getMessage(), 'error');
                 }
@@ -706,12 +708,14 @@ class TopicsController extends KunenaController
 
                     // The subscribers are told about a message once, as in the approval of one message: a reply which an edit sent
                     // back to review was mailed to all of them again (and its author got the mail of the approval again).
-                    if (!$message->notified) {
+                    $publishedBefore = (bool) $message->notified;
+
+                    if (!$publishedBefore) {
                         $message->processNotification(null, $wasUnapproved);
                     }
 
                     // The users mentioned in it: a message which waits for approval tells none of them.
-                    $message->sendMentionNotifications();
+                    $message->sendApprovalMentionNotifications($publishedBefore);
                     $success++;
                 } catch (Exception $e) {
                     $this->app->enqueueMessage($e->getMessage(), 'error');

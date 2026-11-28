@@ -3755,6 +3755,9 @@ class TopicController extends KunenaController
         // The subscribers are told about a message once: a published message which an edit sent back to review (issue #1862) is
         // approved without telling them again. It was "not if its author changed it", which also left out the first approval of a
         // message which its author changed while it waited.
+        // Before the notification below marks the message: the mentions of a message published before are told once.
+        $publishedBefore = (bool) $message->notified;
+
         if (!$message->notified) {
             // A topic sends the notification of its first post; a message (a reply) sends its own (KunenaMessage has no
             // sendNotification() anymore).
@@ -3766,7 +3769,7 @@ class TopicController extends KunenaController
         }
 
         // The users mentioned in the message: a message which waits for approval tells none of them (sendMentionNotifications()).
-        KunenaMessageHelper::get($message->id, true)->sendMentionNotifications();
+        KunenaMessageHelper::get($message->id, true)->sendApprovalMentionNotifications($publishedBefore);
 
         $this->setRedirect($target->getUrl($this->return, false));
     }

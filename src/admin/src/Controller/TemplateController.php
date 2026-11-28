@@ -813,6 +813,11 @@ class TemplateController extends FormController
         $ktemplate = KunenaFactory::getTemplate();
         $ktemplate->createCacheDir();
 
+        // The file is saved, but the forum keeps its last style sheet until the error is fixed.
+        if ($ktemplate->getScssError() !== '') {
+            $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_A_TEMPLATE_MANAGER_SCSS_NOT_COMPILED', htmlspecialchars($ktemplate->getScssError(), ENT_QUOTES, 'UTF-8')), 'warning');
+        }
+
         if ($return && $task == 'applyScss') {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_A_TEMPLATE_MANAGER_FILE_SAVED'), 'success');
             $this->setRedirect(KunenaRoute::_($this->baseurlTemplate . '&layout=editscss', false));

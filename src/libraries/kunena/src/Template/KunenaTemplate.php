@@ -264,6 +264,12 @@ class KunenaTemplate
     protected mixed $compiled_style_variables = null;
 
     /**
+     * @var     string  The error of the last SCSS source which did not compile.
+     * @since   Kunena 8.0
+     */
+    protected string $scssError = '';
+
+    /**
      * @var     array
      * @since   Kunena 6.0
      */
@@ -744,9 +750,36 @@ class KunenaTemplate
         $scss->addImportPath(\dirname($inputFile));
         $scss->setOutputStyle(OutputStyle::COMPRESSED);
         $scssContent = file_get_contents($inputFile);
-        $style       = $scss->compileString($scssContent, $inputFile);
+
+        // A source which does not compile (an error typed in the editor of the backend) keeps the style sheet compiled before, made
+        // newer than the sources so that it is not compiled again at every page until the next change: the error went up to the
+        // page, and every page of the forum was an error. The backend tells the error (getScssError()).
+        try {
+            $style = $scss->compileString($scssContent, $inputFile);
+        } catch (SassException $e) {
+            $this->scssError = $e->getMessage();
+
+            if (is_file($outputPath)) {
+                touch($outputPath);
+                clearstatcache(true, $outputPath);
+            }
+
+            return;
+        }
 
         file_put_contents($outputPath, $style->getCss());
+    }
+
+    /**
+     * The error of the last SCSS source which did not compile, else an empty string.
+     *
+     * @return  string
+     *
+     * @since   Kunena 8.0
+     */
+    public function getScssError(): string
+    {
+        return $this->scssError;
     }
 
     /**

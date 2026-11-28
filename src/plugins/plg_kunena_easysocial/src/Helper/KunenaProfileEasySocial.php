@@ -172,13 +172,16 @@ class KunenaProfileEasySocial extends KunenaProfile
     }
 
     /**
-     * @param   integer  $birthday  birthday
+     * The date of a birthday of the old format of EasySocial: a JSON text {"day":..,"month":..,"year":..}. The parameter was an int,
+     * and that text gave a TypeError (the topic page and the profile of that user failed).
+     *
+     * @param   string  $birthday  birthday
      *
      * @return  mixed
      *
      * @since   Kunena 5.0
      */
-    public function getLegacyDate(int $birthday)
+    public function getLegacyDate(string $birthday)
     {
         $birthday = json_decode($birthday);
         $birthday = FD::date($birthday->day . '-' . $birthday->month . '-' . $birthday->year);

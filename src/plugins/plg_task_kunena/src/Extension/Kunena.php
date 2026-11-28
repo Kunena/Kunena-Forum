@@ -41,6 +41,8 @@ use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageSchedule;
+use Kunena\Forum\Libraries\Path\KunenaPath;
+use Kunena\Forum\Libraries\Upload\KunenaUpload;
 
 /**
  * A task plugin.
@@ -484,6 +486,9 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
 
                 unset($attachment);
             }
+
+            // The parts of the uploads which were never finished: in the temporary folder, without a row (they stayed for good).
+            KunenaUpload::removeStaleTemp(KunenaPath::tmpdir() . '/uploads', time());
 
             $this->logTask(Text::sprintf('PLG_TASK_KUNENA_CLEAN_PENDING_ATTACHMENTS_SUCCESS', $countDeleted));
         } catch (Exception $e) {

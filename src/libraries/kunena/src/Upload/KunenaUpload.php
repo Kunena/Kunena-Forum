@@ -22,6 +22,7 @@ use Joomla\CMS\Language\Text;
 use Joomla\Filesystem\File;
 use Joomla\Filesystem\Folder;
 use Joomla\String\StringHelper;
+use Kunena\Forum\Libraries\Attachment\KunenaPendingAttachment;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\File\KunenaFile;
@@ -570,6 +571,38 @@ class KunenaUpload
         $dir = KunenaPath::tmpdir();
 
         return "{$dir}/uploads";
+    }
+
+    /**
+     * Removes the parts of the uploads which were never finished (the size of the request was never reached) once they are older
+     * than the grace of the pending uploads: they stayed in the temporary folder for good, outside the limit of the pending uploads
+     * (which counts the rows of the attachments, and they have none).
+     *
+     * @param   string  $folder  The temporary folder of the uploads (getFolder()).
+     * @param   int     $now     The current time.
+     *
+     * @return  integer  The files removed.
+     *
+     * @since   Kunena 8.0
+     */
+    public static function removeStaleTemp(string $folder, int $now): int
+    {
+        $removed = 0;
+
+        foreach (is_dir($folder) ? (scandir($folder) ?: []) : [] as $name) {
+            $path = $folder . '/' . $name;
+
+            // Not the files which protect the folder, nor a folder or a link.
+            if ($name[0] === '.' || $name === 'index.html' || !is_file($path) || is_link($path)) {
+                continue;
+            }
+
+            if (KunenaPendingAttachment::mayRemove((int) filemtime($path), $now) && @unlink($path)) {
+                $removed++;
+            }
+        }
+
+        return $removed;
     }
 
     /**

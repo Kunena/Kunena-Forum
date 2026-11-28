@@ -197,6 +197,18 @@ class KunenaAvatarTest extends UnitTestCase
         );
     }
 
+    /**
+     * The address of an integration goes into the attribute escaped, as in srcset: it went in as it came, and a quote in it (an
+     * avatar path of another extension) ended the attribute.
+     */
+    public function testTheAddressOfTheAvatarIsAnAttribute(): void
+    {
+        $link = $this->link('fa', 'https://example.com/a.jpg?x="y&z=1', 'kavatar', 20, 20);
+
+        $this->assertStringContainsString('src="https://example.com/a.jpg?x=&quot;y&amp;z=1"', $link);
+        $this->assertStringNotContainsString('"y', $link);
+    }
+
     public function testAnUploadedAvatarKeepsThePicture(): void
     {
         $this->assertSame(

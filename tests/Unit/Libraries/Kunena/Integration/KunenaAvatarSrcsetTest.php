@@ -67,7 +67,7 @@ class KunenaAvatarSrcsetTest extends UnitTestCase
 
         $this->assertStringContainsString('2 => $this->getURL($user, $size->x * 2, $size->y * 2)', $source);
         $this->assertStringContainsString('3 => $this->getURL($user, $size->x * 3, $size->y * 3)', $source);
-        $this->assertSame(2, substr_count($source, "src=\"' . \$avatar . '\"' . \$srcset . '"));
+        $this->assertSame(2, substr_count($source, "src=\"' . \$src . '\"' . \$srcset . '"));
     }
 
     public static function defaults(): array

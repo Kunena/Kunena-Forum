@@ -158,11 +158,15 @@ class KunenaAvatar
             3 => $this->getURL($user, $size->x * 3, $size->y * 3),
         ]);
 
+        // The address as an attribute, as srcset(): the address of an integration (Community Builder, JomSocial, EasySocial) went
+        // into src="" as it came.
+        $src = htmlspecialchars((string) $avatar, ENT_QUOTES, 'UTF-8');
+
         if ($topicicontype == 'svg') {
             $link = '<span' . $class . ' data-bs-toggle="tooltip" title="' . Text::sprintf('COM_KUNENA_LIB_AVATAR_TITLE', $user->getName()) . '">
-				<img alt="" loading=lazy src="' . $avatar . '"' . $srcset . ' width="' . $size->x . '" height="' . $size->y . '"></span>';
+				<img alt="" loading=lazy src="' . $src . '"' . $srcset . ' width="' . $size->x . '" height="' . $size->y . '"></span>';
         } else {
-            $link = '<img loading=lazy' . $class . ' src="' . $avatar . '"' . $srcset . ' width="' . $size->x . '" height="' . $size->y . '"
+            $link = '<img loading=lazy' . $class . ' src="' . $src . '"' . $srcset . ' width="' . $size->x . '" height="' . $size->y . '"
 			  alt="' . Text::sprintf('COM_KUNENA_LIB_AVATAR_TITLE', $user->getName()) . '" />';
         }
 

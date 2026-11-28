@@ -49,4 +49,17 @@ class ConfigNumberRangesTest extends UnitTestCase
         $this->assertFalse($rule->test($element, 0));
         $this->assertTrue($rule->test($element, 6));
     }
+
+    /**
+     * A grace time of 0 is no grace (KunenaMessage::authoriseEditTime() has a branch for it), as Kunena 5 and 6 saved it: the minimum
+     * of 1 refused it, and a site which had it could save none of its settings any more (the range is checked at the save).
+     */
+    public function testAGraceTimeOfZeroIsAccepted(): void
+    {
+        $this->requireJoomla();
+
+        $element = simplexml_load_file(\dirname(__DIR__, 5) . '/src/admin/config.xml')->xpath('//field[@name="userEditTimeGrace"]')[0];
+
+        $this->assertTrue((new NumberRule())->test($element, '0'));
+    }
 }

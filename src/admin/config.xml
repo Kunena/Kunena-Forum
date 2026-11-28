@@ -1128,7 +1128,7 @@
                 name="userEditTimeGrace"
                 type="number"
                 validate="number"
-                min="1"
+                min="0"
                 max="86400"
                 default="600"
                 label="COM_KUNENA_A_USER_EDIT_TIMEGRACE"

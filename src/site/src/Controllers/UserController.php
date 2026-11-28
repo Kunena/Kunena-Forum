@@ -2267,6 +2267,14 @@ class UserController extends KunenaController
      */
     public function follow()
     {
+        // Not in read-only mode, as the karma: a request with a token changed the follows.
+        if ($this->config->readOnly) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_WARNING_READONLY'), 'error');
+            $this->setRedirectBack();
+
+            return;
+        }
+
         if (!Session::checkToken('request')) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_ERROR_TOKEN'), 'error');
             $this->setRedirectBack();
@@ -2300,6 +2308,14 @@ class UserController extends KunenaController
      */
     public function unfollow()
     {
+        // Not in read-only mode, as the karma: a request with a token changed the follows.
+        if ($this->config->readOnly) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_WARNING_READONLY'), 'error');
+            $this->setRedirectBack();
+
+            return;
+        }
+
         if (!Session::checkToken('request')) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_ERROR_TOKEN'), 'error');
             $this->setRedirectBack();

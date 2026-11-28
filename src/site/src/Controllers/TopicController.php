@@ -1124,6 +1124,12 @@ class TopicController extends KunenaController
      */
     public function post()
     {
+        // Not in read-only mode: the forms are hidden, but the rights of the task (tryAuthorise()) do not look at the mode, and a
+        // request with a token was saved.
+        if ($this->refusedInReadOnlyMode()) {
+            return;
+        }
+
         // The editor has a second submit button which keeps the message as a draft instead of posting it.
         if ($this->app->getInput()->post->getInt('savedraft', 0)) {
             $this->savedraft();
@@ -2043,6 +2049,12 @@ class TopicController extends KunenaController
      */
     public function edit()
     {
+        // Not in read-only mode: the forms are hidden, but the rights of the task (tryAuthorise()) do not look at the mode, and a
+        // request with a token was saved.
+        if ($this->refusedInReadOnlyMode()) {
+            return;
+        }
+
         // The editor has a second submit button which keeps the changes as a draft instead of saving them.
         if ($this->app->getInput()->post->getInt('savedraft', 0)) {
             $this->savedraft();
@@ -4409,6 +4421,12 @@ class TopicController extends KunenaController
      */
     public function savedraft()
     {
+        // Not in read-only mode: the forms are hidden, but the rights of the task (tryAuthorise()) do not look at the mode, and a
+        // request with a token was saved.
+        if ($this->refusedInReadOnlyMode()) {
+            return;
+        }
+
         if (empty($this->config->enableDrafts)) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_NO_ACCESS'), 'error');
             $this->setRedirectBack();
@@ -4592,6 +4610,12 @@ class TopicController extends KunenaController
      */
     public function deletedraft()
     {
+        // Not in read-only mode: the forms are hidden, but the rights of the task (tryAuthorise()) do not look at the mode, and a
+        // request with a token was saved.
+        if ($this->refusedInReadOnlyMode()) {
+            return;
+        }
+
         if (!Session::checkToken('post') && !Session::checkToken('get')) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_ERROR_TOKEN'), 'error');
             $this->setRedirectBack();

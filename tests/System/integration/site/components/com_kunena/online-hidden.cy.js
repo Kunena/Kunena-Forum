@@ -5,6 +5,7 @@ describe('Kunena who is online: a user who hides his status', () => {
   const user = { id: 798, name: 'ci-user' };
   const session = `cypresshidden${Date.now()}`.slice(0, 32);
   let old;
+  let oldCache;
 
   // The users of the widget "who is online" at the bottom of the list of the categories.
   const onlinePart = () => cy.request(`${base}&view=category&layout=list`).its('body').then((body) => {
@@ -14,10 +15,18 @@ describe('Kunena who is online: a user who hides his status', () => {
     return start > -1 ? page.slice(start, start + 6000) : '';
   });
 
+  // The list is kept for the cache time of the forum (one copy for the guests): the spec changes the status between two pages.
   before(() => {
+    cy.kunena_setOption('cache', '0').then((value) => {
+      oldCache = value;
+    });
     cy.task('queryDB', `SELECT showOnline FROM #__kunena_users WHERE userid = ${user.id}`).then((rows) => {
       old = rows[0].showOnline;
     });
+  });
+
+  after(() => {
+    cy.kunena_setOption('cache', oldCache ?? '1');
   });
 
   beforeEach(() => {

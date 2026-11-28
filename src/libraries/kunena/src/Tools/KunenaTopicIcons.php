@@ -111,7 +111,7 @@ class KunenaTopicIcons
      * @param   array<int, int>                                   $counts  icon id => topics.
      *
      * @return  array{icons: array<int, array{name: string, published: bool, topics: int}>, unknown: array<int, int>}  unknown:
-     *          the icon ids of topics which are not in the set (or not published) => topics.
+     *          the icon ids of topics which are not in the set => topics.
      *
      * @since   Kunena 8.0
      */
@@ -125,8 +125,9 @@ class KunenaTopicIcons
         }
 
         foreach ($counts as $id => $topics) {
-            // The default icon (0) is always shown.
-            if ($id !== 0 && (!isset($icons[$id]) || !$icons[$id]['published'])) {
+            // The default icon (0) is always shown, and so is an icon which is not published (the template finds an icon by its id,
+            // published or not; the forms do not offer it): the reset gave the default icon to topics which showed theirs.
+            if ($id !== 0 && !isset($icons[$id])) {
                 $unknown[$id] = (int) $topics;
             }
         }

@@ -53,6 +53,7 @@ class KunenaTopicIconsTest extends UnitTestCase
         );
 
         $this->assertSame([10, 2, 0], array_column($usage['icons'], 'topics'));
-        $this->assertSame([1 => 2, 7 => 3], $usage['unknown']);
+        // The unpublished icon 1 is shown on its topics (the template finds it by its id): only the icon 7, which is not in the set.
+        $this->assertSame([7 => 3], $usage['unknown']);
     }
 }

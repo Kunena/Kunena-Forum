@@ -4118,38 +4118,60 @@ class TopicController extends KunenaController
                     }
                 }
             } else {
-                // Render the email.
-                $layout = KunenaLayout::factory('Email/Report')->debug(false)
-                    ->set('mail', $mail)
-                    ->set('message', $message)
-                    ->set('me', $this->me)
-                    ->set('title', $reason)
-                    ->set('content', $text)
-                    ->set('messageLink', $msglink);
-
-                try {
-                    $body = trim($layout->render());
-                    $mail->setBody($body);
-                } catch (Exception $e) {
-                    // No mail without its text: the report is not sent, and the reporter is told.
-                    $this->app->enqueueMessage(Text::_('COM_KUNENA_REPORT_NOT_SEND') . ' ' . $e->getMessage(), 'error');
-                    $this->setRedirectBack();
-
-                    return;
-                }
-
-                $receivers = [];
+                // The moderators by the language of their profile: the mail was made once, in the language of the reporter (a French
+                // report went in French to every moderator), as the mail templates above do for each moderator.
+                $groups = [];
 
                 foreach ($emailToList as $emailTo) {
                     if (!MailHelper::isEmailAddress($emailTo->email)) {
                         continue;
                     }
-                    $receivers[] = $emailTo->email;
 
+                    $language            = !empty($emailTo->id) ? (string) KunenaUserHelper::get((int) $emailTo->id)->language : '';
+                    $groups[$language][] = $emailTo->email;
                 }
 
-                KunenaEmail::send($mail, $receivers);
-                $mailSent = true;
+                $appLanguage     = $this->app->getLanguage();
+                $currentLanguage = $appLanguage->getTag();
+
+                foreach ($groups as $language => $receivers) {
+                    $switch = $language !== '' && $language !== $currentLanguage;
+
+                    if ($switch) {
+                        KunenaFactory::loadLanguageMail('com_kunena', 'site', $language);
+                    }
+
+                    try {
+                        $groupMail = clone $mail;
+                        $groupMail->setSubject('[' . $this->config->boardTitle . ' ' . Text::_('COM_KUNENA_FORUM') . '] ' . Text::_('COM_KUNENA_REPORT_MSG') . ': ' . ($reason ?: $topic->subject));
+
+                        // Render the email.
+                        $layout = KunenaLayout::factory('Email/Report')->debug(false)
+                            ->set('mail', $groupMail)
+                            ->set('message', $message)
+                            ->set('me', $this->me)
+                            ->set('title', $reason)
+                            ->set('content', $text)
+                            ->set('messageLink', $msglink);
+
+                        try {
+                            $groupMail->setBody(trim($layout->render()));
+                        } catch (Exception $e) {
+                            // No mail without its text: the report is not sent, and the reporter is told.
+                            $this->app->enqueueMessage(Text::_('COM_KUNENA_REPORT_NOT_SEND') . ' ' . $e->getMessage(), 'error');
+                            $this->setRedirectBack();
+
+                            return;
+                        }
+
+                        KunenaEmail::send($groupMail, $receivers);
+                        $mailSent = true;
+                    } finally {
+                        if ($switch) {
+                            KunenaFactory::loadLanguageMail('com_kunena', 'site', $currentLanguage);
+                        }
+                    }
+                }
             }
         }
 

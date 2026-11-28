@@ -720,6 +720,11 @@ class UserController extends KunenaController
             // The field writes the date in the format of the date picker (dd/mm/yyyy was an error of the date parser and the
             // profile was not saved): a text which is no date is no birthdate.
             $birthdate = KunenaDate::fromPicker($birthdate) ?? '';
+
+            // A day after today is no birthdate: only the field of the browser refused it (its "max").
+            if ($birthdate && $birthdate > Factory::getDate()->format('Y-m-d')) {
+                $birthdate = '';
+            }
         }
 
         if (!$birthdate) {

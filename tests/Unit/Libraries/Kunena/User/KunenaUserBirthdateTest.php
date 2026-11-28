@@ -107,6 +107,19 @@ class KunenaUserBirthdateTest extends UnitTestCase
     }
 
     /**
+     * A birthdate after today is no age (the difference of the dates counted it as one: born in 2035, aged 8), and the saves of the
+     * profile (the site and the backend) take no such date: only the field of the browser refused it.
+     */
+    public function testABirthdateInTheFutureIsNoAge(): void
+    {
+        $this->assertNull(self::bare(KunenaUser::class, ['birthdate' => '2035-06-01'])->getAge(gmmktime(12, 0, 0, 6, 14, 2026)));
+
+        foreach (['src/site/src/Controllers/UserController.php', 'src/admin/src/Controller/UserController.php'] as $file) {
+            $this->assertStringContainsString("\$birthdate > Factory::getDate()->format('Y-m-d')", Files::read($file), $file);
+        }
+    }
+
+    /**
      * The icon next to the posts (its tooltip had the birthdate): the icon needs the template of a site, its code is read.
      */
     public function testTheIconNextToThePostsHasTheAgeOnly(): void

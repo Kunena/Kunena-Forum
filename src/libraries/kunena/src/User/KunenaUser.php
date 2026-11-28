@@ -1952,7 +1952,10 @@ class KunenaUser
             return null;
         }
 
-        return $birthdate->diff(date_create_immutable('@' . ($now ?? time())))->y;
+        $age = $birthdate->diff(date_create_immutable('@' . ($now ?? time())));
+
+        // A birthdate after today is no age (the difference counted it as one).
+        return $age->invert ? null : $age->y;
     }
 
     /**

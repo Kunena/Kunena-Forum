@@ -140,6 +140,11 @@ class UserController extends FormController
             // is no date is no birthdate.
             $birthdate = $birthdate ? (KunenaDate::fromPicker($birthdate) ?? '1000-01-01') : '1000-01-01';
 
+            // A day after today is no birthdate (the profile showed an age for it).
+            if ($birthdate > Factory::getDate()->format('Y-m-d')) {
+                $birthdate = '1000-01-01';
+            }
+
             $user->birthdate             = $birthdate;
             $user->location              = trim($this->app->getInput()->getString('location'));
             $user->gender                = $this->app->getInput()->getInt('gender', '');

@@ -78,4 +78,23 @@ class ConfigNumberRangesTest extends UnitTestCase
             $this->assertTrue((new NumberRule())->test($element, $seconds), $seconds);
         }
     }
+
+    /**
+     * The maximum size of an image is only the limit to which a larger upload is downsized: a site sets a large one (80000) not to
+     * downsize its images, and the maximum of 9999 refused it, so that the site could save none of its settings any more (the
+     * field is hidden when the uploads of images are off, so the admin did not even see which value to change).
+     */
+    public function testTheMaximumImageSizeAcceptsALargeLimit(): void
+    {
+        $this->requireJoomla();
+
+        $xml = simplexml_load_file(\dirname(__DIR__, 5) . '/src/admin/config.xml');
+
+        foreach (['imageWidth', 'imageHeight'] as $name) {
+            $element = $xml->xpath('//field[@name="' . $name . '"]')[0];
+
+            $this->assertTrue((new NumberRule())->test($element, '80000'), $name);
+            $this->assertFalse((new NumberRule())->test($element, '-1'), $name);
+        }
+    }
 }

@@ -741,6 +741,13 @@ class UsersController extends KunenaController
 
                 return;
             }
+        } else {
+            // An account blocked in Joomla (waiting for its activation, or blocked in the users of Joomla) has no block of the forum
+            // to lift: the forum leaves it as it is, and said "User has been activated".
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_USER_UNBLOCK_NOTHING'), 'warning');
+            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+
+            return;
         }
 
         $this->app->enqueueMessage($message, 'success');

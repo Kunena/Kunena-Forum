@@ -39,6 +39,19 @@ describe('Kunena backend users: the filters of the ban and of the moderators', (
     listed('filter[banned]=1').should('eq', false);
   });
 
+  // The icon "Enabled" of such an account sends "unblock": there is no block of the forum to lift, and the forum leaves the account
+  // as it is. It said "User has been activated".
+  it('says that a blocked account has no block of the forum to lift', () => {
+    cy.request(`${admin}&filter[search]=${name}`).then((page) => {
+      const token = /name="([0-9a-f]{32})" value="1"/.exec(page.body)[1];
+
+      return cy.request({ method: 'POST', url: admin, form: true, body: { task: 'users.unblock', 'cid[]': ids.user, [token]: '1' } });
+    }).its('body').should('include', 'has no block of the forum to lift').and('not.include', 'User has been activated');
+    cy.then(() => cy.task('queryDB', `SELECT block FROM #__users WHERE id = ${ids.user}`)).then((rows) => {
+      expect(Number(rows[0].block), 'the account').to.eq(1);
+    });
+  });
+
   it('lists a user without a profile of the forum with the users who are no moderators', () => {
     listed('filter[moderator]=0').should('eq', true);
     listed('filter[moderator]=1').should('eq', false);

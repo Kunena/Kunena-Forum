@@ -136,7 +136,7 @@ class KunenaCategoryMerge
      * @param   int     $into   The category which gets everything.
      * @param   string  $after  AFTER_UNPUBLISH or AFTER_DELETE.
      *
-     * @return  array{moved: int, failed: int, left: int, done: bool}
+     * @return  array{moved: int, failed: int, left: int, done: bool, closed: bool}  closed: the empty category was deleted or unpublished.
      *
      * @since   Kunena 8.0
      */
@@ -144,7 +144,7 @@ class KunenaCategoryMerge
     {
         $db     = Factory::getContainer()->get('DatabaseDriver');
         $target = KunenaCategoryHelper::get($into);
-        $result = ['moved' => 0, 'failed' => 0, 'left' => 0, 'done' => false];
+        $result = ['moved' => 0, 'failed' => 0, 'left' => 0, 'done' => false, 'closed' => false];
 
         $query = $db->createQuery()
             ->select($db->quoteName('id'))
@@ -173,12 +173,14 @@ class KunenaCategoryMerge
 
             $category = KunenaCategoryHelper::get($from);
 
+            // The delete and the save give false or an exception when they fail: the page said the category was deleted (or
+            // unpublished) while it was still there, empty.
             try {
                 if ($after === self::AFTER_DELETE) {
-                    $category->delete();
+                    $result['closed'] = $category->delete();
                 } else {
                     $category->published = 0;
-                    $category->save();
+                    $result['closed']    = $category->save();
                 }
             } catch (Throwable $e) {
                 // The topics are moved; the category is left as it is.

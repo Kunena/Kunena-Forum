@@ -13,6 +13,7 @@
 namespace Kunena\Tests\Unit\Libraries\Kunena\Tools;
 
 use Kunena\Forum\Libraries\Tools\KunenaCategoryMerge;
+use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 
 /**
@@ -41,5 +42,20 @@ class KunenaCategoryMergeTest extends UnitTestCase
         $this->assertSame('COM_KUNENA_TOOLS_CATMERGE_ERROR_BELOW', KunenaCategoryMerge::check(self::tree(), 2, 3));
         $this->assertSame('COM_KUNENA_TOOLS_CATMERGE_ERROR_CHOOSE', KunenaCategoryMerge::check(self::tree(), 2, 99));
         $this->assertSame('COM_KUNENA_TOOLS_CATMERGE_ERROR_CHOOSE', KunenaCategoryMerge::check(self::tree(), 0, 4));
+    }
+
+    /**
+     * The empty category which is deleted or unpublished at the end: a delete or a save which fails (false or an exception) is
+     * told. The page said "the empty category is deleted" while it was still there. (The merge needs a whole site: its code is read.)
+     */
+    public function testACategoryWhichStaysIsTold(): void
+    {
+        $tool       = Files::read('src/libraries/kunena/src/Tools/KunenaCategoryMerge.php');
+        $controller = Files::read('src/admin/src/Controller/ToolsController.php');
+
+        $this->assertStringContainsString("\$result['closed'] = \$category->delete();", $tool);
+        $this->assertStringContainsString("\$result['closed']    = \$category->save();", $tool);
+        $this->assertStringContainsString("if (\$result['done'] && !\$result['closed']) {", $controller);
+        $this->assertStringContainsString('COM_KUNENA_TOOLS_CATMERGE_DONE_NOT_CLOSED = ', Files::read('src/admin/language/en-GB/com_kunena.views.ini'));
     }
 }

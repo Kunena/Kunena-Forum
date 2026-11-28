@@ -2859,7 +2859,10 @@ class ToolsController extends FormController
             $this->app->enqueueMessage(Text::plural('COM_KUNENA_TOOLS_CATMERGE_N_FAILED', $result['failed']), 'warning');
         }
 
-        if ($result['done']) {
+        if ($result['done'] && !$result['closed']) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_TOOLS_CATMERGE_DONE_NOT_CLOSED'), 'warning');
+            $this->setRedirect(KunenaRoute::_($this->baseurl . '&layout=mergecategories&into=' . $into, false));
+        } elseif ($result['done']) {
             $this->app->enqueueMessage(Text::_($after === KunenaCategoryMerge::AFTER_DELETE ? 'COM_KUNENA_TOOLS_CATMERGE_DONE_DELETED' : 'COM_KUNENA_TOOLS_CATMERGE_DONE_UNPUBLISHED'), 'success');
             $this->setRedirect(KunenaRoute::_($this->baseurl . '&layout=mergecategories&into=' . $into, false));
         } elseif ($result['left']) {

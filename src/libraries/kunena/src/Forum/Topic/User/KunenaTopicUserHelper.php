@@ -285,7 +285,9 @@ abstract class KunenaTopicUserHelper
             ->set($db->quoteName('ut.last_post_id') . ' = GREATEST(o.last_post_id, ut.last_post_id)')
             ->set($db->quoteName('ut.owner') . ' = GREATEST(o.owner, ut.owner)')
             ->set($db->quoteName('ut.favorite') . ' = GREATEST(o.favorite, ut.favorite)')
-            ->set($db->quoteName('ut.subscribed') . ' = GREATEST(o.subscribed, ut.subscribed)')
+            // A subscription which waits for its e-mail (1) wins over one which had it ("first new post only": 2 until the user
+            // reads the topic): the larger number stopped the e-mails of a user who waited for one.
+            ->set($db->quoteName('ut.subscribed') . ' = IF(o.subscribed = 1 OR ut.subscribed = 1, 1, GREATEST(o.subscribed, ut.subscribed))')
             ->where($db->quoteName('ut.topic_id') . ' = ' . $db->quote($new->id))
             ->where($db->quoteName('o.topic_id') . ' = ' . $db->quote($old->id));
         $queries[] = $query2;

@@ -301,4 +301,29 @@ class KunenaTopicSplitPollTest extends IntegrationTestCase implements DBTestInte
 
         $this->assertSame(2, (int) $this->fetchAll('SELECT answer_id FROM #__kunena_topics WHERE id = 9')[0]['answer_id']);
     }
+
+    /**
+     * A subscription which waits for its e-mail (1) wins over one which has had its e-mail ("first new post only": 2, until the
+     * user reads the topic): the merge kept the larger number, and a user who waited for the e-mail of the target got none more.
+     */
+    public function testAMergeKeepsTheSubscriptionWhichWaitsForItsEmail(): void
+    {
+        $this->insertRow('#__kunena_topics', [
+            'id' => 9, 'category_id' => self::CATEGORY, 'subject' => 'Into', 'hold' => 0, 'posts' => 1,
+            'first_post_id' => 20, 'first_post_time' => 500, 'last_post_id' => 20, 'last_post_time' => 500,
+        ]);
+        $this->insertRow('#__kunena_messages', ['id' => 20, 'parent' => 0, 'thread' => 9, 'catid' => self::CATEGORY, 'subject' => 'Into', 'time' => 500, 'hold' => 0]);
+
+        // 7 waits for the e-mail of the target and had it of the merged topic, 8 the other way round, 9 had it of the merged one.
+        foreach ([[7, self::TARGET, 2], [7, 9, 1], [8, self::TARGET, 1], [8, 9, 2], [9, self::TARGET, 2], [9, 9, 0]] as [$user, $topic, $subscribed]) {
+            $this->insertRow('#__kunena_user_topics', ['user_id' => $user, 'topic_id' => $topic, 'category_id' => self::CATEGORY, 'subscribed' => $subscribed]);
+        }
+
+        KunenaTopicHelper::get(self::TARGET)->move(KunenaTopicHelper::get(9));
+
+        $this->assertSame(
+            ['7' => 1, '8' => 1, '9' => 2],
+            array_map('intval', array_column($this->fetchAll('SELECT user_id, subscribed FROM #__kunena_user_topics WHERE topic_id = 9 ORDER BY user_id'), 'subscribed', 'user_id'))
+        );
+    }
 }

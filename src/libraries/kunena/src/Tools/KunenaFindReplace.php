@@ -258,20 +258,32 @@ class KunenaFindReplace
                 $db->setQuery($query)->execute();
 
                 $changed++;
+                $topics[(int) $row['thread']] = (int) $row['thread'];
             } catch (Throwable $e) {
                 // The others are still changed.
             }
         }
 
-        if ($changed && $options['subjects']) {
-            // The subject of a topic is the one of its first message.
-            $query = 'UPDATE ' . $db->quoteName('#__kunena_topics') . ' AS t INNER JOIN ' . $db->quoteName('#__kunena_messages') . ' AS m ON m.id = t.first_post_id'
-                . ' SET t.subject = m.subject WHERE t.subject <> m.subject';
+        // The topics of the changed messages keep the text of their first and last post, and the subject of the first one: the
+        // lists, the feeds and the topic page showed the old text (a spam link which was replaced), and the subjects were compared
+        // without the case and the accents ("kunena" was "Kunena"), in every topic of the forum.
+        if ($topics) {
+            $list    = implode(',', $topics);
+            $queries = [
+                'UPDATE #__kunena_topics AS t INNER JOIN #__kunena_messages_text AS x ON x.mesid = t.first_post_id SET t.first_post_message = x.message WHERE t.id IN (' . $list . ')',
+                'UPDATE #__kunena_topics AS t INNER JOIN #__kunena_messages_text AS x ON x.mesid = t.last_post_id SET t.last_post_message = x.message WHERE t.id IN (' . $list . ')',
+            ];
 
-            try {
-                $db->setQuery($query)->execute();
-            } catch (Throwable $e) {
-                // The messages are changed.
+            if ($options['subjects']) {
+                $queries[] = 'UPDATE #__kunena_topics AS t INNER JOIN #__kunena_messages AS m ON m.id = t.first_post_id SET t.subject = m.subject WHERE t.id IN (' . $list . ')';
+            }
+
+            foreach ($queries as $query) {
+                try {
+                    $db->setQuery($query)->execute();
+                } catch (Throwable $e) {
+                    // The messages are changed.
+                }
             }
         }
 

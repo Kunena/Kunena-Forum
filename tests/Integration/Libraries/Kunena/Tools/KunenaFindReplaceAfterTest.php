@@ -92,4 +92,19 @@ class KunenaFindReplaceAfterTest extends IntegrationTestCase implements DBTestIn
         $this->assertStringContainsString("'&after=' . (int) \$result['last']", $controller);
         $this->assertStringContainsString('name="after" value="<?php echo (int) $options[\'after\'] ?>"', $form);
     }
+
+    /**
+     * The topics of the changed messages get the new text of their first and last post (the lists, the feeds and the topic page
+     * read those copies, they kept the old text), and the subject of the first one, in those topics only: the subjects were
+     * compared without the case and the accents, so "kunena" by "Kunena" did not reach the topic.
+     */
+    public function testTheTopicsOfTheChangedMessagesGetTheirNewTextAndSubject(): void
+    {
+        $tool = str_replace("\r\n", "\n", Files::read('src/libraries/kunena/src/Tools/KunenaFindReplace.php'));
+
+        $this->assertStringContainsString('SET t.first_post_message = x.message WHERE t.id IN (', $tool);
+        $this->assertStringContainsString('SET t.last_post_message = x.message WHERE t.id IN (', $tool);
+        $this->assertStringContainsString('SET t.subject = m.subject WHERE t.id IN (', $tool);
+        $this->assertStringNotContainsString('WHERE t.subject <> m.subject', $tool);
+    }
 }

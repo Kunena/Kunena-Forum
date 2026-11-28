@@ -88,7 +88,15 @@ class TopicsController extends KunenaController
             foreach ($topics as $topic) {
                 try {
                     $topic->tryAuthorise('permdelete');
-                    $topic->delete();
+
+                    // A delete which fails (a database error) keeps the topic: it was counted as deleted, and the files of its posts
+                    // were deleted below.
+                    if (!$topic->delete()) {
+                        $this->app->enqueueMessage(Text::_('JERROR_AN_ERROR_HAS_OCCURRED'), 'error');
+
+                        continue;
+                    }
+
                     $done[] = $topic;
 
                     // Activity integration
@@ -100,6 +108,10 @@ class TopicsController extends KunenaController
                     $this->app->enqueueMessage($e->getMessage(), 'error');
                 }
             }
+
+            // The files of the posts of the topics which were deleted.
+            $deleted  = array_map(static fn ($topic) => (int) $topic->id, $done);
+            $messages = array_filter($messages, static fn ($message) => \in_array((int) $message['thread'], $deleted, true));
 
             // Delete attachments in each message
             $finder = new KunenaAttachmentFinder();

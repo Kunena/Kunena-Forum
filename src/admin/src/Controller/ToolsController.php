@@ -255,12 +255,15 @@ class ToolsController extends FormController
 
         $count = 0;
 
+        // A category gives at most $limit topics at a time: when one gave that many, more are left, which a new run prunes (the
+        // message said the categories were pruned, and the topics after the first 1000 stayed).
+        $limit = 1000;
+        $more  = false;
+
         foreach ($categories as $category) {
-            if ($trashDelete) {
-                $count += $category->purge($pruneDate, $params);
-            } else {
-                $count += $category->trash($pruneDate, $params);
-            }
+            $pruned = $trashDelete ? $category->purge($pruneDate, $params, $limit) : $category->trash($pruneDate, $params, $limit);
+            $count += $pruned;
+            $more   = $more || $pruned >= $limit;
         }
 
         if ($trashDelete) {
@@ -275,6 +278,10 @@ class ToolsController extends FormController
                     . Text::_('COM_KUNENA_PRUNEDAYS') . "; " . Text::_('COM_KUNENA_PRUNETRASHED') . " {$count} " . Text::_('COM_KUNENA_PRUNETHREADS'),
                 'success'
             );
+        }
+
+        if ($more) {
+            $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_A_PRUNE_MORE_LEFT', $limit), 'warning');
         }
 
         $this->setRedirect(KunenaRoute::_($this->baseurl, false));

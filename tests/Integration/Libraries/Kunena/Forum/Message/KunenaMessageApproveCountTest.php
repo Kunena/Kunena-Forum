@@ -503,6 +503,40 @@ class KunenaMessageApproveCountTest extends IntegrationTestCase implements DBTes
     }
 
     /**
+     * A new topic whose first post is refused by the check of the message (the same text again within 5 minutes, the flood
+     * protection) is deleted again. The topic was saved first and deleted only when the save returned false, but the check
+     * throws: every refused double post left a topic without a post in the table.
+     */
+    public function testANewTopicWhoseFirstPostIsRefusedIsDeleted(): void
+    {
+        // The texts are their keys, to know the refusal.
+        $language = $this->createStub(Language::class);
+        $language->method('_')->willReturnArgument(0);
+        $language->method('transliterate')->willReturnArgument(0);
+        $language->method('getTag')->willReturn('en-GB');
+        Factory::$language = $language;
+
+        // The post of the author a moment ago, and the same text (from the same address) as the first post of a new topic. The
+        // category of the test is given: it has no category to send its new topics to, which the test cannot load.
+        $this->seed(KunenaForum::PUBLISHED, 1, 1, 1, [[10, 0, KunenaForum::PUBLISHED, time()]]);
+        $this->getDBDriver()->setQuery("UPDATE #__kunena_messages SET ip = '' WHERE id = 10")->execute();
+
+        [$topic, $message] = KunenaCategoryHelper::get(self::CATEGORY)->newTopic(['subject' => 'Again', 'message' => 'Message 10'], KunenaUserHelper::get(self::AUTHOR));
+        $message->ip        = '';
+        $message->catid     = self::CATEGORY;
+        $topic->category_id = self::CATEGORY;
+
+        try {
+            $message->save();
+            $this->fail('The same text again is refused.');
+        } catch (\Exception $e) {
+            $this->assertSame('COM_KUNENA_POST_DUPLICATE_IGNORED', $e->getMessage());
+        }
+
+        $this->assertSame([self::TOPIC], array_map('intval', array_column($this->fetchAll('SELECT id FROM #__kunena_topics ORDER BY id'), 'id')));
+    }
+
+    /**
      * The name of the author which a message keeps is his name as it is. It was kept escaped for HTML ("Tom &amp; Jerry"), and
      * escaped again where the kept name is shown: the post of a user who was deleted, the API, a feed.
      */

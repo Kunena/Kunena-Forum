@@ -2619,9 +2619,19 @@ class KunenaMessage extends KunenaDatabaseObject
             $this->_thread = $this->thread = $topic->id;
         }
 
-        // Create message
-        if (!parent::save()) {
-            // If we created a new topic, remember to delete it too.
+        // Create message. If we created a new topic, remember to delete it too: also when the check refuses the message with an
+        // exception (the same text again, the flood protection), else every refused double post left a topic without a post.
+        try {
+            $saved = parent::save();
+        } catch (Exception $e) {
+            if ($newTopic) {
+                $topic->delete();
+            }
+
+            throw $e;
+        }
+
+        if (!$saved) {
             if ($newTopic) {
                 $topic->delete();
             }

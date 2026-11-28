@@ -172,7 +172,8 @@ class TopicController extends KunenaController
             // No folder: it is the folder of the user who uploaded the file, and the author of an anonymous message is not named.
             $object->caption   = $attach->caption;
             $object->type      = $attach->filetype;
-            $object->path      = $attach->getUrl();
+            // Not escaped: the address goes into JSON (the script sets it as the src of the preview, &amp; was a wrong query).
+            $object->path      = $attach->getUrl(false, true, false);
             $object->image     = $attach->isImage();
             $object->inline    = $attach->isInline();
             $list['files'][]   = $object;

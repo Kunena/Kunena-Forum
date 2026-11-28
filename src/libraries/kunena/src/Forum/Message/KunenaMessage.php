@@ -2914,8 +2914,14 @@ class KunenaMessage extends KunenaDatabaseObject
             }
 
             // The queue is sent later than the message was posted: a message which was deleted or moved to a category which the
-            // user may not read in the meantime is not for him any more (the e-mail gives its text).
-            if (!empty($emailTo->id) && !$this->isAuthorised('read', KunenaUserHelper::get((int) $emailTo->id))) {
+            // user may not read in the meantime is not for him any more (the e-mail gives its text). Nor for an account which was
+            // deleted or blocked since (the privacy tools of Joomla block it and replace its address): the address of the queue is
+            // the one he had, and he got the e-mail there. The lists of the queue leave out the blocked accounts the same way.
+            if (
+                !empty($emailTo->id)
+                && (!KunenaUserHelper::get((int) $emailTo->id)->exists() || KunenaUserHelper::get((int) $emailTo->id)->blocked
+                    || !$this->isAuthorised('read', KunenaUserHelper::get((int) $emailTo->id)))
+            ) {
                 if ($onRecipientSent !== null) {
                     $onRecipientSent($recipientIndex);
                 }

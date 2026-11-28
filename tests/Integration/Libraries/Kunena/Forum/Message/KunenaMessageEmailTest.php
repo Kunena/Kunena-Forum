@@ -32,6 +32,7 @@ use Kunena\Forum\Libraries\Access\KunenaAccess;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageSchedule;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
@@ -331,6 +332,44 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
     private function mention(): string
     {
         return '[mention userid=' . self::MENTIONED . ']anna[/mention]';
+    }
+
+    /**
+     * A notification of the queue (it is sent later than the post) goes only to the accounts which still exist and are not
+     * blocked: the address was taken when it was queued, so a user whose account was deleted, or removed by the privacy tools of
+     * Joomla (which block it and replace its address), got the e-mail at his old address all the same.
+     */
+    public function testAQueuedNotificationGoesOnlyToTheAccountsWhichAreLeft(): void
+    {
+        $this->seed('A reply');
+        $this->option('emailVisibleAddress', '');
+        $this->insertRow('#__users', ['id' => 50, 'name' => 'Blocked', 'username' => 'blocked', 'email' => 'blocked@forum.example', 'params' => '', 'block' => 1, 'registerDate' => '2020-01-01 00:00:00']);
+
+        $to = static fn (int $id, string $email): object => (object) ['id' => $id, 'email' => $email, 'subscription' => 1, 'moderator' => 0];
+
+        // The message gives the addresses which it would mail (the body of the e-mail needs the template of a site).
+        $message = new class () extends KunenaMessage {
+            public array $mailed = [];
+
+            protected function deliverNotification(Mail $mail, int $subscription, string $subject, string $url, bool $once, int $recipientId, bool $follower, string $email, string $language, bool $approvedAuthor = false): bool
+            {
+                $this->mailed[] = $email;
+
+                return true;
+            }
+        };
+        $message->load(self::REPLY);
+
+        // Anna, the blocked user 50, and the user 51 whose account is gone.
+        $message->sendNotificationNow(
+            [$to(self::MENTIONED, 'anna@forum.example'), $to(50, 'blocked@forum.example'), $to(51, 'gone@forum.example')],
+            'Topic',
+            'http://forum.example/topic',
+            0,
+            []
+        );
+
+        $this->assertSame(['anna@forum.example'], $message->mailed);
     }
 
     public function testAMentionedUserGetsAnEmail(): void

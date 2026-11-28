@@ -256,6 +256,12 @@ class TopicsController extends KunenaController
             $this->setRedirectBack();
         } else {
             foreach ($topics as $topic) {
+                // A topic which is not deleted is not restored: one which waits for its approval was published by "Restore", without
+                // the approval (its mails, its log), as the restore of the posts leaves them already.
+                if ((int) $topic->hold < KunenaForum::DELETED) {
+                    continue;
+                }
+
                 try {
                     $topic->tryAuthorise('undelete');
                     $topic->publish(KunenaForum::PUBLISHED);

@@ -10,8 +10,9 @@ describe('Kunena date fields: the format of the date picker', () => {
   const word = `zqxdate${stamp}`;
   const old = {};
 
+  // The page without the marks of the searched words in the results (<mark class="kunena-searchword">): the text is compared.
   const search = (date) => cy.request({ url: `${base}&view=search&task=results&query=${word}&searchatdate=${encodeURIComponent(date)}`, failOnStatusCode: false })
-    .then((response) => String(response.body));
+    .then((response) => String(response.body).replace(/<\/?mark\b[^>]*>/g, ''));
 
   before(() => {
     cy.kunena_setOption('datePickerFormat', 'dd/mm/yyyy').then((value) => {

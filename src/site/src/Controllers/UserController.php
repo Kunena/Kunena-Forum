@@ -117,7 +117,9 @@ class UserController extends KunenaController
             if ($profileIntegration instanceof KunenaProfileKunena) {
                 // Continue
             } elseif ($layout == 'default') {
-                $url = $this->me->getUrl(false);
+                // The profile of the address in the component of the integration: it went to the profile of the visitor himself.
+                $userid = $this->app->getInput()->getInt('userid');
+                $url    = ($userid ? KunenaUserHelper::get($userid) : $this->me)->getUrl(false);
             } elseif ($layout == 'list') {
                 $url = $profileIntegration->getUserListURL('', false);
             }

@@ -1,0 +1,35 @@
+<?php
+
+/**
+ * Kunena Component
+ *
+ * @package         Kunena.Tests
+ *
+ * @copyright       Copyright (C) 2008 - @currentyear@ Kunena Team. All rights reserved.
+ * @license         https://www.gnu.org/copyleft/gpl.html GNU/GPL
+ * @link            https://www.kunena.org
+ **/
+
+namespace Kunena\Tests\Unit\Component\Administrator\Controller;
+
+use Kunena\Tests\Unit\Support\Files;
+use Kunena\Tests\Unit\UnitTestCase;
+
+/**
+ * Kunena > Plugins: Publish and Unpublish report what was done. The model of the plugins of Joomla gives false without an exception
+ * (a manager of Kunena without the right to change the state of the plugins, a table error), and the page said "1 plugin
+ * unpublished" while the plugin stayed published; it also counted the plugins of the missing extensions, which are left out. (The
+ * task needs a whole site: its code is read.)
+ */
+class PluginsPublishFailureTest extends UnitTestCase
+{
+    public function testAFailedPublishIsAnError(): void
+    {
+        $source = str_replace("\r\n", "\n", Files::read('src/admin/src/Controller/PluginsController.php'));
+
+        $this->assertSame(1, preg_match('/public function publish\(\).*?\n    \}\n/s', $source, $method));
+        $this->assertStringContainsString('$published = $model->publish($cids_exist, $value);', $method[0]);
+        $this->assertMatchesRegularExpression("/if \\(!\\\$published\\) \\{\n\s*\\\$this->setMessage\\(\\\$model->getError\\(\\) \\?: Text::_\\('JERROR_AN_ERROR_HAS_OCCURRED'\\), 'error'\\);/", $method[0]);
+        $this->assertStringContainsString('Text::plural($ntext, \count($cids_exist))', $method[0]);
+    }
+}

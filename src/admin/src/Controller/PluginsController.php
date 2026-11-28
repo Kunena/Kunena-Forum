@@ -167,11 +167,21 @@ class PluginsController extends AdminController
             return false;
         }
 
-        // Publish the items.
+        // Publish the items. The model gives false without an exception (no right to change the state, a table error): the
+        // message of success was shown all the same, and the plugin stayed as it was.
+        $published = false;
+
         try {
-            $model->publish($cids_exist, $value);
+            $published = $model->publish($cids_exist, $value);
         } catch (Exception $e) {
             Log::add($e->getMessage(), Log::WARNING, 'jerror');
+        }
+
+        if (!$published) {
+            $this->setMessage($model->getError() ?: Text::_('JERROR_AN_ERROR_HAS_OCCURRED'), 'error');
+            $this->setRedirect(Route::_('index.php?option=' . $this->option . '&view=' . $this->viewList . $extensionURL, false));
+
+            return false;
         }
 
         if ($value == 1) {
@@ -184,7 +194,8 @@ class PluginsController extends AdminController
             $ntext = $this->textPrefix . '_N_ITEMS_TRASHED';
         }
 
-        $this->setMessage(Text::plural($ntext, \count($cid)));
+        // The plugins which were changed: not those of a missing extension, which are left out above.
+        $this->setMessage(Text::plural($ntext, \count($cids_exist)));
 
         $this->setRedirect(Route::_('index.php?option=' . $this->option . '&view=' . $this->viewList . $extensionURL, false));
     }

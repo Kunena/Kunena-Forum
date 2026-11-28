@@ -282,7 +282,10 @@ Text::script('COM_KUNENA_POST_CANCEL_CONFIRM');
             </div>
         <?php endif; ?>
 
-        <?php if (!$this->category->allowAnonymous && !$this->me->userid) : ?>
+        <?php
+        // Every guest gives his name, as in the quick replies: the option "Allow anonymous" is for the members (the box "post as
+        // anonymous" below). With it on, a guest had no name field, posted as "Anonymous", and the focus script below failed.
+        if (!$this->me->userid) : ?>
             <div class="alert alert-info"><?php echo Text::_('COM_KUNENA_GEN_INFO_GUEST_CANNOT_EDIT_DELETE_MESSAGE'); ?></div>
             <div class="form-group row" id="kanynomous-check-name">
                 <label for="kauthorname" class="col-sm-2 col-form-label"><?php echo Text::_('COM_KUNENA_GEN_NAME'); ?></label>

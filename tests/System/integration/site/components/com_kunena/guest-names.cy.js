@@ -76,4 +76,26 @@ describe('Kunena visitors: the name of a post', () => {
       expect(names[2].toLowerCase(), 'the real name of a user').to.not.eq(member.realName.toLowerCase());
     });
   });
+
+  // The option "Allow anonymous" of a category is for the members: the form of a new topic had no name field for a visitor in
+  // such a category (he posted as "Anonymous").
+  describe('in a category which allows anonymous posts', () => {
+    let allow = 0;
+
+    beforeEach(() => {
+      cy.task('queryDB', 'SELECT allowAnonymous FROM #__kunena_categories WHERE id = 3').then((rows) => {
+        allow = Number(rows[0].allowAnonymous);
+      });
+      cy.task('queryDB', 'UPDATE #__kunena_categories SET allowAnonymous = 1 WHERE id = 3');
+    });
+
+    // Also when the test failed: a command queued with a failed assertion does not run.
+    afterEach(() => {
+      cy.then(() => cy.task('queryDB', `UPDATE #__kunena_categories SET allowAnonymous = ${allow} WHERE id = 3`));
+    });
+
+    it('asks the name of a visitor', () => {
+      cy.request(`${base}&view=topic&layout=create&catid=3`).its('body').should('include', 'name="authorname"');
+    });
+  });
 });

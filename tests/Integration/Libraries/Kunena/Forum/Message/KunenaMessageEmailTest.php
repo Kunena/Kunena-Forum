@@ -343,6 +343,38 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
     }
 
     /**
+     * A user who ignores the author is not told that the author mentioned him.
+     */
+    public function testAUserWhoIgnoresTheAuthorGetsNoMentionEmail(): void
+    {
+        $this->seed('Hello ' . $this->mention());
+        $this->insertRow('#__kunena_user_ignore', ['user_id' => self::MENTIONED, 'ignored_id' => self::AUTHOR, 'created_time' => 1000]);
+
+        KunenaMessageHelper::get(self::REPLY)->sendMentionNotifications('', false);
+
+        $this->assertSame([], $this->mails);
+    }
+
+    /**
+     * Neither when the author posts anonymously: the message has no user then (makeAnonymous()), and the ignore list of nobody was
+     * read, so an anonymous post reached the user who ignores its author.
+     */
+    public function testAnAnonymousPostOfAnIgnoredAuthorGivesNoMentionEmail(): void
+    {
+        $this->seed('Hello ' . $this->mention());
+        $this->insertRow('#__kunena_user_ignore', ['user_id' => self::MENTIONED, 'ignored_id' => self::AUTHOR, 'created_time' => 1000]);
+
+        // The message as makeAnonymous() leaves it, in the request of the post.
+        $message         = KunenaMessageHelper::get(self::REPLY);
+        $message->userid = 0;
+        (new \ReflectionProperty($message, '_anonymousAuthor'))->setValue($message, self::AUTHOR);
+
+        $message->sendMentionNotifications('', false);
+
+        $this->assertSame([], $this->mails);
+    }
+
+    /**
      * A reply which quotes a post quotes its mentions: the user who was mentioned in the quoted post got the e-mail of each such reply.
      */
     public function testAMentionInAQuoteSendsNoEmail(): void

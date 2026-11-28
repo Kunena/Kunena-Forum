@@ -2712,10 +2712,14 @@ class KunenaMessage extends KunenaDatabaseObject
             return 0;
         }
 
-        // The users who get the e-mail of the new message (subscribers, moderators) do not need a second one.
-        $skip = [(int) $this->userid => true];
+        // The author of an anonymous post is known in the request of the post (makeAnonymous()): the users who ignore him and he
+        // himself are left out as for his other posts (the ignore list of nobody was read). The notifications do not name him.
+        $author = $this->_anonymousAuthor ?: (int) $this->userid;
 
-        foreach (KunenaUserIgnore::getIgnoredBy((int) $this->userid) as $ignoring) {
+        // The users who get the e-mail of the new message (subscribers, moderators) do not need a second one.
+        $skip = [(int) $this->userid => true, $author => true];
+
+        foreach (KunenaUserIgnore::getIgnoredBy($author) as $ignoring) {
             $skip[(int) $ignoring] = true;
         }
 

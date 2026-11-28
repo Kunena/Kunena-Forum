@@ -148,22 +148,6 @@ class UserItemDisplay extends KunenaControllerDisplay
             ? KunenaBan::getInstanceByUserid($this->profile->userid)
             : null;
 
-        // Update profile hits.
-        if (!$this->profile->exists()) {
-            $this->profile->uhits++;
-            $this->profile->save();
-        } elseif (!$this->profile->isMyself()) {
-            // Only the counter changes: no need to store the whole profile and to clear the access cache.
-            $this->profile->uhits++;
-
-            $db    = Factory::getContainer()->get('DatabaseDriver');
-            $query = $db->createQuery()
-                ->update($db->quoteName('#__kunena_users'))
-                ->set($db->quoteName('uhits') . ' = ' . $db->quoteName('uhits') . ' + 1')
-                ->where($db->quoteName('userid') . ' = ' . (int) $this->profile->userid);
-            $db->setQuery($query)->execute();
-        }
-
         $Itemid = $this->input->getInt('Itemid');
         $format = $this->input->getCmd('format');
 
@@ -199,6 +183,22 @@ class UserItemDisplay extends KunenaControllerDisplay
             } catch (Exception $e) {
                 throw new RuntimeException('Failed to create controller: ' . $e->getMessage());
             }
+        }
+
+        // Update profile hits: after the redirect, which counted the visit twice (the address of the redirect and its page).
+        if (!$this->profile->exists()) {
+            $this->profile->uhits++;
+            $this->profile->save();
+        } elseif (!$this->profile->isMyself()) {
+            // Only the counter changes: no need to store the whole profile and to clear the access cache.
+            $this->profile->uhits++;
+
+            $db    = Factory::getContainer()->get('DatabaseDriver');
+            $query = $db->createQuery()
+                ->update($db->quoteName('#__kunena_users'))
+                ->set($db->quoteName('uhits') . ' = ' . $db->quoteName('uhits') . ' + 1')
+                ->where($db->quoteName('userid') . ' = ' . (int) $this->profile->userid);
+            $db->setQuery($query)->execute();
         }
 
         // The name as text: the breadcrumb escapes it ("Tom & Jerry" was "Tom &amp; Jerry").

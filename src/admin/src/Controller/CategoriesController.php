@@ -28,7 +28,6 @@ use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\Tables\TableKunenaCategories;
-use RuntimeException;
 
 /**
  * Kunena Categories Controller
@@ -909,15 +908,14 @@ class CategoriesController extends KunenaController
                 }
 
                 if ($catParent != $cat) {
-                    $query = $this->db->createQuery()
-                        ->update($this->db->quoteName('#__kunena_categories'))
-                        ->set($this->db->quoteName('parentid') . " = " . $this->db->quote(\intval($catParent)))
-                        ->where($this->db->quoteName('id') . " = " . $this->db->quote($cat));
-                    $this->db->setQuery($query);
+                    // The save of the category, as the batch of the access and the form: the events of the save (Smart Search
+                    // reindexes the posts of a category under a parent which is not published) did not run for an update in SQL.
+                    $category           = KunenaCategoryHelper::get((int) $cat);
+                    $category->parentid = (int) $catParent;
 
                     try {
-                        $this->db->execute();
-                    } catch (RuntimeException $e) {
+                        $category->save();
+                    } catch (Exception $e) {
                         $this->app->enqueueMessage($e->getMessage(), 'error');
 
                         return false;

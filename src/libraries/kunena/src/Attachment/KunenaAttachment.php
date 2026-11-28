@@ -1315,6 +1315,10 @@ class KunenaAttachment extends KunenaDatabaseObject
         // Only the last dot starts the extension, as in the upload of the editor (getAvailableFilename()): a name as x.php.txt was
         // stored as it is, and some web servers run such a file as a script.
         $fileNameWithoutExt = str_replace('.', '_', $fileNameWithoutExt);
+
+        // A name which an address can have, as in the upload of the editor (File::makeSafe()): "#" and "%" stayed in it, and the
+        // direct link of the file asked for another file ("photo#1.jpg" is "photo") or got an error 400 ("100%.jpg").
+        $fileNameWithoutExt = File::makeSafe($fileNameWithoutExt) ?: 'file_' . bin2hex(random_bytes(4));
         $fileNameWithExt    = $fileNameWithoutExt . '.' . $fileExt;
 
         if ($protected) {

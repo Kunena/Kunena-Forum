@@ -17,6 +17,7 @@ namespace Kunena\Forum\Site;
 
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
+use Kunena\Forum\Libraries\Access\KunenaAccess;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
@@ -45,7 +46,9 @@ $modes   = [
     'locked'    => 'COM_KUNENA_VIEW_TOPICS_DEFAULT_MODE_LOCKED',
 ];
 
-if ($me->isModerator()) {
+// A moderator of some categories too, as the search (the lists check each category): isModerator() without a category is a global
+// moderator, so the moderator of a category had no link to the lists which he may use.
+if ($me->isAdmin() || KunenaAccess::getInstance()->getModeratorStatus()) {
     $modes['unapproved'] = 'COM_KUNENA_VIEW_TOPICS_DEFAULT_MODE_UNAPPROVED';
     $modes['deleted']    = 'COM_KUNENA_VIEW_TOPICS_DEFAULT_MODE_DELETED';
 }

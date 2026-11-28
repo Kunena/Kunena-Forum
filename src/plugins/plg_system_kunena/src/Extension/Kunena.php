@@ -274,6 +274,17 @@ class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
         // His votes are taken off the polls before his rows of the voters are deleted below.
         KunenaPollHelper::takeOffVotesOf($userid);
 
+        // The versions which he made of the posts of other users (a moderator who corrected them) stay in their history, without
+        // his id, as the plugin of the privacy keeps them: they were deleted below, and the history of those posts lost them. The
+        // versions of his own posts go with the rest of his data.
+        $query = $db->createQuery()
+            ->update($db->quoteName('#__kunena_messages_history', 'h'))
+            ->innerJoin($db->quoteName('#__kunena_messages', 'm') . ' ON ' . $db->quoteName('m.id') . ' = ' . $db->quoteName('h.message_id'))
+            ->set($db->quoteName('h.edited_by') . ' = 0')
+            ->where($db->quoteName('h.edited_by') . ' = ' . $userid)
+            ->where($db->quoteName('m.userid') . ' <> ' . $userid);
+        $db->setQuery($query)->execute();
+
         foreach (
             [
                 '#__kunena_users'            => ['userid'],

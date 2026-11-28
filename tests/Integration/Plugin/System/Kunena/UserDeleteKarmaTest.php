@@ -243,6 +243,38 @@ class UserDeleteKarmaTest extends IntegrationTestCase implements DBTestInterface
     }
 
     /**
+     * The versions which he made of the posts of other users (a moderator who corrected them) stay in their history, without his
+     * id; the versions of his own posts go. All of them were deleted, so the history of the posts of others lost them (the plugin
+     * of the privacy, which removes a user on his request, already kept them).
+     */
+    public function testTheVersionsOfThePostsOfOthersStayInTheirHistory(): void
+    {
+        $this->insertRows('#__kunena_messages', [
+            ['id' => 1, 'parent' => 0, 'thread' => 1, 'catid' => 2, 'userid' => 7, 'subject' => 'Of user 7', 'time' => 1000],
+            ['id' => 2, 'parent' => 0, 'thread' => 2, 'catid' => 2, 'userid' => self::USER, 'subject' => 'His', 'time' => 1000],
+        ]);
+        $this->insertRows('#__kunena_messages_history', [
+            ['id' => 1, 'message_id' => 1, 'edited_by' => self::USER, 'edited_time' => 2000, 'subject' => 'Of user 7', 'message' => 'Before his correction'],
+            ['id' => 2, 'message_id' => 2, 'edited_by' => self::USER, 'edited_time' => 2000, 'subject' => 'His', 'message' => 'His old text'],
+            ['id' => 3, 'message_id' => 1, 'edited_by' => 7, 'edited_time' => 3000, 'subject' => 'Of user 7', 'message' => 'Before the edit of 7'],
+        ]);
+
+        $plugin = (new ReflectionClass(Kunena::class))->newInstanceWithoutConstructor();
+        $plugin->setDatabase($this->getDBDriver());
+
+        $event = $this->createStub(AfterDeleteEvent::class);
+        $event->method('getDeletingResult')->willReturn(true);
+        $event->method('getUser')->willReturn(['id' => self::USER]);
+
+        $plugin->onUserAfterDelete($event);
+
+        $this->assertEquals(
+            [['id' => 1, 'edited_by' => 0], ['id' => 3, 'edited_by' => 7]],
+            $this->fetchAll('SELECT id, edited_by FROM #__kunena_messages_history ORDER BY id')
+        );
+    }
+
+    /**
      * His votes are taken off the options of the polls: the results had a vote more than the voters.
      */
     public function testTheVotesOfTheDeletedUserAreTakenOffThePolls(): void

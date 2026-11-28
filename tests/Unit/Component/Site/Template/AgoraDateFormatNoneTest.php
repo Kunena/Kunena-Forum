@@ -31,6 +31,30 @@ class AgoraDateFormatNoneTest extends UnitTestCase
         $this->assertStringNotContainsString("getTopicLink(\$topic, 'last', \$topic->getLastPostTime()", $source);
     }
 
+    /**
+     * The list of the App home page and the pane of topics of Chat: "Name · " with nothing after the dot.
+     */
+    public function testNoSeparatorBeforeAnEmptyDate(): void
+    {
+        $iterator = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator(\dirname(__DIR__, 5) . '/src/site/template/agora/layoutsets', \FilesystemIterator::SKIP_DOTS));
+        $found    = 0;
+
+        foreach ($iterator as $file) {
+            if ($file->getExtension() !== 'php') {
+                continue;
+            }
+
+            preg_match_all("/(.{0,60})' · ' \\. \\\$\\w+->get\\w*Time\\(\\)->toKunena\\('config_postDateFormat'\\)/u", file_get_contents($file->getPathname()), $matches);
+
+            foreach ($matches[1] as $before) {
+                $found++;
+                $this->assertStringContainsString("!= 'none' ?", $before, $file->getPathname());
+            }
+        }
+
+        $this->assertGreaterThanOrEqual(2, $found);
+    }
+
     public function testTheColumnsTopicShowsNoEmptyDate(): void
     {
         $source = Files::read('src/site/template/agora/layoutsets/columns/layouts/topic/item/default.php');

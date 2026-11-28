@@ -100,7 +100,7 @@ if ($me->exists()) {
                             <span class="agora-home-avatar" aria-hidden="true"><?php echo $avatar; ?></span>
                             <span class="agora-home-text">
                                 <span><?php echo Text::sprintf('COM_KUNENA_TEMPLATE_AGORA_ACTIVITY_REPLY', '<b>' . $this->escape($author->getName('', false)) . '</b>', $this->escape($topic->subject)); ?></span>
-                                <span class="agora-home-meta"><?php echo $this->escape($topic->getCategory()->name) . ' · ' . $topic->getLastPostTime()->toKunena('config_postDateFormat'); ?></span>
+                                <span class="agora-home-meta"><?php echo $this->escape($topic->getCategory()->name) . ($config->postDateFormat != 'none' ? ' · ' . $topic->getLastPostTime()->toKunena('config_postDateFormat') : ''); ?></span>
                             </span>
                         </a>
                     </li>

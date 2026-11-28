@@ -23,8 +23,8 @@ class KunenaSettingsHistoryTest extends UnitTestCase
     public function testTheSettingsWhichChanged(): void
     {
         $changes = T::diff(
-            ['board_title' => 'Forum', 'enabled' => true, 'apiKey' => 'old', 'same' => ' x ', 'badges' => ['a'], 'gone' => '1'],
-            ['board_title' => 'My forum', 'enabled' => '1', 'apiKey' => 'new', 'same' => 'x', 'badges' => ['b'], 'added' => '2']
+            ['board_title' => 'Forum', 'enabled' => true, 'apiKey' => 'old', 'same' => ' x ', 'badges' => ['badges0' => ['group' => '2']], 'gone' => '1'],
+            ['board_title' => 'My forum', 'enabled' => '1', 'apiKey' => 'new', 'same' => 'x', 'badges' => ['badges0' => ['group' => '3']], 'added' => '2']
         );
 
         $this->assertSame([
@@ -32,6 +32,23 @@ class KunenaSettingsHistoryTest extends UnitTestCase
             'apiKey'      => [T::HIDDEN, T::HIDDEN],
             'board_title' => ['Forum', 'My forum'],
             'gone'        => ['1', ''],
+        ], $changes);
+    }
+
+    /**
+     * The settings with several choices (the categories of the recent topics, of the feeds) are changes too: only the scalar
+     * values were compared, so a change of them left no entry in the history. The default "0" is the list ["0"].
+     */
+    public function testTheChoicesOfAListAreAChange(): void
+    {
+        $changes = T::diff(
+            ['latestCategory' => ['0'], 'rssIncludedCategories' => '0', 'rssExcludedCategories' => ['2']],
+            ['latestCategory' => ['3', '4'], 'rssIncludedCategories' => ['5'], 'rssExcludedCategories' => ['2']]
+        );
+
+        $this->assertSame([
+            'latestCategory'        => ['0', '3,4'],
+            'rssIncludedCategories' => ['0', '5'],
         ], $changes);
     }
 

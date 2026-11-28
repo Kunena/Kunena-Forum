@@ -178,7 +178,7 @@ class KunenaSettingsSnapshot
      *
      * @since   Kunena 8.0
      */
-    private static function isList(mixed $value): bool
+    public static function isList(mixed $value): bool
     {
         return \is_array($value) && array_is_list($value) && $value === array_filter($value, 'is_scalar');
     }

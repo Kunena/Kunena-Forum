@@ -43,8 +43,8 @@ class KunenaSettingsHistory
     public const LIMIT = 100;
 
     /**
-     * The settings which differ: name => [old, new]. Only the scalar settings (the lists in the params, such as the badges, are
-     * not settings of the forum).
+     * The settings which differ: name => [old, new]. The scalar settings and the lists of choices (the rows which the params keep
+     * besides, such as the badges, are not settings of the forum).
      *
      * @param   array  $before  The params before the save.
      * @param   array  $after   The params after the save.
@@ -62,7 +62,10 @@ class KunenaSettingsHistory
             $old  = $before[$name] ?? '';
             $new  = $after[$name] ?? '';
 
-            if (!\is_scalar($old) && $old !== null || !\is_scalar($new) && $new !== null) {
+            // A list of choices (the categories of the recent topics, of the feeds) is a setting too: its change left no entry.
+            $setting = static fn ($value): bool => \is_scalar($value) || $value === null || KunenaSettingsSnapshot::isList($value);
+
+            if (!$setting($old) || !$setting($new)) {
                 continue;
             }
 

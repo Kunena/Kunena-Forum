@@ -141,20 +141,30 @@ class ToolsController extends FormController
             return;
         }
 
-        $fix    = $this->input->getCmd('fix');
-        $delete = $this->input->getCmd('delete');
+        // The right of the other tools which change data (toolAllowed()): the repairs and the deletes of the diagnostics needed the
+        // token only.
+        if (!$this->app->getIdentity()->authorise('core.admin', 'com_kunena')) {
+            $this->app->enqueueMessage(Text::_('JERROR_ALERTNOAUTHOR'), 'error');
+            $this->setRedirect(KunenaRoute::_($this->baseurl . '&layout=diagnostics', false));
+
+            return;
+        }
+
+        // A check of the list only: any method fix_<name> or delete_<name> of the class ran (also an old one of no check).
+        $fix    = KunenaDiagnostics::isCheck($this->input->getCmd('fix', '')) ? $this->input->getCmd('fix') : '';
+        $delete = KunenaDiagnostics::isCheck($this->input->getCmd('delete', '')) ? $this->input->getCmd('delete') : '';
 
         if ($fix) {
             $success = KunenaDiagnostics::fix($fix);
 
             if (!$success) {
-                $this->app->enqueueMessage(Text::sprintf('Failed to fix %s!', $fix), 'error');
+                $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_DIAGNOSTICS_FIX_FAILED', $fix), 'error');
             }
         } elseif ($delete) {
             $success = KunenaDiagnostics::delete($delete);
 
             if (!$success) {
-                $this->app->enqueueMessage(Text::sprintf('Failed to delete %s!', $delete), 'error');
+                $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_DIAGNOSTICS_DELETE_FAILED', $delete), 'error');
             }
         }
 

@@ -62,4 +62,20 @@ class ConfigNumberRangesTest extends UnitTestCase
 
         $this->assertTrue((new NumberRule())->test($element, '0'));
     }
+
+    /**
+     * The edit time is in seconds (KunenaMessage::authoriseEditTime() adds it to the time of the post): its maximum of 999 allowed
+     * 16 minutes only, and a site which allowed an hour or a day could save none of its settings any more. A day, a week and a
+     * month are accepted.
+     */
+    public function testTheEditTimeAcceptsADayAWeekAndAMonth(): void
+    {
+        $this->requireJoomla();
+
+        $element = simplexml_load_file(\dirname(__DIR__, 5) . '/src/admin/config.xml')->xpath('//field[@name="userEditTime"]')[0];
+
+        foreach (['3600', '86400', '604800', '2592000'] as $seconds) {
+            $this->assertTrue((new NumberRule())->test($element, $seconds), $seconds);
+        }
+    }
 }

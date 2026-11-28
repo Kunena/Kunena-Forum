@@ -44,7 +44,7 @@ class TemplatesController extends KunenaController
      * @var     array
      * @since   Kunena 2.0
      */
-    protected mixed $locked = ['aurelia', 'agora'];
+    protected mixed $locked = ['aurelia', 'agora', 'system'];
 
     /**
      * Construct
@@ -128,7 +128,21 @@ class TemplatesController extends KunenaController
                         foreach ($templates as $template) {
                             // Never overwrite locked templates, whatever the case of the folder of the package: on Windows and
                             // macOS "Agora" is the folder agora, which was deleted and replaced.
+                            // (system: the fallback layouts of every template, which a package replaced.) The admin is told.
                             if (\in_array(strtolower((string) $template->directory), array_map('strtolower', $this->locked), true)) {
+                                $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_A_TEMPLATE_MANAGER_INSTALL_LOCKED', $this->escape((string) $template->directory)), 'error');
+                                $result = false;
+
+                                continue;
+                            }
+
+                            // The folder is the name of the template, which the edit, the default and the uninstall take only of
+                            // letters, digits, - and _: a package folder "mytpl-1.0" was installed, and could then not be edited,
+                            // made the default or uninstalled.
+                            if (!preg_match('/^[\w\-]+$/', (string) $template->directory)) {
+                                $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_A_TEMPLATE_MANAGER_INSTALL_WRONG_FOLDER', $this->escape((string) $template->directory)), 'error');
+                                $result = false;
+
                                 continue;
                             }
 

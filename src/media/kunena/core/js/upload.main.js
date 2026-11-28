@@ -368,12 +368,8 @@
 
 			if (await removeFile(fileId)) {
 				byId('alert_max_file')?.remove();
-
-				const submit = byId('form_submit_button');
-
-				if (submit) {
-					submit.disabled = false;
-				}
+				// Not while another file is still on its way: the post was sent without it.
+				setSubmit(pending === 0);
 			}
 		});
 
@@ -716,7 +712,8 @@
 
 				if (maxFiles > 0 && fileCountTotal > maxFiles) {
 					tooManyFiles();
-					setSubmit(true);
+					// The files which were accepted before may still be on their way.
+					setSubmit(pending === 0);
 
 					return false;
 				}

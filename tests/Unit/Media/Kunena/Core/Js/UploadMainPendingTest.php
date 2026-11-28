@@ -17,7 +17,8 @@ use Kunena\Tests\Unit\UnitTestCase;
 
 /**
  * The form of a post is sent only when no upload is running any more: the first finished upload of several enabled the button, and
- * the files still on their way were not in the post. A refusal without a message enables it too (it stayed disabled for good).
+ * the files still on their way were not in the post. A refusal without a message enables it too (it stayed disabled for good). The
+ * removal of a file and the refusal of too many files enabled it while another file was still on its way.
  * (The script runs in a browser: its code is read.)
  */
 class UploadMainPendingTest extends UnitTestCase
@@ -31,7 +32,10 @@ class UploadMainPendingTest extends UnitTestCase
         $this->assertSame(2, substr_count($script, 'setSubmit(last);'));
         $this->assertStringContainsString('setSubmit(finished());', $script);
 
-        // No upload enables the form on its own any more.
-        $this->assertSame(1, substr_count($script, 'setSubmit(true);'), 'only the refusal of too many files, which uploads nothing');
+        // No upload enables the form on its own any more, nor the removal of a file or the refusal of too many files while another
+        // file is on its way (the post was sent without it).
+        $this->assertSame(0, substr_count($script, 'setSubmit(true);'));
+        $this->assertStringNotContainsString('submit.disabled = false;', $script);
+        $this->assertSame(2, substr_count($script, 'setSubmit(pending === 0);'));
     }
 }

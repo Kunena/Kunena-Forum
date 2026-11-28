@@ -39,6 +39,17 @@ use Kunena\Forum\Libraries\Log\KunenaLog;
 class TopicsController extends KunenaController
 {
     /**
+     * The tasks which change the forum: refused in read-only mode (KunenaController::execute()).
+     *
+     * @var     string[]
+     * @since   Kunena 8.0
+     */
+    protected array $readOnlyRefusedTasks = [
+        'permdel', 'delete', 'restore', 'approve', 'status', 'move', 'approve_posts', 'delete_posts', 'restore_posts',
+        'permdel_posts',
+    ];
+
+    /**
      * @return  void
      *
      * @throws  Exception

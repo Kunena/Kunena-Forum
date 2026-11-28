@@ -98,6 +98,19 @@ use stdClass;
 class TopicController extends KunenaController
 {
     /**
+     * The tasks which change the forum: refused in read-only mode (KunenaController::execute()).
+     *
+     * @var     string[]
+     * @since   Kunena 8.0
+     */
+    protected array $readOnlyRefusedTasks = [
+        'setrate', 'upload', 'setinline', 'setprivate', 'removeinlineonattachment', 'removeattachments', 'thankyou',
+        'unthankyou', 'subscribe', 'favorite', 'sticky', 'unsticky', 'solved', 'answer', 'lock', 'unlock', 'delete', 'undelete',
+        'permdelete', 'approve', 'move', 'report', 'resetvotes', 'vote', 'react', 'bookmark', 'post', 'edit', 'savedraft',
+        'deletedraft',
+    ];
+
+    /**
      * The minutes for which an answer of StopForumSpam is kept (the cache of Joomla counts its lifetime in minutes: 600 kept it
      * 10 hours).
      */

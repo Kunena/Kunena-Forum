@@ -53,4 +53,37 @@ describe('Kunena read-only mode: no post through the tasks', () => {
       });
     });
   });
+
+  // The other tasks which change the forum, as a subscription: their buttons are hidden, a link with the token was done.
+  it('refuses a subscription sent to the task', () => {
+    cy.task('queryDB', 'SELECT id, category_id FROM #__kunena_topics WHERE hold = 0 AND moved_id = 0 ORDER BY id DESC LIMIT 1').then((rows) => {
+      const topic = rows[0];
+
+      cy.task('queryDB', `SELECT subscribed FROM #__kunena_user_topics WHERE user_id = 798 AND topic_id = ${topic.id}`).then((before) => {
+        old.subscribed = before.length ? Number(before[0].subscribed) : null;
+      });
+      cy.doFrontendLogin(user.name, user.password, false);
+      cy.visit(`${base}&view=topic&catid=${topic.category_id}&id=${topic.id}`);
+      cy.kunena_setOption('readOnly', '1').then((value) => {
+        old.readOnly = value ?? '0';
+      });
+      cy.document().then((doc) => {
+        const token = [...doc.querySelectorAll('input[type="hidden"][value="1"]')].map((input) => input.name).find((field) => /^[0-9a-f]{32}$/.test(field));
+
+        return cy.request({ url: `${base}&view=topic&task=subscribe&catid=${topic.category_id}&id=${topic.id}&${token}=1`, failOnStatusCode: false });
+      });
+      cy.task('queryDB', `SELECT subscribed FROM #__kunena_user_topics WHERE user_id = 798 AND topic_id = ${topic.id}`).then((after) => {
+        const now = after.length ? Number(after[0].subscribed) : null;
+
+        // Put back as it was when the old code subscribed him.
+        if (now !== old.subscribed) {
+          cy.task('queryDB', old.subscribed === null
+            ? `DELETE FROM #__kunena_user_topics WHERE user_id = 798 AND topic_id = ${topic.id} AND posts = 0 AND owner = 0`
+            : `UPDATE #__kunena_user_topics SET subscribed = ${old.subscribed} WHERE user_id = 798 AND topic_id = ${topic.id}`);
+        }
+
+        expect(now, 'the subscription is not changed').to.eq(old.subscribed);
+      });
+    });
+  });
 });

@@ -37,6 +37,16 @@ use RuntimeException;
 class CategoryController extends CategoriesController
 {
     /**
+     * The tasks which change the forum: refused in read-only mode (KunenaController::execute()).
+     *
+     * @var     string[]
+     * @since   Kunena 8.0
+     */
+    protected array $readOnlyRefusedTasks = [
+        'save', 'delete', 'subscribe',
+    ];
+
+    /**
      * @param   array  $config  config
      *
      * @since   Kunena 6.0

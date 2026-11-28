@@ -91,6 +91,16 @@ class KunenaController extends BaseController
     protected array $regOnlyGuestTasks = [];
 
     /**
+     * Tasks which change the forum, refused in read-only mode ("Allow users only to read messages"): their buttons are hidden then
+     * (isAuthorised() refuses all but reading), but the rights of the tasks (tryAuthorise()) do not look at the mode, so a request
+     * with a token was done. In lower case; the opt-outs (unsubscribe, unfavorite) stay.
+     *
+     * @var     string[]
+     * @since   Kunena 8.0
+     */
+    protected array $readOnlyRefusedTasks = [];
+
+    /**
      * Constructor.
      *
      * @param   array                     $config   An optional associative array of configuration settings.
@@ -302,6 +312,10 @@ class KunenaController extends BaseController
                 // If forum is for registered users only, prevent guests from accessing tasks.
                 if ($this->config->regOnly && !$this->me->exists() && !$this->isRegOnlyGuestTask($task)) {
                     throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_LOGIN_NOTIFICATION'), 403);
+                }
+
+                if ($this->config->readOnly && \in_array(strtolower($task), $this->readOnlyRefusedTasks, true)) {
+                    throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_WARNING_READONLY'), 403);
                 }
             }
 

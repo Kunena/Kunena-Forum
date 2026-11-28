@@ -1,0 +1,67 @@
+<?php
+
+/**
+ * Kunena Component
+ *
+ * @package         Kunena.Tests
+ *
+ * @copyright       Copyright (C) 2008 - @currentyear@ Kunena Team. All rights reserved.
+ * @license         https://www.gnu.org/copyleft/gpl.html GNU/GPL
+ * @link            https://www.kunena.org
+ **/
+
+namespace Kunena\Tests\Unit\Libraries\Kunena\Controller;
+
+use Kunena\Tests\Unit\Support\Files;
+use Kunena\Tests\Unit\UnitTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
+use ReflectionClass;
+
+/**
+ * In read-only mode ("Allow users only to read messages") the tasks which change the forum are refused by the controller: their
+ * buttons are hidden then (isAuthorised() refuses all but reading), but the rights of the tasks (tryAuthorise()) do not look at
+ * the mode, so a request with a token was done (a subscription, a lock, a move, a profile...). Each list names real tasks of its
+ * controller; the opt-outs (unsubscribe, unfavorite) stay. (readonly-post.cy.js sends a reply and a subscription.)
+ */
+class KunenaControllerReadOnlyTest extends UnitTestCase
+{
+    public static function controllers(): array
+    {
+        return [
+            'topic'        => ['Kunena\Forum\Site\Controllers\TopicController', ['post', 'edit', 'subscribe', 'lock', 'delete', 'move', 'upload', 'thankyou'], ['unsubscribe', 'unfavorite']],
+            'topics'       => ['Kunena\Forum\Site\Controllers\TopicsController', ['delete', 'approve', 'move', 'permdel'], ['unsubscribe', 'unfavorite']],
+            'category'     => ['Kunena\Forum\Site\Controllers\CategoryController', ['subscribe', 'delete'], ['unsubscribe', 'markread']],
+            'announcement' => ['Kunena\Forum\Site\Controllers\AnnouncementController', ['save', 'delete', 'publish'], []],
+            'user'         => ['Kunena\Forum\Site\Controllers\UserController', ['save', 'ban', 'karmaup', 'follow', 'upload'], ['login', 'logout', 'unignore']],
+        ];
+    }
+
+    #[DataProvider('controllers')]
+    public function testTheTasksWhichChangeTheForumAreListed(string $class, array $refused, array $allowed): void
+    {
+        $this->requireJoomla();
+
+        $reflection = new ReflectionClass($class);
+        $tasks      = $reflection->getProperty('readOnlyRefusedTasks')->getDefaultValue();
+        $methods    = array_map('strtolower', array_map(static fn ($method) => $method->getName(), $reflection->getMethods()));
+
+        foreach ($tasks as $task) {
+            $this->assertContains($task, $methods, "$task is a task of $class");
+        }
+
+        foreach ($refused as $task) {
+            $this->assertContains($task, $tasks, $task);
+        }
+
+        foreach ($allowed as $task) {
+            $this->assertNotContains($task, $tasks, $task);
+        }
+    }
+
+    public function testTheControllerRefusesThemInReadOnlyMode(): void
+    {
+        $source = Files::read('src/libraries/kunena/src/Controller/KunenaController.php');
+
+        $this->assertStringContainsString("if (\$this->config->readOnly && \\in_array(strtolower(\$task), \$this->readOnlyRefusedTasks, true)) {\n                    throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_WARNING_READONLY'), 403);", str_replace("\r\n", "\n", $source));
+    }
+}

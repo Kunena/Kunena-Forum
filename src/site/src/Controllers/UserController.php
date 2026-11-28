@@ -80,6 +80,17 @@ use stdClass;
  */
 class UserController extends KunenaController
 {
+    /**
+     * The tasks which change the forum: refused in read-only mode (KunenaController::execute()).
+     *
+     * @var     string[]
+     * @since   Kunena 8.0
+     */
+    protected array $readOnlyRefusedTasks = [
+        'karmaup', 'karmadown', 'save', 'changerank', 'ban', 'warn', 'unwarn', 'status', 'statustext', 'upload', 'removeavatar',
+        'delfile', 'ignore', 'follow', 'unfollow',
+    ];
+
     public mixed $user = null;
 
     /**

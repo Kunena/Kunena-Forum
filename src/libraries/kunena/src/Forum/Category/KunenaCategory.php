@@ -1288,6 +1288,18 @@ class KunenaCategory extends KunenaDatabaseObject
             return true;
         }
 
+        $db = Factory::getContainer()->get('DatabaseDriver');
+
+        // The parent of the category as it is now, for its subcategories below: a category deleted after its parent (the list of
+        // the backend deletes both, the parent first) has its new parent in the database only, and they went to the deleted one.
+        $parentid = $db->setQuery(
+            $db->createQuery()
+                ->select($db->quoteName('parentid'))
+                ->from($db->quoteName('#__kunena_categories'))
+                ->where($db->quoteName('id') . ' = ' . (int) $this->id)
+        )->loadResult();
+        $parentid = $parentid === null ? (int) $this->parentid : (int) $parentid;
+
         if (!parent::delete()) {
             return false;
         }
@@ -1295,7 +1307,6 @@ class KunenaCategory extends KunenaDatabaseObject
         $access = KunenaAccess::getInstance();
         $access->clearCache();
 
-        $db     = Factory::getContainer()->get('DatabaseDriver');
         $catid  = $db->quote($this->id);
 
         // The moderators of the category, whose flag of moderator is worked out again after their rows are deleted below: it stayed
@@ -1417,7 +1428,7 @@ class KunenaCategory extends KunenaDatabaseObject
         // list of the forum any more, and a post in one of them ended in an error.
         $query = $db->createQuery();
         $query->update($db->quoteName('#__kunena_categories'))
-            ->set($db->quoteName('parentid') . ' = ' . (int) $this->parentid)
+            ->set($db->quoteName('parentid') . ' = ' . $parentid)
             ->where($db->quoteName('parentid') . ' = ' . $catid);
         $queries[] = $query;
 

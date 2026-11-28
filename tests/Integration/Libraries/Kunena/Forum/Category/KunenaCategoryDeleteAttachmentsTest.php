@@ -294,6 +294,39 @@ class KunenaCategoryDeleteAttachmentsTest extends IntegrationTestCase implements
     }
 
     /**
+     * A category and its subcategory deleted together (the list of the backend deletes the parent first): the subcategories of the
+     * second one go to the parent which it has then. They went to the parent which its object had loaded, the first deleted
+     * category, and were in no list of the forum any more.
+     */
+    public function testACategoryDeletedAfterItsParentGivesItsSubcategoriesToTheNewParent(): void
+    {
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_categories SET parentid = ' . self::OTHER_CATEGORY . ' WHERE id = ' . self::CATEGORY)->execute();
+        $this->insertRows('#__kunena_categories', [
+            ['id' => 8, 'parentid' => self::CATEGORY, 'name' => 'Child', 'alias' => '8-child', 'published' => 1],
+            ['id' => 9, 'parentid' => 8, 'name' => 'Grandchild', 'alias' => '9-grandchild', 'published' => 1],
+        ]);
+
+        // Both loaded first, as the list of the backend does.
+        $child = KunenaCategoryHelper::get(8);
+        $child->exists();
+
+        $this->deleteCategory();
+
+        $this->getDBDriver()->setQuery("CREATE TABLE IF NOT EXISTS #__contentitem_tag_map (type_alias varchar(255) NOT NULL DEFAULT '', content_item_id int NOT NULL DEFAULT 0, tag_id int NOT NULL DEFAULT 0)")->execute();
+
+        try {
+            $this->assertTrue($child->delete());
+        } finally {
+            $this->getDBDriver()->setQuery('DROP TABLE IF EXISTS #__contentitem_tag_map')->execute();
+        }
+
+        $this->assertEquals(
+            [self::OTHER_CATEGORY => 0, 9 => self::OTHER_CATEGORY],
+            array_column($this->fetchAll('SELECT id, parentid FROM #__kunena_categories ORDER BY id'), 'parentid', 'id')
+        );
+    }
+
+    /**
      * A user who moderated only the deleted category is no moderator any more: the flag of his profile stayed set (the user page of
      * the backend then offered him the right of a global moderator). (The access is a stub here: it has no moderator left.)
      */

@@ -59,6 +59,10 @@
 	const fileButtons = (kind) => [...document.querySelectorAll('#files button')]
 		.filter((button) => !kind || button.dataset.kunenaAttachment === kind);
 
+	// A private file: its button "Private" is done (an upload made private, or a private file of the edited message).
+	const isPrivateFile = (id) => fileButtons('private')
+		.some((button) => button.disabled && String(fileIdOf(buttonData.get(button))) === String(id));
+
 	const post = (url, fields) => fetch(url, {
 		method: 'POST',
 		credentials: 'same-origin',
@@ -483,7 +487,9 @@
 		e.preventDefault();
 
 		const secureAll = e.currentTarget;
-		const ids = listedFiles().map((file) => file.id);
+		// Not the files which are in the text already: a private file is not in the text, and its tag stayed there.
+		const text = editorText();
+		const ids = listedFiles().map((file) => file.id).filter((id) => !new RegExp('\\[attachment=' + id + '\\]').test(text));
 
 		if (ids.length === 0) {
 			return;
@@ -499,9 +505,11 @@
 			return;
 		}
 
-		fileButtons('private').forEach((button) => {
-			markDone(button, 'com_kunena.icons.secure', 'COM_KUNENA_EDITOR_ATTACHMENT_IS_SECURED', true);
-		});
+		fileButtons('private')
+			.filter((button) => ids.map(String).includes(String(fileIdOf(buttonData.get(button)))))
+			.forEach((button) => {
+				markDone(button, 'com_kunena.icons.secure', 'COM_KUNENA_EDITOR_ATTACHMENT_IS_SECURED', true);
+			});
 		markDone(secureAll, 'com_kunena.icons.secure', 'COM_KUNENA_EDITOR_ATTACHMENTS_ARE_SECURED', true);
 
 		// Private files are not in the text.
@@ -521,7 +529,8 @@
 		const text = editorText();
 
 		listedFiles().forEach((file) => {
-			if (new RegExp('\\[attachment=' + file.id + '\\]').test(text)) {
+			// Not a private file either: it is not in the text (it was put in, and made inline).
+			if (new RegExp('\\[attachment=' + file.id + '\\]').test(text) || isPrivateFile(file.id)) {
 				return;
 			}
 

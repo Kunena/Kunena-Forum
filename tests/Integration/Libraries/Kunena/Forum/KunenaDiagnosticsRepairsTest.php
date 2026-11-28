@@ -197,4 +197,22 @@ class KunenaDiagnosticsRepairsTest extends IntegrationTestCase implements DBTest
 
         $this->assertSame(['private' => [1], 'posts' => [1], 'users' => [1], 'attachments' => [1]], $this->privateLeft());
     }
+
+    /**
+     * A published topic whose posts are all deleted gets the state of its posts: deleted (it is in the trash). The recount of the
+     * repair gave it the state 4, which nothing knows, so it was in no list and not in the trash either (and the check passed).
+     */
+    public function testATopicWhosePostsAreDeletedIsDeleted(): void
+    {
+        $this->insertRow('#__kunena_categories', ['id' => 2, 'parentid' => 1, 'name' => 'Category', 'alias' => 'category', 'published' => 1]);
+        $this->insertRow('#__kunena_topics', ['id' => 40, 'category_id' => 2, 'subject' => 'Shown empty', 'hold' => 0, 'posts' => 1, 'first_post_id' => 41, 'last_post_id' => 41]);
+        $this->insertRow('#__kunena_messages', ['id' => 41, 'parent' => 0, 'thread' => 40, 'catid' => 2, 'subject' => 'Shown empty', 'time' => 1000, 'hold' => 2]);
+        $this->insertRow('#__kunena_messages_text', ['mesid' => 41, 'message' => 'Deleted']);
+
+        $this->assertSame(1, KunenaDiagnostics::count('topicShownEmpty'));
+        $this->assertTrue(KunenaDiagnostics::fix('topicShownEmpty'));
+
+        $this->assertSame(2, (int) $this->fetchAll('SELECT hold FROM #__kunena_topics WHERE id = 40')[0]['hold']);
+        $this->assertSame(0, KunenaDiagnostics::count('topicShownEmpty'));
+    }
 }

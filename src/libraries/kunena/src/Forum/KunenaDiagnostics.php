@@ -2015,7 +2015,18 @@ abstract class KunenaDiagnostics
      */
     protected static function repair_topicShownEmpty(): bool
     {
-        return self::recountTopics(self::ids('topicShownEmpty', 'a.id'));
+        $ids = array_map('intval', self::ids('topicShownEmpty', 'a.id'));
+
+        // The state of its posts first (deleted, or waiting for approval): the recount counts a topic from the posts in its own
+        // state, and gave a topic without any the state 4, which nothing knows (it was in no list and not in the trash).
+        if ($ids) {
+            Factory::getContainer()->get('DatabaseDriver')->setQuery(
+                'UPDATE #__kunena_topics AS a INNER JOIN (SELECT thread, MIN(hold) AS hold FROM #__kunena_messages WHERE moved=0 GROUP BY thread) AS c'
+                . ' ON c.thread=a.id SET a.hold=c.hold WHERE a.id IN (' . implode(',', $ids) . ')'
+            )->execute();
+        }
+
+        return self::recountTopics($ids);
     }
 
     /**

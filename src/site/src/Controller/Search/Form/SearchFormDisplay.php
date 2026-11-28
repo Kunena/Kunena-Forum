@@ -76,7 +76,7 @@ class SearchFormDisplay extends KunenaControllerDisplay
                 } else {
                     $menu      = $this->app->getMenu();
                     $getid     = $menu->getItem(KunenaRoute::getItemID("index.php?option=com_kunena&view=search"));
-                    $itemid    = $getid->id;
+                    $itemid    = $getid?->id;
                 }
 
                 if (!$itemid) {

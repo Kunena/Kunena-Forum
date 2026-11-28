@@ -24,7 +24,8 @@ class MissingItemidRedirectTest extends UnitTestCase
 {
     public function testEveryRedirectNeedsAnItemid(): void
     {
-        $redirect = "return \$this->app->redirect(KunenaRoute::_('index.php?' . http_build_query(KunenaRoute::keepQuery(\$params)), false), 301);";
+        $redirect = '/^' . preg_quote("return \$this->app->redirect(KunenaRoute::_('index.php?' . http_build_query(KunenaRoute::keepQuery(\$", '/')
+            . '(params|redirect)' . preg_quote(')), false), 301);', '/') . '$/';
         $pages    = 0;
 
         $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator(Files::path('src/site/src/Controller'), \FilesystemIterator::SKIP_DOTS));
@@ -46,8 +47,8 @@ class MissingItemidRedirectTest extends UnitTestCase
             $lines = explode("\n", $source);
 
             foreach ($lines as $i => $line) {
-                if (trim($line) === $redirect) {
-                    $this->assertSame("if (!empty(\$params['Itemid'])) {", trim($lines[$i - 1]), basename($file) . ' line ' . ($i + 1));
+                if (preg_match($redirect, trim($line), $match)) {
+                    $this->assertSame("if (!empty(\$" . $match[1] . "['Itemid'])) {", trim($lines[$i - 1]), basename($file) . ' line ' . ($i + 1));
                 }
             }
         }

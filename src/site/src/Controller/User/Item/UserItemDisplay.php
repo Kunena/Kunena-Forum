@@ -174,7 +174,7 @@ class UserItemDisplay extends KunenaControllerDisplay
                 } else {
                     $menu      = $this->app->getMenu();
                     $getid     = $menu->getItem(KunenaRoute::getItemID("index.php?option=com_kunena&view=user"));
-                    $itemid    = $getid->id;
+                    $itemid    = $getid?->id;
                 }
 
                 if (!$itemid) {

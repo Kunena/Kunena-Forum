@@ -79,14 +79,15 @@ class TopicListingModeratorDisplay extends ListDisplay
                 } else {
                     $menu      = $this->app->getMenu();
                     $getid     = $menu->getItem(KunenaRoute::getItemID("index.php?option=com_kunena&view=topics&layout=moderator"));
-                    $itemid    = $getid->id;
+                    $itemid    = $getid?->id;
                 }
 
                 if (!$itemid) {
                     $itemid = KunenaRoute::fixMissingItemID();
                 }
 
-                $params = [
+                // Not in $params: those of the page are read below, and without a menu item there is no redirect (a fatal error).
+                $redirect = [
                     'option' => 'com_kunena',
                     'view'   => 'topics',
                     'layout' => 'moderator',
@@ -95,8 +96,8 @@ class TopicListingModeratorDisplay extends ListDisplay
 
                 // Without a menu item of the forum which the visitor may see (their access, their language) there is no Itemid: no
                 // redirect, it went to the same address again, until the browser gave up.
-                if (!empty($params['Itemid'])) {
-                    return $this->app->redirect(KunenaRoute::_('index.php?' . http_build_query(KunenaRoute::keepQuery($params)), false), 301);
+                if (!empty($redirect['Itemid'])) {
+                    return $this->app->redirect(KunenaRoute::_('index.php?' . http_build_query(KunenaRoute::keepQuery($redirect)), false), 301);
                 }
             } catch (Exception $e) {
                 throw new RuntimeException('Failed to create controller: ' . $e->getMessage());

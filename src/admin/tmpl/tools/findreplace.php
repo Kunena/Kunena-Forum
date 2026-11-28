@@ -23,15 +23,22 @@ use Kunena\Forum\Libraries\Version\KunenaVersion;
 $options = $this->tool['options'];
 $found   = $this->tool['found'];
 
-// The text escaped, the parts which match the needle marked.
+// The text escaped, the parts which match the needle marked. The text is cut at the needle before it is escaped: the escaped
+// needle was looked for in the escaped text, so a search of "amp" or "quot" was marked inside an entity (&<mark>amp</mark>;).
 $mark = function (string $text, string $needle) use ($options): string {
-    $text = $this->escape($text);
-
     if ($needle === '') {
-        return $text;
+        return $this->escape($text);
     }
 
-    return (string) preg_replace('/' . preg_quote($this->escape($needle), '/') . '/u' . ($options['case'] ? '' : 'i'), '<mark>$0</mark>', $text);
+    $parts = preg_split('/(' . preg_quote($needle, '/') . ')/u' . ($options['case'] ? '' : 'i'), $text, -1, PREG_SPLIT_DELIM_CAPTURE) ?: [$text];
+    $html  = '';
+
+    foreach ($parts as $i => $part) {
+        // The odd parts are the matches.
+        $html .= $i % 2 ? '<mark>' . $this->escape($part) . '</mark>' : $this->escape($part);
+    }
+
+    return $html;
 };
 ?>
 

@@ -251,6 +251,12 @@ class InboxHelper
             throw new RuntimeException(Text::_('PLG_KUNENA_INBOX_ERROR_NO_SUBJECT'));
         }
 
+        // A new member who may not post links (the option "Prevent new users from posting URLs and images", as for the posts and
+        // the signature): the page makes every address of a message a link, so a new account could send links to every member.
+        if (!KunenaUserHelper::get($from)->checkUserAllowedLinksImages() && preg_match('#(?:https?|ftp)://|\bwww\.#iu', $subject . ' ' . $body)) {
+            throw new RuntimeException(Text::_('PLG_KUNENA_INBOX_ERROR_LINKS'));
+        }
+
         // A user who ignores or has blocked the sender gets no message from him.
         if (\in_array($to, KunenaUserIgnore::getIgnoredBy($from), true) || self::isBlocked($to, $from)) {
             throw new RuntimeException(Text::_('PLG_KUNENA_INBOX_ERROR_IGNORED'));

@@ -140,7 +140,9 @@ class KunenaSubscriberAddresses
     public static function findOnSite(): array
     {
         $db     = Factory::getContainer()->get('DatabaseDriver');
-        $topics = $db->createQuery()->select($db->quoteName('user_id'))->from($db->quoteName('#__kunena_user_topics'))->where($db->quoteName('subscribed') . ' = 1');
+        // 2 too: a subscription "first new post only" which had its e-mail gets the next one after a visit (KunenaSubscriptions
+        // counts them).
+        $topics = $db->createQuery()->select($db->quoteName('user_id'))->from($db->quoteName('#__kunena_user_topics'))->where($db->quoteName('subscribed') . ' > 0');
         $cats   = $db->createQuery()->select($db->quoteName('user_id'))->from($db->quoteName('#__kunena_user_categories'))->where($db->quoteName('subscribed') . ' = 1');
         $query  = $db->createQuery()
             ->select($db->quoteName(['u.id', 'u.username', 'u.email', 'u.block']))

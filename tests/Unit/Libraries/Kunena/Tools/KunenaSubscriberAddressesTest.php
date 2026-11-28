@@ -13,6 +13,7 @@
 namespace Kunena\Tests\Unit\Libraries\Kunena\Tools;
 
 use Kunena\Forum\Libraries\Tools\KunenaSubscriberAddresses as A;
+use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 
 /**
@@ -50,5 +51,19 @@ class KunenaSubscriberAddressesTest extends UnitTestCase
     public function testADomainWhichWasNotLookedUp(): void
     {
         $this->assertNull(A::problem('jane@unknown.example', static fn () => null));
+    }
+
+    /**
+     * The subscribers of the topics are those with 1 and 2 ("first new post only": 2 after its e-mail, until the next visit), as the
+     * tool of the subscriptions counts them; and the page does not promise a later check of the domains past the limit, which never
+     * came (each run looks up the same first ones). (The list needs the database: its code is read.)
+     */
+    public function testEverySubscriberAndAnHonestLimit(): void
+    {
+        $tool = Files::read('src/libraries/kunena/src/Tools/KunenaSubscriberAddresses.php');
+        $text = Files::read('src/admin/language/en-GB/com_kunena.views.ini');
+
+        $this->assertStringContainsString("->from(\$db->quoteName('#__kunena_user_topics'))->where(\$db->quoteName('subscribed') . ' > 0')", $tool);
+        $this->assertStringNotContainsString('checked when the page is opened again', $text);
     }
 }

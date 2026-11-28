@@ -614,7 +614,7 @@
 				inline: Boolean(file.inline),
 				private: isPrivate,
 				protected: isProtected,
-				result: { data: { id: file.id, filename: isProtected ? file.hash : file.name } }
+				result: { data: { id: file.id, filename: isProtected ? (file.hash || file.name) : file.name } }
 			};
 
 			const group = document.createElement('div');
@@ -647,8 +647,9 @@
 			item.append(group);
 			byId('files')?.append(item);
 
-			// The hash for a protected file, the name otherwise
-			addHiddenFields(file.id, isProtected ? file.hash : file.name);
+			// The hash for a protected file, the name otherwise: the list of the files of a message has no hash, and the name was
+			// "undefined" ([attachment=N]undefined[/attachment] with "Insert all").
+			addHiddenFields(file.id, isProtected ? (file.hash || file.name) : file.name);
 
 			if (file.inline) {
 				fileeditinline++;

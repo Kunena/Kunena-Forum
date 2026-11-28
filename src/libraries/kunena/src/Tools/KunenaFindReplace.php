@@ -54,11 +54,11 @@ class KunenaFindReplace
     public const PREVIEW = 50;
 
     /**
-     * The options from a request.
+     * The options from a request. "after": the next batch starts after the last message of the one before (see applyOnSite()).
      *
      * @param   array  $input  The request.
      *
-     * @return  array{search: string, replace: string, subjects: bool, case: bool}
+     * @return  array{search: string, replace: string, subjects: bool, case: bool, after: int}
      *
      * @since   Kunena 8.0
      */
@@ -69,6 +69,7 @@ class KunenaFindReplace
             'replace'  => (string) ($input['replace'] ?? ''),
             'subjects' => !empty($input['subjects']),
             'case'     => !empty($input['case']),
+            'after'    => max(0, (int) ($input['after'] ?? 0)),
         ];
     }
 
@@ -197,7 +198,7 @@ class KunenaFindReplace
      * @param   array       $options  The options.
      * @param   KunenaUser  $editor   Who changes them.
      *
-     * @return  array{changed: int, left: int}
+     * @return  array{changed: int, left: int, last: int}  The last message of the batch: the next one starts after it.
      *
      * @since   Kunena 8.0
      */
@@ -205,11 +206,13 @@ class KunenaFindReplace
     {
         $db      = Factory::getContainer()->get('DatabaseDriver');
         $ids     = self::matchingIds($options);
+        $batch   = \array_slice($ids, 0, self::BATCH);
+        $topics  = [];
         $changed = 0;
         $now     = time();
         $reason  = 'Find and replace';
 
-        foreach (\array_slice($ids, 0, self::BATCH) as $id) {
+        foreach ($batch as $id) {
             $row = self::row($id);
 
             if (!$row) {
@@ -274,7 +277,9 @@ class KunenaFindReplace
 
         KunenaCacheHelper::clear();
 
-        return ['changed' => $changed, 'left' => max(0, \count($ids) - $changed)];
+        // The messages after this batch: a replacement which contains the text still matches ("example.com" by
+        // "www.example.com"), so the next batch took the same messages again (www.www.) and never reached the others.
+        return ['changed' => $changed, 'left' => \count($ids) - \count($batch), 'last' => $batch ? (int) end($batch) : (int) $options['after']];
     }
 
     /**
@@ -302,7 +307,9 @@ class KunenaFindReplace
                 '(' . $db->quoteName('t.message') . ' LIKE :like1'
                 . ($options['subjects'] ? ' OR ' . $db->quoteName('m.subject') . ' LIKE :like2' : '') . ')'
             )
+            ->where($db->quoteName('m.id') . ' > :after')
             ->bind(':like1', $like)
+            ->bind(':after', $options['after'], ParameterType::INTEGER)
             ->order($db->quoteName('m.id'));
 
         if ($options['subjects']) {

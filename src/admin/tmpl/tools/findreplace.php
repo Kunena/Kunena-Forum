@@ -93,6 +93,7 @@ $mark = function (string $text, string $needle) use ($options): string {
                         <input type="hidden" name="replace" value="<?php echo $this->escape($options['replace']) ?>">
                         <input type="hidden" name="subjects" value="<?php echo (int) $options['subjects'] ?>">
                         <input type="hidden" name="case" value="<?php echo (int) $options['case'] ?>">
+                        <input type="hidden" name="after" value="<?php echo (int) $options['after'] ?>">
                         <?php echo HTMLHelper::_('form.token') ?>
                         <button type="submit" class="kd-btn kd-btn--danger" data-kd-confirm="<?php echo $this->escape(Text::_('COM_KUNENA_TOOLS_REPLACE_CONFIRM')) ?>">
                             <span class="fa-solid fa-arrow-right-arrow-left" aria-hidden="true"></span>

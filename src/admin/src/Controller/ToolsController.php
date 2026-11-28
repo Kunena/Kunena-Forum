@@ -2796,7 +2796,7 @@ class ToolsController extends FormController
      */
     public function findReplace(): void
     {
-        $options = KunenaFindReplace::options($this->input->post->getArray(['search' => 'raw', 'replace' => 'raw', 'subjects' => 'int', 'case' => 'int']));
+        $options = KunenaFindReplace::options($this->input->post->getArray(['search' => 'raw', 'replace' => 'raw', 'subjects' => 'int', 'case' => 'int', 'after' => 'int']));
         $query   = http_build_query(['search' => $options['search'], 'replace' => $options['replace'], 'subjects' => (int) $options['subjects'], 'case' => (int) $options['case']]);
 
         if (!$this->toolAllowed('findreplace&' . $query)) {
@@ -2812,6 +2812,10 @@ class ToolsController extends FormController
         }
 
         $result = KunenaFindReplace::applyOnSite($options, KunenaUserHelper::getMyself());
+
+        // The page after the batch shows the messages after it, and its button goes on from there: the messages which were changed
+        // can still contain the text (a replacement which contains it), and were changed again.
+        $this->setRedirect(KunenaRoute::_($this->baseurl . '&layout=findreplace&' . $query . '&after=' . (int) $result['last'], false));
 
         $this->app->enqueueMessage(Text::plural('COM_KUNENA_TOOLS_REPLACE_N_CHANGED', $result['changed']), $result['changed'] ? 'success' : 'info');
 

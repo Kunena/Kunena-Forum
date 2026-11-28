@@ -478,6 +478,7 @@ class HtmlView extends BaseHtmlView
                     'replace'  => $input->get('replace', '', 'raw'),
                     'subjects' => $input->getInt('subjects', 0),
                     'case'     => $input->getInt('case', 0),
+                    'after'    => $input->getInt('after', 0),
                 ]);
                 $error = $options['search'] !== '' ? KunenaFindReplace::check($options) : null;
 

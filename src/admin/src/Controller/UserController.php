@@ -152,7 +152,9 @@ class UserController extends FormController
             $user->websiteurl            = $this->app->getInput()->getString('websiteurl');
             $user->hideEmail             = $this->app->getInput()->getInt('hidemail');
             $user->showOnline            = $this->app->getInput()->getInt('showonline');
-            $user->displayAgeBirthdate   = $this->app->getInput()->getInt('displayagebirthdate');
+            // The form of the backend has no such field: the choice of the user stays (every save of an administrator set it to 0,
+            // the age instead of the birthdate).
+            $user->displayAgeBirthdate   = $this->app->getInput()->getInt('displayagebirthdate', (int) $user->displayAgeBirthdate);
             $user->canSubscribe          = $this->app->getInput()->getInt('cansubscribe');
             $user->userListtime          = $this->app->getInput()->getInt('userlisttime');
             $user->view                  = $newView;

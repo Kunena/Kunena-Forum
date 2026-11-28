@@ -532,7 +532,8 @@ class HtmlView extends BaseHtmlView
                 // A guest is user 0: the checker answers for him too.
                 if ($category && $category->exists() && ($userid === 0 || KunenaUserCleanup::summary($userid))) {
                     $user               = KunenaUserHelper::get($userid);
-                    $data['userName']   = $userid ? $user->getName() : Text::_('COM_KUNENA_TOOLS_PERMS_GUEST');
+                    // As text: the layout escapes it ("Tom & Jerry" was "Tom &amp; Jerry").
+                    $data['userName']   = $userid ? $user->getName('', false) : Text::_('COM_KUNENA_TOOLS_PERMS_GUEST');
                     $data['result']     = KunenaPermissionCheck::check($category, $user);
                     $data['profile']    = KunenaPermissionCheck::profile($user, $category);
                     $data['category']   = KunenaPermissionCheck::categoryAccess($category);

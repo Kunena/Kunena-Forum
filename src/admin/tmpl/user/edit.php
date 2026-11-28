@@ -401,6 +401,7 @@ $template = KunenaTemplate::getInstance();
                                                             $userlist[] = $this->escape($curuser->username) . ' (' . $this->escape($curuser->mescnt) . ')';
                                                         }
 
+                                                        // Each name is escaped above: the list was escaped a second time (&amp;).
                                                         $userlist = implode(', ', $userlist);
                                                     ?>
                                                         <tr>
@@ -409,7 +410,7 @@ $template = KunenaTemplate::getInstance();
                                                                 <strong><?php echo $this->escape($ip); ?></strong>
                                                             </td>
                                                             <td>
-                                                                (<?php echo Text::sprintf('COM_KUNENA_IP_OCCURENCES', $mescnt) . (!empty($userlist) ? " " . Text::sprintf('COM_KUNENA_USERIDUSED', $this->escape($userlist)) : ''); ?>
+                                                                (<?php echo Text::sprintf('COM_KUNENA_IP_OCCURENCES', $mescnt) . (!empty($userlist) ? " " . Text::sprintf('COM_KUNENA_USERIDUSED', $userlist) : ''); ?>
                                                                 )
                                                             </td>
                                                         </tr>

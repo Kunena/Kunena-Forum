@@ -177,9 +177,10 @@ $this->addStyleSheet('rating.css');
                                                     'kchecktarget'
                                                 );
                                                 ?>
-                                                <button class="btn btn-outline-primary border" name="kcheckgo"
-                                                    type="submit"><?php echo Text::_('COM_KUNENA_GO') ?></button>
                                             <?php endif; ?>
+                                            <?php // For every action, as the lists of topics: a moderator who may move none of the topics (a category of channels) had the actions and no button. ?>
+                                            <button class="btn btn-outline-primary border" name="kcheckgo"
+                                                type="submit"><?php echo Text::_('COM_KUNENA_GO') ?></button>
                                         <?php endif; ?>
                                     </div>
                                 </div>

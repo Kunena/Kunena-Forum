@@ -44,8 +44,12 @@ $config   = KunenaFactory::getConfig();
 // Not the topics of the users whom the visitor ignores, which the lists leave out (the tile counted them, the activity showed them).
 $ignored    = array_filter(array_map('intval', KunenaUserIgnore::getIgnored((int) $me->userid)));
 $ignoredOut = $ignored ? ' AND tt.first_post_userid NOT IN (' . implode(',', $ignored) . ')' : '';
-[$newToday] = KunenaTopicHelper::getLatestTopics(false, 0, 1, ['starttime' => time() - 86400, 'orderby' => 'tt.first_post_time DESC', 'where' => $ignoredOut]);
-[, $latest] = KunenaTopicHelper::getLatestTopics(false, 0, 5, ['where' => $ignoredOut]);
+// The categories of the recent topics of the settings, as the list which the tile opens ("Categories in recent topics"): the tile
+// and the activity had the topics of the categories which the list leaves out (the tile counted 5, the list showed 3).
+$recentCategories = \is_array($config->latestCategory) && !array_filter($config->latestCategory) ? false : $config->latestCategory;
+$recentReverse    = !$config->latestCategoryIn;
+[$newToday]       = KunenaTopicHelper::getLatestTopics($recentCategories, 0, 1, ['starttime' => time() - 86400, 'orderby' => 'tt.first_post_time DESC', 'where' => $ignoredOut, 'reverse' => $recentReverse]);
+[, $latest]       = KunenaTopicHelper::getLatestTopics($recentCategories, 0, 5, ['where' => $ignoredOut, 'reverse' => $recentReverse]);
 
 // Which of them the member has not read: the list marks them (the query of the list does not know it, it was never marked).
 KunenaTopicHelper::fetchNewStatus($latest);

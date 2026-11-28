@@ -205,8 +205,10 @@ class TopicFormReplyDisplay extends KunenaControllerDisplay
 
         $this->headerText = Text::_('COM_KUNENA_BUTTON_MESSAGE_REPLY') . ': ' . $this->topic->subject;
 
-        // Can user edit topic icons?
+        // Can user edit topic icons? The icons of the set of the category, as in the forms of a new topic and of an edit: without
+        // it the list was looked for in a folder which does not exist, and it was empty (the field was not shown).
         if ($this->config->topicIcons && $this->topic->isAuthorised('edit')) {
+            $this->ktemplate->setCategoryIconset($this->topic->getCategory()->iconset ?: 'default');
             $this->topicIcons = $this->ktemplate->getTopicIcons(false, $saved ? $saved['icon_id'] : $this->topic->icon_id);
         }
 

@@ -26,13 +26,15 @@ $parents[] = $content->category;
 
 foreach ($parents as $parent) {
     $this->addBreadcrumb(
-        $parent->displayField('name'),
+        // The name as text: the breadcrumb escapes it ("Q&A" was "Q&amp;A").
+        (string) $parent->name,
         $parent->getUri()
     );
 }
 
 $this->addBreadcrumb(
-    $content->topic->displayField('subject'),
+    // The subject as text, as the other pages of the topic: the breadcrumb escapes it.
+    (string) $content->topic->subject,
     $content->topic->getUri()
 );
 

@@ -96,6 +96,23 @@ class KunenaOrphanFilesTest extends UnitTestCase
         $this->assertSame(2, $found['media/kunena/attachments/62/orphan.png']['size']);
     }
 
+    /**
+     * The files of the old attachments ([file] and [img] of Kunena 1.x, in attachments/legacy) are shown by the BBCode from the disk
+     * when no row names them: they were listed as orphans and deleted, and the old posts showed "attachment deleted".
+     */
+    public function testTheLegacyFilesAreNoOrphans(): void
+    {
+        foreach (['media/kunena/attachments/legacy/files/manual.pdf', 'media/kunena/attachments/legacy/images/photo.jpg'] as $file) {
+            @mkdir(\dirname($this->root . '/' . $file), 0777, true);
+            file_put_contents($this->root . '/' . $file, 'xx');
+            touch($this->root . '/' . $file, self::NOW - 999999);
+        }
+
+        $found = O::find($this->root, O::ATTACHMENTS, self::used(), self::NOW);
+
+        $this->assertSame(['media/kunena/attachments/62/orphan.png', 'media/kunena/attachments/62/thumb/orphan.png'], array_keys($found));
+    }
+
     public function testAFreshUploadIsNoOrphan(): void
     {
         $this->assertArrayNotHasKey('media/kunena/attachments/62/fresh.png', O::find($this->root, O::ATTACHMENTS, self::used(), self::NOW));

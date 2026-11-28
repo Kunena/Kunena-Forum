@@ -42,6 +42,13 @@ class KunenaOrphanFiles
     public const ATTACHMENTS = 'media/kunena/attachments';
 
     /**
+     * The folder of the attachments of Kunena 1.x, which the BBCode finds by their name.
+     *
+     * @since   Kunena 8.0
+     */
+    public const LEGACY = 'media/kunena/attachments/legacy';
+
+    /**
      * The folder of the uploaded avatars, from the root of Joomla (the gallery is chosen by the administrator).
      *
      * @since   Kunena 8.0
@@ -100,6 +107,12 @@ class KunenaOrphanFiles
             $path = trim($folder, '/') . '/' . ltrim(substr(str_replace('\\', '/', $file->getPathname()), \strlen($base)), '/');
 
             if (isset($used[strtolower($path)]) || self::isBelowLink($root, $path) || $now - (int) $file->getMTime() < $minAge) {
+                continue;
+            }
+
+            // The old attachments ([file] and [img] of Kunena 1.x): the BBCode shows them from the disk without a row, so they are
+            // no orphans (they were deleted, and the old posts showed "attachment deleted").
+            if (str_starts_with(strtolower($path), self::LEGACY . '/')) {
                 continue;
             }
 

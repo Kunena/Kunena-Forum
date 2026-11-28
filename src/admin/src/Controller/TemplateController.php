@@ -961,7 +961,9 @@ class TemplateController extends FormController
             return;
         }
 
-        if ($id && !$this->isSafeTemplateName($id)) {
+        // Only an installed template (its folder has the file of a Kunena template): any name was saved as the default, and every
+        // page of the forum fell back to the template of a new install with the notice of an incompatible template.
+        if ($id && (!$this->isSafeTemplateName($id) || !KunenaTemplateHelper::parseXmlFile($id))) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_A_TEMPLATE_MANAGER_TEMPLATE_NOT_SPECIFIED'), 'error');
             $this->setRedirect(KunenaRoute::_($this->baseurl, false));
 

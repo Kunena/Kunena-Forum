@@ -415,6 +415,15 @@ class TopicController extends KunenaController
             $success['text_prepared'] = $instance->removeBBCodeInMessage($editor_text);
 
             $success['result'] = $instance->delete();
+
+            // The file of a saved message is in the count of its topic (the paperclip of the lists): the count went down only when the
+            // message was saved with the removal, and the save after this one finds the file no more.
+            if ($success['result'] && $message && $message->exists()) {
+                $topic              = $message->getTopic();
+                $topic->attachments = max(0, (int) $topic->attachments - 1);
+                $topic->save(false);
+            }
+
             unset($instance);
         } else {
             throw new RuntimeException(Text::_('Forbidden'), 403);

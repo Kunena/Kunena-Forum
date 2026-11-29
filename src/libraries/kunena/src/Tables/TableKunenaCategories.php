@@ -307,6 +307,20 @@ class TableKunenaCategories extends KunenaTable
             }
         }
 
+        // The parent exists, also for a new category (only the parent of an existing one was checked above): a new category under
+        // a parent which does not exist (a request by hand, a parent deleted while the form was open) appeared in no list. As the
+        // database has it, as isChild() reads it.
+        if ((int) $this->parentid > 0) {
+            $query = $this->_db->createQuery()
+                ->select('COUNT(*)')
+                ->from($this->_db->quoteName('#__kunena_categories'))
+                ->where($this->_db->quoteName('id') . ' = ' . (int) $this->parentid);
+
+            if (!(int) $this->_db->setQuery($query)->loadResult()) {
+                throw new RuntimeException(Text::_('COM_KUNENA_LIB_TABLE_CATEGORIES_ERROR_PARENT'));
+            }
+        }
+
         $this->name = trim((string) $this->name);
 
         // A TINYTEXT column (255 bytes) which the form does not limit: a longer name was an error of the strict database of Joomla

@@ -14,6 +14,7 @@ namespace Kunena\Tests\Integration\Libraries\Kunena\Tables;
 
 use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Language;
 use Joomla\CMS\User\User;
 use Joomla\CMS\User\UserFactoryInterface;
 use Joomla\Database\DatabaseInterface;
@@ -64,6 +65,7 @@ class TableKunenaCategoriesNameTest extends IntegrationTestCase implements DBTes
         $this->saved = [
             'container'   => Factory::$container,
             'application' => Factory::$application,
+            'language'    => Factory::$language,
             'config'      => $this->replace(KunenaConfig::class, 'instance', (new ReflectionClass(KunenaConfig::class))->newInstanceWithoutConstructor()),
             'avatars'     => $this->replace(KunenaAvatar::class, 'instance', new KunenaAvatar()),
         ];
@@ -73,8 +75,13 @@ class TableKunenaCategoriesNameTest extends IntegrationTestCase implements DBTes
         $application = $this->createStub(CMSApplicationInterface::class);
         $application->method('getDispatcher')->willReturn($dispatcher);
 
+        // The texts of the errors are their keys.
+        $language = $this->createStub(Language::class);
+        $language->method('_')->willReturnArgument(0);
+
         Factory::$container   = $container;
         Factory::$application = $application;
+        Factory::$language    = $language;
     }
 
     protected function tearDown(): void
@@ -82,6 +89,7 @@ class TableKunenaCategoriesNameTest extends IntegrationTestCase implements DBTes
         if ($this->saved) {
             Factory::$container   = $this->saved['container'];
             Factory::$application = $this->saved['application'];
+            Factory::$language    = $this->saved['language'];
             $this->replace(KunenaConfig::class, 'instance', $this->saved['config']);
             $this->replace(KunenaAvatar::class, 'instance', $this->saved['avatars']);
         }
@@ -118,5 +126,28 @@ class TableKunenaCategoriesNameTest extends IntegrationTestCase implements DBTes
         }
 
         $this->assertSame(str_repeat('Ü', 127), $this->fetchAll('SELECT name FROM #__kunena_categories')[0]['name']);
+    }
+
+    /**
+     * A new category is not saved under a parent which does not exist (a request by hand, or a parent deleted while the form was
+     * open): only the parent of an existing category was checked, so the new one was saved and appeared in no list.
+     */
+    public function testANewCategoryUnderAParentWhichDoesNotExistIsRefused(): void
+    {
+        $table = new TableKunenaCategories($this->getDBDriver());
+        $table->bind(['name' => 'Orphan', 'alias' => 'long-name', 'parentid' => 99999, 'params' => '{}', 'published' => 1]);
+
+        $this->expectException(\RuntimeException::class);
+        $table->check();
+    }
+
+    public function testANewCategoryUnderAParentWhichExistsIsAccepted(): void
+    {
+        $this->insertRow('#__kunena_categories', ['id' => 5, 'parentid' => 0, 'name' => 'Section', 'alias' => '5-section', 'published' => 1]);
+
+        $table = new TableKunenaCategories($this->getDBDriver());
+        $table->bind(['name' => 'Child', 'alias' => 'long-name', 'parentid' => 5, 'params' => '{}', 'published' => 1]);
+
+        $this->assertTrue($table->check());
     }
 }

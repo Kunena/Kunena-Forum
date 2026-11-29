@@ -191,7 +191,7 @@ abstract class KunenaPopupNotification
 
             // A mention in a quote is the mention of the quoted post, as for the e-mails of the mentions: every reply which quoted a
             // post with the user's name gave "X mentioned you". Such a message is shown for another reason only, or not at all.
-            if ($row->mentioned && !\in_array($userid, KunenaMessage::getMentionedUserIds(KunenaMessage::withoutQuotes((string) $message->message)), true)) {
+            if ($row->mentioned && !\in_array($userid, KunenaMessage::getMentionedUserIds(KunenaMessage::mentionText((string) $message->message)), true)) {
                 $row->mentioned = 0;
 
                 if (!$row->own && !($row->topicsub > 0) && !(!$row->parent && (int) ($row->catsub ?? 0) === 1)) {

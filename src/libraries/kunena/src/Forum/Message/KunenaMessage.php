@@ -1807,6 +1807,30 @@ class KunenaMessage extends KunenaDatabaseObject
     }
 
     /**
+     * The text whose mentions tell the mentioned users (e-mail, inbox, popup): without the quotes (withoutQuotes()), and without
+     * the blocks which a reader may not see ([hide], [confidential], [private]) nor the code ([code] shows the mention as text).
+     * A mention in a block of the moderators told the user that something about him was there, which he could not read.
+     *
+     * @param   string  $text  The text of a message.
+     *
+     * @return  string
+     *
+     * @since   Kunena 8.0
+     */
+    public static function mentionText(string $text): string
+    {
+        $text = self::withoutQuotes($text);
+
+        foreach (['hide', 'confidential', 'private', 'code'] as $tag) {
+            do {
+                $text = (string) preg_replace('/\[' . $tag . '(?:[= ][^\]]*)?\](?:(?!\[' . $tag . '[\]= ]).)*?\[\/' . $tag . '\]/is', '', $text, -1, $count);
+            } while ($count);
+        }
+
+        return $text;
+    }
+
+    /**
      * A text without its [quote] blocks (also the nested ones): what the author wrote himself.
      *
      * @param   string  $text  The text of a message.
@@ -2738,7 +2762,7 @@ class KunenaMessage extends KunenaDatabaseObject
         }
 
         // A mention inside a quote is the mention of the quoted post: each reply which quoted that post told the user again.
-        $userids = array_diff(self::getMentionedUserIds(self::withoutQuotes((string) $this->message)), self::getMentionedUserIds(self::withoutQuotes($oldText)));
+        $userids = array_diff(self::getMentionedUserIds(self::mentionText((string) $this->message)), self::getMentionedUserIds(self::mentionText($oldText)));
         $userids = \array_slice($userids, 0, 10);
 
         if (!$userids) {

@@ -32,11 +32,28 @@ class KunenaPopupNotificationQuotedMentionTest extends UnitTestCase
         $this->assertSame([9], KunenaMessage::getMentionedUserIds(KunenaMessage::withoutQuotes($reply)));
     }
 
+    /**
+     * A mention in a block which the reader may not see ([hide], [confidential], [private]) or in code tells nobody: the e-mail, the
+     * inbox and the popup told the user that something about him was there, which he could not read.
+     */
+    public function testAMentionInAHiddenBlockTellsNobody(): void
+    {
+        $this->requireJoomla();
+
+        $text = '[confidential]About [mention userid=5]Bob[/mention][/confidential] [hide]and [mention userid=6]Dan[/mention][/hide]'
+            . ' [private]x [mention userid=8]Eve[/mention][/private] [code][mention userid=10]Fay[/mention][/code] Hi [mention userid=9]Carl[/mention]';
+
+        $this->assertSame([9], KunenaMessage::getMentionedUserIds(KunenaMessage::mentionText($text)));
+
+        // The quotes too, as before.
+        $this->assertSame([9], KunenaMessage::getMentionedUserIds(KunenaMessage::mentionText('[quote]x [mention userid=7]A[/mention][/quote] [mention userid=9]C[/mention]')));
+    }
+
     public function testThePopupsDropAMentionInAQuote(): void
     {
         $source = Files::read('src/libraries/kunena/src/Notification/KunenaPopupNotification.php');
 
-        $this->assertStringContainsString('KunenaMessage::getMentionedUserIds(KunenaMessage::withoutQuotes((string) $message->message))', $source);
+        $this->assertStringContainsString('KunenaMessage::getMentionedUserIds(KunenaMessage::mentionText((string) $message->message))', $source);
         $this->assertStringContainsString(" AS ' . \$db->quoteName('catsub')", $source);
         $this->assertStringContainsString('if (!$row->own && !($row->topicsub > 0) && !(!$row->parent && (int) ($row->catsub ?? 0) === 1)) {', $source);
     }

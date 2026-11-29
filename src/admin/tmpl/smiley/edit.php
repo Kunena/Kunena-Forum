@@ -51,10 +51,10 @@ $wa->useScript('multiselect');
                     <table class="table table-bordered table-striped">
                         <tr>
                             <td width="20%">
-                                <?php echo Text::_('COM_KUNENA_EMOTICONS_CODE'); ?>
+                                <label for="ksmiley-code"><?php echo Text::_('COM_KUNENA_EMOTICONS_CODE'); ?></label>
                             </td>
                             <td width="80%">
-                                <input class="form-control" type="text" name="smileyCode" maxlength="12"
+                                <input id="ksmiley-code" class="form-control" type="text" name="smileyCode" maxlength="12"
                                            value="<?php echo $this->escape((string) ($this->smileySelected->code ?? '')) ?>"/>
                                 <img loading=lazy name="smiley_image"
                                      src="<?php echo isset($this->smileySelected) ? $this->escape(KunenaFactory::getTemplate()->getSmileyPath($this->smileySelected->location, true)) : '' ?>"

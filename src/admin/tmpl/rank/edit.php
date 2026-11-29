@@ -54,10 +54,10 @@ $wa->useScript('multiselect');
 
                         <tr>
                             <td width="20%">
-                                <?php echo Text::_('COM_KUNENA_RANKS'); ?>
+                                <label for="krank-title"><?php echo Text::_('COM_KUNENA_RANKS'); ?></label>
                             </td>
                             <td width="80%">
-                                <input class="form-control" type="text" name="rankTitle"
+                                <input id="krank-title" class="form-control" type="text" name="rankTitle"
                                            value="<?php echo $this->escape((string) ($this->rankSelected->rankTitle ?? '')) ?>"/>
                             </td>
                         </tr>
@@ -83,20 +83,20 @@ $wa->useScript('multiselect');
                         </tr>
                         <tr>
                             <td>
-                                <?php echo Text::_('COM_KUNENA_RANKSMIN'); ?>
+                                <label for="krank-min"><?php echo Text::_('COM_KUNENA_RANKSMIN'); ?></label>
                             </td>
                             <td>
-                                <input class="form-control" type="text" name="rankMin"
+                                <input id="krank-min" class="form-control" type="text" name="rankMin"
                                            value="<?php echo isset($this->rankSelected) ? $this->rankSelected->rankMin : '1' ?>"/>
                             </td>
                         </tr>
                         <tr>
                             <td>
-                                <?php echo Text::_('COM_KUNENA_RANKS_USERGROUP'); ?>
+                                <label for="krank-group"><?php echo Text::_('COM_KUNENA_RANKS_USERGROUP'); ?></label>
                             </td>
                             <td>
                                 <?php $rankGroup = isset($this->rankSelected->rankId) ? KunenaRankGroups::getGroup((int) $this->rankSelected->rankId) : 0; ?>
-                                <select class="form-select" name="rankGroup">
+                                <select id="krank-group" class="form-select" name="rankGroup">
                                     <option value="0"><?php echo Text::_('COM_KUNENA_RANKS_USERGROUP_NONE'); ?></option>
                                     <?php foreach (UserGroupsHelper::getInstance()->getAll() as $group) : ?>
                                         <option value="<?php echo (int) $group->id; ?>"<?php echo $rankGroup === (int) $group->id ? ' selected' : ''; ?>>

@@ -35,31 +35,31 @@ use Kunena\Forum\Libraries\Version\KunenaVersion;
                         <legend><?php echo Text::_('COM_KUNENA_ADMIN_MODIFY_SOCIALS'); ?></legend>
                         <table class="table table-bordered table-striped">
                             <tr>
-                                <td colspan="4"><?php echo Text::_('COM_KUNENA_ADMIN_SETUP_SOCIALS_NAME_OF_SOCIAL_NETWORK_TO_ADD') ?></td>
-                                <td colspan="4"><label>
-                                        <input type="text" name="name" required size="20" />
-                                    </label></td>
+                                <td colspan="4"><label for="ksocials-name"><?php echo Text::_('COM_KUNENA_ADMIN_SETUP_SOCIALS_NAME_OF_SOCIAL_NETWORK_TO_ADD') ?></label></td>
+                                <td colspan="4">
+                                        <input id="ksocials-name" type="text" name="name" required size="20" />
+                                    </td>
                             </tr>                            
                             <tr>
-                                <td colspan="4"><?php echo Text::_('COM_KUNENA_ADMIN_SETUP_SOCIALS_NOURL_OF_SOCIAL_NETWORK_TO_ADD') ?></td>
+                                <td colspan="4"><label for="ksocials-nourl"><?php echo Text::_('COM_KUNENA_ADMIN_SETUP_SOCIALS_NOURL_OF_SOCIAL_NETWORK_TO_ADD') ?></label></td>
                                 <td colspan="4">
-                                    <select name="nourl">
+                                    <select id="ksocials-nourl" name="nourl">
                                     <option value="0"><?php echo Text::_('COM_KUNENA_ADMIN_SETUP_SOCIALS_NOURL_SELECT_ZERO') ?></option>
                                     <option value="1"><?php echo Text::_('COM_KUNENA_ADMIN_SETUP_SOCIALS_NOURL_SELECT_ONE') ?></option>
                                     </select>
                                 </td>
                             </tr>
                             <tr>
-                                <td colspan="4"><?php echo Text::_('COM_KUNENA_ADMIN_SETUP_SOCIALS_PROFILEURL_OF_SOCIAL_NETWORK_TO_ADD') ?></td>
-                                <td colspan="4"><label>
-                                        <input type="text" name="profileurl" required size="20" />
-                                    </label></td>
+                                <td colspan="4"><label for="ksocials-profileurl"><?php echo Text::_('COM_KUNENA_ADMIN_SETUP_SOCIALS_PROFILEURL_OF_SOCIAL_NETWORK_TO_ADD') ?></label></td>
+                                <td colspan="4">
+                                        <input id="ksocials-profileurl" type="text" name="profileurl" required size="20" />
+                                    </td>
                             </tr>
                             <tr>
-                                <td colspan="4"><?php echo Text::_('COM_KUNENA_ADMIN_SETUP_SOCIALS_FA_OF_SOCIAL_NETWORK_TO_ADD') ?></td>
-                                <td colspan="4"><label>
-                                        <input type="text" name="fa" required size="20" />
-                                    </label></td>
+                                <td colspan="4"><label for="ksocials-fa"><?php echo Text::_('COM_KUNENA_ADMIN_SETUP_SOCIALS_FA_OF_SOCIAL_NETWORK_TO_ADD') ?></label></td>
+                                <td colspan="4">
+                                        <input id="ksocials-fa" type="text" name="fa" required size="20" />
+                                    </td>
                             </tr>                            
                         </table>
                     </fieldset>

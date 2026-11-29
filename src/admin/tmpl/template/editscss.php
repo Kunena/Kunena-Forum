@@ -42,7 +42,7 @@ use Kunena\Forum\Libraries\Version\KunenaVersion;
                             </tr>
                             <tr>
                                 <td>
-                                    <textarea class="form-control w-100 font-monospace" rows="25"
+                                    <textarea class="form-control w-100 font-monospace" rows="25" aria-label="<?php echo $this->escape($this->scss_path); ?>"
                                               name="filecontent"><?php echo $this->content; ?></textarea>
                                 </td>
                             </tr>

@@ -103,13 +103,11 @@ Factory::getApplication()->getDocument()->addScript(Uri::root() . 'media/kunena/
                                                 </td>
                                             </tr>
                                             <tr>
-                                                <td style="width:20%;"><?php echo Text::_('COM_KUNENA_NAMEADD'); ?></td>
+                                                <td style="width:20%;"><label for="kcatm-name"><?php echo Text::_('COM_KUNENA_NAMEADD'); ?></label></td>
                                                 <td style="width:20%;">
-                                                    <label>
-                                                        <input class="inputbox form-control" type="text" name="name"
+                                                        <input id="kcatm-name" class="inputbox form-control" type="text" name="name"
                                                                size="80"
                                                                value="<?php echo $this->escape($this->category->name); ?>"/>
-                                                    </label>
                                                 </td>
                                             </tr>
                                             <tr>
@@ -132,9 +130,9 @@ Factory::getApplication()->getDocument()->addScript(Uri::root() . 'media/kunena/
                                             </tr>
                                             <?php if (KunenaMultilanguage::hasLanguages()) : ?>
                                                 <tr>
-                                                    <td style="width:20%;"><?php echo Text::_('COM_KUNENA_CATEGORY_LANGUAGE'); ?></td>
+                                                    <td style="width:20%;"><label for="kcatm-language"><?php echo Text::_('COM_KUNENA_CATEGORY_LANGUAGE'); ?></label></td>
                                                     <td style="width:20%;">
-                                                        <select name="language" class="form-select">
+                                                        <select id="kcatm-language" name="language" class="form-select">
                                                             <option value="*"<?php echo ($this->category->language ?: '*') === '*' ? ' selected' : ''; ?>><?php echo Text::_('JALL'); ?></option>
                                                             <?php foreach (KunenaMultilanguage::getLanguages() as $code => $title) : ?>
                                                                 <option value="<?php echo $this->escape($code); ?>"<?php echo $this->category->language === $code ? ' selected' : ''; ?>><?php echo $this->escape($title); ?></option>
@@ -145,18 +143,16 @@ Factory::getApplication()->getDocument()->addScript(Uri::root() . 'media/kunena/
                                                 </tr>
                                             <?php endif; ?>
                                             <tr>
-                                                <td style="width:20%;"><?php echo Text::_('COM_KUNENA_ICON'); ?></td>
+                                                <td style="width:20%;"><label for="kcatm-icon"><?php echo Text::_('COM_KUNENA_ICON'); ?></label></td>
                                                 <td style="width:20%;">
-                                                    <label>
-                                                        <input class="inputbox form-control" type="text" name="icon"
+                                                        <input id="kcatm-icon" class="inputbox form-control" type="text" name="icon"
                                                                size="80"
                                                                value="<?php echo $this->escape($this->category->icon); ?>"/>
-                                                    </label>
                                                     <p><?php echo Text::_('COM_KUNENA_ICON_DESC'); ?></p>
                                                 </td>
                                             </tr>
                                             <tr>
-                                                <td style="width:20%;"><?php echo Text::_('COM_KUNENA_CATEGORY_ICON_IMAGE'); ?></td>
+                                                <td style="width:20%;"><label for="kcatm-icon-image"><?php echo Text::_('COM_KUNENA_CATEGORY_ICON_IMAGE'); ?></label></td>
                                                 <td style="width:20%;">
                                                     <?php $iconImage = $this->category->exists() ? KunenaCategoryIcon::getUrl((int) $this->category->id) : null; ?>
                                                     <?php if ($iconImage) : ?>
@@ -168,25 +164,23 @@ Factory::getApplication()->getDocument()->addScript(Uri::root() . 'media/kunena/
                                                             </label>
                                                         </p>
                                                     <?php endif; ?>
-                                                    <input class="form-control" type="file" name="icon_image" accept="image/png,image/jpeg,image/gif,image/webp"/>
+                                                    <input id="kcatm-icon-image" class="form-control" type="file" name="icon_image" accept="image/png,image/jpeg,image/gif,image/webp"/>
                                                     <p><?php echo Text::sprintf('COM_KUNENA_CATEGORY_ICON_IMAGE_DESC', (int) (KunenaCategoryIcon::MAX_SIZE / 1024)); ?></p>
                                                 </td>
                                             </tr>
                                             <tr>
-                                                <td style="width:20%;"><?php echo Text::_('COM_KUNENA_CLASS_SFX'); ?></td>
+                                                <td style="width:20%;"><label for="kcatm-class-sfx"><?php echo Text::_('COM_KUNENA_CLASS_SFX'); ?></label></td>
                                                 <td style="width:20%;">
-                                                    <label>
-                                                        <input class="inputbox form-control" type="text"
+                                                        <input id="kcatm-class-sfx" class="inputbox form-control" type="text"
                                                                name="class_sfx"
                                                                size="20"
                                                                maxlength="20"
                                                                value="<?php echo $this->escape($this->category->class_sfx); ?>"/>
-                                                    </label>
                                                     <p><?php echo Text::_('COM_KUNENA_CLASS_SFXDESC'); ?></p>
                                                 </td>
                                             </tr>
                                             <tr>
-                                                <td style="width:20%;"><?php echo Text::_('COM_KUNENA_DESCRIPTIONADD'); ?></td>
+                                                <td style="width:20%;"><label for="description"><?php echo Text::_('COM_KUNENA_DESCRIPTIONADD'); ?></label></td>
                                                 <td style="width:20%;">
                                                 <textarea class="inputbox form-control" cols="50" rows="6"
                                                           name="description"
@@ -196,7 +190,7 @@ Factory::getApplication()->getDocument()->addScript(Uri::root() . 'media/kunena/
                                                 </td>
                                             </tr>
                                             <tr>
-                                                <td style="width:20%;"><?php echo Text::_('COM_KUNENA_HEADERADD'); ?></td>
+                                                <td style="width:20%;"><label for="headerdesc"><?php echo Text::_('COM_KUNENA_HEADERADD'); ?></label></td>
                                                 <td style="width:20%;">
                                                 <textarea class="inputbox form-control" cols="50" rows="6"
                                                           name="headerdesc"
@@ -206,7 +200,7 @@ Factory::getApplication()->getDocument()->addScript(Uri::root() . 'media/kunena/
                                                 </td>
                                             </tr>
                                             <tr>
-                                                <td style="width:20%;"><?php echo Text::_('COM_KUNENA_CATEGORY_TOPIC_TEMPLATE'); ?></td>
+                                                <td style="width:20%;"><label for="topictemplate"><?php echo Text::_('COM_KUNENA_CATEGORY_TOPIC_TEMPLATE'); ?></label></td>
                                                 <td style="width:20%;">
                                                 <textarea class="inputbox form-control" cols="50" rows="6"
                                                           name="topictemplate" id="topictemplate"
@@ -308,10 +302,10 @@ Factory::getApplication()->getDocument()->addScript(Uri::root() . 'media/kunena/
                                                     <td style="width:50%;"><?php echo Text::_('COM_KUNENA_RATING_CATEGORIES_ALLOWED_DESC'); ?></td>
                                                 </tr>
                                                 <tr>
-                                                    <td style="width:20%;"><?php echo Text::_('COM_KUNENA_CATEGORY_TEASER'); ?>:</td>
+                                                    <td style="width:20%;"><label for="kcatm-teaser"><?php echo Text::_('COM_KUNENA_CATEGORY_TEASER'); ?></label>:</td>
                                                     <td style="width:30%;">
                                                         <?php $teaser = (string) $this->category->params->get('teaser', ''); ?>
-                                                        <select class="form-select" name="params[teaser]">
+                                                        <select id="kcatm-teaser" class="form-select" name="params[teaser]">
                                                             <option value=""<?php echo $teaser === '' ? ' selected="selected"' : ''; ?>><?php echo Text::_('COM_KUNENA_CATEGORY_TEASER_GLOBAL'); ?></option>
                                                             <option value="1"<?php echo $teaser === '1' ? ' selected="selected"' : ''; ?>><?php echo Text::_('COM_KUNENA_CATEGORY_TEASER_HIDE'); ?></option>
                                                             <option value="0"<?php echo $teaser === '0' ? ' selected="selected"' : ''; ?>><?php echo Text::_('COM_KUNENA_CATEGORY_TEASER_SHOW'); ?></option>
@@ -320,9 +314,9 @@ Factory::getApplication()->getDocument()->addScript(Uri::root() . 'media/kunena/
                                                     <td style="width:50%;"><?php echo Text::_('COM_KUNENA_CATEGORY_TEASER_DESC'); ?></td>
                                                 </tr>
                                                 <tr>
-                                                    <td style="width:20%;"><?php echo Text::_('COM_KUNENA_CATEGORY_OWN_TOPICS_ONLY'); ?>:</td>
+                                                    <td style="width:20%;"><label for="kcatm-own-topics-only"><?php echo Text::_('COM_KUNENA_CATEGORY_OWN_TOPICS_ONLY'); ?></label>:</td>
                                                     <td style="width:30%;">
-                                                        <select class="form-select" name="params[ownTopicsOnly]">
+                                                        <select id="kcatm-own-topics-only" class="form-select" name="params[ownTopicsOnly]">
                                                             <option value="0"><?php echo Text::_('JNO'); ?></option>
                                                             <option value="1"<?php echo $this->category->params->get('ownTopicsOnly') ? ' selected="selected"' : ''; ?>><?php echo Text::_('JYES'); ?></option>
                                                         </select>
@@ -330,9 +324,9 @@ Factory::getApplication()->getDocument()->addScript(Uri::root() . 'media/kunena/
                                                     <td style="width:50%;"><?php echo Text::_('COM_KUNENA_CATEGORY_OWN_TOPICS_ONLY_DESC'); ?></td>
                                                 </tr>
                                                 <tr>
-                                                    <td style="width:20%;"><?php echo Text::_('COM_KUNENA_CATEGORY_INACTIVE_LOCK_DAYS'); ?>:</td>
+                                                    <td style="width:20%;"><label for="kcatm-inactive-lock-days"><?php echo Text::_('COM_KUNENA_CATEGORY_INACTIVE_LOCK_DAYS'); ?></label>:</td>
                                                     <td style="width:30%;">
-                                                        <input class="form-control" type="number" min="0" step="1" name="params[inactiveLockDays]"
+                                                        <input id="kcatm-inactive-lock-days" class="form-control" type="number" min="0" step="1" name="params[inactiveLockDays]"
                                                                value="<?php echo $this->escape((string) $this->category->params->get('inactiveLockDays', '')); ?>"/>
                                                     </td>
                                                     <td style="width:50%;"><?php echo Text::_('COM_KUNENA_CATEGORY_INACTIVE_LOCK_DAYS_DESC'); ?></td>
@@ -370,18 +364,18 @@ Factory::getApplication()->getDocument()->addScript(Uri::root() . 'media/kunena/
                                                 <legend class="fs-6 fw-semibold"><?php echo $this->escape($title); ?> <small class="text-muted">(<?php echo $this->escape($code); ?>)</small></legend>
                                                 <table class="table table-striped">
                                                     <tr>
-                                                        <td style="width:20%;"><?php echo Text::_('COM_KUNENA_NAMEADD'); ?></td>
-                                                        <td><input class="inputbox form-control" type="text" name="translations[<?php echo $this->escape($code); ?>][name]"
+                                                        <td style="width:20%;"><label for="kcatm-<?php echo $this->escape($code); ?>-name"><?php echo Text::_('COM_KUNENA_NAMEADD'); ?></label></td>
+                                                        <td><input id="kcatm-<?php echo $this->escape($code); ?>-name" class="inputbox form-control" type="text" name="translations[<?php echo $this->escape($code); ?>][name]"
                                                                    value="<?php echo $this->escape($row->name ?? ''); ?>"/></td>
                                                     </tr>
                                                     <tr>
-                                                        <td><?php echo Text::_('COM_KUNENA_DESCRIPTIONADD'); ?></td>
-                                                        <td><textarea class="inputbox form-control" rows="4"
+                                                        <td><label for="kcatm-<?php echo $this->escape($code); ?>-description"><?php echo Text::_('COM_KUNENA_DESCRIPTIONADD'); ?></label></td>
+                                                        <td><textarea id="kcatm-<?php echo $this->escape($code); ?>-description" class="inputbox form-control" rows="4"
                                                                       name="translations[<?php echo $this->escape($code); ?>][description]"><?php echo $this->escape($row->description ?? ''); ?></textarea></td>
                                                     </tr>
                                                     <tr>
-                                                        <td><?php echo Text::_('COM_KUNENA_HEADERADD'); ?></td>
-                                                        <td><textarea class="inputbox form-control" rows="4"
+                                                        <td><label for="kcatm-<?php echo $this->escape($code); ?>-headerdesc"><?php echo Text::_('COM_KUNENA_HEADERADD'); ?></label></td>
+                                                        <td><textarea id="kcatm-<?php echo $this->escape($code); ?>-headerdesc" class="inputbox form-control" rows="4"
                                                                       name="translations[<?php echo $this->escape($code); ?>][headerdesc]"><?php echo $this->escape($row->headerdesc ?? ''); ?></textarea></td>
                                                     </tr>
                                                 </table>

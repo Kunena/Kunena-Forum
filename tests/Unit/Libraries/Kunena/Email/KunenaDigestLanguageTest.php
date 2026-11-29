@@ -45,4 +45,24 @@ class KunenaDigestLanguageTest extends UnitTestCase
         $this->assertStringContainsString("toKunena('datetime', \$timezone)", $send);
         $this->assertStringContainsString("KunenaUserHelper::getJoomlaParam((int) \$user->userid, 'timezone', '')", $send);
     }
+
+    /**
+     * The date of each post is in the format of the language (COM_KUNENA_LIB_DATETIME_FMT, in com_kunena.libraries of the
+     * administrator): the task which sends the digest does not run the pages of the forum, which load that file, so the name of the
+     * key was the format and the e-mail showed a jumble of date parts ("C", "O", "M"... are letters of a date format).
+     */
+    public function testTheDatesHaveTheFormatOfTheLanguage(): void
+    {
+        $source = str_replace("\r\n", "\n", Files::read('src/libraries/kunena/src/Email/KunenaDigest.php'));
+
+        $start = strpos($source, '    public static function sendDue(');
+        $this->assertNotFalse($start);
+        $due = substr($source, $start, (int) strpos($source, "\n    }\n", $start) - $start);
+        $this->assertStringContainsString("KunenaFactory::loadLanguage('com_kunena.libraries', 'admin');", $due);
+
+        $start = strpos($source, '    public static function send(KunenaUser $user, array $ids): bool');
+        $send  = substr($source, $start, (int) strpos($source, "\n    }\n", $start) - $start);
+        $this->assertStringContainsString("KunenaFactory::loadLanguageMail('com_kunena.libraries', 'admin', \$mailLanguage);", $send);
+        $this->assertStringContainsString("KunenaFactory::loadLanguageMail('com_kunena.libraries', 'admin', \$currentLanguage);", $send);
+    }
 }

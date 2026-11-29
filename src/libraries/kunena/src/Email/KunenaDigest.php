@@ -362,6 +362,10 @@ abstract class KunenaDigest
         }
 
         KunenaFactory::loadLanguage('com_kunena', 'site');
+
+        // The format of the dates (COM_KUNENA_LIB_DATETIME_FMT): the task does not run the pages of the forum, which load this file,
+        // so the name of the key was the format and the dates of the e-mail were a jumble of date parts.
+        KunenaFactory::loadLanguage('com_kunena.libraries', 'admin');
         $users = self::userParams(array_keys($pending));
 
         foreach ($pending as $userid => $collected) {
@@ -503,6 +507,7 @@ abstract class KunenaDigest
 
         if ($switch) {
             KunenaFactory::loadLanguageMail('com_kunena', 'site', $mailLanguage);
+            KunenaFactory::loadLanguageMail('com_kunena.libraries', 'admin', $mailLanguage);
         }
 
         try {
@@ -553,6 +558,7 @@ abstract class KunenaDigest
         } finally {
             if ($switch) {
                 KunenaFactory::loadLanguageMail('com_kunena', 'site', $currentLanguage);
+                KunenaFactory::loadLanguageMail('com_kunena.libraries', 'admin', $currentLanguage);
             }
         }
     }

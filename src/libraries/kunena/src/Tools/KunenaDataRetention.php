@@ -183,7 +183,8 @@ class KunenaDataRetention
                 . ' ON ' . $db->quoteName('t.id') . ' = ' . $db->quoteName('r.topic_id');
             $where = $db->quoteName('r.time') . ' < ' . $cutoff . ' AND ' . $db->quoteName('t.last_post_time') . ' < ' . $cutoff;
 
-            return ($count ? 'SELECT COUNT(*) FROM ' : 'DELETE ' . $db->quoteName('r') . ' FROM ') . $from . ' WHERE ' . $where;
+            // A whole statement in each branch: the start of one alone ('SELECT COUNT(*) FROM ') is no SQL to PhpStorm.
+            return $count ? 'SELECT COUNT(*) FROM ' . $from . ' WHERE ' . $where : 'DELETE r FROM ' . $from . ' WHERE ' . $where;
         }
 
         $where = $db->quoteName($time) . ' < ' . $cutoff;
@@ -193,6 +194,6 @@ class KunenaDataRetention
             $where .= ' AND ' . $db->quoteName('operation') . ' <> ' . $db->quote(KunenaLog::LOG_CONFIG_EDIT);
         }
 
-        return ($count ? 'SELECT COUNT(*) FROM ' : 'DELETE FROM ') . $db->quoteName($table) . ' WHERE ' . $where;
+        return $count ? 'SELECT COUNT(*) FROM ' . $db->quoteName($table) . ' WHERE ' . $where : 'DELETE FROM ' . $db->quoteName($table) . ' WHERE ' . $where;
     }
 }

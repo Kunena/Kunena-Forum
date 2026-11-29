@@ -47,7 +47,7 @@ class KunenaLoginCommunity extends KunenaLoginAbstract
     }
 
     /**
-     * @return string
+     * @return  string|null  Null when the registration of com_users is off.
      * @since   Kunena 6.0
      */
     public function getRegistrationURL()
@@ -57,5 +57,7 @@ class KunenaLoginCommunity extends KunenaLoginAbstract
         if ($usersConfig->get('allowUserRegistration')) {
             return CRoute::_('index.php?option=com_community&view=register');
         }
+
+        return null;
     }
 }

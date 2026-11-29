@@ -89,6 +89,9 @@ class WidgetFooter extends KunenaLayout
             return '<a rel="alternate" type="' . KunenaFeedLink::mime() . '" href="' . $url . '" class="' . KunenaFactory::getTemplate()->tooltips()
                 . '" data-bs-toggle="tooltip" title="' . $label . '" aria-label="' . $label . '">' . KunenaIcons::rss(true) . '</a>';
         }
+
+        // The feeds are off: no link.
+        return '';
     }
 
     /**

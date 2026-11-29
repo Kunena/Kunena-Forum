@@ -107,11 +107,13 @@ class KunenaWarningsOverview
 
         if ($ids) {
             $sqlNow = Factory::getDate($now)->toSql();
+            // GROUP BY instead of SELECT DISTINCT (the same rows): the query of Joomla has no distinct(), and "DISTINCT x" in select() is no column.
             $query  = $db->createQuery()
-                ->select('DISTINCT ' . $db->quoteName('userid'))
+                ->select($db->quoteName('userid'))
                 ->from($db->quoteName('#__kunena_users_banned'))
                 ->whereIn($db->quoteName('userid'), $ids)
-                ->andWhere([$db->quoteName('expiration') . ' = ' . $db->quote(KunenaBanReview::LIFETIME), $db->quoteName('expiration') . ' > ' . $db->quote($sqlNow)], 'OR');
+                ->andWhere([$db->quoteName('expiration') . ' = ' . $db->quote(KunenaBanReview::LIFETIME), $db->quoteName('expiration') . ' > ' . $db->quote($sqlNow)], 'OR')
+                ->group($db->quoteName('userid'));
             $banned = (array) $db->setQuery($query)->loadColumn();
         }
 

@@ -611,7 +611,7 @@ abstract class KunenaMessageHelper
      *
      * @param   array  $users
      *
-     * @return object
+     * @return  array  The topics of the posts of the users (objects with their thread).
      *
      * @since   Kunena 6.0
      *
@@ -631,8 +631,9 @@ abstract class KunenaMessageHelper
             }
         }
 
+        // No users: no topics (nothing was returned, and the list of the moderators went through null).
         if (empty($list)) {
-            return;
+            return [];
         }
 
         $userlist = implode(',', $list);
@@ -810,7 +811,7 @@ abstract class KunenaMessageHelper
             ->innerJoin($db->quoteName('#__kunena_messages_text', 't') . ' ON ' . $db->quoteName('m.id') . ' = ' . $db->quoteName('t.mesid'))
             ->where($db->quoteName('m.thread') . ' = ' . $db->quote($topic_id))
             ->andWhere($db->quoteName('m.hold') . ' IN (' . $hold . ')')
-            ->order($db->quoteName('m.time') . $ordering);
+            ->order($db->escape('m.time ' . $ordering));
         $query->setLimit($limit, $start);
         $db->setQuery($query);
 

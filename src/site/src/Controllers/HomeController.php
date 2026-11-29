@@ -121,6 +121,10 @@ class HomeController extends KunenaController
 
         // Set redirect and message
         $this->setRedirect($controller->getRedirect(), $controller->getMessage(), $controller->getMessageType());
+
+        // The method says it returns the controller: without the return, PHP stopped with "Return value must be of type
+        // KunenaController, none returned".
+        return $this;
     }
 
     /**

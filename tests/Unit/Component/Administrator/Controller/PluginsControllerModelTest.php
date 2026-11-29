@@ -16,9 +16,12 @@ use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Extension\MVCComponent;
 use Joomla\CMS\MVC\Factory\MVCFactoryInterface;
 use Joomla\CMS\MVC\Model\BaseDatabaseModel;
+use Joomla\Component\Plugins\Administrator\Model\PluginModel as JoomlaPluginModel;
 use Kunena\Forum\Administrator\Controller\PluginsController;
+use Kunena\Forum\Administrator\Model\PluginModel;
 use Kunena\Tests\Unit\UnitTestCase;
 use ReflectionClass;
+use ReflectionMethod;
 use ReflectionProperty;
 
 /**
@@ -32,17 +35,7 @@ class PluginsControllerModelTest extends UnitTestCase
     {
         $this->requireJoomla();
 
-        $model = $this->createStub(BaseDatabaseModel::class);
-        $asked = [];
-
         $factory = $this->createStub(MVCFactoryInterface::class);
-        $factory->method('createModel')->willReturnCallback(
-            static function (string $name, string $prefix = '', array $config = []) use ($model, &$asked) {
-                $asked[] = [$name, $prefix, $config];
-
-                return $model;
-            }
-        );
 
         $component = $this->createStub(MVCComponent::class);
         $component->method('getMVCFactory')->willReturn($factory);
@@ -60,8 +53,15 @@ class PluginsControllerModelTest extends UnitTestCase
         $controller = (new ReflectionClass(PluginsController::class))->newInstanceWithoutConstructor();
         (new ReflectionProperty(PluginsController::class, 'app'))->setValue($controller, $app);
 
-        $this->assertSame($model, $controller->getModel());
+        // The model of Kunena extends the one of com_plugins (it throws a refusal instead of keeping it for getError(), which is
+        // deprecated), and keeps its component: the rights to change the state of a plugin are those of com_plugins.
+        $model = $controller->getModel();
+
+        $this->assertInstanceOf(PluginModel::class, $model);
+        $this->assertInstanceOf(JoomlaPluginModel::class, $model);
         $this->assertSame(['com_plugins'], $booted);
-        $this->assertSame([['Plugin', 'Administrator', ['ignore_request' => true]]], $asked);
+        $this->assertSame($factory, (new ReflectionMethod($model, 'getMVCFactory'))->invoke($model));
+        $this->assertSame('com_plugins', (new ReflectionProperty(BaseDatabaseModel::class, 'option'))->getValue($model));
+        $this->assertSame('plugin', $model->getName());
     }
 }

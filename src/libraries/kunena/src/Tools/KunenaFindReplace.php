@@ -311,14 +311,19 @@ class KunenaFindReplace
 
         $db    = Factory::getContainer()->get('DatabaseDriver');
         $like  = '%' . str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $options['search']) . '%';
+
+        // Each condition whole, joined with OR: a condition glued after another (":like1" . '...') is no SQL to PhpStorm.
+        $match = [$db->quoteName('t.message') . ' LIKE :like1'];
+
+        if ($options['subjects']) {
+            $match[] = $db->quoteName('m.subject') . ' LIKE :like2';
+        }
+
         $query = $db->createQuery()
             ->select([$db->quoteName('m.id'), $db->quoteName('m.subject'), $db->quoteName('t.message')])
             ->from($db->quoteName('#__kunena_messages', 'm'))
             ->innerJoin($db->quoteName('#__kunena_messages_text', 't') . ' ON ' . $db->quoteName('t.mesid') . ' = ' . $db->quoteName('m.id'))
-            ->where(
-                '(' . $db->quoteName('t.message') . ' LIKE :like1'
-                . ($options['subjects'] ? ' OR ' . $db->quoteName('m.subject') . ' LIKE :like2' : '') . ')'
-            )
+            ->where('(' . implode(' OR ', $match) . ')')
             ->where($db->quoteName('m.id') . ' > :after')
             ->bind(':like1', $like)
             ->bind(':after', $options['after'], ParameterType::INTEGER)

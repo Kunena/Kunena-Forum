@@ -146,11 +146,21 @@ class KunenaUserCleanup
         $escape = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $search);
         $like   = '%' . $escape . '%';
         $prefix = $escape . '%';
+        // Each condition whole, joined with OR: a condition glued after another (":like3" . '...') is no SQL to PhpStorm.
+        $match = [
+            $db->quoteName('username') . ' LIKE :like1',
+            $db->quoteName('name') . ' LIKE :like2',
+            $db->quoteName('email') . ' LIKE :like3',
+        ];
+
+        if (ctype_digit($search)) {
+            $match[] = $db->quoteName('id') . ' = ' . (int) $search;
+        }
+
         $query  = $db->createQuery()
             ->select($db->quoteName(['id', 'username', 'name', 'email']))
             ->from($db->quoteName('#__users'))
-            ->where('(' . $db->quoteName('username') . ' LIKE :like1 OR ' . $db->quoteName('name') . ' LIKE :like2 OR ' . $db->quoteName('email') . ' LIKE :like3'
-                . (ctype_digit($search) ? ' OR ' . $db->quoteName('id') . ' = ' . (int) $search : '') . ')')
+            ->where('(' . implode(' OR ', $match) . ')')
             ->bind(':like1', $like)
             ->bind(':like2', $like)
             ->bind(':like3', $like)
@@ -227,13 +237,15 @@ class KunenaUserCleanup
         $others = [];
 
         if ($ips) {
+            // GROUP BY instead of SELECT DISTINCT (the same rows): the query of Joomla has no distinct(), and "DISTINCT x" in select() is no column.
             $query = $db->createQuery()
-                ->select('DISTINCT ' . $db->quoteName('u.id') . ', ' . $db->quoteName('u.username'))
+                ->select($db->quoteName(['u.id', 'u.username']))
                 ->from($db->quoteName('#__kunena_messages', 'm'))
                 ->innerJoin($db->quoteName('#__users', 'u') . ' ON ' . $db->quoteName('u.id') . ' = ' . $db->quoteName('m.userid'))
                 ->whereIn($db->quoteName('m.ip'), array_map('strval', array_keys($ips)), ParameterType::STRING)
                 ->where($db->quoteName('m.userid') . ' <> :id')
                 ->bind(':id', $userid, ParameterType::INTEGER)
+                ->group($db->quoteName(['u.id', 'u.username']))
                 ->order($db->quoteName('u.username'));
             $others = (array) $db->setQuery($query, 0, self::LIST_LIMIT)->loadAssocList('id', 'username');
         }

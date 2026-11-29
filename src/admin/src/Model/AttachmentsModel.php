@@ -255,25 +255,18 @@ class AttachmentsModel extends ListModel
         $direction = strtoupper((string) $this->state->get('list.direction'));
         $direction = \in_array($direction, ['ASC', 'DESC'], true) ? $direction : 'ASC';
 
-        switch ($this->state->get('list.ordering')) {
-            case 'filename':
-                $query->order('a.filename ' . $direction);
-                break;
-            case 'filetype':
-                $query->order('a.filetype ' . $direction);
-                break;
-            case 'size':
-                $query->order('a.size ' . $direction);
-                break;
-            case 'username':
-                $query->order('m.name ' . $direction);
-                break;
-            case 'post':
-                $query->order('m.subject ' . $direction);
-                break;
-            default:
-                $query->order('a.id ' . $direction);
-        }
+        // The column of the ordering, else the id. The clause is given through escape(), as in the components of Joomla: a text of
+        // SQL with the direction in it ('a.size ' . $direction) is "ORDER BY a.size ?" to PhpStorm, an error.
+        $columns = [
+            'filename' => 'a.filename',
+            'filetype' => 'a.filetype',
+            'size'     => 'a.size',
+            'username' => 'm.name',
+            'post'     => 'm.subject',
+        ];
+        $column  = $columns[$this->state->get('list.ordering')] ?? 'a.id';
+
+        $query->order($db->escape($column . ' ' . $direction));
 
         return $query;
     }

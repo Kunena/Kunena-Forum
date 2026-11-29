@@ -227,7 +227,7 @@ class KunenaAccessCommunity extends KunenaAccessAbstract
         // the groups got no rights in the categories of their groups.
         $query->select([$db->quoteName('g.memberid', 'user_id'), $db->quoteName('c.id', 'category_id'), KunenaForum::ADMINISTRATOR . ' AS role'])
             ->from($db->quoteName('#__kunena_categories', 'c'))
-            ->innerJoin($db->quoteName('#__community_groups_members', 'g') . ' ON ' . $db->quoteName('c.accesstype') . '= \'jomsocial\' AND ' . $db->quoteName('c.access') . ' = ' . $db->quoteName('g.groupid'))
+            ->innerJoin($db->quoteName('#__community_groups_members', 'g') . ' ON ' . $db->quoteName('c.accesstype') . ' = ' . $db->quote('jomsocial') . ' AND ' . $db->quoteName('c.access') . ' = ' . $db->quoteName('g.groupid'))
             ->where($db->quoteName('c.published') . ' = 1')
             ->andWhere($db->quoteName('g.approved') . ' = 1')
             ->andWhere($db->quoteName('g.permissions') . ' = ' . $db->quote(COMMUNITY_GROUP_ADMIN));
@@ -269,7 +269,7 @@ class KunenaAccessCommunity extends KunenaAccessAbstract
             $query = $db->createQuery();
             $query->select($db->quoteName('c.id'))
                 ->from($db->quoteName('#__kunena_categories', 'c'))
-                ->innerJoin($db->quoteName('#__community_groups_members', 'g') . ' ON ' . $db->quoteName('c.accesstype') . ' = \'jomsocial\' AND ' . $db->quoteName('c.access') . ' = ' . $db->quoteName('g.groupid'))
+                ->innerJoin($db->quoteName('#__community_groups_members', 'g') . ' ON ' . $db->quoteName('c.accesstype') . ' = ' . $db->quote('jomsocial') . ' AND ' . $db->quoteName('c.access') . ' = ' . $db->quoteName('g.groupid'))
                 ->where($db->quoteName('c.published') . ' = 1')
                 ->andWhere($db->quoteName('g.approved') . '= 1')
                 ->andWhere($db->quoteName('g.memberid') . ' = ' . $db->quote((int) $userid));
@@ -316,12 +316,14 @@ class KunenaAccessCommunity extends KunenaAccessAbstract
         // subscribers got no notification, and the user whose id was the id of the category got them.
         $db    = Factory::getContainer()->get('DatabaseDriver');
         $query = $db->createQuery();
-        $query->select('DISTINCT ' . $db->quoteName('g.memberid'))
+        // GROUP BY instead of SELECT DISTINCT (the same rows): the query of Joomla has no distinct(), and "DISTINCT x" in select() is no column.
+        $query->select($db->quoteName('g.memberid'))
             ->from($db->quoteName('#__kunena_categories', 'c'))
             ->innerJoin($db->quoteName('#__community_groups_members', 'g') . ' ON ' . $db->quoteName('c.accesstype') . ' = ' . $db->quote('jomsocial') . ' AND ' . $db->quoteName('c.access') . ' = ' . $db->quoteName('g.groupid'))
             ->where($db->quoteName('c.id') . ' = ' . $db->quote((int) $category->id))
             ->andWhere($db->quoteName('g.approved') . '= 1')
-            ->andWhere($db->quoteName('g.memberid') . ' IN (' . $userlist . ')');
+            ->andWhere($db->quoteName('g.memberid') . ' IN (' . $userlist . ')')
+            ->group($db->quoteName('g.memberid'));
         $db->setQuery($query);
 
         $allow = [];

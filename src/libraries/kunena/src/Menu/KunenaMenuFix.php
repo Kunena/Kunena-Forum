@@ -170,15 +170,17 @@ abstract class KunenaMenuFix
         foreach (self::$legacy as $itemid) {
             $item  = self::$items[$itemid];
             $db    = Factory::getContainer()->get(DatabaseInterface::class);
-            $table = new Menu($db);
+            $table = new KunenaMenuTable($db);
             $table->load($item->id);
             $data = [
                 'link'   => $item->link,
                 'params' => $item->params,
             ];
 
-            if (!$table->bind($data) || !$table->check() || !$table->store()) {
-                $errors[] = "{$item->route} (#{$item->id}): {$table->getError()}";
+            try {
+                $table->storeOrFail($data);
+            } catch (KunenaException $e) {
+                $errors[] = "{$item->route} (#{$item->id}): {$e->getMessage()}";
             }
         }
 

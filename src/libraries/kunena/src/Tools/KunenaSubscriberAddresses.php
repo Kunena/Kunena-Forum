@@ -147,7 +147,8 @@ class KunenaSubscriberAddresses
         $query  = $db->createQuery()
             ->select($db->quoteName(['u.id', 'u.username', 'u.email', 'u.block']))
             ->from($db->quoteName('#__users', 'u'))
-            ->where($db->quoteName('u.id') . ' IN (' . $topics . ' UNION ' . $cats . ')')
+            // In one list or the other (the same users as IN of the UNION of both, which PhpStorm does not read as SQL).
+            ->where('(' . $db->quoteName('u.id') . ' IN (' . $topics . ') OR ' . $db->quoteName('u.id') . ' IN (' . $cats . '))')
             ->order($db->quoteName('u.id') . ' DESC');
         $rows    = (array) $db->setQuery($query)->loadAssocList();
         $domains = [];

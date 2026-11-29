@@ -32,6 +32,7 @@ use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Exception\KunenaException;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Menu\KunenaMenuHelper;
+use Kunena\Forum\Libraries\Menu\KunenaMenuTable;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 
 /**
@@ -274,7 +275,7 @@ class KunenaModelInstall extends BaseDatabaseModel
         }
 
         $db    = Factory::getContainer()->get(DatabaseInterface::class);
-        $table = new Menu($db);
+        $table = new KunenaMenuTable($db);
         $table->load(['menutype' => 'kunenamenu', 'link' => $menu['link'], 'language' => $parentLanguage]);
         $paramdata = [
             'menu-anchor_title'     => '',
@@ -396,7 +397,7 @@ class KunenaModelInstall extends BaseDatabaseModel
             $params = clone $gparams;
             $params->loadArray($menuitem['params']);
             $db    = Factory::getContainer()->get(DatabaseInterface::class);
-            $table = new Menu($db);
+            $table = new KunenaMenuTable($db);
             $table->load(['menutype' => 'kunenamenu', 'link' => $menuitem['link'], 'language' => $parentLanguage]);
             $data = [
                 'menutype'     => 'kunenamenu',
@@ -415,9 +416,8 @@ class KunenaModelInstall extends BaseDatabaseModel
             ];
             $table->setLocation($parent->id, 'last-child');
 
-            if (!$table->bind($data) || !$table->check() || !$table->store()) {
-                throw new KunenaException($table->getError());
-            }
+            // Throws the reason of the table of Joomla.
+            $table->storeOrFail($data);
 
             if (!$defaultmenu || (isset($menuitem['default']) && $config->defaultPage == $menuitem['default'])) {
                 $defaultmenu = $table->id;
@@ -427,9 +427,8 @@ class KunenaModelInstall extends BaseDatabaseModel
         // Update forum menuitem to point into default page
         $parent->link .= "&defaultmenu={$defaultmenu}";
 
-        if (!$parent->check() || !$parent->store()) {
-            throw new KunenaException($table->getError());
-        }
+        // The reason is the one of the parent item (it read the last submenu item, which was stored).
+        $parent->storeOrFail();
 
         // Finally create alias
         // On a multilingual site every language has its own home item.

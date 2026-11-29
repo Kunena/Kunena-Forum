@@ -68,8 +68,9 @@ class KunenaHighlight
             return $html;
         }
 
-        $skipped = implode(' or ', array_map(static fn ($name) => 'ancestor::' . $name, self::SKIPPED));
-        $texts   = (new DOMXPath($document))->query('.//text()[not(' . $skipped . ')]', $root);
+        // not(a) and not(b), the same as not(a or b): "not(" . $skipped . ")" is not() without an argument to PhpStorm.
+        $skipped = implode(' and ', array_map(static fn ($name) => 'not(ancestor::' . $name . ')', self::SKIPPED));
+        $texts   = (new DOMXPath($document))->query('.//text()[' . $skipped . ']', $root);
 
         foreach (iterator_to_array($texts) as $text) {
             self::mark($text, $pattern);

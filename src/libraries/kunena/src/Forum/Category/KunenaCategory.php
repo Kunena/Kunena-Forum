@@ -685,7 +685,7 @@ class KunenaCategory extends KunenaDatabaseObject
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise
+     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 6.0
      * @throws  Exception
@@ -701,13 +701,13 @@ class KunenaCategory extends KunenaDatabaseObject
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_MODERATION_ERROR_NOT_ADMIN'), 403);
         }
 
-        return;
+        return null;
     }
 
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise
+     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 6.0
      * @throws  Exception
@@ -725,13 +725,13 @@ class KunenaCategory extends KunenaDatabaseObject
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_LIB_CATEGORY_AUTHORISE_FAILED_SUBSCRIPTIONS'), 401);
         }
 
-        return;
+        return null;
     }
 
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise
+     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 6.0
      * @throws  Exception
@@ -745,13 +745,13 @@ class KunenaCategory extends KunenaDatabaseObject
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_POST_ERROR_IS_ALIAS'), 403);
         }
 
-        return;
+        return null;
     }
 
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise
+     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 6.0
      * @throws  Exception
@@ -767,13 +767,13 @@ class KunenaCategory extends KunenaDatabaseObject
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_LIB_CATEGORY_AUTHORISE_FAILED_FAVORITES'), 401);
         }
 
-        return;
+        return null;
     }
 
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise
+     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 6.0
      * @throws  Exception
@@ -789,13 +789,13 @@ class KunenaCategory extends KunenaDatabaseObject
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_POST_NOT_GLOBAL_MODERATOR'), 403);
         }
 
-        return;
+        return null;
     }
 
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise
+     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 6.0
      * @throws  Exception
@@ -807,13 +807,13 @@ class KunenaCategory extends KunenaDatabaseObject
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_POST_ERROR_ANONYMOUS_FORBITTEN'), 401);
         }
 
-        return;
+        return null;
     }
 
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise
+     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 6.0
      * @throws  Exception
@@ -829,13 +829,13 @@ class KunenaCategory extends KunenaDatabaseObject
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_POST_NOT_MODERATOR'), 403);
         }
 
-        return;
+        return null;
     }
 
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise
+     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 6.0
      * @throws  Exception
@@ -854,13 +854,13 @@ class KunenaCategory extends KunenaDatabaseObject
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_POST_ERROR_USER_BANNED_NOACCESS'), 403);
         }
 
-        return;
+        return null;
     }
 
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise
+     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 6.0
      * @throws  Exception
@@ -872,13 +872,13 @@ class KunenaCategory extends KunenaDatabaseObject
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_POST_ERROR_IS_SECTION'), 403);
         }
 
-        return;
+        return null;
     }
 
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise
+     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 6.0
      * @throws  Exception
@@ -895,13 +895,13 @@ class KunenaCategory extends KunenaDatabaseObject
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_LIB_CATEGORY_AUTHORISE_FAILED_POLLS_NOT_ALLOWED'), 403);
         }
 
-        return;
+        return null;
     }
 
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise
+     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 6.0
      * @throws  Exception
@@ -938,12 +938,14 @@ class KunenaCategory extends KunenaDatabaseObject
 
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_NO_ACCESS'), 401);
         }
+
+        return null;
     }
 
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise
+     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 6.0
      * @throws  Exception
@@ -961,13 +963,13 @@ class KunenaCategory extends KunenaDatabaseObject
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_LIB_CATEGORY_AUTHORISE_FAILED_SUBSCRIPTIONS'), 401);
         }
 
-        return;
+        return null;
     }
 
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise
+     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 6.0
      * @throws  Exception
@@ -979,13 +981,13 @@ class KunenaCategory extends KunenaDatabaseObject
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_POST_ERROR_CATEGORY_LOCKED'), 403);
         }
 
-        return;
+        return null;
     }
 
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise
+     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 6.0
      * @throws  Exception
@@ -997,7 +999,7 @@ class KunenaCategory extends KunenaDatabaseObject
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_LIB_CATEGORY_AUTHORISE_FAILED_UPLOAD_NOT_ALLOWED'), 403);
         }
 
-        return;
+        return null;
     }
 
     /**
@@ -1043,7 +1045,7 @@ class KunenaCategory extends KunenaDatabaseObject
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise
+     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 6.0
      */
@@ -1054,7 +1056,7 @@ class KunenaCategory extends KunenaDatabaseObject
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_POLL_NOT_LOGGED'), 401);
         }
 
-        return;
+        return null;
     }
 
     /**
@@ -1980,8 +1982,19 @@ class KunenaCategory extends KunenaDatabaseObject
             ->select($db->quoteName('id'))
             ->from($db->quoteName('#__kunena_topics', 'tt'))
             ->where($db->quoteName('tt.category_id') . ' = ' . $catid)
-            ->where($db->quoteName('tt.last_post_time') . ' < ' . $time . ($skipDeleted ? ' AND ' . $db->quoteName('tt.hold') . ' NOT IN (2, 3)' : '') . ' ' . $where)
+            ->where($db->quoteName('tt.last_post_time') . ' < ' . $time)
             ->order($db->quoteName('tt.last_post_time') . ' ASC');
+
+        if ($skipDeleted) {
+            $query->where($db->quoteName('tt.hold') . ' NOT IN (2, 3)');
+        }
+
+        // The conditions of the caller start with AND: a condition of their own (where() joins them with AND).
+        $where = trim((string) preg_replace('/^\s*AND\b/i', '', $where));
+
+        if ($where !== '') {
+            $query->where($where);
+        }
         $query->setLimit($limit);
 
         return array_map('intval', (array) $db->setQuery($query)->loadColumn());

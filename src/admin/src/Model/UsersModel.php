@@ -341,35 +341,35 @@ class UsersModel extends ListModel
 
         switch ($this->state->get('list.ordering')) {
             case 'id':
-                $query->order('a.id ' . $direction);
+                $query->order($db->escape('a.id ' . $direction));
                 break;
             case 'email':
-                $query->order('a.email ' . $direction);
+                $query->order($db->escape('a.email ' . $direction));
                 break;
             case 'ip':
-                $query->order('ku.ip ' . $direction);
+                $query->order($db->escape('ku.ip ' . $direction));
                 break;
             case 'rank':
-                $query->order('ku.rank ' . $direction);
+                $query->order($db->escape('ku.rank ' . $direction));
                 break;
             case 'signature':
-                $query->order('ku.signature ' . $direction);
+                $query->order($db->escape('ku.signature ' . $direction));
                 break;
             case 'enabled':
-                $query->order('a.block ' . $direction);
+                $query->order($db->escape('a.block ' . $direction));
                 break;
             case 'banned':
-                $query->order('composedBanned ' . $direction);
+                $query->order($db->escape('composedBanned ' . $direction));
                 break;
             case 'moderator':
-                $query->order('ku.moderator ' . $direction);
+                $query->order($db->escape('ku.moderator ' . $direction));
                 break;
             case 'name':
-                $query->order('a.name ' . $direction);
+                $query->order($db->escape('a.name ' . $direction));
                 break;
             case 'username':
             default:
-                $query->order('a.username ' . $direction);
+                $query->order($db->escape('a.username ' . $direction));
         }
 
         return $query;

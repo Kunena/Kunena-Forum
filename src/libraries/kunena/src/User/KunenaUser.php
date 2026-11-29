@@ -586,9 +586,7 @@ class KunenaUser
             }
         }
 
-        if ($this->_config->captcha == '-1') {
-            return false;
-        }
+        return false;
     }
 
     /**

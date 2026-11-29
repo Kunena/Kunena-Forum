@@ -27,7 +27,6 @@ use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Session\Session;
 use Joomla\CMS\Uri\Uri;
-use Joomla\CMS\User\User;
 use Joomla\CMS\User\UserFactoryInterface;
 use Joomla\CMS\User\UserHelper;
 use Joomla\Database\ParameterType;
@@ -62,6 +61,7 @@ use Kunena\Forum\Libraries\User\KunenaAvatarGalleryName;
 use Kunena\Forum\Libraries\User\KunenaAvatarPath;
 use Kunena\Forum\Libraries\User\KunenaBan;
 use Kunena\Forum\Libraries\User\KunenaUser;
+use Kunena\Forum\Libraries\User\KunenaUserAccount;
 use Kunena\Forum\Libraries\User\KunenaUserFollow;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Forum\Libraries\User\KunenaUserIgnore;
@@ -159,7 +159,9 @@ class UserController extends KunenaController
             throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_USER_UNKNOWN'), 404);
         }
 
-        parent::display();
+        // The method says it returns the controller: without the return, PHP stopped with "Return value must be of type
+        // BaseController, none returned" after the page was made.
+        return parent::display();
     }
 
     /**
@@ -329,7 +331,7 @@ class UserController extends KunenaController
     }
 
     /**
-     * @return  array|void
+     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -614,7 +616,7 @@ class UserController extends KunenaController
         }
 
         $username = $this->user->get('username');
-        $user     = new User($this->user->id);
+        $user     = new KunenaUserAccount($this->user->id);
 
         // A new e-mail address follows the rule of the domains of com_users (allowed and refused domains), as the profile of Joomla:
         // the rule is one of the form of Joomla, which Kunena does not use, so an address of a refused domain was saved.
@@ -630,19 +632,10 @@ class UserController extends KunenaController
 
         // Bind the form fields to the user table and save. The user of Joomla says a refusal with false (and its error), not with an
         // exception: an e-mail address of another account, a taken username or an empty name was not saved, and the page said
-        // "Profile saved".
+        // "Profile saved". KunenaUserAccount throws the reason.
         try {
-            if (!$user->bind($post)) {
-                $this->app->enqueueMessage($user->getError() ?: Text::_('COM_KUNENA_PROFILE_ACCOUNT_NOT_SAVED'), 'error');
-
-                return false;
-            }
-
-            if (!$user->save(true)) {
-                $this->app->enqueueMessage($user->getError() ?: Text::_('COM_KUNENA_PROFILE_ACCOUNT_NOT_SAVED'), 'error');
-
-                return false;
-            }
+            $user->bindOrFail($post, Text::_('COM_KUNENA_PROFILE_ACCOUNT_NOT_SAVED'));
+            $user->saveOrFail(true, Text::_('COM_KUNENA_PROFILE_ACCOUNT_NOT_SAVED'));
         } catch (Exception $e) {
             $this->app->enqueueMessage($e->getMessage(), 'error');
 
@@ -1344,7 +1337,8 @@ class UserController extends KunenaController
         $mail->setSubject($mailTitle);
         $mail->setSender([$this->config->email, $mailnamesender]);
         $mail->setBody($mailBody);
-        KunenaEmail::send($mail, [$user->email]);
+
+        return KunenaEmail::send($mail, [$user->email]);
     }
 
     /**
@@ -1414,10 +1408,11 @@ class UserController extends KunenaController
             $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_STOPFORUMSPAM_REPORT_FAILED', $reason), 'error');
 
             return false;
-
         }
+
         $this->app->enqueueMessage(Text::_('COM_KUNENA_STOPFORUMSPAM_REPORT_NO_IP_GIVEN'), 'error');
 
+        return false;
     }
 
     /**

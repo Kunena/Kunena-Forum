@@ -151,7 +151,7 @@ class KunenaAnnouncement extends KunenaDatabaseObject
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise
+     * @return  KunenaExceptionAuthorise|null
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -171,13 +171,13 @@ class KunenaAnnouncement extends KunenaDatabaseObject
 
         }
 
-        return;
+        return null;
     }
 
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise
+     * @return  KunenaExceptionAuthorise|null
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -193,7 +193,7 @@ class KunenaAnnouncement extends KunenaDatabaseObject
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_NO_ACCESS'), 403);
         }
 
-        return;
+        return null;
     }
 
     /**

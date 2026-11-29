@@ -104,5 +104,7 @@ class LogsController extends FormController
             $this->app->enqueueMessage(Text::_('COM_KUNENA_LOG_ENTRIES_DELETED_NOTHING_TO_DELETE'), 'notice');
             $this->setRedirect(KunenaRoute::_($this->baseurl, false));
         }
+
+        return true;
     }
 }

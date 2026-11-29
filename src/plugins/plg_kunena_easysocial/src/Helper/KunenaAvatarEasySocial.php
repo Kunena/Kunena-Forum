@@ -37,6 +37,14 @@ use Kunena\Forum\Libraries\User\KunenaUser;
 class KunenaAvatarEasySocial extends KunenaAvatar
 {
     /**
+     * The large size of an avatar of EasySocial: the value of its constant SOCIAL_AVATAR_LARGE.
+     *
+     * @var    string
+     * @since  Kunena 8.0
+     */
+    private const AVATAR_LARGE = 'large';
+
+    /**
      * @param   Registry  $params  params
      *
      * @since   Kunena 5.0
@@ -90,6 +98,8 @@ class KunenaAvatarEasySocial extends KunenaAvatar
 
         $user = FD::user($user->userid);
 
-        return $user->getAvatar(SOCIAL_AVATAR_LARGE);
+        // The size is a constant of EasySocial, which only EasySocial defines: read by its name, with its value as the default, so
+        // the code does not name a constant which is unknown without EasySocial ("Undefined constant").
+        return $user->getAvatar(\defined('SOCIAL_AVATAR_LARGE') ? \constant('SOCIAL_AVATAR_LARGE') : self::AVATAR_LARGE);
     }
 }

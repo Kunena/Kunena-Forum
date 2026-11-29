@@ -664,6 +664,10 @@ class KunenaView extends HtmlView
         if ($this->app->scope == 'com_kunena') {
             throw new Exception(Text::sprintf('JLIB_APPLICATION_ERROR_LAYOUTFILE_NOT_FOUND', $this->getName() . '/' . $file), 500);
         }
+
+        // Outside of Kunena (a module) a missing file is no output. Without the return, PHP stopped with "Return value must be of
+        // type string, none returned".
+        return '';
     }
 
     /**

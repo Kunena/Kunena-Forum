@@ -16,8 +16,18 @@
 use Joomla\CMS\Language\Text;
 
 /*
- * Variables of the plugin: $messages, $notifications, $attachments, $toId, $toName, $token, $ajax, $emailOn.
+ * The variables of the plugin: Inbox::render() sets them and includes this file.
  */
+
+/** @var int $messages The private messages are on (1) or off (0). */
+/** @var int $notifications The notifications are on (1) or off (0). */
+/** @var int $attachments The files of a message are allowed (1) or not (0). */
+/** @var int $toId The user to whom the form writes a new message, or 0. */
+/** @var string $toName The name of that user, or ''. */
+/** @var string $token The form token of the session. */
+/** @var string $ajax The address of com_ajax of the plugin. */
+/** @var bool $emailOn The user also gets an e-mail of a new message. */
+
 $strings = [
     'empty'   => Text::_('PLG_KUNENA_INBOX_EMPTY'),
     'loading' => Text::_('PLG_KUNENA_INBOX_LOADING'),

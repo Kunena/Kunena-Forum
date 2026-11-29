@@ -20,10 +20,11 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Log\Log;
 use Joomla\CMS\MVC\Controller\AdminController;
-use Joomla\CMS\MVC\Model\BaseDatabaseModel;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Session\Session;
 use Joomla\Utilities\ArrayHelper;
+use Kunena\Forum\Administrator\Model\PluginModel;
+use Kunena\Forum\Libraries\Exception\KunenaException;
 
 /**
  * Kunena Plugins Controller
@@ -94,7 +95,7 @@ class PluginsController extends AdminController
     /**
      * Method to publish a list of items
      *
-     * @return  false
+     * @return  void
      *
      * @throws  Exception
      * @since   12.2
@@ -118,7 +119,7 @@ class PluginsController extends AdminController
             return;
         }
         // Get the model from com_plugins.
-        $model = $this->app->bootComponent('com_plugins')->getMVCFactory()->createModel('Plugin', 'Administrator', ['ignore_request' => true]);
+        $model = $this->getModel();
 
         // Make sure the item ids are integers
         $cid  = ArrayHelper::toInteger($cid);
@@ -164,24 +165,24 @@ class PluginsController extends AdminController
             $this->setMessage(Text::_('COM_KUNENA_PLUGINS_NO_THIRD_PARTIES_EXTENSIONS_FOUND'), 'error');
             $this->setRedirect(Route::_('index.php?option=' . $this->option . '&view=' . $this->viewList . $extensionURL, false));
 
-            return false;
+            return;
         }
 
-        // Publish the items. The model gives false without an exception (no right to change the state, a table error): the
-        // message of success was shown all the same, and the plugin stayed as it was.
-        $published = false;
-
+        // Publish the items. The model of Joomla gave false without an exception (no right to change the state, a table error):
+        // the message of success was shown all the same, and the plugin stayed as it was. The model of Kunena throws its reason.
         try {
-            $published = $model->publish($cids_exist, $value);
-        } catch (Exception $e) {
-            Log::add($e->getMessage(), Log::WARNING, 'jerror');
-        }
-
-        if (!$published) {
-            $this->setMessage($model->getError() ?: Text::_('JERROR_AN_ERROR_HAS_OCCURRED'), 'error');
+            $model->publish($cids_exist, $value);
+        } catch (KunenaException $e) {
+            $this->setMessage($e->getMessage(), 'error');
             $this->setRedirect(Route::_('index.php?option=' . $this->option . '&view=' . $this->viewList . $extensionURL, false));
 
-            return false;
+            return;
+        } catch (Exception $e) {
+            Log::add($e->getMessage(), Log::WARNING, 'jerror');
+            $this->setMessage(Text::_('JERROR_AN_ERROR_HAS_OCCURRED'), 'error');
+            $this->setRedirect(Route::_('index.php?option=' . $this->option . '&view=' . $this->viewList . $extensionURL, false));
+
+            return;
         }
 
         if ($value == 1) {
@@ -218,12 +219,13 @@ class PluginsController extends AdminController
 
         $inc = ($this->getTask() == 'orderup') ? -1 : +1;
 
-        $model  = $this->getModel();
-        $return = $model->reOrder($ids, $inc);
+        $model = $this->getModel();
 
-        if ($return === false) {
+        try {
+            $model->reOrder($ids, $inc);
+        } catch (KunenaException $e) {
             // Reorder failed.
-            $message = Text::sprintf('JLIB_APPLICATION_ERROR_REORDER_FAILED', $model->getError());
+            $message = Text::sprintf('JLIB_APPLICATION_ERROR_REORDER_FAILED', $e->getMessage());
             $this->setRedirect(
                 Route::_('index.php?option=' . $this->option . '&view=' . $this->viewList, false),
                 $message,
@@ -247,16 +249,19 @@ class PluginsController extends AdminController
      * @param   string  $prefix  The class prefix. Optional.
      * @param   array   $config  Configuration array for model. Optional.
      *
-     * @return  BaseDatabaseModel|boolean  Model object on success; otherwise false on failure.
+     * @return  PluginModel  The model of the plugins.
      *
      * @since   Kunena 2.0
      */
     public function getModel($name = 'Plugin', $prefix = 'Administrator', $config = ['ignore_request' => true])
     {
         // The plugins are extensions of Joomla: the model of the plugins of Joomla checks them in and orders them, as it publishes
-        // them. Kunena has no model of a plugin, so the check-in (the toolbar and the lock of a row) stopped with "Call to a
-        // member function checkIn() on false".
-        return $this->app->bootComponent('com_plugins')->getMVCFactory()->createModel($name, $prefix, $config) ?: false;
+        // them (Kunena had no model of a plugin, so the check-in stopped with "Call to a member function checkIn() on false").
+        // The model of Kunena extends it, to throw the reason of a refusal instead of keeping it for getError() (deprecated);
+        // it is made with the factory of com_plugins, which makes its table (booted first: it registers the classes of com_plugins).
+        $factory = $this->app->bootComponent('com_plugins')->getMVCFactory();
+
+        return new PluginModel($config, $factory);
     }
 
     /**
@@ -282,11 +287,11 @@ class PluginsController extends AdminController
         $model = $this->getModel();
 
         // Save the ordering
-        $return = $model->saveOrder($pks, $order);
-
-        if ($return === false) {
+        try {
+            $model->saveOrder($pks, $order);
+        } catch (KunenaException $e) {
             // Reorder failed
-            $message = Text::sprintf('JLIB_APPLICATION_ERROR_REORDER_FAILED', $model->getError());
+            $message = Text::sprintf('JLIB_APPLICATION_ERROR_REORDER_FAILED', $e->getMessage());
             $this->setRedirect(
                 Route::_('index.php?option=' . $this->option . '&view=' . $this->viewList, false),
                 $message,
@@ -319,12 +324,13 @@ class PluginsController extends AdminController
         $cid = $this->input->get('cid', [], 'array');
         $ids = ArrayHelper::toInteger($cid, []);
 
-        $model  = $this->getModel();
-        $return = $model->checkIn($ids);
+        $model = $this->getModel();
 
-        if ($return === false) {
+        try {
+            $model->checkIn($ids);
+        } catch (KunenaException $e) {
             // Checkin failed.
-            $message = Text::sprintf('JLIB_APPLICATION_ERROR_CHECKIN_FAILED', $model->getError());
+            $message = Text::sprintf('JLIB_APPLICATION_ERROR_CHECKIN_FAILED', $e->getMessage());
             $this->setRedirect(
                 Route::_('index.php?option=' . $this->option . '&view=' . $this->viewList, false),
                 $message,

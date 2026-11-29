@@ -39,7 +39,7 @@ class UserSavePasswordRawTest extends UnitTestCase
         $this->assertSame(1, preg_match('/protected function saveUser\(\)[^{]*\{(.*?)\n    \}\n/s', $source, $m));
 
         $raw  = strpos($m[1], "\$post['password']  = \$post_password;");
-        $bind = strpos($m[1], '$user->bind($post)');
+        $bind = strpos($m[1], '$user->bindOrFail($post');
 
         $this->assertNotFalse($raw, 'The raw password replaces the filtered one.');
         $this->assertStringContainsString("\$post['password2'] = \$post_password2;", $m[1]);

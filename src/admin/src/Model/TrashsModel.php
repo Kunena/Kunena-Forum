@@ -242,7 +242,7 @@ class TrashsModel extends ListModel
         $direction = strtoupper((string) $this->getState('list.direction'));
         $direction = \in_array($direction, ['ASC', 'DESC'], true) ? $direction : 'ASC';
         $ordering  = strtoupper((string) $this->getState('list.ordering')) ?: 'ID';
-        $query->order($ordering . ' ' . $direction);
+        $query->order($db->escape($ordering . ' ' . $direction));
 
         return $query;
     }

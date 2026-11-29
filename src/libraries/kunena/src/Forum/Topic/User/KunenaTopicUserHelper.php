@@ -416,19 +416,19 @@ abstract class KunenaTopicUserHelper
                 return 0;
             }
 
-            $where  = 'AND ' . $db->quoteName('m.thread') . ' IN (' . implode(',', $topicids) . ')';
-            $where2 = 'AND ' . $db->quoteName('ut.topic_id') . ' IN (' . implode(',', $topicids) . ')';
+            $where  = [$db->quoteName('m.thread') . ' IN (' . implode(',', $topicids) . ')'];
+            $where2 = [$db->quoteName('ut.topic_id') . ' IN (' . implode(',', $topicids) . ')'];
         } elseif ((int) $topicids) {
-            $where  = 'AND ' . $db->quoteName('m.thread') . '=' . (int) $topicids;
-            $where2 = 'AND ' . $db->quoteName('ut.topic_id') . '=' . (int) $topicids;
+            $where  = [$db->quoteName('m.thread') . '=' . (int) $topicids];
+            $where2 = [$db->quoteName('ut.topic_id') . '=' . (int) $topicids];
         } else {
-            $where  = '';
-            $where2 = '';
+            $where  = [];
+            $where2 = [];
         }
 
         if ($end) {
-            $where .= " AND (" . $db->quoteName('m.thread') . " BETWEEN {$start} AND {$end})";
-            $where2 .= " AND (" . $db->quoteName('ut.topic_id') . " BETWEEN {$start} AND {$end})";
+            $where[]  = $db->quoteName('m.thread') . " BETWEEN {$start} AND {$end}";
+            $where2[] = $db->quoteName('ut.topic_id') . " BETWEEN {$start} AND {$end}";
         }
 
         // Create missing user topics and update post count and last post if there are posts by that user
@@ -445,7 +445,7 @@ abstract class KunenaTopicUserHelper
                          'MAX(IF(' . $db->quoteName('m.id') . ' = ' . $db->quoteName('t.first_post_id') . ',1,0)) AS ' . $db->quoteName('owner'))
             ->from($db->quoteName('#__kunena_messages', 'm'))
             ->leftJoin($db->quoteName('#__kunena_topics', 't') . ' ON ' . $db->quoteName('t.id') . ' = ' . $db->quoteName('m.thread'))
-            ->where($db->quoteName('m.userid') . ' > 0 AND ' . $db->quoteName('m.moved') . ' = 0 ' . $where)
+            ->where(array_merge([$db->quoteName('m.userid') . ' > 0', $db->quoteName('m.moved') . ' = 0'], $where))
             ->group($db->quoteName('m.userid') . ', ' . $db->quoteName('m.thread'));
 
         // Create the base insert statement.
@@ -477,14 +477,15 @@ abstract class KunenaTopicUserHelper
             ->set($db->quoteName('posts') . ' = 0')
             ->set($db->quoteName('last_post_id') . ' = 0')
             ->set($db->quoteName('owner') . ' = 0')
-            ->where($db->quoteName('m.id') . ' IS NULL ' . $where2);
+            ->where(array_merge([$db->quoteName('m.id') . ' IS NULL'], $where2));
         $db->setQuery($query);
         $db->execute();
 
         $rows += $db->getAffectedRows();
 
         // Delete entries that have default values
-        $query = "DELETE ut FROM #__kunena_user_topics AS ut WHERE ut.posts=0 AND ut.owner=0 AND ut.favorite=0 AND ut.subscribed=0 AND ut.params='' {$where2}";
+        $deleted = implode(' AND ', array_merge(["ut.posts=0", "ut.owner=0", "ut.favorite=0", "ut.subscribed=0", "ut.params=''"], $where2));
+        $query   = "DELETE ut FROM #__kunena_user_topics AS ut WHERE {$deleted}";
 
         $db->setQuery($query);
         $db->execute();

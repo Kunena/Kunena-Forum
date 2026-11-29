@@ -361,7 +361,7 @@ abstract class KunenaAttachmentHelper
         $query->select('*')
             ->from($db->quoteName('#__kunena_attachments'))
             ->where($db->quoteName('userid') . ' = ' . $db->quote($user->userid))
-            ->order($db->quoteName('id') . $orderby);
+            ->order($db->escape('id' . $orderby));
         $query->setLimit($params['limit']);
         $db->setQuery($query);
 

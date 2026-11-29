@@ -26,7 +26,7 @@ class ModelOptionTest extends UnitTestCase
 {
     /**
      * The model classes of the backend and of the site. The model of the configuration is no model of the database of Joomla and
-     * has no component.
+     * has no component. The model of a plugin extends the one of com_plugins, whose rights and events it keeps.
      */
     public static function models(): array
     {
@@ -37,7 +37,7 @@ class ModelOptionTest extends UnitTestCase
             foreach (glob("$root/src/$folder/src/Model/*Model.php") as $file) {
                 $name = basename($file, '.php');
 
-                if ($name !== 'ConfigModel') {
+                if ($name !== 'ConfigModel' && $name !== 'PluginModel') {
                     $models["$folder $name"] = [$namespace . $name];
                 }
             }

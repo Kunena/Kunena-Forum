@@ -1232,7 +1232,9 @@ abstract class KunenaCategoryHelper
         foreach (array_chunk($categoryIds, $batchSize) as $batch) {
             // Batch only contains integers (array_map('intval')), safe to inline
             $categoryList = implode(',', $batch);
-            $categories   = 'AND t.category_id IN (' . $categoryList . ')';
+            // A whole condition, after an AND of the query: a text which starts with AND, glued after a condition, is no SQL to
+            // PhpStorm.
+            $categories   = 't.category_id IN (' . $categoryList . ')';
 
             $subQuerySelect = "SELECT t.category_id AS id, COUNT( * ) AS numTopics, SUM( t.posts ) AS numPosts, t2.id as last_topic_id
 					FROM " . $db->quoteName('#__kunena_topics') . " AS t INNER JOIN (SELECT MAX(t.id) AS id, t.category_id, t.last_post_time
@@ -1245,13 +1247,13 @@ abstract class KunenaCategoryHelper
 										WHERE temp.last_post_time = t.last_post_time
 										AND t.hold = 0
 										AND t.moved_id = 0
-										{$categories}
+										AND {$categories}
 										AND t.category_id=temp.category_id
 										GROUP BY t.category_id, t.last_post_time
 										) AS t2 ON t2.category_id=t.category_id
 					WHERE t.hold =0
 					AND t.moved_id =0
-					{$categories}
+					AND {$categories}
 					GROUP BY t.category_id";
 
             // Update category post count and last post info on categories which have published topics

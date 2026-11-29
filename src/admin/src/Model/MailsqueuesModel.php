@@ -166,19 +166,19 @@ class MailsqueuesModel extends ListModel
 
         switch ($this->state->get('list.ordering')) {
             case 'subject':
-                $query->order('a.subject ' . $direction);
+                $query->order($db->escape('a.subject ' . $direction));
                 break;
             case 'messageId':
-                $query->order('a.messageId ' . $direction);
+                $query->order($db->escape('a.messageId ' . $direction));
                 break;
             case 'categoryName':
-                $query->order('a.categoryName ' . $direction);
+                $query->order($db->escape('a.categoryName ' . $direction));
                 break;
             case 'send':
-                $query->order('a.send ' . $direction);
+                $query->order($db->escape('a.send ' . $direction));
                 break;
             default:
-                $query->order('a.id ' . $direction);
+                $query->order($db->escape('a.id ' . $direction));
         }
 
         return $query;

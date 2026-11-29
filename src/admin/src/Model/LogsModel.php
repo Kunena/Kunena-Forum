@@ -403,31 +403,31 @@ class LogsModel extends ListModel
 
         switch ($this->state->get('list.ordering')) {
             case 'id':
-                $query->order('kl.id ' . $direction);
+                $query->order($db->escape('kl.id ' . $direction));
                 break;
             case 'time':
-                $query->order('kl.time ' . $direction);
+                $query->order($db->escape('kl.time ' . $direction));
                 break;
             case 'type':
-                $query->order('kl.type ' . $direction);
+                $query->order($db->escape('kl.type ' . $direction));
                 break;
             case 'operation':
-                $query->order('kl.operation ' . $direction);
+                $query->order($db->escape('kl.operation ' . $direction));
                 break;
             case 'user':
-                $query->order('user_username ' . $direction);
+                $query->order($db->escape('user_username ' . $direction));
                 break;
             case 'category':
-                $query->order('category_name ' . $direction);
+                $query->order($db->escape('category_name ' . $direction));
                 break;
             case 'topic':
-                $query->order('topic_subject ' . $direction);
+                $query->order($db->escape('topic_subject ' . $direction));
                 break;
             case 'target_user':
-                $query->order('targetuser_username ' . $direction);
+                $query->order($db->escape('targetuser_username ' . $direction));
                 break;
             case 'ip':
-                $query->order('kl.ip ' . $direction);
+                $query->order($db->escape('kl.ip ' . $direction));
                 break;
         }
 

@@ -480,7 +480,7 @@ class KunenaTopic extends KunenaDatabaseObject
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|void
+     * @return  KunenaExceptionAuthorise|null
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -492,13 +492,13 @@ class KunenaTopic extends KunenaDatabaseObject
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_POST_ERROR_ANONYMOUS_FORBITTEN'), 401);
         }
 
-        return;
+        return null;
     }
 
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|void
+     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 6.0
      */
@@ -509,13 +509,13 @@ class KunenaTopic extends KunenaDatabaseObject
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_NO_ACCESS'), 403);
         }
 
-        return;
+        return null;
     }
 
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|void
+     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 6.0
      */
@@ -526,7 +526,7 @@ class KunenaTopic extends KunenaDatabaseObject
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_NO_ACCESS'), 403);
         }
 
-        return;
+        return null;
     }
 
     /**
@@ -534,7 +534,7 @@ class KunenaTopic extends KunenaDatabaseObject
      *
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|void
+     * @return  KunenaExceptionAuthorise|null
      *
      * @throws  Exception
      * @since   Kunena 8.0
@@ -545,13 +545,13 @@ class KunenaTopic extends KunenaDatabaseObject
             return new KunenaExceptionAuthorise(Text::sprintf('COM_KUNENA_POST_ERROR_TOPIC_INACTIVE', $this->getInactiveLockDays()), 403);
         }
 
-        return;
+        return null;
     }
 
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|void
+     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 6.0
      */
@@ -562,13 +562,13 @@ class KunenaTopic extends KunenaDatabaseObject
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_NO_ACCESS'), 403);
         }
 
-        return;
+        return null;
     }
 
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|void
+     * @return  KunenaExceptionAuthorise|null
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -582,13 +582,13 @@ class KunenaTopic extends KunenaDatabaseObject
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_LIB_TOPIC_AUTHORISE_FAILED_ONGOING_POLL'), 403);
         }
 
-        return;
+        return null;
     }
 
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|void
+     * @return  KunenaExceptionAuthorise|null
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -607,7 +607,7 @@ class KunenaTopic extends KunenaDatabaseObject
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_POST_NOT_MODERATOR'), 403);
         }
 
-        return;
+        return null;
     }
 
     /**
@@ -615,7 +615,7 @@ class KunenaTopic extends KunenaDatabaseObject
      *
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|bool
+     * @return  KunenaExceptionAuthorise|bool|null
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -633,13 +633,13 @@ class KunenaTopic extends KunenaDatabaseObject
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_POST_ERROR_DELETE_REPLY_AFTER'), 403);
         }
 
-        return;
+        return null;
     }
 
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|void
+     * @return  KunenaExceptionAuthorise|null
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -653,7 +653,7 @@ class KunenaTopic extends KunenaDatabaseObject
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_LIB_TOPIC_AUTHORISE_FAILED_NO_POLL'), 404);
         }
 
-        return;
+        return null;
     }
 
     /**
@@ -674,7 +674,7 @@ class KunenaTopic extends KunenaDatabaseObject
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|void
+     * @return  KunenaExceptionAuthorise|null
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -694,7 +694,7 @@ class KunenaTopic extends KunenaDatabaseObject
 
         // The author reads his own topic while it waits for approval.
         if ($this->hold == 1 && $this->isUnapprovedOf($user)) {
-            return;
+            return null;
         }
 
         if ($this->hold) {
@@ -710,13 +710,13 @@ class KunenaTopic extends KunenaDatabaseObject
             }
         }
 
-        return;
+        return null;
     }
 
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|void
+     * @return  KunenaExceptionAuthorise|null
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -728,13 +728,13 @@ class KunenaTopic extends KunenaDatabaseObject
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_POST_ERROR_TOPIC_LOCKED'), 403);
         }
 
-        return;
+        return null;
     }
 
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|void
+     * @return  KunenaExceptionAuthorise|null
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -782,7 +782,7 @@ class KunenaTopic extends KunenaDatabaseObject
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_LIB_TOPIC_AUTHORISE_FAILED_VOTE_POLL_EXPIRED'), 403);
         }
 
-        return;
+        return null;
     }
 
     /**
@@ -2831,16 +2831,19 @@ class KunenaTopic extends KunenaDatabaseObject
     {
         $db = $this->_db;
 
+        // GROUP BY instead of SELECT DISTINCT (the same rows): the query of Joomla has no distinct(), and "DISTINCT x" in select() is no column.
         $authors = $db->createQuery()
-            ->select('DISTINCT ' . $db->quoteName('userid'))
+            ->select($db->quoteName('userid'))
             ->from($db->quoteName('#__kunena_messages'))
             ->where($db->quoteName('thread') . ' = ' . (int) $this->id)
-            ->where($db->quoteName('userid') . ' > 0');
+            ->where($db->quoteName('userid') . ' > 0')
+            ->group($db->quoteName('userid'));
 
         $users = $db->createQuery()
-            ->select('DISTINCT ' . $db->quoteName('user_id'))
+            ->select($db->quoteName('user_id'))
             ->from($db->quoteName('#__kunena_user_topics'))
-            ->where($db->quoteName('topic_id') . ' = ' . (int) $this->id);
+            ->where($db->quoteName('topic_id') . ' = ' . (int) $this->id)
+            ->group($db->quoteName('user_id'));
 
         try {
             $ids = array_merge((array) $db->setQuery($authors)->loadColumn(), (array) $db->setQuery($users)->loadColumn());

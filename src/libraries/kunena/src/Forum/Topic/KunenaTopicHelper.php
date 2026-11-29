@@ -787,13 +787,13 @@ abstract class KunenaTopicHelper
                 return 0;
             }
 
-            $threads = 'AND ' . $db->quoteName('m.thread') . ' IN (' . implode(',', $ids) . ')';
-            $empty   = 'AND ' . $db->quoteName('tt.id') . ' IN (' . implode(',', $ids) . ')';
+            $threads = [$db->quoteName('m.thread') . ' IN (' . implode(',', $ids) . ')'];
+            $empty   = [$db->quoteName('tt.id') . ' IN (' . implode(',', $ids) . ')'];
         } elseif ((int) $ids) {
-            $threads = 'AND ' . $db->quoteName('m.thread') . ' = ' . $db->quote((int) $ids);
-            $empty   = 'AND ' . $db->quoteName('tt.id') . ' = ' . $db->quote((int) $ids);
+            $threads = [$db->quoteName('m.thread') . ' = ' . $db->quote((int) $ids)];
+            $empty   = [$db->quoteName('tt.id') . ' = ' . $db->quote((int) $ids)];
         } else {
-            $threads = $empty = '';
+            $threads = $empty = [];
         }
 
         if ($end) {
@@ -801,9 +801,9 @@ abstract class KunenaTopicHelper
                 $start = 1;
             }
 
-            $topics = " AND (" . $db->quoteName('tt.id') . " BETWEEN {$start} AND {$end})";
+            $topics = [$db->quoteName('tt.id') . " BETWEEN {$start} AND {$end}"];
         } else {
-            $topics = '';
+            $topics = [];
         }
 
         // Mark all empty topics as deleted
@@ -825,7 +825,7 @@ abstract class KunenaTopicHelper
             ->set($db->quoteName('tt.last_post_guest_name') . ' =  \'\'')
             // The topics by their own id: a topic without messages has no m.thread, so the condition on m.thread found none of
             // them when the recount had a list of topics (the purge of the trash), and they kept their old posts and last post.
-            ->where($db->quoteName('tt.moved_id') . '=0 AND ' . $db->quoteName('tt.hold') . '!=4 AND ' . $db->quoteName('m.id') . ' IS NULL ' . $topics . ' ' . $empty);
+            ->where(array_merge([$db->quoteName('tt.moved_id') . '=0', $db->quoteName('tt.hold') . '!=4', $db->quoteName('m.id') . ' IS NULL'], $topics, $empty));
         $db->setQuery($query);
 
         try {
@@ -847,14 +847,14 @@ abstract class KunenaTopicHelper
             ]
         )
             ->from($db->quoteName('#__kunena_messages', 'm'))
-            ->where($db->quoteName('m.hold') . ' IN (0,1) ' . $threads)
+            ->where(array_merge([$db->quoteName('m.hold') . ' IN (0,1)'], $threads))
             ->group($db->quoteName('m.thread'));
 
         $query = $db->createQuery();
         $query->update($db->quoteName('#__kunena_topics', 'tt'))
             ->join('INNER', '(' . $subQuery . ') AS ' . $db->quoteName('c') . ' ON ' . $db->quoteName('tt.id') . ' = ' . $db->quoteName('c.thread'))
             ->set($db->quoteName('tt.hold') . ' = ' . $db->quoteName('c.hold'))
-            ->where($db->quoteName('tt.moved_id') . ' = 0 ' . $topics)
+            ->where(array_merge([$db->quoteName('tt.moved_id') . ' = 0'], $topics))
             // A deleted topic keeps the replies which wait for approval as they were (they come back with the topic): they do not
             // bring it back. The recount made such a topic "waiting for approval" again, with the reply as its first post.
             ->where('NOT (' . $db->quoteName('tt.hold') . ' IN (2,3) AND ' . $db->quoteName('c.hold') . ' = 1)');
@@ -884,7 +884,7 @@ abstract class KunenaTopicHelper
         )
             ->from($db->quoteName('#__kunena_messages', 'm'))
             ->leftJoin($db->quoteName('#__kunena_attachments', 'a') . ' ON ' . $db->quoteName('m.id') . ' = ' . $db->quoteName('a.mesid'))
-            ->where($db->quoteName('m.moved') . ' = 0 ' . $threads)
+            ->where(array_merge([$db->quoteName('m.moved') . ' = 0'], $threads))
             ->group([$db->quoteName('m.thread'), $db->quoteName('m.hold')]);
 
         $query = $db->createQuery();
@@ -908,7 +908,7 @@ abstract class KunenaTopicHelper
             ->set($db->quoteName('tt.last_post_userid') . ' = ' . $db->quoteName('mmax.userid'))
             ->set($db->quoteName('tt.last_post_message') . ' = ' . $db->quoteName('tmax.message'))
             ->set($db->quoteName('tt.last_post_guest_name') . ' = ' . $db->quoteName('mmax.name'))
-            ->where($db->quoteName('tt.moved_id') . ' = 0 ' . $topics);
+            ->where(array_merge([$db->quoteName('tt.moved_id') . ' = 0'], $topics));
         $db->setQuery($query);
 
         try {

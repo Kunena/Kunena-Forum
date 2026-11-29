@@ -880,6 +880,10 @@ class KunenaTemplate
 
             return $label;
         }
+
+        // The labels file is missing or broken (false): an empty label. Without the return, PHP stopped with "Return value must be
+        // of type StdClass, none returned".
+        return $this->getEmptyLabel();
     }
 
     /**
@@ -1232,6 +1236,20 @@ HTML;
         }
 
         return $xml;
+    }
+
+    /**
+     * A label without any data, returned when the labels cannot be read or are off
+     *
+     * @return StdClass
+     * @since Kunena 8.0
+     */
+    private function getEmptyLabel(): StdClass
+    {
+        $label            = $this->getEmptyIcon();
+        $label->labeltype = '';
+
+        return $label;
     }
 
     /**
@@ -2120,6 +2138,9 @@ HTML;
 
             return $this->get_xml_label($xml, $id, $topicicontype);
         }
+
+        // The labels are off (the layouts do not ask then): an empty label.
+        return $this->getEmptyLabel();
     }
 
     /**

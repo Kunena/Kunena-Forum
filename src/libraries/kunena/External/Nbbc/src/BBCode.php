@@ -821,7 +821,7 @@ class BBCode {
 
         // Check for anything that does *not* have a colon in it before the first
         // slash or question mark or #; that indicates a local file relative to us.
-        if (preg_match("/^[^:]+([\\/\\\\?#][^\\r\\n]*)?$/D", $string)) {
+        if (preg_match('/^[^:]+([\/\\\\?#][^\r\n]*)?$/D', $string)) {
             return true;
         }
 
@@ -869,7 +869,7 @@ class BBCode {
 
         // Check for anything that does *not* have a colon in it before the first
         // slash or question mark or #; that indicates a local file relative to us.
-        if (preg_match("/^[^:]+([\\/\\\\?#][^\\r\\n]*)?$/D", $string)) {
+        if (preg_match('/^[^:]+([\/\\\\?#][^\r\n]*)?$/D', $string)) {
             return true;
         }
 

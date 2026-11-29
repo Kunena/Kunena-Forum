@@ -30,8 +30,10 @@ if ($this->config->showKarma) {
     $canseekarma = $user->canSeeKarma();
 }
 
-$rankImage    = $user->getRank($this->category_id, 'image');
-$rankTitle    = $user->getRank($this->category_id, 'title');
+// The rank is a statistic of the user ("Show User Statistics": the posts and the type of the user), as the profile and its summary
+// show it: the box of the messages showed it with the option off.
+$rankImage    = $show ? $user->getRank($this->category_id, 'image') : null;
+$rankTitle    = $show ? $user->getRank($this->category_id, 'title') : null;
 $personalText = $user->getPersonalText();
 ?>
 <ul class="unstyled center profilebox">

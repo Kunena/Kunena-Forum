@@ -184,31 +184,31 @@ class LogsModel extends ListModel
         $group = [];
 
         if ($this->getUserStateFromRequest($this->context . '.group.type', 'group_type', false, 'bool')) {
-            $group['type'] = 'a.type';
+            $group['type'] = 'kl.type';
         }
 
         if ($this->getUserStateFromRequest($this->context . '.group.user', 'group_user', false, 'bool')) {
-            $group['user'] = 'a.user_id';
+            $group['user'] = 'kl.user_id';
         }
 
         if ($this->getUserStateFromRequest($this->context . '.group.category', 'group_category', false, 'bool')) {
-            $group['category'] = 'a.category_id';
+            $group['category'] = 'kl.category_id';
         }
 
         if ($this->getUserStateFromRequest($this->context . '.group.topic', 'group_topic', false, 'bool')) {
-            $group['topic'] = 'a.topic_id';
+            $group['topic'] = 'kl.topic_id';
         }
 
         if ($this->getUserStateFromRequest($this->context . '.group.target_user', 'group_target_user', false, 'bool')) {
-            $group['target_user'] = 'a.target_user';
+            $group['target_user'] = 'kl.target_user';
         }
 
         if ($this->getUserStateFromRequest($this->context . '.group.ip', 'group_ip', false, 'bool')) {
-            $group['ip'] = 'a.ip';
+            $group['ip'] = 'kl.ip';
         }
 
         if ($this->getUserStateFromRequest($this->context . '.group.operation', 'group_operation', false, 'bool')) {
-            $group['operation'] = 'a.operation';
+            $group['operation'] = 'kl.operation';
         }
 
         $this->setState('group', $group);
@@ -296,6 +296,14 @@ class LogsModel extends ListModel
 
         // Join over the topics for the linked topic
         $query->join('LEFT', $db->quoteName('#__kunena_topics', 'kt') . ' ON kt.id = kl.topic_id');
+
+        // Grouped by the chosen columns, with the number of the entries of each group (the template shows the count and those
+        // columns): the choice was kept but the list was not grouped, so the count was 0 and every other column empty.
+        $group = (array) $this->getState('group');
+
+        if ($group) {
+            $query->select('COUNT(*) AS ' . $db->quoteName('count'))->group(array_values($group));
+        }
 
         // Filter by search.
         $search = $this->getState('filter.search');

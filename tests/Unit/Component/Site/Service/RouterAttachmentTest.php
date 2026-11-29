@@ -114,6 +114,19 @@ class RouterAttachmentTest extends UnitTestCase
         $this->assertSame(['view' => 'attachment', 'id' => 12, 'thumb' => 1, 'format' => 'raw'], $this->parse(['attachment', '12', 'thumb']));
     }
 
+    /**
+     * Only the thumbnail and the download: any word after the id of the attachment became a variable of the request
+     * (attachment/5/Itemid, attachment/5/option, attachment/5/tmpl).
+     */
+    public function testAnotherWordAfterTheIdIsNoVariable(): void
+    {
+        foreach (['Itemid', 'option', 'tmpl', 'limit'] as $word) {
+            $this->assertSame(['view' => 'attachment', 'id' => 12, 'format' => 'raw'], $this->parse(['attachment', '12', $word]), $word);
+        }
+
+        $this->assertSame(['view' => 'attachment', 'id' => 12, 'download' => 1, 'format' => 'raw'], $this->parse(['attachment', '12', 'download']));
+    }
+
     public function testTheAddressOfAnAttachmentIsWritten(): void
     {
         [$segments, $query] = $this->build(['option' => 'com_kunena', 'view' => 'attachment', 'id' => 12, 'format' => 'raw']);

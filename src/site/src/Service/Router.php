@@ -673,7 +673,9 @@ class Router extends RouterView
                 $vars['id'] = (int) $segment;
                 $segment    = array_shift($segments);
 
-                if ($segment) {
+                // Only the thumbnail and the download: any word of the address became a variable of the request
+                // (attachment/5/Itemid, attachment/5/option, attachment/5/tmpl...).
+                if (\in_array($segment, ['thumb', 'download'], true)) {
                     $vars[$segment] = 1;
                 }
 

@@ -129,9 +129,11 @@ class KunenaBanReview
                 ->where($db->quoteName('role') . ' = 1')->whereIn($db->quoteName('user_id'), $users);
             $mods = (array) $db->setQuery($query)->loadColumn();
 
+            // Above 0: a subscription of a topic which has had its e-mail is 2 (the next one comes after a visit), and it was not
+            // counted, so the ban was not listed and the clean-up of the review did not reach it.
             foreach (['#__kunena_user_categories', '#__kunena_user_topics'] as $table) {
                 $query = $db->createQuery()->select('DISTINCT ' . $db->quoteName('user_id'))->from($db->quoteName($table))
-                    ->where($db->quoteName('subscribed') . ' = 1')->whereIn($db->quoteName('user_id'), $users);
+                    ->where($db->quoteName('subscribed') . ' > 0')->whereIn($db->quoteName('user_id'), $users);
                 $subs = array_merge($subs, (array) $db->setQuery($query)->loadColumn());
             }
 

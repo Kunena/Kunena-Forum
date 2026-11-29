@@ -220,10 +220,18 @@ class TopicItemDisplay extends KunenaControllerDisplay
             $this->message = KunenaMessageHelper::get($this->topic->first_post_id);
         }
 
-        // Load also category (prefer the URI variable if available).
+        // Load also category (prefer the URI variable if available). A category of the address which the user may not read, or
+        // which is gone (an old link to a topic which was moved since: a bookmark, an e-mail), leads to the topic in its own
+        // category: the page was an error (404 or 403) for a topic which the user may read.
+        $oldCategory = false;
+
         if ($catid && $catid != $this->topic->category_id) {
             $this->category = KunenaCategoryHelper::get($catid);
-            $this->category->tryAuthorise();
+
+            if (!$this->category->isAuthorised('read')) {
+                $this->category = $this->topic->getCategory();
+                $oldCategory    = true;
+            }
         } else {
             $this->category = $this->topic->getCategory();
         }
@@ -238,7 +246,8 @@ class TopicItemDisplay extends KunenaControllerDisplay
             // Also when the topic of the address is not the topic of the message (the message was split into another topic since):
             // the other topic was shown under the address of the old one, and the links of its pages went to the old topic.
             if (
-                $this->message->thread != $this->topic->id
+                $oldCategory
+                || $this->message->thread != $this->topic->id
                 || ($mesid && $id && $id != $this->topic->id)
                 || ($this->topic->category_id != $this->category->id && !isset($channels[$this->topic->category_id]))
             ) {

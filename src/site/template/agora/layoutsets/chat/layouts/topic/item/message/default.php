@@ -34,7 +34,8 @@ $topicStarter = $this->message->userid > 0 && $this->topic->first_post_userid ==
 $own          = $this->me->exists() && $this->message->userid == $this->me->userid;
 $quick        = $this->ktemplate->params->get('quick');
 $avatar       = $this->profile->getAvatarImage($this->ktemplate->params->get('avatarType'), 'thumb');
-$rank         = $this->profile->exists() ? (string) $this->profile->getRank($this->category->id, 'title') : '';
+// The rank is a statistic of the user ("Show User Statistics"), as the profile box of Aurelia shows it.
+$rank         = $this->profile->exists() && $this->config->showUserStats ? (string) $this->profile->getRank($this->category->id, 'title') : '';
 ?>
 <div class="agora-chat message<?php echo $own ? ' agora-chat-own' : ''; ?>">
     <div class="agora-chat-avatar">

@@ -361,9 +361,12 @@ abstract class KunenaDatabaseObject
             throw new Exception($e->getMessage());
         }
 
-        // Store the data, the store() method from Joomla\CMS\Table\Table return only boolean and not exception.
+        // Store the data, the store() method from Joomla\CMS\Table\Table return only boolean and not exception: a refusal was a save
+        // all the same (the object loaded itself again and told the plugins that it was saved).
         try {
-            $table->store();
+            if (!$table->store()) {
+                return $this->_saving = false;
+            }
         } catch (Exception $e) {
             throw new KunenaException($e->getMessage());
         }

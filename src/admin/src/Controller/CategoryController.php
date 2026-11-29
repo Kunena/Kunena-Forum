@@ -660,6 +660,15 @@ class CategoryController extends KunenaController
         $db->setQuery($query);
         $result = (int) $db->loadResult();
 
+        // Also the check of the save (KunenaCategory::checkAlias()), on the alias as the save makes it: the names of the views
+        // and the layouts are reserved, and an old alias of another category is taken. Only the column was looked at, so the
+        // form said "free" and the save refused the alias.
+        $safe = KunenaRoute::stringURLSafe((string) $alias);
+
+        if (!$result && $safe !== '' && KunenaCategoryHelper::get($catid)->checkAlias($safe) === false) {
+            $result = 1;
+        }
+
         if ($result) {
             $response['msg'] = 0;
         } else {

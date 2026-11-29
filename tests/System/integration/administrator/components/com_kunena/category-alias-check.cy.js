@@ -26,7 +26,8 @@ describe('Kunena backend categories: the alias check of a new category', () => {
   });
 
   afterEach(() => {
-    cy.task('queryDB', `DELETE FROM #__kunena_aliases WHERE alias = 'cypress-alias-taken-${stamp}'`);
+    // The aliases of the tests, also when one failed.
+    cy.task('queryDB', `DELETE FROM #__kunena_aliases WHERE alias IN ('cypress-alias-taken-${stamp}', 'cypress-alias-old-${stamp}')`);
     cy.then(() => {
       if (ids.category) {
         cy.task('queryDB', `DELETE FROM #__kunena_categories WHERE id = ${ids.category}`);
@@ -51,5 +52,17 @@ describe('Kunena backend categories: the alias check of a new category', () => {
     saveButtons().each(($button) => {
       expect($button.prop('disabled'), $button.attr('class')).to.eq(false);
     });
+  });
+
+  // The check is the one of the save (KunenaCategory::checkAlias()): the name of a view of the forum is reserved, and an old
+  // alias of another category is taken. The check only looked at the aliases of the categories, said "free", and the save then
+  // refused the alias.
+  it('says that the name of a view and an old alias of another category are taken', () => {
+    const answer = (alias) => cy.request(`${admin}&task=category.chkaliases&format=json&alias=${encodeURIComponent(alias)}&catid=0`).its('body').then((body) => (typeof body === 'string' ? JSON.parse(body) : body).msg);
+
+    cy.task('queryDB', `INSERT INTO #__kunena_aliases (alias, type, item, state) VALUES ('cypress-alias-old-${stamp}', 'catid', ${ids.category}, 0)`);
+    answer('topics').should('eq', 0);
+    answer(`cypress-alias-old-${stamp}`).should('eq', 0);
+    answer(`cypress-alias-free-${stamp}`).should('eq', 1);
   });
 });

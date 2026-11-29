@@ -41,6 +41,7 @@ describe('Kunena avatars: the gallery lists and saves its pictures', () => {
     cy.task('deleteRelativePath', `${gallery}/ci-root.png`);
     cy.task('deleteRelativePath', `${gallery}/ci-gallery-a`);
     cy.task('deleteRelativePath', `${gallery}/ci-gallery-b`);
+    cy.task('deleteRelativePath', `media/kunena/avatars/users/avatar${user.id}.png`);
     cy.then(() => cy.kunena_setOption('allowAvatarGallery', old.setting ?? null));
     cy.then(() => cy.task('queryDB', `UPDATE #__kunena_users SET avatar = ${old.avatar === null ? 'NULL' : `'${old.avatar}'`} WHERE userid = ${user.id}`));
   });
@@ -103,5 +104,18 @@ describe('Kunena avatars: the gallery lists and saves its pictures', () => {
     avatar().should('eq', '');
     save('gallery/ci-root.png');
     avatar().should('eq', 'gallery/ci-root.png');
+  });
+
+  // A picture of the gallery instead of an uploaded avatar: the uploaded file of the user goes (as with a new upload), it stayed in
+  // the folder of the avatars for good.
+  it('deletes the uploaded avatar which a picture of the gallery replaces', () => {
+    const upload = `media/kunena/avatars/users/avatar${user.id}.png`;
+
+    cy.task('copyRelativeFile', { source: 'media/kunena/avatars/nophoto.png', destination: upload });
+    cy.task('queryDB', `UPDATE #__kunena_users SET avatar = 'users/avatar${user.id}.png' WHERE userid = ${user.id}`);
+    cy.doFrontendLogin(user.name, user.password, false);
+    save('gallery/ci-root.png');
+    avatar().should('eq', 'gallery/ci-root.png');
+    cy.request({ url: `/${upload}`, failOnStatusCode: false }).its('status').should('eq', 404);
   });
 });

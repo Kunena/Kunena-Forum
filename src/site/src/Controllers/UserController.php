@@ -786,6 +786,12 @@ class UserController extends KunenaController
             && KunenaAvatarGalleryName::isAvatar($avatar_gallery)
             && is_file(KPATH_MEDIA . '/avatars/' . $avatar_gallery)
         ) {
+            // The uploaded avatar of the user goes, as with a new upload: it stayed in the folder of the avatars (and its resized
+            // copies) for good. deleteOldAvatars() deletes only an upload of this user, never a picture of the gallery.
+            if ($user->avatar !== $avatar_gallery) {
+                $this->deleteOldAvatars($user);
+            }
+
             $user->avatar = $avatar_gallery;
         }
     }

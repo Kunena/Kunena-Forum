@@ -1301,7 +1301,11 @@ class KunenaTopic extends KunenaDatabaseObject
             $mesid = $this->lastread;
         }
 
-        if ($this->moved_id || !KunenaUserHelper::getMyself()->isModerator($this->getCategory())) {
+        // The short cuts count the published posts ($this->posts): not for a user who sees his own messages which wait for approval
+        // in the topic too (KunenaMessageHelper::getLocation() counts them), the first and the last post were on another page.
+        $me = KunenaUserHelper::getMyself();
+
+        if (($this->moved_id || !$me->isModerator($this->getCategory())) && !($me->exists() && $this->hasUnapprovedOf((int) $me->userid))) {
             if ($mesid == 'first' || $mesid == $this->first_post_id) {
                 return $direction == 'asc' ? 0 : $this->posts - 1;
             }
@@ -1323,6 +1327,44 @@ class KunenaTopic extends KunenaDatabaseObject
         }
 
         return KunenaMessageHelper::getLocation($mesid, $direction, $hold);
+    }
+
+    /**
+     * Has the user messages in the topic which wait for approval (he sees them on the page of the topic)?
+     *
+     * @param   int  $userid  The user.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    public function hasUnapprovedOf(int $userid): bool
+    {
+        static $known = [];
+
+        if ($userid <= 0 || !$this->id) {
+            return false;
+        }
+
+        $key = $this->id . ':' . $userid;
+
+        if (!isset($known[$key])) {
+            $db    = Factory::getContainer()->get('DatabaseDriver');
+            $query = $db->createQuery()
+                ->select('COUNT(*)')
+                ->from($db->quoteName('#__kunena_messages'))
+                ->where($db->quoteName('thread') . ' = ' . (int) $this->id)
+                ->where($db->quoteName('hold') . ' = 1')
+                ->where($db->quoteName('userid') . ' = ' . $userid);
+
+            try {
+                $known[$key] = (int) $db->setQuery($query)->loadResult() > 0;
+            } catch (Exception $e) {
+                $known[$key] = false;
+            }
+        }
+
+        return $known[$key];
     }
 
     /**

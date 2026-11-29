@@ -401,12 +401,18 @@ abstract class KunenaMessageHelper
             $direction = KunenaUserHelper::getMyself()->getMessageOrdering();
         }
 
+        // The own messages of the user which wait for approval: the page of the topic shows them to him (filterByHoldOrOwnUnapproved()),
+        // so they are counted for him too. They were not, and the link of a message of a topic with one of them opened a page before
+        // the page of the message (a topic which waits for approval: every message of its author was on the first page).
+        $own = 0;
+
         if (!$hold) {
             $me           = KunenaUserHelper::getMyself();
             $mes_instance = self::get($mesid);
 
             if ($mes_instance->exists()) {
                 $hold         = KunenaAccess::getInstance()->getAllowedHold($me->userid, $mes_instance->catid, false);
+                $own          = $me->exists() && !isset($hold[1]) ? (int) $me->userid : 0;
             }
         }
 
@@ -427,7 +433,46 @@ abstract class KunenaMessageHelper
             }
         }
 
+        if ($own > 0) {
+            $values = self::ownUnapprovedAround($mesid, $own);
+            $count += $values[$direction == 'asc' ? 'before' : 'after'] + ($direction == 'both' ? $values['before'] : 0);
+        }
+
         return $count;
+    }
+
+    /**
+     * The messages of the user which wait for approval in the topic of the message, before it and after it (in the order of the
+     * page of the topic: the time, then the id).
+     *
+     * @param   int  $mesid   The message.
+     * @param   int  $userid  The user.
+     *
+     * @return  array{before: int, after: int}
+     *
+     * @since   Kunena 8.0
+     */
+    public static function ownUnapprovedAround(int $mesid, int $userid): array
+    {
+        $db    = Factory::getContainer()->get('DatabaseDriver');
+        $query = $db->createQuery()
+            ->select(
+                'SUM(mm.time < m.time OR (mm.time = m.time AND mm.id < m.id)) AS before_count,'
+                . ' SUM(mm.time > m.time OR (mm.time = m.time AND mm.id > m.id)) AS after_count'
+            )
+            ->from($db->quoteName('#__kunena_messages', 'm'))
+            ->innerJoin($db->quoteName('#__kunena_messages', 'mm') . ' ON ' . $db->quoteName('m.thread') . ' = ' . $db->quoteName('mm.thread'))
+            ->where($db->quoteName('m.id') . ' = ' . $mesid)
+            ->where($db->quoteName('mm.hold') . ' = 1')
+            ->where($db->quoteName('mm.userid') . ' = ' . $userid);
+
+        try {
+            $row = $db->setQuery($query)->loadObject();
+        } catch (ExecutionFailureException $e) {
+            $row = null;
+        }
+
+        return ['before' => (int) ($row->before_count ?? 0), 'after' => (int) ($row->after_count ?? 0)];
     }
 
     /**

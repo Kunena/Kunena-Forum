@@ -50,4 +50,30 @@ describe('Kunena moderation: the target topics of the moderate page', () => {
     choose(3);
     targets().should('not.include', String(ids.topic)).and('have.length.greaterThan', 2);
   });
+
+  // Two categories chosen one after the other: the list is the one of the last category, also when the answer for the first comes
+  // last (it filled the list with the topics of a category which was not chosen any more).
+  it('keeps the topics of the last chosen category when the answers come in another order', () => {
+    let slow = null;
+
+    cy.visit(`${base}&view=topic&layout=moderate&catid=3&id=${ids.topic}`);
+    cy.get('#tab2-tab').click();
+    cy.intercept('GET', /format=json/, (request) => {
+      if (/catid=4(&|$)/.test(request.url)) {
+        request.on('response', (response) => response.setDelay(2000));
+        slow = true;
+      }
+    }).as('topics');
+    cy.get('#kmod_categories').select('4');
+    cy.get('#kmod_categories').select('3');
+    cy.wait(['@topics', '@topics']);
+    cy.wait(500);
+    cy.then(() => expect(slow, 'the answer for the first category was late').to.eq(true));
+    cy.task('queryDB', 'SELECT id FROM #__kunena_topics WHERE category_id = 4 AND hold = 0 AND moved_id = 0').then((rows) => {
+      targets().then((values) => {
+        rows.forEach(({ id }) => expect(values, `topic ${id} of the first category`).not.to.include(String(id)));
+      });
+    });
+    targets().should('have.length.greaterThan', 2);
+  });
 });

@@ -77,6 +77,10 @@
 	};
 
 	// The topics of the category which is chosen: the fixed options (do not move, new topic, enter an id: 0 or below) are kept.
+	// The number of the last request: an answer which comes after the answer of a category chosen later is not used (it filled
+	// the list with the topics of a category which was not chosen any more).
+	let lastRequest = 0;
+
 	const categoryChosen = async (select) => {
 		const topics = document.getElementById('kmod_topics');
 
@@ -87,12 +91,17 @@
 		const url = new URL(kunena_url_ajax, window.location.href);
 		url.searchParams.set('catid', select.value);
 
+		const request = ++lastRequest;
 		let json;
 
 		try {
 			const response = await fetch(url, { headers: { Accept: 'application/json' }, credentials: 'same-origin' });
 			json = await response.json();
 		} catch {
+			return;
+		}
+
+		if (request !== lastRequest) {
 			return;
 		}
 

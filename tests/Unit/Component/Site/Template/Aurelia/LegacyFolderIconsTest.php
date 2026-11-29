@@ -43,11 +43,20 @@ class LegacyFolderIconsTest extends UnitTestCase
     {
         $pattern = '/^' . preg_quote($class, '/') . '\s*\{[^}]*url\(\s*["\']?([^"\')]+)["\']?\s*\)/m';
 
-        if (!preg_match($pattern, Files::read(self::ICONS), $match)) {
+        $scss = Files::read(self::ICONS);
+
+        if (!preg_match($pattern, $scss, $match)) {
             self::fail("icons.scss has no url() for $class.");
         }
 
-        return $match[1];
+        // The folder is a variable of the file ($kicons-core: "...";), put in as Sass does with #{$kicons-core}.
+        return preg_replace_callback('/#\{\$([\w-]+)\}/', static function (array $variable) use ($scss): string {
+            if (!preg_match('/^\$' . preg_quote($variable[1], '/') . ':\s*["\']([^"\']*)["\']\s*;/m', $scss, $value)) {
+                self::fail("icons.scss has no value for \${$variable[1]}.");
+            }
+
+            return $value[1];
+        }, $match[1]);
     }
 
     /**

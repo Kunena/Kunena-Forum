@@ -2138,6 +2138,24 @@ class TopicController extends KunenaController
             $fields['subject'] = (string) $message->subject;
         }
 
+        // The subject of the topic which the edit gives (as below): it may not be the subject of another topic either, when the
+        // subjects are unique. The rule was for a new topic only, and its subject was changed to the one of another topic after.
+        $newSubject = trim((string) ($fields['subject'] ?? ''));
+        $renames    = $topic->first_post_id == $message->id
+            || $newSubject !== trim((string) $message->subject)
+            && ($this->config->allowChangeSubject && $topic->first_post_userid == $message->userid || $this->me->isModerator($topic->getCategory()));
+
+        if ($this->config->uniqueTopicSubject && $renames && mb_strtolower($newSubject) !== mb_strtolower(trim((string) $topic->subject))) {
+            $own = KunenaCategoryHelper::getOwnTopicsOnlyWhere($this->me, 'a.category_id', 'a.first_post_userid');
+
+            if (KunenaTopicHelper::subjectExists($this->db, $newSubject, (array) $this->me->getAllowedCategories(), $own)) {
+                $this->app->enqueueMessage(Text::_('COM_KUNENA_POST_ERROR_SUBJECT_EXISTS'), 'error');
+                $this->setRedirectBack();
+
+                return;
+            }
+        }
+
         // Update message contents (the old text: a user who was mentioned before does not get a second e-mail)
         $oldMessageText = (string) $message->message;
         $oldSubject     = (string) $message->subject;
@@ -3992,6 +4010,13 @@ class TopicController extends KunenaController
         try {
             $target->tryAuthorise('read');
         } catch (Exception $e) {
+
+            // And the post which the report sends, when the target is the topic: the shadow of a moved topic (in its old category,
+            // which the user may read) has the first post of the topic, which is in the new category now, and the report sent it
+            // to the moderators of the old category.
+            if ($message !== $target) {
+                $message->tryAuthorise('read');
+            }
             // Deny access if user cannot read target
             $this->app->enqueueMessage($e->getMessage(), 'error');
             $this->setRedirectBack();
@@ -4010,13 +4035,6 @@ class TopicController extends KunenaController
         $reason = $this->app->getInput()->getString('reason');
         $text   = $this->app->getInput()->getString('text');
 
-
-            // And the post which the report sends, when the target is the topic: the shadow of a moved topic (in its old category,
-            // which the user may read) has the first post of the topic, which is in the new category now, and the report sent it
-            // to the moderators of the old category.
-            if ($message !== $target) {
-                $message->tryAuthorise('read');
-            }
         $template = KunenaTemplate::getInstance();
 
         if (method_exists($template, 'reportMessage')) {

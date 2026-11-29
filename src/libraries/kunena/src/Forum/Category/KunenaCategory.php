@@ -139,8 +139,8 @@ class KunenaCategory extends KunenaDatabaseObject
         'topic.post.undelete'               => ['Read', 'NotBanned', 'Moderate'],
         'topic.post.permdelete'             => ['Read', 'NotBanned', 'Moderate'],
         'topic.post.attachment.read'        => ['Read'],
-        'topic.post.attachment.createimage' => ['Read', 'GuestWrite', 'NotBanned', 'Unlocked', 'Upload'],
-        'topic.post.attachment.createfile'  => ['Read', 'GuestWrite', 'NotBanned', 'Unlocked', 'Upload'],
+        'topic.post.attachment.createimage' => ['Read', 'GuestWrite', 'NotBanned', 'Unlocked', 'UploadImage'],
+        'topic.post.attachment.createfile'  => ['Read', 'GuestWrite', 'NotBanned', 'Unlocked', 'UploadFile'],
         'topic.post.attachment.delete'      => ['NotBanned'],
         'topic.post.attachment.private'     => ['NotBanned'],
         // topic.post.attachment.delete and .private ask no Read and no Unlocked on purpose: the attachment checks its uploader (or a
@@ -998,6 +998,46 @@ class KunenaCategory extends KunenaDatabaseObject
         }
 
         return;
+    }
+
+    /**
+     * An image may be attached in the category (the image types of the user here). createimage and createfile asked Upload, which
+     * is true when images or files are allowed: a file uploaded in a category where the user may attach files went into a post of
+     * a category where he may attach images only.
+     *
+     * @param   KunenaUser  $user  user
+     *
+     * @return  KunenaExceptionAuthorise|null
+     *
+     * @since   Kunena 8.0
+     * @throws  Exception
+     */
+    protected function authoriseUploadImage(KunenaUser $user)
+    {
+        if (KunenaAttachmentHelper::getImageExtensions($this, $user) === false) {
+            return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_LIB_CATEGORY_AUTHORISE_FAILED_UPLOAD_NOT_ALLOWED'), 403);
+        }
+
+        return null;
+    }
+
+    /**
+     * A file which is no image may be attached in the category (the file types of the user here), see authoriseUploadImage().
+     *
+     * @param   KunenaUser  $user  user
+     *
+     * @return  KunenaExceptionAuthorise|null
+     *
+     * @since   Kunena 8.0
+     * @throws  Exception
+     */
+    protected function authoriseUploadFile(KunenaUser $user)
+    {
+        if (KunenaAttachmentHelper::getFileExtensions($this, $user) === false) {
+            return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_LIB_CATEGORY_AUTHORISE_FAILED_UPLOAD_NOT_ALLOWED'), 403);
+        }
+
+        return null;
     }
 
     /**

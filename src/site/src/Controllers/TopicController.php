@@ -2158,6 +2158,17 @@ class TopicController extends KunenaController
             }
         }
 
+        // A scheduled reply is not made anonymous, as post() refuses it: the task which publishes it checks its author, found none,
+        // took the date away and left the reply waiting for good, and no moderator was told.
+        if ($fields['anonymous'] && $message->hold == 1 && $message->scheduled_time > 0
+            && $message->getCategory()->allowAnonymous && (int) $message->userid === (int) $this->me->userid
+        ) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_POST_SCHEDULE_ERROR_ANONYMOUS'), 'error');
+            $this->setRedirectBack();
+
+            return;
+        }
+
         // Update message contents (the old text: a user who was mentioned before does not get a second e-mail)
         $oldMessageText = (string) $message->message;
         $oldSubject     = (string) $message->subject;

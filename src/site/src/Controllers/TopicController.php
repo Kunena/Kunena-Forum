@@ -1998,7 +1998,9 @@ class TopicController extends KunenaController
      */
     protected function postPrivate(KunenaMessage $message)
     {
-        if (!$this->me->userid) {
+        // Not with the private messages off in the configuration: only the tab of the editor was hidden, and a post with the field
+        // message_private (the hidden field of the editor, a request by hand) got its private part all the same.
+        if (!$this->me->userid || !$this->config->privateMessage) {
             return;
         }
 
@@ -2546,7 +2548,8 @@ class TopicController extends KunenaController
      */
     protected function editPrivate(KunenaMessage $message)
     {
-        if (!$this->me->userid) {
+        // Not with the private messages off (postPrivate()): the private part of the message stays as it is.
+        if (!$this->me->userid || !$this->config->privateMessage) {
             return;
         }
 

@@ -69,7 +69,9 @@ class TopicListingModeratorDisplay extends ListDisplay
         // embedded, without its forum jump.
         $this->embedded = (bool) $this->getOptions()->get('embedded', false);
 
-        $params = ComponentHelper::getParams('com_kunena');
+        // The settings of the menu item of the page (the application merges them with the ones of the component): the ones of the
+        // component only were read, so the categories chosen in the menu item were never used.
+        $params = method_exists($this->app, 'getParams') ? $this->app->getParams('com_kunena') : ComponentHelper::getParams('com_kunena');
         $start  = $this->input->getInt('limitstart', 0);
         $limit  = $this->input->getInt('limit', 0);
         $Itemid = $this->input->getInt('Itemid');
@@ -112,7 +114,8 @@ class TopicListingModeratorDisplay extends ListDisplay
 
         // Get configuration from menu item.
         $categoryIds = $params->get('topics_categories', []);
-        $reverse     = !$params->get('topics_catselection', 1);
+        // "Hide the categories" of the menu item is 2 (1 is "Show"), as in TopicsModel: 2 showed the chosen categories.
+        $reverse     = \in_array((int) $params->get('topics_catselection', 1), [0, 2], true);
 
         // Make sure that category list is an array.
         if (!\is_array($categoryIds)) {

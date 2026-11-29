@@ -114,6 +114,23 @@ abstract class KunenaMediaEmbed
     public static ?Closure $blueskyResolver = null;
 
     /**
+     * At most this many handles are asked from the API of Bluesky in one request (a handle of the cache is not counted): each one
+     * waited up to 5 seconds, a post with many links to unknown handles held its page that long for every viewer, and a lookup
+     * which failed was not kept, so it was asked again on the next view. A link above the limit is a plain link this time.
+     *
+     * @since   Kunena 8.0
+     */
+    public const MAX_BLUESKY_LOOKUPS = 5;
+
+    /**
+     * The handles asked in this request.
+     *
+     * @var    integer
+     * @since  Kunena 8.0
+     */
+    public static int $blueskyLookups = 0;
+
+    /**
      * The Bluesky post of a link to it (https://bsky.app/profile/<handle or DID>/post/<key>), in the frame of embed.bsky.app.
      * The frame needs the DID of the author: the DID of a handle is asked once from the public API of Bluesky and kept for a week.
      * The frame gets an id, which it sends back with its height (media/kunena/core/js/bluesky-embed.js sets it).
@@ -178,7 +195,7 @@ abstract class KunenaMediaEmbed
         }
 
         if (self::$blueskyResolver) {
-            return (self::$blueskyResolver)($handle);
+            return self::$blueskyLookups++ < self::MAX_BLUESKY_LOOKUPS ? (self::$blueskyResolver)($handle) : null;
         }
 
         $cache = Factory::getContainer()->get(CacheControllerFactoryInterface::class)
@@ -188,6 +205,10 @@ abstract class KunenaMediaEmbed
 
         if (\is_string($did)) {
             return $did !== '' ? $did : null;
+        }
+
+        if (self::$blueskyLookups++ >= self::MAX_BLUESKY_LOOKUPS) {
+            return null;
         }
 
         $did = '';

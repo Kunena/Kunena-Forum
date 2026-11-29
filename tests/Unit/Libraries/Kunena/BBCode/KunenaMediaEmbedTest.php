@@ -129,6 +129,7 @@ class KunenaMediaEmbedTest extends UnitTestCase
     protected function tearDown(): void
     {
         KunenaMediaEmbed::$blueskyResolver = null;
+        KunenaMediaEmbed::$blueskyLookups  = 0;
 
         parent::tearDown();
     }
@@ -195,6 +196,20 @@ class KunenaMediaEmbedTest extends UnitTestCase
     public function testNoFrameForOtherLinks(string $host, string $path): void
     {
         $this->assertNull($this->bluesky($host, $path));
+    }
+
+    /**
+     * At most MAX_BLUESKY_LOOKUPS handles are asked in one request: each lookup may wait 5 seconds, and a post with many links to
+     * unknown handles held its page that long for every viewer. A link with the DID asks nothing and is shown all the same.
+     */
+    public function testTheLookupsOfOneRequestAreLimited(): void
+    {
+        for ($n = 0; $n < KunenaMediaEmbed::MAX_BLUESKY_LOOKUPS + 3; $n++) {
+            $this->bluesky('bsky.app', '/profile/nobody' . $n . '.example/post/3l6oveex3ii2l');
+        }
+
+        $this->assertCount(KunenaMediaEmbed::MAX_BLUESKY_LOOKUPS, $this->asked);
+        $this->assertNotNull($this->bluesky('bsky.app', '/profile/' . self::DID . '/post/3l6oveex3ii2l'));
     }
 
     public function testADidOfTheResolverIsChecked(): void

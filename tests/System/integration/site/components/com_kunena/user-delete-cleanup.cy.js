@@ -30,6 +30,25 @@ describe('Kunena users: the deletion of a user in Joomla', () => {
     cy.task('queryDB', `DELETE FROM #__kunena_karma WHERE userid = ${second} OR target_userid = ${second}`);
     cy.task('queryDB', `DELETE FROM #__kunena_sessions WHERE userid = ${second}`);
     cy.task('queryDB', `DELETE FROM #__kunena_inbox WHERE user_id = ${second} OR sender_id = ${second}`);
+    cy.task('queryDB', `DELETE FROM #__kunena_users_banned WHERE reason_private = 'Cypress ban ${second}'`);
+  });
+
+  // A ban with an IP address stays as the ban of the address (the delete of the account of a spammer took the ban of his address
+  // with it); a ban of the user without an address goes.
+  it('keeps the ban of the address of the user', () => {
+    cy.task('queryDB', `INSERT INTO #__kunena_users_banned (userid, ip, blocked, expiration, created_by, created_time, reason_private, reason_public, comments, params) VALUES (${second}, '203.0.113.99', 0, NULL, 797, NOW(), 'Cypress ban ${second}', '', '', '')`);
+    cy.task('queryDB', `INSERT INTO #__kunena_users_banned (userid, ip, blocked, expiration, created_by, created_time, reason_private, reason_public, comments, params) VALUES (${second}, '', 0, NULL, 797, NOW(), 'Cypress ban ${second}', '', '', '')`);
+
+    cy.doAdministratorLogin();
+    cy.request('/administrator/index.php?option=com_users&view=users').then((page) => {
+      const token = /name="([0-9a-f]{32})" value="1"/.exec(page.body)[1];
+
+      return cy.request({ method: 'POST', url: '/administrator/index.php?option=com_users&task=users.delete', form: true, body: { 'cid[]': second, [token]: '1' }, followRedirect: false });
+    });
+
+    cy.then(() => cy.task('queryDB', `SELECT userid, ip FROM #__kunena_users_banned WHERE reason_private = 'Cypress ban ${second}'`)).then((rows) => {
+      expect(rows, 'the bans').to.deep.eq([{ userid: null, ip: '203.0.113.99' }]);
+    });
   });
 
   it('removes the profile, the avatar, the subscriptions and the follows of the user', () => {

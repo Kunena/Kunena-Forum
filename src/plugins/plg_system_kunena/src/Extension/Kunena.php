@@ -285,6 +285,16 @@ class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
             ->where($db->quoteName('m.userid') . ' <> ' . $userid);
         $db->setQuery($query)->execute();
 
+        // A ban with an IP address stays as the ban of that address (without the user): the delete of the account took the ban of the
+        // address of the spammer with it. Diagnostics keeps those rows too (it removes only the bans of gone users without an address).
+        $query = $db->createQuery()
+            ->update($db->quoteName('#__kunena_users_banned'))
+            ->set($db->quoteName('userid') . ' = NULL')
+            ->where($db->quoteName('userid') . ' = ' . $userid)
+            ->where($db->quoteName('ip') . ' IS NOT NULL')
+            ->where($db->quoteName('ip') . " <> ''");
+        $db->setQuery($query)->execute();
+
         foreach (
             [
                 '#__kunena_users'            => ['userid'],

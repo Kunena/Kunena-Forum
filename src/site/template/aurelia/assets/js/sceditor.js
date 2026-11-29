@@ -151,7 +151,7 @@
 			},
 			txtExec: ['[spoiler]', '[/spoiler]'],
 			tooltip: Joomla.Text._('COM_KUNENA_EDITOR_SPOILER')
-		}),
+		});
 		// End spoiler
 
 		// Add bbcode soundcloud: [soundcloud]url[/soundcloud] is shown as a placeholder with the url, as [map] is.

@@ -980,27 +980,39 @@ class UserController extends KunenaController
         // Whether the user was banned before this change (for the mail below).
         $wasBanned = $ban->id && $ban->isEnabled();
 
-        if (!$ban->id) {
-            $ban->ban($user->userid, $ip, $banlevel, $expiration, $reason_private, $reason_public, $comment);
-            $success = $ban->save();
+        // A ban which the table refuses is a message (KunenaBan::save() throws the reason): the saves were outside of this try,
+        // which was empty, so the moderator got an error page.
+        $success = false;
 
-            // Send report to stopforumspam
-            $this->report($user->userid);
-        } else {
-            if ($delban) {
-                $ban->unBan($comment);
+        try {
+            if (!$ban->id) {
+                $ban->ban($user->userid, $ip, $banlevel, $expiration, $reason_private, $reason_public, $comment);
                 $success = $ban->save();
+
+                // Send report to stopforumspam
+                $this->report($user->userid);
             } else {
-                $ban->blocked = $banlevel;
-                $ban->setExpiration($expiration, $comment);
-                $ban->setReason($reason_public, $reason_private);
-                $success = $ban->save();
+                if ($delban) {
+                    $ban->unBan($comment);
+                    $success = $ban->save();
+                } else {
+                    $ban->blocked = $banlevel;
+                    $ban->setExpiration($expiration, $comment);
+                    $ban->setReason($reason_public, $reason_private);
+                    $success = $ban->save();
+                }
             }
+        } catch (Exception $e) {
+            $this->app->enqueueMessage($e->getMessage(), 'error');
         }
 
         if ($banlevel) {
             if ($ban->isEnabled()) {
-                $this->app->logout($user->userid);
+                // Logged out only when the block is saved.
+                if ($success) {
+                    $this->app->logout($user->userid);
+                }
+
                 $message = Text::_('COM_KUNENA_USER_BLOCKED_DONE');
                 $log     = KunenaLog::LOG_USER_BLOCK;
             } else {
@@ -1015,11 +1027,6 @@ class UserController extends KunenaController
                 $message = Text::_('COM_KUNENA_USER_UNBANNED_DONE');
                 $log     = KunenaLog::LOG_USER_UNBAN;
             }
-        }
-
-        try {
-        } catch (Exception $e) {
-            $this->app->enqueueMessage($e->getMessage(), 'error');
         }
 
         if ($success) {

@@ -268,7 +268,7 @@ class KunenaUserSocials
             $db->setQuery($query);
 
             try {
-                $result = $db->execute();
+                $db->execute();
             } catch (ExecutionFailureException $e) {
                 KunenaError::displayDatabaseError($e);
             }

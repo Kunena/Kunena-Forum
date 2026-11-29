@@ -288,6 +288,54 @@ class KunenaAttachment extends KunenaDatabaseObject
     }
 
     /**
+     * Deletes the attachment, and its place in the private parts of the messages: the row of the map stayed (with the number of
+     * the files of the private part), so a private part whose text was emptied later was not deleted, it still "had" its file.
+     *
+     * @return  boolean
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    public function delete(): bool
+    {
+        $id = (int) $this->id;
+
+        if (!parent::delete()) {
+            return false;
+        }
+
+        if ($id > 0) {
+            $db    = Factory::getContainer()->get(DatabaseInterface::class);
+            $query = $db->createQuery()
+                ->select($db->quoteName('private_id'))
+                ->from($db->quoteName('#__kunena_private_attachment_map'))
+                ->where($db->quoteName('attachment_id') . ' = ' . $id);
+            $privates = array_map('intval', (array) $db->setQuery($query)->loadColumn());
+
+            if ($privates) {
+                $db->setQuery(
+                    $db->createQuery()
+                        ->delete($db->quoteName('#__kunena_private_attachment_map'))
+                        ->where($db->quoteName('attachment_id') . ' = ' . $id)
+                )->execute();
+
+                $count = $db->createQuery()
+                    ->select('COUNT(*)')
+                    ->from($db->quoteName('#__kunena_private_attachment_map', 'm'))
+                    ->where($db->quoteName('m.private_id') . ' = ' . $db->quoteName('#__kunena_private.id'));
+                $db->setQuery(
+                    $db->createQuery()
+                        ->update($db->quoteName('#__kunena_private'))
+                        ->set($db->quoteName('attachments') . ' = (' . $count . ')')
+                        ->whereIn($db->quoteName('id'), $privates)
+                )->execute();
+            }
+        }
+
+        return true;
+    }
+
+    /**
      * Getter function.
      *
      * @param   string  $property  property

@@ -11,4 +11,14 @@ describe('Kunena topic page: the link with an old category', () => {
       expect(response.redirects.at(-1), 'the address of the topic').not.to.contain('99999999');
     });
   });
+
+  // A link of a message without its topic (mesid only): the page was shown under that address, and the links of its pages had no
+  // topic (they gave a 404).
+  it('leads a link of a message without its topic to the topic', () => {
+    cy.request({ url: `${base}&view=topic&mesid=1`, failOnStatusCode: false }).then((response) => {
+      expect(response.status, 'the page of the topic').to.eq(200);
+      expect(response.redirects ?? [], 'a redirect to the address of the topic').to.have.length.greaterThan(0);
+      expect(response.redirects.at(-1)).to.contain('1-welcome-to-the-forum');
+    });
+  });
 });

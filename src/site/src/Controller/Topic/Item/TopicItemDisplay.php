@@ -245,8 +245,11 @@ class TopicItemDisplay extends KunenaControllerDisplay
 
             // Also when the topic of the address is not the topic of the message (the message was split into another topic since):
             // the other topic was shown under the address of the old one, and the links of its pages went to the old topic.
+            // And a link of a message without its topic (mesid only): the page was shown under that address, and the links of its
+            // pages had no topic (they gave a 404).
             if (
                 $oldCategory
+                || ($mesid && !$id)
                 || $this->message->thread != $this->topic->id
                 || ($mesid && $id && $id != $this->topic->id)
                 || ($this->topic->category_id != $this->category->id && !isset($channels[$this->topic->category_id]))

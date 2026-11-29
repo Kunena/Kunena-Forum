@@ -7,6 +7,10 @@
 * $link https://www.kunena.org
 **/
 
+// The folder of the icons of the core, from the compiled CSS (media/kunena/cache/<template>/css/kunena.css), not from this file:
+// a url() is relative to the stylesheet which the browser loads. In a variable, PhpStorm does not resolve it from here.
+$kicons-core: "../../../core/images/icons/";
+
 .large-kicon {
   width: 18px;
   height: 18px;
@@ -112,28 +116,28 @@ div.krss-block {
   display: inline-block;
   width: 32px;
   height: 32px;
-  background: url("../../../core/images/icons/folder_nonew.png") no-repeat left center;
+  background: url("#{$kicons-core}folder_nonew.png") no-repeat left center;
 }
 
 .kicon-folder.knewchar {
   display: inline-block;
   width: 32px;
   height: 32px;
-  background: url("../../../core/images/icons/folder.png") no-repeat left center;
+  background: url("#{$kicons-core}folder.png") no-repeat left center;
 }
 
 .kicon-folder-sm {
   display: inline-block;
   width: 16px;
   height: 16px;
-  background: url("../../../core/images/icons/folder_nonew_sm.png") no-repeat left center;
+  background: url("#{$kicons-core}folder_nonew_sm.png") no-repeat left center;
 }
 
 .kicon-folder-sm-new {
   display: inline-block;
   width: 16px;
   height: 16px;
-  background: url("../../../core/images/icons/folder_sm.png") no-repeat left center;
+  background: url("#{$kicons-core}folder_sm.png") no-repeat left center;
 }
 
 .b2-3x {

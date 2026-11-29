@@ -26,7 +26,6 @@
 #kunena .c-rating {
 	display: -webkit-box;
 	display: -webkit-flex;
-	display: -ms-flexbox;
 	display: flex;
 	list-style: none;
 	margin: 0;

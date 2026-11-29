@@ -70,6 +70,31 @@ class KunenaSettingsSnapshotTest extends UnitTestCase
         );
     }
 
+    /**
+     * A snapshot is not checked by the form of the configuration: a number setting with a text, a list or a value out of the
+     * range of its field is ignored. "thankYouMax": "abc" was saved, and every page of a topic was an error (array_slice with a
+     * text); [5] for the messages per page went into a LIMIT.
+     */
+    public function testANumberWhichDoesNotFitItsFieldIsIgnored(): void
+    {
+        $ranges = S::rangesOf(\dirname(__DIR__, 5) . '/src/admin/config.xml');
+
+        $this->assertArrayHasKey('messagesPerPage', $ranges);
+
+        $current = ['thankYouMax' => '10', 'messagesPerPage' => '6', 'userEditTimeGrace' => '600', 'boardTitle' => 'Forum'];
+        $preview = S::preview(
+            ['thankYouMax' => 'abc', 'messagesPerPage' => [5], 'userEditTimeGrace' => '-5', 'boardTitle' => 'New'],
+            $current,
+            $ranges
+        );
+
+        $this->assertSame(['boardTitle' => ['from' => 'Forum', 'to' => 'New']], $preview['changes']);
+        $this->assertSame(['messagesPerPage', 'thankYouMax', 'userEditTimeGrace'], $preview['ignored']);
+
+        // A number in the range is taken.
+        $this->assertSame(['messagesPerPage' => ['from' => '6', 'to' => '20']], S::preview(['messagesPerPage' => '20'], $current, $ranges)['changes']);
+    }
+
     public function testThePreviewOfAnImport(): void
     {
         $current = ['boardTitle' => 'Old', 'pubWrite' => '0', 'stopForumSpamKey' => 'MINE'];

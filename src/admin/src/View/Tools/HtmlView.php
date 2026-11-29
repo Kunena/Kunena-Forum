@@ -637,7 +637,7 @@ class HtmlView extends BaseHtmlView
 
                 return [
                     'changed' => KunenaSettingsSnapshot::changed($current, KunenaSettingsSnapshot::defaultsOnSite()),
-                    'preview' => \is_array($import) ? KunenaSettingsSnapshot::preview($import, $current) : null,
+                    'preview' => \is_array($import) ? KunenaSettingsSnapshot::preview($import, $current, KunenaSettingsSnapshot::rangesOf()) : null,
                 ];
 
             case 'moderators':

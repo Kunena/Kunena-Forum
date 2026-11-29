@@ -189,12 +189,13 @@ class KunenaSettingsSnapshot
      *
      * @param   array  $import   name => value of the file.
      * @param   array  $current  name => value of this site.
+     * @param   array  $ranges   name => [min, max] of the number fields (rangesOf()): a value which does not fit is ignored.
      *
      * @return  array{changes: array<string, array{from: mixed, to: mixed}>, ignored: string[]}
      *
      * @since   Kunena 8.0
      */
-    public static function preview(array $import, array $current): array
+    public static function preview(array $import, array $current, array $ranges = []): array
     {
         $changes = [];
         $ignored = [];
@@ -202,7 +203,7 @@ class KunenaSettingsSnapshot
         foreach ($import as $name => $value) {
             $name = (string) $name;
 
-            if (!\array_key_exists($name, $current) || self::isPrivate($name)) {
+            if (!\array_key_exists($name, $current) || self::isPrivate($name) || !self::inRange($value, $ranges[$name] ?? null)) {
                 $ignored[] = $name;
 
                 continue;
@@ -217,6 +218,58 @@ class KunenaSettingsSnapshot
         sort($ignored);
 
         return ['changes' => $changes, 'ignored' => $ignored];
+    }
+
+    /**
+     * Whether the value fits the number field of its setting ([min, max], null for no number field): a snapshot is not checked
+     * by the form, so a text for a number ("thankYouMax": "abc") was saved and every page of a topic was an error, and a list
+     * ([5]) went into a LIMIT.
+     *
+     * @param   mixed       $value  The value of the snapshot.
+     * @param   array|null  $range  [min, max] of the field (null when it has none).
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    public static function inRange(mixed $value, ?array $range): bool
+    {
+        if ($range === null) {
+            return true;
+        }
+
+        if (!\is_scalar($value) || !is_numeric((string) $value)) {
+            return false;
+        }
+
+        [$min, $max] = $range;
+
+        return ($min === null || $value + 0 >= $min) && ($max === null || $value + 0 <= $max);
+    }
+
+    /**
+     * The ranges of the number fields of the settings: name => [min, max] (null where the field has none).
+     *
+     * @param   string|null  $path  The config.xml (the one of the site when null).
+     *
+     * @return  array<string, array{0: float|null, 1: float|null}>
+     *
+     * @since   Kunena 8.0
+     */
+    public static function rangesOf(?string $path = null): array
+    {
+        $path   = $path ?? JPATH_ADMINISTRATOR . '/components/com_kunena/config.xml';
+        $xml    = is_file($path) ? simplexml_load_file($path) : false;
+        $ranges = [];
+
+        foreach ($xml ? $xml->xpath('//field[@type="number"]') : [] as $field) {
+            $min = isset($field['min']) && is_numeric((string) $field['min']) ? (float) $field['min'] : null;
+            $max = isset($field['max']) && is_numeric((string) $field['max']) ? (float) $field['max'] : null;
+
+            $ranges[(string) $field['name']] = [$min, $max];
+        }
+
+        return $ranges;
     }
 
     /**
@@ -276,7 +329,7 @@ class KunenaSettingsSnapshot
     public static function importOnSite(array $import): int
     {
         $config  = KunenaConfig::getInstance();
-        $changes = self::preview($import, $config->toArray())['changes'];
+        $changes = self::preview($import, $config->toArray(), self::rangesOf())['changes'];
 
         foreach ($changes as $name => $change) {
             $config->$name = $change['to'];

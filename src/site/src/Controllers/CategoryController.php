@@ -37,13 +37,17 @@ use RuntimeException;
 class CategoryController extends CategoriesController
 {
     /**
-     * The tasks which change the forum: refused in read-only mode (KunenaController::execute()).
+     * The tasks which change the forum: refused in read-only mode (KunenaController::execute()). Also the ones which the class
+     * inherits from the controller of the backend: the batch (move, access level) checks isAdmin(), which does not look at the
+     * mode, so it was done in read-only mode (the others refuse through isAuthorised(), they are listed all the same).
      *
      * @var     string[]
      * @since   Kunena 8.0
      */
     protected array $readOnlyRefusedTasks = [
         'save', 'delete', 'subscribe',
+        'batchcategories', 'lock', 'unlock', 'review', 'unreview', 'allowanonymous', 'denyanonymous', 'allowpolls', 'denypolls',
+        'publish', 'unpublish', 'saveorder', 'saveorderajax', 'orderup', 'orderdown', 'archive', 'trash',
     ];
 
     /**

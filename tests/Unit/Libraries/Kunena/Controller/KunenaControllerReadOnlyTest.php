@@ -30,7 +30,9 @@ class KunenaControllerReadOnlyTest extends UnitTestCase
         return [
             'topic'        => ['Kunena\Forum\Site\Controllers\TopicController', ['post', 'edit', 'subscribe', 'lock', 'delete', 'move', 'upload', 'thankyou'], ['unsubscribe', 'unfavorite']],
             'topics'       => ['Kunena\Forum\Site\Controllers\TopicsController', ['delete', 'approve', 'move', 'permdel'], ['unsubscribe', 'unfavorite']],
-            'category'     => ['Kunena\Forum\Site\Controllers\CategoryController', ['subscribe', 'delete'], ['unsubscribe', 'markread']],
+            // With the writing tasks which the site controller inherits from the one of the backend: the batch (move, access) checks
+            // isAdmin(), which does not look at the mode, so it was done in read-only mode.
+            'category'     => ['Kunena\Forum\Site\Controllers\CategoryController', ['subscribe', 'delete', 'batchcategories', 'publish', 'lock', 'trash', 'saveorderajax'], ['unsubscribe', 'markread']],
             'announcement' => ['Kunena\Forum\Site\Controllers\AnnouncementController', ['save', 'delete', 'publish'], []],
             'user'         => ['Kunena\Forum\Site\Controllers\UserController', ['save', 'ban', 'karmaup', 'follow', 'upload'], ['login', 'logout', 'unignore']],
         ];

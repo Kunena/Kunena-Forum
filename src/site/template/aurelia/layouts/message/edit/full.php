@@ -102,7 +102,7 @@ if ($me->canDoCaptcha() && KunenaConfig::getInstance()->quickReply) {
                     <?php echo Text::_('COM_KUNENA_GEN_SUBJECT'); ?>:
                 </label>
                 <input type="text" id="subject" name="subject" class="form-control" maxlength="<?php echo $template->params->get('SubjectLengthMessage'); ?>"
-                    <?php echo (!$config->allowChangeSubject && !$me->isModerator()) ? 'disabled' : ''; ?>
+                    <?php echo (!$config->allowChangeSubject && !$me->isModerator($category)) ? 'disabled' : ''; ?>
                     value="<?php echo $message->displayField('subject'); ?>" />
             </div>
             <div class="mb-3">

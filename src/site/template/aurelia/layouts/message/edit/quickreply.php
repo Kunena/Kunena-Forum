@@ -74,7 +74,7 @@ if ($me->canDoCaptcha() && KunenaConfig::getInstance()->quickReply) {
                     <input type="hidden" name="parentid" value="<?php echo $message->displayField('id'); ?>" />
                     <input type="hidden" name="catid" value="<?php echo $category->displayField('id'); ?>" />
                     <?php
-                    if (!$config->allowChangeSubject || $me->isModerator()) :
+                    if (!$config->allowChangeSubject || $me->isModerator($category)) :
                     ?>
                         <input type="hidden" name="subject" value="<?php echo $this->escape($this->message->subject); ?>" />
                     <?php endif; ?>
@@ -110,7 +110,7 @@ if ($me->canDoCaptcha() && KunenaConfig::getInstance()->quickReply) {
                             <?php echo Text::_('COM_KUNENA_GEN_SUBJECT'); ?>:
                         </label>
                         <input type="text" id="subject<?php echo \intval($message->id); ?>" name="subject" class="form-control" maxlength="<?php echo $template->params->get('SubjectLengthMessage'); ?>" <?php
-                                                                                                                                                                                                            if (!$config->allowChangeSubject && !$me->isModerator()) :
+                                                                                                                                                                                                            if (!$config->allowChangeSubject && !$me->isModerator($category)) :
                                                                                                                                                                                                             ?>disabled<?php
                                                                                                                                                                                                             endif; ?> value="<?php echo $message->displayField('subject'); ?>" />
                     </div>
@@ -189,7 +189,7 @@ if ($me->canDoCaptcha() && KunenaConfig::getInstance()->quickReply) {
                     <input type="hidden" name="parentid" value="<?php echo $message->displayField('id'); ?>" />
                     <input type="hidden" name="catid" value="<?php echo $category->displayField('id'); ?>" />
                     <?php
-                    if (!$config->allowChangeSubject || $me->isModerator()) :
+                    if (!$config->allowChangeSubject || $me->isModerator($category)) :
                     ?>
                         <input type="hidden" name="subject" value="<?php echo $this->escape($this->message->subject); ?>" />
                     <?php endif; ?>
@@ -226,7 +226,7 @@ if ($me->canDoCaptcha() && KunenaConfig::getInstance()->quickReply) {
                                 <?php echo Text::_('COM_KUNENA_GEN_SUBJECT'); ?>:
                             </label>
                             <input type="text" id="subject<?php echo \intval($message->id); ?>" name="subject" class="form-control" maxlength="<?php echo $template->params->get('SubjectLengthMessage'); ?>" <?php
-                                                                                                                                                                                                                if (!$config->allowChangeSubject && !$me->isModerator()) :
+                                                                                                                                                                                                                if (!$config->allowChangeSubject && !$me->isModerator($category)) :
                                                                                                                                                                                                                 ?>disabled<?php
                                                                                                                                                                                                                 endif; ?> value="<?php echo $message->displayField('subject'); ?>" />
                         </div>

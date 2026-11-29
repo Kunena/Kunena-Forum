@@ -7,6 +7,9 @@
 * $link https://www.kunena.org
 **/
 
+// The mixin agora-topic-cards (it writes no rules of its own).
+@import "card-grid";
+
 /*
  * The layout Cards (layoutsets/cards): every list of topics is a grid of cards; on a small screen the button for a new topic floats at
  * the bottom right. Only tokens, so for every style.

@@ -7,6 +7,9 @@
 * $link https://www.kunena.org
 **/
 
+// The mixin agora-topic-cards (it writes no rules of its own).
+@import "card-grid";
+
 /*
  * The layout Profile (layoutsets/profile): the profile in two columns, the card of the user beside the tabs (above them when there is
  * no room), and the posts and the topics of a profile as cards. Only tokens, so for every style.

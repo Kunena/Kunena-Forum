@@ -553,7 +553,9 @@ Text::script('COM_KUNENA_POST_CANCEL_CONFIRM');
         </div>
     <?php endif; ?>
 
-    <?php if ($this->message->userid && $this->message->getCategory()->allowAnonymous) : ?>
+    <?php // For the author only (the save makes a post anonymous for its author only): a moderator who edited the post of a member saw the
+    // box, ticked it, and the post was saved with the name of the member. ?>
+    <?php if ($this->message->userid && (int) $this->message->userid === (int) $this->me->userid && $this->message->getCategory()->allowAnonymous) : ?>
         <h2>
             <?php echo Text::_('COM_KUNENA_POST_AS_ANONYMOUS'); ?>
         </h2>

@@ -204,7 +204,9 @@ class CategoryIndexDisplay extends KunenaControllerDisplay
                 if ($catid || $params->get('display.index.children', 3) > 1) {
                     $sectionIds[] = $category->id;
                 } else {
-                    $this->more[$category->id]++;
+                    // The categories of the section which are not listed, the ones the user may read: it was 1 whatever their
+                    // number ("1 hidden" for ten), and a section without a category got the row instead of "no forums".
+                    $this->more[$category->id] = \count(KunenaCategoryHelper::getChildren($category->id));
                 }
             } else {
                 $this->more[$category->parentid]++;

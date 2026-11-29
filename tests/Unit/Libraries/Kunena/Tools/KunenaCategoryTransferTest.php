@@ -91,6 +91,18 @@ class KunenaCategoryTransferTest extends UnitTestCase
         $this->assertSame(['boardTitle' => 'New'], $changes);
     }
 
+    /**
+     * An option of several categories (latestCategory, the categories of the feed) is a list on a site which saved the settings: the
+     * plain "0" of a file of a site which never saved them was compared with the list made a text ("Array to string conversion"),
+     * and replaced the categories which this site chose.
+     */
+    public function testAListOfThisSiteIsNotReplacedByAPlainValue(): void
+    {
+        $changes = T::configChanges(['latestCategory' => [3, 4], 'boardTitle' => 'Old'], ['latestCategory' => '0', 'boardTitle' => 'New']);
+
+        $this->assertSame(['boardTitle' => 'New'], $changes);
+    }
+
     public function testTheChannelsGetTheNewIds(): void
     {
         $this->assertSame('11,13', T::mapChannels('1,3', [1 => 11, 3 => 13]));

@@ -262,7 +262,9 @@ class KunenaCategoryTransfer
         $changes = [];
 
         foreach (self::filterConfig($incoming) as $key => $value) {
-            if (\array_key_exists($key, $current) && (string) $current[$key] !== (string) $value) {
+            // A list of this site (the categories of latestCategory or of the feed, once the settings were saved) is not a plain
+            // value: made a text it gave "Array to string conversion", and the "0" of the file replaced the chosen categories.
+            if (\array_key_exists($key, $current) && (\is_scalar($current[$key]) || $current[$key] === null) && (string) $current[$key] !== (string) $value) {
                 $changes[$key] = $value;
             }
         }

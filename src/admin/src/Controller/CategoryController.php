@@ -398,7 +398,12 @@ class CategoryController extends KunenaController
     {
         $postCatid = $this->input->post->getInt('catid', 0);
         $category  = KunenaCategoryHelper::get($postCatid);
-        $category->checkIn();
+
+        // The form is left in every case; the category is checked in for an admin of it only, with the token of the form, and not
+        // when another admin edits it (as categories.cancel): any request checked in any category, also one opened by another.
+        if (Session::checkToken('post') && $category->isAuthorised('admin') && !$category->isCheckedOut($this->me->userid)) {
+            $category->checkIn();
+        }
 
         $this->setRedirect(KunenaRoute::_($this->baseurl, false));
     }

@@ -32,4 +32,33 @@ describe('Kunena backend categories: check-in', () => {
     cy.get('#system-message-container').should('contain', '1 categories checked in');
     cy.then(() => checkedOut()).should('eq', 0);
   });
+
+  // The cancel of the edit form checks the category in only with the token of the form, and not when another admin edits it: any
+  // request checked in any category.
+  describe('the cancel of the edit form', () => {
+    const cancel = (withToken) => cy.request(`${admin}&view=categories`).then((page) => {
+      const token = /name="([0-9a-f]{32})" value="1"/.exec(page.body)[1];
+
+      return cy.request({ method: 'POST', url: `${admin}&task=category.cancel`, form: true, body: { catid: ids.category, ...(withToken ? { [token]: '1' } : {}) }, followRedirect: false });
+    });
+
+    it('keeps the lock without the token', () => {
+      cy.doAdministratorLogin();
+      cy.then(() => cancel(false));
+      cy.then(() => checkedOut()).should('be.greaterThan', 0);
+    });
+
+    it('keeps the lock of another admin', () => {
+      cy.then(() => cy.task('queryDB', `UPDATE #__kunena_categories SET checked_out = 798 WHERE id = ${ids.category}`));
+      cy.doAdministratorLogin();
+      cy.then(() => cancel(true));
+      cy.then(() => checkedOut()).should('eq', 798);
+    });
+
+    it('checks in its own edit', () => {
+      cy.doAdministratorLogin();
+      cy.then(() => cancel(true));
+      cy.then(() => checkedOut()).should('eq', 0);
+    });
+  });
 });

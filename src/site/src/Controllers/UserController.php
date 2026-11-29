@@ -707,7 +707,7 @@ class UserController extends KunenaController
         $this->user->showOnline          = $this->app->getInput()->getInt('showonline', 1);
         $this->user->canSubscribe        = $this->app->getInput()->getInt('cansubscribe', -1);
         $this->user->userListtime        = $this->app->getInput()->getInt('userlisttime', -2);
-        $this->user->displayAgeBirthdate = $this->app->getInput()->getInt('displayAgeBirthdate', 1);
+        $this->user->displayAgeBirthdate = $this->app->getInput()->getInt('displayagebirthdate', 1);
     }
 
     /**

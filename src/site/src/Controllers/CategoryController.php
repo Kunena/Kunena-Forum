@@ -237,6 +237,13 @@ class CategoryController extends CategoriesController
         $catid    = $this->app->getInput()->getInt('catid', 0);
         $children = $this->app->getInput()->getBool('children', 0);
 
+        // A visitor has no read marks (the button is for the users): "all categories" told him that the session could not be saved.
+        if (!KunenaFactory::getSession()->userid) {
+            $this->setRedirectBack();
+
+            return;
+        }
+
         if (!$catid) {
             // All categories
             $session = KunenaFactory::getSession();

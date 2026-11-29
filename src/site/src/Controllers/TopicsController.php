@@ -806,6 +806,14 @@ class TopicsController extends KunenaController
                 try {
                     $message->tryAuthorise('undelete');
 
+                    // Only a deleted message (as the restore of one message): a message which waits for a moderator (a reply held
+                    // for review, a scheduled reply) was published without its approval, without the mails of the approval.
+                    if ((int) $message->hold < KunenaForum::DELETED) {
+                        $notDeleted = true;
+
+                        continue;
+                    }
+
                     // Not a message of a topic in the trash: it published the topic again with that message only (as one restore).
                     if ((int) $message->getTopic()->hold >= KunenaForum::DELETED) {
                         $topicDeleted = true;
@@ -829,6 +837,10 @@ class TopicsController extends KunenaController
 
         if (!empty($topicDeleted)) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_MODERATE_APPROVE_TOPIC_DELETED'), 'notice');
+        }
+
+        if (!empty($notDeleted)) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_MODERATE_UNDELETE_NOT_DELETED'), 'notice');
         }
 
         $this->setRedirectBack();

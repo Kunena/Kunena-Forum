@@ -256,7 +256,9 @@ class TopicFormCreateDisplay extends KunenaControllerDisplay
         $this->privateMessage       = new KunenaPrivateMessage();
         $this->privateMessage->body = $saved ? $saved['private'] : $this->privateMessage->body;
 
-        $this->postAnonymous        = $saved ? $saved['anonymous'] : !empty($this->category->postAnonymous);
+        // The default of the category which gets the topic (newTopic() may take a channel or a child of the category of the address,
+        // a section): the box is shown by that category, its default was the one of the category of the address.
+        $this->postAnonymous        = $saved ? $saved['anonymous'] : !empty($this->message->getCategory()->postAnonymous);
         // The choice of the member ("Select subscription as default" of his settings), as the reply takes it; the default of the forum
         // when he has none. Only the default of the forum was taken: a member who chose No was subscribed to each topic he started.
         if ($saved) {

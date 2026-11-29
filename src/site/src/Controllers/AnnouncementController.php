@@ -324,9 +324,12 @@ class AnnouncementController extends KunenaController
 
         $now                    = new Date();
         $fields                 = [];
-        $fields['title']        = $this->app->getInput()->getString('title', '');
-        $fields['description']  = $this->app->getInput()->getString('description', '');
-        $fields['sdescription'] = $this->app->getInput()->getString('sdescription', '');
+        // The texts as they are written, as for a post: the BBCode of the texts and the title are escaped where they are shown. The
+        // filter of a string took out everything which looks like HTML, so "[code]<?php ...[/code]", "a<b" or "&lt;" were lost.
+        $raw                    = fn (string $name): string => \is_string($value = $this->app->getInput()->post->get($name, '', 'raw')) ? $value : '';
+        $fields['title']        = trim($raw('title'));
+        $fields['description']  = $raw('description');
+        $fields['sdescription'] = $raw('sdescription');
         // The date and time fields of the browser send Y-m-dTH:i, in the time zone of the user: as Y-m-d H:i:s in UTC for the table
         // (null: empty or no date and time).
         $timezone               = (string) $this->app->getIdentity()->getParam('timezone', $this->app->get('offset', 'UTC'));

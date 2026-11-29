@@ -161,6 +161,11 @@ class TrashsController extends AdminController
                 // trash). The first message restores its topic (as it always did).
                 $topic = $target->getTopic();
 
+                // Only a message of the trash: a waiting message sent by hand was published (the purge has the same rule).
+                if ((int) $target->hold < KunenaForum::DELETED) {
+                    continue;
+                }
+
                 if ((int) $topic->hold >= KunenaForum::DELETED && (int) $topic->first_post_id !== (int) $target->id) {
                     $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_TRASH_RESTORE_TOPIC_FIRST', (int) $target->id), 'notice');
 
@@ -191,6 +196,11 @@ class TrashsController extends AdminController
             $topics = KunenaTopicHelper::getTopics($cid, 'none');
 
             foreach ($topics as $target) {
+                // Only a topic of the trash: a waiting topic sent by hand was published with its waiting messages.
+                if ((int) $target->hold < KunenaForum::DELETED) {
+                    continue;
+                }
+
                 if ($target->getState() == KunenaForum::UNAPPROVED) {
                     $status = KunenaForum::UNAPPROVED;
                 } else {

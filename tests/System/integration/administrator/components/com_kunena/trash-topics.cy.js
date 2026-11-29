@@ -81,6 +81,17 @@ describe('Kunena backend trash: restore and purge topics', () => {
     cy.then(() => count(`SELECT posts AS n FROM #__kunena_topics WHERE id = ${ids.restore}`)).then((n) => expect(n, 'the posts of the topic').to.eq(2));
   });
 
+  // Only what is in the trash is restored: a waiting topic sent by hand was published with its waiting messages.
+  it('does not publish a waiting topic which is not in the trash', () => {
+    cy.then(() => cy.task('queryDB', `UPDATE #__kunena_topics SET hold = 1 WHERE id = ${ids.restore}`));
+    cy.then(() => cy.task('queryDB', `UPDATE #__kunena_messages SET hold = 1 WHERE id = ${ids.restoreMessage}`));
+    cy.doAdministratorLogin();
+    cy.then(() => send('restore', ids.restore));
+    cy.then(() => count(`SELECT hold AS n FROM #__kunena_topics WHERE id = ${ids.restore}`)).then((n) => expect(n, 'the hold of the waiting topic').to.eq(1));
+    cy.then(() => send('restore', ids.restoreMessage, 'messages'));
+    cy.then(() => count(`SELECT hold AS n FROM #__kunena_messages WHERE id = ${ids.restoreMessage}`)).then((n) => expect(n, 'the hold of the waiting message').to.eq(1));
+  });
+
   it('purges a deleted reply for ever, with its text', () => {
     // A published topic with a deleted reply.
     cy.then(() => cy.task('queryDB', `UPDATE #__kunena_topics SET hold = 0 WHERE id = ${ids.restore}`));

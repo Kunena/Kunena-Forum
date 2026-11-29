@@ -675,7 +675,9 @@ abstract class KunenaCategoryHelper
 
         $userids = \is_array($user) ? implode(",", $user) : KunenaUserHelper::get($user)->userid;
         $orderby = isset($params['orderby']) ? (string) $params['orderby'] : 'c.last_post_time DESC';
-        $where   = isset($params['where']) ? (string) $params['where'] : '';
+        // The conditions of the caller start with AND: a condition of their own (where() joins them with AND). Glued after another
+        // condition ('... = 1 ' . $where), it was no SQL to PhpStorm.
+        $where   = isset($params['where']) ? trim((string) preg_replace('/^\s*AND\b/i', '', (string) $params['where'])) : '';
         $allowed = implode(',', array_keys(KunenaAccess::getInstance()->getAllowedCategories()));
 
         if (!$userids || !$allowed) {
@@ -689,7 +691,12 @@ abstract class KunenaCategoryHelper
             ->innerJoin($db->quoteName('#__kunena_user_categories', 'u') . ' ON u.category_id = c.id')
             ->where('u.user_id IN (' . $userids . ')')
             ->where($db->quoteName('u.category_id') . ' IN (' . $allowed . ')')
-            ->where($db->quoteName('u.subscribed') . ' = 1 ' . $where);
+            ->where($db->quoteName('u.subscribed') . ' = 1');
+
+        if ($where !== '') {
+            $query->where($where);
+        }
+
         $db->setQuery($query);
 
         try {
@@ -715,9 +722,14 @@ abstract class KunenaCategoryHelper
         $query->select('c.id')
             ->from($db->quoteName('#__kunena_categories', 'c'))
             ->innerJoin($db->quoteName('#__kunena_user_categories', 'u') . ' ON u.category_id = c.id')
-            ->where($db->quoteName('u.user_id') . ' IN (' . $userids . ') AND u.category_id IN (' . $allowed . ') AND u.subscribed=1 ' . $where)
+            ->where($db->quoteName('u.user_id') . ' IN (' . $userids . ') AND u.category_id IN (' . $allowed . ') AND u.subscribed=1')
             ->group('c.id')
             ->order($orderby);
+
+        if ($where !== '') {
+            $query->where($where);
+        }
+
         $query->setLimit($limit, $limitstart);
         $db->setQuery($query);
 

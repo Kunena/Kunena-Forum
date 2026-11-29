@@ -116,7 +116,7 @@ class KunenaAccessCommunity extends KunenaAccessAbstract
         if ($this->groups === false) {
             $db    = Factory::getContainer()->get('DatabaseDriver');
             $query = $db->createQuery();
-            $query->select('id, CONCAT(\'c\', categoryid) AS parentid, name')
+            $query->select("id, CONCAT('c', categoryid) AS parentid, name")
                 ->from($db->quoteName('#__community_groups'))
                 ->order('categoryid, name');
             $db->setQuery($query);
@@ -185,7 +185,7 @@ class KunenaAccessCommunity extends KunenaAccessAbstract
         if ($this->categories === false) {
             $db    = Factory::getContainer()->get('DatabaseDriver');
             $query = $db->createQuery();
-            $query->select('CONCAT(\'c\', id) AS id, CONCAT(\'c\', parent) AS parentid, name')
+            $query->select("CONCAT('c', id) AS id, CONCAT('c', parent) AS parentid, name")
                 ->from($db->quoteName('#__community_groups_category'))
                 ->order('parent, name');
             $db->setQuery($query);

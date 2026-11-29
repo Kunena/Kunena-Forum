@@ -821,7 +821,7 @@ class BBCode {
 
         // Check for anything that does *not* have a colon in it before the first
         // slash or question mark or #; that indicates a local file relative to us.
-        if (preg_match('/^[^:]+([\/\\\\?#][^\r\n]*)?$/D', $string)) {
+        if (preg_match("/^[^:]+([\\/\\\\?#][^\\r\\n]*)?$/D", $string)) {
             return true;
         }
 
@@ -869,7 +869,7 @@ class BBCode {
 
         // Check for anything that does *not* have a colon in it before the first
         // slash or question mark or #; that indicates a local file relative to us.
-        if (preg_match('/^[^:]+([\/\\\\?#][^\r\n]*)?$/D', $string)) {
+        if (preg_match("/^[^:]+([\\/\\\\?#][^\\r\\n]*)?$/D", $string)) {
             return true;
         }
 
@@ -1078,7 +1078,7 @@ class BBCode {
      * @return array Returns an array in the form `[text, anchor, text, anchor, ...]`.
      */
     protected function autoDetectURLs($string) {
-        $hostRegex = /** @lang RegExp */
+        $hostRegex =
 <<<REGEX
 (?: # host
     (?:[a-zA-Z0-9_-]+(?:\.[a-zA-Z0-9_-]+)*\.[a-z]{2,}(?::\d+)?) # domain name
@@ -1099,7 +1099,7 @@ REGEX;
 )
 REGEX;
 
-        $emailRegex = /** @lang RegExp */
+        $emailRegex =
 <<<REGEX
 (?: # email
     [a-zA-Z0-9._-]+

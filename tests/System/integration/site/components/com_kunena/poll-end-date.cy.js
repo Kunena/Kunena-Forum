@@ -79,6 +79,42 @@ describe('Kunena polls: the end date of a new poll', () => {
   });
 
   // The date field of the poll dialog (<input type="date">) sends the day as yyyy-mm-dd: PHP read it as the start of the day.
+  // A cleared field of the end in the edit of the topic is no end: the edit kept the old end, so the poll still closed on it.
+  it('takes off the end of a poll whose field is cleared in the edit', () => {
+    cy.doFrontendLogin(user.name, user.password, false);
+    newTopic('cleared', '2030-10-23');
+    cy.task('queryDB', `SELECT t.id, t.first_post_id, p.id AS poll FROM #__kunena_topics AS t INNER JOIN #__kunena_polls AS p ON p.id = t.poll_id WHERE t.subject = 'Cypress poll end cleared ${stamp}'`).then((rows) => {
+      const { id, first_post_id: mesid, poll } = rows[0];
+
+      cy.task('queryDB', `SELECT id FROM #__kunena_polls_options WHERE pollid = ${poll} ORDER BY id`).then((options) => {
+        cy.request(`${base}&view=topic&catid=3&id=${id}`).then((page) => {
+          const token = /name="([0-9a-f]{32})" value="1"/.exec(page.body)[1];
+
+          return cy.request({
+            method: 'POST',
+            url: `${base}&view=topic&task=edit`,
+            form: true,
+            body: {
+              catid: 3,
+              id,
+              mesid,
+              subject: `Cypress poll end cleared ${stamp}`,
+              message: 'A topic with a poll.',
+              poll_title: 'A poll',
+              [`polloptionsID[${options[0].id}]`]: 'Yes',
+              [`polloptionsID[${options[1].id}]`]: 'No',
+              poll_time_to_live: '',
+              [token]: '1',
+            },
+            failOnStatusCode: false,
+            followRedirect: false,
+          });
+        });
+      });
+    });
+    endOf('cleared').then((ending) => expect(ending, 'the end of the poll').to.eq('1000-01-01 00:00:00'));
+  });
+
   it('takes the day of the date field as the end of that day', () => {
     cy.doFrontendLogin(user.name, user.password, false);
     newTopic('field', '2030-10-23');

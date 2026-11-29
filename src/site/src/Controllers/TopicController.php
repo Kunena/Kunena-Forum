@@ -2349,7 +2349,11 @@ class TopicController extends KunenaController
             if (!empty($poll_options) && !empty($poll_title)) {
                 $poll->title = $poll_title;
 
-                if (!empty($fields['poll_time_to_live'])) {
+                if ($fields['poll_time_to_live'] === '') {
+                    // The field of the end was cleared (a form without it sends nothing, the default 0): no end. The old end
+                    // was kept, so the poll still closed on it.
+                    $poll->polltimetolive = '1000-01-01 00:00:00';
+                } elseif (!empty($fields['poll_time_to_live'])) {
                     $poll->polltimetolive = $this->pollEndDate((string) $fields['poll_time_to_live']) ?? $poll->polltimetolive;
                 }
 

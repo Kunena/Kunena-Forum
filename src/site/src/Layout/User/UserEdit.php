@@ -68,7 +68,13 @@ class UserEdit extends KunenaLayout
         // Define all tabs.
         $tabs = [];
 
-        if ($myProfile) {
+        // The account of Joomla (name, e-mail address, password): for the user himself and an administrator of the forum who may
+        // edit the users of Joomla, as UserController::save() saves it. A moderator saw the account of a member (with the e-mail
+        // address which he hides), changed it, and got "saved" for a change which was not kept.
+        $identity       = Factory::getApplication()->getIdentity();
+        $mayEditAccount = $this->profile->isMyself() || (KunenaUserHelper::getMyself()->isAdmin() && $identity && $identity->authorise('core.edit', 'com_users'));
+
+        if ($myProfile && $mayEditAccount) {
             $tab          = new stdClass();
             $tab->title   = Text::_('COM_KUNENA_PROFILE_EDIT_USER');
             $tab->content = $this->subRequest('User/Edit/User');
@@ -80,7 +86,7 @@ class UserEdit extends KunenaLayout
             $tab             = new stdClass();
             $tab->title      = Text::_('COM_KUNENA_PROFILE_EDIT_PROFILE');
             $tab->content    = $this->subRequest('User/Edit/Profile');
-            $tab->active     = false;
+            $tab->active     = !isset($tabs['User']);
             $tabs['profile'] = $tab;
         }
 

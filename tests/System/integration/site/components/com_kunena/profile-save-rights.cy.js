@@ -50,6 +50,16 @@ describe('Kunena profiles: who may save whose profile', () => {
     });
   });
 
+  // The form shows the account (with the e-mail address) only to whom may change it: the moderator saw the account of the member,
+  // changed it, and got "saved" for a change which was not kept.
+  it('does not show a moderator the account of a user', () => {
+    cy.doFrontendLogin(user.name, user.password, false);
+    cy.request(`${base}&view=user&layout=edit&userid=${second}`).its('body').then((body) => {
+      expect(body, 'the profile tab').to.contain('name="personalText"');
+      expect(body, 'the e-mail address of the user').not.to.contain('ci-second@example.com');
+    });
+  });
+
   it('does not let a moderator change the privacy settings of a user', () => {
     // Hide the e-mail address, show the online status, show the age: the choices of the user (a moderator made the e-mail
     // address of a user public).

@@ -612,17 +612,21 @@ class UserController extends KunenaController
         $username = $this->user->get('username');
         $user     = new User($this->user->id);
 
-        // Bind the form fields to the user table and save.
+        // Bind the form fields to the user table and save. The user of Joomla says a refusal with false (and its error), not with an
+        // exception: an e-mail address of another account, a taken username or an empty name was not saved, and the page said
+        // "Profile saved".
         try {
-            $user->bind($post);
-        } catch (Exception $e) {
-            $this->app->enqueueMessage($e->getMessage(), 'error');
+            if (!$user->bind($post)) {
+                $this->app->enqueueMessage($user->getError() ?: Text::_('COM_KUNENA_PROFILE_ACCOUNT_NOT_SAVED'), 'error');
 
-            return false;
-        }
+                return false;
+            }
 
-        try {
-            $user->save(true);
+            if (!$user->save(true)) {
+                $this->app->enqueueMessage($user->getError() ?: Text::_('COM_KUNENA_PROFILE_ACCOUNT_NOT_SAVED'), 'error');
+
+                return false;
+            }
         } catch (Exception $e) {
             $this->app->enqueueMessage($e->getMessage(), 'error');
 

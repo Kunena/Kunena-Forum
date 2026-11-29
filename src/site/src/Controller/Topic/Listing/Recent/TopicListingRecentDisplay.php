@@ -63,7 +63,9 @@ class TopicListingRecentDisplay extends ListDisplay
         $this->state    = $model->getState();
         $this->me       = KunenaUserHelper::getMyself();
         $holding        = $this->getOptions()->get('topics_deletedtopics');
-        $this->embedded = $this->getOptions()->get('embedded', true);
+        // Embedded only when the caller says so (the tabs of a profile), as the model reads it: a page of the list was taken as
+        // embedded, without its forum jump.
+        $this->embedded = (bool) $this->getOptions()->get('embedded', false);
 
         $start = $this->state->get('list.start');
         $limit = $this->state->get('list.limit');

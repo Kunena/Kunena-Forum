@@ -74,7 +74,9 @@ class TopicListingUnreadDisplay extends ListDisplay
         $limit          = $this->state->get('list.limit');
         $this->params   = ComponentHelper::getParams('com_kunena');
         $Itemid         = $this->input->getInt('Itemid');
-        $this->embedded = $this->getOptions()->get('embedded', true);
+        // Embedded only when the caller says so (the tabs of a profile), as the model reads it: a page of the list was taken as
+        // embedded, without its forum jump.
+        $this->embedded = (bool) $this->getOptions()->get('embedded', false);
 
         // Handle &sel=x parameter.
         $time = $this->state->get('list.time');

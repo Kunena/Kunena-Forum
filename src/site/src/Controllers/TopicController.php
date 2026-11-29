@@ -657,10 +657,12 @@ class TopicController extends KunenaController
         $category = $message->exists() ? $message->getCategory() : null;
         $author   = $message->userid ? KunenaUserHelper::get($message->userid) : null;
 
-        // Only admins and moderators, only for the message of another user who is no admin or moderator, and only with the key.
+        // Only admins and moderators, only for the message of another user who is no admin or moderator, and only with the key. A
+        // moderator of some categories only is a moderator too: isModerator() without a category is true only for the moderators of
+        // the whole forum, and the address, the e-mail address and the name of a moderator of another category were sent.
         if (
             !$category || empty($this->config->stopForumSpamKey) || !$this->me->exists() || !$this->me->isModerator($category)
-            || $message->userid == $this->me->userid || ($author && $author->isModerator())
+            || $message->userid == $this->me->userid || ($author && $author->isModeratorAnywhere())
         ) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_REPORTSPAM_NOT_ALLOWED'), 'error');
             $this->setRedirectBack();
@@ -4008,8 +4010,6 @@ class TopicController extends KunenaController
         $reason = $this->app->getInput()->getString('reason');
         $text   = $this->app->getInput()->getString('text');
 
-        $template = KunenaTemplate::getInstance();
-
 
             // And the post which the report sends, when the target is the topic: the shadow of a moved topic (in its old category,
             // which the user may read) has the first post of the topic, which is in the new category now, and the report sent it
@@ -4017,6 +4017,8 @@ class TopicController extends KunenaController
             if ($message !== $target) {
                 $message->tryAuthorise('read');
             }
+        $template = KunenaTemplate::getInstance();
+
         if (method_exists($template, 'reportMessage')) {
             $template->reportMessage($message, $reason, $text);
         }

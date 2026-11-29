@@ -1907,6 +1907,22 @@ class KunenaUser
     }
 
     /**
+     * Is the user an admin or a moderator of the forum or of any of its categories (isModerator() without a category is true only
+     * for the admins and the moderators of the whole forum).
+     *
+     * @return  boolean
+     *
+     * @throws Exception
+     * @since   Kunena 8.0
+     */
+    public function isModeratorAnywhere(): bool
+    {
+        $access = KunenaAccess::getInstance();
+
+        return $this->isModerator() || (bool) $access->getModeratorStatus($this) || (bool) $access->getAdminStatus($this);
+    }
+
+    /**
      * Is the user me?
      *
      * @return  boolean

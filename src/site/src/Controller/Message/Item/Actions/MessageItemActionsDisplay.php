@@ -668,7 +668,7 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
         if (
             !empty($this->config->stopForumSpamKey) && $me->exists() && $me->isModerator($this->category)
             && $this->message->userid != $me->userid && !empty($this->message->ip)
-            && !($this->message->userid && KunenaUserHelper::get($this->message->userid)->isModerator())
+            && !($this->message->userid && KunenaUserHelper::get($this->message->userid)->isModeratorAnywhere())
         ) {
             foreach (['spam' => false, 'spam_dropdown' => true] as $key => $dropdown) {
                 $this->messageButtons->set(

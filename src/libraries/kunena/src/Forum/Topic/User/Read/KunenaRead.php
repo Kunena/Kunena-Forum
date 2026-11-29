@@ -327,7 +327,15 @@ class KunenaRead
         try {
             $result = $table->store();
         } catch (Exception $e) {
-            throw new Exception($e->getMessage());
+            // The mark which was not there when it was loaded was made since by another request of the user (two tabs, a double
+            // click on the link of the first unread post): the insert was a duplicate of the key, and the page an error page.
+            // The mark of this request is the newer one.
+            if (!$isnew) {
+                throw new Exception($e->getMessage());
+            }
+
+            $table->exists(true);
+            $result = $table->store();
         }
 
         // Fill up \Kunena\Forum\Libraries\Forum\Topic\User\Read\Read object in case we created a new topic.

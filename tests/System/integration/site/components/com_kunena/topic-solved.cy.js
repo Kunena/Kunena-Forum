@@ -90,6 +90,14 @@ describe('Kunena topics: mark as solved', () => {
     icon().should('eq', 0);
   });
 
+  // A locked category: the author may not write there any more (only the lock of the topic was checked).
+  it('refuses the author of a topic in a locked category', () => {
+    cy.task('queryDB', `UPDATE #__kunena_categories SET locked = 1 WHERE id = ${ids.category}`);
+    cy.doFrontendLogin(user.name, user.password, false);
+    markSolved();
+    icon().should('eq', 0);
+  });
+
   it('refuses a banned author', () => {
     cy.task('queryDB', `UPDATE #__kunena_users SET banned = DATE_ADD(NOW(), INTERVAL 1 DAY) WHERE userid = ${user.id}`);
     cy.doFrontendLogin(user.name, user.password, false);

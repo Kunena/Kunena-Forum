@@ -3104,10 +3104,11 @@ class TopicController extends KunenaController
             return; // -- abort
         }
 
-        // The author of the topic (when it is not locked and he is not banned) and the moderators of the category.
+        // The author of the topic (when it is not locked and he is not banned) and the moderators of the category. Not in a locked
+        // category either, where the author may not write any more (only the lock of the topic was checked).
         $moderator = $this->me->isModerator($category);
         $owner     = $this->me->exists() && (int) $topic->first_post_userid === (int) $this->me->userid && !$topic->locked
-            && !$this->me->isBanned();
+            && !$category->locked && !$this->me->isBanned();
         $icons     = KunenaFactory::getTemplate()->getUserTopicIcons();
 
         if (!$this->config->topicIcons || !isset($icons[KunenaTopic::ICON_SOLVED]) || (!$moderator && !$owner)) {
@@ -4009,7 +4010,6 @@ class TopicController extends KunenaController
 
         try {
             $target->tryAuthorise('read');
-        } catch (Exception $e) {
 
             // And the post which the report sends, when the target is the topic: the shadow of a moved topic (in its old category,
             // which the user may read) has the first post of the topic, which is in the new category now, and the report sent it
@@ -4017,6 +4017,7 @@ class TopicController extends KunenaController
             if ($message !== $target) {
                 $message->tryAuthorise('read');
             }
+        } catch (Exception $e) {
             // Deny access if user cannot read target
             $this->app->enqueueMessage($e->getMessage(), 'error');
             $this->setRedirectBack();

@@ -35,7 +35,8 @@ $attachments          = KunenaAttachmentHelper::sort(
     $this->ktemplate->params->get('attachmentsOrderDir', 'asc')
 );
 $attachs              = $message->getNbAttachments();
-$topicStarter         = $this->topic->first_post_userid == $this->message->userid;
+// The author of the topic is a member: a guest (or an anonymous) reply in a topic started by a guest was shown as the author (0 is 0).
+$topicStarter         = $this->message->userid > 0 && $this->topic->first_post_userid == $this->message->userid;
 $subjectlengthmessage = $this->ktemplate->params->get('SubjectLengthMessage', 20);
 $displayAttachments   = false;
 

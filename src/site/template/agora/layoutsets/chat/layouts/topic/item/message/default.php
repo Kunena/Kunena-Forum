@@ -29,7 +29,8 @@ if ($ignoredAuthor) {
     ob_start();
 }
 
-$topicStarter = $this->topic->first_post_userid == $this->message->userid;
+// The author of the topic is a member: a guest (or an anonymous) reply in a topic started by a guest was shown as the author (0 is 0).
+$topicStarter = $this->message->userid > 0 && $this->topic->first_post_userid == $this->message->userid;
 $own          = $this->me->exists() && $this->message->userid == $this->me->userid;
 $quick        = $this->ktemplate->params->get('quick');
 $avatar       = $this->profile->getAvatarImage($this->ktemplate->params->get('avatarType'), 'thumb');

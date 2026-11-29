@@ -78,6 +78,32 @@ describe('Kunena polls: the end date of a new poll', () => {
     endOf('picker').then((ending) => expect(ending, 'the end of the poll').to.eq('2030-10-23 23:59:59'));
   });
 
+  // The end is a time of the user: the end of 23 October in Honolulu (UTC-10, no summer time) is 09:59:59 UTC on 24 October. It
+  // was read as UTC, so the poll of a user behind UTC ended on the afternoon of its last day.
+  describe('for a user in another time zone', () => {
+    let params;
+
+    beforeEach(() => {
+      cy.task('queryDB', `SELECT params FROM #__users WHERE id = ${user.id}`).then((rows) => {
+        params = rows[0].params;
+        const changed = JSON.parse(params || '{}');
+
+        changed.timezone = 'Pacific/Honolulu';
+        cy.task('queryDB', `UPDATE #__users SET params = '${JSON.stringify(changed)}' WHERE id = ${user.id}`);
+      });
+    });
+
+    afterEach(() => {
+      cy.then(() => cy.task('queryDB', `UPDATE #__users SET params = '${String(params).replace(/'/g, "\\'")}' WHERE id = ${user.id}`));
+    });
+
+    it('takes the end of the day in the time zone of the user', () => {
+      cy.doFrontendLogin(user.name, user.password, false);
+      newTopic('zone', '2030-10-23');
+      endOf('zone').then((ending) => expect(ending, 'the end of the poll in UTC').to.eq('2030-10-24 09:59:59'));
+    });
+  });
+
   // The date field of the poll dialog (<input type="date">) sends the day as yyyy-mm-dd: PHP read it as the start of the day.
   // A cleared field of the end in the edit of the topic is no end: the edit kept the old end, so the poll still closed on it.
   it('takes off the end of a poll whose field is cleared in the edit', () => {

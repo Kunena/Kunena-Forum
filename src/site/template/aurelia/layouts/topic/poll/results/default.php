@@ -17,6 +17,7 @@ namespace Kunena\Forum\Site;
 
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Session\Session;
+use Kunena\Forum\Libraries\Date\KunenaDate;
 use Kunena\Forum\Libraries\Html\KunenaParser;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 
@@ -24,13 +25,14 @@ $this->addScript('poll.js');
 
 $polllifespan = '';
 
+// The end in the time zone of the viewer (it is kept in UTC, and was shown so).
 if ($this->show_title && $this->poll->polltimetolive != '1000-01-01 00:00:00') {
     // Running until the end has passed (the interval is inverted then). The whole days were compared: on its last day the poll
     // was "ended" while it still took votes.
     if (!$this->intervalTimeToLive->invert) {
-        $polllifespan = '<span style="font-size: 18px;"> (' . Text::sprintf('COM_KUNENA_POLL_RUNS_UNTILL', $this->poll->polltimetolive) . ')</span>';
+        $polllifespan = '<span style="font-size: 18px;"> (' . Text::sprintf('COM_KUNENA_POLL_RUNS_UNTILL', KunenaDate::getInstance($this->poll->polltimetolive)->toKunena('datetime')) . ')</span>';
     } else {
-        $polllifespan = '<span style="font-size: 18px;"> (' . Text::sprintf('COM_KUNENA_POLL_WAS_ENDED', $this->poll->polltimetolive) . ')</span>';
+        $polllifespan = '<span style="font-size: 18px;"> (' . Text::sprintf('COM_KUNENA_POLL_WAS_ENDED', KunenaDate::getInstance($this->poll->polltimetolive)->toKunena('datetime')) . ')</span>';
     }
 }
 ?>

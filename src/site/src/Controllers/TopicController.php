@@ -15,6 +15,7 @@ namespace Kunena\Forum\Site\Controllers;
 
 \defined('_JEXEC') or die();
 
+use DateTimeZone;
 use Exception;
 use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Captcha\Captcha;
@@ -2469,23 +2470,31 @@ class TopicController extends KunenaController
             return null;
         }
 
+        // The end is a time of the user, as the date of a scheduled reply (else of the site): it was read as UTC, so a poll of a
+        // user eight hours behind ended in the afternoon of its last day.
+        try {
+            $timezone = new DateTimeZone((string) $this->app?->getIdentity()?->getParam('timezone') ?: (string) $this->app?->get('offset') ?: 'UTC');
+        } catch (Exception $e) {
+            $timezone = new DateTimeZone('UTC');
+        }
+
         // A day without a time (the date field of the browser sends yyyy-mm-dd) is the end of that day, as a date of the date
         // picker is: PHP reads it as the start of the day, and the poll ended a day early.
         if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $value)) {
             $date = KunenaDate::fromPicker($value);
 
             if ($date !== null) {
-                return (new Date($date . ' 23:59:59'))->toSql();
+                return (new Date($date . ' 23:59:59', $timezone))->toSql();
             }
         }
 
         try {
-            return (new Date($value))->toSql();
+            return (new Date($value, $timezone))->toSql();
         } catch (Exception $e) {
             $date = KunenaDate::fromPicker($value);
 
             if ($date !== null) {
-                return (new Date($date . ' 23:59:59'))->toSql();
+                return (new Date($date . ' 23:59:59', $timezone))->toSql();
             }
         }
 

@@ -297,6 +297,13 @@ class KunenaImageOptimizer
 
             if ($target !== $path) {
                 @unlink($path);
+
+                // And the copies of the old file, which keep its name (KunenaAttachment::deleteFile() has the same folders): the
+                // thumbnail of the new name was not found (the full image was shown instead), and the raw copy stayed at its address.
+                // Without a thumbnail the new image is shown, which is the smaller one now.
+                foreach (['thumb', 'raw'] as $copy) {
+                    @unlink($folder . '/' . $copy . '/' . $row['filename']);
+                }
             }
 
             $result['done']++;

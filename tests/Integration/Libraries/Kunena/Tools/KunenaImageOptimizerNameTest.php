@@ -138,6 +138,39 @@ class KunenaImageOptimizerNameTest extends IntegrationTestCase implements DBTest
     }
 
     /**
+     * The copies of an image which gets a new name (its WebP) go with the old file: the thumbnail and the raw copy kept the old name,
+     * so the thumbnail was not found any more (the full image was shown instead) and the raw copy stayed at its address.
+     */
+    public function testTheCopiesOfARenamedImageAreDeleted(): void
+    {
+        $base   = JPATH_ROOT . '/' . $this->folder;
+        $copies = [$base . '/thumb/holiday.png', $base . '/raw/holiday.png'];
+
+        try {
+            foreach ($copies as $copy) {
+                mkdir(\dirname($copy), 0755, true);
+                copy($base . '/holiday.png', $copy);
+            }
+
+            $this->assertSame(1, KunenaImageOptimizer::optimizeOnSite([1], true)['done']);
+
+            foreach ($copies as $copy) {
+                $this->assertFileDoesNotExist($copy);
+            }
+        } finally {
+            foreach ($copies as $copy) {
+                if (is_file($copy)) {
+                    unlink($copy);
+                }
+
+                if (is_dir(\dirname($copy))) {
+                    rmdir(\dirname($copy));
+                }
+            }
+        }
+    }
+
+    /**
      * An update of the row which fails keeps the old file: the name of the WebP is one character longer (".webp"), a name of 190
      * characters does not fit in the column, and the error came after the old file was deleted (the row named a file which was gone,
      * and the run stopped with an error).

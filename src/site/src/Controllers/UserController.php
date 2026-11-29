@@ -724,14 +724,19 @@ class UserController extends KunenaController
 
         $socials->save();
 
-        $user->personalText = $input->$method->get('personalText', '', 'string');
+        // Only with the personal text on, as the form shows its field: each save of the profile with the option off emptied the text
+        // for good (it was there again when the option came back), and a request could still set one.
+        if ($this->config->personal) {
+            $user->personalText = $input->$method->get('personalText', '', 'string');
 
-        // The maximum length of the template (the form only stops typing, a request can send more).
-        $maxPersonalText = (int) KunenaFactory::getTemplate()->params->get('maxPersonalText', 50);
+            // The maximum length of the template (the form only stops typing, a request can send more).
+            $maxPersonalText = (int) KunenaFactory::getTemplate()->params->get('maxPersonalText', 50);
 
-        if ($maxPersonalText > 0 && mb_strlen((string) $user->personalText) > $maxPersonalText) {
-            $user->personalText = mb_substr((string) $user->personalText, 0, $maxPersonalText);
+            if ($maxPersonalText > 0 && mb_strlen((string) $user->personalText) > $maxPersonalText) {
+                $user->personalText = mb_substr((string) $user->personalText, 0, $maxPersonalText);
+            }
         }
+
         $birthdate          = $input->$method->get('birthdate', '', 'string');
 
         if ($birthdate) {

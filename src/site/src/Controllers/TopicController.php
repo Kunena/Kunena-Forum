@@ -4010,6 +4010,13 @@ class TopicController extends KunenaController
 
         $template = KunenaTemplate::getInstance();
 
+
+            // And the post which the report sends, when the target is the topic: the shadow of a moved topic (in its old category,
+            // which the user may read) has the first post of the topic, which is in the new category now, and the report sent it
+            // to the moderators of the old category.
+            if ($message !== $target) {
+                $message->tryAuthorise('read');
+            }
         if (method_exists($template, 'reportMessage')) {
             $template->reportMessage($message, $reason, $text);
         }

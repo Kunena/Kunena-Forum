@@ -98,6 +98,9 @@ class TopicReportDisplay extends KunenaControllerDisplay
         // Not his own post when "User can send own report" is off (moderators may), as the button of the report.
         $reported = $this->message ?: KunenaMessageHelper::get($this->topic->first_post_id);
 
+        // The post which the report sends (the first post of a moved topic is not in the category of its shadow): as the task.
+        $reported->tryAuthorise();
+
         if (!$this->config->userReport && (int) $reported->userid === (int) $me->userid && !$me->isModerator($this->category)) {
             throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_NO_ACCESS'), 403);
         }

@@ -20,6 +20,7 @@ use Joomla\CMS\Language\Text;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Icons\KunenaIcons;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
+use Kunena\Forum\Libraries\User\KunenaUserName;
 
 $config = $this->config;
 
@@ -50,9 +51,9 @@ KunenaFactory::getTemplate()->addScriptOptions('com_kunena.usersearch_url', Kune
       method="post" id="kuserlist-form" name="kuserlist-form">
     <input type="hidden" name="filter_order" value="<?php echo $this->state->get('list.ordering'); ?>"/>
     <input type="hidden" name="filter_order_Dir" value="<?php echo $this->state->get('list.direction'); ?>"/>
-    <?php echo HTMLHelper::_('form.token'); ?>
     <?php // The search of the list stays when the list is sorted (the sort sends this form): it was dropped, and the whole list came back. ?>
     <input type="hidden" name="search" value="<?php echo $this->escape((string) $this->state->get('list.search')); ?>"/>
+    <?php echo HTMLHelper::_('form.token'); ?>
 
     <table class="table table-bordered table-striped">
         <caption class="visually-hidden"><?php echo Text::_('COM_KUNENA_MEMBERS'); ?></caption>
@@ -79,40 +80,25 @@ KunenaFactory::getTemplate()->addScriptOptions('com_kunena.usersearch_url', Kune
                 </th>
             <?php endif; ?>
 
-            <?php if ($config->username) :
-                $cols++;
-                ?>
-                <th scope="col" class="col-md-2">
-                    <?php echo HTMLHelper::_(
-                    'kunenagrid.sort',
-                    'COM_KUNENA_USERNAME',
-                    'username',
-                    $this->state->get('list.direction'),
-                    $this->state->get('list.ordering'),
-                    '',
-                    '',
-                    'kuserlist-form'
-                );
-                    ?>
-                </th>
-            <?php else :
-                $cols++;
-                ?>
-                <th scope="col" class="col-md-3">
-                    <?php echo HTMLHelper::_(
-                    'kunenagrid.sort',
-                    'COM_KUNENA_REALNAME',
-                    'name',
-                    $this->state->get('list.direction'),
-                    $this->state->get('list.ordering'),
-                    '',
-                    '',
-                    'kuserlist-form'
-                );
-                    ?>
-                </th>
-            <?php endif;
+            <?php
+            $cols++;
+            // The name is sorted only by a column which has it (KunenaUserName::sortColumn()): with the display names, or a name
+            // which each user chooses, the order was the one of the usernames which the forum hides.
+            $nameSort  = KunenaUserName::sortColumn();
+            $nameLabel = $config->username ? 'COM_KUNENA_USERNAME' : 'COM_KUNENA_REALNAME';
             ?>
+            <th scope="col" class="<?php echo $config->username ? 'col-md-2' : 'col-md-3'; ?>">
+                <?php echo $nameSort === null ? Text::_($nameLabel) : HTMLHelper::_(
+                    'kunenagrid.sort',
+                    $nameLabel,
+                    $nameSort,
+                    $this->state->get('list.direction'),
+                    $this->state->get('list.ordering'),
+                    '',
+                    '',
+                    'kuserlist-form'
+                ); ?>
+            </th>
 
             <?php if ($config->userlistPosts) :
                 $cols++;

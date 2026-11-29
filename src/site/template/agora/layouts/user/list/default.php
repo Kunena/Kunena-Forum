@@ -20,6 +20,7 @@ use Joomla\CMS\Language\Text;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Icons\KunenaIcons;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
+use Kunena\Forum\Libraries\User\KunenaUserName;
 
 $config    = $this->config;
 $ordering  = $this->state->get('list.ordering');
@@ -31,7 +32,10 @@ $this->addScript('assets/js/search.js');
 KunenaFactory::getTemplate()->addScriptOptions('com_kunena.usersearch_url', KunenaRoute::_('index.php?option=com_kunena&view=user&task=getusersmentionssearch&format=json', false));
 
 // The columns of the list of Aurelia which can be sorted, as buttons: the name, then the options which are shown.
-$sorts = [$config->username ? ['COM_KUNENA_USERNAME', 'username'] : ['COM_KUNENA_REALNAME', 'name']];
+// The name only by a column which has it (KunenaUserName::sortColumn()): with the display names, or a name which each user
+// chooses, the order was the one of the usernames which the forum hides.
+$nameSort = KunenaUserName::sortColumn();
+$sorts    = $nameSort === null ? [] : [[$config->username ? 'COM_KUNENA_USERNAME' : 'COM_KUNENA_REALNAME', $nameSort]];
 
 foreach (
     [
@@ -71,12 +75,12 @@ $this->ktemplate = KunenaFactory::getTemplate();
           method="post" id="kuserlist-form" name="kuserlist-form">
         <input type="hidden" name="filter_order" value="<?php echo $ordering; ?>"/>
         <input type="hidden" name="filter_order_Dir" value="<?php echo $direction; ?>"/>
+        <?php // The search of the list stays when the list is sorted (the sort sends this form): it was dropped, and the whole list came back. ?>
+        <input type="hidden" name="search" value="<?php echo $this->escape((string) $this->state->get('list.search')); ?>"/>
         <?php echo HTMLHelper::_('form.token'); ?>
 
         <div class="agora-members-toolbar">
             <ul class="agora-members-sort" aria-label="<?php echo Text::_('COM_KUNENA_TEMPLATE_AGORA_SORT_BY'); ?>">
-        <?php // The search of the list stays when the list is sorted (the sort sends this form): it was dropped, and the whole list came back. ?>
-        <input type="hidden" name="search" value="<?php echo $this->escape((string) $this->state->get('list.search')); ?>"/>
                 <li class="agora-members-sort-label"><?php echo Text::_('COM_KUNENA_TEMPLATE_AGORA_SORT_BY'); ?></li>
                 <?php foreach ($sorts as [$title, $column]) : ?>
                     <li class="agora-members-sort-item<?php echo $ordering === $column ? ' active' : ''; ?>">

@@ -446,4 +446,26 @@ abstract class KunenaUserName
 
         return isset($config->nameUserChoice) && $config->nameUserChoice;
     }
+
+    /**
+     * The column of the users by which a list of the names which the forum shows can be ordered: the username or the real name, or
+     * none when the shown name is the display name or a choice of each user (no column has it, and the order by the username gave
+     * away the order of the usernames which the forum hides).
+     *
+     * @return  string|null
+     *
+     * @since   Kunena 8.0
+     */
+    public static function sortColumn(): ?string
+    {
+        if (self::userCanChoose()) {
+            return null;
+        }
+
+        return match ((int) KunenaConfig::getInstance()->username) {
+            self::USERNAME => 'username',
+            self::REALNAME => 'name',
+            default        => null,
+        };
+    }
 }

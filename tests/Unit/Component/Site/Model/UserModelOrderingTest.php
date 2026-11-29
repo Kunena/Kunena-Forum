@@ -26,7 +26,8 @@ class UserModelOrderingTest extends UnitTestCase
     {
         $source = str_replace("\r\n", "\n", Files::read('src/site/src/Model/UserModel.php'));
 
-        $this->assertStringContainsString("\$fields = ['id', \$this->config->username ? 'username' : 'name'];", $source);
+        // The name only by a column which has it (KunenaUserName::sortColumn(): not the display names, not a choice of each user).
+        $this->assertStringContainsString("\$fields = array_filter(['id', KunenaUserName::sortColumn()]);", $source);
 
         // The other columns only when the list shows them (as the sorts of Agora): the order by the hidden last visit gave away who
         // came last.

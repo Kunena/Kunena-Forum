@@ -394,6 +394,54 @@ abstract class KunenaDigest
     }
 
     /**
+     * The topics and the categories of the list which the user subscribes to now (none with the subscriptions off).
+     *
+     * @param   int    $userid       The user.
+     * @param   int[]  $topicIds     The topics.
+     * @param   int[]  $categoryIds  The categories.
+     *
+     * @return  array{topics: array<int, true>, categories: array<int, true>}
+     *
+     * @since   Kunena 8.0
+     */
+    public static function subscriptions(int $userid, array $topicIds, array $categoryIds): array
+    {
+        $result = ['topics' => [], 'categories' => []];
+        $config = KunenaFactory::getConfig();
+
+        if ($userid <= 0 || !$config->allowSubscriptions) {
+            return $result;
+        }
+
+        $db    = self::getDatabase();
+        $lists = [
+            'topics'     => ['#__kunena_user_topics', 'topic_id', $topicIds, $config->topicSubscriptions !== 'disabled'],
+            'categories' => ['#__kunena_user_categories', 'category_id', $categoryIds, $config->categorySubscriptions !== 'disabled'],
+        ];
+
+        foreach ($lists as $key => [$table, $column, $list, $on]) {
+            $list = array_values(array_unique(array_filter(array_map('intval', $list))));
+
+            if (!$list || !$on) {
+                continue;
+            }
+
+            $query = $db->createQuery()
+                ->select($db->quoteName($column))
+                ->from($db->quoteName($table))
+                ->where($db->quoteName('user_id') . ' = ' . $userid)
+                ->where($db->quoteName('subscribed') . ' > 0')
+                ->whereIn($db->quoteName($column), $list);
+
+            foreach ((array) $db->setQuery($query)->loadColumn() as $id) {
+                $result[$key][(int) $id] = true;
+            }
+        }
+
+        return $result;
+    }
+
+    /**
      * Send the digest of a user: his posts which still exist and which he may read, grouped by topic.
      *
      * @param   KunenaUser  $user  The user.
@@ -413,10 +461,22 @@ abstract class KunenaDigest
         $messages = KunenaMessageHelper::getMessages(\array_slice($ids, 0, self::MAX_MESSAGES), 'none');
         $topics   = [];
 
+        $subscribed = self::subscriptions(
+            (int) $user->userid,
+            array_map(static fn ($message): int => (int) $message->thread, $messages),
+            array_map(static fn ($message): int => (int) $message->catid, $messages)
+        );
+
         foreach ($ids as $id) {
             $message = $messages[$id] ?? null;
 
             if (!$message instanceof KunenaMessage || !$message->exists() || (int) $message->hold !== 0 || !$message->isAuthorised('read', $user)) {
+                continue;
+            }
+
+            // A post of a topic or a category which the user does not subscribe to any more (he unsubscribed after it was collected,
+            // also with the link of an e-mail, or the subscriptions are off): it was in the digest all the same.
+            if (!isset($subscribed['topics'][(int) $message->thread]) && !isset($subscribed['categories'][(int) $message->catid])) {
                 continue;
             }
 

@@ -18,6 +18,7 @@ namespace Kunena\Forum\Site\Controllers;
 use Exception;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Form\Rule\EmailRule;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Mail\MailerFactoryInterface;
 use Joomla\CMS\Mail\MailHelper;
@@ -70,7 +71,9 @@ use Kunena\Forum\Libraries\User\KunenaUserSocials;
 use Kunena\Forum\Libraries\User\KunenaUserWarnings;
 use Kunena\Forum\Plugin\Kunena\Kunena\Helper\KunenaProfileKunena;
 use RuntimeException;
+use SimpleXMLElement;
 use stdClass;
+use UnexpectedValueException;
 
 /**
  * Kunena User Controller
@@ -612,6 +615,18 @@ class UserController extends KunenaController
 
         $username = $this->user->get('username');
         $user     = new User($this->user->id);
+
+        // A new e-mail address follows the rule of the domains of com_users (allowed and refused domains), as the profile of Joomla:
+        // the rule is one of the form of Joomla, which Kunena does not use, so an address of a refused domain was saved.
+        if (isset($post['email']) && strcasecmp(trim((string) $post['email']), (string) $user->email) !== 0) {
+            try {
+                (new EmailRule())->test(new SimpleXMLElement('<field name="email" validDomains="com_users.domains"/>'), trim((string) $post['email']));
+            } catch (UnexpectedValueException $e) {
+                $this->app->enqueueMessage($e->getMessage(), 'error');
+
+                return false;
+            }
+        }
 
         // Bind the form fields to the user table and save. The user of Joomla says a refusal with false (and its error), not with an
         // exception: an e-mail address of another account, a taken username or an empty name was not saved, and the page said

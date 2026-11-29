@@ -292,7 +292,8 @@ class MessageListingRecentDisplay extends ListDisplay
                 break;
             case 'thankyou':
                 $this->headerText  = Text::_('COM_KUNENA_VIEW_TOPICS_POSTS_MODE_THANKYOU');
-                $this->messagemore = 'COM_KUNENA_PROFILE_THANKYOU_GIVEN_TIMES';
+                // The total of the list is a number of posts (a post with five thank yous is one): "3 times" for five thank yous.
+                $this->messagemore = 'COM_KUNENA_X_MESSAGES_MORE';
                 $actions           = ['approve', 'delete', 'permdelete'];
                 break;
             case 'bookmarks':

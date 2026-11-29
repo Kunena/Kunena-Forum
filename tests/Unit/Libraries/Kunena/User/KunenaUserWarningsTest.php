@@ -124,6 +124,30 @@ class KunenaUserWarningsTest extends UnitTestCase
         $this->assertLessThan(strpos($m[1], 'KunenaUserWarnings::remove('), strpos($m[1], 'KunenaUserWarnings::mayWarn('));
     }
 
+    /**
+     * The automatic ban follows from the rule of the warnings, which the moderators of the category may give: it was saved with the
+     * right of the moderator to ban (KunenaBan::canBan(): the global moderators only), so the warning of a moderator of a category
+     * which reached the threshold was saved and the ban failed with "not a moderator", at each warning. The checks of the banned
+     * user stay (an existing user, not himself, not an administrator, a moderator only by an administrator).
+     */
+    public function testTheAutomaticBanIsSavedByTheRuleOfTheWarnings(): void
+    {
+        $warnings = str_replace("\r\n", "\n", Files::read('src/libraries/kunena/src/User/KunenaUserWarnings.php'));
+        $this->assertSame(1, preg_match('/public static function banIfReached\(.*?\n    \}\n/s', $warnings, $m));
+        $this->assertStringContainsString('$ban->save(false, true);', $m[0]);
+
+        $ban = str_replace("\r\n", "\n", Files::read('src/libraries/kunena/src/User/KunenaBan.php'));
+        $this->assertSame(1, preg_match('/public function canBan\(bool \$byRule = false\): bool\s*\{(.*?)\n    \}\n/s', $ban, $m));
+        $this->assertMatchesRegularExpression('/if \(!\$byRule && !\$me->isModerator\(\)\) \{/', $m[1]);
+
+        foreach (['COM_KUNENA_LIB_USER_BAN_ERROR_NOT_USER', 'COM_KUNENA_LIB_USER_BAN_ERROR_YOURSELF', 'COM_KUNENA_LIB_USER_BAN_ERROR_ADMIN', 'COM_KUNENA_LIB_USER_BAN_ERROR_MODERATOR'] as $check) {
+            $this->assertStringContainsString($check, $m[1], 'The checks of the banned user stay.');
+        }
+
+        $this->assertSame(1, preg_match('/public function save\(\$updateOnly = false, bool \$byRule = false\): bool\s*\{(.*?)\n    \}\n/s', $ban, $m));
+        $this->assertStringContainsString('$this->canBan($byRule);', $m[1]);
+    }
+
     public function testTheOptionsAndTheirDefaults(): void
     {
         $xml      = simplexml_load_file(Files::path('src/admin/config.xml'));

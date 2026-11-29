@@ -301,18 +301,23 @@ class KunenaBan
     }
 
     /**
+     * Whether the user of the request may ban this user.
+     *
+     * @param   bool  $byRule  The ban follows from a rule (the warnings, which the moderators of the category may give), not from the
+     *                         right of the user to ban: the user need not be a global moderator. The checks of the banned user stay.
+     *
      * @return  boolean
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    public function canBan(): bool
+    public function canBan(bool $byRule = false): bool
     {
         $userid = $this->userid;
         $me     = KunenaUserHelper::getMyself();
         $user   = KunenaUserHelper::get($userid);
 
-        if (!$me->isModerator()) {
+        if (!$byRule && !$me->isModerator()) {
             throw new KunenaException(Text::_('COM_KUNENA_MODERATION_ERROR_NOT_MODERATOR'));
         }
 
@@ -803,16 +808,17 @@ class KunenaBan
      * @access  public
      *
      * @param   boolean  $updateOnly  Save the object only if not a new ban
+     * @param   bool     $byRule      The ban follows from a rule (see canBan()).
      *
      * @return  boolean True on success
      *
      * @throws  Exception
      * @since   Kunena 1.6
      */
-    public function save($updateOnly = false): bool
+    public function save($updateOnly = false, bool $byRule = false): bool
     {
         try {
-            $this->canBan();
+            $this->canBan($byRule);
         } catch (Exception $e) {
             throw new KunenaException($e->getMessage());
         }

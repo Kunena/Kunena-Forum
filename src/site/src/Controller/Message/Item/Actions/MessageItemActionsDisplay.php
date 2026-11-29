@@ -621,7 +621,8 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
         }
 
         // Ban the author in one step (a box with the reason): a moderator, for a user who is no admin or moderator and is not banned.
-        // A warning with points for the author of the message: the moderators of the category, for a user whom they may ban.
+        // A warning with points for the author of the message: the moderators of the category, for a user who is no administrator
+        // (nor a moderator, unless they are administrators). Their warnings may ban him automatically (KunenaUserWarnings).
         $author = KunenaUserHelper::get((int) $this->message->userid);
 
         if (

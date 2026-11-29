@@ -23,7 +23,9 @@ use Joomla\Database\ParameterType;
 /**
  * The warnings of the users: a moderator gives the author of a message a warning with points (1 to 5) and a reason. The points count
  * until they expire (the setting warningExpireDays); when the active points of a user reach the threshold (warningBanPoints), he is
- * banned automatically for warningBanDays days. A moderator may warn the users whom he may ban (KunenaBan::canBan()).
+ * banned automatically for warningBanDays days. A moderator of the category of the message may warn its author, unless he is an
+ * administrator, the moderator himself or (for a moderator who is no administrator) another moderator; the automatic ban follows
+ * from this rule, not from the right of the moderator to ban (KunenaBan::canBan()).
  *
  * @since   Kunena 8.0
  */
@@ -279,7 +281,9 @@ abstract class KunenaUserWarnings
             $ban->setReason($reason, $reason);
         }
 
-        $saved = $ban->save();
+        // By the rule of the warnings, which the moderators of the category may give: with the right of the moderator to ban (the
+        // global moderators only) the warning was saved and the ban failed with "not a moderator", at each warning.
+        $saved = $ban->save(false, true);
 
         if ($saved) {
             KunenaUserHelper::recountBanned();

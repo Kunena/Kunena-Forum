@@ -77,4 +77,38 @@ class KunenaBBCodeSoundcloudTest extends UnitTestCase
             $iframes->item(0)->getAttribute('src')
         );
     }
+
+    /**
+     * The parser of the test with the given embeds of links on (autoLink off: an address which no embed takes gets the text of
+     * the link, as with the embeds off).
+     */
+    private function parser(array $embeds): KunenaBBCode
+    {
+        $parser         = (new ReflectionClass(KunenaBBCode::class))->newInstanceWithoutConstructor();
+        $parser->config = (object) ($embeds + ['autoLink' => 0, 'autoEmbedSpotify' => 0, 'autoEmbedDeezer' => 0, 'autoEmbedSoundcloud' => 0, 'autoEmbedInstagram' => 0, 'autoEmbedYoutube' => 0, 'autoEmbedEbay' => 0]);
+        $parser->parent = (object) ['forceMinimal' => false];
+
+        return $parser;
+    }
+
+    private static function link(string $url): array
+    {
+        $parts = parse_url($url);
+
+        return ['url' => $url, 'text' => preg_replace('#^https?://#', '', $url), 'host' => $parts['host'], 'path' => $parts['path'] ?? '', 'query' => $parts['query'] ?? ''];
+    }
+
+    /**
+     * A host which only contains "soundcloud." is no site of SoundCloud: a link to soundcloud.example.org became a player of
+     * SoundCloud which plays nothing, and the link was gone. A subdomain of SoundCloud is embedded.
+     */
+    public function testOnlyAHostOfSoundcloudIsEmbedded(): void
+    {
+        $parser = $this->parser(['autoEmbedSoundcloud' => 1]);
+
+        $url    = self::link('https://soundcloud.example.org/artist/track');
+
+        $this->assertSame($this->parser([])->parseUrl($url), $parser->parseUrl($url), 'As without the embed.');
+        $this->assertStringContainsString('w.soundcloud.com/player', (string) $parser->parseUrl(self::link('https://m.soundcloud.com/artist/track')));
+    }
 }

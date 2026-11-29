@@ -663,7 +663,11 @@ class KunenaBBCode extends BBCode
             parse_str($params['query'], $query);
             $path = explode('/', $params['path']);
 
-            if (strstr($params['host'], 'soundcloud.') && !empty($path[1])) {
+            // A host of SoundCloud only (as the tag [soundcloud], with its subdomains: m.soundcloud.com): a link to
+            // soundcloud.example.org became a player of SoundCloud which plays nothing, and the link was gone.
+            $host = strtolower((string) $params['host']);
+
+            if (($host === 'soundcloud.com' || str_ends_with($host, '.soundcloud.com')) && !empty($path[1])) {
                 // The address is encoded: a quote in it would close the src attribute and add attributes (onload...) to the frame.
                 return '<iframe allowtransparency="true" width="100%" height="350" src="https://w.soundcloud.com/player/?url='
                     . htmlspecialchars($params['url'], ENT_QUOTES, 'UTF-8') . '&amp;auto_play=false&amp;visual=true" style="border: 0"></iframe><br />';

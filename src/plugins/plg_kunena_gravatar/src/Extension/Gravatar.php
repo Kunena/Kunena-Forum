@@ -97,7 +97,9 @@ class Gravatar extends CMSPlugin implements SubscriberInterface, DatabaseAwareIn
      */
     public function onKunenaGetAvatar(KunenaGetAvatarEvent $event): void
     {
-        if (!$this->params->get('avatar', 1)) {
+        // Not loaded (the forum offline for this user, an old Kunena): the constructor returned before it had its parameters, and every
+        // avatar (the users of the backend, the profile boxes) gave "Call to a member function get() on null". As the other plugins.
+        if (!isset($this->params) || !$this->params->get('avatar', 1)) {
             return;
         }
 

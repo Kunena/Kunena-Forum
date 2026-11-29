@@ -360,18 +360,34 @@ class LogsModel extends ListModel
             $query->where('kl.topic_id = ' . (int) $topic);
         }
 
-        // Filter by time_start state.
-        $time_start = $this->getState('filter.time_start');
-
-        if ($time_start !== '') {
-            $query->where("kl.time > {$db->quote(strtotime($time_start))}");
+        // Filter by the days, in the time zone of the admin as the list shows the times: from the start of the first day to the end
+        // of the last one. strtotime() read them in the time zone of the server, and the stop was the start of its day, so the
+        // entries of that day were left out (a start and a stop on the same day gave an empty list).
+        // The time zone of the admin, else the one of the site (an empty choice of the profile is the one of the site).
+        try {
+            $timezone = new DateTimeZone((string) Factory::getApplication()->getIdentity()->getParam('timezone') ?: (string) Factory::getApplication()->get('offset') ?: 'UTC');
+        } catch (Throwable $e) {
+            $timezone = new DateTimeZone('UTC');
         }
 
-        // Filter by time_stop state.
-        $time_stop = $this->getState('filter.time_stop');
+        $dayStart = static function ($date) use ($timezone): ?int {
+            try {
+                return $date === '' || $date === null ? null : (new DateTime((string) $date, $timezone))->setTime(0, 0)->getTimestamp();
+            } catch (Throwable $e) {
+                return null;
+            }
+        };
 
-        if ($time_stop !== '') {
-            $query->where("kl.time < {$db->quote(strtotime($time_stop))}");
+        $start = $dayStart($this->getState('filter.time_start'));
+
+        if ($start !== null) {
+            $query->where('kl.time >= ' . (int) $start);
+        }
+
+        $stop = $dayStart($this->getState('filter.time_stop'));
+
+        if ($stop !== null) {
+            $query->where('kl.time < ' . (int) (new DateTime('@' . $stop))->setTimezone($timezone)->modify('+1 day')->getTimestamp());
         }
         // Add the list ordering clause.
         $direction = strtoupper((string) $this->state->get('list.direction'));

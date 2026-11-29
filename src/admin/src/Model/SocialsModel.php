@@ -71,6 +71,13 @@ class SocialsModel extends AdminModel
      */
     protected function loadFormData()
     {
+        // The rows of a save which was refused (SocialsController::save()).
+        $data = Factory::getApplication()->getUserState('com_kunena.edit.socials.data', []);
+
+        if (!empty($data)) {
+            return $data;
+        }
+
         // The names of the default providers are strings of the site.
         KunenaFactory::loadLanguage('com_kunena.templates', 'site');
 

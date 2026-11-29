@@ -22,8 +22,8 @@ use Joomla\CMS\Language\LanguageFactoryInterface;
 use Joomla\CMS\Language\LanguageHelper;
 use Joomla\CMS\Mail\MailerFactoryInterface;
 use Joomla\CMS\Mail\MailHelper;
-use Joomla\CMS\Mail\MailTemplate;
 use Joomla\CMS\Uri\Uri;
+use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Email\KunenaEmailUnsubscribe;
@@ -181,8 +181,18 @@ class KunenaMailPreview
             return null;
         }
 
+        // The template of the language, else the one for all languages, as MailTemplate::getTemplate() read it (deprecated since
+        // Joomla 6.2; the model of com_mails which replaces it does not fall back to the template for all languages).
         try {
-            $template = MailTemplate::getTemplate($id, $language);
+            $db    = Factory::getContainer()->get(DatabaseInterface::class);
+            $query = $db->createQuery()
+                ->select('*')
+                ->from($db->quoteName('#__mail_templates'))
+                ->where($db->quoteName('template_id') . ' = :key')
+                ->whereIn($db->quoteName('language'), ['', $language], ParameterType::STRING)
+                ->order($db->quoteName('language') . ' DESC')
+                ->bind(':key', $id);
+            $template = $db->setQuery($query, 0, 1)->loadObject();
         } catch (Throwable $e) {
             $template = null;
         }

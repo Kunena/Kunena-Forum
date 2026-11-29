@@ -17,6 +17,7 @@ use Joomla\CMS\MVC\Factory\MVCFactoryInterface;
 use Joomla\CMS\MVC\Model\BaseDatabaseModel;
 use Joomla\Component\Plugins\Administrator\Model\PluginsModel as JoomlaPluginsModel;
 use Joomla\Database\QueryInterface;
+use Kunena\Forum\Libraries\Model\KunenaListModelTrait;
 
 /**
  * Class KunenaAdminModelPlugins
@@ -25,6 +26,9 @@ use Joomla\Database\QueryInterface;
  */
 class PluginsModel extends JoomlaPluginsModel
 {
+    // The errors of the database are thrown (ListModel keeps them with the deprecated setError()).
+    use KunenaListModelTrait;
+
     /**
      * The component of the model. Joomla reads it from the namespace of the class (what follows "\Component\"), which the namespace
      * of Kunena has not: it made "com_m" of it.

@@ -1236,7 +1236,7 @@ class KunenaAttachment extends KunenaDatabaseObject
 
         // Start by checking if KunenaAttachment is protected.
         $exception = !$this->protected
-        ? null : new KunenaExceptionAuthorise(Text::_('COM_KUNENA_ATTACHMENT_NO_ACCESS'), $user->id ? 403 : 401);
+        ? null : new KunenaExceptionAuthorise(Text::_('COM_KUNENA_ATTACHMENT_NO_ACCESS'), $user->userid ? 403 : 401);
 
         // A public file and a file of the access of the message: who may read the message may read the file.
         // The levels are bits: "&", not "&&" (with "&&" every protected file, also a private one, was given to every reader of
@@ -1280,7 +1280,7 @@ class KunenaAttachment extends KunenaDatabaseObject
 
         // Check author access: the user who uploaded a protected file may always read it.
         if ($exception && $this->protected) {
-            $exception = $user->exists() && $user->id == $this->userid
+            $exception = $user->exists() && $user->userid == $this->userid
             ? null : new KunenaExceptionAuthorise(Text::_('COM_KUNENA_ATTACHMENT_NO_ACCESS'), $user->userid ? 403 : 401);
         }
 

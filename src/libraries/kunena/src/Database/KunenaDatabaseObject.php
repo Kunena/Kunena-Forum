@@ -18,7 +18,6 @@ namespace Kunena\Forum\Libraries\Database;
 use Exception;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Plugin\PluginHelper;
-use Joomla\CMS\Table\Table;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Event\DispatcherInterface;
 use Kunena\Forum\Libraries\Cache\KunenaLayoutCache;
@@ -27,6 +26,7 @@ use Kunena\Forum\Libraries\Event\KunenaAfterSaveEvent;
 use Kunena\Forum\Libraries\Event\KunenaBeforeDeleteEvent;
 use Kunena\Forum\Libraries\Event\KunenaBeforeSaveEvent;
 use Kunena\Forum\Libraries\Exception\KunenaException;
+use Kunena\Forum\Libraries\Tables\KunenaTable;
 
 /**
  * Class KunenaDatabaseObject
@@ -241,7 +241,7 @@ abstract class KunenaDatabaseObject
     /**
      * Method to get the table object.
      *
-     * @return  boolean|Table  The table object.
+     * @return  KunenaTable  The table object.
      *
      * @since   Kunena 6.0
      */

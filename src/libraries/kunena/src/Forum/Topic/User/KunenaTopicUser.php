@@ -25,6 +25,7 @@ use Kunena\Forum\Libraries\Error\KunenaError;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
+use Kunena\Forum\Libraries\Tables\KunenaTable;
 use Kunena\Forum\Libraries\Tables\KunenaUserTopics;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
@@ -234,7 +235,7 @@ class KunenaTopicUser
      * @param   string  $type    Topics table name to be used.
      * @param   string  $prefix  Topics table prefix to be used.
      *
-     * @return  boolean|Table
+     * @return  KunenaTable
      *
      * @since   Kunena 6.0
      */

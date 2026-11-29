@@ -17,12 +17,9 @@ namespace Kunena\Forum\Site;
 
 use Joomla\CMS\HTML\HTMLHelper;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
-use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
-if (KunenaUserHelper::getMyself()->socialshare == 0 && KunenaUserHelper::getMyself()->exists()) {
-    return false;
-}
-
+// The choice of a user to hide the social share buttons is gone (the column socialshare was removed in Kunena 6.4): the test read
+// a property which no user has (through the deprecated magic getter of KunenaUser), so the buttons were hidden from every member.
 $this->ktemplate = KunenaFactory::getTemplate();
 $socialsharetag  = $this->ktemplate->params->get('socialsharetag');
 

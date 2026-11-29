@@ -23,9 +23,10 @@ use Kunena\Forum\Administrator\Helper\ConfigHelper;
 use Kunena\Forum\Administrator\Model\ConfigModel;
 use Kunena\Forum\Libraries\Cache\KunenaLayoutCache;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
+use Kunena\Forum\Libraries\Exception\KunenaValidationException;
+use Kunena\Forum\Libraries\Form\KunenaFormValidator;
 use Kunena\Forum\Libraries\Tools\KunenaSettingsHistory;
 use RuntimeException;
-use Throwable;
 
 /**
  * Saves the configuration of Kunena, as the options page of Joomla does.
@@ -102,13 +103,21 @@ class ConfigController extends BaseController
         /** @var ConfigModel $configModel */
         $configModel = $this->getModel('Config', 'Administrator', ['ignore_request' => true]);
         $model       = $configModel->getComponentModel();
-        $valid       = $model->validate($model->getForm(), $data);
 
-        if ($valid === false) {
+        // The refused data is an exception with its reasons (getErrors() of the model is deprecated).
+        try {
+            $form = $model->getForm();
+
+            if (!$form) {
+                throw new KunenaValidationException([Text::_('JGLOBAL_VALIDATION_FORM_FAILED')]);
+            }
+
+            $valid = KunenaFormValidator::validate($form, $data);
+        } catch (KunenaValidationException $e) {
             $this->app->setUserState(ConfigModel::DATA_CONTEXT, $data);
 
-            foreach ($model->getErrors() as $error) {
-                $this->app->enqueueMessage($error instanceof Throwable ? $error->getMessage() : (string) $error, 'warning');
+            foreach ($e->getMessages() as $message) {
+                $this->app->enqueueMessage($message, 'warning');
             }
 
             $this->setRedirect($here);

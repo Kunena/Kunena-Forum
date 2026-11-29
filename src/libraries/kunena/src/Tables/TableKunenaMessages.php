@@ -273,18 +273,18 @@ class TableKunenaMessages extends KunenaTable
         }
 
         // Load the user data.
-        $query = $this->_db->createQuery()
+        $query = $this->getDatabase()->createQuery()
             ->select(['m.*', 't.message'])
-            ->from($this->_db->quoteName('#__kunena_messages', 'm'))
+            ->from($this->getDatabase()->quoteName('#__kunena_messages', 'm'))
             ->innerJoin(
-                $this->_db->quoteName('#__kunena_messages_text', 't') .
-                    ' ON ' . $this->_db->quoteName('m.id') . ' = ' . $this->_db->quoteName('t.mesid')
+                $this->getDatabase()->quoteName('#__kunena_messages_text', 't') .
+                    ' ON ' . $this->getDatabase()->quoteName('m.id') . ' = ' . $this->getDatabase()->quoteName('t.mesid')
             )
-            ->where($this->_db->quoteName('m.id') . ' = ' . (int) $this->$k);
-        $this->_db->setQuery($query);
+            ->where($this->getDatabase()->quoteName('m.id') . ' = ' . (int) $this->$k);
+        $this->getDatabase()->setQuery($query);
 
         try {
-            $data = $this->_db->loadAssoc();
+            $data = $this->getDatabase()->loadAssoc();
         } catch (ExecutionFailureException $e) {
             KunenaError::displayDatabaseError($e);
 
@@ -339,27 +339,27 @@ class TableKunenaMessages extends KunenaTable
         }
 
         $this->message = $message;
-        $query         = $this->_db->createQuery();
+        $query         = $this->getDatabase()->createQuery();
 
         if ($update) {
-            $query->update($this->_db->quoteName('#__kunena_messages_text'))
-                ->set($this->_db->quoteName('message') . ' = ' . $this->_db->quote($this->message))
-                ->where($this->_db->quoteName('mesid') . ' = ' . (int) $this->$k);
+            $query->update($this->getDatabase()->quoteName('#__kunena_messages_text'))
+                ->set($this->getDatabase()->quoteName('message') . ' = ' . $this->getDatabase()->quote($this->message))
+                ->where($this->getDatabase()->quoteName('mesid') . ' = ' . (int) $this->$k);
         } else {
-            $query->insert($this->_db->quoteName('#__kunena_messages_text'))
+            $query->insert($this->getDatabase()->quoteName('#__kunena_messages_text'))
                 ->columns(
                     [
-                        $this->_db->quoteName('mesid'),
-                        $this->_db->quoteName('message'),
+                        $this->getDatabase()->quoteName('mesid'),
+                        $this->getDatabase()->quoteName('message'),
                     ]
                 )
-                ->values((int) $this->$k . ', ' . $this->_db->quote($this->message));
+                ->values((int) $this->$k . ', ' . $this->getDatabase()->quote($this->message));
         }
 
-        $this->_db->setQuery($query);
+        $this->getDatabase()->setQuery($query);
 
         try {
-            $this->_db->execute();
+            $this->getDatabase()->execute();
         } catch (ExecutionFailureException $e) {
             KunenaError::displayDatabaseError($e);
 

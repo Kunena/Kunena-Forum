@@ -37,6 +37,28 @@ abstract class KunenaTable extends Table
     protected mixed $_exists = false;
 
     /**
+     * The columns of the row: the public properties, without the internal ones (their names start with "_"), as the method of
+     * Joomla's LegacyPropertyManagementTrait gives them (deprecated since Joomla 4.3, removed in 7.0, without a replacement).
+     *
+     * @param   boolean  $public  Only the public properties (false: all of them).
+     *
+     * @return  array
+     *
+     * @since   Kunena 8.0
+     */
+    public function getProperties($public = true)
+    {
+        if (!$public) {
+            return get_object_vars($this);
+        }
+
+        // get_object_vars() from outside of the object gives its public properties only.
+        $vars = (static fn (object $object): array => get_object_vars($object))->bindTo(null, null)($this);
+
+        return array_filter($vars, static fn ($key): bool => !str_starts_with((string) $key, '_'), ARRAY_FILTER_USE_KEY);
+    }
+
+    /**
      * @param   array|null  $pk  pk
      *
      * @return  boolean
@@ -71,24 +93,24 @@ abstract class KunenaTable extends Table
 
         // Check for a database error.
         try {
-            $this->_db->transactionStart();
+            $this->getDatabase()->transactionStart();
 
             // Delete the row by primary key.
-            $query = $this->_db->createQuery()
-                ->delete($this->_db->quoteName($this->_tbl));
+            $query = $this->getDatabase()->createQuery()
+                ->delete($this->getDatabase()->quoteName($this->_tbl));
 
             foreach ($pk as $key => $value) {
-                $query->where("{$this->_db->quoteName($key)} = {$this->_db->quote($value)}");
+                $query->where("{$this->getDatabase()->quoteName($key)} = {$this->getDatabase()->quote($value)}");
             }
 
-            $this->_db->setQuery($query);
+            $this->getDatabase()->setQuery($query);
 
-            $this->_db->execute();
+            $this->getDatabase()->execute();
 
-            $this->_db->transactionCommit();
+            $this->getDatabase()->transactionCommit();
         } catch (Exception $e) {
             // Catch any database errors.
-            $this->_db->transactionRollback();
+            $this->getDatabase()->transactionRollback();
 
             throw new KunenaException($e->getMessage());
         }
@@ -143,33 +165,33 @@ abstract class KunenaTable extends Table
             }
 
             // Prepare and sanitize the fields and values for the database query.
-            $fields[] = $this->_db->quoteName($k);
-            $values[] = $this->_db->quote($v);
+            $fields[] = $this->getDatabase()->quoteName($k);
+            $values[] = $this->getDatabase()->quote($v);
         }
 
         try {
-            $this->_db->transactionStart();
+            $this->getDatabase()->transactionStart();
 
             // Create the base insert statement.
-            $query = $this->_db->createQuery()
-                ->insert($this->_db->quoteName($this->_tbl))
+            $query = $this->getDatabase()->createQuery()
+                ->insert($this->getDatabase()->quoteName($this->_tbl))
                 ->columns($fields)
                 ->values(implode(',', $values));
 
             // Set the query and execute the insert.
-            $this->_db->setQuery($query);
+            $this->getDatabase()->setQuery($query);
 
-            if (!$this->_db->execute()) {
+            if (!$this->getDatabase()->execute()) {
                 return false;
             }
 
             // Update the primary key if it exists.
-            $id = $this->_db->insertid();
+            $id = $this->getDatabase()->insertid();
 
-            $this->_db->transactionCommit();
+            $this->getDatabase()->transactionCommit();
         } catch (Exception $e) {
             // Catch any database errors.
-            $this->_db->transactionRollback();
+            $this->getDatabase()->transactionRollback();
 
             throw new KunenaException($e->getMessage());
         }
@@ -238,7 +260,7 @@ abstract class KunenaTable extends Table
         }
 
         // Initialise the query.
-        $query  = $this->_db->createQuery()
+        $query  = $this->getDatabase()->createQuery()
             ->select('*')
             ->from($this->_tbl);
         $fields = array_keys($this->getProperties());
@@ -250,12 +272,12 @@ abstract class KunenaTable extends Table
             }
 
             // Add the search tuple to the query.
-            $query->where($this->_db->quoteName($field) . ' = ' . $this->_db->quote($value));
+            $query->where($this->getDatabase()->quoteName($field) . ' = ' . $this->getDatabase()->quote($value));
         }
 
-        $this->_db->setQuery($query);
+        $this->getDatabase()->setQuery($query);
 
-        $row = $this->_db->loadAssoc();
+        $row = $this->getDatabase()->loadAssoc();
 
         // Check that we have a result.
         if (empty($row)) {
@@ -331,7 +353,7 @@ abstract class KunenaTable extends Table
         $tbl_keys = $this->_tbl_keys;
 
         // Create the base update statement.
-        $statement = 'UPDATE ' . $this->_db->quoteName($this->_tbl) . ' SET %s WHERE %s';
+        $statement = 'UPDATE ' . $this->getDatabase()->quoteName($this->_tbl) . ' SET %s WHERE %s';
 
         // Iterate over the object variables to build the query fields/value pairs.
         foreach (get_object_vars($this) as $k => $v) {
@@ -342,7 +364,7 @@ abstract class KunenaTable extends Table
 
             // Set the primary key to the WHERE clause instead of a field to update.
             if (\in_array($k, $tbl_keys)) {
-                $where[] = $this->_db->quoteName($k) . '=' . $this->_db->quote($v);
+                $where[] = $this->getDatabase()->quoteName($k) . '=' . $this->getDatabase()->quote($v);
                 continue;
             }
 
@@ -359,11 +381,11 @@ abstract class KunenaTable extends Table
             }
             // The field is not null so we prep it for update.
             else {
-                $val = $this->_db->quote($v);
+                $val = $this->getDatabase()->quote($v);
             }
 
             // Add the field to be updated.
-            $fields[] = $this->_db->quoteName($k) . '=' . $val;
+            $fields[] = $this->getDatabase()->quoteName($k) . '=' . $val;
         }
 
         // We don't have any fields to update.
@@ -372,17 +394,17 @@ abstract class KunenaTable extends Table
         }
 
         try {
-            $this->_db->transactionStart();
+            $this->getDatabase()->transactionStart();
 
             // Set the query and execute the update.
-            $this->_db->setQuery(\sprintf($statement, implode(",", $fields), implode(' AND ', $where)));
+            $this->getDatabase()->setQuery(\sprintf($statement, implode(",", $fields), implode(' AND ', $where)));
 
-            $this->_db->execute();
+            $this->getDatabase()->execute();
 
-            $this->_db->transactionCommit();
+            $this->getDatabase()->transactionCommit();
         } catch (Exception $e) {
             // Catch any database errors.
-            $this->_db->transactionRollback();
+            $this->getDatabase()->transactionRollback();
 
             throw new KunenaException($e->getMessage());
         }

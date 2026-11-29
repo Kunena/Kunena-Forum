@@ -17,6 +17,7 @@ namespace Kunena\Forum\Site\View\Category;
 
 use Exception;
 use Joomla\CMS\Factory;
+use Kunena\Forum\Libraries\Exception\KunenaExceptionAuthorise;
 use Kunena\Forum\Libraries\View\KunenaView;
 use StdClass;
 
@@ -42,12 +43,14 @@ class raw extends KunenaView
         $response['topiclist'] = [];
 
         if ($this->me->exists()) {
-            $category = $this->get('Category');
+            $category = $this->fromModel('Category');
 
-            if (!$category->isAuthorised('read')) {
-                $response['error'] = $category->getError();
-            } else {
-                $topics = $this->get('Topics');
+            // The refusal is the exception of tryAuthorise() with its reason: a category has no getError() (the call was a fatal
+            // error for a user who may not read the category).
+            try {
+                $category->tryAuthorise('read');
+
+                $topics = $this->fromModel('Topics');
 
                 foreach ($topics as $topic) {
                     $item                    = new StdClass();
@@ -55,6 +58,8 @@ class raw extends KunenaView
                     $item->subject           = $topic->subject;
                     $response['topiclist'][] = $item;
                 }
+            } catch (KunenaExceptionAuthorise $e) {
+                $response['error'] = $e->getMessage();
             }
         }
 

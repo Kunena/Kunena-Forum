@@ -15,7 +15,6 @@ namespace Kunena\Forum\Administrator\Model;
 
 \defined('_JEXEC') or die();
 
-use Exception;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Form;
@@ -24,6 +23,7 @@ use Joomla\CMS\MVC\Model\AdminModel;
 use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\Database\DatabaseInterface;
 use Kunena\Forum\Libraries\Cache\KunenaCacheHelper;
+use Kunena\Forum\Libraries\Exception\KunenaValidationException;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\User\KunenaUserSocials;
 
@@ -134,15 +134,11 @@ class SocialsModel extends AdminModel
             $title = trim(strip_tags((string) ($row['title'] ?? '')));
 
             if (!preg_match('/^[a-z0-9_]{1,30}$/', $key) || $key === 'userid') {
-                $this->setError(Text::sprintf('COM_KUNENA_A_SOCIAL_KEY_INVALID', $key));
-
-                return false;
+                throw new KunenaValidationException([Text::sprintf('COM_KUNENA_A_SOCIAL_KEY_INVALID', $key)]);
             }
 
             if (isset($used[$key])) {
-                $this->setError(Text::sprintf('COM_KUNENA_A_SOCIAL_KEY_TWICE', $key));
-
-                return false;
+                throw new KunenaValidationException([Text::sprintf('COM_KUNENA_A_SOCIAL_KEY_TWICE', $key)]);
             }
 
             $used[$key] = true;
@@ -152,9 +148,7 @@ class SocialsModel extends AdminModel
             // The address of the profile is a link: http, https or the program of a messenger (never javascript:), with the place
             // for the value of the user.
             if (!$nourl && (!preg_match('#^(https?://|skype:|tg:|mailto:|tel:)#i', $url) || strpos($url, '##VALUE##') === false)) {
-                $this->setError(Text::sprintf('COM_KUNENA_A_SOCIAL_URL_INVALID', $key));
-
-                return false;
+                throw new KunenaValidationException([Text::sprintf('COM_KUNENA_A_SOCIAL_URL_INVALID', $key)]);
             }
 
             if (isset($titles[$key]) && $title === $titles[$key]['text']) {
@@ -183,13 +177,8 @@ class SocialsModel extends AdminModel
             ->where($db->quoteName('type') . ' = ' . $db->quote('component'))
             ->bind(':params', $json);
 
-        try {
-            $db->setQuery($query)->execute();
-        } catch (Exception $e) {
-            $this->setError($e->getMessage());
-
-            return false;
-        }
+        // An error of the database goes up as it is: the controller catches it (setError() is deprecated).
+        $db->setQuery($query)->execute();
 
         // The users have the values of the old list in their profile cache.
         KunenaCacheHelper::clear();

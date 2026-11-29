@@ -234,9 +234,9 @@ class UserItemDisplay extends KunenaControllerDisplay
         $this->setMetaData('og:url', Uri::current(), 'property');
         $this->setMetaData('og:type', 'profile', 'property');
 
-        if (is_file(JPATH_SITE . '/media/kunena/avatars/' . KunenaFactory::getUser($this->profile->id)->avatar)) {
-            $image = Uri::root() . 'media/kunena/avatars/' . KunenaFactory::getUser($this->profile->id)->avatar;
-        } elseif ($this->profile->avatar == null || $this->config->avatarType && KunenaFactory::getUser($this->profile->id)->avatar == null) {
+        if (is_file(JPATH_SITE . '/media/kunena/avatars/' . KunenaFactory::getUser($this->profile->userid)->avatar)) {
+            $image = Uri::root() . 'media/kunena/avatars/' . KunenaFactory::getUser($this->profile->userid)->avatar;
+        } elseif ($this->profile->avatar == null || $this->config->avatarType && KunenaFactory::getUser($this->profile->userid)->avatar == null) {
             if (is_file(JPATH_SITE . '/' . $this->config->emailHeader)) {
                 $image = Uri::base() . $this->config->emailHeader;
             }

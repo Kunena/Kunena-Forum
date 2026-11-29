@@ -19,6 +19,9 @@ use Exception;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Controller\FormController;
 use Joomla\CMS\Router\Route;
+use Kunena\Forum\Libraries\Exception\KunenaException;
+use Kunena\Forum\Libraries\Exception\KunenaValidationException;
+use Kunena\Forum\Libraries\Form\KunenaFormValidator;
 
 /**
  * Kunena Backend Socials Controller
@@ -57,13 +60,31 @@ class SocialsController extends FormController
         $data  = $this->input->post->get('jform', [], 'array');
         $model = $this->getModel('Socials', 'Administrator');
         $form  = $model->getForm($data, false);
-        $valid = $form ? $model->validate($form, $data) : false;
 
         // The rows of the admin come back in the form after a refused save (the model reads them from the state of the user): the
         // page showed the saved websites again, and every row added or changed since was lost.
-        if ($valid === false || !$model->save($valid)) {
+        // A refusal of the form or of the model is an exception with its reasons (getError() of the model is deprecated).
+        $refused = [];
+
+        try {
+            if (!$form) {
+                throw new KunenaException(Text::_('JGLOBAL_VALIDATION_FORM_FAILED'));
+            }
+
+            $model->save(KunenaFormValidator::validate($form, $data));
+        } catch (KunenaValidationException $e) {
+            $refused = $e->getMessages();
+        } catch (Exception $e) {
+            $refused = [$e->getMessage()];
+        }
+
+        if (!empty($refused)) {
             $this->app->setUserState('com_kunena.edit.socials.data', $data);
-            $this->app->enqueueMessage($model->getError() ?: Text::_('JERROR_SAVE_FAILED'), 'error');
+
+            foreach ($refused as $message) {
+                $this->app->enqueueMessage($message, 'error');
+            }
+
             $this->setRedirect(Route::_($this->baseurl, false));
 
             return false;

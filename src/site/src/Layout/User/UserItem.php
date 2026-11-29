@@ -19,6 +19,7 @@ use Exception;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Plugin\PluginHelper;
+use Joomla\CMS\User\User;
 use Joomla\Event\DispatcherInterface;
 use Joomla\Input\Input;
 use Kunena\Forum\Libraries\Access\KunenaAccess;
@@ -64,7 +65,11 @@ class UserItem extends KunenaLayout
     public mixed $config = null;
 
     /**
-     * @var     KunenaUser
+     * The user of the profile: the Kunena user of the address, or the Joomla user without one (UserItemDisplay). Its id is read
+     * from $this->profile->userid (the same user): "id" of a Kunena user is the deprecated magic getter, and "userid" is a property
+     * of the Kunena user only.
+     *
+     * @var     KunenaUser|User
      * @since   Kunena 6.0
      */
     public mixed $user = null;
@@ -115,7 +120,7 @@ class UserItem extends KunenaLayout
     {
         $this->tabRequests = [];
 
-        $banInfo   = KunenaBan::getInstanceByUserid($this->user->id, true);
+        $banInfo   = KunenaBan::getInstanceByUserid($this->profile->userid, true);
         $myProfile = $this->profile->isMyself();
         $moderator = $this->me->isModerator();
 
@@ -526,7 +531,7 @@ class UserItem extends KunenaLayout
         $params = [
             'topics_categories'   => 0,
             'topics_catselection' => 1,
-            'userid'              => $this->user->id,
+            'userid'              => $this->profile->userid,
             'mode'                => 'unapproved',
             'sel'                 => -1,
             'limit'               => 6,
@@ -551,7 +556,7 @@ class UserItem extends KunenaLayout
         $params = [
             'topics_categories'   => 0,
             'topics_catselection' => 1,
-            'userid'              => $this->user->id,
+            'userid'              => $this->profile->userid,
             'mode'                => 'latest',
             'sel'                 => 8760,
             'limit'               => 6,
@@ -576,7 +581,7 @@ class UserItem extends KunenaLayout
         $params = [
             'topics_categories'   => 0,
             'topics_catselection' => 1,
-            'userid'              => $this->user->id,
+            'userid'              => $this->profile->userid,
             'mode'                => 'mythanks',
             'sel'                 => -1,
             'limit'               => 6,
@@ -601,7 +606,7 @@ class UserItem extends KunenaLayout
         $params = [
             'topics_categories'   => 0,
             'topics_catselection' => 1,
-            'userid'              => $this->user->id,
+            'userid'              => $this->profile->userid,
             'mode'                => 'thankyou',
             'sel'                 => -1,
             'limit'               => 6,
@@ -626,7 +631,7 @@ class UserItem extends KunenaLayout
         $params = [
             'topics_categories'   => 0,
             'topics_catselection' => 1,
-            'userid'              => $this->user->id,
+            'userid'              => $this->profile->userid,
             'mode'                => 'favorites',
             'sel'                 => -1,
             'limit'               => 6,
@@ -655,7 +660,7 @@ class UserItem extends KunenaLayout
         $params = [
             'topics_categories'   => 0,
             'topics_catselection' => 1,
-            'userid'              => $this->user->id,
+            'userid'              => $this->profile->userid,
             'mode'                => 'subscriptions',
             'sel'                 => -1,
             'limit'               => 6,
@@ -682,7 +687,7 @@ class UserItem extends KunenaLayout
         }
 
         $params = [
-            'userid'           => $this->user->id,
+            'userid'           => $this->profile->userid,
             'limit'            => 6,
             'filter_order'     => 'time',
             'limitstart'       => 0,

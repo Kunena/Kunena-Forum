@@ -22,6 +22,7 @@ use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Joomla\Registry\Registry;
 use Kunena\Forum\Administrator\Model\BadgesModel;
+use Kunena\Forum\Libraries\Exception\KunenaValidationException;
 use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
@@ -128,17 +129,22 @@ class BadgesModelSaveTest extends IntegrationTestCase implements DBTestInterface
         $savedLanguage     = Factory::$language;
         Factory::$language = $language;
 
+        // The refusal is an exception with its reason (setError() is deprecated).
+        $refused = null;
+
         try {
-            $saved = $model->save(['badges' => [
+            $model->save(['badges' => [
                 ['title' => '', 'color' => '#112233', 'usergroup' => '', 'rank' => ''],
                 ['title' => 'Nobody', 'color' => '#112233', 'usergroup' => '', 'rank' => ''],
             ]]);
+        } catch (KunenaValidationException $e) {
+            $refused = $e;
         } finally {
             Factory::$language = $savedLanguage;
         }
 
-        $this->assertFalse($saved);
-        $this->assertStringContainsString('Nobody', (string) $model->getError());
+        $this->assertNotNull($refused, 'The badge is refused.');
+        $this->assertStringContainsString('Nobody', implode("\n", $refused->getMessages()));
         $this->assertSame($before, $this->fetchAll('SELECT params FROM #__extensions'));
     }
 

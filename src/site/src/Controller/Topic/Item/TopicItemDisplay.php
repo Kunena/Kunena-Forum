@@ -804,8 +804,8 @@ class TopicItemDisplay extends KunenaControllerDisplay
      */
     protected function docImage()
     {
-        if (is_file(JPATH_SITE . '/media/kunena/avatars/' . KunenaFactory::getUser($this->topic->getAuthor()->id)->avatar)) {
-            $image = Uri::root() . 'media/kunena/avatars/' . KunenaFactory::getUser($this->topic->getAuthor()->id)->avatar;
+        if (is_file(JPATH_SITE . '/media/kunena/avatars/' . KunenaFactory::getUser($this->topic->getAuthor()->userid)->avatar)) {
+            $image = Uri::root() . 'media/kunena/avatars/' . KunenaFactory::getUser($this->topic->getAuthor()->userid)->avatar;
         } elseif ($this->topic->getAuthor()->avatar == null) {
             if (is_file(JPATH_SITE . '/' . $this->config->emailHeader)) {
                 $image = Uri::base() . $this->config->emailHeader;

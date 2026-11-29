@@ -19,7 +19,6 @@ use Exception;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Helper\ContentHelper;
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\MVC\View\GenericDataException;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Toolbar\Button\DropdownButton;
 use Joomla\CMS\Toolbar\ToolbarHelper;
@@ -92,10 +91,7 @@ class HtmlView extends BaseHtmlView
             $this->ordering[$item->parentid][] = $item->id;
         }
 
-        // Check for errors.
-        if (\count($errors = $model->getErrors())) {
-            throw new GenericDataException(implode("\n", $errors), 500);
-        }
+        // An error of the database is an exception of the model (KunenaListModelTrait): getErrors() is deprecated.
 
         $this->user = Factory::getApplication()->getIdentity();
         $this->me   = KunenaUserHelper::getMyself();

@@ -22,6 +22,7 @@ use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\Exception\ExecutionFailureException;
 use Kunena\Forum\Libraries\Error\KunenaError;
+use Kunena\Forum\Libraries\Tables\KunenaTable;
 use Kunena\Forum\Libraries\Tables\TableKunenaKarma;
 
 /**
@@ -157,7 +158,7 @@ class KunenaKarma
      * @param   string  $type    Polls table name to be used.
      * @param   string  $prefix  Polls table prefix to be used.
      *
-     * @return  boolean|Table
+     * @return  KunenaTable
      *
      * @since   Kunena 6.0
      */

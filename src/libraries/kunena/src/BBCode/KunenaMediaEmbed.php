@@ -16,7 +16,7 @@ namespace Kunena\Forum\Libraries\BBCode;
 use Closure;
 use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Factory;
-use Joomla\CMS\Http\HttpFactory;
+use Joomla\Http\HttpFactory;
 use Throwable;
 
 \defined('_JEXEC') or die();
@@ -214,7 +214,7 @@ abstract class KunenaMediaEmbed
         $did = '';
 
         try {
-            $response = HttpFactory::getHttp()->get(
+            $response = (new HttpFactory())->getHttp()->get(
                 'https://public.api.bsky.app/xrpc/com.atproto.identity.resolveHandle?handle=' . rawurlencode($handle),
                 [],
                 5

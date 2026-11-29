@@ -91,7 +91,7 @@ class HtmlView extends KunenaView
      */
     public function display($layout = null, $tpl = null)
     {
-        $this->state = $this->get('State');
+        $this->state = $this->fromModel('State');
 
         if ($this->config->boardOffline && !$this->me->isAdmin()) {
             $this->offline = true;
@@ -645,7 +645,7 @@ class HtmlView extends KunenaView
         if (!$contents) {
             $login = KunenaLogin::getInstance();
 
-            if ($my->get('guest')) {
+            if ($my->guest) {
                 $this->setLayout('login');
 
                 if ($login) {

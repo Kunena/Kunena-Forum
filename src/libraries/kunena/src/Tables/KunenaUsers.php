@@ -345,13 +345,8 @@ class KunenaUsers extends KunenaTable
      */
     public function check(): bool
     {
-        $user = KunenaUserHelper::getJoomlaUser((int) $this->userid);
-
-        if (!$this->userid || !$user) {
-            // An error, not an exception: an exception here stopped a guest from posting (the post saves the guest user).
-            $this->setError(Text::sprintf('COM_KUNENA_LIB_TABLE_USERS_ERROR_USER_INVALID', (int) $this->userid));
-        }
-
+        // A row without a user of Joomla (the guest, a user deleted meanwhile) is no error and no exception: an exception here stopped a
+        // guest from posting (the post saves the guest user). It was set as an error which nothing read (setError() is deprecated).
         if ($this->status < 0 || $this->status > 3) {
             throw new UnexpectedValueException(Text::_('COM_KUNENA_UNKNOWN_STATUS'));
         }

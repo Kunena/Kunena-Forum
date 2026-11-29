@@ -15,7 +15,6 @@ namespace Kunena\Forum\Administrator\Model;
 
 \defined('_JEXEC') or die();
 
-use Exception;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Form;
@@ -23,6 +22,7 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Model\AdminModel;
 use Joomla\Database\DatabaseInterface;
 use Kunena\Forum\Libraries\Cache\KunenaCacheHelper;
+use Kunena\Forum\Libraries\Exception\KunenaValidationException;
 use Kunena\Forum\Libraries\User\KunenaUserBadges;
 
 /**
@@ -100,9 +100,7 @@ class BadgesModel extends AdminModel
             }
 
             if ((int) ($row['usergroup'] ?? 0) <= 0 && (int) ($row['rank'] ?? 0) <= 0) {
-                $this->setError(Text::sprintf('COM_KUNENA_A_BADGES_ERROR_NO_GROUP_NOR_RANK', htmlspecialchars($title, ENT_QUOTES, 'UTF-8')));
-
-                return false;
+                throw new KunenaValidationException([Text::sprintf('COM_KUNENA_A_BADGES_ERROR_NO_GROUP_NOR_RANK', htmlspecialchars($title, ENT_QUOTES, 'UTF-8'))]);
             }
 
             $rows['badges' . \count($rows)] = [
@@ -125,13 +123,8 @@ class BadgesModel extends AdminModel
             ->where($db->quoteName('type') . ' = ' . $db->quote('component'))
             ->bind(':params', $json);
 
-        try {
-            $db->setQuery($query)->execute();
-        } catch (Exception $e) {
-            $this->setError($e->getMessage());
-
-            return false;
-        }
+        // An error of the database goes up as it is: the controller catches it (setError() is deprecated).
+        $db->setQuery($query)->execute();
 
         // Joomla keeps the parameters of the components in its cache when the cache of the site is on: without emptying it, the
         // forum showed the old badges, and the next save of the parameters (the socials, the options) wrote them back.

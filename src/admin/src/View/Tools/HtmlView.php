@@ -23,7 +23,6 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Session\Session;
-use Joomla\CMS\Toolbar\Toolbar;
 use Joomla\CMS\Toolbar\ToolbarHelper;
 use Joomla\CMS\Uri\Uri;
 use Kunena\Forum\Administrator\Helper\ConfigHelper;
@@ -823,7 +822,7 @@ class HtmlView extends BaseHtmlView
         HTMLHelper::_('bootstrap.modal', '#trashmenuconfirmationModal');
 
         $title = $this->escape(Text::_('COM_KUNENA_A_TRASH_MENU'));
-        Toolbar::getInstance('toolbar')->customButton('trashmenu')->html(
+        $this->getDocument()->getToolbar()->customButton('trashmenu')->html(
             '<joomla-toolbar-button><button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#trashmenuconfirmationModal">'
             . '<span class="icon-apply" aria-hidden="true"></span> ' . $title . '</button></joomla-toolbar-button>'
         );

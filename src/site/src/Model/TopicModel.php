@@ -62,6 +62,15 @@ class TopicModel extends KunenaModel
     protected mixed $topic = false;
 
     /**
+     * The children of each message of the threaded layout (a declared property: the model read it through the deprecated magic
+     * getter of BaseDatabaseModel).
+     *
+     * @var    array
+     * @since  Kunena 8.0
+     */
+    protected array $threaded = [];
+
+    /**
      * @return  array|boolean|KunenaMessage[]
      *
      * @since   Kunena 6.0

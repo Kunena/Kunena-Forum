@@ -23,6 +23,7 @@ use Joomla\Database\DatabaseInterface;
 use Kunena\Forum\Libraries\Error\KunenaError;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
+use Kunena\Forum\Libraries\Tables\KunenaTable;
 use Kunena\Forum\Libraries\Tables\KunenaUserCategories;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
@@ -217,7 +218,7 @@ class KunenaCategoryUser
      * @param   string  $type    The categories table name to be used
      * @param   string  $prefix  The categories table prefix to be used
      *
-     * @return  boolean|Table The categories table object
+     * @return  KunenaTable The categories table object
      *
      * @since   Kunena 6.0
      */

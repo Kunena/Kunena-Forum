@@ -275,14 +275,14 @@ class TableKunenaTopics extends KunenaTable
         }
 
         // Load the user data.
-        $query = $this->_db->createQuery()
+        $query = $this->getDatabase()->createQuery()
             ->select('*')
-            ->from($this->_db->quoteName('#__kunena_topics'))
-            ->where($this->_db->quoteName('id') . ' = ' . $this->_db->quote($this->$k));
-        $this->_db->setQuery($query);
+            ->from($this->getDatabase()->quoteName('#__kunena_topics'))
+            ->where($this->getDatabase()->quoteName('id') . ' = ' . $this->getDatabase()->quote($this->$k));
+        $this->getDatabase()->setQuery($query);
 
         try {
-            $data = $this->_db->loadAssoc();
+            $data = $this->getDatabase()->loadAssoc();
         } catch (ExecutionFailureException $e) {
             KunenaError::displayDatabaseError($e);
 

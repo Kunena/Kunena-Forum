@@ -27,6 +27,7 @@ use Kunena\Forum\Libraries\Error\KunenaError;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
+use Kunena\Forum\Libraries\Tables\KunenaTable;
 use Kunena\Forum\Libraries\Tables\TableKunenaPolls;
 
 /**
@@ -453,7 +454,7 @@ class KunenaPoll
      * @param   string  $type    Polls table name to be used.
      * @param   string  $prefix  Polls table prefix to be used.
      *
-     * @return  Table
+     * @return  KunenaTable
      *
      * @since   Kunena 6.0
      */

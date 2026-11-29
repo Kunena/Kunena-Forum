@@ -155,11 +155,11 @@ class HtmlView extends KunenaView
     {
         $this->layout           = 'default';
         $this->params           = $this->state->get('params');
-        $this->Itemid           = $this->get('Itemid');
-        $this->topics           = $this->get('Topics');
-        $this->total            = $this->get('Total');
-        $this->topicActions     = $this->get('TopicActions');
-        $this->actionMove       = $this->get('ActionMove');
+        $this->Itemid           = $this->fromModel('Itemid');
+        $this->topics           = $this->fromModel('Topics');
+        $this->total            = $this->fromModel('Total');
+        $this->topicActions     = $this->fromModel('TopicActions');
+        $this->actionMove       = $this->fromModel('ActionMove');
         $this->message_ordering = $this->me->getMessageOrdering();
 
         $this->URL = KunenaRoute::_();
@@ -199,10 +199,10 @@ class HtmlView extends KunenaView
     {
         $this->layout           = 'user';
         $this->params           = $this->state->get('params');
-        $this->topics           = $this->get('Topics');
-        $this->total            = $this->get('Total');
-        $this->topicActions     = $this->get('TopicActions');
-        $this->actionMove       = $this->get('ActionMove');
+        $this->topics           = $this->fromModel('Topics');
+        $this->total            = $this->fromModel('Total');
+        $this->topicActions     = $this->fromModel('TopicActions');
+        $this->actionMove       = $this->fromModel('ActionMove');
         $this->message_ordering = $this->me->getMessageOrdering();
 
         $this->URL = KunenaRoute::_();
@@ -233,10 +233,10 @@ class HtmlView extends KunenaView
     {
         $this->layout           = 'posts';
         $this->params           = $this->state->get('params');
-        $this->messages         = $this->get('Messages');
-        $this->topics           = $this->get('Topics');
-        $this->total            = $this->get('Total');
-        $this->postActions      = $this->get('PostActions');
+        $this->messages         = $this->fromModel('Messages');
+        $this->topics           = $this->fromModel('Topics');
+        $this->total            = $this->fromModel('Total');
+        $this->postActions      = $this->fromModel('PostActions');
         $this->actionMove       = false;
         $this->message_ordering = $this->me->getMessageOrdering();
 

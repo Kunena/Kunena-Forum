@@ -22,6 +22,7 @@ use Joomla\Database\QueryInterface;
 use Kunena\Forum\Libraries\Attachment\KunenaAttachment;
 use Kunena\Forum\Libraries\Attachment\KunenaAttachmentHelper;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
+use Kunena\Forum\Libraries\Model\KunenaListModelTrait;
 use Kunena\Forum\Libraries\Tools\KunenaSizeFilter;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
@@ -32,6 +33,9 @@ use Kunena\Forum\Libraries\User\KunenaUserHelper;
  */
 class AttachmentsModel extends ListModel
 {
+    // The errors of the database are thrown (ListModel keeps them with the deprecated setError()).
+    use KunenaListModelTrait;
+
     /**
      * The component of the model. Joomla reads it from the namespace of the class (what follows "\Component\"), which the namespace
      * of Kunena has not: it made "com_m" of it.
@@ -145,8 +149,9 @@ class AttachmentsModel extends ListModel
      */
     protected function _getList($query, $limitstart = 0, $limit = 0)
     {
-        $this->_db->setQuery($query, $limitstart, $limit);
-        $ids     = $this->_db->loadColumn();
+        $db      = $this->getDatabase();
+        $db->setQuery($query, $limitstart, $limit);
+        $ids     = $db->loadColumn();
         // Every file of the page, as the total counts them: the right to read a file of the site left out the uploads of the
         // others which wait for their message and the files of a message which is gone (a page of 20 had fewer rows).
         $results = KunenaAttachmentHelper::getById($ids, 'none');

@@ -311,12 +311,12 @@ class TableKunenaCategories extends KunenaTable
         // a parent which does not exist (a request by hand, a parent deleted while the form was open) appeared in no list. As the
         // database has it, as isChild() reads it.
         if ((int) $this->parentid > 0) {
-            $query = $this->_db->createQuery()
+            $query = $this->getDatabase()->createQuery()
                 ->select('COUNT(*)')
-                ->from($this->_db->quoteName('#__kunena_categories'))
-                ->where($this->_db->quoteName('id') . ' = ' . (int) $this->parentid);
+                ->from($this->getDatabase()->quoteName('#__kunena_categories'))
+                ->where($this->getDatabase()->quoteName('id') . ' = ' . (int) $this->parentid);
 
-            if (!(int) $this->_db->setQuery($query)->loadResult()) {
+            if (!(int) $this->getDatabase()->setQuery($query)->loadResult()) {
                 throw new RuntimeException(Text::_('COM_KUNENA_LIB_TABLE_CATEGORIES_ERROR_PARENT'));
             }
         }
@@ -356,13 +356,13 @@ class TableKunenaCategories extends KunenaTable
         // The parents as they are in the database, not from the categories of KunenaCategoryHelper: this runs in check(), while
         // categories are saved (a move, a batch), when those objects can be older than the table. Two columns of each category.
         if ($id > 0) {
-            $query = $this->_db->createQuery()
+            $query = $this->getDatabase()->createQuery()
                 ->select(['id', 'parentid'])
-                ->from($this->_db->quoteName('#__kunena_categories'));
-            $this->_db->setQuery($query);
+                ->from($this->getDatabase()->quoteName('#__kunena_categories'));
+            $this->getDatabase()->setQuery($query);
 
             try {
-                $list = $this->_db->loadObjectList('id');
+                $list = $this->getDatabase()->loadObjectList('id');
             } catch (ExecutionFailureException $e) {
                 KunenaError::displayDatabaseError($e);
 
@@ -426,14 +426,14 @@ class TableKunenaCategories extends KunenaTable
         }
 
         // Load the data.
-        $query = $this->_db->createQuery()
+        $query = $this->getDatabase()->createQuery()
             ->select('*')
-            ->from($this->_db->quoteName('#__kunena_categories'))
-            ->where($this->_db->quoteName('id') . ' = ' . $this->_db->quote($this->$k));
-        $this->_db->setQuery($query);
+            ->from($this->getDatabase()->quoteName('#__kunena_categories'))
+            ->where($this->getDatabase()->quoteName('id') . ' = ' . $this->getDatabase()->quote($this->$k));
+        $this->getDatabase()->setQuery($query);
 
         try {
-            $data = $this->_db->loadAssoc();
+            $data = $this->getDatabase()->loadAssoc();
         } catch (ExecutionFailureException $e) {
             KunenaError::displayDatabaseError($e);
 
@@ -464,17 +464,17 @@ class TableKunenaCategories extends KunenaTable
     public function reOrder($where = ''): bool
     {
         if (!$where) {
-            $query = $this->_db->createQuery()
-                ->select($this->_db->quoteName('parentid'))
-                ->from($this->_db->quoteName('#__kunena_categories'))
-                ->group($this->_db->quoteName('parentid'));
-            $this->_db->setQuery($query);
+            $query = $this->getDatabase()->createQuery()
+                ->select($this->getDatabase()->quoteName('parentid'))
+                ->from($this->getDatabase()->quoteName('#__kunena_categories'))
+                ->group($this->getDatabase()->quoteName('parentid'));
+            $this->getDatabase()->setQuery($query);
 
-            $parents = $this->_db->loadColumn();
+            $parents = $this->getDatabase()->loadColumn();
             $success = true;
 
             foreach ($parents as $parentid) {
-                $success &= parent::reOrder("parentid={$this->_db->quote($parentid)}");
+                $success &= parent::reOrder("parentid={$this->getDatabase()->quote($parentid)}");
             }
 
             return $success;

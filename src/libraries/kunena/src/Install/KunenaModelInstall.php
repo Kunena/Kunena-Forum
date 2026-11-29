@@ -22,7 +22,7 @@ use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\LanguageHelper;
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\Menu\AbstractMenu;
+use Joomla\CMS\Menu\MenuFactoryInterface;
 use Joomla\CMS\MVC\Model\BaseDatabaseModel;
 use Joomla\CMS\Table\Menu;
 use Joomla\CMS\Table\MenuType;
@@ -433,7 +433,7 @@ class KunenaModelInstall extends BaseDatabaseModel
 
         // Finally create alias
         // On a multilingual site every language has its own home item.
-        $siteMenu    = AbstractMenu::getInstance('site');
+        $siteMenu    = Factory::getContainer()->get(MenuFactoryInterface::class)->createMenu('site');
         $defaultmenu = ($multilingual ? $siteMenu->getDefault($parentLanguage) : null) ?: $siteMenu->getDefault();
 
         if (!$defaultmenu) {

@@ -17,7 +17,6 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Form;
 use Joomla\CMS\Helper\ContentHelper;
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\MVC\View\GenericDataException;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Pagination\Pagination;
 use Joomla\CMS\Toolbar\ToolbarHelper;
@@ -106,10 +105,7 @@ class HtmlView extends BaseHtmlView
 
         $this->user = Factory::getApplication()->getIdentity();
 
-        // Check for errors.
-        if (\count($errors = $this->get('Errors'))) {
-            throw new GenericDataException(implode("\n", $errors), 500);
-        }
+        // An error of the database is an exception of the model (KunenaListModelTrait): getErrors() is deprecated.
 
         $this->addToolbar();
 

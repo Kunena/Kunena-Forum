@@ -242,7 +242,7 @@ class HtmlView extends KunenaView
         $this->messages         = $model->getMessages();
         $this->topics           = $model->getTopics();
         $this->total            = $model->getTotal();
-        $this->postActions      = $model->get('PostActions');
+        $this->postActions      = $this->fromModel('PostActions');
         $this->actionMove       = false;
         $this->message_ordering = $this->me->getMessageOrdering();
 

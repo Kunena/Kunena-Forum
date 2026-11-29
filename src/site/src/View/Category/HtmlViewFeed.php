@@ -49,7 +49,7 @@ class KunenaViewCategory extends KunenaView
 
         KunenaParser::$relative = false;
 
-        $this->category = $this->get('Category');
+        $this->category = $this->fromModel('Category');
 
         try {
             $this->category->tryAuthorise('read');
@@ -57,7 +57,7 @@ class KunenaViewCategory extends KunenaView
             throw new KunenaException($e->getMessage(), 404);
         }
 
-        $this->topics = $this->get('Topics');
+        $this->topics = $this->fromModel('Topics');
 
         $title = Text::_('COM_KUNENA_THREADS_IN_FORUM') . ': ' . $this->category->name;
         $this->setTitle($title);

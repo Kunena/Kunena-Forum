@@ -192,6 +192,29 @@ class KunenaView extends HtmlView
     }
 
     /**
+     * A value of the default model of the view: the result of its method get<Name>(), else the property <Name> of the view, else
+     * null, as AbstractView::get() of Joomla gives it (deprecated since Joomla 5.3, removed in 7.0, which says to call the model).
+     *
+     * @param   string  $property  The name (Topics: getTopics()).
+     *
+     * @return  mixed
+     *
+     * @since   Kunena 8.0
+     */
+    protected function fromModel(string $property)
+    {
+        // As get(): a view without its default model (getModel() would read a missing key).
+        $model  = $this->_models[strtolower((string) $this->_defaultModel)] ?? null;
+        $method = 'get' . ucfirst($property);
+
+        if ($model && method_exists($model, $method)) {
+            return $model->$method();
+        }
+
+        return $this->$property ?? null;
+    }
+
+    /**
      * @return  void
      *
      * @throws  Exception

@@ -1024,9 +1024,8 @@ HTML;
             $id      = 'kunena_captcha';
             $captcha = Captcha::getInstance((string) $plugin, ['namespace' => $id]);
 
-            if ($captcha->initialise($id)) {
-                $result = $captcha->display('captcha', $id, 'required');
-            }
+            // display() initialises the captcha itself (Captcha::initialise() is deprecated, without replacement).
+            $result = (string) $captcha->display('captcha', $id, 'required');
         } catch (RuntimeException $e) {
             $result = '';
             Factory::getApplication()->enqueueMessage($e->getMessage(), 'error');

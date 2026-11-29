@@ -21,6 +21,7 @@ use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\CMS\Router\Route;
+use Joomla\CMS\Router\SiteRouter;
 use Joomla\CMS\Session\Session;
 use Joomla\CMS\Uri\Uri;
 use Joomla\Input\Input;
@@ -287,15 +288,20 @@ class HtmlView extends KunenaView
         $cat_params         = ['sections' => 1, 'catid' => 0, 'preselect' => false];
         $this->categorylist = HTMLHelper::_('kunenaforum.categorylist', 'catid', 0, $options, $cat_params, 'class="inputbox fbs" size="1" aria-label="' . Text::_('COM_KUNENA_CATEGORY') . '"', 'value', 'text');
 
-        if ($this->category->id && !$this->category->isAuthorised('read')) {
+        // The refusals are the exceptions of tryAuthorise() with their reasons: a category and a topic have no getError() (the call
+        // was a fatal error for a user who may not read them).
+        $categoryDenied = $this->category->id ? $this->category->tryAuthorise('read', null, false) : null;
+        $topicDenied    = $this->topic ? $this->topic->tryAuthorise('read', null, false) : null;
+
+        if ($categoryDenied) {
             // User is not allowed to see the category
-            $errors[] = $this->category->getError();
+            $errors[] = $categoryDenied->getMessage();
         } elseif (!$this->topic) {
             // Moved topic loop detected (1 -> 2 -> 3 -> 2)
             $errors[] = Text::_('COM_KUNENA_VIEW_TOPIC_ERROR_LOOP');
-        } elseif (!$this->topic->isAuthorised('read')) {
+        } elseif ($topicDenied) {
             // User is not allowed to see the topic
-            $errors[] = $this->topic->getError();
+            $errors[] = $topicDenied->getMessage();
         } elseif (
             $this->state->get('item.id') != $this->topic->id
             || ($this->category->id != $this->topic->category_id && !isset($channels[$this->topic->category_id]))
@@ -1626,7 +1632,7 @@ class HtmlView extends KunenaView
 
         if (KunenaRoute::isInternal($uri->toString())) {
             // Parse route.
-            $vars = $this->app->getRouter()->parse($uri);
+            $vars = Factory::getContainer()->get(SiteRouter::class)->parse($uri);
             $uri  = new Uri('index.php');
             $uri->setQuery($vars);
 

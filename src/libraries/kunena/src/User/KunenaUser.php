@@ -29,7 +29,6 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Log\Log;
 use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\CMS\Session\Session;
-use Joomla\CMS\Table\Table;
 use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\Exception\ExecutionFailureException;
@@ -45,6 +44,7 @@ use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Forum\Libraries\Html\KunenaParser;
 use Kunena\Forum\Libraries\Icons\KunenaIcons;
 use Kunena\Forum\Libraries\Layout\KunenaLayout;
+use Kunena\Forum\Libraries\Tables\KunenaTable;
 use Kunena\Forum\Libraries\Tables\KunenaUsers;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use stdClass;
@@ -1558,7 +1558,7 @@ class KunenaUser
      * @param   string  $type    The user table name to be used.
      * @param   string  $prefix  The user table prefix to be used.
      *
-     * @return  boolean|Table    The user table object.
+     * @return  KunenaTable    The user table object.
      *
      * @since   Kunena 6.0
      */

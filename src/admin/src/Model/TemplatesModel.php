@@ -69,6 +69,15 @@ class TemplatesModel extends AdminModel
     private ?array $cache = null;
 
     /**
+     * The premium templates of the list, by name (a declared property: the model read it through the deprecated magic getter
+     * of BaseDatabaseModel).
+     *
+     * @var    array
+     * @since  Kunena 8.0
+     */
+    protected array $template = [];
+
+    /**
      * @var KunenaConfig
      * @since Kunena 2.0
      */

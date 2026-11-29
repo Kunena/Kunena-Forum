@@ -102,6 +102,8 @@ class KunenaMessageApproveCountTest extends IntegrationTestCase implements DBTes
         $application->method('getDispatcher')->willReturn($dispatcher);
         $application->method('isClient')->willReturnCallback(static fn ($client) => $client === 'cli');
         $language = $this->createStub(Language::class);
+        // The texts are their keys: a stub gave null, and an exception with a null message is deprecated in PHP 8.4.
+        $language->method('_')->willReturnArgument(0);
         $language->method('transliterate')->willReturnArgument(0);
         $language->method('getTag')->willReturn('en-GB');
         $config = (new ReflectionClass(KunenaConfig::class))->newInstanceWithoutConstructor();

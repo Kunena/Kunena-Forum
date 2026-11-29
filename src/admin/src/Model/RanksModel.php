@@ -19,6 +19,7 @@ use Exception;
 use Joomla\CMS\Factory;
 use Joomla\CMS\MVC\Model\ListModel;
 use Joomla\Database\QueryInterface;
+use Kunena\Forum\Libraries\Model\KunenaListModelTrait;
 
 /**
  * Ranks Model for Kunena
@@ -27,6 +28,9 @@ use Joomla\Database\QueryInterface;
  */
 class RanksModel extends ListModel
 {
+    // The errors of the database are thrown (ListModel keeps them with the deprecated setError()).
+    use KunenaListModelTrait;
+
     /**
      * The component of the model. Joomla reads it from the namespace of the class (what follows "\Component\"), which the namespace
      * of Kunena has not: it made "com_m" of it.

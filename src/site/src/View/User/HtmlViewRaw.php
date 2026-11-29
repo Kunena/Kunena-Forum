@@ -37,7 +37,7 @@ class KunenaViewUser extends KunenaView
         $response = [];
 
         if ($this->me->exists()) {
-            $users = $this->get('Items');
+            $users = $this->fromModel('Items');
 
             foreach ($users as $user) {
                 if ($this->config->username) {
@@ -75,7 +75,7 @@ class KunenaViewUser extends KunenaView
         $response = [];
 
         if ($this->me->exists()) {
-            $users = $this->get('Items');
+            $users = $this->fromModel('Items');
 
             foreach ($users as $user) {
                 $user_obj = new stdClass();

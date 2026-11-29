@@ -195,26 +195,26 @@ class KunenaUserBans extends KunenaTable
         }
 
         $now      = new Date();
-        $nullDate = $this->_db->getNullDate() ? $this->_db->quote($this->_db->getNullDate()) : 'NULL';
+        $nullDate = $this->getDatabase()->getNullDate() ? $this->getDatabase()->quote($this->getDatabase()->getNullDate()) : 'NULL';
 
         // Load the user data.
 
         if ($mode == self::ACTIVE) {
-            $where = 'AND (expiration = ' . $nullDate . ' OR expiration > ' . $this->_db->quote($now->toSql()) . ')';
+            $where = 'AND (expiration = ' . $nullDate . ' OR expiration > ' . $this->getDatabase()->quote($now->toSql()) . ')';
         } else {
             $where = '';
         }
 
-        $query = $this->_db->createQuery();
+        $query = $this->getDatabase()->createQuery();
         $query->select('*')
-            ->from($this->_db->quoteName($this->_tbl))
-            ->where($this->_db->quoteName('ip') . ' = ' . $this->_db->quote($ip) . ' ' . $where)
-            ->order($this->_db->quoteName('id') . ' DESC');
+            ->from($this->getDatabase()->quoteName($this->_tbl))
+            ->where($this->getDatabase()->quoteName('ip') . ' = ' . $this->getDatabase()->quote($ip) . ' ' . $where)
+            ->order($this->getDatabase()->quoteName('id') . ' DESC');
         $query->setLimit(1);
-        $this->_db->setQuery($query);
+        $this->getDatabase()->setQuery($query);
 
         try {
-            $data = $this->_db->loadAssoc();
+            $data = $this->getDatabase()->loadAssoc();
         } catch (ExecutionFailureException $e) {
             KunenaError::displayDatabaseError($e);
 
@@ -256,25 +256,25 @@ class KunenaUserBans extends KunenaTable
         }
 
         $now      = new Date();
-        $nullDate = $this->_db->getNullDate() ? $this->_db->quote($this->_db->getNullDate()) : 'NULL';
+        $nullDate = $this->getDatabase()->getNullDate() ? $this->getDatabase()->quote($this->getDatabase()->getNullDate()) : 'NULL';
 
         // Load the user data.
         if ($mode == self::ACTIVE) {
-            $where = ' AND (expiration = ' . $nullDate . ' OR expiration > ' . $this->_db->quote($now->toSql()) . ')';
+            $where = ' AND (expiration = ' . $nullDate . ' OR expiration > ' . $this->getDatabase()->quote($now->toSql()) . ')';
         } else {
             $where = '';
         }
 
-        $query = $this->_db->createQuery();
+        $query = $this->getDatabase()->createQuery();
         $query->select('*')
-            ->from($this->_db->quoteName($this->_tbl))
-            ->where($this->_db->quoteName('userid') . ' = ' . $this->_db->quote($userid) . ' ' . $where)
-            ->order($this->_db->quoteName('id') . ' DESC');
+            ->from($this->getDatabase()->quoteName($this->_tbl))
+            ->where($this->getDatabase()->quoteName('userid') . ' = ' . $this->getDatabase()->quote($userid) . ' ' . $where)
+            ->order($this->getDatabase()->quoteName('id') . ' DESC');
         $query->setLimit(1);
-        $this->_db->setQuery($query);
+        $this->getDatabase()->setQuery($query);
 
         try {
-            $data = $this->_db->loadAssoc();
+            $data = $this->getDatabase()->loadAssoc();
         } catch (ExecutionFailureException $e) {
             KunenaError::displayDatabaseError($e);
 

@@ -59,13 +59,17 @@ class BadgesController extends FormController
         $form  = $model->getForm($data, false);
         $valid = $form ? $model->validate($form, $data) : false;
 
+        // The rows of the admin come back in the form after a refused save (the model reads them from the state of the user): the
+        // page showed the saved badges again, and every row added or changed since was lost.
         if ($valid === false || !$model->save($valid)) {
+            $this->app->setUserState('com_kunena.edit.badges.data', $data);
             $this->app->enqueueMessage($model->getError() ?: Text::_('JERROR_SAVE_FAILED'), 'error');
             $this->setRedirect(Route::_($this->baseurl, false));
 
             return false;
         }
 
+        $this->app->setUserState('com_kunena.edit.badges.data', null);
         $this->app->enqueueMessage(Text::_('COM_KUNENA_A_BADGES_SAVED'), 'success');
 
         $this->setRedirect(Route::_($this->task === 'apply' ? $this->baseurl : 'index.php?option=com_kunena&view=cpanel', false));

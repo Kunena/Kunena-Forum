@@ -363,13 +363,15 @@ abstract class KunenaLinkPreview
      */
     public static function isBlocked(string $url): bool
     {
-        $host = strtolower((string) parse_url($url, PHP_URL_HOST));
+        // A host which ends with a dot (the root of DNS) is the same site: "blocked.com." matched no entry of the list, and the page
+        // was read all the same (and "myforum.org." was read from the forum itself).
+        $host = rtrim(strtolower((string) parse_url($url, PHP_URL_HOST)), '.');
 
         if ($host === '') {
             return true;
         }
 
-        if ($host === strtolower((string) parse_url(Uri::root(), PHP_URL_HOST))) {
+        if ($host === rtrim(strtolower((string) parse_url(Uri::root(), PHP_URL_HOST)), '.')) {
             return true;
         }
 

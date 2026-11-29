@@ -35,7 +35,6 @@
 #kunena .c-rating__item {
 	-webkit-box-flex: 0;
 	-webkit-flex: 0 0 24px;
-	-ms-flex: 0 0 24px;
 	flex: 0 0 24px;
 	height: 24px;
 	width: 24px;
@@ -58,7 +57,6 @@
 #ktopicsform [class*='category'] .c-rating__item {
 	-webkit-box-flex: 0;
 	-webkit-flex: 0 0 14px;
-	-ms-flex: 0 0 14px;
 	flex: 0 0 14px;
 	height: 14px;
 	width: 14px;

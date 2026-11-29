@@ -172,15 +172,43 @@ abstract class KunenaLinkPreview
             'ssl'  => ['peer_name' => $host, 'SNI_enabled' => true, 'verify_peer' => true, 'verify_peer_name' => true],
         ]);
         // The address of the DNS was checked as public above, and only it is read (psalm.xml, TaintedSSRF and TaintedFile).
-        $body = @file_get_contents($target, false, $context, 0, 262144);
+        $stream = @fopen($target, 'r', false, $context);
 
-        if ($body === false || $body === '') {
+        if ($stream === false) {
+            return null;
+        }
+
+        // The page is read until the time is over, not only while each part comes in time: the timeout of the context is the wait
+        // for one part, and a server which sent a byte now and then held the request (and its PHP process) for minutes, for any
+        // visitor of a topic with a new link.
+        $headers  = (array) (stream_get_meta_data($stream)['wrapper_data'] ?? []);
+        $deadline = microtime(true) + $timeout;
+        $body     = '';
+
+        while (!feof($stream) && \strlen($body) < 262144 && ($left = $deadline - microtime(true)) > 0) {
+            stream_set_timeout($stream, (int) $left, (int) (($left - (int) $left) * 1000000));
+            $chunk = fread($stream, 262144 - \strlen($body));
+
+            if ($chunk === false) {
+                break;
+            }
+
+            $body .= $chunk;
+
+            if (stream_get_meta_data($stream)['timed_out']) {
+                break;
+            }
+        }
+
+        fclose($stream);
+
+        if ($body === '') {
             return null;
         }
 
         $charset = '';
 
-        foreach (http_get_last_response_headers() ?? [] as $header) {
+        foreach ($headers as $header) {
             if (stripos($header, 'content-type:') === 0) {
                 $type = strtolower(trim(substr($header, 13)));
 

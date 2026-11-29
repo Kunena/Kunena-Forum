@@ -1,0 +1,117 @@
+<?php
+
+/**
+ * Kunena Component
+ *
+ * @package         Kunena.Tests
+ *
+ * @copyright       Copyright (C) 2008 - @currentyear@ Kunena Team. All rights reserved.
+ * @license         https://www.gnu.org/copyleft/gpl.html GNU/GPL
+ * @link            https://www.kunena.org
+ **/
+
+namespace Kunena\Tests\Unit\Libraries\Kunena\Html;
+
+use Joomla\CMS\Uri\Uri;
+use Kunena\Forum\Libraries\Html\KunenaLinkPreview;
+use Kunena\Tests\Unit\UnitTestCase;
+use ReflectionProperty;
+
+/**
+ * A page of another site is read for at most the time of the fetch, not only while each part of it comes in time: the timeout of
+ * the context is the wait for one part, and a server which sent a byte now and then held the request (and its PHP process) for
+ * minutes, for any visitor of a topic with a new link.
+ */
+class KunenaLinkPreviewDeadlineTest extends UnitTestCase
+{
+    /**
+     * The server of the test (the built-in server of PHP) and its folder.
+     */
+    private mixed $server = null;
+
+    private string $folder = '';
+
+    private mixed $root = null;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        if (!class_exists(Uri::class)) {
+            $this->markTestSkipped('The framework of Joomla is not loaded: set KUNENA_TEST_JOOMLA to a Joomla installation.');
+        }
+
+        $socket = @stream_socket_client('tcp://127.0.0.1:8080', $errno, $error, 0.2);
+
+        if ($socket) {
+            fclose($socket);
+            $this->markTestSkipped('The port 8080 is in use.');
+        }
+
+        // A page which sends one byte every 0.3 seconds, 20 times (6 seconds in all).
+        $this->folder = sys_get_temp_dir() . '/kd-preview-test-' . bin2hex(random_bytes(4));
+        mkdir($this->folder);
+        file_put_contents($this->folder . '/drip.php', '<?php header("Content-Type: text/html"); while (ob_get_level()) { ob_end_flush(); } '
+            . 'for ($i = 0; $i < 20; $i++) { echo "x"; flush(); usleep(300000); }');
+        file_put_contents($this->folder . '/page.html', '<html><head><title>A page</title></head><body>' . str_repeat('y', 100000) . '</body></html>');
+
+        $this->server = proc_open([PHP_BINARY, '-S', '127.0.0.1:8080', '-t', $this->folder], [['pipe', 'r'], ['file', $this->folder . '/log', 'w'], ['file', $this->folder . '/log2', 'w']], $pipes);
+
+        for ($n = 0; $n < 50 && !($socket = @stream_socket_client('tcp://127.0.0.1:8080', $errno, $error, 0.1)); $n++) {
+            usleep(100000);
+        }
+
+        if (!$socket) {
+            $this->markTestSkipped('The server of the test did not start.');
+        }
+
+        fclose($socket);
+
+        $this->root = (new ReflectionProperty(Uri::class, 'root'))->getValue();
+        (new ReflectionProperty(Uri::class, 'root'))->setValue(null, ['prefix' => 'https://myforum.org', 'path' => '']);
+    }
+
+    protected function tearDown(): void
+    {
+        if (\is_resource($this->server)) {
+            proc_terminate($this->server);
+            proc_close($this->server);
+        }
+
+        if ($this->root !== null) {
+            (new ReflectionProperty(Uri::class, 'root'))->setValue(null, $this->root);
+        }
+
+        if ($this->folder !== '' && is_dir($this->folder)) {
+            array_map('unlink', glob($this->folder . '/*') ?: []);
+            rmdir($this->folder);
+        }
+
+        parent::tearDown();
+    }
+
+    public function testAPageIsReadWhole(): void
+    {
+        $this->assertSame(file_get_contents($this->folder . '/page.html'), LocalLinkPreview::fetchPage('http://127.0.0.1:8080/page.html', 2));
+    }
+
+    public function testASlowPageIsReadForAtMostTheTimeOfTheFetch(): void
+    {
+        $start = microtime(true);
+        $html  = LocalLinkPreview::fetchPage('http://127.0.0.1:8080/drip.php', 1);
+
+        $this->assertLessThan(3, microtime(true) - $start, 'The fetch ends with its time.');
+        $this->assertStringStartsWith('x', (string) $html, 'What came in time is read.');
+    }
+}
+
+/**
+ * The link preview with the address of the test server as a public address (the server of the test is on this computer).
+ */
+class LocalLinkPreview extends KunenaLinkPreview
+{
+    protected static function isPublicAddress(string $ip): bool
+    {
+        return true;
+    }
+}

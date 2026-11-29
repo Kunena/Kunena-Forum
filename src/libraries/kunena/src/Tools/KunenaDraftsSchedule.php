@@ -17,6 +17,7 @@ namespace Kunena\Forum\Libraries\Tools;
 
 use Joomla\CMS\Factory;
 use Joomla\Database\ParameterType;
+use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageSchedule;
 
 /**
@@ -150,6 +151,12 @@ class KunenaDraftsSchedule
 
         if (!$ids) {
             return ['published' => 0, 'skipped' => 0];
+        }
+
+        // In read-only mode nothing is published (the scheduled task waits too): the time of the chosen replies was set to now first,
+        // so their own time was lost, and the task published them as soon as the read-only mode ended.
+        if (KunenaConfig::getInstance()->readOnly) {
+            return ['published' => 0, 'skipped' => \count($ids)];
         }
 
         $db    = Factory::getContainer()->get('DatabaseDriver');

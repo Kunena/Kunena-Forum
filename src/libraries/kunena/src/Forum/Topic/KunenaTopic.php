@@ -1889,7 +1889,8 @@ class KunenaTopic extends KunenaDatabaseObject
                 $newTarget = true;
                 $target->exists(false);
                 $target->id     = 0;
-                $target->hits   = 0;
+                // The whole topic moved with a shadow keeps its views (a split starts at 0): they were lost.
+                $target->hits   = $ids ? 0 : $this->hits;
                 $target->params = '';
                 $newTarget      = true;
             } else {
@@ -1942,6 +1943,14 @@ class KunenaTopic extends KunenaDatabaseObject
             // with it (they stayed on the shadow, and the topic was in the list of none of its tags).
             if ($newTarget && !$ids) {
                 KunenaTopicTags::moveTo((int) $this->id, (int) $target->id);
+
+                // And its ratings, as its stored rating: they stayed with the shadow, so the topic had no votes and every voter
+                // could vote again.
+                $query = $this->_db->createQuery()
+                    ->update($this->_db->quoteName('#__kunena_rate'))
+                    ->set($this->_db->quoteName('topic_id') . ' = ' . (int) $target->id)
+                    ->where($this->_db->quoteName('topic_id') . ' = ' . (int) $this->id);
+                $this->_db->setQuery($query)->execute();
             }
 
             // The category counts the new topic (its posts are counted by the recount of the topics): a shown one only. The new

@@ -309,6 +309,23 @@ class KunenaTopicMoveUnpublishedTest extends IntegrationTestCase implements DBTe
     }
 
     /**
+     * A topic moved with a shadow keeps its views and its ratings in its new place: the views were 0, and the ratings stayed with the
+     * shadow, so the topic had no votes and every voter could vote again.
+     */
+    public function testATopicMovedWithAShadowKeepsItsViewsAndItsRatings(): void
+    {
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_topics SET hits = 15, rating = 4 WHERE id = ' . self::TARGET)->execute();
+        $this->insertRow('#__kunena_rate', ['topic_id' => self::TARGET, 'userid' => 42, 'rate' => 4, 'time' => '2026-01-01 00:00:00']);
+
+        $moved = KunenaTopicHelper::get(self::TARGET)->move(KunenaCategoryHelper::get(self::OTHER_CATEGORY), false, true);
+        $id    = (int) $this->fetchAll('SELECT id FROM #__kunena_topics WHERE category_id = ' . self::OTHER_CATEGORY . ' AND moved_id = 0')[0]['id'];
+
+        $this->assertNotSame(self::TARGET, $id, 'The topic is a new one (the old one is the shadow).');
+        $this->assertSame(15, (int) $this->fetchAll('SELECT hits FROM #__kunena_topics WHERE id = ' . $id)[0]['hits']);
+        $this->assertSame([$id], array_map('intval', array_column($this->fetchAll('SELECT topic_id FROM #__kunena_rate'), 'topic_id')));
+    }
+
+    /**
      * The read marks: user, topic, category (and the message and the time).
      */
     private function readMarks(bool $all = false): array

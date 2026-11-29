@@ -90,6 +90,7 @@ use Kunena\Forum\Libraries\User\KunenaUserName;
 use Kunena\Forum\Libraries\User\KunenaUserSocials;
 use RuntimeException;
 use StdClass;
+use Throwable;
 
 /**
  * Kunena Cpanel Controller
@@ -1681,7 +1682,8 @@ class ToolsController extends FormController
 
         try {
             $moved = KunenaUserMerge::merge($from, $into);
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
+            // Any failure, as merge() rolls back on any (an error of PHP was a page of error instead of this message).
             $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_TOOLS_MERGE_FAILED', $e->getMessage()), 'error');
 
             return;

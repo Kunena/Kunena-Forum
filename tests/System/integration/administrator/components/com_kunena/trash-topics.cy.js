@@ -63,6 +63,24 @@ describe('Kunena backend trash: restore and purge topics', () => {
     cy.then(() => count(`SELECT COUNT(*) AS n FROM #__kunena_messages_text WHERE mesid = ${ids.purgeMessage}`)).then((n) => expect(n, 'the text of the purged message').to.eq(0));
   });
 
+  // The first message of a topic in the trash restores its topic with its replies, as the restore of the topic: it published the
+  // topic with this message as its only post, and the replies stayed deleted in a published topic which was no more in the trash.
+  it('restores the topic with its replies when its first message is restored', () => {
+    cy.then(() => cy.task(
+      'queryDB',
+      `INSERT INTO #__kunena_messages (parent, thread, catid, name, userid, email, subject, time, ip, topic_emoticon, locked, hold, ordering, hits, moved, modified_by, modified_time, modified_reason) VALUES (${ids.restoreMessage}, ${ids.restore}, ${ids.category}, 'ci-user', 798, '', 'Re: trash ${stamp}', UNIX_TIMESTAMP(), '', 0, 0, 2, 0, 0, 0, 0, 0, '')`,
+    )).then((reply) => {
+      ids.reply = reply.insertId;
+      cy.task('queryDB', `INSERT INTO #__kunena_messages_text (mesid, message) VALUES (${reply.insertId}, 'A reply deleted with its topic.')`);
+      cy.task('queryDB', `UPDATE #__kunena_topics SET posts = 2, last_post_id = ${reply.insertId} WHERE id = ${ids.restore}`);
+    });
+    cy.doAdministratorLogin();
+    cy.then(() => send('restore', ids.restoreMessage, 'messages'));
+    cy.then(() => count(`SELECT hold AS n FROM #__kunena_topics WHERE id = ${ids.restore}`)).then((n) => expect(n, 'the hold of the topic').to.eq(0));
+    cy.then(() => count(`SELECT hold AS n FROM #__kunena_messages WHERE id = ${ids.reply}`)).then((n) => expect(n, 'the hold of the reply').to.eq(0));
+    cy.then(() => count(`SELECT posts AS n FROM #__kunena_topics WHERE id = ${ids.restore}`)).then((n) => expect(n, 'the posts of the topic').to.eq(2));
+  });
+
   it('purges a deleted reply for ever, with its text', () => {
     // A published topic with a deleted reply.
     cy.then(() => cy.task('queryDB', `UPDATE #__kunena_topics SET hold = 0 WHERE id = ${ids.restore}`));

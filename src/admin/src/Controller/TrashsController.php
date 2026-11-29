@@ -168,7 +168,13 @@ class TrashsController extends AdminController
                 }
 
                 try {
-                    $target->publish();
+                    // The first message of a topic in the trash restores the topic with its replies, as the restore of the topic:
+                    // published alone it made the topic with this message as its only post, and the replies stayed deleted.
+                    if ((int) $topic->hold >= KunenaForum::DELETED) {
+                        $topic->publish(KunenaForum::PUBLISHED);
+                    } else {
+                        $target->publish();
+                    }
                 } catch (Exception $e) {
                     $this->app->enqueueMessage($e->getMessage(), 'error');
 

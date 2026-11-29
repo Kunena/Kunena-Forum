@@ -18,6 +18,7 @@ namespace Kunena\Forum\Libraries\Tools;
 use Joomla\CMS\Factory;
 use Joomla\Database\ParameterType;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
+use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Log\KunenaLog;
 
 /**
@@ -119,13 +120,17 @@ class KunenaModeratorActivity
             $names = array_map('strval', (array) $db->setQuery($query)->loadAssocList('id', 'username'));
         }
 
-        // The posts which wait for a moderator (a scheduled reply waits for its date, not for a moderator).
+        // The posts which wait for a moderator, as the moderation queue which the page links to lists them: not the ones of a topic
+        // in the trash, and a scheduled reply only when it is held for review (else it waits for its date). The report counted a
+        // reply of a trashed topic, which the queue leaves out, and left out a scheduled reply held for review, which it lists.
         $query = $db->createQuery()
             ->select('COUNT(*) AS ' . $db->quoteName('count'))
-            ->select('MIN(' . $db->quoteName('time') . ') AS ' . $db->quoteName('oldest'))
-            ->from($db->quoteName('#__kunena_messages'))
-            ->where($db->quoteName('hold') . ' = 1')
-            ->where($db->quoteName('scheduled_time') . ' = 0');
+            ->select('MIN(' . $db->quoteName('m.time') . ') AS ' . $db->quoteName('oldest'))
+            ->from($db->quoteName('#__kunena_messages', 'm'))
+            ->innerJoin($db->quoteName('#__kunena_topics', 'tp') . ' ON ' . $db->quoteName('tp.id') . ' = ' . $db->quoteName('m.thread'))
+            ->where($db->quoteName('m.hold') . ' = ' . KunenaForum::UNAPPROVED)
+            ->where($db->quoteName('tp.hold') . ' < ' . KunenaForum::DELETED)
+            ->where('(' . $db->quoteName('m.scheduled_time') . ' = 0 OR ' . $db->quoteName('m.scheduled_review') . ' <> 0)');
         $queue = (array) $db->setQuery($query)->loadAssoc();
 
         return [

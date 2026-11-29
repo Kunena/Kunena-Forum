@@ -20,19 +20,24 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
 $message  = $this->message;
 $template = KunenaTemplate::getInstance();
+$topic    = isset($this->topic) ? $this->topic : $message->getTopic();
 
-if (!$message->isAuthorised('reply')) {
+// The form replies to the last post of the topic (parentid below): its right to be replied to, not the one of the message of the
+// page (the first one of the page: a moderator with a message waiting for approval first on the page had no quick reply).
+$replyTo = $topic->last_post_id ? KunenaMessageHelper::get((int) $topic->last_post_id) : $message;
+
+if (!$replyTo->isAuthorised('reply')) {
     return;
 }
 
 $author   = isset($this->author) ? $this->author : $message->getAuthor();
-$topic    = isset($this->topic) ? $this->topic : $message->getTopic();
 $category = isset($this->category) ? $this->category : $message->getCategory();
 $config   = isset($this->config) ? $this->config : KunenaFactory::getConfig();
 $me       = isset($this->me) ? $this->me : KunenaUserHelper::getMyself();

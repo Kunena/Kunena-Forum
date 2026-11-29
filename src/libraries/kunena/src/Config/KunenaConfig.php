@@ -749,19 +749,4 @@ class KunenaConfig
 
         return $result;
     }
-
-    /**
-     * Function to store the configuration settings in to Joomla configured cache
-     *
-     * @param   array  $config  The config object to store.
-     *
-     * @return  void
-     * @since   7.0.0
-     */
-    private static function storeCachedConfig(array $config): void
-    {
-        /** @var CallbackController $cache */
-        $cache = self::getConfigCacheController();
-        $cache->store($config, 'config');
-    }
 }

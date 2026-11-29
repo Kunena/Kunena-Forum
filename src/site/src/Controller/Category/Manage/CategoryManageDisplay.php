@@ -158,23 +158,10 @@ class CategoryManageDisplay extends KunenaControllerDisplay
         $published [] = HTMLHelper::_('select.option', 1, Text::_('COM_KUNENA_PUBLISHED'));
         $published [] = HTMLHelper::_('select.option', 0, Text::_('COM_KUNENA_UNPUBLISHED'));
 
-        // Make a standard yes/no list
-        $yesno    = [];
-        $yesno [] = HTMLHelper::_('select.option', 0, Text::_('COM_KUNENA_NO'));
-        $yesno [] = HTMLHelper::_('select.option', 1, Text::_('COM_KUNENA_YES'));
-
         // Anonymous posts default
         $postAnonymous    = [];
         $postAnonymous [] = HTMLHelper::_('select.option', 0, Text::_('COM_KUNENA_CATEGORY_ANONYMOUS_X_REG'));
         $postAnonymous [] = HTMLHelper::_('select.option', 1, Text::_('COM_KUNENA_CATEGORY_ANONYMOUS_X_ANO'));
-
-        $catParams                = [];
-        $catParams['ordering']    = 'ordering';
-        $catParams['toplevel']    = Text::_('COM_KUNENA_TOPLEVEL');
-        $catParams['sections']    = 1;
-        $catParams['unpublished'] = 1;
-        $catParams['catid']       = $category->id;
-        $catParams['action']      = 'admin';
 
         $channelsOptions          = [];
         $channelsOptions []       = HTMLHelper::_('select.option', 'THIS', Text::_('COM_KUNENA_CATEGORY_CHANNELS_OPTION_THIS'));

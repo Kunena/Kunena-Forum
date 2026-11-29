@@ -70,7 +70,13 @@ class SearchModel extends KunenaModel
         $text = $this->getState('searchwords');
         $q    = \strlen($text);
 
-        if ($q < 3 && !$this->getState('query.searchuser') && $this->app->getInput()->getString('childforums')) {
+        // A keyword which has nothing to look for (too short, or words of one letter only) is said, whatever the box "child
+        // forums": the error came only when the box was unchecked (the address of the results has the box only then), and the
+        // checked one gave an empty page. Without a keyword (the first visit of the page) there is nothing to say.
+        $userSearch = (string) $this->getState('query.searchuser') !== ''
+            && ($this->config->pubProfile || !Factory::getApplication()->getIdentity()->guest);
+
+        if ((string) $text !== '' && !$userSearch && ($q < 3 || !$this->getSearchWords())) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_SEARCH_ERR_SHORTKEYWORD'), 'error');
 
             return 0;

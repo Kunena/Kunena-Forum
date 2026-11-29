@@ -57,6 +57,15 @@ describe('Kunena search: what is found', () => {
     found('中').should('deep.eq', []);
   });
 
+  // A keyword which has nothing to look for is said, with the box "child forums" checked (the default) or not: the error came
+  // only when the box was unchecked, the checked one gave an empty page.
+  it('says that the keyword is too short', () => {
+    ['', '&childforums=0'].forEach((extra) => {
+      cy.request(`${base}&view=search&task=results&query=ab&searchdate=all${extra}`).its('body')
+        .should('include', 'At least one keyword should be over three characters long.');
+    });
+  });
+
   it('leaves out the messages with a word which has a - before it', () => {
     found(`${word} -alpha`).should('deep.eq', ['underscore', 'percent', 'other']);
   });

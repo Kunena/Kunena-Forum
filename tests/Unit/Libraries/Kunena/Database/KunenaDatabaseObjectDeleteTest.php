@@ -1,0 +1,88 @@
+<?php
+
+/**
+ * Kunena Component
+ *
+ * @package         Kunena.Tests
+ *
+ * @copyright       Copyright (C) 2008 - @currentyear@ Kunena Team. All rights reserved.
+ * @license         https://www.gnu.org/copyleft/gpl.html GNU/GPL
+ * @link            https://www.kunena.org
+ **/
+
+namespace Kunena\Tests\Unit\Libraries\Kunena\Database;
+
+use Joomla\CMS\Application\CMSApplicationInterface;
+use Joomla\CMS\Factory;
+use Joomla\CMS\Plugin\PluginHelper;
+use Joomla\DI\Container;
+use Joomla\Event\Dispatcher;
+use Joomla\Event\DispatcherInterface;
+use Kunena\Forum\Libraries\Database\KunenaDatabaseObject;
+use Kunena\Forum\Libraries\Tables\KunenaTable;
+use Kunena\Tests\Unit\UnitTestCase;
+use ReflectionProperty;
+
+/**
+ * A delete which the table refuses is no delete: Table::delete() of Joomla says it with false, not with an exception, and the
+ * object said true, counted itself as deleted and told the plugins (onKunenaAfterDelete) that it was gone.
+ */
+class KunenaDatabaseObjectDeleteTest extends UnitTestCase
+{
+    private array $saved = [];
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->requireJoomla();
+
+        // The events of the delete, without plugins and without a site.
+        $dispatcher = new Dispatcher();
+        $container  = new Container();
+        $container->share(DispatcherInterface::class, static fn () => $dispatcher);
+
+        $application = $this->createStub(CMSApplicationInterface::class);
+        $application->method('getDispatcher')->willReturn($dispatcher);
+
+        $plugins     = new ReflectionProperty(PluginHelper::class, 'plugins');
+        $this->saved = ['container' => Factory::$container, 'application' => Factory::$application, 'plugins' => $plugins->getValue()];
+        $plugins->setValue(null, []);
+        Factory::$container   = $container;
+        Factory::$application = $application;
+    }
+
+    protected function tearDown(): void
+    {
+        if ($this->saved) {
+            Factory::$container   = $this->saved['container'];
+            Factory::$application = $this->saved['application'];
+            (new ReflectionProperty(PluginHelper::class, 'plugins'))->setValue(null, $this->saved['plugins']);
+        }
+
+        parent::tearDown();
+    }
+
+    public function testARefusedDeleteIsNoDelete(): void
+    {
+        $table = self::getStubBuilder(KunenaTable::class)->disableOriginalConstructor()->onlyMethods(['delete', 'bind'])->getStub();
+        $table->method('bind')->willReturn(true);
+        $table->method('delete')->willReturn(false);
+
+        $object = new class ($table) extends KunenaDatabaseObject {
+            public $id = 5;
+
+            public function __construct(private KunenaTable $refusing)
+            {
+                parent::__construct();
+            }
+
+            protected function getTable()
+            {
+                return $this->refusing;
+            }
+        };
+
+        $this->assertFalse($object->delete());
+        $this->assertTrue($object->exists(), 'The object is still in the database.');
+    }
+}

@@ -685,17 +685,9 @@ class TopicsModel extends KunenaModel
                     }
 
                     // Check if it selected show all, else show only the category(ies) selected in the list are showed
-                    if (\is_array($latestCategory)) {
-                        if (\count($latestCategory) == 1) {
-                            if ($latestCategory[0] == 0) {
-                                $latestCategory = false;
-                            } else {
-                                $latestCategory = $latestCategory;
-                            }
-                        }
+                    if (\is_array($latestCategory) && \count($latestCategory) == 1 && $latestCategory[0] == 0) {
+                        $latestCategory = false;
                     }
-
-                    $latestCategory = $latestCategory;
 
                     // "Hide the categories" of the menu item is 2 (1 is "Show"): the list is "in" when the value is true, so the
                     // chosen categories were shown instead of left out.

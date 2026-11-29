@@ -78,7 +78,7 @@ class TopicsController extends KunenaController
         }
 
         $message = '';
-        $ids     = array_keys($this->app->getInput()->get('topics', [], 'post', 'array'));
+        $ids     = array_keys($this->app->getInput()->get('topics', [], 'array'));
         $ids     = ArrayHelper::toInteger($ids);
 
         $topics = KunenaTopicHelper::getTopics($ids);
@@ -204,7 +204,7 @@ class TopicsController extends KunenaController
             return;
         }
 
-        $ids = array_keys($this->app->getInput()->get('topics', [], 'post', 'array'));
+        $ids = array_keys($this->app->getInput()->get('topics', [], 'array'));
         $ids = ArrayHelper::toInteger($ids);
 
         $message = '';
@@ -265,7 +265,7 @@ class TopicsController extends KunenaController
             return;
         }
 
-        $ids = array_keys($this->app->getInput()->get('topics', [], 'post', 'array'));
+        $ids = array_keys($this->app->getInput()->get('topics', [], 'array'));
         $ids = ArrayHelper::toInteger($ids);
 
         $message = '';
@@ -332,7 +332,7 @@ class TopicsController extends KunenaController
             return;
         }
 
-        $ids = array_keys($this->app->getInput()->get('topics', [], 'post', 'array'));
+        $ids = array_keys($this->app->getInput()->get('topics', [], 'array'));
         $ids = ArrayHelper::toInteger($ids);
 
         $message = '';
@@ -413,7 +413,7 @@ class TopicsController extends KunenaController
             return;
         }
 
-        $ids    = ArrayHelper::toInteger(array_keys($this->app->getInput()->get('topics', [], 'post', 'array')));
+        $ids    = ArrayHelper::toInteger(array_keys($this->app->getInput()->get('topics', [], 'array')));
         $icons  = KunenaFactory::getTemplate()->getUserTopicIcons();
         $iconId = $this->app->getInput()->post->getInt('status_icon', -1);
 
@@ -480,8 +480,8 @@ class TopicsController extends KunenaController
             return;
         }
 
-        $topics_ids   = array_keys($this->app->getInput()->get('topics', [], 'post', 'array'));
-        $messages_ids = array_keys($this->app->getInput()->get('posts', [], 'post', 'array'));
+        $topics_ids   = array_keys($this->app->getInput()->get('topics', [], 'array'));
+        $messages_ids = array_keys($this->app->getInput()->get('posts', [], 'array'));
         $topics       = [];
         $messages     = [];
         $success      = null;
@@ -599,7 +599,7 @@ class TopicsController extends KunenaController
             return;
         }
 
-        $ids = array_keys($this->app->getInput()->get('topics', [], 'post', 'array'));
+        $ids = array_keys($this->app->getInput()->get('topics', [], 'array'));
         $ids = ArrayHelper::toInteger($ids);
 
         $topics = KunenaTopicHelper::getTopics($ids);
@@ -644,7 +644,7 @@ class TopicsController extends KunenaController
         // Without a user id the current user is meant; the subscriptions of another user are removed by the moderators only.
         $userid = $this->app->getInput()->getInt('userid') ?: (int) $this->me->userid;
 
-        $ids = array_keys($this->app->getInput()->get('topics', [], 'post', 'array'));
+        $ids = array_keys($this->app->getInput()->get('topics', [], 'array'));
         $ids = ArrayHelper::toInteger($ids);
 
         $topics = KunenaTopicHelper::getTopics($ids);
@@ -677,7 +677,7 @@ class TopicsController extends KunenaController
             return;
         }
 
-        $ids = array_keys($this->app->getInput()->get('posts', [], 'post', 'array'));
+        $ids = array_keys($this->app->getInput()->get('posts', [], 'array'));
         $ids = ArrayHelper::toInteger($ids);
 
         $success  = 0;
@@ -749,7 +749,7 @@ class TopicsController extends KunenaController
             return;
         }
 
-        $ids = array_keys($this->app->getInput()->get('posts', [], 'post', 'array'));
+        $ids = array_keys($this->app->getInput()->get('posts', [], 'array'));
         $ids = ArrayHelper::toInteger($ids);
 
         $success  = 0;
@@ -793,7 +793,7 @@ class TopicsController extends KunenaController
             return;
         }
 
-        $ids = array_keys($this->app->getInput()->get('posts', [], 'post', 'array'));
+        $ids = array_keys($this->app->getInput()->get('posts', [], 'array'));
         $ids = ArrayHelper::toInteger($ids);
 
         $success  = 0;
@@ -861,7 +861,7 @@ class TopicsController extends KunenaController
             return;
         }
 
-        $ids = array_keys($this->app->getInput()->get('posts', [], 'post', 'array'));
+        $ids = array_keys($this->app->getInput()->get('posts', [], 'array'));
         $ids = ArrayHelper::toInteger($ids);
 
         $success  = 0;

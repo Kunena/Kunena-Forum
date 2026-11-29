@@ -2033,7 +2033,6 @@ class KunenaUser
                 $title = Text::sprintf('COM_KUNENA_MYPROFILE_GENDER_GENDER', Text::_('COM_KUNENA_MYPROFILE_GENDER_' . $gender));
 
                 return '<span class="kicon-profile kicon-profile-gender-' . $gender . '" data-bs-toggle="tooltip" data-placement="right" title="' . $title . '">' . KunenaIcons::$gender() . '</span>';
-                break;
             case 'birthdate':
                 if (!$this->birthdate || $this->birthdate == '1000-01-01') {
                     return false;
@@ -2046,7 +2045,6 @@ class KunenaUser
 
                 return '<span data-bs-toggle="tooltip" data-placement="right" title="' . $this->escape($title) . '" >' . KunenaIcons::birthdate() . '</span>';
 
-                break;
             case 'location':
                 if ($this->location) {
                     return '<span data-bs-toggle="tooltip" data-placement="right" title="' . $this->escape($this->location) . '">' . KunenaIcons::location() . '</span>';
@@ -2077,7 +2075,6 @@ class KunenaUser
                 }
 
                 return '<span data-bs-toggle="tooltip" data-placement="right" title="' . Text::_('COM_KUNENA_VIEW_PMS') . '" >' . $pms->showIcon($this->userid) . '</span>';
-                break;
             case 'email':
                 if (empty($this->email)) {
                     return '';
@@ -2085,14 +2082,12 @@ class KunenaUser
 
                 // Escaped in the href too, as in the title: an address of an integration or an import is not checked by Joomla.
                 return '<a href="mailto:' . $this->escape($this->email) . '" data-bs-toggle="tooltip" data-placement="right" title="' . $this->escape($this->email) . '">' . KunenaIcons::email() . '</a>';
-                break;
             case 'profile':
                 if (!$this->userid) {
                     return false;
                 }
 
                 return $this->getLink('<span class="profile" data-bs-toggle="tooltip" title="' . Text::_('COM_KUNENA_VIEW_PROFILE') . '"></span>');
-                break;
         }
 
         // Unknown icon, or nothing to show (for example an empty location): the method returns a string.

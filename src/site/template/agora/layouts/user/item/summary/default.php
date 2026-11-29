@@ -24,11 +24,6 @@ use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Libraries\User\KunenaUserBadges;
 
-if ($this->config->showUserStats) {
-    $rankImage = $this->profile->getRank(0, 'image');
-    $rankTitle = $this->profile->getRank(0, 'title');
-}
-
 // The numbers of the user: posts, karma, profile views, thank you and points (each one when the forum shows it).
 $stats = [];
 
@@ -68,6 +63,8 @@ $type       = $this->profile->getType(0, true);
                 <?php echo $this->subLayout('User/Item/Status')->set('user', $this->profile); ?>
             <?php endif; ?>
 
+            <?php $rankImage = $this->profile->getRank(0, 'image'); ?>
+            <?php $rankTitle = $this->profile->getRank(0, 'title'); ?>
             <?php if ($this->config->showUserStats && $this->config->showRanking) : ?>
                 <span class="agora-profile-rank">
                     <?php echo $this->escape($rankTitle); ?>

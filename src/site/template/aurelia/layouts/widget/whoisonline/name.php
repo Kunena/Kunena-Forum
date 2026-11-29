@@ -22,6 +22,8 @@ use Joomla\CMS\Language\Text;
 <?php if (!empty($this->onlineList)) : ?>
     <div>
         <?php
+        $onlinelist = [];
+
         foreach ($this->onlineList as $user) {
             $onlinelist[] = '<span class="kwho-member" data-kwho-role="' . $user->getType(0, true) . '">' . ($user->getLink(null, null, '')) . '</span>';
         }
@@ -35,6 +37,8 @@ use Joomla\CMS\Language\Text;
         <span><?php echo Text::_('COM_KUNENA_HIDDEN_USERS'); ?>:</span>
 
         <?php
+        $hiddenlist = [];
+
         foreach ($this->hiddenList as $user) {
             $hiddenlist[] = '<span class="kwho-member" data-kwho-role="' . $user->getType(0, true) . '">' . ($user->getLink(null, null, '')) . '</span>';
         }

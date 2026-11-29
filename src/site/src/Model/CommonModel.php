@@ -13,6 +13,7 @@
 
 namespace Kunena\Forum\Site\Model;
 
+use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\MVC\Model\ListModel;
 
 \defined('_JEXEC') or die();
@@ -47,7 +48,8 @@ class CommonModel extends ListModel
      */
     protected function populateState($ordering = null, $direction = null): void
     {
-        $params = $this->getParameters();
+        // The parameters of Kunena: getParameters() is a method of KunenaModel, not of this ListModel of Joomla.
+        $params = ComponentHelper::getParams('com_kunena');
         $this->setState('params', $params);
     }
 }

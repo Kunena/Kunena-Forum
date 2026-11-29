@@ -16,6 +16,7 @@ namespace Kunena\Forum\Site\Model;
 \defined('_JEXEC') or die();
 
 use Exception;
+use Joomla\CMS\Factory;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Model\ListModel;
@@ -92,10 +93,12 @@ class RateModel extends ListModel
      */
     protected function populateState($ordering = null, $direction = null): void
     {
-        $id = $this->getInt('topicid', 0);
+        // The request: getInt() is a method of KunenaModel, not of this ListModel of Joomla (Call to undefined method).
+        $input = Factory::getApplication()->getInput();
+        $id    = $input->getInt('topicid', 0);
         $this->setState('item.topicid', $id);
 
-        $value = $this->getInt('limit', 0);
+        $value = $input->getInt('limit', 0);
 
         if ($value < 1) {
             $value = 20;
@@ -103,7 +106,7 @@ class RateModel extends ListModel
 
         $this->setState('list.limit', $value);
 
-        $value = $this->getInt('limitstart', 0);
+        $value = $input->getInt('limitstart', 0);
 
         if ($value < 0) {
             $value = 0;

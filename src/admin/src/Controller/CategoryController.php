@@ -597,7 +597,8 @@ class CategoryController extends KunenaController
         $categories = KunenaCategoryHelper::getCategories($cid);
 
         foreach ($categories as $category) {
-            if ($category->get($variable) == $value) {
+            // A property of the category (it has no get() and set(): the task stopped with "Call to undefined method").
+            if ($category->{$variable} == $value) {
                 continue;
             }
 
@@ -607,7 +608,7 @@ class CategoryController extends KunenaController
                     'notice'
                 );
             } elseif (!$category->isCheckedOut($this->me->userid)) {
-                $category->set($variable, $value);
+                $category->{$variable} = $value;
 
                 try {
                     $category->save();

@@ -157,13 +157,7 @@ class KunenaProfileKunena extends KunenaProfile
             return false;
         }
 
-        if (!($userid instanceof KunenaUser)) {
-            $user = KunenaUserHelper::get($userid);
-        }
-
-        if ($user === false) {
-            return false;
-        }
+        $user = KunenaUserHelper::get($userid);
 
         $userid = "&userid={$user->userid}";
 

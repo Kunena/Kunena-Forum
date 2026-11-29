@@ -585,7 +585,7 @@ class SearchModel extends KunenaModel
         $this->setState('query.topic_id', $value);
 
         if (isset($_POST['query']) || isset($_POST['searchword'])) {
-            $value = Factory::getApplication()->getInput()->get('catids', [0], 'post', 'array');
+            $value = Factory::getApplication()->getInput()->get('catids', [0], 'array');
             $value = ArrayHelper::toInteger($value);
         } else {
             // The ids separated by spaces (the links of the results), or a list (catids[]=3, as the form sends them): explode() of a
@@ -598,7 +598,7 @@ class SearchModel extends KunenaModel
         $this->setState('query.catids', $value);
 
         if (isset($_POST['searchword'])) {
-            $value = Factory::getApplication()->getInput()->get('ids', [0], 'post', 'array');
+            $value = Factory::getApplication()->getInput()->get('ids', [0], 'array');
             $value = ArrayHelper::toInteger($value);
 
             if ($value[0] > 0) {

@@ -88,10 +88,10 @@ class TrashsController extends AdminController
             return;
         }
 
-        $cid = $this->input->get('cid', [], 'post', 'array');
+        $cid = $this->input->get('cid', [], 'array');
         $cid = ArrayHelper::toInteger($cid);
 
-        $type = $this->input->getCmd('type', 'topics', 'post');
+        $type = $this->input->getCmd('type', 'topics');
 
         if (empty($cid)) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_A_NO_MESSAGES_SELECTED'), 'notice');

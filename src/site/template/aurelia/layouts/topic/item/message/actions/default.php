@@ -19,7 +19,8 @@ use Joomla\CMS\Language\Text;
 
 $message = $this->message;
 
-$dateText = '';
+$dateText  = '';
+$dateTitle = '';
 
 if ($this->config->editMarkup && $this->message->modified_time) {
     $dateText  = $message->getModifiedTime()->toKunena('config_postDateFormat') . ' ';

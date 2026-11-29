@@ -1417,8 +1417,8 @@ class TopicController extends KunenaController
         @ignore_user_abort(true);
 
         // Mark attachments to be added or deleted.
-        $attachments = $this->app->getInput()->get('attachments', [], 'post', 'array');
-        $attachment  = $this->app->getInput()->get('attachment', [], 'post', 'array');
+        $attachments = $this->app->getInput()->get('attachments', [], 'array');
+        $attachment  = $this->app->getInput()->get('attachment', [], 'array');
         $message->addAttachments(array_keys(array_intersect_key($attachments, $attachment)));
         $message->removeAttachments(array_keys(array_diff_key($attachments, $attachment)));
 
@@ -1687,7 +1687,7 @@ class TopicController extends KunenaController
 
         if ($message->isAuthorised('read', null, false) && $this->id) {
             $this->setRedirect($message->getUrl($category, false));
-        } elseif ($topic->isAuthorised('read', null, false)) {
+        } elseif ($topic->isAuthorised('read')) {
             $this->setRedirect($topic->getUrl($category, false));
         } else {
             $this->setRedirect($category->getUrl(null, false));
@@ -1983,7 +1983,7 @@ class TopicController extends KunenaController
             }
         }
 
-        if (!$topic->isAuthorised('approve') && $countlink >= $this->config->maxLinks + 1) {
+        if (!$topic->isAuthorised('approve') && $countlink >= (int) $this->config->maxLinks + 1) {
             return false;
         }
 
@@ -2172,8 +2172,8 @@ class TopicController extends KunenaController
         @ignore_user_abort(true);
 
         // Mark attachments to be added or deleted.
-        $attachments = $this->app->getInput()->get('attachments', [], 'post', 'array');
-        $attachment  = $this->app->getInput()->get('attachment', [], 'post', 'array');
+        $attachments = $this->app->getInput()->get('attachments', [], 'array');
+        $attachment  = $this->app->getInput()->get('attachment', [], 'array');
 
         $addList    = array_keys(array_intersect_key($attachments, $attachment));
         $addList    = ArrayHelper::toInteger($addList);
@@ -2451,7 +2451,7 @@ class TopicController extends KunenaController
         // Redirect edit first message when category is under review and the editor cannot read the topic (its author can)
         if (
             $message->hold == 1 && $message->getCategory()->review && $topic->first_post_id == $message->id && !$this->me->isModerator()
-            && !$topic->isAuthorised('read', null, false)
+            && !$topic->isAuthorised('read')
         ) {
             $this->setRedirect($message->getCategory()->getUrl($this->return, false));
         } else {
@@ -3357,6 +3357,7 @@ class TopicController extends KunenaController
         $value   = $this->input->getRaw('reason', '');
         $reasons = KunenaTopicLockReason::parse(isset($this->config->lockReasons) ? (string) $this->config->lockReasons : '');
         $reason  = '';
+        $denied  = '';
 
         try {
             $topic->tryAuthorise('lock');

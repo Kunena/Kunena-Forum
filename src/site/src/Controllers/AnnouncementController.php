@@ -267,7 +267,7 @@ class AnnouncementController extends KunenaController
             return;
         }
 
-        $cid = $this->app->getInput()->get('cid', (array) $this->app->getInput()->getInt('id'), 'post', 'array');
+        $cid = $this->app->getInput()->get('cid', (array) $this->app->getInput()->getInt('id'), 'array');
         $cid = ArrayHelper::toInteger($cid);
 
         foreach ($cid as $id) {

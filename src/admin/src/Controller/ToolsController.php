@@ -633,6 +633,9 @@ class ToolsController extends FormController
             return;
         }
 
+        // The message of the last step which ran: a step which is off sets none.
+        $msg = '';
+
         try {
             $this->checkTimeout();
 

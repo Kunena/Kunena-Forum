@@ -294,6 +294,8 @@ if ($this->config->orderingSystem == 'mesid') {
 <?php if (!empty($this->thankyou)) : ?>
     <div class="kmessage-thankyou">
         <?php
+        $list = [];
+
         foreach ($this->thankyou as $userid => $thank) {
             if (!empty($this->thankyou_delete[$userid])) {
                 $list[] = $thank . ' <a data-bs-toggle="tooltip" title="' . Text::_('COM_KUNENA_BUTTON_THANKYOU_REMOVE_LONG') . '" href="'

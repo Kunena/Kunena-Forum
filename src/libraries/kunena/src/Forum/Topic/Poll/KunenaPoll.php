@@ -769,7 +769,7 @@ class KunenaPoll
             throw new Exception(Text::_('COM_KUNENA_LIB_POLL_VOTE_ERROR_USER_NOT_EXIST'));
         }
 
-        if (!$topic->isAuthorised('poll.vote', null, true)) {
+        if (!$topic->isAuthorised('poll.vote')) {
             throw new Exception(Text::_('COM_KUNENA_LIB_POLL_VOTE_ERROR_NOT_AUTHORIZED'));
         }
 

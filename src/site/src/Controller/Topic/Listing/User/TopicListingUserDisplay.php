@@ -63,7 +63,7 @@ class TopicListingUserDisplay extends ListDisplay
     {
         parent::before();
 
-        $model = new TopicsModel([], null, null, $this->input);
+        $model = new TopicsModel();
         $model->initialize($this->getOptions(), $this->getOptions()->get('embedded', false));
         $this->state   = $model->getState();
         $this->me      = KunenaUserHelper::getMyself();

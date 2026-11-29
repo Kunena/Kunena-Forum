@@ -124,11 +124,6 @@ abstract class KunenaCacheHelper
         if (\function_exists('apc_clear_cache')) {
             @apc_clear_cache();
         }
-
-        // Remove all compiled files from XCache.
-        if (\function_exists('xcache_clear_cache')) {
-            @xcache_clear_cache(XC_TYPE_PHP);
-        }
     }
 
     /**

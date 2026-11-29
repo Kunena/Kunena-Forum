@@ -18,6 +18,7 @@ namespace Kunena\Forum\Administrator\Model;
 use Exception;
 use Joomla\CMS\Client\ClientHelper;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Form\Form;
 use Joomla\CMS\MVC\Model\AdminModel;
 use Joomla\CMS\MVC\Model\FormModel;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
@@ -47,13 +48,13 @@ class TemplateModel extends AdminModel
      *
      * @param   bool   $loadData  loadData
      *
-     * @return object
+     * @return  Form|false  The form, false when it does not load (the reason is shown as a message).
      *
      * @since   Kunena 6.0
      *
      * @throws Exception
      */
-    public function getForm($data = [], $loadData = true): object
+    public function getForm($data = [], $loadData = true): Form|false
     {
         $app = Factory::getApplication();
 

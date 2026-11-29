@@ -24,10 +24,6 @@ use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Libraries\User\KunenaUserBadges;
 
-if ($this->config->showUserStats) {
-    $rankImage = $this->profile->getRank(0, 'image');
-    $rankTitle = $this->profile->getRank(0, 'title');
-}
 ?>
 <div class="clearfix"></div>
 <div class="row">
@@ -64,6 +60,8 @@ if ($this->config->showUserStats) {
                 </li>
             <?php endif; ?>
 
+            <?php $rankImage = $this->profile->getRank(0, 'image'); ?>
+            <?php $rankTitle = $this->profile->getRank(0, 'title'); ?>
             <?php if ($this->config->showUserStats && $this->config->showRanking) :
                 ?>
                 <li class="list-group-item">

@@ -135,7 +135,7 @@ class TemplateController extends FormController
      */
     protected function internalSaveParamFile(string $template): void
     {
-        $params = $this->input->get('jform', [], 'post', 'array');
+        $params = $this->input->get('jform', [], 'array');
 
         if ($params['editorType'] == 'ckeditor') {
             $editorButtons = $this->SaveCKeditorParamFile($params);

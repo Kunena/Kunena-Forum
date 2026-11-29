@@ -51,11 +51,7 @@ class AnnouncementEditDisplay extends KunenaControllerDisplay
      */
     protected function before()
     {
-        $result = parent::before();
-
-        if ($result === false) {
-            return false;
-        }
+        parent::before();
 
         $id                 = $this->input->getInt('id', null);
         $this->announcement = KunenaAnnouncementHelper::get($id);

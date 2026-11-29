@@ -24,6 +24,8 @@ use Kunena\Forum\Libraries\Factory\KunenaFactory;
 <?php if (!empty($this->onlineList)) : ?>
     <div id="whoisonlinelist">
         <?php
+        $onlinelist = [];
+
         foreach ($this->onlineList as $user) {
             $avatar       = $user->getAvatarImage(KunenaFactory::getTemplate()->params->get('avatarType') . ' ', 20, 20);
             $onlinelist[] = '<span class="kwho-member" data-kwho-role="' . $user->getType(0, true) . '">' . ($user->getLink($avatar, null, '', '', null, 0, KunenaConfig::getInstance()->avatarEdit) . $user->getLink()) . '</span>';
@@ -38,6 +40,8 @@ use Kunena\Forum\Libraries\Factory\KunenaFactory;
         <span><?php echo Text::_('COM_KUNENA_HIDDEN_USERS'); ?>:</span>
 
         <?php
+        $hiddenlist = [];
+
         foreach ($this->hiddenList as $user) {
             $avatar       = $user->getAvatarImage(KunenaFactory::getTemplate()->params->get('avatarType') . ' ', 20, 20);
             $hiddenlist[] = '<span class="kwho-member" data-kwho-role="' . $user->getType(0, true) . '">' . ($user->getLink($avatar, null, '', '', null, 0, KunenaConfig::getInstance()->avatarEdit) . $user->getLink()) . '</span>';

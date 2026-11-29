@@ -50,7 +50,7 @@ class KunenaoperationlistField extends ListField
         if (!class_exists('Kunena\Forum\Libraries\Forum\KunenaForum') || !KunenaForum::installed()) {
             echo '<a href="' . Route::_('index.php?option=com_kunena') . '">PLEASE COMPLETE KUNENA INSTALLATION</a>';
 
-            return '';
+            return [];
         }
 
         Factory::getApplication()->bootComponent('com_kunena');

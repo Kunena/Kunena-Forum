@@ -367,7 +367,7 @@ class CategoryController extends CategoriesController
         $catid  = $this->app->getInput()->getInt('catid', 0);
         $catids = $catid
             ? [$catid]
-            : array_keys($this->app->getInput()->get('categories', [], 'post'));
+            : array_keys($this->app->getInput()->get('categories', [], 'array'));
         $catids = ArrayHelper::toInteger($catids);
 
         $categories = KunenaCategoryHelper::getCategories($catids);

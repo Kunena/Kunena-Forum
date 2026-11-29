@@ -82,7 +82,7 @@ class SearchResultsDisplay extends KunenaControllerDisplay
     {
         parent::before();
 
-        $this->model = new SearchModel([], null, null, $this->input);
+        $this->model = new SearchModel();
         $this->model->initialize($this->getOptions(), $this->getOptions()->get('embedded', false));
         $this->state = $this->model->getState();
 

@@ -283,7 +283,7 @@ class KunenaModelSchema extends BaseDatabaseModel
         $new = $this->getDOMDocument($new);
 
         if (!$old || !$new) {
-            return false;
+            return null;
         }
 
         // $old->validate();

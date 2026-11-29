@@ -1173,7 +1173,7 @@ class KunenaMessage extends KunenaDatabaseObject
                 return false;
             }
 
-            if ($lastPostTime + $this->_config->floodProtection > Factory::getDate()->toUnix()) {
+            if ((int) $lastPostTime + (int) $this->_config->floodProtection > Factory::getDate()->toUnix()) {
                 throw new Exception(Text::sprintf('COM_KUNENA_LIB_MESSAGE_ERROR_FLOOD', (int) $this->_config->floodProtection));
             }
         }

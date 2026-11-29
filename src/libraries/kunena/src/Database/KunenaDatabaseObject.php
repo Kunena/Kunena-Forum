@@ -182,12 +182,14 @@ abstract class KunenaDatabaseObject
             throw new Exception($e->getMessage());
         }
 
+        // Table::delete() of Joomla says a refusal with false, not with an exception: the object was counted as deleted all the same
+        // (and the plugins were told so).
         try {
-            $table->delete();
+            if (!$table->delete()) {
+                return false;
+            }
         } catch (KunenaException $e) {
             return false;
-
-            throw new KunenaException($e->getMessage());
         }
 
         $this->_exists = false;

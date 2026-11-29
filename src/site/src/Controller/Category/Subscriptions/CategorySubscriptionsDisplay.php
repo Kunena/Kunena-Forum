@@ -18,6 +18,7 @@ namespace Kunena\Forum\Site\Controller\Category\Subscriptions;
 use Exception;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
+use Joomla\CMS\Uri\Uri;
 use Kunena\Forum\Libraries\Controller\KunenaControllerDisplay;
 use Kunena\Forum\Libraries\Exception\KunenaExceptionAuthorise;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
@@ -142,6 +143,12 @@ class CategorySubscriptionsDisplay extends KunenaControllerDisplay
 
         // The pagination of the forum: its links keep the address of the list (Joomla's lost the user and the layout).
         $this->pagination = new KunenaPagination($total, $limitstart, $limit);
+
+        // In the tab of a profile the pages are the ones of the list of the subscriptions of that user: the links had the address
+        // of the profile, which shows the first page of the tab again.
+        if ($this->getOptions()->get('embedded', false)) {
+            $this->pagination->setUri(new Uri('index.php?option=com_kunena&view=category&layout=user&userid=' . (int) $this->user->userid));
+        }
 
         $this->headerText = Text::_('COM_KUNENA_CATEGORY_SUBSCRIPTIONS');
     }

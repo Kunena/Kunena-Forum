@@ -36,6 +36,8 @@ describe('Kunena profile: the length of a page of the files of a member', () => 
 
   [0, 100000].forEach((limit) => {
     it(`shows one page of 30 files for limit=${limit}`, () => {
+      // The list of the files is for the member himself and the moderators (a visitor gets a 403).
+      cy.doFrontendLogin('ci-user', 'ci-user-17082005-x', false);
       cy.request(`/index.php?option=com_kunena&view=user&layout=attachments&userid=${user}&limit=${limit}`).its('body').then((body) => {
         const shown = new Set(String(body).match(new RegExp(`${name}-\\d+\\.txt`, 'g')) ?? []);
 

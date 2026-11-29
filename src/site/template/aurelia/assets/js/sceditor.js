@@ -118,7 +118,7 @@
 
 			Array.prototype.forEach.call(element.attributes, function (attr) {
 				if (attr.name.indexOf(prefix) === 0 && attr.name !== prefix + 'defaultattr')
-					attrs += ' ' + attr.name.substr(prefix.length) + '=' + attr.value;
+					attrs += ' ' + attr.name.slice(prefix.length) + '=' + attr.value;
 			});
 
 			return '[' + tag + attrs + ']' + content + '[/' + tag + ']';

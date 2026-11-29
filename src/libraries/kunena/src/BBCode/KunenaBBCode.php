@@ -2490,6 +2490,12 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
             // Only a link to a message which the reader may read: its address names the category and the subject of the topic.
             if ($message->exists() && $message->isAuthorised('read')) {
                 $msglink = Uri::getInstance()->toString(['scheme', 'host', 'port']) . $message->getUrl(null, false);
+
+                // The name is the one of the linked message, not the user of the tag: a quote typed by hand put the name of any member
+                // on any text (with the link to a real message), and the quotes of a post made anonymous since still named its author.
+                $username = (int) $message->userid > 0
+                    ? KunenaUserHelper::get((int) $message->userid)->getName()
+                    : htmlspecialchars((string) $message->name, ENT_COMPAT, 'UTF-8');
             } elseif ($username !== '') {
                 $username .= ' ' . Text::_('COM_KUNENA_POST_WROTE') . ': ';
             }

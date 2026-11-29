@@ -1,4 +1,4 @@
-// A quote of a message of a guest (userid=0) names its author by the name in the tag: [quote="Visitor post=11 userid=0"]. The name
+// A quote of a message of a guest (userid=0) names its author: [quote="Visitor post=N userid=0"] of a message of a guest. The name
 // was taken only from the user of the id, so the quote of a guest showed " wrote:" without a name.
 describe('Kunena BBCode: the quote of a message of a guest', () => {
   const base = '/index.php?option=com_kunena';
@@ -20,14 +20,23 @@ describe('Kunena BBCode: the quote of a message of a guest', () => {
       );
     }).then((message) => {
       ids.message = message.insertId;
-      cy.task('queryDB', `INSERT INTO #__kunena_messages_text (mesid, message) VALUES (${message.insertId}, '[quote="${name} post=11 userid=0"]Quoted from a guest.[/quote] A reply.')`);
       cy.task('queryDB', `UPDATE #__kunena_topics SET first_post_id = ${message.insertId}, last_post_id = ${message.insertId} WHERE id = ${ids.topic}`);
+
+      // The message of the guest which is quoted (the name of a quote with the link to its message is the name of that message).
+      return cy.task(
+        'queryDB',
+        `INSERT INTO #__kunena_messages (parent, thread, catid, name, userid, email, subject, time, ip, topic_emoticon, locked, hold, ordering, hits, moved, modified_by, modified_time, modified_reason) VALUES (${message.insertId}, ${ids.topic}, 3, '${name}', 0, '', 'Cypress guest quote ${stamp}', UNIX_TIMESTAMP() - 10, '127.0.0.2', 0, 0, 0, 0, 0, 0, 0, 0, '')`,
+      );
+    }).then((guest) => {
+      ids.guest = guest.insertId;
+      cy.task('queryDB', `INSERT INTO #__kunena_messages_text (mesid, message) VALUES (${guest.insertId}, 'The post of the guest.')`);
+      cy.task('queryDB', `INSERT INTO #__kunena_messages_text (mesid, message) VALUES (${ids.message}, '[quote="${name} post=${guest.insertId} userid=0"]Quoted from a guest.[/quote] A reply.')`);
     });
   });
 
   afterEach(() => {
-    cy.task('queryDB', `DELETE FROM #__kunena_messages_text WHERE mesid = ${ids.message}`);
-    cy.task('queryDB', `DELETE FROM #__kunena_messages WHERE id = ${ids.message}`);
+    cy.task('queryDB', `DELETE FROM #__kunena_messages_text WHERE mesid IN (${ids.message}, ${ids.guest})`);
+    cy.task('queryDB', `DELETE FROM #__kunena_messages WHERE id IN (${ids.message}, ${ids.guest})`);
     cy.task('queryDB', `DELETE FROM #__kunena_user_topics WHERE topic_id = ${ids.topic}`);
     cy.task('queryDB', `DELETE FROM #__kunena_topics WHERE id = ${ids.topic}`);
   });

@@ -33,7 +33,9 @@ describe('Kunena writing: polls', () => {
   const writeTopic = (subject, title, options, timeToLive) => {
     cy.visit(`${base}&view=topic&layout=create&catid=3`);
     cy.get('#postform input[name="subject"]').type(subject);
-    typeInEditor('A topic with a poll.');
+    // A text of its own: the same text again within 5 minutes is refused as a double post (the refused topic stayed empty in the
+    // table until 8.0, which this test took as written).
+    typeInEditor(`A topic with a poll: ${subject}.`);
     addPollFields(title, options, timeToLive);
     cy.get('#form_submit_button').should('not.be.disabled').click();
   };

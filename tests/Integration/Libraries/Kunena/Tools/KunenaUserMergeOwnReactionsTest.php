@@ -121,6 +121,19 @@ class KunenaUserMergeOwnReactionsTest extends IntegrationTestCase implements DBT
         return $old;
     }
 
+    /**
+     * The karma of the merged account is added to the one of the other: the rows of the votes were moved, but they keep only the
+     * time of a vote (not plus or minus), so no recount gives the counter back, and the points of the merged account were lost.
+     */
+    public function testTheKarmaOfTheMergedAccountIsAdded(): void
+    {
+        $this->insertRows('#__kunena_users', [['userid' => self::FROM, 'karma' => 7], ['userid' => self::INTO, 'karma' => 3]]);
+
+        KunenaUserMerge::merge(self::FROM, self::INTO);
+
+        $this->assertSame(10, (int) $this->fetchAll('SELECT karma FROM #__kunena_users WHERE userid = ' . self::INTO)[0]['karma']);
+    }
+
     public function testTheReactionOnTheOwnPostIsRemoved(): void
     {
         KunenaUserMerge::merge(self::FROM, self::INTO);

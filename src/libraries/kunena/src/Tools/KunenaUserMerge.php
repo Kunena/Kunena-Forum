@@ -176,9 +176,28 @@ class KunenaUserMerge
         // rating stored with the topic kept it.
         $rated = KunenaRateHelper::topicsRatedBy($from);
 
+        // The karma of the first user goes to the second one: the rows of the votes keep only the time of a vote (not plus or minus),
+        // so no recount gives the counter back, and the points of the merged user were lost.
+        $query = $db->createQuery()
+            ->select($db->quoteName('karma'))
+            ->from($db->quoteName('#__kunena_users'))
+            ->where($db->quoteName('userid') . ' = :id')
+            ->bind(':id', $from, ParameterType::INTEGER);
+        $karma = (int) $db->setQuery($query)->loadResult();
+
         $db->transactionStart();
 
         try {
+            if ($karma !== 0) {
+                $query = $db->createQuery()
+                    ->update($db->quoteName('#__kunena_users'))
+                    ->set($db->quoteName('karma') . ' = ' . $db->quoteName('karma') . ' + :karma')
+                    ->where($db->quoteName('userid') . ' = :id')
+                    ->bind(':karma', $karma, ParameterType::INTEGER)
+                    ->bind(':id', $into, ParameterType::INTEGER);
+                $db->setQuery($query)->execute();
+            }
+
             foreach (self::KEYED as [$table, $column, $other]) {
                 $moved[$table] = ($moved[$table] ?? 0) + self::moveKeyed($db, $table, $column, $other, $from, $into);
             }

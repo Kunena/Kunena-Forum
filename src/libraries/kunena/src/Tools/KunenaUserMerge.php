@@ -196,6 +196,17 @@ class KunenaUserMerge
                     ->bind(':karma', $karma, ParameterType::INTEGER)
                     ->bind(':id', $into, ParameterType::INTEGER);
                 $db->setQuery($query)->execute();
+
+                // Moved, not copied: the merged account is kept and kept its points, so they counted twice (and once more with each
+                // merge of it). Only when the other account got them: without its row of Kunena they stay where they are.
+                if ($db->getAffectedRows() > 0) {
+                    $query = $db->createQuery()
+                        ->update($db->quoteName('#__kunena_users'))
+                        ->set($db->quoteName('karma') . ' = 0')
+                        ->where($db->quoteName('userid') . ' = :id')
+                        ->bind(':id', $from, ParameterType::INTEGER);
+                    $db->setQuery($query)->execute();
+                }
             }
 
             foreach (self::KEYED as [$table, $column, $other]) {

@@ -134,6 +134,19 @@ class KunenaUserMergeOwnReactionsTest extends IntegrationTestCase implements DBT
         $this->assertSame(10, (int) $this->fetchAll('SELECT karma FROM #__kunena_users WHERE userid = ' . self::INTO)[0]['karma']);
     }
 
+    /**
+     * And taken from the merged account, which is kept: it kept its 7 points, so they counted on two profiles, and a second merge of
+     * it added them again.
+     */
+    public function testTheKarmaIsMovedNotCopied(): void
+    {
+        $this->insertRows('#__kunena_users', [['userid' => self::FROM, 'karma' => 7], ['userid' => self::INTO, 'karma' => 3]]);
+
+        KunenaUserMerge::merge(self::FROM, self::INTO);
+
+        $this->assertSame(0, (int) $this->fetchAll('SELECT karma FROM #__kunena_users WHERE userid = ' . self::FROM)[0]['karma']);
+    }
+
     public function testTheReactionOnTheOwnPostIsRemoved(): void
     {
         KunenaUserMerge::merge(self::FROM, self::INTO);

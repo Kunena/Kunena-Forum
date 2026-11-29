@@ -12,6 +12,8 @@
 
 namespace Kunena\Tests\Unit\Libraries\Kunena\Forum\Topic;
 
+use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
+use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicAnswer;
@@ -31,14 +33,29 @@ class KunenaTopicAnswerTest extends UnitTestCase
      *
      * @return  array{0: KunenaTopic, 1: KunenaMessage, 2: KunenaUser}
      */
-    private function topic(array $topic = [], array $message = [], array $user = []): array
+    private ?array $savedCategories = null;
+
+    protected function tearDown(): void
+    {
+        if ($this->savedCategories !== null) {
+            KunenaCategoryHelper::$_instances = $this->savedCategories;
+        }
+
+        parent::tearDown();
+    }
+
+    private function topic(array $topic = [], array $message = [], array $user = [], array $category = []): array
     {
         // The classes of the topic, the message and the user need the framework of Joomla.
         $this->requireJoomla();
 
+        // The category 5 of the topic, not locked unless said.
+        $this->savedCategories ??= KunenaCategoryHelper::$_instances;
+        KunenaCategoryHelper::$_instances[5] = self::bare(KunenaCategory::class, $category + ['id' => 5, 'locked' => 0]);
+
         return [
             self::bare(KunenaTopic::class, $topic + [
-                'id' => 10, 'first_post_id' => 100, 'first_post_userid' => 42, 'locked' => 0, 'hold' => 0, 'moved_id' => 0,
+                'id' => 10, 'category_id' => 5, 'first_post_id' => 100, 'first_post_userid' => 42, 'locked' => 0, 'hold' => 0, 'moved_id' => 0,
                 'answer_id' => 0, 'icon_id' => 0,
             ]),
             self::bare(KunenaMessage::class, $message + ['id' => 101, 'thread' => 10, 'hold' => 0]),
@@ -102,6 +119,18 @@ class KunenaTopicAnswerTest extends UnitTestCase
         [$topic, $message, $user] = $this->topic();
 
         $this->assertTrue(KunenaTopicAnswer::mayChoose($topic, $message, $user, false, true));
+    }
+
+    /**
+     * Not in a locked category (an archive, the announcements), where the author may not write and may not mark the topic as solved:
+     * accepting an answer marks it as solved too, and only the lock of the topic was checked.
+     */
+    public function testTheAuthorMayNotChooseTheAnswerInALockedCategory(): void
+    {
+        [$topic, $message, $user] = $this->topic([], [], [], ['locked' => 1]);
+
+        $this->assertFalse(KunenaTopicAnswer::mayChoose($topic, $message, $user, false, true));
+        $this->assertTrue(KunenaTopicAnswer::mayChoose($topic, $message, $user, true, true), 'A moderator still may.');
     }
 
     public function testAModeratorMayChooseTheAnswerOfATopicOfAnotherUser(): void

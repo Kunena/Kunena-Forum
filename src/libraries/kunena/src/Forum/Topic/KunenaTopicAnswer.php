@@ -69,7 +69,7 @@ abstract class KunenaTopicAnswer
 
     /**
      * Whether the user may accept the message as the answer of the topic, or remove it: the moderators of the category, and the
-     * author of the topic when it is not locked and he is not banned (as Mark as solved).
+     * author of the topic when it and its category are not locked and he is not banned (as Mark as solved).
      *
      * @param   KunenaTopic    $topic      The topic.
      * @param   KunenaMessage  $message    The message.
@@ -95,7 +95,8 @@ abstract class KunenaTopicAnswer
             return false;
         }
 
-        return (int) $topic->first_post_userid === (int) $user->userid && !$topic->locked;
+        // Not in a locked category either, as Mark as solved: accepting an answer marks the topic as solved too.
+        return (int) $topic->first_post_userid === (int) $user->userid && !$topic->locked && !$topic->getCategory()->locked;
     }
 
     /**

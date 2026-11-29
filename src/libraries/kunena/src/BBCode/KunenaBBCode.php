@@ -3000,6 +3000,25 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
     }
 
     /**
+     * The providers of [video] which are embedded: the frame of their player. A provider which had a Flash player only (a
+     * plugin which no browser plays any more) is not one: its address is a link.
+     *
+     * @return  array  The type => [width, height, address of the player (%vcode% is the code of the video), pattern which reads
+     *                 the code from an address of the provider].
+     *
+     * @since   Kunena 8.0
+     */
+    public static function videoProviders(): array
+    {
+        return [
+            'dailymotion' => [464, 380, 'https://www.dailymotion.com/embed/video/%vcode%', '\/video\/([a-z0-9]+)'],
+            'myspace'     => [430, 346, 'https://media.myspace.com/play/video/%vcode%', ''],
+            'vimeo'       => [400, 321, 'https://player.vimeo.com/video/%vcode%?color=ff0179', '\.com\/(\d*)'],
+            'youtube'     => [425, 355, 'https://www.youtube-nocookie.com/embed/%vcode%', '\/watch\?v=([\w\-]*)'],
+        ];
+    }
+
+    /**
      * @param   mixed  $bbcode   bbcode
      * @param   mixed  $action   action
      * @param   mixed  $name     name
@@ -3085,46 +3104,15 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
             }
         }
 
-        $vid_providers = [
+        $vid_providers = self::videoProviders();
 
-            'bofunk' => ['flash', 446, 370, 0, 0, 'https://www.bofunk.com/e/%vcode%', '', ''],
-
-            'break' => ['flash', 464, 392, 0, 0, 'https://embed.break.com/%vcode%', '', ''],
-
-            'clipfish' => ['flash', 464, 380, 0, 0, 'https://www.clipfish.de/videoplayer.swf?as=0&videoid=%vcode%&r=1&c=0067B3', 'videoid=([\w\-]*)', ''],
-
-            'dailymotion' => ['flash', 464, 380, 0, 0, 'https://www.dailymotion.com/swf/video/%vcode%?autoPlay=0', '\/([\w]*)_', [[6, 'wmode', 'transparent']]],
-
-            'metacafe' => ['flash', 400, 345, 0, 0, 'https://www.metacafe.com/fplayer/%vcode%/.swf', '\/watch\/(\d*\/[\w\-]*)', [[6, 'wmode', 'transparent']]],
-
-            'myspace' => ['iframe', 430, 346, 0, 0, 'https://media.myspace.com/play/video/%vcode%', '', [[6, 'wmode', 'transparent']]],
-
-            'rutube' => ['flash', 400, 353, 0, 0, 'https://video.rutube.ru/%vcode%', '\.html\?v=([\w]*)'],
-
-            'sapo' => ['flash', 400, 322, 0, 0, 'https://rd3.videos.sapo.pt/play?file=https://rd3.videos.sapo.pt/%vcode%/mov/1', 'videos\.sapo\.pt\/([\w]*)', [[6, 'wmode', 'transparent']]],
-
-            'veoh' => ['flash', 540, 438, 0, 0, 'https://www.veoh.com/videodetails2.swf?player=videodetailsembedded&type=v&permalinkId=%vcode%', '\/videos\/([\w-]*)', ''],
-
-            'videojug' => ['flash', 400, 345, 0, 0, 'https://www.videojug.com/film/player?id=%vcode%', '', ''],
-
-            'vimeo' => ['iframe', 400, 321, 0, 0, 'https://player.vimeo.com/video/%vcode%?color=ff0179', '\.com\/(\d*)', ''],
-
-            'youtube' => ['iframe', 425, 355, 0, 0, 'https://www.youtube-nocookie.com/embed/%vcode%', '\/watch\?v=([\w\-]*)', [[6, 'wmode', 'transparent']]],
-
-            'youku' => ['flash', 425, 355, 0, 0, 'https://player.youku.com/player.php/Type/Folder/Fid/18787874/Ob/1/sid/%vcode%/v.swf', '\/watch\?v=([\w\-]*)', [[6, 'wmode', 'transparent']]],
-
-            // Cannot allow public flash objects as it opens up a whole set of vulnerabilities through hacked flash files
-            //              '_default' => array ($vid ["type"], 480, 360, 0, 25, $content, '', '' )
-            //
-        ];
-
-        if (isset($vid_providers[$vid["type"]])) {
-            list($vid_type, $vid_width, $vid_height, $vid_addx, $vid_addy, $vid_source, $vid_match, $vid_par2) = (isset($vid_providers[$vid["type"]])) ? $vid_providers[$vid["type"]] : $vid_providers["_default"];
-        } else {
-            // A provider which is not embedded (DivX, QuickTime... which the dialog of the editor still offers, a file .avi or .mov):
-            // the address as a link, or the text. The post lost it.
+        if (!isset($vid_providers[$vid["type"]])) {
+            // A provider which is not embedded (DivX, QuickTime... which the dialog of the editor still offers, a file .avi or .mov,
+            // a provider which had a Flash player only): the address as a link, or the text. The post lost it.
             return self::minimalLink($content);
         }
+
+        [$vid_width, $vid_height, $vid_source, $vid_match] = $vid_providers[$vid["type"]];
 
         unset($vid_providers);
 
@@ -3132,21 +3120,12 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
             if ($vid_match && (preg_match("/$vid_match/i", $content, $vid_regs) > 0)) {
                 $content = $vid_regs[1];
             } else {
-                return;
+                // An address of the provider without the code of a video: the address as a link.
+                return self::minimalLink($content);
             }
         }
 
-        $uri = Uri::getInstance();
-
-        if ($uri->isSSL() && $vid["type"] == 'youtube') {
-            $vid_source = preg_replace("/^http:/", "https:", $vid_source);
-        }
-
         $vid_source = str_replace('%vcode%', htmlspecialchars($content, ENT_QUOTES, 'UTF-8'), $vid_source);
-
-        if (!\is_array($vid_par2)) {
-            $vid_par2 = [];
-        }
 
         $vid_size = isset($params["size"]) ? \intval($params["size"]) : 0;
 
@@ -3154,9 +3133,6 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
             $vid_width  = (int) ($vid_width * $vid_size / 100);
             $vid_height = (int) ($vid_height * $vid_size / 100);
         }
-
-        $vid_width += $vid_addx;
-        $vid_height += $vid_addy;
 
         if (!isset($params["size"])) {
             if (isset($params["width"])) {
@@ -3180,81 +3156,7 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
             }
         }
 
-        switch ($vid_type) {
-            case 'divx':
-                $vid_par1     = [[1, 'classid', 'clsid:67DABFBF-D0AB-41fa-9C46-CC0F21721616'], [1, 'codebase', 'https://go.divx.com/plugin/DivXBrowserPlugin.cab'], [4, 'type', 'video/divx'], [4, 'pluginspage', 'https://go.divx.com/plugin/download/'], [6, 'src', $vid_source], [6, 'autoplay', 'false'], [5, 'width', $vid_width], [5, 'height', $vid_height]];
-                $vid_allowpar = ['previewimage'];
-                break;
-            case 'flash':
-                $vid_par1     = [[1, 'classid', 'clsid:d27cdb6e-ae6d-11cf-96b8-444553540000'], [1, 'codebase', 'https://fpdownload.macromedia.com/pub/shockwave/cabs/flash/swflash.cab'], [2, 'movie', $vid_source], [4, 'src', $vid_source], [4, 'type', 'application/x-shockwave-flash'], [4, 'pluginspage', 'https://www.macromedia.com/go/getflashplayer'], [6, 'quality', 'high'], [6, 'allowFullScreen', 'true'], [6, 'allowScriptAccess', 'never'], [5, 'width', $vid_width], [5, 'height', $vid_height]];
-                $vid_allowpar = ['flashvars', 'wmode', 'bgcolor', 'quality'];
-                break;
-            case 'iframe':
-                return '<div class="embed-responsive embed-responsive-16by9"><iframe src="' . $vid_source . '" width="' . $vid_width . '" height="' . $vid_height . '" allowfullscreen style="border: 0"></iframe></div>';
-                break;
-            case 'mediaplayer':
-                $vid_par1     = [[1, 'classid', 'clsid:22d6f312-b0f6-11d0-94ab-0080c74c7e95'], [1, 'codebase', 'https://activex.microsoft.com/activex/controls/mplayer/en/nsmp2inf.cab'], [4, 'type', 'application/x-mplayer2'], [4, 'pluginspage', 'https://www.microsoft.com/Windows/MediaPlayer/'], [6, 'src', $vid_source], [6, 'autostart', 'false'], [6, 'autosize', 'true'], [5, 'width', $vid_width], [5, 'height', $vid_height]];
-                $vid_allowpar = [];
-                break;
-            case 'quicktime':
-                $vid_par1     = [[1, 'classid', 'clsid:02BF25D5-8C17-4B23-BC80-D3488ABDDC6B'], [1, 'codebase', 'https://www.apple.com/qtactivex/qtplugin.cab'], [4, 'type', 'video/quicktime'], [4, 'pluginspage', 'https://www.apple.com/quicktime/download/'], [6, 'src', $vid_source], [6, 'autoplay', 'false'], [6, 'scale', 'aspect'], [5, 'width', $vid_width], [5, 'height', $vid_height]];
-                $vid_allowpar = [];
-                break;
-            case 'realplayer':
-                $vid_par1     = [[1, 'classid', 'clsid:CFCDAA03-8BE4-11cf-B84B-0020AFBBCCFA'], [4, 'type', 'audio/x-pn-realaudio-plugin'], [6, 'src', $vid_source], [6, 'autostart', 'false'], [6, 'controls', 'ImageWindow,ControlPanel'], [5, 'width', $vid_width], [5, 'height', $vid_height]];
-                $vid_allowpar = [];
-                break;
-            default:
-                return;
-        }
-
-        $vid_par3 = [];
-
-        foreach ($params as $vid_key => $vid_value) {
-            if (\in_array(StringHelper::strtolower($vid_key), $vid_allowpar)) {
-                array_push($vid_par3, [6, $vid_key, $bbcode->HTMLEncode($vid_value)]);
-            }
-        }
-
-        $vidinternalObject = $vid_param = $vid_embed = [];
-
-        foreach (array_merge($vid_par1, $vid_par2, $vid_par3) as $vid_data) {
-            list($vid_key, $vid_name, $vid_value) = $vid_data;
-
-            if ($vid_key && 1) {
-                $vidinternalObject[$vid_name] = ' ' . $vid_name . '="' . preg_replace('/%vcode%/', $content, $vid_value) . '"';
-            }
-
-            if ($vid_key && 2) {
-                $vid_param[$vid_name] = '<param name="' . $vid_name . '" value="' . preg_replace('/%vcode%/', $content, $vid_value) . '" />';
-            }
-
-            if ($vid_key && 4) {
-                $vid_embed[$vid_name] = ' ' . $vid_name . '="' . preg_replace('/%vcode%/', $content, $vid_value) . '"';
-            }
-        }
-
-        $tag_new = '<div class="embed-responsive embed-responsive-16by9"> <object';
-
-        foreach ($vidinternalObject as $vid_data) {
-            $tag_new .= $vid_data;
-        }
-
-        $tag_new .= '>';
-
-        foreach ($vid_param as $vid_data) {
-            $tag_new .= $vid_data;
-        }
-
-        $tag_new .= '<embed';
-
-        foreach ($vid_embed as $vid_data) {
-            $tag_new .= $vid_data;
-        }
-
-        $tag_new .= ' /></object></div>';
-
-        return $tag_new;
+        return '<div class="embed-responsive embed-responsive-16by9"><iframe src="' . $vid_source . '" width="' . $vid_width . '" height="' . $vid_height . '" allowfullscreen style="border: 0"></iframe></div>';
     }
 
     /**

@@ -126,7 +126,36 @@ class KunenaBBCodeTableauTest extends UnitTestCase
         );
 
         $this->assertStringNotContainsString("' onerror='", $html);
+        $this->assertStringNotContainsString('" onerror="', $html);
+        // The view, and the link to it for a browser without scripts (its address and its text).
         $this->assertSame(3, substr_count($html, 'x&#039; onerror=&#039;alert(1)/y&quot;z&lt;b&gt;'));
+    }
+
+    /**
+     * The layout used the embed code of Tableau of the time of the plugins (an <object> with a <param> for each option, sized by an
+     * inline script): Tableau embeds a view with its element <tableau-viz> now, and the static image of the code was the one of a
+     * single workbook ("VG"). The height of the tag was read but never used.
+     */
+    public function testLayoutOfTableauIsAViewOfTheEmbeddingApi(): void
+    {
+        $html = $this->layout(
+            'src/site/template/aurelia/layouts/bbcode/tableau/default.php',
+            ['vizualization' => 'Book', 'vizualizationTab' => 'Sheet', 'height' => 0]
+        );
+
+        $this->assertStringNotContainsString('<param', $html);
+        $this->assertStringNotContainsString('<object', $html);
+        $this->assertStringContainsString('<tableau-viz src="https://public.tableau.com/views/Book/Sheet"', $html);
+        $this->assertStringContainsString('<script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>', $html);
+        $this->assertStringContainsString('aspect-ratio', $html, 'without a height: the width and 3/4 of it, as before');
+
+        $high = $this->layout(
+            'src/site/template/aurelia/layouts/bbcode/tableau/default.php',
+            ['vizualization' => 'Book', 'vizualizationTab' => 'Sheet', 'height' => 900]
+        );
+
+        $this->assertStringContainsString('height="900px"', $high);
+        $this->assertStringNotContainsString('aspect-ratio', $high);
     }
 
     public function testTagOfTableauUsesTheCheckedNames(): void

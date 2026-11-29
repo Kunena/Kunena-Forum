@@ -1,6 +1,7 @@
-// [tableau] shows a visualization of Tableau Public, sized by a script after it. Each visualization had the same id, so on a page with
-// two of them (two messages of a topic) the script of the second one sized the first one again and left the second one without its
-// size. The script of Tableau is not loaded in the test (the objects stay as the page made them); the rows are removed after it.
+// [tableau] shows a view of Tableau Public with the element <tableau-viz> of the Embedding API of Tableau. It was the embed code of the
+// time of the plugins (an <object> with a <param> for each option and an inline script which sized it, and each one had the same id,
+// so the script of the second one sized the first one again). The script of Tableau is not loaded in the test (the elements stay as
+// the page made them); the rows are removed after it.
 describe('Kunena BBCode: two [tableau] on one page', () => {
   const base = '/index.php?option=com_kunena';
   const stamp = Date.now();
@@ -38,16 +39,18 @@ describe('Kunena BBCode: two [tableau] on one page', () => {
     cy.task('queryDB', `DELETE FROM #__kunena_topics WHERE id = ${ids.topic}`);
   });
 
-  it('gives each visualization its own id and its own size', () => {
+  it('shows each view in its own element, sized without a script', () => {
     cy.intercept('https://public.tableau.com/**', { statusCode: 404, body: '' });
     cy.doFrontendLogin(user.name, user.password, false);
     cy.visit(`${base}&view=topic&catid=3&id=${ids.topic}`);
 
-    cy.get('.tableauPlaceholder').should('have.length', 2).then(($boxes) => {
-      expect($boxes[0].id, 'the ids').to.not.eq($boxes[1].id);
+    cy.get('.kunena-tableau tableau-viz').should('have.length', 2).then(($views) => {
+      expect($views[0].getAttribute('src')).to.eq('https://public.tableau.com/views/CypressFirst/Sheet1');
+      expect($views[1].getAttribute('src')).to.eq('https://public.tableau.com/views/CypressSecond/Sheet2');
+      [...$views].forEach((view) => {
+        expect(view.getBoundingClientRect().height, 'the height of the view').to.be.greaterThan(0);
+      });
     });
-    cy.get('.tableauPlaceholder object.tableauViz').each(($object) => {
-      expect($object[0].style.height, 'the height of the visualization').to.match(/px$/);
-    });
+    cy.get('.kunena-tableau object, .kunena-tableau param').should('not.exist');
   });
 });

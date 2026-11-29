@@ -65,6 +65,6 @@ class KunenaBBCodeMediaFallbackTest extends UnitTestCase
     {
         $source = Files::read('src/libraries/kunena/src/BBCode/KunenaBBCode.php');
 
-        $this->assertMatchesRegularExpression('/\} else \{\s*\/\/ A provider which is not embedded[^\n]*\n[^\n]*\n\s*return self::minimalLink\(\$content\);/', $source);
+        $this->assertMatchesRegularExpression('/if \(!isset\(\$vid_providers\[\$vid\["type"\]\]\)\) \{\s*\/\/ A provider which is not embedded[^\n]*\n[^\n]*\n\s*return self::minimalLink\(\$content\);/', $source);
     }
 }

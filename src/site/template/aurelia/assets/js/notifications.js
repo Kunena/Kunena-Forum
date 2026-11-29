@@ -29,15 +29,21 @@
 		let busy = false;
 		let container = null;
 
+		// The cursor of the page, and in the storage of the browser for the other tabs. Without the storage (blocked by the browser)
+		// the cursor was 0 at every poll, which the server answers with the cursor only: no popup ever came.
+		let cursor = 0;
+
 		const getCursor = () => {
 			try {
-				return parseInt(window.localStorage.getItem(key), 10) || 0;
+				return Math.max(cursor, parseInt(window.localStorage.getItem(key), 10) || 0);
 			} catch (e) {
-				return 0;
+				return cursor;
 			}
 		};
 
 		const setCursor = (value) => {
+			cursor = Math.max(cursor, parseInt(value, 10) || 0);
+
 			try {
 				window.localStorage.setItem(key, String(value));
 			} catch (e) {

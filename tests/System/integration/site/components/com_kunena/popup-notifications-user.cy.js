@@ -27,6 +27,35 @@ describe('Kunena popup notifications of a user', () => {
     });
   });
 
+  // Without the storage of the browser (blocked) the page keeps the cursor itself: the next poll asks for what came after it. It
+  // asked from 0 at every poll, which the server answers with the cursor only, so no popup ever came.
+  // The interval of the site is kept (30 seconds): a changed setting was not put back when the test failed.
+  describe('when the storage of the browser is blocked', () => {
+    it('keeps the cursor of the page', () => {
+      cy.doFrontendLogin();
+      // The address of the page is a SEF one (…/user/notifications?format=json).
+      cy.intercept('GET', /notifications.*format=json|format=json.*notifications/).as('poll');
+      cy.visit('/index.php?option=com_kunena&view=category&layout=list', {
+        onBeforeLoad: (win) => {
+          Object.defineProperty(win, 'localStorage', {
+            configurable: true,
+            get() {
+              throw new win.DOMException('The storage is blocked', 'SecurityError');
+            },
+          });
+        },
+      });
+      // The debug bar of Joomla on the test site uses the storage too and throws.
+      cy.on('uncaught:exception', () => false);
+
+      cy.wait('@poll').then(({ response }) => {
+        const cursor = response.body.cursor;
+
+        cy.wait('@poll', { timeout: 45000 }).its('request.url').should('include', `after=${cursor}`);
+      });
+    });
+  });
+
   it('shows a popup for a message after the cursor of the browser', () => {
     cy.doFrontendLogin();
     cy.visit('/index.php?option=com_kunena&view=category&layout=list');

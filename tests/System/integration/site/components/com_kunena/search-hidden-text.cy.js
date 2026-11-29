@@ -6,7 +6,7 @@ describe('Kunena search: the hidden parts of a message', () => {
   const user = { name: 'ci-user', password: 'ci-user-17082005-x', id: 798 };
   const admin = 797;
   const words = { open: `zqxopen${stamp}`, hidden: `zqxhidden${stamp}`, confidential: `zqxconf${stamp}`, own: `zqxown${stamp}`, nested: `zqxnest${stamp}`,
-    spacedHidden: `zqxsphide${stamp}`, spacedConfidential: `zqxspconf${stamp}`, priv: `zqxpriv${stamp}`,
+    spacedHidden: `zqxsphide${stamp}`, spacedConfidential: `zqxspconf${stamp}`, priv: `zqxpriv${stamp}`, privUser: `zqxprivuser${stamp}`,
   };
   const messages = {
     hidden: { author: admin, text: `${words.open} and [hide]${words.hidden}[/hide]` },
@@ -20,6 +20,8 @@ describe('Kunena search: the hidden parts of a message', () => {
     spaced: { author: admin, text: `[hide]${words.spacedHidden}[/hide ] and [confidential]${words.spacedConfidential}[/confidential ]` },
     // The text in [private] is shown to nobody (the tag shows a note in its place): the search found its words.
     priv: { author: admin, text: `[private]${words.priv}[/private] of the administrator` },
+    // The [private] of a user is for him only, also for the moderators (the search gave them every part of every message).
+    privUser: { author: user.id, text: `[private]${words.privUser}[/private] of the user` },
   };
 
   const addMessage = (name, { author, text }) => cy.task(
@@ -81,5 +83,6 @@ describe('Kunena search: the hidden parts of a message', () => {
     found(words.hidden).should('deep.eq', ['hidden']);
     found(words.confidential).should('deep.eq', ['confidential']);
     found(words.own).should('deep.eq', ['own']);
+    found(words.privUser).should('deep.eq', []);
   });
 });

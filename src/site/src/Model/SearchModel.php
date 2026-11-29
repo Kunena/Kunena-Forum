@@ -191,14 +191,10 @@ class SearchModel extends KunenaModel
      */
     protected function searchedText($db): string
     {
-        // A global moderator sees every part.
-        if ($this->me->isModerator()) {
-            return 't.message';
-        }
-
-        // The text of [private] is shown to nobody but its author.
+        // The text of [private] is shown to nobody but its author, also not to a global moderator, who sees every other part (his
+        // search found the words of the private parts of every user).
         // [hidetext] is [hide] (the button "Hide text" of SCEditor wrote it); "[/hide" of the test below finds it too.
-        $tags = $this->me->exists() ? 'confidential|private' : 'hide|hidetext|confidential|private';
+        $tags = $this->me->isModerator() ? 'private' : ($this->me->exists() ? 'confidential|private' : 'hide|hidetext|confidential|private');
 
         // The innermost blocks (with no tag of these kinds in them) go first, several times: a block in a block of the same
         // tag is taken out completely, like the parser hides it (one pattern up to the first closing tag left the text after

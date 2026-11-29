@@ -18,14 +18,13 @@ namespace Kunena\Forum\Site;
 use Joomla\CMS\HTML\HTMLHelper;
 use Kunena\Forum\Libraries\Login\KunenaLogin;
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\Router\Route;
 use Kunena\Forum\Libraries\Icons\KunenaIcons;
 
 $login = KunenaLogin::getInstance();
 ?>
 <div class="kloginform center">
     <h1><?php echo Text::_('COM_KUNENA_LOGIN_FORUM'); ?></h1>
-    <form action="<?php echo Route::_('index.php?option=com_kunena'); ?>" method="post" class="form-inline">
+    <form action="" method="post" class="form-inline">
         <input type="hidden" name="view" value="user"/>
         <input type="hidden" name="task" value="login"/>
         <?php echo HTMLHelper::_('form.token'); ?>

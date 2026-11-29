@@ -1845,8 +1845,13 @@ class KunenaTopic extends KunenaDatabaseObject
                 throw new Exception(Text::sprintf('COM_KUNENA_MODERATION_ERROR_TARGET_UNAPPROVED', $this->id, $target->id));
             }
 
-            if ($this->poll_id && $target->poll_id) {
-                // We cannot currently have 2 polls in one topic -- fail
+            // We cannot currently have 2 polls in one topic -- fail. The poll goes with the first post only (see below): replies of a
+            // topic with a poll were refused too.
+            $movesFirstPost = !$ids || ($ids instanceof Date
+                ? $this->first_post_time >= $ids->toUnix()
+                : \in_array((int) $this->first_post_id, array_map('intval', explode(',', (string) $ids)), true));
+
+            if ($this->poll_id && $target->poll_id && $movesFirstPost) {
                 throw new Exception(Text::_('COM_KUNENA_MODERATION_CANNOT_MOVE_TOPIC_WITH_POLL_INTO_ANOTHER_WITH_POLL'));
             }
 

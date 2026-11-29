@@ -326,6 +326,25 @@ class KunenaTopicMoveUnpublishedTest extends IntegrationTestCase implements DBTe
     }
 
     /**
+     * A reply of a topic with a poll goes into another topic with a poll: the poll moves only with the first post, but the move was
+     * refused ("a topic with a poll cannot go into another one with a poll").
+     */
+    public function testAReplyOfATopicWithAPollGoesIntoATopicWithAPoll(): void
+    {
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_topics SET poll_id = 1 WHERE id = ' . self::TARGET)->execute();
+        $this->insertRow('#__kunena_topics', [
+            'id' => 8, 'category_id' => self::CATEGORY, 'subject' => 'Other poll', 'hold' => 0, 'posts' => 1, 'poll_id' => 2,
+            'first_post_id' => 20, 'first_post_time' => 3000, 'last_post_id' => 20, 'last_post_time' => 3000,
+        ]);
+        $this->insertRow('#__kunena_messages', ['id' => 20, 'parent' => 0, 'thread' => 8, 'catid' => self::CATEGORY, 'subject' => 'Other poll', 'time' => 3000, 'hold' => 0]);
+
+        KunenaTopicHelper::get(self::TARGET)->move(KunenaTopicHelper::get(8), '2');
+
+        $this->assertSame(8, (int) $this->fetchAll('SELECT thread FROM #__kunena_messages WHERE id = 2')[0]['thread']);
+        $this->assertSame(1, (int) $this->fetchAll('SELECT poll_id FROM #__kunena_topics WHERE id = ' . self::TARGET)[0]['poll_id']);
+    }
+
+    /**
      * The read marks: user, topic, category (and the message and the time).
      */
     private function readMarks(bool $all = false): array

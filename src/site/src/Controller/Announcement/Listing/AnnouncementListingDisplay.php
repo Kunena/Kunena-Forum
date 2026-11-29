@@ -79,7 +79,7 @@ class AnnouncementListingDisplay extends KunenaControllerDisplay
                 // Without a menu item of the forum which the visitor may see (their access, their language) there is no Itemid: no
                 // redirect, it went to the same address again, until the browser gave up.
                 if (!empty($params['Itemid'])) {
-                    return $this->app->redirect(KunenaRoute::_('index.php?' . http_build_query(KunenaRoute::keepQuery($params)), false), 301);
+                    $this->redirectToMenuItem($params);
                 }
             } catch (Exception $e) {
                 throw new RuntimeException('Failed to create controller: ' . $e->getMessage());

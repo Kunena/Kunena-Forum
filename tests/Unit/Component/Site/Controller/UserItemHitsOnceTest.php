@@ -25,7 +25,8 @@ class UserItemHitsOnceTest extends UnitTestCase
     public function testTheHitIsCountedAfterTheRedirect(): void
     {
         $source   = Files::read('src/site/src/Controller/User/Item/UserItemDisplay.php');
-        $redirect = strpos($source, 'return $this->app->redirect(');
+        // The redirect to the address with the menu item (KunenaControllerDisplay::redirectToMenuItem()).
+        $redirect = strpos($source, '$this->redirectToMenuItem(');
         $hit      = strpos($source, '$this->profile->uhits++;');
 
         $this->assertNotFalse($redirect);

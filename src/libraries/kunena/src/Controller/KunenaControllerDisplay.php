@@ -250,6 +250,31 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
     }
 
     /**
+     * Sends a request without the Itemid to the address of the page with the menu item of the forum (the menu item which
+     * KunenaRoute::fixMissingItemID() found). Not when that address is the address of the request: the router may not carry the
+     * page with that menu item (a menu item of another view, with no home menu item of the forum which the visitor may see), and
+     * the redirect went to the same address again, until the browser gave up.
+     *
+     * @param   array  $params  The variables of the page, with the Itemid.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     *
+     * @throws  Exception
+     */
+    protected function redirectToMenuItem(array $params): void
+    {
+        $target = KunenaRoute::_('index.php?' . http_build_query(KunenaRoute::keepQuery($params)), false);
+
+        if (!$target || KunenaController::isSameAddress($target, Uri::getInstance()->toString(['path', 'query']))) {
+            return;
+        }
+
+        $this->app->redirect($target, 301);
+    }
+
+    /**
      * Executed before display.
      *
      * @return  void

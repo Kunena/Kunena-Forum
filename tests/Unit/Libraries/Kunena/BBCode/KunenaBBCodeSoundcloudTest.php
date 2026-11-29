@@ -111,4 +111,21 @@ class KunenaBBCodeSoundcloudTest extends UnitTestCase
         $this->assertSame($this->parser([])->parseUrl($url), $parser->parseUrl($url), 'As without the embed.');
         $this->assertStringContainsString('w.soundcloud.com/player', (string) $parser->parseUrl(self::link('https://m.soundcloud.com/artist/track')));
     }
+
+    /**
+     * An address of a host with "instagram." which is no post (help.instagram.com, a name with a dot) came back as plain text,
+     * without its link: it is handled as with the embed off now. A post is still embedded.
+     */
+    public function testAnInstagramAddressWhichIsNoPostKeepsItsLink(): void
+    {
+        $parser = $this->parser(['autoEmbedInstagram' => 1]);
+
+        foreach (['https://help.instagram.com/123', 'https://www.instagram.com/p/a.b'] as $address) {
+            $url = self::link($address);
+
+            $this->assertSame($this->parser([])->parseUrl($url), $parser->parseUrl($url), 'As without the embed: ' . $address);
+        }
+
+        $this->assertStringContainsString('<iframe src="https://www.instagram.com/p/Cx1/embed/"', (string) $parser->parseUrl(self::link('https://www.instagram.com/p/Cx1')));
+    }
 }

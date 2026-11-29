@@ -678,8 +678,14 @@ class KunenaBBCode extends BBCode
             parse_str($params['query'], $query);
             $path = explode('/', $params['path']);
 
+            // Only a post of Instagram becomes the frame: another address of a host with "instagram." (help.instagram.com, a
+            // profile with a dot) came back as plain text, without its link.
             if (strstr($params['host'], 'instagram.') && !empty($path[1])) {
-                return KunenaBBCodeLibrary::DoInstagram('', '', '', '', '', rtrim($params['url']));
+                $embed = KunenaBBCodeLibrary::DoInstagram('', '', '', '', '', rtrim($params['url']));
+
+                if (\is_string($embed) && str_contains($embed, '<iframe')) {
+                    return $embed;
+                }
             }
         }
 

@@ -51,6 +51,18 @@ describe('Kunena report: the shadow of a moved topic', () => {
     cy.task('queryDB', `DELETE FROM #__kunena_aliases WHERE alias = 'cypress-staff-${stamp}'`);
     cy.task('queryDB', `DELETE FROM #__kunena_categories WHERE id = ${ids.category}`);
     ids.first = 0;
+    // A report which went through (the code before the fix) is a topic of the plugin of the reports: it named ci-user in the lists
+    // of the other specs (anonymous-posts).
+    cy.task('queryDB', `SELECT id FROM #__kunena_topics WHERE subject LIKE 'Reported by ci-user:%' AND first_post_time >= ${Math.floor(stamp / 1000)}`).then((rows) => {
+      rows.forEach(({ id }) => {
+        cy.task('queryDB', `DELETE x FROM #__kunena_messages_text AS x INNER JOIN #__kunena_messages AS m ON m.id = x.mesid WHERE m.thread = ${id}`);
+        cy.task('queryDB', `DELETE FROM #__kunena_messages WHERE thread = ${id}`);
+        cy.task('queryDB', `DELETE FROM #__kunena_user_topics WHERE topic_id = ${id}`);
+        cy.task('queryDB', `DELETE FROM #__kunena_topics WHERE id = ${id}`);
+      });
+    });
+    cy.kunena_fixUserCounters();
+    cy.kunena_fixCategoryCounters();
   });
 
   after(() => {

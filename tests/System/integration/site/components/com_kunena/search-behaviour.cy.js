@@ -50,6 +50,13 @@ describe('Kunena search: what is found', () => {
     found(`${word} gamma`).should('include', 'percent');
   });
 
+  // The words of one letter are left out: a search of such words only has no word, and found every post (the check was on the
+  // length of the whole text in bytes).
+  it('finds nothing for words of one letter only', () => {
+    found('a b c').should('deep.eq', []);
+    found('中').should('deep.eq', []);
+  });
+
   it('leaves out the messages with a word which has a - before it', () => {
     found(`${word} -alpha`).should('deep.eq', ['underscore', 'percent', 'other']);
   });

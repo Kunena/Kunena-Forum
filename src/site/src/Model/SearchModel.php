@@ -103,10 +103,15 @@ class SearchModel extends KunenaModel
         $text = $this->getState('searchwords');
         $q    = \strlen($text);
 
-        if (!$this->getState('query.searchuser')) {
-            if ($q < 3) {
-                return false;
-            }
+        // A search needs a word to look for, or a user name which is searched (a guest searches by user name only when the profiles
+        // are public, see buildWhere()). The check was on the length of the text in bytes, but the words of one letter are left
+        // out: "a b c" or one Chinese character had no word, no condition was made, and every post was found. So was every post for
+        // a guest who searched by user name on a forum without public profiles.
+        $userSearch = (string) $this->getState('query.searchuser') !== ''
+            && ($this->config->pubProfile || !Factory::getApplication()->getIdentity()->guest);
+
+        if (!$userSearch && ($q < 3 || !$this->getSearchWords())) {
+            return false;
         }
 
         // Get results

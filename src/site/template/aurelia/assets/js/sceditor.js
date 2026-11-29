@@ -805,11 +805,19 @@
 
 		// The text which "Go to editor" of the quick reply copied: into the textarea, which SCEditor reads when it is made. A value
 		// set into the editor just after it is made was lost: its frame loads afterwards, with an empty document.
-		var kunenaCopy = localStorage.getItem('copyKunenaeditor');
+		// A browser which blocks the data of the site throws at every access to the storage: the editor was not made then, and
+		// nothing could be posted.
+		var kunenaCopy = null;
 
-		if (kunenaCopy && textarea && textarea.value === '') {
-			textarea.value = kunenaCopy;
-			localStorage.removeItem('copyKunenaeditor');
+		try {
+			kunenaCopy = localStorage.getItem('copyKunenaeditor');
+
+			if (kunenaCopy && textarea && textarea.value === '') {
+				textarea.value = kunenaCopy;
+				localStorage.removeItem('copyKunenaeditor');
+			}
+		} catch (e) {
+			kunenaCopy = null;
 		}
 
 		sceditor.create(textarea, {

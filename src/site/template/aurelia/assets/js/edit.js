@@ -12,6 +12,16 @@
 
 	const byId = (id) => document.getElementById(id);
 
+	// The text which "Go to editor" of the quick reply copies, in the storage of the browser. A browser which blocks the data of
+	// the site throws at every access: the editor was not set up then, its submit button stayed disabled and nothing could be posted.
+	const storage = (method, value) => {
+		try {
+			return method === 'setItem' ? localStorage.setItem('copyKunenaeditor', value) : localStorage[method]('copyKunenaeditor');
+		} catch (e) {
+			return null;
+		}
+	};
+
 	// An option of the page which holds JSON (a text), or null.
 	const jsonOption = (name) => {
 		const value = Joomla.getOptions(name);
@@ -170,7 +180,7 @@
 		submitButton?.addEventListener('click', () => {
 			byId('subject')?.setAttribute('required', 'required');
 			byId('editor')?.setAttribute('required', 'required');
-			localStorage.removeItem('copyKunenaeditor');
+			storage('removeItem');
 		});
 
 		// The question about the template text of the category: a native <dialog> (dialog.js).
@@ -265,7 +275,7 @@
 		});
 
 		byId('gotoeditor')?.addEventListener('click', () => {
-			localStorage.setItem('copyKunenaeditor', byId('editor')?.value ?? '');
+			storage('setItem', byId('editor')?.value ?? '');
 		});
 
 		if (!hasCkeditor() || !window.KunenaEditor) {
@@ -302,11 +312,11 @@
 
 		// A text which was copied from the quick reply to the full editor.
 		const restoreCopy = (instance) => {
-			const copy = localStorage.getItem('copyKunenaeditor');
+			const copy = storage('getItem');
 
 			if (copy) {
 				instance.setData(copy);
-				localStorage.removeItem('copyKunenaeditor');
+				storage('removeItem');
 			}
 		};
 

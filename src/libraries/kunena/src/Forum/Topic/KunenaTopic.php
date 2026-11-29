@@ -1877,6 +1877,12 @@ class KunenaTopic extends KunenaDatabaseObject
                 return $target;
             }
 
+            // A shadow is left only when the topic leaves its category: kept in it (the moderate page, to change only the icon or
+            // the subject), a copy of the topic got its messages and the topic became a shadow of it in the same category.
+            if ((int) $categoryTarget->id === (int) $this->category_id) {
+                $shadow = false;
+            }
+
             if ($shadow || $ids) {
                 // Create new topic for the moved messages
                 $target    = clone $this;

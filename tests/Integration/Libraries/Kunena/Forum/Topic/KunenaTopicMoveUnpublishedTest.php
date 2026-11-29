@@ -295,6 +295,20 @@ class KunenaTopicMoveUnpublishedTest extends IntegrationTestCase implements DBTe
     }
 
     /**
+     * A topic "moved" into its own category with "leave a shadow" (the moderate page, to change only its icon or subject) leaves no
+     * shadow: a copy of the topic got its messages, and the topic became a shadow of it in the same category, listed twice.
+     */
+    public function testATopicKeptInItsCategoryLeavesNoShadow(): void
+    {
+        KunenaTopicHelper::get(self::TARGET)->move(KunenaCategoryHelper::get(self::CATEGORY), false, true);
+
+        $this->assertSame(
+            [[self::TARGET, 0], [self::UNAPPROVED, 0]],
+            array_map(static fn ($row) => array_map('intval', array_values($row)), $this->fetchAll('SELECT id, moved_id FROM #__kunena_topics ORDER BY id'))
+        );
+    }
+
+    /**
      * The read marks: user, topic, category (and the message and the time).
      */
     private function readMarks(bool $all = false): array

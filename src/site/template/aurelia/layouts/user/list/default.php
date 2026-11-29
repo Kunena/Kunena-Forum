@@ -51,6 +51,8 @@ KunenaFactory::getTemplate()->addScriptOptions('com_kunena.usersearch_url', Kune
     <input type="hidden" name="filter_order" value="<?php echo $this->state->get('list.ordering'); ?>"/>
     <input type="hidden" name="filter_order_Dir" value="<?php echo $this->state->get('list.direction'); ?>"/>
     <?php echo HTMLHelper::_('form.token'); ?>
+    <?php // The search of the list stays when the list is sorted (the sort sends this form): it was dropped, and the whole list came back. ?>
+    <input type="hidden" name="search" value="<?php echo $this->escape((string) $this->state->get('list.search')); ?>"/>
 
     <table class="table table-bordered table-striped">
         <caption class="visually-hidden"><?php echo Text::_('COM_KUNENA_MEMBERS'); ?></caption>

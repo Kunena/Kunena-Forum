@@ -75,6 +75,8 @@ $this->ktemplate = KunenaFactory::getTemplate();
 
         <div class="agora-members-toolbar">
             <ul class="agora-members-sort" aria-label="<?php echo Text::_('COM_KUNENA_TEMPLATE_AGORA_SORT_BY'); ?>">
+        <?php // The search of the list stays when the list is sorted (the sort sends this form): it was dropped, and the whole list came back. ?>
+        <input type="hidden" name="search" value="<?php echo $this->escape((string) $this->state->get('list.search')); ?>"/>
                 <li class="agora-members-sort-label"><?php echo Text::_('COM_KUNENA_TEMPLATE_AGORA_SORT_BY'); ?></li>
                 <?php foreach ($sorts as [$title, $column]) : ?>
                     <li class="agora-members-sort-item<?php echo $ordering === $column ? ' active' : ''; ?>">

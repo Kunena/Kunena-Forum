@@ -3135,7 +3135,11 @@ class KunenaMessage extends KunenaDatabaseObject
             $dispatcher->dispatch('onDeleteKunenaPost', new KunenaDeleteEvent('onDeleteKunenaPost', ['context' => 'com_kunena.post', 'subject' => $this, 'ids' => [$this->id]]));
             $activity->onAfterDelete($this);
         } elseif ($postDelta > 0) {
-            $topic->markRead();
+            // For the author, who has read his own post: a moderator who approved or restored a post from a list (without opening the
+            // topic) got the whole topic marked read, also the other replies which he never saw.
+            if ((int) $this->userid > 0 && (int) $this->userid === (int) KunenaUserHelper::getMyself()->userid) {
+                $topic->markRead();
+            }
 
             // A message which comes back from the trash was posted already: the integrations gave its points, its entry of the
             // activity stream and its notifications then, and gave them again at every restore. They are told about a restore.

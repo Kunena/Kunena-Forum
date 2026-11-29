@@ -114,6 +114,14 @@ class TopicFormCreateDisplay extends KunenaControllerDisplay
             $saved = null;
         }
 
+        // Only the fields of a new topic (TopicController::post() keeps the topic of a reply with them): the fields of a refused
+        // reply (a quick reply refused by the flood protection) filled this form, with their category and their private part.
+        if ($saved && (int) ($saved['_topic'] ?? -1) !== 0) {
+            $saved = null;
+        }
+
+        unset($saved['_topic']);
+
         $Itemid = $this->input->getCmd('Itemid');
         $format = $this->input->getCmd('format');
 
@@ -262,7 +270,10 @@ class TopicFormCreateDisplay extends KunenaControllerDisplay
         // Fields restored after a failed post exist only in this form; a draft keeps its own copy.
         $this->unsentFields = !empty($saved) && $this->input->getInt('draftid', 0) === 0;
 
-        $this->app->setUserState('com_kunena.postfields', null);
+        // Only the fields which this form took: the fields of another topic stay for the form of their topic.
+        if ($saved) {
+            $this->app->setUserState('com_kunena.postfields', null);
+        }
 
         $this->canSubscribe = $this->canSubscribe();
 

@@ -1187,7 +1187,9 @@ class TopicController extends KunenaController
             return;
         }
 
-        $this->app->setUserState('com_kunena.postfields', $fields);
+        // With the topic of the post (0 for a new topic): the form of another topic does not take them (a quick reply refused by the
+        // flood protection filled the next reply form, also of another topic, with its text, its subject and its private part).
+        $this->app->setUserState('com_kunena.postfields', $fields + ['_topic' => $this->id ? (int) KunenaMessageHelper::get($this->id)->thread : 0]);
 
         // A scheduled reply: the date is read in the time zone of the user (as the dates are shown to him), and is in the future.
         $scheduledTime = 0;
@@ -4669,7 +4671,8 @@ class TopicController extends KunenaController
         }
 
         // The editor takes its values from the fields of the last post (those of an edit name their message, see edit()).
-        $this->app->setUserState('com_kunena.postfields', $draft->message_id ? ['mesid' => (int) $draft->message_id] + (array) $draft->fields : $draft->fields);
+        // A reply and a new topic name their topic (post() does the same): the forms take only the fields of their topic.
+        $this->app->setUserState('com_kunena.postfields', $draft->message_id ? ['mesid' => (int) $draft->message_id] + (array) $draft->fields : (array) $draft->fields + ['_topic' => $draft->parent_id ? (int) $draft->topic_id : 0]);
 
         if ($draft->message_id) {
             $url = "index.php?option=com_kunena&view=topic&layout=edit&catid={$draft->catid}&id={$draft->topic_id}&mesid={$draft->message_id}&draftid={$draft->id}";

@@ -149,6 +149,14 @@ class TopicFormReplyDisplay extends KunenaControllerDisplay
             $this->topic = $parent->getTopic();
         }
 
+        // Only the fields of a reply of this topic (TopicController::post() keeps its topic with them): the fields of a refused
+        // reply of another topic (a quick reply refused by the flood protection) filled this form, its private part too.
+        if ($saved && (int) ($saved['_topic'] ?? -1) !== (int) $this->topic->id) {
+            $saved = null;
+        }
+
+        unset($saved['_topic']);
+
         if ($this->config->readOnly) {
             throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_NO_ACCESS'), '401');
         }
@@ -254,7 +262,10 @@ class TopicFormReplyDisplay extends KunenaControllerDisplay
             $this->scheduleTimezone = (string) $this->app->getIdentity()->getParam('timezone', $this->app->get('offset', 'UTC'));
         }
 
-        $this->app->setUserState('com_kunena.postfields', null);
+        // Only the fields which this form took: the fields of another topic stay for the form of their topic.
+        if ($saved) {
+            $this->app->setUserState('com_kunena.postfields', null);
+        }
 
         $this->canSubscribe = $this->canSubscribe();
 

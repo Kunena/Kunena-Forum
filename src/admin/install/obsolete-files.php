@@ -100,6 +100,8 @@ return [
     'components/com_kunena/template/system/layouts/bbcode/twitter/default.php',
     'components/com_kunena/tmpl/misc/tmpl/default.xml',
     'libraries/kunena/External/Emberlabs/Gravatar.php',
+    'libraries/kunena/External/bin/pscss',
+    'libraries/kunena/External/bin/pscss.bat',
     'libraries/kunena/External/composer/platform_check.php',
     'libraries/kunena/External/enshrined/svg-sanitize/LICENSE',
     'libraries/kunena/External/enshrined/svg-sanitize/src/ElementReference/Resolver.php',

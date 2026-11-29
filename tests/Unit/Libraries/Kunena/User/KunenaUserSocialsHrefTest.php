@@ -58,6 +58,18 @@ class KunenaUserSocialsHrefTest extends UnitTestCase
         $this->assertStringNotContainsString('parse_url(', $layout);
     }
 
+    /**
+     * The title of a website (a text of the admin) is escaped in the attribute of the link: a title with a quote broke it, and could
+     * add an attribute (an event) to the link on every profile.
+     */
+    public function testTheTitleOfTheLinkIsEscaped(): void
+    {
+        $layout = Files::read('src/site/template/aurelia/layouts/user/item/socials/default.php');
+
+        $this->assertStringContainsString("title=\"' . htmlspecialchars(Text::_(\$social->title), ENT_QUOTES, 'UTF-8') . '\">';", $layout);
+        $this->assertStringNotContainsString("title=\"' . Text::_(\$social->title) . '\"", $layout);
+    }
+
     public function testBlueskyLinksToTheProfile(): void
     {
         $providers = json_decode(KunenaUserSocials::getDefaultSocialsJson());

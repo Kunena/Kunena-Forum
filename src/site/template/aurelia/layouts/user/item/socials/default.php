@@ -39,7 +39,8 @@ $showAll = isset($this->showAll) ? $this->showAll : false;
             $href = KunenaUserSocials::href((string) $social->url, (string) $social->value);
 
             echo '<a href="' . htmlspecialchars($href, ENT_QUOTES, 'UTF-8') . '" ';
-            echo 'target="_blank" rel="nofollow noopener noreferrer" title="' . Text::_($social->title) . '">';
+            // The title of the admin as text (a title with a quote broke the attribute, and could add one).
+            echo 'target="_blank" rel="nofollow noopener noreferrer" title="' . htmlspecialchars(Text::_($social->title), ENT_QUOTES, 'UTF-8') . '">';
             echo '<i class="' . htmlspecialchars($social->fa, ENT_QUOTES, 'UTF-8') . '"></i>';
             echo '</a> ';
         }

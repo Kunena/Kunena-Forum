@@ -342,6 +342,15 @@ class UserItem extends KunenaLayout
         }
 
         if ($showListofBanGiven) {
+            // Its own parameters: it took the ones of the tab before it, so its page size was the one of that tab (30 after the
+            // attachments, 10 after the unapproved posts).
+            $params = [
+                'embedded'   => 1,
+                'userid'     => $this->profile->userid,
+                'limit'      => 10,
+                'limitstart' => 0,
+            ];
+
             $tab                = new stdClass();
             $tab->title         = Text::_('COM_KUNENA_BAN_LIST_OF_BANNED_USERS');
             $tab->content       = $this->tabRequest('User/Ban/Manager', new Input($params), $params);

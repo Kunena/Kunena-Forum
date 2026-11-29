@@ -92,6 +92,16 @@ describe('Kunena backend trash: restore and purge topics', () => {
     cy.then(() => count(`SELECT hold AS n FROM #__kunena_messages WHERE id = ${ids.restoreMessage}`)).then((n) => expect(n, 'the hold of the waiting message').to.eq(1));
   });
 
+  // The purge of the last message of a topic of the trash which had a file deletes the topic with it: the count of the files of
+  // the topic was lowered and the topic saved again after its delete, which wrote it back as a topic without a message.
+  it('leaves no topic when the last message of a topic with a file is purged', () => {
+    cy.then(() => cy.task('queryDB', `UPDATE #__kunena_topics SET attachments = 1 WHERE id = ${ids.purge}`));
+    cy.doAdministratorLogin();
+    cy.then(() => send('purge', ids.purgeMessage, 'messages'));
+    cy.then(() => count(`SELECT COUNT(*) AS n FROM #__kunena_messages WHERE id = ${ids.purgeMessage}`)).then((n) => expect(n, 'the purged message').to.eq(0));
+    cy.then(() => count(`SELECT COUNT(*) AS n FROM #__kunena_topics WHERE id = ${ids.purge}`)).then((n) => expect(n, 'the topic of the purged message').to.eq(0));
+  });
+
   it('purges a deleted reply for ever, with its text', () => {
     // A published topic with a deleted reply.
     cy.then(() => cy.task('queryDB', `UPDATE #__kunena_topics SET hold = 0 WHERE id = ${ids.restore}`));

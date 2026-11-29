@@ -325,20 +325,11 @@ class TrashsModel extends ListModel
                 $target    = KunenaMessageHelper::get($message->id);
                 $topic     = KunenaTopicHelper::get($target->getTopic());
 
+                // The count of the files of the topic comes from the recount below. It was lowered here for every message and the
+                // topic saved: after the purge of its last message the topic was deleted already, and the save wrote it back as a
+                // topic without a message.
                 $topicIds[$topic->id]            = $topic->id;
                 $categories[$topic->category_id] = $topic->category_id;
-
-                if ($topic->attachments > 0) {
-                    $topic->attachments = $topic->attachments - 1;
-
-                    try {
-                        $topic->save(\false);
-                    } catch (Exception $e) {
-                        $app->enqueueMessage($e->getMessage(), 'error');
-
-                        return \false;
-                    }
-                }
             }
         }
 

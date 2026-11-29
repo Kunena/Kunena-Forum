@@ -135,23 +135,25 @@ abstract class ListDisplay extends KunenaControllerDisplay
             }
         }
 
-        // The filters need the reload in the background of the template: without it there is no filter bar, and the
-        // filters in an old address do nothing.
-        if (!KunenaFactory::getTemplate()->params->get('ajaxTopicList', 1)) {
-            $this->filterBar = false;
-
-            return;
-        }
-
-        // Not in a list which is shown inside another page (a module, the profile of a user).
-        $this->filterBar = !$this->getOptions()->get('embedded', false);
-
         // Only a tag which the user can see filters: a filter by another tag would show which topics have it.
         $tag = KunenaTopicTags::isEnabled() ? $this->input->getInt('ftag', 0) : 0;
 
         if ($tag && !isset(KunenaTopicTags::getAvailable()[$tag])) {
             $tag = 0;
         }
+
+        // The filters need the reload in the background of the template: without it there is no filter bar, and the
+        // filters in an old address do nothing. The tag is no filter of the bar only: the badge of a tag in every list links to
+        // the list of its topics, which showed all the topics of the forum.
+        if (!KunenaFactory::getTemplate()->params->get('ajaxTopicList', 1)) {
+            $this->filterBar = false;
+            $finder->filterByTag($tag);
+
+            return;
+        }
+
+        // Not in a list which is shown inside another page (a module, the profile of a user).
+        $this->filterBar = !$this->getOptions()->get('embedded', false);
 
         $this->filters   = [
             'tag'      => $tag,

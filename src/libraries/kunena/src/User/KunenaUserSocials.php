@@ -649,6 +649,12 @@ JSON;
             $value = ltrim($value, '@');
         }
 
+        // A value in the host of the address (https://##VALUE##.blogspot.com/) is a name of the host only: letters, digits and -.
+        // The profile chose the website of the link (evil.example/x?.blogspot.com is a link to evil.example).
+        if (preg_match('#^(?:[a-z][a-z0-9+.-]*:)?//[^/?\#]*$#i', substr($template, 0, $at))) {
+            $value = (string) preg_replace('/[^a-z0-9-]/i', '', $value);
+        }
+
         return str_replace('##VALUE##', $value, $template);
     }
 

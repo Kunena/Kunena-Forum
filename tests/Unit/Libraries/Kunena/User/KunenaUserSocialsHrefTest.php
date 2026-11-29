@@ -35,6 +35,9 @@ class KunenaUserSocialsHrefTest extends UnitTestCase
             'Reddit'                         => ['https://www.reddit.com/user/##VALUE##', 'https://www.reddit.com/user/joe', 'https://www.reddit.com/user/joe'],
             'a name in the host'             => ['https://##VALUE##.blogspot.com/', 'https://joe.blogspot.com/', 'https://joe.blogspot.com/'],
             'a name for the host'            => ['https://##VALUE##.blogspot.com/', 'joe', 'https://joe.blogspot.com/'],
+            // A value in the host is a name of the host only: the profile chose the website of the link (evil.example/x?.blogspot.com).
+            'a host in the value'            => ['https://##VALUE##.blogspot.com/', 'evil.example/x?', 'https://evilexamplex.blogspot.com/'],
+            'an address of another host'     => ['https://##VALUE##.blogspot.com/', 'https://evil.example/a.blogspot.com', 'https://evilexamplea.blogspot.com/'],
             'Threads with an @'              => ['https://www.threads.net/@##VALUE##', '@joe', 'https://www.threads.net/@joe'],
             'another address of the website' => ['https://x.com/##VALUE##', 'https://twitter.com/joe', 'https://x.com/joe'],
             'a YouTube handle keeps its @'   => ['https://www.youtube.com/##VALUE##', 'https://www.youtube.com/@joe', 'https://www.youtube.com/@joe'],

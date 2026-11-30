@@ -252,7 +252,9 @@ KunenaFactory::getTemplate()->addScriptOptions('com_kunena.usersearch_url', Kune
                     </td>
                 <?php endif; ?>
 
-                <?php if ($avatar) :
+                <?php // The cell with the column (its header is shown with the option), also without a picture: the values of the
+                // user went one column to the left, under the wrong headers. ?>
+                <?php if ($config->userlistAvatar) :
                     ?>
                     <td class="col-md-1 center d-none d-md-table-cell">
                         <div class="post-image kwho-<?php echo $user->getType(0, true); ?>">

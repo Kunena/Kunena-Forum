@@ -247,6 +247,8 @@ class UserController extends FormController
     {
         if (!Session::checkToken('post')) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_ERROR_TOKEN'), 'error');
+            // Back to the form (as save() goes back to the list): without a redirect the page was empty (no form, no toolbar).
+            $this->setRedirect(KunenaRoute::_('administrator/index.php?option=com_kunena&view=user&layout=edit&userid=' . $this->app->getInput()->getInt('uid'), false));
 
             return;
         }

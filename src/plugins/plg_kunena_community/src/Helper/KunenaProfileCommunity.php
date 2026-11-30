@@ -19,6 +19,7 @@ namespace Kunena\Forum\Plugin\Kunena\Community\Helper;
 use CFactory;
 use CRoute;
 use Exception;
+use Joomla\CMS\Access\Access;
 use Joomla\CMS\Factory;
 use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Error\KunenaError;
@@ -84,6 +85,12 @@ class KunenaProfileCommunity extends KunenaProfile
             // Not a user who is blocked in Joomla, as the top posters (a blocked spammer stayed in the list with a link to his profile).
             ->where('u.block = 0')
             ->order('cu.view DESC');
+
+        // "Hide Super Users in user list", as the top profiles of the forum's own profiles and the other top lists.
+        if (KunenaFactory::getConfig()->superAdminUserlist && ($filter = Access::getUsersByGroup(8))) {
+            $query->where('u.id NOT IN (' . implode(',', array_map('intval', $filter)) . ')');
+        }
+
         $query->setLimit($limit);
         $db->setQuery($query);
 

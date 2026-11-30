@@ -729,8 +729,10 @@ class UsersController extends KunenaController
 
         $message = Text::_('COM_KUNENA_USER_UNBLOCK_DONE');
 
-        // Lift the active block; without one there is nothing to lift (a new block here blocked the user for ever).
-        if ($ban->id) {
+        // Lift the active block; without one there is nothing to lift (a new block here blocked the user for ever). A ban which does
+        // not block is not lifted here (as block() tells them apart): a banned user whose account is blocked in Joomla got this button,
+        // and his ban was lifted while the account stayed blocked.
+        if ($ban->id && (int) $ban->blocked === 1) {
             $ban->setExpiration(new Date());
 
             try {

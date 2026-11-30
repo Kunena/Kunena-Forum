@@ -50,6 +50,15 @@ describe('Kunena backend users: ban and block', () => {
     cy.then(() => state()).should('deep.include', { active: 0, block: 0 });
   });
 
+  // A banned user whose account is blocked in Joomla (not activated, or blocked in the users of Joomla) gets the "unblock" button:
+  // it lifted the ban of the forum (nobody asked for it) and left the account blocked.
+  it('keeps the ban of a user whose account is blocked in Joomla', () => {
+    cy.then(() => send('ban'));
+    cy.then(() => cy.task('queryDB', `UPDATE #__users SET block = 1 WHERE id = ${ids.user}`));
+    cy.then(() => send('unblock'));
+    cy.then(() => state()).should('deep.include', { active: 1, level: 0, block: 1 });
+  });
+
   it('creates no ban when it lifts a ban or a block that is not there', () => {
     cy.then(() => send('unban'));
     cy.then(() => state()).should('deep.eq', { bans: 0, active: 0, level: 0, block: 0 });

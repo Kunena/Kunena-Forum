@@ -244,6 +244,27 @@ class UsersController extends KunenaController
     }
 
     /**
+     * The profile of the forum of a user of Joomla, made when he has none yet: the users who were on the site before the forum was
+     * installed, and who never visited it, have no row, and the moderator rights, a ban and a block refused them ("not a user",
+     * "failed"), while the batch of the moderators said "done".
+     *
+     * @param   KunenaUser  $user  The user.
+     *
+     * @return  KunenaUser
+     *
+     * @since   Kunena 8.0
+     * @throws  Exception
+     */
+    protected function withProfile(KunenaUser $user): KunenaUser
+    {
+        if (!$user->exists() && (int) $user->userid > 0) {
+            $user->save();
+        }
+
+        return $user;
+    }
+
+    /**
      * May the administrator do this to the account? Having the right to manage Kunena is not the right to manage the users of
      * the site: these tasks block an account of Joomla, end its sessions or ban it, so they need the right of com_users, they are
      * not for an own account, and only a Super User touches a Super User (see KunenaAccountActionPolicy). The reason of a
@@ -399,6 +420,7 @@ class UsersController extends KunenaController
             return;
         }
 
+        $this->withProfile(KunenaUserHelper::get((int) $userid));
         $ban = KunenaBan::getInstanceByUserid($userid, true);
 
         // A user who is banned already stays banned: the list gives this task to the users who are not, so it comes here again only
@@ -524,7 +546,7 @@ class UsersController extends KunenaController
             return;
         }
 
-        $user = KunenaUserHelper::get($userid);
+        $user = $this->withProfile(KunenaUserHelper::get($userid));
 
         if ($modCatids) {
             $success = $this->setModerate($user, $modCatids);
@@ -660,6 +682,7 @@ class UsersController extends KunenaController
             return;
         }
 
+        $this->withProfile(KunenaUserHelper::get((int) $userid));
         $ban = KunenaBan::getInstanceByUserid($userid, true);
 
         if (!$ban->id) {
@@ -797,20 +820,29 @@ class UsersController extends KunenaController
         $categories = KunenaCategoryHelper::getCategories(false, false, 'admin');
         $users      = KunenaUserHelper::loadUsers($cid);
 
+        $failed = false;
+
         foreach ($users as $user) {
+            $this->withProfile($user);
+
             foreach ($categories as $category) {
                 if (\in_array($category->id, $catids)) {
-                    $category->setModerator($user, true);
+                    $failed = !$category->setModerator($user, true) || $failed;
                 }
             }
 
             // Global moderator is a special case
             if ($this->me->isAdmin() && \in_array(0, $catids)) {
-                KunenaAccess::getInstance()->setModerator(0, $user, true);
+                $failed = !KunenaAccess::getInstance()->setModerator(0, $user, true) || $failed;
             }
         }
 
-        $this->app->enqueueMessage(Text::_('COM_KUNENA_USERS_SET_MODERATORS_DONE'), 'success');
+        // A right which was not given is said: the message said "done" for every user.
+        if ($failed) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_USER_MODERATE_FAILED'), 'error');
+        } else {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_USERS_SET_MODERATORS_DONE'), 'success');
+        }
         $this->setRedirect(KunenaRoute::_($this->baseurl, false));
     }
 

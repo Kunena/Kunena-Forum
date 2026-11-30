@@ -171,7 +171,9 @@ class KunenaImage extends Image
      */
     public function resize($width, $height, $createNew = true, $scaleMethod = self::SCALE_INSIDE)
     {
-        $resizemethod = 'imagecopyresized';
+        // Resampled, as the images of Joomla: each pixel of the new picture took one pixel of the old one, and the sizes of the
+        // avatars and the resized photos were jagged. The pictures with a transparent colour of a palette are copied below.
+        $resizemethod = 'imagecopyresampled';
 
         // Make sure the resource handle is valid.
         if (!$this->isLoaded()) {

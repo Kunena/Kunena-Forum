@@ -61,6 +61,18 @@ class KunenaAttachmentPlainUploadTest extends UnitTestCase
         $this->assertSame($refusals, substr_count(substr($after, 0, $end), "@unlink(\$stored);\n\n"), 'Each refusal removes the stored file.');
     }
 
+    /**
+     * A photo which is made smaller is turned as the camera held it first (as the upload of the editor does): the smaller picture
+     * loses the orientation of the camera, and a photo taken upright was stored lying on its side.
+     */
+    public function testAPictureMadeSmallerIsTurnedFirst(): void
+    {
+        $this->assertMatchesRegularExpression(
+            '/\$image = new KunenaImage\(\$uploadBasePath \. \$fileNameWithExt\);\s*(\/\/[^\n]*\s*)*\$image->correctImageOrientation\(\);\s*\$image = \$image->resize\(/',
+            $this->upload()
+        );
+    }
+
     public function testTheSizeIsTheOneOfTheStoredFile(): void
     {
         $body = $this->upload();

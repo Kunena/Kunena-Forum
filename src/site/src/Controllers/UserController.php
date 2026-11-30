@@ -385,9 +385,10 @@ class UserController extends KunenaController
         if (!$success) {
             $errors++;
             $this->app->enqueueMessage(Text::_('COM_KUNENA_PROFILE_ACCOUNT_NOT_SAVED'), 'error');
-        } elseif ($this->app->getInput()->post->get('nickname', null, 'raw') !== null && $this->user->id) {
-            // The nickname is a custom field of the Joomla users: it is saved with the account. The name of another member is
-            // no nickname (the posts would carry his name).
+        } elseif ($mayEditAccount && $this->app->getInput()->post->get('nickname', null, 'raw') !== null && $this->user->id) {
+            // The nickname is a custom field of the Joomla users: it is saved with the account, by those who may change the account
+            // (a moderator changed the nickname of a member with a request of his own: the form has it in the tab of the account,
+            // which he does not see). The name of another member is no nickname (the posts would carry his name).
             $nickname = (string) $this->app->getInput()->post->get('nickname', '', 'raw');
 
             if (KunenaUserName::isTaken($nickname, (int) $this->user->id)) {

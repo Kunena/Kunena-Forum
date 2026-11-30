@@ -32,4 +32,16 @@ class UserSaveNicknameRefusedTest extends UnitTestCase
         );
         $this->assertStringContainsString('COM_KUNENA_PROFILE_NICKNAME_NOT_SAVED = ', Files::read('src/site/language/en-GB/com_kunena.ini'));
     }
+
+    /**
+     * The nickname is saved by those who may change the account (the user himself, an administrator who may edit the users): a
+     * moderator changed the nickname of a member with a request of his own (the form has it in the tab of the account, which he
+     * does not see).
+     */
+    public function testTheNicknameNeedsTheRightOfTheAccount(): void
+    {
+        $source = Files::read('src/site/src/Controllers/UserController.php');
+
+        $this->assertStringContainsString("} elseif (\$mayEditAccount && \$this->app->getInput()->post->get('nickname', null, 'raw') !== null && \$this->user->id) {", $source);
+    }
 }

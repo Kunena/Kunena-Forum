@@ -67,9 +67,10 @@
 			busy = true;
 
 			try {
+				// A poll in the background is no visit of the member (X-Kunena-Background): it kept his visit open for ever.
 				const response = await fetch(options.url, {
 					credentials: 'same-origin',
-					headers: {'X-Requested-With': 'XMLHttpRequest'},
+					headers: {'X-Requested-With': 'XMLHttpRequest', 'X-Kunena-Background': '1'},
 				});
 
 				if (!response.ok) {

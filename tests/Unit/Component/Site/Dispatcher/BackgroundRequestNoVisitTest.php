@@ -39,6 +39,7 @@ class BackgroundRequestNoVisitTest extends UnitTestCase
             'the refresh of the topics'     => ['topiclist.js', 1],
             'the refresh of the categories' => ['categorylist.js', 1],
             'the poll of the notifications' => ['notifications.js', 1],
+            'the poll of the new replies'   => ['topicnew.js', 1],
         ];
     }
 

@@ -330,9 +330,15 @@ abstract class KunenaApiReply
         @ignore_user_abort(true);
 
         try {
-            $message->save();
+            $saved = $message->save();
         } catch (Exception $e) {
             throw new RuntimeException($e->getMessage(), 400);
+        }
+
+        // A save which the database refused (false, no exception): the reply was answered as posted, and the subscribers got the
+        // mail of a post which is not there.
+        if (!$saved) {
+            throw new RuntimeException(Text::_('COM_KUNENA_LIB_MESSAGE_ERROR_NOT_SAVED'), 400);
         }
 
         if ($config->ipTracking && $message->ip) {

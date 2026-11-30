@@ -1526,7 +1526,11 @@ class TopicController extends KunenaController
 
         // Save message
         try {
-            $message->save();
+            // A save which the database refused gives false (no exception): the page said the message was posted (or saved), and
+            // the subscribers got the mail of a post which is not there.
+            if (!$message->save()) {
+                throw new Exception(Text::_('COM_KUNENA_LIB_MESSAGE_ERROR_NOT_SAVED'));
+            }
 
             // Remembered for the flood protection: a message of an anonymous post keeps no user and no IP address.
             $this->app->setUserState('com_kunena.lastposttime', $dateNowUnix);
@@ -2305,7 +2309,11 @@ class TopicController extends KunenaController
 
         // Save message
         try {
-            $message->save();
+            // A save which the database refused gives false (no exception): the page said the message was posted (or saved), and
+            // the subscribers got the mail of a post which is not there.
+            if (!$message->save()) {
+                throw new Exception(Text::_('COM_KUNENA_LIB_MESSAGE_ERROR_NOT_SAVED'));
+            }
         } catch (Exception $e) {
             $this->app->enqueueMessage($e->getMessage(), 'error');
             $this->setRedirectBack();

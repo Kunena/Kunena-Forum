@@ -247,9 +247,12 @@ class CategoryController extends KunenaController
                 $post['iconset'] = 'default';
             }
 
+            $oldParent = (int) $category->parentid;
             $category->bind($post, $ignore);
 
-            if (!$category->exists()) {
+            // A new category, or one moved to another parent, goes after the categories of its parent: a moved one kept its place
+            // among its old siblings, the same number as one of its new siblings, and the order of the two was left to the database.
+            if (!$category->exists() || (int) $category->parentid !== $oldParent) {
                 $category->ordering = 99999;
             }
 

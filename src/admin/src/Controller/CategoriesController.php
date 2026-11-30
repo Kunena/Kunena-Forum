@@ -911,6 +911,13 @@ class CategoriesController extends KunenaController
                     // The save of the category, as the batch of the access and the form: the events of the save (Smart Search
                     // reindexes the posts of a category under a parent which is not published) did not run for an update in SQL.
                     $category           = KunenaCategoryHelper::get((int) $cat);
+
+                    // After the categories of its new parent: it kept its place among its old siblings, the same number as one of
+                    // its new siblings, and the save, which orders them again, left the order of the two to the database.
+                    if ((int) $category->parentid !== (int) $catParent) {
+                        $category->ordering = 99999;
+                    }
+
                     $category->parentid = (int) $catParent;
 
                     try {

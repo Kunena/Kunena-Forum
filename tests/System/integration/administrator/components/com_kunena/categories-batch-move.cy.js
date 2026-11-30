@@ -51,6 +51,21 @@ describe('Kunena backend categories: batch move', () => {
     });
   });
 
+  // After the children of its new parent: it kept its old place (1), the same as the first child, and the database chose the order
+  // of the two, so it came first or second.
+  it('puts the moved category after the children of its new parent', () => {
+    const ordering = (name) => cy.task('queryDB', `SELECT ordering FROM #__kunena_categories WHERE id = ${ids[name]}`).then((rows) => Number(rows[0].ordering));
+
+    ['first', 'second', 'third'].forEach((name, index) => {
+      cy.then(() => addCategory(name, ids.target));
+      cy.then(() => cy.task('queryDB', `UPDATE #__kunena_categories SET ordering = ${index + 1} WHERE id = ${ids[name]}`));
+    });
+    cy.then(() => cy.task('queryDB', `UPDATE #__kunena_categories SET ordering = 1 WHERE id = ${ids.moved}`));
+
+    cy.then(() => send(ids.moved, ids.target, { move_copy: 'move' }));
+    cy.then(() => ordering('moved')).should('eq', 4);
+  });
+
   it('does not move a category under its own child', () => {
     cy.then(() => send(ids.moved, ids.target, { move_copy: 'move' }));
     cy.then(() => send(ids.target, ids.moved, { move_copy: 'move' }));

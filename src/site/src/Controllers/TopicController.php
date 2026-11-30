@@ -1237,7 +1237,8 @@ class TopicController extends KunenaController
                 return;
             }
 
-            if (!$this->isTopicIconOfForm($category, $fields['icon_id'])) {
+            // Not with the topic icons turned off (the forms offer none), as a reply and an edit: the icon sent was saved.
+            if (!$this->config->topicIcons || !$this->isTopicIconOfForm($category, $fields['icon_id'])) {
                 $fields['icon_id'] = null;
             }
 

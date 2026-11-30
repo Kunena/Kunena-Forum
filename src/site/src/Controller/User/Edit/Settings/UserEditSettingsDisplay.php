@@ -97,6 +97,8 @@ class UserEditSettingsDisplay extends UserEditDisplay
         $options          = [];
         $options[]        = HTMLHelper::_('select.option', 0, Text::_('COM_KUNENA_AGE'));
         $options[]        = HTMLHelper::_('select.option', 1, Text::_('COM_KUNENA_BIRTHDATE'));
+        $options[]        = HTMLHelper::_('select.option', 2, Text::_('COM_KUNENA_BIRTHDAY'));
+        $options[]        = HTMLHelper::_('select.option', 3, Text::_('COM_KUNENA_HIDDEN'));
         $item->field      = HTMLHelper::_(
             'select.genericlist',
             $options,

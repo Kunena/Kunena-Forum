@@ -85,6 +85,12 @@ class KunenaProfileEasyblog extends KunenaProfile
             return false;
         }
 
+        // EasyBlog has no page to edit the profile of the forum (the signature, the settings): the edit of the profile is the one of
+        // the forum, as the edit of the avatar is. The links "Edit profile" opened the public list of the posts of the blogger.
+        if ($task === 'edit') {
+            return KunenaRoute::_('index.php?option=com_kunena&view=user&layout=edit&userid=' . $userid, $xhtml);
+        }
+
         return Route::_('index.php?option=com_easyblog&view=blogger&layout=listings&id=' . $userid, false);
     }
 

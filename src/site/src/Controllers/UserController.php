@@ -393,8 +393,10 @@ class UserController extends KunenaController
             if (KunenaUserName::isTaken($nickname, (int) $this->user->id)) {
                 $errors++;
                 $this->app->enqueueMessage(Text::_('COM_KUNENA_PROFILE_NICKNAME_TAKEN'), 'error');
-            } else {
-                KunenaUserName::setDisplayName((int) $this->user->id, $nickname);
+            } elseif (!KunenaUserName::setDisplayName((int) $this->user->id, $nickname)) {
+                // Not saved (the field of the nickname is gone, or the database refused it): the page said the profile was saved.
+                $errors++;
+                $this->app->enqueueMessage(Text::_('COM_KUNENA_PROFILE_NICKNAME_NOT_SAVED'), 'error');
             }
         }
 

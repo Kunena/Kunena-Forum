@@ -48,7 +48,8 @@ foreach (
     ] as $option => $sort
 ) {
     // The order by the e-mail addresses is for the moderators (UserModel): for the others the chip ordered the list by the id.
-    if ($config->$option && ($sort[1] !== 'email' || $this->me->isModerator())) {
+    // The karma only when the forum has it (with the karma turned off the list showed and ordered by the old values).
+    if ($config->$option && ($sort[1] !== 'email' || $this->me->isModerator()) && ($sort[1] !== 'karma' || $config->showKarma)) {
         $sorts[] = $sort;
     }
 }
@@ -113,12 +114,12 @@ $this->ktemplate = KunenaFactory::getTemplate();
                         <?php endif; ?>
                     </div>
 
-                    <?php if ($config->userlistPosts || $config->userlistKarma || $config->userlistUserHits) : ?>
+                    <?php if ($config->userlistPosts || ($config->userlistKarma && $config->showKarma) || $config->userlistUserHits) : ?>
                         <dl class="agora-member-stats">
                             <?php if ($config->userlistPosts) : ?>
                                 <div><dt><?php echo Text::_('COM_KUNENA_USRL_POSTS'); ?></dt><dd><?php echo (int) $user->posts; ?></dd></div>
                             <?php endif; ?>
-                            <?php if ($config->userlistKarma) : ?>
+                            <?php if ($config->userlistKarma && $config->showKarma) : ?>
                                 <div><dt><?php echo Text::_('COM_KUNENA_USRL_KARMA'); ?></dt><dd><?php echo (int) $user->karma; ?></dd></div>
                             <?php endif; ?>
                             <?php if ($config->userlistUserHits) : ?>

@@ -39,6 +39,32 @@ describe('Kunena user list: the field of the order', () => {
     });
   });
 
+  // With the karma of the forum turned off, the list neither shows nor orders by the old values of the karma (in both templates).
+  describe('with the karma turned off', () => {
+    const old = {};
+
+    before(() => {
+      ['showKarma', 'userlistKarma'].forEach((name) => cy.kunena_setOption(name, name === 'showKarma' ? '0' : '1').then((value) => {
+        old[name] = value ?? '1';
+      }));
+    });
+
+    after(() => {
+      cy.clearCookie('kunena_template');
+      Object.entries(old).forEach(([name, value]) => cy.kunena_setOption(name, value));
+    });
+
+    ['agora', 'aurelia'].forEach((template) => {
+      it(`hides the karma in ${template}`, () => {
+        cy.setCookie('kunena_template', template);
+        list('filter_order=karma').then(({ body }) => {
+          expect(ordering(body), 'the order').to.not.eq('karma');
+          expect(body, 'the column of the karma').to.not.match(/>\s*Karma\s*</);
+        });
+      });
+    });
+  });
+
   it('does not order by the e-mail address while the list does not show it', () => {
     list('filter_order=email').then(({ body }) => {
       expect(ordering(body), 'the order').to.not.eq('email');

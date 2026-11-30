@@ -295,7 +295,8 @@ class UserModel extends KunenaModel
 
         // The other columns when the list shows them: the order by a hidden column gave it away (the last visit: who came last).
         foreach (['registerDate' => 'userlistJoinDate', 'lastvisitDate' => 'userlistLastVisitDate', 'posts' => 'userlistPosts', 'karma' => 'userlistKarma', 'uhits' => 'userlistUserHits'] as $field => $option) {
-            if ($this->config->$option) {
+            // The karma only when the forum has it: with the karma turned off the list still ordered by the old values.
+            if ($this->config->$option && ($field !== 'karma' || $this->config->showKarma)) {
                 $fields[] = $field;
             }
         }

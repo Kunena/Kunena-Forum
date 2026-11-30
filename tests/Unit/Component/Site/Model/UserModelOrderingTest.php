@@ -32,7 +32,7 @@ class UserModelOrderingTest extends UnitTestCase
         // The other columns only when the list shows them (as the sorts of Agora): the order by the hidden last visit gave away who
         // came last.
         $this->assertStringContainsString(
-            "foreach (['registerDate' => 'userlistJoinDate', 'lastvisitDate' => 'userlistLastVisitDate', 'posts' => 'userlistPosts', 'karma' => 'userlistKarma', 'uhits' => 'userlistUserHits'] as \$field => \$option) {\n            if (\$this->config->\$option) {\n                \$fields[] = \$field;",
+            "foreach (['registerDate' => 'userlistJoinDate', 'lastvisitDate' => 'userlistLastVisitDate', 'posts' => 'userlistPosts', 'karma' => 'userlistKarma', 'uhits' => 'userlistUserHits'] as \$field => \$option) {\n            // The karma only when the forum has it: with the karma turned off the list still ordered by the old values.\n            if (\$this->config->\$option && (\$field !== 'karma' || \$this->config->showKarma)) {\n                \$fields[] = \$field;",
             $source
         );
         $this->assertStringContainsString('if ($this->config->userlistEmail && $this->me->isModerator()) {', $source);

@@ -30,7 +30,7 @@ class UserListEmailSortTest extends UnitTestCase
 
         $agora = Files::read('src/site/template/agora/layouts/user/list/default.php');
 
-        $this->assertStringContainsString("if (\$config->\$option && (\$sort[1] !== 'email' || \$this->me->isModerator())) {", $agora);
+        $this->assertStringContainsString("if (\$config->\$option && (\$sort[1] !== 'email' || \$this->me->isModerator()) && (\$sort[1] !== 'karma' || \$config->showKarma)) {", $agora);
 
         // The rule of the model.
         $this->assertStringContainsString('if ($this->config->userlistEmail && $this->me->isModerator()) {', Files::read('src/site/src/Model/UserModel.php'));

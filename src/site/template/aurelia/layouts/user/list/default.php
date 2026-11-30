@@ -119,7 +119,7 @@ KunenaFactory::getTemplate()->addScriptOptions('com_kunena.usersearch_url', Kune
             <?php endif;
             ?>
 
-            <?php if ($config->userlistKarma) :
+            <?php if ($config->userlistKarma && $config->showKarma) :
                 $cols++;
                 ?>
                 <th scope="col" class="col-md-1 center d-none d-md-table-cell">
@@ -274,7 +274,7 @@ KunenaFactory::getTemplate()->addScriptOptions('com_kunena.usersearch_url', Kune
                     </td>
                 <?php endif; ?>
 
-                <?php if ($config->userlistKarma) :
+                <?php if ($config->userlistKarma && $config->showKarma) :
                     ?>
                     <td class="col-md-1 center d-none d-md-table-cell">
                         <?php echo (int) $user->karma; ?>

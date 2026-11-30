@@ -162,18 +162,32 @@ class ReportsTest extends IntegrationTestCase implements DBTestInterface
     }
 
     /**
-     * The plugin gets the report of the message $id (in the category 2) of $authorName by $reporterName. The names are given by
-     * getName() as the forum does: HTML-escaped unless asked for text.
+     * A moderator of the category of the post is not held back by the reports of the members, as a global moderator is not: the
+     * plugin asked isModerator() without the category, so the posts of the moderators of a category were held when the threshold
+     * was reached.
      */
-    private function report(int $id, string $authorName, string $reporterName): void
+    public function testThePostOfAModeratorOfItsCategoryIsNotHeld(): void
+    {
+        $this->assertFalse($this->report(12, 'Moderator', 'Reporter', 1, true), 'The post of the moderator of its category is not held.');
+        $this->assertTrue($this->report(13, 'Member', 'Reporter', 1), 'The post of a member is held.');
+    }
+
+    /**
+     * The plugin gets the report of the message $id (in the category 2) of $authorName by $reporterName. The names are given by
+     * getName() as the forum does: HTML-escaped unless asked for text. The author moderates the category of the post when
+     * $moderator is true (and no other category). It says whether the post was held for review.
+     */
+    private function report(int $id, string $authorName, string $reporterName, int $holdThreshold = 0, bool $moderator = false): bool
     {
         $plugin = (new ReflectionClass(Reports::class))->newInstanceWithoutConstructor();
-        (new ReflectionProperty(Reports::class, 'params'))->setValue($plugin, new Registry(['category' => self::REPORTS]));
+        (new ReflectionProperty(Reports::class, 'params'))->setValue($plugin, new Registry(['category' => self::REPORTS, 'holdThreshold' => $holdThreshold]));
+        $held   = false;
 
         $name = static fn (string $name) => static fn ($visitorname = '', $escape = true) => $escape ? htmlspecialchars($name, ENT_COMPAT, 'UTF-8') : $name;
 
         $author = $this->createStub(KunenaUser::class);
         $author->method('getName')->willReturnCallback($name($authorName));
+        $author->method('isModerator')->willReturnCallback(static fn ($category = null) => $moderator && $category instanceof KunenaCategory);
 
         $message          = $this->createStub(KunenaMessage::class);
         $message->id      = $id;
@@ -184,6 +198,12 @@ class ReportsTest extends IntegrationTestCase implements DBTestInterface
         $message->message = 'The post';
         $message->method('exists')->willReturn(true);
         $message->method('getAuthor')->willReturn($author);
+        $message->method('getCategory')->willReturn($this->createStub(KunenaCategory::class));
+        $message->method('publish')->willReturnCallback(static function () use (&$held) {
+            $held = true;
+
+            return true;
+        });
 
         $topic                = $this->createStub(KunenaTopic::class);
         $topic->subject       = 'Topic';
@@ -198,6 +218,8 @@ class ReportsTest extends IntegrationTestCase implements DBTestInterface
         $event = new GenericEvent('onKunenaReportMessage', ['message' => $message, 'topic' => $topic, 'reporter' => $reporter,
             'reason' => 'Spam', 'text' => '', 'url' => 'http://localhost/post/' . $id]);
         $plugin->onKunenaReportMessage($event);
+
+        return $held;
     }
 
     /**

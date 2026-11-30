@@ -31,7 +31,6 @@ use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Html\KunenaParser;
-use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
 /**
  * The reports of posts become topics in a category for the moderators.
@@ -145,9 +144,11 @@ class Reports extends CMSPlugin implements SubscriberInterface, DatabaseAwareInt
             $reporters                          = $this->getReporters($db, (int) $message->id);
             $reporters[(int) $reporter->userid] = (int) $reporter->userid;
 
+            // A moderator of the category is not held, as a global moderator is not: isModerator() without the category asked
+            // only for a global moderator, and the posts of the moderators of the category were held.
             $threshold = (int) $this->params->get('holdThreshold', 0);
             $hold      = $threshold > 0 && \count($reporters) >= $threshold && (int) $message->hold === 0
-                && (int) $message->id !== (int) $topic->first_post_id && !KunenaUserHelper::get((int) $message->userid)->isModerator();
+                && (int) $message->id !== (int) $topic->first_post_id && !$author->isModerator($message->getCategory());
 
             if ($hold) {
                 $body .= "\n\n[b]" . Text::sprintf('PLG_KUNENA_REPORTS_HELD', \count($reporters)) . '[/b]';

@@ -32,6 +32,33 @@
       display: none;
     }
 
+    /* The box "check all" of a moderator stays (the only one of the list: the cards have a box each), at the end of a row of its
+       own; the other cells of the head are not needed. The whole head was hidden, and a moderator ticked every card one by one. */
+    > thead:has(.kcheckall) {
+      display: block;
+      margin-bottom: var(--agora-gap);
+
+      > tr {
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      /* Important: the cells of the head are table cells of Bootstrap (d-md-table-cell, important). */
+      > tr > th {
+        display: none !important;
+      }
+
+      > tr > th:has(.kcheckall) {
+        display: block !important;
+        width: 100%;
+        /* Important: the cell has the class center, as the boxes of the cards it is at the end. */
+        text-align: end !important;
+        padding: 0 var(--agora-gap) 0 0;
+        background: transparent;
+        border: 0;
+      }
+    }
+
     > tbody {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));

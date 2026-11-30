@@ -66,6 +66,22 @@ describe('Kunena backend categories: batch move', () => {
     cy.then(() => ordering('moved')).should('eq', 4);
   });
 
+  // Without the token the batch goes back to the list with the error: the page was empty (no list, no toolbar).
+  it('goes back to the list without the token', () => {
+    cy.request({ method: 'POST', url: `${admin}&task=categories.batchcategories`, form: true, body: { 'cid[]': ids.moved, batch_catid_target: ids.target }, followRedirect: false }).then((response) => {
+      expect(response.status).to.eq(303);
+      expect(response.headers.location).to.contain('view=categories');
+    });
+    cy.then(() => parent('moved')).should('eq', 1);
+  });
+
+  // Not a category which another admin edits (checked out): his save put it back under its old parent.
+  it('does not move a category which another admin edits', () => {
+    cy.then(() => cy.task('queryDB', `UPDATE #__kunena_categories SET checked_out = 798, checked_out_time = NOW() WHERE id = ${ids.moved}`));
+    cy.then(() => send(ids.moved, ids.target, { move_copy: 'move' }));
+    cy.then(() => parent('moved')).should('eq', 1);
+  });
+
   it('does not move a category under its own child', () => {
     cy.then(() => send(ids.moved, ids.target, { move_copy: 'move' }));
     cy.then(() => send(ids.target, ids.moved, { move_copy: 'move' }));

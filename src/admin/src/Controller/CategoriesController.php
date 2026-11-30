@@ -773,6 +773,8 @@ class CategoriesController extends KunenaController
         // Function renamed from batchCategories in Kunena 6.3.0-BETA3 as this name collides with view / model
         if (!Session::checkToken('post')) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_ERROR_TOKEN'), 'error');
+            // Back to the list: without a redirect the page was empty (no list, no toolbar).
+            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
 
             return false;
         }
@@ -890,6 +892,8 @@ class CategoriesController extends KunenaController
         }
 
         if ($catParent && $task == 'move') {
+            $failed = false;
+
             foreach ($cid as $cat) {
                 // A category cannot become a child of itself or of one of its own descendants.
                 $isLoop = false;
@@ -912,6 +916,14 @@ class CategoriesController extends KunenaController
                     // reindexes the posts of a category under a parent which is not published) did not run for an update in SQL.
                     $category           = KunenaCategoryHelper::get((int) $cat);
 
+                    // Not a category which another admin edits, as the batch of the access: his save put it back under its old
+                    // parent (the form posts the parent which it showed).
+                    if ($category->isCheckedOut($this->me->userid)) {
+                        $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_A_CATEGORY_X_CHECKED_OUT', $this->escape($category->name)), 'notice');
+
+                        continue;
+                    }
+
                     // After the categories of its new parent: it kept its place among its old siblings, the same number as one of
                     // its new siblings, and the save, which orders them again, left the order of the two to the database.
                     if ((int) $category->parentid !== (int) $catParent) {
@@ -923,9 +935,12 @@ class CategoriesController extends KunenaController
                     try {
                         $category->save();
                     } catch (Exception $e) {
+                        // The other categories are moved all the same, and the page is the list: the batch stopped half done on an
+                        // empty page.
                         $this->app->enqueueMessage($e->getMessage(), 'error');
+                        $failed = true;
 
-                        return false;
+                        continue;
                     }
                 }
             }
@@ -934,7 +949,9 @@ class CategoriesController extends KunenaController
             // had among its old siblings, the same as one of its new siblings, and the order of the list changed with every save.
             (new TableKunenaCategories($this->db))->reOrder('parentid=' . $this->db->quote(\intval($catParent)));
 
-            $this->app->enqueueMessage(Text::_('COM_KUNENA_CATEGORIES_LABEL_BATCH_MOVE_SUCCESS'), 'success');
+            if (!$failed) {
+                $this->app->enqueueMessage(Text::_('COM_KUNENA_CATEGORIES_LABEL_BATCH_MOVE_SUCCESS'), 'success');
+            }
         }
 
         $this->setRedirect(KunenaRoute::_($this->baseurl, false));

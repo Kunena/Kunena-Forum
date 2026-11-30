@@ -228,18 +228,20 @@ class KunenaProfileComprofiler extends KunenaProfile
     public function getProfileName(KunenaUser $user, string $visitorname = '', bool $escape = true): string
     {
         if ($user->exists()) {
-            return CBuser::getUserDataInstance($user->userid)->getFormattedName();
-        }
-
-        if (! $visitorname) {
+            $name = (string) CBuser::getUserDataInstance($user->userid)->getFormattedName();
+        } elseif (! $visitorname) {
             $guestUser = new UserTable();
 
             $guestUser->set('name', $user->name);
             $guestUser->set('username', $user->username);
 
-            return $guestUser->getFormattedName();
+            $name = (string) $guestUser->getFormattedName();
+        } else {
+            $name = $visitorname;
         }
 
-        return $visitorname;
+        // Escaped when asked, as the other profiles do: KunenaUser::getName() leaves it to the profile, and the formatted name (text)
+        // went into the links, the titles and the alt texts of the forum as it was, so a name with a tag ran as HTML.
+        return $escape ? htmlspecialchars($name, ENT_COMPAT, 'UTF-8') : $name;
     }
 }

@@ -133,6 +133,12 @@ abstract class KunenaCategoryTranslation
                 $values[$field] = trim((string) ($row[$field] ?? ''));
             }
 
+            // A TINYTEXT column (255 bytes), cut at a character as the name of the category: the strict database refused a longer
+            // name after the old translation was deleted, so the language lost it and the languages after it were not saved.
+            if (\strlen($values['name']) > 255) {
+                $values['name'] = mb_strcut($values['name'], 0, 255, 'UTF-8');
+            }
+
             $delete = $db->createQuery()
                 ->delete($db->quoteName('#__kunena_categories_translations'))
                 ->where($db->quoteName('category_id') . ' = :id')

@@ -73,7 +73,8 @@ final class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwa
         $app     = $this->getApplication();
         $context = $event->getContext();
 
-        if ($context != $this->params->get('context', 'mod_quickicon') || !$app->getIdentity()->authorise('core.manage', 'com_kunena')) {
+        // The default of the manifest (the icons of the update checks): without a stored value the icon went to the other group.
+        if ($context != $this->params->get('context', 'update_quickicon') || !$app->getIdentity()->authorise('core.manage', 'com_kunena')) {
             return;
         }
 

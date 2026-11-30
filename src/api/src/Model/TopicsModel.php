@@ -45,9 +45,9 @@ class TopicsModel extends ApiListModel
 
         $category = (int) $this->getState('filter.category', 0);
 
-        if ($category > 0) {
-            // A category which the user may not read gives nothing.
-            $finder->filterByCategories(KunenaCategoryHelper::get($category)->isAuthorised('read') ? [$category] : [0]);
+        if ($category !== 0) {
+            // A category which the user may not read, or a filter which is no id of a category (-1), gives nothing.
+            $finder->filterByCategories($category > 0 && KunenaCategoryHelper::get($category)->isAuthorised('read') ? [$category] : [0]);
         }
 
         $total = $finder->count();

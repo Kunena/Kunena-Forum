@@ -59,7 +59,11 @@ class PostsController extends ApiController
         $filter = (array) $this->input->get('filter', [], 'array');
 
         if (\array_key_exists('topic', $filter)) {
-            $this->modelState->set('filter.topic', (int) $filter['topic']);
+            // An id of a topic only: a value which is none ("abc", 0, -3, a list) gave the id 0 or 1, and the list of the whole
+            // forum (or of the topic 1) came back as the answer to the filter. Such a value gives nothing (-1).
+            $value = $filter['topic'];
+            $id    = \is_scalar($value) && ctype_digit((string) $value) ? (int) $value : 0;
+            $this->modelState->set('filter.topic', $id > 0 ? $id : -1);
         }
 
         return parent::displayList();

@@ -45,10 +45,10 @@ class PostsModel extends ApiListModel
 
         $topicId = (int) $this->getState('filter.topic', 0);
 
-        if ($topicId > 0) {
-            // A topic which the user may not read gives nothing.
-            $topic = KunenaTopicHelper::get($topicId);
-            $finder->where('a.thread', '=', $topic->exists() && (int) $topic->hold === 0 && $topic->isAuthorised('read') ? $topicId : 0);
+        if ($topicId !== 0) {
+            // A topic which the user may not read, or a filter which is no id of a topic (-1), gives nothing.
+            $topic = $topicId > 0 ? KunenaTopicHelper::get($topicId) : null;
+            $finder->where('a.thread', '=', $topic && $topic->exists() && (int) $topic->hold === 0 && $topic->isAuthorised('read') ? $topicId : 0);
             $finder->order('time', 1)->order('id', 1);
         } else {
             $finder->order('time', -1)->order('id', -1);

@@ -2063,6 +2063,14 @@ class UserController extends KunenaController
             ->where(KunenaUserName::getSearchCondition($text, 'a'))
             ->order($db->quoteName('a.username') . ' ASC')
             ->setLimit(30);
+
+        // The super users are not in the list of the users when the forum hides them, as in the search of the mentions: their name, id
+        // and avatar were given to any member who typed the first letters.
+        if ($this->config->superAdminUserlist) {
+            $query->where($db->quoteName('a.id') . ' NOT IN (SELECT ' . $db->quoteName('user_id') . ' FROM '
+                . $db->quoteName('#__user_usergroup_map') . ' WHERE ' . $db->quoteName('group_id') . ' = 8)');
+        }
+
         $ids = array_map('intval', $db->setQuery($query)->loadColumn());
 
         foreach (KunenaUserHelper::loadUsers($ids) as $found) {

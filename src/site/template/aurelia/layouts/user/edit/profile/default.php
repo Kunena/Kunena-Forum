@@ -139,7 +139,7 @@ $template = KunenaTemplate::getInstance();
             ?>
             <tr>
                 <td class="col-md-3">
-                    <label for="personalText">
+                    <label for="social<?php echo $key; ?>">
                         <?php echo Text::_($social->title); ?>
                     </label>
                 </td>

@@ -1694,13 +1694,11 @@ class UserController extends KunenaController
                         throw new RuntimeException(Text::_('COM_KUNENA_UPLOAD_ERROR_AVATAR_SVG_INVALID'), 400);
                     }
 
-                    $this->deleteOldAvatars($user);
-
                     $extension = 'svg';
 
-                    File::write(KPATH_MEDIA . '/avatars/users/avatar' . $user->userid . '.svg', $svg);
-
-                    KunenaPath::setPermissions(KPATH_MEDIA . '/avatars/users/avatar' . $user->userid . '.svg');
+                    // The new avatar is written before the old one is deleted: a write which failed (rights, a full disk) left the
+                    // profile with the name of a file which was not there (the old one deleted, the new one never written).
+                    $this->storeNewAvatar($user, $extension, static fn (string $file): bool => File::write($file, $svg));
 
                     File::delete($uploadFile);
                 } else {
@@ -1720,11 +1718,7 @@ class UserController extends KunenaController
                         throw new RuntimeException(Text::_('COM_KUNENA_UPLOAD_ERROR_IMAGE_TOO_MANY_PIXELS'), 400);
                     }
 
-                    $this->deleteOldAvatars($user);
-
-                    File::copy($uploadFile, KPATH_MEDIA . '/avatars/users/avatar' . $user->userid . '.' . $extension);
-
-                    KunenaPath::setPermissions(KPATH_MEDIA . '/avatars/users/avatar' . $user->userid . '.' . $extension);
+                    $this->storeNewAvatar($user, $extension, static fn (string $file): bool => File::copy($uploadFile, $file));
 
                     // The temporary file of the upload is not needed any more (it stayed in the folder of the uploads for good).
                     File::delete($uploadFile);
@@ -1785,6 +1779,47 @@ class UserController extends KunenaController
         }
 
         return $user;
+    }
+
+    /**
+     * Store the new uploaded avatar of a user, and only then delete his old one: it is written under another name first, so a write
+     * which fails keeps the old avatar (it was deleted first, and the profile kept its name without a file).
+     *
+     * @param   KunenaUser  $user       The user.
+     * @param   string      $extension  The extension of the new avatar.
+     * @param   callable    $write      Writes the new avatar into the file it is given, true on success.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     * @throws  RuntimeException
+     */
+    protected function storeNewAvatar(KunenaUser $user, string $extension, callable $write): void
+    {
+        $target = KPATH_MEDIA . '/avatars/users/avatar' . (int) $user->userid . '.' . $extension;
+        $temp   = $target . '.' . bin2hex(random_bytes(4)) . '.tmp';
+
+        try {
+            $written = $write($temp);
+        } catch (Exception $e) {
+            $written = false;
+        }
+
+        if (!$written || !is_file($temp)) {
+            @unlink($temp);
+
+            throw new RuntimeException(Text::_('COM_KUNENA_UPLOAD_ERROR_FILE_RIGHT_MEDIA_DIR'), 500);
+        }
+
+        $this->deleteOldAvatars($user);
+
+        if (!rename($temp, $target)) {
+            @unlink($temp);
+
+            throw new RuntimeException(Text::_('COM_KUNENA_UPLOAD_ERROR_FILE_RIGHT_MEDIA_DIR'), 500);
+        }
+
+        KunenaPath::setPermissions($target);
     }
 
     /**

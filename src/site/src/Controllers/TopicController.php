@@ -611,10 +611,10 @@ class TopicController extends KunenaController
 
                 foreach (\array_slice($found, 0, (int) $params->get('similarTopicsLimit', 5)) as $item) {
                     $topic    = $item['topic'];
+                    // The address is not escaped for HTML: the script puts it in the link as it is (&amp; broke it without SEF addresses).
                     $topics[] = [
                         'id'       => (int) $topic->id,
                         'subject'  => $topic->subject,
-                        // Not escaped for HTML: the script puts it in the link as it is (&amp; broke it without SEF addresses).
                         'url'      => $topic->getUrl(null, false),
                         'category' => $topic->getCategory()->name,
                         'replies'  => max(0, (int) $topic->posts - 1),

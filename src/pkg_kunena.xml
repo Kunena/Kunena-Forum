@@ -6,7 +6,7 @@
     <name>pkg_kunena</name>
     <packagename>kunena</packagename>
     <version>8.0.0-BETA1-DEV</version>
-    <versionname>BETA1</versionname>
+    <versionname>INTERNAL</versionname>
     <creationDate>@kunenaversiondate@</creationDate>
     <author>Kunena Team</author>
     <authorEmail>kunena@kunena.org</authorEmail>

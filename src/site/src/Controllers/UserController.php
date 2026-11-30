@@ -456,7 +456,8 @@ class UserController extends KunenaController
         // We only allow users to edit few fields
         $allow = ['name', 'email', 'password', 'password2', 'params'];
 
-        if (ComponentHelper::getParams('com_users')->get('change_login_name', 1)) {
+        // The default of Joomla (no change of the username), as the form (UserEditUserDisplay).
+        if (ComponentHelper::getParams('com_users')->get('change_login_name', 0)) {
             $allow[] = 'username';
         }
 

@@ -58,7 +58,9 @@ class UserEditUserDisplay extends UserEditDisplay
         $userParams = ComponentHelper::getParams('com_users');
 
         // Check if user is allowed to change his name.
-        $this->changeUsername = $userParams->get('change_login_name', 1);
+        // The default of Joomla (no change of the username): a site whose options of the users have no value was allowed by the forum
+        // what Joomla refuses.
+        $this->changeUsername = $userParams->get('change_login_name', 0);
 
         $this->headerText = Text::_('COM_KUNENA_PROFILE_EDIT_USER_TITLE');
     }

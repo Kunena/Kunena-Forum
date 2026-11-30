@@ -34,6 +34,17 @@ describe('Kunena announcements for an administrator', () => {
     cy.contains('tr', title).should('exist');
   });
 
+  // "Go" without a chosen action (the first option, "Choose action") shows the list again: it opened the form of a new announcement.
+  it('stays on the list when no action is chosen', () => {
+    cy.visit(listing);
+    cy.get('#kchecktask').should('have.value', 'none');
+    cy.get('input[name="kcheckgo"]').click();
+
+    // The list again (its bulk actions), not the form.
+    cy.get('#kchecktask').should('exist');
+    cy.get('input[name="title"]').should('not.exist');
+  });
+
   it('saves an announcement with a title which is longer than its column, shortened', () => {
     // The title is TINYTEXT (255 bytes): a longer one was an error of the database and the announcement was not saved.
     cy.request('/index.php?option=com_kunena&view=announcement&layout=create').then((page) => {

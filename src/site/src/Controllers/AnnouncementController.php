@@ -52,7 +52,14 @@ class AnnouncementController extends KunenaController
      */
     public function none()
     {
-        // Old links of the announcements (task=none) open the form of the announcement: no form of Kunena 8 sends this task.
+        // "Go" of the list without a chosen action (its first option, "Choose action", is this task) shows the list again: it opened
+        // the form of a new announcement, or of the last checked one. Old links of the announcements (task=none) open the form.
+        if (strtoupper($this->input->getMethod()) === 'POST') {
+            $this->setRedirectBack();
+
+            return;
+        }
+
         $this->edit();
     }
 

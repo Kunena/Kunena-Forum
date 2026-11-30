@@ -84,11 +84,17 @@ class KunenaImageHelper
                 // Resize image and copy it to temporary file.
                 $image = new KunenaImage($file);
 
-                if ($crop && $info->width > $info->height) {
-                    $image = $image->resize($info->width * $maxHeight / $info->height, $maxHeight, false, $scale);
+                // Turned as the camera held it (the smaller picture loses the orientation of the camera, and the sizes of an
+                // upright photo were lying on their side), and cropped with the sizes of the turned picture.
+                $image->correctImageOrientation();
+                $width  = $image->getWidth();
+                $height = $image->getHeight();
+
+                if ($crop && $width > $height) {
+                    $image = $image->resize($width * $maxHeight / $height, $maxHeight, false, $scale);
                     $image = $image->crop($maxWidth, $maxHeight);
-                } elseif ($crop && $info->width < $info->height) {
-                    $image = $image->resize($maxWidth, $info->height * $maxWidth / $info->width, false, $scale);
+                } elseif ($crop && $width < $height) {
+                    $image = $image->resize($maxWidth, $height * $maxWidth / $width, false, $scale);
                     $image = $image->crop($maxWidth, $maxHeight);
                 } else {
                     $image = $image->resize($maxWidth, $maxHeight, false, $scale);

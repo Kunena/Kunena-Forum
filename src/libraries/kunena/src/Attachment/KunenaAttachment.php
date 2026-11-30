@@ -1138,6 +1138,10 @@ class KunenaAttachment extends KunenaDatabaseObject
         if ($source != $destination) {
             // Create target directory if it does not exist.
             if (!$overwrite && is_file($destination)) {
+                // The file is the one of another attachment (two uploads of the same name at once): this attachment, which is not
+                // saved, forgets the name, else its destructor deleted that file.
+                $this->filename = null;
+
                 throw new RuntimeException(Text::sprintf('Attachment %s already exists.', $this->filename_real));
             }
 

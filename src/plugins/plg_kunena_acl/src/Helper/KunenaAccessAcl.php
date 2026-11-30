@@ -22,6 +22,7 @@ use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Access\KunenaAccessAbstract;
 use Kunena\Forum\Libraries\Database\KunenaDatabaseObject;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
+use Kunena\Forum\Libraries\User\KunenaRankGroups;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
 /**
@@ -142,8 +143,11 @@ class KunenaAccessAcl extends KunenaAccessAbstract
 
         $user = KunenaUserHelper::get($userid);
 
-        // A special rank which was given to the user.
-        if ($user->rank && \in_array((int) $user->rank, array_map('intval', $special), true)) {
+        // A special rank which was given to the user, or else the rank of his Joomla user group (KunenaUser::getRank() shows that one):
+        // a member of the group "VIP" whose rank is VIP was refused the categories of the special rank VIP.
+        $given = (int) $user->rank ?: KunenaRankGroups::getRankIdForUser($userid);
+
+        if ($given && \in_array($given, array_map('intval', $special), true)) {
             return true;
         }
 

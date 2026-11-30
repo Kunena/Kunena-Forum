@@ -464,7 +464,9 @@ class UserController extends KunenaController
         $post_password  = $this->app->getInput()->post->get('password', '', 'raw');
         $post_password2 = $this->app->getInput()->post->get('password2', '', 'raw');
 
-        if (empty($post_password) || empty($post_password2)) {
+        // No new password: both fields empty. A password in one field only is a mismatch, as two different ones (it was dropped, and
+        // the page said that the profile was saved with the old password).
+        if ($post_password === '' && $post_password2 === '') {
             unset($post['password'], $post['password2']);
         } else {
             // If we have parameters from com_users, use those instead.

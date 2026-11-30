@@ -291,12 +291,15 @@ if ($this->topic->locked) {
                 <?php foreach ($paneTopics as $paneTopic) :
                     $current    = (int) $paneTopic->id === (int) $this->topic->id;
                     $lastAuthor = $paneTopic->getLastPostAuthor();
-                    $paneAvatar = $lastAuthor->getAvatarImage($this->ktemplate->params->get('avatarType'), 'thumb');
+                    // The avatars of the lists of topics only with "Show Avatar on Category View", as the other lists of the topics.
+                    $paneAvatar = $this->config->avatarOnCategory ? $lastAuthor->getAvatarImage($this->ktemplate->params->get('avatarType'), 'thumb') : '';
                     ?>
                     <li>
                         <a href="<?php echo $paneTopic->getUrl($this->category, true, $paneTopic->unread ? 'unread' : null); ?>"
                            class="agora-chat-topic<?php echo $current ? ' active' : ''; ?>"<?php echo $current ? ' aria-current="page"' : ''; ?>>
-                            <span class="agora-chat-topic-avatar" aria-hidden="true"><?php echo $paneAvatar; ?></span>
+                            <?php if ($paneAvatar) : ?>
+                                <span class="agora-chat-topic-avatar" aria-hidden="true"><?php echo $paneAvatar; ?></span>
+                            <?php endif; ?>
                             <span class="agora-chat-topic-text">
                                 <span class="agora-chat-topic-title"><?php echo $this->escape($paneTopic->subject); ?></span>
                                 <span class="agora-chat-topic-meta"><?php echo $this->escape($lastAuthor->getName('', false)) . ($this->config->postDateFormat != 'none' ? ' · ' . $paneTopic->getLastPostTime()->toKunena('config_postDateFormat') : ''); ?></span>

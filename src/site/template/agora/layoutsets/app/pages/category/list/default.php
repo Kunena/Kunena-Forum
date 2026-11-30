@@ -97,11 +97,14 @@ if ($me->exists()) {
             <ul>
                 <?php foreach ($latest as $topic) :
                     $author = $topic->getLastPostAuthor();
-                    $avatar = $author->getAvatarImage($template->params->get('avatarType'), 'thumb');
+                    // The avatars of the lists of topics only with "Show Avatar on Category View", as the other lists of the topics.
+                    $avatar = $config->avatarOnCategory ? $author->getAvatarImage($template->params->get('avatarType'), 'thumb') : '';
                     ?>
                     <li>
                         <a class="agora-home-item<?php echo $topic->unread ? ' agora-home-item-unread' : ''; ?>" href="<?php echo $topic->getUrl(null, true, 'last'); ?>">
-                            <span class="agora-home-avatar" aria-hidden="true"><?php echo $avatar; ?></span>
+                            <?php if ($avatar) : ?>
+                                <span class="agora-home-avatar" aria-hidden="true"><?php echo $avatar; ?></span>
+                            <?php endif; ?>
                             <span class="agora-home-text">
                                 <span><?php echo Text::sprintf('COM_KUNENA_TEMPLATE_AGORA_ACTIVITY_REPLY', '<b>' . $this->escape($author->getName('', false)) . '</b>', $this->escape($topic->subject)); ?></span>
                                 <span class="agora-home-meta"><?php echo $this->escape($topic->getCategory()->name) . ($config->postDateFormat != 'none' ? ' · ' . $topic->getLastPostTime()->toKunena('config_postDateFormat') : ''); ?></span>

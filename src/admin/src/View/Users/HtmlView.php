@@ -102,11 +102,16 @@ class HtmlView extends BaseHtmlView
             ->listCheck(true);
         $childBar->standardButton('trash', 'COM_KUNENA_TRASH_USERMESSAGES', 'users.trashusermessages')
             ->listCheck(true);
-        $childBar->standardButton('delete', 'JTOOLBAR_DELETE', 'users.remove')
+        // Asked first, as the other deletes of the backend: one click deleted the accounts of Joomla (with their data of the
+        // forum) or all their subscriptions, which cannot be undone.
+        $childBar->confirmButton('delete', 'JTOOLBAR_DELETE', 'users.remove')
+            ->message('JGLOBAL_CONFIRM_DELETE')
             ->listCheck(true);
-        $childBar->standardButton('delete', 'COM_KUNENA_REMOVE_CATSUBSCRIPTIONS', 'users.removecatsubscriptions')
+        $childBar->confirmButton('delete', 'COM_KUNENA_REMOVE_CATSUBSCRIPTIONS', 'users.removecatsubscriptions')
+            ->message('JGLOBAL_CONFIRM_DELETE')
             ->listCheck(true);
-        $childBar->standardButton('delete', 'COM_KUNENA_REMOVE_TOPICSUBSCRIPTIONS', 'users.removetopicsubscriptions')
+        $childBar->confirmButton('delete', 'COM_KUNENA_REMOVE_TOPICSUBSCRIPTIONS', 'users.removetopicsubscriptions')
+            ->message('JGLOBAL_CONFIRM_DELETE')
             ->listCheck(true);
 
         $childBar->popupButton('batch', 'COM_KUNENA_VIEW_USERS_TOOLBAR_ASSIGN_MODERATORS')

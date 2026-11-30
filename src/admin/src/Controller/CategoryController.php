@@ -429,6 +429,15 @@ class CategoryController extends KunenaController
         $this->app->setUserState('com_kunena.category_catid', 0);
 
         $this->internalSave();
+
+        // The category which was edited is checked in, as by "Save" and "Close" (as cancel() does it): the copy was checked in, and the
+        // category stayed checked out by the admin, so the other admins could not save, publish or order it.
+        $original = KunenaCategoryHelper::get($postCatid);
+
+        if ($postCatid && Session::checkToken('post') && $original->isAuthorised('admin') && !$original->isCheckedOut($this->me->userid)) {
+            $original->checkIn();
+        }
+
         $this->setRedirect(KunenaRoute::_($this->baseurl, false));
     }
 

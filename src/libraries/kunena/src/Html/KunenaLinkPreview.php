@@ -365,6 +365,13 @@ abstract class KunenaLinkPreview
 
         self::$fetches++;
 
+        // Failed until it is read: the headers of the other site are read without a limit of the whole time (the timeout of PHP is
+        // the wait for each part), so a site which sends them a byte at a time holds this request. The card was stored only after
+        // the fetch, so each visitor of the topic waited for the same site again; now the others get no card at once.
+        if ($cache) {
+            $cache->store(json_encode(['card' => null, 'time' => time()]), $hash);
+        }
+
         $card = null;
         $html = self::fetchPage($url, 2);
 

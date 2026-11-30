@@ -113,6 +113,27 @@ class KunenaUserHelperLastIdTest extends IntegrationTestCase implements DBTestIn
         return $old;
     }
 
+    /**
+     * "Total members" of the statistics counts the users as the user list shows them: without the Super Users when the forum hides
+     * them in the list (the count said one more than the list). The count of all the users (the dashboard of the backend) has them.
+     */
+    public function testTheMembersOfTheListLeaveOutTheHiddenSuperUsers(): void
+    {
+        (new ReflectionProperty(KunenaConfig::class, 'config'))->setValue(KunenaConfig::getInstance(), ['userlistCountUsers' => '0', 'superAdminUserlist' => 1]);
+        $this->insertRows('#__usergroups', [['id' => 8, 'parent_id' => 0, 'lft' => 1, 'rgt' => 2, 'title' => 'Super Users']]);
+        $this->insertRows('#__user_usergroup_map', [['user_id' => 60, 'group_id' => 8]]);
+
+        $database          = Factory::$database;
+        Factory::$database = $this->getDBDriver();
+
+        try {
+            $this->assertSame(1, KunenaUserHelper::getTotalCount(true), 'As the list: without the Super User.');
+            $this->assertSame(2, KunenaUserHelper::getTotalCount(), 'All the users.');
+        } finally {
+            Factory::$database = $database;
+        }
+    }
+
     public function testTheLatestMemberIsNotABlockedAccount(): void
     {
         // The count is the one of the setting (the blocked spammer is counted, as before).

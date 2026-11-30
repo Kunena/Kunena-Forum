@@ -502,15 +502,27 @@ abstract class KunenaUserHelper
     }
 
     /**
+     * The number of the users, as the configuration counts them.
+     *
+     * @param   bool  $asList  As the user list shows them: without the Super Users when the forum hides them in the list ("Total
+     *                         members" of the statistics said one more than its list). The dashboard of the backend counts them.
+     *
      * @return  integer
      *
      * @since   Kunena 6.0
      *
      * @throws  Exception
      */
-    public static function getTotalCount(): int
+    public static function getTotalCount(bool $asList = false): int
     {
-        if (self::$_total === null) {
+        $hidden = $asList && KunenaFactory::getConfig()->superAdminUserlist ? array_map('intval', Access::getUsersByGroup(8)) : [];
+        $key    = $hidden ? 'list' : 'all';
+
+        if (!\is_array(self::$_total)) {
+            self::$_total = [];
+        }
+
+        if (!isset(self::$_total[$key])) {
             $db     = Factory::getContainer()->get('DatabaseDriver');
             $config = KunenaFactory::getConfig();
 
@@ -528,16 +540,22 @@ abstract class KunenaUserHelper
             $query->select('COUNT(*)')
                 ->from($db->quoteName('#__users'))
                 ->where($where);
+
+            if ($hidden) {
+                $query->where($db->quoteName('id') . ' NOT IN (' . implode(',', $hidden) . ')');
+            }
+
             $db->setQuery($query);
+            self::$_total[$key] = 0;
 
             try {
-                self::$_total = (int) $db->loadResult();
+                self::$_total[$key] = (int) $db->loadResult();
             } catch (ExecutionFailureException $e) {
                 KunenaError::displayDatabaseError($e);
             }
         }
 
-        return (int) self::$_total;
+        return self::$_total[$key];
     }
 
     /**

@@ -408,7 +408,7 @@ class KunenaStatistics
     public function loadMemberCount(): void
     {
         if ($this->memberCount === null) {
-            $this->memberCount = KunenaUserHelper::getTotalCount();
+            $this->memberCount = KunenaUserHelper::getTotalCount(true);
         }
     }
 

@@ -285,12 +285,16 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
 
         $config = KunenaFactory::getConfig();
 
+        // The reason in the log of the task: the warning of the forum is shown in its debug mode only (and its text is not loaded
+        // here), so the failure of the task (the mail to the Super Users, every run) did not say why.
         if (!$config->email) {
             KunenaError::warning(Text::_('COM_KUNENA_EMAIL_DISABLED'));
+            $this->logTask(Text::_('PLG_TASK_SENDNOTIFICATIONSKUNENA_NO_EMAIL'), 'error');
 
             return Status::KNOCKOUT;
         } elseif (!MailHelper::isEmailAddress($config->email)) {
             KunenaError::warning(Text::_('COM_KUNENA_EMAIL_INVALID'));
+            $this->logTask(Text::sprintf('PLG_TASK_SENDNOTIFICATIONSKUNENA_EMAIL_INVALID', $config->email), 'error');
 
             return Status::KNOCKOUT;
         }

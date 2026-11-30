@@ -782,6 +782,12 @@ class UserController extends KunenaController
         $user->websitename = $input->$method->get('websitename', '', 'string');
         $websiteurl        = trim((string) $input->$method->get('websiteurl', '', 'string'));
 
+        // The address as the form shows it (getWebsiteURL() puts http:// before a stored address without one) is the stored one:
+        // a stored address of 44 to 50 characters was too long with it, and every save of the profile said so.
+        if ((string) $user->websiteurl !== '' && $websiteurl === $user->getWebsiteURL()) {
+            $websiteurl = (string) $user->websiteurl;
+        }
+
         // The address has 50 characters in the database: a longer one is not saved (a part of it would be a wrong link).
         if (mb_strlen($websiteurl) > 50) {
             $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_PROFILE_WEBSITE_TOO_LONG', 50), 'warning');

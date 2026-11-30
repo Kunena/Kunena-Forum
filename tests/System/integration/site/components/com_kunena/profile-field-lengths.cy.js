@@ -55,6 +55,22 @@ describe('Kunena profile: texts longer than their field', () => {
     });
   });
 
+  // A stored address without http:// (from an older version, or the backend) of 48 characters: the form shows it with http://
+  // (55 characters), and every save of the profile said that the address was too long.
+  it('saves the profile with a stored address which the form shows with http://', () => {
+    const stored = `www.example.com/${'a'.repeat(32)}`;
+
+    cy.task('queryDB', `UPDATE #__kunena_users SET websiteurl = '${stored}' WHERE userid = ${user.id}`);
+    cy.doFrontendLogin(user.name, user.password, false);
+    save({ websiteurl: `http://${stored}`, personalText: 'Saved with the old address' });
+    cy.visit(`${base}&view=user&layout=edit`);
+    cy.get('#system-message-container').should('not.contain', 'The address of the website is longer');
+    profile().then((row) => {
+      expect(row.personalText, 'the profile is saved').to.eq('Saved with the old address');
+      expect(row.websiteurl, 'the address').to.eq(stored);
+    });
+  });
+
   it('keeps the signature to its maximum length', () => {
     cy.doFrontendLogin(user.name, user.password, false);
     save({ signature: 'x'.repeat(200), personalText: 'Saved with a long signature' });

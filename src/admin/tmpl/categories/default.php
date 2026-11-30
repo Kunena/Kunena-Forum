@@ -90,7 +90,6 @@ if ($saveOrder) {
                         $img_yes = '<span class="icon-publish" aria-hidden="true"></span>';
 
                         foreach ($this->categories as $i => $item) :
-                            $orderkey               = array_search($item->id, $this->ordering[$item->parentid]);
                             $canEdit                = $this->me->isAdmin($item);
                             $canCheckin             = $this->user->authorise('core.admin', 'com_checkIn') || $item->checked_out == $this->user->id || $item->checked_out == 0;
                             $canEditOwn             = $canEdit;
@@ -138,8 +137,11 @@ if ($saveOrder) {
                                         <span class="icon-ellipsis-v"></span>
                                     </span>
                                     <?php if ($canChange && $saveOrder) : ?>
+                                        <?php // The ordering of the category (its place among its siblings in the database), as the lists of Joomla: the
+                                        // draggable script moves these values. The place on the page (from 0) was stored as the ordering, so a drag on
+                                        // the second page, or with a search, put the categories of this page before the others. ?>
                                         <label>
-                                            <input type="text" class="hidden" name="order[]" size="5" value="<?php echo $orderkey; ?>">
+                                            <input type="text" class="hidden" name="order[]" size="5" value="<?php echo (int) $item->ordering; ?>">
                                         </label>
                                     <?php endif; ?>
                                 </td>

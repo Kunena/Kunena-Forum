@@ -2068,6 +2068,11 @@ class KunenaUser
                 }
                 break;
             case 'private':
+                // Not to a user who is gone (deleted in Joomla): his posts keep his id, and the button opened a message to nobody.
+                if (!$this->exists()) {
+                    return false;
+                }
+
                 $pms = KunenaFactory::getPrivateMessaging();
 
                 if (empty($pms->showIcon($this->userid))) {

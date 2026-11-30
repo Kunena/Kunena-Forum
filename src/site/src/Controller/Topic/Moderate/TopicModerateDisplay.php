@@ -131,7 +131,9 @@ class TopicModerateDisplay extends KunenaControllerDisplay
 
         $template = KunenaTemplate::getInstance();
         $template->setCategoryIconset($this->topic->getCategory()->iconset);
-        $this->topicIcons = $template->getTopicIcons(false);
+        // With the icon of the topic chosen: the first icon (the default) was chosen, so every save of the page (a move, a new subject)
+        // gave the topic the default icon, and a solved topic lost its mark.
+        $this->topicIcons = $template->getTopicIcons(false, (int) $this->topic->icon_id);
 
         // Have a link to moderate user as well.
         if (isset($this->message)) {

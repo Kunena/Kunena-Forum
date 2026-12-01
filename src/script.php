@@ -57,7 +57,7 @@ return new class () implements ServiceProviderInterface {
                  * @var    string
                  * @since  6.0.0
                  */
-                protected $minimumJoomla = '6.2.1';
+                protected $minimumJoomla = '6.2.2';
 
                 /**
                  * List of supported versions. Newest version first!
@@ -118,8 +118,8 @@ return new class () implements ServiceProviderInterface {
                         '6.3' => '6.3.0-alpha1',
                         // Joomla 6.2.1 or later only: Kunena uses the svg-sanitize 1.1.1 of Joomla for the SVG avatars, and the
                         // earlier releases (6.0, 6.1, 6.2.0) ship an older one.
-                        '6.2' => '6.2.1',
-                        '0'   => '6.2.1',  // Preferred version
+                        '6.2' => '6.2.2',
+                        '0'   => '6.2.0',  // Preferred version
                     ],
                 ];
 

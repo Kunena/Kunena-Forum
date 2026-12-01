@@ -41,6 +41,22 @@ use Kunena\Forum\Libraries\User\KunenaUserName;
 class SearchModel extends KunenaModel
 {
     /**
+     * The number of different words and phrases which one search looks for.
+     *
+     * @var     integer
+     * @since   Kunena 8.0
+     */
+    public const int MAX_SEARCH_WORDS = 20;
+
+    /**
+     * The number of characters of a search which are looked at.
+     *
+     * @var     integer
+     * @since   Kunena 8.0
+     */
+    public const int MAX_SEARCH_LENGTH = 500;
+
+    /**
      * @var     mixed
      * @since   Kunena 6.0
      */
@@ -364,18 +380,41 @@ class SearchModel extends KunenaModel
         // A phrase in single quotes begins and ends at the border of a word: an apostrophe in a word (l'été, don't) opened a phrase,
         // and "don't won't" was searched as "don", "t won" and "t".
         $splitPattern = '/[\s,]*(?<![^\s,])\'([^\']+)\'(?![^\s,])[\s,]*|[\s,]*"([^"]+)"[\s,]*|[\s,]+/u';
-        $searchwords  = preg_split($splitPattern, $this->getState('searchwords'), 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+        // Not more text than a search needs: every word is a condition of the query (several scans of the text of every post),
+        // and a request with thousands of words kept the database busy for all the visitors, without an account.
+        $text        = StringHelper::substr((string) $this->getState('searchwords'), 0, self::MAX_SEARCH_LENGTH);
+        $searchwords = preg_split($splitPattern, $text, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
 
+        return self::limitWords($searchwords ?: []);
+    }
+
+    /**
+     * The words of a search: without the words of one letter, each word once, and not more than MAX_SEARCH_WORDS of them.
+     *
+     * @param   string[]  $words  The words and phrases of the search.
+     *
+     * @return  string[]
+     *
+     * @since   Kunena 8.0
+     */
+    public static function limitWords(array $words): array
+    {
         $result = [];
 
-        foreach ($searchwords as $word) {
+        foreach ($words as $word) {
+            $word = (string) $word;
+
             // Do not accept one letter strings
-            if (StringHelper::strlen($word) > 1) {
-                $result[] = $word;
+            if (StringHelper::strlen($word) > 1 && !isset($result[StringHelper::strtolower($word)])) {
+                $result[StringHelper::strtolower($word)] = $word;
+            }
+
+            if (\count($result) >= self::MAX_SEARCH_WORDS) {
+                break;
             }
         }
 
-        return $result;
+        return array_values($result);
     }
 
     /**

@@ -64,6 +64,27 @@ class KunenaControllerReadOnlyTest extends UnitTestCase
     {
         $source = Files::read('src/libraries/kunena/src/Controller/KunenaController.php');
 
-        $this->assertStringContainsString("if (\$this->config->readOnly && \\in_array(strtolower(\$task), \$this->readOnlyRefusedTasks, true)) {\n                    throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_WARNING_READONLY'), 403);", str_replace("\r\n", "\n", $source));
+        $this->assertStringContainsString("if (\$this->config->readOnly && \in_array(\$name, \$this->readOnlyRefusedTasks, true)) {
+                    throw new KunenaExceptionAuthorise(", $source);
+    }
+
+    /**
+     * "topic.post" runs the task post (the name after the dot), but the name with the view in front of it was compared with the
+     * lists: it was in none of them, so the read only mode did not stop it.
+     */
+    public function testTheRulesAreForTheNameOfTheTaskWhichIsRun(): void
+    {
+        $source = Files::read('src/libraries/kunena/src/Controller/KunenaController.php');
+
+        $this->assertSame(1, preg_match('/public function execute\(\$task\)\s*\{(.*?)
+    \}
+/s', $source, $m));
+
+        $name = strpos($m[1], "\$name = strtolower(\$dot ? substr((string) \$task, \$dot + 1) : (string) \$task);");
+        $this->assertIsInt($name);
+        $this->assertLessThan(strpos($m[1], '$this->config->readOnly'), $name);
+        $this->assertStringContainsString("if (\$name != 'display') {", $m[1]);
+        $this->assertStringContainsString('!$this->isRegOnlyGuestTask($name)', $m[1]);
+        $this->assertStringNotContainsString('strtolower($task), $this->readOnlyRefusedTasks', $m[1]);
     }
 }

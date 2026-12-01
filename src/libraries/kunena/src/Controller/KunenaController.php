@@ -299,22 +299,28 @@ class KunenaController extends BaseController
             $task = 'display';
         }
 
+        // The rules below are for the task which is run: "topic.post" runs post (executeTask() takes the name after the dot). The
+        // name with its view in front of it was compared with the lists, so "topic.post" was no refused task and the read only
+        // mode did not stop it.
+        $dot  = strpos((string) $task, '.');
+        $name = strtolower($dot ? substr((string) $task, $dot + 1) : (string) $task);
+
         $app          = Factory::getApplication();
         $this->format = $this->input->getWord('format', 'html');
 
         try {
-            if ($task != 'display') {
+            if ($name != 'display') {
                 // Make sure that Kunena is online before running any tasks (doesn't affect admins).
                 if (!KunenaForum::enabled(true)) {
                     throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_FORUM_IS_OFFLINE'), 503);
                 }
 
                 // If forum is for registered users only, prevent guests from accessing tasks.
-                if ($this->config->regOnly && !$this->me->exists() && !$this->isRegOnlyGuestTask($task)) {
+                if ($this->config->regOnly && !$this->me->exists() && !$this->isRegOnlyGuestTask($name)) {
                     throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_LOGIN_NOTIFICATION'), 403);
                 }
 
-                if ($this->config->readOnly && \in_array(strtolower($task), $this->readOnlyRefusedTasks, true)) {
+                if ($this->config->readOnly && \in_array($name, $this->readOnlyRefusedTasks, true)) {
                     throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_WARNING_READONLY'), 403);
                 }
             }

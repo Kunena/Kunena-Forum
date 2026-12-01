@@ -33,6 +33,7 @@ use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Access\KunenaFinderAccess;
 use Kunena\Forum\Libraries\Error\KunenaError;
 use Kunena\Forum\Libraries\Event\KunenaBeforeDeleteEvent;
+use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
@@ -724,6 +725,17 @@ final class Kunena extends Adapter implements SubscriberInterface
         // The view level which only the users who may read the category have (getAccessLevel()).
         $item->access = $this->getAccessLevel($item->catid);
 
+        // A forum for its registered users only: not with a level which the guests have (the level of a public category showed
+        // the posts to the guests in Smart Search). After the setting is changed the index is built again.
+        if (self::forRegisteredOnly()) {
+            $item->access = KunenaFinderAccess::withoutGuests(
+                (int) $item->access,
+                (array) $this->viewLevels,
+                (array) ($this->userGroups['parents'] ?? []),
+                (int) ComponentHelper::getParams('com_users')->get('guest_usergroup', 1)
+            );
+        }
+
         // Set the item type.
         $item->type_id = $this->type_id;
 
@@ -965,6 +977,20 @@ final class Kunena extends Adapter implements SubscriberInterface
     }
 
     /**
+     * Is the forum for its registered users only (the setting "Registered Users Only")?
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    private static function forRegisteredOnly(): bool
+    {
+        $config = KunenaFactory::getConfig();
+
+        return isset($config->regOnly) && (bool) $config->regOnly;
+    }
+
+    /**
      * Method to retrieve the access level of the category
      *
      * @param   int $catid The id of the category
@@ -993,7 +1019,7 @@ final class Kunena extends Adapter implements SubscriberInterface
 
         // The user groups of the site, for a category of a user group: their tree, and the groups of the administrators, who read
         // every category.
-        if ($category->accesstype === 'joomla.group' && $this->userGroups === \null) {
+        if (($category->accesstype === 'joomla.group' || self::forRegisteredOnly()) && $this->userGroups === \null) {
             $db   = $this->getDatabase();
             $rows = $db->setQuery($db->createQuery()->select($db->quoteName(['id', 'parent_id']))->from($db->quoteName('#__usergroups')))->loadObjectList();
 

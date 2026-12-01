@@ -145,4 +145,69 @@ abstract class KunenaFinderAccess
 
         return $best;
     }
+
+    /**
+     * The view level of an item of a forum which is for its registered users only: a level which the guests have would show
+     * the item to them in Smart Search (the forum itself asks them to log in). A level of everybody (the group Public is in it)
+     * becomes the narrowest level which the registered users have and the guests have not; another level which the guests have
+     * becomes nobody. A level which the guests do not have stays.
+     *
+     * @param   integer  $level       The view level of the item.
+     * @param   array    $levels      All view levels of the site: id => list of the groups of the level.
+     * @param   array    $parents     The parent of each user group: id => id of its parent.
+     * @param   integer  $guestGroup  The user group of the guests (the option of the users of Joomla).
+     * @param   integer  $registered  The user group of the registered users.
+     *
+     * @return  integer  The id of a view level, or NOBODY.
+     *
+     * @since   Kunena 8.0
+     */
+    public static function withoutGuests(int $level, array $levels, array $parents, int $guestGroup, int $registered = 2): int
+    {
+        // A group and the groups above it: a user has the levels of his group and of the groups above it.
+        $line = static function (int $group) use ($parents): array {
+            $found = [];
+
+            for ($depth = 0; $group > 0 && !isset($found[$group]) && $depth < 100; $depth++) {
+                $found[$group] = true;
+                $group         = (int) ($parents[$group] ?? 0);
+            }
+
+            return $found;
+        };
+
+        $guests = $line($guestGroup) + [1 => true];
+        $groups = array_map('intval', (array) ($levels[$level] ?? []));
+
+        if (!$groups || !array_intersect_key(array_flip($groups), $guests)) {
+            return isset($levels[$level]) ? $level : self::NOBODY;
+        }
+
+        // Not a level of everybody: its other groups are not all the registered users.
+        if (!\in_array(1, $groups, true)) {
+            return self::NOBODY;
+        }
+
+        $members = $line($registered);
+        $best    = self::NOBODY;
+        $rank    = null;
+
+        foreach ($levels as $id => $levelGroups) {
+            $levelGroups = array_map('intval', (array) $levelGroups);
+            $flipped     = array_flip($levelGroups);
+
+            if (!$levelGroups || array_intersect_key($flipped, $guests) || !array_intersect_key($flipped, $members)) {
+                continue;
+            }
+
+            $candidate = [\count($levelGroups), (int) $id];
+
+            if ($rank === null || $candidate < $rank) {
+                $rank = $candidate;
+                $best = (int) $id;
+            }
+        }
+
+        return $best;
+    }
 }

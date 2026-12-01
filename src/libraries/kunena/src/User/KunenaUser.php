@@ -1323,7 +1323,7 @@ class KunenaUser
                 $url  = KunenaTemplate::getInstance()->getRankPath($rank->rankImage, true);
                 $size = self::rankImageSizeAttributes(JPATH_SITE . '/media/kunena/ranks/' . $rank->rankImage);
 
-                return '<img loading=lazy src="' . $url . '"' . $size . ' alt="' . htmlspecialchars(Text::_($rank->rankTitle), ENT_QUOTES, 'UTF-8') . '" />';
+                return '<img loading=lazy src="' . htmlspecialchars((string) $url, ENT_QUOTES, 'UTF-8') . '"' . $size . ' alt="' . htmlspecialchars(Text::_($rank->rankTitle), ENT_QUOTES, 'UTF-8') . '" />';
             }
 
             if ($this->_config->rankImages == 2) {
@@ -1334,7 +1334,7 @@ class KunenaUser
                 $url  = KunenaTemplate::getInstance()->getRankPath($rank->rankImage, true);
                 $size = self::rankImageSizeAttributes(JPATH_SITE . '/media/kunena/ranks/' . $rank->rankImage);
 
-                return '<img loading=lazy src="' . $url . '"' . $size . ' alt="' . htmlspecialchars(Text::_($rank->rankTitle), ENT_QUOTES, 'UTF-8') . '" /><br>
+                return '<img loading=lazy src="' . htmlspecialchars((string) $url, ENT_QUOTES, 'UTF-8') . '"' . $size . ' alt="' . htmlspecialchars(Text::_($rank->rankTitle), ENT_QUOTES, 'UTF-8') . '" /><br>
 				<span class="ranksusergroups">' . self::getUserGroup($this->userid) . '</span>';
             }
 

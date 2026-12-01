@@ -93,7 +93,9 @@ class RankController extends AdminController
         }
 
         $rankTitle   = $this->app->getInput()->getString('rankTitle');
-        $rankImage   = basename((string) $this->app->getInput()->getString('rankImage'));
+        // The name of a file of the folder of the ranks: letters, digits, spaces, dots, dashes and brackets. A quote in it closed the
+        // src of the image of the rank on every page which shows the rank.
+        $rankImage   = (string) preg_replace('/[^\w\-. ()]/u', '', basename((string) $this->app->getInput()->getString('rankImage')));
         $rankSpecial = $this->app->getInput()->getInt('rankSpecial', 0);
         $rankMin     = $this->app->getInput()->getInt('rankMin');
         $rankid      = $this->app->getInput()->getInt('rankid', 0);

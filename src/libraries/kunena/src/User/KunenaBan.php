@@ -678,6 +678,25 @@ class KunenaBan
     }
 
     /**
+     * Did the ban itself block the account of Joomla? Not when the account was blocked already at that time (the note
+     * "blockedByForum" of the ban is 0 then). A ban without the note is of before it was kept: it counts as a block of the forum.
+     *
+     * @param   mixed  $params  The parameters of the ban (an array, or the JSON text of the table).
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    public static function forumBlocked(mixed $params): bool
+    {
+        if (\is_string($params)) {
+            $params = json_decode($params, true);
+        }
+
+        return !\is_array($params) || !isset($params['blockedByForum']) || (int) $params['blockedByForum'] === 1;
+    }
+
+    /**
      * Was the ban, as it is stored now (before the save of the changes), a block which is in force? Then the forum blocked the
      * account of Joomla, and the end of the block unblocks it.
      *
@@ -896,13 +915,21 @@ class KunenaBan
             $blocks    = $this->isEnabled() && (int) $this->blocked === 1;
             $blockedBy = !$isnew && $this->wasBlocking();
 
+            // Whether this ban blocked the account is kept with the ban: an account which was blocked already (by an
+            // administrator, or a registration which waits for its activation) was unblocked when the block of the forum
+            // ended, though the forum had never blocked it. A ban of before this was kept has no note: it unblocks as before.
             if ($blocks && !$user->block) {
                 $user->block = 1;
                 $user->save();
-            } elseif (!$blocks && $blockedBy && $user->block) {
+                $this->params['blockedByForum'] = 1;
+            } elseif ($blocks && !isset($this->params['blockedByForum'])) {
+                $this->params['blockedByForum'] = 0;
+            } elseif (!$blocks && $blockedBy && $user->block && self::forumBlocked($this->params)) {
                 $user->block = 0;
                 $user->save();
             }
+
+            $table->params = json_encode($this->params);
 
             // Change user state also in #__kunena_users
             $profile         = KunenaFactory::getUser($this->userid);

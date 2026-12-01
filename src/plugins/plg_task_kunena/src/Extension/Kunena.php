@@ -43,6 +43,7 @@ use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageSchedule;
 use Kunena\Forum\Libraries\Path\KunenaPath;
 use Kunena\Forum\Libraries\Upload\KunenaUpload;
+use Kunena\Forum\Libraries\User\KunenaBan;
 
 /**
  * A task plugin.
@@ -162,7 +163,9 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
                 if (!$bannedAgain) {
                     // Unblock user in Joomla
                     $user = Factory::getContainer()->get(UserFactoryInterface::class)->loadUserById($ban->userid);
-                    if ($user && $user->block) {
+                    // Only when the ban itself blocked the account: one which an administrator had blocked before the ban (or
+                    // a registration which waits for its activation) stays blocked.
+                    if ($user && $user->block && KunenaBan::forumBlocked($ban->params ?? null)) {
                         $user->block = 0;
                         $user->save();
                     }

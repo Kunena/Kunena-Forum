@@ -30,6 +30,7 @@ use Kunena\Forum\Libraries\Access\KunenaAccess;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Integration\KunenaActivity;
+use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
 /**
  * @package  Easysocial
@@ -231,8 +232,12 @@ class KunenaActivityEasySocial extends KunenaActivity
 
         $result = [];
 
+        // Only who may read the message: in a category where the users see only their own topics, a follower of the category
+        // was told about the replies in the topics of the others (the e-mails of the forum leave him out, see KunenaMessage).
+        $ownOnly = (bool) $message->getCategory()->params->get('ownTopicsOnly');
+
         foreach ($subscribers as $subscriber) {
-            if ($subscriber->id) {
+            if ($subscriber->id && (!$ownOnly || $message->isAuthorised('read', KunenaUserHelper::get((int) $subscriber->id)))) {
                 $result[] = $subscriber->id;
             }
         }

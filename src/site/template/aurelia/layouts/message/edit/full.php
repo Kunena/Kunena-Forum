@@ -106,7 +106,7 @@ if ($me->canDoCaptcha() && KunenaConfig::getInstance()->quickReply) {
                 <label class="form-label" for="subject">
                     <?php echo Text::_('COM_KUNENA_GEN_SUBJECT'); ?>:
                 </label>
-                <input type="text" id="subject" name="subject" class="form-control" maxlength="<?php echo $template->params->get('SubjectLengthMessage'); ?>"
+                <input type="text" id="subject" name="subject" class="form-control" maxlength="<?php echo (int) $template->params->get('SubjectLengthMessage') ?: ''; ?>"
                     <?php echo (!$config->allowChangeSubject && !$me->isModerator($category)) ? 'disabled' : ''; ?>
                     value="<?php echo $message->displayField('subject'); ?>" />
             </div>
@@ -158,6 +158,6 @@ if ($me->canDoCaptcha() && KunenaConfig::getInstance()->quickReply) {
             <input type="reset" name="reset" class="btn btn-outline-primary border" value="<?php echo ' ' . Text::_('COM_KUNENA_CANCEL') . ' '; ?>" data-bs-toggle="tooltip" title="<?php echo Text::_('COM_KUNENA_EDITOR_HELPLINE_CANCEL'); ?>" />
         </div>
         <input type="hidden" id="kurl_emojis" name="kurl_emojis" value="<?php echo KunenaRoute::_('index.php?option=com_kunena&view=topic&layout=listemoji&format=raw') ?>" />
-        <input type="hidden" id="kemojis_allowed" name="kemojis_allowed" value="<?php echo $template->params->get('disableEmoticons', '0'); ?>" />
+        <input type="hidden" id="kemojis_allowed" name="kemojis_allowed" value="<?php echo (int) $template->params->get('disableEmoticons', '0'); ?>" />
     </form>
 </div>

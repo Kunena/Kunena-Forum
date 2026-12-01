@@ -108,6 +108,10 @@ class KunenaTopic extends KunenaDatabaseObject
      * inactivity (NotHold, NotInactive), as the form of the vote, which needs the reply: the form showed only the results there,
      * a request was counted all the same.
      *
+     * The poll is not read through the shadow of a moved topic either (poll.read has NotMoved): the shadow stays in the old
+     * category with the poll of the topic, and showed the poll, its results and its voters to the readers of that category
+     * after the topic went to a category they may not read.
+     *
      * @var     array
      * @since   Kunena 6.0
      */
@@ -128,7 +132,7 @@ class KunenaTopic extends KunenaDatabaseObject
         'lock'                        => ['Read'],
         'status'                      => ['Read', 'NotMoved'],
         'rate'                        => ['Read', 'Unlocked'],
-        'poll.read'                   => ['Read', 'Poll'],
+        'poll.read'                   => ['Read', 'NotMoved', 'Poll'],
         'poll.create'                 => ['Own'],
         'poll.edit'                   => ['Read', 'Own', 'NoVotes'],
         'poll.delete'                 => ['Read', 'Own', 'Poll'],

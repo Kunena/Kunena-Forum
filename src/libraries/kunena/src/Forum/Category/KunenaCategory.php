@@ -1086,7 +1086,10 @@ class KunenaCategory extends KunenaDatabaseObject
         }
 
         // A category without a set of topic icons (the column is empty) uses the default set: the pages and the icons need a name.
-        if (empty($this->iconset)) {
+        // The name of one folder of media/kunena/topic_icons, nothing else: the name is a part of paths and of the address of the
+        // images of the topics, and an administrator of one category saved a text with a quote in it, which closed the src of
+        // the image for every reader of the list (the form offers the folders, the save took any text).
+        if (empty($this->iconset) || preg_match('/^[\w\-]+$/D', (string) $this->iconset) !== 1) {
             $this->iconset = 'default';
         }
 

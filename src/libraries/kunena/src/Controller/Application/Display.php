@@ -392,8 +392,11 @@ class Display extends KunenaControllerDisplay
             . Text::_('COM_KUNENA') . '</a>';
 
         if (trim($templateText)) {
-            $credits .= ' :: <a href ="' . $templateLink . '" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">'
-                . $templateText . ' ' . $templateName . '</a>';
+            // The three settings of the template are text and an address, not HTML: they were put in the page as they are,
+            // on every page of the forum. A link which is no http address (javascript:) is left out.
+            $safeLink = preg_match('#^https?://#i', trim($templateLink)) === 1 ? trim($templateLink) : '#';
+            $credits .= ' :: <a href ="' . htmlspecialchars($safeLink, ENT_QUOTES, 'UTF-8') . '" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">'
+                . htmlspecialchars($templateText . ' ' . $templateName, ENT_QUOTES, 'UTF-8') . '</a>';
         }
 
         $credits .= '</div>';

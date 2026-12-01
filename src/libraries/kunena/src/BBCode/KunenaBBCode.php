@@ -820,8 +820,9 @@ class KunenaBBCode extends BBCode
 
         }
 
-        // Auto-linking has been disabled.
-        return $text;
+        // Auto-linking has been disabled. The address is text of the message, not HTML (it may hold a quote): where the parser
+        // put it in an attribute after a cut of the text, it closed the attribute.
+        return htmlspecialchars((string) $text, ENT_QUOTES, 'UTF-8', false);
     }
 }
 
@@ -2619,7 +2620,7 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
             $url_parsed = parse_url($url);
 
             if (\is_array($url_parsed) && \in_array(strtolower($url_parsed['host'] ?? ''), ['soundcloud.com', 'www.soundcloud.com'], true)) {
-                return '<iframe allowtransparency="true" width="100%" height="350" style="border: 0" src="https://w.soundcloud.com/player/?url=' . $content . '&amp;auto_play=false&amp;visual=true"></iframe><br />';
+                return '<iframe allowtransparency="true" width="100%" height="350" style="border: 0" src="https://w.soundcloud.com/player/?url=' . rawurlencode(html_entity_decode($url, ENT_QUOTES, 'UTF-8')) . '&amp;auto_play=false&amp;visual=true"></iframe><br />';
             }
 
             // Another address (a short link, another host): as a link. The post lost it.

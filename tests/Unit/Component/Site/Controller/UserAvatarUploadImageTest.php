@@ -42,7 +42,7 @@ class UserAvatarUploadImageTest extends UnitTestCase
 
         $this->assertNotFalse($check);
         $this->assertStringContainsString("stripos((string) \$info['mime'], 'image/') !== 0", $branch);
-        $this->assertStringContainsString('KunenaImage::canDecode((int) $info[0], (int) $info[1])', $branch);
+        $this->assertStringContainsString('KunenaImage::canDecode((int) $info[0], (int) $info[1], (string) $uploadFile)', $branch);
         // The old avatar goes in storeNewAvatar(), after the new one is written (AvatarWrittenBeforeDeleteTest).
         $this->assertLessThan(strpos($branch, '$this->storeNewAvatar($user, $extension, '), $check);
         $this->assertStringContainsString("\nCOM_KUNENA_UPLOAD_ERROR_AVATAR_NOT_IMAGE = \"", Files::read('src/site/language/en-GB/com_kunena.ini'));

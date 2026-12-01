@@ -1717,7 +1717,7 @@ class UserController extends KunenaController
                         throw new RuntimeException(Text::_('COM_KUNENA_UPLOAD_ERROR_AVATAR_NOT_IMAGE'), 400);
                     }
 
-                    if (!KunenaImage::canDecode((int) $info[0], (int) $info[1])) {
+                    if (!KunenaImage::canDecode((int) $info[0], (int) $info[1], (string) $uploadFile)) {
                         File::delete($uploadFile);
 
                         throw new RuntimeException(Text::_('COM_KUNENA_UPLOAD_ERROR_IMAGE_TOO_MANY_PIXELS'), 400);

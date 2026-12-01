@@ -1050,7 +1050,7 @@ class TopicController extends KunenaController
 
                     // A picture whose pixels do not fit in the memory of PHP is not decoded (it ended the request in a fatal
                     // error, a picture of a few KB can have very many pixels): the file is removed.
-                    if (!KunenaImage::canDecode((int) $imageInfo->width, (int) $imageInfo->height)) {
+                    if (!KunenaImage::canDecode((int) $imageInfo->width, (int) $imageInfo->height, (string) $uploadFile)) {
                         @unlink($uploadFile);
 
                         throw new RuntimeException(Text::_('COM_KUNENA_UPLOAD_ERROR_IMAGE_TOO_MANY_PIXELS'), 400);

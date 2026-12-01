@@ -1430,7 +1430,7 @@ class KunenaAttachment extends KunenaDatabaseObject
                 }
 
                 // A picture whose pixels do not fit in the memory of PHP is no attachment (decoded, it ended the request).
-                if (!KunenaImage::canDecode((int) $imageInfo->width, (int) $imageInfo->height)) {
+                if (!KunenaImage::canDecode((int) $imageInfo->width, (int) $imageInfo->height, (string) $stored)) {
                     @unlink($stored);
 
                     return false;

@@ -42,11 +42,16 @@ class KunenaImage extends Image
      *
      * @since   Kunena 8.0
      */
-    public static function canDecode(int $width, int $height): bool
+    public static function canDecode(int $width, int $height, ?string $file = null): bool
     {
         if ($width < 1 || $height < 1) {
             return false;
         }
+
+        // A picture which is turned or mirrored after it is decoded (the orientation of its EXIF data) needs the memory of the
+        // copies too: 12 bytes for a pixel, not 5. Such a picture passed the check, the turn went over the memory limit of PHP
+        // (a fatal error), and every page which showed the avatar failed for every visitor, again on each visit.
+        $perPixel = $file !== null && self::isTurned($file) ? 12.0 : 5.0;
 
         $limit = trim((string) \ini_get('memory_limit'));
         $bytes = (float) $limit;
@@ -67,7 +72,27 @@ class KunenaImage extends Image
             return (float) $width * $height <= 100000000;
         }
 
-        return memory_get_usage() + 5.0 * $width * $height + 16 * 1024 * 1024 < $bytes;
+        return memory_get_usage() + $perPixel * $width * $height + 16 * 1024 * 1024 < $bytes;
+    }
+
+    /**
+     * Does the file say (EXIF orientation of a JPEG) that it is to be turned or mirrored when it is shown?
+     *
+     * @param   string  $file  The path of the picture.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    public static function isTurned(string $file): bool
+    {
+        if (!\function_exists('exif_read_data') || !is_file($file) || @exif_imagetype($file) !== IMAGETYPE_JPEG) {
+            return false;
+        }
+
+        $exif = @exif_read_data($file);
+
+        return \is_array($exif) && isset($exif['Orientation']) && (int) $exif['Orientation'] >= 2 && (int) $exif['Orientation'] <= 8;
     }
 
     /**

@@ -63,7 +63,7 @@ class KunenaImageHelper
         }
 
         // A picture whose pixels do not fit in the memory of PHP is not decoded (it ended the request in a fatal error).
-        if (!KunenaImage::canDecode((int) $info->width, (int) $info->height)) {
+        if (!KunenaImage::canDecode((int) $info->width, (int) $info->height, (string) $file)) {
             throw new Exception(Text::_('COM_KUNENA_UPLOAD_ERROR_IMAGE_TOO_MANY_PIXELS'));
         }
 

@@ -135,6 +135,13 @@ class KunenaActivityCommunity extends KunenaActivity
      */
     protected function getAccess($category): int
     {
+        // Private (not in the stream) for a category where the users see only their own topics (a helpdesk: its access level
+        // says who may open the category, not who may read a topic), and for a category which is unpublished or is in an
+        // unpublished one. The stream showed the tickets of such a category, with their text, to every member or visitor.
+        if (self::hiddenFromStream($category)) {
+            return 40;
+        }
+
         $levelGroups = [];
 
         if ($category->accesstype === 'joomla.level') {
@@ -376,11 +383,74 @@ class KunenaActivityCommunity extends KunenaActivity
     }
 
     /**
-     * @param   KunenaTopic  $target  The topic which was deleted.
+     * @param   mixed  $message  The message which was deleted or which waits for approval again.
      *
      * @return  void
      *
-     * @since   Kunena 6.0
+     * @since   Kunena 8.0
+     */
+    public function onAfterDelete($message): void
+    {
+        if (!\is_object($message) || empty($message->thread)) {
+            return;
+        }
+
+        // A post which is deleted or waits for approval again leaves the stream. The activities are kept by the id of the topic
+        // (see onAfterPost(), onAfterReply()), so the ones of the other replies of the topic go with it: the stream kept the text
+        // of a post which a moderator had removed.
+        CFactory::load('libraries', 'activities');
+
+        if (empty($message->parent)) {
+            CActivityStream::remove('kunena.thread.post', (int) $message->thread);
+        }
+
+        CActivityStream::remove('kunena.thread.reply', (int) $message->thread);
+    }
+
+    /**
+     * Is the category one whose posts are not for the stream: the users see only their own topics there, or it is unpublished
+     * (itself, or a category above it)?
+     *
+     * @param   mixed  $category  The category.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    public static function hiddenFromStream($category): bool
+    {
+        if (!\is_object($category)) {
+            return true;
+        }
+
+        $params = $category->params ?? null;
+        $params = $params instanceof Registry ? $params : new Registry($params);
+
+        if ($params->get('ownTopicsOnly')) {
+            return true;
+        }
+
+        for ($current = $category, $depth = 0; \is_object($current) && $depth < 100; $depth++) {
+            if (isset($current->published) && (int) $current->published !== 1) {
+                return true;
+            }
+
+            $current = method_exists($current, 'getParent') ? $current->getParent() : null;
+
+            if (!\is_object($current) || (method_exists($current, 'exists') && !$current->exists())) {
+                break;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * @param   KunenaTopic  $target  The topic which was removed for ever.
+     *
+     * @return  void
+     *
+     * @since   Kunena 5.0
      */
     public function onAfterDeleteTopic($target): void
     {

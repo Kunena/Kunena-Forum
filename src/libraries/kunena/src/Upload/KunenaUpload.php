@@ -44,7 +44,7 @@ class KunenaUpload
      * @var     string[]
      * @since   Kunena 8.0
      */
-    protected const array FORBIDDEN = ['php', 'php3', 'php4', 'php5', 'php7', 'php8', 'phtml', 'phar', 'pht', 'inc', 'cgi', 'pl', 'py', 'sh', 'shtml', 'exe', 'bat', 'cmd', 'com', 'js', 'html', 'htm', 'xhtml', 'svg', 'htaccess', 'ini'];
+    protected const array FORBIDDEN = ['php', 'php3', 'php4', 'php5', 'php7', 'php8', 'phtml', 'phar', 'pht', 'inc', 'cgi', 'pl', 'py', 'sh', 'shtml', 'exe', 'bat', 'cmd', 'com', 'js', 'html', 'htm', 'xhtml', 'svg', 'htaccess', 'ini', 'xht', 'xml', 'xsl', 'svgz', 'shtm', 'asp', 'aspx', 'jsp', 'jspx', 'mjs', 'htc'];
 
     /**
      * @var     array
@@ -76,10 +76,11 @@ class KunenaUpload
                 continue;
             }
 
-            // A type of a script is never allowed, also as the last part of a type with several parts (tar.php).
+            // A type of a script is never allowed, as any part of a type with several parts (tar.php, and php.txt too: the file
+            // is stored as name.php.txt, which a server that maps .php by an extension anywhere in the name runs).
             $parts = explode('.', strtolower($ext));
 
-            if (\in_array(end($parts), self::FORBIDDEN, true)) {
+            if (array_intersect($parts, self::FORBIDDEN)) {
                 continue;
             }
 

@@ -385,11 +385,15 @@ class KunenaTemplate
         if ($view == 'com_kunena' && $this->app->isClient('site')) {
             // Set active class on menu item alias.
             if ($this->config->activeMenuItem) {
-                $id = htmlspecialchars($this->config->activeMenuItem, ENT_COMPAT, 'UTF-8');
+                // The selector as a JavaScript text (JSON, with the quotes and the tags as codes): it stood between single
+                // quotes with only the double quote encoded, so a single quote in the setting ended the text and the rest ran
+                // as script on every page of the forum.
+                $id = json_encode((string) $this->config->activeMenuItem, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE);
                 $this->addScriptDeclaration(
                     "
 					document.addEventListener('DOMContentLoaded', () => {
-						let activeMenuItem = document.querySelector('" . $id . "');
+						let activeMenuItem = null;
+						try { activeMenuItem = document.querySelector(" . $id . "); } catch (e) { activeMenuItem = null; }
 						if (activeMenuItem) {
 							activeMenuItem.classList.add('active');
 						}

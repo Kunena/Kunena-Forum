@@ -389,7 +389,7 @@ class UserItem extends KunenaLayout
                 (int) $profileUser->userid,
                 $profileUser->exists(),
                 $profileUser->isAdmin(),
-                (bool) $profileUser->isModerator(),
+                $profileUser->isModeratorAnywhere(),
                 $this->me->isAdmin()
             );
             $warnings = ($myProfile || $canWarn) ? KunenaUserWarnings::getWarnings((int) $profileUser->userid) : [];

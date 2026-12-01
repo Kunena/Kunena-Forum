@@ -1220,7 +1220,8 @@ class UserController extends KunenaController
             (int) $user->userid,
             $user->exists(),
             $user->isAdmin(),
-            (bool) $user->isModerator(),
+            // A moderator or administrator of any category, not only a global one: a moderator of one category warned (and so banned) the others.
+            $user->isModeratorAnywhere(),
             $this->me->isAdmin()
         );
 
@@ -1301,7 +1302,8 @@ class UserController extends KunenaController
             (int) $user->userid,
             $user->exists(),
             $user->isAdmin(),
-            (bool) $user->isModerator(),
+            // A moderator or administrator of any category, not only a global one: a moderator of one category warned (and so banned) the others.
+            $user->isModeratorAnywhere(),
             $this->me->isAdmin()
         );
 

@@ -333,7 +333,9 @@ class KunenaBan
             throw new KunenaException(Text::sprintf('COM_KUNENA_LIB_USER_BAN_ERROR_ADMIN', $user->getName()));
         }
 
-        if ($user->isModerator() && !$me->isAdmin()) {
+        // A moderator or administrator of any category, not only a global one: a moderator of one category banned (with warnings
+        // which reach the limit) the moderators of the others.
+        if ($user->isModeratorAnywhere() && !$me->isAdmin()) {
             throw new KunenaException(Text::sprintf('COM_KUNENA_LIB_USER_BAN_ERROR_MODERATOR', $user->getName()));
         }
 

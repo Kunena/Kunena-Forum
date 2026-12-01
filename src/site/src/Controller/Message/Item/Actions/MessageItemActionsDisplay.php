@@ -633,7 +633,7 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
                 (int) $author->userid,
                 $author->exists(),
                 $author->isAdmin(),
-                (bool) $author->isModerator(),
+                $author->isModeratorAnywhere(),
                 $me->isAdmin()
             )
         ) {

@@ -680,7 +680,9 @@ final class Kunena extends Adapter implements SubscriberInterface
             $subject = $this->getThreadSubject($message->thread);
         }
 
-        $item->title = $subject;
+        // The title as text: the results of Smart Search print it as it is (HTML), and the subject of a post is what its
+        // author typed, so a subject with a tag ran as script on the page of the results.
+        $item->title = htmlspecialchars((string) $subject, ENT_QUOTES, 'UTF-8');
 
         // Build the necessary url, route, path and alias information.
         // The url is the key of the item in the index: the one of the adapter, which remove() looks for when a message is deleted.

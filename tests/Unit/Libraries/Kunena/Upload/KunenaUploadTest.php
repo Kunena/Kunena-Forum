@@ -14,6 +14,7 @@ namespace Kunena\Tests\Unit\Libraries\Kunena\Upload;
 
 use Joomla\CMS\Factory;
 use Kunena\Forum\Libraries\Upload\KunenaUpload;
+use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use ReflectionProperty;
 
@@ -140,16 +141,72 @@ class KunenaUploadTest extends UnitTestCase
         $this->assertNotSame($name, $this->protectedName('file.png', secret: 'other-secret'));
     }
 
-    public function testProtectedFilenameIsLowercaseHexOf64Characters(): void
+    public function testProtectedFilenameIsTheOwnerAndLowercaseHexOf64Characters(): void
     {
-        $this->assertMatchesRegularExpression('/^[0-9a-f]{64}$/', $this->protectedName('File.PNG'));
+        $this->assertMatchesRegularExpression('/^u[0-9a-f]{16}-[0-9a-f]{64}$/', $this->protectedName('File.PNG'));
     }
 
     public function testProtectedFilenameIsHmacKeyedWithTheSecret(): void
     {
         $message = 'kunena-upload|4:file|2:42|32:' . self::TOKEN . '|3:png';
+        $owner   = 'u' . substr(hash_hmac('sha256', 'kunena-upload-owner|42', self::SECRET), 0, 16);
 
-        $this->assertSame(hash_hmac('sha256', $message, self::SECRET), $this->protectedName('file.png'));
+        $this->assertSame($owner . '-' . hash_hmac('sha256', $message, self::SECRET), $this->protectedName('file.png'));
+    }
+
+    /**
+     * An upload which never finishes leaves its temporary file: no limit counted those files, so one request for each new
+     * file name filled the disk. The files of a user start with the same text (whatever his session), and they are counted.
+     */
+    public function testTheUnfinishedUploadsOfAnOwnerAreCountedAndTheOldOnesRemoved(): void
+    {
+        $folder = sys_get_temp_dir() . '/kunena-unfinished-' . bin2hex(random_bytes(4));
+        mkdir($folder);
+        $now = time();
+
+        foreach (['uabc-1' => 0, 'uabc-2' => 10, 'uabc-old' => 7200, 'uother-1' => 0, 'guest-1' => 0] as $name => $age) {
+            file_put_contents($folder . '/' . $name, 'x');
+            touch($folder . '/' . $name, $now - $age);
+        }
+
+        try {
+            $this->assertSame(2, KunenaUpload::unfinished($folder, 'uabc', $now), 'The two which are still written to.');
+            $this->assertFileDoesNotExist($folder . '/uabc-old', 'One which was not written to for an hour is removed.');
+            $this->assertFileExists($folder . '/uother-1', 'The files of another user are left alone.');
+            $this->assertSame(1, KunenaUpload::unfinished($folder, 'guest', $now));
+            $this->assertSame(0, KunenaUpload::unfinished($folder . '/none', 'uabc', $now));
+        } finally {
+            array_map('unlink', glob($folder . '/*') ?: []);
+            rmdir($folder);
+        }
+    }
+
+    public function testANewUploadIsRefusedOverTheLimitOfUnfinishedOnes(): void
+    {
+        $source = Files::read('src/libraries/kunena/src/Upload/KunenaUpload.php');
+
+        $this->assertStringContainsString("if (!\$options['chunkStart'] && !is_file(\$outFile)) {", $source);
+        $this->assertStringContainsString('if (self::unfinished($folder, $owner, time()) >= $limit) {', $source);
+        $this->assertSame(10, KunenaUpload::MAX_UNFINISHED);
+        $this->assertGreaterThan(KunenaUpload::MAX_UNFINISHED, KunenaUpload::MAX_UNFINISHED_GUESTS);
+    }
+
+    /**
+     * A forbidden type as any part of a type of several parts: "php.txt" was allowed (only the last part was looked at), and a
+     * file is stored as name.php.txt then.
+     */
+    public function testAForbiddenTypeIsRefusedAsAnyPartOfAType(): void
+    {
+        $upload = self::bare(KunenaUpload::class);
+        $upload->addExtensions(['php.txt', 'phtml.zip', 'tar.php', 'tar.gz', 'png', 'PHP.jpg']);
+        $types = array_map('strtolower', self::validExtensions($upload));
+
+        $this->assertNotContains('.php.txt', $types);
+        $this->assertNotContains('.phtml.zip', $types);
+        $this->assertNotContains('.tar.php', $types);
+        $this->assertNotContains('.php.jpg', $types);
+        $this->assertContains('.tar.gz', $types);
+        $this->assertContains('.png', $types);
     }
 
     public function testProtectedFilenameIsNoLongerMd5(): void

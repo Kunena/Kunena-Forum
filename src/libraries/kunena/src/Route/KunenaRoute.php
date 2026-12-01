@@ -808,6 +808,22 @@ abstract class KunenaRoute
     }
 
     /**
+     * The scheme, the host and the port of the site, for the links of an e-mail: the address of the site in the configuration of
+     * Joomla (live_site) when it is set, the host of the request otherwise (as Joomla does for its own e-mails). The host of
+     * the request is what the visitor sent: on a server which gives every host name to the site, the link in the e-mails to the
+     * subscribers pointed where the author of a post chose. A site on such a server sets its address in the configuration.
+     *
+     * @return  string
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    public static function siteHost(): string
+    {
+        return KunenaSiteHost::of((string) Factory::getApplication()->get('live_site', ''), Uri::getInstance()->toString(['scheme', 'host', 'port']));
+    }
+
+    /**
      * @return  void
      *
      * @since   Kunena 6.0

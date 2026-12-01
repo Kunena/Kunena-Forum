@@ -20,7 +20,6 @@ use Joomla\CMS\Event\Content\ContentPrepareEvent;
 use Joomla\CMS\Factory;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Plugin\PluginHelper;
-use Joomla\CMS\Uri\Uri;
 use Joomla\Database\Exception\ExecutionFailureException;
 use Joomla\Event\Dispatcher;
 use Joomla\Registry\Registry;
@@ -30,6 +29,7 @@ use Kunena\Forum\Libraries\Error\KunenaError;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Image\KunenaImage;
 use Kunena\Forum\Libraries\Profiler\KunenaProfiler;
+use Kunena\Forum\Libraries\Route\KunenaRoute;
 use stdClass;
 
 /**
@@ -197,7 +197,7 @@ abstract class KunenaParser
         // A message in an e-mail: an address of the site without its host (an emoticon, the profile of a mention, a link of the
         // router) points nowhere in a mail program, the emoticons were broken images and the mentions dead links.
         if ($context === 'subscription') {
-            $txt = self::absoluteUrls((string) $txt, Uri::getInstance()->toString(['scheme', 'host', 'port']));
+            $txt = self::absoluteUrls((string) $txt, KunenaRoute::siteHost());
         }
 
         KunenaProfiler::getInstance() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;

@@ -15,6 +15,7 @@ namespace Kunena\Forum\Site;
 
 \defined('_JEXEC') or die();
 
+use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Uri\Uri;
@@ -24,7 +25,7 @@ use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 $config            = KunenaConfig::getInstance();
 $author            = $this->message->getAuthor();
 $subject           = $this->message->subject ? $this->message->subject : $this->message->getTopic()->subject;
-$this->messageLink = ($this->messageUrl ?? '') ?: Uri::getInstance()->toString(array('scheme', 'host', 'port')) . $this->message->getUrl(null, false);
+$this->messageLink = ($this->messageUrl ?? '') ?: KunenaRoute::siteHost() . $this->message->getUrl(null, false);
 if (PHP_SAPI === 'cli') {
     $liveSite   = trim((string) Factory::getApplication()->get('live_site', ''));
     $headerBase = $liveSite !== ''

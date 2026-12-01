@@ -21,7 +21,6 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Mail\MailerFactoryInterface;
 use Joomla\CMS\Mail\MailHelper;
 use Joomla\CMS\Plugin\PluginHelper;
-use Joomla\CMS\Uri\Uri;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
@@ -512,7 +511,7 @@ abstract class KunenaDigest
 
         try {
             $config = KunenaFactory::getConfig();
-            $base   = rtrim(Uri::getInstance()->toString(['scheme', 'host', 'port']), '/');
+            $base   = rtrim(KunenaRoute::siteHost(), '/');
             $escape = static fn (string $text): string => htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
             $count  = array_sum(array_map('count', $topics));
             $body   = '<p>' . Text::plural('COM_KUNENA_DIGEST_INTRO', $count, $escape((string) $config->boardTitle)) . '</p>';

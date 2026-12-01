@@ -19,10 +19,11 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Uri\Uri;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Html\KunenaParser;
+use Kunena\Forum\Libraries\Route\KunenaRoute;
 
 $config            = KunenaConfig::getInstance();
 $user              = $this->message->getAuthor();
-$this->messageLink = Uri::getInstance()->toString(['scheme', 'host', 'port']) . $this->message->getUrl(null, false);
+$this->messageLink = KunenaRoute::siteHost() . $this->message->getUrl(null, false);
 
 // The address of the site for the header image: from the command line (a queued mail) there is no request to take it from,
 // so the live site of the configuration is used when it is set.
@@ -176,7 +177,7 @@ if (!$config->plainEmail) :
                             <br/>
                             <div><?php echo Text::_('COM_KUNENA_REPORT_POST_MESSAGE'); ?></div>
                             <hr/>
-                            <div><?php echo KunenaParser::absoluteUrls((string) $this->message->displayField('message'), Uri::getInstance()->toString(['scheme', 'host', 'port'])); ?></div>
+                            <div><?php echo KunenaParser::absoluteUrls((string) $this->message->displayField('message'), KunenaRoute::siteHost()); ?></div>
                         </td>
                     </tr>
 

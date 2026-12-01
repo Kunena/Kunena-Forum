@@ -54,6 +54,12 @@ trait ForumOpenTrait
             throw new NotAllowed(Text::_('COM_KUNENA_LOGIN_NOTIFICATION'), 403);
         }
 
+        // The model and the view are those of the controller, never those a request names: the controller of Joomla reads
+        // "model" and "view" from the request, and a name of a list of the backend (the mail queue, the trash, the log) loaded
+        // that model, which has no check of what the reader may see (the routes are open to guests by default).
+        $this->input->set('model', null);
+        $this->input->set('view', null);
+
         return parent::execute($task);
     }
 }

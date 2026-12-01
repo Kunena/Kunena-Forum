@@ -693,7 +693,10 @@ class UserController extends KunenaController
     {
         $input  = $this->app->getInput();
         $method = $input->getMethod();
-        $user   = KunenaFactory::getUser($input->$method->get('userid', 0, 'int'));
+        // The user whose right to be edited save() has checked, not the user id of the form read once more: save() reads it from
+        // the request and this read it from the POST fields only, so where the two differ (a cookie named userid, on a server
+        // which puts the cookies in the request variables) the socials and the avatar of another user were changed.
+        $user   = KunenaFactory::getUser((int) $this->user->id);
 
         if ($this->config->signature) {
             $signature = $input->$method->get('signature', '', 'raw');

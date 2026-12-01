@@ -30,6 +30,7 @@ use Kunena\Forum\Libraries\Event\KunenaGetPrivateEvent;
 use Kunena\Forum\Libraries\Event\KunenaUserTabsEvent;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
+use Kunena\Forum\Libraries\User\KunenaUserName;
 use Kunena\Forum\Plugin\Kunena\Inbox\Helper\InboxAttachments;
 use Kunena\Forum\Plugin\Kunena\Inbox\Helper\InboxHelper;
 use Kunena\Forum\Plugin\Kunena\Inbox\Helper\KunenaPrivateInbox;
@@ -197,6 +198,34 @@ class Inbox extends CMSPlugin implements SubscriberInterface, DatabaseAwareInter
     }
 
     /**
+     * The user with this name, by the name which the forum shows of its users (the login name only on a forum which shows the
+     * login names). The typed name was looked up as a login name on every forum: on a forum which shows the real names the
+     * answers told whether a login name exists, whose it is and whether it is one of the staff. A name which several users have
+     * is nobody: a message does not go to the first of them.
+     *
+     * @param   string  $name  The name which was typed.
+     *
+     * @return  integer  The id of the user, or 0.
+     *
+     * @since   Kunena 8.0
+     */
+    private function findByShownName(string $name): int
+    {
+        if ($name === '') {
+            return 0;
+        }
+
+        $db    = Factory::getContainer()->get('DatabaseDriver');
+        $query = $db->createQuery()
+            ->select($db->quoteName('a.id'))
+            ->from($db->quoteName('#__users', 'a'))
+            ->where(KunenaUserName::getSearchCondition($name, 'a', true));
+        $ids = (array) $db->setQuery($query, 0, 2)->loadColumn();
+
+        return \count($ids) === 1 ? (int) $ids[0] : 0;
+    }
+
+    /**
      * The requests of the inbox page (com_ajax).
      *
      * @param   AjaxEvent  $event  The event instance
@@ -265,13 +294,7 @@ class Inbox extends CMSPlugin implements SubscriberInterface, DatabaseAwareInter
                 }
 
                 if (!$replyTo && !$toId) {
-                    $db    = Factory::getContainer()->get('DatabaseDriver');
-                    $query = $db->createQuery()
-                        ->select($db->quoteName('id'))
-                        ->from($db->quoteName('#__users'))
-                        ->where($db->quoteName('username') . ' = :name')
-                        ->bind(':name', $username);
-                    $toId = (int) $db->setQuery($query)->loadResult();
+                    $toId = $this->findByShownName($username);
 
                     if (!$toId) {
                         throw new RuntimeException(Text::_('PLG_KUNENA_INBOX_ERROR_RECIPIENT'));
@@ -296,14 +319,7 @@ class Inbox extends CMSPlugin implements SubscriberInterface, DatabaseAwareInter
                 $target = $input->getInt('id', 0);
 
                 if (!$target) {
-                    $db    = Factory::getContainer()->get('DatabaseDriver');
-                    $name  = trim($input->getString('to', ''));
-                    $query = $db->createQuery()
-                        ->select($db->quoteName('id'))
-                        ->from($db->quoteName('#__users'))
-                        ->where($db->quoteName('username') . ' = :name')
-                        ->bind(':name', $name);
-                    $target = (int) $db->setQuery($query)->loadResult();
+                    $target = $this->findByShownName(trim($input->getString('to', '')));
                 }
 
                 InboxHelper::block($userid, $target);

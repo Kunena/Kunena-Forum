@@ -77,6 +77,22 @@ class Reports extends CMSPlugin implements SubscriberInterface, DatabaseAwareInt
     }
 
     /**
+     * Does this report bring the number of users who reported the post to the number which holds it?
+     *
+     * @param   integer  $before     The number of reporters before this report.
+     * @param   integer  $after      The number with the user of this report.
+     * @param   integer  $threshold  The number of reporters which holds a post (0: never).
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    public static function reachesThreshold(int $before, int $after, int $threshold): bool
+    {
+        return $threshold > 0 && $before < $threshold && $after >= $threshold;
+    }
+
+    /**
      * A user reports a post: a topic in the category of the reports (a second report of the post is a reply in that topic).
      *
      * @param   GenericEvent  $event  The event instance
@@ -142,12 +158,16 @@ class Reports extends CMSPlugin implements SubscriberInterface, DatabaseAwareInt
 
             // The users who reported the post: a post which enough different users report is held for review.
             $reporters                          = $this->getReporters($db, (int) $message->id);
+            $before                             = \count($reporters);
             $reporters[(int) $reporter->userid] = (int) $reporter->userid;
 
             // A moderator of the category is not held, as a global moderator is not: isModerator() without the category asked
             // only for a global moderator, and the posts of the moderators of the category were held.
             $threshold = (int) $this->params->get('holdThreshold', 0);
-            $hold      = $threshold > 0 && \count($reporters) >= $threshold && (int) $message->hold === 0
+            // Held by the report which reaches the number, not by the ones after it: the list of the reporters stays when a
+            // moderator approves the post, so one more report (also of a user who had reported it) held the post again after
+            // every approval.
+            $hold      = self::reachesThreshold($before, \count($reporters), $threshold) && (int) $message->hold === 0
                 && (int) $message->id !== (int) $topic->first_post_id && !$author->isModerator($message->getCategory());
 
             if ($hold) {

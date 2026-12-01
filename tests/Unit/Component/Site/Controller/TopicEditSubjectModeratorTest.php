@@ -26,7 +26,7 @@ class TopicEditSubjectModeratorTest extends UnitTestCase
     {
         $source = Files::read('src/site/src/Controllers/TopicController.php');
 
-        $this->assertStringContainsString('$topic->first_post_userid == $message->userid || $this->me->isModerator($topic->getCategory()))) {', $source);
-        $this->assertStringNotContainsString('$topic->first_post_userid == $message->userid || $this->me->isModerator())) {', $source);
+        $this->assertStringContainsString('$this->config->allowChangeSubject && $startedTopic || $this->me->isModerator($topic->getCategory()))) {', $source);
+        $this->assertStringNotContainsString('$startedTopic || $this->me->isModerator())) {', $source);
     }
 }

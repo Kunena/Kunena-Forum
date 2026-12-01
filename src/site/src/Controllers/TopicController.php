@@ -2149,9 +2149,14 @@ class TopicController extends KunenaController
         // The subject of the topic which the edit gives (as below): it may not be the subject of another topic either, when the
         // subjects are unique. The rule was for a new topic only, and its subject was changed to the one of another topic after.
         $newSubject = trim((string) ($fields['subject'] ?? ''));
-        $renames    = $topic->first_post_id == $message->id
+
+        // The starter of the topic, taken before the message is made anonymous below: an anonymous message has user 0, as has a
+        // topic which a guest or an anonymous user started, so the author of a reply who made it anonymous in his edit was
+        // "the starter" of such a topic and renamed it (0 == 0). A guest starts no topic he may rename (as in newReply()).
+        $startedTopic = (int) $message->userid > 0 && (int) $topic->first_post_userid === (int) $message->userid;
+        $renames      = $topic->first_post_id == $message->id
             || $newSubject !== trim((string) $message->subject)
-            && ($this->config->allowChangeSubject && $topic->first_post_userid == $message->userid || $this->me->isModerator($topic->getCategory()));
+            && ($this->config->allowChangeSubject && $startedTopic || $this->me->isModerator($topic->getCategory()));
 
         if ($this->config->uniqueTopicSubject && $renames && mb_strtolower($newSubject) !== mb_strtolower(trim((string) $topic->subject))) {
             $own = KunenaCategoryHelper::getOwnTopicsOnlyWhere($this->me, 'a.category_id', 'a.first_post_userid');
@@ -2239,7 +2244,7 @@ class TopicController extends KunenaController
         $subjectChanged = trim((string) $message->subject) !== trim($oldSubject);
 
         // A moderator of the category too (as the post of a reply takes it): only the global moderators were.
-        if ($topic->first_post_id == $message->id || $subjectChanged && ($this->config->allowChangeSubject && $topic->first_post_userid == $message->userid || $this->me->isModerator($topic->getCategory()))) {
+        if ($topic->first_post_id == $message->id || $subjectChanged && ($this->config->allowChangeSubject && $startedTopic || $this->me->isModerator($topic->getCategory()))) {
             $topic->subject = $fields['subject'];
         }
 

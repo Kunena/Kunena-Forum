@@ -93,6 +93,70 @@ class PluginsController extends AdminController
     }
 
     /**
+     * Only the plugins of Kunena, and never a delete. The tasks give the ids of the request to the model of the plugin manager
+     * of Joomla: the list shows the plugins of Kunena only, but the tasks took the id of any extension, so a manager of the
+     * forum switched off (or on, reordered, checked in) plugins of the whole site which he may not open in Joomla itself.
+     *
+     * @param   string  $task  The task.
+     *
+     * @return  mixed
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    public function execute($task)
+    {
+        $ids  = ArrayHelper::toInteger((array) $this->input->get('cid', [], 'array'));
+        $name = strtolower((string) (strpos((string) $task, '.') !== false ? substr((string) $task, strrpos((string) $task, '.') + 1) : $task));
+
+        if ($name === 'delete' || !self::allKunenaPlugins($ids, $ids ? $this->kunenaPluginIds($ids) : [])) {
+            $this->app->enqueueMessage(Text::_('JLIB_APPLICATION_ERROR_ACCESS_FORBIDDEN'), 'error');
+            $this->setRedirect(Route::_('index.php?option=' . $this->option . '&view=' . $this->viewList, false));
+
+            return false;
+        }
+
+        return parent::execute($task);
+    }
+
+    /**
+     * Are all the ids of the request plugins of Kunena?
+     *
+     * @param   int[]  $ids     The ids of the request.
+     * @param   int[]  $kunena  Those of them which are plugins of Kunena.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    public static function allKunenaPlugins(array $ids, array $kunena): bool
+    {
+        return !array_diff(array_map('intval', $ids), array_map('intval', $kunena));
+    }
+
+    /**
+     * Those of the ids which are plugins of Kunena (the condition of the list, see PluginsModel::getListQuery()).
+     *
+     * @param   int[]  $ids  The ids of extensions.
+     *
+     * @return  int[]
+     *
+     * @since   Kunena 8.0
+     */
+    protected function kunenaPluginIds(array $ids): array
+    {
+        $db    = Factory::getContainer()->get('DatabaseDriver');
+        $query = $db->createQuery()
+            ->select($db->quoteName('extension_id'))
+            ->from($db->quoteName('#__extensions'))
+            ->where($db->quoteName('type') . ' = ' . $db->quote('plugin'))
+            ->where('(' . $db->quoteName('folder') . ' = ' . $db->quote('kunena') . ' OR ' . $db->quoteName('element') . ' LIKE ' . $db->quote('%kunena%') . ')')
+            ->where($db->quoteName('extension_id') . ' IN (' . implode(',', array_map('intval', $ids)) . ')');
+
+        return array_map('intval', (array) $db->setQuery($query)->loadColumn());
+    }
+
+    /**
      * Method to publish a list of items
      *
      * @return  void

@@ -734,10 +734,10 @@ class TemplateController extends FormController
      */
     protected function isSafeFilename($filename, string $extension): bool
     {
+        // One name and one extension (custom.scss): a name with more of them (x.php.scss) was written into a folder which the
+        // web server serves, and a server that maps .php by an extension anywhere in the name runs such a file.
         return \is_string($filename)
-            && $filename !== ''
-            && strpbrk($filename, '/' . \chr(92)) === false
-            && strtolower(File::getExt($filename)) === $extension;
+            && preg_match('/^[\w\-]+\.' . preg_quote($extension, '/') . '$/Di', $filename) === 1;
     }
 
     /**

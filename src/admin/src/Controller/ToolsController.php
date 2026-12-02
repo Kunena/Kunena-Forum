@@ -313,6 +313,13 @@ class ToolsController extends FormController
             return;
         }
 
+        if (!$this->app->getIdentity()->authorise('core.admin', 'com_kunena')) {
+            $this->app->enqueueMessage(Text::_('JERROR_ALERTNOAUTHOR'), 'error');
+            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+
+            return;
+        }
+
         if ($userAdd) {
             // Create a SELECT query to get the users that need to be added
             $selectQuery = $db->createQuery();
@@ -1064,6 +1071,13 @@ class ToolsController extends FormController
             return;
         }
 
+        if (!$this->app->getIdentity()->authorise('core.admin', 'com_kunena')) {
+            $this->app->enqueueMessage(Text::_('JERROR_ALERTNOAUTHOR'), 'error');
+            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+
+            return;
+        }
+
         $db     = Factory::getContainer()->get('DatabaseDriver');
 
         $query = 'SHOW COLUMNS FROM ' . $db->quoteName('#__kunena_users') . " LIKE 'language';";
@@ -1105,6 +1119,13 @@ class ToolsController extends FormController
     {
         if (!Session::checkToken('request')) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_ERROR_TOKEN'), 'error');
+            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+
+            return;
+        }
+
+        if (!$this->app->getIdentity()->authorise('core.admin', 'com_kunena')) {
+            $this->app->enqueueMessage(Text::_('JERROR_ALERTNOAUTHOR'), 'error');
             $this->setRedirect(KunenaRoute::_($this->baseurl, false));
 
             return;
@@ -1274,6 +1295,13 @@ class ToolsController extends FormController
             return;
         }
 
+        if (!$this->app->getIdentity()->authorise('core.admin', 'com_kunena')) {
+            $this->app->enqueueMessage(Text::_('JERROR_ALERTNOAUTHOR'), 'error');
+            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+
+            return;
+        }
+
         if (!PluginHelper::isEnabled('system', 'modifysocials')) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_TOOLS_SOCIALS_PLUGIN_MODIFYSOCIALS_PLUGIN_NOT_ENABLED'), 'message');
             $this->app->redirect(KunenaRoute::_($this->baseurl, false));
@@ -1321,6 +1349,13 @@ class ToolsController extends FormController
         if (!Session::checkToken('request')) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_ERROR_TOKEN'), 'error');
             $this->app->redirect(KunenaRoute::_($this->baseurl, false));
+
+            return;
+        }
+
+        if (!$this->app->getIdentity()->authorise('core.admin', 'com_kunena')) {
+            $this->app->enqueueMessage(Text::_('JERROR_ALERTNOAUTHOR'), 'error');
+            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
 
             return;
         }

@@ -22,6 +22,7 @@ use CNotificationLibrary;
 use CParameter;
 use CUserPoints;
 use Exception;
+use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Uri\Uri;
@@ -33,7 +34,9 @@ use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Libraries\Html\KunenaParser;
 use Kunena\Forum\Libraries\Integration\KunenaActivity;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
+use Kunena\Forum\Libraries\User\KunenaUserIgnore;
 use stdClass;
+use Throwable;
 
 /**
  * Class KunenaActivityCommunity
@@ -315,6 +318,13 @@ class KunenaActivityCommunity extends KunenaActivity
      */
     public function onAfterThankyou(int $actor, int $target, KunenaMessage $message): void
     {
+        if ($actor <= 0 || $target <= 0 || $actor === $target || !$this->markThankedOnce($actor, (int) $message->id)) {
+            return;
+        }
+
+        $actorId  = $actor;
+        $targetId = $target;
+
         CFactory::load('libraries', 'userpoints');
         CUserPoints::assignPoint('com_kunena.thread.thankyou', $target);
 
@@ -333,16 +343,18 @@ class KunenaActivityCommunity extends KunenaActivity
         $params->set('actor', $actor->getDisplayName()); // Actor in the stream
         $params->set('actor_url', 'index.php?option=com_community&view=profile&userid=' . $actor->id); // Actor Link
 
-        // Finally, send notifications
-        CNotificationLibrary::add(
-            'kunena_thankyou',
-            $actor->id,
-            $target->id,
-            Text::sprintf('PLG_KUNENA_COMMUNITY_ACTIVITY_THANKYOU_TITLE_ACT'),
-            Text::sprintf('PLG_KUNENA_COMMUNITY_ACTIVITY_THANKYOU_TEXT'),
-            '',
-            $params
-        );
+        // Finally, send notifications (skip if the author ignores the actor)
+        if (!KunenaUserIgnore::isIgnoring($targetId, $actorId)) {
+            CNotificationLibrary::add(
+                'kunena_thankyou',
+                $actor->id,
+                $target->id,
+                Text::sprintf('PLG_KUNENA_COMMUNITY_ACTIVITY_THANKYOU_TITLE_ACT'),
+                Text::sprintf('PLG_KUNENA_COMMUNITY_ACTIVITY_THANKYOU_TEXT'),
+                '',
+                $params
+            );
+        }
 
         $act          = new stdClass();
         $act->cmd     = 'wall.write';
@@ -405,6 +417,70 @@ class KunenaActivityCommunity extends KunenaActivity
         }
 
         CActivityStream::remove('kunena.thread.reply', (int) $message->thread);
+    }
+
+    /**
+     * Remove stale activity stream entries when a post is edited (including redacted or made anonymous).
+     *
+     * @param   mixed  $message  The edited message.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    public function onAfterEdit($message): void
+    {
+        $this->onAfterDelete($message);
+    }
+
+    /**
+     * Record a thankyou for (actor, messageId) once so toggling thankyou/unthankyou cannot farm points or flood notifications.
+     *
+     * @param   int  $actor      The user giving thanks.
+     * @param   int  $messageId  The thanked message id.
+     *
+     * @return  boolean  True if this is the first thankyou recorded for this pair.
+     *
+     * @since   Kunena 8.0
+     */
+    protected function markThankedOnce(int $actor, int $messageId): bool
+    {
+        if ($actor <= 0 || $messageId <= 0) {
+            return false;
+        }
+
+        $key = 'thankyou_' . $actor . '_' . $messageId;
+
+        try {
+            $container = Factory::getContainer();
+
+            if ($container->has(CacheControllerFactoryInterface::class)) {
+                $cache = $container->get(CacheControllerFactoryInterface::class)->createCacheController(
+                    'output',
+                    ['defaultgroup' => 'kunena_community_thankyou', 'caching' => true, 'lifetime' => 525600]
+                );
+
+                if ($cache->get($key)) {
+                    return false;
+                }
+
+                $cache->store('1', $key);
+
+                return true;
+            }
+        } catch (Throwable $e) {
+            // Fall through to per-request deduplication if cache is unavailable.
+        }
+
+        static $seen = [];
+
+        if (isset($seen[$key])) {
+            return false;
+        }
+
+        $seen[$key] = true;
+
+        return true;
     }
 
     /**

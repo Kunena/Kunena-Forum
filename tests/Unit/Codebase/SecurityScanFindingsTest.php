@@ -270,4 +270,27 @@ class SecurityScanFindingsTest extends UnitTestCase
         $this->assertStringContainsString('new_rows.append(("new", n, "-", "-", "new issue"))', $source);
         $this->assertStringNotContainsString("f\"# Issue #{issue['number']}: {issue['title']}\"", $source);
     }
+
+    /** C11, C13: JomSocial thankyou deduplication, ignore-list check, and edit stream cleanup. */
+    public function testJomSocialThankyouDeduplicatesAndRespectsIgnoreList(): void
+    {
+        $community = Files::read('src/plugins/plg_kunena_community/src/Helper/KunenaActivityCommunity.php');
+
+        $this->assertStringContainsString('!KunenaUserIgnore::isIgnoring($targetId, $actorId)', $community);
+        $this->assertStringContainsString('!$this->markThankedOnce($actor, (int) $message->id)', $community);
+        $this->assertStringContainsString('public function onAfterEdit($message): void', $community);
+    }
+
+    /** C12: Remaining legacy ToolsController tasks require core.admin. */
+    public function testToolsControllerLegacyTasksRequireCoreAdmin(): void
+    {
+        $tools = str_replace("\r\n", "\n", Files::read('src/admin/src/Controller/ToolsController.php'));
+
+        foreach (['syncUsers', 'setupcolumnlanguage', 'setupsocials', 'modifysocials', 'deletesocials'] as $method) {
+            $pos = strpos($tools, "public function {$method}(");
+            $this->assertNotFalse($pos, "{$method} should exist in ToolsController");
+            $snippet = substr($tools, $pos, 800);
+            $this->assertStringContainsString("authorise('core.admin', 'com_kunena')", $snippet, "{$method} must check core.admin");
+        }
+    }
 }

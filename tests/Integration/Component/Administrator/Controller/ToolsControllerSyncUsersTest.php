@@ -119,13 +119,14 @@ class ToolsControllerSyncUsersTest extends IntegrationTestCase implements DBTest
         $application->setDispatcher(new Dispatcher());
         $application->setSession($session);
         $application->setContainer($container);
-        // The administrator 1, who may delete the users of Joomla (or not), and is no super user.
+        // The administrator 1 of the forum, who may delete the users of Joomla (or not), and is no super user.
         $me = new class () extends User {
             public ?\Closure $may = null;
 
             public function authorise($action, $assetname = null)
             {
-                return $action === 'core.delete' && $assetname === 'com_users' && ($this->may)();
+                return ($action === 'core.admin' && $assetname === 'com_kunena')
+                    || ($action === 'core.delete' && $assetname === 'com_users' && ($this->may)());
             }
         };
         $me->id  = 1;

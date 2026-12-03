@@ -99,7 +99,13 @@ class ToolsControllerSetupSocialsTest extends IntegrationTestCase implements DBT
         $application->setDispatcher(new Dispatcher());
         $application->setSession($session);
         $application->setContainer($container);
-        $application->loadIdentity(new User());
+        // An administrator of the forum: the tool is for them only.
+        $application->loadIdentity(new class () extends User {
+            public function authorise($action, $assetname = null)
+            {
+                return $action === 'core.admin' && $assetname === 'com_kunena';
+            }
+        });
         (new ReflectionProperty(AdministratorApplication::class, 'name'))->setValue($application, 'administrator');
         (new ReflectionProperty(AdministratorApplication::class, 'config'))->setValue($application, new Registry(['secret' => 'secret']));
         (new ReflectionProperty(AdministratorApplication::class, 'language'))->setValue($application, $language);

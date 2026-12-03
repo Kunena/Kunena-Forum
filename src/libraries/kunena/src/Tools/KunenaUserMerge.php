@@ -68,6 +68,7 @@ class KunenaUserMerge
         ['#__kunena_rate', 'userid', 'topic_id'],
         ['#__kunena_reactions', 'user_id', 'message_id'],
         ['#__kunena_thankyou', 'userid', 'postid'],
+        ['#__kunena_thankyou_rewards', 'user_id', 'message_id'],
         ['#__kunena_user_categories', 'user_id', 'category_id'],
         ['#__kunena_user_follow', 'user_id', 'followed_id'],
         ['#__kunena_user_follow', 'followed_id', 'user_id'],

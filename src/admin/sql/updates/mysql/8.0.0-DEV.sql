@@ -165,3 +165,14 @@ ALTER TABLE `#__kunena_topics` ADD COLUMN `language` varchar(7) NOT NULL DEFAULT
 ALTER TABLE `#__kunena_topics` ADD INDEX `language` (`language`);
 -- The choice of the age and the birthdate of a profile: a forum installed with 7.1 had no column, and every save of a profile was an error.
 ALTER TABLE `#__kunena_users` ADD COLUMN `displayAgeBirthdate` tinyint(1) NOT NULL default '1' AFTER `showOnline`;
+-- The thank yous which were rewarded by an integration (points, a notification): once per user and message, also when the thank you is taken back and given again. The thank yous of before count as rewarded.
+CREATE TABLE IF NOT EXISTS `#__kunena_thankyou_rewards` (
+    `message_id` int(11) NOT NULL,
+    `user_id`    int(11) NOT NULL,
+    PRIMARY KEY (`message_id`, `user_id`),
+    KEY `user_id` (`user_id`)
+)
+    ENGINE = InnoDB
+    DEFAULT CHARSET = utf8mb4
+    DEFAULT COLLATE = utf8mb4_unicode_ci;
+INSERT IGNORE INTO `#__kunena_thankyou_rewards` (`message_id`, `user_id`) SELECT `postid`, `userid` FROM `#__kunena_thankyou`;

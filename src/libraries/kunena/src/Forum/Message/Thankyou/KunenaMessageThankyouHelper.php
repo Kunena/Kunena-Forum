@@ -407,6 +407,39 @@ abstract class KunenaMessageThankyouHelper
     }
 
     /**
+     * May an integration reward this thank you (points, a notification)? Once per user and message: the record stays when the thank
+     * you is taken back, so giving it again is not rewarded a second time.
+     *
+     * @param   int  $userid     The user who thanks.
+     * @param   int  $messageId  The message.
+     *
+     * @return  boolean  True the first time only.
+     *
+     * @since   Kunena 8.0
+     */
+    public static function claimReward(int $userid, int $messageId): bool
+    {
+        if ($userid <= 0 || $messageId <= 0) {
+            return false;
+        }
+
+        $db = Factory::getContainer()->get('DatabaseDriver');
+
+        // One statement: of two requests at once, the key lets only one add the row.
+        $query = 'INSERT IGNORE INTO ' . $db->quoteName('#__kunena_thankyou_rewards')
+            . ' (' . $db->quoteName('message_id') . ', ' . $db->quoteName('user_id') . ') VALUES (' . $messageId . ', ' . $userid . ')';
+
+        try {
+            $db->setQuery($query)->execute();
+        } catch (ExecutionFailureException $e) {
+            // Not recorded: no reward, as it could be given without end. The thank you itself is saved.
+            return false;
+        }
+
+        return $db->getAffectedRows() > 0;
+    }
+
+    /**
      * Recount thank yous is null.
      *
      * @return  boolean|integer  Number of rows is successful, false on error.

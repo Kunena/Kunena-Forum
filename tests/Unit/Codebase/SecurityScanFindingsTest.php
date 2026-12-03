@@ -278,7 +278,7 @@ class SecurityScanFindingsTest extends UnitTestCase
         $community = Files::read('src/plugins/plg_kunena_community/src/Helper/KunenaActivityCommunity.php');
 
         $this->assertStringContainsString('!KunenaUserIgnore::isIgnoring($targetId, $actorId)', $community);
-        $this->assertStringContainsString('!$this->markThankedOnce($actor, (int) $message->id)', $community);
+        $this->assertStringContainsString('!KunenaMessageThankyouHelper::claimReward($actor, (int) $message->id)', $community);
         $this->assertStringContainsString('public function onAfterEdit($message): void', $community);
     }
 

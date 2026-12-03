@@ -155,6 +155,7 @@ class Kunena extends PrivacyPlugin implements SubscriberInterface, DatabaseAware
         $domains[] = $this->createKunenaTableDomain('follows', '#__kunena_user_follow', 'user_id', $user->id);
         $domains[] = $this->createKunenaTableDomain('ignores', '#__kunena_user_ignore', 'user_id', $user->id);
         $domains[] = $this->createKunenaTableDomain('reactions', '#__kunena_reactions', 'user_id', $user->id);
+        $domains[] = $this->createKunenaTableDomain('thankyou_rewards', '#__kunena_thankyou_rewards', 'user_id', $user->id);
         $domains[] = $this->createKunenaEditsDomain($user->id);
         $domains[] = $this->createKunenaTableDomain('digest', '#__kunena_digest', 'user_id', $user->id);
         $domains[] = $this->createKunenaTableDomain('bookmarks', '#__kunena_bookmarks', 'user_id', $user->id);
@@ -237,6 +238,7 @@ class Kunena extends PrivacyPlugin implements SubscriberInterface, DatabaseAware
         KunenaRateHelper::recountTopics($rated);
         KunenaHelper::deleteUserData('#__kunena_thankyou', 'userid', $user->id);
         KunenaHelper::deleteUserData('#__kunena_thankyou', 'targetuserid', $user->id);
+        KunenaHelper::deleteUserData('#__kunena_thankyou_rewards', 'user_id', $user->id);
         KunenaMessageThankyouHelper::recount();
         KunenaHelper::deleteUserData('#__kunena_users_banned', 'userid', $user->id);
 

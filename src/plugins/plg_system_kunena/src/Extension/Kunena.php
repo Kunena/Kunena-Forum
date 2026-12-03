@@ -318,6 +318,7 @@ class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
                 '#__kunena_private_user_map' => ['user_id'],
                 '#__kunena_inbox_blocks'     => ['user_id', 'blocked_id'],
                 '#__kunena_thankyou'         => ['userid'],
+                '#__kunena_thankyou_rewards' => ['user_id'],
             ] as $table => $fields
         ) {
             foreach ($fields as $field) {

@@ -22,7 +22,6 @@ use CNotificationLibrary;
 use CParameter;
 use CUserPoints;
 use Exception;
-use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Uri\Uri;
@@ -31,13 +30,13 @@ use Joomla\String\StringHelper;
 use Kunena\Forum\Libraries\Access\KunenaAccess;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
+use Kunena\Forum\Libraries\Forum\Message\Thankyou\KunenaMessageThankyouHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Libraries\Html\KunenaParser;
 use Kunena\Forum\Libraries\Integration\KunenaActivity;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\User\KunenaUserIgnore;
 use stdClass;
-use Throwable;
 
 /**
  * Class KunenaActivityCommunity
@@ -319,7 +318,7 @@ class KunenaActivityCommunity extends KunenaActivity
      */
     public function onAfterThankyou(int $actor, int $target, KunenaMessage $message): void
     {
-        if ($actor <= 0 || $target <= 0 || $actor === $target || !$this->markThankedOnce($actor, (int) $message->id)) {
+        if ($actor <= 0 || $target <= 0 || $actor === $target || !KunenaMessageThankyouHelper::claimReward($actor, (int) $message->id)) {
             return;
         }
 
@@ -488,56 +487,6 @@ class KunenaActivityCommunity extends KunenaActivity
         CFactory::load('libraries', 'activities');
         CActivityStream::remove('kunena.thread.post', $topicId);
         CActivityStream::remove('kunena.thread.reply', $topicId);
-    }
-
-    /**
-     * Record a thankyou for (actor, messageId) once so toggling thankyou/unthankyou cannot farm points or flood notifications.
-     *
-     * @param   int  $actor      The user giving thanks.
-     * @param   int  $messageId  The thanked message id.
-     *
-     * @return  boolean  True if this is the first thankyou recorded for this pair.
-     *
-     * @since   Kunena 8.0
-     */
-    protected function markThankedOnce(int $actor, int $messageId): bool
-    {
-        if ($actor <= 0 || $messageId <= 0) {
-            return false;
-        }
-
-        $key = 'thankyou_' . $actor . '_' . $messageId;
-
-        try {
-            $container = Factory::getContainer();
-
-            if ($container->has(CacheControllerFactoryInterface::class)) {
-                $cache = $container->get(CacheControllerFactoryInterface::class)->createCacheController(
-                    'output',
-                    ['defaultgroup' => 'kunena_community_thankyou', 'caching' => true, 'lifetime' => 525600]
-                );
-
-                if ($cache->get($key)) {
-                    return false;
-                }
-
-                $cache->store('1', $key);
-
-                return true;
-            }
-        } catch (Throwable $e) {
-            // Fall through to per-request deduplication if cache is unavailable.
-        }
-
-        static $seen = [];
-
-        if (isset($seen[$key])) {
-            return false;
-        }
-
-        $seen[$key] = true;
-
-        return true;
     }
 
     /**

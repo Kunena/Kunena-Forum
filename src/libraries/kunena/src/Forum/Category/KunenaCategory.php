@@ -1428,6 +1428,12 @@ class KunenaCategory extends KunenaDatabaseObject
             ->where($db->quoteName('postid') . ' IN (' . $messageIds . ')');
         $queries[] = $query;
 
+        // Delete the record of the rewarded thank yous
+        $query = $db->createQuery();
+        $query->delete($db->quoteName('#__kunena_thankyou_rewards'))
+            ->where($db->quoteName('message_id') . ' IN (' . $messageIds . ')');
+        $queries[] = $query;
+
         // Delete reactions
         $query = $db->createQuery();
         $query->delete($db->quoteName('#__kunena_reactions'))

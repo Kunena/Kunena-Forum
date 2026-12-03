@@ -20,6 +20,7 @@ DROP TABLE IF EXISTS `#__kunena_rate`;
 DROP TABLE IF EXISTS `#__kunena_sessions`;
 DROP TABLE IF EXISTS `#__kunena_smileys`;
 DROP TABLE IF EXISTS `#__kunena_thankyou`;
+DROP TABLE IF EXISTS `#__kunena_thankyou_rewards`;
 DROP TABLE IF EXISTS `#__kunena_reactions`;
 DROP TABLE IF EXISTS `#__kunena_messages_history`;
 DROP TABLE IF EXISTS `#__kunena_digest`;

@@ -29,6 +29,7 @@ use Joomla\String\StringHelper;
 use Kunena\Forum\Libraries\Access\KunenaAccess;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
+use Kunena\Forum\Libraries\Forum\Message\Thankyou\KunenaMessageThankyouHelper;
 use Kunena\Forum\Libraries\Integration\KunenaActivity;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
@@ -256,6 +257,12 @@ class KunenaActivityEasySocial extends KunenaActivity
      */
     public function onAfterThankyou(int $actor, int $target, KunenaMessage $message): void
     {
+        // Once per user and message: a thank you which was taken back and given again gave the points, the badge and an entry of the
+        // stream each time.
+        if ($actor <= 0 || $target <= 0 || $actor === $target || !KunenaMessageThankyouHelper::claimReward($actor, (int) $message->id)) {
+            return;
+        }
+
         if (StringHelper::strlen($message->message) > $this->params->get('activity_points_limit', 0)) {
             $this->assignPoints('thread.thanks', $target);
         }

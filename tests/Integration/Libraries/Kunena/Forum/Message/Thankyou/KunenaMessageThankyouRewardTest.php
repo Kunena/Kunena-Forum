@@ -46,12 +46,14 @@ class KunenaMessageThankyouRewardTest extends IntegrationTestCase implements DBT
         Factory::$container = $container;
 
         DBTestHelper::markDirty('#__kunena_thankyou_rewards');
+        KunenaMessageThankyouHelper::cleanup();
     }
 
     protected function tearDown(): void
     {
         if (\defined('JVERSION')) {
             Factory::$container = $this->container;
+            KunenaMessageThankyouHelper::cleanup();
         }
 
         parent::tearDown();
@@ -60,10 +62,29 @@ class KunenaMessageThankyouRewardTest extends IntegrationTestCase implements DBT
     public function testAThankYouIsRewardedOnce(): void
     {
         $this->assertTrue(KunenaMessageThankyouHelper::claimReward(43, 61));
+
+        // The next request.
+        KunenaMessageThankyouHelper::cleanup();
+
         $this->assertFalse(KunenaMessageThankyouHelper::claimReward(43, 61), 'Given again after it was taken back.');
         $this->assertTrue(KunenaMessageThankyouHelper::claimReward(44, 61), 'Another user.');
         $this->assertTrue(KunenaMessageThankyouHelper::claimReward(43, 62), 'Another message.');
         $this->assertCount(3, $this->fetchAll('SELECT message_id FROM #__kunena_thankyou_rewards'));
+    }
+
+    /**
+     * A site can have JomSocial and EasySocial: the first one which asked took the reward of the other.
+     */
+    public function testEveryIntegrationOfTheRequestGetsTheSameAnswer(): void
+    {
+        $this->assertTrue(KunenaMessageThankyouHelper::claimReward(43, 61));
+        $this->assertTrue(KunenaMessageThankyouHelper::claimReward(43, 61));
+
+        // The next request: for none of them.
+        KunenaMessageThankyouHelper::cleanup();
+
+        $this->assertFalse(KunenaMessageThankyouHelper::claimReward(43, 61));
+        $this->assertFalse(KunenaMessageThankyouHelper::claimReward(43, 61));
     }
 
     public function testAGuestOrNoMessageIsNotRewarded(): void

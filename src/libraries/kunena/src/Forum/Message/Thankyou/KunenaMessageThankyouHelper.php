@@ -37,6 +37,14 @@ abstract class KunenaMessageThankyouHelper
     protected static mixed $_instances = [];
 
     /**
+     * The answers of claimReward() in this request, by user and message.
+     *
+     * @var     array<string, bool>
+     * @since   Kunena 8.0
+     */
+    protected static array $rewards = [];
+
+    /**
      * Cleanup
      *
      * @return  void
@@ -46,6 +54,7 @@ abstract class KunenaMessageThankyouHelper
     public static function cleanup(): void
     {
         self::$_instances = [];
+        self::$rewards    = [];
     }
 
     /**
@@ -408,12 +417,13 @@ abstract class KunenaMessageThankyouHelper
 
     /**
      * May an integration reward this thank you (points, a notification)? Once per user and message: the record stays when the thank
-     * you is taken back, so giving it again is not rewarded a second time.
+     * you is taken back, so giving it again is not rewarded a second time. Every integration of the request gets the same answer (a
+     * site can have more than one).
      *
      * @param   int  $userid     The user who thanks.
      * @param   int  $messageId  The message.
      *
-     * @return  boolean  True the first time only.
+     * @return  boolean  True in the request of the first thank you only.
      *
      * @since   Kunena 8.0
      */
@@ -421,6 +431,12 @@ abstract class KunenaMessageThankyouHelper
     {
         if ($userid <= 0 || $messageId <= 0) {
             return false;
+        }
+
+        $key = $userid . '.' . $messageId;
+
+        if (isset(self::$rewards[$key])) {
+            return self::$rewards[$key];
         }
 
         $db = Factory::getContainer()->get('DatabaseDriver');
@@ -436,7 +452,7 @@ abstract class KunenaMessageThankyouHelper
             return false;
         }
 
-        return $db->getAffectedRows() > 0;
+        return self::$rewards[$key] = $db->getAffectedRows() > 0;
     }
 
     /**

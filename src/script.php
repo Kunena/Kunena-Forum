@@ -119,7 +119,7 @@ return new class () implements ServiceProviderInterface {
                         // Joomla 6.2.1 or later only: Kunena uses the svg-sanitize 1.1.1 of Joomla for the SVG avatars, and the
                         // earlier releases (6.0, 6.1, 6.2.0) ship an older one.
                         '6.2' => '6.2.2',
-                        '0'   => '6.2.0',  // Preferred version
+                        '0'   => '6.2.2',  // Preferred version
                     ],
                 ];
 

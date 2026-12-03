@@ -54,7 +54,7 @@ class KunenaSvgSanitizerTest extends UnitTestCase
     }
 
     /**
-     * The version which Joomla has must be the one Kunena was written for: the installer refuses a Joomla before 6.2.1.
+     * The version which Joomla has must be the one Kunena was written for: the installer refuses a Joomla before 6.2.2.
      */
     public function testJoomlaHasAtLeastTheVersionKunenaNeeds(): void
     {
@@ -65,7 +65,7 @@ class KunenaSvgSanitizerTest extends UnitTestCase
 
         $script = Files::read('src/script.php');
 
-        $this->assertStringContainsString("'6.2' => '6.2.1',", $script);
+        $this->assertStringContainsString("'6.2' => '6.2.2',", $script);
         $this->assertStringNotContainsString("'6.1' =>", $script, 'Joomla 6.1 has the old library.');
         $this->assertStringNotContainsString("'6.0' =>", $script, 'Joomla 6.0 has the old library.');
     }

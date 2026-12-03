@@ -39,7 +39,7 @@ class KunenaUpdateCheck
      *
      * @since   Kunena 8.0
      */
-    public const MIN_JOOMLA = '6.2.1';
+    public const MIN_JOOMLA = '6.2.2';
 
     /**
      * The oldest MySQL (the package script).

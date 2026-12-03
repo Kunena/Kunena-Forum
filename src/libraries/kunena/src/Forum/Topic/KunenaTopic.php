@@ -2248,6 +2248,10 @@ class KunenaTopic extends KunenaDatabaseObject
             $target->recount();
         }
 
+        // The activity streams keep a copy of the posts with the access of the category at that time: after a move into a closed
+        // category, everybody could still read them there.
+        KunenaFactory::getActivityIntegration()->onAfterMove($this, $categoryFrom, $target);
+
         return $target;
     }
 

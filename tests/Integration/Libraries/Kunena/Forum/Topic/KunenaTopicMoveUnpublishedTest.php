@@ -25,6 +25,7 @@ use Kunena\Forum\Libraries\Access\KunenaAccess;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
+use Kunena\Forum\Libraries\Integration\KunenaActivity;
 use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
@@ -342,6 +343,47 @@ class KunenaTopicMoveUnpublishedTest extends IntegrationTestCase implements DBTe
 
         $this->assertSame(8, (int) $this->fetchAll('SELECT thread FROM #__kunena_messages WHERE id = 2')[0]['thread']);
         $this->assertSame(1, (int) $this->fetchAll('SELECT poll_id FROM #__kunena_topics WHERE id = ' . self::TARGET)[0]['poll_id']);
+    }
+
+    /**
+     * The activity integrations are told about every move (a whole topic, a split and a merge): the stream of JomSocial kept the
+     * posts of a topic which was moved into a closed category.
+     */
+    public function testTheActivityIntegrationsAreToldAboutAMove(): void
+    {
+        $activity = new class () extends KunenaActivity {
+            public array $moves = [];
+
+            public function __construct()
+            {
+            }
+
+            public function __call(string $method, array $arguments)
+            {
+                if ($method === 'onAfterMove') {
+                    [$topic, $from, $target] = $arguments;
+                    $this->moves[]           = [(int) $topic->id, (int) $from->id, (int) $target->id === (int) $topic->id, (int) $target->category_id];
+                }
+            }
+        };
+        $saved = $this->replace(KunenaActivity::class, 'instance', $activity);
+
+        try {
+            KunenaTopicHelper::get(self::TARGET)->move(KunenaCategoryHelper::get(self::OTHER_CATEGORY), '2');
+            KunenaTopicHelper::get(self::TARGET)->move(KunenaCategoryHelper::get(self::OTHER_CATEGORY));
+            KunenaTopicHelper::get(self::UNAPPROVED)->move(KunenaTopicHelper::get(self::TARGET));
+        } finally {
+            $this->replace(KunenaActivity::class, 'instance', $saved);
+        }
+
+        $this->assertSame(
+            [
+                [self::TARGET, self::CATEGORY, false, self::OTHER_CATEGORY],
+                [self::TARGET, self::CATEGORY, true, self::OTHER_CATEGORY],
+                [self::UNAPPROVED, self::CATEGORY, false, self::OTHER_CATEGORY],
+            ],
+            $activity->moves
+        );
     }
 
     /**

@@ -29,6 +29,7 @@ use Joomla\CMS\Uri\Uri;
 use Joomla\Registry\Registry;
 use Joomla\String\StringHelper;
 use Kunena\Forum\Libraries\Access\KunenaAccess;
+use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Libraries\Html\KunenaParser;
@@ -431,6 +432,62 @@ class KunenaActivityCommunity extends KunenaActivity
     public function onAfterEdit($message): void
     {
         $this->onAfterDelete($message);
+    }
+
+    /**
+     * A topic or some of its posts were moved. The stream keeps the text and the access of the time of the post, by the id of the
+     * topic: the entries go when the new category is for fewer users, and when the posts are in another topic now (a split, a merge,
+     * a move with a shadow), where a later delete would not find them.
+     *
+     * @param   KunenaTopic     $topic   The topic which was moved, or which the messages were in.
+     * @param   KunenaCategory  $from    The category which it was in.
+     * @param   KunenaTopic     $target  The topic which has the messages now.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    public function onAfterMove(KunenaTopic $topic, KunenaCategory $from, KunenaTopic $target): void
+    {
+        if (
+            (int) $topic->id === (int) $target->id
+            && self::staysInStream($this->getAccess($from), $this->getAccess($target->getCategory()))
+        ) {
+            return;
+        }
+
+        $this->removeTopicFromStream((int) $topic->id);
+    }
+
+    /**
+     * May the entries of a topic stay in the stream when its category changes?
+     *
+     * @param   int  $from  The access of the old category for JomSocial (see activityAccess()).
+     * @param   int  $to    The access of the new one.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    public static function staysInStream(int $from, int $to): bool
+    {
+        return $to === 0 || ($to === 20 && $from === 20);
+    }
+
+    /**
+     * Remove the entries of a topic and of its replies from the stream.
+     *
+     * @param   int  $topicId  The id of the topic.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    protected function removeTopicFromStream(int $topicId): void
+    {
+        CFactory::load('libraries', 'activities');
+        CActivityStream::remove('kunena.thread.post', $topicId);
+        CActivityStream::remove('kunena.thread.reply', $topicId);
     }
 
     /**

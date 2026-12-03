@@ -13,7 +13,9 @@
 
 namespace Kunena\Forum\Libraries\Activity;
 
+use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
+use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 
 \defined('_JEXEC') or die();
 
@@ -125,6 +127,21 @@ class KunenaActivity
      * @since   Kunena 6.0
      */
     public function onAfterLock(int $topicid, int $action): void
+    {
+    }
+
+    /**
+     * Triggered after moving a topic, or some of its messages, into another category or topic.
+     *
+     * @param   KunenaTopic     $topic   The topic which was moved, or which the messages were in.
+     * @param   KunenaCategory  $from    The category which it was in.
+     * @param   KunenaTopic     $target  The topic which has the messages now (the same one when only its category changed).
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    public function onAfterMove(KunenaTopic $topic, KunenaCategory $from, KunenaTopic $target): void
     {
     }
 

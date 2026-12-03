@@ -132,7 +132,7 @@ class HtmlView extends BaseHtmlView
 
         ToolbarHelper::title(Text::_('COM_PLUGINS_MANAGER_PLUGINS'), 'plug plugin');
 
-        if ($canDo->get('core.edit.state')) {
+        if ($canDo->get('core.manage') && $canDo->get('core.edit.state')) {
             $toolbar->publish('plugins.publish', 'JTOOLBAR_ENABLE')->listCheck(true);
             $toolbar->unpublish('plugins.unpublish', 'JTOOLBAR_DISABLE')->listCheck(true);
             $toolbar->checkin('plugins.checkin');

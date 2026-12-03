@@ -22,6 +22,7 @@ use Joomla\CMS\Log\Log;
 use Joomla\CMS\MVC\Controller\AdminController;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Session\Session;
+use Joomla\CMS\User\User;
 use Joomla\Utilities\ArrayHelper;
 use Kunena\Forum\Administrator\Model\PluginModel;
 use Kunena\Forum\Libraries\Exception\KunenaException;
@@ -109,6 +110,15 @@ class PluginsController extends AdminController
         $ids  = ArrayHelper::toInteger((array) $this->input->get('cid', [], 'array'));
         $name = strtolower((string) (strpos((string) $task, '.') !== false ? substr((string) $task, strrpos((string) $task, '.') + 1) : $task));
 
+        // The plugins are extensions of Joomla: also the right to open its plugin manager, as the list of Joomla asks. The model
+        // asks only for the right to change the state, which a group can have without that one.
+        if (!self::mayManagePlugins($this->app->getIdentity())) {
+            $this->app->enqueueMessage(Text::_('JLIB_APPLICATION_ERROR_ACCESS_FORBIDDEN'), 'error');
+            $this->setRedirect(Route::_('index.php?option=' . $this->option . '&view=' . $this->viewList, false));
+
+            return false;
+        }
+
         if ($name === 'delete' || !self::allKunenaPlugins($ids, $ids ? $this->kunenaPluginIds($ids) : [])) {
             $this->app->enqueueMessage(Text::_('JLIB_APPLICATION_ERROR_ACCESS_FORBIDDEN'), 'error');
             $this->setRedirect(Route::_('index.php?option=' . $this->option . '&view=' . $this->viewList, false));
@@ -117,6 +127,20 @@ class PluginsController extends AdminController
         }
 
         return parent::execute($task);
+    }
+
+    /**
+     * May the user open the plugin manager of Joomla?
+     *
+     * @param   User|null  $user  The user.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    public static function mayManagePlugins(?User $user): bool
+    {
+        return $user !== null && (bool) $user->authorise('core.manage', 'com_plugins');
     }
 
     /**

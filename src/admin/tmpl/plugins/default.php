@@ -77,7 +77,7 @@ $joomlaVersion = new Version();
                     <tbody>
                         <?php foreach ($this->items as $i => $item) :
                             $canEdit    = $user->authorise('core.edit', 'com_plugins');
-                            $canCheckin = $user->authorise('core.manage', 'com_checkin') || $item->checked_out == $user->id || is_null($item->checked_out);
+                            $canCheckin = $user->authorise('core.manage', 'com_plugins') && ($user->authorise('core.manage', 'com_checkin') || $item->checked_out == $user->id || is_null($item->checked_out));
                             $canChange  = $user->authorise('core.edit.state', 'com_plugins') && $canCheckin;
                             $link = Route::_('index.php?option=com_plugins&client_id=0&task=plugin.edit&extension_id=' . $item->extension_id . '&tmpl=component&layout=modal', false);
                             if (version_compare($joomlaVersion->getShortVersion(), '5.1', '<')) {

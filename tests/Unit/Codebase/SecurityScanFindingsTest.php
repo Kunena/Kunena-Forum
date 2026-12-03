@@ -12,6 +12,7 @@
 
 namespace Kunena\Tests\Unit\Codebase;
 
+use Joomla\CMS\User\User;
 use Kunena\Forum\Administrator\Controller\PluginsController;
 use Kunena\Forum\Libraries\Access\KunenaFinderAccess;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
@@ -279,6 +280,24 @@ class SecurityScanFindingsTest extends UnitTestCase
         $this->assertStringContainsString('!KunenaUserIgnore::isIgnoring($targetId, $actorId)', $community);
         $this->assertStringContainsString('!$this->markThankedOnce($actor, (int) $message->id)', $community);
         $this->assertStringContainsString('public function onAfterEdit($message): void', $community);
+    }
+
+    /** C5: the plugins of Kunena are extensions of Joomla: the right to open its plugin manager is asked too. */
+    public function testThePluginManagerAsksForTheRightOfJoomla(): void
+    {
+        foreach ([true, false] as $allowed) {
+            $user = $this->createStub(User::class);
+            $user->method('authorise')->willReturnCallback(
+                static fn ($action, $asset = null) => $action === 'core.manage' && $asset === 'com_plugins' ? $allowed : true
+            );
+            $this->assertSame($allowed, PluginsController::mayManagePlugins($user));
+        }
+
+        $this->assertFalse(PluginsController::mayManagePlugins(null));
+        $this->assertStringContainsString(
+            'if (!self::mayManagePlugins($this->app->getIdentity())) {',
+            Files::read('src/admin/src/Controller/PluginsController.php')
+        );
     }
 
     /** C12: Remaining legacy ToolsController tasks require core.admin. */

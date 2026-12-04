@@ -3,11 +3,13 @@
 describe('Kunena lists of posts: the browser page title of the menu item', () => {
   const stamp = Date.now();
   const title = `Cypress posts title ${stamp}`;
-  const item = 140;
+  let item;
   const old = {};
 
   before(() => {
-    cy.task('queryDB', `SELECT params FROM #__menu WHERE id = ${item}`).then((rows) => {
+    // The menu item of the recent topics of the site.
+    cy.task('queryDB', "SELECT id, params FROM #__menu WHERE client_id = 0 AND published = 1 AND link LIKE '%option=com_kunena&view=topics&mode=replies%' ORDER BY id LIMIT 1").then((rows) => {
+      item = rows[0].id;
       old.params = rows[0].params;
 
       const params = JSON.parse(old.params || '{}');

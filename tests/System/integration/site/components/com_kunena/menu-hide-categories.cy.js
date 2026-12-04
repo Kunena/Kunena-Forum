@@ -2,7 +2,7 @@
 // value of "Hide" (2) was taken as "Show" (any value but -1), the list is "in" when the value is true.
 describe('Kunena menu item of a topic list: hide the chosen categories', () => {
   const stamp = Date.now();
-  const item = 140;
+  let item;
   const old = {};
   const ids = {};
 
@@ -14,7 +14,9 @@ describe('Kunena menu item of a topic list: hide the chosen categories', () => {
   });
 
   before(() => {
-    cy.task('queryDB', `SELECT params FROM #__menu WHERE id = ${item}`).then((rows) => {
+    // The menu item of the recent topics of the site.
+    cy.task('queryDB', "SELECT id, params FROM #__menu WHERE client_id = 0 AND published = 1 AND link LIKE '%option=com_kunena&view=topics&mode=replies%' ORDER BY id LIMIT 1").then((rows) => {
+      item = rows[0].id;
       old.params = rows[0].params;
 
       const params = JSON.parse(old.params || '{}');

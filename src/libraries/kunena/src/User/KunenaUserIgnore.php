@@ -51,7 +51,8 @@ abstract class KunenaUserIgnore
         return self::isEnabled()
             && $user->exists() && $target->exists()
             && $user->userid != $target->userid
-            && !$target->isAdmin() && !$target->isModerator();
+            // Also the moderators of one category: isModerator() alone is for the global ones.
+            && !$target->isAdmin() && !$target->isModeratorAnywhere();
     }
 
     /**
@@ -109,7 +110,7 @@ abstract class KunenaUserIgnore
     {
         $user = KunenaUserHelper::get($userid);
 
-        return $user->exists() && ($user->isAdmin() || $user->isModerator());
+        return $user->exists() && ($user->isAdmin() || $user->isModeratorAnywhere());
     }
 
     /**

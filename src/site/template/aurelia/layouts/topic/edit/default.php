@@ -22,6 +22,7 @@ use Joomla\CMS\Router\Route;
 use Joomla\CMS\Session\Session;
 use Joomla\CMS\Uri\Uri;
 use Joomla\Input\Input;
+use Kunena\Forum\Libraries\Date\KunenaDate;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicTags;
 use Kunena\Forum\Libraries\Icons\KunenaIcons;
 use Kunena\Forum\Libraries\Icons\KunenaSvgIcons;
@@ -252,10 +253,18 @@ Text::script('COM_KUNENA_POST_CANCEL_CONFIRM');
     <?php endif; ?>
     <?php
     if ($editPoll && !$pollEditRefused) :
+        // The end in the time zone of the user: the editor sends its day back as a day of the user (it got the end in UTC, so every edit
+        // moved it a day). The date which stands for "no end" stays as it is.
+        $pollEnd = (string) $this->message->getTopic()->getPoll()->polltimetolive;
+
+        if ($pollEnd !== '' && (int) $pollEnd >= 1970) {
+            $app     = Factory::getApplication();
+            $pollEnd = str_replace('T', ' ', KunenaDate::toDateTimeLocal($pollEnd, (string) $app->getIdentity()->getParam('timezone', $app->get('offset', 'UTC')))) . substr($pollEnd, -3);
+        }
     ?>
         <input type="hidden" id="poll_exist_edit" name="poll_exist_edit" value="<?php echo \intval($this->message->getTopic()->getPoll()->id) ?>" />
         <input type="hidden" id="ckeditor_dialog_polltitle" name="ckeditor_dialog_polltitle" value="<?php echo $this->escape($this->message->getTopic()->getPoll()->title) ?>" />
-        <input type="hidden" id="ckeditor_dialog_polltimetolive" name="ckeditor_dialog_polltimetolive" value="<?php echo $this->message->getTopic()->getPoll()->polltimetolive ?>" />
+        <input type="hidden" id="ckeditor_dialog_polltimetolive" name="ckeditor_dialog_polltimetolive" value="<?php echo $this->escape($pollEnd) ?>" />
         <?php foreach ($this->message->getTopic()->getPoll()->getOptions() as $index => $option) : ?>
             <input type="hidden" class="ckeditor_dialog_polloption" id="ckeditor_dialog_polloption<?php echo $index; ?>" name="ckeditor_dialog_polloption<?php echo $index; ?>" value="<?php echo $this->escape($option->text); ?>" />
         <?php endforeach; ?>

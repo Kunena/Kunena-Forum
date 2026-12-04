@@ -102,6 +102,18 @@ describe('Kunena polls: the end date of a new poll', () => {
       newTopic('zone', '2030-10-23');
       endOf('zone').then((ending) => expect(ending, 'the end of the poll in UTC').to.eq('2030-10-24 09:59:59'));
     });
+
+    // The edit form gave the end in UTC to the editor, which sends its day back as a day of the user: every edit of the poll moved
+    // its end one day.
+    it('gives that day to the form of the edit', () => {
+      cy.doFrontendLogin(user.name, user.password, false);
+      newTopic('again', '2030-10-23');
+      cy.task('queryDB', `SELECT id, first_post_id FROM #__kunena_topics WHERE subject = 'Cypress poll end again ${stamp}'`).then((rows) => {
+        cy.request(`${base}&view=topic&layout=edit&catid=3&id=${rows[0].id}&mesid=${rows[0].first_post_id}`).then((page) => {
+          expect(/id="ckeditor_dialog_polltimetolive"[^>]*value="([^"]*)"/.exec(page.body)?.[1]).to.eq('2030-10-23 23:59:59');
+        });
+      });
+    });
   });
 
   // The date field of the poll dialog (<input type="date">) sends the day as yyyy-mm-dd: PHP read it as the start of the day.

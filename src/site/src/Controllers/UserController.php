@@ -702,15 +702,20 @@ class UserController extends KunenaController
             $signature = $input->$method->get('signature', '', 'raw');
 
             if (!$this->me->checkUserAllowedLinksImages() && $signature != $user->signature) {
+                // Never more than the greatest value of the option maxSig (config.xml) goes through the patterns: the time of some
+                // of them grows with the square of the length, and a request can send a text of any length.
+                $signature = mb_substr($signature, 0, 9999);
+
                 // Every tag of a link, an image or an e-mail address, in any case and also without a value, then every address
                 // with a scheme (as for a post): an image of an IP address or of a domain in other letters stayed.
                 $signature = preg_replace('/\[(url|img|email)\b[^\]]*\].*?\[\/\1\s*\]/isu', '', $signature);
                 $signature = preg_replace('#(?:https?|ftp)://\S+#iu', '', $signature);
-                $signature = preg_replace('/\[url=(.*?)\](.*?)\[\/url\]/su', '', $signature);
-                $signature = preg_replace('/\[img=(.*?)\](.*?)\[\/img\]/su', '', $signature);
+                $signature = preg_replace('/\[url=([^\]]*)\](.*?)\[\/url\]/su', '', $signature);
+                $signature = preg_replace('/\[img=([^\]]*)\](.*?)\[\/img\]/su', '', $signature);
 
-                // When the bbcode urls and images are removed just remove the others links
-                $signature = preg_replace('/(https?:\/\/)?([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w \.-]*)(#?[\w \.-]*)(\??[\w \.-]*)(\=?[\w \.-]*)/i', '', $signature);
+                // When the bbcode urls and images are removed just remove the others links. An address without a scheme is looked for
+                // at the start of a run of its characters only: it is found there, or nowhere in the run.
+                $signature = preg_replace('/(https?:\/\/|(?<![\da-z\.-]))([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w \.-]*)(#?[\w \.-]*)(\??[\w \.-]*)(\=?[\w \.-]*)/i', '', $signature);
 
                 $this->app->enqueueMessage(Text::_('COM_KUNENA_PROFILE_SAVED_WITHOUT_LINKS_IMAGES'), 'success');
             }

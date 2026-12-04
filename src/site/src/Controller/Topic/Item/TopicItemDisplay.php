@@ -529,8 +529,8 @@ class TopicItemDisplay extends KunenaControllerDisplay
 
     /**
      * The image of the topic, for Open Graph, Twitter and the structured data: the first image attached to the first message which
-     * everybody may see, else the first [img] of that message outside its hidden parts, else the avatar of its author or the image
-     * of the forum.
+     * everybody may see, else the first [img] of that message outside its hidden parts (not for a guest when the images are hidden
+     * for guests), else the avatar of its author or the image of the forum.
      *
      * @return  string  An absolute address.
      *
@@ -555,7 +555,9 @@ class TopicItemDisplay extends KunenaControllerDisplay
         // The first image: the address ends at its own [/img] (".*" took everything up to the last [/img] of the message).
         $message = KunenaParser::removeBlocks((string) $this->topic->first_post_message, ['confidential', 'hide', 'private']);
 
-        if (preg_match('#\[img(?:[\s=][^\]]*)?\]\s*(https?://[^\s\[\]"<>]+)\s*\[/img\]#iu', $message, $match)) {
+        // With "Show Images for Guests" off the message shows a guest a note in place of the image: the head gives him no address of it.
+        if (preg_match('#\[img(?:[\s=][^\]]*)?\]\s*(https?://[^\s\[\]"<>]+)\s*\[/img\]#iu', $message, $match)
+            && ($this->config->showImgForGuest || $this->me?->userid)) {
             return $match[1];
         }
 

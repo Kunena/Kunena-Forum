@@ -104,7 +104,8 @@ if ($this->config->orderingSystem == 'mesid') {
                 $langstr = $isReply ? 'COM_KUNENA_MESSAGE_REPLIED_NEW' : 'COM_KUNENA_MESSAGE_CREATED_NEW';
                 echo Text::sprintf($langstr, $message->getAuthor()->getLink(), $this->getTopicLink($this->message->getTopic(), $this->message, $this->message->displayField('subject'), null, KunenaTemplate::getInstance()->tooltips() . ' topictitle', $category, true, false)); ?>
                 <?php
-                if (!empty($this->message->pm)) : ?>
+                // Not with the private messages turned off, and not an empty box for a private part which has a file only.
+                if ($this->pmHasBody && $this->config->privateMessage) : ?>
                     <div class="kmsg">
                         <div class="kmsgtext-hide">
                             <?php foreach($this->message->pm as $pm) {

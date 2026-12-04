@@ -1219,8 +1219,15 @@ class KunenaCategory extends KunenaDatabaseObject
      */
     public function newTopic(?array $fields = null, $user = null, ?array $safefields = null): array
     {
+        $user = KunenaUserHelper::get($user);
+
+        $exception = $this->authoriseNotBanned($user) ?: $this->authoriseNotIpBanned($user);
+
+        if ($exception) {
+            throw $exception;
+        }
+
         $catid           = isset($safefields['category_id']) ? $safefields['category_id'] : $this->getNewTopicCategory($user)->id;
-        $user            = KunenaUserHelper::get($user);
         $message         = new KunenaMessage();
         $message->catid  = $catid;
         $message->name   = $user->getName('');

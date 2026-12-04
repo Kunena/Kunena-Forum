@@ -116,7 +116,7 @@ namespace Kunena\Forum\Libraries\User {
         public static string $ip = '';
 
         public static function getMyself() { return self::$user; }
-        public static function get($id) { return self::$users[$id] ?? new KunenaUser(); }
+        public static function get($id) { return $id === null ? self::$user : (self::$users[$id] ?? new KunenaUser()); }
         public static function getUserIp(): string { return self::$ip; }
     }
 }

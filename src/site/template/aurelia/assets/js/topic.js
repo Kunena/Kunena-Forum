@@ -65,7 +65,9 @@
 	const topicChosen = (select) => {
 		const value = parseInt(select.value, 10);
 
-		show(document.getElementById('kmod_subject'), value !== 0);
+		// The subject is the one of a new topic (0); a topic which is there keeps its own. The field was hidden for the new topic and
+		// shown for the others.
+		show(document.getElementById('kmod_subject'), value === 0);
 		show(document.getElementById('kmod_targetid'), value === -1);
 
 		// "- Do not move -": the subject and move options do nothing, so do not show them.

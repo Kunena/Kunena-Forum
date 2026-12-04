@@ -1901,17 +1901,79 @@ class TopicController extends KunenaController
         // Every tag of a link, an image or an e-mail address, in any case and also without a value ([img]http://93.184.216.34/a[/img],
         // [URL=...]): only [url=...] and [img=...] in lower case went, and the pattern below finds no address of an IP or of a
         // domain in other letters, so those links and images were posted. Then every address with a scheme.
-        $text = preg_replace('/\[(url|img|email)\b[^\]]*\].*?\[\/\1\s*\]/isu', '', $text);
-        $text = preg_replace('#(?:https?|ftp)://\S+#iu', '', $text);
-        $text = preg_replace('/\[url=(.*?)\](.*?)\[\/url\]/su', '', $text);
-        $text = preg_replace('/\[img=(.*?)\](.*?)\[\/img\]/su', '', $text);
+        $text = self::removeLinkTags((string) $text);
+        $text = (string) preg_replace('#(?:https?|ftp)://\S+#iu', '', $text);
 
-        // When the bbcode urls and images are removed just remove the others links
-        $text = preg_replace('/(https?:\/\/)?([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w \.-]*)(#?[\w \.-]*)(\??[\w \.-]*)(\=?[\w \.-]*)/i', '', $text);
+        // Once more: what was around a tag can be a tag now.
+        $text = self::removeLinkTags($text);
+
+        // When the bbcode urls and images are removed just remove the others links. An address without a scheme is looked for at the
+        // start of a run of its characters only: it is found there, or nowhere in the run (a long run was read again from each letter).
+        $text = (string) preg_replace('/(https?:\/\/|(?<![\da-z\.-]))([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w \.-]*)(#?[\w \.-]*)(\??[\w \.-]*)(\=?[\w \.-]*)/i', '', $text);
 
         $this->app->enqueueMessage(Text::_('COM_KUNENA_POST_SAVED_WITHOUT_LINKS_AND_IMAGES'), 'success');
 
         return $text;
+    }
+
+    /**
+     * Take the tags [url], [img] and [email] out of a text, from the opening tag to the first closing tag of its name. The text is read
+     * once: an expression read the rest of it again for each tag which is never closed, and a post of such tags kept the server busy.
+     *
+     * @param   string  $text  The text.
+     *
+     * @return  string  Empty when the text is not UTF-8.
+     *
+     * @since   Kunena 8.0
+     */
+    private static function removeLinkTags(string $text): string
+    {
+        if (preg_match_all('/\[(url|img|email)\b|\[\/(url|img|email)\s*+\]/iu', $text, $tags, PREG_OFFSET_CAPTURE | PREG_SET_ORDER) === false) {
+            return '';
+        }
+
+        // The closing tags of each name (place, end), the last one first: the ones which are behind are taken off the end.
+        $closing = ['url' => [], 'img' => [], 'email' => []];
+
+        foreach (array_reverse($tags) as $tag) {
+            if (isset($tag[2])) {
+                $closing[strtolower($tag[2][0])][] = [$tag[0][1], $tag[0][1] + \strlen($tag[0][0])];
+            }
+        }
+
+        $kept    = '';
+        $from    = 0;
+        $bracket = -1;
+
+        foreach ($tags as $tag) {
+            $start = $tag[0][1];
+
+            if (isset($tag[2]) || $start < $from) {
+                continue;
+            }
+
+            // The end of the opening tag.
+            if ($bracket < $start) {
+                $bracket = strpos($text, ']', $start);
+
+                if ($bracket === false) {
+                    break;
+                }
+            }
+
+            $name = strtolower($tag[1][0]);
+
+            while ($closing[$name] && end($closing[$name])[0] <= $bracket) {
+                array_pop($closing[$name]);
+            }
+
+            if ($closing[$name]) {
+                $kept .= substr($text, $from, $start - $from);
+                $from  = end($closing[$name])[1];
+            }
+        }
+
+        return $kept . substr($text, $from);
     }
 
     /**

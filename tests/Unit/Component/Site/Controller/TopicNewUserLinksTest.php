@@ -19,6 +19,8 @@ use Kunena\Forum\Site\Controllers\TopicController;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Random\Engine\Mt19937;
+use Random\Randomizer;
 
 /**
  * A new user who may not post links and images (newUsersPreventPostUrlImages) posts none: every [url], [img] and [email] in any case
@@ -72,6 +74,53 @@ class TopicNewUserLinksTest extends UnitTestCase
         $this->assertStringNotContainsString('8.8.8.8', $text);
         $this->assertStringNotContainsString('пример', $text);
         $this->assertStringContainsString('Hello', $text);
+    }
+
+    public static function slowTexts(): array
+    {
+        return [
+            'links which are not closed'  => ['[url]', ''],
+            'tags with a value'           => ['[url=', str_repeat(']', 5000)],
+            'tags with one closing tag'   => ['[img]', '[/url]'],
+            'one word'                    => ['a', ' .'],
+            'words with dots'             => ['1.', ''],
+        ];
+    }
+
+    /**
+     * Each such tag (and each letter of a long word) read the rest of the text again.
+     */
+    #[DataProvider('slowTexts')]
+    public function testALongTextTakesNoLongTime(string $piece, string $end): void
+    {
+        $controller = (new \ReflectionClass(TopicController::class))->newInstanceWithoutConstructor();
+        (new \ReflectionProperty(TopicController::class, 'app'))->setValue($controller, $this->createStub(CMSApplicationInterface::class));
+        $start = microtime(true);
+
+        (new \ReflectionMethod(TopicController::class, 'removeLinksInMessage'))->invoke($controller, str_repeat($piece, intdiv(60000, \strlen($piece))) . $end);
+
+        $this->assertLessThan(2, microtime(true) - $start);
+    }
+
+    /**
+     * The tags go as with the expression which did it before.
+     */
+    public function testTheSameTagsAreTakenOut(): void
+    {
+        $random = new Randomizer(new Mt19937(4));
+        $pieces = ['[url]', '[url=x]', '[url=', '[URL', '[/url]', '[/URL ]', '[img]', '[/img]', '[email]', '[/email]', '[/url', '[urls]', ']', '[', 'x', "\n", 'é'];
+
+        for ($i = 0; $i < 20000; $i++) {
+            $text = '';
+
+            for ($length = $random->getInt(2, 14); $length > 0; $length--) {
+                $text .= $pieces[$random->getInt(0, \count($pieces) - 1)];
+            }
+
+            $expected = preg_replace('/\[(url|img|email)\b[^\]]*\].*?\[\/\1\s*\]/isu', '', $text);
+
+            $this->assertSame($expected, self::invoke(TopicController::class, 'removeLinkTags', $text), $text);
+        }
     }
 
     /**

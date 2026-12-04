@@ -1,0 +1,138 @@
+<?php
+
+/**
+ * Kunena Component
+ *
+ * @package         Kunena.Tests
+ *
+ * @copyright       Copyright (C) 2008 - @currentyear@ Kunena Team. All rights reserved.
+ * @license         https://www.gnu.org/copyleft/gpl.html GNU/GPL
+ * @link            https://www.kunena.org
+ **/
+
+namespace Kunena\Tests\Unit\Libraries\Kunena\BBCode;
+
+use Joomla\CMS\Application\CMSApplication;
+use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Language;
+use Joomla\CMS\User\User;
+use Joomla\Input\Input;
+use Kunena\Forum\Libraries\Attachment\KunenaAttachment;
+use Kunena\Forum\Libraries\Attachment\KunenaAttachmentHelper;
+use Kunena\Forum\Libraries\BBCode\KunenaBBCode;
+use Kunena\Forum\Libraries\BBCode\KunenaBBCodeLibrary;
+use Kunena\Forum\Libraries\Config\KunenaConfig;
+use Kunena\Forum\Libraries\Template\KunenaTemplate;
+use Kunena\Tests\Unit\Support\Files;
+use Kunena\Tests\Unit\UnitTestCase;
+use Nbbc\BBCode;
+use PHPUnit\Framework\Attributes\DataProvider;
+use ReflectionProperty;
+use stdClass;
+
+/**
+ * An attachment in the text which is hidden from the guests shows a guest the note, not the name of the file: with the name (and the id
+ * of the author) he had the address of the file.
+ */
+class KunenaBBCodeAttachmentGuestTest extends UnitTestCase
+{
+    private array $saved = [];
+
+    protected function setUp(): void
+    {
+        $this->requireJoomla();
+
+        if (!\defined('KPATH_FRAMEWORK')) {
+            \define('KPATH_FRAMEWORK', Files::path('src/libraries/kunena'));
+        }
+
+        class_exists(KunenaBBCode::class);
+
+        foreach ([[KunenaConfig::class, 'instance'], [KunenaAttachmentHelper::class, '_instances'], [KunenaTemplate::class, '_instances'], [Factory::class, 'application'], [Factory::class, 'language']] as [$class, $name]) {
+            $property      = new ReflectionProperty($class, $name);
+            $this->saved[] = [$property, $property->getValue()];
+        }
+
+        (new ReflectionProperty(KunenaAttachmentHelper::class, '_instances'))->setValue(null, [
+            5 => self::bare(KunenaAttachment::class, ['id' => 5, '_exists' => true, 'mesid' => 1, 'userid' => 57, 'filetype' => 'image/png']),
+            6 => self::bare(KunenaAttachment::class, ['id' => 6, '_exists' => true, 'mesid' => 1, 'userid' => 57, 'filetype' => 'application/pdf']),
+        ]);
+    }
+
+    protected function tearDown(): void
+    {
+        foreach ($this->saved as [$property, $value]) {
+            $property->setValue(null, $value);
+        }
+    }
+
+    private function show(string $tag, string $content, bool $guest, int $images, int $files, array $attachments = []): string
+    {
+        $config = self::bare(KunenaConfig::class, ['config' => ['showImgForGuest' => $images, 'showFileForGuest' => $files, 'template' => 'aurelia', 'debug' => 0]]);
+        (new ReflectionProperty(KunenaConfig::class, 'instance'))->setValue(null, $config);
+
+        $user     = self::bare(User::class, ['id' => $guest ? 0 : 7, 'guest' => (int) $guest]);
+        $language = $this->createStub(Language::class);
+        $language->method('_')->willReturnArgument(0);
+
+        $app = $this->createStub(CMSApplication::class);
+        $app->method('getIdentity')->willReturn($user);
+        $app->method('getLanguage')->willReturn($language);
+        $app->method('getInput')->willReturn(new Input([]));
+        Factory::$application = $app;
+        Factory::$language    = $language;
+
+        $template = $this->createStub(KunenaTemplate::class);
+        $template->method('getTemplatePaths')->willReturnCallback(static fn (string $path): array => [
+            Files::path('src/site/template/aurelia/' . $path), Files::path('src/site/template/system/' . $path),
+        ]);
+        (new ReflectionProperty(KunenaTemplate::class, '_instances'))->setValue(null, ['aurelia' => $template]);
+
+        $parser                      = self::bare(KunenaBBCode::class);
+        $parser->context             = null;
+        $parser->parent              = new stdClass();
+        $parser->parent->attachments = $attachments;
+
+        return (string) self::bare(KunenaBBCodeLibrary::class, ['config' => $config])
+            ->DoAttachment($parser, BBCode::BBCODE_OUTPUT, 'attachment', $tag, [], $content);
+    }
+
+    public static function hidden(): array
+    {
+        return [
+            'a file'                     => ['6', 'secret.pdf', 1, 0, 'HIDEFILE'],
+            'an image'                   => ['5', 'secret.png', 0, 1, 'HIDEIMG'],
+            'an image with another name' => ['5', 'secret', 0, 1, 'HIDEIMG'],
+        ];
+    }
+
+    #[DataProvider('hidden')]
+    public function testAGuestGetsTheNote(string $id, string $name, int $images, int $files, string $note): void
+    {
+        $html = $this->show($id, $name, true, $images, $files);
+
+        $this->assertStringNotContainsString('secret', $html);
+        $this->assertStringContainsString('COM_KUNENA_SHOWIMGFORGUEST_' . $note, $html);
+    }
+
+    public function testATagWithoutANumberInAMessageWithAnotherFile(): void
+    {
+        $other = $this->createStub(KunenaAttachment::class);
+        $other->method('getFilename')->willReturn('own.png');
+
+        $html = $this->show('', 'secret.pdf', true, 1, 0, [9 => $other]);
+
+        $this->assertStringNotContainsString('secret', $html);
+        $this->assertStringContainsString('HIDEFILE', $html);
+    }
+
+    /**
+     * The tag in a quote of another message, as before: its text.
+     */
+    public function testTheOtherReadersGetTheText(): void
+    {
+        $this->assertSame('name.pdf', $this->show('6', 'name.pdf', false, 0, 0));
+        $this->assertSame('name.pdf', $this->show('6', 'name.pdf', true, 0, 1));
+        $this->assertSame('name.png', $this->show('5', 'name.png', true, 1, 0));
+    }
+}

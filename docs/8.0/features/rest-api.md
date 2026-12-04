@@ -47,6 +47,8 @@ The API gives what the user may read on the site, with the permissions of the fo
 
 Only the published categories, topics and posts are given. The text of a post never has its confidential, private and hidden parts
 (`[confidential]`, `[private]`, `[hide]`), and a guest gets no text for the replies of a category which hides them from the guests.
+A guest does not get the images and the files either which the forum hides from the guests ("Show Images for Guests" and "Show
+Attachments for Guests").
 Something which the user may not read is answered *not found* (404).
 
 ## Install

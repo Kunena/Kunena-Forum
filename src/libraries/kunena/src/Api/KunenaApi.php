@@ -22,8 +22,10 @@ use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
+use Kunena\Forum\Libraries\Html\KunenaGuestMedia;
 use Kunena\Forum\Libraries\Html\KunenaParser;
 use Kunena\Forum\Libraries\User\KunenaUser;
+use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
 /**
  * The data of the REST API of Kunena (the web services of Joomla, read only): what a category, a topic and a post give, and what of
@@ -122,13 +124,14 @@ abstract class KunenaApi
         // topics only, the id and the time of the last post of another user were given.
         $last  = KunenaTopicHelper::get((int) $category->last_topic_id);
         $shown = !$last->exists() || $last->isAuthorised('read');
+        $text  = self::safeMessage((string) $category->description, false);
 
         return (object) [
             'id'             => (int) $category->id,
             'parent_id'      => (int) $category->parentid,
             'name'           => (string) $category->name,
             'alias'          => (string) $category->alias,
-            'description'    => self::safeMessage((string) $category->description, false),
+            'description'    => KunenaUserHelper::getMyself()?->exists() ? $text : KunenaGuestMedia::remove($text),
             'topics'         => (int) $category->numTopics,
             'posts'          => (int) $category->numPosts,
             'last_post_id'   => $shown ? (int) $category->last_post_id : 0,
@@ -182,6 +185,11 @@ abstract class KunenaApi
         $topic  = $message->getTopic();
         $hidden = self::hidesText(!$user->exists(), (int) $message->id === (int) $topic->first_post_id, $message->getCategory()->hidesRepliesForGuests());
         $text   = self::safeMessage((string) $message->message, $hidden);
+
+        // The images and the files which the forum hides from the guests: the text had their addresses and names.
+        if (!$user->exists()) {
+            $text = KunenaGuestMedia::remove($text);
+        }
 
         return (object) [
             'id'            => (int) $message->id,

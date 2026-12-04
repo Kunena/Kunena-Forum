@@ -240,6 +240,19 @@ class SearchModel extends KunenaModel
             $text = 'CASE WHEN m.userid = ' . (int) $this->me->userid . " THEN t.message ELSE {$text} END";
         }
 
+        // The addresses and the names of the images and the files which are hidden from the guests: a guest found them letter by letter.
+        $media = array_filter([
+            $this->config->showImgForGuest ? '' : 'img',
+            $this->config->showFileForGuest ? '' : 'file',
+            $this->config->showImgForGuest && $this->config->showFileForGuest ? '' : 'attachment',
+        ]);
+
+        if (!$this->me->exists() && $media) {
+            $pattern = $db->quote('(?is)\[(' . implode('|', $media) . ')\b.*?\[/\1\s*\]');
+            $like    = implode(' OR ', array_map(static fn (string $tag): string => "t.message LIKE '%[/{$tag}%'", $media));
+            $text    = "CASE WHEN {$like} THEN REGEXP_REPLACE({$text}, {$pattern}, ' ') ELSE {$text} END";
+        }
+
         return $text;
     }
 

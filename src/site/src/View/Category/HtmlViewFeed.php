@@ -21,6 +21,7 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Uri\Uri;
 use Kunena\Forum\Libraries\Exception\KunenaException;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
+use Kunena\Forum\Libraries\Html\KunenaGuestMedia;
 use Kunena\Forum\Libraries\Html\KunenaParser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Forum\Libraries\View\KunenaView;
@@ -133,6 +134,11 @@ class KunenaViewCategory extends KunenaView
                     $description = KunenaParser::absoluteUrls($description, Uri::getInstance()->toString(['scheme', 'host', 'port']));
                 }
             } else {
+                // The stored text: without the images and the files which the parser hides from a guest.
+                if (!KunenaUserHelper::getMyself()->exists()) {
+                    $description = KunenaGuestMedia::remove((string) $description);
+                }
+
                 $description = KunenaParser::parseText($description, (int) $this->config->rssWordCount);
             }
         }

@@ -83,4 +83,21 @@ class SearchModelSearchedTextTest extends IntegrationTestCase implements DBTestI
     {
         $this->assertStringContainsString('public', $this->searched('[hide]a[/hide] public [hide]b[/hide]', false));
     }
+
+    public function testAGuestFindsNoNameOfAHiddenFile(): void
+    {
+        $message = 'open [attachment=12]secret.pdf[/attachment] [img]https://a.example/secret.png[/img] [file]secret.zip[/file] end';
+
+        $this->assertStringNotContainsString('secret', $this->searched($message, false, 0, 0));
+    }
+
+    public function testTheNamesAreFoundWhenTheyAreShown(): void
+    {
+        $this->assertStringContainsString('name.pdf', $this->searched('open [attachment=12]name.pdf[/attachment] end', false));
+    }
+
+    public function testAMemberFindsThem(): void
+    {
+        $this->assertStringContainsString('name.pdf', $this->searched('open [attachment=12]name.pdf[/attachment] end', true, 0, 0));
+    }
 }

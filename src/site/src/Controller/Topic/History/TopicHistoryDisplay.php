@@ -24,6 +24,7 @@ use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHistory;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
+use Kunena\Forum\Libraries\Html\KunenaGuestMedia;
 use Kunena\Forum\Libraries\Html\KunenaParser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
@@ -130,7 +131,12 @@ class TopicHistoryDisplay extends KunenaControllerDisplay
             $hidden[] = 'hide';
         }
 
-        $text = static fn (string $message): string => $hidden ? KunenaParser::removeBlocks($message, $hidden) : $message;
+        // A guest does not get the images and the files either which the message hides from him.
+        $text = static function (string $message) use ($hidden, $me): string {
+            $message = $hidden ? KunenaParser::removeBlocks($message, $hidden) : $message;
+
+            return $me->exists() ? $message : KunenaGuestMedia::remove($message);
+        };
 
         $versions = KunenaMessageHistory::getVersions((int) $this->message->id);
         $count    = \count($versions);

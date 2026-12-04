@@ -40,6 +40,7 @@ use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
+use Kunena\Forum\Libraries\Html\KunenaGuestMedia;
 use Kunena\Forum\Libraries\Html\KunenaLinkPreview;
 use Kunena\Forum\Libraries\Html\KunenaMap;
 use Kunena\Forum\Libraries\Layout\KunenaLayout;
@@ -1647,8 +1648,16 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
 
         $attachment = null;
 
+        // A guest does not get the name of an image or a file which is hidden from him: the list of the attachments leaves it out, so
+        // the tag showed its text, the name of the file, which makes its address. Also the tag in a quote of another message.
+        $isGuest = !Factory::getApplication()->getIdentity()?->id;
+
         if (!empty($default)) {
             $attachment = KunenaAttachmentHelper::get($default);
+
+            if ($isGuest && KunenaGuestMedia::hides($attachment, $bbcode->UnHTMLEncode(strip_tags($content)))) {
+                return $this->hiddenAttachment(KunenaGuestMedia::isImage($attachment, $bbcode->UnHTMLEncode(strip_tags($content))));
+            }
 
             // Only an attachment of this message (or one which the user has just uploaded for it) is shown: a number in the text
             // must not show the file of another message, which the reader may not see.
@@ -1706,10 +1715,31 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
         }
 
         if (!$attachment) {
+            if ($isGuest && KunenaGuestMedia::hides(null, $bbcode->UnHTMLEncode(strip_tags($content)))) {
+                return $this->hiddenAttachment(KunenaGuestMedia::isImage(null, $bbcode->UnHTMLEncode(strip_tags($content))));
+            }
+
             return $bbcode->HTMLEncode($content);
         }
 
         return $this->renderAttachment($attachment, $bbcode);
+    }
+
+    /**
+     * The note in the place of an attachment which is hidden from the guests.
+     *
+     * @param   bool  $image  The attachment is an image.
+     *
+     * @return  string  HTML.
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    private function hiddenAttachment(bool $image): string
+    {
+        return (string) KunenaLayout::factory($image ? 'BBCode/Image' : 'BBCode/File')
+            ->set('title', Text::_($image ? 'COM_KUNENA_SHOWIMGFORGUEST_HIDEIMG' : 'COM_KUNENA_SHOWIMGFORGUEST_HIDEFILE'))
+            ->setLayout('unauthorised');
     }
 
     /**

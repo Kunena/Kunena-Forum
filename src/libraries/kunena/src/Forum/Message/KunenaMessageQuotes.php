@@ -15,6 +15,7 @@ namespace Kunena\Forum\Libraries\Forum\Message;
 
 \defined('_JEXEC') or die();
 
+use Kunena\Forum\Libraries\Html\KunenaGuestMedia;
 use Kunena\Forum\Libraries\Html\KunenaParser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
@@ -80,7 +81,8 @@ abstract class KunenaMessageQuotes
      * @param   string  $name    The name of the author.
      * @param   string  $text    The text of the message.
      * @param   bool    $guest   The quote is for a visitor: the text of [hide] is for the members only, and the editor of a visitor
-     *                           got it (the parser shows a visitor "hidden text" in its place).
+     *                           got it (the parser shows a visitor "hidden text" in its place). So did he get the addresses of
+     *                           the images and the files which are hidden from the guests.
      *
      * @return  string
      *
@@ -91,6 +93,7 @@ abstract class KunenaMessageQuotes
         $name = trim(str_replace(['"', '[', ']'], '', $name));
         $name = $name !== '' ? $name : 'anonymous';
         $text = KunenaParser::removeBlocks($text, $guest ? ['confidential', 'private', 'hide'] : ['confidential', 'private']);
+        $text = $guest ? KunenaGuestMedia::remove($text) : $text;
 
         return "[quote=\"{$name} post={$id} userid={$userid}\"]" . $text . '[/quote]';
     }

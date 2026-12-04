@@ -1198,6 +1198,14 @@ class KunenaMessage extends KunenaDatabaseObject
                 ->andWhere($this->_db->quoteName('m.ip') . ' = ' . $this->_db->quote($this->ip))
                 ->andWhere($this->_db->quoteName('t.message') . ' = ' . $this->_db->quote($this->message))
                 ->andWhere($this->_db->quoteName('m.time') . ' >= ' . $this->_db->quote($duplicatetimewindow));
+
+            // Without a user and an address (a visitor without IP tracking, an anonymous post) every poster is the same one: the second
+            // who wrote "Thanks!", in any topic, was refused and lost his post. Only the same topic and name are a double post then.
+            if (!(int) $this->userid && (string) $this->ip === '') {
+                $query->andWhere($this->_db->quoteName('m.thread') . ' = ' . (int) $this->thread)
+                    ->andWhere($this->_db->quoteName('m.name') . ' = ' . $this->_db->quote((string) $this->name));
+            }
+
             $this->_db->setQuery($query);
 
             try {

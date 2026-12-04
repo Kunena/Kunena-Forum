@@ -17,7 +17,9 @@ namespace Kunena\Forum\Site;
 
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
+use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
+use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
 ?>
 <h3>
@@ -169,6 +171,8 @@ use Kunena\Forum\Libraries\Route\KunenaRoute;
                 <input type="checkbox" id="ban-delposts" name="bandelposts" value="bandelposts"/>
             </td>
         </tr>
+        <?php // For who may delete posts for ever only (the option "Allow moderators to permdelete"). ?>
+        <?php if (KunenaUserHelper::getMyself()->isAdmin() || KunenaConfig::getInstance()->moderatorPermDelete) : ?>
         <tr>
             <td>
                 <label for="ban-delpostsperm">
@@ -179,6 +183,7 @@ use Kunena\Forum\Libraries\Route\KunenaRoute;
                 <input type="checkbox" id="ban-delpostsperm" name="bandelpostsperm" value="bandelpostsperm"/>
             </td>
         </tr>
+        <?php endif; ?>
         <tr>
             <td class="center" colspan="2">
                 <input class="btn btn-outline-primary" type="submit" value="<?php echo $this->banInfo->id

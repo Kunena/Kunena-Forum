@@ -1169,12 +1169,27 @@ class UserController extends KunenaController
             // Also the posts in the trash: those which the box above has just deleted (both boxes ticked deleted nothing for good)
             // and those of an earlier ban.
             $messages = $this->messagesOf((int) $user->userid, ['recent', 'unapproved', 'deleted']);
+            $refused  = '';
 
             foreach ($messages as $mes) {
+                // The right to it, as the button of a post and the list of posts ask: with "Allow moderators to permdelete" off a
+                // moderator deleted all the posts of a user for ever here.
+                try {
+                    $mes->tryAuthorise('permdelete');
+                } catch (Exception $e) {
+                    $refused = $e->getMessage();
+
+                    continue;
+                }
+
                 $mes->delete();
             }
 
-            $this->app->enqueueMessage(Text::_('COM_KUNENA_MODERATE_DELETED_PERM_BAD_MESSAGES'), 'success');
+            if ($refused !== '') {
+                $this->app->enqueueMessage($refused, 'error');
+            } else {
+                $this->app->enqueueMessage(Text::_('COM_KUNENA_MODERATE_DELETED_PERM_BAD_MESSAGES'), 'success');
+            }
         }
     }
 

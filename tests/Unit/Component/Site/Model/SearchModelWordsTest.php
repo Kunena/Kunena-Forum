@@ -68,8 +68,8 @@ class SearchModelWordsTest extends UnitTestCase
 
         $this->assertStringNotContainsString("\$searchatdate == Factory::getDate()->format('Y-m-d')", $source);
         $this->assertStringContainsString('if (empty($searchatdate)) {', $source);
-        // The whole day, from its midnight in the time zone of the user.
-        $this->assertStringContainsString('$time_end_day   = $time_start_day + 86400;', $source);
+        // The whole day, from its midnight in the time zone of the user to the next one (it has 23 or 25 hours when the clock changes).
+        $this->assertStringContainsString("\$time_end_day   = \$day->modify('+1 day')->toUnix();", $source);
         $this->assertStringContainsString('Factory::getDate($searchatdate, Factory::getApplication()->getIdentity()->getTimezone())', $source);
     }
 }

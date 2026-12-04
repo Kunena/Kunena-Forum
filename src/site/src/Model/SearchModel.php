@@ -368,8 +368,10 @@ class SearchModel extends KunenaModel
         } else {
             // The day in the time zone of the user (as the dates of the posts are shown to him), the whole day: the start was midnight
             // in UTC and the end in the time zone of PHP, and the first and the last second were left out.
-            $time_start_day = Factory::getDate($searchatdate, Factory::getApplication()->getIdentity()->getTimezone())->toUnix();
-            $time_end_day   = $time_start_day + 86400;
+            // To the start of the next day: the day on which the clock changes has 23 or 25 hours, not 24.
+            $day            = Factory::getDate($searchatdate, Factory::getApplication()->getIdentity()->getTimezone());
+            $time_start_day = $day->toUnix();
+            $time_end_day   = $day->modify('+1 day')->toUnix();
 
             $querystrings[] = " m.time >= " . $db->quote($time_start_day) . " AND m.time < " . $db->quote($time_end_day);
         }

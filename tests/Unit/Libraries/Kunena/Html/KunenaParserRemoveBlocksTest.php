@@ -74,6 +74,15 @@ class KunenaParserRemoveBlocksTest extends UnitTestCase
             ],
             'an unfinished tag which ends behind a block' => ['open [hide = [confidential]a[/confidential] b] secret[/hide] end', 'open  end'],
             'a block in the second block behind it'       => ['open [hide=[confidential]a[/confidential] [hide]b[confidential]c[/confidential]d[/hide] end', 'open  end'],
+            // A closing tag which is text for the parser closed the block, and the rest of the hidden text was given.
+            'a closing tag in a block of code'        => ['open [hide]Use [code][/hide][/code] and secret[/hide] end', 'open  end'],
+            'a block in a block of code'              => ['open [hide]Use [code][hide]..[/hide][/code] and secret[/hide] end', 'open  end'],
+            'words which start with the name'         => ['open [hide]a [code][/hide][/code] [Hide: secret] b[/hide] end', 'open  end'],
+            'a closing tag in double brackets'        => ['open [hide]See [[a[/hide]b]] secret[/hide] end', 'open  end'],
+            'an escaped tag of Markdown'              => ['open [hide]a [code][/hide][/code] \\[hide\\] b [/hide] secret [/hide] end', 'open  end'],
+            'a fenced block of Markdown'              => ["open [hide]Use\n```\n[/hide]\n```\nsecret[/hide] end", 'open  end'],
+            'two blocks with such a closing tag'      => ['[hide]a [code][/hide][/code] [hide]b[/hide] secret[/hide] end', ' end'],
+            'an example of the tags in public text'   => ['Use [code][hide]x[/hide][/code] here', 'Use [code][/code] here'],
             // What is left around a block can be a tag.
             'an opening tag around a block'           => ['open [hi[hide]x[/hide]de]y[/hide] end', 'open  end'],
             'a closing tag around a block'            => ['open [hide]y[/hi[hide]x[/hide]de] end', 'open  end'],

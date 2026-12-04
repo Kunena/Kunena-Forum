@@ -387,7 +387,8 @@ abstract class KunenaParser
         }
 
         $names = implode('|', array_map(static fn ($tag) => preg_quote($tag, '/'), $tags));
-        $txt   = self::removeClosedBlocks($txt, '/^\[(?:(' . $names . ')[\s=\]]|\/(' . $names . ')\s*+\]|\/?(?:' . $names . ')\b)/iu');
+        $first = null;
+        $txt   = self::removeClosedBlocks($txt, '/^\[(?:(' . $names . ')[\s=\]]|\/(' . $names . ')\s*+\]|\/?(?:' . $names . ')\b)/iu', $first);
 
         // A block which is still open (never closed, or crossed with another block: [hide][confidential]x[/hide][/confidential]) is
         // hidden by the parser up to the end of the text: its text went into the API, the feeds and the excerpts as it was. The text
@@ -400,6 +401,14 @@ abstract class KunenaParser
         }
 
         $secret = implode('|', array_map(static fn ($tag) => preg_quote($tag, '/'), $secret));
+
+        // A closing tag which is left behind a block: the block was closed too early, by a closing tag which is text for the parser
+        // ([hide]Use [code][/hide][/code] and the password[/hide]), and the rest of its text was given. Only the parser knows which
+        // closing tags are text, so all between the first block and the last closing tag goes (in such a text also what is open).
+        if ($first !== null && preg_match_all('/\[\/(?:' . $secret . ')[\s\\\\]*+\]/iu', $txt, $closing, PREG_OFFSET_CAPTURE, $first)) {
+            [$tag, $place] = end($closing[0]);
+            $txt           = substr($txt, 0, $first) . substr($txt, $place + \strlen($tag));
+        }
 
         // (*COMMIT) ends the search at an opening tag without a ] behind it: no whole tag comes after it, and each next opening tag
         // would read the rest of the text again to find that out.
@@ -416,12 +425,13 @@ abstract class KunenaParser
      * @param   string  $tag  The expression of a tag at the start of a text. Group 1 is the name of an opening tag (the match ends
      *                        with the character behind the name), group 2 the name of a closing tag (the match ends with its ]).
      *                        No block goes over a tag which matches without a name.
+     * @param   int|null  $first  Gives the place in the result where the first block was, null when there was none.
      *
      * @return  string
      *
      * @since   Kunena 8.0
      */
-    public static function removeClosedBlocks(string $txt, string $tag): string
+    public static function removeClosedBlocks(string $txt, string $tag, ?int &$first = null): string
     {
         // The blocks to take out: place => end.
         $blocks = [];
@@ -516,8 +526,9 @@ abstract class KunenaParser
             }
         }
 
-        $kept = '';
-        $from = 0;
+        $kept  = '';
+        $from  = 0;
+        $first = array_key_first($blocks);
 
         foreach ($blocks as $start => $end) {
             $kept .= substr($txt, $from, $start - $from);

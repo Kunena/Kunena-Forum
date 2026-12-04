@@ -225,8 +225,12 @@ class SearchModel extends KunenaModel
         $stripped = 't.message';
 
         for ($level = 0; $level < 8; $level++) {
-            $stripped = 'REGEXP_REPLACE(' . $stripped . ', ' . $pattern . ", '')";
+            $stripped = 'REGEXP_REPLACE(' . $stripped . ', ' . $pattern . ', ' . $db->quote("\x01") . ')';
         }
+
+        // A closing tag which is left behind a block (the mark in its place): all between them goes, as in KunenaParser::removeBlocks().
+        $rest     = $db->quote('(?is)\x01.*\[/(?:' . $tags . ')\s*\]');
+        $stripped = 'REGEXP_REPLACE(' . $stripped . ', ' . $rest . ", '')";
 
         // The regular expression runs for the messages with such a part only: a closing tag with a space ([/hide ]) is one too.
         $text = "CASE WHEN t.message LIKE '%[/hide%' OR t.message LIKE '%[/confidential%' OR t.message LIKE '%[/private%' THEN {$stripped} ELSE t.message END";

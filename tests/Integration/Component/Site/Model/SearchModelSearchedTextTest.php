@@ -1,0 +1,86 @@
+<?php
+
+/**
+ * Kunena Component
+ *
+ * @package         Kunena.Tests
+ *
+ * @copyright       Copyright (C) 2008 - @currentyear@ Kunena Team. All rights reserved.
+ * @license         https://www.gnu.org/copyleft/gpl.html GNU/GPL
+ * @link            https://www.kunena.org
+ **/
+
+namespace Kunena\Tests\Integration\Component\Site\Model;
+
+use Kunena\Forum\Libraries\User\KunenaUser;
+use Kunena\Forum\Site\Model\SearchModel;
+use Kunena\Tests\Integration\DBTestInterface;
+use Kunena\Tests\Integration\DBTestTrait;
+use Kunena\Tests\Integration\IntegrationTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
+use ReflectionClass;
+use ReflectionMethod;
+use ReflectionProperty;
+use stdClass;
+
+/**
+ * The text in which the search looks for the words, on the real database: without the parts which the searcher may not see. A hit in
+ * such a part tells him what is in it.
+ */
+class SearchModelSearchedTextTest extends IntegrationTestCase implements DBTestInterface
+{
+    use DBTestTrait;
+
+    private function searched(string $message, bool $member, int $images = 1, int $files = 1): string
+    {
+        $this->insertRow('#__kunena_messages', ['id' => 1, 'thread' => 1, 'catid' => 2, 'userid' => 42]);
+        $this->insertRow('#__kunena_messages_text', ['mesid' => 1, 'message' => $message]);
+
+        $me = $this->createStub(KunenaUser::class);
+        $me->method('exists')->willReturn($member);
+        $me->method('isModerator')->willReturn(false);
+        (new ReflectionProperty(KunenaUser::class, 'userid'))->setValue($me, $member ? 7 : 0);
+
+        $config                   = new stdClass();
+        $config->showImgForGuest  = $images;
+        $config->showFileForGuest = $files;
+
+        $model = (new ReflectionClass(SearchModel::class))->newInstanceWithoutConstructor();
+
+        foreach (['me' => $me, 'config' => $config] as $name => $value) {
+            (new ReflectionProperty(SearchModel::class, $name))->setValue($model, $value);
+        }
+
+        $sql = (new ReflectionMethod(SearchModel::class, 'searchedText'))->invoke($model, $this->getDBDriver());
+
+        return (string) $this->getDBDriver()
+            ->setQuery("SELECT {$sql} FROM #__kunena_messages AS m INNER JOIN #__kunena_messages_text AS t ON t.mesid = m.id")
+            ->loadResult();
+    }
+
+    public static function hidden(): array
+    {
+        return [
+            'a block'                            => ['open [hide]secret[/hide] end'],
+            'a block in a block'                 => ['open [hide]a[hide]b[/hide]secret[/hide] end'],
+            'a closing tag in a block of code'   => ['open [hide]Use [code][/hide][/code] and secret[/hide] end'],
+            'the same, over several lines'       => ["open [confidential]Use\n[code]\n[/confidential]\n[/code]\nsecret[/confidential] end"],
+            'two blocks with such a closing tag' => ['open [hide]a [code][/hide][/code] [hide]b[/hide] secret[/hide] end'],
+        ];
+    }
+
+    #[DataProvider('hidden')]
+    public function testAGuestFindsNothingOfAHiddenPart(string $message): void
+    {
+        $text = $this->searched($message, false);
+
+        $this->assertStringNotContainsString('secret', $text);
+        $this->assertStringContainsString('open', $text);
+        $this->assertStringContainsString('end', $text);
+    }
+
+    public function testTheTextBetweenTwoBlocksIsFound(): void
+    {
+        $this->assertStringContainsString('public', $this->searched('[hide]a[/hide] public [hide]b[/hide]', false));
+    }
+}

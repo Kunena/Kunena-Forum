@@ -731,6 +731,8 @@ class TopicsModel extends KunenaModel
         // Selection time.
         if (Factory::getApplication()->getDocument()->getType() != 'feed') {
             // Selection time from user state / menu item / url parameter / configuration.
+            // At most 100 years, in hours: a larger number is no date any more, and as the session keeps it, every list of topics was an
+            // error page until the member logged out.
             if (!$this->me->exists() || $this->me->exists() && $this->me->userListtime == -2) {
                 $value = $this->getUserStateFromRequest(
                     "com_kunena.topics_{$active}_{$layout}_{$mode}_{$userid}_{$catid}_list_time",
@@ -738,12 +740,12 @@ class TopicsModel extends KunenaModel
                     $params->get('topics_time', $this->config->showListTime),
                     'int'
                 );
-                $this->setState('list.time', (int) $value);
+                $this->setState('list.time', min((int) $value, 876000));
             }
 
             if ($this->me->exists() && $this->me->userListtime != -2) {
                 $value = $this->getUserStateFromRequest("com_kunena.topics_{$active}_{$layout}_{$mode}_{$userid}_{$catid}_list_time", 'sel', $this->me->userListtime, 'int');
-                $this->setState('list.time', (int) $value);
+                $this->setState('list.time', min((int) $value, 876000));
             }
         } else {
             // Selection time.

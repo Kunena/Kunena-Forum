@@ -965,6 +965,13 @@ class UserController extends KunenaController
         $banlevel       = $this->app->getInput()->getInt('banlevel', 0);
         $expiration     = $this->app->getInput()->getString('expiration', '');
 
+        // The end is a time of the moderator, as the list of the bans shows it to him (else of the site): it was read as UTC, so a
+        // ban of a moderator west of UTC ended hours early, or at once. The end of a ban for life is the same in every time zone.
+        if (!str_starts_with($expiration, '9999-')) {
+            $timezone   = (string) $this->app->getIdentity()->getParam('timezone', $this->app->get('offset', 'UTC'));
+            $expiration = KunenaDate::fromDateTimeLocal($expiration, $timezone) ?? $expiration;
+        }
+
         // The ban box of a message: a number of days (0 is permanent) instead of a date.
         $banDays = $this->app->getInput()->getInt('ban_days', -1);
 

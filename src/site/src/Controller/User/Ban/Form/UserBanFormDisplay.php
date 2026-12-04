@@ -18,6 +18,7 @@ namespace Kunena\Forum\Site\Controller\User\Ban\Form;
 use Exception;
 use Joomla\CMS\Language\Text;
 use Kunena\Forum\Libraries\Controller\KunenaControllerDisplay;
+use Kunena\Forum\Libraries\Date\KunenaDate;
 use Kunena\Forum\Libraries\User\KunenaBan;
 use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
@@ -40,6 +41,14 @@ class UserBanFormDisplay extends KunenaControllerDisplay
      * @since   Kunena 6.0
      */
     public mixed $banInfo = null;
+
+    /**
+     * The end of the ban in the time zone of the moderator, as the form sends it back. Empty for a new ban.
+     *
+     * @var     string
+     * @since   Kunena 8.0
+     */
+    public mixed $expiration = '';
 
     /**
      * @var     string
@@ -69,7 +78,14 @@ class UserBanFormDisplay extends KunenaControllerDisplay
         $this->profile = KunenaUserHelper::get($userid);
         $this->profile->tryAuthorise('ban');
 
-        $this->banInfo = KunenaBan::getInstanceByUserid($userid, true);
+        $this->banInfo    = KunenaBan::getInstanceByUserid($userid, true);
+        $this->expiration = (string) $this->banInfo->expiration;
+
+        // A ban for life (9999) has no time zone: in one behind UTC its end was in the year 10000.
+        if ($this->expiration !== '' && !str_starts_with($this->expiration, '9999-')) {
+            $timezone         = (string) $this->app->getIdentity()->getParam('timezone', $this->app->get('offset', 'UTC'));
+            $this->expiration = str_replace('T', ' ', KunenaDate::toDateTimeLocal($this->expiration, $timezone)) . substr($this->expiration, -3);
+        }
 
         $this->headerText = $this->banInfo->exists() ? Text::_('COM_KUNENA_BAN_EDIT') : Text::_('COM_KUNENA_BAN_NEW');
     }

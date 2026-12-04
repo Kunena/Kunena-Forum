@@ -51,6 +51,7 @@ use stdClass;
 
 require_once KPATH_FRAMEWORK . '/External/Nbbc/src/BBCode.php';
 require_once KPATH_FRAMEWORK . '/External/Nbbc/src/BBCodeLibrary.php';
+require_once KPATH_FRAMEWORK . '/External/Nbbc/src/BBCodeException.php';
 require_once KPATH_FRAMEWORK . '/External/Nbbc/src/BBCodeLexer.php';
 require_once KPATH_FRAMEWORK . '/External/Nbbc/src/Debugger.php';
 
@@ -918,7 +919,7 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
         // text. No quote and no ";" reach the style.
         'color' => [
             'mode'     => BBCode::BBCODE_MODE_ENHANCED,
-            'allow'    => ['_default' => '/^(?:#?[a-zA-Z0-9._ -]+|(?:rgb|hsl)a?\(\s*[\d.]+%?(?:\s*[,\/ ]\s*[\d.]+%?){2,3}\s*\))$/D'],
+            'allow'    => ['_default' => '/^(?:#?[a-zA-Z0-9._ -]+|(?:rgb|hsl)a?\(\s*[\d.]+%?(?:(?:\s*+[,\/]\s*+|[^\S ]*+ \s*+)[\d.]++%?){2,3}\s*\))$/D'],
             'template' => '<span style="color: {$_default/tw};">{$_content/v}</span>',
             'class'    => 'inline',
             'allow_in' => ['listitem', 'block', 'columns', 'inline', 'link'],

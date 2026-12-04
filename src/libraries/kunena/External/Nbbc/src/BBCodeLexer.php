@@ -147,7 +147,9 @@ class BBCodeLexer {
 
             // Match multi-line comments, which start with [!-- and end with --] and contain
             // no --] in between.
-            ."| {$b}!-- (?: [^-] | -[^-] | --[^{$e}] )* --{$e}"
+            // Change made by Kunena: possessive (the parts exclude each other), a long comment without its end made PCRE fail
+            ."| {$b}!-- (?: [^-] | -[^-] | --[^{$e}] )*+ --{$e}"
+            // End of change made by Kunena
 
             // Match five or more hyphens as a special token, which gets returned as a [rule] tag.
             ."| -----+"
@@ -174,7 +176,7 @@ class BBCodeLexer {
 
         // Patterns for matching specific types of tokens during lexing.
         $this->pat_comment = "/^ {$b} (?: -- | ' ) /Dx";
-        $this->pat_comment2 = "/^ {$b}!-- (?: [^-] | -[^-] | --[^{$e}] )* --{$e} $/Dx";
+        $this->pat_comment2 = "/^ {$b}!-- (?: [^-] | -[^-] | --[^{$e}] )*+ --{$e} $/Dx";
         $this->pat_wiki = "/^ {$b}{$b} ([^\\|]*) (?:\\|(.*))? {$e}{$e} $/Dx";
 
         // Current lexing state.

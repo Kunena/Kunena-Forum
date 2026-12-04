@@ -190,6 +190,7 @@ class BBCode {
     protected $root_class; // The root container class.
     protected $lost_start_tags; // For repair when tags are badly mis-nested.
     protected $start_tags; // An associative array of locations of start tags on the stack.
+    protected $missing_end_tags = []; // Change made by Kunena: the verbatim tags (name => true) without an end tag in the rest of the text.
     protected $allow_ampersand; // If true, we use str_replace() instead of htmlspecialchars().
     protected $tag_marker; // Set to '[', '<', '{', or '('.
     protected $ignore_newlines; // If true, newlines will be treated as normal whitespace.
@@ -1556,6 +1557,16 @@ REGEX;
             Debugger::debug("</tt><br>\n");
         }
 
+        // Change made by Kunena: a class on the stack is the root class or the class of an open tag. Without one which is allowed the
+        // whole stack was searched for nothing, again for each tag outside its parent: a post of some thousand [*] took seconds.
+        $possible = in_array($this->root_class, $class_list);
+        foreach ($this->start_tags as $name => $places) {
+            $possible = $possible || ($places && in_array($this->tag_rules[$name]['class'] ?? $this->root_class, $class_list));
+        }
+        if (!$possible)
+            return false;
+        // End of change made by Kunena
+
         // Walk backward from the top of the stack, searching for a state where
         // the new class was still legal.
         $pos = count($this->stack) - 1;
@@ -2228,6 +2239,19 @@ REGEX;
 
         $end_tag = $this->lexer->tagmarker."/".$tag_name.$this->lexer->end_tagmarker;
 
+        // Change made by Kunena: an earlier tag of this name found no end tag up to the end of the text, so this one has none either.
+        // Each of them read the rest of the text again: a post of some thousand [code] kept the server busy for a minute.
+        if (isset($this->missing_end_tags[strtolower($tag_name)])) {
+            $this->stack[] = Array(
+                self::BBCODE_STACK_TOKEN => self::BBCODE_TEXT,
+                self::BBCODE_STACK_TEXT => $this->fixupOutput($this->lexer->text),
+                self::BBCODE_STACK_TAG => false,
+                self::BBCODE_STACK_CLASS => $this->current_class,
+            );
+            return;
+        }
+        // End of change made by Kunena
+
         if ($this->debug) {
             Debugger::debug("<b>Internal_ProcessVerbatimTag:</b> tag <tt>[".htmlspecialchars($tag_name)
                 ."]</tt> uses verbatim content: searching for $end_tag...<br>\n");
@@ -2286,6 +2310,7 @@ REGEX;
                     ." and push start tag as text after fixup.<br>\n");
             }
             $this->lexer->RestoreState($state);
+            $this->missing_end_tags[strtolower($tag_name)] = true;
 
             // Rewind the stack too, since right now we've put all the stuff
             // since the code tag on, and it should be taken off.
@@ -2636,6 +2661,9 @@ REGEX;
 
         // There are no start tags (yet).
         $this->start_tags = [];
+
+        // Every verbatim tag may have an end tag (yet).
+        $this->missing_end_tags = [];
 
         // There are no unmatched start tags (yet).
         $this->lost_start_tags = [];

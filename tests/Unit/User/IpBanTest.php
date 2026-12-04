@@ -158,6 +158,21 @@ class IpBanTest extends TestCase
         self::assertSame('COM_KUNENA_POST_ERROR_USER_BANNED_NOACCESS', $error->getMessage());
     }
 
+    public function testNewTopicReportsTheBanInsteadOfMissingCategoryPermissions(): void
+    {
+        $ban = new KunenaBan();
+        $ban->ban(null, '203.0.113.8');
+        $ban->save();
+        KunenaUserHelper::$ip = '203.0.113.8';
+
+        try {
+            (new IpBanCategory())->newTopic();
+            self::fail('A banned user was allowed to start a topic.');
+        } catch (KunenaExceptionAuthorise $e) {
+            self::assertSame('COM_KUNENA_POST_ERROR_USER_BANNED_NOACCESS', $e->getMessage());
+        }
+    }
+
     public function testUnbanningAllowsPostingAgain(): void
     {
         $ban = new KunenaBan();

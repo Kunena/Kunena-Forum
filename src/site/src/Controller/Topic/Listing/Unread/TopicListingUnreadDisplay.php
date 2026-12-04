@@ -110,6 +110,11 @@ class TopicListingUnreadDisplay extends ListDisplay
                     'Itemid' => $itemid,
                 ];
 
+                // The category of the list, which the address may have: the redirect went to the list of the whole forum.
+                if ($this->input->getInt('catid') > 0) {
+                    $params['catid'] = $this->input->getInt('catid');
+                }
+
                 // Without a menu item of the forum which the visitor may see (their access, their language) there is no Itemid: no
                 // redirect, it went to the same address again, until the browser gave up.
                 if (!empty($params['Itemid'])) {

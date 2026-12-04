@@ -1093,6 +1093,16 @@ class UserController extends KunenaController
             $this->app->enqueueMessage($message, 'success');
         }
 
+        // The ban box of a message goes back to the page (of the same site) where it was opened.
+        $return = $this->app->getInput()->getString('return', '');
+
+        $this->setRedirect($return !== '' && KunenaRoute::isInternal($return) ? $return : $user->getUrl(false));
+
+        // Without the ban nothing of the user is deleted: a refused ban (an end which is no date) still took his posts and his profile.
+        if (!$success) {
+            return;
+        }
+
         if (!empty($DelAvatar) || !empty($DelProfileInfo)) {
             $avatar_deleted = '';
 
@@ -1163,11 +1173,6 @@ class UserController extends KunenaController
 
             $this->app->enqueueMessage(Text::_('COM_KUNENA_MODERATE_DELETED_PERM_BAD_MESSAGES'), 'success');
         }
-
-        // The ban box of a message goes back to the page (of the same site) where it was opened.
-        $return = $this->app->getInput()->getString('return', '');
-
-        $this->setRedirect($return !== '' && KunenaRoute::isInternal($return) ? $return : $user->getUrl(false));
     }
 
     /**

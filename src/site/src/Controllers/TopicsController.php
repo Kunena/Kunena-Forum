@@ -552,7 +552,26 @@ class TopicsController extends KunenaController
 
                 try {
                     $message->tryAuthorise('move');
-                    $topic->move($target, $message->id);
+                    $source = $topic->getCategory();
+
+                    if ($topic->move($target, $message->id) === false) {
+                        continue;
+                    }
+
+                    // As the move of one post (TopicController::move()): the move of the ticked posts was not in the log.
+                    if ($this->config->logModeration) {
+                        KunenaLog::log(
+                            KunenaLog::TYPE_MODERATION,
+                            KunenaLog::LOG_POST_MODERATE,
+                            [
+                                'move'   => ['id' => $topic->id, 'mesid' => $message->id, 'mode' => 'selected'],
+                                'target' => ['category_id' => $target->id],
+                            ],
+                            $source,
+                            $topic,
+                            $message->getAuthor()
+                        );
+                    }
 
                     $success = Text::_('COM_KUNENA_ACTION_POST_SUCCESS_MOVE');
                 } catch (Exception $e) {

@@ -49,6 +49,20 @@ class TopicsBulkPostsLogTest extends UnitTestCase
         $this->assertStringContainsString('$this->logPost(KunenaLog::' . $log . ', $message);', $body);
     }
 
+    /**
+     * The move of the selected messages too, with the category and the topic where each one was; a move which was refused is not.
+     */
+    public function testTheMoveOfEachMessageIsLogged(): void
+    {
+        $body = self::method('    public function move()');
+        $body = substr($body, (int) strpos($body, 'foreach ($messages as $message)'));
+
+        $this->assertStringContainsString('if ($topic->move($target, $message->id) === false) {', $body);
+        $this->assertStringContainsString('KunenaLog::LOG_POST_MODERATE,', $body);
+        $this->assertStringContainsString("'mesid' => \$message->id", $body);
+        $this->assertStringContainsString('$message->getAuthor()', $body);
+    }
+
     public function testTheLogFollowsTheSettingAndTheActionOnOneMessage(): void
     {
         $body = self::method('    private function logPost(');

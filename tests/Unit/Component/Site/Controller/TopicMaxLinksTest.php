@@ -22,6 +22,7 @@ use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Site\Controllers\TopicController;
 use Kunena\Tests\Unit\UnitTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use ReflectionProperty;
 
 /**
@@ -127,5 +128,67 @@ class TopicMaxLinksTest extends UnitTestCase
         // The plain text of a post without images is still counted by its "(url)".
         $this->assertFalse($this->check('a (https://spam.example/1) b (https://spam.example/2)'));
         $this->assertTrue($this->check('a (https://spam.example/1)'));
+    }
+
+    public static function addresses(): array
+    {
+        return [
+            'a domain'                     => ['spam.example'],
+            'a port and a path'            => ['http://spam.example:80/a/b.html'],
+            'a query with brackets'        => ['https://spam.example/?a=(b)&c=d'],
+            'a bracket without its partner'  => ['https://spam.example/?a=(b'],
+            'a character the count did not know' => ['https://spam.example/~a'],
+            'a query behind the domain'    => ['https://spam.example?a=b'],
+        ];
+    }
+
+    #[DataProvider('addresses')]
+    public function testEveryLinkOfThePlainTextIsCounted(string $address): void
+    {
+        $address = str_starts_with($address, 'http') ? $address : 'https://' . $address;
+
+        $this->assertTrue($this->check("a ({$address})"));
+        $this->assertFalse($this->check("a ({$address}) b ({$address})"));
+    }
+
+    public function testTextInBracketsIsNoLink(): void
+    {
+        $this->assertTrue($this->check('a (see https://a.example/1 there) (b.c (d) (1.5 times) (e.g. this) (https://a.example/x and) (f) (g)'));
+    }
+
+    public static function slowTexts(): array
+    {
+        return [
+            'slashes' => ['(1.11///////////// '],
+            'dots'    => ['(a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a '],
+            'open'    => ['(a.b/(a.b/'],
+        ];
+    }
+
+    /**
+     * Such a text was tried in so many ways that one small post kept the server busy.
+     */
+    #[DataProvider('slowTexts')]
+    public function testACountTakesNoLongTime(string $piece): void
+    {
+        $start = microtime(true);
+        $this->check(str_repeat($piece, intdiv(200000, \strlen($piece))) . ')');
+
+        $this->assertLessThan(2, microtime(true) - $start);
+    }
+
+    public function testATextWhichCanNotBeReadIsRefused(): void
+    {
+        $limit = ini_get('pcre.backtrack_limit');
+        $jit   = ini_get('pcre.jit');
+        ini_set('pcre.backtrack_limit', '100');
+        ini_set('pcre.jit', '0');
+
+        try {
+            $this->assertFalse($this->check('<a href="https://spam.example/1">' . str_repeat("'", 5000) . '</a>'));
+        } finally {
+            ini_set('pcre.backtrack_limit', $limit);
+            ini_set('pcre.jit', $jit);
+        }
     }
 }

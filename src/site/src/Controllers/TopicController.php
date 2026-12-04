@@ -2037,15 +2037,27 @@ class TopicController extends KunenaController
 
         // The links of the eBay and X widgets are not counted: the widgets are left out of the text. One widget skipped the whole
         // count, so a post with a widget could have any number of links.
-        $text = preg_replace(['/<div class=\"kunena_ebay_widget\"(.*?)>(.*?)<\/div>/s', '/<div id=\"kunena_x_widget\"(.*?)>(.*?)<\/div>/s'], '', $text);
+        $text = (string) preg_replace(['/<div class=\"kunena_ebay_widget\"(.*?)>(.*?)<\/div>/s', '/<div id=\"kunena_x_widget\"(.*?)>(.*?)<\/div>/s'], '', (string) $text);
+        $read = preg_last_error() === PREG_NO_ERROR;
 
         // The text is the HTML of the message, or its plain text (without images) where a link is "text (url)". The links of the
         // HTML are counted when it has some: a "(domain.tld)" in the text of a post with an image counted that one instead of
         // all its links.
         if (preg_match('/<a\s[^>]*href=/i', $text)) {
-            preg_match_all("/<a\s[^>]*href=\"([^\"]*)\"[^>]*>(.*)<\/a>/siU", $text, $matches);
+            $found = preg_match_all("/<a\s[^>]*href=\"([^\"]*)\"[^>]*>(.*)<\/a>/siU", $text, $matches);
         } else {
-            preg_match_all('@\(((https?://)?([-\\w]+\\.[-\\w\\.]+)+\\w(:\\d+)?(/([-\\w/_\\.]*(\\?\\S+)?)?)*)\)@', $text, $matches);
+            // No part can match in two ways: a text as (1.11//////// was tried in so many ways that a small post kept the server busy.
+            // The address goes to the bracket which ends it, or to one in it without its partner.
+            $found = preg_match_all(
+                '@\(((?:https?://)?[-\w]++(?:\.++[-\w]++)++(?::\d++)?(?:[/?\#][^\s()]*+(?:\([^\s()]*+\)[^\s()]*+)*+(?:(?=[()])|(?<=\)))|(?=\))))@',
+                $text,
+                $matches
+            );
+        }
+
+        // The links of a text which the expressions can not read are not counted: such a post is refused, not posted with any number.
+        if (!$read || $found === false) {
+            return (bool) $topic->isAuthorised('approve');
         }
 
         $countlink = \count($matches[0]);

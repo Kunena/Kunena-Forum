@@ -29,6 +29,7 @@ use Joomla\Database\ParameterType;
 use Joomla\Event\SubscriberInterface;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Html\KunenaParser;
 
@@ -93,6 +94,22 @@ class Reports extends CMSPlugin implements SubscriberInterface, DatabaseAwareInt
     }
 
     /**
+     * The quoted post, cut where the report would be longer than a message may be: the report of a long post was not saved, and the
+     * post was never held by its reports. There is room for what follows the quote and for the line above a second report.
+     *
+     * @param   string   $quoted  The text of the reported post.
+     * @param   integer  $length  The number of bytes of the report before the quote.
+     *
+     * @return  string
+     *
+     * @since   Kunena 8.0
+     */
+    public static function cutQuote(string $quoted, int $length): string
+    {
+        return mb_strcut($quoted, 0, max(0, KunenaMessage::MAX_LENGTH - $length - 3000), 'UTF-8');
+    }
+
+    /**
      * A user reports a post: a topic in the category of the reports (a second report of the post is a reply in that topic).
      *
      * @param   GenericEvent  $event  The event instance
@@ -150,7 +167,8 @@ class Reports extends CMSPlugin implements SubscriberInterface, DatabaseAwareInt
 
             $body .= "\n\n[hr]\n[b][url=" . $url . ']' . Text::_('PLG_KUNENA_REPORTS_POST') . '[/url][/b] '
                 . Text::sprintf('PLG_KUNENA_REPORTS_POST_BY', $authorName) . "\n"
-                . '[quote="' . $authorName . ' post=' . (int) $message->id . ' userid=' . (int) $message->userid . '"]' . $quoted . '[/quote]';
+                . '[quote="' . $authorName . ' post=' . (int) $message->id . ' userid=' . (int) $message->userid . '"]';
+            $body .= self::cutQuote($quoted, \strlen($body)) . '[/quote]';
 
             $db          = Factory::getContainer()->get(DatabaseInterface::class);
             $existing    = $this->getReportTopicId($db, (int) $message->id);

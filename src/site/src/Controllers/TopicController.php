@@ -1224,6 +1224,16 @@ class TopicController extends KunenaController
             $fields['message'] = str_replace('"",""', '"", ""', $fields['message']);
         }
 
+        // A text which is too long is refused here (the save refuses it too), before it is parsed: that takes many times its size.
+        try {
+            KunenaMessage::checkLength($fields['message']);
+        } catch (Exception $e) {
+            $this->app->enqueueMessage($e->getMessage(), 'error');
+            $this->setRedirectBack();
+
+            return;
+        }
+
         if (!$this->id) {
             // Create topic
             $category = KunenaCategoryHelper::get($this->catid);
@@ -2130,6 +2140,9 @@ class TopicController extends KunenaController
 
         try {
             $message->tryAuthorise('edit');
+
+            // As in post(): before the text is parsed.
+            KunenaMessage::checkLength($fields['message'], \strlen((string) $message->message));
         } catch (Exception $e) {
             $this->app->enqueueMessage($e->getMessage(), 'error');
             $this->setRedirectBack();

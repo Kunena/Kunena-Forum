@@ -84,7 +84,7 @@ users get their notification, with the address of the message on the site.
 | --- | --- |
 | 201 | The reply is posted: the post, as `GET v1/kunena/posts/<id>` gives it. |
 | 202 | The reply waits for a moderator: `{"success": true, "message": "...", "data": {"id": ..., "status": "held"}}`. |
-| 400 | No topic, no text, too many links, or the reply could not be saved. |
+| 400 | No topic, no text, a text of more than 65535 bytes, too many links, or the reply could not be saved. |
 | 403 | The user may not reply; a new user with links or images; the spam check rejected it; a user who gets a captcha on the site. |
 | 404 | The topic or the message does not exist, or the user may not read it. |
 | 409 | The same reply was posted a moment ago. |

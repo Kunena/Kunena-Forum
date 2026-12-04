@@ -57,7 +57,7 @@ abstract class KunenaApiReply
      *
      * @return  array  topic_id, parent_id, message and subscribe.
      *
-     * @throws  RuntimeException  400 without a topic or a message.
+     * @throws  RuntimeException  400 without a topic or a message, or with a message which is too long.
      * @since   Kunena 8.0
      */
     public static function fields(mixed $body): array
@@ -78,6 +78,8 @@ abstract class KunenaApiReply
         if (!$fields['topic_id'] && !$fields['parent_id']) {
             throw new RuntimeException(Text::_('COM_KUNENA_API_ERROR_NO_TOPIC'), 400);
         }
+
+        KunenaMessage::checkLength($fields['message']);
 
         if (!self::hasText($fields['message'])) {
             throw new RuntimeException(Text::_('COM_KUNENA_LIB_TABLE_MESSAGES_ERROR_NO_MESSAGE'), 400);

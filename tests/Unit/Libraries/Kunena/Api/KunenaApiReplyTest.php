@@ -54,6 +54,7 @@ class KunenaApiReplyTest extends UnitTestCase
             'no message'              => [['topic_id' => 12]],
             'a message which is no text' => [['topic_id' => 12, 'message' => ['Hello']]],
             'only tags'               => [['topic_id' => 12, 'message' => '[b] [/b]']],
+            'a message which is too long' => [['topic_id' => 12, 'message' => str_repeat("a\n", 40000)]],
         ];
     }
 

@@ -71,6 +71,7 @@ use Kunena\Forum\Libraries\User\KunenaUserName;
 use RuntimeException;
 use StdClass;
 use Throwable;
+use UnexpectedValueException;
 use ValueError;
 
 /**
@@ -103,6 +104,14 @@ use ValueError;
  */
 class KunenaMessage extends KunenaDatabaseObject
 {
+    /**
+     * The most bytes of the text of a message. In bytes, not in characters: the lists, the pages of a topic and the API load the
+     * whole texts of many messages, and the memory of PHP is what they run out of.
+     *
+     * @since   Kunena 8.0
+     */
+    public const int MAX_LENGTH = 65535;
+
     /**
      * The rules of each action. A thank you is for a published message only (NotHold), as a reaction: a moderator, who reads the
      * messages which wait or are in the trash, thanked them, and the counter of the author counted a message nobody else saw.
@@ -1205,6 +1214,27 @@ class KunenaMessage extends KunenaDatabaseObject
         }
 
         return true;
+    }
+
+    /**
+     * Refuses a text which is longer than a message may be. A message which was longer before there was a maximum can still be
+     * saved, when its text does not grow: a moderator approves it or moves it to the trash, and its author makes it shorter.
+     *
+     * @param   string  $text   The text of the message (BBCode).
+     * @param   int     $saved  The number of bytes of the text which the message has already (0: a new message).
+     *
+     * @return  void
+     *
+     * @throws  UnexpectedValueException  400, the text is too long.
+     * @since   Kunena 8.0
+     */
+    public static function checkLength(string $text, int $saved = 0): void
+    {
+        $length = \strlen(trim($text));
+
+        if ($length > max(self::MAX_LENGTH, $saved)) {
+            throw new UnexpectedValueException(Text::sprintf('COM_KUNENA_LIB_TABLE_MESSAGES_ERROR_TOO_LONG', $length, self::MAX_LENGTH), 400);
+        }
     }
 
     /**
@@ -3208,6 +3238,11 @@ class KunenaMessage extends KunenaDatabaseObject
             }
         }
 
+        // The length of the text was checked before this, and the tag of a saved file can be longer than the one it replaces: the
+        // tags take no more than the bytes which are left, and a text of the maximum length (or a longer one of before there was a
+        // maximum) does not grow. Thousands of tags of one file made it longer with every edit, up to megabytes.
+        $bytesLeft = max(0, self::MAX_LENGTH - \strlen(trim((string) $message)));
+
         foreach ($this->_attachments_add as $tmpid => $attachment) {
             if ($attachment->exists() && $attachment->mesid) {
                 try {
@@ -3258,8 +3293,26 @@ class KunenaMessage extends KunenaDatabaseObject
             }
             // The tag is written by a callback: the name of the file is text, and as a replacement a $0 or \1 in it (the upload
             // without JavaScript keeps the name) was read as a part of the match.
-            $tag           = "[attachment={$attachment->id}]{$attachment->filename}[/attachment]";
-            $this->message = preg_replace_callback('/\[attachment\:' . (int) $tmpid . '\].*?\[\/attachment\]/u', static fn () => $tag, $this->message);
+            // Without the name when there is no room for it (the file is found by its number), and no tag when there is no room for
+            // that either: the file is still in the message.
+            $tags          = ["[attachment={$attachment->id}]{$attachment->filename}[/attachment]", "[attachment={$attachment->id}][/attachment]", ''];
+            $this->message = preg_replace_callback(
+                '/\[attachment\:' . (int) $tmpid . '\].*?\[\/attachment\]/u',
+                static function (array $match) use ($tags, &$bytesLeft): string {
+                    foreach ($tags as $tag) {
+                        $growth = \strlen($tag) - \strlen($match[0]);
+
+                        if ($growth <= $bytesLeft) {
+                            break;
+                        }
+                    }
+
+                    $bytesLeft -= $growth;
+
+                    return $tag;
+                },
+                $this->message
+            );
         }
 
         // Delete removed attachments and update attachments count and message text

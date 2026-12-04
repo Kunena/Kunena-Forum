@@ -350,13 +350,14 @@ class CategoryIndexDisplay extends KunenaControllerDisplay
             }
 
             if (!empty($moderate)) {
-                // Get pending messages.
+                // Get pending messages. Not the scheduled replies, which wait for their time and not for a moderator: the list of the link
+                // does not have them (KunenaMessageFinder::filterNotScheduled()).
                 $catlist = implode(',', array_keys($moderate));
                 $db      = Factory::getContainer()->get('DatabaseDriver');
                 $query   = $db->createQuery();
                 $query->select('catid, COUNT(*) AS count')
                     ->from($db->quoteName('#__kunena_messages'))
-                    ->where('catid IN (' . $catlist . ') AND hold=1')
+                    ->where('catid IN (' . $catlist . ') AND hold=1 AND (scheduled_time = 0 OR scheduled_review <> 0)')
                     ->group('catid');
                 $db->setQuery($query);
 

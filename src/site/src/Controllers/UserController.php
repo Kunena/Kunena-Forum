@@ -1113,9 +1113,12 @@ class UserController extends KunenaController
                 : null;
 
             if ($avatarFile !== null && is_file($avatarFile)) {
-                File::delete($avatarFile);
                 $avatar_deleted = Text::_('COM_KUNENA_MODERATE_DELETED_BAD_AVATAR_FILESYSTEM');
             }
+
+            // With the resized copies: they could still be opened, and the next avatar of the user (a file of the same name) was shown
+            // with the copies of this one.
+            $this->deleteOldAvatars($user);
 
             $user->avatar = '';
             $user->save();

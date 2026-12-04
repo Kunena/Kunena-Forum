@@ -1828,9 +1828,7 @@ class KunenaMessage extends KunenaDatabaseObject
         $text = self::withoutQuotes($text);
 
         foreach (['hide', 'confidential', 'private', 'code'] as $tag) {
-            do {
-                $text = (string) preg_replace('/\[' . $tag . '(?:[= ][^\]]*)?\](?:(?!\[' . $tag . '[\]= ]).)*?\[\/' . $tag . '\]/is', '', $text, -1, $count);
-            } while ($count);
+            $text = KunenaParser::removeClosedBlocks($text, '/^\[(?:(' . $tag . ')[= \]]|\/(' . $tag . ')\])/i');
         }
 
         return $text;
@@ -1847,12 +1845,7 @@ class KunenaMessage extends KunenaDatabaseObject
      */
     public static function withoutQuotes(string $text): string
     {
-        // The innermost block first, until none is left.
-        do {
-            $text = (string) preg_replace('/\[quote(?:[= ][^\]]*)?\](?:(?!\[quote[\]= ]).)*?\[\/quote\]/is', '', $text, -1, $count);
-        } while ($count);
-
-        return $text;
+        return KunenaParser::removeClosedBlocks($text, '/^\[(?:(quote)[= \]]|\/(quote)\])/i');
     }
 
     /**

@@ -49,4 +49,42 @@ class KunenaMessageMentionTest extends UnitTestCase
 
         $this->assertSame([42], $ids);
     }
+
+    public static function mentionTexts(): array
+    {
+        return [
+            'a quote in a quote'                 => ['a[quote="Bob"]b[QUOTE]c[/quote]d[/Quote]e', 'ae'],
+            'a hidden block in code'             => ['a[code=php]b[hide]c[/hide]d[/code]e', 'ae'],
+            'a block which is never closed'      => ['a[quote]b[hide]c', 'a[quote]b[hide]c'],
+            'a closing tag alone'                => ['a[/quote]b[quote]c[/quote]d', 'a[/quote]bd'],
+            'two blocks crossed'                 => ['a[hide]b[code]c[/hide]d[/code]e', 'ad[/code]e'],
+            'a closing tag with a space is none' => ['a[quote]b[/quote ]c', 'a[quote]b[/quote ]c'],
+            'a block behind an unfinished tag'   => ['a [quote = [hide]b[/hide] c', 'a [quote =  c'],
+            'a similar tag stays'                => ['a[hidetext]b[/hidetext]c', 'a[hidetext]b[/hidetext]c'],
+            'a tag around a block'               => ['a[quo[quote]b[/quote]te]c[/quote]d', 'ad'],
+            'a text which is not UTF-8'          => ['a' . \chr(0xE9) . '[quote]' . \chr(0xE9) . '[/quote]b', 'a' . \chr(0xE9) . 'b'],
+        ];
+    }
+
+    #[DataProvider('mentionTexts')]
+    public function testMentionText(string $text, string $expected): void
+    {
+        $this->assertSame($expected, KunenaMessage::mentionText($text));
+    }
+
+    /**
+     * The mentions of a post of thousands of nested tags are found in one pass: saving the post, and each request of the popups of
+     * the mentioned user, read the text again for each level. The limit is far above the time of one pass (less than a second).
+     */
+    public function testTheMentionsOfALongTextOfNestedTags(): void
+    {
+        foreach (['quote=x' => 'quote', 'hide x' => 'hide', 'code' => 'code'] as $tag => $name) {
+            $text  = '[mention userid=5]A[/mention]' . str_repeat('[' . $tag . ']', 50000) . '[mention userid=6]B[/mention]' . str_repeat('[/' . $name . ']', 50000) . ' end';
+            $start = microtime(true);
+            $left  = KunenaMessage::mentionText($text);
+
+            $this->assertLessThan(5, microtime(true) - $start);
+            $this->assertTrue($left === '[mention userid=5]A[/mention] end', 'The blocks are not taken out: ' . $tag);
+        }
+    }
 }

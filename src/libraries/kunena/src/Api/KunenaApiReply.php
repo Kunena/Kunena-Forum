@@ -20,6 +20,7 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\CMS\Uri\Uri;
+use Kunena\Forum\Libraries\BBCode\KunenaBBCodeLinks;
 use Kunena\Forum\Libraries\Event\KunenaCheckSpamEvent;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\KunenaFloodPolicy;
@@ -71,7 +72,7 @@ abstract class KunenaApiReply
         $fields = [
             'topic_id'  => self::id($body['topic_id'] ?? 0),
             'parent_id' => self::id($body['parent_id'] ?? 0),
-            'message'   => \is_string($body['message'] ?? null) ? trim($body['message']) : '',
+            'message'   => \is_string($body['message'] ?? null) ? self::storedText($body['message']) : '',
             'subscribe' => !empty($body['subscribe']),
         ];
 
@@ -86,6 +87,25 @@ abstract class KunenaApiReply
         }
 
         return $fields;
+    }
+
+    /**
+     * The text of a reply as it is stored and as the parser reads it, for the checks of the text. Without the control characters, which
+     * the parser drops (BBCodeLexer), and without the tags of the temporary attachments, which the save of the message takes out
+     * (KunenaMessage::updateAttachments(); the API has no uploads): in the name of a [url] tag they hid a link from the checks.
+     *
+     * @param   string  $message  The text of the request.
+     *
+     * @return  string
+     *
+     * @since   Kunena 8.0
+     */
+    private static function storedText(string $message): string
+    {
+        $message = (string) preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F]/', '', $message);
+
+        // A space in their place: the text around a tag must not become a tag, neither another one of these nor a link.
+        return trim((string) preg_replace('/\[attachment:\d+\].*?\[\/attachment\]/u', ' ', $message));
     }
 
     /**
@@ -228,6 +248,75 @@ abstract class KunenaApiReply
     }
 
     /**
+     * How many of the addresses which the page shows (KunenaBBCodeLinks) lead to another site, as a browser reads them.
+     *
+     * @param   string[]  $addresses  The addresses: with a scheme, //host/path or a path of the site.
+     * @param   string    $host       The host of the site.
+     *
+     * @return  integer
+     *
+     * @since   Kunena 8.0
+     */
+    public static function otherSites(array $addresses, string $host): int
+    {
+        $name  = static fn (string $host): string => (string) preg_replace('/^www\d{0,3}\./', '', strtolower($host));
+        $count = 0;
+
+        foreach ($addresses as $address) {
+            // A backslash is a slash for a browser: /\evil.example is //evil.example.
+            $address = str_replace('\\', '/', $address);
+
+            // A path of the site.
+            if (str_starts_with($address, '/') && !str_starts_with($address, '//')) {
+                continue;
+            }
+
+            // An address without a host is one which only the page (or a browser: ///evil.example) knows: not one of the site.
+            $linkHost = $name((string) parse_url($address, PHP_URL_HOST));
+
+            if ($linkHost === '' || $linkHost !== $name($host)) {
+                $count++;
+            }
+        }
+
+        return $count;
+    }
+
+    /**
+     * The rules of the links of a reply. Both look at the links which the parser makes and at the text: the patterns of the text read
+     * it in another way than the parser ([url =...] and the addresses in [code x]...[/code] are links on the page), so a reply passed
+     * both rules with them.
+     *
+     * @param   string                  $message   The text of the reply (see fields()).
+     * @param   string                  $host      The host of the site.
+     * @param   bool                    $noLinks   The user may not post links and images (the option for the new users).
+     * @param   int|null                $maxLinks  The most links to other sites, null: any number.
+     * @param   KunenaBBCodeLinks|null  $parser    The parser, null: a new one.
+     *
+     * @return  void
+     *
+     * @throws  RuntimeException  403 for a link or an image of a new user, 400 for too many links.
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    public static function checkLinks(string $message, string $host, bool $noLinks, ?int $maxLinks, ?KunenaBBCodeLinks $parser = null): void
+    {
+        if (!$noLinks && $maxLinks === null) {
+            return;
+        }
+
+        $shown = ($parser ?? new KunenaBBCodeLinks())->find($message);
+
+        if ($noLinks && (self::hasLinksOrImages($message) || $shown['emails'] || self::otherSites([...$shown['links'], ...$shown['images']], $host) > 0)) {
+            throw new RuntimeException(Text::_('COM_KUNENA_API_ERROR_LINKS_IMAGES'), 403);
+        }
+
+        if ($maxLinks !== null && max(self::externalLinks($message, $host), self::otherSites($shown['links'], $host)) > $maxLinks) {
+            throw new RuntimeException(Text::_('COM_KUNENA_TOPIC_SPAM_LINK_PROTECTION'), 400);
+        }
+    }
+
+    /**
      * Posts the reply of the user.
      *
      * @param   KunenaUser  $me      The user of the API token.
@@ -290,15 +379,12 @@ abstract class KunenaApiReply
             throw new RuntimeException(Text::_('COM_KUNENA_POST_DUPLICATE_IGNORED'), 409);
         }
 
-        if (!$me->checkUserAllowedLinksImages() && self::hasLinksOrImages($fields['message'])) {
-            throw new RuntimeException(Text::_('COM_KUNENA_API_ERROR_LINKS_IMAGES'), 403);
-        }
-
-        if (!$moderator && !$me->isAdmin() && !$topic->isAuthorised('approve', $me)
-            && self::externalLinks($fields['message'], (string) Uri::getInstance(Uri::root())->getHost()) > (int) $config->maxLinks
-        ) {
-            throw new RuntimeException(Text::_('COM_KUNENA_TOPIC_SPAM_LINK_PROTECTION'), 400);
-        }
+        self::checkLinks(
+            $fields['message'],
+            (string) Uri::getInstance(Uri::root())->getHost(),
+            !$me->checkUserAllowedLinksImages(),
+            $moderator || $me->isAdmin() || $topic->isAuthorised('approve', $me) ? null : (int) $config->maxLinks
+        );
 
         if (!$config->ipTracking) {
             $message->ip = '';

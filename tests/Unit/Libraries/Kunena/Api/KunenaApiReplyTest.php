@@ -44,6 +44,29 @@ class KunenaApiReplyTest extends UnitTestCase
         );
     }
 
+    /**
+     * The message is the text which is stored and which the parser reads: the parser drops the control characters, and the save of the
+     * message takes out the tags of the temporary attachments. The checks of the text must see the tag which is on the page.
+     */
+    public static function storedTexts(): array
+    {
+        return [
+            'control characters'             => ["\x00One\ttwo\r\n[u\x01rl=203.0.113.5]\u{e9}[/u\x1Frl]\x0B", "One\ttwo\r\n[url=203.0.113.5]\u{e9}[/url]"],
+            'a temporary attachment'         => ['One[attachment:1]a.png[/attachment]', 'One'],
+            'one in the name of a tag'       => ['[u[attachment:1][/attachment]rl=203.0.113.5]x', '[u rl=203.0.113.5]x'],
+            'one in another one'             => ['x[attach[attachment:1]a[/attachment]ment:2]b[/attachment]', 'x[attach ment:2]b[/attachment]'],
+            'one with a control character'   => ["x[attach\x02ment:1]a[/attachment]", 'x'],
+            'an attachment which was stored' => ['[attachment=1]a.png[/attachment]', '[attachment=1]a.png[/attachment]'],
+        ];
+    }
+
+    #[DataProvider('storedTexts')]
+    public function testTheMessageIsTheTextWhichIsStored(string $message, string $text): void
+    {
+        $this->assertSame($text, KunenaApiReply::fields(['topic_id' => 12, 'message' => $message])['message']);
+        $this->assertSame($text, trim(preg_replace('/\[attachment\:\d+\].*?\[\/attachment\]/u', '', $text)));
+    }
+
     public static function badBodies(): array
     {
         return [
@@ -183,6 +206,30 @@ class KunenaApiReplyTest extends UnitTestCase
 
         $this->assertSame(2, KunenaApiReply::externalLinks($message, 'forum.example.org'));
         $this->assertSame(0, KunenaApiReply::externalLinks('no links', 'forum.example.org'));
+    }
+
+    public static function addresses(): array
+    {
+        return [
+            'another site'                  => ['https://203.0.113.5/a', 1],
+            'another site without a scheme' => ['//203.0.113.5/a', 1],
+            'a backslash is a slash'        => ['/\203.0.113.5', 1],
+            'the site as the user'          => ['https://forum.example.org:x@203.0.113.5/', 1],
+            'the site after a backslash'    => ['https://203.0.113.5\@forum.example.org/', 1],
+            'the site after a fragment'     => ['https://203.0.113.5#@forum.example.org/', 1],
+            'an address which is broken'    => ['///203.0.113.5', 1],
+            'one which only the page knows' => ['', 1],
+            'the site'                      => ['https://www.Forum.example.org:8080/a?b=c', 0],
+            'the site without a scheme'     => ['//forum.example.org/a', 0],
+            'a path of the site'            => ['/forum/topic:80', 0],
+        ];
+    }
+
+    #[DataProvider('addresses')]
+    public function testTheAddressesOfOtherSites(string $address, int $count): void
+    {
+        $this->assertSame($count, KunenaApiReply::otherSites([$address], 'forum.example.org'));
+        $this->assertSame(2 * $count, KunenaApiReply::otherSites([$address, '/a', $address], 'www.forum.example.org'));
     }
 
     public function testNoReplyInReadOnlyMode(): void

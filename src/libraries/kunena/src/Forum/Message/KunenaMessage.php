@@ -1183,7 +1183,7 @@ class KunenaMessage extends KunenaDatabaseObject
             }
 
             if ((int) $lastPostTime + (int) $this->_config->floodProtection > Factory::getDate()->toUnix()) {
-                throw new Exception(Text::sprintf('COM_KUNENA_LIB_MESSAGE_ERROR_FLOOD', (int) $this->_config->floodProtection));
+                throw new Exception(Text::sprintf('COM_KUNENA_LIB_MESSAGE_ERROR_FLOOD', (int) $this->_config->floodProtection), 429);
             }
         }
 
@@ -1209,7 +1209,7 @@ class KunenaMessage extends KunenaDatabaseObject
             }
 
             if ($id) {
-                throw new Exception(Text::_('COM_KUNENA_POST_DUPLICATE_IGNORED'));
+                throw new Exception(Text::_('COM_KUNENA_POST_DUPLICATE_IGNORED'), 409);
             }
         }
 
@@ -2675,7 +2675,10 @@ class KunenaMessage extends KunenaDatabaseObject
         // Create message. If we created a new topic, remember to delete it too: also when the check refuses the message with an
         // exception (the same text again, the flood protection), else every refused double post left a topic without a post.
         try {
-            $saved = parent::save();
+            // One new message of the poster at a time, else messages which are sent together all pass the checks. The one who posts, not
+            // the user of the message: an anonymous message has none.
+            $poster = (int) $user->userid ?: (string) KunenaUserHelper::getUserIp();
+            $saved  = $isNew ? KunenaMessageLock::run($this->_db, (string) $poster, fn () => parent::save()) : parent::save();
         } catch (Exception $e) {
             if ($newTopic) {
                 $topic->delete();

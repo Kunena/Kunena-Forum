@@ -420,7 +420,8 @@ abstract class KunenaApiReply
         try {
             $saved = $message->save();
         } catch (Exception $e) {
-            throw new RuntimeException($e->getMessage(), 400);
+            // The flood protection and the same text again keep their status: the save checks them once more for requests sent together.
+            throw new RuntimeException($e->getMessage(), \in_array($e->getCode(), [409, 429], true) ? $e->getCode() : 400);
         }
 
         // A save which the database refused (false, no exception): the reply was answered as posted, and the subscribers got the

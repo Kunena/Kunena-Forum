@@ -79,6 +79,37 @@ class SearchModelSearchedTextTest extends IntegrationTestCase implements DBTestI
         $this->assertStringContainsString('end', $text);
     }
 
+    public static function open(): array
+    {
+        return [
+            'never closed'                      => ['open [hide]secret'],
+            'never closed, with a value'        => ['open [confidential=1]secret'],
+            'closed, then one never closed'     => ['open [hide]a[/hide] [hide]secret'],
+            'crossed with another block'        => ['open [hide][confidential]secret[/hide][/confidential]'],
+            'over several lines'                => ["open [private]
+a
+secret"],
+            'closed by the tag of another kind' => ['open [hide]secret[/confidential]'],
+        ];
+    }
+
+    /**
+     * The page hides a block which is still open up to the end of the text: so does the search.
+     */
+    #[DataProvider('open')]
+    public function testAGuestFindsNothingOfABlockWhichIsStillOpen(string $message): void
+    {
+        $text = $this->searched($message, false);
+
+        $this->assertStringNotContainsString('secret', $text);
+        $this->assertStringContainsString('open', $text);
+    }
+
+    public function testAMemberFindsNothingOfAConfidentialPartWhichIsStillOpen(): void
+    {
+        $this->assertStringNotContainsString('secret', $this->searched('open [confidential]secret', true));
+    }
+
     public function testTheTextBetweenTwoBlocksIsFound(): void
     {
         $this->assertStringContainsString('public', $this->searched('[hide]a[/hide] public [hide]b[/hide]', false));

@@ -6,7 +6,7 @@ describe('Kunena search: the hidden parts of a message', () => {
   const user = { name: 'ci-user', password: 'ci-user-17082005-x', id: 798 };
   const admin = 797;
   const words = { open: `zqxopen${stamp}`, hidden: `zqxhidden${stamp}`, confidential: `zqxconf${stamp}`, own: `zqxown${stamp}`, nested: `zqxnest${stamp}`,
-    spacedHidden: `zqxsphide${stamp}`, spacedConfidential: `zqxspconf${stamp}`, priv: `zqxpriv${stamp}`, privUser: `zqxprivuser${stamp}`,
+    spacedHidden: `zqxsphide${stamp}`, spacedConfidential: `zqxspconf${stamp}`, priv: `zqxpriv${stamp}`, privUser: `zqxprivuser${stamp}`, unclosed: `zqxunclosed${stamp}`,
   };
   const messages = {
     hidden: { author: admin, text: `${words.open} and [hide]${words.hidden}[/hide]` },
@@ -22,6 +22,9 @@ describe('Kunena search: the hidden parts of a message', () => {
     priv: { author: admin, text: `[private]${words.priv}[/private] of the administrator` },
     // The [private] of a user is for him only, also for the moderators (the search gave them every part of every message).
     privUser: { author: user.id, text: `[private]${words.privUser}[/private] of the user` },
+    // A block which is never closed is hidden on the page up to the end of the message: the search looked only at the messages with a
+    // closing tag for hidden parts, and found its words.
+    unclosed: { author: admin, text: `A text [hide]${words.unclosed}` },
   };
 
   const addMessage = (name, { author, text }) => cy.task(
@@ -65,6 +68,11 @@ describe('Kunena search: the hidden parts of a message', () => {
     found(words.spacedHidden).should('deep.eq', []);
     found(words.spacedConfidential).should('deep.eq', []);
     found(words.priv).should('deep.eq', []);
+    found(words.unclosed).should('deep.eq', []);
+    // The page of that message hides the word too.
+    cy.task('queryDB', `SELECT id FROM #__kunena_topics WHERE subject = 'Cypress hidden unclosed ${stamp}'`).then((rows) => {
+      cy.request(`${base}&view=topic&catid=3&id=${rows[0].id}`).its('body').should('contain', 'A text').and('not.contain', words.unclosed);
+    });
   });
 
   it('finds for a user the hidden words and his own confidential ones, and not those of another', () => {

@@ -232,8 +232,13 @@ class SearchModel extends KunenaModel
         $rest     = $db->quote('(?is)\x01.*\[/(?:' . $tags . ')\s*\]');
         $stripped = 'REGEXP_REPLACE(' . $stripped . ', ' . $rest . ", '')";
 
-        // The regular expression runs for the messages with such a part only: a closing tag with a space ([/hide ]) is one too.
-        $text = "CASE WHEN t.message LIKE '%[/hide%' OR t.message LIKE '%[/confidential%' OR t.message LIKE '%[/private%' THEN {$stripped} ELSE t.message END";
+        // A block which is still open (never closed, or crossed with another block) is hidden on the page up to the end of the text.
+        $open     = $db->quote('(?is)\[(?:' . $tags . ')(?:[\s=][^\]]*)?\].*$');
+        $stripped = 'REGEXP_REPLACE(' . $stripped . ', ' . $open . ", '')";
+
+        // The regular expression runs for the messages with such a part only: with an opening tag, whether it is closed or not (the
+        // messages with a closing tag only were looked at, and the search found the words of a block without one).
+        $text = "CASE WHEN t.message LIKE '%[hide%' OR t.message LIKE '%[confidential%' OR t.message LIKE '%[private%' THEN {$stripped} ELSE t.message END";
 
         // The author sees his own confidential parts.
         if ($this->me->exists()) {

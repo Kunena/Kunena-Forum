@@ -23,7 +23,6 @@ use Joomla\CMS\MVC\Controller\BaseController;
 use Joomla\CMS\MVC\Controller\FormController;
 use Joomla\CMS\MVC\Factory\MVCFactoryInterface;
 use Joomla\CMS\Session\Session;
-use Joomla\Filesystem\File;
 use Joomla\Input\Input;
 use Joomla\Utilities\ArrayHelper;
 use Kunena\Forum\Libraries\Access\KunenaAccess;
@@ -31,8 +30,8 @@ use Kunena\Forum\Libraries\Date\KunenaDate;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
+use Kunena\Forum\Libraries\Tools\KunenaAvatarFiles;
 use Kunena\Forum\Libraries\Tools\KunenaUserCleanup;
-use Kunena\Forum\Libraries\User\KunenaAvatarPath;
 use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
@@ -174,14 +173,8 @@ class UserController extends FormController
 
             if ($deleteAvatar === 1) {
                 // The file of his upload too, as on the site (never a picture of the gallery, never a file outside the folder of
-                // the avatars): it stayed in the media folder, at its address.
-                $avatarFile = KunenaAvatarPath::isUploadOf($user->avatar, (int) $user->userid)
-                    ? KunenaAvatarPath::getPath(JPATH_ROOT . '/media/kunena/avatars', $user->avatar)
-                    : null;
-
-                if ($avatarFile !== null && is_file($avatarFile)) {
-                    File::delete($avatarFile);
-                }
+                // the avatars): it stayed in the media folder, at its address. And its resized copies.
+                KunenaAvatarFiles::deleteUpload($user->avatar, (int) $user->userid);
 
                 $user->avatar = '';
             }

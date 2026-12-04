@@ -17,11 +17,9 @@ namespace Kunena\Forum\Libraries\Tools;
 
 use Joomla\CMS\Factory;
 use Joomla\Database\ParameterType;
-use Joomla\Filesystem\File;
 use Kunena\Forum\Libraries\Attachment\KunenaAttachment;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
-use Kunena\Forum\Libraries\User\KunenaAvatarPath;
 use Kunena\Forum\Libraries\User\KunenaBan;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Forum\Libraries\User\KunenaUserSocials;
@@ -401,13 +399,7 @@ class KunenaUserCleanup
     {
         $user = KunenaUserHelper::get($userid);
 
-        $avatarFile = KunenaAvatarPath::isUploadOf($user->avatar, $userid)
-            ? KunenaAvatarPath::getPath(JPATH_ROOT . '/media/kunena/avatars', $user->avatar)
-            : null;
-
-        if ($avatarFile !== null && is_file($avatarFile)) {
-            File::delete($avatarFile);
-        }
+        KunenaAvatarFiles::deleteUpload($user->avatar, $userid);
 
         $user->avatar       = '';
         $user->signature    = '';

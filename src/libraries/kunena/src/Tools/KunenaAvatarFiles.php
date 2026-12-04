@@ -111,6 +111,34 @@ class KunenaAvatarFiles
     }
 
     /**
+     * Deletes the file of an avatar with its resized copies, when it is the own upload of the user (a picture of the gallery is shared
+     * and stays). With the copies: they can be opened too, and the next avatar of the user, a file of the same name, was shown with them.
+     *
+     * @param   mixed  $avatar  The value of the avatar.
+     * @param   int    $userid  The user.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    public static function deleteUpload(mixed $avatar, int $userid): void
+    {
+        if (!KunenaAvatarPath::isUploadOf($avatar, $userid)) {
+            return;
+        }
+
+        $base = JPATH_ROOT . '/' . self::FOLDER;
+
+        foreach (array_merge([$base], glob($base . '/resized/*', GLOB_ONLYDIR) ?: []) as $folder) {
+            $path = KunenaAvatarPath::getPath($folder, $avatar);
+
+            if ($path !== null && is_file($path)) {
+                @unlink($path);
+            }
+        }
+    }
+
+    /**
      * Removes the avatars of users: the value, and the file when it is the user's own upload (a picture of the gallery is
      * shared and stays).
      *
@@ -123,7 +151,6 @@ class KunenaAvatarFiles
     public static function removeOnSite(array $ids): int
     {
         $db      = Factory::getContainer()->get('DatabaseDriver');
-        $base    = JPATH_ROOT . '/' . self::FOLDER;
         $removed = 0;
 
         foreach (array_values(array_unique(array_filter(array_map('intval', $ids)))) as $id) {
@@ -135,16 +162,7 @@ class KunenaAvatarFiles
                 continue;
             }
 
-            // The upload and its resized copies, as the profile does when an avatar is replaced.
-            if (KunenaAvatarPath::isUploadOf($avatar, $id)) {
-                foreach (array_merge([$base], glob($base . '/resized/*', GLOB_ONLYDIR) ?: []) as $folder) {
-                    $path = KunenaAvatarPath::getPath($folder, $avatar);
-
-                    if ($path !== null && is_file($path)) {
-                        @unlink($path);
-                    }
-                }
-            }
+            self::deleteUpload($avatar, $id);
 
             $query = $db->createQuery()->update($db->quoteName('#__kunena_users'))->set($db->quoteName('avatar') . ' = ' . $db->quote(''))
                 ->where($db->quoteName('userid') . ' = :id')->bind(':id', $id, ParameterType::INTEGER);

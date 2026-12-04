@@ -180,7 +180,9 @@ class TopicListingUserDisplay extends ListDisplay
         $layout = $this->input->getCmd('layout');
         $format = $this->input->getCmd('format');
 
-        if (!$Itemid && $format != 'feed') {
+        // The list as a page only: each list in the tabs of a profile sent the visitor to its own address, from one tab to the next without
+        // an end.
+        if (!$this->embedded && !$Itemid && $format != 'feed') {
             try {
                 if ($this->config->profileId) {
                     $itemid = $this->config->profileId;

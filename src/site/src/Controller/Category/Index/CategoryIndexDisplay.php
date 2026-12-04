@@ -111,7 +111,8 @@ class CategoryIndexDisplay extends KunenaControllerDisplay
         $defaultmenu  = $this->input->getInt('defaultmenu');
         $this->layout = $this->input->getInt('layout');
 
-        if (!$Itemid && $this->config->sefRedirect) {
+        // The index as a page only: the page of a category has the index of its subcategories in it, and was sent to the index of the forum.
+        if ($this->primary && !$Itemid && $this->config->sefRedirect) {
             try {
                 if ($this->config->indexId) {
                     $itemid = $this->config->indexId;

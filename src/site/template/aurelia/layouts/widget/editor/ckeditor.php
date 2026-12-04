@@ -21,6 +21,7 @@ use Joomla\CMS\Uri\Uri;
 use Kunena\Forum\Libraries\Html\KunenaParser;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
+use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
 // The editor of Kunena: CKEditor 5 with the BBCode of Kunena (built from editor/ckeditor5 into media/kunena/core/js/ckeditor5).
 $this->wa->registerAndUseStyle('kunena.editor', 'media/kunena/core/js/ckeditor5/ckeditor5.css');
@@ -120,7 +121,8 @@ $template = KunenaTemplate::getInstance();
     <li class="nav-item" role="presentation">
         <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#message-tab" type="button" role="tab" aria-controls="message-tab" aria-selected="true"><?php echo Text::_('COM_KUNENA_MESSAGE_TAB_MESSAGE') ?></button>
     </li>
-    <?php if ($this->config->privateMessage): ?>
+    <?php // A visitor has no private part: the text of this tab was lost. ?>
+    <?php if ($this->config->privateMessage && KunenaUserHelper::getMyself()->exists()): ?>
         <li class="nav-item" role="presentation">
             <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#message_private-tab" type="button" role="tab" aria-controls="message_private-tab" aria-selected="false"><?php echo Text::_('COM_KUNENA_MESSAGE_TAB_PRIVATE_MESSAGE') ?></button>
         </li>

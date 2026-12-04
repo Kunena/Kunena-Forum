@@ -1480,7 +1480,8 @@ class TopicController extends KunenaController
         }
 
         if (!$text) {
-            if (trim($fields['private'])) {
+            // Not for a visitor and not with the private messages off: postPrivate() saves no private part then.
+            if (trim($fields['private']) && $this->me->exists() && $this->config->privateMessage) {
                 // Allow empty message if private message part has been filled up by setting a timestapm to avoid the identical message error.
                 $date             = new Date();
                 $message->message = trim($message->message) ? $message->message : "[PRIVATE={$message->userid}{$date->getTimestamp()}]";

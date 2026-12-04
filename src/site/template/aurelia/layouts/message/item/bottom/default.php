@@ -37,14 +37,6 @@ $attachs              = $message->getNbAttachments();
 // The author of the topic is a member: a guest (or an anonymous) reply in a topic started by a guest was shown as the author (0 is 0).
 $topicStarter         = $this->message->userid > 0 && $this->topic->first_post_userid == $this->message->userid;
 $subjectlengthmessage = $this->ktemplate->params->get('SubjectLengthMessage', 20);
-$displayAttachments   = false;
-
-foreach ($attachments as $attachment) {
-    if (!$attachment->inline) {
-        $displayAttachments = true;
-        break;
-    }
-}
 
 if ($this->config->orderingSystem == 'mesid') {
     $this->numLink = $this->location;
@@ -153,45 +145,8 @@ if ($this->config->orderingSystem == 'mesid') {
             <div class="clearfix"></div>
         <?php endif; ?>
     <?php endif; ?>
-    <?php if (!empty($attachments) && $displayAttachments && $attachs->readable && $attachs->totalNonProtected > 0) : ?>
-        <div class="card mx-2 mb-4">
-            <div class="card-header px-4"><?php echo Text::_('COM_KUNENA_ATTACHMENTS'); ?></div>
-            <div class="card-body kattach p-4">
-                <ul class="thumbnails list-unstyled d-flex flex-wrap gap-3 mb-0">
-                    <?php foreach ($attachments as $attachment) :
-                    if (!$attachment->inline) : ?>
-                            <?php if ($attachment->isAudio()) :
-                                echo '<li class="w-100">' . $attachment->getLayout()->render('audio') . '</li>'; ?>
-                            <?php elseif ($attachment->isVideo()) :
-                                echo '<li class="w-100">' . $attachment->getLayout()->render('video') . '</li>'; ?>
-                            <?php else : ?>
-                                <li class="text-center">
-                                    <div class="thumbnail">
-                                        <?php echo $attachment->getLayout()->render('thumbnail'); ?>
-                                        <?php echo $attachment->getLayout()->render('textlink'); ?>
-                                    </div>
-                                </li>
-                            <?php endif; ?>                            
-                         <?php elseif ($attachment->protected > 0): ?>
-                         		<?php if ($attachment->isAudio()) :
-                                echo '<li class="w-100">' . $attachment->getLayout()->render('audio') . '</li>'; ?>
-                            <?php elseif ($attachment->isVideo()) :
-                                echo '<li class="w-100">' . $attachment->getLayout()->render('video') . '</li>'; ?>
-                            <?php else : ?>
-                                <li class="text-center">
-                                    <div class="thumbnail">
-                                        <?php echo $attachment->getLayout()->render('thumbnail'); ?>
-                                        <?php echo $attachment->getLayout()->render('textlink'); ?>
-                                    </div>
-                                </li>
-                             <?php endif; ?>   
-                         <?php endif; ?>
-                    <?php endforeach; ?>
-                </ul>
-            </div>
-        </div>
-        <div class="clearfix"></div>
-    <?php elseif ($attachs->totalNonProtected > 0 && !$this->me->exists()) :
+    <?php echo $this->subLayout('Message/Item/Attachments')->set('attachments', $attachments); ?>
+    <?php if (!$attachs->readable && $attachs->totalNonProtected > 0 && !$this->me->exists()) :
         if ($attachs->image > 0 && !$this->config->showImgForGuest) {
             if ($attachs->image > 1) {
                 echo KunenaLayout::factory('BBCode/Image')->set('title', Text::_('COM_KUNENA_SHOWIMGFORGUEST_HIDEIMG_MULTIPLES'))->setLayout('unauthorised');
@@ -207,31 +162,6 @@ if ($this->config->orderingSystem == 'mesid') {
                 echo KunenaLayout::factory('BBCode/Image')->set('title', Text::_('COM_KUNENA_SHOWIMGFORGUEST_HIDEFILE_SIMPLE'))->setLayout('unauthorised');
             }
         } ?>
-    <?php elseif ($attachs->totalProtected > 0 && $this->config->privateMessage && $this->me->isModerator($this->topic->getCategory())) : ?>
-    	<div class="card mx-2 mb-4">
-    <div class="card-header px-4"><?php echo Text::_('COM_KUNENA_ATTACHMENTS'); ?></div>
-            <div class="card-body kattach p-4">
-                <ul class="thumbnails list-unstyled d-flex flex-wrap gap-3 mb-0">
-                    <?php foreach ($attachments as $attachment) :
-                     if ($attachment->protected > 0) : ?>
-                            <?php if ($attachment->isAudio()) :
-                                echo '<li class="w-100">' . $attachment->getLayout()->render('audio') . '</li>'; ?>
-                            <?php elseif ($attachment->isVideo()) :
-                                echo '<li class="w-100">' . $attachment->getLayout()->render('video') . '</li>'; ?>
-                            <?php else : ?>
-                                <li class="text-center">
-                                    <div class="thumbnail">
-                                        <?php echo $attachment->getLayout()->render('thumbnail'); ?>
-                                        <?php echo $attachment->getLayout()->render('textlink'); ?>
-                                    </div>
-                                </li>
-                            <?php endif; ?>                            
-                         <?php endif; ?>
-                    <?php endforeach; ?>
-                </ul>
-            </div>
-        </div>
-        <div class="clearfix"></div>
     <?php endif; ?>
 
     <?php if ($message->modified_by && $this->config->editMarkup) :

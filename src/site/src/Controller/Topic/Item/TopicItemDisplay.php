@@ -539,8 +539,21 @@ class TopicItemDisplay extends KunenaControllerDisplay
      */
     protected function topicImage(): string
     {
+        // An image of a hidden part of the message is no image of the page: every visitor and the search engines read the head.
+        $text    = (string) $this->topic->first_post_message;
+        $message = KunenaParser::removeBlocks($text, ['confidential', 'hide', 'private']);
+
         if ($this->topic->attachments > 0) {
+            // The files which are put into a hidden part only, by their number or (an old post) by their name.
+            $hidden = array_diff(KunenaMessage::getAttachmentIdsInText($text), KunenaMessage::getAttachmentIdsInText($message));
+
             foreach (KunenaAttachmentHelper::getByMessage($this->topic->first_post_id) as $attach) {
+                $name = (string) ($attach->filename_real ?: $attach->filename);
+
+                if (\in_array((int) $attach->id, $hidden, true) || $name !== '' && str_contains($text, $name) && !str_contains($message, $name)) {
+                    continue;
+                }
+
                 // A protected file (private, or for some groups) is no image for the visitors of a shared link.
                 if (!$attach->isImage() || (int) $attach->protected > KunenaAttachment::PROTECTION_PUBLIC
                     || !is_file(JPATH_SITE . '/' . $attach->folder . '/' . $attach->filename)) {
@@ -551,10 +564,7 @@ class TopicItemDisplay extends KunenaControllerDisplay
             }
         }
 
-        // An image of a hidden part of the message is no image of the page: every visitor and the search engines read the head.
         // The first image: the address ends at its own [/img] (".*" took everything up to the last [/img] of the message).
-        $message = KunenaParser::removeBlocks((string) $this->topic->first_post_message, ['confidential', 'hide', 'private']);
-
         // With "Show Images for Guests" off the message shows a guest a note in place of the image: the head gives him no address of it.
         if (preg_match('#\[img(?:[\s=][^\]]*)?\]\s*(https?://[^\s\[\]"<>]+)\s*\[/img\]#iu', $message, $match)
             && ($this->config->showImgForGuest || $this->me?->userid)) {

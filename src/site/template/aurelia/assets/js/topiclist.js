@@ -52,6 +52,17 @@
 				|| !!(bar && bar.contains(document.activeElement) && typing);
 		};
 
+		// The number of topics with unread posts in the title, of the list which was loaded.
+		const replaceUnread = (doc) => {
+			const unread = document.querySelector('[data-ktopics-unread]');
+			const freshUnread = doc.querySelector('[data-ktopics-unread]');
+
+			if (unread && freshUnread) {
+				unread.textContent = freshUnread.textContent;
+				unread.hidden = freshUnread.hidden;
+			}
+		};
+
 		let loadNumber = 0;
 
 		const refresh = async () => {
@@ -80,6 +91,8 @@
 				if (!fresh || inUse() || asked !== loadNumber) {
 					return;
 				}
+
+				replaceUnread(doc);
 
 				const before = topicRows(list);
 				const after = topicRows(fresh);
@@ -166,6 +179,8 @@
 			if (count && freshCount) {
 				count.textContent = freshCount.textContent;
 			}
+
+			replaceUnread(doc);
 
 			return true;
 		};

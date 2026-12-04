@@ -1278,7 +1278,8 @@ class TopicController extends KunenaController
             }
         } else {
             // Reply topic
-            $parent = KunenaMessageHelper::get($this->id);
+            $parent       = KunenaMessageHelper::get($this->id);
+            $topicSubject = (string) $parent->getTopic()->subject;
 
             try {
                 $parent->tryAuthorise('reply');
@@ -1515,6 +1516,11 @@ class TopicController extends KunenaController
 
         if ($spamCheck->getVerdict() === KunenaCheckSpamEvent::HOLD) {
             $message->hold = 1;
+        }
+
+        // A reply which waits for approval does not rename its topic: the post was hidden, and its new title was in all the lists.
+        if ($message->hold && !$isNew && !$topic->hold) {
+            $topic->subject = $topicSubject;
         }
 
         // A scheduled reply waits unapproved for its time. When one of the rules above holds it for review, the task does not publish it.
@@ -2331,8 +2337,12 @@ class TopicController extends KunenaController
         // keeps the subject the topic had when it was written, and the fix of a typo in an old reply renamed the topic back.
         $subjectChanged = trim((string) $message->subject) !== trim($oldSubject);
 
+        // Not while the message waits for approval in a topic which stays public: the new title was in all the lists before a moderator
+        // saw it. The topic gets the subject of its first message when that is approved (KunenaMessage::update()).
+        $waits = $message->hold && !$topic->hold && ($topic->first_post_id != $message->id || $topic->posts > 1);
+
         // A moderator of the category too (as the post of a reply takes it): only the global moderators were.
-        if ($topic->first_post_id == $message->id || $subjectChanged && ($this->config->allowChangeSubject && $startedTopic || $this->me->isModerator($topic->getCategory()))) {
+        if (!$waits && ($topic->first_post_id == $message->id || $subjectChanged && ($this->config->allowChangeSubject && $startedTopic || $this->me->isModerator($topic->getCategory())))) {
             $topic->subject = $fields['subject'];
         }
 

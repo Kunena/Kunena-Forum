@@ -3189,6 +3189,16 @@ class KunenaMessage extends KunenaDatabaseObject
             } catch (Exception $e) {
                 throw new Exception($e->getMessage());
             }
+
+            // The first message of a public topic is approved after an edit: its title is the one of the topic now, it was not while
+            // the message waited.
+            if (
+                $postDelta > 0 && !$newTopic && (int) $this->_hold === KunenaForum::UNAPPROVED && (int) $topic->first_post_id === (int) $this->id
+                && (string) $this->subject !== '' && (string) $this->subject !== (string) $topic->subject
+            ) {
+                $topic->subject = $this->subject;
+                $topic->save();
+            }
         }
 
         // Activity integration (Smart Search indexes the message through the plugin "Kunena - Finder", on onKunenaAfterSave)

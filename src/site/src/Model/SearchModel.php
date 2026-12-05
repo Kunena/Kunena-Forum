@@ -311,8 +311,10 @@ class SearchModel extends KunenaModel
                 }
             }
 
+            // The first post is the one of the topic, as everywhere else: after a merge a reply can be without a parent, after a split the
+            // first post can have one.
             if ($teasers) {
-                $querystrings[] = '(m.parent = 0 OR m.catid NOT IN (' . implode(',', $teasers) . '))';
+                $querystrings[] = '(m.catid NOT IN (' . implode(',', $teasers) . ') OR m.id IN (SELECT first_post_id FROM #__kunena_topics))';
             }
         }
 

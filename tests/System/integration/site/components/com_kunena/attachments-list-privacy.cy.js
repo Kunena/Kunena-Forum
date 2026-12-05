@@ -1,5 +1,5 @@
-// The list of the files of a user (view=user&layout=attachments&userid=X) shows the files of the messages which the reader may
-// see. A file of a message in a category which he may not read stays out: not its name, not the subject of its topic.
+// The list of the files of a user (view=user&layout=attachments&userid=X) is for himself and the moderators, as the tab of his profile:
+// another member gets neither the name of a file nor the subject of its topic. A moderator gets the files of all the messages he may read.
 describe('Kunena attachments of a user: the files of hidden messages', () => {
   const base = '/index.php?option=com_kunena';
   const user = { name: 'ci-user', password: 'ci-user-17082005-x', id: 798 };
@@ -23,8 +23,8 @@ describe('Kunena attachments of a user: the files of hidden messages', () => {
     ).then((attachment) => attachment.insertId);
   };
 
-  const list = (userId) => cy.request({ url: `${base}&view=user&layout=attachments&userid=${userId}`, failOnStatusCode: false }).then((response) => {
-    expect(response.status, 'the status').to.eq(200);
+  const list = (userId, status = 200) => cy.request({ url: `${base}&view=user&layout=attachments&userid=${userId}`, failOnStatusCode: false }).then((response) => {
+    expect(response.status, 'the status').to.eq(status);
 
     return String(response.body);
   });
@@ -68,10 +68,10 @@ describe('Kunena attachments of a user: the files of hidden messages', () => {
     cy.task('deleteRelativePath', folder);
   });
 
-  it('shows a user the public file, and nothing of the hidden one', () => {
+  it('shows another member nothing of the files', () => {
     cy.doFrontendLogin(user.name, user.password, false);
-    list(admin).then((body) => {
-      expect(body, 'the public file').to.include(`publicfile${stamp}`);
+    list(admin, 403).then((body) => {
+      expect(body, 'the public file').to.not.include(`publicfile${stamp}`);
       expect(body, 'the hidden file').to.not.include(`secretfile${stamp}`);
       expect(body, 'the topic of the hidden file').to.not.include(`Cypress secret topic ${stamp}`);
     });

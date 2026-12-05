@@ -687,7 +687,8 @@
 					if (poll_options) {
 						poll_options.replaceChildren();
 
-						if (poll_number_option > 0) {
+						// Without options the title alone, on the form of a topic which has a poll: the save removes the poll.
+						if (poll_number_option > 0 || document.getElementById('poll_exist_edit')) {
 							poll_options.append(hidden('poll_title', field('#polltitle').value), hidden('poll_time_to_live', field('#polllifespan').value));
 
 							for (var i = 1; i <= poll_number_option; i++) {

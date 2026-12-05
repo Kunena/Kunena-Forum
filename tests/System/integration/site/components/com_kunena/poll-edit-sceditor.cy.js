@@ -196,6 +196,18 @@ describe('Kunena polls: the poll dialog of the SCEditor edits the existing poll'
     });
   });
 
+  // Nothing of the poll was sent when no option was left: the poll stayed as it was, and CKEditor removed it.
+  it('removes the poll with its last option', () => {
+    openEdit();
+    openDialog();
+    cy.get('#polltitle').closest('.sceditor-dropdown').find('.removepolloption').click().click();
+    cy.get('#poll_option1').should('not.exist');
+    insert();
+    save();
+    options().should('have.length', 0);
+    cy.task('queryDB', `SELECT poll_id FROM #__kunena_topics WHERE id = ${ids.topic}`).then((rows) => expect(Number(rows[0].poll_id), 'the poll of the topic').to.equal(0));
+  });
+
   it('opens empty on the form of a new topic', () => {
     cy.doFrontendLogin(user.name, user.password, false);
     cy.visit(`${base}&view=topic&layout=create&catid=3`);

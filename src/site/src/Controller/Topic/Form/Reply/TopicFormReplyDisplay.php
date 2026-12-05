@@ -25,6 +25,7 @@ use Kunena\Forum\Libraries\Controller\KunenaControllerDisplay;
 use Kunena\Forum\Libraries\Event\KunenaPrepareEvent;
 use Kunena\Forum\Libraries\Exception\KunenaExceptionAuthorise;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
+use Kunena\Forum\Libraries\Forum\Draft\KunenaDraftHelper;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageQuotes;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
@@ -116,6 +117,15 @@ class TopicFormReplyDisplay extends KunenaControllerDisplay
     public mixed $scheduleTimezone = '';
 
     /**
+     * The fields of a post which was refused, or of a draft: the form takes their poll (poll_title, poll_options,
+     * poll_time_to_live), their tags and their language.
+     *
+     * @var     array
+     * @since   Kunena 8.0
+     */
+    public mixed $savedFields = [];
+
+    /**
      * Prepare topic reply form.
      *
      * @return  void
@@ -137,6 +147,10 @@ class TopicFormReplyDisplay extends KunenaControllerDisplay
         if (!empty($saved['mesid'])) {
             $saved = null;
         }
+
+        // The draft of the address, when the fields are not in the session any more (the form was loaded again): the form was empty, and
+        // its next save wrote that over the draft.
+        $saved = $saved ?: KunenaDraftHelper::getFormFields($this->input->getInt('draftid', 0), (int) KunenaUserHelper::getMyself()->userid);
 
         $this->me        = KunenaUserHelper::getMyself();
         $this->ktemplate = KunenaFactory::getTemplate();
@@ -250,6 +264,9 @@ class TopicFormReplyDisplay extends KunenaControllerDisplay
         } else {
             $this->subscriptionsChecked = $this->me->canSubscribe;
         }
+
+        // The poll, the tags and the language of the fields, for the form (they were lost with a refused post and in a draft).
+        $this->savedFields = $saved ?: [];
 
         // Fields restored after a failed post exist only in this form; a draft keeps its own copy.
         $this->unsentFields = !empty($saved) && $this->input->getInt('draftid', 0) === 0;

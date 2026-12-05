@@ -344,7 +344,12 @@ Text::script('COM_KUNENA_POST_CANCEL_CONFIRM');
         $topicTagsList    = $topicTagsAllowed ? KunenaTopicTags::getAvailable() : [];
         ?>
         <?php if ($topicTagsList) : ?>
-            <?php $topicTagsChosen = $this->topic->exists() ? array_keys(KunenaTopicTags::get((int) $this->topic->id)) : []; ?>
+            <?php
+            // Those of a post which was refused, or of a draft; else those of the topic.
+            $topicTagsChosen = isset($this->savedFields['topic_tags'])
+                ? array_map('intval', (array) $this->savedFields['topic_tags'])
+                : ($this->topic->exists() ? array_keys(KunenaTopicTags::get((int) $this->topic->id)) : []);
+            ?>
             <div class="form-group row">
                 <label for="topic-tags" class="col-sm-2 col-form-label"><?php echo Text::_('COM_KUNENA_TAGS'); ?></label>
                 <div class="col-md-10">
@@ -381,13 +386,14 @@ Text::script('COM_KUNENA_POST_CANCEL_CONFIRM');
 
         <?php if (!$this->topic->exists() && $this->ktemplate->params->get('topicLanguage', 'pick') === 'pick' && KunenaMultilanguage::hasLanguages() && KunenaMultilanguage::isEnabled()) : ?>
             <?php // On a multilingual site the language of a new topic is chosen: the language of the page is the default. ?>
+            <?php $topicLanguageChosen = ($this->savedFields['topic_language'] ?? '') ?: KunenaMultilanguage::getCurrent(); ?>
             <div class="form-group row">
                 <label for="topic-language" class="col-sm-2 col-form-label"><?php echo Text::_('COM_KUNENA_TOPIC_LANGUAGE'); ?></label>
                 <div class="col-md-4">
                     <select class="form-select" name="topic_language" id="topic-language">
                         <option value="*"><?php echo Text::_('COM_KUNENA_TOPIC_LANGUAGE_ALL'); ?></option>
                         <?php foreach (KunenaMultilanguage::getLanguages() as $languageCode => $languageTitle) : ?>
-                            <option value="<?php echo $this->escape($languageCode); ?>"<?php echo $languageCode === KunenaMultilanguage::getCurrent() ? ' selected' : ''; ?>><?php echo $this->escape($languageTitle); ?></option>
+                            <option value="<?php echo $this->escape($languageCode); ?>"<?php echo $languageCode === $topicLanguageChosen ? ' selected' : ''; ?>><?php echo $this->escape($languageTitle); ?></option>
                         <?php endforeach; ?>
                     </select>
                 </div>
@@ -625,6 +631,15 @@ Text::script('COM_KUNENA_POST_CANCEL_CONFIRM');
     </div>
     <div id="poll_options">
         <!-- Placeholder for polls options if inserted in message -->
+        <?php // The poll of a post which was refused, or of a draft: the dialog of the editor reads and writes these fields. ?>
+        <?php $savedOptions = array_filter((array) ($this->savedFields['poll_options'] ?? []), 'is_string'); ?>
+        <?php if ($savedOptions) : ?>
+            <input type="hidden" name="poll_title" value="<?php echo $this->escape((string) ($this->savedFields['poll_title'] ?? '')); ?>" />
+            <input type="hidden" name="poll_time_to_live" value="<?php echo $this->escape((string) (($this->savedFields['poll_time_to_live'] ?? '') ?: '')); ?>" />
+            <?php foreach ($savedOptions as $key => $option) : ?>
+                <input type="hidden" name="polloptionsID[<?php echo $this->escape((string) $key); ?>]" value="<?php echo $this->escape($option); ?>" />
+            <?php endforeach; ?>
+        <?php endif; ?>
     </div>
 </form>
 <?php

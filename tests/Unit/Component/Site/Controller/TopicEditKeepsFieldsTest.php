@@ -38,7 +38,7 @@ class TopicEditKeepsFieldsTest extends UnitTestCase
         $edit = self::method('src/site/src/Controllers/TopicController.php', '    public function edit()');
         $this->assertNotSame('', $edit);
 
-        $kept = strpos($edit, "\$this->app->setUserState('com_kunena.postfields', \$fields);");
+        $kept = strpos($edit, "\$this->app->setUserState('com_kunena.postfields', \$fields + \$this->postedTopicFields());");
         $this->assertNotFalse($kept);
 
         // Before every refusal of the text, after the check of the token.
@@ -67,6 +67,6 @@ class TopicEditKeepsFieldsTest extends UnitTestCase
         }
 
         // A draft of an edit names its message.
-        $this->assertStringContainsString("['mesid' => (int) \$draft->message_id] + (array) \$draft->fields", Files::read('src/site/src/Controllers/TopicController.php'));
+        $this->assertStringContainsString("['mesid' => \$messageId] + (array) \$draft->fields", Files::read('src/libraries/kunena/src/Forum/Draft/KunenaDraftHelper.php'));
     }
 }

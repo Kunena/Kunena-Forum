@@ -209,6 +209,23 @@ class TopicController extends KunenaController
     }
 
     /**
+     * The tags and the language of the topic, as the form sends them. The tags are null for a form without them.
+     *
+     * @return  array
+     *
+     * @since   Kunena 8.0
+     */
+    private function postedTopicFields(): array
+    {
+        $post = $this->app->getInput()->post;
+
+        return [
+            'topic_tags'     => $post->getInt('topic_tags_present', 0) ? ArrayHelper::toInteger($post->get('topic_tags', [], 'array')) : null,
+            'topic_language' => $post->getString('topic_language', ''),
+        ];
+    }
+
+    /**
      * Set inline to 1 on the attachment object.
      *
      * @return void
@@ -1190,7 +1207,7 @@ class TopicController extends KunenaController
 
         // With the topic of the post (0 for a new topic): the form of another topic does not take them (a quick reply refused by the
         // flood protection filled the next reply form, also of another topic, with its text, its subject and its private part).
-        $this->app->setUserState('com_kunena.postfields', $fields + ['_topic' => $this->id ? (int) KunenaMessageHelper::get($this->id)->thread : 0]);
+        $this->app->setUserState('com_kunena.postfields', $fields + ['_topic' => $this->id ? (int) KunenaMessageHelper::get($this->id)->thread : 0] + $this->postedTopicFields());
 
         // A scheduled reply: the date is read in the time zone of the user (as the dates are shown to him), and is in the future.
         $scheduledTime = 0;
@@ -2217,7 +2234,7 @@ class TopicController extends KunenaController
         // Kept for the form, as in post(): an edit refused by a rule of the text (a link in the subject, too many links) went back
         // to the form with the saved text, and what the user typed was lost. The fields name their message (mesid): the form of
         // the edit of another message does not take them.
-        $this->app->setUserState('com_kunena.postfields', $fields);
+        $this->app->setUserState('com_kunena.postfields', $fields + $this->postedTopicFields());
 
         try {
             $message->tryAuthorise('edit');
@@ -4669,6 +4686,32 @@ class TopicController extends KunenaController
         $messageId = \is_array($messageId) ? 0 : $messageId;
         $draftId   = \is_array($draftId) ? 0 : $draftId;
 
+        $fields = [
+            'catid'             => $catid,
+            'name'              => $input->getString('authorname', $this->me->getName('', false)),
+            'email'             => $input->getString('email', null),
+            'subject'           => $this->postedText('subject'),
+            'message'           => $this->postedText('message'),
+            'modified_reason'   => $input->getString('modified_reason', ''),
+            'icon_id'           => $input->getInt('topic_emoticon', null),
+            'anonymous'         => $input->getInt('anonymous', 0),
+            'poll_title'        => $input->getString('poll_title', ''),
+            'poll_options'      => $input->post->get('polloptionsID', [], 'array'),
+            'poll_time_to_live' => $input->getString('poll_time_to_live', 0),
+            'subscribe'         => $input->getInt('subscribeMe', 0),
+            'private'           => (string) ($input->getRaw('message_private') ?: $input->getRaw('private_message')),
+            'rating'            => 0,
+            'params'            => '',
+            'quote'             => 0,
+            'scheduled_time'    => $parentId && !$messageId ? $input->post->getString('scheduled_time', '') : '',
+        ] + $this->postedTopicFields();
+
+        // Kept for the form, as in post() and edit(): a draft which is refused below (no category, the most drafts, a topic which was
+        // locked meanwhile) went back to an empty form, and what the user wrote was lost.
+        $this->app->setUserState('com_kunena.postfields', $fields + ($messageId
+            ? ['mesid' => $messageId]
+            : ['_topic' => $parentId ? (int) KunenaMessageHelper::get($parentId)->thread : 0]));
+
         try {
             if ($messageId) {
                 // Edit: the draft holds the changes to an existing message.
@@ -4696,24 +4739,8 @@ class TopicController extends KunenaController
             return;
         }
 
-        $fields = [
-            'catid'             => $catid,
-            'name'              => $input->getString('authorname', $this->me->getName('', false)),
-            'email'             => $input->getString('email', null),
-            'subject'           => $this->postedText('subject'),
-            'message'           => $this->postedText('message'),
-            'modified_reason'   => $input->getString('modified_reason', ''),
-            'icon_id'           => $input->getInt('topic_emoticon', null),
-            'anonymous'         => $input->getInt('anonymous', 0),
-            'poll_title'        => $input->getString('poll_title', ''),
-            'poll_options'      => $input->post->get('polloptionsID', [], 'array'),
-            'poll_time_to_live' => $input->getString('poll_time_to_live', 0),
-            'subscribe'         => $input->getInt('subscribeMe', 0),
-            'private'           => (string) ($input->getRaw('message_private') ?: $input->getRaw('private_message')),
-            'rating'            => 0,
-            'params'            => '',
-            'quote'             => 0,
-        ];
+        // The category of the message or the topic, not the one of the request.
+        $fields['catid'] = $catid;
 
         if (trim((string) $fields['subject']) === '' && trim(strip_tags((string) $fields['message'])) === '') {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_DRAFT_EMPTY'), 'warning');
@@ -4797,7 +4824,7 @@ class TopicController extends KunenaController
 
         // The editor takes its values from the fields of the last post (those of an edit name their message, see edit()).
         // A reply and a new topic name their topic (post() does the same): the forms take only the fields of their topic.
-        $this->app->setUserState('com_kunena.postfields', $draft->message_id ? ['mesid' => (int) $draft->message_id] + (array) $draft->fields : (array) $draft->fields + ['_topic' => $draft->parent_id ? (int) $draft->topic_id : 0]);
+        $this->app->setUserState('com_kunena.postfields', KunenaDraftHelper::getFormFields((int) $draft->id, (int) $this->me->userid, (int) $draft->message_id));
 
         if ($draft->message_id) {
             $url = "index.php?option=com_kunena&view=topic&layout=edit&catid={$draft->catid}&id={$draft->topic_id}&mesid={$draft->message_id}&draftid={$draft->id}";

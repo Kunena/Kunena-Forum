@@ -66,6 +66,9 @@ abstract class KunenaDraftHelper
         'rating'            => 0,
         'params'            => '',
         'quote'             => 0,
+        'scheduled_time'    => '',
+        'topic_tags'        => null,
+        'topic_language'    => '',
     ];
 
     /**
@@ -119,6 +122,29 @@ abstract class KunenaDraftHelper
         $db->setQuery($query)->execute();
 
         return $db->getAffectedRows() > 0;
+    }
+
+    /**
+     * The fields of a draft for its form, as a post which was refused gives them (com_kunena.postfields): with the message which an edit
+     * changes (mesid), or the topic of a reply (_topic, 0 for a new topic).
+     *
+     * @param   int  $id         Draft id.
+     * @param   int  $userid     Owner of the draft.
+     * @param   int  $messageId  The message which is edited, 0 for a new topic and a reply.
+     *
+     * @return  array|null  Null when the user has no such draft for that form.
+     *
+     * @since   Kunena 8.0
+     */
+    public static function getFormFields(int $id, int $userid, int $messageId = 0): ?array
+    {
+        $draft = self::get($id, $userid);
+
+        if (!$draft || (int) $draft->message_id !== $messageId) {
+            return null;
+        }
+
+        return $messageId ? ['mesid' => $messageId] + (array) $draft->fields : (array) $draft->fields + ['_topic' => $draft->parent_id ? (int) $draft->topic_id : 0];
     }
 
     /**

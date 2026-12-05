@@ -26,6 +26,7 @@ use Kunena\Forum\Libraries\Event\KunenaPrepareEvent;
 use Kunena\Forum\Libraries\Exception\KunenaExceptionAuthorise;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
+use Kunena\Forum\Libraries\Forum\Draft\KunenaDraftHelper;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\KunenaPrivate\Message\KunenaPrivateMessageFinder;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
@@ -88,6 +89,15 @@ class TopicFormEditDisplay extends KunenaControllerDisplay
     public mixed $unsentFields = null;
 
     /**
+     * The fields of a post which was refused, or of a draft: the form takes their poll (poll_title, poll_options,
+     * poll_time_to_live), their tags and their language.
+     *
+     * @var     array
+     * @since   Kunena 8.0
+     */
+    public mixed $savedFields = [];
+
+    /**
      * Prepare topic edit form.
      *
      * @return  void
@@ -110,6 +120,10 @@ class TopicFormEditDisplay extends KunenaControllerDisplay
             $saved = null;
             $this->app->setUserState('com_kunena.postfields', null);
         }
+
+        // The draft of the address, when the fields are not in the session any more (the form was loaded again): the form was empty, and
+        // its next save wrote that over the draft.
+        $saved = $saved ?: ($mesid ? KunenaDraftHelper::getFormFields($this->input->getInt('draftid', 0), (int) KunenaUserHelper::getMyself()->userid, (int) $mesid) : null);
 
         $this->me        = KunenaUserHelper::getMyself();
         $this->ktemplate = KunenaFactory::getTemplate();
@@ -233,6 +247,9 @@ class TopicFormEditDisplay extends KunenaControllerDisplay
         }
 
         $this->modified_reason = isset($saved['modified_reason']) ? $saved['modified_reason'] : '';
+
+        // The poll, the tags and the language of the fields, for the form (they were lost with a refused post and in a draft).
+        $this->savedFields = $saved ?: [];
 
         // Fields restored after a failed post exist only in this form; a draft keeps its own copy.
         $this->unsentFields = !empty($saved) && $this->input->getInt('draftid', 0) === 0;

@@ -24,6 +24,7 @@ use Kunena\Forum\Libraries\Controller\KunenaControllerDisplay;
 use Kunena\Forum\Libraries\Exception\KunenaExceptionAuthorise;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
+use Kunena\Forum\Libraries\Forum\Draft\KunenaDraftHelper;
 use Kunena\Forum\Libraries\KunenaPrivate\KunenaPrivateMessage;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
@@ -95,6 +96,15 @@ class TopicFormCreateDisplay extends KunenaControllerDisplay
     protected mixed $name = 'Topic/Edit';
 
     /**
+     * The fields of a post which was refused, or of a draft: the form takes their poll (poll_title, poll_options,
+     * poll_time_to_live), their tags and their language.
+     *
+     * @var     array
+     * @since   Kunena 8.0
+     */
+    public mixed $savedFields = [];
+
+    /**
      * Prepare topic creation form.
      *
      * @return  boolean
@@ -113,6 +123,10 @@ class TopicFormCreateDisplay extends KunenaControllerDisplay
         if (!empty($saved['mesid'])) {
             $saved = null;
         }
+
+        // The draft of the address, when the fields are not in the session any more (the form was loaded again): the form was empty, and
+        // its next save wrote that over the draft.
+        $saved = $saved ?: KunenaDraftHelper::getFormFields($this->input->getInt('draftid', 0), (int) KunenaUserHelper::getMyself()->userid);
 
         // Only the fields of a new topic (TopicController::post() keeps the topic of a reply with them): the fields of a refused
         // reply (a quick reply refused by the flood protection) filled this form, with their category and their private part.
@@ -268,6 +282,9 @@ class TopicFormCreateDisplay extends KunenaControllerDisplay
         } else {
             $this->subscriptionsChecked = (bool) $this->me->canSubscribe;
         }
+
+        // The poll, the tags and the language of the fields, for the form (they were lost with a refused post and in a draft).
+        $this->savedFields = $saved ?: [];
 
         // Fields restored after a failed post exist only in this form; a draft keeps its own copy.
         $this->unsentFields = !empty($saved) && $this->input->getInt('draftid', 0) === 0;

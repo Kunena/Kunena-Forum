@@ -174,7 +174,8 @@ class TopicController extends KunenaController
             throw new RuntimeException(Text::_('Not allowed'), 403);
         }
 
-        $attachments = KunenaAttachmentHelper::getByMessage($mes_id);
+        // The files which the user may read: the name of a file in a hidden part of the message was given to every reader.
+        $attachments = array_filter(KunenaAttachmentHelper::getByMessage($mes_id), static fn ($attachment) => $attachment->isAuthorised('read'));
         $list        = [];
 
         foreach ($attachments as $attach) {

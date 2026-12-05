@@ -35,6 +35,7 @@ use Kunena\Forum\Libraries\Exception\KunenaExceptionAuthorise;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
+use Kunena\Forum\Libraries\Html\KunenaParser;
 use Kunena\Forum\Libraries\Image\KunenaImage;
 use Kunena\Forum\Libraries\KunenaPrivate\Message\KunenaPrivateMessageFinder;
 use Kunena\Forum\Libraries\Layout\KunenaLayout;
@@ -546,6 +547,10 @@ class KunenaAttachment extends KunenaDatabaseObject
             }
         }
 
+        if ($this->mesid && $this->isInHiddenPart($user)) {
+            return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_ATTACHMENT_NO_ACCESS'), $user->userid ? 403 : 401);
+        }
+
         return;
     }
 
@@ -573,6 +578,35 @@ class KunenaAttachment extends KunenaDatabaseObject
         $object->inline    = $this->isInline();
 
         return $object;
+    }
+
+    /**
+     * Is the file only in a part of its message which the user may not see: [hide] for a guest, [confidential] for who is not the author or
+     * a moderator. The page hides it there, its address gave it to every reader of the message.
+     *
+     * @param   KunenaUser  $user  The user.
+     *
+     * @return  boolean
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    protected function isInHiddenPart(KunenaUser $user): bool
+    {
+        $message = $this->getMessage();
+        $text    = (string) $message->message;
+
+        if (stripos($text, '[attachment=' . (int) $this->id . ']') === false) {
+            return false;
+        }
+
+        $tags = $user->exists() ? [] : ['hide'];
+
+        if (!$user->exists() || (int) $message->userid !== (int) $user->userid && !$user->isModerator($message->getCategory())) {
+            $tags[] = 'confidential';
+        }
+
+        return $tags && !\in_array((int) $this->id, KunenaMessage::getAttachmentIdsInText(KunenaParser::removeBlocks($text, $tags)), true);
     }
 
     /**

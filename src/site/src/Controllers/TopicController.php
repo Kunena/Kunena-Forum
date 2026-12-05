@@ -1174,7 +1174,9 @@ class TopicController extends KunenaController
         }
 
         $this->id = $this->app->getInput()->getInt('parentid', 0);
-        $fields   = [
+
+        // The title of the poll as it is written, as the subject and the options: "List<string>" lost what looks like a tag.
+        $fields = [
             'catid'             => $this->catid,
             'name'              => $this->app->getInput()->getString('authorname', $this->me->getName('', false)),
             'email'             => $this->app->getInput()->getString('email', null),
@@ -1182,7 +1184,7 @@ class TopicController extends KunenaController
             'message'           => $this->postedText('message'),
             'icon_id'           => $this->app->getInput()->getInt('topic_emoticon', null),
             'anonymous'         => $this->app->getInput()->getInt('anonymous', 0),
-            'poll_title'        => $this->app->getInput()->getString('poll_title', ''),
+            'poll_title'        => $this->postedText('poll_title'),
             'poll_options'      => $this->app->getInput()->post->get('polloptionsID', [], 'array'),
             'poll_time_to_live' => $this->app->getInput()->getString('poll_time_to_live', 0),
             'subscribe'         => $this->app->getInput()->getInt('subscribeMe', 0),
@@ -2215,7 +2217,7 @@ class TopicController extends KunenaController
             'modified_reason'   => $this->app->getInput()->getString('modified_reason', ''),
             'icon_id'           => $this->app->getInput()->getInt('topic_emoticon', $topic->icon_id),
             'anonymous'         => $this->app->getInput()->getInt('anonymous', 0),
-            'poll_title'        => $this->app->getInput()->getString('poll_title', null),
+            'poll_title'        => $this->app->getInput()->get('poll_title', null, 'raw') === null ? null : $this->postedText('poll_title'),
             'poll_options'      => $this->app->getInput()->get('polloptionsID', [], 'array'),
             'poll_time_to_live' => $this->app->getInput()->getString('poll_time_to_live', 0),
             'subscribe'         => $this->app->getInput()->getInt('subscribeMe', 0),
@@ -4048,7 +4050,8 @@ class TopicController extends KunenaController
         }
 
         $changesubject  = $this->app->getInput()->getBool('changesubject', false);
-        $subject        = $this->app->getInput()->getString('subject', '');
+        // As it is written, as in a post: the form sends the subject of the topic with each save, and one with a "<" was cut.
+        $subject        = trim($this->postedText('subject'));
         $shadow         = $this->app->getInput()->getBool('shadow', false);
         $topic_emoticon = $this->app->getInput()->getInt('topic_emoticon', null);
         $keep_poll      = $this->app->getInput()->getInt('keep_poll', false);
@@ -4697,7 +4700,7 @@ class TopicController extends KunenaController
             'modified_reason'   => $input->getString('modified_reason', ''),
             'icon_id'           => $input->getInt('topic_emoticon', null),
             'anonymous'         => $input->getInt('anonymous', 0),
-            'poll_title'        => $input->getString('poll_title', ''),
+            'poll_title'        => $this->postedText('poll_title'),
             'poll_options'      => $input->post->get('polloptionsID', [], 'array'),
             'poll_time_to_live' => $input->getString('poll_time_to_live', 0),
             'subscribe'         => $input->getInt('subscribeMe', 0),

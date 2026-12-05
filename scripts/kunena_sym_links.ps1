@@ -1,6 +1,7 @@
 <#
 .SYNOPSIS
     Creates or deletes the symbolic links between a Joomla! site and the git clones of Kunena, Kunena-Addons and Blue Eagle.
+    When creating Kunena links, also copies the package manifest into the Joomla! installation.
 
 .PARAMETER JoomlaPath
     The Joomla! installation directory. Asked for when it is not given.
@@ -353,23 +354,33 @@ function Remove-Links {
     }
 }
 
-# Set versionname to GIT in the manifest of the package, as a UTF-8 file without BOM
-function Set-GitVersionName {
+# Copy the package manifest and set its versionname to GIT, as a UTF-8 file without BOM
+function Copy-PackageManifest {
+    $sourcePath = Join-Path $kunenaGitDir 'src\pkg_kunena.xml'
     $pkgKunenaPath = Join-Path $script:joomlaInstallDir 'administrator\manifests\packages\pkg_kunena.xml'
-    if (-not (Test-Path -LiteralPath $pkgKunenaPath)) { return }
 
-    # A manifest which is a link (git-link.sh links it to src\pkg_kunena.xml) is the file of the git clone: it is not changed
-    if (Test-IsLink (Get-Item -LiteralPath $pkgKunenaPath -Force)) {
-        Write-Host "pkg_kunena.xml is a link to the git clone: its versionname is left as it is"
-        return
+    try {
+        if (-not (Test-Path -LiteralPath $sourcePath -PathType Leaf)) {
+            throw "Package manifest not found: $sourcePath"
+        }
+        if ($DryRun) {
+            Write-Host "Would copy $sourcePath to $pkgKunenaPath and set versionname to GIT"
+            return
+        }
+        $parent = Split-Path -Parent $pkgKunenaPath
+        if (-not (Test-Path -LiteralPath $parent)) { New-Item -ItemType Directory -Path $parent | Out-Null }
+        $existing = Get-Item -LiteralPath $pkgKunenaPath -Force -ErrorAction SilentlyContinue
+        if ($existing -and (Test-IsLink $existing)) { $existing.Delete() }
+        Copy-Item -LiteralPath $sourcePath -Destination $pkgKunenaPath -Force
+        $xmlContent = [System.IO.File]::ReadAllText($pkgKunenaPath)
+        $xmlContent = $xmlContent -replace '<versionname>.*?</versionname>', '<versionname>GIT</versionname>'
+        [System.IO.File]::WriteAllText($pkgKunenaPath, $xmlContent, (New-Object System.Text.UTF8Encoding($false)))
+        Write-Host "Copied pkg_kunena.xml and set versionname to GIT"
     }
-
-    if ($DryRun) { Write-Host "Would set versionname to GIT in pkg_kunena.xml"; return }
-
-    $xmlContent = [System.IO.File]::ReadAllText($pkgKunenaPath)
-    $xmlContent = $xmlContent -replace '<versionname>.*?</versionname>', '<versionname>GIT</versionname>'
-    [System.IO.File]::WriteAllText($pkgKunenaPath, $xmlContent, (New-Object System.Text.UTF8Encoding($false)))
-    Write-Host "Updated versionname to GIT in pkg_kunena.xml"
+    catch {
+        Write-Host "Failed to copy package manifest: $($_.Exception.Message)" -ForegroundColor Red
+        $script:failures++
+    }
 }
 
 # The full path of a git clone, or $null (with a message) when it is empty or does not exist
@@ -397,7 +408,7 @@ function Invoke-Action {
     switch ($Name) {
         'Kunena' {
             Install-Links @('Kunena')
-            Set-GitVersionName
+            Copy-PackageManifest
         }
         'Addons' {
             $script:addonsGitDir = Resolve-GitDir $AddonsPath
@@ -446,14 +457,14 @@ while ($true) {
         switch ($choice) {
             1 {
                 Install-Links @('Kunena')
-                Set-GitVersionName
+                Copy-PackageManifest
                 $script:addonsGitDir = Read-GitDir "Please enter the path of your Kunena-Addons git directory (empty to skip the addons)"
                 if ($script:addonsGitDir) { Install-Links @('Addons') }
                 Read-Host "Press Enter to continue..."
             }
             2 {
                 Install-Links @('Kunena')
-                Set-GitVersionName
+                Copy-PackageManifest
                 Read-Host "Press Enter to continue..."
             }
             3 {

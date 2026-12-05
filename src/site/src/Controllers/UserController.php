@@ -699,9 +699,11 @@ class UserController extends KunenaController
         $user   = KunenaFactory::getUser((int) $this->user->id);
 
         if ($this->config->signature) {
-            $signature = $input->$method->get('signature', '', 'raw');
+            // The browser sends a line break as two characters, the field counts one: a signature of the full length lost its last
+            // characters. The stored one may have either.
+            $signature = str_replace("\r\n", "\n", (string) $input->$method->get('signature', '', 'raw'));
 
-            if (!$this->me->checkUserAllowedLinksImages() && $signature != $user->signature) {
+            if (!$this->me->checkUserAllowedLinksImages() && $signature != str_replace("\r\n", "\n", (string) $user->signature)) {
                 // Never more than the greatest value of the option maxSig (config.xml) goes through the patterns: the time of some
                 // of them grows with the square of the length, and a request can send a text of any length.
                 $signature = mb_substr($signature, 0, 9999);

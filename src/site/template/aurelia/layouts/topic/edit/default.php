@@ -22,6 +22,7 @@ use Joomla\CMS\Router\Route;
 use Joomla\CMS\Session\Session;
 use Joomla\CMS\Uri\Uri;
 use Joomla\Input\Input;
+use Kunena\Forum\Libraries\Attachment\KunenaPendingAttachment;
 use Kunena\Forum\Libraries\Date\KunenaDate;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicTags;
 use Kunena\Forum\Libraries\Icons\KunenaIcons;
@@ -100,6 +101,8 @@ $this->doc->addScriptOptions(
     KunenaRoute::_('index.php?option=com_kunena&view=topic&task=loadattachments&format=json&' .
         Session::getFormToken() . '=1', false)
 );
+// The uploads of a post which was refused: the form came back without them.
+$this->doc->addScriptOptions('com_kunena.pending_files', KunenaPendingAttachment::getFormFiles((array) ($this->savedFields['files'] ?? [])));
 $this->doc->addScriptOptions(
     'com_kunena.kunena_url_topic_get_mentions',
     KunenaRoute::_('index.php?option=com_kunena&view=user&task=getusersmentions&topicid=' . $this->topic->id . '&' . Session::getFormToken() . '=1', false)

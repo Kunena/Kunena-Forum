@@ -178,19 +178,7 @@ class TopicController extends KunenaController
         $list        = [];
 
         foreach ($attachments as $attach) {
-            $object            = new stdClass();
-            $object->id        = $attach->id;
-            $object->size      = round($attach->size / '1024', 0);
-            $object->name      = $attach->filename;
-            $object->protected = $attach->protected;
-            // No folder: it is the folder of the user who uploaded the file, and the author of an anonymous message is not named.
-            $object->caption   = $attach->caption;
-            $object->type      = $attach->filetype;
-            // Not escaped: the address goes into JSON (the script sets it as the src of the preview, &amp; was a wrong query).
-            $object->path      = $attach->getUrl(false, true, false);
-            $object->image     = $attach->isImage();
-            $object->inline    = $attach->isInline();
-            $list['files'][]   = $object;
+            $list['files'][] = $attach->getFormFile();
         }
 
         header('Content-type: application/json');
@@ -206,6 +194,20 @@ class TopicController extends KunenaController
         echo json_encode($list);
 
         jexit();
+    }
+
+    /**
+     * The files which the form sends with the post: attachments[id] with attachment[id] (without it the file is taken out).
+     *
+     * @return  int[]
+     *
+     * @since   Kunena 8.0
+     */
+    private function postedFiles(): array
+    {
+        $input = $this->app->getInput();
+
+        return ArrayHelper::toInteger(array_keys(array_intersect_key($input->get('attachments', [], 'array'), $input->get('attachment', [], 'array'))));
     }
 
     /**
@@ -1207,7 +1209,7 @@ class TopicController extends KunenaController
 
         // With the topic of the post (0 for a new topic): the form of another topic does not take them (a quick reply refused by the
         // flood protection filled the next reply form, also of another topic, with its text, its subject and its private part).
-        $this->app->setUserState('com_kunena.postfields', $fields + ['_topic' => $this->id ? (int) KunenaMessageHelper::get($this->id)->thread : 0] + $this->postedTopicFields());
+        $this->app->setUserState('com_kunena.postfields', $fields + ['_topic' => $this->id ? (int) KunenaMessageHelper::get($this->id)->thread : 0, 'files' => $this->postedFiles()] + $this->postedTopicFields());
 
         // A scheduled reply: the date is read in the time zone of the user (as the dates are shown to him), and is in the future.
         $scheduledTime = 0;
@@ -2234,7 +2236,7 @@ class TopicController extends KunenaController
         // Kept for the form, as in post(): an edit refused by a rule of the text (a link in the subject, too many links) went back
         // to the form with the saved text, and what the user typed was lost. The fields name their message (mesid): the form of
         // the edit of another message does not take them.
-        $this->app->setUserState('com_kunena.postfields', $fields + $this->postedTopicFields());
+        $this->app->setUserState('com_kunena.postfields', $fields + ['files' => $this->postedFiles()] + $this->postedTopicFields());
 
         try {
             $message->tryAuthorise('edit');
@@ -4708,7 +4710,7 @@ class TopicController extends KunenaController
 
         // Kept for the form, as in post() and edit(): a draft which is refused below (no category, the most drafts, a topic which was
         // locked meanwhile) went back to an empty form, and what the user wrote was lost.
-        $this->app->setUserState('com_kunena.postfields', $fields + ($messageId
+        $this->app->setUserState('com_kunena.postfields', $fields + ['files' => $this->postedFiles()] + ($messageId
             ? ['mesid' => $messageId]
             : ['_topic' => $parentId ? (int) KunenaMessageHelper::get($parentId)->thread : 0]));
 

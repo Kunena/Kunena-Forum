@@ -27,6 +27,11 @@ class TopicLoadAttachmentsUrlTest extends UnitTestCase
         $source = str_replace("\r\n", "\n", Files::read('src/site/src/Controllers/TopicController.php'));
 
         $this->assertSame(1, preg_match('/public function loadattachments\(\).*?\n    \}\n/s', $source, $method));
-        $this->assertStringContainsString('$object->path      = $attach->getUrl(false, true, false);', $method[0]);
+        $this->assertStringContainsString('$attach->getFormFile()', $method[0]);
+
+        $source = str_replace("\r\n", "\n", Files::read('src/libraries/kunena/src/Attachment/KunenaAttachment.php'));
+
+        $this->assertSame(1, preg_match('/public function getFormFile\(\).*?\n    \}\n/s', $source, $method));
+        $this->assertStringContainsString('$object->path      = $this->getUrl(false, true, false);', $method[0]);
     }
 }

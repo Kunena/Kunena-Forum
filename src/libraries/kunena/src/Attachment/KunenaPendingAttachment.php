@@ -15,7 +15,9 @@ namespace Kunena\Forum\Libraries\Attachment;
 
 \defined('_JEXEC') or die();
 
+use Exception;
 use Joomla\CMS\Factory;
+use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Throwable;
 
 /**
@@ -122,6 +124,32 @@ abstract class KunenaPendingAttachment
         }
 
         return $userId > 0 || \in_array($attachmentId, $guestUploads, true);
+    }
+
+    /**
+     * The uploads of a post which was refused, for its form (com_kunena.pending_files): those of the current user which still wait for a
+     * message.
+     *
+     * @param   int[]  $ids  The ids which the form sent.
+     *
+     * @return  object[]
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    public static function getFormFiles(array $ids): array
+    {
+        $userId = (int) KunenaUserHelper::getMyself()->userid;
+        $guest  = $userId ? [] : self::guestUploads();
+        $files  = [];
+
+        foreach ($ids ? KunenaAttachmentHelper::getById($ids, 'none') : [] as $attachment) {
+            if (!$attachment->mesid && self::mayAttach((int) $attachment->id, (int) $attachment->userid, $userId, $guest)) {
+                $files[] = $attachment->getFormFile();
+            }
+        }
+
+        return $files;
     }
 
     /**

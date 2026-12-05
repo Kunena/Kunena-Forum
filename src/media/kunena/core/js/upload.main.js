@@ -558,22 +558,26 @@
 	};
 
 	// The files of the message which is edited, with their state (in the text, private).
-	const preload = async () => {
+	const messageFiles = async () => {
 		const messageId = parseInt(byId('kmessageid')?.value, 10);
 
 		if (!(messageId > 0)) {
-			return;
+			return [];
 		}
-
-		let answer;
 
 		try {
-			answer = await postJson(Joomla.getOptions('com_kunena.kunena_upload_files_preload'), { mes_id: messageId });
-		} catch {
-			return;
-		}
+			const answer = await postJson(Joomla.getOptions('com_kunena.kunena_upload_files_preload'), { mes_id: messageId });
 
-		const files = answer?.files ? Object.values(answer.files) : [];
+			return answer?.files ? Object.values(answer.files) : [];
+		} catch {
+			return [];
+		}
+	};
+
+	// The files which the form has when it opens: those of the edited message, and the uploads of a post which was refused.
+	const preload = async () => {
+		const waiting = Joomla.getOptions('com_kunena.pending_files') || [];
+		const files = [...await messageFiles(), ...waiting];
 
 		if (files.length === 0) {
 			return;
@@ -659,6 +663,13 @@
 				allPrivate = false;
 			}
 		});
+
+		// The form itself names the private files of the edited message only.
+		const waitingPrivate = waiting.filter((file) => Number(file.protected) === 32).map((file) => file.id);
+
+		if (waitingPrivate.length > 0) {
+			addPrivateIds(waitingPrivate);
+		}
 
 		show(byId('remove-all'));
 		// Insert all: only when no file is private nor in the text yet

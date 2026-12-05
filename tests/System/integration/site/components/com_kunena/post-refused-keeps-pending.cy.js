@@ -59,5 +59,10 @@ describe('Kunena post: a refused post leaves its uploads pending', () => {
     cy.task('queryDB', `SELECT mesid, status FROM #__kunena_attachments WHERE id = ${ids.attachment}`).then((rows) => {
       expect([Number(rows[0].mesid), Number(rows[0].status)], 'the upload (message, status)').to.deep.eq([0, 0]);
     });
+    // The form which comes back has the file: it had the text only, and a file which is not in the text was not in the post.
+    cy.visit(`${base}&view=topic&layout=create&catid=3`);
+    cy.get(`#kattach-list input[name="attachments[${ids.attachment}]"]`).should('exist');
+    cy.get(`#kattach-list input[name="attachment[${ids.attachment}]"]`).should('exist');
+    cy.get('#files').should('contain', file);
   });
 });

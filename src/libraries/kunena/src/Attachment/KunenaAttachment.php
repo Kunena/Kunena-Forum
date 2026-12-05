@@ -45,6 +45,7 @@ use Kunena\Forum\Libraries\Upload\KunenaUpload;
 use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use RuntimeException;
+use stdClass;
 use Throwable;
 
 /**
@@ -546,6 +547,32 @@ class KunenaAttachment extends KunenaDatabaseObject
         }
 
         return;
+    }
+
+    /**
+     * The file for the list of the posting form (upload.main.js).
+     *
+     * @return  stdClass
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    public function getFormFile(): stdClass
+    {
+        $object            = new stdClass();
+        $object->id        = $this->id;
+        $object->size      = round($this->size / '1024', 0);
+        $object->name      = $this->filename;
+        $object->protected = $this->protected;
+        // No folder: it is the folder of the user who uploaded the file, and the author of an anonymous message is not named.
+        $object->caption   = $this->caption;
+        $object->type      = $this->filetype;
+        // Not escaped: the address goes into JSON (the script sets it as the src of the preview, &amp; was a wrong query).
+        $object->path      = $this->getUrl(false, true, false);
+        $object->image     = $this->isImage();
+        $object->inline    = $this->isInline();
+
+        return $object;
     }
 
     /**

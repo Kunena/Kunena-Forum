@@ -38,7 +38,7 @@ class TopicEditKeepsFieldsTest extends UnitTestCase
         $edit = self::method('src/site/src/Controllers/TopicController.php', '    public function edit()');
         $this->assertNotSame('', $edit);
 
-        $kept = strpos($edit, "\$this->app->setUserState('com_kunena.postfields', \$fields + \$this->postedTopicFields());");
+        $kept = strpos($edit, "\$this->app->setUserState('com_kunena.postfields', \$fields + ['files' => \$this->postedFiles()] + \$this->postedTopicFields());");
         $this->assertNotFalse($kept);
 
         // Before every refusal of the text, after the check of the token.

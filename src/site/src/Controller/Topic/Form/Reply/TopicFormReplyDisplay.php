@@ -118,7 +118,7 @@ class TopicFormReplyDisplay extends KunenaControllerDisplay
 
     /**
      * The fields of a post which was refused, or of a draft: the form takes their poll (poll_title, poll_options,
-     * poll_time_to_live), their tags and their language.
+     * poll_time_to_live), their uploads (files), their tags and their language.
      *
      * @var     array
      * @since   Kunena 8.0
@@ -265,7 +265,7 @@ class TopicFormReplyDisplay extends KunenaControllerDisplay
             $this->subscriptionsChecked = $this->me->canSubscribe;
         }
 
-        // The poll, the tags and the language of the fields, for the form (they were lost with a refused post and in a draft).
+        // The poll and the uploads of the fields, for the dialog of the editor and the list of files (they were lost with a refused post).
         $this->savedFields = $saved ?: [];
 
         // Fields restored after a failed post exist only in this form; a draft keeps its own copy.

@@ -86,6 +86,27 @@ class IpBanTest extends TestCase
         $ban->canBan();
     }
 
+    public function testModeratorsAndAdministratorsCannotBanTheirCurrentIp(): void
+    {
+        KunenaUserHelper::$ip = '2001:0db8:0:0:0:0:0:1';
+        $ban = new KunenaBan();
+        $ban->ban(null, '2001:db8::1');
+
+        foreach ([false, true] as $isAdmin) {
+            KunenaUserHelper::$user->admin = $isAdmin;
+
+            try {
+                $ban->canBan();
+                self::fail('A moderator or administrator could ban their current IP.');
+            } catch (KunenaException $e) {
+                self::assertSame('COM_KUNENA_LIB_USER_BAN_ERROR_YOURSELF', $e->getMessage());
+            }
+        }
+
+        $ban->ban(null, '2001:db8::2');
+        self::assertTrue($ban->canBan());
+    }
+
     public function testActiveAndExpiredBansAreDistinguished(): void
     {
         $ban = new KunenaBan();

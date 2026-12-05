@@ -945,6 +945,14 @@ class KunenaBan
         }
 
         if (!$userid && $this->ip !== '') {
+            if ($this->isEnabled()) {
+                $userIp = KunenaIpAddress::clean(KunenaUserHelper::getUserIp());
+
+                if ($userIp !== '' && KunenaIpAddress::clean($this->ip) === $userIp) {
+                    throw new KunenaException(Text::_('COM_KUNENA_LIB_USER_BAN_ERROR_YOURSELF'));
+                }
+            }
+
             return true;
         }
 

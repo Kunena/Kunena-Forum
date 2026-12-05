@@ -54,6 +54,8 @@ describe('Kunena messages: the list of the attachments', () => {
     cy.task('queryDB', `INSERT INTO #__kunena_attachments (mesid, userid, protected, hash, size, folder, filetype, filename, filename_real, caption, inline, status) VALUES (${ids[name].first}, 797, ${isProtected}, '', 1, '${folder}', 'application/zip', '${file}', '${file}', '', ${inline}, 1)`);
     cy.task('queryDB', `UPDATE #__kunena_topics SET attachments = 1 WHERE id = ${ids[name].topic}`);
   });
+  // The file is in the text of its post.
+  const insertFile = (name) => cy.then(() => cy.task('queryDB', `UPDATE #__kunena_messages_text AS t INNER JOIN #__kunena_attachments AS a ON a.mesid = t.mesid SET t.message = CONCAT('A text. [attachment=', a.id, ']${name}.zip[/attachment]') WHERE t.mesid = ${ids[name].first}`));
 
   // The lists of the page: how many, with their title, with the file.
   // The test site may use another template (Agora): the cookie shows this visitor the forum in Aurelia.
@@ -81,10 +83,12 @@ describe('Kunena messages: the list of the attachments', () => {
   });
 
   beforeEach(() => {
-    ['normal', 'guard', 'inline'].forEach((name) => addTopic(name, 'A text.', { userid: 797 }));
+    ['normal', 'guard', 'inline', 'lost'].forEach((name) => addTopic(name, 'A text.', { userid: 797 }));
     addFile('normal', 0, 0);
     addFile('guard', 1, 0);
     addFile('inline', 0, 1);
+    insertFile('inline');
+    addFile('lost', 0, 1);
   });
 
   afterEach(() => {
@@ -103,6 +107,9 @@ describe('Kunena messages: the list of the attachments', () => {
 
       lists('normal').should('deep.equal', one);
       lists('inline').should('deep.equal', none);
+      // "Insert" marks a file as a part of the text at once. When the edit is cancelled, or the tag is taken out again, the file was
+      // neither in the text nor in the list.
+      lists('lost').should('deep.equal', one);
 
       cy.doFrontendLogin('ci-user', 'ci-user-17082005-x', false);
       lists('normal').should('deep.equal', one);

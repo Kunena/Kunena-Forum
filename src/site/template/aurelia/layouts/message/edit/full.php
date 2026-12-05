@@ -66,7 +66,8 @@ if ($me->canDoCaptcha() && KunenaConfig::getInstance()->quickReply) {
         <?php
         if (!$config->allowChangeSubject) :
         ?>
-            <input type="hidden" name="subject" value="<?php echo $this->escape($this->message->subject); ?>" />
+            <?php // The subject of the post which is answered (the last one): the one of the first post of the page renamed the topic back. ?>
+            <input type="hidden" name="subject" value="<?php echo $this->escape($replyTo->subject); ?>" />
         <?php endif; ?>
         <?php
         if ($me->exists()) :
@@ -108,7 +109,7 @@ if ($me->canDoCaptcha() && KunenaConfig::getInstance()->quickReply) {
                 </label>
                 <input type="text" id="subject" name="subject" class="form-control" maxlength="<?php echo (int) $template->params->get('SubjectLengthMessage') ?: ''; ?>"
                     <?php echo (!$config->allowChangeSubject && !$me->isModerator($category)) ? 'disabled' : ''; ?>
-                    value="<?php echo $message->displayField('subject'); ?>" />
+                    value="<?php echo $this->escape($replyTo->subject); ?>" />
             </div>
             <div class="mb-3">
                 <label class="form-label" for="editor">

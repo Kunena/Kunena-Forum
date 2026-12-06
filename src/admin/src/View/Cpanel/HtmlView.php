@@ -16,9 +16,11 @@ namespace Kunena\Forum\Administrator\View\Cpanel;
 \defined('_JEXEC') or die();
 
 use Exception;
+use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Helper\ContentHelper;
 use Joomla\CMS\Language\Text;
+use Joomla\CMS\Menu\MenuFactoryInterface;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Toolbar\ToolbarHelper;
 use Joomla\CMS\Uri\Uri;
@@ -75,6 +77,23 @@ class HtmlView extends BaseHtmlView
         }
 
         $this->KunenaMenusExists = KunenaMenuHelper::KunenaMenusExists();
+
+        $siteMenu     = Factory::getContainer()->get(MenuFactoryInterface::class)->createMenu('site');
+        $siteLanguage = ComponentHelper::getParams('com_languages')->get('site', 'en-GB');
+        $forumItem    = null;
+
+        foreach ($siteMenu->getItems('component', 'com_kunena') as $item) {
+            if (($item->query['view'] ?? '') !== 'home') {
+                continue;
+            }
+
+            if (!$forumItem || ($forumItem->language !== $siteLanguage && $item->language === $siteLanguage)
+                || ($forumItem->language !== $siteLanguage && $forumItem->language !== '*' && $item->language === '*')) {
+                $forumItem = $item;
+            }
+        }
+
+        $this->forumUrl = Uri::root() . ($forumItem ? 'index.php?Itemid=' . (int) $forumItem->id : 'index.php?option=com_kunena');
 
         $logFinder          = new KunenaLogFinder();
         $this->numberOfLogs = $logFinder->count();

@@ -109,8 +109,7 @@ if (!empty($this->spacing)) : ?>
                 ?>
             </h3>
 
-            <?php echo $this->subLayout('Widget/Rating')->set('config', $config)->set('category', $category)->set('topic', $topic)
-                ->set('reviewCount', $topic->getReviewCount())->setLayout('default'); ?>
+            <?php echo $this->subLayout('Widget/Rating')->set('config', $config)->set('category', $category)->set('topic', $topic)->setLayout('default'); ?>
             <?php echo KunenaTopicTags::render((int) $topic->id, 'd-block'); ?>
             <span class="ktopic-category"><?php echo $this->getCategoryLink($category, null, $category->description, $tooltips); ?></span>
 

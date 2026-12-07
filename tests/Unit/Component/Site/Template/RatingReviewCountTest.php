@@ -12,35 +12,62 @@
 
 namespace Kunena\Tests\Unit\Component\Site\Template;
 
+use FilesystemIterator;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
+use RecursiveDirectoryIterator;
+use RecursiveIteratorIterator;
 
 /**
- * Every layout which shows the rating of a topic gives it the number of the ratings: the rows of a category, of the topics of a user
- * and of the posts did not, so the stars said "4 stars rating from:  User(s)" (with the debug on, the page ended in an error: the
- * property is not defined). (The layouts need a whole site: their code is read.)
+ * The stars of a topic say from how many users its rating is: the rows of a category, of the topics of a user and of the posts did
+ * not give the number, so they said "4 stars rating from:  User(s)" (with the debug on, the page ended in an error: the property is
+ * not defined). Then every row gave it, and asked the database for it, one query for each topic, also when the ratings are off and
+ * the widget shows nothing. The widget asks for it when it shows the stars. (The layouts need a whole site: their code is read.)
  */
 class RatingReviewCountTest extends UnitTestCase
 {
-    public function testEveryRatingHasItsCount(): void
+    /**
+     * @return  array<string, string>  The source of every layout of the templates, by its path.
+     */
+    private static function layouts(): array
     {
-        $calls = 0;
-        $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator(Files::path('src/site/template'), \FilesystemIterator::SKIP_DOTS));
+        $layouts = [];
+        $files   = new RecursiveIteratorIterator(new RecursiveDirectoryIterator(Files::path('src/site/template'), FilesystemIterator::SKIP_DOTS));
 
         foreach ($files as $file) {
-            if (!str_ends_with((string) $file, '.php')) {
-                continue;
+            if (str_ends_with((string) $file, '.php')) {
+                $layouts[str_replace('\\', '/', (string) $file)] = (string) file_get_contents((string) $file);
             }
+        }
 
-            $source = (string) file_get_contents((string) $file);
+        return $layouts;
+    }
 
+    public function testTheStarsOfAListSayTheNumber(): void
+    {
+        $widgets = array_filter(self::layouts(), static fn ($source, $path) => str_contains($path, '/widget/rating/'), ARRAY_FILTER_USE_BOTH);
+
+        $this->assertNotEmpty($widgets);
+
+        foreach ($widgets as $path => $source) {
+            $this->assertStringContainsString('COM_KUNENA_RATE_TOOLTIP', $source, $path);
+            $this->assertStringContainsString('$this->getReviewCount()', $source, $path);
+            $this->assertStringNotContainsString('$this->reviewCount', $source, $path);
+        }
+    }
+
+    public function testNoRowAsksForTheNumberBeforeTheWidget(): void
+    {
+        $calls = 0;
+
+        foreach (self::layouts() as $path => $source) {
             if (!preg_match_all("/subLayout\\('Widget\\/Rating'\\)(.{0,400})/s", $source, $m)) {
                 continue;
             }
 
             foreach ($m[1] as $call) {
                 $calls++;
-                $this->assertStringContainsString("->set('reviewCount',", strstr($call, "->setLayout(", true) ?: $call, (string) $file);
+                $this->assertStringNotContainsString('getReviewCount(', strstr($call, '->setLayout(', true) ?: $call, $path);
             }
         }
 

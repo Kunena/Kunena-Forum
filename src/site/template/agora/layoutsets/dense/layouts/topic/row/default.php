@@ -94,8 +94,7 @@ if (!empty($this->spacing)) : ?>
                 echo $this->getTopicLink($topic, null, null, null, $tooltips . ' topictitle', $category, true, false);
             }
 
-            echo $this->subLayout('Widget/Rating')->set('config', $config)->set('category', $category)->set('topic', $topic)
-                ->set('reviewCount', $topic->getReviewCount())->setLayout('default');
+            echo $this->subLayout('Widget/Rating')->set('config', $config)->set('category', $category)->set('topic', $topic)->setLayout('default');
             echo ' ' . KunenaTopicTags::render((int) $topic->id, 'd-inline-block');
             ?>
             <span class="agora-row-icons">

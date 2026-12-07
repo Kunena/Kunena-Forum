@@ -23,6 +23,10 @@ use ReflectionProperty;
 /**
  * The language files of the forum (Kunena 8.0): a file is loaded once in a request. The key of the check and the key of the
  * result were not the same, so a page parsed the language files again at every call (about nine times a page).
+ *
+ * The file of the component is always read, and the one of the language folder of Joomla (a language pack) goes over it: the
+ * component was only read when Joomla's folder had no file, so after an update the pack of the older Kunena hid every new text
+ * (a topic showed COM_KUNENA_TOPIC_NEW_REPLIES).
  */
 class KunenaFactoryLoadLanguageTest extends UnitTestCase
 {
@@ -40,7 +44,7 @@ class KunenaFactoryLoadLanguageTest extends UnitTestCase
         $this->config      = new ReflectionProperty(KunenaConfig::class, 'instance');
         $this->savedConfig = $this->config->getValue();
 
-        // A configuration without the English fallback: one load() for each file.
+        // A configuration without the English fallback: the component and the folder of Joomla for each file.
         $this->config->setValue(null, self::bare(KunenaConfig::class, ['config' => ['fallbackEnglish' => 0]]));
     }
 
@@ -69,7 +73,7 @@ class KunenaFactoryLoadLanguageTest extends UnitTestCase
         // A name which no other test loads: the files which were loaded are kept for the whole request.
         $file = 'com_kunena.test_' . bin2hex(random_bytes(4));
 
-        $this->language()->expects($this->once())->method('load')->willReturn(true);
+        $this->language()->expects($this->exactly(2))->method('load')->willReturn(true);
 
         $this->assertTrue(KunenaFactory::loadLanguage($file, 'admin'));
         $this->assertTrue(KunenaFactory::loadLanguage($file, 'admin'));
@@ -80,10 +84,44 @@ class KunenaFactoryLoadLanguageTest extends UnitTestCase
     {
         $file = 'com_kunena.test_' . bin2hex(random_bytes(4));
 
-        // Not found in the language folder of Joomla, nor in the one of the component: two load() for each call.
+        // Not found in the folder of the component, nor in the language folder of Joomla: two load() for each call.
         $this->language()->expects($this->exactly(4))->method('load')->willReturn(false);
 
         $this->assertFalse(KunenaFactory::loadLanguage($file, 'admin'));
         $this->assertFalse(KunenaFactory::loadLanguage($file, 'admin'));
+    }
+
+    public function testThePackGoesOverTheFileOfTheComponent(): void
+    {
+        $file  = 'com_kunena.test_' . bin2hex(random_bytes(4));
+        $calls = [];
+
+        $this->language()->expects($this->exactly(2))->method('load')->willReturnCallback(static function (...$args) use (&$calls) {
+            $calls[] = $args;
+
+            return true;
+        });
+
+        $this->assertTrue(KunenaFactory::loadLanguage($file, 'admin'));
+
+        // The component first, then the pack, read again (Joomla read it before the component) so that it goes over it.
+        $component = JPATH_ADMINISTRATOR . '/components/com_kunena';
+        $this->assertSame([[$file, $component, null, false, true], [$file, JPATH_ADMINISTRATOR, null, true, true]], $calls);
+    }
+
+    public function testTheFileOfTheComponentIsReadAlsoWhenThereIsAPack(): void
+    {
+        $file  = 'com_kunena.test_' . bin2hex(random_bytes(4));
+        $paths = [];
+
+        // Only the pack of an older Kunena is found in the folder of Joomla: the file of the component is still read.
+        $this->language()->expects($this->exactly(2))->method('load')->willReturnCallback(static function ($name, $path) use (&$paths) {
+            $paths[] = $path;
+
+            return $path === JPATH_ADMINISTRATOR;
+        });
+
+        $this->assertTrue(KunenaFactory::loadLanguage($file, 'admin'));
+        $this->assertSame([JPATH_ADMINISTRATOR . '/components/com_kunena', JPATH_ADMINISTRATOR], $paths);
     }
 }

@@ -283,8 +283,14 @@ abstract class KunenaFactory
                 $english = true;
             }
 
-            $loaded[$key] = $lang->load($file, $lookup1, null, $english, true)
-                || $lang->load($file, $lookup2, null, $english, true);
+            // The file of the component first, then the one of the language folder of Joomla (a language pack) over it: a key
+            // which the pack does not have keeps the text of the component. The component was only read when the folder of
+            // Joomla had no file, so a pack of an older Kunena (Kunena 7.1 installs English there too) showed the keys of every
+            // text which is new, like COM_KUNENA_TOPIC_NEW_REPLIES. The pack is read again: Joomla read it before the component.
+            $own    = $lang->load($file, $lookup2, null, $english, true);
+            $global = $lang->load($file, $lookup1, null, true, true);
+
+            $loaded[$key] = $own || $global;
         }
 
         KunenaProfiler::getInstance() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;

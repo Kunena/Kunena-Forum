@@ -2325,10 +2325,12 @@ HTML;
         $lang = Factory::getApplication()->getLanguage();
         KunenaFactory::loadLanguage('com_kunena.templates', 'site');
 
+        // The file of Kunena first, then the one of a language pack over it: the pack was read alone when it was there, so the
+        // pack of an older Kunena hid every new text of the template.
         foreach (array_reverse($this->default) as $template) {
-            $lang->load('kunena_tmpl_' . $template, JPATH_SITE)
-                || $lang->load('kunena_tmpl_' . $template, KPATH_SITE)
+            $lang->load('kunena_tmpl_' . $template, KPATH_SITE)
                 || $lang->load('kunena_tmpl_' . $template, KPATH_SITE . '/template/' . $template);
+            $lang->load('kunena_tmpl_' . $template, JPATH_SITE, null, true);
         }
     }
 

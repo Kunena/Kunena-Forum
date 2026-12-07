@@ -227,6 +227,20 @@ class Dispatcher extends ComponentDispatcher
     }
 
     /**
+     * Load the language of the forum: the file of the component, and the one of a language pack over it. Joomla reads the
+     * file of the component only when the language folder of the site has none, so the pack of an older Kunena hid every new
+     * text of the forum (a topic showed COM_KUNENA_TOPIC_NEW_REPLIES).
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    protected function loadLanguage(): void
+    {
+        KunenaFactory::loadLanguage('com_kunena', 'site');
+    }
+
+    /**
      * Method to check component access permission
      *
      * @return  void

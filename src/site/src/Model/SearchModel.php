@@ -221,12 +221,31 @@ class SearchModel extends KunenaModel
         // The innermost blocks (with no tag of these kinds in them) go first, several times: a block in a block of the same
         // tag is taken out completely, like the parser hides it (one pattern up to the first closing tag left the text after
         // an inner block, and the search found it).
-        $pattern  = $db->quote('(?is)\[(' . $tags . ')(?:[\s=][^\]]*)?\]((?:(?!\[/?(?:' . $tags . ')\b).)*?)\[/\1\s*\]');
-        $stripped = 't.message';
+        $pattern = $db->quote('(?is)\[(' . $tags . ')(?:[\s=][^\]]*)?\]((?:(?!\[/?(?:' . $tags . ')\b).)*?)\[/\1\s*\]');
 
-        for ($level = 0; $level < 8; $level++) {
-            $stripped = 'REGEXP_REPLACE(' . $stripped . ', ' . $pattern . ', ' . $db->quote("\x01") . ')';
+        // Each pass reads the whole text (a long post with such a part made the search three times slower): a text gets only the
+        // passes which it can need. Every pass takes out all the innermost blocks, and there are not more blocks than opening tags,
+        // so after as many passes as the text has opening tags (8 at most, as before) none is left. They are counted without a
+        // regular expression; an opening tag of one kind which begins like another ([hidetext], [hide]) is counted once.
+        $lower  = 'LOWER(t.message)';
+        $counts = [];
+
+        foreach (explode('|', $tags) as $tag) {
+            if (!array_filter(explode('|', $tags), static fn ($other) => $other !== $tag && str_starts_with($tag, $other))) {
+                $counts[] = '(LENGTH(' . $lower . ') - LENGTH(REPLACE(' . $lower . ', ' . $db->quote('[' . $tag) . ", ''))) DIV " . (\strlen($tag) + 1);
+            }
         }
+
+        $passes = 'LEAST(GREATEST(' . implode(' + ', $counts) . ', 1), 8)';
+        $level  = 't.message';
+        $cases  = [];
+
+        for ($pass = 1; $pass <= 8; $pass++) {
+            $level   = 'REGEXP_REPLACE(' . $level . ', ' . $pattern . ', ' . $db->quote("\x01") . ')';
+            $cases[] = $pass < 8 ? 'WHEN ' . $pass . ' THEN ' . $level : 'ELSE ' . $level;
+        }
+
+        $stripped = 'CASE ' . $passes . ' ' . implode(' ', $cases) . ' END';
 
         // A closing tag which is left behind a block (the mark in its place): all between them goes, as in KunenaParser::removeBlocks().
         $rest     = $db->quote('(?is)\x01.*\[/(?:' . $tags . ')\s*\]');

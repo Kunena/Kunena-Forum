@@ -31,14 +31,14 @@ class SearchModelSearchedTextTest extends IntegrationTestCase implements DBTestI
 {
     use DBTestTrait;
 
-    private function searched(string $message, bool $member, int $images = 1, int $files = 1): string
+    private function searched(string $message, bool $member, int $images = 1, int $files = 1, bool $moderator = false): string
     {
         $this->insertRow('#__kunena_messages', ['id' => 1, 'thread' => 1, 'catid' => 2, 'userid' => 42]);
         $this->insertRow('#__kunena_messages_text', ['mesid' => 1, 'message' => $message]);
 
         $me = $this->createStub(KunenaUser::class);
         $me->method('exists')->willReturn($member);
-        $me->method('isModerator')->willReturn(false);
+        $me->method('isModerator')->willReturn($moderator);
         (new ReflectionProperty(KunenaUser::class, 'userid'))->setValue($me, $member ? 7 : 0);
 
         $config                   = new stdClass();
@@ -66,7 +66,39 @@ class SearchModelSearchedTextTest extends IntegrationTestCase implements DBTestI
             'a closing tag in a block of code'   => ['open [hide]Use [code][/hide][/code] and secret[/hide] end'],
             'the same, over several lines'       => ["open [confidential]Use\n[code]\n[/confidential]\n[/code]\nsecret[/confidential] end"],
             'two blocks with such a closing tag' => ['open [hide]a [code][/hide][/code] [hide]b[/hide] secret[/hide] end'],
+            // A text gets as many passes as it has opening tags: the blocks in blocks still go completely.
+            'three blocks in each other'         => ['open [hide]a[hide]b[hide]c[/hide]d[/hide]secret[/hide] end'],
+            'eight blocks in each other'         => ['open ' . str_repeat('[hide]x', 7) . '[hide]y' . str_repeat('[/hide]secret', 7) . '[/hide] end'],
+            'the tags in capitals'               => ['open [HIDE]a[Hide]b[/hide]secret[/HIDE] end'],
+            '[hidetext] in [hide]'               => ['open [hide]a[hidetext]b[/hidetext]secret[/hide] end'],
+            '[confidential] with a value in one' => ['open [confidential=1]a[confidential]b[/confidential]secret[/confidential] end'],
+            'two blocks, the second in a block'  => ['open [hide]a[/hide] [private]b[hide]c[/hide]secret[/private] end'],
         ];
+    }
+
+    /**
+     * Nine blocks in each other: after the 8 passes, the block which is left is hidden up to the end of the text, as before.
+     */
+    public function testNineBlocksInEachOtherHideTheirText(): void
+    {
+        $text = $this->searched('open ' . str_repeat('[hide]x', 8) . '[hide]y' . str_repeat('[/hide]secret', 8) . '[/hide] end', false);
+
+        $this->assertStringNotContainsString('secret', $text);
+        $this->assertStringContainsString('open', $text);
+    }
+
+    /**
+     * A moderator sees every part but [private]: the [hide] and [confidential] tags count for no pass, the [private] blocks in
+     * each other still go completely.
+     */
+    public function testAModeratorFindsAllButThePrivateParts(): void
+    {
+        $text = $this->searched('open [hide]seen[/hide] [private]a[private]b[/private]secret[/private] [confidential]also[/confidential] end', true, 1, 1, true);
+
+        $this->assertStringNotContainsString('secret', $text);
+        $this->assertStringContainsString('seen', $text);
+        $this->assertStringContainsString('also', $text);
+        $this->assertStringContainsString('end', $text);
     }
 
     #[DataProvider('hidden')]

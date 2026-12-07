@@ -18,7 +18,6 @@ use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Session\Session;
-use Joomla\CMS\Uri\Uri;
 use Kunena\Forum\Administrator\Controller\CpanelController;
 use Kunena\Forum\Administrator\Helper\ConfigHelper;
 use Kunena\Forum\Libraries\Attachment\KunenaAttachmentHelper;
@@ -134,7 +133,7 @@ $tile = function (array $item): void {
         </div>
 
         <div class="kd-hero__actions">
-            <a class="kd-btn kd-btn--ghost" href="<?php echo Uri::root(); ?>index.php?option=com_kunena" target="_blank" rel="noopener">
+            <a class="kd-btn kd-btn--ghost" href="<?php echo $this->escape($this->forumUrl); ?>" target="_blank" rel="noopener">
                 <?php echo Text::_('COM_KUNENA_CPANEL_VIEW_FORUM'); ?>
             </a>
             <?php if ($canConfigure) : ?>

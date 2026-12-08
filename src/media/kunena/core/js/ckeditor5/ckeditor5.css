@@ -539,7 +539,7 @@
   }
 
   &[class*="position_border"] {
-    border: var(--ck-focus-ring);
+    border: var(--ck-interactive-focus-ring);
     border-color: var(--ck-powered-by-border-color);
   }
 }
@@ -587,7 +587,7 @@
   }
 
   &[class*="position_border"] {
-    border: var(--ck-focus-ring);
+    border: var(--ck-interactive-focus-ring);
     border-color: var(--ck-evaluation-badge-border-color);
   }
 }
@@ -824,7 +824,7 @@
 
   &:focus {
     border-color: var(--ck-interactive-focus-border-color);
-    box-shadow: var(--ck-focus-outer-shadow, var(--ck-focus-shadow)), 0 0;
+    box-shadow: var(--ck-focus-outer-shadow, var(--ck-interactive-focus-shadow)), 0 0;
     outline: none;
   }
 
@@ -910,6 +910,7 @@
   --ck-button-border-style: solid;
   --ck-button-border-color: transparent;
   --ck-button-border: var(--ck-button-border-width) var(--ck-button-border-style) var(--ck-button-border-color);
+  --ck-button-on-border: initial;
   --ck-button-default-background-color: transparent;
   --ck-button-default-hover-background-color: var(--ck-color-interactive-hover-surface);
   --ck-button-default-active-background-color: var(--ck-color-interactive-active-surface);
@@ -929,6 +930,11 @@
   --ck-button-cancel-color: var(--ck-color-feedback-error);
   --ck-button-icon-gap: var(--ck-spacing-gap-compact);
   --ck-button-focus-border-color: var(--ck-interactive-focus-border-color);
+  --ck-button-active-border-color: initial;
+  --ck-button-focus-shadow: initial;
+  --ck-button-disabled-focus-shadow: initial;
+  --ck-button-focus-outline: initial;
+  --ck-button-focus-outline-offset: initial;
   --ck-button-opacity-disabled: var(--ck-disabled-opacity, var(--ck-opacity-disabled));
   --ck-button-standard-min-width: 60px;
   --ck-button-small-font-size: var(--ck-font-size-small, var(--ck-font-size-sm));
@@ -954,6 +960,7 @@
   --ck-button-hover-background: var(--ck-color-button-default-hover-background, var(--ck-button-default-hover-background-color));
   --ck-button-active-background: var(--ck-color-button-default-active-background, var(--ck-button-default-active-background-color));
   --ck-button-disabled-background: var(--ck-color-button-default-disabled-background, var(--ck-button-default-disabled-background-color));
+  --_ck-button-state-border: initial;
   background: var(--ck-button-background);
   color: var(--ck-button-default-text-color, var(--_ck-button-fallback-text-color, inherit));
 
@@ -992,7 +999,7 @@
   line-height: 1;
   font-size: var(--ck-button-font-size);
   font-family: var(--ck-font-face, var(--ck-font-family));
-  border: var(--_ck-button-context-border, var(--ck-button-border));
+  border: var(--_ck-button-state-border, var(--_ck-button-context-border, var(--ck-button-border)));
   transition: var(--ck-transition-control);
   -webkit-appearance: none;
   -webkit-user-select: none;
@@ -1007,8 +1014,17 @@
 
   &:active, &:focus {
     border-color: var(--ck-button-focus-border-color);
-    box-shadow: var(--ck-focus-outer-shadow, var(--ck-interactive-focus-shadow)), 0 0;
+    box-shadow: var(--ck-focus-outer-shadow, var(--ck-button-focus-shadow, var(--ck-interactive-focus-shadow))), 0 0;
     outline: none;
+  }
+
+  &:active {
+    border-color: var(--ck-button-active-border-color, var(--ck-button-focus-border-color));
+  }
+
+  &:focus-visible {
+    outline: var(--ck-button-focus-outline, none);
+    outline-offset: var(--ck-button-focus-outline-offset, 0);
   }
 
   & .ck-button__icon {
@@ -1053,7 +1069,7 @@
     background: var(--ck-button-disabled-background);
 
     &:active, &:focus {
-      box-shadow: var(--ck-focus-disabled-outer-shadow, var(--ck-interactive-focus-disabled-shadow)), 0 0;
+      box-shadow: var(--ck-focus-disabled-outer-shadow, var(--ck-button-disabled-focus-shadow, var(--ck-interactive-focus-disabled-shadow))), 0 0;
     }
 
     & .ck-button__icon, & .ck-button__label {
@@ -1112,6 +1128,7 @@
     --ck-button-hover-background: var(--ck-color-button-on-hover-background, var(--ck-button-on-hover-background-color));
     --ck-button-active-background: var(--ck-color-button-on-active-background, var(--ck-button-on-active-background-color));
     --ck-button-disabled-background: var(--ck-color-button-on-disabled-background, var(--ck-button-on-disabled-background-color));
+    --_ck-button-state-border: var(--ck-button-on-border);
     color: var(--ck-color-button-on-color, var(--ck-button-on-text-color));
   }
 
@@ -1235,7 +1252,7 @@
 
   & .ck-button__toggle {
     border-radius: var(--ck-switch-button-toggle-border-radius);
-    transition: background var(--ck-duration-slower) var(--ck-transition-timing-function-surface),
+    transition: background var(--ck-transition-duration-surface) var(--ck-transition-timing-function-surface),
 			box-shadow var(--ck-transition-duration-control) var(--ck-transition-timing-function-control),
 			outline var(--ck-transition-duration-control) var(--ck-transition-timing-function-control);
     border: var(--ck-border-width-control) solid transparent;
@@ -1315,6 +1332,7 @@
 :root, :host {
   --ck-list-item-button-padding: var(--ck-spacing-control-padding-block) calc(2 * var(--ck-spacing-control-padding-inline));
   --ck-list-item-button-border-radius: var(--ck-border-radius-control);
+  --ck-list-item-button-border: initial;
   --ck-list-item-button-text-color: initial;
   --ck-list-item-button-hover-text-color: initial;
   --ck-list-item-button-open-background: initial;
@@ -1372,6 +1390,7 @@
 }
 
 .ck.ck-list-item-button {
+  --_ck-button-context-border: var(--ck-list-item-button-border);
   min-height: unset;
   border-radius: var(--ck-list-item-button-border-radius);
   width: 100%;
@@ -1818,7 +1837,7 @@
       box-shadow: none;
 
       &:focus {
-        box-shadow: var(--ck-focus-outer-shadow, var(--ck-interactive-focus-shadow)), 0 0;
+        box-shadow: var(--ck-focus-outer-shadow, var(--ck-button-focus-shadow, var(--ck-interactive-focus-shadow))), 0 0;
       }
     }
 
@@ -2102,6 +2121,7 @@
   &:focus {
     box-shadow: none;
     border-color: #0000;
+    outline: none;
 
     &:not(.ck-on) {
       background: var(--ck-color-button-default-hover-background, var(--ck-button-default-hover-background-color));
@@ -2121,6 +2141,7 @@
   &:focus {
     box-shadow: none;
     border-color: #0000;
+    outline: none;
 
     &:not(.ck-on) {
       background: var(--ck-color-button-default-hover-background, var(--ck-button-default-hover-background-color));
@@ -2231,9 +2252,11 @@
   --ck-editor-sticky-panel-border-radius: 0;
   --ck-editor-frame-border: var(--ck-border-width-surface) solid var(--ck-editor-frame-border-color);
   --ck-editor-frame-border-color: var(--ck-color-border-container);
+  --ck-editor-editable-border-color: transparent;
   --ck-editor-editable-background: initial;
   --ck-editor-editable-blurred-selection-background: #d9d9d9;
   --ck-editor-editable-focus-border-color: var(--ck-interactive-focus-border-color);
+  --ck-editor-editable-focus-shadow: initial;
 }
 
 .ck-rounded-corners {
@@ -2286,6 +2309,7 @@
 
 :where(.ck.ck-editor__editable_root:not(.ck-editor__nested-editable)) {
   background: var(--ck-editor-editable-background);
+  --_ck-editor-editable-border-color: var(--ck-editor-editable-border-color);
 }
 
 .ck.ck-editor__editable_root:not(.ck-editor__nested-editable) {
@@ -2295,14 +2319,14 @@
 .ck.ck-editor__editable:not(.ck-editor__nested-editable) {
   &.ck-focused {
     border-color: var(--ck-editor-editable-focus-border-color);
-    box-shadow: var(--ck-inner-shadow, var(--ck-inset-shadow-sm)), 0 0;
+    box-shadow: var(--ck-inner-shadow, var(--ck-editor-editable-focus-shadow, var(--ck-inset-shadow-sm))), 0 0;
     outline: none;
   }
 }
 
 .ck.ck-editor__editable_inline {
   padding: var(--ck-editor-editable-padding);
-  border: var(--ck-border-width-control) solid transparent;
+  border: var(--ck-border-width-control) solid var(--_ck-editor-editable-border-color, transparent);
   overflow: auto;
 
   &[dir="ltr"] {
@@ -2731,7 +2755,8 @@
   --ck-list-background-color: var(--ck-color-surface-control);
   --ck-list-button-hover-background-color: var(--ck-color-button-default-hover-background, var(--ck-button-default-hover-background-color));
   --ck-list-button-on-background-color: var(--ck-color-button-on-color, var(--ck-color-interactive-primary-surface));
-  --ck-list-button-on-text-color: var(--ck-color-text-inverse);
+  --ck-list-button-on-text-color: var(--ck-color-interactive-primary-text);
+  --ck-list-button-on-focus-border-color: initial;
   --ck-list-divider-color: var(--ck-color-divider);
   --ck-list-separator-height: var(--ck-border-width-divider);
   --ck-list-group-label-font-size: var(--ck-font-size-small, var(--ck-font-size-sm));
@@ -2802,7 +2827,7 @@
       }
 
       &:focus:not(.ck-disabled) {
-        border-color: var(--ck-color-surface-control);
+        border-color: var(--ck-list-button-on-focus-border-color, var(--ck-color-surface-control));
       }
     }
 
@@ -3707,6 +3732,7 @@
   }
 
   &.ck-menu-bar__menu_top-level > .ck-menu-bar__menu__button {
+    --_ck-button-context-border: initial;
     padding: var(--ck-spacing-control-padding-block) var(--ck-spacing-control-icon-gap);
     min-height: unset;
     border-radius: var(--ck-menu-bar-panel-uniform-border-radius, var(--ck-border-radius-surface-attached-bottom));
@@ -3847,15 +3873,17 @@
     &:focus, &:active {
       box-shadow: none;
       border-color: #0000;
+      outline: none;
     }
   }
 
   &.ck-menu-bar_focus-border-enabled .ck-list-item-button {
     &:focus, &:active {
       z-index: var(--ck-layer-control-raised);
+      outline: var(--ck-button-focus-outline, none);
+      outline-offset: var(--ck-button-focus-outline-offset, 0);
       border-color: var(--ck-menu-bar-item-focus-border-color);
-      box-shadow: var(--ck-focus-outer-shadow, var(--ck-interactive-focus-shadow)), 0 0;
-      outline: none;
+      box-shadow: var(--ck-focus-outer-shadow, var(--ck-button-focus-shadow, var(--ck-interactive-focus-shadow))), 0 0;
       position: relative;
     }
   }
@@ -6755,9 +6783,9 @@ a.ck.ck-button.ck-link-toolbar__preview {
     overflow: hidden;
   }
 
-  & > .ck-list__item.ck-mentions__item_focused > .ck-button {
+  & > .ck-list__item.ck-mentions__item_focused:where(:not(:only-child)) > .ck-button, & > .ck-list__item.ck-mentions__item_focused > .ck-button:where(:not(.ck-disabled)) {
     border-color: var(--ck-button-focus-border-color);
-    box-shadow: var(--ck-focus-outer-shadow, var(--ck-interactive-focus-shadow)), 0 0;
+    box-shadow: var(--ck-focus-outer-shadow, var(--ck-button-focus-shadow, var(--ck-interactive-focus-shadow))), 0 0;
   }
 }
 
@@ -7177,7 +7205,7 @@ div.ck.ck-balloon-panel.ck-mention-balloon {
 
   &:not([readonly]):focus {
     border: var(--ck-interactive-focus-ring);
-    box-shadow: var(--ck-inner-shadow, var(--ck-inset-shadow-sm)), 0 0;
+    box-shadow: var(--ck-inner-shadow, var(--ck-editor-editable-focus-shadow, var(--ck-inset-shadow-sm))), 0 0;
     outline: none;
   }
 }
@@ -8125,10 +8153,6 @@ div.ck.ck-balloon-panel.ck-mention-balloon {
   --ck-table-column-resizer-position-offset: calc(var(--ck-table-column-resizer-width) * -.5 - .5px);
 }
 
-.ck.ck-editor__editable .table td, .ck.ck-editor__editable .table th {
-  position: relative;
-}
-
 .ck.ck-editor__editable .table .ck-table-column-resizer {
   top: 0;
   bottom: 0;
@@ -8155,8 +8179,35 @@ div.ck.ck-balloon-panel.ck-mention-balloon {
   right: unset;
 }
 
-.ck-table-column-resize__resizing-cursor, .ck-table-column-resize__resizing-cursor * {
-  cursor: col-resize !important;
+:root, :host {
+  --ck-table-row-resizer-hover-background-color: var(--ck-color-border-accent);
+  --ck-table-row-resizer-height: 7px;
+  --ck-table-row-resizer-position-offset: calc(var(--ck-table-row-resizer-height) * -.5 - .5px);
+}
+
+.ck.ck-editor__editable .table td, .ck.ck-editor__editable .table th {
+  position: relative;
+}
+
+.ck.ck-editor__editable .table .ck-table-row-resizer {
+  left: 0;
+  right: 0;
+  bottom: var(--ck-table-row-resizer-position-offset);
+  height: var(--ck-table-row-resizer-height);
+  cursor: row-resize;
+  -webkit-user-select: none;
+  user-select: none;
+  z-index: var(--ck-z-base);
+  position: absolute;
+}
+
+.ck.ck-editor__editable.ck-row-resize_disabled .table .ck-table-row-resizer, .ck.ck-editor__editable .table[draggable] .ck-table-row-resizer {
+  display: none;
+}
+
+.ck.ck-editor__editable .table .ck-table-row-resizer:hover, .ck.ck-editor__editable .table .ck-table-row-resizer__active {
+  background-color: var(--ck-table-row-resizer-hover-background-color);
+  opacity: .25;
 }
 
 :root, :host {
@@ -8326,7 +8377,7 @@ div.ck.ck-balloon-panel.ck-mention-balloon {
 
   &.ck-on {
     border-color: var(--ck-insert-table-dropdown-box-on-border-color, var(--ck-color-focus-border, var(--ck-color-interactive-focus-border)));
-    background: var(--ck-insert-table-dropdown-box-on-background, var(--ck-color-focus-outer-shadow, var(--ck-focus-shadow)));
+    background: var(--ck-insert-table-dropdown-box-on-background, var(--ck-color-focus-outer-shadow, var(--ck-color-interactive-focus-shadow)));
 
     &:hover:not(.ck-disabled) {
       border-color: var(--ck-insert-table-dropdown-box-hover-border-color, var(--ck-insert-table-dropdown-box-on-border-color, var(--ck-color-focus-border, var(--ck-color-interactive-focus-border))));
@@ -8535,7 +8586,7 @@ div.ck.ck-balloon-panel.ck-mention-balloon {
     }
 
     &:not(td, th) {
-      border: var(--ck-focus-ring);
+      border: var(--ck-interactive-focus-ring);
       outline: none;
     }
   }

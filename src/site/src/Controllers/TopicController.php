@@ -3501,7 +3501,7 @@ class TopicController extends KunenaController
 
         $topic   = KunenaTopicHelper::get($this->id);
         $value   = $this->input->getRaw('reason', '');
-        $reasons = KunenaTopicLockReason::parse(isset($this->config->lockReasons) ? (string) $this->config->lockReasons : '');
+        $reasons = KunenaTopicLockReason::fromConfig($this->config);
         $reason  = '';
         $denied  = '';
 

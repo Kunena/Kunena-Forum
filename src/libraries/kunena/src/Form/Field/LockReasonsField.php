@@ -56,14 +56,14 @@ class LockReasonsField extends TextareaField
      *
      * @param   string[]  $reasons  The reasons of the list.
      *
-     * @return  string  The HTML.
+     * @return  string  The HTML, empty without reasons.
      *
      * @since   Kunena 8.0
      */
     public static function preview(array $reasons): string
     {
         if (!$reasons) {
-            return '<div class="form-text">' . Text::_('COM_KUNENA_A_LOCK_REASONS_NONE') . '</div>';
+            return '';
         }
 
         $items = [];

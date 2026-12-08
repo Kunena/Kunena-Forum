@@ -70,6 +70,46 @@ class KunenaTopicLockReasonTest extends UnitTestCase
         );
     }
 
+    public function testTheReasonsOfTheConfiguration(): void
+    {
+        $this->assertSame(['Closed', 'Sold'], KunenaTopicLockReason::fromConfig((object) ['lockReasonsEnabled' => 1, 'lockReasons' => "Closed
+Sold"]));
+    }
+
+    public function testTheSwitchTurnsTheReasonsOff(): void
+    {
+        // An empty list cannot be saved (Joomla gives the default of an empty setting): the switch turns the reasons off.
+        $this->assertSame([], KunenaTopicLockReason::fromConfig((object) ['lockReasonsEnabled' => 0, 'lockReasons' => "Closed
+Sold"]));
+        $this->assertSame([], KunenaTopicLockReason::fromConfig((object) ['lockReasonsEnabled' => '0', 'lockReasons' => 'Closed']));
+    }
+
+    public function testAConfigurationWithoutTheSwitchHasTheReasons(): void
+    {
+        // A site which saved its configuration before the switch: the reasons stay on, as before.
+        $this->assertSame(['Closed'], KunenaTopicLockReason::fromConfig((object) ['lockReasons' => 'Closed']));
+        $this->assertSame([], KunenaTopicLockReason::fromConfig((object) []));
+    }
+
+    public function testTheListAndTheAuthorLockAreShownOnlyWithTheSwitch(): void
+    {
+        $xml = simplexml_load_file(Files::path('src/admin/config.xml'));
+
+        $this->assertSame('1', (string) $xml->xpath('//field[@name="lockReasonsEnabled"]')[0]['default']);
+        $this->assertSame('lockReasonsEnabled:1', (string) $xml->xpath('//field[@name="lockReasons"]')[0]['showon']);
+        $this->assertSame('lockReasonsEnabled:1', (string) $xml->xpath('//field[@name="lockByAuthor"]')[0]['showon']);
+    }
+
+    public function testTheTopicsReadTheReasonsThroughTheSwitch(): void
+    {
+        foreach (['src/site/src/Controller/Topic/Item/Actions/TopicItemActionsDisplay.php', 'src/site/src/Controllers/TopicController.php'] as $file) {
+            $source = Files::read($file);
+
+            $this->assertStringContainsString('KunenaTopicLockReason::fromConfig($this->config)', $source, $file);
+            $this->assertStringNotContainsString('KunenaTopicLockReason::parse(', $source, $file);
+        }
+    }
+
     public function testAReasonOfTheListIsKept(): void
     {
         $this->assertSame('Sold', KunenaTopicLockReason::clean('Sold', self::REASONS));

@@ -60,6 +60,11 @@ class LockReasonsFieldTest extends UnitTestCase
         $this->assertStringNotContainsString('bg-warning', $html);
     }
 
+    public function testNoReasonsNoPreview(): void
+    {
+        $this->assertSame('', LockReasonsField::preview([]));
+    }
+
     public function testAKeyWithoutTextIsMarked(): void
     {
         $html = LockReasonsField::preview(['COM_KUNENA_TEST_LOCK_REASON_MISSING_KEY']);
@@ -74,7 +79,7 @@ class LockReasonsFieldTest extends UnitTestCase
 
         $ini = Files::read('src/admin/language/en-GB/com_kunena.views.ini');
 
-        foreach (['COM_KUNENA_A_LOCK_REASONS_NONE', 'COM_KUNENA_A_LOCK_REASONS_NO_TEXT', 'COM_KUNENA_A_LOCK_REASONS_PREVIEW'] as $key) {
+        foreach (['COM_KUNENA_A_LOCK_REASONS_NO_TEXT', 'COM_KUNENA_A_LOCK_REASONS_PREVIEW'] as $key) {
             $this->assertStringContainsString($key . ' = "', $ini);
         }
     }

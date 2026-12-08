@@ -1182,8 +1182,19 @@
                 label="COM_KUNENA_A_INACTIVE_LOCK_DAYS"
                 description="COM_KUNENA_A_INACTIVE_LOCK_DAYS_DESC"/>
             <field
+                name="lockReasonsEnabled"
+                type="radio"
+                default="1"
+                layout="joomla.form.field.radio.switcher"
+                label="COM_KUNENA_A_LOCK_REASONS_ENABLED"
+                description="COM_KUNENA_A_LOCK_REASONS_ENABLED_DESC">
+                <option value="0">JNO</option>
+                <option value="1">JYES</option>
+            </field>
+            <field
                 name="lockReasons"
                 type="lockReasons"
+                showon="lockReasonsEnabled:1"
                 default="COM_KUNENA_TOPIC_LOCK_REASON_CLOSED&#10;COM_KUNENA_TOPIC_LOCK_REASON_SOLVED&#10;COM_KUNENA_TOPIC_LOCK_REASON_SOLD"
                 label="COM_KUNENA_A_LOCK_REASONS"
                 description="COM_KUNENA_A_LOCK_REASONS_DESC"/>
@@ -1191,6 +1202,7 @@
                 name="lockByAuthor"
                 type="radio"
                 default="0"
+                showon="lockReasonsEnabled:1"
                 layout="joomla.form.field.radio.switcher"
                 label="COM_KUNENA_A_LOCK_BY_AUTHOR"
                 description="COM_KUNENA_A_LOCK_BY_AUTHOR_DESC">

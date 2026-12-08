@@ -58,6 +58,25 @@ abstract class KunenaTopicLockReason
     }
 
     /**
+     * The reasons of the configuration: none when the reasons are off. The switch is needed because an empty list cannot be saved:
+     * Joomla reads an empty setting as a missing one and gives its default, so the three reasons came back after every save.
+     *
+     * @param   object  $config  The configuration (lockReasonsEnabled, lockReasons).
+     *
+     * @return  string[]
+     *
+     * @since   Kunena 8.0
+     */
+    public static function fromConfig(object $config): array
+    {
+        if (isset($config->lockReasonsEnabled) && !(bool) $config->lockReasonsEnabled) {
+            return [];
+        }
+
+        return self::parse(isset($config->lockReasons) ? (string) $config->lockReasons : '');
+    }
+
+    /**
      * The reason which is sent, when it is one of the reasons of the list.
      *
      * @param   mixed     $value    The value of the request.

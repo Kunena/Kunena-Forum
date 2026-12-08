@@ -148,7 +148,7 @@ class TopicItemActionsDisplay extends KunenaControllerDisplay
         }
 
         // The reasons of a lock: the author of the topic locks it with one of them when the setting allows it.
-        $reasons      = KunenaTopicLockReason::parse(isset($this->config->lockReasons) ? (string) $this->config->lockReasons : '');
+        $reasons      = KunenaTopicLockReason::fromConfig($this->config);
         $lockByAuthor = isset($this->config->lockByAuthor) && (bool) $this->config->lockByAuthor;
 
         if (!$moderator && KunenaTopicLockReason::authorMayLock($this->topic, KunenaUserHelper::getMyself(), $lockByAuthor, $reasons)) {

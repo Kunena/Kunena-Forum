@@ -84,10 +84,10 @@ Sold"]));
         $this->assertSame([], KunenaTopicLockReason::fromConfig((object) ['lockReasonsEnabled' => '0', 'lockReasons' => 'Closed']));
     }
 
-    public function testAConfigurationWithoutTheSwitchHasTheReasons(): void
+    public function testTheReasonsAreOffByDefault(): void
     {
-        // A site which saved its configuration before the switch: the reasons stay on, as before.
-        $this->assertSame(['Closed'], KunenaTopicLockReason::fromConfig((object) ['lockReasons' => 'Closed']));
+        // The switch is off by default: a configuration without it has no reasons.
+        $this->assertSame([], KunenaTopicLockReason::fromConfig((object) ['lockReasons' => 'Closed']));
         $this->assertSame([], KunenaTopicLockReason::fromConfig((object) []));
     }
 
@@ -95,7 +95,7 @@ Sold"]));
     {
         $xml = simplexml_load_file(Files::path('src/admin/config.xml'));
 
-        $this->assertSame('1', (string) $xml->xpath('//field[@name="lockReasonsEnabled"]')[0]['default']);
+        $this->assertSame('0', (string) $xml->xpath('//field[@name="lockReasonsEnabled"]')[0]['default']);
         $this->assertSame('lockReasonsEnabled:1', (string) $xml->xpath('//field[@name="lockReasons"]')[0]['showon']);
         $this->assertSame('lockReasonsEnabled:1', (string) $xml->xpath('//field[@name="lockByAuthor"]')[0]['showon']);
     }

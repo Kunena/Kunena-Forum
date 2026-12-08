@@ -1184,7 +1184,7 @@
             <field
                 name="lockReasonsEnabled"
                 type="radio"
-                default="1"
+                default="0"
                 layout="joomla.form.field.radio.switcher"
                 label="COM_KUNENA_A_LOCK_REASONS_ENABLED"
                 description="COM_KUNENA_A_LOCK_REASONS_ENABLED_DESC">

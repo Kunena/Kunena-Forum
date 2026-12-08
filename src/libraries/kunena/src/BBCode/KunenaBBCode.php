@@ -3211,9 +3211,16 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
         }
 
         if (!empty($content)) {
+            // Verbatim content is already escaped by the parser; avoid encoding it twice.
             // Display tag in activity streams etc..
             if (!empty($bbcode->parent->forceMinimal)) {
-                return "<a href=\"" . $content . "\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">" . $content . '</a>';
+                $escaped = htmlspecialchars($content, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8', false);
+
+                if (!preg_match('#\A(?:https?|ftp)://#i', $content)) {
+                    return $escaped;
+                }
+
+                return '<a href="' . $escaped . '" rel="nofollow noopener noreferrer" target="_blank">' . $escaped . '</a>';
             }
 
             $content = strip_tags($content);
@@ -3227,8 +3234,8 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
 
             $url_parsed = parse_url($url);
 
-            if ($url_parsed['host'] == 'soundcloud.com') {
-                return '<iframe allowtransparency="true" width="100%" height="350" style="border: 0" src="https://w.soundcloud.com/player/?url=' . $content . '&amp;auto_play=false&amp;visual=true"></iframe><br />';
+            if (($url_parsed['host'] ?? null) == 'soundcloud.com') {
+                return '<iframe allowtransparency="true" width="100%" height="350" style="border: 0" src="https://w.soundcloud.com/player/?url=' . htmlspecialchars($content, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8', false) . '&amp;auto_play=false&amp;visual=true"></iframe><br />';
             }
         }
 

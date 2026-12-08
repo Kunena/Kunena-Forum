@@ -31,7 +31,7 @@ class AllConfigOptionsTest extends UnitTestCase
      */
     private const TYPES = [
         'hidden', 'text', 'radio', 'textarea', 'number', 'list', 'postDateFormat', 'categoryList', 'sql',
-        'protectAttachments', 'fileSize', 'ebayLanguage', 'rules',
+        'protectAttachments', 'fileSize', 'ebayLanguage', 'rules', 'lockReasons',
     ];
 
     /**

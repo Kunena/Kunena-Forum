@@ -1183,7 +1183,7 @@
                 description="COM_KUNENA_A_INACTIVE_LOCK_DAYS_DESC"/>
             <field
                 name="lockReasons"
-                type="textarea"
+                type="lockReasons"
                 default="COM_KUNENA_TOPIC_LOCK_REASON_CLOSED&#10;COM_KUNENA_TOPIC_LOCK_REASON_SOLVED&#10;COM_KUNENA_TOPIC_LOCK_REASON_SOLD"
                 label="COM_KUNENA_A_LOCK_REASONS"
                 description="COM_KUNENA_A_LOCK_REASONS_DESC"/>

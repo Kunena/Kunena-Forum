@@ -15,7 +15,6 @@
     <description>PLG_KUNENA_ACL_DESCRIPTION</description>
     <namespace path="src">Kunena\Forum\Plugin\Kunena\Acl</namespace>
     <changelogurl>@kunenachangelog@</changelogurl>
-    <scriptfile>script.php</scriptfile>
     <files>
         <folder>language</folder>
         <folder plugin="acl">src</folder>

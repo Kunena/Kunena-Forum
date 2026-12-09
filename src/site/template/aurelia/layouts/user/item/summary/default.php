@@ -16,7 +16,6 @@ namespace Kunena\Forum\Site;
 \defined('_JEXEC') or die();
 
 use Joomla\CMS\Language\Text;
-use Kunena\Forum\Libraries\Date\KunenaDate;
 use Kunena\Forum\Libraries\Icons\KunenaIcons;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 
@@ -166,11 +165,11 @@ if ($this->config->showUserStats) {
                 </li>
             <?php endif; ?>
 
-            <?php if ($this->profile->birthdate) :
+            <?php if ($this->profile->hasBirthdate()) :
                 ?>
                 <li class="list-group-item">
-                    <strong><?php echo Text::_('COM_KUNENA_MYPROFILE_BIRTHDATE'); ?>:</strong>
-                    <span><?php echo KunenaDate::getInstance($this->profile->birthdate)->toSpan('date', 'ago', 'utc'); ?></span>
+                    <strong><?php echo $this->profile->getBirthdateLabel(); ?>:</strong>
+                    <span><?php echo $this->profile->getBirthdateDisplay(); ?></span>
                 </li>
             <?php endif; ?>
 

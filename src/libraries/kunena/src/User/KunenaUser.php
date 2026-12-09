@@ -1862,6 +1862,70 @@ class KunenaUser
     }
 
     /**
+     * Whether this user has a birthdate which is visible in the profile.
+     *
+     * @return bool
+     *
+     * @since Kunena 7.1
+     */
+    public function hasBirthdate(): bool
+    {
+        return !empty($this->birthdate)
+            && $this->birthdate !== '1000-01-01'
+            && (int) $this->displayAgeBirthdate !== 3;
+    }
+
+    /**
+     * Get the configured birthdate or age for display.
+     *
+     * @return string
+     *
+     * @throws Exception
+     * @since Kunena 7.1
+     */
+    public function getBirthdateDisplay(): string
+    {
+        if (!$this->hasBirthdate()) {
+            return '';
+        }
+
+        $mode = (int) $this->displayAgeBirthdate;
+
+        if ($mode === 0) {
+            $birthdate = KunenaDate::getInstance($this->birthdate, 'UTC');
+            $today     = new Date('now', 'UTC');
+
+            if ($birthdate > $today) {
+                return '';
+            }
+
+            return (string) $birthdate->diff($today)->y;
+        }
+
+        if ($mode === 1) {
+            return KunenaDate::getInstance($this->birthdate)->toSpan('date', 'ago', 'utc');
+        }
+
+        if ($mode === 2) {
+            return KunenaDate::getInstance($this->birthdate, 'UTC')->format('d M');
+        }
+
+        return '';
+    }
+
+    /**
+     * Get the label for the configured birthdate display.
+     *
+     * @return string
+     *
+     * @since Kunena 7.1
+     */
+    public function getBirthdateLabel(): string
+    {
+        return Text::_((int) $this->displayAgeBirthdate === 0 ? 'COM_KUNENA_AGE' : 'COM_KUNENA_MYPROFILE_BIRTHDATE');
+    }
+
+    /**
      * @param   string  $name  name
      *
      * @return string
@@ -1889,11 +1953,18 @@ class KunenaUser
                 return '<span class="kicon-profile kicon-profile-gender-' . $gender . '" data-bs-toggle="tooltip" data-placement="right" title="' . $title . '">' . KunenaIcons::$gender() . '</span>';
                 break;
             case 'birthdate':
-                if (!$this->birthdate || $this->birthdate == '1000-01-01') {
+                if (!$this->hasBirthdate()) {
                     return false;
                 }
 
-                return '<span data-bs-toggle="tooltip" data-placement="right" title="' . Text::sprintf('COM_KUNENA_MYPROFILE_BIRTHDATE_BIRTHDATE', $this->birthdate) . '" >' . KunenaIcons::birthdate() . '</span>';
+                if ((int) $this->displayAgeBirthdate === 0) {
+                    $title = Text::_('COM_KUNENA_AGE') . ': ' . $this->getBirthdateDisplay();
+                } else {
+                    $value = (int) $this->displayAgeBirthdate === 2 ? $this->getBirthdateDisplay() : $this->birthdate;
+                    $title = Text::sprintf('COM_KUNENA_MYPROFILE_BIRTHDATE_BIRTHDATE', $value);
+                }
+
+                return '<span data-bs-toggle="tooltip" data-placement="right" title="' . $this->escape($title) . '" >' . KunenaIcons::birthdate() . '</span>';
 
                 break;
             case 'location':

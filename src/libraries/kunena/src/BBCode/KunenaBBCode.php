@@ -186,7 +186,7 @@ class KunenaBBCode extends BBCode
     protected function autoDetectURLs($string): array
     {
         // The text of [url]address[/url] is the address as written: one address chunk, encoded, without links or smileys.
-        if ($this->urlWithoutDefinition > 0) {
+        if (($this->urlWithoutDefinition ?? 0) > 0) {
             return ['', htmlspecialchars((string) $string, ENT_QUOTES, 'UTF-8')];
         }
 

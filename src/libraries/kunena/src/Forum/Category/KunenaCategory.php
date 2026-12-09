@@ -1696,7 +1696,7 @@ class KunenaCategory extends KunenaDatabaseObject
      */
     public function getChannels($action = 'read')
     {
-        KunenaProfiler::getInstance() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
 
         if ($this->_channels === false) {
             $this->_channels         = [];
@@ -1738,7 +1738,7 @@ class KunenaCategory extends KunenaDatabaseObject
             }
         }
 
-        KunenaProfiler::getInstance() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
 
         return $this->_channels[$action];
     }

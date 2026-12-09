@@ -478,7 +478,7 @@ abstract class KunenaTopicHelper
      */
     public static function getLatestTopics($categories = false, $limitstart = 0, $limit = 0, $params = []): array
     {
-        KunenaProfiler::getInstance() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
         $db     = Factory::getContainer()->get('DatabaseDriver');
         $config = KunenaFactory::getConfig();
 
@@ -512,7 +512,7 @@ abstract class KunenaTopicHelper
 
         if (!$catlist) {
             // No readable category: the topics of other categories must not be listed.
-            KunenaProfiler::getInstance() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+            KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
 
             return [0, []];
         }
@@ -584,7 +584,7 @@ abstract class KunenaTopicHelper
         }
 
         if (!$total) {
-            KunenaProfiler::getInstance() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+            KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
 
             return [0, []];
         }
@@ -623,7 +623,7 @@ abstract class KunenaTopicHelper
         } catch (ExecutionFailureException $e) {
             KunenaError::displayDatabaseError($e);
 
-            KunenaProfiler::getInstance() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+            KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
 
             return [0, []];
         }
@@ -644,7 +644,7 @@ abstract class KunenaTopicHelper
             KunenaRateHelper::loadCounts(array_keys($topics));
         }
 
-        KunenaProfiler::getInstance() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
 
         return [$total, $topics];
     }
@@ -661,7 +661,7 @@ abstract class KunenaTopicHelper
      */
     public static function getTopics($ids = false, $authorise = 'read'): array
     {
-        KunenaProfiler::getInstance() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
 
         if ($ids === false) {
             return self::$_instances;
@@ -683,7 +683,7 @@ abstract class KunenaTopicHelper
             }
         }
 
-        KunenaProfiler::getInstance() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
 
         return $list;
     }

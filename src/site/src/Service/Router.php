@@ -295,7 +295,7 @@ class Router extends RouterView
             return $segments;
         }
 
-        KUNENA_PROFILER ? KunenaProfiler::instance()->start('function ' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . __FUNCTION__ . '()') : null;
 
         // Get menu item
         $menuitem = null;
@@ -318,7 +318,7 @@ class Router extends RouterView
 
         // Safety check: we need view in order to create SEF URLs
         if (!isset($menuitem->query['view']) && empty($query['view'])) {
-            KUNENA_PROFILER ? KunenaProfiler::instance()->stop('function ' . __FUNCTION__ . '()') : null;
+            KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __FUNCTION__ . '()') : null;
 
             return $segments;
         }
@@ -503,7 +503,7 @@ class Router extends RouterView
             $query['start'] = '%' . ++$pos . '$d';
         }
 
-        KUNENA_PROFILER ? KunenaProfiler::instance()->stop('function ' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __FUNCTION__ . '()') : null;
 
         return $segments;
     }
@@ -525,7 +525,7 @@ class Router extends RouterView
         }
 
         $profiler = Profiler::getInstance('Application');
-        KUNENA_PROFILER ? $profiler->mark('kunenaRoute') : null;
+        KunenaProfiler::enabled() ? $profiler->mark('kunenaRoute') : null;
         $starttime = microtime(true);
 
         // Get current menu item and get query variables from it

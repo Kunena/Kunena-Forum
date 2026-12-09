@@ -96,10 +96,15 @@ class KunenaParserProfilerTest extends UnitTestCase
         $this->heap = $heap->getValue(KunenaProfiler::instance('Kunena'));
         $heap->setValue(KunenaProfiler::instance('Kunena'), []);
         $this->replace(KunenaProfilerItem::class, '_instances', []);
+
+        // The profiler records only when it is on (for the staff).
+        KunenaProfiler::setEnabled(true);
     }
 
     protected function tearDown(): void
     {
+        KunenaProfiler::setEnabled(null);
+
         if ($this->saved) {
             (new ReflectionProperty(KunenaProfiler::class, '_heap'))->setValue(KunenaProfiler::instance('Kunena'), $this->heap);
         }

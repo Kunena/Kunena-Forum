@@ -258,7 +258,7 @@ abstract class KunenaFactory
     public static function loadLanguage($file = 'com_kunena', $client = 'site'): bool
     {
         static $loaded = [];
-        KunenaProfiler::getInstance() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
 
         if ($client == 'site') {
             $lookup1 = JPATH_SITE;
@@ -293,7 +293,7 @@ abstract class KunenaFactory
             $loaded[$key] = $own || $global;
         }
 
-        KunenaProfiler::getInstance() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
 
         return $loaded[$key];
     }
@@ -315,7 +315,7 @@ abstract class KunenaFactory
     public static function loadLanguageMail($file = 'com_kunena', $client = 'site', $langToLoad = 'en-GB'): bool
     {
         static $loaded = [];
-        KunenaProfiler::getInstance() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
 
         if ($client == 'site') {
             $lookup1 = JPATH_SITE;
@@ -330,7 +330,7 @@ abstract class KunenaFactory
 
         $lang->load($file, $lookup2, $langToLoad, true, false);
 
-        KunenaProfiler::getInstance() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
 
         return true;
     }

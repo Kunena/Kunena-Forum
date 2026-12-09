@@ -74,8 +74,7 @@ class Dispatcher extends ComponentDispatcher
         // Display time it took to create the entire page in the footer.
         $kunena_profiler = KunenaProfiler::instance('Kunena');
         $kunena_profiler->start('Total Time');
-        KUNENA_PROFILER ? $kunena_profiler->mark('afterLoad') : null;
-        KUNENA_PROFILER ? $kunena_profiler->watchQueries() : null;
+        KunenaProfiler::enabled() ? $kunena_profiler->mark('afterLoad') : null;
 
         $this->checkAccess();
 
@@ -104,6 +103,10 @@ class Dispatcher extends ComponentDispatcher
                 Factory::getApplication()->enqueueMessage(Text::_('COM_KUNENA_ERROR_SESSION_SAVE_FAILED'), 'error');
             }
         }
+
+        // The profiler records the rest of the request only for the staff, when it is on: it timed every request of every visitor.
+        KunenaProfiler::setEnabled(KunenaForum::showsProfiler());
+        KunenaProfiler::enabled() ? $kunena_profiler->watchQueries() : null;
 
         KunenaUserSocials::addSocialsParams();
 
@@ -187,7 +190,7 @@ class Dispatcher extends ComponentDispatcher
         KunenaError::cleanup();
 
         // Display profiler information.
-        if (KUNENA_PROFILER) {
+        if (KunenaProfiler::enabled()) {
             $kunena_profiler->stop('Total Time');
 
             // The profiler is html: it would corrupt json, raw and feed responses. It has the queries of the page: for the staff only.

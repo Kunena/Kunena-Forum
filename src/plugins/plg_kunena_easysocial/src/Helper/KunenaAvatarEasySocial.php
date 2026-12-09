@@ -63,14 +63,14 @@ class KunenaAvatarEasySocial extends KunenaAvatar
      */
     public function load(array $userlist): void
     {
-        KunenaProfiler::getInstance() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
 
         // Why using class from Jomsocial here ??
         if (class_exists('CFactory') && method_exists('CFactory', 'loadUsers')) {
             CFactory::loadUsers($userlist);
         }
 
-        KunenaProfiler::getInstance() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
     }
 
     /**

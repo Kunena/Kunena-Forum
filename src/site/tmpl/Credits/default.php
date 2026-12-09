@@ -49,7 +49,7 @@ if (!KunenaForum::isCompatible('7.1') || !KunenaForum::installed()) {
 // Display time it took to create the entire page in the footer.
 $kunena_profiler = KunenaProfiler::instance('Kunena');
 $kunena_profiler->start('Total Time');
-KUNENA_PROFILER ? $kunena_profiler->mark('afterLoad') : null;
+KunenaProfiler::enabled() ? $kunena_profiler->mark('afterLoad') : null;
 
 // Prevent direct access to the component if the option has been disabled.
 if (!KunenaConfig::getInstance()->accessComponent) {
@@ -76,6 +76,9 @@ KunenaForum::setup();
 
 // Initialize custom error handlers.
 KunenaError::initialize();
+
+// The profiler records the rest of the request only for the staff, when it is on.
+KunenaProfiler::setEnabled(KunenaForum::showsProfiler());
 
 $app   = Factory::getApplication();
 $input = $app->getInput();
@@ -122,7 +125,7 @@ KunenaError::cleanup();
 $app->getInput()->set('message', null);
 
 // Display profiler information.
-if (KUNENA_PROFILER) {
+if (KunenaProfiler::enabled()) {
     $kunena_profiler->stop('Total Time');
 
     // It has the queries of the page: for the staff only.

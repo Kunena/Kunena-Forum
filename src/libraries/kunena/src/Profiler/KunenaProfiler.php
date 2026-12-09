@@ -40,6 +40,43 @@ class KunenaProfiler extends Profiler
     protected static mixed $cssPrinted = false;
 
     /**
+     * Is the profiler on for this request: null until it is decided for the user (setEnabled()), then the option alone counts.
+     *
+     * @var     boolean|null
+     * @since   Kunena 8.0
+     */
+    protected static ?bool $enabled = null;
+
+    /**
+     * Does the profiler record this request. The calls of the profiler are guarded by it: they were guarded by getInstance(), the
+     * method of the profiler of Joomla, which always gives an object, so every request timed its functions and layouts with the
+     * profiler off too.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    public static function enabled(): bool
+    {
+        return self::$enabled ?? (\defined('KUNENA_PROFILER') && (bool) KUNENA_PROFILER);
+    }
+
+    /**
+     * Decide for this request whether the profiler records: once the user is known (KunenaForum::showsProfiler(): on, and for the
+     * staff), so the other visitors do not pay for it. Null goes back to the option alone.
+     *
+     * @param   boolean|null  $enabled  Records or not.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    public static function setEnabled(?bool $enabled): void
+    {
+        self::$enabled = $enabled;
+    }
+
+    /**
      * @var     array| KunenaProfilerItem[]
      * @since   Kunena 6.0
      */

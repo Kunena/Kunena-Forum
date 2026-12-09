@@ -303,7 +303,7 @@ class KunenaView extends HtmlView
         $this->_template = $this->ktemplate->getTemplatePaths("/layouts/$view/$layout.php", true);
         $model           = $this->getModel();
 
-        KunenaProfiler::getInstance() ? $this->profiler->start("display {$viewName}/{$layoutName}") : null;
+        KunenaProfiler::enabled() ? $this->profiler->start("display {$viewName}/{$layoutName}") : null;
 
         if (!$this->embedded && isset($this->common)) {
             if ($this->config->boardOffline && !$this->me->isAdmin()) {
@@ -314,7 +314,7 @@ class KunenaView extends HtmlView
                 $this->common->body   = $this->config->offlineMessage;
                 $this->common->html   = true;
                 $this->common->display('default');
-                KunenaProfiler::getInstance() ? $this->profiler->stop("display {$viewName}/{$layoutName}") : null;
+                KunenaProfiler::enabled() ? $this->profiler->stop("display {$viewName}/{$layoutName}") : null;
 
                 return;
             } elseif ($this->config->regOnly && !$this->me->exists() && !$this->teaser) {
@@ -324,13 +324,13 @@ class KunenaView extends HtmlView
                 $this->common->header = Text::_('COM_KUNENA_LOGIN_NOTIFICATION');
                 $this->common->body   = Text::_('COM_KUNENA_LOGIN_FORUM');
                 $this->common->display('default');
-                KunenaProfiler::getInstance() ? $this->profiler->stop("display {$viewName}/{$layoutName}") : null;
+                KunenaProfiler::enabled() ? $this->profiler->stop("display {$viewName}/{$layoutName}") : null;
 
                 return;
             } elseif (!method_exists($this, $layoutFunction) && !is_file(KPATH_SITE . "/views/{$view}/{$layout}.php")) {
                 // Layout was not found (don't allow Joomla to raise an error)
                 $this->displayError([Text::_('COM_KUNENA_NO_ACCESS')], 404);
-                KunenaProfiler::getInstance() ? $this->profiler->stop("display {$viewName}/{$layoutName}") : null;
+                KunenaProfiler::enabled() ? $this->profiler->stop("display {$viewName}/{$layoutName}") : null;
 
                 return;
             }
@@ -358,7 +358,7 @@ class KunenaView extends HtmlView
             }
         }
 
-        KunenaProfiler::getInstance() ? $this->profiler->stop("display {$viewName}/{$layoutName}") : null;
+        KunenaProfiler::enabled() ? $this->profiler->stop("display {$viewName}/{$layoutName}") : null;
 
         return $contents;
     }
@@ -610,7 +610,7 @@ class KunenaView extends HtmlView
      */
     public function loadTemplateFile(?string $tpl = null, ?array $hmvcParams = null): string
     {
-        KunenaProfiler::getInstance() ? $this->profiler->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? $this->profiler->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
 
         $layout = $this->getLayout();
 
@@ -661,7 +661,7 @@ class KunenaView extends HtmlView
             return $output;
         }
 
-        KunenaProfiler::getInstance() ? $this->profiler->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? $this->profiler->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
 
         if ($this->app->scope == 'com_kunena') {
             throw new Exception(Text::sprintf('JLIB_APPLICATION_ERROR_LAYOUTFILE_NOT_FOUND', $this->getName() . '/' . $file), 500);

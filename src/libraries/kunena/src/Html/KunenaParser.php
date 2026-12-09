@@ -184,7 +184,7 @@ abstract class KunenaParser
             return false;
         }
 
-        KunenaProfiler::getInstance() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
 
         $bbcode         = KunenaBBCode::getInstance(self::$relative);
         $bbcode->parent = $parent;
@@ -200,7 +200,7 @@ abstract class KunenaParser
             $txt = self::absoluteUrls((string) $txt, KunenaRoute::siteHost());
         }
 
-        KunenaProfiler::getInstance() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
 
         return $txt;
     }
@@ -248,7 +248,7 @@ abstract class KunenaParser
             return false;
         }
 
-        KunenaProfiler::getInstance() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
 
         $bbcode = KunenaBBCode::getInstance(self::$relative);
         $bbcode->SetLimit($len);
@@ -256,7 +256,7 @@ abstract class KunenaParser
         $txt = $bbcode->Parse($txt);
         $txt = self::prepareContent($txt, $target);
 
-        KunenaProfiler::getInstance() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
 
         return $txt;
     }
@@ -272,7 +272,7 @@ abstract class KunenaParser
      */
     public static function &prepareContent(&$content, $target = 'body')
     {
-        KunenaProfiler::getInstance() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
 
         $params = self::contentPluginParams();
 
@@ -287,7 +287,7 @@ abstract class KunenaParser
             }
         }
 
-        KunenaProfiler::getInstance() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
 
         return $content;
     }
@@ -616,7 +616,7 @@ abstract class KunenaParser
             return false;
         }
 
-        KunenaProfiler::getInstance() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
 
         // The text of [private] is shown to nobody: the block goes in any case of the name of the tag (the parser in the plain
         // mode drops it, not after the opening tag [PRIVATE] was taken out below).
@@ -650,7 +650,7 @@ abstract class KunenaParser
             $txt = $bbcode->UnHTMLEncode($txt);
         }
 
-        KunenaProfiler::getInstance() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
 
         return $txt;
     }

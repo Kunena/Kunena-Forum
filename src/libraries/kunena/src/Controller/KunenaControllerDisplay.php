@@ -395,14 +395,14 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
      */
     public function execute()
     {
-        KunenaProfiler::getInstance() ? KunenaProfiler::instance()->start('function ' . \get_class($this) . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . \get_class($this) . '::' . __FUNCTION__ . '()') : null;
 
         try {
             // Run before executing action (or take its answer when prepare() ran it).
             $result = $this->runBefore();
 
             if ($result === false) {
-                KunenaProfiler::getInstance() ? KunenaProfiler::instance()->stop('function ' . \get_class($this) . '::' . __FUNCTION__ . '()') : null;
+                KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . \get_class($this) . '::' . __FUNCTION__ . '()') : null;
 
                 return KunenaLayout::factory('Empty')->setOptions($this->getOptions());
             }
@@ -414,14 +414,14 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
             $this->after();
         } catch (KunenaExceptionAuthorise $e) {
             if ($this->primary) {
-                KunenaProfiler::getInstance() ? KunenaProfiler::instance()->stop('function ' . \get_class($this) . '::' . __FUNCTION__ . '()') : null;
+                KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . \get_class($this) . '::' . __FUNCTION__ . '()') : null;
                 throw $e;
             }
             $this->output = KunenaLayout::factory('Empty')->setOptions($this->getOptions());
 
         }
 
-        KunenaProfiler::getInstance() ? KunenaProfiler::instance()->stop('function ' . \get_class($this) . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . \get_class($this) . '::' . __FUNCTION__ . '()') : null;
 
         return $this->output;
     }

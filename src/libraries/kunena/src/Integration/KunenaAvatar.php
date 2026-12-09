@@ -301,11 +301,11 @@ class KunenaAvatar
      */
     public function getURL(KunenaUser $user, $sizex = 90, int $sizey = 90): string
     {
-        KunenaProfiler::getInstance() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
         $size = $this->getSize($sizex, $sizey);
 
         if (!$size->x || !$size->y) {
-            KunenaProfiler::getInstance() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+            KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
 
             return '';
         }
@@ -313,7 +313,7 @@ class KunenaAvatar
         // The avatar file and its time are in the key: a new avatar of the user gets its own address.
         $key    = "{$user->userid}|{$user->avatar}|{$user->timestamp}|{$size->x}x{$size->y}";
         $result = $this->urls[$key] ??= $this->_getURL($user, $size->x, $size->y);
-        KunenaProfiler::getInstance() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
 
         return $result;
     }

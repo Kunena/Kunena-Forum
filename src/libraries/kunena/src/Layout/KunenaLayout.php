@@ -322,7 +322,7 @@ class KunenaLayout extends KunenaBase
      */
     public function getCategoryLink(KunenaCategory $category, $content = null, $title = null, $class = null, bool $follow = true, $canonical = null)
     {
-        KunenaProfiler::getInstance() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
 
         if (!$content) {
             $content = $this->escape($category->name);
@@ -358,7 +358,7 @@ class KunenaLayout extends KunenaBase
 
         $link = HTMLHelper::_('kunenaforum.link', $category->getUrl(), $content, $title, $class, $con);
 
-        KunenaProfiler::getInstance() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
 
         return $link;
     }
@@ -489,7 +489,7 @@ class KunenaLayout extends KunenaBase
      */
     public function getTopicLink(KunenaTopic $topic, $action = null, $content = null, $title = null, $class = null, ?KunenaCategory $category = null, bool $follow = true, bool $canonical = false)
     {
-        KunenaProfiler::getInstance() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
 
         $url = $topic->getUrl($category ?: (isset($this->category) ? $this->category : $topic->getCategory()), true, $action);
 
@@ -533,7 +533,7 @@ class KunenaLayout extends KunenaBase
 
         $link = HTMLHelper::_('kunenaforum.link', $url, $content, $title, $class, $con);
 
-        KunenaProfiler::getInstance() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
 
         return $link;
     }
@@ -550,7 +550,7 @@ class KunenaLayout extends KunenaBase
      */
     public function render($layout = null): string
     {
-        KunenaProfiler::getInstance() ? KunenaProfiler::instance()->start("render layout '{$this->_name}'") : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start("render layout '{$this->_name}'") : null;
 
         try {
             $output = parent::render($layout);
@@ -559,11 +559,11 @@ class KunenaLayout extends KunenaBase
                 $output .= (string) $content;
             }
         } catch (Exception $e) {
-            KunenaProfiler::getInstance() ? KunenaProfiler::instance()->stop("render layout '{$this->_name}'") : null;
+            KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop("render layout '{$this->_name}'") : null;
             throw $e;
         }
 
-        KunenaProfiler::getInstance() ? KunenaProfiler::instance()->stop("render layout '{$this->_name}'") : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop("render layout '{$this->_name}'") : null;
 
         return $output;
     }

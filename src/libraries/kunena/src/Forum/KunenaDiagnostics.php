@@ -690,22 +690,6 @@ abstract class KunenaDiagnostics
      *
      * @since   Kunena 6.0
      */
-    protected static function fields_ownerOrphaned(?QueryInterface $query = null): array
-    {
-        if ($query) {
-            $query->select('t.id, t.first_post_userid, 1');
-        }
-
-        return ['channels' => 'invalid'];
-    }
-
-    /**
-     * @param   QueryInterface|null  $query  query
-     *
-     * @return  array
-     *
-     * @since   Kunena 6.0
-     */
     protected static function fields_pollOptionOrphaned(?QueryInterface $query = null): array
     {
         if ($query) {
@@ -1172,17 +1156,14 @@ abstract class KunenaDiagnostics
      */
     protected static function fix_messageWrongCategory(): QueryInterface
     {
-        return self::query_messageWrongCategory()->update('#__kunena_messages AS a')->set('a.catid=t.category_id');
-    }
+        $db = Factory::getContainer()->get('DatabaseDriver');
 
-    /**
-     * @return  QueryInterface
-     *
-     * @since   Kunena 6.0
-     */
-    protected static function fix_ownerOrphaned(): QueryInterface
-    {
-        return self::query_channelOrphaned()->update('#__kunena_categories')->set("channels='THIS'")->where("channels='none' OR channels=NULL");
+        return $db->createQuery()
+            ->update('#__kunena_messages AS a')
+            ->leftJoin('#__kunena_topics AS t ON t.id=a.thread')
+            ->leftJoin('#__kunena_messages_text AS mt ON a.id=mt.mesid')
+            ->set('a.catid=t.category_id')
+            ->where('t.category_id!=a.catid');
     }
 
     /**
@@ -1212,9 +1193,15 @@ abstract class KunenaDiagnostics
      */
     protected static function fix_topicPollMismatch(): QueryInterface
     {
-        return self::query_topicPollMismatch()->update('#__kunena_topics AS a')
+        $db = Factory::getContainer()->get('DatabaseDriver');
+
+        return $db->createQuery()
+            ->update('#__kunena_topics AS a')
+            ->innerJoin('#__kunena_polls AS p ON p.id=a.poll_id')
+            ->leftJoin('#__kunena_topics AS t ON p.threadid=t.id')
             ->set('p.threadid=IF(t.id IS NULL OR t.poll_id!=p.id, a.id, p.threadid)')
-            ->set('a.poll_id=IF(t.id IS NOT NULL AND t.poll_id=p.id, 0, a.poll_id)');
+            ->set('a.poll_id=IF(t.id IS NOT NULL AND t.poll_id=p.id, 0, a.poll_id)')
+            ->where('a.moved_id=0 AND a.poll_id>0 AND p.threadid!=a.id');
     }
 
     protected static function fix_userAvatarOrphaned(): QueryInterface
@@ -1229,7 +1216,13 @@ abstract class KunenaDiagnostics
      */
     protected static function fix_userReadWrongCategory(): QueryInterface
     {
-        return self::query_userReadWrongCategory()->update('#__kunena_user_read AS a')->set('a.category_id=t.category_id');
+        $db = Factory::getContainer()->get('DatabaseDriver');
+
+        return $db->createQuery()
+            ->update('#__kunena_user_read AS a')
+            ->innerJoin('#__kunena_topics AS t ON t.id=a.topic_id')
+            ->set('a.category_id=t.category_id')
+            ->where('a.category_id!=t.category_id');
     }
 
     /**
@@ -1239,7 +1232,13 @@ abstract class KunenaDiagnostics
      */
     protected static function fix_userTopicWrongCategory(): QueryInterface
     {
-        return self::query_userTopicWrongCategory()->update('#__kunena_user_topics AS a')->set('a.category_id=t.category_id');
+        $db = Factory::getContainer()->get('DatabaseDriver');
+
+        return $db->createQuery()
+            ->update('#__kunena_user_topics AS a')
+            ->innerJoin('#__kunena_topics AS t ON t.id=a.topic_id')
+            ->set('a.category_id=t.category_id')
+            ->where('a.category_id!=t.category_id');
     }
 
     /**
@@ -2074,7 +2073,14 @@ abstract class KunenaDiagnostics
      */
     protected static function fix_messageWrongParent(): QueryInterface
     {
-        return self::query_messageWrongParent()->update('#__kunena_messages AS a')->set('a.parent=IF(t.first_post_id=a.id, 0, t.first_post_id)');
+        $db = Factory::getContainer()->get('DatabaseDriver');
+
+        return $db->createQuery()
+            ->update('#__kunena_messages AS a')
+            ->leftJoin('#__kunena_messages AS p ON p.id=a.parent')
+            ->innerJoin('#__kunena_topics AS t ON t.id=a.thread')
+            ->set('a.parent=IF(t.first_post_id=a.id, 0, t.first_post_id)')
+            ->where('a.parent>0 AND (p.id IS NULL OR p.thread!=a.thread)');
     }
 
     /**
@@ -2483,21 +2489,6 @@ abstract class KunenaDiagnostics
         $db    = Factory::getContainer()->get('DatabaseDriver');
         $query = $db->createQuery();
         $query->from("#__kunena_topics AS a")->leftJoin("#__kunena_topics AS t ON t.id=a.moved_id")->where("a.moved_id>0 AND t.id IS NULL");
-
-        return $query;
-    }
-
-    /**
-     * @return  QueryInterface
-     *
-     * @since   Kunena 6.0
-     */
-    protected static function query_ownerOrphaned(): QueryInterface
-    {
-        // Query to find user read which do not belong in any existing topic
-        $db    = Factory::getContainer()->get('DatabaseDriver');
-        $query = $db->createQuery();
-        $query->from("#__kunena_topics AS t")->leftJoin("#__kunena_user_topics AS j ON j.topic_id=t.id")->where("t.first_post_userid > 0");
 
         return $query;
     }

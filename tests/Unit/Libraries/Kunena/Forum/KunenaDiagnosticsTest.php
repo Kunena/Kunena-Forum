@@ -21,6 +21,7 @@ use Kunena\Forum\Libraries\Forum\KunenaDiagnostics;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
+use ReflectionClass;
 
 /**
  * The backend shows the rows of a failed check (issue #6245): the name of the check comes from the request, so only the names
@@ -32,6 +33,21 @@ class KunenaDiagnosticsTest extends UnitTestCase
     {
         foreach (KunenaDiagnostics::getList() as $name) {
             $this->assertTrue(KunenaDiagnostics::isCheck($name), $name);
+        }
+    }
+
+    /**
+     * Every method of a check belongs to a check of the list. A check which left the list kept its methods: the repair of
+     * "ownerOrphaned" (replaced by topicsOwnersOrphaned) was a copy of the repair of the categories without a channel.
+     */
+    public function testEveryMethodOfACheckBelongsToACheckOfTheList(): void
+    {
+        $checks = KunenaDiagnostics::getList();
+
+        foreach ((new ReflectionClass(KunenaDiagnostics::class))->getMethods() as $method) {
+            if (preg_match('/^(?:query|fields|fix|repair|notice|delete)_(\w+)$/', $method->getName(), $match)) {
+                $this->assertContains($match[1], $checks, $method->getName());
+            }
         }
     }
 

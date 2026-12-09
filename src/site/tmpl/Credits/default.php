@@ -125,5 +125,8 @@ $app->getInput()->set('message', null);
 if (KUNENA_PROFILER) {
     $kunena_profiler->stop('Total Time');
 
-    echo $kunena_profiler->render();
+    // It has the queries of the page: for the staff only.
+    if (KunenaForum::showsProfiler()) {
+        echo $kunena_profiler->render();
+    }
 }

@@ -203,11 +203,12 @@ abstract class KunenaError
     {
         if (!self::$enabled && !KunenaForum::isDev()) {
             self::$format = Factory::getApplication()->getInput()->getWord('format', 'html');
-            self::$debug  = JDEBUG || KunenaFactory::getConfig()->debug;
+            // The debug mode of Kunena shows the errors to the staff only (KunenaForum::isDebugViewer()).
+            self::$debug  = KunenaForum::showsDebug();
             self::$admin  = Factory::getApplication()->isClient('administrator');
 
             // Make sure we are able to log fatal errors.
-            register_shutdown_function(['Kunena\Forum\Libraries\Error\KunenaError', 'shutdownHandler'], self::$debug || self::$admin || KUNENA_PROFILER);
+            register_shutdown_function(['Kunena\Forum\Libraries\Error\KunenaError', 'shutdownHandler'], self::$debug || self::$admin || KunenaForum::showsProfiler());
 
             if (!self::$debug) {
                 return;

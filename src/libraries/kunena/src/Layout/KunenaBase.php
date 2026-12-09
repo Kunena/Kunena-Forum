@@ -24,9 +24,9 @@ use Joomla\CMS\Layout\BaseLayout;
 use Joomla\CMS\Log\Log;
 use Joomla\Input\Input;
 use Kunena\Forum\Libraries\Compat\Joomla\Layout\KunenaLayoutBase;
-use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Controller\KunenaControllerDisplay;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
+use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Path\KunenaPath;
 use Kunena\Forum\Libraries\Request\KunenaRequest;
 use RuntimeException;
@@ -147,7 +147,8 @@ class KunenaBase extends KunenaLayoutBase
         // Setup dependencies.
         $this->_name        = $name;
         $this->includePaths = isset($paths) ? $paths : $this->loadPaths();
-        $this->debug        = JDEBUG || KunenaConfig::getInstance()->debug;
+        // The paths of the files and the errors of the layouts: for the staff only (KunenaForum::isDebugViewer()).
+        $this->debug        = KunenaForum::showsDebug();
     }
 
     /**

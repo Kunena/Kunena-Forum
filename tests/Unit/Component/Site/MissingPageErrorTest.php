@@ -18,7 +18,8 @@ use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * The error of a page which does not exist said the name of the class which was built from the request. A visitor gets a general
- * message; only with the debug mode of Joomla and the one of Kunena on, the developer sees the name of the missing class.
+ * message; only with the debug mode of Joomla and the one of Kunena on, an administrator or a global moderator sees the name of the
+ * missing class.
  */
 class MissingPageErrorTest extends UnitTestCase
 {
@@ -41,15 +42,16 @@ class MissingPageErrorTest extends UnitTestCase
         $this->assertSame(1, preg_match_all('/InvalidArgumentException\([^;]*\$classnamespaced/', $block));
         $this->assertSame(
             1,
-            preg_match('/if \(JDEBUG && KunenaConfig::getInstance\(\)->debug\) \{\s*throw new InvalidArgumentException\([^;]*\$classnamespaced[^;]*;\s*\}/s', $block)
+            preg_match('/if \(JDEBUG && KunenaConfig::getInstance\(\)->debug && KunenaForum::isDebugViewer\(\)\) \{\s*throw new InvalidArgumentException\([^;]*\$classnamespaced[^;]*;\s*\}/s', $block)
         );
     }
 
     public static function debugModes(): array
     {
         return [
-            'the debug mode of Kunena on'  => [1, "In the KunenaRequest class the controller Kunena\\Forum\\Site\\Controller\\Nosuch\\Thing\\NosuchThing doesn't exist."],
-            'the debug mode of Kunena off' => [0, 'The page does not exist.'],
+            'the debug mode of Kunena on'  => [1, true, "In the KunenaRequest class the controller Kunena\\Forum\\Site\\Controller\\Nosuch\\Thing\\NosuchThing doesn't exist."],
+            'the debug mode of Kunena off' => [0, true, 'The page does not exist.'],
+            'a visitor who is not staff'   => [1, false, 'The page does not exist.'],
         ];
     }
 
@@ -58,10 +60,12 @@ class MissingPageErrorTest extends UnitTestCase
      * with only the option debug. KunenaConfig->debug (an arrow on a class name) was a fatal error there.
      */
     #[DataProvider('debugModes')]
-    public function testTheMessageWithTheDebugModeOfJoomla(int $debug, string $expected): void
+    public function testTheMessageWithTheDebugModeOfJoomla(int $debug, bool $viewer, string $expected): void
     {
         $code = 'namespace Kunena\Forum\Libraries\Config { class KunenaConfig { public $debug = ' . $debug . ';'
             . ' public static function getInstance() { return new self(); } } }'
+            . ' namespace Kunena\Forum\Libraries\Forum { class KunenaForum {'
+            . ' public static function isDebugViewer() { return ' . var_export($viewer, true) . '; } } }'
             . ' namespace { define("_JEXEC", 1); define("JDEBUG", true);'
             . ' require ' . var_export(Files::path('src/libraries/kunena/src/Request/KunenaRequest.php'), true) . ';'
             . ' try { \Kunena\Forum\Libraries\Request\KunenaRequest::factory("Nosuch/Thing"); echo "no exception"; }'

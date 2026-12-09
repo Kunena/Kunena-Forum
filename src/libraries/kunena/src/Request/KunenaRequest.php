@@ -21,6 +21,7 @@ use Joomla\Input\Input;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Controller\KunenaControllerBase;
 use Kunena\Forum\Libraries\Controller\KunenaControllerDisplay;
+use Kunena\Forum\Libraries\Forum\KunenaForum;
 
 /**
  * implements \Kunena Request class.
@@ -78,7 +79,7 @@ class KunenaRequest
         if (!class_exists($classnamespaced)) {
             // With the debug mode of Joomla and the one of Kunena on, the developer sees which class is missing. The name has only
             // letters, digits and _ (the request is cleaned above).
-            if (JDEBUG && KunenaConfig::getInstance()->debug) {
+            if (JDEBUG && KunenaConfig::getInstance()->debug && KunenaForum::isDebugViewer()) {
                 throw new InvalidArgumentException(\sprintf('In the KunenaRequest class the controller %s doesn\'t exist.', $classnamespaced), 404);
             }
 

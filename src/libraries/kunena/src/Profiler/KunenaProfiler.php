@@ -525,19 +525,24 @@ JS;
             return $sign . number_format($abs / 1024, 0) . ' KB';
         };
 
-        $pageTime = 0.0;
-        $calls    = 0;
+        // The time of the page is "Total Time", else the longest item. The calls are those of all the other items: the loop stopped at
+        // "Total Time", so only the items before it in the order of the list were counted ("Calls 3" for hundreds of calls).
+        $pageTime  = 0.0;
+        $totalTime = null;
+        $calls     = 0;
 
         foreach ($items as $item) {
+            if ($item->name === 'Total Time') {
+                $totalTime = $item->getTotalTime();
+
+                continue;
+            }
+
             $calls += (int) $item->calls;
             $pageTime = max($pageTime, $item->getTotalTime());
-
-            if ($item->name === 'Total Time') {
-                $pageTime = $item->getTotalTime();
-                break;
-            }
         }
 
+        $pageTime = $totalTime ?? $pageTime;
         $pageTime = $pageTime > 0 ? $pageTime : 1.0;
         $queries  = $this->collectQueries();
         $sqlTime  = array_sum(array_column($queries, 'ms'));

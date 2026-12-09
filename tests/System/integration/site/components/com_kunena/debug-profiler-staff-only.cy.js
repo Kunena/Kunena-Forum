@@ -34,6 +34,10 @@ describe('Kunena debug mode and profiler: only for the staff', () => {
     cy.doFrontendLogin(Cypress.expose('username'), Cypress.expose('password'), false);
     shown().should('deep.equal', { debug: true, profiler: true });
     // The panel has the functions of Kunena which it timed.
-    cy.request(`${base}&view=category&layout=list`).its('body').then((body) => expect(/KunenaCategoryHelper::/.test(String(body)), 'a timed function').to.equal(true));
+    cy.request(`${base}&view=category&layout=list`).its('body').then((body) => {
+      expect(/KunenaCategoryHelper::/.test(String(body)), 'a timed function').to.equal(true);
+      // The time of the page is started once, by the component (the index of the categories started it again).
+      expect(/data-name="total time"[^>]*data-calls="1"/.test(String(body)), 'one start of the time of the page').to.equal(true);
+    });
   });
 });

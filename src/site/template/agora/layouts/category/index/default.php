@@ -22,15 +22,9 @@ use Kunena\Forum\Libraries\Access\KunenaAccess;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Forum\Libraries\Icons\KunenaIcons;
-use Kunena\Forum\Libraries\Profiler\KunenaProfiler;
 use Kunena\Forum\Libraries\Route\KunenaFeedLink;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
-
-// Display time it took to create the entire page in the footer.
-$kunena_profiler = KunenaProfiler::instance();
-$kunena_profiler->start('Total Time');
-KunenaProfiler::enabled() ? $kunena_profiler->mark('afterLoad') : null;
 
 $mmm             = 0;
 

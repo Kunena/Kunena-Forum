@@ -162,6 +162,15 @@ tr[class^="category"] {
     height: 22px !important;
   }
 
+  /* A user without a picture gets a person icon: its circle gets the tile of the picture "no photo", else only the icon of
+   * 22px shows beside the avatars of 44px. */
+  .klast-avatar .rounded:has(> svg),
+  .klast-avatar .kavatar:has(> svg) {
+    color: var(--agora-text-muted);
+    background: var(--agora-surface-2);
+    border: 1px solid var(--agora-border);
+  }
+
   /* The lists of messages (the posts of a profile) put the avatar in a column of a quarter of the cell: the same layout as the
    * other lists, the circle and the text beside it. */
   td > .row:has(> .col-md-3 + .col-md-9) {

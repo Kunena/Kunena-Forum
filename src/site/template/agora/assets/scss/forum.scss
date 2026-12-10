@@ -153,6 +153,14 @@ tr[class^="category"] {
       height: 1.35rem;
       color: inherit !important;
     }
+
+    /* A Font Awesome icon chosen for the category is a span with .icon-big: without this, it keeps the 32px and the margins of
+     * the general rule of .icon-big and falls out of the tile. */
+    > .icon-big {
+      margin: 0;
+      font-size: 1.35rem;
+      line-height: 1;
+    }
   }
 
   /* The name and, on the same line, the edit button, the number of topics, the new posts and the icons (locked, moderated, RSS). */

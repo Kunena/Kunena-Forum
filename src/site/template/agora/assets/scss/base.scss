@@ -484,6 +484,47 @@ input:focus {
   }
 }
 
+/* The other checkboxes of the forum (the bulk actions of the lists, of a category, of the tabs of a profile): drawn like .form-check-input,
+   in the colours of the scheme of the forum. The browser drew them in the scheme of the page or of the device: dark boxes in the
+   light theme of a site whose page says "light dark" (meta color-scheme) on a computer in dark mode. A color-scheme: light on the
+   forum is no way out: the automatic dark mode of Chrome and Edge then darkens the whole forum. */
+input[type="checkbox"]:not(.form-check-input):not(.btn-check) {
+  flex-shrink: 0;
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: middle;
+  appearance: none;
+  background: var(--agora-surface) center / 100% no-repeat;
+  border: 1px solid var(--agora-border-strong);
+  border-radius: 0.3em;
+  cursor: pointer;
+  print-color-adjust: exact;
+
+  &:checked,
+  &:indeterminate {
+    background-color: var(--agora-accent);
+    border-color: var(--agora-accent);
+  }
+
+  &:checked {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
+  }
+
+  &:indeterminate {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-width='3' d='M6 10h8'/%3e%3c/svg%3e");
+  }
+
+  &:focus-visible {
+    outline: 0;
+    box-shadow: 0 0 0 0.2rem var(--bs-focus-ring-color);
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.5;
+  }
+}
+
 /* Aurelia hides the radios and shows their labels as buttons: in a .form-check they are radios again. */
 .form-check > input[type="radio"].form-check-input {
   display: inline-block;

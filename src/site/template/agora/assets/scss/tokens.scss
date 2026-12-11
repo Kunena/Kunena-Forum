@@ -88,6 +88,10 @@
   --border-radius-lg: var(--agora-radius);
   --link-color: var(--agora-link);
   --link-hover-color: var(--agora-accent);
+
+  /* The native controls of the browser (checkboxes, selects, scrollbars) in the scheme of the forum: a page which says "light dark"
+   * (meta color-scheme) drew them dark in the light theme on a computer in dark mode. */
+  color-scheme: light;
 }
 
 #kunena.layout.agora[data-bs-theme="dark"] {

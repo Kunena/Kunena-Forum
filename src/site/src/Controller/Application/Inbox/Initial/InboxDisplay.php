@@ -58,8 +58,10 @@ class InboxDisplay extends Display
      */
     protected function display()
     {
+        // The title of a menu item of the inbox; under the menu item of the forum (the address of the inbox without one of its own)
+        // the page was named after the forum.
         $menu_item = $this->app->getMenu()->getActive();
-        $params    = $menu_item ? $menu_item->getParams() : null;
+        $params    = $menu_item && ($menu_item->query['view'] ?? '') === 'inbox' ? $menu_item->getParams() : null;
         $title     = $params && $params->get('page_title') ? $params->get('page_title') : Text::_('COM_KUNENA_VIEW_INBOX_DEFAULT');
 
         $this->setTitle($title);

@@ -380,7 +380,8 @@
     flex: 1 1 10rem;
 }
 
-.kinbox-title {
+/* Two classes: a rule of the template for the headings of its articles (.ks-component h3) does not change it. */
+.kinbox .kinbox-title {
     margin: 0;
     font-size: 1.0625rem;
     font-weight: 600;

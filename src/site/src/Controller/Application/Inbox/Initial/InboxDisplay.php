@@ -24,6 +24,7 @@ use Joomla\CMS\Uri\Uri;
 use Kunena\Forum\Libraries\Controller\Application\Display;
 use Kunena\Forum\Libraries\Layout\KunenaLayout;
 use Kunena\Forum\Libraries\Layout\KunenaPage;
+use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
 /**
@@ -92,6 +93,22 @@ class InboxDisplay extends Display
             $this->app->redirect(
                 Route::_('index.php?option=com_users&view=login&return=' . base64_encode(Uri::getInstance()->toString(['path', 'query'])), false)
             );
+        }
+
+        // An address without an Itemid (typed, or of an older link) goes to the one with the menu item of the forum, like the other
+        // pages: without it the page had no menu of the forum. The user and the entry which the address opens stay in it.
+        if (!$this->input->getInt('Itemid') && $this->input->getCmd('format', 'html') === 'html' && $this->config->sefRedirect) {
+            $params = ['option' => 'com_kunena', 'view' => 'inbox', 'Itemid' => KunenaRoute::fixMissingItemID()];
+
+            foreach (['inboxto', 'inboxopen'] as $name) {
+                if ($this->input->getInt($name, 0) > 0) {
+                    $params[$name] = $this->input->getInt($name, 0);
+                }
+            }
+
+            if ($params['Itemid']) {
+                $this->redirectToMenuItem($params);
+            }
         }
 
         PluginHelper::importPlugin('kunena');

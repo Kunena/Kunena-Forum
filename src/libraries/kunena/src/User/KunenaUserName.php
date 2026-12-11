@@ -15,6 +15,7 @@ namespace Kunena\Forum\Libraries\User;
 
 \defined('_JEXEC') or die();
 
+use Collator;
 use Exception;
 use Joomla\CMS\Factory;
 use Joomla\Database\DatabaseInterface;
@@ -445,6 +446,33 @@ abstract class KunenaUserName
         $config = KunenaConfig::getInstance();
 
         return isset($config->nameUserChoice) && $config->nameUserChoice;
+    }
+
+    /**
+     * The suggestions of names for a typed text: the names which start with it first, then the others, each part in alphabetical
+     * order (without regard to case and accents where the collator of PHP is there), each name once.
+     *
+     * @param   string[]  $names   The names which the forum shows.
+     * @param   string    $search  The typed text.
+     *
+     * @return  string[]
+     *
+     * @since   Kunena 8.0
+     */
+    public static function orderSuggestions(array $names, string $search): array
+    {
+        $search  = mb_strtolower(trim($search));
+        $names   = array_values(array_unique(array_filter(array_map('strval', $names), static fn ($name) => $name !== '')));
+        $first   = static fn (string $name): int => $search !== '' && str_starts_with(mb_strtolower($name), $search) ? 0 : 1;
+        $compare = class_exists(Collator::class) ? [new Collator('root'), 'compare'] : 'strnatcasecmp';
+
+        if (\is_array($compare)) {
+            $compare[0]->setStrength(Collator::SECONDARY);
+        }
+
+        usort($names, static fn (string $a, string $b): int => ($first($a) <=> $first($b)) ?: ($compare($a, $b) ?: strcmp($a, $b)));
+
+        return $names;
     }
 
     /**

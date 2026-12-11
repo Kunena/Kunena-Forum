@@ -2299,12 +2299,16 @@ class UserController extends KunenaController
         if (($this->me->exists() || $this->config->userlistAllowed) && $user !== '') {
             $db     = Factory::getContainer()->get('DatabaseDriver');
             $query  = $db->createQuery();
-            // The user is found by any of his names, like in the list of the users.
+            // The user is found by any of his names, like in the list of the users. The names which start with the text come first, so
+            // that the ten are not all names with it in the middle; then the column of the shown name (never the username of a forum
+            // which hides it: its order told the usernames), and the names are put in order below.
+            $sort = KunenaUserName::sortColumn();
             $query->select($db->quoteName('u.id'))
                 ->from($db->quoteName('#__users', 'u'))
                 ->where($db->quoteName('u.block') . ' = 0')
                 ->where(KunenaUserName::getSearchCondition($user, 'u'))
-                ->order($db->quoteName('u.username') . ' ASC')
+                ->order('CASE WHEN ' . KunenaUserName::getSearchCondition($user, 'u', false, true) . ' THEN 0 ELSE 1 END')
+                ->order($db->quoteName($sort ? 'u.' . $sort : 'u.id') . ' ASC')
                 ->setLimit(10);
 
             // The super users are not in the list of the users when the forum hides them.
@@ -2317,8 +2321,10 @@ class UserController extends KunenaController
 
             // Only the name which the forum shows: the username is the name with which the user logs in, and the forum may keep
             // it for itself (when it shows the real names).
-            foreach ((array) $db->loadColumn() as $id) {
-                $row[] = (object) ['name' => KunenaUserHelper::get((int) $id)->getName('', false)];
+            $names = array_map(static fn ($id) => KunenaUserHelper::get((int) $id)->getName('', false), (array) $db->loadColumn());
+
+            foreach (KunenaUserName::orderSuggestions($names, $user) as $name) {
+                $row[] = (object) ['name' => $name];
             }
         }
 

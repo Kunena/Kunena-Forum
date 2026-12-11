@@ -28,6 +28,7 @@ use Joomla\Database\DatabaseAwareTrait;
 use Joomla\Event\SubscriberInterface;
 use Kunena\Forum\Libraries\Event\KunenaGetPrivateEvent;
 use Kunena\Forum\Libraries\Event\KunenaUserTabsEvent;
+use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
@@ -194,6 +195,10 @@ class Inbox extends CMSPlugin implements SubscriberInterface, DatabaseAwareInter
 
         // The entry which a live notice opens (its conversation, or the post of a notification).
         $openId        = max(0, Factory::getApplication()->getInput()->getInt('inboxopen', 0));
+
+        // The names of the users while a name is typed (the search of the users of the forum: only the names which it shows).
+        $userSearch    = KunenaRoute::_('index.php?option=com_kunena&view=user&task=getusersmentionssearch&format=json', false);
+        KunenaFactory::getTemplate()->addScript('user-autocomplete.js');
 
         ob_start();
         include __DIR__ . '/../../tmpl/inbox.php';

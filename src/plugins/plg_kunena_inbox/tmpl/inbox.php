@@ -28,6 +28,7 @@ use Joomla\CMS\Language\Text;
 /** @var string $ajax The address of com_ajax of the plugin. */
 /** @var bool $emailOn The user also gets an e-mail of a new message. */
 /** @var int $openId The entry which the page opens (the link of a live notice), or 0. */
+/** @var string $userSearch The address of the search of the names of the users (user-autocomplete.js). */
 
 $strings = [
     'empty'   => Text::_('PLG_KUNENA_INBOX_EMPTY'),
@@ -46,6 +47,7 @@ $strings = [
      data-to="<?php echo htmlspecialchars((string) $toName, ENT_QUOTES, 'UTF-8'); ?>"
      data-toid="<?php echo (int) $toId; ?>"
      data-openid="<?php echo (int) $openId; ?>"
+     data-usersearch="<?php echo htmlspecialchars($userSearch, ENT_QUOTES, 'UTF-8'); ?>"
      data-attach="<?php echo $attachments ? 1 : 0; ?>"
      data-strings="<?php echo htmlspecialchars(json_encode($strings), ENT_QUOTES, 'UTF-8'); ?>">
     <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
@@ -411,6 +413,24 @@ $strings = [
             load(false);
         }
     });
+
+    // The names of the users under the fields of a recipient and of a user to block, while a name is typed. The script of the names
+    // is deferred: it runs before DOMContentLoaded.
+    function attachNames() {
+        if (!window.KunenaUserAutocomplete || !root.dataset.usersearch) {
+            return;
+        }
+
+        ['kinbox-to', 'kinbox-block-name'].forEach(function (id) {
+            window.KunenaUserAutocomplete.attach(document.getElementById(id), {url: root.dataset.usersearch});
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', attachNames);
+    } else {
+        attachNames();
+    }
 
     if (root.dataset.openid > 0) {
         openItem(root.dataset.openid, '', '');

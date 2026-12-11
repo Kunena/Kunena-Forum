@@ -39,6 +39,9 @@ class KunenaPrivateInbox extends KunenaPrivate
     }
 
     /**
+     * The number of unread entries. A page which shows it for its own user (the menu of the forum, or of the template of the
+     * site) also gets the live notices of new entries.
+     *
      * @param   int  $userid  The user.
      *
      * @return  int
@@ -47,6 +50,8 @@ class KunenaPrivateInbox extends KunenaPrivate
      */
     public function getUnreadCount(int $userid): int
     {
+        InboxToast::attach($userid, $this->params);
+
         return InboxHelper::unreadCount($userid);
     }
 

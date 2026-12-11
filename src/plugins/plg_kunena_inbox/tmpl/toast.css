@@ -1,0 +1,197 @@
+/* Kunena Plugin - Inbox: the cards of the live notices (toast.js). The colours of Bootstrap when the template has them. */
+.kinbox-toasts {
+  --kinbox-toast-bg: var(--bs-body-bg, #fff);
+  --kinbox-toast-fg: var(--bs-body-color, #1f2328);
+  --kinbox-toast-muted: var(--bs-secondary-color, #656d76);
+  --kinbox-toast-border: var(--bs-border-color-translucent, rgba(0, 0, 0, .12));
+  --kinbox-toast-accent: var(--bs-primary, #0d6efd);
+  --kinbox-toast-notice: var(--bs-warning, #d39e00);
+  position: fixed;
+  inset-block-end: 1rem;
+  inset-inline-end: 1rem;
+  z-index: 1090;
+  display: flex;
+  flex-direction: column;
+  gap: .625rem;
+  width: min(22rem, calc(100vw - 2rem));
+  pointer-events: none;
+  font-family: var(--bs-body-font-family, system-ui, sans-serif);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-bs-theme="light"]) .kinbox-toasts {
+    --kinbox-toast-bg: var(--bs-body-bg, #1e2227);
+    --kinbox-toast-fg: var(--bs-body-color, #e6edf3);
+    --kinbox-toast-muted: var(--bs-secondary-color, #9198a1);
+    --kinbox-toast-border: var(--bs-border-color-translucent, rgba(255, 255, 255, .15));
+  }
+}
+
+[data-bs-theme="dark"] .kinbox-toasts {
+  --kinbox-toast-bg: #1e2227;
+  --kinbox-toast-fg: #e6edf3;
+  --kinbox-toast-muted: #9198a1;
+  --kinbox-toast-border: rgba(255, 255, 255, .15);
+}
+
+.kinbox-toast {
+  --kinbox-toast-color: var(--kinbox-toast-accent);
+  position: relative;
+  display: flex;
+  gap: .75rem;
+  align-items: flex-start;
+  padding: .875rem 2.25rem .875rem .875rem;
+  overflow: hidden;
+  color: var(--kinbox-toast-fg);
+  background: var(--kinbox-toast-bg);
+  border: 1px solid var(--kinbox-toast-border);
+  border-radius: .75rem;
+  box-shadow: 0 .75rem 2rem rgba(0, 0, 0, .18), 0 .125rem .375rem rgba(0, 0, 0, .08);
+  cursor: pointer;
+  pointer-events: auto;
+  animation: kinbox-toast-in .32s cubic-bezier(.2, .9, .3, 1.2) both;
+}
+
+/* The stripe of the kind: blue for a message, amber for a notification. */
+.kinbox-toast::before {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: .25rem;
+  content: "";
+  background: var(--kinbox-toast-color);
+}
+
+.kinbox-toast--notification {
+  --kinbox-toast-color: var(--kinbox-toast-notice);
+}
+
+.kinbox-toast.is-leaving {
+  animation: kinbox-toast-out .25s ease-in both;
+}
+
+.kinbox-toast__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--kinbox-toast-color);
+  background: color-mix(in srgb, var(--kinbox-toast-color) 14%, transparent);
+  border-radius: 50%;
+}
+
+.kinbox-toast__icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.kinbox-toast__body {
+  display: flex;
+  flex-direction: column;
+  gap: .125rem;
+  min-width: 0;
+  font-size: .875rem;
+  line-height: 1.35;
+}
+
+.kinbox-toast__title {
+  font-weight: 600;
+}
+
+.kinbox-toast__subject,
+.kinbox-toast__text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+}
+
+.kinbox-toast__subject {
+  font-weight: 500;
+}
+
+.kinbox-toast__text {
+  color: var(--kinbox-toast-muted);
+}
+
+.kinbox-toast__link {
+  align-self: flex-start;
+  margin-block-start: .375rem;
+  font-weight: 600;
+  color: var(--kinbox-toast-color);
+  text-decoration: none;
+}
+
+/* Amber is too light for a text on a light card: mixed with the colour of the text, it reads on both themes. */
+.kinbox-toast--notification .kinbox-toast__link {
+  color: color-mix(in srgb, var(--kinbox-toast-notice) 50%, var(--kinbox-toast-fg));
+}
+
+.kinbox-toast__link:hover,
+.kinbox-toast__link:focus-visible {
+  text-decoration: underline;
+}
+
+.kinbox-toast__close {
+  position: absolute;
+  inset-block-start: .375rem;
+  inset-inline-end: .375rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--kinbox-toast-muted);
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+}
+
+.kinbox-toast__close:hover,
+.kinbox-toast__close:focus-visible {
+  color: var(--kinbox-toast-fg);
+  background: color-mix(in srgb, var(--kinbox-toast-fg) 10%, transparent);
+}
+
+.kinbox-toast a:focus-visible,
+.kinbox-toast button:focus-visible {
+  outline: 2px solid var(--kinbox-toast-color);
+  outline-offset: 2px;
+}
+
+@keyframes kinbox-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(1rem) scale(.96);
+  }
+}
+
+@keyframes kinbox-toast-out {
+  to {
+    opacity: 0;
+    transform: translateX(1.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kinbox-toast,
+  .kinbox-toast.is-leaving {
+    animation-duration: .01ms;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .kinbox-toasts {
+    inset-inline: .75rem;
+    inset-block-end: .75rem;
+    width: auto;
+  }
+}

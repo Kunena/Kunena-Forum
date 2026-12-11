@@ -27,6 +27,7 @@ use Joomla\CMS\Language\Text;
 /** @var string $token The form token of the session. */
 /** @var string $ajax The address of com_ajax of the plugin. */
 /** @var bool $emailOn The user also gets an e-mail of a new message. */
+/** @var int $openId The entry which the page opens (the link of a live notice), or 0. */
 
 $strings = [
     'empty'   => Text::_('PLG_KUNENA_INBOX_EMPTY'),
@@ -44,6 +45,7 @@ $strings = [
      data-token="<?php echo htmlspecialchars($token, ENT_QUOTES, 'UTF-8'); ?>"
      data-to="<?php echo htmlspecialchars((string) $toName, ENT_QUOTES, 'UTF-8'); ?>"
      data-toid="<?php echo (int) $toId; ?>"
+     data-openid="<?php echo (int) $openId; ?>"
      data-attach="<?php echo $attachments ? 1 : 0; ?>"
      data-strings="<?php echo htmlspecialchars(json_encode($strings), ENT_QUOTES, 'UTF-8'); ?>">
     <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
@@ -185,6 +187,9 @@ $strings = [
         if (tab) {
             tab.textContent = tab.textContent.replace(/\s*\(\d+\)\s*$/, '') + (unread ? ' (' + unread + ')' : '');
         }
+
+        // The live notices write the number in the menu and the title of the page.
+        document.dispatchEvent(new CustomEvent('kunena-inbox:unread', {detail: {unread: unread}}));
     }
 
     function renderBlocked(list) {
@@ -247,6 +252,10 @@ $strings = [
     function openItem(id, type, url) {
         call('view', {id: id}).then(function (data) {
             badge(data.unread);
+
+            // An entry opened by its number only (the link of a live notice): its kind and its link are those of the answer.
+            type = type || data.items[0].type;
+            url = url || data.items[0].url;
 
             if (type !== 'message') {
                 if (url) {
@@ -394,6 +403,17 @@ $strings = [
     if (root.dataset.to) {
         document.getElementById('kinbox-to').value = root.dataset.to;
         el('compose').classList.remove('d-none');
+    }
+
+    // A live notice of another page tells of a new entry: the list shows it.
+    document.addEventListener('kunena-inbox:new', function () {
+        if (el('thread').classList.contains('d-none') && state.start <= 20) {
+            load(false);
+        }
+    });
+
+    if (root.dataset.openid > 0) {
+        openItem(root.dataset.openid, '', '');
     }
 
     load(false);

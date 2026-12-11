@@ -29,6 +29,7 @@ use Joomla\Event\SubscriberInterface;
 use Kunena\Forum\Libraries\Event\KunenaGetPrivateEvent;
 use Kunena\Forum\Libraries\Event\KunenaUserTabsEvent;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
+use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Forum\Libraries\User\KunenaUserName;
 use Kunena\Forum\Plugin\Kunena\Inbox\Helper\InboxAttachments;
@@ -124,7 +125,7 @@ class Inbox extends CMSPlugin implements SubscriberInterface, DatabaseAwareInter
 
         $input  = Factory::getApplication()->getInput();
         $toId   = $input->getInt('inboxto', 0);
-        $open   = $toId > 0 || $input->getInt('inbox', 0) === 1;
+        $open   = $toId > 0 || $input->getInt('inbox', 0) === 1 || $input->getInt('inboxopen', 0) > 0;
         $unread = InboxHelper::unreadCount((int) $me->userid);
 
         $this->loadLanguage();
@@ -191,6 +192,9 @@ class Inbox extends CMSPlugin implements SubscriberInterface, DatabaseAwareInter
         $emailOn       = InboxHelper::wantsEmail($userid, $this->params);
         $attachments   = (int) $this->params->get('attachments', 1);
 
+        // The entry which a live notice opens (its conversation, or the post of a notification).
+        $openId        = max(0, Factory::getApplication()->getInput()->getInt('inboxopen', 0));
+
         ob_start();
         include __DIR__ . '/../../tmpl/inbox.php';
 
@@ -254,7 +258,7 @@ class Inbox extends CMSPlugin implements SubscriberInterface, DatabaseAwareInter
         $task   = $input->getCmd('task', 'list');
 
         // Everything which changes something needs the token.
-        if (!\in_array($task, ['list', 'view', 'download', 'blocked'], true) && !Session::checkToken('request')) {
+        if (!\in_array($task, ['list', 'view', 'download', 'blocked', 'poll'], true) && !Session::checkToken('request')) {
             throw new RuntimeException(Text::_('JINVALID_TOKEN_NOTICE'), 403);
         }
 
@@ -271,6 +275,20 @@ class Inbox extends CMSPlugin implements SubscriberInterface, DatabaseAwareInter
                 break;
             case 'view':
                 $result = ['items' => InboxHelper::getThread($userid, $input->getInt('id', 0)), 'unread' => InboxHelper::unreadCount($userid)];
+                break;
+            case 'poll':
+                // The live notices of the pages: what arrived after the last entry which the page knows. It changes nothing.
+                $items = $this->params->get('toast', 1) ? InboxHelper::newSince($userid, max(0, $input->getInt('after', 0))) : [];
+
+                // Each entry opens in the inbox: a message in its conversation, a notification on its post once the inbox has
+                // marked it as read.
+                foreach ($items as &$item) {
+                    $item['open'] = KunenaRoute::_('index.php?option=com_kunena&view=inbox&inboxopen=' . (int) $item['id'], false);
+                }
+
+                unset($item);
+
+                $result = ['unread' => InboxHelper::unreadCount($userid), 'latest' => InboxHelper::latestId($userid), 'items' => $items];
                 break;
             case 'send':
                 if (!$this->params->get('private', 1)) {

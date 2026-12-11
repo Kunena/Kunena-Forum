@@ -121,7 +121,9 @@ $tmpParams      = KunenaFactory::getTemplate()->params;
                         <div id="mail">
                             <a href="<?php echo $this->pm_link; ?>" class="btn btn-link">
                                 <?php echo KunenaIcons::email(); ?>
-                                <?php echo $this->inboxCount; ?>
+                                <span data-kunena-inbox-label
+                                      data-label-none="<?php echo $this->escape(Text::_('COM_KUNENA_PMS_INBOX')); ?>"
+                                      data-label-some="<?php echo $this->escape(Text::sprintf('COM_KUNENA_PMS_INBOX_NEW', '%d')); ?>"><?php echo $this->inboxCount; ?></span>
                             </a>
                         </div>
                         <?php endif; ?>

@@ -101,6 +101,69 @@ class InboxHelper
     }
 
     /**
+     * The id of the newest entry which the user received (read or not): the page starts its live notices after it.
+     *
+     * @param   int  $userid  The user.
+     *
+     * @return  int  The id, or 0 when the inbox is empty.
+     *
+     * @since   Kunena 8.0
+     */
+    public static function latestId(int $userid): int
+    {
+        if ($userid < 1) {
+            return 0;
+        }
+
+        $db    = self::db();
+        $query = $db->createQuery()
+            ->select('MAX(' . $db->quoteName('id') . ')')
+            ->from($db->quoteName('#__kunena_inbox'))
+            ->where($db->quoteName('user_id') . ' = :user')
+            ->bind(':user', $userid, ParameterType::INTEGER);
+
+        return (int) $db->setQuery($query)->loadResult();
+    }
+
+    /**
+     * The unread entries which the user received after an entry, the oldest first: the live notices of the page.
+     *
+     * A message of a user whom he blocked is never stored, and a notification which the user may no longer read has no subject
+     * nor link (toArray), so a notice tells nothing which the inbox does not tell.
+     *
+     * @param   int  $userid  The user.
+     * @param   int  $after   The id of the last entry which the page knows.
+     * @param   int  $limit   The most entries to give.
+     *
+     * @return  array  The entries as the list gives them.
+     *
+     * @since   Kunena 8.0
+     */
+    public static function newSince(int $userid, int $after, int $limit = 5): array
+    {
+        if ($userid < 1 || $after < 0) {
+            return [];
+        }
+
+        $db    = self::db();
+        $query = $db->createQuery()
+            ->select('*')
+            ->from($db->quoteName('#__kunena_inbox'))
+            ->where($db->quoteName('user_id') . ' = :user')
+            ->where($db->quoteName('id') . ' > :after')
+            ->where($db->quoteName('read_time') . ' = 0')
+            ->where($db->quoteName('deleted_recipient') . ' = 0')
+            ->order($db->quoteName('id') . ' ASC')
+            ->bind(':user', $userid, ParameterType::INTEGER)
+            ->bind(':after', $after, ParameterType::INTEGER);
+        $query->setLimit(max(1, min(20, $limit)));
+
+        $rows = $db->setQuery($query)->loadObjectList();
+
+        return array_map(static fn ($row) => self::toArray($row, $userid, false), $rows);
+    }
+
+    /**
      * Store a notification of a message for the users.
      *
      * @param   KunenaMessage  $message  The message.

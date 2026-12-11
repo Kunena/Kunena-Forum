@@ -1,0 +1,679 @@
+/*
+ * Kunena Plugin - Inbox: the inbox page.
+ *
+ * Only the variables of Bootstrap: the colours, the font and the dark mode are those of the template of the site. Two panes (the
+ * list and the reading pane) as soon as the inbox itself is wide enough (a container query: it is also a tab of the profile), one
+ * pane with a way back on a narrow screen.
+ */
+.kinbox {
+    --kinbox-line: var(--bs-border-color, #dee2e6);
+    --kinbox-muted: var(--bs-secondary-color, #6c757d);
+    --kinbox-soft: var(--bs-tertiary-bg, #f8f9fa);
+    --kinbox-accent: var(--bs-primary, #0d6efd);
+    --kinbox-accent-soft: color-mix(in srgb, var(--kinbox-accent) 13%, var(--bs-body-bg, #fff));
+    --kinbox-radius: var(--bs-border-radius-lg, .5rem);
+    --kinbox-height: min(78vh, 46rem);
+    container-type: inline-size;
+}
+
+.kinbox button {
+    font: inherit;
+}
+
+/* The bar: the kinds of entries, and the new message. */
+.kinbox-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem .75rem;
+    margin-bottom: .75rem;
+}
+
+.kinbox-filters {
+    display: inline-flex;
+    gap: .125rem;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: .1875rem;
+    border-radius: 999px;
+    background: var(--kinbox-soft);
+}
+
+.kinbox-filters button {
+    border: 0;
+    border-radius: 999px;
+    padding: .3125rem .875rem;
+    background: transparent;
+    color: var(--kinbox-muted);
+    font-size: .875rem;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.kinbox-filters button:hover {
+    color: var(--bs-body-color);
+}
+
+.kinbox-filters button.active {
+    background: var(--bs-body-bg);
+    color: var(--bs-emphasis-color, var(--bs-body-color));
+    font-weight: 600;
+    box-shadow: 0 0 0 1px var(--kinbox-line);
+}
+
+.kinbox-bar .kinbox-new {
+    margin-inline-start: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+}
+
+.kinbox :focus-visible {
+    outline: 2px solid var(--kinbox-accent);
+    outline-offset: 2px;
+}
+
+/* The two panes. */
+.kinbox-panes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border: 1px solid var(--kinbox-line);
+    border-radius: var(--kinbox-radius);
+    background: var(--bs-body-bg);
+    overflow: hidden;
+}
+
+.kinbox-listpane,
+.kinbox-readpane {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+}
+
+.kinbox-panes[data-view="list"] .kinbox-readpane,
+.kinbox-panes:not([data-view="list"]) .kinbox-listpane {
+    display: none;
+}
+
+@container (min-width: 46rem) {
+    .kinbox-panes {
+        grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr);
+        height: var(--kinbox-height);
+    }
+
+    .kinbox-panes[data-view] .kinbox-listpane,
+    .kinbox-panes[data-view] .kinbox-readpane {
+        display: flex;
+    }
+
+    .kinbox-listpane {
+        border-inline-end: 1px solid var(--kinbox-line);
+    }
+
+    .kinbox-back {
+        display: none !important;
+    }
+
+    .kinbox-list,
+    .kinbox-messages {
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+}
+
+/* The list. */
+.kinbox-selectbar {
+    display: flex;
+    align-items: center;
+    gap: .625rem;
+    min-height: 2.75rem;
+    padding: .375rem .75rem .375rem 1rem;
+    border-bottom: 1px solid var(--kinbox-line);
+    font-size: .8125rem;
+    color: var(--kinbox-muted);
+}
+
+.kinbox-selectbar .form-check-input {
+    margin: 0;
+}
+
+.kinbox-selectbar .kinbox-tools {
+    display: flex;
+    gap: .25rem;
+    margin-inline-start: auto;
+}
+
+.kinbox-link {
+    border: 0;
+    background: none;
+    padding: .25rem .5rem;
+    border-radius: var(--bs-border-radius, .375rem);
+    color: var(--kinbox-muted);
+    font-size: .8125rem;
+}
+
+.kinbox-link:hover:not(:disabled) {
+    background: var(--kinbox-soft);
+    color: var(--bs-body-color);
+}
+
+.kinbox-link.is-danger:hover:not(:disabled) {
+    color: var(--bs-danger, #dc3545);
+}
+
+.kinbox-link:disabled {
+    opacity: .45;
+}
+
+.kinbox-list {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.kinbox-rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.kinbox-row {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: .625rem;
+    padding: .75rem .75rem .75rem 1rem;
+    border-bottom: 1px solid var(--kinbox-line);
+}
+
+.kinbox-row:hover {
+    background: var(--kinbox-soft);
+}
+
+.kinbox-row.is-unread::before {
+    content: "";
+    position: absolute;
+    inset-block: .625rem;
+    inset-inline-start: 0;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--kinbox-accent);
+}
+
+.kinbox-row.is-active {
+    background: var(--kinbox-accent-soft);
+}
+
+.kinbox-row > .form-check-input {
+    flex: none;
+    margin: .75rem 0 0;
+}
+
+.kinbox-open {
+    display: flex;
+    gap: .75rem;
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    text-align: start;
+}
+
+.kinbox-open::after {
+    /* The whole row opens the entry, the checkbox excepted. */
+    content: "";
+    position: absolute;
+    inset: 0 0 0 2.5rem;
+}
+
+.kinbox-row-main {
+    display: grid;
+    gap: .0625rem;
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.kinbox-row-top {
+    display: flex;
+    align-items: baseline;
+    gap: .5rem;
+}
+
+.kinbox-who {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: .9375rem;
+}
+
+.kinbox-row-top time {
+    flex: none;
+    margin-inline-start: auto;
+    font-size: .75rem;
+    color: var(--kinbox-muted);
+}
+
+.kinbox-subject,
+.kinbox-excerpt {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: .875rem;
+}
+
+.kinbox-excerpt {
+    color: var(--kinbox-muted);
+}
+
+.kinbox-row.is-notification .kinbox-subject {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    color: var(--bs-body-color);
+}
+
+.kinbox-row.is-unread .kinbox-who,
+.kinbox-row.is-unread .kinbox-subject {
+    font-weight: 600;
+    color: var(--bs-emphasis-color, var(--bs-body-color));
+}
+
+.kinbox-row.is-unread time {
+    color: var(--kinbox-accent);
+    font-weight: 600;
+}
+
+.kinbox-clip {
+    display: inline-flex;
+    align-items: center;
+    gap: .125rem;
+    margin-inline-start: .25rem;
+    color: var(--kinbox-muted);
+    font-weight: 400;
+}
+
+.kinbox-more {
+    padding: .75rem;
+    text-align: center;
+}
+
+.kinbox-empty {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: .75rem;
+    padding: 2.5rem 1.5rem;
+    color: var(--kinbox-muted);
+    text-align: center;
+    font-size: .9375rem;
+}
+
+/* The pictures of the users: the picture of the forum, or the first letter of the name. */
+.kinbox-avatar {
+    position: relative;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: var(--kinbox-accent-soft);
+    color: var(--kinbox-accent);
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.kinbox-avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.kinbox-avatar.is-small {
+    width: 2rem;
+    height: 2rem;
+    font-size: .875rem;
+}
+
+.kinbox-avatar .kinbox-kind {
+    position: absolute;
+    inset-block-end: -.125rem;
+    inset-inline-end: -.25rem;
+    display: grid;
+    place-items: center;
+    width: 1.125rem;
+    height: 1.125rem;
+    border-radius: 50%;
+    background: var(--kinbox-accent);
+    color: var(--bs-body-bg);
+    box-shadow: 0 0 0 2px var(--bs-body-bg);
+}
+
+/* The reading pane. */
+.kinbox-thread {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.kinbox-placeholder {
+    flex: 1 1 auto;
+}
+
+.kinbox-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem .75rem;
+    padding: .75rem 1rem;
+    border-bottom: 1px solid var(--kinbox-line);
+}
+
+.kinbox-head-text {
+    min-width: 0;
+    flex: 1 1 10rem;
+}
+
+.kinbox-title {
+    margin: 0;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.kinbox-with {
+    font-size: .8125rem;
+    color: var(--kinbox-muted);
+}
+
+.kinbox-back {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--kinbox-soft);
+    color: var(--bs-body-color);
+}
+
+.kinbox-head .kinbox-link {
+    flex: none;
+    margin-inline-start: auto;
+    white-space: nowrap;
+}
+
+.kinbox-messages {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+    padding: 1rem;
+}
+
+.kinbox-day {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin: .75rem 0 .5rem;
+    font-size: .75rem;
+    color: var(--kinbox-muted);
+}
+
+.kinbox-day::before,
+.kinbox-day::after {
+    content: "";
+    flex: 1 1 auto;
+    border-top: 1px solid var(--kinbox-line);
+}
+
+.kinbox-msg {
+    display: flex;
+    align-items: flex-end;
+    gap: .5rem;
+    align-self: flex-start;
+    max-width: min(36rem, 88%);
+}
+
+.kinbox-msg.is-mine {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.kinbox-msg .kinbox-avatar {
+    visibility: hidden;
+}
+
+.kinbox-msg.is-last .kinbox-avatar {
+    visibility: visible;
+}
+
+.kinbox-msg.is-last {
+    margin-bottom: .5rem;
+}
+
+.kinbox-bubble {
+    min-width: 0;
+    padding: .5625rem .875rem;
+    border-radius: 1.125rem;
+    background: var(--kinbox-soft);
+    color: var(--bs-body-color);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.kinbox-msg:not(.is-mine).is-last .kinbox-bubble {
+    border-end-start-radius: .3125rem;
+}
+
+.kinbox-msg.is-mine .kinbox-bubble {
+    background: var(--kinbox-accent-soft);
+}
+
+.kinbox-msg.is-mine.is-last .kinbox-bubble {
+    border-end-end-radius: .3125rem;
+}
+
+.kinbox-bubble a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+
+.kinbox-meta {
+    display: block;
+    margin-top: .125rem;
+    font-size: .6875rem;
+    color: var(--kinbox-muted);
+    text-align: end;
+}
+
+.kinbox-files {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .375rem;
+    margin-top: .5rem;
+}
+
+.kinbox-file {
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+    max-width: 100%;
+    padding: .25rem .625rem;
+    border: 1px solid var(--kinbox-line);
+    border-radius: 999px;
+    background: var(--bs-body-bg);
+    font-size: .8125rem;
+    text-decoration: none !important;
+}
+
+.kinbox-file span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.kinbox-file small {
+    color: var(--kinbox-muted);
+}
+
+/* The answer, under the conversation. */
+.kinbox-replybox {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .5rem;
+    align-items: end;
+    padding: .75rem 1rem;
+    border-top: 1px solid var(--kinbox-line);
+    background: var(--bs-body-bg);
+}
+
+.kinbox-replybox textarea {
+    resize: none;
+    max-height: 12rem;
+    border-radius: 1.25rem;
+    padding: .5rem 1rem;
+}
+
+.kinbox-replyactions {
+    display: flex;
+    align-items: center;
+    gap: .25rem;
+}
+
+.kinbox-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 2.375rem;
+    height: 2.375rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--kinbox-muted);
+    cursor: pointer;
+}
+
+.kinbox-icon:hover {
+    background: var(--kinbox-soft);
+    color: var(--bs-body-color);
+}
+
+.kinbox-send {
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+}
+
+.kinbox-replynote {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    gap: .75rem;
+    font-size: .75rem;
+    color: var(--kinbox-muted);
+}
+
+.kinbox-replynote:empty {
+    display: none;
+}
+
+.kinbox-pickedfiles {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* The new message. */
+.kinbox-compose {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.kinbox-compose .kinbox-form {
+    display: grid;
+    gap: .875rem;
+    padding: 1rem;
+}
+
+.kinbox-compose .form-label {
+    margin-bottom: .25rem;
+    font-size: .875rem;
+    font-weight: 600;
+}
+
+.kinbox-compose textarea {
+    min-height: 10rem;
+}
+
+.kinbox-compose .kinbox-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+}
+
+.kinbox-compose .kinbox-actions small {
+    margin-inline-start: auto;
+    color: var(--kinbox-muted);
+}
+
+/* The settings, under the inbox. */
+.kinbox-settings {
+    margin-top: 1rem;
+    font-size: .875rem;
+}
+
+.kinbox-settings > summary {
+    color: var(--kinbox-muted);
+    cursor: pointer;
+}
+
+.kinbox-settings-body {
+    display: grid;
+    gap: 1rem;
+    max-width: 34rem;
+    padding: .75rem 0 0;
+}
+
+.kinbox-blocked {
+    display: grid;
+    gap: .375rem;
+}
+
+.kinbox-blocked > div {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+/* The pane which the reader opened shows itself: the only motion of the page. */
+.kinbox-readpane > .kinbox-enter {
+    animation: kinbox-enter .16s ease-out;
+}
+
+@keyframes kinbox-enter {
+    from {
+        opacity: 0;
+        transform: translateY(.25rem);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kinbox-readpane > .kinbox-enter {
+        animation: none;
+    }
+}

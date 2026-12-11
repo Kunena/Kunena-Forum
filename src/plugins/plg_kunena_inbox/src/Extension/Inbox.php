@@ -16,6 +16,7 @@ namespace Kunena\Forum\Plugin\Kunena\Inbox\Extension;
 \defined('_JEXEC') or die();
 
 use Exception;
+use Joomla\CMS\Document\HtmlDocument;
 use Joomla\CMS\Event\GenericEvent;
 use Joomla\CMS\Event\Plugin\AjaxEvent;
 use Joomla\CMS\Factory;
@@ -200,10 +201,49 @@ class Inbox extends CMSPlugin implements SubscriberInterface, DatabaseAwareInter
         $userSearch    = KunenaRoute::_('index.php?option=com_kunena&view=user&task=getusersmentionssearch&format=json', false);
         KunenaFactory::getTemplate()->addScript('user-autocomplete.js');
 
+        // The look of the page: the colours of the template (the variables of Bootstrap), so it fits each template and its dark mode.
+        $document = Factory::getApplication()->getDocument();
+
+        if ($document instanceof HtmlDocument) {
+            $document->getWebAssetManager()
+                ->addInlineStyle((string) file_get_contents(__DIR__ . '/../../tmpl/inbox.css'), ['name' => 'plg_kunena_inbox.page']);
+        }
+
         ob_start();
         include __DIR__ . '/../../tmpl/inbox.php';
 
         return (string) ob_get_clean();
+    }
+
+    /**
+     * The pictures of the sender and of the recipient of each entry, for the list and the conversation of the inbox page (each user
+     * once). An address is empty when the forum has no picture for the user: the page shows his first letter.
+     *
+     * @param   array  $items  The entries (InboxHelper::toArray()).
+     *
+     * @return  array
+     *
+     * @since   Kunena 8.0
+     */
+    private function withAvatars(array $items): array
+    {
+        $urls = [];
+        $url  = static function (int $id) use (&$urls): string {
+            if ($id <= 0) {
+                return '';
+            }
+
+            return $urls[$id] ??= (string) KunenaUserHelper::get($id)->getAvatarURL('thumb', 72);
+        };
+
+        foreach ($items as &$item) {
+            $item['avatar']    = $url((int) $item['from_id']);
+            $item['to_avatar'] = $item['type'] === 'message' ? $url((int) $item['to_id']) : '';
+        }
+
+        unset($item);
+
+        return $items;
     }
 
     /**
@@ -276,10 +316,10 @@ class Inbox extends CMSPlugin implements SubscriberInterface, DatabaseAwareInter
 
                 [$total, $items] = InboxHelper::getList($userid, $filter, max(0, $input->getInt('start', 0)), 20);
 
-                $result = ['total' => $total, 'items' => $items, 'unread' => InboxHelper::unreadCount($userid)];
+                $result = ['total' => $total, 'items' => $this->withAvatars($items), 'unread' => InboxHelper::unreadCount($userid)];
                 break;
             case 'view':
-                $result = ['items' => InboxHelper::getThread($userid, $input->getInt('id', 0)), 'unread' => InboxHelper::unreadCount($userid)];
+                $result = ['items' => $this->withAvatars(InboxHelper::getThread($userid, $input->getInt('id', 0))), 'unread' => InboxHelper::unreadCount($userid)];
                 break;
             case 'poll':
                 // The live notices of the pages: what arrived after the last entry which the page knows. It changes nothing.

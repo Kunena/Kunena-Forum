@@ -743,6 +743,7 @@ class InboxHelper
             $text = $full ? (string) $row->body : mb_substr(preg_replace('/\s+/', ' ', (string) $row->body), 0, 160);
         }
 
+        // The stamp is the moment in UTC: the page writes "today", the hour or the day in the language and the time zone of the reader.
         return [
             'id'      => (int) $row->id,
             'type'    => $row->type,
@@ -755,6 +756,7 @@ class InboxHelper
             'text'    => $text,
             'url'     => $url,
             'time'    => HTMLHelper::_('date', (int) $row->created_time, Text::_('DATE_FORMAT_LC5')),
+            'stamp'   => gmdate('c', (int) $row->created_time),
             'read'    => $row->read_time > 0 || (int) $row->user_id !== $userid,
         ];
     }

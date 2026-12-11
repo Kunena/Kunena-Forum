@@ -291,12 +291,18 @@
   display: none;
 }
 
-/* The checkboxes of the bulk actions. */
+/* The checkboxes of the bulk actions. The browser draws them in the colour scheme of the forum: a site whose page says "light dark"
+ * (meta color-scheme) got dark boxes in its light theme on a computer in dark mode. */
 #ktopicsform input[type="checkbox"] {
   width: 1.15rem;
   height: 1.15rem;
   cursor: pointer;
   accent-color: var(--agora-neutral-strong);
+  color-scheme: light;
+}
+
+&[data-bs-theme="dark"] #ktopicsform input[type="checkbox"] {
+  color-scheme: dark;
 }
 
 @media (max-width: 767.98px) {

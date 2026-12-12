@@ -32,9 +32,16 @@ class UserItemHeadWithoutMenuTest extends UnitTestCase
 
         $this->assertStringNotContainsString('if ($menu_item) {', $body);
 
-        foreach (["\$this->setTitle(\$title);", "\$this->setMetaData('og:title', \$name, 'property');", "\$this->setMetaData('og:description', \$title, 'property');"] as $line) {
+        // The tags of Open Graph come from getSocialMetaData(): og:title is the name, og:description the title.
+        foreach (["\$this->setTitle(\$title);", "\$this->setSocialMetaData(\$this->getSocialMetaData(\$name, \$title));"] as $line) {
             // At the level of the method (8 spaces), not in a block of the menu item.
             $this->assertStringContainsString("\n        " . $line, $body, $line);
         }
+
+        $start  = (int) strpos($source, '    protected function getSocialMetaData(');
+        $social = substr($source, $start, (int) strpos($source, "\n    }\n", $start) - $start);
+
+        $this->assertStringContainsString("'title'    => \$name,", $social);
+        $this->assertStringContainsString("'description' => \$title,", $social);
     }
 }

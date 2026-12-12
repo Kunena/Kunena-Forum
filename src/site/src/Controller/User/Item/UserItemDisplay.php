@@ -24,6 +24,8 @@ use Kunena\Forum\Libraries\Controller\KunenaControllerDisplay;
 use Kunena\Forum\Libraries\Exception\KunenaExceptionAuthorise;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
+use Kunena\Forum\Libraries\Seo\KunenaSocialMeta;
+use Kunena\Forum\Libraries\Seo\KunenaStructuredData;
 use Kunena\Forum\Libraries\User\KunenaBan;
 use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
@@ -218,36 +220,7 @@ class UserItemDisplay extends KunenaControllerDisplay
         // The name as text: the title and the meta tags are escaped by Joomla (the HTML name showed as "Tom &amp; Jerry").
         $name = $this->profile->getName('', false);
 
-        $this->setMetaData('profile:username', $name, 'property');
-
-        if ($this->profile->getGender() == 1) {
-            $this->setMetaData('profile:gender', Text::_('COM_KUNENA_MYPROFILE_GENDER_MALE'), 'property');
-        } elseif ($this->profile->getGender() == 2) {
-            $this->setMetaData('profile:gender', Text::_('COM_KUNENA_MYPROFILE_GENDER_FEMALE'), 'property');
-        } else {
-            $this->setMetaData('profile:gender', Text::_('COM_KUNENA_MYPROFILE_GENDER_UNKNOWN'), 'property');
-        }
-
         $menu_item = $this->app->getMenu()->getActive();
-        $image     = '';
-
-        $this->setMetaData('og:url', Uri::current(), 'property');
-        $this->setMetaData('og:type', 'profile', 'property');
-
-        if (is_file(JPATH_SITE . '/media/kunena/avatars/' . KunenaFactory::getUser($this->profile->userid)->avatar)) {
-            $image = Uri::root() . 'media/kunena/avatars/' . KunenaFactory::getUser($this->profile->userid)->avatar;
-        } elseif ($this->profile->avatar == null || $this->config->avatarType && KunenaFactory::getUser($this->profile->userid)->avatar == null) {
-            if (is_file(JPATH_SITE . '/' . $this->config->emailHeader)) {
-                $image = Uri::base() . $this->config->emailHeader;
-            }
-        } else {
-            $image = $this->profile->getAvatarURL('Profile', '200');
-        }
-
-        if (!empty($image)) {
-            $this->setMetaData('og:image', $image, 'property');
-        }
-
         $this->setMetaData('robots', 'index, follow');
 
         // The title, the description and the tags of Open Graph also without an active menu item (a link without an Itemid): the page
@@ -263,8 +236,17 @@ class UserItemDisplay extends KunenaControllerDisplay
         }
 
         $this->setTitle($title);
-        $this->setMetaData('og:description', $title, 'property');
-        $this->setMetaData('og:title', $name, 'property');
+        $this->setSocialMetaData($this->getSocialMetaData($name, $title));
+
+        // The structured data is for the search engines, which read the forum as a guest: nothing of a profile which a guest may
+        // not see, and the date of the registration where the profile shows it to everybody.
+        if ($this->isVisibleToGuests()) {
+            $this->setStructuredData(KunenaStructuredData::profilePage($this->profile, [
+                'url'      => (string) $this->profile->getURL(false),
+                'image'    => $this->uploadedAvatar(),
+                'joinDate' => (bool) $this->config->userlistJoinDate,
+            ]));
+        }
 
         if (!empty($params_description)) {
             $this->setDescription($params_description);
@@ -289,5 +271,92 @@ class UserItemDisplay extends KunenaControllerDisplay
         if ((int) $this->profile->posts < 1) {
             $this->keepOutOfIndex();
         }
+    }
+
+    /**
+     * Whether a guest may see the profile: the profiles are public, and the user is a user of the site (not a guest profile).
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    protected function isVisibleToGuests(): bool
+    {
+        return $this->config->pubProfile && (int) $this->profile->userid > 0 && $this->profile->exists() && !$this->profile->isBlocked();
+    }
+
+    /**
+     * The avatar which the user gave in the forum (uploaded or chosen in its gallery), as an absolute address, or '': Google takes
+     * no default image for a profile.
+     *
+     * @return  string
+     *
+     * @since   Kunena 8.0
+     */
+    protected function uploadedAvatar(): string
+    {
+        $avatar = trim((string) $this->profile->avatar);
+
+        // The avatars of the forum itself: another integration (Gravatar, Community Builder...) shows its own avatar.
+        $integration = KunenaFactory::getAvatarIntegration();
+
+        if (!$integration || !str_ends_with($integration::class, '\\KunenaAvatarKunena')) {
+            return '';
+        }
+
+        if ($avatar === '' || \in_array('..', explode('/', str_replace('\\', '/', $avatar)), true)
+            || !is_file(JPATH_SITE . '/media/kunena/avatars/' . $avatar)) {
+            return '';
+        }
+
+        return Uri::root() . 'media/kunena/avatars/' . implode('/', array_map('rawurlencode', explode('/', $avatar)));
+    }
+
+    /**
+     * The values of the Open Graph and X card tags of the profile (KunenaSocialMeta::tags()). A profile which a guest may not see
+     * gets its title and its address only.
+     *
+     * @param   string  $name   The name of the user, as text.
+     * @param   string  $title  The title of the page.
+     *
+     * @return  array
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    protected function getSocialMetaData(string $name, string $title): array
+    {
+        $page = [
+            'type'     => 'profile',
+            'url'      => Uri::current(),
+            'title'    => $name,
+            'siteName' => (string) ($this->app->get('sitename') ?: $this->config->boardTitle),
+        ];
+
+        if (!$this->isVisibleToGuests()) {
+            return $page;
+        }
+
+        $image = $this->uploadedAvatar();
+
+        if ($image === '') {
+            // The avatar of another integration (Gravatar, Community Builder...), else the image of the forum.
+            if ($this->profile->avatar != null) {
+                $image = (string) $this->profile->getAvatarURL('Profile', '200');
+            } elseif (is_file(JPATH_SITE . '/' . $this->config->emailHeader)) {
+                $image = Uri::base() . $this->config->emailHeader;
+            }
+        }
+
+        [$width, $height] = KunenaSocialMeta::imageSize($image);
+
+        return $page + [
+            'description' => $title,
+            'image'       => $image,
+            'imageWidth'  => $width,
+            'imageHeight' => $height,
+            'username'    => $name,
+            'gender'      => $this->profile->getGender(false),
+        ];
     }
 }

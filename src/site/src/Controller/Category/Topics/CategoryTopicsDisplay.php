@@ -29,6 +29,8 @@ use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicTags;
 use Kunena\Forum\Libraries\Html\KunenaParser;
 use Kunena\Forum\Libraries\Pagination\KunenaPagination;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
+use Kunena\Forum\Libraries\Seo\KunenaSocialMeta;
+use Kunena\Forum\Libraries\Seo\KunenaStructuredData;
 use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Forum\Libraries\User\KunenaUserIgnore;
@@ -291,29 +293,32 @@ class CategoryTopicsDisplay extends KunenaControllerDisplay
         $doc       = $this->app->getDocument();
         $robots    = $this->app->get('robots');
 
-        if (is_file(JPATH_SITE . '/' . $this->config->emailHeader)) {
-            $image = Uri::base() . $this->config->emailHeader;
-            if (!empty($image)) {
-                $this->setMetaData('og:image', $image, 'property');
+        // The Open Graph and X card tags: a category which a guest may not read gets its title and its address only (the sites
+        // which read the tags of a shared link read them as a guest).
+        $social = [
+            'type'     => 'website',
+            'url'      => Uri::current(),
+            'title'    => (string) $this->category->name,
+            'siteName' => (string) ($this->app->get('sitename') ?: $this->config->boardTitle),
+        ];
+
+        if ($this->category->isAuthorised('read', KunenaUserHelper::get(0))) {
+            if (is_file(JPATH_SITE . '/' . $this->config->emailHeader)) {
+                $image = Uri::base() . $this->config->emailHeader;
             }
+
+            [$width, $height] = KunenaSocialMeta::imageSize((string) $image);
+
+            // The description as text for the social sites: it is stored with its BBCode ("[b]Welcome[/b]" showed in a share).
+            $social += [
+                'description' => KunenaStructuredData::plainText((string) $this->category->description),
+                'image'       => (string) $image,
+                'imageWidth'  => $width,
+                'imageHeight' => $height,
+            ];
         }
 
-        // The description as text for the social sites: it is stored with its BBCode ("[b]Welcome[/b]" showed in a share).
-        $socialDescription = trim((string) preg_replace('/\s+/u', ' ', (string) KunenaParser::stripBBCode((string) $this->category->description, 0, false)));
-
-        $this->setMetaData('og:url', Uri::current(), 'property');
-        $this->setMetaData('og:type', 'website', 'property');
-        $this->setMetaData('og:title', $this->category->name, 'property');
-        $this->setMetaData('og:description', $socialDescription, 'property');
-        if (!empty($image)) {
-            $this->setMetaData('og:image', $image, 'property');
-        }
-        $this->setMetaData('twitter:card', 'summary', 'name');
-        $this->setMetaData('twitter:title', $this->category->name, 'name');
-        if (!empty($image)) {
-            $this->setMetaData('twitter:image', $image, 'name');
-        }
-        $this->setMetaData('twitter:description', $socialDescription);
+        $this->setSocialMetaData($social);
 
         if ($robots == 'noindex, follow') {
             $this->setMetaData('robots', 'noindex, follow');

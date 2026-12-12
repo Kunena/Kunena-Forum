@@ -130,6 +130,26 @@
                 <option value="0">JNO</option>
                 <option value="1">JYES</option>
             </field>
+            <field
+                name="structuredData"
+                type="radio"
+                default="1"
+                layout="joomla.form.field.radio.switcher"
+                label="COM_KUNENA_CFG_STRUCTURED_DATA"
+                description="COM_KUNENA_CFG_STRUCTURED_DATA_DESC">
+                <option value="0">JNO</option>
+                <option value="1">JYES</option>
+            </field>
+            <field
+                name="socialMetaTags"
+                type="radio"
+                default="1"
+                layout="joomla.form.field.radio.switcher"
+                label="COM_KUNENA_CFG_SOCIAL_META_TAGS"
+                description="COM_KUNENA_CFG_SOCIAL_META_TAGS_DESC">
+                <option value="0">JNO</option>
+                <option value="1">JYES</option>
+            </field>
         </fieldset>
         <fieldset
             name="cache"

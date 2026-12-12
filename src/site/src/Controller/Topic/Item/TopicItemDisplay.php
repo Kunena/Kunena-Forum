@@ -34,8 +34,8 @@ use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
-use Kunena\Forum\Libraries\Forum\Message\KunenaMessageFinder;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageBookmarks;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessageFinder;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHistory;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageReactions;
@@ -46,7 +46,8 @@ use Kunena\Forum\Libraries\Html\KunenaParser;
 use Kunena\Forum\Libraries\KunenaPrivate\Message\KunenaPrivateMessageFinder;
 use Kunena\Forum\Libraries\Pagination\KunenaPagination;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
-use Kunena\Forum\Libraries\Template\KunenaTemplate;
+use Kunena\Forum\Libraries\Seo\KunenaSocialMeta;
+use Kunena\Forum\Libraries\Seo\KunenaStructuredData;
 use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Forum\Site\Layout\Widget\WidgetModule;
@@ -377,14 +378,16 @@ class TopicItemDisplay extends KunenaControllerDisplay
         // displayField() escapes it already, and parseText() escaped it again ("Q&A" was "Q&amp;amp;A" in the description).
         $this->headerText = (string) $this->topic->subject;
 
-        $data = $this->getStructuredData(KunenaMessageHelper::get($this->topic->first_post_id));
-
-        KunenaTemplate::getInstance()->addScriptDeclaration(json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP), 'application/ld+json');
+        // The structured data is for the search engines, which read the forum as a guest: nothing of a topic which a guest may
+        // not read (a category of some groups, a topic which waits for approval or was deleted).
+        if ($this->isReadableByGuests()) {
+            $this->setStructuredData($this->getStructuredData(KunenaMessageHelper::get($this->topic->first_post_id)));
+        }
     }
 
     /**
-     * The structured data (schema.org DiscussionForumPosting) of the topic, for the JSON-LD block in the head of the page.
-     * The values are plain text: json_encode() with JSON_HEX_TAG and JSON_HEX_AMP keeps them from closing the script element.
+     * The structured data (schema.org DiscussionForumPosting) of the topic, for the JSON-LD block in the head of the page: the
+     * first message as the posting, the replies of this page as its comments (KunenaStructuredData::discussionForumPosting()).
      *
      * @param   KunenaMessage  $first  The first message of the topic.
      *
@@ -395,122 +398,32 @@ class TopicItemDisplay extends KunenaControllerDisplay
      */
     protected function getStructuredData(KunenaMessage $first): array
     {
-        $host = Uri::getInstance()->toString(['scheme', 'host', 'port']);
-        $url  = $host . $this->topic->getPermaUrl(null, false);
+        // The thank yous of the first message are loaded with the messages of the page which has it, or which shows it on top.
+        $loaded = $this->messages[(int) $first->id] ?? ((int) ($this->stickyFirst->id ?? 0) === (int) $first->id ? $this->stickyFirst : null);
+        $likes  = (bool) $this->config->showThankYou;
 
-        $data = [
-            '@context'      => 'https://schema.org',
-            '@type'         => 'DiscussionForumPosting',
-            'url'           => $url,
-            'discussionUrl' => $url,
-            'headline'      => (string) $this->topic->subject,
-        ];
-
-        // The text of [hide], [confidential] and [private] is taken out by stripBBCode() for every viewer.
-        $text = trim(preg_replace('/\s+/', ' ', (string) KunenaParser::stripBBCode((string) $first->message, 500, false)));
-
-        if ($text !== '') {
-            $data['text'] = $text;
-        }
-
-        $data['datePublished'] = $this->topic->getFirstPostTime()->toISO8601();
-
-        if (!empty($first->modified_time)) {
-            $data['dateModified'] = (new KunenaDate($first->modified_time))->toISO8601();
-        }
-
-        $data['author'] = $this->getStructuredAuthor($this->topic->getFirstPostAuthor());
-
-        $data['interactionStatistic'] = [
-            '@type'                => 'InteractionCounter',
-            'interactionType'      => 'https://schema.org/CommentAction',
-            'userInteractionCount' => (int) $this->topic->getReplies(),
-        ];
-
-        $category         = $this->topic->getCategory();
-        $data['isPartOf'] = [
-            '@type' => 'CollectionPage',
-            'name'  => (string) $category->name,
-            'url'   => $host . $category->getUrl(null, false),
-        ];
-
-        $data['publisher'] = [
-            '@type' => 'Organization',
-            'name'  => $this->config->boardTitle,
-            'url'   => Uri::root(),
-        ];
-
-        $data['mainEntityOfPage'] = ['@type' => 'WebPage', '@id' => $url];
-
-        // The image of the topic (an image of its first message), else the avatar of its author or the image of the forum.
-        $image = $this->topicImage();
-
-        if ($image) {
-            $data['image'] = $image;
-        }
-
-        // The replies of this page, as the search engines read a discussion: the replies of the other pages are on their own page.
-        $comments = [];
-
-        // A guest reads no reply where the replies are hidden for guests (the teaser): the page shows him a note in their place,
-        // and the structured data gave him their text.
-        $hideReplies = $this->me && !$this->me->userid && $category->hidesRepliesForGuests();
-
-        foreach ($this->messages ?: [] as $message) {
-            // Not the first message (it is the posting itself), nor a deleted or unapproved message which a moderator sees.
-            if ((int) $message->id === (int) $this->topic->first_post_id || (int) $message->hold !== 0) {
-                continue;
-            }
-
-            $comment = [
-                '@type'         => 'Comment',
-                'url'           => $this->absoluteUrl($message->getPermaUrl(null, false)),
-                'datePublished' => $message->getTime()->toISO8601(),
-                'author'        => $this->getStructuredAuthor($message->getAuthor()),
-            ];
-
-            if (!empty($message->modified_time)) {
-                $comment['dateModified'] = (new KunenaDate($message->modified_time))->toISO8601();
-            }
-
-            $text = $hideReplies ? '' : trim(preg_replace('/\s+/', ' ', (string) KunenaParser::stripBBCode((string) $message->message, 500, false)));
-
-            if ($text !== '') {
-                $comment['text'] = $text;
-            }
-
-            $comments[] = $comment;
-        }
-
-        if ($comments) {
-            $data['comment'] = $comments;
-        }
-
-        return $data;
+        // The image is an image of the message itself: Google takes no avatar nor default image for a post. A guest reads no reply
+        // where the replies are hidden for guests (the teaser): the page shows a note in their place.
+        return KunenaStructuredData::discussionForumPosting($this->topic, $first, $this->messages ?: [], [
+            'image'       => $this->contentImage(),
+            'hideReplies' => $this->topic->getCategory()->hidesRepliesForGuests(),
+            'likes'       => $likes,
+            'firstLikes'  => $likes && $loaded ? \count((array) $loaded->thankyou) : null,
+        ]);
     }
 
     /**
-     * The author of a message for the structured data: the name which the forum shows (the username is the name with which the user
-     * logs in, and the forum may keep it for itself) and the address of the profile, which a guest has not, nor a profile which the
-     * viewer may not see.
+     * Whether a guest may read the topic: the metadata of the page (the structured data, the description and the image of the
+     * shares) is only given for what a guest may read.
      *
-     * @param   KunenaUser  $author  The author.
-     *
-     * @return  array
+     * @return  boolean
      *
      * @throws  Exception
      * @since   Kunena 8.0
      */
-    protected function getStructuredAuthor(KunenaUser $author): array
+    protected function isReadableByGuests(): bool
     {
-        $person  = ['@type' => 'Person', 'name' => $author->getName('', false)];
-        $profile = $author->getURL(false);
-
-        if ($profile) {
-            $person['url'] = $this->absoluteUrl($profile);
-        }
-
-        return $person;
+        return !$this->topic->hold && $this->topic->isAuthorised('read', KunenaUserHelper::get(0));
     }
 
     /**
@@ -524,13 +437,12 @@ class TopicItemDisplay extends KunenaControllerDisplay
      */
     protected function absoluteUrl(string $url): string
     {
-        return preg_match('#^https?://#i', $url) ? $url : Uri::getInstance()->toString(['scheme', 'host', 'port']) . $url;
+        return KunenaStructuredData::absoluteUrl($url);
     }
 
     /**
-     * The image of the topic, for Open Graph, Twitter and the structured data: the first image attached to the first message which
-     * everybody may see, else the first [img] of that message outside its hidden parts (not for a guest when the images are hidden
-     * for guests), else the avatar of its author or the image of the forum.
+     * The image of the topic, for Open Graph and X: the image of its first message (contentImage()), else the avatar of its author
+     * or the image of the forum.
      *
      * @return  string  An absolute address.
      *
@@ -538,6 +450,20 @@ class TopicItemDisplay extends KunenaControllerDisplay
      * @since   Kunena 8.0
      */
     protected function topicImage(): string
+    {
+        return $this->contentImage() ?: (string) $this->docImage();
+    }
+
+    /**
+     * The image of the first message of the topic, for Open Graph, X and the structured data: the first image attached to it which
+     * everybody may see, else its first [img] outside its hidden parts (not when the images are hidden for guests), else ''.
+     *
+     * @return  string  An absolute address, or ''.
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    protected function contentImage(): string
     {
         // An image of a hidden part of the message is no image of the page: every visitor and the search engines read the head.
         $text    = (string) $this->topic->first_post_message;
@@ -567,11 +493,11 @@ class TopicItemDisplay extends KunenaControllerDisplay
         // The first image: the address ends at its own [/img] (".*" took everything up to the last [/img] of the message).
         // With "Show Images for Guests" off the message shows a guest a note in place of the image: the head gives him no address of it.
         if (preg_match('#\[img(?:[\s=][^\]]*)?\]\s*(https?://[^\s\[\]"<>]+)\s*\[/img\]#iu', $message, $match)
-            && ($this->config->showImgForGuest || $this->me?->userid)) {
+            && $this->config->showImgForGuest) {
             return $match[1];
         }
 
-        return (string) $this->docImage();
+        return '';
     }
 
     /**
@@ -807,6 +733,50 @@ class TopicItemDisplay extends KunenaControllerDisplay
     }
 
     /**
+     * The values of the Open Graph and X card tags of the topic (KunenaSocialMeta::tags()). A topic which a guest may not read
+     * gets its title and its address only: the sites which read the tags of a shared link read them as a guest.
+     *
+     * @return  array
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    protected function getSocialMetaData(): array
+    {
+        // The subject as text: Joomla escapes the meta tags (the HTML of displayField() showed "Q&amp;A" in a share).
+        $page = [
+            'type'     => 'article',
+            'url'      => Uri::current(),
+            'title'    => (string) $this->topic->subject,
+            'siteName' => (string) ($this->app->get('sitename') ?: $this->config->boardTitle),
+        ];
+
+        if (!$this->isReadableByGuests()) {
+            return $page;
+        }
+
+        $content = $this->contentImage();
+        $image   = $content ?: (string) $this->docImage();
+        $author  = $this->topic->getFirstPostAuthor();
+        $profile = $this->config->pubProfile ? $author->getURL(false) : false;
+        $first   = KunenaMessageHelper::get($this->topic->first_post_id);
+
+        [$width, $height] = KunenaSocialMeta::imageSize($image);
+
+        return $page + [
+            'description'   => KunenaStructuredData::plainText((string) $this->topic->first_post_message),
+            'image'         => $image,
+            'imageWidth'    => $width,
+            'imageHeight'   => $height,
+            'largeImage'    => $content !== '',
+            'publishedTime' => $this->topic->getFirstPostTime()->toISO8601(),
+            'modifiedTime'  => empty($first->modified_time) ? '' : (new KunenaDate($first->modified_time))->toISO8601(),
+            'section'       => (string) $this->topic->getCategory()->name,
+            'author'        => $profile ? $this->absoluteUrl((string) $profile) : '',
+        ];
+    }
+
+    /**
      * Prepare document.
      *
      * @return  string
@@ -822,7 +792,7 @@ class TopicItemDisplay extends KunenaControllerDisplay
             if (is_file(JPATH_SITE . '/' . $this->config->emailHeader)) {
                 $image = Uri::base() . $this->config->emailHeader;
             } else {
-                $image = Uri::base() . '/media/kunena/email/hero-wide.png';
+                $image = Uri::base() . 'media/kunena/email/hero-wide.png';
             }
         } else {
             $image = $this->topic->getAuthor()->getAvatarURL('Profile', '200');
@@ -866,32 +836,7 @@ class TopicItemDisplay extends KunenaControllerDisplay
     {
         $this->image = '';
         $doc         = $this->app->getDocument();
-        $this->setMetaData('og:url', Uri::current(), 'property');
-        $this->setMetaData('og:type', 'article', 'property');
-        // The subject as text: Joomla escapes the meta tags (the HTML of displayField() showed "Q&amp;A" in a share).
-        $this->setMetaData('og:title', (string) $this->topic->subject, 'property');
-        $this->setMetaData('profile:username', $this->topic->getAuthor()->getName('', false), 'property');
-
-        $image = $this->topicImage();
-
-        $multispaces_replaced = '';
-        if (!empty($this->topic->first_post_message)) {
-            $firstPostMessage     = KunenaParser::stripBBCode($this->topic->first_post_message, 160, false);
-            $multispaces_replaced = preg_replace('/\s+/', ' ', $firstPostMessage);
-        }
-
-        $this->setMetaData('og:description', $multispaces_replaced, 'property');
-        if (!empty($image)) {
-            $this->setMetaData('og:image', $image, 'property');
-        }
-        $this->setMetaData('article:published_time', $this->topic->getFirstPostTime()->toISO8601(), 'property');
-        $this->setMetaData('article:section', $this->topic->getCategory()->name, 'property');
-        $this->setMetaData('twitter:card', 'summary', 'name');
-        $this->setMetaData('twitter:title', (string) $this->topic->subject, 'name');
-        if (!empty($image)) {
-            $this->setMetaData('twitter:image', $image, 'name');
-        }
-        $this->setMetaData('twitter:description', $multispaces_replaced);
+        $this->setSocialMetaData($this->getSocialMetaData());
 
         $robots = $this->app->get('robots');
 

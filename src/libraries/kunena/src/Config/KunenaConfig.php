@@ -258,6 +258,8 @@ use SimpleXMLElement;
  * @property int    $emailForumHeaders            Add the headers X-Forum-* and the threading headers to the e-mails
  * @property int    $enableTags                   Tag topics with the tags of the Joomla component Tags
  * @property int    $redirectDeletedTopics        Make a redirect with the status 410 Gone for a deleted topic
+ * @property int    $structuredData               Give the search engines the structured data of the topics and of the profiles (JSON-LD)
+ * @property int    $socialMetaTags               Give the Open Graph and X card tags of the pages for the shares on the social sites
  * @property int    $inactiveLockDays             Days without a new message after which a topic gets closed for replies (0 is never)
  * @property int    $lockReasonsEnabled           A topic is locked with a reason of the list
  * @property string $lockReasons                  The reasons of a locked topic, one per line (plain text or a language key)

@@ -30,6 +30,9 @@ use Kunena\Forum\Libraries\Layout\KunenaBase;
 use Kunena\Forum\Libraries\Layout\KunenaLayout;
 use Kunena\Forum\Libraries\Profiler\KunenaProfiler;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
+use Kunena\Forum\Libraries\Seo\KunenaSocialMeta;
+use Kunena\Forum\Libraries\Seo\KunenaStructuredData;
+use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Throwable;
 
@@ -530,6 +533,9 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
     }
 
     /**
+     * A meta tag of the page. The Open Graph and X card tags (og:, twitter:, article:, profile:) are left out when the option
+     * "Open Graph and X card tags" of the configuration is off.
+     *
      * @param   string  $name       name
      * @param   string  $content    content
      * @param   string  $attribute  attribute
@@ -540,7 +546,46 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
      */
     protected function setMetaData(string $name, $content, $attribute = 'name'): void
     {
+        if (KunenaSocialMeta::isSocialTag($name) && !(KunenaConfig::getInstance()->socialMetaTags ?? 1)) {
+            return;
+        }
+
         $this->document->setMetaData($name, $content, $attribute);
+    }
+
+    /**
+     * The Open Graph and X card tags of the page (KunenaSocialMeta::tags()).
+     *
+     * @param   array  $page  The values of the page.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    protected function setSocialMetaData(array $page): void
+    {
+        foreach (KunenaSocialMeta::tags($page) as [$name, $content, $attribute]) {
+            $this->setMetaData($name, $content, $attribute);
+        }
+    }
+
+    /**
+     * The structured data of the page (JSON-LD), in a script element of its own (Joomla keeps each declaration apart, and the
+     * same data once). Nothing when the option "Structured data for the search engines" of the configuration is off.
+     *
+     * @param   array  $data  The data (KunenaStructuredData).
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    protected function setStructuredData(array $data): void
+    {
+        if (!$data || !(KunenaConfig::getInstance()->structuredData ?? 1)) {
+            return;
+        }
+
+        KunenaTemplate::getInstance()->addScriptDeclaration(KunenaStructuredData::encode($data), 'application/ld+json');
     }
 
     /**

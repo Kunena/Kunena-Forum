@@ -51,14 +51,16 @@ class TopicItemDisplayImageTest extends UnitTestCase
         return [
             'a guest, the images are hidden for guests'   => [0, 0, self::FALLBACK],
             'no reader, the images are hidden for guests' => [0, null, self::FALLBACK],
-            'a user, the images are hidden for guests'    => [0, 42, self::IMAGE],
+            // The head of the page is read by the search engines and by the social sites as a guest: no image which a guest
+            // does not see, also on the page of a user.
+            'a user, the images are hidden for guests'    => [0, 42, self::FALLBACK],
             'a guest, the images are shown to guests'     => [1, 0, self::IMAGE],
             'a user, the images are shown to guests'      => [1, 42, self::IMAGE],
         ];
     }
 
     #[DataProvider('readers')]
-    public function testTheImageOfTheMessageIsForWhoSeesItInTheMessage(int $showImgForGuest, ?int $userid, string $expected): void
+    public function testTheImageOfTheMessageIsForWhoSeesItAsAGuest(int $showImgForGuest, ?int $userid, string $expected): void
     {
         $this->assertSame($expected, $this->image($showImgForGuest, $userid));
     }
@@ -68,6 +70,6 @@ class TopicItemDisplayImageTest extends UnitTestCase
         $message = '[img size=200]' . self::IMAGE . '[/img] [IMG]https://192.0.2.1/second.jpg[/IMG]';
 
         $this->assertSame(self::FALLBACK, $this->image(0, 0, $message));
-        $this->assertSame(self::IMAGE, $this->image(0, 42, $message));
+        $this->assertSame(self::FALLBACK, $this->image(0, 42, $message));
     }
 }

@@ -32,6 +32,7 @@ use Kunena\Forum\Libraries\Forum\KunenaStatistics;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
+use Kunena\Forum\Libraries\Seo\KunenaSocialMeta;
 use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Forum\Site\Layout\Widget\WidgetModule;
@@ -422,10 +423,11 @@ class CategoryIndexDisplay extends KunenaControllerDisplay
 
         if (is_file(JPATH_SITE . '/' . $this->config->emailHeader)) {
             $image = Uri::base() . $this->config->emailHeader;
-            if (!empty($image)) {
-                $this->setMetaData('og:image', $image, 'property');
-            }
         }
+
+        // Without a menu item (a link without an Itemid) the page has the title and the description of the index too.
+        $title       = Text::_('COM_KUNENA_VIEW_CATEGORIES_DEFAULT');
+        $description = Text::sprintf('COM_KUNENA_VIEW_CATEGORIES_META_DESCRIPTION', $this->config->boardTitle);
 
         if ($robots == 'noindex, follow') {
             $this->setMetaData('robots', 'noindex, follow');
@@ -471,15 +473,19 @@ class CategoryIndexDisplay extends KunenaControllerDisplay
                 $this->setMetaData('robots', $robots);
             }
 
-            $this->setMetaData('og:type', 'website', 'property');
-            $this->setMetaData('og:description', $description, 'property');
-            $this->setMetaData('og:title', $title, 'property');
-            $this->setMetaData('twitter:card', 'summary', 'name');
-            $this->setMetaData('twitter:title', $title, 'name');
-            if (!empty($image)) {
-                $this->setMetaData('twitter:image', $image, 'name');
-            }
-            $this->setMetaData('twitter:description', $description);
         }
+
+        [$width, $height] = KunenaSocialMeta::imageSize((string) $image);
+
+        $this->setSocialMetaData([
+            'type'        => 'website',
+            'url'         => Uri::current(),
+            'title'       => (string) $title,
+            'description' => (string) $description,
+            'image'       => (string) $image,
+            'imageWidth'  => $width,
+            'imageHeight' => $height,
+            'siteName'    => (string) ($this->app->get('sitename') ?: $this->config->boardTitle),
+        ]);
     }
 }

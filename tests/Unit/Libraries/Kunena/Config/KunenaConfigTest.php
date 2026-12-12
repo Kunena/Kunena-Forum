@@ -211,6 +211,32 @@ class KunenaConfigTest extends UnitTestCase
         $this->assertSame([], self::invoke(KunenaConfig::class, 'getCachedConfig', $this->folder . '/missing.xml', $cache));
     }
 
+    /**
+     * Registry::get() gives the default for an empty string: the reactions emptied in the configuration ("Leave empty to turn
+     * the reactions off") stay empty, the other options emptied fall back to their default as before.
+     */
+    public function testAnEmptiedReactionsSettingTurnsTheReactionsOff(): void
+    {
+        $xml = '<?xml version="1.0" encoding="utf-8"?>
+<config>
+    <fieldset name="basic">
+        <field name="boardTitle" type="text" default="Forum"/>
+        <field name="reactions" type="text" default="👍 ❤️"/>
+    </fieldset>
+</config>
+';
+        $path = $this->xml($xml);
+
+        $this->seedParams(['boardTitle' => '', 'reactions' => '']);
+        $config = self::invoke(KunenaConfig::class, 'buildConfig', $path);
+
+        $this->assertSame('', $config['reactions']);
+        $this->assertSame('Forum', $config['boardTitle']);
+
+        $this->seedParams([]);
+        $this->assertSame('👍 ❤️', self::invoke(KunenaConfig::class, 'buildConfig', $path)['reactions']);
+    }
+
     public function testAnUnknownKeyThrowsOnGet(): void
     {
         $config = self::bare(KunenaConfig::class, ['config' => ['boardTitle' => 'Forum']]);

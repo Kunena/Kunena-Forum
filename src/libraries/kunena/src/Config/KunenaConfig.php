@@ -309,6 +309,13 @@ class KunenaConfig
     private const string COMPONENT = 'com_kunena';
 
     /**
+     * The options which are turned off when they are left empty: their empty value is kept instead of their default.
+     *
+     * @var string[]
+     */
+    private const array EMPTY_IS_OFF = ['reactions'];
+
+    /**
      * @var KunenaConfig|null
      */
     private static ?KunenaConfig $instance = \null;
@@ -455,10 +462,14 @@ class KunenaConfig
     {
         $config   = [];
         $params   = ComponentHelper::getParams(self::COMPONENT);
+        $stored   = $params->toArray();
         $defaults = self::getXmlDefaults($path);
 
         foreach ($defaults as $name => $default) {
-            $config[$name] = $params->get($name, $default);
+            // Registry::get() gives the default for an empty string: an option which is off when empty keeps its empty value.
+            $config[$name] = \in_array($name, self::EMPTY_IS_OFF, true) && ($stored[$name] ?? \null) === ''
+                ? ''
+                : $params->get($name, $default);
         }
 
         return $config;

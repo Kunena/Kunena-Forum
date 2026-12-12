@@ -56,7 +56,9 @@ document.addEventListener("DOMContentLoaded", function () {
 			element.setAttribute("data-original-title", element.title);
 			element.title = "";
 		} else if (canShow) {
-			bootstrap.Tooltip.getOrCreateInstance(element);
+			// Inside the forum, not at the end of the body: the tooltip takes the colours and the light or dark theme of the forum.
+			// It opens after a moment, so a pointer which crosses a list does not flash a tooltip over every row.
+			bootstrap.Tooltip.getOrCreateInstance(element, { container: forum, delay: { show: 250, hide: 0 } });
 		}
 	});
 });

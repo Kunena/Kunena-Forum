@@ -635,6 +635,31 @@ label {
   }
 }
 
+/* The tooltips (made inside #kunena by tooltips.js): the colours of the forum turned around, like those of the editor, in its
+   corners and its raised shadow. Wide enough for the start of a message (the title of a topic), and aligned at the start. */
+.tooltip {
+  --bs-tooltip-bg: var(--agora-text);
+  --bs-tooltip-color: var(--agora-surface);
+  --bs-tooltip-opacity: 1;
+  --bs-tooltip-max-width: 20rem;
+  --bs-tooltip-padding-x: 0.625rem;
+  --bs-tooltip-padding-y: 0.4375rem;
+  --bs-tooltip-font-size: 0.8125rem;
+  --bs-tooltip-border-radius: var(--agora-radius);
+  --bs-tooltip-arrow-width: 0.75rem;
+  --bs-tooltip-arrow-height: 0.375rem;
+  font-family: inherit;
+  font-weight: 500;
+  line-height: 1.45;
+
+  .tooltip-inner {
+    text-align: start;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+    box-shadow: var(--agora-shadow-raised);
+  }
+}
+
 .modal,
 .kunena-dialog {
   --bs-modal-bg: var(--agora-surface);

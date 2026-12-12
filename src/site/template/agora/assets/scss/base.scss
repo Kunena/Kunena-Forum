@@ -889,6 +889,16 @@ sup.knewchar {
   border-radius: 0;
 }
 
+/* A Font Awesome category icon (fas fa-bullhorn, which has no SVG file) keeps the weight of its style: the weight picks the style of
+   Font Awesome, and the free regular style has few icons, so an inherited normal weight drew a box for most of them. */
+.kcaticon.knewchar:is(.fa, .fas, .fa-solid) {
+  font-weight: 900;
+}
+
+.kcaticon.knewchar:is(.far, .fa-regular, .fab, .fa-brands) {
+  font-weight: 400;
+}
+
 /* The colours of the users are text: the text variants of the colours (4.5:1 on the surfaces). */
 .kwho-admin {
   color: var(--agora-danger-text) !important;

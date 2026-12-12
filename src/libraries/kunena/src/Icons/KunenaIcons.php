@@ -372,6 +372,13 @@ class KunenaIcons
                 return '<span class="' . $svgclass . '">' . KunenaSvgIcons::loadsvg($categoryicon) . '</span>';
             }
 
+            // An icon saved as fa-paint-brush, without its style class: Font Awesome draws nothing without one (the fa type adds fa too).
+            $classes = preg_split('/\s+/', trim($categoryicon));
+
+            if (preg_grep('/^fa-/', $classes) && !preg_grep('/^(fa|fas|far|fab|fa-(solid|regular|brands))$/', $classes)) {
+                $categoryicon = 'fa ' . $categoryicon;
+            }
+
             return '<span class="icon ' . $categoryicon . $bigicon . $svgclass . '" data-bs-toggle="tooltip" title="' . Text::_('COM_KUNENA_GEN_FORUM_NEWPOST') . '" aria-hidden="true"></span>';
 
         }

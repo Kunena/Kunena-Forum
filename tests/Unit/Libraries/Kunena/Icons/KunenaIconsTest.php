@@ -117,6 +117,24 @@ class KunenaIconsTest extends UnitTestCase
         $this->assertMatchesRegularExpression('/^<span class="icon kunena-no-such-icon icon-big kcaticon knewchar"/', $icon);
     }
 
+    public function testABareFontAwesomeIconOfAnSvgTemplateGetsTheFontAwesomeClass(): void
+    {
+        $this->iconType('svg');
+
+        // A category icon saved as fa-paint-brush, without fa: Font Awesome draws nothing without its style class.
+        $this->assertMatchesRegularExpression('/^<span class="icon fa fa-paint-brush icon-big kcaticon"/', KunenaIcons::caticon('fa-paint-brush', false));
+        $this->assertMatchesRegularExpression('/^<span class="icon fa fa-paint-brush kcaticon knewchar"/', KunenaIcons::caticon('fa-paint-brush', true, false));
+    }
+
+    public function testAFontAwesomeIconWithItsStyleOfAnSvgTemplateIsUnchanged(): void
+    {
+        $this->iconType('svg');
+
+        foreach (['fa fa-joomla', 'fas fa-bullhorn', 'fa-solid fa-wrench', 'fa-regular fa-heart', 'fab fa-github'] as $class) {
+            $this->assertStringStartsWith('<span class="icon ' . $class . ' icon-big kcaticon"', KunenaIcons::caticon($class, false));
+        }
+    }
+
     public function testAFontAwesomeIconIsUnchanged(): void
     {
         $this->iconType('fa');

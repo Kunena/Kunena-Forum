@@ -394,6 +394,14 @@ class KunenaLog
     protected static array $entries = [];
 
     /**
+     * Whether this request asked already for the write of the entries at its end.
+     *
+     * @var     boolean
+     * @since   Kunena 8.0
+     */
+    protected static bool $flushRegistered = false;
+
+    /**
      * Add a KunenaLogEntry entry to the Kunena log.
      *
      * @param   KunenaEntry  $entry  An instance of an entry to be logged.
@@ -405,6 +413,7 @@ class KunenaLog
     public static function addEntry(KunenaEntry $entry): void
     {
         static::$entries[] = $entry;
+        static::registerFlush();
     }
 
     /**
@@ -486,5 +495,52 @@ class KunenaLog
         ?KunenaUser $user = null
     ): void {
         static::$entries[] = new KunenaEntry($type, $operation, $data, $category, $topic, $user);
+        static::registerFlush();
+    }
+
+    /**
+     * Write the entries at the end of the request, from its first entry. Only the error handler of the frontend asked for it
+     * (KunenaError::initialize()): it does nothing on a development build (-DEV, -GIT) and a request outside the frontend (the
+     * API) never runs it, so their entries (the moderation) were never written. A second write finds no entries.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    protected static function registerFlush(): void
+    {
+        if (static::$flushRegistered) {
+            return;
+        }
+
+        static::$flushRegistered = true;
+        static::registerShutdown([static::class, 'flushAtShutdown']);
+    }
+
+    /**
+     * @param   callable  $callback  The function to run at the end of the request.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    protected static function registerShutdown(callable $callback): void
+    {
+        register_shutdown_function($callback);
+    }
+
+    /**
+     * The write at the end of the request: a failure there (the database gone) is not shown to the user, after the page.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    public static function flushAtShutdown(): void
+    {
+        try {
+            static::flush();
+        } catch (Throwable) {
+        }
     }
 }

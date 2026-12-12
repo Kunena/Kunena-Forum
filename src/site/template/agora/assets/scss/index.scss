@@ -297,3 +297,25 @@ tr[class^="category"] {
     width: auto;
   }
 }
+
+/* The colours of a category from its class suffix (-red, -green, -yellow, -blue, -grey, -pink): Aurelia gives a pale colour, on
+   which the light text of the dark scheme cannot be read. Here a tint of the surface, so the text stays readable in both schemes;
+   every other row a little stronger, as in Aurelia. */
+$agora-category-colours: (
+  red: #e5484d,
+  green: #30a46c,
+  yellow: #e2b400,
+  blue: #0090ff,
+  grey: #8b8d98,
+  pink: #d6409f,
+);
+
+@each $name, $colour in $agora-category-colours {
+  .category-#{$name}:nth-child(odd) {
+    background-color: color-mix(in oklab, #{$colour} 12%, var(--agora-surface));
+  }
+
+  .category-#{$name}:nth-child(even) {
+    background-color: color-mix(in oklab, #{$colour} 17%, var(--agora-surface));
+  }
+}

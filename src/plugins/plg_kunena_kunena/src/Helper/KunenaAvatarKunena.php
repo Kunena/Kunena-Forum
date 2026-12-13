@@ -155,6 +155,58 @@ class KunenaAvatarKunena extends KunenaAvatar
     }
 
     /**
+     * A user without a picture (none chosen, or its file is gone) gets the person of Kunena in their colour, in place of the picture "no photo" or
+     * the person icon: both of them before, which looked like two kinds of missing pictures. A site which chose a default
+     * picture of its own (not nophoto.png) keeps it.
+     *
+     * @param   KunenaUser  $user  user
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    protected function usesDefault(KunenaUser $user): bool
+    {
+        if (!self::isStockDefault((string) KunenaConfig::getInstance()->defaultAvatar)) {
+            return \false;
+        }
+
+        $avatar = (string) $user->avatar;
+
+        return $avatar === '' || !self::isFile(KPATH_MEDIA . '/avatars/' . $avatar);
+    }
+
+    /**
+     * Whether the default avatar of the configuration is the one Kunena ships (or none).
+     *
+     * @param   string  $default  The option "Default avatar".
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    public static function isStockDefault(string $default): bool
+    {
+        return \in_array(strtolower(trim($default)), ['', 'nophoto.png'], \true);
+    }
+
+    /**
+     * Whether a file is there, looked up once for each file in a request (a page shows a user many times).
+     *
+     * @param   string  $file  The path.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    protected static function isFile(string $file): bool
+    {
+        static $files = [];
+
+        return $files[$file] ??= is_file($file);
+    }
+
+    /**
      * Whether the small default avatar is used for an avatar of this width: only when it is at least as wide (it is not stretched).
      * When its width is not known, the rule of before: up to 90 pixels.
      *

@@ -16,6 +16,7 @@ namespace Kunena\Forum\Libraries\Integration;
 \defined('_JEXEC') or die();
 
 use Exception;
+use Joomla\CMS\Document\HtmlDocument;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Plugin\PluginHelper;
@@ -129,7 +130,13 @@ class KunenaAvatar
      */
     public function getLink(KunenaUser $user, $class = 'kavatar', $sizex = 90, $sizey = 90, string $online = ''): string|false
     {
-        $size   = $this->getSize($sizex, $sizey);
+        $size = $this->getSize($sizex, $sizey);
+
+        // A user without a picture of their own: a person, in a colour of their own.
+        if ($size->x && $size->y && $this->usesDefault($user)) {
+            return $this->getDefault($user, $class, $size, $online);
+        }
+
         $avatar = $this->getURL($user, $size->x, $size->y);
 
         if (!$avatar) {
@@ -260,6 +267,118 @@ class KunenaAvatar
         );
 
         return $span . ' style="' . $style . '" data-bs-toggle="tooltip" title="' . $title . '" role="img" aria-label="' . $title . '">' . $svg . '</span>';
+    }
+
+    /**
+     * The stylesheet of the avatar of a user without a picture (added once to the page): a person, a head and the shoulders
+     * which run off the bottom edge as in a portrait, in a shade of the hue of the user, on the background of the page (a template
+     * which gives the avatars a tile does not show it here) in a border of 1px of the same colour, fainter (a border, not a
+     * shadow: the shoulders would cover a shadow at the bottom), with the same lightness for every hue (lighter in the dark scheme).
+     * A guest has no hue: grey. The person is in a box of its own which
+     * fills the avatar, as a template may give the avatar another size and display than the one asked for, and give the svg of
+     * the old person icon (a child of the avatar) a size of its own.
+     *
+     * @since   Kunena 8.0
+     */
+    public const string DEFAULT_CSS = '.kavatar-default{--kavatar-c:.1;display:inline-block;position:relative;flex:none;overflow:hidden;'
+        . 'vertical-align:middle;background:transparent!important;box-shadow:none!important;'
+        . 'border:1px solid light-dark(oklch(.6 var(--kavatar-c) var(--kavatar-hue)/.4),oklch(.7 calc(var(--kavatar-c)*.8) var(--kavatar-hue)/.4))!important;'
+        . 'color:light-dark(oklch(.6 var(--kavatar-c) var(--kavatar-hue)),oklch(.7 calc(var(--kavatar-c)*.8) var(--kavatar-hue)))}'
+        . '.kavatar-default>span{position:absolute;inset:0;margin:0;padding:0}'
+        . '.kavatar-default>span>svg{max-width:none;max-height:none}'
+        . '.kavatar-default-guest{--kavatar-c:0}';
+
+    /**
+     * The person of the avatar of a user without a picture. The head and the shoulders are apart, the shoulders run off the
+     * bottom; in a box which is not square it stays at the bottom. Its size is in its style: a template may size every svg of
+     * the forum (#kunena.layout svg of kunena.org: 18px), with a rule which wins over a class.
+     *
+     * @since   Kunena 8.0
+     */
+    public const string DEFAULT_SVG = '<svg style="display:block;width:100%;height:100%" viewBox="0 0 40 40" preserveAspectRatio="xMidYMax meet" fill="currentColor" focusable="false"'
+        . ' aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="16" r="7.5"/>'
+        . '<path d="M5 41c0-9.4 6.7-15.5 15-15.5S35 31.6 35 41z"/></svg>';
+
+    /**
+     * Whether this user has no picture of their own, and gets the person of Kunena in their colour. The integrations which have
+     * pictures of their own (Community Builder, Gravatar...) keep them.
+     *
+     * @param   KunenaUser  $user  user
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    protected function usesDefault(KunenaUser $user): bool
+    {
+        return \false;
+    }
+
+    /**
+     * The avatar of a user without a picture: a person in their own colour.
+     *
+     * @param   KunenaUser  $user    user
+     * @param   string      $class   class
+     * @param   StdClass    $size    the size of the avatar
+     * @param   string      $online  the status of the user
+     *
+     * @return  string
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    protected function getDefault(KunenaUser $user, $class, StdClass $size, string $online): string
+    {
+        static $styled = \false;
+
+        if (!$styled) {
+            $application = Factory::getApplication();
+            $document    = method_exists($application, 'getDocument') ? $application->getDocument() : \null;
+
+            if ($document instanceof HtmlDocument) {
+                $document->getWebAssetManager()->addInlineStyle(self::DEFAULT_CSS, [], ['data-kunena' => 'avatar-default']);
+                $styled = \true;
+            }
+        }
+
+        $hue = self::hue((int) $user->userid);
+
+        // Always kavatar: the templates give the avatars their size and shape with it (a picture with img.rounded too).
+        $classes = $class == 'none' ? '' : trim((string) $class);
+        $classes = trim((preg_match('/(^|\s)kavatar(\s|$)/', $classes) ? $classes : $classes . ' kavatar') . ' kavatar-default');
+
+        if ($hue === \null) {
+            $classes .= ' kavatar-default-guest';
+        }
+
+        if ($online !== '') {
+            $classes .= ' status-' . $online;
+        }
+
+        $title = htmlspecialchars(Text::sprintf('COM_KUNENA_LIB_AVATAR_TITLE', (string) $user->getName()), ENT_QUOTES, 'UTF-8');
+        $style = '--kavatar-hue:' . ($hue ?? 0) . ';width:' . $size->x . 'px;height:' . $size->y . 'px';
+
+        return '<span class="' . htmlspecialchars($classes, ENT_QUOTES, 'UTF-8') . '" style="' . $style . '" data-bs-toggle="tooltip" title="' . $title
+            . '" role="img" aria-label="' . $title . '"><span>' . self::DEFAULT_SVG . '</span></span>';
+    }
+
+    /**
+     * The hue of a user (0-359): each id one golden angle (137.5 degrees) further round the circle of colours, so the users with
+     * ids next to each other never get colours close to each other, and a user keeps their colour.
+     *
+     * @param   integer  $userid  The id of the user.
+     *
+     * @return  ?integer  null for a guest (no colour).
+     *
+     * @since   Kunena 8.0
+     */
+    public static function hue(int $userid): ?int
+    {
+        if ($userid <= 0) {
+            return \null;
+        }
+
+        return (int) round(fmod($userid * 137.50776, 360)) % 360;
     }
 
     /**

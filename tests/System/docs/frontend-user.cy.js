@@ -118,10 +118,10 @@ describe('Documentation: the forum as a user', () => {
 
   it('the list of users who can be mentioned while the name is typed', () => {
     open(`${base}&view=topic&layout=create&catid=3`);
-    cy.get('#postform .sceditor-container iframe').first().its('0.contentDocument.body').should('not.be.empty')
-      .then(($body) => cy.wrap($body).click().type('Hello @ci', { parseSpecialCharSequences: false }));
-    cy.wait(2000);
-    forum('mention-suggestions', ['#postform .sceditor-container', '.kmention-menu'], { wait: 500 });
+    // The editor of Agora is CKEditor 5: the suggestions open in its balloon, at the end of the page.
+    cy.get('#postform .ck-editor__editable').first().click().type('Hello @ci', { parseSpecialCharSequences: false });
+    cy.get('.ck-mention-balloon .ck-mentions', { timeout: 8000 }).should('be.visible');
+    forum('mention-suggestions', ['#postform .ck-editor', '.ck-mention-balloon'], { wait: 500 });
   });
 
   it('the inbox with private messages and notifications', () => {

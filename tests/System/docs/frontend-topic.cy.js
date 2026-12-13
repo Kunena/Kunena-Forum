@@ -27,8 +27,9 @@ describe('Documentation: topics and messages', () => {
     // The message of the user (not of an administrator): the entry of the Moderate menu.
     cy.contains('.dropdown-menu a, .dropdown-menu button', /Ban user/i).closest('.btn-group').find('button.dropdown-toggle').click();
     cy.contains('.dropdown-menu.show a, .dropdown-menu.show button', /Ban user/i).click();
-    cy.get('.modal.show').should('be.visible');
-    forum('ban-box', '.modal.show .modal-content', { wait: 1200 });
+    // The box is a native dialog (dialog.js), not a modal of Bootstrap.
+    cy.get('dialog.kunena-dialog[open]').should('be.visible');
+    forum('ban-box', 'dialog.kunena-dialog[open] .modal-content', { wait: 1200 });
   });
 
   it('the menu of a topic with the action Mark as solved', () => {

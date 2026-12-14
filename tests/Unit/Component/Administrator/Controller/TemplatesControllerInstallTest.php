@@ -26,13 +26,24 @@ use Kunena\Tests\Unit\UnitTestCase;
  */
 class TemplatesControllerInstallTest extends UnitTestCase
 {
-    private function install(): string
+    /**
+     * The body of a method of the controller.
+     */
+    private function method(string $signature): string
     {
         $source = str_replace("\r\n", "\n", Files::read('src/admin/src/Controller/TemplatesController.php'));
 
-        $this->assertSame(1, preg_match('/public function install\(\): bool\s*\{(.*?)\n    \}\n/s', $source, $m));
+        $this->assertSame(1, preg_match('/' . preg_quote($signature, '/') . '\s*\{(.*?)\n    \}\n/s', $source, $m));
 
         return $m[1];
+    }
+
+    /**
+     * The install of a package: the upload (install) and the file of kunena.org (installurl) both go through it.
+     */
+    private function install(): string
+    {
+        return $this->method('private function installPackage(string $package, string $name): bool');
     }
 
     public function testThePackageHasAFolderOfItsOwnWhichIsAlwaysRemoved(): void
@@ -42,10 +53,26 @@ class TemplatesControllerInstallTest extends UnitTestCase
         $this->assertStringContainsString("\$tmpKunena = KunenaPath::tmpdir() . '/kinstall-' . bin2hex(random_bytes(8)) . '/';", $install);
         $this->assertStringNotContainsString("'/kinstall/'", $install);
 
-        // Removed after the last branch, before the redirect.
+        // Removed after the last branch, before the result is given back.
         $last = strrpos($install, "if (is_dir(\$tmpKunena)) {\n            Folder::delete(\$tmpKunena);\n        }");
         $this->assertNotFalse($last);
-        $this->assertLessThan(strrpos($install, '$this->setRedirect('), $last);
+        $this->assertLessThan(strrpos($install, 'return $result;'), $last);
+    }
+
+    public function testTheUploadAndTheFileOfKunenaOrgAreInstalledTheSameWay(): void
+    {
+        $this->assertStringContainsString('$this->installPackage($package, (string) $file[\'name\'])', $this->method('public function install(): bool'));
+        $this->assertStringContainsString('$this->installPackage($package, $url)', $this->method('public function installurl(): bool'));
+    }
+
+    public function testAFileOfKunenaOrgIsDownloadedOnlyFromTheHostOfItsList(): void
+    {
+        $installUrl = $this->method('public function installurl(): bool');
+        $check      = strpos($installUrl, 'if (!KunenaExtensionCatalog::allowsDownload($url)) {');
+
+        $this->assertNotFalse($check);
+        $this->assertLessThan(strpos($installUrl, 'HttpFactory::getHttp('), $check, 'Before the download.');
+        $this->assertLessThan($check, strpos($installUrl, 'if (!$this->mayInstall()) {'), 'After the token and the rights.');
     }
 
     public function testALockedTemplateIsFoundWhateverItsCase(): void

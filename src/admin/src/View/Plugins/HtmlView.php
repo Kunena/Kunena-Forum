@@ -19,6 +19,7 @@ use Joomla\CMS\Helper\ContentHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Pagination\Pagination;
+use Joomla\CMS\Router\Route;
 use Joomla\CMS\Toolbar\ToolbarHelper;
 use Kunena\Forum\Administrator\Helper\ConfigHelper;
 
@@ -136,6 +137,13 @@ class HtmlView extends BaseHtmlView
             $toolbar->publish('plugins.publish', 'JTOOLBAR_ENABLE')->listCheck(true);
             $toolbar->unpublish('plugins.unpublish', 'JTOOLBAR_DISABLE')->listCheck(true);
             $toolbar->checkin('plugins.checkin');
+        }
+
+        // The extensions of kunena.org, installed by the installer of Joomla: for a user who may use it.
+        if ($this->getCurrentUser()->authorise('core.manage', 'com_installer')) {
+            $toolbar->linkButton('install', 'COM_KUNENA_EXTENSIONS_INSTALL_BUTTON')
+                ->url(Route::_('index.php?option=com_kunena&view=extensions', false))
+                ->icon('icon-download');
         }
 
         $canDo = ContentHelper::getActions('com_kunena');

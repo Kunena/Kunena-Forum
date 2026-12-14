@@ -17,15 +17,12 @@ namespace Kunena\Forum\Administrator\Model;
 
 use Exception;
 use Joomla\CMS\Application\CMSApplicationInterface;
-use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Client\ClientHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Form;
 use Joomla\CMS\MVC\Model\AdminModel;
 use Joomla\CMS\MVC\Model\FormModel;
 use Joomla\CMS\Pagination\Pagination;
-use Joomla\Http\Http;
-use Joomla\Http\Transport\Stream as StreamTransport;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
@@ -67,15 +64,6 @@ class TemplatesModel extends AdminModel
      * @since Kunena 2.0
      */
     private ?array $cache = null;
-
-    /**
-     * The premium templates of the list, by name (a declared property: the model read it through the deprecated magic getter
-     * of BaseDatabaseModel).
-     *
-     * @var    array
-     * @since  Kunena 8.0
-     */
-    protected array $template = [];
 
     /**
      * @var KunenaConfig
@@ -250,103 +238,28 @@ class TemplatesModel extends AdminModel
     }
 
     /**
-     * Method to call loadTemplatesXml() to return the details of premium templates
+     * The templates of kunena.org which fit this Kunena, for the list under the installed templates: those of the list of its
+     * extensions directory (ExtensionsModel), each with the version installed here and what can be done (install, update or
+     * installed). It replaced the premium templates of update.kunena.org/paidTemplatesK6.0.xml.
      *
-     * @return array|false
+     * @param   boolean  $refresh  Read the list of kunena.org again, not from the cache.
      *
-     * @throws Exception
-     * @since Kunena 5.1
+     * @return  array{items: array<int, array<string, mixed>>, failure: string}  failure: why the list could not be read.
+     *
+     * @since   Kunena 8.0
      */
-    public function getTemplatesXml()
+    public function getKunenaOrgTemplates(bool $refresh = false): array
     {
-        // Get template xml file info
-        return self::loadPremiumTemplatesXml();
-    }
+        $installed = [];
 
-    /**
-     * Method to retrieve the list of premium templates from kunena.org by loading the xml file and create from xml file a stdClass
-     *
-     * @return array|false
-     *
-     * @since Kunena 5.1
-     */
-    protected function loadPremiumTemplatesXml()
-    {
-        $this->template = [];
-
-        $url      = 'https://update.kunena.org/paidTemplatesK6.0.xml';
-        $cacheKey = 'kunena_premium_templates_xml';
-        $cacheId  = md5($cacheKey);
-
-        // Retrieve the Joomla! cache controller to store data in Joomla! cache
-        $cache = Factory::getContainer()
-            ->get(CacheControllerFactoryInterface::class)
-            ->createCacheController('output', ['defaultgroup' => 'com_kunena', 'lifetime' => 60]);
-
-        $cached = $cache->get($cacheId, 'com_kunena');
-
-        if ($cached !== false) {
-            return $cached;
+        foreach (KunenaTemplateHelper::parseXmlFiles() as $row) {
+            $installed[(string) $row->directory] = (string) $row->version;
         }
 
-        try {
-            $transport = new StreamTransport([]);
-        } catch (Exception $e) {
-            $this->app->enqueueMessage($e->getMessage(), 'error');
+        $catalog = new ExtensionsModel(['ignore_request' => true]);
+        $items   = $catalog->getTemplates($installed, $refresh);
 
-            return false;
-        }
-
-        if (!$transport->isSupported()) {
-            return false;
-        }
-
-        $options = ['timeout' => 10];
-        $http    = new Http($options, $transport);
-
-        try {
-            $response = $http->get($url, [], 10);
-        } catch (Exception $e) {
-            $this->app->enqueueMessage($e->getMessage(), 'error');
-
-            return false;
-        }
-
-        if ($response->getStatusCode() == '200') {
-            $xml = simplexml_load_string($response->getBody());
-
-            if ($xml) {
-                foreach ($xml->templates as $template) {
-                    foreach ($template as $temp) {
-                        $attributes                  = $temp->attributes();
-                        $temp                        = new stdClass();
-                        $temp->name                  = (string) $attributes->name;
-                        $temp->type                  = (string) $attributes->element;
-                        $temp->created               = (string) $attributes->created;
-                        $temp->author                = (string) $attributes->author;
-                        $temp->version               = (string) $attributes->version;
-                        $temp->description           = (string) $attributes->description;
-                        $temp->detailsurl            = (string) $attributes->detailsurl;
-                        $temp->price                 = (string) $attributes->price;
-                        $temp->thumbnail             = (string) $attributes->thumbnail;
-                        $temp->authorurl             = (string) $attributes->authorurl;
-                        $temp->authoremail           = (string) $attributes->authoremail;
-                        $this->template[$temp->name] = $temp;
-                    }
-                }
-
-                // Store the data in the Joomla! cache
-                $stored = $cache->store($this->template, $cacheId, 'com_kunena');
-
-                if (!$stored) {
-                    $this->app->enqueueMessage('To avoid timeout in order to use Joomla! cache you need to enable cache into Joomla! configuration', 'notice');
-                }
-
-                return $this->template;
-            }
-        }
-
-        return false;
+        return ['items' => $items, 'failure' => $catalog->getFailure()];
     }
 
     /**

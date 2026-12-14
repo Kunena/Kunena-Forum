@@ -17,11 +17,13 @@ namespace Kunena\Forum\Administrator\View\Templates;
 
 use Exception;
 use Joomla\CMS\Application\CMSApplicationInterface;
+use Joomla\CMS\Factory;
 use Joomla\CMS\Helper\ContentHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Toolbar\ToolbarHelper;
 use Kunena\Forum\Administrator\Helper\ConfigHelper;
+use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 
 /**
@@ -36,6 +38,30 @@ class HtmlView extends BaseHtmlView
      * @since Kunena 6.0
      */
     public mixed $templates = [];
+
+    /**
+     * The templates of kunena.org which fit this Kunena (TemplatesModel::getKunenaOrgTemplates()).
+     *
+     * @var    array<int, array<string, mixed>>
+     * @since  Kunena 8.0
+     */
+    public array $kunenaOrgItems = [];
+
+    /**
+     * Why the list of kunena.org could not be read, '' when it was.
+     *
+     * @var    string
+     * @since  Kunena 8.0
+     */
+    public string $kunenaOrgFailure = '';
+
+    /**
+     * The series of this Kunena: 8.0.
+     *
+     * @var    string
+     * @since  Kunena 8.0
+     */
+    public string $kunenaOrgSeries = '';
 
     /**
      * @var mixed
@@ -120,10 +146,15 @@ class HtmlView extends BaseHtmlView
      */
     public function display($tpl = null)
     {
-        $model              = $this->getModel();
-        $this->templates    = $model->getTemplates();
-        $this->pagination   = $model->getPagination();
-        $this->templatesxml = $model->getTemplatesxml();
+        $model            = $this->getModel();
+        $this->templates  = $model->getTemplates();
+        $this->pagination = $model->getPagination();
+
+        // The templates of kunena.org, under the installed ones (&refresh=1 reads the list of kunena.org again).
+        $kunenaOrg               = $model->getKunenaOrgTemplates(Factory::getApplication()->getInput()->getInt('refresh', 0) === 1);
+        $this->kunenaOrgItems    = $kunenaOrg['items'];
+        $this->kunenaOrgFailure  = $kunenaOrg['failure'];
+        $this->kunenaOrgSeries   = KunenaForum::versionMajor();
 
         $this->addToolbar();
 

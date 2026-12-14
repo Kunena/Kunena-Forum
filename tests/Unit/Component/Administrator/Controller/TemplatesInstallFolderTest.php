@@ -30,7 +30,8 @@ class TemplatesInstallFolderTest extends UnitTestCase
 
         $this->assertMatchesRegularExpression('/protected mixed \$locked = \[[^\]]*\'system\'/', $source);
 
-        $this->assertSame(1, preg_match('/public function install\(\): bool\n    \{(.*?)\n    \}\n/s', $source, $m));
+        // The install of a package, which the upload and the file of kunena.org both go through.
+        $this->assertSame(1, preg_match('/private function installPackage\(string \$package, string \$name\): bool\n    \{(.*?)\n    \}\n/s', $source, $m));
 
         $check = strpos($m[1], 'if (!preg_match(\'/^[\w\-]+$/\', (string) $template->directory)) {');
 

@@ -28,8 +28,6 @@ $return    = base64_encode('index.php?option=com_kunena&view=extensions');
 $stability = ['dev' => 'COM_KUNENA_EXTENSIONS_STABILITY_DEV', 'alpha' => 'COM_KUNENA_EXTENSIONS_STABILITY_ALPHA', 'beta' => 'COM_KUNENA_EXTENSIONS_STABILITY_BETA', 'rc' => 'COM_KUNENA_EXTENSIONS_STABILITY_RC'];
 ?>
 <div id="kunena" class="kd-extensions">
-    <p class="lead"><?php echo Text::sprintf('COM_KUNENA_EXTENSIONS_INTRO', $this->escape($this->series)); ?></p>
-
     <?php if ($this->failure !== '') : ?>
         <div class="alert alert-warning" role="alert">
             <?php echo Text::sprintf('COM_KUNENA_EXTENSIONS_FAILED', $this->escape($this->failure)); ?>

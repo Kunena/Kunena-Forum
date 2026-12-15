@@ -1133,9 +1133,19 @@ class UserController extends KunenaController
             throw new RuntimeException(Text::_('Forbidden'), 403);
         }
 
+        $identity = Factory::getApplication()->getIdentity();
+
+        if ($identity->guest || !$identity->id) {
+            throw new RuntimeException(Text::_('Forbidden'), 403);
+        }
+
+        $user = KunenaFactory::getUser($identity->id);
+
+        if (!$user->exists()) {
+            throw new RuntimeException(Text::_('Forbidden'), 403);
+        }
+
         $upload = KunenaUpload::getInstance();
-        $joomlaUserId = Factory::getApplication()->getIdentity()->id;
-        $user   = KunenaFactory::getUser($joomlaUserId);
 
         // We are converting all exceptions into JSON.
         try {

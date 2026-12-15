@@ -51,6 +51,12 @@ class KunenaUpload
     protected $filename;
 
     /**
+     * @var     string|null
+     * @since   Kunena 7.1
+     */
+    protected $temporaryFile;
+
+    /**
      * Get new instance of upload class.
      *
      * @param   array  $extensions  List of allowed file extensions.
@@ -126,6 +132,7 @@ class KunenaUpload
         $size      = 0;
         $outFile   = null;
         $type      = $options['mime'];
+        $this->temporaryFile = null;
 
         // Look for the content type header
         if (isset($_SERVER['HTTP_CONTENT_TYPE'])) {
@@ -148,7 +155,7 @@ class KunenaUpload
             }
 
             // Calculate temporary filename.
-            $outFile = $this->getProtectedFile();
+            $outFile = $this->temporaryFile = $this->getProtectedFile();
 
             if ($options['chunkEnd'] > $options['size'] || $options['chunkStart'] > $options['chunkEnd']) {
                 throw new RuntimeException(Text::_('COM_KUNENA_UPLOAD_ERROR_EXTRA_CHUNK'), 400);
@@ -365,7 +372,6 @@ class KunenaUpload
             }
         }
 
-        // Need to set the filename to null else it will delete a file at Joomla! root if it have the same name that the one uploaded
         $this->filename = null;
 
         throw new RuntimeException(
@@ -535,11 +541,11 @@ class KunenaUpload
      */
     public function cleanup(): void
     {
-        if (!$this->filename || !is_file($this->filename)) {
+        if (!$this->temporaryFile || !is_file($this->temporaryFile)) {
             return;
         }
 
-        @unlink($this->filename);
+        @unlink($this->temporaryFile);
     }
 
     /**

@@ -33,7 +33,9 @@ Kunena has no dev server of its own. It runs inside a Joomla site whose Kunena f
 is checked with the unit tests and by reading the code, not in a browser.
 
 Never uninstall Kunena (nor run the specs of `tests/System/integration/install/`) on a site whose folders are links to a checkout:
-Joomla deletes the folders of the component, which are the files of the checkout. Remove the links first.
+Joomla deletes the folders of the component, which are the files of the checkout. Remove the links first. The same holds for an
+add-on installed on a site through a link (junction) to its own repository: remove the link (`cmd //c rmdir <link>` removes only
+the link), then uninstall.
 
 ## Validate
 
@@ -54,7 +56,15 @@ vendor/bin/php-cs-fixer fix --dry-run --diff path/to/changed/File.php
   the site in `KUNENA_TEST_SITE` (`factory/checks.env`) at the job's worktree for the run and back afterwards. A test which also fails on the main checkout (the base branch) is listed and
   ignored: only a test the branch breaks fails the gate. The gate before the merge runs Cypress again only when the sync with
   the base branch changed the branch. Outside the
-  gate, run Cypress only when asked, and never the install specs.
+  gate, run Cypress only when asked, and never the install specs. Run the specs of the change and of its feature, not all of
+  them (a full run takes about 40 minutes).
+- A Cypress spec's rows inserted with `cy.task('queryDB')` are deleted after every test (`cleanupDB` in the global `afterEach`
+  of `tests/System/support/index.js`): insert them in `beforeEach`, not in `before()`, or the second test finds them gone. An
+  `UPDATE` is not undone: restore it yourself.
+- A spec or script which sends the tasks of the controllers as an administrator uses only ids which are no rows (text, `-1`,
+  `99999999`), as `garbage-requests.cy.js` does: a real id deletes the data of the test site. Dump its database first.
+- ESLint is not installed, and `npx` of a tool which is not in `node_modules/.bin` downloads it: check a JavaScript file with
+  `node --check`.
 - Never run `php-cs-fixer fix` without `--dry-run` on files you did not change.
 
 ## Conventions
@@ -66,6 +76,8 @@ vendor/bin/php-cs-fixer fix --dry-run --diff path/to/changed/File.php
   wins), and a line with a wrong quote breaks the whole file for Joomla (`LanguageFilesTest`).
 - A change in a layout of one template usually needs the same change in the other templates.
 - Commit messages are one line and start with the branch: `[K8.0] Keep recent uploads in the clean-up of pending attachments`.
+  The titles of pull requests too. No `Co-Authored-By` line in a commit, no "Generated with" line in a pull request.
+- Before a commit, fetch and merge the new commits of `origin/<branch>` (others push to it too). Push only when asked.
 - The text files are stored with LF (`.gitattributes`): `.php`, `.js`, `.ini`, `.md`... An edit made on Windows must not write CRLF.
 
 ## Templates
@@ -82,7 +94,8 @@ vendor/bin/php-cs-fixer fix --dry-run --diff path/to/changed/File.php
   goes into an existing layout (the tab bar of phones is in `layouts/widget/menubar/default.php`).
 - Agora's SCSS (`assets/scss/agora.scss`) is compiled on the first request after a source of Agora or of Aurelia changed, into
   `media/kunena/cache/agora/css/kunena.css` of the site. There is no build step, and no version in the URL of the CSS and of
-  `agora.js`: a browser can keep an old copy (reload without the cache).
+  `agora.js`: a browser can keep an old copy. It stays so (a version in the URL was declined): when a page shows an old style,
+  check the compiled file of the site, then reload without the cache (Ctrl+F5).
 - Most of Agora's SCSS is nested in `#kunena.layout.agora`. The phone rules are in `mobile.scss` (below 768px), the bars and
   menus of small screens in `navigation.scss` (below 992px, the Bootstrap breakpoint `lg`).
 - On phones the tables of the lists become blocks (`mobile.scss`): Bootstrap classes on a `<tr>` (`alert` of a highlighted
@@ -98,7 +111,15 @@ vendor/bin/php-cs-fixer fix --dry-run --diff path/to/changed/File.php
   with `->exists()`, else an empty name ends up in the page (a breadcrumb "Forum › › New").
 - A page's breadcrumb (`KunenaPage::addBreadcrumb()`) adds nothing when the active menu item is that same view and layout:
   test a page through an address without a menu item of its own too.
-- PHP files run through links of the site to the checkout: opcache can keep an old copy after an edit (`opcache_reset()`).
+- PHP files run through links of the site to the checkout: opcache never checks again a file reached through a link, so the
+  site keeps the old code after an edit. Put `<?php echo json_encode(opcache_reset());` in a file of the site's root, request
+  it, delete it. A site with an installed copy of Kunena (not links) gets a change only by copying the file there.
+- An add-on of a test site can be a link (junction) to its own git repository: an edit of the repository is live on the site
+  at once, and a copy of the site's folder is no backup of it (git is). A change of its database still has to be applied by
+  hand.
+- To compare the speed of two versions, measure both on the same day on the same site: a change of the site (its other
+  extensions, its HTML) makes an older measurement useless. Turn Kunena's profiler and Joomla's debug off: they add 230 to
+  360 KB to each page.
 
 ## Software factory
 

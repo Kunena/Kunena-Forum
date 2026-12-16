@@ -718,6 +718,74 @@
     }
   }
 
+  /* The menu of a guest's tab (a popover, in the top layer): above the bar, at its right end, as the menu of a signed-in user. */
+  .agora-tabbar-account {
+    inset: auto max(0.75rem, 50vw - 13rem) calc(4.875rem + 0.5rem + env(safe-area-inset-bottom)) auto;
+    width: min(18rem, calc(100vw - 1.5rem));
+    margin: 0;
+    padding: 1rem;
+    color: var(--agora-text);
+    background: var(--agora-surface);
+    border: 1px solid var(--agora-border);
+    border-radius: var(--agora-radius);
+    box-shadow: 0 12px 32px color-mix(in srgb, var(--agora-text) 18%, transparent);
+    opacity: 0;
+    transform: translateY(0.75rem);
+    transform-origin: bottom right;
+    transition: transform 0.18s ease-out, opacity 0.18s ease-out, overlay 0.18s allow-discrete, display 0.18s allow-discrete;
+
+    &:popover-open {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      opacity: 1;
+      transform: none;
+
+      @starting-style {
+        opacity: 0;
+        transform: translateY(0.75rem);
+      }
+    }
+
+    .btn {
+      width: 100%;
+    }
+  }
+
+  .agora-tabbar-account-head {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    margin-bottom: 0.5rem;
+
+    strong,
+    small {
+      display: block;
+    }
+
+    small {
+      color: var(--agora-text-muted);
+      line-height: 1.4;
+    }
+  }
+
+  .agora-tabbar-account-face {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    color: var(--agora-accent);
+    background: color-mix(in srgb, var(--agora-accent) 14%, transparent);
+    border-radius: 50%;
+
+    svg {
+      width: 1.4rem;
+      height: 1.4rem;
+    }
+  }
+
   .agora-navbar-end .klogout {
     transition: opacity 0.2s ease, visibility 0.2s;
 
@@ -733,6 +801,7 @@
     .agora-tabbar li,
     .agora-tabbar a,
     .agora-tabbar button,
+    .agora-tabbar-account,
     .agora-navbar-end .klogout {
       transition: none;
     }

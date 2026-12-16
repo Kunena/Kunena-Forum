@@ -78,11 +78,13 @@ document.addEventListener("DOMContentLoaded", function () {
 	window.addEventListener("load", watchEditors);
 
 	/* The tab bar of the small screens (navigation.scss) folds to its first tab when the page scrolls down, and opens again when
-	 * it scrolls up, near the top of the page, or when the keyboard goes into it. Not while the menu of the user is open. */
+	 * it scrolls up, near the top of the page, or when the keyboard goes into it. Not while the menu of the user (or the one of a
+	 * guest's tab, a popover) is open. */
 	const tabbar = forum.querySelector(".agora-tabbar");
 
 	if (tabbar) {
 		const userMenu = forum.querySelector(".agora-navbar-end .klogout");
+		const account = forum.querySelector(".agora-tabbar-account");
 		const small = window.matchMedia("(max-width: 991.98px)");
 		let lastY = window.scrollY;
 		let ticking = false;
@@ -109,7 +111,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 			if (y < 80 || delta < 0) {
 				fold(false);
-			} else if (!(userMenu && userMenu.querySelector(".dropdown-toggle.show"))) {
+			} else if (!(userMenu && userMenu.querySelector(".dropdown-toggle.show")) && !(account && account.matches(":popover-open"))) {
 				fold(true);
 			}
 		};

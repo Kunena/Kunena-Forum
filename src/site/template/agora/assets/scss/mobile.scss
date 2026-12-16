@@ -56,6 +56,15 @@
       padding: 1rem;
       border-bottom: 1px solid var(--agora-border);
 
+      /* A highlighted topic (an announcement, a sticky topic: class alert) is a row of the list like the others, with its own
+         background only: as a block, the alert of Bootstrap gave it a frame, round corners and a gap of its own. */
+      &.alert {
+        margin: 0;
+        border-width: 0 0 1px;
+        border-color: var(--agora-border);
+        border-radius: 0;
+      }
+
       &:last-child {
         border-bottom: 0;
       }

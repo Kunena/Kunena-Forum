@@ -25,7 +25,8 @@ use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
 /*
  * Phones and tablets also get a tab bar fixed at the bottom of the screen, within reach of the thumb: the menu of the forum
- * (the button of the top bar moves there), the forum, the recent topics, the search and the own profile (sign in for a guest).
+ * (the button of the top bar moves there), the forum, the recent topics, the search and the own profile (for a guest a small menu
+ * to sign in or to create an account).
  * From the breakpoint lg it is hidden (assets/scss/navigation.scss). The layout App has its own bar and replaces this layout.
  */
 $me      = KunenaUserHelper::getMyself();
@@ -45,8 +46,11 @@ $tabs    = [
     ['url' => KunenaRoute::_('index.php?option=com_kunena&view=search'), 'icon' => KunenaIcons::search(), 'label' => 'COM_KUNENA_TEMPLATE_AGORA_TAB_SEARCH', 'current' => $view === 'search'],
 ];
 
-if (!$userMenu) {
-    $tabs[] = ['url' => $youUrl, 'icon' => KunenaIcons::user(), 'label' => $signIn ? 'COM_KUNENA_TEMPLATE_AGORA_TAB_SIGN_IN' : 'COM_KUNENA_TEMPLATE_AGORA_TAB_YOU', 'current' => !$signIn && $view === 'user'];
+// A guest's tab opens a small menu above the bar (a popover): sign in, and create an account when the site takes new users.
+$registerUrl = $signIn ? KunenaLogin::getInstance()->getRegistrationURL() : null;
+
+if (!$userMenu && !$signIn) {
+    $tabs[] = ['url' => $youUrl, 'icon' => KunenaIcons::user(), 'label' => 'COM_KUNENA_TEMPLATE_AGORA_TAB_YOU', 'current' => $view === 'user'];
 }
 
 ?>
@@ -90,6 +94,28 @@ if (!$userMenu) {
         <?php endforeach; ?>
         <?php if ($userMenu) : ?>
             <li class="agora-tabbar-me" aria-hidden="true"><span><?php echo Text::_('COM_KUNENA_TEMPLATE_AGORA_TAB_YOU'); ?></span></li>
+        <?php elseif ($signIn) : ?>
+            <li>
+                <button type="button" popovertarget="agora-tabbar-account" aria-haspopup="dialog">
+                    <?php echo KunenaIcons::user(); ?>
+                    <span><?php echo Text::_('COM_KUNENA_TEMPLATE_AGORA_TAB_SIGN_IN'); ?></span>
+                </button>
+            </li>
         <?php endif; ?>
     </ul>
 </nav>
+<?php if ($signIn && !$userMenu) : ?>
+    <div class="agora-tabbar-account" id="agora-tabbar-account" popover role="dialog" aria-labelledby="agora-tabbar-account-title">
+        <div class="agora-tabbar-account-head">
+            <span class="agora-tabbar-account-face"><?php echo KunenaIcons::user(); ?></span>
+            <span>
+                <strong id="agora-tabbar-account-title"><?php echo Text::_('COM_KUNENA_PROFILEBOX_WELCOME'); ?></strong>
+                <small><?php echo Text::_('COM_KUNENA_TEMPLATE_AGORA_ACCOUNT_INTRO'); ?></small>
+            </span>
+        </div>
+        <a class="btn btn-primary" href="<?php echo $youUrl; ?>"><?php echo Text::_('COM_KUNENA_TEMPLATE_AGORA_TAB_SIGN_IN'); ?></a>
+        <?php if ($registerUrl) : ?>
+            <a class="btn btn-outline-secondary" href="<?php echo $registerUrl; ?>"><?php echo Text::_('COM_KUNENA_PROFILEBOX_CREATE_ACCOUNT'); ?></a>
+        <?php endif; ?>
+    </div>
+<?php endif; ?>

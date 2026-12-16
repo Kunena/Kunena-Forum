@@ -42,6 +42,7 @@ All the pages have the label `feature`. The number of the issue is the issue in 
 | [Topic lists, index and topics reload in the background](features/background-reload.md) | Users |  | The lists of topics and the forum index update by themselves, and new items blink; an open topic shows a bar with its new replies. |
 | [Order of the attachments of a message](features/attachments-order.md) | Administrators |  | Choose how the attachments of a message are sorted. |
 | [Members box: filter the online users by role](features/members-box.md) | Users |  | Click a chip of the legend to show only the online users with that role. |
+| [A tab bar at the bottom on phones and tablets](features/mobile-tab-bar.md) | Users |  | With Agora, the menu, the forum, the recent topics, the search and the own menu are in a bar at the bottom of a small screen, which folds while you scroll down. |
 
 ## Users and profiles
 
@@ -108,6 +109,7 @@ All the pages have the label `feature`. The number of the issue is the issue in 
 | [Choose the Joomla content plugins for the forum](features/content-plugins.md) | Administrators |  | Run only the content plugins you choose on the text of the forum. |
 | [New options of the Aurelia template](features/template-options.md) | Administrators |  | An overview of the options which the Aurelia template has now. |
 | [Agora is the default template of a new install](features/default-template.md) | Administrators |  | A new forum has the Agora template; an upgraded forum keeps its template. |
+| [Install Kunena's extensions and templates from kunena.org](features/install-extensions.md) | Administrators |  | The backend lists the plugins, modules and templates of kunena.org for this version, and installs or updates one with a click. |
 
 ## Making the pictures again
 

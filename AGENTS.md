@@ -4,13 +4,18 @@ Kunena is a forum component for Joomla, written in PHP. This branch (`K8.0`) is 
 
 ## Layout
 
-- `src/site`: the frontend component (`src/Controllers`, `src/Models`, ...) and the templates (`template/agora` is the default of a new install,
-  `template/aurelia` the former default, both on Bootstrap 5; `template/system` holds the fallback layouts).
+- `src/site`: the frontend component and the templates (`template/agora` is the default of a new install, `template/aurelia` the
+  former default, both on Bootstrap 5; `template/system` holds the fallback layouts). In `src/site/src`: `Controller` has the
+  display controllers of the pages and their parts (one folder each), `Controllers` the controllers of the actions (post,
+  save, delete... in `TopicController`, `UserController`...), `Model` the models.
 - `src/admin`: the backend component, the database schema (`sql/`, `install/`), the forms and the language files.
 - `src/libraries/kunena/src`: the library, namespace `Kunena\Forum\Libraries` (forum objects, access, BBCode, uploads, email...).
 - `src/plugins`: the plugins (`plg_kunena_*`, `plg_system_kunena`, ...).
 - `tests`: `Unit` and `Integration` (PHPUnit), `System` (Cypress). Read `tests/README.md` before adding a test.
-- `docs`: the documentation of the users and of the developers.
+- `docs`: the documentation of the users and of the developers (`docs/templates`: the order in which overrides are searched,
+  the module positions; `docs/development`: the plugin events, the upgrade to 8.0).
+- `build.xml` (Phing, `php build.php`): builds the install packages into `build/` (not in git). It replaces the tokens of the
+  sources (`@kunenaversion@`, `@currentyear@`...): a file copied straight from `src/` into a site still has them.
 
 ## Set up a fresh checkout
 
@@ -26,6 +31,9 @@ the PHP tests.
 Kunena has no dev server of its own. It runs inside a Joomla site whose Kunena folders are links to `src/` of one checkout
 (`tests/README.md`, "Cypress against the checkout"). A git worktree is therefore not served by any site: a change in a worktree
 is checked with the unit tests and by reading the code, not in a browser.
+
+Never uninstall Kunena (nor run the specs of `tests/System/integration/install/`) on a site whose folders are links to a checkout:
+Joomla deletes the folders of the component, which are the files of the checkout. Remove the links first.
 
 ## Validate
 
@@ -52,9 +60,45 @@ vendor/bin/php-cs-fixer fix --dry-run --diff path/to/changed/File.php
 ## Conventions
 
 - New behaviour of a library class gets a unit test which mirrors its path (`tests/README.md`, "Where a new test goes").
-- Every visible text is a language key (`Text::_('COM_KUNENA_...')`) with its English text in the `en-GB` `.ini` files.
+- Every visible text is a language key (`Text::_('COM_KUNENA_...')`) with its English text in the `en-GB` `.ini` files: the
+  frontend in `src/site/language` (`com_kunena.templates.ini` for the layouts, `kunena_tmpl_<template>.ini` for the keys of one
+  template), the backend in `src/admin/language`. A key is defined once in all of them (`LanguageKeysOnceTest`: the last one
+  wins), and a line with a wrong quote breaks the whole file for Joomla (`LanguageFilesTest`).
 - A change in a layout of one template usually needs the same change in the other templates.
 - Commit messages are one line and start with the branch: `[K8.0] Keep recent uploads in the clean-up of pending attachments`.
+- The text files are stored with LF (`.gitattributes`): `.php`, `.js`, `.ini`, `.md`... An edit made on Windows must not write CRLF.
+
+## Templates
+
+- A page is `pages/<view>/<layout>/default.php` of a template. It runs a display controller (`$this->execute('Topic/Form/Create')`
+  is `src/site/src/Controller/Topic/Form/Create/TopicFormCreateDisplay.php`), which loads the data in `before()` and renders the
+  layout of its `$name` (`Topic/Edit`: `layouts/topic/edit/default.php`). A layout takes its parts with `subLayout()` (another
+  layout) and `subRequest()` (another controller: `Widget/Menu`, `Widget/Login`).
+- A layout is searched in the overrides of the site template first, then in Agora's chosen layout set, in the template itself
+  (Agora), in Aurelia and in `system` (`docs/templates/README.md`; the set is `layoutsets/<set>`).
+
+- Agora is a child of Aurelia (`protected mixed $default = ['aurelia']`): a page or layout which Agora does not have is
+  Aurelia's. Every layout of Agora replaces one of Aurelia with the same path (`AgoraOptionsTest`), so a new piece of Agora
+  goes into an existing layout (the tab bar of phones is in `layouts/widget/menubar/default.php`).
+- Agora's SCSS (`assets/scss/agora.scss`) is compiled on the first request after a source of Agora or of Aurelia changed, into
+  `media/kunena/cache/agora/css/kunena.css` of the site. There is no build step, and no version in the URL of the CSS and of
+  `agora.js`: a browser can keep an old copy (reload without the cache).
+- Most of Agora's SCSS is nested in `#kunena.layout.agora`. The phone rules are in `mobile.scss` (below 768px), the bars and
+  menus of small screens in `navigation.scss` (below 992px, the Bootstrap breakpoint `lg`).
+- On phones the tables of the lists become blocks (`mobile.scss`): Bootstrap classes on a `<tr>` (`alert` of a highlighted
+  topic) then take effect (margin, border, round corners) which a table row ignores.
+- Kunena runs inside the site template of the site (Cassiopeia, or the site's own): its styles reach the forum too (shadows of
+  the tabs of `.nav-tabs`). Check a change of the look under more than one site template.
+- A page of the templates (`pages/*/*/default.php`) needs a whole site: a unit test of one reads its code
+  (`tests/Unit/Component/Site/Template/`). `PageTestCoverageTest` wants every page opened by a Cypress spec.
+
+## Things to know
+
+- `KunenaCategoryHelper::get(0)` (and the other helpers' `get()` of an unknown id) returns an empty object, not `null`: check
+  with `->exists()`, else an empty name ends up in the page (a breadcrumb "Forum › › New").
+- A page's breadcrumb (`KunenaPage::addBreadcrumb()`) adds nothing when the active menu item is that same view and layout:
+  test a page through an address without a menu item of its own too.
+- PHP files run through links of the site to the checkout: opcache can keep an old copy after an edit (`opcache_reset()`).
 
 ## Software factory
 

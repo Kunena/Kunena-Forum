@@ -27,7 +27,8 @@
     .kbutton-create {
       position: fixed;
       inset-inline-end: 1rem;
-      bottom: calc(1rem + env(safe-area-inset-bottom));
+      /* Above the tab bar of the small screens (navigation.scss). */
+      bottom: calc(5rem + 1rem + env(safe-area-inset-bottom));
       z-index: 1030;
       min-height: 56px;
       padding-inline: 1.25rem;

@@ -145,12 +145,53 @@
   margin-inline-start: auto;
 }
 
-/* The menu in the offcanvas (small screens). */
+/*
+ * The menu in the offcanvas (small screens): not a panel of the whole height, but a menu which opens upwards from its tab, the
+ * first one of the tab bar, and is as high as its links. Bootstrap still opens and closes it, the backdrop closes it too.
+ */
 @media (max-width: 991.98px) {
-  .knav-offcanvas {
-    .offcanvas-header {
-      border-bottom: 1px solid var(--agora-border);
+  .knav-offcanvas.offcanvas-start {
+    inset: auto auto calc(4.875rem + 0.5rem + env(safe-area-inset-bottom)) max(0.75rem, 50vw - 13rem);
+    width: min(18rem, calc(100vw - 1rem));
+    height: auto;
+    max-height: calc(100dvh - 5rem - 1.5rem - env(safe-area-inset-bottom));
+    border: 1px solid var(--agora-border);
+    border-radius: var(--agora-radius);
+    box-shadow: 0 12px 32px color-mix(in srgb, var(--agora-text) 18%, transparent);
+    opacity: 0;
+    transform: translateY(0.75rem);
+    transform-origin: bottom left;
+    transition: transform 0.18s ease-out, opacity 0.18s ease-out;
+
+    &.showing,
+    &.show:not(.hiding) {
+      opacity: 1;
+      transform: none;
     }
+
+    .offcanvas-header {
+      padding: 0.5rem 0.5rem 0.5rem 1rem;
+    }
+
+    .offcanvas-title {
+      font-size: 0.88rem;
+      color: var(--agora-text-muted);
+    }
+
+    .offcanvas-body {
+      padding: 0 0.5rem 0.5rem;
+      overflow-y: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .knav-offcanvas.offcanvas-start {
+      transform: none;
+      transition: opacity 0.01s;
+    }
+  }
+
+  .knav-offcanvas {
 
     .navbar-nav {
       gap: 0.25rem;
@@ -488,5 +529,218 @@
     svg {
       color: var(--agora-danger);
     }
+  }
+}
+
+/*
+ * The tab bar of phones and tablets (layouts/widget/menubar): a pill floating at the bottom of the screen, five tabs of an
+ * icon: the menu of the forum (whose button of the top bar is hidden then), the forum, the recent topics, the search and the
+ * user. Hidden from the breakpoint lg on. The room for it is under the whole page (agora.scss): the bar covers the end of the
+ * page, the footer of the site template too, not only the forum.
+ */
+.agora-tabbar {
+  display: none;
+}
+
+@media (max-width: 991.98px) {
+  /* The button of the menu is the first tab of the bar. */
+  .agora-navbar .navbar-toggler {
+    display: none;
+  }
+
+  /* The top bar takes no room: its button is the first tab, the menu of a signed-in user the last one. Not hidden: the
+     menu panel which the first tab opens is inside it. Without a z-index of its own it puts what is inside it (the button of
+     the user, the menu panel) above the tab bar, not under it. */
+  .agora-navbar {
+    z-index: auto;
+    min-height: 0;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* The login of a guest: the tab Sign in replaces it. */
+  .agora-navbar-end > .d-lg-none {
+    display: none !important;
+  }
+
+  /* The button of the picture of a signed-in user, over the last tab (.agora-tabbar-me): the same place and size, inside the
+     border (1px) and the padding (0.375rem) of the bar. Its menu opens upwards. */
+  .agora-navbar-end .klogout {
+    position: fixed;
+    right: calc(max(0.75rem, 50vw - 13rem) + 0.375rem + 1px);
+    bottom: calc(0.75rem + env(safe-area-inset-bottom) + 0.375rem + 1px);
+    z-index: 1031;
+    width: calc((min(100vw - 1.5rem, 26rem) - 0.75rem - 2px) / 5);
+
+    > .btn-group,
+    > .btn-group > .dropdown-toggle {
+      width: 100%;
+    }
+
+    > .btn-group > .dropdown-toggle {
+      align-items: center;
+      justify-content: center;
+      height: 52px;
+      padding: 0;
+      background: transparent;
+      border: 0;
+      border-radius: 999px;
+
+      &::after {
+        display: none;
+      }
+
+      &:hover,
+      &:focus-visible,
+      &.show {
+        background: color-mix(in srgb, var(--agora-text) 10%, transparent);
+      }
+    }
+
+    /* Bootstrap places the dropdowns of a navbar with CSS only, under their button: here it opens above it. */
+    #nav-menu {
+      inset: auto 0 calc(100% + 0.75rem) auto;
+      max-height: calc(100dvh - 7rem);
+      overflow-y: auto;
+    }
+  }
+
+  /* A floating pill: away from the edges of the screen, see-through with a blur behind it, icons only (their labels are for
+     the screen readers), the current tab on a grey pill of its own. */
+  .agora-tabbar {
+    position: fixed;
+    left: max(0.75rem, 50vw - 13rem);
+    bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    z-index: 1030;
+    display: block;
+    padding: 0.375rem;
+    background: color-mix(in srgb, var(--agora-surface) 82%, transparent);
+    border: 1px solid var(--agora-border);
+    border-radius: 999px;
+    box-shadow: 0 8px 28px color-mix(in srgb, var(--agora-text) 14%, transparent);
+    backdrop-filter: blur(16px) saturate(1.4);
+    width: min(100vw - 1.5rem, 26rem);
+    overflow: hidden;
+    transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-duration: 0.3s;
+    transition-property: width, padding, left, bottom;
+
+    /* The width of the tabs stays the same while the bar folds (agora.js): it then shows the first one only. */
+    ul {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      width: calc(min(100vw - 1.5rem, 26rem) - 0.75rem - 2px);
+      padding: 0;
+      margin: 0;
+      list-style: none;
+      transition: margin 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    a,
+    button,
+    .agora-tabbar-me {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 52px;
+      color: var(--agora-text);
+      text-decoration: none;
+      border-radius: 999px;
+      transition: height 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+      svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      i {
+        font-size: 1.35rem;
+      }
+
+      span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        white-space: nowrap;
+        clip-path: inset(50%);
+      }
+    }
+
+    a,
+    button {
+      &:hover,
+      &:focus-visible {
+        background: color-mix(in srgb, var(--agora-text) 6%, transparent);
+      }
+
+      &[aria-current="page"] {
+        background: color-mix(in srgb, var(--agora-text) 10%, transparent);
+      }
+    }
+
+    button {
+      width: 100%;
+      padding: 0;
+      background: none;
+      border: 0;
+    }
+
+    li {
+      transition: opacity 0.2s ease, visibility 0.2s;
+    }
+
+    /* Folded: a round button of 3.25rem in the corner, its middle at the height of the round buttons of 2.75rem at 1rem from the
+       bottom which site templates often have in the other corner (back to the top): in the same units, so that both stay at
+       the same height whatever the size of the text of the device. The first tab is moved to its middle. */
+    &.is-folded {
+      bottom: 0.75rem;
+      left: 1rem;
+      width: 3.25rem;
+      padding: 0;
+
+      ul {
+        margin-inline-start: calc((3.25rem - 2px - (min(100vw - 1.5rem, 26rem) - 0.75rem - 2px) / 5) / 2);
+      }
+
+      a,
+      button {
+        height: calc(3.25rem - 2px);
+      }
+
+      li:not(:first-child) {
+        visibility: hidden;
+        opacity: 0;
+      }
+    }
+  }
+
+  .agora-navbar-end .klogout {
+    transition: opacity 0.2s ease, visibility 0.2s;
+
+    &.is-folded {
+      visibility: hidden;
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .agora-tabbar,
+    .agora-tabbar ul,
+    .agora-tabbar li,
+    .agora-tabbar a,
+    .agora-tabbar button,
+    .agora-navbar-end .klogout {
+      transition: none;
+    }
+  }
+}
+
+@media print {
+  .agora-tabbar {
+    display: none;
   }
 }

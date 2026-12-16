@@ -51,4 +51,14 @@
 @import "layoutsets/profile";
 @import "layoutsets/app";
 
+/*
+ * The tab bar of phones and tablets (navigation.scss) is fixed over the end of the page: the page keeps room for it under all of
+ * its content, the footer of the site template too.
+ */
+@media (max-width: 991.98px) {
+  body:has(#kunena.layout.agora > .agora-tabbar) {
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+  }
+}
+
 @import "custom";

@@ -100,14 +100,57 @@
     font-size: 1rem;
   }
 
-  /* The tabs (profile, forms) wrap on rows: every tab stays in sight on a phone. */
+  /* The tabs (profile, forms) wrap on rows: every tab stays in sight on a phone. As pills, without the borders of the tabs,
+     which made a grid of broken lines on two rows (and without the shadows of the tabs of the site template, Cassiopeia). */
   .nav-tabs {
     flex-wrap: wrap;
+    gap: 0.25rem;
     overflow: visible;
+    border-bottom: 0;
 
     .nav-link {
       min-height: 40px;
-      padding-inline: 0.5rem;
+      padding-inline: 0.75rem;
+      margin: 0;
+      border: 0 !important;
+      border-radius: var(--agora-radius-sm);
+      box-shadow: none;
+
+      &.active {
+        color: var(--agora-text);
+        background: var(--agora-surface-hover);
+      }
+    }
+  }
+
+  /* The last post of a topic in a list, under its title on the phones: the size of the line "Topic started" above it. */
+  .klastpostphone {
+    font-size: 0.86em;
+  }
+
+  /* The filter button of a list of topics beside the search, not alone on a row. */
+  .agora-list-actions .agora-list-search {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+  }
+
+  /* The change of the rank in a profile (moderators): open, on a row of its own, its list as wide as there is room. */
+  .agora-rank-edit[open] {
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    form {
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 100%;
+    }
+
+    .form-select {
+      flex: 1 1 12rem;
+      min-width: 0;
+      max-width: 100%;
     }
   }
 
@@ -126,13 +169,26 @@
     min-width: 0;
   }
 
-  /* The stars of a topic on their own line under the title (the title is a flex row), away from its actions. */
+  /* The title of a topic flows as text: its icon at the start of its first line (as a flex row which wraps, a long title went
+     under the icon), the stars on their own line under it. */
   .kunena-topic-item > h1 {
-    flex-wrap: wrap;
+    display: block;
+
+    > svg {
+      display: inline-block;
+      margin-inline-end: 0.35em;
+      vertical-align: -0.1em;
+    }
 
     > #krating {
-      flex-basis: 100%;
+      display: block;
     }
+  }
+
+  /* The links of the pages when there is a single page: a lone "1" (Start, Prev, Next and End are disabled then, and hidden on
+     the phones). */
+  .pagination:not(:has(> li:not(.active, .disabled))) {
+    display: none;
   }
 
   #categoryactions ul.inline > li > .btn,
@@ -202,15 +258,17 @@
       display: none;
     }
 
-    /* The date of the message on its own line, over the header. */
+    /* The date of the message on its own line, over the header, at the start of the column (a flex column). */
     > .col-md-10 > small.float-end,
     > .col-md-12 > small.float-end {
       display: block;
+      align-self: stretch;
       float: none !important;
       margin: 0 0 0.25rem;
     }
 
-    /* The name of the author is in the box above: the line "by ..." of Aurelia is not needed. */
+    /* The name and the picture of the author are in the box above: Aurelia's line of the phones with them is not needed. */
+    small.float-end .kmsg-author-phone,
     small.float-end .d-block.d-sm-none {
       display: none !important;
     }

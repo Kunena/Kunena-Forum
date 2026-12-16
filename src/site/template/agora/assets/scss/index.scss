@@ -86,6 +86,16 @@
 
 /* The categories. */
 .agora-section {
+  /* A category without subcategories: no empty box of them, nor its button to show or hide it. Two rules: a :has() cannot be
+     in another one, and a browser drops a whole rule with a selector it does not take. */
+  > .section:not(:has(tbody > tr)) {
+    display: none;
+  }
+
+  &:has(> .section):not(:has(> .section tbody > tr)) .agora-section-actions > [data-bs-toggle="collapse"] {
+    display: none;
+  }
+
   .table > tbody > tr > td {
     padding-block: 1rem;
   }

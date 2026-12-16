@@ -27,7 +27,10 @@ Only the layouts which Agora changes:
 - `page/default.php`, `page/offline.php`, `page/unauthorized.php`: the element `#kunena` gets the class `agora` and the colour
   scheme of the options (`data-bs-theme` of Bootstrap); with the scheme auto, a small script gives it the colours of the site
   template (`data-bs-theme` of the page, else its background) before the page is shown.
-- `widget/menubar/default.php`: the menu bar.
+- `widget/menubar/default.php`: the menu bar, and on phones and tablets (below the breakpoint lg) a tab bar fixed at the bottom of
+  the screen: the menu of the forum (its button leaves the top bar), the forum, the recent topics, the search and the own profile
+  (sign in for a guest). The page keeps room for it under
+  all of its content (`agora.scss`). The layout App has its own bar and replaces this layout.
 - `widget/statistics/default.php`: the statistics of the index as tiles, as on the statistics page, then the activity of
   today and yesterday, the latest member and a link to the statistics page.
 - `announcement/edit/default.php`: the form of an announcement in one card, the dates and the choices side by side.

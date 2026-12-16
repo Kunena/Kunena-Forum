@@ -77,6 +77,55 @@ document.addEventListener("DOMContentLoaded", function () {
 
 	window.addEventListener("load", watchEditors);
 
+	/* The tab bar of the small screens (navigation.scss) folds to its first tab when the page scrolls down, and opens again when
+	 * it scrolls up, near the top of the page, or when the keyboard goes into it. Not while the menu of the user is open. */
+	const tabbar = forum.querySelector(".agora-tabbar");
+
+	if (tabbar) {
+		const userMenu = forum.querySelector(".agora-navbar-end .klogout");
+		const small = window.matchMedia("(max-width: 991.98px)");
+		let lastY = window.scrollY;
+		let ticking = false;
+
+		const fold = function (folded) {
+			tabbar.classList.toggle("is-folded", folded);
+
+			if (userMenu) {
+				userMenu.classList.toggle("is-folded", folded);
+			}
+		};
+
+		const onScroll = function () {
+			ticking = false;
+
+			const y = window.scrollY;
+			const delta = y - lastY;
+
+			if (!small.matches || Math.abs(delta) < 8) {
+				return;
+			}
+
+			lastY = y;
+
+			if (y < 80 || delta < 0) {
+				fold(false);
+			} else if (!(userMenu && userMenu.querySelector(".dropdown-toggle.show"))) {
+				fold(true);
+			}
+		};
+
+		window.addEventListener("scroll", function () {
+			if (!ticking) {
+				ticking = true;
+				window.requestAnimationFrame(onScroll);
+			}
+		}, { passive: true });
+
+		tabbar.addEventListener("focusin", function () {
+			fold(false);
+		});
+	}
+
 	/* The colour scheme auto of the options follows the site template around the forum (window.kunenaAgoraTheme() of the script in
 	 * #kunena: the data-bs-theme of the page, else its background): the forum (the scheme of Bootstrap, data-bs-theme, of #kunena)
 	 * and the pop-ups which Bootstrap puts at the end of the page get the light or the dark colours, also when the site template

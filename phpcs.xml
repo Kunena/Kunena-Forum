@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<!--
+    The code style of Kunena for PHP_CodeSniffer: vendor/bin/phpcs (vendor/bin/phpcbf fixes what it can).
+    PhpStorm: Settings > PHP > Quality Tools > PHP_CodeSniffer, coding standard "Custom", this file.
+    php-cs-fixer (.php-cs-fixer.dist.php) formats the code; this ruleset checks what it does not.
+-->
+<ruleset name="Kunena">
+    <description>PSR-12 with the exceptions which Joomla requires.</description>
+
+    <file>src</file>
+    <file>tests</file>
+
+    <exclude-pattern>*/vendor/*</exclude-pattern>
+    <exclude-pattern>*/node_modules/*</exclude-pattern>
+    <!-- Code of other projects, kept as they wrote it. -->
+    <exclude-pattern>src/libraries/kunena/External/*</exclude-pattern>
+
+    <arg name="extensions" value="php"/>
+    <arg name="basepath" value="."/>
+    <arg name="parallel" value="8"/>
+    <arg value="s"/>
+
+    <rule ref="PSR12">
+        <!-- The comments and the queries are long lines on purpose; php-cs-fixer does not wrap them either. -->
+        <exclude name="Generic.Files.LineLength"/>
+        <!-- Every file of Joomla starts with \defined('_JEXEC') or die; before its class. -->
+        <exclude name="PSR1.Files.SideEffects"/>
+        <!-- The properties and methods of Joomla's classes which Kunena extends or overrides: $_db, $_tbl, _getList(),
+             _getListQuery(), _prepareDocument()... A new name gets no underscore. -->
+        <exclude name="PSR2.Classes.PropertyDeclaration.Underscore"/>
+        <exclude name="PSR2.Methods.MethodDeclaration.Underscore"/>
+    </rule>
+
+    <!-- The installer scripts: Joomla looks for the class <element>InstallerScript, in no namespace. -->
+    <rule ref="PSR1.Classes.ClassDeclaration.MissingNamespace">
+        <exclude-pattern>*/script.php</exclude-pattern>
+        <exclude-pattern>*/install.script.php</exclude-pattern>
+    </rule>
+    <rule ref="Squiz.Classes.ValidClassName.NotPascalCase">
+        <exclude-pattern>*/script.php</exclude-pattern>
+        <exclude-pattern>*/install.script.php</exclude-pattern>
+    </rule>
+
+    <!-- A test may keep its small doubles (a subclass, a stub) in its own file. -->
+    <rule ref="PSR1.Classes.ClassDeclaration.MultipleClasses">
+        <exclude-pattern>tests/*</exclude-pattern>
+    </rule>
+</ruleset>

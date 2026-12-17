@@ -51,6 +51,7 @@ the link), then uninstall.
 composer validate --no-check-all --strict
 KUNENA_TEST_JOOMLA=/path/to/joomla vendor/bin/phpunit --testsuite Unit
 vendor/bin/php-cs-fixer fix --dry-run --diff path/to/changed/File.php
+vendor/bin/phpcs path/to/changed/File.php
 ```
 
 - The unit tests need the framework of a Joomla installation in `KUNENA_TEST_JOOMLA`; without it some tests fail.
@@ -74,6 +75,8 @@ vendor/bin/php-cs-fixer fix --dry-run --diff path/to/changed/File.php
 - ESLint is not installed, and `npx` of a tool which is not in `node_modules/.bin` downloads it: check a JavaScript file with
   `node --check`.
 - Never run `php-cs-fixer fix` without `--dry-run` on files you did not change.
+- `phpcs.xml` is the ruleset of PHP_CodeSniffer (PSR-12 without the rules Joomla's names and files break); PhpStorm uses it as
+  its "Custom" coding standard. `vendor/bin/phpcs` without a path checks `src` and `tests`; run `phpcbf` only on files you changed.
 
 ## Conventions
 

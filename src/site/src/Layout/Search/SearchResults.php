@@ -16,6 +16,7 @@ namespace Kunena\Forum\Site\Layout\Search;
 \defined('_JEXEC') or die;
 
 use Exception;
+use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Event\KunenaPrepareEvent;
@@ -31,6 +32,8 @@ use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
 /**
  * KunenaLayoutSearchResults
+ *
+ * @property CMSApplicationInterface $app Set by the controller (setProperties()).
  *
  * @since   Kunena 4.0
  */

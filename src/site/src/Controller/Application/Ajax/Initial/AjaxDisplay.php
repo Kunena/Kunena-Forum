@@ -105,7 +105,7 @@ class AjaxDisplay extends KunenaControllerDisplay
     /**
      * Prepare AJAX display.
      *
-     * @return  void
+     * @return  bool|void  false: the request is refused
      *
      * @since   Kunena 6.0
      *

@@ -258,7 +258,7 @@ return new class () implements ServiceProviderInterface {
                         apcu_clear_cache();
                     }
 
-                    $db = Factory::getContainer()->get(DatabaseInterface::class);
+                    $db = $this->db;
 
                     $table = $db->getPrefix() . 'kunena_version';
 
@@ -475,7 +475,7 @@ return new class () implements ServiceProviderInterface {
                     $type    = 'package';
                     $element = 'pkg_kunena';
 
-                    $db    = Factory::getContainer()->get(DatabaseInterface::class);
+                    $db    = $this->db;
                     $query = $db->createQuery();
 
                     $query->select($db->quoteName('manifest_cache'))
@@ -520,7 +520,7 @@ return new class () implements ServiceProviderInterface {
                  */
                 public function checkRequirements($version)
                 {
-                    $db   = Factory::getContainer()->get(DatabaseInterface::class);
+                    $db   = $this->db;
                     $pass = $this->checkVersion('PHP', $this->getCleanPhpVersion());
                     $pass &= $this->checkVersion('Joomla!', JVERSION);
                     $pass &= $this->checkDbVersion($db->getVersion());
@@ -684,7 +684,7 @@ return new class () implements ServiceProviderInterface {
                 protected function checkKunena($version)
                 {
                     $app = Factory::getApplication();
-                    $db  = Factory::getContainer()->get(DatabaseInterface::class);
+                    $db  = $this->db;
 
                     // Do not install over Git repository (K1.6+).
                     if (class_exists('Kunena\Forum\Libraries\Forum\KunenaForum') && method_exists('KunenaForum', 'isDev') && KunenaForum::isDev()) {

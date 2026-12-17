@@ -49,6 +49,8 @@ use Kunena\Forum\Libraries\User\KunenaBan;
  * A task plugin.
  * {@see ExecuteTaskEvent}.
  *
+ * The methods of the tasks are called by their names in TASKS_MAP (TaskPluginTrait, through reflection): protected, so that
+ * they do not look unused.
  * @since 7.0.0
  */
 final class Kunena extends CMSPlugin implements SubscriberInterface
@@ -121,7 +123,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
      * @throws  Exception
      * @since   7.0.0
      */
-    private function removeExpiredBans(ExecuteTaskEvent $event): int
+    protected function removeExpiredBans(ExecuteTaskEvent $event): int
     {
         if (!\array_key_exists($event->getRoutineId(), self::TASKS_MAP)) {
             return Status::NO_TASK;
@@ -217,7 +219,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
      * @throws  Exception
      * @since   7.0.0
      */
-    private function purgeTrash(ExecuteTaskEvent $event): int
+    protected function purgeTrash(ExecuteTaskEvent $event): int
     {
         if (
             !ComponentHelper::isEnabled('com_kunena')
@@ -276,7 +278,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
      * @since  7.1.0
      * @throws Exception
      */
-    private function sendNotifications(ExecuteTaskEvent $event): int
+    protected function sendNotifications(ExecuteTaskEvent $event): int
     {
         if (
             !ComponentHelper::isEnabled('com_kunena')
@@ -452,7 +454,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
      * @since  7.1.0
      * @throws Exception
      */
-    private function cleanPendingAttachments(ExecuteTaskEvent $event): int
+    protected function cleanPendingAttachments(ExecuteTaskEvent $event): int
     {
         if (
             !ComponentHelper::isEnabled('com_kunena')
@@ -522,7 +524,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
      * @since  8.0.0
      * @throws Exception
      */
-    private function publishScheduledReplies(ExecuteTaskEvent $event): int
+    protected function publishScheduledReplies(ExecuteTaskEvent $event): int
     {
         if (
             !ComponentHelper::isEnabled('com_kunena')
@@ -555,7 +557,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
      *
      * @since   Kunena 8.0
      */
-    private function sendDigests(ExecuteTaskEvent $event): int
+    protected function sendDigests(ExecuteTaskEvent $event): int
     {
         if (
             !ComponentHelper::isEnabled('com_kunena')
@@ -588,7 +590,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
      * @since  7.1.0
      * @throws \Exception
      */
-    private function unsubscribeInactiveUsers(ExecuteTaskEvent $event): int
+    protected function unsubscribeInactiveUsers(ExecuteTaskEvent $event): int
     {
         if (
             !ComponentHelper::isEnabled('com_kunena')

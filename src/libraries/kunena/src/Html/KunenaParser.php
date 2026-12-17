@@ -135,6 +135,8 @@ abstract class KunenaParser
             $newstring = substr($smiley->file, -4);
 
             if ($newstring == '.svg') {
+                // Not used yet (kept with the branch below, whose reading of the size of the file may throw for a missing smiley).
+                /** @noinspection PhpObjectFieldsAreOnlyWrittenInspection */
                 $emoticon         = new stdClass();
                 $emoticon->path   = $template->getSmileyPath($smiley->file);
                 $emoticon->width  = 32;
@@ -142,6 +144,7 @@ abstract class KunenaParser
                 $emoticon->type   = 'svg';
             } else {
                 $smileyProperties = KunenaImage::getImageFileProperties($template->getSmileyPath($smiley->file));
+                /** @noinspection PhpObjectFieldsAreOnlyWrittenInspection */
                 $emoticon         = new stdClass();
                 $emoticon->path   = $template->getSmileyPath($smiley->file);
                 $emoticon->width  = $smileyProperties->width;

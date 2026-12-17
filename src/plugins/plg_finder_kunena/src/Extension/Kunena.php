@@ -661,6 +661,9 @@ final class Kunena extends Adapter implements SubscriberInterface
      * @return  Result
      * @since   Kunena 6.0
      * @throws  Exception
+     *
+     * The fields of a Result are set through its __set() (they are its elements).
+     * @noinspection PhpUndefinedFieldInspection
      */
     protected function createIndexerResult($message): Result
     {

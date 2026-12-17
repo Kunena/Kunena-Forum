@@ -61,7 +61,7 @@ class KunenaPendingAttachmentTest extends UnitTestCase
     {
         $source = Files::read('src/plugins/plg_task_kunena/src/Extension/Kunena.php');
 
-        $this->assertSame(1, preg_match('/private function cleanPendingAttachments\([^)]*\)[^{]*\{(.*?)\n    \}\n/s', $source, $m));
+        $this->assertSame(1, preg_match('/protected function cleanPendingAttachments\([^)]*\)[^{]*\{(.*?)\n    \}\n/s', $source, $m));
 
         $this->assertStringContainsString("quoteName('status') . ' = 0'", $m[1]);
         $this->assertStringContainsString("quoteName('mesid') . ' = 0'", $m[1], 'Only what was never added to a message.');

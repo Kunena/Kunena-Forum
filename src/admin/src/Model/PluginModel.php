@@ -82,6 +82,8 @@ class PluginModel extends JoomlaPluginModel
     {
         $this->resetRefusal();
 
+        // AdminModel::reorder() takes the ids as an array (it casts them); its docblock says int.
+        /** @noinspection PhpParamsInspection */
         if (parent::reorder($pks, $delta) === false) {
             $this->failWithRefusal(Text::_('JERROR_AN_ERROR_HAS_OCCURRED'));
         }

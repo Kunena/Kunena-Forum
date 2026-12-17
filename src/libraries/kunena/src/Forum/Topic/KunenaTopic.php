@@ -1871,6 +1871,8 @@ class KunenaTopic extends KunenaDatabaseObject
         } elseif ($target instanceof KunenaTopic) {
             // Move messages into another topic (original topic will always remain, either as real one or shadow)
 
+            // The same topic, also as another object with the same values (=== would only match this very object).
+            /** @noinspection PhpNonStrictObjectEqualityInspection */
             if ($target == $this) {
                 // We cannot move topic into itself
                 throw new Exception(Text::sprintf('COM_KUNENA_MODERATION_ERROR_SAME_TARGET_THREAD', $this->id, $this->id));

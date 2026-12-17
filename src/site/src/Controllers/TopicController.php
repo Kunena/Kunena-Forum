@@ -1256,6 +1256,9 @@ class TopicController extends KunenaController
             return;
         }
 
+        // The subject of the topic before this post: only a reply has one (it is put back when the reply waits for approval).
+        $topicSubject = '';
+
         if (!$this->id) {
             // Create topic
             $category = KunenaCategoryHelper::get($this->catid);
@@ -1398,7 +1401,7 @@ class TopicController extends KunenaController
 
         // A second send of the same post by the same poster within a minute is ignored (a double click). Only the text was compared:
         // another user who replied the same ("Thanks!") within the minute lost his reply. For a guest, also his name.
-        $duplicatetimewindow = $dateNowUnix - 1 * 60;
+        $duplicatetimewindow = $dateNowUnix - 60;
         $lastTopic           = $topic->getCategory()->getLastTopic();
 
         if (

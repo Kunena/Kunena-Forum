@@ -3318,6 +3318,10 @@ class KunenaMessage extends KunenaDatabaseObject
             $this->message = preg_replace_callback(
                 '/\[attachment\:' . (int) $tmpid . '\].*?\[\/attachment\]/u',
                 static function (array $match) use ($tags, &$bytesLeft): string {
+                    // The last tag of the list (none) when none of them has room.
+                    $tag    = '';
+                    $growth = -\strlen($match[0]);
+
                     foreach ($tags as $tag) {
                         $growth = \strlen($tag) - \strlen($match[0]);
 

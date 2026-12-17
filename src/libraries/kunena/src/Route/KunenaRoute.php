@@ -1238,7 +1238,7 @@ abstract class KunenaRoute
     }
 
     /**
-     * This method implements \unicode slugs instead of transliteration.
+     * This method implements Unicode slugs instead of transliteration.
      * It has taken from Joomla 1.7.3 with the difference that urls are not lower case.
      *
      * @param   string  $string  String to process

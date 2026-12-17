@@ -195,7 +195,7 @@ class KunenaUpload
             }
 
             if (strpos($contentType, 'multipart') !== false) {
-                // Older WebKit browsers didn't support multi-part in HTML5.
+                // Older WebKit browsers didn't support multipart in HTML5.
                 $exception = $this->checkUpload($_FILES['file']);
 
                 if ($exception) {

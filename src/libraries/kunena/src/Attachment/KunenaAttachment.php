@@ -1548,6 +1548,7 @@ class KunenaAttachment extends KunenaDatabaseObject
              * the start), the dots changed into "_", and the extension of the name after the last dot, which splitFilename()
              * found in the list of the allowed extensions; or the random hexadecimal name of the protection. One part of a path,
              * without a quote, a "<" or a ":" (for the taint analysis of Psalm).
+             * @noinspection PhpUndefinedClassInspection The taint kinds of Psalm 7 (url_*), which PhpStorm reads as classes.
              * @psalm-taint-escape file
              * @psalm-taint-escape ssrf
              * @psalm-taint-escape url_scheme

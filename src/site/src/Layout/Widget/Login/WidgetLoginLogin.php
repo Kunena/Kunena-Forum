@@ -65,7 +65,7 @@ class WidgetLoginLogin extends KunenaLayout
     public mixed $plglogin = null;
 
     /**
-     * Load Joomla! module into Kunena login form to have the authentication by Webauthn
+     * Load Joomla! module into Kunena login form to have the authentication by WebAuthn
      *
      * @return  void
      *

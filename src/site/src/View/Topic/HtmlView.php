@@ -472,7 +472,7 @@ class HtmlView extends KunenaView
                     $description = trim($description); // Remove trailing spaces and beginning
 
                     if ($page) {
-                        $description .= " ({$page}/{$pages})";  // Avoid the "duplicate meta description" error in google webmaster tools
+                        $description .= " ({$page}/{$pages})";  // Avoid the "duplicate meta description" error in Google webmaster tools
                     }
 
                     $this->setDescription($description);

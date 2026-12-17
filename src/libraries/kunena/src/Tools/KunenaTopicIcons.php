@@ -50,6 +50,7 @@ class KunenaTopicIcons
      *
      * The name of one folder: letters, digits, "_", "-" and "." (not at the start, so no "." and ".."), nothing which leaves the
      * folder of the sets or ends a text of the HTML (for the taint analysis of Psalm).
+     * @noinspection PhpUndefinedClassInspection The taint kinds of Psalm 7 (url_*), which PhpStorm reads as classes.
      * @psalm-taint-escape file
      * @psalm-taint-escape ssrf
      * @psalm-taint-escape html

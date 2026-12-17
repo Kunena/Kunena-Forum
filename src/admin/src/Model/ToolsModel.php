@@ -645,7 +645,7 @@ class ToolsModel extends AdminModel
     }
 
     /**
-     * Method to check the tables collation.
+     * Method to check the tables' collation.
      *
      * @return string
      *

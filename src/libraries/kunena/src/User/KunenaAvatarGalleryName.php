@@ -32,6 +32,7 @@ abstract class KunenaAvatarGalleryName
      *
      * One part of a path, never "." or "..": safe to join to the folder of the galleries; letters, digits, " ", "_", "-" and "."
      * only, so no "<", "&", quote or ":" either (for the taint analysis of Psalm).
+     * @noinspection PhpUndefinedClassInspection The taint kinds of Psalm 7 (url_*), which PhpStorm reads as classes.
      * @psalm-taint-escape file
      * @psalm-taint-escape html
      * @psalm-taint-escape has_quotes

@@ -121,7 +121,7 @@ echo $contents;
 KunenaError::cleanup();
 
 // Kunena conflicts with jot_cache, due to huge object message in app-inputs.
-// This object causes crash. so, need to cleanup app-inputs before exit here.
+// This object causes crash. so, need to clean up app-inputs before exit here.
 $app->getInput()->set('message', null);
 
 // Display profiler information.

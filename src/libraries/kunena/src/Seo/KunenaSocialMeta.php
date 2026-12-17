@@ -168,6 +168,7 @@ abstract class KunenaSocialMeta
      * @return  string|null
      *
      * A file under the folder of the site, never an address of another server nor a stream of PHP (for the taint analysis of Psalm).
+     * @noinspection PhpUndefinedClassInspection The taint kinds of Psalm 7 (url_*), which PhpStorm reads as classes.
      * @psalm-taint-escape ssrf
      * @psalm-taint-escape url_path
      * @psalm-taint-escape url_component

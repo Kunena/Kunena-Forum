@@ -496,7 +496,7 @@ final class Kunena extends Adapter implements SubscriberInterface
             return;
         }
 
-        // Add the meta-data processing instructions.
+        // Add the metadata processing instructions.
         $item->addInstruction(Indexer::META_CONTEXT, 'author');
 
         // Add the type taxonomy data.
@@ -597,7 +597,7 @@ final class Kunena extends Adapter implements SubscriberInterface
         $item = $this->createIndexerResult($message);
         unset($message);
 
-        // Why should we cleanup here? Maybe we need the instances later on?!
+        // Why should we clean up here? Maybe we need the instances later on?!
         // \Kunena\Forum\Libraries\Forum\Message\Helper::cleanup();
 
         return $item;

@@ -1803,6 +1803,7 @@ class KunenaUser
      *
      * An address of http, https, ftp or ftps: a text without one of them gets http:// (javascript:x is http://javascript:x), for
      * the taint analysis of Psalm.
+     * @noinspection PhpUndefinedClassInspection The taint kinds of Psalm 7 (url_*), which PhpStorm reads as classes.
      * @psalm-taint-escape url_scheme
      *
      * @since   Kunena 4.0

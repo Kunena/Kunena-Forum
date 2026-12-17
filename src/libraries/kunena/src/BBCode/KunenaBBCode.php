@@ -709,7 +709,7 @@ class KunenaBBCode extends BBCode
         }
 
         if ($this->config->autoEmbedYoutube && empty($this->parent->forceMinimal) && isset($params['host'])) {
-            // Convert youtube links to embedded player
+            // Convert YouTube links to embedded player
             // Also a Short and a live stream (youtube.com/shorts/..., /live/...): they stayed plain links.
             $video = KunenaMediaEmbed::youtube((string) $params['host'], (string) $params['path'], (string) $params['query']);
 
@@ -3332,6 +3332,7 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
      *
      * @return  string
      *
+     * @noinspection PhpUndefinedClassInspection The taint kinds of Psalm 7 (url_*), which PhpStorm reads as classes.
      * @psalm-taint-escape url_scheme
      * @psalm-taint-escape html
      * @psalm-taint-escape has_quotes

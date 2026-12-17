@@ -1254,7 +1254,7 @@ class KunenaTopic extends KunenaDatabaseObject
     }
 
     /**
-     * Get permament topic URL without domain.
+     * Get permanent topic URL without domain.
      *
      * If you want to add domain (for email etc), you can prepend the output with this:
      * Uri::getInstance()->toString(array('scheme', 'host', 'port'))

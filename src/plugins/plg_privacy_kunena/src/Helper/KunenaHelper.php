@@ -88,7 +88,7 @@ abstract class KunenaHelper
     }
 
     /**
-     * Function to anomynize user data in database table
+     * Function to anonymize user data in database table
      *
      * @param   string  $table     The Database Table to get the data from
      * @param   string  $field     The Table Field to match the User ID with

@@ -404,7 +404,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
                     $db->execute();
                     $processedCount += \count($processedIds);
                 } catch (ExecutionFailureException $e) {
-                    // If an error is throwed, teh error is logged and we continue
+                    // If an error is thrown, the error is logged and we continue
                     $this->logTask(Text::sprintf('PLG_TASK_SENDNOTIFICATIONSKUNENA_ERROR_UPDATING', $e->getMessage()));
 
                     // Left out of the next batches of this run, as the failed ones: they stayed "not sent", and the loop read the same rows

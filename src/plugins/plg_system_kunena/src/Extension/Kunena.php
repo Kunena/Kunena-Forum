@@ -160,7 +160,7 @@ class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
     }
 
     /**
-     * Method is called after a succesfull save of the user data
+     * Method is called after a successful save of the user data
      *
      * @param   AfterSaveEvent  $event  The event instance
      *

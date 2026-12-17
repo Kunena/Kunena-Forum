@@ -202,11 +202,11 @@ class Kunena extends PrivacyPlugin implements SubscriberInterface, DatabaseAware
 
         $anonymizedname = 'User ID ' . $user->id;
 
-        // Anomynize User name in messages
+        // Anonymize User name in messages
         KunenaHelper::anomynizeUserData('#__kunena_messages', 'userid', $user->id, 'name', $anonymizedname);
         KunenaHelper::anomynizeUserData('#__kunena_messages', 'userid', $user->id, 'ip', '');
 
-        // Anomynize User name in topics
+        // Anonymize User name in topics
         KunenaHelper::anomynizeUserData('#__kunena_topics', 'first_post_userid', $user->id, 'first_post_guest_name', $anonymizedname);
         KunenaHelper::anomynizeUserData('#__kunena_topics', 'last_post_userid', $user->id, 'last_post_guest_name', $anonymizedname);
 
@@ -228,7 +228,7 @@ class Kunena extends PrivacyPlugin implements SubscriberInterface, DatabaseAware
         KunenaHelper::deleteUserData('#__kunena_user_topics', 'user_id', $user->id);
         KunenaHelper::deleteUserData('#__kunena_user_read', 'user_id', $user->id);
 
-        // Delete miscelanious
+        // Delete miscellaneous
         KunenaHelper::deleteUserData('#__kunena_logs', 'user_id', $user->id);
         KunenaHelper::deleteUserData('#__kunena_logs', 'target_user', $user->id);
         // The topics which he rated get the rating of the other ratings, and the users whom he thanked the number of the thanks

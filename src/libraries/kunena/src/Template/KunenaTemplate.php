@@ -2298,7 +2298,7 @@ HTML;
     }
 
     /**
-     * Load fontawesome 6.x library which includes by itself for most icons the compatiblity with v5 and v4
+     * Load fontawesome 6.x library which includes by itself for most icons the compatibility with v5 and v4
      *
      * @return  void
      *

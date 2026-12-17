@@ -1505,7 +1505,7 @@ class TopicController extends KunenaController
         if (!$text) {
             // Not for a visitor and not with the private messages off: postPrivate() saves no private part then.
             if (trim($fields['private']) && $this->me->exists() && $this->config->privateMessage) {
-                // Allow empty message if private message part has been filled up by setting a timestapm to avoid the identical message error.
+                // Allow empty message if private message part has been filled up by setting a timestamp to avoid the identical message error.
                 $date             = new Date();
                 $message->message = trim($message->message) ? $message->message : "[PRIVATE={$message->userid}{$date->getTimestamp()}]";
             } else {
@@ -1740,7 +1740,7 @@ class TopicController extends KunenaController
     }
 
     /**
-     * Remove orhpaned attachments when submit (which have mesid=0).
+     * Remove orphaned attachments when submit (which have mesid=0).
      *
      * @return  void
      *
@@ -1894,7 +1894,7 @@ class TopicController extends KunenaController
      *
      * @return  boolean
      *
-     * @internal param string $usbject
+     * @internal param string $subject
      *
      * @since    Kunena 6.0
      */

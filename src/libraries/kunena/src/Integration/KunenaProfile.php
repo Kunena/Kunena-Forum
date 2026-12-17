@@ -67,7 +67,7 @@ class KunenaProfile
     }
 
     /**
-     * Function to get the active KunenaProfle instance from the integration
+     * Function to get the active KunenaProfile instance from the integration
      *
      * @return  KunenaProfile
      * @throws  Exception

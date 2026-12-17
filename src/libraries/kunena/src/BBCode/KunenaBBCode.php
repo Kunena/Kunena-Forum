@@ -172,7 +172,7 @@ class KunenaBBCode extends BBCode
 
         if (JDEBUG && $this->config->debug && KunenaForum::isDev()) {
             /*
-             * Uncomment the two lines only whne need to have the log of debug else it's way too slow
+             * Uncomment the two lines only when need to have the log of debug else it's way too slow
              *
              * $this->setDebug(true);
              * $this->setLogFile(Factory::getApplication()->get('log_path'). '/kunena.NBBC_BBCODE.php');
@@ -2271,7 +2271,7 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
      */
     public function DoList($bbcode, $action, $name, $default, $params, $content)
     {
-        // Allowed list styles, striaght from the CSS 2.1 spec.  The only prohibited
+        // Allowed list styles, straight from the CSS 2.1 spec.  The only prohibited
         // list style is that with image-based markers, which often slows down web sites.
         $list_styles    = ['1' => 'decimal', '01' => 'decimal-leading-zero', 'i' => 'lower-roman', 'I' => 'upper-roman', 'a' => 'lower-alpha', 'A' => 'upper-alpha'];
         $ci_list_styles = ['circle' => 'circle', 'disc' => 'disc', 'square' => 'square', 'greek' => 'lower-greek', 'armenian' => 'armenian', 'georgian' => 'georgian'];

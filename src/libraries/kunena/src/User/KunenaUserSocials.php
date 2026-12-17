@@ -242,7 +242,7 @@ class KunenaUserSocials
     private static ?object $providers = null;
 
     /**
-     * Add the JSON content in colum params for the current user if it's empty
+     * Add the JSON content in column params for the current user if it's empty
      *
      * @return  void
      *

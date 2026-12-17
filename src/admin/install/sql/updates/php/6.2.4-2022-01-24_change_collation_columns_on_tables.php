@@ -38,7 +38,7 @@ function kunena_624_2022_01_24_change_collation_columns_on_tables($parent)
 
     // Get collations from all Kunena tables et convert the column when needed
     foreach ($listKunenaTables as $kunenatable) {
-        // Fisrt check if the table exist
+        // First check if the table exist
         $db->setQuery("SHOW TABLES LIKE {$db->quote($kunenatable)}");
         if ($db->loadResult() == $kunenatable) {
             $query = 'SHOW FULL COLUMNS FROM ' . $db->quoteName($kunenatable);

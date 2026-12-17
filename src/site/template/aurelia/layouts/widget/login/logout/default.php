@@ -198,7 +198,7 @@ $tmpParams      = KunenaFactory::getTemplate()->params;
 
     /*
      * Note these have to be outsize the dropdown as z-index stack context is different
-     * from the parent forcing the dropsown to take over z-index calculation
+     * from the parent forcing the dropdown to take over z-index calculation
      */
     ?>
 </div>

@@ -1864,7 +1864,7 @@ class UserController extends KunenaController
     }
 
     /**
-     * Delete previoulsy uploaded avatars from filesystem
+     * Delete previously uploaded avatars from filesystem
      *
      * @param   KunenaUser   $user   KunenaUser object
      *

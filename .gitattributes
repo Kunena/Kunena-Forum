@@ -81,6 +81,7 @@
 # Files
 *.config  text eol=lf
 *.css     text eol=lf
+*.dic     text eol=lf
 *.html    text eol=lf
 *.js      text eol=lf
 *.json    text eol=lf

@@ -73,7 +73,7 @@ class MessageItem extends KunenaLayout
     public mixed $pmHasBody = null;
 
     /**
-     * Check if the guest, moderator or registred can see attachments
+     * Check if the guest, moderator or registered can see attachments
      *
      * @param   array  $attachments  Array containing KunenaAttachment object
      *

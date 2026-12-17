@@ -14,6 +14,9 @@ Kunena is a forum component for Joomla, written in PHP. This branch (`K8.0`) is 
 - `tests`: `Unit` and `Integration` (PHPUnit), `System` (Cypress). Read `tests/README.md` before adding a test.
 - `docs`: the documentation of the users and of the developers (`docs/templates`: the order in which overrides are searched,
   the module positions; `docs/development`: the plugin events, the upgrade to 8.0).
+- `dictionaries`: the words of the spell checker of PhpStorm (Settings > Editor > Natural Languages > Spelling > Custom
+  dictionaries): `joomla.dic` (Joomla and PHP), `kunena.dic` (Kunena), `kunena-legacy.dic` (misspelled names which stay: a
+  language key or a field of the configuration, used by the translations and the sites). A typo in a text is fixed, not added.
 - `build.xml` (Phing, `php build.php`): builds the install packages into `build/` (not in git). It replaces the tokens of the
   sources (`@kunenaversion@`, `@currentyear@`...): a file copied straight from `src/` into a site still has them.
 

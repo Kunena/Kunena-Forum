@@ -340,7 +340,7 @@ class TableKunenaCategories extends KunenaTable
         return true;
     }
 
-    // Check if given forum is one of its own childs
+    // Check if given forum is one of its own children
 
     /**
      * @param   integer  $id  id

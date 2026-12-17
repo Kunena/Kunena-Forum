@@ -19,7 +19,9 @@ Kunena is a forum component for Joomla, written in PHP. This branch (`K8.0`) is 
   language key or a field of the configuration, used by the translations and the sites). A typo in a text is fixed, not added.
 - `tools/phpstorm-joomla-querybuilder-sql`: a plugin of PhpStorm 2026.3 which resolves the tables and columns of the Joomla
   query builder and of the `.sql` scripts (`#__`) against the database of a data source. Install `dist/*.jar` from disk;
-  `python build.py` builds it with the `javac` of PhpStorm (its README).
+  `python build.py` builds it with the `javac` of PhpStorm (its README). Use it until PhpStorm fixes
+  [WI-86708](https://youtrack.jetbrains.com/issue/WI-86708) (the query builder methods of Joomla are no longer injected as
+  SQL, a regression of WI-48688); then uninstall it and remove the folder.
 - `build.xml` (Phing, `php build.php`): builds the install packages into `build/` (not in git). It replaces the tokens of the
   sources (`@kunenaversion@`, `@currentyear@`...): a file copied straight from `src/` into a site still has them.
 

@@ -2,8 +2,9 @@
 
 Injects SQL into the string arguments of the Joomla 4, 5 and 6 query builder, so that tables and columns resolve
 against the project's data source. A workaround for
+[WI-86708](https://youtrack.jetbrains.com/issue/WI-86708), a regression of
 [WI-48688](https://youtrack.jetbrains.com/issue/WI-48688): the query builder support of the bundled Joomla! plugin
-does not inject anything in PhpStorm 2026.3.
+does not inject anything in PhpStorm 2026.3. Use it until PhpStorm fixes WI-86708, then uninstall it.
 
 ```php
 $query = $db->createQuery()

@@ -1240,12 +1240,6 @@ class TopicController extends KunenaController
             }
         }
 
-        // Need to do to the replacement in case of VBA code is inserted without the bbcode tags [code][/code]
-        // Optimized: only perform replacement if the pattern exists in the message
-        if (strpos($fields['message'], '"",""') !== false) {
-            $fields['message'] = str_replace('"",""', '"", ""', $fields['message']);
-        }
-
         // A text which is too long is refused here (the save refuses it too), before it is parsed: that takes many times its size.
         try {
             KunenaMessage::checkLength($fields['message']);

@@ -94,4 +94,21 @@ class NbbcLexerTest extends UnitTestCase
         // A word after a parameter stays a part of the tag: only a word right after the name makes it text.
         $this->assertStringContainsString('bbcode_quote', self::html('[quote name=jane extra]hi[/quote]'));
     }
+
+    /**
+     * Code with many quotes after a [ (VBA, CSV: #9744) stays as it was written.
+     */
+    public function testCodeWithQuotesAfterABracketIsText(): void
+    {
+        $text  = 'Range("A1").Value = [x ' . str_repeat('"","",', 20000) . ' end';
+        $lexer = new BBCodeLexer($text);
+        $out   = '';
+
+        while ($lexer->nextToken() !== BBCode::BBCODE_EOI) {
+            $out .= $lexer->text;
+        }
+
+        $this->assertSame($text, $out);
+        $this->assertSame(PREG_NO_ERROR, preg_last_error());
+    }
 }

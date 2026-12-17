@@ -2248,7 +2248,7 @@ class KunenaCategory extends KunenaDatabaseObject
     }
 
     /**
-     * Are the replies hidden for guests (Please login to view the answers): the setting of the category, or when the category
+     * Are the replies hidden for guests (they are asked to log in to see the answers): the setting of the category, or when the category
      * has none (empty), the global setting of the forum.
      *
      * @return  boolean
@@ -2598,7 +2598,7 @@ class KunenaCategory extends KunenaDatabaseObject
     }
 
     /**
-     * Trash old topics in this category. Changes topic state to deleted.
+     * Trash old topics in this category: their state becomes deleted.
      *
      * @param   int    $time    time
      * @param   array  $params  params

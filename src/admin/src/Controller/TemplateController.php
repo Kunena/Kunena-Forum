@@ -137,9 +137,9 @@ class TemplateController extends FormController
         $params = $this->input->get('jform', [], 'array');
 
         if ($params['editorType'] == 'ckeditor') {
-            $editorButtons = $this->SaveCKeditorParamFile($params);
+            $editorButtons = $this->saveCKeditorParamFile($params);
         } else {
-            $editorButtons = $this->SaveSCeditorParamFile($params);
+            $editorButtons = $this->saveSCeditorParamFile($params);
         }
 
         $file = KPATH_SITE . '/template/' . $template . '/config/params.ini';
@@ -174,7 +174,7 @@ class TemplateController extends FormController
      * @throws  Exception
      * @since   Kunena 2.0
      */
-    protected function SaveCKeditorParamFile(array $params)
+    protected function saveCKeditorParamFile(array $params)
     {
         $editorButtons = [];
 
@@ -311,7 +311,7 @@ class TemplateController extends FormController
      * @throws  Exception
      * @since   Kunena 2.0
      */
-    protected function SaveSCeditorParamFile(array $params)
+    protected function saveSCeditorParamFile(array $params)
     {
         // The parameters set into the $editorButtons array should be all in lowercase
         $editorButtons = [];

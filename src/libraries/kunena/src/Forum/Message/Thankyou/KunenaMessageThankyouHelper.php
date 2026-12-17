@@ -375,7 +375,7 @@ abstract class KunenaMessageThankyouHelper
         $db = Factory::getContainer()->get('DatabaseDriver');
 
         // Update user thankyou count. A user who has no thanks any more (the last ones were on a message which is removed) gets 0:
-        // the count below only sets the users who still have thanks. Only users of Joomla get a row of the forum.
+        // the count below sets only the users with thanks left. Only users of Joomla get a row of the forum.
         $reset = $db->createQuery()
             ->update($db->quoteName('#__kunena_users'))
             ->set($db->quoteName('thankyou') . ' = 0')

@@ -377,8 +377,8 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * The toolbar of a tool of Kunena 8.0: Close is a link back to the tools (the pages have no form adminForm which the task
-     * tools.cancel would submit).
+     * The toolbar of a tool of Kunena 8.0: Close is a link back to the tools (the pages have no form adminForm to submit the
+     * cancel task of the tools).
      *
      * @return  void
      *

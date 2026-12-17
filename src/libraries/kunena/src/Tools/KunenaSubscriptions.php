@@ -89,7 +89,7 @@ class KunenaSubscriptions
             ->order('COUNT(*) DESC');
         $topTopics = (array) $db->setQuery($query, 0, self::LIMIT)->loadAssocList();
 
-        // The subscriptions of each user: to categories and to topics.
+        // The subscriptions of each user: those of categories and those of topics.
         $union = '(SELECT ' . $db->quoteName('user_id') . ' FROM ' . $db->quoteName('#__kunena_user_categories') . ' WHERE ' . $db->quoteName('subscribed') . ' > 0'
             . ' UNION ALL SELECT ' . $db->quoteName('user_id') . ' FROM ' . $db->quoteName('#__kunena_user_topics') . ' WHERE ' . $db->quoteName('subscribed') . ' > 0)';
         $query = $db->createQuery()

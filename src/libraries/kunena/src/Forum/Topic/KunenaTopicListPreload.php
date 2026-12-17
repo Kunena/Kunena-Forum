@@ -21,7 +21,7 @@ use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
 /**
- * What the lists of topics and messages of one page need, loaded together: a page with several lists (the tabs of a profile)
+ * What the lists of topics and messages of a single page need, loaded together: a page with several lists (the tabs of a profile)
  * prepares all of them first, and each list adds the users, topics and messages which it needs here instead of loading them;
  * then one query per kind loads them for all the lists (the users, the data of the reader for the topics, the tags, the last
  * messages, the new messages, the places of the messages). A list which is prepared when nothing collects loads its own, as

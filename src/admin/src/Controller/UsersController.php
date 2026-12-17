@@ -948,7 +948,7 @@ class UsersController extends KunenaController
     }
 
     /**
-     * Subscribe users to categories selected
+     * Subscribe the users to the selected categories
      *
      * @return  void
      *

@@ -28,7 +28,7 @@ use Exception;
 class KunenaSvgSanitizer
 {
     /**
-     * Clean the markup of an SVG file: scripts, event attributes, javascript: links, foreignObject and remote references are removed.
+     * Clean the markup of an SVG file: scripts, event attributes, JavaScript links, foreignObject and remote references are removed.
      *
      * @param   string  $svg  The content of the uploaded file.
      *

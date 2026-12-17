@@ -327,7 +327,7 @@ class KunenaRead
         try {
             $result = $table->store();
         } catch (Exception $e) {
-            // The mark which was not there when it was loaded was made since by another request of the user (two tabs, a double
+            // The mark which was not there when it was loaded was made in the meantime by another request of the user (two tabs, a double
             // click on the link of the first unread post): the insert was a duplicate of the key, and the page an error page.
             // The mark of this request is the newer one.
             if (!$isnew) {

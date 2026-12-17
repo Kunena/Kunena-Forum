@@ -304,8 +304,10 @@ class UserItemDisplay extends KunenaControllerDisplay
             return '';
         }
 
-        if ($avatar === '' || \in_array('..', explode('/', str_replace('\\', '/', $avatar)), true)
-            || !is_file(JPATH_SITE . '/media/kunena/avatars/' . $avatar)) {
+        if (
+            $avatar === '' || \in_array('..', explode('/', str_replace('\\', '/', $avatar)), true)
+            || !is_file(JPATH_SITE . '/media/kunena/avatars/' . $avatar)
+        ) {
             return '';
         }
 

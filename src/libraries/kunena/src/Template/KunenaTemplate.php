@@ -421,7 +421,7 @@ class KunenaTemplate
             }
         }
     }
-    
+
     /**
      * Get the name of the Joomla site template; console applications (cron tasks) have no getTemplate().
      *
@@ -433,10 +433,10 @@ class KunenaTemplate
     {
         if (method_exists($this->app, 'getTemplate')) {
             $template = $this->app->getTemplate();
-            
+
             return \is_object($template) ? (string) $template->template : (string) $template;
         }
-        
+
         try {
             $db    = Factory::getContainer()->get('DatabaseDriver');
             $query = $db->getQuery(true)
@@ -444,7 +444,7 @@ class KunenaTemplate
             ->from($db->quoteName('#__template_styles'))
             ->where($db->quoteName('client_id') . ' = 0')
             ->where($db->quoteName('home') . ' = ' . $db->quote('1'));
-            
+
             return (string) $db->setQuery($query, 0, 1)->loadResult();
         } catch (\Exception) {
             return '';
@@ -837,6 +837,7 @@ class KunenaTemplate
      *
      * @since   Kunena 6.0
      */
+    // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps -- public, called by the layouts of the templates and their overrides
     public function get_xml_icon($src, $id = 0, $style = 'src')
     {
         if (isset($src->icons)) {
@@ -864,6 +865,7 @@ class KunenaTemplate
      *
      * @since   Kunena 6.0
      */
+    // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps -- public, called by the layouts of the templates and their overrides
     public function get_xml_label($src, $id = 0, $style = 'src'): StdClass
     {
         if (isset($src->labels)) {
@@ -900,6 +902,7 @@ class KunenaTemplate
      *
      * @since      Kunena 5.0.0-Beta4
      */
+    // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps -- public, called by the layouts of the templates and their overrides
     public function get_xml_systemicon($src, $id = 0, $style = 'src'): StdClass
     {
         if (isset($src->icons)) {
@@ -1400,7 +1403,7 @@ HTML;
     }
 
     /**
-     * The heading of a page which has no heading of its own (the index of the forum, in an h1): the page heading of the active menu
+     * The heading of a page which has no heading of its own (the index of the forum, in a heading h1): the page heading of the active menu
      * item, else the title of that menu item, else the name of the board.
      *
      * @return  string
@@ -1820,7 +1823,6 @@ HTML;
             $iconurl = $this->getTopicIconPath("{$categoryIconset}/{$icon->src}", true);
 
             return '<img loading=lazy src="' . htmlspecialchars((string) $iconurl, ENT_QUOTES, 'UTF-8') . '" alt="Topic-icon" />';
-
         }
         $xmlfile = JPATH_ROOT . '/media/kunena/topic_icons/' . $categoryIconset . '/systemicons.xml';
 
@@ -1855,7 +1857,6 @@ HTML;
         $iconurl = $this->getTopicIconPath("{$categoryIconset}/system/{$icon->src}", true);
 
         return '<img loading=lazy src="' . $iconurl . '" alt="' . $icon->name . '" />';
-
     }
 
     /**

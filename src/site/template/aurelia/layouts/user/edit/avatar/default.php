@@ -45,8 +45,7 @@ $this->doc->addScriptOptions('com_kunena.avatar_delete', KunenaIcons::delete());
 
 <table class="table table-bordered table-striped">
 
-    <?php if ($this->config->allowAvatarUpload) :
-        ?>
+    <?php if ($this->config->allowAvatarUpload) : ?>
         <tr>
             <td>
                 <label for="kavatar-upload"><?php echo Text::_('COM_KUNENA_PROFILE_AVATAR_UPLOAD'); ?></label>
@@ -75,34 +74,31 @@ $this->doc->addScriptOptions('com_kunena.avatar_delete', KunenaIcons::delete());
         </tr>
     <?php endif; ?>
 
-    <?php if ($this->config->allowAvatarGallery && ($this->galleryOptions || $this->galleryImages)) :
-        ?>
+    <?php if ($this->config->allowAvatarGallery && ($this->galleryOptions || $this->galleryImages)) : ?>
         <tr>
             <td class="col-md-3">
                 <label><?php echo Text::_('COM_KUNENA_PROFILE_AVATAR_GALLERY'); ?></label>
             </td>
             <td>
 
-                <?php if ($this->galleryOptions) :
-                    ?>
+                <?php if ($this->galleryOptions) : ?>
                     <div>
                         <?php echo HTMLHelper::_(
-                        'select.genericlist',
-                        $this->galleryOptions,
-                        'gallery',
-                        '',
-                        'value',
-                        'text',
-                        $this->gallery,
-                        'avatar_gallery_select'
-                    ); ?>
+                            'select.genericlist',
+                            $this->galleryOptions,
+                            'gallery',
+                            '',
+                            'value',
+                            'text',
+                            $this->gallery,
+                            'avatar_gallery_select'
+                        ); ?>
                     </div>
                 <?php endif; ?>
 
                 <ul id="gallery_list" class="thumbnails">
 
-                    <?php foreach (($this->galleryImages ?: []) as $index => $image) :
-                        ?>
+                    <?php foreach (($this->galleryImages ?: []) as $index => $image) : ?>
                         <li class="col-md-2">
                             <input type="radio" name="avatar_gallery" id="kavatar-gallery-<?php echo (int) $index ?>"
                                    value="<?php echo htmlspecialchars("gallery/{$image}", ENT_QUOTES, 'UTF-8'); ?>"/>

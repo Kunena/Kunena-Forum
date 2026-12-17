@@ -19,8 +19,8 @@ use Joomla\CMS\Language\LanguageHelper;
 
 /**
  * The languages of Kunena on this site against English (tool "Translation check"): the texts which are missing (they show
- * in English), and the texts whose placeholders differ from English: a %s which is missing or too much shows a wrong text
- * or an error, a %s glued to a word ("door%s") shows the name in the word.
+ * in English), and the texts whose placeholders differ from English: a placeholder %s which is missing or too much shows a wrong text
+ * or an error, a placeholder %s glued to a word ("door%s") shows the name in the word.
  *
  * @since   Kunena 8.0
  */

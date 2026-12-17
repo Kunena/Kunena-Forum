@@ -209,7 +209,7 @@ abstract class KunenaMap
         $url    = trim((string) ($config->geocoderUrl ?? ''));
         $url    = $url !== '' ? $url : 'https://nominatim.openstreetmap.org/search';
 
-        // The usage policy of the public service asks for a user agent which tells who asks.
+        // The usage policy of the public service requires a user agent which names the site that sends the request.
         $contact = filter_var((string) $config->email, FILTER_VALIDATE_EMAIL) ? ' ' . $config->email : '';
         $agent   = 'Kunena Forum (' . Uri::root() . ')' . $contact;
 

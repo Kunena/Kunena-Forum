@@ -71,7 +71,7 @@ $userId    = $user->id;
 
                         foreach ($this->templates as $id => $row) :
                             $templatepublishTask = $row->published ? 'template.unpublish' : 'template.publish';
-                        ?>
+                            ?>
                             <tr>
                                 <td class="text-center">
                                     <label for="cb<?php echo $i; ?>"></label><input type="radio" id="cb<?php echo $i; ?>" name="cid[]" value="<?php echo $this->escape($row->directory); ?>" onclick="Joomla.isChecked(this.checked);" />
@@ -101,7 +101,7 @@ $userId    = $user->id;
                                     <a href="<?php echo $this->escape($row->authorUrl); ?>" target="_blank" rel="noopener noreferrer"><?php echo $this->escape($row->authorUrl); ?></a>
                                 </td>
                             </tr>
-                        <?php $i++;
+                            <?php $i++;
                         endforeach; ?>
                     </tbody>
                 </table>

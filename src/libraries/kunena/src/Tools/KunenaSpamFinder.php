@@ -77,7 +77,7 @@ class KunenaSpamFinder
     {
         $bbcode = preg_match_all('#\[url\b#i', $text);
 
-        // The addresses which are not inside an [url=...] tag already counted.
+        // The addresses which are not inside a tag [url=...] already counted.
         $plain = preg_replace('#\[url[^\]]*\].*?\[/url\]#is', ' ', $text) ?? $text;
         $plain = preg_match_all('#(?:https?://|www\.)[^\s\[\]<>"]+#i', $plain);
 

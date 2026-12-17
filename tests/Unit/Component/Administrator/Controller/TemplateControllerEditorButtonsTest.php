@@ -28,7 +28,7 @@ class TemplateControllerEditorButtonsTest extends UnitTestCase
 
     private function buttons(array $params): array
     {
-        return $this->invoke($this->bare(TemplateController::class), 'SaveSCeditorParamFile', $params);
+        return $this->invoke($this->bare(TemplateController::class), 'saveSCeditorParamFile', $params);
     }
 
     public function testAFormWithoutKeysGivesTheButtonsWhichAreNotSelectable(): void

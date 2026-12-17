@@ -715,8 +715,8 @@ class KunenaBBCode extends BBCode
             $video = KunenaMediaEmbed::youtube((string) $params['host'], (string) $params['path'], (string) $params['query']);
 
             if ($video !== null) {
-                // Always https: behind a proxy which ends the https Joomla sees http, and the browser blocks an http player in an
-                // https page. An https player works in an http page too.
+                // Always https: behind a proxy which ends the https Joomla sees http, and the browser blocks a player over HTTP in a
+                // page over HTTPS. A player over HTTPS works in a page over HTTP too.
                 return '<div class="embed-responsive embed-responsive-16by9"><iframe width="425" height="344" src="https://www.youtube-nocookie.com/embed/' . urlencode($video) . '" allowfullscreen style="border: 0"></iframe></div>';
             }
         }
@@ -2905,7 +2905,7 @@ class KunenaBBCodeLibrary extends BBCodeLibrary // phpcs:ignore PSR1.Classes.Cla
     }
 
     /**
-     * The key of a tweet in the address which loads it (task misc.tweet): only a tweet which a page of the forum shows is read from
+     * The key of a tweet in the address which loads it (the task tweet of the view misc): only a tweet which a page of the forum shows is read from
      * X, an address with another id gets nothing (else anybody could make the forum ask X for any tweet).
      *
      * @param   string  $tweetid  The id of the tweet.

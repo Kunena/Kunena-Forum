@@ -326,8 +326,8 @@ class KunenaUserMerge
     }
 
     /**
-     * Moves the rows of a keyed table: the rows of the first user whose item the second one has already are dropped, the
-     * others are moved.
+     * Moves the rows of a keyed table: a row of the first user is dropped when the second one already has a row for
+     * its item, the others are moved.
      *
      * @param   DatabaseInterface  $db      The database.
      * @param   string             $table   The table.

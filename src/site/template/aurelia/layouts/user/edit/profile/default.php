@@ -31,8 +31,7 @@ $template = KunenaTemplate::getInstance();
 
 <table class="table table-bordered table-striped table-hover">
     <tbody>
-        <?php if ($this->config->personal) :
-        ?>
+        <?php if ($this->config->personal) : ?>
             <tr>
                 <td class="col-md-3">
                     <label for="personalText">
@@ -130,7 +129,7 @@ $template = KunenaTemplate::getInstance();
             </td>
         </tr>
 
-        <?php foreach ($this->socials as $key => $social): ?>
+        <?php foreach ($this->socials as $key => $social) : ?>
             <?php
             // A website which the admin switched off is not shown.
             if (!$this->socials->isEnabled($key)) {
@@ -152,8 +151,7 @@ $template = KunenaTemplate::getInstance();
             </tr>
         <?php endforeach; ?>
 
-        <?php if ($this->config->signature) :
-        ?>
+        <?php if ($this->config->signature) : ?>
             <tr>
                 <td>
                     <label for="signature">

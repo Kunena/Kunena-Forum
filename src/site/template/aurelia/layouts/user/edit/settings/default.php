@@ -30,8 +30,7 @@ Text::script('COM_KUNENA_CLEARED');
 
 <table class="table table-bordered table-striped table-hover">
     <tbody>
-        <?php foreach ($this->settings as $field) :
-        ?>
+        <?php foreach ($this->settings as $field) : ?>
             <tr>
                 <td class="col-md-7">
                     <?php

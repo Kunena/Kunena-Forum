@@ -53,8 +53,8 @@ class CpanelModel extends AdminModel
     }
 
     /**
-     * The number of e-mails of the mail queue which wait to be sent, for the dashboard. The queue keeps the sent ones too
-     * (send = 1): they are not counted.
+     * The number of e-mails of the mail queue which wait to be sent, for the dashboard. The queue also keeps the e-mails which
+     * went out (send = 1): they are not counted.
      *
      * @return  integer
      *

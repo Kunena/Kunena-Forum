@@ -192,7 +192,7 @@ class CategoryController extends CategoriesController
             throw new RuntimeException(Text::_('COM_KUNENA_NO_ACCESS'), 403);
         }
 
-        (new AdminCategoryController())->ChkAliases();
+        (new AdminCategoryController())->chkAliases();
     }
 
     /**

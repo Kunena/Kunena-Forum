@@ -366,7 +366,6 @@ class KunenaIcons
                 }
 
                 return '<span class="' . $svgclass . '">' . KunenaSvgIcons::loadsvg('folder') . '</span>';
-
             }
             if (is_file(JPATH_SITE . '/media/kunena/core/svg/' . $categoryicon . '.svg')) {
                 return '<span class="' . $svgclass . '">' . KunenaSvgIcons::loadsvg($categoryicon) . '</span>';
@@ -380,7 +379,6 @@ class KunenaIcons
             }
 
             return '<span class="icon ' . $categoryicon . $bigicon . $svgclass . '" data-bs-toggle="tooltip" title="' . Text::_('COM_KUNENA_GEN_FORUM_NEWPOST') . '" aria-hidden="true"></span>';
-
         }
 
         if ($topicicontype == 'image') {
@@ -921,7 +919,6 @@ class KunenaIcons
             }
 
             return '<i class="fa fa-minus" aria-hidden="true"></i>';
-
         }
 
         return KunenaSvgIcons::loadsvg('minus');
@@ -1034,7 +1031,6 @@ class KunenaIcons
             }
 
             return '<i class="fa fa-plus" aria-hidden="true"></i>';
-
         }
 
         return KunenaSvgIcons::loadsvg('plus');
@@ -1092,6 +1088,7 @@ class KunenaIcons
      * @throws  Exception
      * @since   Kunena 5.0
      */
+    // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps -- public, called by the layouts of the templates and their overrides
     public static function poll_add(): string
     {
         $ktemplate     = KunenaFactory::getTemplate();
@@ -1113,6 +1110,7 @@ class KunenaIcons
      * @throws  Exception
      * @since   Kunena 5.0
      */
+    // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps -- public, called by the layouts of the templates and their overrides
     public static function poll_rem(): string
     {
         $ktemplate     = KunenaFactory::getTemplate();

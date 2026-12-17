@@ -62,8 +62,7 @@ $avatar        = KunenaFactory::getAvatarIntegration();
     <div class="tabs">
         <ul id="UserEdit" class="nav nav-tabs">
 
-            <?php foreach ($tabs as $name => $tab) :
-            ?>
+            <?php foreach ($tabs as $name => $tab) : ?>
                 <?php if ($name == 'avatar' && !$avatar instanceof KunenaAvatarKunena) : ?>
                 <?php else : ?>
                     <li class="nav-item <?php echo $tab->active ? 'active' : ''; ?>">
@@ -76,8 +75,7 @@ $avatar        = KunenaFactory::getAvatarIntegration();
         </ul>
         <div class="tab-content">
 
-            <?php foreach ($tabs as $name => $tab) :
-            ?>
+            <?php foreach ($tabs as $name => $tab) : ?>
                 <?php if ($name == 'avatar' && !$avatar instanceof KunenaAvatarKunena) : ?>
                 <?php else : ?>
                     <div class="tab-pane fade<?php echo $tab->active ? ' in active show' : ''; ?>"

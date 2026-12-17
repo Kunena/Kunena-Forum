@@ -9,7 +9,7 @@
 
 /**
  * The tweets of a page which the forum had not read from X yet: the page shows a link to each one, and the tweet is read after the
- * page (task misc.tweet) and put in the place of the link. When it cannot be read, the link stays.
+ * page (the task tweet of the view misc) and put in the place of the link. When it cannot be read, the link stays.
  */
 document.addEventListener('DOMContentLoaded', () => {
 	document.querySelectorAll('.kunena-tweet-load[data-tweet-url]').forEach((box) => {

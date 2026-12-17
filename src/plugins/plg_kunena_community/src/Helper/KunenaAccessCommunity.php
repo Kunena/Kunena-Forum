@@ -68,7 +68,7 @@ class KunenaAccessCommunity extends KunenaAccessAbstract
      * Get list of supported access types.
      *
      * List all access types you want to handle. All names must be less than 20 characters.
-     * Examples: joomla.level, mycomponent.groups, mycomponent.vipusers
+     * Examples: 'joomla.level', 'mycomponent.groups', 'mycomponent.vipusers'
      *
      * @return  array    Supported access types.
      * @since   Kunena 6.0

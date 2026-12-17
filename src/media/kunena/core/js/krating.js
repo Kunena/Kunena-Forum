@@ -10,7 +10,8 @@
 /**
  * The rating of a topic: five stars on the page of the topic (#krating), which show the rating and set the rating of the user.
  *
- *   KunenaRating.create(list, {value, max, onRate})   makes the stars in a <ul>, returns {get(), set(value)}
+ * KunenaRating.create() makes the stars in a list (<ul>) and returns an object with get() and set(). Its arguments are the
+ * list and an object of options: value, max and the callback onRate.
  *
  * The stars are a group of radio buttons for a screen reader and the keyboard: the arrows move between them (and show the rating
  * they would give), Enter or Space gives it, as a click does. The mouse shows the rating under it and puts the rating back when it

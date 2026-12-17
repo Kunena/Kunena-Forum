@@ -249,7 +249,7 @@ class MessageListingRecentDisplay extends ListDisplay
             ->find();
 
         // The Joomla content plugins of the modules between the posts (the system plugin of Kunena chooses the targets): the position of
-        // a row is its number in the list (Message/Row).
+        // a row is the number of that row in the list (Message/Row).
         foreach (array_keys((array) $this->messages) as $row) {
             WidgetModule::prepareWith((string) $row, 'message_list_rows');
         }

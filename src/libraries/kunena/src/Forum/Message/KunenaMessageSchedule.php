@@ -80,7 +80,7 @@ abstract class KunenaMessageSchedule
         $format = isset($matches[1]) ? 'Y-m-d\TH:i:s' : 'Y-m-d\TH:i';
         $date   = DateTimeImmutable::createFromFormat('!' . $format, $value, $zone);
 
-        // A date which does not exist (the 30th of February, the hour 25, an hour skipped by the summer time) is moved by PHP.
+        // A date which does not exist (a day which February does not have, the hour 25, an hour skipped by the summer time) is moved by PHP.
         if (!$date || $date->format($format) !== $value) {
             return self::INVALID;
         }

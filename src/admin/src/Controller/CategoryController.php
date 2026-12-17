@@ -659,7 +659,7 @@ class CategoryController extends KunenaController
      *
      * @since   Kunena 6.0
      */
-    public function ChkAliases(): void
+    public function chkAliases(): void
     {
         $alias = $this->app->getInput()->get('alias', null, 'string');
         $catid = $this->app->getInput()->getInt('catid', 0);

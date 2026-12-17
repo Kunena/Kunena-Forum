@@ -1,0 +1,34 @@
+<idea-plugin>
+  <id>joomla.querybuilder.sql</id>
+  <name>Joomla Query Builder SQL</name>
+  <version>0.2.0</version>
+  <idea-version since-build="263" until-build="263.*" />
+  <description><![CDATA[
+Injects SQL into the string arguments of the Joomla 4, 5 and 6 query builder
+(<code>select()</code>, <code>from()</code>, <code>where()</code>, the joins, <code>set()</code>, ...), so that
+tables and columns resolve against the project's data source, with <code>#__</code> replaced by the table prefix of
+the Joomla site configured in the Joomla! plugin.<br/>
+Also resolves the <code>#__</code> tables of the .sql scripts (install, update and uninstall SQL of an extension).<br/>
+Works around WI-48688: the query builder support of the bundled Joomla! plugin.
+]]></description>
+
+  <depends>com.intellij.modules.platform</depends>
+  <depends>com.jetbrains.php</depends>
+  <depends>com.intellij.database</depends>
+
+  <extensions defaultExtensionNs="com.intellij">
+    <multiHostInjector implementation="joomlasql.QueryBuilderSqlInjector" />
+
+    <lang.substitutor language="SQL" order="first" implementationClass="joomlasql.script.ScriptLanguageSubstitutor" />
+    <lang.parserDefinition language="JoomlaSQL" implementationClass="joomlasql.script.ScriptParserDefinition" />
+    <multiHostInjector implementation="joomlasql.script.ScriptSqlInjector" />
+  </extensions>
+
+  <actions>
+    <action id="joomlasql.SetTablePrefix" class="joomlasql.SetTablePrefixAction"
+            text="Joomla Query Builder: Set Table Prefix..."
+            description="Override the table prefix that replaces #__ in the Joomla query builder SQL">
+      <add-to-group group-id="ToolsMenu" anchor="last" />
+    </action>
+  </actions>
+</idea-plugin>

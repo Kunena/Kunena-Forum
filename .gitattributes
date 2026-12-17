@@ -83,6 +83,9 @@
 *.css     text eol=lf
 *.dic     text eol=lf
 *.html    text eol=lf
+*.java    text eol=lf
+*.py      text eol=lf
+*.jar     binary
 *.js      text eol=lf
 *.json    text eol=lf
 *.lock    text eol=lf

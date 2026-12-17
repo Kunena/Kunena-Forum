@@ -21,6 +21,8 @@ tests/System/output/screenshots
 build
 releases
 dist
+# The built plugin of PhpStorm (installed from disk, see its README)
+!tools/phpstorm-joomla-querybuilder-sql/dist/
 
 # JS/CSS Build #
 node_modules

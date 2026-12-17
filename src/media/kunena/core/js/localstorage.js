@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Check for localstarage clear button and add on click event to it when found
+    // Check for localStorage clear button and add on click event to it when found
     const clearButton = document.getElementById("clear-kunena-storage-button");
 
     // Add a click event listener

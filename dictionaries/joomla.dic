@@ -17,10 +17,16 @@ choicesjs
 chzn
 cids
 clientid
+commandfor
+Corel
 cpanel
+daea
 defaultgroup
+DivX
 emailcloak
+ETag
 etag
+evenodd
 fancybox
 ffffff
 fileinfo
@@ -106,6 +112,7 @@ pdomysql
 qtif
 qtvr
 quickicon
+radiogroup
 rawurlencode
 registerdate
 samesite
@@ -121,6 +128,8 @@ strtolower
 strtoupper
 strval
 subform
+SVGID
+svgrepo
 svgz
 urlparams
 useractivation
@@ -130,4 +139,6 @@ usergroups
 viewlevel
 viewlevels
 wysibb
+xband
 xmidymax
+xMidYMax

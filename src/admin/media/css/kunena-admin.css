@@ -1164,10 +1164,12 @@ body.com_kunena .kd [data-section="permissions"] .kd-row > .control-label {
 
 /* Below 992px the tabs of Joomla make the list of the groups as wide as the field, but do not wrap: the panel of the group
    would be pushed out of view. With the wrap it goes below the list. */
+/*noinspection CssInvalidHtmlTagReference*/
 body.com_kunena .kd [data-section="permissions"] joomla-tab[orientation="vertical"] {
   flex-wrap: wrap;
 }
 
+/*noinspection CssInvalidHtmlTagReference*/
 body.com_kunena .kd [data-section="permissions"] joomla-tab[orientation="vertical"] > joomla-tab-element {
   flex: 1 1 0;
   min-width: 0;

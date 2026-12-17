@@ -62,6 +62,7 @@ if (!$config->plainEmail) :
                 line-height: 100%;
             }
 
+            /*noinspection CssUnknownProperty*/
             table, td {
                 mso-table-lspace: 0;
                 mso-table-rspace: 0;
@@ -89,8 +90,6 @@ if (!$config->plainEmail) :
                 .container {
                     border-radius: 8px;
                     -webkit-border-radius: 8px;
-                    -moz-border-radius: 8px;
-                    -khtml-border-radius: 8px;
                 }
             }
 
@@ -190,7 +189,7 @@ if (!$config->plainEmail) :
                                        style="max-width: 240px; min-width: 120px; border-collapse: collapse; border-spacing: 0; padding: 0;">
                                     <tr>
                                         <td align="center" valign="middle"
-                                            style="padding: 12px 24px; margin: 0; text-decoration: underline; border-collapse: collapse; border-spacing: 0; border-radius: 4px; -webkit-border-radius: 4px; -moz-border-radius: 4px; -khtml-border-radius: 4px;"
+                                            style="padding: 12px 24px; margin: 0; text-decoration: underline; border-collapse: collapse; border-spacing: 0; border-radius: 4px; -webkit-border-radius: 4px;"
                                             bgcolor="#0072C6"><a target="_blank" style="text-decoration: underline;
                     color: #FFFFFF; font-family: sans-serif; font-size: 17px; font-weight: 400; line-height: 120%;"
                                                                  href="<?php echo htmlspecialchars((string) $this->messageLink, ENT_QUOTES, 'UTF-8'); ?>">

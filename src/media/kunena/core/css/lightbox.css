@@ -9,6 +9,7 @@
  * The lightbox of Kunena (js/lightbox.js): the image over a dark backdrop in every colour scheme, so the image is seen as it is.
  **/
 
+/*noinspection CssOverwrittenProperties*/
 .kunena-lightbox {
 	--kunena-lightbox-text: #f5f5f5;
 	--kunena-lightbox-muted: rgba(245, 245, 245, 0.75);

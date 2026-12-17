@@ -334,6 +334,7 @@ fileattach
 filecache
 filecontent
 filedata
+fileeditinline
 fileinput
 filemanager
 filemin
@@ -502,6 +503,7 @@ karmaup
 kattach
 kattachment
 kattachments
+kattachs
 kauthorname
 kavatar
 kavatars
@@ -936,6 +938,7 @@ plainemail
 plgkunenaeasyblog
 plgkunenaeasysocial
 plgkunenauddeim
+PlgKunenaUddeIM
 plglogin
 plgquickiconkunena
 pluginmode
@@ -951,12 +954,15 @@ polllifespan
 pollnboptions
 pollnbvotesbyuser
 polloption
+polloptions
 polloptionsid
+polloptionsID
 pollresults
 pollresultsuserslist
 pollspop
 pollsstats
 pollstatsdesc
+pollTimeBtVotes
 polltimebtvotes
 polltimetolive
 polltitle
@@ -1100,6 +1106,7 @@ rssurl
 rteheight
 rtewidth
 safefields
+Sagalaev
 sametime
 sampletext
 satus
@@ -1213,6 +1220,7 @@ statsgeneral
 statsgeneraldesc
 statslink
 statustext
+stickyandlocked
 stickymsg
 stopforumspam
 stopforumspamlisted
@@ -1335,7 +1343,9 @@ trashmenuconfirmation
 trashs
 trashusermessages
 trimlongurls
+trimLongUrlsback
 trimlongurlsback
+trimLongUrlsfront
 trimlongurlsfront
 trnprt
 tweetid

@@ -8,6 +8,8 @@
  **/
 
 /* Function used to ordering the data by clicking on column title */
+// Called by the links of the ordering of a table (Kunenagrid::sort(), href="javascript:kunenatableOrdering(...)").
+// noinspection JSUnusedGlobalSymbols
 function kunenatableOrdering(order, dir, task, form) {
 	const formElement = document.getElementById(form);
 	formElement.filter_order.value = order;

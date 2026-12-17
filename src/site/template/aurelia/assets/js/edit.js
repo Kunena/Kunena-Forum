@@ -168,7 +168,7 @@
 		// The template text of the category which was chosen last
 		let categoryTemplate = '';
 
-		if (arrayanynomousbox && arrayanynomousbox[byId('postcatid')?.value] == 1 && byId('kanonymous')) {
+		if (arrayanynomousbox && Number(arrayanynomousbox[byId('postcatid')?.value]) === 1 && byId('kanonymous')) {
 			byId('kanonymous').checked = true;
 		}
 
@@ -201,7 +201,7 @@
 
 			// The poll button: only in a category with polls, and not when the poll cannot be changed any more.
 			if (hasCkeditor()) {
-				let polls = false;
+				let polls;
 
 				if (pollEditRefused !== undefined) {
 					polls = false;
@@ -224,7 +224,7 @@
 				// Checked where the category makes the messages anonymous by default (postAnonymous), as when the form is opened
 				// in it: a category which only allows them checked the box too.
 				if (byId('kanonymous')) {
-					byId('kanonymous').checked = arrayanynomousbox[catid] == 1;
+					byId('kanonymous').checked = Number(arrayanynomousbox[catid]) === 1;
 				}
 			}
 

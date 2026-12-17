@@ -281,6 +281,7 @@ $navGroups     = array_filter($navGroups);
 
         ['input', 'change'].forEach(function (type) {
             form.addEventListener(type, function (event) {
+                // noinspection JSIncompatibleTypesComparison
                 if (event.target !== search && event.target.willValidate) {
                     changed.add(event.target);
                 }
@@ -331,6 +332,7 @@ $navGroups     = array_filter($navGroups);
 
         // Changes which are not saved yet.
         form.addEventListener('change', function (event) {
+            // noinspection JSIncompatibleTypesComparison
             if (event.target === search) {
                 return;
             }
@@ -346,6 +348,8 @@ $navGroups     = array_filter($navGroups);
         window.addEventListener('beforeunload', function (event) {
             if (dirty && !submitting && form.task.value === '') {
                 event.preventDefault();
+                // Still needed by browsers which show the warning only with a returnValue.
+                // noinspection JSDeprecatedSymbols
                 event.returnValue = Joomla.Text._('COM_KUNENA_CONFIG_UNSAVED_LEAVE');
             }
         });

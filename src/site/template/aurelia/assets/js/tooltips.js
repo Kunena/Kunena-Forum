@@ -51,7 +51,7 @@ document.addEventListener("DOMContentLoaded", function () {
 			return;
 		}
 
-		if (displayTooltips == 0) {
+		if (Number(displayTooltips) === 0) {
 			// Tooltips off: no title either.
 			element.setAttribute("data-original-title", element.title);
 			element.title = "";

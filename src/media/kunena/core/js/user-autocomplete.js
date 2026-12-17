@@ -186,6 +186,8 @@
 
 				// The Enter which confirms the characters of an input method (Japanese, Chinese, Korean) takes no name: the name is still
 				// being written. keyCode 229 catches Safari, which has already ended the composition when this keydown arrives.
+				// 229: a key of an input method (IME) whose composition is not reported by isComposing in every browser.
+				// noinspection JSDeprecatedSymbols
 				if (event.isComposing || event.keyCode === 229) {
 					return;
 				}

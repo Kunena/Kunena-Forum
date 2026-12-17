@@ -189,6 +189,8 @@
 		guards.forEach(function (guard, form) {
 			if (guard.armed && isChanged(form)) {
 				event.preventDefault();
+				// Still needed by browsers which show the warning only with a returnValue.
+				// noinspection JSDeprecatedSymbols
 				event.returnValue = '';
 			}
 		});

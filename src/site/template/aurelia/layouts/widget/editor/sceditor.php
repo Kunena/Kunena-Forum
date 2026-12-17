@@ -101,16 +101,6 @@ $this->doc->addScriptOptions('com_kunena.localstorage', $this->template->params-
 
 $template = KunenaTemplate::getInstance();
 ?>
-<script>
-    function localstorage() {
-        localStorage.getItem("copyKunenaeditor");
-    }
-
-    function localstorageremove() {
-        localStorage.removeItem("copyKunenaeditor");
-    }
-</script>
-
 <ul class="nav nav-tabs" id="myTab" role="tablist">
     <li class="nav-item" role="presentation">
         <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#message-tab" type="button" role="tab" aria-controls="message-tab" aria-selected="true"><?php echo Text::_('COM_KUNENA_MESSAGE_TAB_MESSAGE') ?></button>

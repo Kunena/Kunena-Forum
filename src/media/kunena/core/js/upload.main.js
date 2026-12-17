@@ -28,7 +28,7 @@
 	const byId = (id) => document.getElementById(id);
 	const text = (key) => Joomla.Text._(key);
 	const isCkeditor = () => Joomla.getOptions('com_kunena.ckeditor_config') !== undefined;
-	const privateMessages = () => Joomla.getOptions('com_kunena.privateMessage') == 1;
+	const privateMessages = () => Number(Joomla.getOptions('com_kunena.privateMessage')) === 1;
 
 	const show = (element, shown = true) => {
 		if (element) {

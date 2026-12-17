@@ -12,7 +12,7 @@
 document.addEventListener("DOMContentLoaded", function () {
 
 	let offcanvasElementList = [].slice.call(document.querySelectorAll('.offcanvas'))
-	let offcanvasList = offcanvasElementList.map(function (offcanvasEl) {
-	  return new bootstrap.Offcanvas(offcanvasEl)
+	offcanvasElementList.forEach(function (offcanvasEl) {
+	  bootstrap.Offcanvas.getOrCreateInstance(offcanvasEl)
 	})
 });

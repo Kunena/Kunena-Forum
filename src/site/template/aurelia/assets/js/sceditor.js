@@ -40,7 +40,7 @@
 	};
 
 	var kunenaInit = function () {
-	if (Joomla.getOptions('com_kunena.editor_type') == 'sceditor') {
+	if (Joomla.getOptions('com_kunena.editor_type') === 'sceditor') {
 		var kunenaCmd = {
 			align: ['left', 'center', 'right', 'justify'],
 			fsStr: ['xx-small', 'x-small', 'small', 'medium', 'large', 'x-large', 'xx-large'],
@@ -131,7 +131,7 @@
 				this.insert('\n[hide] ','[/hide]');
 			},
 			txtExec: ['[hide]', '[/hide]'],
-		}),
+		});
 		// End of Hidetext
 
 		// Add Confidential
@@ -141,7 +141,7 @@
 			},
 			txtExec: ['[confidential]', '[/confidential]'],
 			tooltip: Joomla.Text._('COM_KUNENA_EDITOR_CONFIDENTIAL')
-		}),
+		});
 		// End Confidential
 
 		// Add Spoiler
@@ -478,7 +478,7 @@
 					'data-kunena-vt': null
 				}
 			},
-			format: function ($element, content) {
+			format: function ($element) {
 				return '[video=' + $element.getAttribute('data-kunena-vt') + ']' + $element.getAttribute('data-kunena-vsrc') + '[/video]';
 			},
 			html: function (token, attrs, content) {
@@ -746,8 +746,7 @@
 		}
 
 		//add email for private, before inserting poll
-		var toolbar_buttons_private = '';
-		toolbar_buttons_private = toolbar_buttons.replace('emoticon','email|emoticon');
+		var toolbar_buttons_private = toolbar_buttons.replace('emoticon','email|emoticon');
 
 		// The poll button: when polls are possible (a category which allows polls, or a topic which has a poll). It is enabled
 		// or disabled while the category is chosen.
@@ -781,6 +780,8 @@
 
 		// No images pasted into the editor (like the blockimagepaste plugin of the CKEditor): the pasted images are removed.
 		sceditor.plugins.kunenapaste = function () {
+			// A signal of SCEditor: the editor calls it on its plugins.
+			// noinspection JSUnusedGlobalSymbols
 			this.signalPasteRaw = function (data) {
 				if (data.html && /<img[\s>/]/i.test(data.html)) {
 					data.html = data.html.replace(/<img[^>]*>/gi, '');
@@ -851,14 +852,14 @@
 			kunenaSubmit(true);
 		}
 
-		sceditor.instance(textarea).bind('valuechanged', function(e) {
+		sceditor.instance(textarea).bind('valuechanged', function() {
 			if (sceditor.instance(textarea).val().length > 0)
 			{
 				kunenaSubmit(true);
 			}
 
 			// Only when the other editor (the text for a private message) is empty too: it can send the message by itself.
-			if (sceditor.instance(textarea).val().length == 0 && sceditor.instance(textarea_private).val().length == 0)
+			if (sceditor.instance(textarea).val().length === 0 && sceditor.instance(textarea_private).val().length === 0)
 			{
 				kunenaSubmit(false);
 			}
@@ -894,13 +895,13 @@
 			kunenaSubmit(true);
 		}
 
-		sceditor.instance(textarea_private).bind('valuechanged', function(e) {
+		sceditor.instance(textarea_private).bind('valuechanged', function() {
 			if (sceditor.instance(textarea_private).val().length > 0)
 			{
 				kunenaSubmit(true);
 			}
 
-			if (sceditor.instance(textarea_private).val().length == 0 && sceditor.instance(textarea).val().length == 0)
+			if (sceditor.instance(textarea_private).val().length === 0 && sceditor.instance(textarea).val().length === 0)
 			{
 				kunenaSubmit(false);
 			}
@@ -989,7 +990,7 @@
 				var url = Joomla.getOptions('com_kunena.kunena_url_topic_get_mentions') + '&catid=' + encodeURIComponent(catid) + '&q=' + encodeURIComponent(query);
 
 				kunenaGetJSON(url).then(function (json) {
-					var users = [];
+					var users;
 
 					try {
 						users = typeof json === 'string' ? JSON.parse(json) : json;

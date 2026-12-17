@@ -72,6 +72,8 @@
 
 			busy = true;
 
+			// The number of the load when this one was asked: a newer one may start during the await below.
+			// noinspection UnnecessaryLocalVariableJS
 			const asked = loadNumber;
 
 			try {

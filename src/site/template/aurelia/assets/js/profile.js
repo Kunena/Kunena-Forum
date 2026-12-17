@@ -12,7 +12,7 @@
 	'use strict';
 
 	const init = () => {
-		let avatartab = false;
+		let avatartab;
 
 		try {
 			avatartab = JSON.parse(Joomla.getOptions('com_kunena.avatartab') || 'false');

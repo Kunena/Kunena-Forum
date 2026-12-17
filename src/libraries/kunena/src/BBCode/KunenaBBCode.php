@@ -711,13 +711,9 @@ class KunenaBBCode extends BBCode
             $video = KunenaMediaEmbed::youtube((string) $params['host'], (string) $params['path'], (string) $params['query']);
 
             if ($video !== null) {
-                $uri = Uri::getInstance();
-
-                if ($uri->isSSL()) {
-                    return '<div class="embed-responsive embed-responsive-16by9"><iframe width="425" height="344" src="https://www.youtube-nocookie.com/embed/' . urlencode($video) . '" allowfullscreen style="border: 0"></iframe></div>';
-                }
-
-                return '<div class="embed-responsive embed-responsive-16by9"><iframe width="425" height="344" src="http://www.youtube-nocookie.com/embed/' . urlencode($video) . '" allowfullscreen style="border: 0"></iframe></div>';
+                // Always https: behind a proxy which ends the https Joomla sees http, and the browser blocks an http player in an
+                // https page. An https player works in an http page too.
+                return '<div class="embed-responsive embed-responsive-16by9"><iframe width="425" height="344" src="https://www.youtube-nocookie.com/embed/' . urlencode($video) . '" allowfullscreen style="border: 0"></iframe></div>';
 
             }
         }
@@ -3340,7 +3336,6 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
     protected function getTweet(int $tweetid)
     {
         // Read when the page is shown for a tweet in the cache, else by the task misc.tweet after the page (tweet-load.js).
-        $uri             = Uri::getInstance();
         $consumer_key    = trim($this->config->XConsumerKey);
         $consumer_secret = trim($this->config->XConsumerSecret);
 
@@ -3406,9 +3401,9 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
             if ($response->getStatusCode() == 200) {
                 $tweet_data = json_decode((string) $response->getBody());
 
-                if ($uri->isSSL()) {
-                    $tweet_data->user->profile_image_url = $tweet_data->user->profile_image_url_https;
-                }
+                // The images are always loaded over https: the HTML is cached by the id of the tweet alone (the scheme of the first
+                // request chose it for every visitor), and behind a proxy which ends the https Joomla sees http.
+                $tweet_data->user->profile_image_url = $tweet_data->user->profile_image_url_https ?? $tweet_data->user->profile_image_url;
 
                 $tweet_data->user->profile_image_url_big = str_replace('normal', 'bigger', $tweet_data->user->profile_image_url);
 
@@ -3422,8 +3417,8 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
 
                         // We need to check to verify that the URL has the protocol, just in case
                         if (strpos($url->url, 'http') !== 0) {
-                            // Prepend http since there's no protocol
-                            $link = 'http://' . $url->url;
+                            // Prepend https since there's no protocol (the links of X are https).
+                            $link = 'https://' . $url->url;
                         } else {
                             $link = $url->url;
                         }
@@ -3449,23 +3444,9 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
                         $tweet_data->text = str_replace($media->url, '', $tweet_data->text);
 
                         if ($media->type == 'photo') {
-                            if ($uri->isSSL()) {
-                                $tweet_data->text .= '<img loading=lazy src="' . $media->media_url_https . '" alt="tweet" />';
-                            } else {
-                                $tweet_data->text .= '<img loading=lazy src="' . $media->media_url . '" alt="tweet" />';
-                            }
-                        } elseif ($media->type == 'video') {
-                            if ($uri->isSSL()) {
-                                $tweet_data->text .= '<a href="' . $media->url . '"><img loading=lazy src="' . $media->media_url_https . '" alt="tweet" /></a>';
-                            } else {
-                                $tweet_data->text .= '<a href="' . $media->url . '"><img loading=lazy src="' . $media->media_url . '" alt="tweet" /></a>';
-                            }
-                        } elseif ($media->type == 'animated_gif') {
-                            if ($uri->isSSL()) {
-                                $tweet_data->text .= '<a href="' . $media->url . '"><img loading=lazy src="' . $media->media_url_https . '" alt="tweet" /></a>';
-                            } else {
-                                $tweet_data->text .= '<a href="' . $media->url . '"><img loading=lazy src="' . $media->media_url . '" alt="tweet" /></a>';
-                            }
+                            $tweet_data->text .= '<img loading=lazy src="' . $media->media_url_https . '" alt="tweet" />';
+                        } elseif ($media->type == 'video' || $media->type == 'animated_gif') {
+                            $tweet_data->text .= '<a href="' . $media->url . '"><img loading=lazy src="' . $media->media_url_https . '" alt="tweet" /></a>';
                         }
                     }
                 }

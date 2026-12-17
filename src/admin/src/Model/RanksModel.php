@@ -17,6 +17,7 @@ namespace Kunena\Forum\Administrator\Model;
 
 use Exception;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Model\ListModel;
 use Joomla\Database\QueryInterface;
 use Kunena\Forum\Libraries\Model\KunenaListModelTrait;
@@ -113,6 +114,41 @@ class RanksModel extends ListModel
     }
 
     /**
+     * The ranks whose title is a language key, and those of them whose text has the search.
+     *
+     * @param   string  $search  The text of the search.
+     *
+     * @return  array  Two lists of ids: the ranks with a language key, and those which are found.
+     *
+     * @since   Kunena 8.0
+     */
+    private function searchTranslatedTitles(string $search): array
+    {
+        $db    = $this->getDatabase();
+        $query = $db->createQuery()
+            ->select($db->quoteName(['rankId', 'rankTitle']))
+            ->from($db->quoteName('#__kunena_ranks'));
+        $keys  = [];
+        $found = [];
+
+        foreach ($db->setQuery($query)->loadObjectList() as $rank) {
+            $text = Text::_($rank->rankTitle);
+
+            if ($text === $rank->rankTitle) {
+                continue;
+            }
+
+            $keys[] = (int) $rank->rankId;
+
+            if (mb_stripos($text, $search) !== false) {
+                $found[] = (int) $rank->rankId;
+            }
+        }
+
+        return [$keys, $found];
+    }
+
+    /**
      * @return  QueryInterface
      *
      * @since   Kunena 6.0
@@ -135,9 +171,20 @@ class RanksModel extends ListModel
         $filter = $this->getState('filter.search');
 
         if (!empty($filter)) {
-            // Searching on title doesn't work as expected because title is stored as language string
-            $title = $db->quote('%' . $db->escape($filter, true) . '%');
-            $query->where('(a.rankTitle LIKE ' . $title . ')');
+            // The titles which are a language key (the ranks of a new forum) are searched as the list shows them.
+            [$keys, $found] = $this->searchTranslatedTitles((string) $filter);
+
+            $title = 'a.rankTitle LIKE ' . $db->quote('%' . $db->escape($filter, true) . '%');
+
+            if ($keys) {
+                $title = '(' . $title . ' AND a.rankId NOT IN (' . implode(',', $keys) . '))';
+            }
+
+            if ($found) {
+                $title .= ' OR a.rankId IN (' . implode(',', $found) . ')';
+            }
+
+            $query->where('(' . $title . ')');
         }
 
         $filter = $this->getState('filter.rankSpecial');

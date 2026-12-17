@@ -117,7 +117,7 @@ class KunenaIcons
     }
 
     /**
-     * Return the attach icon
+     * Return the attachment icon
      *
      * @return  string
      *

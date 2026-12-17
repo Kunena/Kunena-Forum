@@ -191,7 +191,7 @@ class Dispatcher extends ComponentDispatcher
         if (KunenaProfiler::enabled()) {
             $kunena_profiler->stop('Total Time');
 
-            // The profiler is html: it would corrupt json, raw and feed responses. It has the queries of the page: for the staff only.
+            // The profiler is HTML: it would corrupt JSON, raw and feed responses. It has the queries of the page: for the staff only.
             if (Factory::getApplication()->getDocument()->getType() !== 'html' || !KunenaForum::showsProfiler()) {
                 return;
             }

@@ -45,7 +45,7 @@ class raw extends KunenaView
         if ($this->me->exists()) {
             $category = $this->fromModel('Category');
 
-            // The refusal is the exception of tryAuthorise() with its reason: a category has no getError() (the call was a fatal
+            // The refusal is the exception thrown by tryAuthorise() with its reason: a category has no getError() (the call was a fatal
             // error for a user who may not read the category).
             try {
                 $category->tryAuthorise('read');

@@ -1112,6 +1112,6 @@ class KunenaModelSchema extends BaseDatabaseModel
  *
  * @since   Kunena 6.0
  */
-class KunenaSchemaException extends Exception
+class KunenaSchemaException extends Exception // phpcs:ignore PSR1.Classes.ClassDeclaration.MultipleClasses
 {
 }

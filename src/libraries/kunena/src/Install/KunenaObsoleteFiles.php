@@ -75,7 +75,7 @@ class KunenaObsoleteFiles
     }
 
     /**
-     * A path of the list can only be a file inside a folder of Kunena, without a step up.
+     * A path of the list can only be a file inside a folder of Kunena, without going up a folder.
      *
      * @param   string  $path  The path, from the root of Joomla.
      *

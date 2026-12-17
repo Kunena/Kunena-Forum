@@ -99,7 +99,7 @@ class HtmlView extends BaseHtmlView
         $this->addToolbar();
         self::useScript($this);
 
-        // The check boxes and the actions of a row, as the lists of Joomla (Joomla.listItemTask).
+        // The checkboxes and the actions of a row, as the lists of Joomla (Joomla.listItemTask).
         Text::script('JLIB_HTML_PLEASE_MAKE_A_SELECTION_FROM_THE_LIST');
         $this->getDocument()->getWebAssetManager()->useScript('list-view')->useScript('multiselect');
 

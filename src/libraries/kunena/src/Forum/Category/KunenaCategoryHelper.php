@@ -1440,7 +1440,7 @@ abstract class KunenaCategoryHelper
     {
         $count = 0;
 
-        // Pre-load all items
+        // Preload all items
         $usercategories = KunenaCategoryUserHelper::getCategories($ids, $user);
 
         foreach ($usercategories as $userCategory) {

@@ -1006,7 +1006,7 @@ class KunenaAttachment extends KunenaDatabaseObject
     }
 
     /**
-     * Check if KunenaAttachment is pdf.
+     * Check if KunenaAttachment is a PDF.
      *
      * @return  boolean  True if KunenaAttachment is pdf.
      *

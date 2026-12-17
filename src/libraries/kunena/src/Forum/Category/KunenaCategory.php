@@ -2068,7 +2068,6 @@ class KunenaCategory extends KunenaDatabaseObject
             }
 
             return KunenaRoute::_('index.php?option=com_kunena&view=category&format=feed&type=' . KunenaFeedLink::type() . "&layout=feed{$params}", $xhtml);
-
         }
 
         return;
@@ -2593,7 +2592,6 @@ class KunenaCategory extends KunenaDatabaseObject
             }
 
             return Text::plural('COM_KUNENA_X_TOPICS_1', $count);
-
         }
 
         return Text::_('COM_KUNENA_X_TOPICS_0');

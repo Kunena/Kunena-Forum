@@ -15,6 +15,8 @@ namespace Kunena\Forum\Libraries\BBCode;
 
 \defined('_JEXEC') or die();
 
+// phpcs:disable PSR1.Methods.CamelCapsMethodName.NotCamelCaps -- The parser of NBBC calls the methods of the tags by the names in the list of the tags (DoQuote...).
+
 use Exception;
 use Joomla\CMS\Application\SiteApplication;
 use Joomla\CMS\Cache\CacheControllerFactoryInterface;
@@ -326,7 +328,7 @@ class KunenaBBCode extends BBCode
     public function get_title(string $url): string
     {
         // The title comes from the cache of the link cards: the other site is asked once for a week, not at every view of the topic
-        // (and at most a few times for a page). It is plain text, so it is only encoded for our html.
+        // (and at most a few times for a page). It is plain text, so it is only encoded for our HTML.
         $card = KunenaLinkPreview::get($url);
 
         return $card ? htmlspecialchars((string) $card['title'], ENT_QUOTES, 'UTF-8') : '';
@@ -648,7 +650,6 @@ class KunenaBBCode extends BBCode
                 }
 
                 return '<a href="mailto:' . $email . '">' . $email . '</a>';
-
             }
 
             // Remove http(s):// from the text
@@ -717,7 +718,6 @@ class KunenaBBCode extends BBCode
                 // Always https: behind a proxy which ends the https Joomla sees http, and the browser blocks an http player in an
                 // https page. An https player works in an http page too.
                 return '<div class="embed-responsive embed-responsive-16by9"><iframe width="425" height="344" src="https://www.youtube-nocookie.com/embed/' . urlencode($video) . '" allowfullscreen style="border: 0"></iframe></div>';
-
             }
         }
 
@@ -771,7 +771,8 @@ class KunenaBBCode extends BBCode
         }
 
         // A pasted link (not the url tag) gets a card with the title, the description and the picture of the page.
-        if ($this->config->autoLink && $this->config->linkPreview && empty($this->parent->forceMinimal) && $this->linkCards < (int) $this->config->linkPreviewMax
+        if (
+            $this->config->autoLink && $this->config->linkPreview && empty($this->parent->forceMinimal) && $this->linkCards < (int) $this->config->linkPreviewMax
             && preg_match('#^https?://#i', $url) && !preg_match('#^mailto:#i', $url)
         ) {
             $card   = KunenaLinkPreview::get($url);
@@ -832,7 +833,6 @@ class KunenaBBCode extends BBCode
             }
 
             return "<a class=\"bbcode_url\" href=\"{$url}\" target=\"_blank\">{$text}</a>";
-
         }
 
         // Auto-linking has been disabled. The address is text of the message, not HTML (it may hold a quote): where the parser
@@ -846,7 +846,7 @@ class KunenaBBCode extends BBCode
  *
  * @since   Kunena 6.0
  */
-class KunenaBBCodeLibrary extends BBCodeLibrary
+class KunenaBBCodeLibrary extends BBCodeLibrary // phpcs:ignore PSR1.Classes.ClassDeclaration.MultipleClasses
 {
     /**
      * The bearer token to get tweet data
@@ -1987,7 +1987,6 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
         }
 
         return '<a href="mailto:' . htmlspecialchars($email) . '">' . htmlspecialchars($text) . '</a>';
-
     }
 
     /**
@@ -2223,7 +2222,6 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
                 }
 
                 return $bbcode->HTMLEncode($fileurl);
-
             }
         }
 
@@ -2296,7 +2294,6 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
             }
 
             return false;
-
         }
 
         // Choose a list element (<ul> or <ol>) and a style.
@@ -2328,7 +2325,6 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
         }
 
         return "\n<$elem class=\"bbcode_list\">\n$content</$elem>\n";
-
     }
 
     /**
@@ -3012,7 +3008,6 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
             }
 
             return htmlspecialchars($params['_tag'], ENT_COMPAT, 'UTF-8') . $content . htmlspecialchars($params['_endtag'], ENT_COMPAT, 'UTF-8');
-
         }
 
         // A member may choose where the link opens, not how it looks: the class parameter of the tag is ignored. It was printed
@@ -3265,7 +3260,6 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
                 $errors = $responseItem->Errors;
 
                 throw new Exception('Render ebay item ' . $errors[0]->LongMessage);
-
             }
 
             throw new Exception('Render ebay item: the eBay API answered with HTTP status ' . $response->getStatusCode());
@@ -3484,7 +3478,6 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
             $tweet->error = Text::_('COM_KUNENA_LIB_BBCODE_X_SOCIAL_INVALID_TWEET_ID');
 
             return $tweet;
-
         }
 
         // No token (X answered without one): the same answer as a refused token, renderTweet() reads its error.

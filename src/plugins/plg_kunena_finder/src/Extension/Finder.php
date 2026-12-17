@@ -91,7 +91,7 @@ final class Finder extends CMSPlugin implements SubscriberInterface, DispatcherA
 
     /**
      * Finder before save message method
-     * Method is called right before the content is saved
+     * It is called right before the content is saved
      *
      * @param   ModelBeforeSaveEvent  $event  The event instance
      *

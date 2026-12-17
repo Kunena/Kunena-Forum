@@ -261,7 +261,7 @@ abstract class KunenaTopicTags
                 self::$topicTags[(int) $row->topic_id][(int) $row->id] = (object) ['id' => (int) $row->id, 'title' => $row->title];
             }
         } catch (Exception) {
-            // No tags is better than a broken page.
+            // Showing no tags is better than a broken page.
         }
     }
 

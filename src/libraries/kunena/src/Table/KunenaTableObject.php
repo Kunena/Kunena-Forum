@@ -36,7 +36,7 @@ use UnexpectedValueException;
 abstract class KunenaTableObject
 {
     /**
-     * Store all instances of this type by Id.
+     * Store all instances of this type by id.
      * Always override this variable in your own class!
      *
      * @var     array

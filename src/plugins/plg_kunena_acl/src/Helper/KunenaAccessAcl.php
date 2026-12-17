@@ -166,7 +166,7 @@ class KunenaAccessAcl extends KunenaAccessAbstract
     }
 
     /**
-     * The select of the ranks which are reached with posts.
+     * The query of the ranks which are reached with posts.
      *
      * @param   string  $name      Name of the field.
      * @param   int     $selected  Selected rank.

@@ -147,7 +147,7 @@ class KunenaModelInstall extends BaseDatabaseModel
     /**
      * Create a Joomla menu for the main
      * navigation tab and publish it in the Kunena module position kunena_menu.
-     * In addition it checks if there is a link to Kunena in any of the menus
+     * In addition, it checks if there is a link to Kunena in any of the menus
      * and if not, adds a forum link in the mainmenu.
      *
      * @return  void

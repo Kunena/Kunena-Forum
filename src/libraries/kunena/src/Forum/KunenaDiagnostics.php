@@ -15,6 +15,8 @@ namespace Kunena\Forum\Libraries\Forum;
 
 \defined('_JEXEC') or die();
 
+// phpcs:disable PSR1.Methods.CamelCapsMethodName.NotCamelCaps -- The methods are called by their names, built from the name of the check: 'delete_' . $function, 'fix_' . $function...
+
 use Exception;
 use Joomla\CMS\Factory;
 use Joomla\Database\Exception\ExecutionFailureException;

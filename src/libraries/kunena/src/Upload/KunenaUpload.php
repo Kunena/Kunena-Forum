@@ -388,7 +388,7 @@ class KunenaUpload
     }
 
     /**
-     * Convert into human readable format bytes to kB, MB, GB
+     * Convert into human-readable format bytes to kB, MB, GB
      *
      * @param   integer      $bytes       size in bytes
      * @param   string|null  $force_unit  a definitive unit
@@ -792,7 +792,7 @@ class KunenaUpload
             throw new RuntimeException(Text::_('COM_KUNENA_UPLOAD_ERROR_NO_FILE'), 400);
         }
 
-        // Check if file extension matches any allowed extensions (case insensitive)
+        // Check if file extension matches any allowed extensions (case-insensitive)
         foreach ($this->validExtensions as $ext) {
             $extension = StringHelper::substr($filename, -StringHelper::strlen($ext));
 
@@ -918,7 +918,7 @@ class KunenaUpload
             throw new RuntimeException(Text::_('COM_KUNENA_UPLOAD_ERROR_NOT_UPLOADED'), 500);
         }
 
-        // Check if file extension matches any allowed extensions (case insensitive)
+        // Check if file extension matches any allowed extensions (case-insensitive)
         foreach ($this->validExtensions as $ext) {
             $extension = StringHelper::substr($file->tmp_name, -StringHelper::strlen($ext));
 

@@ -181,7 +181,7 @@ class KunenaImage extends Image
     }
 
     /**
-     * Method to resize the current image. This is needed to handle gif and png with transparent background because the method resize() in Joomla\CMS\Image doesn't work with that.
+     * Method to resize the current image. This is needed to handle GIF and PNG with transparent background because the method resize() in Joomla\CMS\Image doesn't work with that.
      *
      * @param   mixed    $width        The width of the resized image in pixels or a percentage.
      * @param   mixed    $height       The height of the resized image in pixels or a percentage.

@@ -855,7 +855,7 @@ class UserController extends KunenaController
         $this->user->showOnline          = $choice('showonline', [0, 1], 1);
         $this->user->canSubscribe        = $choice('cansubscribe', [-1, 0, 1], -1);
         $this->user->userListtime        = $choice('userlisttime', [-2, -1, 0, 4, 8, 12, 24, 48, 168, 720, 8760], -2);
-        // The name of the field of the form (the keys of the request are case sensitive: displayAgeBirthdate was never sent).
+        // The name of the field of the form (the keys of the request are case-sensitive: displayAgeBirthdate was never sent).
         $this->user->displayAgeBirthdate = $choice('displayagebirthdate', [0, 1], 1);
 
         // The digest of the subscriptions: an e-mail for each post (the default) is stored as no value.
@@ -2103,7 +2103,6 @@ class UserController extends KunenaController
             $this->setRedirectBack();
 
             return;
-
         }
 
         $this->app->enqueueMessage(Text::_('COM_KUNENA_ATTACHMENTS_NO_ATTACHMENTS_SELECTED'), 'error');

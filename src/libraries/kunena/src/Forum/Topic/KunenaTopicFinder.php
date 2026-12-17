@@ -479,7 +479,7 @@ class KunenaTopicFinder extends KunenaFinder
      * Keep only the topics which are unread for the user, by the rule of the "new" indicator
      * (KunenaTopicHelper::fetchNewStatus()): the last post is not older than the "mark all read" time of the session nor
      * than the "mark all read" time of the user in the category, and the topic has a published message newer than that
-     * time and than the last visit of the user in the topic. A user who does not exist gets no topic.
+     * time and then the last visit of the user in the topic. A user who does not exist gets no topic.
      *
      * @param   KunenaUser  $user         The user.
      * @param   int         $allReadTime  The "mark all read" time of the session of the user.
@@ -545,7 +545,7 @@ class KunenaTopicFinder extends KunenaFinder
     }
 
     /**
-     * Filter topics with topics Id given.
+     * Filter topics with the given topic ids.
      *
      * @param   string  $topicsId   The list of ID of topics to filter (the strong should be like that: 1,2,3)
      *

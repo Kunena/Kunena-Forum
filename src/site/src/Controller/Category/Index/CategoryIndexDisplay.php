@@ -185,7 +185,7 @@ class CategoryIndexDisplay extends KunenaControllerDisplay
 
         $this->more[$catid] = 0;
 
-        // Cache parsed Registry objects by raw params string to avoid re-parsing identical JSON per category.
+        // Cache parsed Registry objects by raw params string to avoid reparsing identical JSON per category.
         $registryParamsCache = [];
 
         foreach ($sections as $key => $category) {

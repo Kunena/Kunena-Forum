@@ -959,7 +959,7 @@ class KunenaTopic extends KunenaDatabaseObject
 
             // A topic which was shown (not one of the trash, which its category counts no more) leaves the counters of its
             // category: the topics, the posts and the last post. They kept the deleted topic: the category still counted it and
-            // named it as its last topic, a link to a page which is gone.
+            // named it its last topic, a link to a page which is gone.
             if ((int) $this->hold === KunenaForum::PUBLISHED) {
                 KunenaCategoryHelper::recountBatch([(int) $this->category_id]);
             }
@@ -1312,7 +1312,7 @@ class KunenaTopic extends KunenaDatabaseObject
             $mesid = $this->lastread;
         }
 
-        // The short cuts count the published posts ($this->posts): not for a user who sees his own messages which wait for approval
+        // The shortcuts count the published posts ($this->posts): not for a user who sees his own messages which wait for approval
         // in the topic too (KunenaMessageHelper::getLocation() counts them), the first and the last post were on another page.
         $me = KunenaUserHelper::getMyself();
 
@@ -1325,7 +1325,7 @@ class KunenaTopic extends KunenaDatabaseObject
                 return $direction == 'asc' ? $this->posts - 1 : 0;
             }
 
-            // Any other message is counted below. A third short cut compared the id of the message with the number of the unread
+            // Any other message is counted below. A third shortcut compared the id of the message with the number of the unread
             // messages: a message whose id was that number (a young forum) opened the page of the first unread message.
         }
 

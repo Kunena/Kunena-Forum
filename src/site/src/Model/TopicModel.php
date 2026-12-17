@@ -349,7 +349,7 @@ class TopicModel extends KunenaModel
     }
 
     /**
-     * Method to auto-populate the model state.
+     * Method to populate the model state automatically.
      *
      * Note. Calling getState in this method will result in recursion.
      *

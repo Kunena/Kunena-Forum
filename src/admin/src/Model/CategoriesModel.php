@@ -577,7 +577,7 @@ class CategoriesModel extends KunenaModel
     }
 
     /**
-     * Method to auto-populate the model state.
+     * Method to populate the model state automatically.
      *
      * Note. Calling getState in this method will result in recursion.
      *
@@ -723,7 +723,7 @@ class CategoriesModel extends KunenaModel
     }
 
     /**
-     * Method to auto-populate the model state.
+     * Method to populate the model state automatically.
      *
      * This method should only be called once per instantiation and is designed
      * to be called on the first call to the getState() method unless the model

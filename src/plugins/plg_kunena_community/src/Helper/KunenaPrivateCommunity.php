@@ -83,7 +83,7 @@ class KunenaPrivateCommunity extends KunenaPrivate
     protected function getOnClick(int $userid): string
     {
         if (!$this->loaded) {
-            // PM popup requires JomSocial css to be loaded from selected template
+            // PM popup requires JomSocial CSS to be loaded from selected template
             $config   = CFactory::getConfig();
             $document = Factory::getApplication()->getDocument();
             $document->addStyleSheet('components/com_community/assets/window.css');

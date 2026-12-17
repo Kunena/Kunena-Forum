@@ -363,7 +363,6 @@ class KunenaConfig
     {
         // Check if the key exists in the protected array
         if (\array_key_exists($key, $this->config)) {
-
             // Ensure array when nothing using default value
             if (\in_array($key, ['latestCategory', 'rssExcludedCategories', 'rssIncludedCategories'])) {
                 if (!\is_array($this->config[$key])) {

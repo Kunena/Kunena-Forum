@@ -61,7 +61,7 @@ class KunenaAvatarGravatar extends KunenaAvatar
     {
         $user = KunenaFactory::getUser($user);
 
-        // The hash of the address is in the html of every page with this avatar: not for a member who hides the address (Kunena
+        // The hash of the address is in the HTML of every page with this avatar: not for a member who hides the address (Kunena
         // 7.1). An empty address gives the default image (the hash of zeros, forced).
         return GravatarUrl::build(
             GravatarPrivacy::emailForHash($user->email, $user->hideEmail),

@@ -271,7 +271,7 @@ abstract class KunenaTopicHelper
      */
     public static function favorite($ids, $value = true, $user = null): int
     {
-        // Pre-load all items
+        // Preload all items
         KunenaTopicUserHelper::getTopics($ids, $user);
         $count = 0;
 
@@ -945,7 +945,7 @@ abstract class KunenaTopicHelper
      */
     public static function subscribe($ids, $value = true, $user = null): int
     {
-        // Pre-load all items
+        // Preload all items
         // Codestyle fixes: use real url
         KunenaTopicUserHelper::getTopics($ids, $user);
         $count = 0;

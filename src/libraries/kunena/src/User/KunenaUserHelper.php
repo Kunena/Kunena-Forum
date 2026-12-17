@@ -280,7 +280,7 @@ abstract class KunenaUserHelper
     public static function getLastId(): int
     {
         // The newest member whom the forum shows: not a blocked account (a spammer whom the administrator blocked, an account which
-        // was never activated) and not a super user whom the user list hides, as the lists of the top posters. It was the last id of
+        // was never activated) and not a Super User whom the user list hides, as the lists of the top posters. It was the last id of
         // the users which the setting of the count takes, blocked accounts included.
         if (self::$_lastid === null) {
             $db    = Factory::getContainer()->get('DatabaseDriver');

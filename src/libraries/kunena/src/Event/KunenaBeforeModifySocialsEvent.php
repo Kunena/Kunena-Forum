@@ -35,7 +35,7 @@ class KunenaBeforeModifySocialsEvent extends GenericEvent implements ResultAware
     use ResultTypeStringAware;
 
     /**
-     * Getter for the socials argument.
+     * Getter for the argument socials.
      *
      * @return  array
      *
@@ -47,7 +47,7 @@ class KunenaBeforeModifySocialsEvent extends GenericEvent implements ResultAware
     }
 
     /**
-     * Setter for the socials argument.
+     * Setter for the argument socials.
      *
      * @param   array  $value  The value to set
      *

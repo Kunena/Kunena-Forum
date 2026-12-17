@@ -19,7 +19,7 @@ use Joomla\CMS\Language\Text;
 
 // [spoiler="Do not look here!"]I said so![/spoiler]
 
-// Get available in javascript topic.js the language strings
+// Get available in JavaScript topic.js the language strings
 Text::script('COM_KUNENA_LIB_BBCODE_SPOILER_HIDE');
 Text::script('COM_KUNENA_LIB_BBCODE_SPOILER_EXPAND');
 ?>

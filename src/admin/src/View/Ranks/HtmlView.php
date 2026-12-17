@@ -62,7 +62,7 @@ class HtmlView extends BaseHtmlView
         $this->activeFilters = $model->getActiveFilters();
         $this->ktemplate     = KunenaTemplate::getInstance();
 
-        // An error of the database is an exception of the model (KunenaListModelTrait): getErrors() is deprecated.
+        // An error of the database is an exception thrown by the model (KunenaListModelTrait): getErrors() is deprecated.
 
         $this->addToolbar();
 

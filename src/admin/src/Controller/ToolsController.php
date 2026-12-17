@@ -396,9 +396,9 @@ class ToolsController extends FormController
 
             $deleted = 0;
 
-            // Each account is deleted by Joomla, for who may delete it (the right to delete the users, never himself nor a super
+            // Each account is deleted by Joomla, for who may delete it (the right to delete the users, never himself nor a Super
             // user: KunenaAccountActionPolicy), as the other deletes of accounts do. The rows were deleted with SQL by any manager
-            // of the forum, a super user too, and the clean-up of the delete (of Joomla, and of the forum: his subscriptions,
+            // of the forum, a Super User too, and the clean-up of the delete (of Joomla, and of the forum: his subscriptions,
             // roles, sessions...) never ran.
             foreach ($lifeBanned as $id) {
                 if ($this->accountActionRefusal(KunenaAccountActionPolicy::REMOVE, $id) !== null) {
@@ -648,7 +648,7 @@ class ToolsController extends FormController
             $this->checkTimeout();
 
             while (1) {
-                // The topics of a batch: from the start up to and with the end, the next batch starts after it.
+                // The topics of a batch: from the start to the end, both included: the next batch starts after it.
                 $end = KunenaRecountProgress::batchEnd((int) $state->start);
 
                 switch ($state->step) {

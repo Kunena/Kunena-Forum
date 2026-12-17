@@ -22,7 +22,7 @@ use Kunena\Forum\Libraries\Tools\KunenaSettingsSnapshot;
  * The saved numbers of the settings go into the range of their fields. The fields of the numbers have a range since 8.0, and the
  * save checks every field with it: a value saved before (an edit time of an hour, an image size of 80000) blocked every save of
  * the settings, also on the options page of Joomla (the page of Kunena shows such a value at the end of the range). A value above
- * the maximum is the maximum, one below the minimum the minimum, a text in a number field is removed (the default of the field).
+ * the maximum is the maximum, one below the minimum becomes the minimum, a text in a number field is removed (the default of the field).
  *
  * @param   mixed  $parent  The installer.
  *

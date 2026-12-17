@@ -222,7 +222,7 @@ class SmiliesController extends FormController
 
         $file = $this->input->files->get('Filedata');
 
-        // A smiley is a picture: the folder of the emoticons is served by the site, and an svg or an html file with a script in
+        // A smiley is a picture: the folder of the emoticons is served by the site, and an SVG or an HTML file with a script in
         // it would run in the browser of everyone who opens it.
         $extension = strtolower(pathinfo((string) ($file['name'] ?? ''), PATHINFO_EXTENSION));
 

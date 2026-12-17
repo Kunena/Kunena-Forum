@@ -362,9 +362,8 @@ class KunenaController extends BaseController
                 // Only allow internal urls to be used.
                 if ($return && KunenaRoute::isInternal($return)) {
                     $redirect = Route::_($return, false);
-                }
-                // Otherwise return back to the referrer.
-                else {
+                } else {
+                    // Otherwise return back to the referrer.
                     $redirect = KunenaRoute::getReferrer();
                 }
 

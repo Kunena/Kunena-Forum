@@ -500,7 +500,7 @@ class Router extends RouterView
      */
     public function parse(&$segments)
     {
-        // If Kunena Forum isn't installed do nothing
+        // If Kunena Forum isn't installed, do nothing
         if (!class_exists('Kunena\Forum\Libraries\Forum\KunenaForum') || !KunenaForum::isCompatible('7.1') || !KunenaForum::installed()) {
             return [];
         }

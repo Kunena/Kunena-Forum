@@ -437,7 +437,6 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
                 throw $e;
             }
             $this->output = KunenaLayout::factory('Empty')->setOptions($this->getOptions());
-
         }
 
         KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . \get_class($this) . '::' . __FUNCTION__ . '()') : null;

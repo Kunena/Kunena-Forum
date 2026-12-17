@@ -79,7 +79,7 @@ class Kunena extends PrivacyPlugin implements SubscriberInterface, DatabaseAware
     /**
      * Performs validation to determine if the data associated with a remove information request can be processed
      *
-     * This event will not allow a super user account to be removed
+     * This event will not allow a Super User account to be removed
      *
      * @param   CanRemoveDataEvent  $event  The request event
      *

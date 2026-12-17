@@ -85,13 +85,11 @@ abstract class KunenaDatabaseObject
         // Load properties from database.
         if (!empty($this->id)) {
             $this->_exists = true;
-        }
-        // Bind properties provided as parameters.
-        elseif ($properties !== null) {
+        } elseif ($properties !== null) {
+            // Bind properties provided as parameters.
             $this->bind($properties);
-        }
-        // Initialize new object.
-        else {
+        } else {
+            // Initialize new object.
             $this->load();
         }
 

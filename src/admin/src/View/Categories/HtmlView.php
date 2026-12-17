@@ -91,7 +91,7 @@ class HtmlView extends BaseHtmlView
             $this->ordering[$item->parentid][] = $item->id;
         }
 
-        // An error of the database is an exception of the model (KunenaListModelTrait): getErrors() is deprecated.
+        // An error of the database is an exception thrown by the model (KunenaListModelTrait): getErrors() is deprecated.
 
         $this->user = Factory::getApplication()->getIdentity();
         $this->me   = KunenaUserHelper::getMyself();

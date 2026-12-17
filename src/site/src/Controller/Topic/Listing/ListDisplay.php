@@ -177,7 +177,7 @@ abstract class ListDisplay extends KunenaControllerDisplay
     }
 
     /**
-     * Prepare topics by pre-loading needed information.
+     * Prepare topics by preloading needed information.
      *
      * @param   array  $userIds  List of additional user Ids to be loaded.
      * @param   array  $mesIds   List of additional message Ids to be loaded.

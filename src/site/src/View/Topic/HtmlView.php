@@ -288,7 +288,7 @@ class HtmlView extends KunenaView
         $cat_params         = ['sections' => 1, 'catid' => 0, 'preselect' => false];
         $this->categorylist = HTMLHelper::_('kunenaforum.categorylist', 'catid', 0, $options, $cat_params, 'class="inputbox fbs" size="1" aria-label="' . Text::_('COM_KUNENA_CATEGORY') . '"', 'value', 'text');
 
-        // The refusals are the exceptions of tryAuthorise() with their reasons: a category and a topic have no getError() (the call
+        // The refusals are the exceptions thrown by tryAuthorise() with their reasons: a category and a topic have no getError() (the call
         // was a fatal error for a user who may not read them).
         $categoryDenied = $this->category->id ? $this->category->tryAuthorise('read', null, false) : null;
         $topicDenied    = $this->topic ? $this->topic->tryAuthorise('read', null, false) : null;

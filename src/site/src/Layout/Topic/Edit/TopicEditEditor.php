@@ -41,7 +41,7 @@ class TopicEditEditor extends KunenaLayout
     public mixed $ktemplate = null;
 
     /**
-     * Define javascript variables to show or disable some bbcode buttons
+     * Define JavaScript variables to show or disable some bbcode buttons
      *
      * @return  void
      *

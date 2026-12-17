@@ -180,7 +180,7 @@ class CategoryManageDisplay extends KunenaControllerDisplay
 
         $aliases = array_keys($category->getAliases());
 
-        // Build the html select list
+        // Build the HTML select list
         // make a standard yes/no list
         $yesno    = [];
         $yesno [] = HTMLHelper::_('select.option', '0', Text::_('COM_KUNENA_A_NO'));

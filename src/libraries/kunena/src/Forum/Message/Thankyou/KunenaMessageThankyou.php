@@ -214,7 +214,7 @@ class KunenaMessageThankyou
     }
 
     /**
-     * Save thank you.
+     * Save a thank you.
      *
      * @param   mixed  $user  user
      *

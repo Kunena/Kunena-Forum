@@ -21,6 +21,7 @@ use Joomla\CMS\Document\Feed\FeedImage;
 use Joomla\CMS\Document\Feed\FeedItem;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Uri\Uri;
+use Kunena\Forum\Libraries\Cache\KunenaFeedCache;
 use Kunena\Forum\Libraries\Controller\KunenaControllerDisplay;
 use Kunena\Forum\Libraries\Exception\KunenaException;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
@@ -93,6 +94,40 @@ class CategoryDisplay extends KunenaControllerDisplay
 
         $this->topics = $model->getTopics();
 
+        // The items of a member depend on his rights: only the feed of the guests, which the feed readers ask for, is kept. Only its
+        // first page in its usual length, not one copy for each number in the address.
+        if (
+            KunenaUserHelper::getMyself()->exists()
+            || (int) $model->getState('list.start') !== 0
+            || (int) $model->getState('list.limit') !== (int) $this->config->rssLimit
+        ) {
+            $this->displayTopicRows();
+        } else {
+            KunenaFeedCache::items(
+                $this->document,
+                ['category', ...array_map(KunenaFeedCache::topic(...), array_values((array) $this->topics))],
+                $this->displayTopicRows(...)
+            );
+        }
+
+        // The title, the description, the image and the link of the feed: prepareDocument() runs for the controller of a page only,
+        // which the feed is not, so the feed had the title of the menu item ("Home"), no description and the host as its link. The
+        // feed is not rendered through a view, which would load the language file of the title.
+        KunenaFactory::loadLanguage('com_kunena.views');
+        $this->prepareDocument();
+    }
+
+    /**
+     * Adds the topics to the feed.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     *
+     * @throws  Exception
+     */
+    private function displayTopicRows(): void
+    {
         // Load all the authors with one query instead of one by one.
         KunenaUserHelper::loadUsers(array_map(static fn ($topic) => \is_object($topic) ? $topic->last_post_userid : 0, (array) $this->topics));
 
@@ -119,12 +154,6 @@ class CategoryDisplay extends KunenaControllerDisplay
             // The category of the topic: the feed of a parent has the topics of its subcategories, which had the name of the parent.
             $this->createItem($title, $url, $description, $category->name, $date, $userid, $username);
         }
-
-        // The title, the description, the image and the link of the feed: prepareDocument() runs for the controller of a page only,
-        // which the feed is not, so the feed had the title of the menu item ("Home"), no description and the host as its link. The
-        // feed is not rendered through a view, which would load the language file of the title.
-        KunenaFactory::loadLanguage('com_kunena.views');
-        $this->prepareDocument();
     }
 
     /**

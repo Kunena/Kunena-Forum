@@ -16,13 +16,13 @@ namespace Kunena\Forum\Site\Controller\Application\Topics\Feed;
 \defined('_JEXEC') or die();
 
 use Exception;
-use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Date\Date;
 use Joomla\CMS\Document\Feed\FeedImage;
 use Joomla\CMS\Document\Feed\FeedItem;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Uri\Uri;
+use Kunena\Forum\Libraries\Cache\KunenaFeedCache;
 use Kunena\Forum\Libraries\Controller\KunenaControllerDisplay;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Html\KunenaGuestMedia;
@@ -84,19 +84,6 @@ class TopicsDisplay extends KunenaControllerDisplay
         }
 
         KunenaParser::$relative = false;
-        $options                = ['defaultgroup' => 'com_kunena_rss'];
-        $cache                  = Factory::getContainer()->get(CacheControllerFactoryInterface::class)->createCacheController('output', $options);
-
-        if (!$this->config->cache) {
-            $cache->setCaching(0);
-        } else {
-            if ($this->config->rssCache >= 1) {
-                $cache->setCaching(1);
-                $cache->setLifeTime($this->config->rssCache);
-            } else {
-                $cache->setCaching(0);
-            }
-        }
 
         $this->document->setGenerator($this->config->boardTitle);
 
@@ -118,13 +105,50 @@ class TopicsDisplay extends KunenaControllerDisplay
 
         if ($mode == 'topics') {
             $this->topics = $this->topicsModel->getTopics();
-            $this->displayTopicRows();
+            $this->cachedItems($mode, $this->displayTopicRows(...));
         } elseif ($mode == 'posts') {
             $this->displayPosts();
         } else {
             $this->topics = $this->topicsModel->getTopics();
-            $this->displayRecentReplies();
+            $this->cachedItems('replies', $this->displayRecentReplies(...));
         }
+    }
+
+    /**
+     * The items of the feed, from the cache when the same ones were made before (the option "Caching Interval").
+     *
+     * @param   string    $mode   The kind of the feed: topics, posts or replies.
+     * @param   callable  $build  Adds the items.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    private function cachedItems(string $mode, callable $build): void
+    {
+        // The items of a member depend on his rights (the replies, the hidden texts, the addresses): only the feed of the guests, which
+        // the feed readers ask for, is kept. Only its first page in its usual length, not one copy for each number in the address.
+        if (
+            $this->me->exists()
+            || (int) $this->topicsModel->getState('list.start') !== 0
+            || (int) $this->topicsModel->getState('list.limit') !== (int) $this->config->rssLimit
+        ) {
+            $build();
+
+            return;
+        }
+
+        $content = [$mode];
+
+        foreach ((array) $this->topics as $topic) {
+            $content[] = KunenaFeedCache::topic($topic);
+        }
+
+        foreach ((array) $this->messages as $message) {
+            $content[] = [$message->id, $message->thread, $message->subject, $message->message, $message->time, $message->userid, $message->name];
+        }
+
+        KunenaFeedCache::items($this->document, $content, $build);
     }
 
     /**
@@ -234,7 +258,7 @@ class TopicsDisplay extends KunenaControllerDisplay
 
         $this->setTitle(Text::_('COM_KUNENA_VIEW_TOPICS_POSTS_MODE_DEFAULT'));
 
-        $this->displayPostRows();
+        $this->cachedItems('posts', $this->displayPostRows(...));
     }
 
     /**

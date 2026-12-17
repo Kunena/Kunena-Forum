@@ -74,7 +74,7 @@ class KunenaAvatarComprofiler extends KunenaAvatar
      *
      * @throws Exception
      */
-    protected function _getURL(KunenaUser $user, int $sizex, int $sizey): string
+    protected function _getURL(KunenaUser $user, int $sizex, int $sizey): string // phpcs:ignore PSR2.Methods.MethodDeclaration.Underscore
     {
         $user = KunenaFactory::getUser($user);
 

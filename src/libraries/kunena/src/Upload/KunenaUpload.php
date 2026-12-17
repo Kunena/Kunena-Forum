@@ -872,10 +872,17 @@ class KunenaUpload
         $file->size = $fileInput['size'];
         $config     = KunenaFactory::getConfig();
 
+        /**
+         * The temporary file which PHP made for the upload ($_FILES): PHP chooses its tmp_name, a request can not (it gives the
+         * name, which is checked apart). For the taint analysis of Psalm, which takes all of $_FILES as text of the user.
+         * @psalm-taint-escape input
+         */
+        $tmpName = (string) $fileInput['tmp_name'];
+
         if ($type != 'attachment' && $config->attachmentUtf8) {
-            $file->tmp_name = $fileInput['tmp_name'];
+            $file->tmp_name = $tmpName;
         } else {
-            $pathInfo       = pathinfo($fileInput['tmp_name']);
+            $pathInfo       = pathinfo($tmpName);
             $file->tmp_name = $pathInfo['dirname'] . '/' . File::makeSafe($pathInfo['basename']);
         }
 

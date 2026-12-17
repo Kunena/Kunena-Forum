@@ -24,7 +24,7 @@ use Joomla\Database\Exception\ExecutionFailureException;
  *
  * @since Kunena 6.0
  */
-class plgSystemKunenaInstallerScript extends InstallerScript
+class plgSystemKunenaInstallerScript extends InstallerScript // phpcs:ignore PSR1.Classes.ClassDeclaration.MissingNamespace, Squiz.Classes.ValidClassName.NotPascalCase
 {
     /**
      * The extension name. This should be set in the installer script.

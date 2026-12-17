@@ -1108,6 +1108,7 @@ class HtmlView extends KunenaView
                 $this->thankyou_delete = '';
 
                 foreach ($loaded_users as $userid => $user) {
+                    $userid          = (int) $userid;
                     $thankyou_delete = $canUnthankyou === true ? ' <a data-bs-toggle="tooltip" title="' . Text::_('COM_KUNENA_BUTTON_THANKYOU_REMOVE_LONG') . '" href="'
                         . KunenaRoute::_(\sprintf($task, "unthankyou&userid={$userid}")) . '"><img loading=lazy src="' . $this->ktemplate->getImagePath('icons/publish_x.png') . '" data-bs-toggle="tooltip" title="" alt="" /></a>' : '';
                     $thankyou[]      = $loaded_users[$userid]->getLink() . $thankyou_delete;

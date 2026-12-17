@@ -512,22 +512,21 @@ abstract class KunenaDigest
         try {
             $config = KunenaFactory::getConfig();
             $base   = rtrim(KunenaRoute::siteHost(), '/');
-            $escape = static fn (string $text): string => htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
             $count  = array_sum(array_map('count', $topics));
-            $body   = '<p>' . Text::plural('COM_KUNENA_DIGEST_INTRO', $count, $escape((string) $config->boardTitle)) . '</p>';
+            $body   = '<p>' . Text::plural('COM_KUNENA_DIGEST_INTRO', $count, self::escape((string) $config->boardTitle)) . '</p>';
 
             foreach ($topics as $list) {
                 $topic = $list[0]->getTopic();
                 $body .= '<h2 style="font-size:1.1em;margin:1.2em 0 .4em">'
-                    . '<a href="' . $escape(KunenaEmail::utm($base . $list[0]->getPermaUrl(null, false))) . '">' . $escape((string) $topic->subject) . '</a></h2><ul>';
+                    . '<a href="' . self::escape(KunenaEmail::utm($base . $list[0]->getPermaUrl(null, false))) . '">' . self::escape((string) $topic->subject) . '</a></h2><ul>';
 
                 foreach ($list as $message) {
-                    $body .= '<li><strong>' . $escape((string) $message->getAuthor()->getName('', false)) . '</strong> &middot; '
-                        . $escape($message->getTime()->toKunena('datetime', $timezone)) . '<br>'
+                    $body .= '<li><strong>' . self::escape((string) $message->getAuthor()->getName('', false)) . '</strong> &middot; '
+                        . self::escape($message->getTime()->toKunena('datetime', $timezone)) . '<br>'
                         // The text of the post only with "Include post contents" (mailFull), as the e-mails of the subscriptions: the
                         // digest had a part of it with the option off.
-                        . ($config->mailFull ? $escape((string) mb_substr(trim(preg_replace('/\s+/', ' ', strip_tags(KunenaParser::stripBBCode((string) $message->message, 0, false)))), 0, 200, 'UTF-8')) : '')
-                        . ' <a href="' . $escape(KunenaEmail::utm($base . $message->getPermaUrl(null, false))) . '">' . Text::_('COM_KUNENA_DIGEST_READ') . '</a></li>';
+                        . ($config->mailFull ? self::escape((string) mb_substr(trim(preg_replace('/\s+/', ' ', strip_tags(KunenaParser::stripBBCode((string) $message->message, 0, false)))), 0, 200, 'UTF-8')) : '')
+                        . ' <a href="' . self::escape(KunenaEmail::utm($base . $message->getPermaUrl(null, false))) . '">' . Text::_('COM_KUNENA_DIGEST_READ') . '</a></li>';
                 }
 
                 $body .= '</ul>';
@@ -539,7 +538,7 @@ abstract class KunenaDigest
 
             $body .= '<p style="font-size:.9em;color:#666">' . Text::sprintf(
                 'COM_KUNENA_DIGEST_FOOTER',
-                '<a href="' . $escape($base . KunenaRoute::_('index.php?option=com_kunena&view=user&layout=edit', false)) . '">' . Text::_('COM_KUNENA_DIGEST_SETTINGS') . '</a>'
+                '<a href="' . self::escape($base . KunenaRoute::_('index.php?option=com_kunena&view=user&layout=edit', false)) . '">' . Text::_('COM_KUNENA_DIGEST_SETTINGS') . '</a>'
             ) . '</p>';
 
             try {
@@ -560,6 +559,23 @@ abstract class KunenaDigest
                 KunenaFactory::loadLanguageMail('com_kunena.libraries', 'admin', $currentLanguage);
             }
         }
+    }
+
+    /**
+     * A text for the HTML of the e-mail, the quotes too (in an attribute).
+     *
+     * @param   string  $text  The text.
+     *
+     * @return  string
+     *
+     * Each call keeps the taints of its own text (the subject of a topic does not reach the addresses of the links).
+     * @psalm-taint-specialize
+     *
+     * @since   Kunena 8.0
+     */
+    private static function escape(string $text): string
+    {
+        return htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
     }
 
     /**

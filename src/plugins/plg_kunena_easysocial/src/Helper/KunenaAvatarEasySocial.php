@@ -92,7 +92,7 @@ class KunenaAvatarEasySocial extends KunenaAvatar
      *
      * @since   Kunena 5.0
      */
-    protected function _getURL(KunenaUser $user, int $sizex, int $sizey): string
+    protected function _getURL(KunenaUser $user, int $sizex, int $sizey): string // phpcs:ignore PSR2.Methods.MethodDeclaration.Underscore
     {
         $user = KunenaFactory::getUser($user);
 

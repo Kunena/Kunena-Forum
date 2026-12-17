@@ -62,7 +62,7 @@ class KunenaAvatarEasyblog extends KunenaAvatar
      *
      * @throws Exception
      */
-    protected function _getURL(KunenaUser $user, int $sizex, int $sizey): string
+    protected function _getURL(KunenaUser $user, int $sizex, int $sizey): string // phpcs:ignore PSR2.Methods.MethodDeclaration.Underscore
     {
         if (!$user->userid == 0) {
             $user   = KunenaFactory::getUser($user->userid);

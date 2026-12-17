@@ -48,13 +48,24 @@ class KunenaTopicIcons
      *
      * @return  string
      *
+     * The name of one folder: letters, digits, "_", "-" and "." (not at the start, so no "." and ".."), nothing which leaves the
+     * folder of the sets or ends a text of the HTML (for the taint analysis of Psalm).
+     * @psalm-taint-escape file
+     * @psalm-taint-escape ssrf
+     * @psalm-taint-escape html
+     * @psalm-taint-escape has_quotes
+     * @psalm-taint-escape url_scheme
+     * @psalm-taint-escape url_path
+     * @psalm-taint-escape url_component
+     *
      * @since   Kunena 8.0
      */
     public static function setName(?string $iconset): string
     {
         $name = trim((string) $iconset, " /\\");
 
-        return preg_match('/^[\w.\-]+$/', $name) ? $name : 'default';
+        // A dot at the start is no set: ".." was the folder above the sets.
+        return preg_match('/^\w[\w.\-]*$/D', $name) ? $name : 'default';
     }
 
     /**

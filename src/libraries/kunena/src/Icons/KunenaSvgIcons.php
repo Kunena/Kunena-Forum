@@ -16,6 +16,7 @@ namespace Kunena\Forum\Libraries\Icons;
 \defined('_JEXEC') or die();
 
 use DOMDocument;
+use Kunena\Forum\Libraries\Tools\KunenaTopicIcons;
 
 /**
  * Class KunenaSvgIcons
@@ -68,6 +69,9 @@ class KunenaSvgIcons
      */
     private static function read(string $svgname, string $group, string $iconset): string
     {
+        // The name of one folder of the icon sets, as a category keeps it ("/default" of the old versions is "default").
+        $iconset = KunenaTopicIcons::setName($iconset);
+
         if ($group == 'default') {
             $file = JPATH_SITE . '/media/kunena/core/svg/' . $svgname;
         } elseif ($group == 'social') {

@@ -265,13 +265,17 @@ class AttachmentDisplay extends KunenaControllerDisplay
 
     /**
      * The name of the file in the header Content-Disposition. The name of the upload can have any character: a quote in it
-     * ended the name, and the rest became a second name (filename*), which the browsers take before the first one.
+     * ended the name, and the rest became a second name (filename*), which the browsers take before the first one. Only the
+     * printable ASCII characters stay in the first name and the second one is encoded: the result has no line break (Psalm:
+     * escaped for a header).
      *
      * @param   string  $name  The name of the file.
      *
      * @return  string  filename="..." in ASCII and filename*=UTF-8''... with the whole name.
      *
      * @since   Kunena 8.0
+     *
+     * @psalm-taint-escape header
      */
     public static function dispositionName(string $name): string
     {

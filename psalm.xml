@@ -104,6 +104,9 @@
         <ParadoxicalCondition>
             <errorLevel type="suppress">
                 <file name="src/site/template/aurelia/template.php" />
+                <!-- category.php and user.php of these layout sets require default.php after their own check of _JEXEC. -->
+                <file name="src/site/template/agora/layoutsets/cards/layouts/topic/row/default.php" />
+                <file name="src/site/template/agora/layoutsets/dense/layouts/topic/row/default.php" />
             </errorLevel>
         </ParadoxicalCondition>
         <!-- Reported on the DateTime of PHP which KunenaDate extends (through Date of Joomla); Kunena does not override these. -->
@@ -127,6 +130,24 @@
                 <file name="src/site/src/Controller/Application/Category/Raw/CategoryDisplay.php" />
                 <!-- The tools answer the AJAX of the recount in JSON; the other texts of the file are escaped. -->
                 <file name="src/admin/src/Controller/ToolsController.php" />
+                <!-- The raw views answer in JSON too; the tweet is the HTML which renderTweet() builds for the page. -->
+                <file name="src/site/src/Controllers/MiscController.php" />
+                <file name="src/site/src/View/Category/view.raw.php" />
+                <file name="src/site/src/View/Topic/view.raw.php" />
+                <!-- The plain-text body of the notification e-mails (the else of plainEmail): not HTML; the HTML branch of these
+                     files escapes the names. -->
+                <file name="src/site/template/aurelia/layouts/email/subscription/default.php" />
+                <file name="src/site/template/aurelia/layouts/email/subscription/moderator.php" />
+                <file name="src/site/template/system/layouts/email/subscription/default.php" />
+                <file name="src/site/template/system/layouts/email/subscription/moderator.php" />
+                <!-- The HTML of a layout: KunenaBase::set() writes the property whose name it gets, so Psalm gives every value
+                     given to a layout to all its properties ($after, $foundPaths...); the layout files escape what they print. -->
+                <file name="src/libraries/kunena/src/View/KunenaView.php" />
+                <!-- The same in these layouts, which echo other layouts: Psalm follows no escape through __toString(). -->
+                <file name="src/admin/tmpl/layouts/pagination/footer/default.php" />
+                <file name="src/site/template/aurelia/layouts/message/item/default.php" />
+                <file name="src/site/template/aurelia/layouts/message/item/bottom/default.php" />
+                <file name="src/site/template/aurelia/layouts/message/item/top/default.php" />
             </errorLevel>
         </TaintedHtml>
         <!-- The link preview reads the page from the address which the DNS gave and which was checked as a public one (the
@@ -136,12 +157,38 @@
             <errorLevel type="suppress">
                 <file name="src/libraries/kunena/src/Html/KunenaLinkPreview.php" />
                 <file name="src/libraries/kunena/src/Template/KunenaTemplateHelper.php" />
+                <!-- The file of an attachment: JPATH_ROOT/<folder of the user id>/<name made by the upload>, is_file(). The
+                     uploads of the tools and of the smileys: tmp_name checked with is_uploaded_file(). The set of topic icons:
+                     checked as one folder name ([\w-]) before it becomes a path. The default avatar: JPATH_SITE + the path of
+                     the template (the flow from the icon set is Psalm's, through KunenaTemplate::$filecache). The check of the
+                     broken links reads like the link preview: http/https only, every address of the DNS public, pinned. -->
+                <file name="src/site/src/Controller/Application/Attachment/Initial/AttachmentDisplay.php" />
+                <file name="src/admin/src/Controller/AttachmentsController.php" />
+                <file name="src/admin/src/Controller/ToolsController.php" />
+                <file name="src/admin/src/Controller/SmiliesController.php" />
+                <file name="src/site/src/Controllers/TopicController.php" />
+                <file name="src/site/src/View/Topic/view.raw.php" />
+                <file name="src/plugins/plg_kunena_kunena/src/Helper/KunenaAvatarKunena.php" />
+                <file name="src/libraries/kunena/src/Tools/KunenaBrokenLinks.php" />
             </errorLevel>
         </TaintedSSRF>
         <TaintedFile>
             <errorLevel type="suppress">
                 <file name="src/libraries/kunena/src/Html/KunenaLinkPreview.php" />
                 <file name="src/libraries/kunena/src/Template/KunenaTemplateHelper.php" />
+                <!-- The file of an attachment: JPATH_ROOT/<folder of the user id>/<name made by the upload>, is_file(). The
+                     uploads of the tools and of the smileys: tmp_name checked with is_uploaded_file(). The set of topic icons:
+                     checked as one folder name ([\w-]) before it becomes a path. The default avatar: JPATH_SITE + the path of
+                     the template (the flow from the icon set is Psalm's, through KunenaTemplate::$filecache). The check of the
+                     broken links reads like the link preview: http/https only, every address of the DNS public, pinned. -->
+                <file name="src/site/src/Controller/Application/Attachment/Initial/AttachmentDisplay.php" />
+                <file name="src/admin/src/Controller/AttachmentsController.php" />
+                <file name="src/admin/src/Controller/ToolsController.php" />
+                <file name="src/admin/src/Controller/SmiliesController.php" />
+                <file name="src/site/src/Controllers/TopicController.php" />
+                <file name="src/site/src/View/Topic/view.raw.php" />
+                <file name="src/plugins/plg_kunena_kunena/src/Helper/KunenaAvatarKunena.php" />
+                <file name="src/libraries/kunena/src/Tools/KunenaBrokenLinks.php" />
             </errorLevel>
         </TaintedFile>
         <!-- The cookie of the template: the name of an existing folder of the templates ([\w-] only), checked before it is set. -->
@@ -156,7 +203,38 @@
         <TaintedCallable>
             <errorLevel type="suppress">
                 <file name="src/libraries/kunena/src/Layout/KunenaBase.php" />
+                <!-- KunenaDatabaseObject::getTable() makes the table of $_table, always under Kunena\Forum\Libraries\Tables\:
+                     bind() never takes a key starting with _ from a request; Psalm reads setProperties() as writing every
+                     property. -->
+                <file name="src/libraries/kunena/src/Database/KunenaDatabaseObject.php" />
             </errorLevel>
         </TaintedCallable>
+
+        <!-- The headers of an attachment: the ETag is md5_file() of the stored file, its type is read from the file (the type which
+             the browser named is replaced when the upload completes), the name goes through dispositionName(); header() of PHP
+             refuses a line break anyway. -->
+        <TaintedHeader>
+            <errorLevel type="suppress">
+                <file name="src/site/src/Controller/Application/Attachment/Initial/AttachmentDisplay.php" />
+                <file name="src/admin/src/Controller/AttachmentsController.php" />
+            </errorLevel>
+        </TaintedHeader>
+
+        <!-- readfile() of the file of an attachment: JPATH_ROOT/<folder of the user id>/<name made by the upload>, is_file(), as
+             above for TaintedFile. -->
+        <TaintedUrlComponent>
+            <errorLevel type="suppress">
+                <file name="src/site/src/Controller/Application/Attachment/Initial/AttachmentDisplay.php" />
+                <file name="src/admin/src/Controller/AttachmentsController.php" />
+            </errorLevel>
+        </TaintedUrlComponent>
+
+        <!-- KunenaAttachment::saveFile() compares the path of the stored file (the temporary file of an upload has an HMAC in its
+             name) with the path where it goes: two paths of the server, not a key of a request. -->
+        <TaintedTimingComparison>
+            <errorLevel type="suppress">
+                <file name="src/libraries/kunena/src/Attachment/KunenaAttachment.php" />
+            </errorLevel>
+        </TaintedTimingComparison>
     </issueHandlers>
 </psalm>

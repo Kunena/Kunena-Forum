@@ -20,7 +20,7 @@ use Joomla\CMS\Installer\InstallerScript;
  *
  * @since Kunena 6.0
  */
-class plgKunenaCommunityInstallerScript extends InstallerScript
+class plgKunenaCommunityInstallerScript extends InstallerScript // phpcs:ignore PSR1.Classes.ClassDeclaration.MissingNamespace, Squiz.Classes.ValidClassName.NotPascalCase
 {
     /**
      * The extension name. This should be set in the installer script.

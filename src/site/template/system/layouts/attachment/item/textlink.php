@@ -29,6 +29,6 @@ $config = KunenaConfig::getInstance();
     rel="noopener noreferrer"
     data-bs-content="Filesize: <?php echo HTMLHelper::_('kunenaforum.formatfilesize', $attachment->size, 2); ?>
 " data-original-title="<?php echo $attachment->getShortName(); ?>" href="<?php echo $attachment->getUrl(); ?>"
-    title="<?php echo KunenaAttachmentHelper::shortenFileName($attachment->getFilename(), (int) $config->attachStart, (int) $config->attachEnd); ?>">
+    title="<?php echo htmlspecialchars(KunenaAttachmentHelper::shortenFilename($attachment->getFilename(false), (int) $config->attachStart, (int) $config->attachEnd), ENT_QUOTES, 'UTF-8'); ?>">
     <?php echo KunenaIcons::info(); ?>
 </a>

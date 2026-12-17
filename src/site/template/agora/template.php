@@ -26,7 +26,7 @@ require_once KPATH_SITE . '/template/aurelia/template.php';
  *
  * @since   Kunena 8.0
  */
-class KunenaTemplateAgora extends KunenaTemplateAurelia
+class KunenaTemplateAgora extends KunenaTemplateAurelia // phpcs:ignore PSR1.Classes.ClassDeclaration.MissingNamespace
 {
     /**
      * List of parent template names: the missing files are searched from Aurelia.

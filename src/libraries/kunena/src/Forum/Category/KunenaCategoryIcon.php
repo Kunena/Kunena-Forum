@@ -160,8 +160,15 @@ abstract class KunenaCategoryIcon
             throw new RuntimeException(Text::sprintf('COM_KUNENA_CATEGORY_ICON_IMAGE_TOO_BIG', (int) (self::MAX_SIZE / 1024)));
         }
 
+        /**
+         * The temporary file of PHP (is_uploaded_file() above): PHP chooses its tmp_name, a request can not (for the taint analysis
+         * of Psalm, which takes all of $_FILES as text of the user).
+         * @psalm-taint-escape input
+         */
+        $tmpName = (string) $file['tmp_name'];
+
         // The type is read from the content of the file, never from its name.
-        $info = @getimagesize($file['tmp_name']);
+        $info = @getimagesize($tmpName);
 
         if (!$info || !isset(self::TYPES[$info[2]])) {
             throw new RuntimeException(Text::_('COM_KUNENA_CATEGORY_ICON_IMAGE_WRONG_TYPE'));
@@ -175,7 +182,7 @@ abstract class KunenaCategoryIcon
         // One icon per category: the old one (it may have another extension) goes.
         self::delete($id);
 
-        if (!File::upload($file['tmp_name'], self::folder() . '/icon_' . $id . '.' . self::TYPES[$info[2]])) {
+        if (!File::upload($tmpName, self::folder() . '/icon_' . $id . '.' . self::TYPES[$info[2]])) {
             throw new RuntimeException(Text::_('COM_KUNENA_CATEGORY_ICON_IMAGE_UPLOAD_FAILED'));
         }
 

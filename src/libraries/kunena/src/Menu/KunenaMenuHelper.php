@@ -251,7 +251,7 @@ abstract class KunenaMenuHelper
      *
      * @since   Kunena 6.0
      */
-    public static function KunenaMenusExists()
+    public static function kunenaMenusExists()
     {
         $db    = Factory::getContainer()->get(DatabaseInterface::class);
         $table = new MenuType($db);

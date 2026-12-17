@@ -38,6 +38,7 @@ use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Libraries\Icons\KunenaSvgIcons;
 use Kunena\Forum\Libraries\Path\KunenaPath;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
+use Kunena\Forum\Libraries\Tools\KunenaTopicIcons;
 use KunenaScssPhp\ScssPhp\Compiler;
 use KunenaScssPhp\ScssPhp\Exception\SassException;
 use KunenaScssPhp\ScssPhp\OutputStyle;
@@ -1792,7 +1793,8 @@ HTML;
     public function getTopicIcon(KunenaTopic $topic): string
     {
         $topicicontype   = $this->params->get('topicicontype');
-        $categoryIconset = $topic->getCategory()->iconset;
+        // The name of one folder of the sets ("/default" of the old versions is "default"): a part of paths and of addresses.
+        $categoryIconset = KunenaTopicIcons::setName((string) $topic->getCategory()->iconset);
 
         if ($this->config->topicIcons) {
             $xmlfile = JPATH_ROOT . '/media/kunena/topic_icons/' . $categoryIconset . '/topicicons.xml';
@@ -2386,7 +2388,7 @@ HTML;
      */
     public function setCategoryIconset($iconset = '/default'): void
     {
-        $this->categoryIconset = '/' . $iconset;
+        $this->categoryIconset = '/' . KunenaTopicIcons::setName((string) $iconset);
     }
 
     /**

@@ -170,9 +170,12 @@ class KunenaObsoleteFiles
                 continue;
             }
 
-            if (@unlink($root . '/' . $path)) {
+            // The path as the list has it (find() only knows the paths of the list): the same text, not the one of the request.
+            $file = $list[$listed[$path]];
+
+            if (@unlink($root . '/' . $file)) {
                 $result['deleted'][]      = $path;
-                $folders[\dirname($path)] = true;
+                $folders[\dirname($file)] = true;
             } else {
                 $result['skipped'][] = $path;
             }

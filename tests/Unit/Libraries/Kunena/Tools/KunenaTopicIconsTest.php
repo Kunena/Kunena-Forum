@@ -28,6 +28,16 @@ class KunenaTopicIconsTest extends UnitTestCase
         $this->assertSame('default', T::setName('../../etc'));
     }
 
+    public function testTheNameOfAnIconSetIsNeverTheFolderAboveTheSets(): void
+    {
+        // ".." passed the check: the paths of the set were media/kunena/topic_icons/../...
+        $this->assertSame('default', T::setName('..'));
+        $this->assertSame('default', T::setName('/../'));
+        $this->assertSame('default', T::setName('.hidden'));
+        $this->assertSame('default', T::setName('my"set'));
+        $this->assertSame('my.set_2', T::setName('my.set_2'));
+    }
+
     public function testTheIconsOfASet(): void
     {
         $xml = '<kunena-topicicons><icons type="user"><icon id="0" name="default" published="1"/><icon id="1" name="question" published="0"/></icons>'

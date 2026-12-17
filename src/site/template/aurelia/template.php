@@ -29,7 +29,7 @@ use KunenaScssPhp\ScssPhp\Exception\SassException;
  *
  * @since   Kunena 4.0
  */
-class KunenaTemplateAurelia extends KunenaTemplate
+class KunenaTemplateAurelia extends KunenaTemplate // phpcs:ignore PSR1.Classes.ClassDeclaration.MissingNamespace
 {
     /**
      * List of parent template names.

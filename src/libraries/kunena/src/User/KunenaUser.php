@@ -663,6 +663,9 @@ class KunenaUser
      *
      * @return  string
      *
+     * Each call keeps the taints of its own text (the name of a website does not reach the address of the link).
+     * @psalm-taint-specialize
+     *
      * @since   Kunena 6.0
      */
     public function escape(string $var): string
@@ -1032,6 +1035,8 @@ class KunenaUser
      * @return string
      * @throws Exception
      * @since Kunena 1.6
+
+     * @psalm-taint-escape ($escape is true ? 'html' : null)
      */
     public function getName($visitorname = '', $escape = true): string
     {
@@ -1796,6 +1801,10 @@ class KunenaUser
      *
      * @return  string  URL to the website.
      *
+     * An address of http, https, ftp or ftps: a text without one of them gets http:// (javascript:x is http://javascript:x), for
+     * the taint analysis of Psalm.
+     * @psalm-taint-escape url_scheme
+     *
      * @since   Kunena 4.0
      */
     public function getWebsiteURL()
@@ -2049,11 +2058,7 @@ class KunenaUser
                 }
                 break;
             case 'website':
-                $url = $this->websiteurl;
-
-                if (!preg_match("~^(?:f|ht)tps?://~i", $this->websiteurl)) {
-                    $url = 'http://' . $this->websiteurl;
-                }
+                $url = (string) $this->getWebsiteURL();
 
                 if (!$this->websitename) {
                     $websitename = $this->websiteurl;

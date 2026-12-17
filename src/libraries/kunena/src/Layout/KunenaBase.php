@@ -547,10 +547,6 @@ class KunenaBase extends KunenaLayoutBase
      */
     public function render($layout = null): string
     {
-        if (0 & $this->debug) {
-            echo $this->debugInfo();
-        }
-
         // Get the layout path.
         if (!$layout) {
             $layout = $this->getLayout();

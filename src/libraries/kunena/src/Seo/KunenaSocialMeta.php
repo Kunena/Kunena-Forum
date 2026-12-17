@@ -167,6 +167,11 @@ abstract class KunenaSocialMeta
      *
      * @return  string|null
      *
+     * A file under the folder of the site, never an address of another server nor a stream of PHP (for the taint analysis of Psalm).
+     * @psalm-taint-escape ssrf
+     * @psalm-taint-escape url_path
+     * @psalm-taint-escape url_component
+     *
      * @since   Kunena 8.0
      */
     public static function localPath(string $url, string $root): ?string

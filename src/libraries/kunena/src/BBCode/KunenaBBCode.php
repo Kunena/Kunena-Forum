@@ -3325,6 +3325,29 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
     }
 
     /**
+     * The address of a link of a tweet, for the href of a link: http or https only (an address without one gets https://, as the
+     * links of X are), escaped for the attribute. A check of "http" at the start let any other text of the answer of X through.
+     *
+     * @param   string  $url  The address of the answer of X.
+     *
+     * @return  string
+     *
+     * @psalm-taint-escape url_scheme
+     * @psalm-taint-escape html
+     * @psalm-taint-escape has_quotes
+     *
+     * @since   Kunena 8.0
+     */
+    protected static function tweetLink(string $url): string
+    {
+        if (!preg_match('#^https?://#i', $url)) {
+            $url = 'https://' . ltrim($url, '/');
+        }
+
+        return htmlspecialchars($url, ENT_QUOTES, 'UTF-8');
+    }
+
+    /**
      * Get JSON tweet data by using OAuth 2.0 authentication
      *
      * @param   int  $tweetid  The tweet ID to query against twitter API
@@ -3416,13 +3439,7 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
                             $d_url = $url->url;
                         }
 
-                        // We need to check to verify that the URL has the protocol, just in case
-                        if (strpos($url->url, 'http') !== 0) {
-                            // Prepend https since there's no protocol (the links of X are https).
-                            $link = 'https://' . $url->url;
-                        } else {
-                            $link = $url->url;
-                        }
+                        $link = self::tweetLink((string) $url->url);
 
                         $tweet_data->text = str_replace($url->url, '<a href="' . $link . '" target="_blank" rel="nofollow noopener noreferrer">' . $d_url . '</a>', $tweet_data->text);
                     }
@@ -3447,7 +3464,7 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
                         if ($media->type == 'photo') {
                             $tweet_data->text .= '<img loading=lazy src="' . $media->media_url_https . '" alt="tweet" />';
                         } elseif ($media->type == 'video' || $media->type == 'animated_gif') {
-                            $tweet_data->text .= '<a href="' . $media->url . '"><img loading=lazy src="' . $media->media_url_https . '" alt="tweet" /></a>';
+                            $tweet_data->text .= '<a href="' . self::tweetLink((string) $media->url) . '"><img loading=lazy src="' . $media->media_url_https . '" alt="tweet" /></a>';
                         }
                     }
                 }

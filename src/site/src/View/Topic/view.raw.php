@@ -131,8 +131,13 @@ class raw extends KunenaView
         $catid = $this->app->getInput()->getInt('catid', 0);
 
         $category         = KunenaCategoryHelper::get($catid);
-        $categoryIconset  = $category->iconset;
+        $categoryIconset  = (string) $category->iconset;
         $app              = Factory::getApplication();
+
+        // The name of the set becomes a part of the path of a file: the name of one folder, as in TopicController::topicicons().
+        if ($categoryIconset !== '' && preg_match('/^[\w\-]+$/D', $categoryIconset) !== 1) {
+            $categoryIconset = 'default';
+        }
 
         if (empty($categoryIconset)) {
             $response = [];
@@ -142,7 +147,10 @@ class raw extends KunenaView
             $app->setHeader('Content-Disposition', 'attachment; filename="' . $this->getName() . '.' . $this->getLayout() . '.json"');
             Factory::getApplication()->sendHeaders();
 
+            // The answer is complete: the list below added a second "[]" after it (no valid JSON).
             echo json_encode($response);
+
+            return;
         }
 
         $topicIcons = [];
@@ -283,7 +291,9 @@ class raw extends KunenaView
 
         $category = KunenaCategoryHelper::get($catid);
 
-        $response = $category->topictemplate;
+        // Only for who may start a topic in the category, as the other answers of the template (TopicJsonDisplay, the task
+        // TopicController::categorytemplate()): the template of any category, also a private one, was given to anybody.
+        $response = $category->exists() && $category->isAuthorised('topic.create') ? (string) $category->topictemplate : '';
 
         // Set the MIME type and header for JSON output.
         $this->document->setMimeEncoding('application/json');

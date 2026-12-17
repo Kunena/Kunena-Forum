@@ -1543,6 +1543,15 @@ class KunenaAttachment extends KunenaDatabaseObject
             clearstatcache(true, $stored);
             $this->size          = (int) (filesize($stored) ?: $file->size);
             $this->folder        = $userFolder;
+            /**
+             * The name made above: File::makeSafe() of the name without its extension (letters, digits, ".", "_", "-"; no dot at
+             * the start), the dots changed into "_", and the extension of the name after the last dot, which splitFilename()
+             * found in the list of the allowed extensions; or the random hexadecimal name of the protection. One part of a path,
+             * without a quote, a "<" or a ":" (for the taint analysis of Psalm).
+             * @psalm-taint-escape file
+             * @psalm-taint-escape ssrf
+             * @psalm-taint-escape url_scheme
+             */
             $this->filename      = $fileInput['name'];
             $this->filename_real = $clientName !== '' ? $clientName : $fileInput['name'];
             $this->caption       = '';

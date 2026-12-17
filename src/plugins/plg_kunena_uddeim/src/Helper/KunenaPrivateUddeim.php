@@ -101,6 +101,7 @@ class KunenaPrivateUddeim extends KunenaPrivate
             $itemid = 0;
 
             if (method_exists($this->uddeim, 'getItemid')) {
+                /** @psalm-suppress NoValue The class of uddeIM only exists where it is installed, getItemid() only in its newer versions. */
                 $itemid = $this->uddeim->getItemid();
             }
 

@@ -30,8 +30,13 @@ abstract class KunenaAvatarGalleryName
      *
      * @return  string|null  The name of one folder, or null when it is none.
      *
-     * One part of a path, never "." or "..": safe to join to the folder of the galleries (for the taint analysis of Psalm).
+     * One part of a path, never "." or "..": safe to join to the folder of the galleries; letters, digits, " ", "_", "-" and "."
+     * only, so no "<", "&", quote or ":" either (for the taint analysis of Psalm).
      * @psalm-taint-escape file
+     * @psalm-taint-escape html
+     * @psalm-taint-escape has_quotes
+     * @psalm-taint-escape ssrf
+     * @psalm-taint-escape url_scheme
      *
      * @since   Kunena 8.0
      */
@@ -105,9 +110,12 @@ abstract class KunenaAvatarGalleryName
             $clean = self::clean($gallery);
 
             // A name which cleaning changes is not the name of a gallery.
-            if ($clean !== $gallery) {
+            if ($clean === null || $clean !== $gallery) {
                 return [];
             }
+
+            // The checked name (the same text) goes on to the paths and the page.
+            $gallery = $clean;
         }
 
         $folder = $gallery === '' ? $galleriesPath : $galleriesPath . '/' . $gallery;

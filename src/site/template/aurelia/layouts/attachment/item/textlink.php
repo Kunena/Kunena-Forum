@@ -38,6 +38,6 @@ $attributesLink = $attachment->isImage() ? KunenaLightbox::attributes('none', $a
     data-bs-content="Filesize: <?php echo HTMLHelper::_('kunenaforum.formatfilesize', $attachment->size, 2); ?>
 " data-original-title="<?php echo $attachment->getShortName(); ?>"
     href="<?php echo $attachment->getUrl(false, false, true); ?>"
-    title="<?php echo KunenaAttachmentHelper::shortenFileName($attachment->getFilename(), (int) $config->attachStart, (int) $config->attachEnd); ?>" <?php echo $attributesLink; ?>>
+    title="<?php echo htmlspecialchars(KunenaAttachmentHelper::shortenFilename($attachment->getFilename(false), (int) $config->attachStart, (int) $config->attachEnd), ENT_QUOTES, 'UTF-8'); ?>" <?php echo $attributesLink; ?>>
     <?php echo KunenaIcons::info(); ?>
 </a>

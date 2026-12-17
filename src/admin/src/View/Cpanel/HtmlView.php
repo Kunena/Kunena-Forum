@@ -76,7 +76,7 @@ class HtmlView extends BaseHtmlView
             );
         }
 
-        $this->KunenaMenusExists = KunenaMenuHelper::KunenaMenusExists();
+        $this->KunenaMenusExists = KunenaMenuHelper::kunenaMenusExists();
 
         $siteMenu     = Factory::getContainer()->get(MenuFactoryInterface::class)->createMenu('site');
         $siteLanguage = ComponentHelper::getParams('com_languages')->get('site', 'en-GB');

@@ -435,7 +435,8 @@ class HtmlView extends KunenaView
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function _prepareDocument($type) // phpcs:ignore PSR2.Methods.MethodDeclaration.Underscore -- the name of every view of Kunena (and of Joomla's components)
+    // phpcs:ignore PSR2.Methods.MethodDeclaration.Underscore -- the name of every view of Kunena (and of Joomla's components)
+    protected function _prepareDocument($type)
     {
         $app       = Factory::getApplication();
         $menu_item = $app->getMenu()->getActive(); // Get the active item

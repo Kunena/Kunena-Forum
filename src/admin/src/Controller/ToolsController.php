@@ -1251,8 +1251,7 @@ class ToolsController extends FormController
                     $column = $db->loadResult();
 
                     if ($column) {
-                        $query = $db->createQuery();
-                        $query = 'ALTER TABLE ' . $db->quoteName('#__kunena_users') . ' DROP ' . $column . ';';
+                        $query = 'ALTER TABLE ' . $db->quoteName('#__kunena_users') . ' DROP ' . $db->quoteName($column) . ';';
                         $db->setQuery($query);
                         $db->execute();
                     }

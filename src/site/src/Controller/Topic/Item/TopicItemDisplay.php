@@ -476,7 +476,7 @@ class TopicItemDisplay extends KunenaControllerDisplay
             foreach (KunenaAttachmentHelper::getByMessage($this->topic->first_post_id) as $attach) {
                 $name = (string) ($attach->filename_real ?: $attach->filename);
 
-                if (\in_array((int) $attach->id, $hidden, true) || $name !== '' && str_contains($text, $name) && !str_contains($message, $name)) {
+                if (\in_array((int) $attach->id, $hidden, true) || ($name !== '' && str_contains($text, $name) && !str_contains($message, $name))) {
                     continue;
                 }
 

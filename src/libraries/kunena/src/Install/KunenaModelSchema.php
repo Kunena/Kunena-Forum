@@ -120,14 +120,14 @@ class KunenaModelSchema extends BaseDatabaseModel
     /**
      * @param   object  $schema  schema
      * @param   string  $type    type
-     * @param   object  $table   table
+     * @param   string  $table   The name of the table
      * @param   string  $field   field
      *
-     * @return  null
+     * @return  DOMElement|null
      *
      * @since   Kunena 6.0
      */
-    protected function findNode(object $schema, string $type, object $table, $field = '')
+    protected function findNode(object $schema, string $type, string $table, $field = '')
     {
         $rootNode = $schema->documentElement;
 
@@ -153,7 +153,7 @@ class KunenaModelSchema extends BaseDatabaseModel
             }
         }
 
-        return;
+        return null;
     }
 
     /**

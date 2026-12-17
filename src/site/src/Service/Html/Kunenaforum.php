@@ -42,7 +42,7 @@ class Kunenaforum
      * @param   bool    $idtag      idtag
      * @param   bool    $translate  translate
      *
-     * @return  string|boolean
+     * @return  string|boolean|array  The options themselves with the parameter return_options
      *
      * @since   Kunena 6.0
      */

@@ -2271,8 +2271,8 @@ class TopicController extends KunenaController
         // "the starter" of such a topic and renamed it (0 == 0). A guest starts no topic he may rename (as in newReply()).
         $startedTopic = (int) $message->userid > 0 && (int) $topic->first_post_userid === (int) $message->userid;
         $renames      = $topic->first_post_id == $message->id
-            || $newSubject !== trim((string) $message->subject)
-            && ($this->config->allowChangeSubject && $startedTopic || $this->me->isModerator($topic->getCategory()));
+            || ($newSubject !== trim((string) $message->subject)
+            && (($this->config->allowChangeSubject && $startedTopic) || $this->me->isModerator($topic->getCategory())));
 
         if ($this->config->uniqueTopicSubject && $renames && mb_strtolower($newSubject) !== mb_strtolower(trim((string) $topic->subject))) {
             $own = KunenaCategoryHelper::getOwnTopicsOnlyWhere($this->me, 'a.category_id', 'a.first_post_userid');
@@ -2364,7 +2364,7 @@ class TopicController extends KunenaController
         $waits = $message->hold && !$topic->hold && ($topic->first_post_id != $message->id || $topic->posts > 1);
 
         // A moderator of the category too (as the post of a reply takes it): only the global moderators were.
-        if (!$waits && ($topic->first_post_id == $message->id || $subjectChanged && ($this->config->allowChangeSubject && $startedTopic || $this->me->isModerator($topic->getCategory())))) {
+        if (!$waits && ($topic->first_post_id == $message->id || ($subjectChanged && (($this->config->allowChangeSubject && $startedTopic) || $this->me->isModerator($topic->getCategory()))))) {
             $topic->subject = $fields['subject'];
         }
 

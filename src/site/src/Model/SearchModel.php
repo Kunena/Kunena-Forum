@@ -337,7 +337,7 @@ class SearchModel extends KunenaModel
             }
         }
 
-        if (!$this->config->pubProfile && !Factory::getApplication()->getIdentity()->guest || $this->config->pubProfile) {
+        if ((!$this->config->pubProfile && !Factory::getApplication()->getIdentity()->guest) || $this->config->pubProfile) {
             // User searching
             $username = $this->getState('query.searchuser');
 
@@ -620,7 +620,7 @@ class SearchModel extends KunenaModel
         $value = Factory::getApplication()->getInput()->getInt('starteronly', 0);
         $this->setState('query.starteronly', $value);
 
-        if (!$this->config->pubProfile && !Factory::getApplication()->getIdentity()->guest || $this->config->pubProfile) {
+        if ((!$this->config->pubProfile && !Factory::getApplication()->getIdentity()->guest) || $this->config->pubProfile) {
             $value = Factory::getApplication()->getInput()->getInt('exactname', 0);
             $this->setState('query.exactname', $value);
         }

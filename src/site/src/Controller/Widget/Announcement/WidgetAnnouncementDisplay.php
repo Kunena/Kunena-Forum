@@ -64,7 +64,7 @@ class WidgetAnnouncementDisplay extends KunenaControllerDisplay
         $layout = $this->input->getWord('layout', 'default');
 
         // The pages which do not show the announcement need no query for it.
-        if ($view == 'topic' && $layout != 'default' || $view == 'user' || $view == 'search' || $view == 'announcement' && $layout == 'default') {
+        if (($view == 'topic' && $layout != 'default') || $view == 'user' || $view == 'search' || ($view == 'announcement' && $layout == 'default')) {
             return false;
         }
 

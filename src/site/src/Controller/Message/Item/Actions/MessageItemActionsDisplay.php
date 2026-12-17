@@ -257,9 +257,9 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
         $login = KunenaLogin::getInstance();
 
         if (
-            !$this->message->isAuthorised('reply') && !$this->message_closed && $login->enabled() && !$this->message->hold
-            && !$this->config->readOnly || !$this->message->isAuthorised('reply') && !$this->topic->locked && $login->enabled()
-            && !$me->userid && !$this->message->hold && !$this->config->readOnly
+            (!$this->message->isAuthorised('reply') && !$this->message_closed && $login->enabled() && !$this->message->hold
+            && !$this->config->readOnly) || (!$this->message->isAuthorised('reply') && !$this->topic->locked && $login->enabled()
+            && !$me->userid && !$this->message->hold && !$this->config->readOnly)
         ) {
             $loginurl  = Route::_('index.php?option=com_users&view=login&return=' . base64_encode((string) Uri::getInstance()));
             $logintext = \sprintf('<a class="btn-link" href="%s" rel="nofollow">%s</a>', $loginurl, Text::_('JLOGIN'));
@@ -376,7 +376,7 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
         if ($this->config->reportMsg && $me->exists()) {
             if (
                 $me->isModerator($this->topic->getCategory()) || $this->config->userReport
-                || !$this->config->userReport && $me->userid != $this->message->userid
+                || (!$this->config->userReport && $me->userid != $this->message->userid)
             ) {
                 $this->messageButtons->set(
                     'report',

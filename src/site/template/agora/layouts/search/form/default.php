@@ -80,7 +80,7 @@ $options = !$this->state->get('searchwords')
         </summary>
 
         <div class="agora-search-fields">
-            <?php if (!$this->config->pubProfile && !Factory::getApplication()->getIdentity()->guest || $this->config->pubProfile) : ?>
+            <?php if ((!$this->config->pubProfile && !Factory::getApplication()->getIdentity()->guest) || $this->config->pubProfile) : ?>
                 <fieldset class="agora-search-field">
                     <legend><?php echo Text::_('COM_KUNENA_SEARCH_SEARCHBY_USER'); ?></legend>
                     <label for="kusersearch" class="visually-hidden"><?php echo Text::_('COM_KUNENA_SEARCH_UNAME'); ?></label>

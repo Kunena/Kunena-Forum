@@ -165,7 +165,7 @@ class CategoryDisplay extends KunenaControllerDisplay
      * @param   string   $url          url
      * @param   string   $description  description
      * @param   string   $category     category
-     * @param   integer  $date         date
+     * @param   Date     $date         date
      * @param   integer  $userid       userid
      * @param   string   $username     username
      *

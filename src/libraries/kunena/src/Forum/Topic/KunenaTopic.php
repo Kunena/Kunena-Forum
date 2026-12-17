@@ -633,7 +633,7 @@ class KunenaTopic extends KunenaDatabaseObject
             return false;
         }
 
-        if ($user->isModerator($this->getCategory()) && !$config->moderatorPermDelete || !$user->isModerator($this->getCategory())) {
+        if (($user->isModerator($this->getCategory()) && !$config->moderatorPermDelete) || !$user->isModerator($this->getCategory())) {
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_POST_ERROR_DELETE_REPLY_AFTER'), 403);
         }
 

@@ -73,7 +73,17 @@ class KunenaBBCodeAutoDetectUrlsTest extends UnitTestCase
      */
     private function detect(string $text): array
     {
-        $parser = self::bare(KunenaBBCode::class);
+        // Without the plugin which cloaks the e-mail addresses (it needs a site): an address is its text.
+        $parser = new class () extends KunenaBBCode {
+            public function __construct()
+            {
+            }
+
+            public function canCloakEmail(&$params): bool
+            {
+                return false;
+            }
+        };
         $parser->setURLPattern([self::class, 'mark']);
 
         return self::invoke($parser, 'autoDetectURLs', $text);

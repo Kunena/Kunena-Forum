@@ -981,8 +981,7 @@ document.addEventListener('DOMContentLoaded', function () {
     /**
      * Assign user as moderator or resign him.
      *
-     * @param   KunenaCategory|int  $category  KunenaCategory object
-     *
+     * @param   KunenaCategory|int|null  $category  The category or its id: 0 or null for all of them (a global moderator)
      * @param   mixed               $user      KunenaUser object
      * @param   bool                $status    status
      *
@@ -995,6 +994,11 @@ document.addEventListener('DOMContentLoaded', function () {
      */
     public function setModerator($category, $user = null, $status = true): bool
     {
+        // An id gives its category (0 and null: all the categories, a global moderator).
+        if ($category && !($category instanceof KunenaCategory)) {
+            $category = KunenaCategoryHelper::get($category);
+        }
+
         // Check if category exists
         if ($category && !$category->exists()) {
             return false;

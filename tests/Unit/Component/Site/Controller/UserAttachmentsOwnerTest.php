@@ -28,6 +28,6 @@ class UserAttachmentsOwnerTest extends UnitTestCase
         $tab  = Files::read('src/site/src/Layout/User/UserItem.php');
 
         $this->assertStringContainsString('$showAttachments    = $this->config->showImgFilesManageProfile && ($moderator || $myProfile);', $tab);
-        $this->assertStringContainsString('if (!$this->config->showImgFilesManageProfile || !$this->profile->isMyself() && !$this->me->isModerator()) {', $page);
+        $this->assertStringContainsString('if (!$this->config->showImgFilesManageProfile || (!$this->profile->isMyself() && !$this->me->isModerator())) {', $page);
     }
 }

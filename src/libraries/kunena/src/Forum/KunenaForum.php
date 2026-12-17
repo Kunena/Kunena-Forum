@@ -24,6 +24,7 @@ use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Forum\Site\View\Common\HtmlView;
+use SimpleXMLElement;
 use stdClass;
 use Throwable;
 
@@ -146,8 +147,11 @@ abstract class KunenaForum
     {
         $file = JPATH_MANIFESTS . '/packages/pkg_kunena.xml';
 
-        if (file_exists($file)) {
-            $manifest           = simplexml_load_file($file);
+        // Read as a string: a loader of external entities set by another extension (against XXE) can make
+        // simplexml_load_file() refuse even a local file.
+        $manifest = is_file($file) ? simplexml_load_string((string) file_get_contents($file)) : false;
+
+        if ($manifest instanceof SimpleXMLElement) {
             self::$version      = (string) $manifest->version;
             self::$version_date = (string) $manifest->creationDate;
             self::$version_name = (string) $manifest->versionname;

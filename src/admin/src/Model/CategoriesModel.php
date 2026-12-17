@@ -685,7 +685,7 @@ class CategoriesModel extends KunenaModel
         }
 
         if (empty($this->filterFormName)) {
-            return;
+            return null;
         }
 
         try {
@@ -694,7 +694,7 @@ class CategoriesModel extends KunenaModel
         } catch (RuntimeException $e) {
         }
 
-        return;
+        return null;
     }
 
     /**

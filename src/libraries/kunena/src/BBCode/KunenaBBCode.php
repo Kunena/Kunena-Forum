@@ -530,15 +530,18 @@ class KunenaBBCode extends BBCode
     }
 
     /**
-     * @see     BBCode::SetEnableSmileys()
+     * Whether the text is an e-mail address: the address of a mailto: link, and whether a cloaked address gets its link. It replaces
+     * BBCode::isValidEmail() (a name of a method does not tell the case apart), so it must check it too: empty, it refused every
+     * address.
      *
      * @param   string  $email  email
      *
-     * @return  void
+     * @return  boolean
      * @since   Kunena 6.0
      */
-    public function IsValidEmail($email)
+    public function IsValidEmail($email): bool
     {
+        return filter_var((string) $email, FILTER_VALIDATE_EMAIL) !== false;
     }
 
     /**
@@ -2359,7 +2362,7 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
         $document = Factory::getApplication()->getDocument();
 
         // Display only link in activity streams etc..
-        if (!empty($bbcode->parent->forceMinimal) || !($document instanceof HtmlDocument) || KunenaFactory::getTemplate()->isHmvc() && !$this->templateParams->get('Map')) {
+        if (!empty($bbcode->parent->forceMinimal) || !($document instanceof HtmlDocument) || (KunenaFactory::getTemplate()->isHmvc() && !$this->templateParams->get('Map'))) {
             $url = KunenaMap::linkUrl($bbcode->UnHTMLEncode($content));
 
             return '<a href="' . $url . '" rel="nofollow noopener noreferrer" target="_blank">' . $content . '</a>';
@@ -3099,7 +3102,7 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
             return true;
         }
 
-        if (!$content || KunenaFactory::getTemplate()->isHmvc() && !$this->templateParams->get('Video')) {
+        if (!$content || (KunenaFactory::getTemplate()->isHmvc() && !$this->templateParams->get('Video'))) {
             return '';
         }
 

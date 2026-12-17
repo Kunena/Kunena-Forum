@@ -733,7 +733,7 @@ class TopicsModel extends KunenaModel
             // Selection time from user state / menu item / url parameter / configuration.
             // At most 100 years, in hours: a larger number is no date any more, and as the session keeps it, every list of topics was an
             // error page until the member logged out.
-            if (!$this->me->exists() || $this->me->exists() && $this->me->userListtime == -2) {
+            if (!$this->me->exists() || ($this->me->exists() && $this->me->userListtime == -2)) {
                 $value = $this->getUserStateFromRequest(
                     "com_kunena.topics_{$active}_{$layout}_{$mode}_{$userid}_{$catid}_list_time",
                     'sel',

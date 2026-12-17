@@ -125,9 +125,10 @@ class UserController extends KunenaController
             $redirect = $params->get('integration', 1);
         }
 
+        $layout = $this->app->getInput()->getCmd('layout', 'default');
+
         if ($redirect && $this->app->getInput()->getCmd('format', 'html') == 'html') {
             $profileIntegration = KunenaFactory::getProfile();
-            $layout             = $this->app->getInput()->getCmd('layout', 'default');
 
             if ($profileIntegration instanceof KunenaProfileKunena) {
                 // Continue
@@ -145,8 +146,6 @@ class UserController extends KunenaController
                 throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_NO_ACCESS'), '401');
             }
         }
-
-        $layout = $this->app->getInput()->getCmd('layout', 'default');
 
         if ($layout == 'list') {
             if (!KunenaFactory::getConfig()->userlistAllowed && $this->app->getIdentity()->guest) {

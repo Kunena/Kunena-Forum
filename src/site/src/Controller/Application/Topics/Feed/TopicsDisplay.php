@@ -136,11 +136,10 @@ class TopicsDisplay extends KunenaControllerDisplay
      */
     protected function prepareDocument()
     {
-        $title = Text::_('COM_KUNENA_THREADS_IN_FORUM') . ': ' . $this->category->name;
-        $this->setTitle($title);
-
-        $metaDesc = $this->document->getDescription() . '. ' . KunenaParser::parseText($this->category->name . ' - ' . $this->config->boardTitle);
-        $this->setDescription($metaDesc);
+        // The list of the topics is of the whole forum (it has no category): its title was set by before().
+        $metaDesc = KunenaParser::parseText($this->config->boardTitle);
+        $current  = trim((string) $this->document->getDescription());
+        $this->setDescription($current !== '' ? $current . '. ' . $metaDesc : $metaDesc);
 
         // Create image for feed
         $image                 = new FeedImage();
@@ -284,7 +283,7 @@ class TopicsDisplay extends KunenaControllerDisplay
      * @param   string   $url          url
      * @param   string   $description  description
      * @param   string   $category     category
-     * @param   integer  $date         date
+     * @param   Date     $date         date
      * @param   int      $userid       userid
      * @param   string   $username     username
      *

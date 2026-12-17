@@ -1810,7 +1810,9 @@ class KunenaCategory extends KunenaDatabaseObject
     }
 
     /**
-     * @return  boolean
+     * The category with the newest post: this one or one of its children (buildInfo() starts with this one).
+     *
+     * @return  KunenaCategory
      *
      * @since   Kunena 6.0
      * @throws  Exception

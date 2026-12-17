@@ -68,7 +68,7 @@ KunenaFactory::getTemplate()->addScriptOptions('com_kunena.usersearch_url', Kune
                             </div>
                         </fieldset>
 
-                        <?php if (!$this->config->pubProfile && !Factory::getApplication()->getIdentity()->guest || $this->config->pubProfile) : ?>
+                        <?php if ((!$this->config->pubProfile && !Factory::getApplication()->getIdentity()->guest) || $this->config->pubProfile) : ?>
                             <fieldset class="col-md-6">
                                 <legend class="fs-6 fw-semibold"><?php echo Text::_('COM_KUNENA_SEARCH_SEARCHBY_USER'); ?></legend>
                                 <div class="row g-2 align-items-center">

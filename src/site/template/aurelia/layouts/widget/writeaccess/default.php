@@ -73,9 +73,9 @@ $config = KunenaFactory::getConfig();
                         <b><?php echo Text::_('COM_KUNENA_ACCESS_ALLOWED'); ?></b> <?php echo Text::_('COM_KUNENA_ACCESS_ALLOWED_IMAGE_ADDATTACH'); ?>
                     </li> <?php
                         } elseif (
-                            $config->imageUpload == 'admin' && KunenaUserHelper::getMyself()->isAdmin() ||
-                            $config->imageUpload == 'moderator' && KunenaUserHelper::getMyself()->isModerator() ||
-                            $config->imageUpload == 'registered' && KunenaUserHelper::getMyself()->exists()
+                            ($config->imageUpload == 'admin' && KunenaUserHelper::getMyself()->isAdmin()) ||
+                            ($config->imageUpload == 'moderator' && KunenaUserHelper::getMyself()->isModerator()) ||
+                            ($config->imageUpload == 'registered' && KunenaUserHelper::getMyself()->exists())
                         ) {
                             ?>
                     <li>
@@ -99,9 +99,9 @@ $config = KunenaFactory::getConfig();
                         <b><?php echo Text::_('COM_KUNENA_ACCESS_ALLOWED'); ?></b> <?php echo Text::_('COM_KUNENA_ACCESS_ALLOWED_ADDATTACH'); ?>
                     </li> <?php
                         } elseif (
-                            $config->fileUpload == 'admin' && KunenaUserHelper::getMyself()->isAdmin() ||
-                            $config->fileUpload == 'moderator' && KunenaUserHelper::getMyself()->isModerator() ||
-                            $config->fileUpload == 'registered' && KunenaUserHelper::getMyself()->exists()
+                            ($config->fileUpload == 'admin' && KunenaUserHelper::getMyself()->isAdmin()) ||
+                            ($config->fileUpload == 'moderator' && KunenaUserHelper::getMyself()->isModerator()) ||
+                            ($config->fileUpload == 'registered' && KunenaUserHelper::getMyself()->exists())
                         ) {
                             ?>
                     <li>
@@ -115,7 +115,7 @@ $config = KunenaFactory::getConfig();
                         }
                     }
 
-                    if ($topic->isAuthorised('edit') || $topic->getUserTopic()->posts && $config->userEdit) {
+                    if ($topic->isAuthorised('edit') || ($topic->getUserTopic()->posts && $config->userEdit)) {
                         if ($config->userEdit == 3 && $topic->getLastPostAuthor()->userid != KunenaUserHelper::getMyself()->userid) {
                             ?>
                     <li>

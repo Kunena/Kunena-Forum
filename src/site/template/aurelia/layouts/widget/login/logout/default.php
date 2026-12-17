@@ -45,7 +45,7 @@ $tmpParams      = KunenaFactory::getTemplate()->params;
                         echo $this->me->getAvatarImage(KunenaFactory::getTemplate()->params->get('avatarType') . ' yellow', 20, 20, 'yellow');
                     elseif ($this->me->getStatus() == 2 && $status && $showOnlineStatus) :
                         echo $this->me->getAvatarImage(KunenaFactory::getTemplate()->params->get('avatarType') . ' red', 20, 20, 'red');
-                    elseif ($this->me->getStatus() == 3 && $status || !$showOnlineStatus) :
+                    elseif (($this->me->getStatus() == 3 && $status) || !$showOnlineStatus) :
                         echo $this->me->getAvatarImage(KunenaFactory::getTemplate()->params->get('avatarType') . ' grey', 20, 20, 'grey');
                     else :
                         echo $this->me->getAvatarImage(KunenaFactory::getTemplate()->params->get('avatarType') . ' none', 20, 20, 'none');

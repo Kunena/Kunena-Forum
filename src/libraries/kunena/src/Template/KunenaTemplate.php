@@ -1487,7 +1487,7 @@ HTML;
                 }
             }
 
-            if (!class_exists($classname) && $app->isClient('site') || $app->isClient('cli')) {
+            if ((!class_exists($classname) && $app->isClient('site')) || $app->isClient('cli')) {
                 $file = KPATH_SITE . "/template/{$templatename}/template.php";
 
                 if (!is_file($file)) {

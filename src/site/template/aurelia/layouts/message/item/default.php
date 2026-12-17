@@ -124,7 +124,7 @@ $list = [];
                 'pullright' => 'pullright',
             ]); ?>
     </div>
-    <?php if ($this->me->isModerator($this->topic->getCategory()) || $this->config->userReport || !$this->config->userReport && $this->me->userid != $this->message->userid) : ?>
+    <?php if ($this->me->isModerator($this->topic->getCategory()) || $this->config->userReport || (!$this->config->userReport && $this->me->userid != $this->message->userid)) : ?>
         <dialog id="report<?php echo $this->message->id; ?>" class="kunena-dialog" aria-labelledby="reportModalLabel<?php echo $this->message->id; ?>">
             <div class="modal-content">
                 <div class="modal-header">

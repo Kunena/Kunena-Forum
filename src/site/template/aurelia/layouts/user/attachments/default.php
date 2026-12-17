@@ -170,7 +170,7 @@ $attachments = $this->attachments;
                 <?php endif; ?>
             </tbody>
         </table>
-        <?php if ($attachments && $this->me->userid == $this->profile->userid || $attachments && KunenaUserHelper::getMyself()->isModerator()) :
+        <?php if (($attachments && $this->me->userid == $this->profile->userid) || ($attachments && KunenaUserHelper::getMyself()->isModerator())) :
         ?>
             <button type="button" class="btn btn-outline-primary border float-end" command="show-modal"
                 commandfor="modaldeleteall"><?php echo Text::_('COM_KUNENA_FILES_DELETE'); ?></button>

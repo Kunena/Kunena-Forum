@@ -955,7 +955,7 @@ class KunenaMessage extends KunenaDatabaseObject
             return false;
         }
 
-        if ($user->isModerator($this->getTopic()->getCategory()) && !$this->_config->moderatorPermDelete || !$user->isModerator($this->getTopic()->getCategory())) {
+        if (($user->isModerator($this->getTopic()->getCategory()) && !$this->_config->moderatorPermDelete) || !$user->isModerator($this->getTopic()->getCategory())) {
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_POST_ERROR_DELETE_REPLY_AFTER'), 403);
         }
 
@@ -2422,7 +2422,7 @@ class KunenaMessage extends KunenaDatabaseObject
         // visitor who may write renamed such a topic with a reply.
         // A moderator of this category (of any category was enough). The topic is renamed only by a subject which the poster changed:
         // the forms send the subject of the message replied to, so a reply to an older post renamed the topic back to its subject.
-        if (KunenaConfig::getInstance()->allowChangeSubject && (int) $message->userid > 0 && $topic->first_post_userid == $message->userid || KunenaUserHelper::getMyself()->isModerator($category)) {
+        if ((KunenaConfig::getInstance()->allowChangeSubject && (int) $message->userid > 0 && $topic->first_post_userid == $message->userid) || KunenaUserHelper::getMyself()->isModerator($category)) {
             if (isset($fields['subject']) && (string) $fields['subject'] !== (string) $this->subject) {
                 $topic->subject = $fields['subject'];
             }

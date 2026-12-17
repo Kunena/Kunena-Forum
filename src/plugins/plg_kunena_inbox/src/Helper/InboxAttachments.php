@@ -59,8 +59,10 @@ class InboxAttachments
     {
         $folder = JPATH_ROOT . '/media/kunena/inbox';
 
+        // Two uploads at the same time may both find no folder: the mkdir() of the second fails (the first made it) without a
+        // warning. A folder which cannot be made gives the error of the upload of the file.
         if (!is_dir($folder)) {
-            mkdir($folder, 0755, true);
+            @mkdir($folder, 0755, true);
         }
 
         if (!is_file($folder . '/.htaccess')) {

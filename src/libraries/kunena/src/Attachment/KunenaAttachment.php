@@ -416,7 +416,7 @@ class KunenaAttachment extends KunenaDatabaseObject
     protected function authoriseOwn(KunenaUser $user)
     {
         // Checks if KunenaAttachment is users own or user is moderator in the category (or global)
-        if ($this->userid != $user->userid && !$user->isModerator($this->getMessage()->getCategory()) || !$user->exists() || $user->isBanned()) {
+        if (($this->userid != $user->userid && !$user->isModerator($this->getMessage()->getCategory())) || !$user->exists() || $user->isBanned()) {
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_ATTACHMENT_NO_ACCESS'), 403);
         }
 
@@ -602,7 +602,7 @@ class KunenaAttachment extends KunenaDatabaseObject
 
         $tags = $user->exists() ? [] : ['hide'];
 
-        if (!$user->exists() || (int) $message->userid !== (int) $user->userid && !$user->isModerator($message->getCategory())) {
+        if (!$user->exists() || ((int) $message->userid !== (int) $user->userid && !$user->isModerator($message->getCategory()))) {
             $tags[] = 'confidential';
         }
 

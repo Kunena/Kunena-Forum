@@ -557,7 +557,7 @@ class KunenaUser
             $hide = (int) ($profile->hideEmail ?? 1);
 
             if ($profile->email) {
-                if ($hide === 0 || $hide === 2 && KunenaUserHelper::getMyself()->exists()) {
+                if ($hide === 0 || ($hide === 2 && KunenaUserHelper::getMyself()->exists())) {
                     return true;
                 }
             }

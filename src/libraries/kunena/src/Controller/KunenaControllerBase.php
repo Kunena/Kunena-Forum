@@ -249,6 +249,8 @@ abstract class KunenaControllerBase implements Serializable
         $this->app = $this->loadApplication();
 
         // Unserialize the input and options.
+        // The input is the serialized state of a controller of Kunena (Serializable), never a value of a request.
+        /** @noinspection UnserializeExploitsInspection */
         $this->__unserialize((array) unserialize($input));
 
         if (!($this->input instanceof Input)) {

@@ -45,7 +45,7 @@ class HtmlView extends BaseHtmlView
     /**
      * @param   string|null  $tpl  tmpl
      *
-     * @return  mixed
+     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -119,7 +119,7 @@ class HtmlView extends BaseHtmlView
 
         $this->numberOfMailsqueues = $this->model->numberOfMailsqueues();
 
-        return parent::display($tpl);
+        parent::display($tpl);
     }
 
     /**

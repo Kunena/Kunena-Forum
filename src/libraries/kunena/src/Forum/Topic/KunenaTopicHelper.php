@@ -384,8 +384,8 @@ abstract class KunenaTopicHelper
      * Returns \Kunena\Forum\Libraries\Forum\Topic\Topic object.
      * The identifier only chooses the topic (an id): the object comes from the database, not from the identifier.
      *
-     * @param   int   $identifier  The topic to load - Can be only an integer.
-     * @param   bool  $reload      reload
+     * @param   KunenaTopic|int|null  $identifier  The topic to load - Can be only an integer.
+     * @param   bool                  $reload      reload
      *
      * @return  KunenaTopic
      *

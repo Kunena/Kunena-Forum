@@ -44,12 +44,6 @@ class PluginsController extends AdminController
      * @var string
      * @since Kunena 2.0
      */
-    private ?string $baseurl2 = null;
-
-    /**
-     * @var string
-     * @since Kunena 2.0
-     */
     private string $textPrefix = 'COM_PLUGINS';
 
     /**
@@ -72,7 +66,6 @@ class PluginsController extends AdminController
 
         parent::__construct($config);
         $this->baseurl    = 'administrator/index.php?option=com_kunena&view=plugins';
-        $this->baseurl2   = 'administrator/index.php?option=com_kunena&view=plugins';
         $this->viewList   = 'plugins';
         $this->textPrefix = 'COM_PLUGINS';
 

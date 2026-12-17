@@ -17,11 +17,12 @@ namespace Kunena\Forum\Administrator\Controller;
 
 use Exception;
 use Joomla\Archive\Archive;
-use Joomla\CMS\Http\HttpFactory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Session\Session;
+use Joomla\CMS\Version;
 use Joomla\Filesystem\File;
 use Joomla\Filesystem\Folder;
+use Joomla\Http\HttpFactory;
 use Kunena\Forum\Libraries\Cache\KunenaCacheHelper;
 use Kunena\Forum\Libraries\Controller\KunenaController;
 use Kunena\Forum\Libraries\Installer\KunenaExtensionCatalog;
@@ -127,10 +128,10 @@ class TemplatesController extends KunenaController
         }
 
         try {
-            $response = HttpFactory::getHttp(['timeout' => 60])->get($url, [], 60);
+            $response = (new HttpFactory())->getHttp(['timeout' => 60, 'userAgent' => (new Version())->getUserAgent('Joomla', true, false)])->get($url, [], 60);
             $status   = $response->getStatusCode();
             $body     = (string) $response->getBody();
-        } catch (Throwable $e) {
+        } catch (Throwable) {
             $status = 0;
             $body   = '';
         }
@@ -206,7 +207,7 @@ class TemplatesController extends KunenaController
         try {
             $archive = new Archive();
             $archive->extract($package, $tmpKunena);
-        } catch (Exception $e) {
+        } catch (Exception) {
             $this->app->enqueueMessage(
                 Text::sprintf('COM_KUNENA_A_TEMPLATE_MANAGER_INSTALL_EXTRACT_FAILED', $this->escape($name)),
                 'error'

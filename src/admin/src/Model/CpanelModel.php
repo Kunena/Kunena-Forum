@@ -100,7 +100,7 @@ class CpanelModel extends AdminModel
 
         try {
             return $db->execute();
-        } catch (Exception $e) {
+        } catch (Exception) {
             return false;
         }
     }

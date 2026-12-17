@@ -297,7 +297,7 @@ class KunenaOrphanFiles
                 if (KunenaAttachment::getInstance($id)->delete()) {
                     $deleted++;
                 }
-            } catch (Throwable $e) {
+            } catch (Throwable) {
                 // The others are still deleted.
             }
         }

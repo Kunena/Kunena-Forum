@@ -193,7 +193,7 @@ class KunenaModerationQueue
                             && (!(int) $message->scheduled_time || (int) $message->scheduled_review)
                         : (int) $message->hold < KunenaForum::DELETED)
                     && $message->publish($hold);
-            } catch (Throwable $e) {
+            } catch (Throwable) {
                 $ok = false;
             }
 

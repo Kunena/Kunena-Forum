@@ -35,7 +35,7 @@ $messageUrl = $this->message->getUrl($this->category);
     <?php endif; ?>
 
     <ol class="kunena-history-list list-unstyled" reversed>
-        <?php foreach ($this->edits as $index => $edit) :
+        <?php foreach ($this->edits as $edit) :
             $date = KunenaDate::getInstance($edit->time); ?>
             <li class="kunena-history-edit card mb-3">
                 <div class="card-header">

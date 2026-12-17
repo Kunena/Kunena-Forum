@@ -233,8 +233,6 @@ class KunenaStatistics
      */
     public static function getTotalEmoticons(): ?int
     {
-        $smilies = null;
-
         $db    = Factory::getContainer()->get('DatabaseDriver');
         $query = $db->createQuery();
         $query
@@ -692,8 +690,8 @@ class KunenaStatistics
         $limit           = $limit ? $limit : $this->_config->popSubjectCount;
 
         if ($this->topTopics === null || \count($this->topTopics) < $limit) {
-            $params                        = ['orderby' => 'posts DESC'];
-            list($total, $this->topTopics) = KunenaTopicHelper::getLatestTopics(false, 0, $limit, $params);
+            $params              = ['orderby' => 'posts DESC'];
+            [, $this->topTopics] = KunenaTopicHelper::getLatestTopics(false, 0, $limit, $params);
 
             $top = reset($this->topTopics);
 

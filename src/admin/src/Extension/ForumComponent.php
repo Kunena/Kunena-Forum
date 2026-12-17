@@ -13,7 +13,6 @@
 
 namespace Kunena\Forum\Administrator\Extension;
 
-use Joomla\CMS\Application\SiteApplication;
 use Joomla\CMS\Component\Router\RouterServiceInterface;
 use Joomla\CMS\Component\Router\RouterServiceTrait;
 use Joomla\CMS\Extension\BootableExtensionInterface;
@@ -50,8 +49,8 @@ class ForumComponent extends MVCComponent implements BootableExtensionInterface,
      */
     public function boot(ContainerInterface $container)
     {
-        $this->getRegistry()->register('kunenagrid', new Kunenagrid($container->get(SiteApplication::class)));
-        $this->getRegistry()->register('kunenaforum', new Kunenaforum($container->get(SiteApplication::class)));
+        $this->getRegistry()->register('kunenagrid', new Kunenagrid());
+        $this->getRegistry()->register('kunenaforum', new Kunenaforum());
 
         // Load Kunena API and autoload vendor libraries
         require_once JPATH_ADMINISTRATOR . '/components/com_kunena/api/api.php';

@@ -84,7 +84,7 @@ abstract class KunenaUserBadges
                     }
                 }
             }
-        } catch (Exception $e) {
+        } catch (Exception) {
             self::$cache[$userid] = [];
         }
 

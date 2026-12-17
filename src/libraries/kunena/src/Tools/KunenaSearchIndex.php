@@ -75,7 +75,7 @@ class KunenaSearchIndex
 
             $status['indexed']     = (int) ($row['total'] ?? 0);
             $status['lastIndexed'] = (string) ($row['last'] ?? '');
-        } catch (Throwable $e) {
+        } catch (Throwable) {
             // Smart Search without its tables.
         }
 
@@ -114,7 +114,7 @@ class KunenaSearchIndex
             try {
                 $indexer->remove((int) $id, false);
                 $removed++;
-            } catch (Throwable $e) {
+            } catch (Throwable) {
                 // The others are still removed.
             }
         }
@@ -123,7 +123,7 @@ class KunenaSearchIndex
         try {
             Taxonomy::removeOrphanMaps();
             Taxonomy::removeOrphanNodes();
-        } catch (Throwable $e) {
+        } catch (Throwable) {
             // The items are removed.
         }
 

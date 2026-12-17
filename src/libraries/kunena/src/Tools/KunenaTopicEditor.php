@@ -205,7 +205,7 @@ class KunenaTopicEditor
             try {
                 $message->edit(['subject' => $change['subject'], 'message' => $change['message'], 'modified_reason' => $reason], $me);
                 $ok = $message->save();
-            } catch (Throwable $e) {
+            } catch (Throwable) {
                 $ok = false;
             }
 
@@ -222,7 +222,7 @@ class KunenaTopicEditor
 
         try {
             $result['topic'] = (bool) $topic->save();
-        } catch (Throwable $e) {
+        } catch (Throwable) {
             $result['topic'] = false;
         }
 
@@ -234,7 +234,7 @@ class KunenaTopicEditor
             try {
                 // A section holds no topic.
                 $result['moved'] = $category->exists() && !$category->isSection() && (bool) $topic->move($category);
-            } catch (Throwable $e) {
+            } catch (Throwable) {
                 $result['moved'] = false;
             }
         }

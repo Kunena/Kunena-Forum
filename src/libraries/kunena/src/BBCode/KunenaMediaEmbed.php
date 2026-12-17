@@ -227,7 +227,7 @@ abstract class KunenaMediaEmbed
                 // The service did not answer as it should (it answers 400 for an unknown handle): ask again next time.
                 return null;
             }
-        } catch (Throwable $e) {
+        } catch (Throwable) {
             return null;
         }
 

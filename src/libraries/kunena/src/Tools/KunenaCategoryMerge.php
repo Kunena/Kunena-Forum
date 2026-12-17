@@ -157,7 +157,7 @@ class KunenaCategoryMerge
         foreach (array_map('intval', (array) $db->setQuery($query, 0, self::BATCH)->loadColumn()) as $id) {
             try {
                 $ok = (bool) KunenaTopicHelper::get($id)->move($target);
-            } catch (Throwable $e) {
+            } catch (Throwable) {
                 $ok = false;
             }
 
@@ -182,7 +182,7 @@ class KunenaCategoryMerge
                     $category->published = 0;
                     $result['closed']    = $category->save();
                 }
-            } catch (Throwable $e) {
+            } catch (Throwable) {
                 // The topics are moved; the category is left as it is.
             }
 
@@ -191,7 +191,7 @@ class KunenaCategoryMerge
 
         try {
             KunenaCategoryHelper::recountBatch([$from, $into]);
-        } catch (Throwable $e) {
+        } catch (Throwable) {
             // The recount of the tools fixes the counters.
         }
 
@@ -224,7 +224,7 @@ class KunenaCategoryMerge
                 $child           = KunenaCategoryHelper::get($id);
                 $child->parentid = $into;
                 $child->save();
-            } catch (Throwable $e) {
+            } catch (Throwable) {
                 // The others still move.
             }
         }

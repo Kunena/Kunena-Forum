@@ -190,7 +190,7 @@ class KunenaInactiveUsers
                     $user = $factory->loadUserById($id);
                     $ok   = $user->id && $user->delete();
                 }
-            } catch (Throwable $e) {
+            } catch (Throwable) {
                 $ok = false;
             }
 
@@ -232,7 +232,7 @@ class KunenaInactiveUsers
                     $staff += array_flip(array_map('intval', Access::getUsersByGroup($group, true)));
                 }
             }
-        } catch (Throwable $e) {
+        } catch (Throwable) {
             // Without the roles, nobody is listed: no account is touched. (It gave [0], which left out nobody.)
             return null;
         }

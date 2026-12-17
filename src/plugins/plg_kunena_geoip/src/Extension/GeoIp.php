@@ -75,7 +75,7 @@ class GeoIp extends CMSPlugin implements SubscriberInterface
 
         try {
             $record = (new $class((string) $event->getArgument('ip', '')))->get(['countryCode', 'country', 'region', 'city', 'latitude', 'longitude']);
-        } catch (Exception $e) {
+        } catch (Exception) {
             return;
         }
 

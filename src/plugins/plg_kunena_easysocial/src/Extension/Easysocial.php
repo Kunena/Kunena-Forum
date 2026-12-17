@@ -116,7 +116,7 @@ class Easysocial extends CMSPlugin implements SubscriberInterface, DatabaseAware
      *
      * @since   Kunena 6.0
      */
-    public function initEasySocial(&$subject, $config)
+    public function initEasySocial($subject, $config)
     {
         // Do not load if Easyblog is not installed
         $path = JPATH_ADMINISTRATOR . '/components/com_easysocial/includes/plugins.php';

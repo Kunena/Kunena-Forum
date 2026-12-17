@@ -34,8 +34,8 @@ abstract class KunenaPollHelper
     /**
      * Returns \Kunena\Forum\Libraries\Forum\Topic\Poll\Poll object.
      *
-     * @param   int   $identifier  The poll to load - Can be only an integer.
-     * @param   bool  $reload      reload
+     * @param   KunenaPoll|int|null  $identifier  The poll to load - Can be only an integer.
+     * @param   bool                 $reload      reload
      *
      * @return  KunenaPoll
      *

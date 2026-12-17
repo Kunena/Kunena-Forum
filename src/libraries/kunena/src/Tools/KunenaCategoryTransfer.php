@@ -377,7 +377,7 @@ class KunenaCategoryTransfer
 
                 try {
                     $category->save();
-                } catch (Throwable $e) {
+                } catch (Throwable) {
                     // The category is imported, with its channels of the file.
                 }
             }
@@ -420,9 +420,9 @@ class KunenaCategoryTransfer
                 if ($category->save()) {
                     return $category;
                 }
-            } catch (KunenaException $e) {
+            } catch (KunenaException) {
                 // The alias is taken: the next try makes one from the name.
-            } catch (Throwable $e) {
+            } catch (Throwable) {
                 return null;
             }
         }

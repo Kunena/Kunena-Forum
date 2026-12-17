@@ -104,7 +104,7 @@ class KunenaDataRetention
                     ->where($db->quoteName('TABLE_NAME') . ' = :name')
                     ->bind(':name', $name);
                 $bytes = (int) $db->setQuery($query)->loadResult();
-            } catch (Throwable $e) {
+            } catch (Throwable) {
                 // Without access to information_schema, no size.
             }
 

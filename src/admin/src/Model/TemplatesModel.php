@@ -23,12 +23,8 @@ use Joomla\CMS\Form\Form;
 use Joomla\CMS\MVC\Model\AdminModel;
 use Joomla\CMS\MVC\Model\FormModel;
 use Joomla\CMS\Pagination\Pagination;
-use Kunena\Forum\Libraries\Config\KunenaConfig;
-use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Libraries\Template\KunenaTemplateHelper;
-use Kunena\Forum\Libraries\User\KunenaUser;
-use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use stdClass;
 
 /**
@@ -66,18 +62,6 @@ class TemplatesModel extends AdminModel
     private ?array $cache = null;
 
     /**
-     * @var KunenaConfig
-     * @since Kunena 2.0
-     */
-    private ?KunenaConfig $config = null;
-
-    /**
-     * @var KunenaUser|null
-     * @since Kunena 2.0
-     */
-    private ?KunenaUser $me = null;
-
-    /**
      * @param   array  $config  config
      *
      * @throws  Exception
@@ -87,8 +71,6 @@ class TemplatesModel extends AdminModel
     {
         parent::__construct($config);
         $this->app    = Factory::getApplication();
-        $this->me     = KunenaUserHelper::getMyself();
-        $this->config = KunenaFactory::getConfig();
     }
 
     /**

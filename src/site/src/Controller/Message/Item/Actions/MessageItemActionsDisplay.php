@@ -381,7 +381,7 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
                 $this->messageButtons->set(
                     'report',
                     $this->getButton(
-                        \sprintf($layout, '#report' . $mesid . ''),
+                        \sprintf($layout, '#report' . $mesid),
                         'report',
                         'message',
                         'user',
@@ -395,7 +395,7 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
                 $this->messageButtons->set(
                     'report_dropdown',
                     $this->getButton(
-                        \sprintf($layout, '#report' . $mesid . ''),
+                        \sprintf($layout, '#report' . $mesid),
                         'report',
                         'message',
                         'user',
@@ -651,7 +651,7 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
 
             try {
                 $canBan = $quickBan->canBan();
-            } catch (Exception $e) {
+            } catch (Exception) {
                 // The author can not be banned by this user.
             }
 

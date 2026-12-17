@@ -141,7 +141,7 @@ class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
 
         try {
             $response = $http->get($request, [], 5);
-        } catch (RuntimeException $e) {
+        } catch (RuntimeException) {
             // The service cannot be reached: do not block the registration because of it.
             return;
         }
@@ -327,7 +327,7 @@ class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
                         ->delete($db->quoteName($table))
                         ->where($db->quoteName($field) . ' = ' . $userid);
                     $db->setQuery($query)->execute();
-                } catch (Exception $e) {
+                } catch (Exception) {
                     // A table of a plugin which is not installed: nothing to delete there.
                 }
             }
@@ -350,7 +350,7 @@ class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
                     ->from($db->quoteName('#__kunena_inbox'))
                     ->where('(' . $db->quoteName('user_id') . ' = ' . $userid . ' OR ' . $db->quoteName('sender_id') . ' = ' . $userid . ')');
                 $inbox::delete($userid, array_map('intval', (array) $db->setQuery($query)->loadColumn()));
-            } catch (Exception $e) {
+            } catch (Exception) {
                 // The inbox is not installed.
             }
         }
@@ -431,7 +431,6 @@ class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
     {
         $context = $event->getContext();
         $table   = $event->getItem();
-        $isNew   = $event->getIsNew();
 
         if ($context === 'com_config.component' && $table->type === 'component' && $table->element === 'com_kunena') {
             // We need to clear the cache for com_kunena configuration

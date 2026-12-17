@@ -132,7 +132,7 @@ class TopicItemDisplay extends KunenaControllerDisplay
     /**
      * Prepare topic display.
      *
-     * @return  mixed
+     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -361,7 +361,7 @@ class TopicItemDisplay extends KunenaControllerDisplay
             'page'    => 0,
         ]);
         $this->app->getDispatcher()->dispatch('onKunenaPrepare', $prepareEvent);
-        foreach ($this->messages as &$message) {
+        foreach ($this->messages as $message) {
             $prepareEvent = new KunenaPrepareEvent('onKunenaPrepare', [
                 'context' => 'kunena.messages',
                 'subject' => $message,

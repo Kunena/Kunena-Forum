@@ -148,7 +148,7 @@ class SearchResults extends KunenaLayout
         $params->set('kunena_layout', 'default');
 
         PluginHelper::importPlugin('kunena');
-        foreach ($this->results as &$result) {
+        foreach ($this->results as $result) {
             $prepareEvent = new KunenaPrepareEvent('onKunenaPrepare', [
                 'context' => 'kunena.messages',
                 'subject' => $result,
@@ -157,7 +157,6 @@ class SearchResults extends KunenaLayout
             ]);
             $this->app->getDispatcher()->dispatch('onKunenaPrepare', $prepareEvent);
         }
-        unset($result);
 
         $userIds           = [];
         $categoryLinkCache = [];

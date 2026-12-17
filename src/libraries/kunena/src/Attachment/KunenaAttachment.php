@@ -1484,7 +1484,7 @@ class KunenaAttachment extends KunenaDatabaseObject
             if (stripos($type, 'image/') !== false) {
                 try {
                     $imageInfo = KunenaImage::getImageFileProperties($stored);
-                } catch (Exception $e) {
+                } catch (Exception) {
                     // $imageInfo is not set: go on and the next lines would read a property of nothing.
                     @unlink($stored);
 
@@ -1525,7 +1525,7 @@ class KunenaAttachment extends KunenaDatabaseObject
                         $image = $image->resize($maxWidth, $maxHeight, false);
                         $image->toFile($uploadBasePath . $fileNameWithExt, $imageInfo->type, $options);
                         unset($image);
-                    } catch (Exception $e) {
+                    } catch (Exception) {
                         @unlink($stored);
 
                         return false;

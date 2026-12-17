@@ -113,7 +113,7 @@ $list = [];
     <div class="report pb-5">
         <?php echo KunenaLayout::factory('Widget/Button')
             ->setProperties([
-                'url'   => '#report' . $message->id . '',
+                'url'   => '#report' . $message->id,
                 'name' => 'report',
                 'scope' => 'message',
                 'type'  => 'user',

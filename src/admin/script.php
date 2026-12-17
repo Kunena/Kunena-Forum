@@ -128,7 +128,7 @@ class Com_KunenaInstallerScript extends InstallerScript
                 ->order($db->quoteName('id') . ' DESC')
                 ->setLimit(1);
             $recorded = (string) $db->setQuery($query)->loadResult();
-        } catch (Throwable $e) {
+        } catch (Throwable) {
             $recorded = '';
         }
 
@@ -221,7 +221,7 @@ class Com_KunenaInstallerScript extends InstallerScript
                         // We have not been able to convert the configuration to component parameters
                         Factory::getApplication()->enqueueMessage('We are sorry to inform you that we were not able to convert you Kunena configuration settings to the new version. You need to do this manually after installation completes.', 'error');
                     }
-                } catch (Throwable $e) {
+                } catch (Throwable) {
                     // Do nothing
                 }
             }
@@ -266,7 +266,7 @@ class Com_KunenaInstallerScript extends InstallerScript
                 ->where($db->quoteName('extension') . ' = :extension')
                 ->bind(':extension', $extension);
             $db->setQuery($query)->execute();
-        } catch (Throwable $e) {
+        } catch (Throwable) {
             // Do nothing: the uninstall goes on.
         }
 
@@ -279,7 +279,7 @@ class Com_KunenaInstallerScript extends InstallerScript
                 ->delete($db->quoteName('#__mail_templates'))
                 ->where('(' . $db->quoteName('extension') . ' = ' . $db->quote('com_kunena') . ' OR ' . $db->quoteName('template_id') . ' LIKE ' . $db->quote('com\_kunena.%') . ')');
             $db->setQuery($query)->execute();
-        } catch (Throwable $e) {
+        } catch (Throwable) {
             // Do nothing: the uninstall goes on.
         }
 
@@ -316,7 +316,7 @@ class Com_KunenaInstallerScript extends InstallerScript
                 ->values(':extension')
                 ->bind(':extension', $extension);
             $db->setQuery($query)->execute();
-        } catch (Throwable $e) {
+        } catch (Throwable) {
             // Do nothing: the install goes on without the action log.
         }
     }
@@ -363,7 +363,7 @@ class Com_KunenaInstallerScript extends InstallerScript
                 ->bind(':id', $componentId, ParameterType::INTEGER)
                 ->bind(':schema', $schema);
             $db->setQuery($query)->execute();
-        } catch (Throwable $e) {
+        } catch (Throwable) {
             // Do nothing: the install goes on, only the check on the Database page of Joomla is missing.
         }
     }

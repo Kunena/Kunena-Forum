@@ -14,7 +14,6 @@ namespace Kunena\Forum\Site\Service;
 
 use Exception;
 use Joomla\CMS\Application\SiteApplication;
-use Joomla\CMS\Categories\CategoryFactoryInterface;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Component\Router\RouterView;
 use Joomla\CMS\Component\Router\RouterViewConfiguration;
@@ -22,7 +21,6 @@ use Joomla\CMS\Component\Router\Rules\StandardRules;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Menu\AbstractMenu;
 use Joomla\CMS\Profiler\Profiler;
-use Joomla\Database\DatabaseInterface;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
@@ -40,24 +38,6 @@ use Throwable;
 class Router extends RouterView
 {
     protected mixed $noIDs = false;
-
-    /**
-     * The category factory
-     *
-     * @var CategoryFactoryInterface
-     *
-     * @since   6.0
-     */
-    private ?CategoryFactoryInterface $categoryFactory = null;
-
-    /**
-     * The db
-     *
-     * @var DatabaseInterface
-     *
-     * @since   6.0
-     */
-    private ?DatabaseInterface $db = null;
 
     /**
      * Kunena Component router constructor
@@ -94,6 +74,7 @@ class Router extends RouterView
 
         // The router of the site, as Joomla makes it (the constructor needs the application and its menu; there is no load()).
         if (!$instance) {
+            /** @var SiteApplication $app */
             $app      = Factory::getApplication();
             $instance = new Router($app, $app->getMenu());
         }
@@ -255,7 +236,7 @@ class Router extends RouterView
             }
 
             return (bool) $object->isAuthorised('read');
-        } catch (Throwable $e) {
+        } catch (Throwable) {
             return false;
         }
     }
@@ -656,7 +637,6 @@ class Router extends RouterView
                     // Second number is always topic
                     $var          = 'id';
                     $vars['view'] = 'topic';
-                    $sefcats      = false;
                 } elseif (empty($vars['mesid'])) {
                     // Third number is always message
                     $var          = 'mesid';
@@ -688,14 +668,9 @@ class Router extends RouterView
                     // Layout, which replaces the default layout of the menu item
                     $var       = 'layout';
                     $inherited = false;
-                } elseif (!empty($vars['view'])) {
-                    // Unknown parameter: skip
-                    if (!empty($vars['view'])) {
-                        continue;
-                    }
                 } else {
-                    // Unknown view or non-existing category
-                    $var = 'view';
+                    // Unknown parameter: skip
+                    continue;
                 }
             }
 

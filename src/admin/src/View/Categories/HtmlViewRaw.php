@@ -80,7 +80,7 @@ class HtmlView extends BaseHtmlView
 
         try {
             $db->execute();
-        } catch (ExecutionFailureException $e) {
+        } catch (ExecutionFailureException) {
             $response['msg'] = 0;
         }
 

@@ -255,7 +255,7 @@ class LogsModel extends ListModel
 
         try {
             new DateTime($value, new DateTimeZone('UTC'));
-        } catch (Throwable $e) {
+        } catch (Throwable) {
             return '';
         }
 
@@ -374,14 +374,14 @@ class LogsModel extends ListModel
         // The time zone of the admin, else the one of the site (an empty choice of the profile is the one of the site).
         try {
             $timezone = new DateTimeZone((string) Factory::getApplication()->getIdentity()->getParam('timezone') ?: (string) Factory::getApplication()->get('offset') ?: 'UTC');
-        } catch (Throwable $e) {
+        } catch (Throwable) {
             $timezone = new DateTimeZone('UTC');
         }
 
         $dayStart = static function ($date) use ($timezone): ?int {
             try {
                 return $date === '' || $date === null ? null : (new DateTime((string) $date, $timezone))->setTime(0, 0)->getTimestamp();
-            } catch (Throwable $e) {
+            } catch (Throwable) {
                 return null;
             }
         };

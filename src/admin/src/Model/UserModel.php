@@ -298,18 +298,6 @@ class UserModel extends KunenaModel
      */
     protected function populateState($ordering = null, $direction = null): void
     {
-        $context = 'com_kunena.admin.user';
-
-        $app = Factory::getApplication();
-
-        // Adjust the context to support modal layouts.
-        $layout  = $app->getInput()->get('layout');
-        $context = 'com_kunena.admin.user';
-
-        if ($layout) {
-            $context .= '.' . $layout;
-        }
-
         $value = Factory::getApplication()->getInput()->getInt('userid');
         $this->setState($this->getName() . '.id', $value);
     }

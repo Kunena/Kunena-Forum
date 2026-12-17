@@ -21,6 +21,7 @@ use Joomla\CMS\Cache\CacheController;
 use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Menu\MenuItem;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Session\Session;
 use Joomla\CMS\Uri\Uri;
@@ -125,7 +126,7 @@ abstract class KunenaRoute
     public static mixed $active = null;
 
     /**
-     * @var     boolean
+     * @var     MenuItem|false|null
      * @since   Kunena 6.0
      */
     public static mixed $home = false;
@@ -230,7 +231,7 @@ abstract class KunenaRoute
 
         try {
             $rows = (array) $db->loadObjectList();
-        } catch (RuntimeException $e) {
+        } catch (RuntimeException) {
             // The segments are read one by one, as before.
             return;
         }
@@ -666,7 +667,7 @@ abstract class KunenaRoute
     }
 
     /**
-     * @return  boolean
+     * @return  MenuItem|false|null
      *
      * @since   Kunena 6.0
      */
@@ -714,7 +715,7 @@ abstract class KunenaRoute
     {
         try {
             return Uri::isInternal($url);
-        } catch (Throwable $e) {
+        } catch (Throwable) {
             return false;
         }
     }

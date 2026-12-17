@@ -314,15 +314,11 @@ abstract class KunenaFactory
      */
     public static function loadLanguageMail($file = 'com_kunena', $client = 'site', $langToLoad = 'en-GB'): bool
     {
-        static $loaded = [];
         KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
 
         if ($client == 'site') {
-            $lookup1 = JPATH_SITE;
             $lookup2 = KPATH_SITE;
         } else {
-            $client  = 'admin';
-            $lookup1 = JPATH_ADMINISTRATOR;
             $lookup2 = JPATH_ADMINISTRATOR . '/components/com_kunena';
         }
 

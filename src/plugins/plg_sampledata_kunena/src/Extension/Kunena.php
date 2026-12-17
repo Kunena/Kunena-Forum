@@ -186,7 +186,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwa
 
         try {
             $db->execute();
-        } catch (ExecutionFailureException $e) {
+        } catch (ExecutionFailureException) {
             return false;
         }
 

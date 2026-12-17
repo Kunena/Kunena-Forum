@@ -241,8 +241,8 @@ class KunenaModelSchema extends BaseDatabaseModel
             }
         }
 
-        if (!isset($schema) || $schema == false) {
-            return;
+        if (empty($schema)) {
+            return null;
         }
 
         $schema->formatOutput       = true;
@@ -945,7 +945,7 @@ class KunenaModelSchema extends BaseDatabaseModel
         $sql = $this->getSQL();
 
         if (!isset($sql[$table])) {
-            return;
+            return null;
         }
 
         $this->db->setQuery($sql[$table]['sql']);

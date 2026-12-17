@@ -169,7 +169,7 @@ class MiscDisplay extends Display
     /**
      * Prepare custom text output.
      *
-     * @return  mixed
+     * @return  void
      *
      * @since   Kunena 6.0
      *

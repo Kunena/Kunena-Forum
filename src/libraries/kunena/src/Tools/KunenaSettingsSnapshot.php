@@ -286,7 +286,7 @@ class KunenaSettingsSnapshot
             $method = new ReflectionMethod(KunenaConfig::class, 'getXmlDefaults');
 
             return (array) $method->invoke(null, JPATH_ADMINISTRATOR . '/components/com_kunena/config.xml');
-        } catch (Throwable $e) {
+        } catch (Throwable) {
             return [];
         }
     }

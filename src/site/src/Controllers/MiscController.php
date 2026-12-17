@@ -128,7 +128,7 @@ class MiscController extends KunenaController
         while (@ob_end_clean()) {
         }
 
-        echo json_encode(['html' => \is_string($html) ? $html : '']);
+        echo json_encode(['html' => $html]);
 
         jexit();
     }

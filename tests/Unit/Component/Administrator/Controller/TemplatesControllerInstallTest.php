@@ -71,7 +71,7 @@ class TemplatesControllerInstallTest extends UnitTestCase
         $check      = strpos($installUrl, 'if (!KunenaExtensionCatalog::allowsDownload($url)) {');
 
         $this->assertNotFalse($check);
-        $this->assertLessThan(strpos($installUrl, 'HttpFactory::getHttp('), $check, 'Before the download.');
+        $this->assertLessThan(strpos($installUrl, '->getHttp('), $check, 'Before the download.');
         $this->assertLessThan($check, strpos($installUrl, 'if (!$this->mayInstall()) {'), 'After the token and the rights.');
     }
 

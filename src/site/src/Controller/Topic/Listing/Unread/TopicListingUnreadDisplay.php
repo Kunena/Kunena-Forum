@@ -56,7 +56,7 @@ class TopicListingUnreadDisplay extends ListDisplay
     /**
      * Prepare topic list for moderators.
      *
-     * @return  mixed
+     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0

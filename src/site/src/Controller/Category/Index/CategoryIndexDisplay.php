@@ -92,7 +92,7 @@ class CategoryIndexDisplay extends KunenaControllerDisplay
     /**
      * Prepare category index display.
      *
-     * @return  mixed
+     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0

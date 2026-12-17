@@ -37,7 +37,6 @@ $attachments          = KunenaAttachmentHelper::sort(
 $attachs              = $message->getNbAttachments();
 // The author of the topic is a member: a guest (or an anonymous) reply in a topic started by a guest was shown as the author (0 is 0).
 $topicStarter         = $this->message->userid > 0 && $this->topic->first_post_userid == $this->message->userid;
-$subjectlengthmessage = $this->ktemplate->params->get('SubjectLengthMessage', 20);
 
 if ($this->config->orderingSystem == 'mesid') {
     $this->numLink = $this->location;
@@ -130,7 +129,7 @@ if ($this->config->orderingSystem == 'mesid') {
     <div class="report pb-5">
         <?php echo KunenaLayout::factory('Widget/Button')
             ->setProperties([
-                'url'   => '#report' . $message->id . '', 'name' => 'report', 'scope' => 'message',
+                'url'   => '#report' . $message->id, 'name' => 'report', 'scope' => 'message',
                 'type'  => 'user', 'id' => 'btn_report', 'normal' => '', 'icon' => KunenaIcons::reportname(),
                 'modal' => 'modal', 'pullright' => 'pullright',
             ]); ?>

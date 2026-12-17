@@ -34,11 +34,11 @@ $width          = $size ? (int) $size . "px;" : 'auto ';
 $float          = \in_array($this->float, ['left', 'right'], true) ? $this->float : '';
 $style          = $float ? ' float:' . $float . ';' : '';
 // No height for "Maximum Image Height" 0, which is no limit: max-height:0px hid the picture.
-$attributesImg  = ' style="' . ((int) $config->imageHeight > 0 ? 'max-height: ' . (int) $config->imageHeight . 'px;' : '') . ' max-width:' . $width . '"';
+$attributesImg  = ' style="' . ((int) $config->imageHeight > 0 ? 'max-height: ' . (int) $config->imageHeight . 'px;' : '') . ' max-width:' . $width . $style . '"';
 // The words of alt=... as the text of the image and its tooltip; without them the text of the image is the title of the layout.
 $altText        = $alt ? (string) $alt : (string) $this->title;
 ?>
-<div class="kmsgimage">
+<div class="kmsgimage<?php echo($style ? ' float' : ''); ?>">
     <?php if ($canLink) :
         ?>
     <a href="<?php echo $this->escape($url); ?>" data-bs-toggle="tooltip"<?php echo $alt ? ' title="' . $this->escape((string) $alt) . '"' : ''; ?><?php echo $attributesLink; ?>>

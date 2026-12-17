@@ -60,7 +60,7 @@ final class KunenaMessageLock
 
         try {
             $locked = $db->setQuery('SELECT GET_LOCK(' . $name . ', ' . self::WAIT . ')')->loadResult();
-        } catch (RuntimeException $e) {
+        } catch (RuntimeException) {
             // A server without these locks (some clusters): the message is saved as before.
             $locked = null;
         }
@@ -75,7 +75,7 @@ final class KunenaMessageLock
             if ($locked !== null) {
                 try {
                     $db->setQuery('SELECT RELEASE_LOCK(' . $name . ')')->loadResult();
-                } catch (RuntimeException $e) {
+                } catch (RuntimeException) {
                     // It ends with the connection.
                 }
             }

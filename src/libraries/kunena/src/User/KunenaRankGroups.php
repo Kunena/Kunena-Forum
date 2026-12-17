@@ -115,7 +115,7 @@ abstract class KunenaRankGroups
                     return self::$userRanks[$userid];
                 }
             }
-        } catch (Exception $e) {
+        } catch (Exception) {
             // No group rank: the other ranks are used.
         }
 

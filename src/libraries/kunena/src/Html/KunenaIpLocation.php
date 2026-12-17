@@ -65,7 +65,7 @@ abstract class KunenaIpLocation
 
             $answer   = $event->getArgument('location');
             $location = \is_array($answer) && !empty($answer['label']) ? $answer : null;
-        } catch (Exception $e) {
+        } catch (Exception) {
             // No place is better than a broken page.
         }
 

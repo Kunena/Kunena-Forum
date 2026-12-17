@@ -185,8 +185,6 @@ class Comprofiler extends CMSPlugin implements SubscriberInterface, DatabaseAwar
     {
         $context = $event->getContext();
         $item    = $event->getItem();
-        $params  = $event->getParams();
-        $page    = $event->getPage();
 
         if ($context == 'kunena.user') {
             $triggerParams = ['userid' => $item->userid, 'userinfo' => &$item];

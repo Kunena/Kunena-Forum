@@ -72,8 +72,8 @@ abstract class KunenaMessageHelper
     /**
      * Returns \Kunena\Forum\Libraries\Forum\Message\Message object.
      *
-     * @param   int|null  $identifier  The message to load - Can be only an integer.
-     * @param   bool  $reload      reload
+     * @param   KunenaMessage|int|null  $identifier  The message to load - Can be only an integer.
+     * @param   bool                    $reload      reload
      *
      * @return  KunenaMessage  The message object.
      *
@@ -468,7 +468,7 @@ abstract class KunenaMessageHelper
 
         try {
             $row = $db->setQuery($query)->loadObject();
-        } catch (ExecutionFailureException $e) {
+        } catch (ExecutionFailureException) {
             $row = null;
         }
 

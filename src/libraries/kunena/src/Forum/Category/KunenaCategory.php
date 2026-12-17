@@ -2775,8 +2775,6 @@ class KunenaCategory extends KunenaDatabaseObject
             $query->setLimit(1);
             $db->setQuery($query);
 
-            $lastTopic = null;
-
             try {
                 $lastTopic = $db->loadObject();
             } catch (ExecutionFailureException $e) {

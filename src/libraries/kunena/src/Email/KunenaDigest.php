@@ -135,7 +135,7 @@ abstract class KunenaDigest
                 $states = (array) $db->setQuery($query)->loadColumn();
 
                 self::$available = self::canSend(PluginHelper::isEnabled('task', 'kunena'), $states);
-            } catch (Exception $e) {
+            } catch (Exception) {
                 // Without the scheduler, no digest: each post is sent at once.
                 self::$available = false;
             }
@@ -551,7 +551,7 @@ abstract class KunenaDigest
                 $mail->setBody($body);
 
                 return (bool) KunenaEmail::send($mail, [$user->email]);
-            } catch (Exception $e) {
+            } catch (Exception) {
                 return false;
             }
         } finally {

@@ -445,7 +445,7 @@ class KunenaTemplate
             ->where($db->quoteName('home') . ' = ' . $db->quote('1'));
             
             return (string) $db->setQuery($query, 0, 1)->loadResult();
-        } catch (\Exception $e) {
+        } catch (\Exception) {
             return '';
         }
     }
@@ -488,7 +488,7 @@ class KunenaTemplate
      * @param   array   $options   options
      * @param   array   $attribs   attribs
      *
-     * @return  Document|void
+     * @return  mixed  false when the page is not HTML, else the result of HTMLHelper::_('script')
      *
      * @throws Exception
      * @since   Kunena 6.0
@@ -1028,7 +1028,6 @@ HTML;
 
         try {
             // Get an instance of the captcha class that we are using
-            $result  = '';
             $id      = 'kunena_captcha';
             $captcha = Captcha::getInstance((string) $plugin, ['namespace' => $id]);
 

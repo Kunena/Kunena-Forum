@@ -303,7 +303,7 @@ class KunenaUserCleanup
 
                 try {
                     $ok = $options['messages'] === self::MESSAGES_DELETE ? $message->delete() : $message->publish(KunenaForum::DELETED);
-                } catch (Throwable $e) {
+                } catch (Throwable) {
                     $ok = false;
                 }
 
@@ -322,7 +322,7 @@ class KunenaUserCleanup
             foreach ((array) $db->setQuery($query)->loadColumn() as $id) {
                 try {
                     $done['attachments'] += KunenaAttachment::getInstance((int) $id)->delete() ? 1 : 0;
-                } catch (Throwable $e) {
+                } catch (Throwable) {
                     // The others are still deleted.
                 }
             }
@@ -418,7 +418,7 @@ class KunenaUserCleanup
             }
 
             $socials->save();
-        } catch (Throwable $e) {
+        } catch (Throwable) {
             // The rest of the profile is still emptied.
         }
 

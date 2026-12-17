@@ -69,10 +69,6 @@ abstract class KunenaMessageThankyouHelper
      */
     public static function get(int $identifier, $reload = false): KunenaMessageThankyou
     {
-        if ($identifier instanceof KunenaMessageThankyou) {
-            return $identifier;
-        }
-
         $id = \intval($identifier);
 
         if ($id < 1) {
@@ -447,7 +443,7 @@ abstract class KunenaMessageThankyouHelper
 
         try {
             $db->setQuery($query)->execute();
-        } catch (ExecutionFailureException $e) {
+        } catch (ExecutionFailureException) {
             // Not recorded: no reward, as it could be given without end. The thank you itself is saved.
             return false;
         }

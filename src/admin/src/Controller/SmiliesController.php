@@ -343,7 +343,7 @@ class SmiliesController extends FormController
 
                 $db->setQuery($query)->execute();
             }
-        } catch (RuntimeException $e) {
+        } catch (RuntimeException) {
             $this->app->close();
         }
 

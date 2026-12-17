@@ -40,6 +40,9 @@ function kunena_5215_2021_07_24_update_configuration($parent)
         $config = $db->loadAssoc();
     } catch (ExecutionFailureException $e) {
         KunenaError::displayDatabaseError($e);
+
+        // Without the configuration nothing can be converted: the step failed (it went on with an undefined $config).
+        return ['action' => '', 'name' => Text::_('COM_KUNENA_INSTALL_5215_UPDATE_CONFIGURATION'), 'success' => false];
     }
 
     $oldParams = json_decode($config['params']);

@@ -71,7 +71,7 @@ abstract class InboxToast
             if (!$document instanceof HtmlDocument || $app->getInput()->getCmd('tmpl') === 'component') {
                 return false;
             }
-        } catch (Throwable $e) {
+        } catch (Throwable) {
             return false;
         }
 

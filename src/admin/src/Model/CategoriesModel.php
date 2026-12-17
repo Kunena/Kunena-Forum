@@ -291,7 +291,7 @@ class CategoriesModel extends KunenaModel
                 $db->setQuery($query);
 
                 try {
-                    $sections = $db->loadObjectList();
+                    $db->loadObjectList();
                 } catch (RuntimeException $e) {
                     Factory::getApplication()->enqueueMessage($e->getMessage(), 'error');
 
@@ -636,7 +636,7 @@ class CategoriesModel extends KunenaModel
         // List state information.
         $this->populateStateListModel($ordering, $direction);
 
-        parent::populateState($ordering, $direction);
+        parent::populateState();
     }
 
     /**
@@ -691,7 +691,7 @@ class CategoriesModel extends KunenaModel
         try {
             // Get the form.
             return $this->loadForm($this->context . '.filter', $this->filterFormName, ['control' => '', 'load_data' => $loadData]);
-        } catch (RuntimeException $e) {
+        } catch (RuntimeException) {
         }
 
         return null;
@@ -825,6 +825,8 @@ class CategoriesModel extends KunenaModel
                                 foreach ($explodedValue as &$field) {
                                     $field = $inputFilter->clean($field, 'cmd');
                                 }
+
+                                unset($field);
 
                                 $value = implode(',', $explodedValue);
                                 break;

@@ -1067,7 +1067,7 @@ class KunenaTopic extends KunenaDatabaseObject
         $txt = '';
 
         if ($this->ordering) {
-            $txt = $this->getCategory()->class_sfx ? $txt . '' : $txt . '-stickymsg';
+            $txt = $this->getCategory()->class_sfx ? $txt : $txt . '-stickymsg';
         }
 
         if ($this->hold == 1) {
@@ -1370,7 +1370,7 @@ class KunenaTopic extends KunenaDatabaseObject
 
             try {
                 $known[$key] = (int) $db->setQuery($query)->loadResult() > 0;
-            } catch (Exception $e) {
+            } catch (Exception) {
                 $known[$key] = false;
             }
         }
@@ -1950,7 +1950,6 @@ class KunenaTopic extends KunenaDatabaseObject
                 // The whole topic moved with a shadow keeps its views (a split starts at 0): they were lost.
                 $target->hits   = $ids ? 0 : $this->hits;
                 $target->params = '';
-                $newTarget      = true;
             } else {
                 // If we just move into another category, we can keep using the old topic
                 $target = $this;

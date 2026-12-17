@@ -896,7 +896,7 @@ class KunenaUser
                 $title = Text::sprintf('COM_KUNENA_VIEW_USER_LINK_TITLE', $this->getName());
             }
 
-            $class = ($class !== null && !empty($class)) ? $class : $this->getType($catid, 'class');
+            $class = !empty($class) ? $class : $this->getType($catid, 'class');
 
             if (!empty($class)) {
                 if ($class == 'btn') {
@@ -936,8 +936,6 @@ class KunenaUser
 
                 if ($robots == 'noindex, follow' || $robots == 'noindex, nofollow') {
                     $rels = 'rel="nofollow"';
-                } else {
-                    $rels = 'rel="canonical"';
                 }
             }
 
@@ -1039,7 +1037,7 @@ class KunenaUser
     {
         $profile = KunenaFactory::getProfile();
 
-        if ($profile->enabled == false) {
+        if (!$profile->enabled) {
             if (!$this->userid && !$this->name) {
                 $name = $visitorname;
             } else {
@@ -1599,7 +1597,7 @@ class KunenaUser
             try {
                 $offset = new DateTimeZone($timezone);
                 $this->_time->setTimezone($offset);
-            } catch (Exception $e) {
+            } catch (Exception) {
                 // An unknown time zone (a zone removed from PHP, a typo in the profile): the time stays in the zone of the site.
                 Log::add(\sprintf('Kunena: unknown time zone "%s" of the user %d', $timezone, $this->userid), Log::WARNING, 'kunena');
             }

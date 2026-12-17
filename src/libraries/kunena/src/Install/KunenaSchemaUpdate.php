@@ -159,7 +159,7 @@ class KunenaSchemaUpdate
 
             try {
                 $item->fix();
-            } catch (Throwable $e) {
+            } catch (Throwable) {
                 // Counted below as failed.
             }
 

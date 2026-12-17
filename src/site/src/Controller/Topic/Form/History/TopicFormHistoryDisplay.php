@@ -130,7 +130,7 @@ class TopicFormHistoryDisplay extends KunenaControllerDisplay
 
         PluginHelper::importPlugin('kunena');
 
-        foreach ($this->history as &$result) {
+        foreach ($this->history as $result) {
             $prepareEvent = new KunenaPrepareEvent('onKunenaPrepare', [
                 'context' => 'kunena.messages',
                 'subject' => $result,

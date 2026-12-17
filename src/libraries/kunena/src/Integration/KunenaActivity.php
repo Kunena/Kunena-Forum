@@ -23,6 +23,11 @@ use Kunena\Forum\Libraries\Event\KunenaGetActivityEvent;
 
 /**
  * Class KunenaIntegrationActivity
+ * @method mixed getUserPoints(int $userid)
+ * @method mixed getUserMedals(int $userid)
+ * @method void onBeforeHold(\Kunena\Forum\Libraries\Forum\Message\KunenaMessage $message)
+ * @method void onAfterRate(int $userid, \Kunena\Forum\Libraries\Forum\Topic\KunenaTopic $topic)
+ * @method void onAfterUnThankyou(int $actor, int $target, \Kunena\Forum\Libraries\Forum\Message\KunenaMessage $message)
  *
  * @since 3.0.4
  */

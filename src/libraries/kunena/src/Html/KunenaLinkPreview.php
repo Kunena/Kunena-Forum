@@ -95,7 +95,7 @@ abstract class KunenaLinkPreview
             );
 
             return $controller->cache;
-        } catch (Exception $e) {
+        } catch (Exception) {
             return null;
         }
     }
@@ -230,7 +230,7 @@ abstract class KunenaLinkPreview
         if ($charset !== '' && strcasecmp($charset, 'utf-8') !== 0 && strcasecmp($charset, 'utf8') !== 0) {
             try {
                 $body = mb_convert_encoding($body, 'UTF-8', $charset);
-            } catch (Throwable $e) {
+            } catch (Throwable) {
                 // Unknown character set: the text is read as it is.
             }
         }
@@ -454,7 +454,7 @@ abstract class KunenaLinkPreview
             }
 
             $titleTag = $dom->getElementsByTagName('title')->item(0);
-        } catch (Exception $e) {
+        } catch (Exception) {
             return null;
         }
 

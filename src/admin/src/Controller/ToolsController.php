@@ -269,13 +269,13 @@ class ToolsController extends FormController
 
         if ($trashDelete) {
             $this->app->enqueueMessage(
-                "" . Text::_('COM_KUNENA_FORUMPRUNEDFOR') . " " . $pruneDays . " "
+                Text::_('COM_KUNENA_FORUMPRUNEDFOR') . " " . $pruneDays . " "
                     . Text::_('COM_KUNENA_PRUNEDAYS') . "; " . Text::_('COM_KUNENA_PRUNEDELETED') . " {$count} " . Text::_('COM_KUNENA_PRUNETHREADS'),
                 'success'
             );
         } else {
             $this->app->enqueueMessage(
-                "" . Text::_('COM_KUNENA_FORUMPRUNEDFOR') . " " . $pruneDays . " "
+                Text::_('COM_KUNENA_FORUMPRUNEDFOR') . " " . $pruneDays . " "
                     . Text::_('COM_KUNENA_PRUNEDAYS') . "; " . Text::_('COM_KUNENA_PRUNETRASHED') . " {$count} " . Text::_('COM_KUNENA_PRUNETHREADS'),
                 'success'
             );
@@ -742,7 +742,7 @@ class ToolsController extends FormController
                     'message' => Text::_('COM_KUNENA_AJAX_DETAILS_BELOW'),
                     'error'   => $e->getMessage(),
                 ],
-                $ajax
+                true
             );
         }
 
@@ -1140,7 +1140,7 @@ class ToolsController extends FormController
         if (!$columnSocials) {
             // Create the column socials
             $query = 'ALTER TABLE ' . $db->quoteName('#__kunena_users') . ' ADD `socials` TEXT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL AFTER `ip`';
-            $query = $db->setQuery($query);
+            $db->setQuery($query);
 
             try {
                 $db->execute();

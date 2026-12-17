@@ -11,7 +11,6 @@
  **/
 
 use Joomla\CMS\Application\AdministratorApplication;
-use Joomla\CMS\Date\Date;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Installer\InstallerAdapter;
 use Joomla\CMS\Installer\InstallerScriptInterface;
@@ -264,8 +263,7 @@ return new class () implements ServiceProviderInterface {
                     $table = $db->getPrefix() . 'kunena_version';
 
                     $db->setQuery("SHOW TABLES LIKE {$db->quote($table)}");
-                    $upgrade   = 0;
-                    $installed = 'NONE';
+                    $upgrade = 0;
 
                     if ($db->loadResult() == $table) {
                         $query = $db->createQuery();
@@ -399,30 +397,6 @@ return new class () implements ServiceProviderInterface {
                     $db->setQuery($query);
 
                     $db->execute();
-
-                    $version = '';
-                    $date    = '';
-                    $file    = JPATH_MANIFESTS . '/packages/pkg_kunena.xml';
-
-                    if (file_exists($file)) {
-                        $manifest = simplexml_load_string((string) file_get_contents($file));
-                        $version  = (string) $manifest->version;
-                        $date     = (string) $manifest->creationDate;
-                    } else {
-                        $db    = Factory::getContainer()->get(DatabaseInterface::class);
-                        $query = $db->createQuery();
-                        $query->select('version')->from('#__kunena_version')->order('id');
-                        $query->setLimit(1);
-                        $db->setQuery($query);
-
-                        $version = $db->loadResult();
-
-                        if (!empty($version->versiondate)) {
-                            $date = (string) $version->versiondate;
-                        } else {
-                            $date = new Date('now');
-                        }
-                    }
 
                     foreach (['aurelia', 'agora'] as $template) {
                         $saved = $this->temporaryFolder() . "/custom-{$template}.scss";

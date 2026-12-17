@@ -17,7 +17,6 @@ namespace Kunena\Forum\Libraries\Forum\Category\User;
 
 use Exception;
 use Joomla\CMS\Factory;
-use Joomla\CMS\Table\Table;
 use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Kunena\Forum\Libraries\Error\KunenaError;
@@ -256,7 +255,7 @@ class KunenaCategoryUser
             $categoryId = $this->category_id;
         }
 
-        if ($user === null && $this->user_id !== null) {
+        if ($user === null) {
             $user = $this->user_id;
         }
 

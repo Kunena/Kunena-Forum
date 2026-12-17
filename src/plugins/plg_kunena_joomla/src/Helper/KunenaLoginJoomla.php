@@ -53,11 +53,7 @@ class KunenaLoginJoomla extends KunenaLoginAbstract
 
         $options = ['remember' => $rememberme, 'silent' => false];
 
-        try {
-            $logged   = Factory::getApplication()->login($credentials, $options);
-        } catch (Exception $e) {
-            throw $e;
-        }
+        $logged = Factory::getApplication()->login($credentials, $options);
 
         return $logged;
     }

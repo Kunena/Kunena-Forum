@@ -35,7 +35,7 @@ $avatar          = $author->getAvatarImage($this->ktemplate->params->get('avatar
 $txt             = '';
 
 if ($this->topic->ordering) {
-    $txt = $this->topic->getCategory()->class_sfx ? $txt . '' : $txt . '-stickymsg';
+    $txt = $this->topic->getCategory()->class_sfx ? $txt : $txt . '-stickymsg';
 }
 
 if ($this->topic->hold == 1) {

@@ -73,7 +73,7 @@ abstract class KunenaMessageSchedule
 
         try {
             $zone = new DateTimeZone($timezone);
-        } catch (Exception $e) {
+        } catch (Exception) {
             $zone = new DateTimeZone('UTC');
         }
 

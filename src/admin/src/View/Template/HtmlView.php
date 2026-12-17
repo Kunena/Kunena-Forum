@@ -62,7 +62,7 @@ class HtmlView extends BaseHtmlView
     /**
      * @param   string|null  $tpl  tpl
      *
-     * @return  mixed
+     * @return  void
      *
      * @throws Exception
      * @since   Kunena 6.0
@@ -81,7 +81,9 @@ class HtmlView extends BaseHtmlView
             $this->dir   = KPATH_MEDIA . '/core/css';
             $this->files = self::withOwnFile(is_dir($this->dir) ? Folder::files($this->dir, '\.css$', false, false) : [], 'custom.css');
 
-            return parent::display($tpl);
+            parent::display($tpl);
+
+            return;
         } elseif ($this->getLayout() == "choosescss") {
             $this->setToolBarChooseScss();
             $this->templatename = $app->getUserState('kunena.templatename');
@@ -90,7 +92,9 @@ class HtmlView extends BaseHtmlView
             $this->dir   = KPATH_SITE . '/template/' . $this->templatename . '/assets/scss';
             $this->files = self::withOwnFile(is_dir($this->dir) ? Folder::files($this->dir, '\.scss$', false, false) : [], 'custom.scss');
 
-            return parent::display($tpl);
+            parent::display($tpl);
+
+            return;
         } elseif ($this->getLayout() == "editscss") {
             $this->setToolBarEditScss();
             $this->templatename = $app->getUserState('kunena.templatename');
@@ -100,7 +104,9 @@ class HtmlView extends BaseHtmlView
             $this->scss_path = KPATH_SITE . '/template/' . $this->templatename . '/assets/scss/' . $this->filename;
             $this->ftp       = $model->getFTPcredentials();
 
-            return parent::display($tpl);
+            parent::display($tpl);
+
+            return;
         } elseif ($this->getLayout() == "editcss") {
             $this->setToolBarEditCss();
             $this->templatename = $app->getUserState('kunena.templatename');
@@ -109,11 +115,15 @@ class HtmlView extends BaseHtmlView
             $this->cssPath      = KPATH_MEDIA . '/core/css/' . $this->filename;
             $this->ftp          = $model->getFTPcredentials();
 
-            return parent::display($tpl);
+            parent::display($tpl);
+
+            return;
         } elseif ($this->getLayout() == "addnew") {
             $this->setToolBarAddnew();
 
-            return parent::display($tpl);
+            parent::display($tpl);
+
+            return;
         }
         $this->form         = $model->getForm();
         $this->details      = $model->getTemplatedetails();
@@ -144,8 +154,7 @@ class HtmlView extends BaseHtmlView
 
         $this->addToolbar();
 
-        return parent::display($tpl);
-
+        parent::display($tpl);
     }
 
     /**

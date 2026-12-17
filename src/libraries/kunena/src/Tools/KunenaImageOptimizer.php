@@ -226,7 +226,7 @@ class KunenaImageOptimizer
 
                 $saved = $image->toFile($temp, $toType, ['quality' => $toType === IMAGETYPE_PNG ? 9 : self::QUALITY]);
                 $image->destroy();
-            } catch (Throwable $e) {
+            } catch (Throwable) {
                 $saved = false;
             }
 
@@ -285,7 +285,7 @@ class KunenaImageOptimizer
             // file was deleted, and the row named a file which was gone.
             try {
                 $db->setQuery($query)->execute();
-            } catch (Throwable $e) {
+            } catch (Throwable) {
                 if ($target !== $path) {
                     @unlink($target);
                 }

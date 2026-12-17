@@ -27,7 +27,7 @@ use Kunena\Forum\Libraries\Integration\KunenaPrivate;
 class KunenaPrivateUddeim extends KunenaPrivate
 {
     /**
-     * @var null|uddeIMAPI
+     * @var null|\uddeIMAPI
      * @since Kunena 6.0
      */
     protected mixed $uddeim = null;

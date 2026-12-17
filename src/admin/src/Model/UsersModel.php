@@ -43,12 +43,6 @@ class UsersModel extends ListModel
     protected $option = 'com_kunena';
 
     /**
-     * @var KunenaUser|null
-     * @since Kunena 2.0
-     */
-    private ?KunenaUser $me = null;
-
-    /**
      * Constructor.
      *
      * @param   array  $config  An optional associative array of configuration settings.
@@ -73,8 +67,6 @@ class UsersModel extends ListModel
                 'group_id',
             ];
         }
-
-        $this->me = KunenaUserHelper::getMyself();
 
         parent::__construct($config);
     }

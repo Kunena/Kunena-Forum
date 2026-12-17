@@ -17,7 +17,6 @@ namespace Kunena\Forum\Libraries\Forum\Topic\User;
 
 use Exception;
 use Joomla\CMS\Factory;
-use Joomla\CMS\Table\Table;
 use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\Exception\ExecutionFailureException;
@@ -412,8 +411,6 @@ class KunenaTopicUser
                 ->group('userid, thread');
             $query->setLimit(1);
             $this->_db->setQuery($query);
-
-            $info = null;
 
             try {
                 $info = $this->_db->loadAssoc();

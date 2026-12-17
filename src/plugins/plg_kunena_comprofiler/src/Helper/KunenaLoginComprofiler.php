@@ -100,7 +100,7 @@ class KunenaLoginComprofiler extends KunenaLoginAbstract
 
         try {
             $raw_params = (string) $db->loadResult();
-        } catch (RuntimeException $e) {
+        } catch (RuntimeException) {
             $raw_params = '';
         }
 

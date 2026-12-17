@@ -74,7 +74,7 @@ abstract class KunenaPendingAttachment
     {
         try {
             $ids = Factory::getApplication()->getSession()->get(self::GUEST_UPLOADS, []);
-        } catch (Throwable $e) {
+        } catch (Throwable) {
             // No session (the command line): no upload of a guest.
             return [];
         }

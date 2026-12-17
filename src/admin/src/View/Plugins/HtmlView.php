@@ -77,7 +77,7 @@ class HtmlView extends BaseHtmlView
      *
      * @param   string|null  $tpl  tpl
      *
-     * @return  mixed
+     * @return  void
      *
      * @since   Kunena 6.0
      *
@@ -110,7 +110,7 @@ class HtmlView extends BaseHtmlView
 
         $this->addToolbar();
 
-        return parent::display($tpl);
+        parent::display($tpl);
     }
 
     /**
@@ -122,9 +122,6 @@ class HtmlView extends BaseHtmlView
      */
     protected function addToolbar(): void
     {
-        // Get the toolbar object instance
-        $toolbar = $this->getDocument()->getToolbar();
-
         // Set the title bar text
         ToolbarHelper::title(Text::_('COM_KUNENA') . ': ' . Text::_('COM_KUNENA_PLUGIN_MANAGER'), 'puzzle');
 

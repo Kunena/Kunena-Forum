@@ -630,7 +630,7 @@ abstract class KunenaCategoryHelper
             }
 
             $scope = self::getCategoriesWithChildren($roots);
-        } catch (Exception $e) {
+        } catch (Exception) {
             $scope = null;
         }
 
@@ -1463,5 +1463,5 @@ abstract class KunenaCategoryHelper
 
 try {
     KunenaCategoryHelper::initialize();
-} catch (Exception $e) {
+} catch (Exception) {
 }

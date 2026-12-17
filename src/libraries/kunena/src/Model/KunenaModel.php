@@ -298,8 +298,8 @@ class KunenaModel extends BaseDatabaseModel
     }
 
     /**
-     * @param   array  $params    params
-     * @param   bool   $embedded  embedded
+     * @param   array|Registry  $params    params
+     * @param   bool            $embedded  embedded
      *
      * @return  void
      *

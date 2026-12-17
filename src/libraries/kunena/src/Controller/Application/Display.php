@@ -111,7 +111,7 @@ class Display extends KunenaControllerDisplay
     }
 
     /**
-     * @return  void
+     * @return  bool|void  false: the page is refused (404)
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -316,14 +316,9 @@ class Display extends KunenaControllerDisplay
                     $this->content = KunenaLayout::factory('Widget/Error')->set('header', $e->getResponseStatus())->set('message', $e->getMessage());
                 }
             } catch (Exception $e) {
-                if (!($e instanceof KunenaExceptionAuthorise)) {
-                    $header  = 'Error while rendering KunenaLayout.';
-                    $content = $e->getMessage();
-                    $e       = new KunenaExceptionAuthorise($e->getMessage(), $e->getCode(), $e);
-                } else {
-                    $header  = $e->getResponseStatus();
-                    $content = $e->getMessage();
-                }
+                $header  = 'Error while rendering KunenaLayout.';
+                $content = $e->getMessage();
+                $e       = new KunenaExceptionAuthorise($e->getMessage(), $e->getCode(), $e);
 
                 $this->setResponseStatus($e->getResponseCode());
                 $this->output->setLayout('unauthorized');

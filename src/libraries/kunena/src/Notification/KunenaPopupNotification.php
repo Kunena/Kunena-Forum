@@ -169,7 +169,7 @@ abstract class KunenaPopupNotification
 
         try {
             $rows = self::candidates($db, $userid, $after, $cursor, null, $topics, $cats);
-        } catch (Exception $e) {
+        } catch (Exception) {
             return $result;
         }
 

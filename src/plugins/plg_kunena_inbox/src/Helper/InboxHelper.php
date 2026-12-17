@@ -430,7 +430,7 @@ class InboxHelper
 
         try {
             $db->insertObject('#__kunena_inbox_blocks', $row);
-        } catch (Exception $e) {
+        } catch (Exception) {
             // Blocked already.
         }
     }

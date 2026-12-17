@@ -211,7 +211,7 @@ class KunenaContentLimits
                 if ($attachment->exists() && $attachment->delete()) {
                     $deleted++;
                 }
-            } catch (Throwable $e) {
+            } catch (Throwable) {
                 // An attachment which cannot be deleted stays in the list.
             }
         }

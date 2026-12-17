@@ -18,10 +18,11 @@ namespace Kunena\Forum\Administrator\Model;
 use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Cache\Controller\OutputController;
 use Joomla\CMS\Factory;
-use Joomla\CMS\Http\HttpFactory;
 use Joomla\CMS\MVC\Model\BaseDatabaseModel;
+use Joomla\CMS\Version;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
+use Joomla\Http\HttpFactory;
 use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Installer\KunenaExtensionCatalog;
@@ -174,7 +175,7 @@ class ExtensionsModel extends BaseDatabaseModel
         }
 
         try {
-            $response = HttpFactory::getHttp(['timeout' => 10])->get(KunenaExtensionCatalog::FEED_URL, ['Accept' => 'application/json'], 10);
+            $response = (new HttpFactory())->getHttp(['timeout' => 10, 'userAgent' => (new Version())->getUserAgent('Joomla', true, false)])->get(KunenaExtensionCatalog::FEED_URL, ['Accept' => 'application/json'], 10);
         } catch (Throwable $e) {
             $this->failure = $e->getMessage();
 

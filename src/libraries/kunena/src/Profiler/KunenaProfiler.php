@@ -137,7 +137,7 @@ class KunenaProfiler extends Profiler
             }
 
             unset($query);
-        } catch (Throwable $e) {
+        } catch (Throwable) {
             return [];
         }
 
@@ -745,9 +745,9 @@ JS;
             $db = Factory::getContainer()->get(DatabaseInterface::class);
 
             if (method_exists($db, 'getMonitor') && method_exists($db, 'setMonitor') && !$db->getMonitor()) {
-                $db->setMonitor(new DebugMonitor(true));
+                $db->setMonitor(new DebugMonitor());
             }
-        } catch (Throwable $e) {
+        } catch (Throwable) {
             // The queries are optional information of the panel.
         }
     }

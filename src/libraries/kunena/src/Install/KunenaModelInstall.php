@@ -127,14 +127,14 @@ class KunenaModelInstall extends BaseDatabaseModel
 
                 try {
                     $this->db->execute();
-                } catch (Exception $e) {
+                } catch (Exception) {
                     $success = false;
                 }
 
                 if ($action['mode'] == 'silenterror' || $success) {
                     $result = null;
                 } else {
-                    $result = ['action' => 'SQL Query: ' . $query, 'name' => '', 'success' => $success];
+                    $result = ['action' => 'SQL Query: ' . $query, 'name' => '', 'success' => false];
                 }
                 break;
             default:
@@ -184,8 +184,6 @@ class KunenaModelInstall extends BaseDatabaseModel
      */
     public function buildMenu(array $menu)
     {
-        $config = KunenaFactory::getConfig();
-
         $component_id = (int) ComponentHelper::getComponent('com_kunena')->id;
 
         KunenaFactory::loadLanguage('com_kunena.install', 'admin');

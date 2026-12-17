@@ -207,7 +207,7 @@ class KunenaSecurityAudit
 
         try {
             $forbidden = (array) (new ReflectionClassConstant(KunenaUpload::class, 'FORBIDDEN'))->getValue();
-        } catch (Throwable $e) {
+        } catch (Throwable) {
             $forbidden = ['php', 'phtml', 'phar', 'cgi', 'pl', 'py', 'sh', 'shtml', 'exe', 'js', 'html', 'htm', 'svg', 'htaccess'];
         }
 

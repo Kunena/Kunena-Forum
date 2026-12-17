@@ -164,7 +164,7 @@ class HtmlView extends KunenaView
                 return;
             }
 
-            if ($announcement && $announcement->isAuthorised('read')) {
+            if ($announcement->isAuthorised('read')) {
                 $result = $this->loadTemplateFile($tpl);
 
                 echo $result;

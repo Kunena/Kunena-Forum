@@ -41,7 +41,7 @@ $tooltips        = KunenaTemplate::getInstance()->tooltips();
 $txt             = '';
 
 if ($topic->ordering) {
-    $txt = $category->class_sfx ? $txt . '' : $txt . '-stickymsg';
+    $txt = $category->class_sfx ? $txt : $txt . '-stickymsg';
 }
 
 if ($topic->hold == 1) {

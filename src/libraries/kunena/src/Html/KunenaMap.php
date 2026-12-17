@@ -76,7 +76,7 @@ abstract class KunenaMap
             );
 
             return $controller->cache;
-        } catch (Exception $e) {
+        } catch (Exception) {
             return null;
         }
     }
@@ -236,7 +236,7 @@ abstract class KunenaMap
             }
 
             return null;
-        } catch (Exception $e) {
+        } catch (Exception) {
             // The service does not answer: the map is not shown, the link is.
             return false;
         }

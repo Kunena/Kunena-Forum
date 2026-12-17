@@ -24,8 +24,6 @@ use Kunena\Forum\Libraries\User\KunenaUserName;
 
 $config = $this->config;
 
-$cols = 1;
-
 // The names of the users while a name is typed in the user field (search.js attaches it)
 $this->addScript('user-autocomplete.js');
 $this->addScript('assets/js/search.js');
@@ -66,22 +64,19 @@ KunenaFactory::getTemplate()->addScriptOptions('com_kunena.usersearch_url', Kune
                 </a>
             </th>
 
-            <?php if ($config->userlistOnline && $config->userStatus) :
-                $cols++; ?>
+            <?php if ($config->userlistOnline && $config->userStatus) : ?>
                 <th scope="col" class="col-md-1 center d-none d-md-table-cell">
                     <?php echo Text::_('COM_KUNENA_USRL_ONLINE'); ?>
                 </th>
             <?php endif; ?>
 
-            <?php if ($config->userlistAvatar) :
-                $cols++; ?>
+            <?php if ($config->userlistAvatar) : ?>
                 <th scope="col" class="col-md-1 center d-none d-md-table-cell">
                     <?php echo Text::_('COM_KUNENA_USRL_AVATAR'); ?>
                 </th>
             <?php endif; ?>
 
             <?php
-            $cols++;
             // The name is sorted only by a column which has it (KunenaUserName::sortColumn()): with the display names, or a name
             // which each user chooses, the order was the one of the usernames which the forum hides.
             $nameSort  = KunenaUserName::sortColumn();
@@ -100,9 +95,7 @@ KunenaFactory::getTemplate()->addScriptOptions('com_kunena.usersearch_url', Kune
                 ); ?>
             </th>
 
-            <?php if ($config->userlistPosts) :
-                $cols++;
-                ?>
+            <?php if ($config->userlistPosts) : ?>
                 <th scope="col" class="col-md-1 center d-none d-md-table-cell">
                     <?php echo HTMLHelper::_(
                     'kunenagrid.sort',
@@ -119,9 +112,7 @@ KunenaFactory::getTemplate()->addScriptOptions('com_kunena.usersearch_url', Kune
             <?php endif;
             ?>
 
-            <?php if ($config->userlistKarma && $config->showKarma) :
-                $cols++;
-                ?>
+            <?php if ($config->userlistKarma && $config->showKarma) : ?>
                 <th scope="col" class="col-md-1 center d-none d-md-table-cell">
                     <?php echo HTMLHelper::_(
                     'kunenagrid.sort',
@@ -138,9 +129,7 @@ KunenaFactory::getTemplate()->addScriptOptions('com_kunena.usersearch_url', Kune
             <?php endif;
             ?>
             
-            <?php if ($config->userListUserType) :
-                $cols++;
-                ?>
+            <?php if ($config->userListUserType) : ?>
                 <th scope="col" class="col-md-1 center d-none d-md-table-cell">
                     <?php echo Text::_('COM_KUNENA_USRL_USERTYPE'
                     );
@@ -149,9 +138,7 @@ KunenaFactory::getTemplate()->addScriptOptions('com_kunena.usersearch_url', Kune
             <?php endif;
             ?>
 
-            <?php if ($config->userlistEmail) :
-                $cols++;
-                ?>
+            <?php if ($config->userlistEmail) : ?>
             <th scope="col" class="col-md-1 d-none d-md-table-cell">
                 <?php
                 // The order by the e-mail addresses is for the moderators (UserModel): for the others the head is no sort link,
@@ -175,9 +162,7 @@ KunenaFactory::getTemplate()->addScriptOptions('com_kunena.usersearch_url', Kune
             <?php endif;
             ?>
 
-                <?php if ($config->userlistJoinDate) :
-                    $cols++;
-                    ?>
+                <?php if ($config->userlistJoinDate) : ?>
             <th scope="col" class="col-md-2 d-none d-md-table-cell">
                     <?php echo HTMLHelper::_(
                         'kunenagrid.sort',
@@ -194,9 +179,7 @@ KunenaFactory::getTemplate()->addScriptOptions('com_kunena.usersearch_url', Kune
                 <?php endif;
                 ?>
 
-            <?php if ($config->userlistLastVisitDate) :
-                $cols++;
-                ?>
+            <?php if ($config->userlistLastVisitDate) : ?>
                 <th scope="col" class="col-md-2 d-none d-md-table-cell">
                     <?php echo HTMLHelper::_(
                     'kunenagrid.sort',

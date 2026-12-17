@@ -145,17 +145,6 @@ class SmileyModel extends AdminModel
      */
     protected function populateState($ordering = null, $direction = null): void
     {
-        $context = 'com_kunena.admin.smiley';
-
-        $app = Factory::getApplication();
-
-        // Adjust the context to support modal layouts.
-        $layout = $app->getInput()->get('layout');
-
-        if ($layout) {
-            $context .= '.' . $layout;
-        }
-
         $value = Factory::getApplication()->getInput()->getInt('id');
         $this->setState($this->getName() . '.id', $value);
         $this->setState('item.id', $value);

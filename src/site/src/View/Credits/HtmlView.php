@@ -32,7 +32,7 @@ class HtmlView extends KunenaView
      *
      * @param   string|null  $tpl  The name of the template file to parse
      *
-     * @return  mixed  A string if successful, otherwise a JError object.
+     * @return  void
      *
      * @since   1.0
      * @throws Exception
@@ -67,7 +67,7 @@ class HtmlView extends KunenaView
             $this->document->setMetaData('robots', $params->get('robots'));
         }
 
-        return parent::display($tpl);
+        parent::display($tpl);
     }
 
     /**

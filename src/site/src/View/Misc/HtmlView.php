@@ -286,7 +286,7 @@ class HtmlView extends KunenaView
 
         PluginHelper::importPlugin('kunena');
 
-        foreach ($this->messages as &$message) {
+        foreach ($this->messages as $message) {
             $prepareEvent = new KunenaPrepareEvent('onKunenaPrepare', [
                 'context' => 'kunena.messages',
                 'subject' => $message,
@@ -295,7 +295,6 @@ class HtmlView extends KunenaView
             ]);
             $this->app->getDispatcher()->dispatch('onKunenaPrepare', $prepareEvent);
         }
-        unset($message);
 
         foreach ($this->messages as $message) {
             $this->position++;
@@ -337,7 +336,6 @@ class HtmlView extends KunenaView
             }
 
             echo $contents;
-            $lasttopic = $this->topic;
         }
     }
 
@@ -350,7 +348,6 @@ class HtmlView extends KunenaView
      */
     public function displayTopicRows()
     {
-        $lasttopic      = null;
         $this->position = 0;
         $templateHash   = $this->getTemplateMD5();
 
@@ -479,7 +476,8 @@ class HtmlView extends KunenaView
         if (!\array_key_exists($cacheKey, $this->categoryLinkCache)) {
             $parent = $category->getParent();
 
-            if ($parent) {
+            // getParent() gives an empty category for a section, never null: the link had an empty name.
+            if ($parent->exists()) {
                 $this->categoryLinkCache[$cacheKey] = $this->getCategoryLink($parent) . ' / ' . $this->getCategoryLink($category);
             } else {
                 $this->categoryLinkCache[$cacheKey] = $this->getCategoryLink($category);

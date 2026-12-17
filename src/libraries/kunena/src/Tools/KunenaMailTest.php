@@ -92,7 +92,7 @@ class KunenaMailTest
                 ->from($db->quoteName('#__kunena_notifications_mailsqueue'))
                 ->where($db->quoteName('send') . ' = 0');
             $queue = (int) $db->setQuery($query)->loadResult();
-        } catch (Throwable $e) {
+        } catch (Throwable) {
             // Without the queue, nothing waits.
         }
 

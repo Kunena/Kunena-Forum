@@ -296,7 +296,7 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
     /**
      * Executed before display.
      *
-     * @return  void
+     * @return  bool|void  false: the layout is not shown
      *
      * @since   Kunena 6.0
      *

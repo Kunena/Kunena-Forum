@@ -108,7 +108,7 @@ class HtmlView extends BaseHtmlView
     /**
      * @param   string|null  $tpl  tpl
      *
-     * @return  mixed
+     * @return  void
      *
      * @since   Kunena 6.0
      *
@@ -124,7 +124,9 @@ class HtmlView extends BaseHtmlView
             $this->catsList = $model->getMoveCatsList();
             $this->users    = $model->getMoveUser();
 
-            return parent::display($tpl);
+            parent::display($tpl);
+
+            return;
         }
 
         // The page "move the messages" opened by its address, without users ticked in the list: back to the list. The page of
@@ -253,7 +255,7 @@ class HtmlView extends BaseHtmlView
 
         $this->addToolbar();
 
-        return parent::display($tpl);
+        parent::display($tpl);
     }
 
     /**

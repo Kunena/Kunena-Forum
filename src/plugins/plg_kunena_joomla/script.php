@@ -100,7 +100,7 @@ class plgKunenaJoomlaInstallerScript extends InstallerScript
 
         try {
             $db->execute();
-        } catch (ExecutionFailureException $e) {
+        } catch (ExecutionFailureException) {
             return false;
         }
 

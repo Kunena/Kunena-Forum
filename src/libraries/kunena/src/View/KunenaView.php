@@ -562,11 +562,11 @@ class KunenaView extends HtmlView
         $this->_template[$file] = Path::find($this->_path['template'], $filetofind);
 
         // If alternate layout can't be found, fall back to default layout
-        if ($this->_template == false) {
+        if (!$this->_template) {
             $this->_template = $this->ktemplate->getTemplatePaths("/layouts/$view/$layout.php", true);
         }
 
-        if ($this->_template != false) {
+        if ($this->_template) {
             foreach ($this->_template as $temp) {
                 if (file_exists($temp)) {
                     unset($tpl, $file);
@@ -629,7 +629,7 @@ class KunenaView extends HtmlView
 
         $this->_template = $this->templateFiles[$file];
 
-        if ($this->_template != false) {
+        if ($this->_template) {
             $templateFile = preg_replace('%' . KunenaPath::clean(JPATH_ROOT, '/') . '/%', '', KunenaPath::clean($this->_template, '/'));
 
             // Unset so as not to introduce into template scope
@@ -741,7 +741,8 @@ class KunenaView extends HtmlView
                 $hmvc->setProperties($hmvcParams);
             }
 
-            echo $hmvc->setLegacy($this)->setLayout($tpl ? $tpl : $this->getLayout());
+            // KunenaLayout has no setLegacy() any more (__call() threw): the data came in through setProperties() above.
+            echo $hmvc->setLayout($tpl ?: $this->getLayout());
 
             $this->inLayout--;
         } else {

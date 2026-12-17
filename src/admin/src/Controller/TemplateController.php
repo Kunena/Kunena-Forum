@@ -25,7 +25,6 @@ use Joomla\Filesystem\File;
 use Joomla\Filesystem\Folder;
 use Joomla\Input\Input;
 use Joomla\Registry\Registry;
-use Joomla\Utilities\ArrayHelper;
 use Kunena\Forum\Libraries\Cache\KunenaCacheHelper;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
@@ -483,8 +482,6 @@ class TemplateController extends FormController
     public function applychanges(): void
     {
         $template = $this->input->getCmd('templatename', '');
-        $menus    = $this->input->get('selections', [], 'array');
-        $menus    = ArrayHelper::toInteger($menus);
 
         if (!Session::checkToken()) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_ERROR_TOKEN'), 'error');

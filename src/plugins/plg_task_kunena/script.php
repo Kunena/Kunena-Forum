@@ -106,7 +106,7 @@ class plgTaskKunenaInstallerScript extends InstallerScript
 
         try {
             return $db->execute();
-        } catch (ExecutionFailureException $e) {
+        } catch (ExecutionFailureException) {
             return false;
         }
     }

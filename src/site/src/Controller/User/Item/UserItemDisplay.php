@@ -97,7 +97,7 @@ class UserItemDisplay extends KunenaControllerDisplay
     /**
      * Load user profile.
      *
-     * @return  mixed
+     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -300,7 +300,7 @@ class UserItemDisplay extends KunenaControllerDisplay
         // The avatars of the forum itself: another integration (Gravatar, Community Builder...) shows its own avatar.
         $integration = KunenaFactory::getAvatarIntegration();
 
-        if (!$integration || !str_ends_with($integration::class, '\\KunenaAvatarKunena')) {
+        if (!str_ends_with($integration::class, '\\KunenaAvatarKunena')) {
             return '';
         }
 

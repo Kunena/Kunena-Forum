@@ -290,7 +290,7 @@ class KunenaTopicManager
                     $hold = (int) $topic->hold;
                     $ok   = $hold === KunenaForum::PUBLISHED || (\in_array($hold, $from, true) && $topic->publish(KunenaForum::PUBLISHED));
                 }
-            } catch (Throwable $e) {
+            } catch (Throwable) {
                 $ok = false;
             }
 

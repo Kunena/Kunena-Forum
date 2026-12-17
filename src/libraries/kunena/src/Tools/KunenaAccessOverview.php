@@ -129,7 +129,7 @@ class KunenaAccessOverview
 
             try {
                 $moderators = \count($access->getModerators($id));
-            } catch (Throwable $e) {
+            } catch (Throwable) {
                 // Shown as none.
             }
 

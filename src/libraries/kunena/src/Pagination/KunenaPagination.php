@@ -276,7 +276,7 @@ class KunenaPagination
                 $this->uri->setVar($limitstartKey, $offset);
                 $data->pages[$i]->base = $offset;
                 $data->pages[$i]->link = Route::_((string) $this->uri);
-            } elseif ($i == $this->pagesCurrent) {
+            } else {
                 $data->pages[$i]->active = true;
             }
         }

@@ -63,7 +63,7 @@ class CreditsDisplay extends KunenaControllerDisplay
     /**
      * Prepare credits display.
      *
-     * @return  mixed
+     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0

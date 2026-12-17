@@ -136,7 +136,7 @@ class KunenaUserMerge
 
             try {
                 $total = (int) $db->setQuery($query)->loadResult();
-            } catch (Throwable $e) {
+            } catch (Throwable) {
                 $total = 0;
             }
 
@@ -268,7 +268,7 @@ class KunenaUserMerge
             KunenaMessageThankyouHelper::recount();
             KunenaRateHelper::recountTopics($rated);
             KunenaCacheHelper::clear();
-        } catch (Throwable $e) {
+        } catch (Throwable) {
             // The rows are moved; the recount of the tools fixes the counters.
         }
 

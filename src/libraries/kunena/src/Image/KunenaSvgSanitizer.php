@@ -48,7 +48,7 @@ class KunenaSvgSanitizer
 
         try {
             $clean = $sanitizer->sanitize($svg);
-        } catch (Exception $e) {
+        } catch (Exception) {
             // The library throws on some documents which are not SVG (no svg element).
             return null;
         }

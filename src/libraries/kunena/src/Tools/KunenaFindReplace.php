@@ -171,7 +171,7 @@ class KunenaFindReplace
                 continue;
             }
 
-            [$text, $count] = self::replace((string) $row['message'], $options['search'], $options['replace'], $options['case']);
+            [, $count]      = self::replace((string) $row['message'], $options['search'], $options['replace'], $options['case']);
             [$subject, $sc] = $options['subjects'] ? self::replace((string) $row['subject'], $options['search'], $options['replace'], $options['case']) : [$row['subject'], 0];
 
             // The same part of the text before and after: the change applied to the part shown.
@@ -259,7 +259,7 @@ class KunenaFindReplace
 
                 $changed++;
                 $topics[(int) $row['thread']] = (int) $row['thread'];
-            } catch (Throwable $e) {
+            } catch (Throwable) {
                 // The others are still changed.
             }
         }
@@ -281,7 +281,7 @@ class KunenaFindReplace
             foreach ($queries as $query) {
                 try {
                     $db->setQuery($query)->execute();
-                } catch (Throwable $e) {
+                } catch (Throwable) {
                     // The messages are changed.
                 }
             }

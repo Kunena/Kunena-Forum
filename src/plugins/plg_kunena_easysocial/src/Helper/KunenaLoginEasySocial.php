@@ -52,7 +52,7 @@ class KunenaLoginEasySocial extends KunenaLoginAbstract
     }
 
     /**
-     * @return  null
+     * @return  string|null
      *
      * @since   Kunena 5.0
      */
@@ -64,6 +64,6 @@ class KunenaLoginEasySocial extends KunenaLoginAbstract
             return FRoute::registration();
         }
 
-        return;
+        return null;
     }
 }

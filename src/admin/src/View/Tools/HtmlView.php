@@ -262,7 +262,7 @@ class HtmlView extends BaseHtmlView
     /**
      * @param   string|null  $tpl  tpl
      *
-     * @return  mixed
+     * @return  void
      *
      * @since   Kunena 6.0
      *
@@ -373,7 +373,7 @@ class HtmlView extends BaseHtmlView
             );
         }
 
-        return parent::display($tpl);
+        parent::display($tpl);
     }
 
     /**

@@ -227,7 +227,7 @@ class KunenaCategoryPermissions
                 foreach ($change['remove'] as $user) {
                     $ok = $access->setModerator($category, $user, false) && $ok;
                 }
-            } catch (Throwable $e) {
+            } catch (Throwable) {
                 $ok = false;
             }
 

@@ -102,7 +102,7 @@ class CategoryTopicsDisplay extends KunenaControllerDisplay
     /**
      * Prepare category display.
      *
-     * @return  mixed
+     * @return  void
      *
      * @since   Kunena 6.0
      */

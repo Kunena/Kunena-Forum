@@ -160,6 +160,8 @@ final class KunenaExtensionCatalog
             return false;
         }
 
+        // $m: the matches of preg_match(), an array.
+        /** @noinspection SuspiciousAssignmentsInspection */
         [, $major, $minor] = $m;
         $tokens            = preg_split('/[\s,\/;]+/', strtolower(trim($kunenaVersions)), -1, PREG_SPLIT_NO_EMPTY);
 

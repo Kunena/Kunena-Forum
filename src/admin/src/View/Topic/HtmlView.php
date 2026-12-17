@@ -159,7 +159,7 @@ class HtmlView extends BaseHtmlView
         // The buttons which the template of the forum shows.
         try {
             $buttons = (string) KunenaTemplate::getInstance()->params->get('editorButtons', '');
-        } catch (Throwable $e) {
+        } catch (Throwable) {
             $buttons = '';
         }
 
@@ -203,7 +203,7 @@ class HtmlView extends BaseHtmlView
 
         try {
             return array_map('strval', (array) $db->setQuery($query)->loadAssocList('code', 'location'));
-        } catch (Throwable $e) {
+        } catch (Throwable) {
             return [];
         }
     }

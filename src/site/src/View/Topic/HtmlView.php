@@ -365,7 +365,7 @@ class HtmlView extends KunenaView
             'page'    => 0,
         ]);
         $this->app->getDispatcher()->dispatch('onKunenaPrepare', $prepareEvent);
-        foreach ($this->messages as &$message) {
+        foreach ($this->messages as $message) {
             $prepareEvent = new KunenaPrepareEvent('onKunenaPrepare', [
                 'context' => 'kunena.messages',
                 'subject' => $message,
@@ -705,7 +705,8 @@ class HtmlView extends KunenaView
 
                 $this->personalText = KunenaParser::parseText($this->profile->personalText);
 
-                $contents = trim(KunenaFactory::getProfile()->showProfile($this, $params));
+                // The integrations show a profile in a KunenaLayout (showProfile() refuses this old view): the template of the view.
+                $contents = '';
 
                 if (!$contents) {
                     $contents = (string) $this->loadTemplateFile('profile');
@@ -766,25 +767,25 @@ class HtmlView extends KunenaView
         // Reply topic
         if ($this->topic->isAuthorised('reply')) {
             // This user is allowed to reply to this topic
-            $this->topicButtons->set('reply', $this->getButton(\sprintf($layout, 'reply'), 'reply', 'topic', 'communication'));
+            $this->topicButtons->set('reply', $this->ktemplate->getButton(\sprintf($layout, 'reply'), 'reply', 'topic', 'communication'));
         }
 
         // Subscribe topic
         if ($this->usertopic->subscribed) {
             // This user is allowed to unsubscribe
-            $this->topicButtons->set('subscribe', $this->getButton(\sprintf($task, 'unsubscribe'), 'unsubscribe', 'topic', 'user'));
+            $this->topicButtons->set('subscribe', $this->ktemplate->getButton(\sprintf($task, 'unsubscribe'), 'unsubscribe', 'topic', 'user'));
         } elseif ($this->topic->isAuthorised('subscribe')) {
             // This user is allowed to subscribe
-            $this->topicButtons->set('subscribe', $this->getButton(\sprintf($task, 'subscribe'), 'subscribe', 'topic', 'user'));
+            $this->topicButtons->set('subscribe', $this->ktemplate->getButton(\sprintf($task, 'subscribe'), 'subscribe', 'topic', 'user'));
         }
 
         // Favorite topic
         if ($this->usertopic->favorite) {
             // This user is allowed to unfavorite
-            $this->topicButtons->set('favorite', $this->getButton(\sprintf($task, 'unfavorite'), 'unfavorite', 'topic', 'user'));
+            $this->topicButtons->set('favorite', $this->ktemplate->getButton(\sprintf($task, 'unfavorite'), 'unfavorite', 'topic', 'user'));
         } elseif ($this->topic->isAuthorised('favorite')) {
             // This user is allowed to add a favorite
-            $this->topicButtons->set('favorite', $this->getButton(\sprintf($task, 'favorite'), 'favorite', 'topic', 'user'));
+            $this->topicButtons->set('favorite', $this->ktemplate->getButton(\sprintf($task, 'favorite'), 'favorite', 'topic', 'user'));
         }
 
         // Moderator specific buttons
@@ -792,14 +793,14 @@ class HtmlView extends KunenaView
             $sticky = $this->topic->ordering ? 'unsticky' : 'sticky';
             $lock   = $this->topic->locked ? 'unlock' : 'lock';
 
-            $this->topicButtons->set('sticky', $this->getButton(\sprintf($task, $sticky), $sticky, 'topic', 'moderation'));
-            $this->topicButtons->set('lock', $this->getButton(\sprintf($task, $lock), $lock, 'topic', 'moderation'));
-            $this->topicButtons->set('moderate', $this->getButton(\sprintf($layout, 'moderate'), 'moderate', 'topic', 'moderation'));
+            $this->topicButtons->set('sticky', $this->ktemplate->getButton(\sprintf($task, $sticky), $sticky, 'topic', 'moderation'));
+            $this->topicButtons->set('lock', $this->ktemplate->getButton(\sprintf($task, $lock), $lock, 'topic', 'moderation'));
+            $this->topicButtons->set('moderate', $this->ktemplate->getButton(\sprintf($layout, 'moderate'), 'moderate', 'topic', 'moderation'));
 
             if ($this->topic->hold == 1 || $this->topic->hold == 0) {
-                $this->topicButtons->set('delete', $this->getButton(\sprintf($task, 'delete'), 'delete', 'topic', 'moderation'));
+                $this->topicButtons->set('delete', $this->ktemplate->getButton(\sprintf($task, 'delete'), 'delete', 'topic', 'moderation'));
             } elseif ($this->topic->hold == 2 || $this->topic->hold == 3) {
-                $this->topicButtons->set('undelete', $this->getButton(\sprintf($task, 'undelete'), 'undelete', 'topic', 'moderation'));
+                $this->topicButtons->set('undelete', $this->ktemplate->getButton(\sprintf($task, 'undelete'), 'undelete', 'topic', 'moderation'));
             }
         }
 
@@ -807,15 +808,15 @@ class HtmlView extends KunenaView
             $url = "index.php?option=com_kunena&view=user&task=change&topicLayout=%s&" . Session::getFormToken() . '=1';
 
             if ($this->layout != 'default') {
-                $this->topicButtons->set('flat', $this->getButton(\sprintf($url, 'flat'), 'flat', 'layout', 'user'));
+                $this->topicButtons->set('flat', $this->ktemplate->getButton(\sprintf($url, 'flat'), 'flat', 'layout', 'user'));
             }
 
             if ($this->layout != 'threaded') {
-                $this->topicButtons->set('threaded', $this->getButton(\sprintf($url, 'threaded'), 'threaded', 'layout', 'user'));
+                $this->topicButtons->set('threaded', $this->ktemplate->getButton(\sprintf($url, 'threaded'), 'threaded', 'layout', 'user'));
             }
 
             if ($this->layout != 'indented') {
-                $this->topicButtons->set('indented', $this->getButton(\sprintf($url, 'indented'), 'indented', 'layout', 'user'));
+                $this->topicButtons->set('indented', $this->ktemplate->getButton(\sprintf($url, 'indented'), 'indented', 'layout', 'user'));
             }
         }
 
@@ -877,11 +878,11 @@ class HtmlView extends KunenaView
         // Reply / Quote
         if ($canReply) {
             if ($this->quickReply) {
-                $this->messageButtons->set('quickReply', $this->getButton(\sprintf($layout, 'reply'), 'quickReply', 'message', 'communication', "kreply{$mesid}"));
+                $this->messageButtons->set('quickReply', $this->ktemplate->getButton(\sprintf($layout, 'reply'), 'quickReply', 'message', 'communication', "kreply{$mesid}"));
             }
 
-            $this->messageButtons->set('reply', $this->getButton(\sprintf($layout, 'reply'), 'reply', 'message', 'communication'));
-            $this->messageButtons->set('quote', $this->getButton(\sprintf($layout, 'reply&quote=1'), 'quote', 'message', 'communication'));
+            $this->messageButtons->set('reply', $this->ktemplate->getButton(\sprintf($layout, 'reply'), 'reply', 'message', 'communication'));
+            $this->messageButtons->set('quote', $this->ktemplate->getButton(\sprintf($layout, 'reply&quote=1'), 'quote', 'message', 'communication'));
         } elseif (!$isModerator) {
             // User is not allowed to write a post
             $this->message_closed = $this->topic->locked ? Text::_('COM_KUNENA_POST_LOCK_SET') : ($this->me->exists() ? Text::_('COM_KUNENA_REPLY_USER_REPLY_DISABLED') : Text::_('COM_KUNENA_VIEW_DISABLED'));
@@ -889,47 +890,47 @@ class HtmlView extends KunenaView
 
         // Thank you
         if ($canThankyou && !$hasThanked) {
-            $this->messageButtons->set('thankyou', $this->getButton(\sprintf($task, 'thankyou'), 'thankyou', 'message', 'user'));
+            $this->messageButtons->set('thankyou', $this->ktemplate->getButton(\sprintf($task, 'thankyou'), 'thankyou', 'message', 'user'));
         }
 
         // Unthank you
         if ($canUnthankyou && $hasThanked) {
-            $this->messageButtons->set('unthankyou', $this->getButton(\sprintf($task, 'unthankyou'), 'unthankyou', 'message', 'moderation'));
+            $this->messageButtons->set('unthankyou', $this->ktemplate->getButton(\sprintf($task, 'unthankyou'), 'unthankyou', 'message', 'moderation'));
         }
 
         // Report this
         if ($this->config->reportMsg && $this->me->exists()) {
-            $this->messageButtons->set('report', $this->getButton(\sprintf($layout, 'report'), 'report', 'message', 'user'));
+            $this->messageButtons->set('report', $this->ktemplate->getButton(\sprintf($layout, 'report'), 'report', 'message', 'user'));
         }
 
         // Moderation and own post actions
         if ($canEdit) {
-            $this->messageButtons->set('edit', $this->getButton(\sprintf($layout, 'edit'), 'edit', 'message', 'moderation'));
+            $this->messageButtons->set('edit', $this->ktemplate->getButton(\sprintf($layout, 'edit'), 'edit', 'message', 'moderation'));
         }
 
         if ($canMove) {
-            $this->messageButtons->set('moderate', $this->getButton(\sprintf($layout, 'moderate'), 'moderate', 'message', 'moderation'));
+            $this->messageButtons->set('moderate', $this->ktemplate->getButton(\sprintf($layout, 'moderate'), 'moderate', 'message', 'moderation'));
         }
 
         if ($this->message->hold == 1) {
             if ($canApprove) {
-                $this->messageButtons->set('publish', $this->getButton(\sprintf($task, 'approve'), 'approve', 'message', 'moderation'));
+                $this->messageButtons->set('publish', $this->ktemplate->getButton(\sprintf($task, 'approve'), 'approve', 'message', 'moderation'));
             }
 
             if ($canDelete) {
-                $this->messageButtons->set('delete', $this->getButton(\sprintf($task, 'delete'), 'delete', 'message', 'moderation'));
+                $this->messageButtons->set('delete', $this->ktemplate->getButton(\sprintf($task, 'delete'), 'delete', 'message', 'moderation'));
             }
         } elseif ($this->message->hold == 2 || $this->message->hold == 3) {
             if ($canUndelete) {
-                $this->messageButtons->set('undelete', $this->getButton(\sprintf($task, 'undelete'), 'undelete', 'message', 'moderation'));
+                $this->messageButtons->set('undelete', $this->ktemplate->getButton(\sprintf($task, 'undelete'), 'undelete', 'message', 'moderation'));
             }
 
             if ($canPermdelete) {
-                $this->messageButtons->set('permdelete', $this->getButton(\sprintf($task, 'permdelete'), 'permdelete', 'message', 'permanent'));
+                $this->messageButtons->set('permdelete', $this->ktemplate->getButton(\sprintf($task, 'permdelete'), 'permdelete', 'message', 'permanent'));
             }
         } else {
             if ($canDelete) {
-                $this->messageButtons->set('delete', $this->getButton(\sprintf($task, 'delete'), 'delete', 'message', 'moderation'));
+                $this->messageButtons->set('delete', $this->ktemplate->getButton(\sprintf($task, 'delete'), 'delete', 'message', 'moderation'));
             }
         }
 
@@ -1055,9 +1056,9 @@ class HtmlView extends KunenaView
     }
 
     /**
-     * @param   integer      $id        id
-     * @param   string       $message   message
-     * @param   string|null  $template  template
+     * @param   integer        $id        id
+     * @param   KunenaMessage  $message   message
+     * @param   string|null    $template  template
      *
      * @return  void
      *
@@ -1345,9 +1346,8 @@ class HtmlView extends KunenaView
      */
     public function subLayout($path)
     {
-        return self::factory($path)
-            ->setLayout($this->getLayout())
-            ->setOptions($this->getOptions());
+        // The view has no factory() nor getOptions(): a layout of the template.
+        return KunenaLayout::factory($path)->setLayout($this->getLayout());
     }
 
     /**

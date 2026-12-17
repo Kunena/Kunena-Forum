@@ -100,7 +100,7 @@ abstract class KunenaTopicRedirect
             }
 
             $db->setQuery($query)->execute();
-        } catch (Exception $e) {
+        } catch (Exception) {
             // The redirect is a help for search engines: a failure must never stop the deletion of a topic.
         }
     }
@@ -118,7 +118,7 @@ abstract class KunenaTopicRedirect
     {
         try {
             $url = (string) $topic->getUrl(null, false);
-        } catch (Exception $e) {
+        } catch (Exception) {
             return '';
         }
 
@@ -168,7 +168,7 @@ abstract class KunenaTopicRedirect
         $gone = false;
 
         if (!self::isEnabled()) {
-            return $gone;
+            return false;
         }
 
         try {
@@ -204,7 +204,7 @@ abstract class KunenaTopicRedirect
 
                 $gone = true;
             }
-        } catch (Exception $e) {
+        } catch (Exception) {
             $gone = false;
         }
 
@@ -239,7 +239,7 @@ abstract class KunenaTopicRedirect
                 ->bind(':header', $header, ParameterType::INTEGER)
                 ->bind(':comment', $comment);
             $db->setQuery($query)->execute();
-        } catch (Exception $e) {
+        } catch (Exception) {
             // Nothing to tell: the entry can be removed in com_redirect.
         }
     }

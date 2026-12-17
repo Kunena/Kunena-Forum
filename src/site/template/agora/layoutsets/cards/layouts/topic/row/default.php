@@ -38,7 +38,7 @@ $columns         = empty($this->checkbox) ? 4 : 5;
 $txt             = '';
 
 if ($topic->ordering) {
-    $txt = $category->class_sfx ? $txt . '' : $txt . '-stickymsg';
+    $txt = $category->class_sfx ? $txt : $txt . '-stickymsg';
 }
 
 if ($topic->hold == 1) {

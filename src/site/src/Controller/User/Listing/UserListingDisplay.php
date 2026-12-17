@@ -73,7 +73,7 @@ class UserListingDisplay extends KunenaControllerDisplay
     /**
      * Load user list.
      *
-     * @return  mixed
+     * @return  void
      *
      * @since   Kunena 6.0
      *

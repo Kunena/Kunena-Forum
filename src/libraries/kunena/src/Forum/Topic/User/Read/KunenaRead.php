@@ -17,7 +17,6 @@ namespace Kunena\Forum\Libraries\Forum\Topic\User\Read;
 
 use Exception;
 use Joomla\CMS\Factory;
-use Joomla\CMS\Table\Table;
 use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;

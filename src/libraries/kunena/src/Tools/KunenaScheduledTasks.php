@@ -109,7 +109,7 @@ class KunenaScheduledTasks
                 // One task per routine: the first enabled one.
                 $tasks[$row['type']] ??= $row;
             }
-        } catch (Throwable $e) {
+        } catch (Throwable) {
             // The scheduler of Joomla without its table.
         }
 
@@ -137,7 +137,7 @@ class KunenaScheduledTasks
         try {
             $lazy = PluginHelper::isEnabled('system', 'schedulerunner')
                 && (bool) ComponentHelper::getParams('com_scheduler')->get('lazy_scheduler.enabled', true);
-        } catch (Throwable $e) {
+        } catch (Throwable) {
             // Not known: shown as off.
         }
 
@@ -170,7 +170,7 @@ class KunenaScheduledTasks
 
         try {
             $result = (new Scheduler())->runTask(['id' => $id, 'allowDisabled' => true, 'allowConcurrent' => false]);
-        } catch (Throwable $e) {
+        } catch (Throwable) {
             return ['ok' => false, 'code' => null];
         }
 

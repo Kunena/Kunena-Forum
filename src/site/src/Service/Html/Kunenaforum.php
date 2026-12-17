@@ -87,7 +87,6 @@ class Kunenaforum
             }
 
             $categories = [];
-            $channels   = [];
 
             foreach ($parent as $p) {
                 $channels_local = [];
@@ -156,14 +155,12 @@ class Kunenaforum
             $options[] = HTMLHelper::_('select.option', $category->id, str_repeat('- ', $category->level + $toplevel) . ' ' . $category->name, 'value', 'text', $disabled);
         }
 
-        $disabled = false;
-
         foreach ($channels as $category) {
             if ($preselect && empty($selected)) {
                 $selected[] = $category->id;
             }
 
-            $options[] = HTMLHelper::_('select.option', $category->id, '+ ' . $category->getParent()->name . ' / ' . $category->name, 'value', 'text', $disabled);
+            $options[] = HTMLHelper::_('select.option', $category->id, '+ ' . $category->getParent()->name . ' / ' . $category->name, 'value', 'text', false);
         }
 
         reset($options);

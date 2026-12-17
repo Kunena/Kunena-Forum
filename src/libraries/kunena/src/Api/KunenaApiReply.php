@@ -449,7 +449,7 @@ abstract class KunenaApiReply
             try {
                 $topic->subscribe(1, $me);
                 $activity->onAfterSubscribe($topic, 1);
-            } catch (Exception $e) {
+            } catch (Exception) {
                 // The reply is posted: a subscription which fails does not make it an error.
             }
         }

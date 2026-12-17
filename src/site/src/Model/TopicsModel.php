@@ -402,7 +402,7 @@ class TopicsModel extends KunenaModel
     }
 
     /**
-     * @return  mixed
+     * @return  array|null
      *
      * @since   Kunena 6.0
      *
@@ -473,14 +473,14 @@ class TopicsModel extends KunenaModel
         }
 
         if (\count($actionDropdown) == 1) {
-            return;
+            return null;
         }
 
         return $actionDropdown;
     }
 
     /**
-     * @return  mixed
+     * @return  array|null
      *
      * @since   Kunena 6.0
      *
@@ -535,7 +535,7 @@ class TopicsModel extends KunenaModel
         }
 
         if (\count($actionDropdown) == 1) {
-            return;
+            return null;
         }
 
         return $actionDropdown;
@@ -604,10 +604,6 @@ class TopicsModel extends KunenaModel
         $catid = $this->getInt('catid');
         $this->setState('list.categories.exclude', 0);
 
-        // The feed without a category sets neither of them below: do not read undefined variables.
-        $latestCategory   = null;
-        $latestCategoryIn = null;
-
         if ($catid) {
             $latestCategory   = [$catid];
             $latestCategoryIn = true;
@@ -668,14 +664,6 @@ class TopicsModel extends KunenaModel
                         $latestCategoryIn = 0;
                     } else {
                         // Use global setting
-                        if (\is_array($latestCategory)) {
-                            if (\count($latestCategory) == 1) {
-                                if ($latestCategory[0] == 0) {
-                                    $latestCategory = false;
-                                }
-                            }
-                        }
-
                         $latestCategory = $klatestCategory;
                     }
                 } elseif ($latestCategoryIn && !$klatestContext) {

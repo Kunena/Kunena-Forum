@@ -59,8 +59,8 @@ abstract class KunenaAnnouncementHelper
     /**
      * Returns the global Announcement object, only creating it if it doesn't already exist.
      *
-     * @param   int   $identifier  Announcement to load - Can be only an integer.
-     * @param   bool  $reload      reload
+     * @param   KunenaAnnouncement|int|null  $identifier  Announcement to load - Can be only an integer.
+     * @param   bool                         $reload      reload
      *
      * @return  KunenaAnnouncement
      *

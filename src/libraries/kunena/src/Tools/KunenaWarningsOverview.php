@@ -168,7 +168,7 @@ class KunenaWarningsOverview
                 if ($user->exists() && KunenaUserWarnings::banIfReached($user, $points, $threshold, (int) $config->warningBanDays)) {
                     $banned++;
                 }
-            } catch (Throwable $e) {
+            } catch (Throwable) {
                 // A user who cannot be banned (an administrator) stays as he is.
             }
         }

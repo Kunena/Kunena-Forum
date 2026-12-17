@@ -214,7 +214,7 @@ class KunenaUpdateCheck
                 ->from($db->quoteName('#__updates'))
                 ->where($db->quoteName('element') . ' = ' . $db->quote('pkg_kunena'));
             $update = $db->setQuery($query)->loadAssoc();
-        } catch (Throwable $e) {
+        } catch (Throwable) {
             $update = null;
         }
 
@@ -244,7 +244,7 @@ class KunenaUpdateCheck
                 ->where($db->quoteName('e.element') . ' = ' . $db->quote('com_kunena'))
                 ->where($db->quoteName('e.type') . ' = ' . $db->quote('component'));
             $current = (string) $db->setQuery($query)->loadResult();
-        } catch (Throwable $e) {
+        } catch (Throwable) {
             $current = '';
         }
 
@@ -357,7 +357,7 @@ class KunenaUpdateCheck
                     ->from($db->quoteName('#__' . $table))
                     ->where($db->quoteName('status') . ' = ' . $db->quote('complete'));
                 $last = (string) $db->setQuery($query)->loadResult();
-            } catch (Throwable $e) {
+            } catch (Throwable) {
                 $last = '';
             }
 

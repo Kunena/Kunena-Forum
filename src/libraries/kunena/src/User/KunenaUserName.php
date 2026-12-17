@@ -180,7 +180,7 @@ abstract class KunenaUserName
                     ->where($db->quoteName('context') . ' = ' . $db->quote('com_users.user'))
                     ->where($db->quoteName('state') . ' = 1');
                 $field = (int) $db->setQuery($query)->loadResult();
-            } catch (Exception $e) {
+            } catch (Exception) {
                 $field = 0;
             }
         }
@@ -309,7 +309,7 @@ abstract class KunenaUserName
             foreach ((array) $db->loadObjectList() as $row) {
                 self::$displayNames[(int) $row->item_id] = trim((string) $row->value);
             }
-        } catch (Exception $e) {
+        } catch (Exception) {
             // The names fall back to the real name.
         }
     }
@@ -429,7 +429,7 @@ abstract class KunenaUserName
             self::$displayNames[$userid] = $nickname;
 
             return true;
-        } catch (Exception $e) {
+        } catch (Exception) {
             return false;
         }
     }

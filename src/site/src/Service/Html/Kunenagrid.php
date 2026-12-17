@@ -165,29 +165,6 @@ class Kunenagrid
             $html[] = ' data-bs-toggle="tooltip" title="' . $title . '" aria-label="' . htmlspecialchars((string) $alt, ENT_QUOTES, 'UTF-8') . '">';
             $html[] = $icon;
             $html[] = '</a>';
-        } elseif ($bootstrap && $topicicontype == 'fa') {
-            if ($class == 'publish') {
-                $class = 'check';
-            }
-
-            if ($class == 'unpublish') {
-                $class = 'times';
-            }
-
-            if ($class == 'edit') {
-                $class = 'pencil-alt';
-            }
-
-            if ($class == 'delete') {
-                $class = 'trash';
-            }
-
-            $html[] = '<a class="btn btn-outline-primary btn-xs ' . $active . '" ';
-            $html[] = ' href="javascript:void(0);" onclick="return Joomla.listItemTask(\'' . $checkbox . $i . '\',\'' . $prefix . $task . '\')"';
-            $html[] = ' data-bs-toggle="tooltip" title="' . $title . '" aria-label="' . htmlspecialchars((string) $alt, ENT_QUOTES, 'UTF-8') . '">';
-            $html[] = '<i class="fa fa-' . $class . '" aria-hidden="true">';
-            $html[] = '</i>';
-            $html[] = '</a>';
         } else {
             if ($task == 'publish') {
                 $img = '<img alt="" loading=lazy src="media/kunena/images/unpublish.png"/>';

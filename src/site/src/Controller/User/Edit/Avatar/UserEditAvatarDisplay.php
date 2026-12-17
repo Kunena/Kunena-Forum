@@ -21,9 +21,7 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Uri\Uri;
 use Joomla\Filesystem\Folder;
 use Joomla\String\StringHelper;
-use Kunena\Forum\Libraries\Exception\KunenaExceptionAuthorise;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
-use Kunena\Forum\Libraries\Integration\KunenaAvatar;
 use Kunena\Forum\Libraries\User\KunenaAvatarGalleryName;
 use Kunena\Forum\Site\Controller\User\Edit\UserEditDisplay;
 
@@ -90,10 +88,6 @@ class UserEditAvatarDisplay extends UserEditDisplay
         parent::before();
 
         $this->avatar = KunenaFactory::getAvatarIntegration();
-
-        if (!($this->avatar instanceof KunenaAvatar)) {
-            throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_AUTH_ERROR_USER_EDIT_AVATARS'), 404);
-        }
 
         $path                 = JPATH_ROOT . '/media/kunena/avatars/gallery';
         $this->gallery        = $this->input->getString('gallery', '');

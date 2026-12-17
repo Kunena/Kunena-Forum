@@ -113,8 +113,8 @@ abstract class KunenaAttachmentHelper
     /**
      * Returns Attachment object.
      *
-     * @param   int   $identifier  The attachment to load - Can be only an integer.
-     * @param   bool  $reload      reloaded
+     * @param   KunenaAttachment|int|null  $identifier  The attachment to load - Can be only an integer.
+     * @param   bool                       $reload      reloaded
      *
      * @return  KunenaAttachment
      *
@@ -612,7 +612,7 @@ abstract class KunenaAttachmentHelper
                 if ($attachment->save() && $attachment->filename !== $before) {
                     $renamed++;
                 }
-            } catch (Exception $e) {
+            } catch (Exception) {
                 continue;
             }
         }

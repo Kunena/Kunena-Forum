@@ -230,9 +230,8 @@ final class Kunena extends Adapter implements SubscriberInterface
      */
     public function onFinderBeforeSave(BeforeSaveEvent $event): void
     {
-        $context = $event->getContext();
-        $row     = $event->getItem();
-        $isNew   = $event->getIsNew();
+        $row   = $event->getItem();
+        $isNew = $event->getIsNew();
 
         // If a category will be change, we want to see, if the accesstype and access level has changed
         if (($row instanceof TableKunenaCategories) && !$isNew && $row->id) {
@@ -264,9 +263,7 @@ final class Kunena extends Adapter implements SubscriberInterface
      */
     public function onFinderAfterSave(AfterSaveEvent $event): void
     {
-        $context = $event->getContext();
-        $row     = $event->getItem();
-        $isNew   = $event->getIsNew();
+        $row = $event->getItem();
 
         // If a category has been changed, we want to check if the access has been changed
         // The messages of a category are indexed again when what the index takes from the category changed: its access (a level, or a
@@ -338,8 +335,7 @@ final class Kunena extends Adapter implements SubscriberInterface
      */
     public function onFinderBeforeDelete(KunenaBeforeDeleteEvent $event): void
     {
-        $context = $event->getContext();
-        $table   = $event->getItem();
+        $table = $event->getItem();
 
         if ($table instanceof TableKunenaCategories) {
             $messages = $this->getMessagesByCategory($table->id);
@@ -496,7 +492,7 @@ final class Kunena extends Adapter implements SubscriberInterface
     protected function index(Result $item): void
     {
         // Check if the extension is enabled
-        if (ComponentHelper::isEnabled($this->extension) == \false) {
+        if (!ComponentHelper::isEnabled($this->extension)) {
             return;
         }
 
@@ -623,7 +619,9 @@ final class Kunena extends Adapter implements SubscriberInterface
     {
         Log::add("FinderIndexerAdapter::getItems({$offset}, {$limit})", Log::INFO);
 
-        // Get the list query: the messages after the last one of the batch before, by id.
+        // Get the list query: the messages after the last one of the batch before, by id. ($sql of the signature of the parent is
+        // not used: this adapter builds its own query.)
+        /** @noinspection SuspiciousAssignmentsInspection */
         $sql = $this->db->createQuery();
         $sql->select('id')->from('#__kunena_messages')->where('id > ' . (int) $offset)->order('id ASC')->setLimit($limit);
 
@@ -645,7 +643,7 @@ final class Kunena extends Adapter implements SubscriberInterface
         $messages = KunenaMessageHelper::getMessages($ids, 'none');
         $items    = [];
 
-        foreach ($messages as &$message) {
+        foreach ($messages as $message) {
             $items[] = $this->createIndexerResult($message);
         }
 
@@ -778,7 +776,7 @@ final class Kunena extends Adapter implements SubscriberInterface
 
         try {
             $subject = (string) $db->loadResult();
-        } catch (Exception $e) {
+        } catch (Exception) {
             $subject = '';
         }
 

@@ -699,8 +699,6 @@ class KunenaMessage extends KunenaDatabaseObject
             ->set('unsubscribeUrl', $unsubscribeUrl)
             ->set('approved', $approvedAuthor);
 
-        $msg = '';
-
         try {
             $msg = trim($layout->render($subscription || $approvedAuthor ? 'default' : 'moderator'));
         } catch (Exception $e) {
@@ -2918,7 +2916,7 @@ class KunenaMessage extends KunenaDatabaseObject
                 if (KunenaEmail::send($mail, [$recipient->email])) {
                     $sent++;
                 }
-            } catch (Exception $e) {
+            } catch (Exception) {
                 // A mention e-mail which fails must not stop the post.
             } finally {
                 if ($mailLanguage !== '' && $mailLanguage !== $currentLanguage) {
@@ -3009,13 +3007,13 @@ class KunenaMessage extends KunenaDatabaseObject
 
             $languageChanged = $recipientLanguage && $recipientLanguage !== $currentLanguage;
 
-            $siteLanguageLoaded = KunenaFactory::loadLanguageMail(
+            KunenaFactory::loadLanguageMail(
                 'com_kunena',
                 'site',
                 $recipientLanguage
             );
 
-            $librariesLanguageLoaded = KunenaFactory::loadLanguageMail(
+            KunenaFactory::loadLanguageMail(
                 'com_kunena.libraries',
                 'admin',
                 $recipientLanguage

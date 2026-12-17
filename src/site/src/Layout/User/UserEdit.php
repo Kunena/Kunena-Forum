@@ -113,15 +113,13 @@ class UserEdit extends KunenaLayout
         PluginHelper::importPlugin('kunena');
 
         $dispatcher = Factory::getContainer()->get(DispatcherInterface::class);
-        $plugins    =  $dispatcher->dispatch(
+        $dispatcher->dispatch(
             'onKunenaUserTabsEdit',
             new KunenaUserTabsEditEvent(
                 'onKunenaUserTabsEdit',
                 ['tabs' => $tabs]
             )
         );
-
-        //$tabs = $tabs + $plugins;
 
         return $tabs;
     }

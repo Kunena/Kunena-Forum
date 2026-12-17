@@ -49,9 +49,9 @@ abstract class KunenaCategoryUserHelper
     /**
      * Get an instance of \Kunena\Forum\Libraries\Forum\Category\CategoryUser object.
      *
-     * @param   null|int  $category  The category id to load.
-     * @param   mixed     $user      The user id to load - Can be only an integer.
-     * @param   bool      $reload    Reload objects from the database.
+     * @param   KunenaCategory|int|null  $category  The category id to load.
+     * @param   mixed                    $user      The user id to load - Can be only an integer.
+     * @param   bool                     $reload    Reload objects from the database.
      *
      * @return  KunenaCategoryUser    The user category object.
      *

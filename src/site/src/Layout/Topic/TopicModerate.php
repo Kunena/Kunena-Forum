@@ -106,7 +106,7 @@ class TopicModerate extends KunenaLayout
         $params = [
             'orderby' => 'tt.last_post_time DESC',
             'where'   => " AND tt.id != {$db->quote($this->topic->id)} ", ];
-        list($total, $topics) = KunenaTopicHelper::getLatestTopics($this->category->id, 0, 30, $params);
+        [, $topics] = KunenaTopicHelper::getLatestTopics($this->category->id, 0, 30, $params);
 
         foreach ($topics as $topic) {
             $options[] = HTMLHelper::_('select.option', $topic->id, $this->escape($topic->subject));

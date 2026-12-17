@@ -172,8 +172,6 @@ $listDirn  = $this->escape($this->state->get('list.direction'));
                                 </td>
                                 <?php if (!$this->group) : ?>
                                     <td>
-                                        <?php if (isset($item->extra_data) && !empty($item->extra_data)) : ?>
-                                        <?php endif; ?>
                                         <a class="show-extradata" href="#">
                                             <?php if ($this->escape($this->getType($item->type)) != 'ACT') : ?>
                                                 <span class="icon-warning" aria-hidden="true"></span>

@@ -153,11 +153,9 @@ class WidgetLoginDisplay extends KunenaControllerDisplay
 
             $private = KunenaFactory::getPrivateMessaging();
 
-            if ($private) {
-                $this->inboxCountValue = $private->getUnreadCount($this->me->userid);
-                $this->inboxCount      = $this->inboxCountValue ? Text::sprintf('COM_KUNENA_PMS_INBOX_NEW', $this->inboxCountValue) : Text::_('COM_KUNENA_PMS_INBOX');
-                $this->pm_link         = $private->getInboxURL();
-            }
+            $this->inboxCountValue = $private->getUnreadCount($this->me->userid);
+            $this->inboxCount      = $this->inboxCountValue ? Text::sprintf('COM_KUNENA_PMS_INBOX_NEW', $this->inboxCountValue) : Text::_('COM_KUNENA_PMS_INBOX');
+            $this->pm_link         = $private->getInboxURL();
 
             $profile = KunenaFactory::getProfile();
 

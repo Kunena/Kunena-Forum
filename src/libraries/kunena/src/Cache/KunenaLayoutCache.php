@@ -87,7 +87,7 @@ abstract class KunenaLayoutCache
                 && $app->isClient('site')
                 && $app->getDocument() instanceof HtmlDocument
                 && strtoupper((string) $app->getInput()->getMethod()) === 'GET';
-        } catch (Throwable $e) {
+        } catch (Throwable) {
             return false;
         }
     }
@@ -201,7 +201,7 @@ abstract class KunenaLayoutCache
             Factory::getContainer()->get(CacheControllerFactoryInterface::class)
                 ->createCacheController('output', ['defaultgroup' => self::GROUP])
                 ->clean(self::GROUP);
-        } catch (Throwable $e) {
+        } catch (Throwable) {
             // A cache which cannot be emptied keeps its copies until their time ends.
         }
     }

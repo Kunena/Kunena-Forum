@@ -179,7 +179,7 @@ class KunenaProfileSpam
             try {
                 $db->setQuery($query)->execute();
                 $ok = $db->getAffectedRows() > 0;
-            } catch (Throwable $e) {
+            } catch (Throwable) {
                 $ok = false;
             }
 

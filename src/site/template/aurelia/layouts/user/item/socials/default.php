@@ -18,7 +18,6 @@ namespace Kunena\Forum\Site;
 use Joomla\CMS\Language\Text;
 use Kunena\Forum\Libraries\User\KunenaUserSocials;
 
-$showAll = isset($this->showAll) ? $this->showAll : false;
 ?>
 <div class="inline float-end">
     <?php foreach ($this->socials as $key => $social) {

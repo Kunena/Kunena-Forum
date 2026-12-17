@@ -135,7 +135,7 @@ class UserItem extends KunenaLayout
 
         try {
             $showBanHistory = $banInfo->canBan();
-        } catch (Exception $e) {
+        } catch (Exception) {
             $showBanHistory = false;
         }
 

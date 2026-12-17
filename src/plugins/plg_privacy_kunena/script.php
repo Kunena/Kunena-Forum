@@ -52,13 +52,6 @@ class plgPrivacyKunenaInstallerScript extends InstallerScript
     protected mixed $db = null;
 
     /**
-     * @var  string  During an update, it will be populated with the old release version
-     *
-     * @since   Kunena 6.0
-     */
-    private ?string $oldRelease = null;
-
-    /**
      * method to run after an install/update/uninstall method
      *
      * @param   string            $type    'install', 'update' or 'discover_install'
@@ -81,7 +74,7 @@ class plgPrivacyKunenaInstallerScript extends InstallerScript
     /**
      * @param   string  $pluginName  The name of plugin to enable
      *
-     * @return boolean|false
+     * @return  boolean
      * @since Kunena 6.0
      */
     public function enablePlugin($pluginName)
@@ -101,8 +94,10 @@ class plgPrivacyKunenaInstallerScript extends InstallerScript
 
         try {
             $db->execute();
-        } catch (ExecutionFailureException $e) {
+        } catch (ExecutionFailureException) {
             return false;
         }
+
+        return true;
     }
 }

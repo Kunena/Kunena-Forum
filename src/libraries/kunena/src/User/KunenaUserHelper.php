@@ -454,7 +454,7 @@ abstract class KunenaUserHelper
             return -1;
         }
 
-        if ($online && self::$_online[$user->userid]->time < time() - 30) {
+        if (self::$_online[$user->userid]->time < time() - 30) {
             return 1;
         }
 

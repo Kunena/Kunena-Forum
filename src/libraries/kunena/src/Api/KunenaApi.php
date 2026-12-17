@@ -249,7 +249,7 @@ abstract class KunenaApi
     {
         try {
             return Route::link('site', $query, false, Route::TLS_IGNORE, true);
-        } catch (Exception $e) {
+        } catch (Exception) {
             return rtrim(Uri::root(), '/') . '/' . $query;
         }
     }

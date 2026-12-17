@@ -1154,7 +1154,7 @@ class TopicController extends KunenaController
     }
 
     /**
-     * @return  mixed
+     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -1410,7 +1410,9 @@ class TopicController extends KunenaController
         ) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_POST_DUPLICATE_IGNORED'), 'error');
 
-            return $this->setRedirect(KunenaRoute::_("index.php?option=com_kunena&view=topic&catid={$category->id}&id={$lastTopic->id}&mesid={$lastTopic->last_post_id}", false));
+            $this->setRedirect(KunenaRoute::_("index.php?option=com_kunena&view=topic&catid={$category->id}&id={$lastTopic->id}&mesid={$lastTopic->last_post_id}", false));
+
+            return;
         }
 
         // Set topic icon if permitted
@@ -1781,7 +1783,7 @@ class TopicController extends KunenaController
     /**
      * Check if the IP, username or email address given are blacklisted
      *
-     * @param   string  $message  message
+     * @param   KunenaMessage  $message  message
      *
      * @return  boolean
      *
@@ -1868,7 +1870,7 @@ class TopicController extends KunenaController
                 'Accept'       => 'application/json',
                 'Content-Type' => 'application/json',
             ], self::STOPFORUMSPAM_TIMEOUT);
-        } catch (RuntimeException $e) {
+        } catch (RuntimeException) {
             return null;
         }
 
@@ -2264,7 +2266,7 @@ class TopicController extends KunenaController
 
         // The subject of the topic which the edit gives (as below): it may not be the subject of another topic either, when the
         // subjects are unique. The rule was for a new topic only, and its subject was changed to the one of another topic after.
-        $newSubject = trim((string) ($fields['subject'] ?? ''));
+        $newSubject = trim((string) $fields['subject']);
 
         // The starter of the topic, taken before the message is made anonymous below: an anonymous message has user 0, as has a
         // topic which a guest or an anonymous user started, so the author of a reply who made it anonymous in his edit was
@@ -2644,7 +2646,7 @@ class TopicController extends KunenaController
         // user eight hours behind ended in the afternoon of its last day.
         try {
             $timezone = new DateTimeZone((string) $this->app?->getIdentity()?->getParam('timezone') ?: (string) $this->app?->get('offset') ?: 'UTC');
-        } catch (Exception $e) {
+        } catch (Exception) {
             $timezone = new DateTimeZone('UTC');
         }
 
@@ -2660,7 +2662,7 @@ class TopicController extends KunenaController
 
         try {
             return (new Date($value, $timezone))->toSql();
-        } catch (Exception $e) {
+        } catch (Exception) {
             $date = KunenaDate::fromPicker($value);
 
             if ($date !== null) {
@@ -2749,7 +2751,6 @@ class TopicController extends KunenaController
         }
 
         $private->subject = $message->subject;
-        $attachs          = $message->getAttachments();
 
         if ($message->message && trim($body)) {
             $private->body      = $body;

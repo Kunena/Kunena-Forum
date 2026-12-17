@@ -89,7 +89,7 @@ class StatisticsGeneralDisplay extends KunenaControllerDisplay
     /**
      * Prepare general statistics display.
      *
-     * @return  mixed
+     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0

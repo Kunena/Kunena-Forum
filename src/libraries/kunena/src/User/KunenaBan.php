@@ -225,7 +225,7 @@ class KunenaBan
      */
     public function addComment(string $comment): void
     {
-        if (\is_string($comment) && !empty($comment)) {
+        if (!empty($comment)) {
             $c                = new stdClass();
             $c->userid        = self::$_my->id;
             $c->time          = self::$_now->toSql();
@@ -664,7 +664,8 @@ class KunenaBan
             return true;
         }
 
-        if ($this->expiration === null) {
+        // No end (a NULL column, which bind() leaves out): not active, as in the list of the bans. A string is never null.
+        if ($this->expiration === '') {
             return false;
         }
 

@@ -71,7 +71,7 @@ class KunenaRequest
         $subpart = '';
 
         if (\count($ex) == 4) {
-            $subpart = '' . $ex[2] . '\\';
+            $subpart = $ex[2] . '\\';
         }
 
         $classnamespaced = 'Kunena\Forum\Site\Controller\\' . $ex[0] . '\\' . $ex[1] . '\\' . $subpart . str_replace(' ', '', $words);

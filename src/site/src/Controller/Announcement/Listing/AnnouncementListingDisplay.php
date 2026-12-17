@@ -52,7 +52,7 @@ class AnnouncementListingDisplay extends KunenaControllerDisplay
     /**
      * Prepare announcement list display.
      *
-     * @return  mixed
+     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0

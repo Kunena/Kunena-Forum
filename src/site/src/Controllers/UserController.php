@@ -495,8 +495,6 @@ class UserController extends KunenaController
                 $minimumSymbolsp   = $params->get('minimum_symbols');
                 $minimumUppercasep = $params->get('minimum_uppercase');
                 $minimumLowercasep = $params->get('minimum_lowercase');
-                $meterp            = $params->get('meter');
-                $thresholdp        = $params->get('threshold');
 
                 empty($minimumLengthp) ?: $minimumLength       = (int) $minimumLengthp;
                 empty($minimumIntegersp) ?: $minimumIntegers   = (int) $minimumIntegersp;
@@ -535,7 +533,7 @@ class UserController extends KunenaController
 
             // Minimum number of integers required
             if (!empty($minimumIntegers)) {
-                $nInts = preg_match_all('/[0-9]/', $value, $imatch);
+                $nInts = preg_match_all('/[0-9]/', $value);
 
                 if ($nInts < $minimumIntegers) {
                     $this->app->enqueueMessage(
@@ -549,7 +547,7 @@ class UserController extends KunenaController
 
             // Minimum number of symbols required
             if (!empty($minimumSymbols)) {
-                $nsymbols = preg_match_all('[\W]', $value, $smatch);
+                $nsymbols = preg_match_all('[\W]', $value);
 
                 if ($nsymbols < $minimumSymbols) {
                     $this->app->enqueueMessage(
@@ -563,7 +561,7 @@ class UserController extends KunenaController
 
             // Minimum number of upper case ASCII characters required
             if (!empty($minimumUppercase)) {
-                $nUppercase = preg_match_all('/[A-Z]/', $value, $umatch);
+                $nUppercase = preg_match_all('/[A-Z]/', $value);
 
                 if ($nUppercase < $minimumUppercase) {
                     $this->app->enqueueMessage(
@@ -578,7 +576,7 @@ class UserController extends KunenaController
             // Minimum number of lower case ASCII characters required: the option of Joomla (as its password field checks it) was
             // left out.
             if (!empty($minimumLowercase)) {
-                $nLowercase = preg_match_all('/[a-z]/', $value, $lmatch);
+                $nLowercase = preg_match_all('/[a-z]/', $value);
 
                 if ($nLowercase < $minimumLowercase) {
                     $this->app->enqueueMessage(
@@ -673,7 +671,7 @@ class UserController extends KunenaController
 
                 try {
                     $this->db->setQuery($query)->execute();
-                } catch (Exception $e) {
+                } catch (Exception) {
                     // The sessions are kept elsewhere (another session handler): nothing to update.
                 }
             }
@@ -1696,7 +1694,6 @@ class UserController extends KunenaController
 
         // We are converting all exceptions into JSON.
         try {
-            $caption = $this->input->getString('caption');
             $options = [
                 'filename'   => $this->input->getString('filename'),
                 'size'       => $this->input->getInt('size'),
@@ -1722,8 +1719,8 @@ class UserController extends KunenaController
 
             if (!empty($response->completed)) {
                 // We have it all, lets update the avatar in user table
-                $uploadFile                 = $upload->getProtectedFile();
-                list($basename, $extension) = $upload->splitFilename();
+                $uploadFile    = $upload->getProtectedFile();
+                [, $extension] = $upload->splitFilename();
 
                 if (strtolower($extension) === 'svg') {
                     // Only the cleaned markup is stored; a file which cannot be cleaned is refused and the old avatar stays.
@@ -1842,7 +1839,7 @@ class UserController extends KunenaController
 
         try {
             $written = $write($temp);
-        } catch (Exception $e) {
+        } catch (Exception) {
             $written = false;
         }
 

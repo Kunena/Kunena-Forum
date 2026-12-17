@@ -219,8 +219,6 @@ class UserModel extends KunenaModel
         $where  = [];
 
         if ($search) {
-            $db = $this->getDatabase();
-
             // The user is found by the username, the real name or the display name.
             // A name which starts with the text when the option says so ("Search from the beginning of the name"), else one which
             // has it anywhere.

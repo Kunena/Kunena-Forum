@@ -139,8 +139,7 @@ class KunenaController extends BaseController
      * @param   array|bool  $urlparams  An array of safe url parameters and their variable types, for valid values see
      *                                  {@link \Joomla\CMS\Filter\InputFilter::clean()}.
      *
-     * @return  BaseController  A Joomla\CMS\MVC\Controller\BaseController object to
-     *                                                     support chaining.
+     * @return  $this  The controller, to support chaining.
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -478,10 +477,6 @@ class KunenaController extends BaseController
     public static function getInstance($prefix = 'Kunena', $config = [])
     {
         static $instance = null;
-
-        if (!$prefix) {
-            $prefix = 'Kunena';
-        }
 
         if (!empty($instance) && !isset($instance->home)) {
             return $instance;

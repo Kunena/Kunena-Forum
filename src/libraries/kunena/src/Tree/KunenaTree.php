@@ -88,7 +88,7 @@ class KunenaTree implements Iterator
      *
      * @since   Kunena 6.0
      */
-    public function __construct(&$items, $id = 'id', $parent = 'parentid', $level = 'level')
+    public function __construct($items, $id = 'id', $parent = 'parentid', $level = 'level')
     {
         $this->_tree[0] = [];
         $this->_id      = $id;

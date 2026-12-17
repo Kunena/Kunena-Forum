@@ -16,7 +16,9 @@ namespace Kunena\Forum\Libraries\BBCode;
 \defined('_JEXEC') or die();
 
 use Exception;
+use Joomla\CMS\Application\SiteApplication;
 use Joomla\CMS\Cache\CacheControllerFactoryInterface;
+use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Document\HtmlDocument;
 use Joomla\CMS\Event\Content\ContentPrepareEvent;
 use Joomla\CMS\Factory;
@@ -1491,7 +1493,7 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
         $articleid = \intval($content);
 
         $user   = Factory::getApplication()->getIdentity();
-        $site   = Factory::getApplication('site');
+        $site   = Factory::getApplication();
 
         $db    = Factory::getContainer()->get('DatabaseDriver');
         $query = $db->createQuery();
@@ -1522,7 +1524,8 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
 
         if ($article) {
             // Get credentials to check if the user has right to see the article
-            $params   = $site->getParams('com_content');
+            // The parameters of the menu item come only with the site; elsewhere (a mail, the command line) those of the component.
+            $params   = $site instanceof SiteApplication ? $site->getParams('com_content') : ComponentHelper::getParams('com_content');
             $registry = new Registry();
             $registry->loadString($article->attribs);
             $article->params = clone $params;
@@ -1574,8 +1577,6 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
 
                         if (!empty($article->fulltext)) {
                             $link = '<a href="' . $url . '" class="readon">' . Text::_('COM_KUNENA_LIB_BBCODE_ARTICLE_MORE') . '</a>';
-                        } else {
-                            $link = '';
                         }
                     }
                     break;
@@ -3118,7 +3119,6 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
         $vid_sizemax   = 100; // max. display zoom in percent
 
         $vid["type"]  = (isset($params["type"])) ? StringHelper::strtolower($params["type"]) : '';
-        $vid["param"] = (isset($params["param"])) ? $params["param"] : '';
 
         if (!$vid["type"]) {
             $vid_players = ['divx' => 'divx', 'flash' => 'swf', 'mediaplayer' => 'avi,mp3,wma,wmv', 'quicktime' => 'mov,qt,qti,qtif,qtvr', 'realplayer', 'rm'];
@@ -3369,7 +3369,7 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
             $response = $http->post($url, $data, $headers, '10');
 
             if ($response->getStatusCode() == 200) {
-                $this->token = json_decode((string) $response->getBody())->access_token;
+                $this->token = (string) (json_decode((string) $response->getBody())->access_token ?? '');
             } else {
                 $tweet        = new stdClass();
                 $tweet->error = Text::_('COM_KUNENA_LIB_BBCODE_X_SOCIAL_COULD_NOT_GET_TOKEN');
@@ -3469,7 +3469,11 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
 
         }
 
-        return false;
+        // No token (X answered without one): the same answer as a refused token, renderTweet() reads its error.
+        $tweet        = new stdClass();
+        $tweet->error = Text::_('COM_KUNENA_LIB_BBCODE_X_SOCIAL_COULD_NOT_GET_TOKEN');
+
+        return $tweet;
     }
 
     /**
@@ -3542,20 +3546,18 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
         if ($layout->getPath()) {
             try {
                 $ebay = self::getEbayItemFromCache($ItemID, $config);
-            } catch (Exception $e) {
+            } catch (Exception) {
                 return $link;
             }
 
-            if (\is_object($ebay)) {
-                return (string) $layout
-                    ->set('content', $ItemID)
-                    // ->set('params', $params)
-                    ->set('naturalurl', $ebay->ViewItemURLForNaturalSearch)
-                    ->set('pictureurl', $ebay->PictureURL[0])
-                    ->set('status', $ebay->ListingStatus)
-                    ->set('title', $ebay->Title)
-                    ->setLayout(is_numeric($ItemID) ? 'default' : 'search');
-            }
+            return (string) $layout
+                ->set('content', $ItemID)
+                // ->set('params', $params)
+                ->set('naturalurl', $ebay->ViewItemURLForNaturalSearch)
+                ->set('pictureurl', $ebay->PictureURL[0])
+                ->set('status', $ebay->ListingStatus)
+                ->set('title', $ebay->Title)
+                ->setLayout('default');
         }
 
         return $link;
@@ -3666,6 +3668,6 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
             return '<b>' . $tweet->error . '</b>';
         }
 
-        return false;
+        return '';
     }
 }

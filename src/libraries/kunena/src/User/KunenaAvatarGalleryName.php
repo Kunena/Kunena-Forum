@@ -108,8 +108,6 @@ abstract class KunenaAvatarGalleryName
             if ($clean !== $gallery) {
                 return [];
             }
-
-            $gallery = $clean;
         }
 
         $folder = $gallery === '' ? $galleriesPath : $galleriesPath . '/' . $gallery;

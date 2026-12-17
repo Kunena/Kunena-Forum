@@ -190,7 +190,7 @@ class KunenaBanReview
                 if ($access->setModerator($category, (int) $row['user_id'], false)) {
                     $result['moderator']++;
                 }
-            } catch (Throwable $e) {
+            } catch (Throwable) {
                 // A category which is gone: its row is cleaned by Diagnostics.
             }
         }

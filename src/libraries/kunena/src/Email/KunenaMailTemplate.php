@@ -65,7 +65,7 @@ abstract class KunenaMailTemplate
                 $db->setQuery($query);
 
                 self::$found[$templateId] = (int) $db->loadResult() > 0;
-            } catch (Exception $e) {
+            } catch (Exception) {
                 // Joomla without the table of the mail templates: the layouts are used.
                 self::$found[$templateId] = false;
             }

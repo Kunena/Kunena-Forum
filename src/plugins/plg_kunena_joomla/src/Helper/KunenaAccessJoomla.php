@@ -491,9 +491,7 @@ class KunenaAccessJoomla extends KunenaAccessAbstract
             ->innerJoin($db->quoteName('#__user_usergroup_map', 'm') . ' ON ug2.id = m.group_id')
             ->where('ug1.id IN ( ' . $groupId . ')');
 
-        if ($inUsers) {
-            $query->andWhere('user_id IN (' . $inUsers . ')');
-        }
+        $query->andWhere('user_id IN (' . $inUsers . ')');
 
         $db->setQuery($query);
 

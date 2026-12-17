@@ -164,7 +164,7 @@ class KunenaCacheFolders
             KunenaCacheHelper::clear();
             KunenaCacheHelper::clearAccess();
             KunenaCacheHelper::clearStatCache();
-        } catch (Throwable $e) {
+        } catch (Throwable) {
             // The folders are empty already.
         }
 

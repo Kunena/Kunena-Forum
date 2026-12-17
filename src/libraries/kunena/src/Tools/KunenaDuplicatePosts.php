@@ -168,7 +168,7 @@ class KunenaDuplicatePosts
 
             try {
                 $ok = KunenaMessageHelper::get($id)->publish(KunenaForum::DELETED);
-            } catch (Throwable $e) {
+            } catch (Throwable) {
                 $ok = false;
             }
 

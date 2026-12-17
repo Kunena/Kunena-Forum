@@ -65,7 +65,7 @@ abstract class KunenaTopicTags
                     ->where($db->quoteName('content_item_id') . ' = ' . $topicId)
             )->execute();
             unset(self::$topicTags[$topicId]);
-        } catch (Exception $e) {
+        } catch (Exception) {
             // Nothing to tell: the map can have a row of a topic which does not exist.
         }
     }
@@ -141,7 +141,7 @@ abstract class KunenaTopicTags
             $db->setQuery($query);
 
             return (array) $db->loadObjectList('id');
-        } catch (Exception $e) {
+        } catch (Exception) {
             return [];
         }
     }
@@ -180,7 +180,7 @@ abstract class KunenaTopicTags
                     ->where($db->quoteName('type_alias') . ' = ' . $db->quote(self::TYPE_ALIAS))
                     ->where($db->quoteName('content_item_id') . ' = ' . $from)
             )->execute();
-        } catch (Exception $e) {
+        } catch (Exception) {
             // The tags are an extra: a failure must not stop the move.
         }
 
@@ -260,7 +260,7 @@ abstract class KunenaTopicTags
             foreach ((array) $db->loadObjectList() as $row) {
                 self::$topicTags[(int) $row->topic_id][(int) $row->id] = (object) ['id' => (int) $row->id, 'title' => $row->title];
             }
-        } catch (Exception $e) {
+        } catch (Exception) {
             // No tags is better than a broken page.
         }
     }
@@ -344,7 +344,7 @@ abstract class KunenaTopicTags
             }
 
             unset(self::$topicTags[$topicId]);
-        } catch (Exception $e) {
+        } catch (Exception) {
             // The tags are an extra: a failure must not lose the topic.
         }
     }

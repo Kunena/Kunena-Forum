@@ -193,7 +193,7 @@ class KunenaMailPreview
                 ->order($db->quoteName('language') . ' DESC')
                 ->bind(':key', $id);
             $template = $db->setQuery($query, 0, 1)->loadObject();
-        } catch (Throwable $e) {
+        } catch (Throwable) {
             $template = null;
         }
 
@@ -357,7 +357,7 @@ class KunenaMailPreview
             } else {
                 $db->insertObject('#__mail_templates', $row);
             }
-        } catch (Throwable $e) {
+        } catch (Throwable) {
             return 'COM_KUNENA_TOOLS_MAILS_ERROR_SAVE';
         }
 

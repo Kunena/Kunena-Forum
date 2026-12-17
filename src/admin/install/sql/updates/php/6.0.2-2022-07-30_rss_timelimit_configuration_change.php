@@ -20,7 +20,7 @@ use Kunena\Forum\Libraries\Factory\KunenaFactory;
  *
  * @param   string  $parent  parent
  *
- * @return array
+ * @return  array|null
  * @throws Exception
  * @since Kunena 6.0.2
  */
@@ -46,4 +46,6 @@ function kunena_602_2022_07_30_rss_timelimit_configuration_change($parent)
 
         return ['action' => '', 'name' => Text::_('COM_KUNENA_INSTALL_602_UPDATE_CONFIGURATION_RSS_TIMELIMIT'), 'success' => true];
     }
+
+    return null;
 }

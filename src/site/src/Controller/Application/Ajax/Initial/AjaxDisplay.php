@@ -17,7 +17,6 @@ namespace Kunena\Forum\Site\Controller\Application\Ajax\Initial;
 
 use Exception;
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\Session\Session;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Controller\KunenaControllerDisplay;
 use Kunena\Forum\Libraries\Exception\KunenaExceptionAuthorise;

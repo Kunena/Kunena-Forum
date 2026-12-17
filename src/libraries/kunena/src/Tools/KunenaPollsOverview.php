@@ -191,7 +191,7 @@ class KunenaPollsOverview
             try {
                 $poll = KunenaPollHelper::get($id);
                 $ok   = $poll->exists() && $poll->delete();
-            } catch (Throwable $e) {
+            } catch (Throwable) {
                 $ok = false;
             }
 

@@ -111,7 +111,7 @@ class CRoute {
 	 *
 	 * @since version
 	 */
-	static function _() { return ''; }
+	static function _($url, $xhtml = true) { return ''; }
 }
 
 /**

@@ -75,7 +75,7 @@ class KunenaDate extends Date
 
         try {
             return (new DateTime($value))->format('Y-m-d');
-        } catch (Exception $e) {
+        } catch (Exception) {
             return null;
         }
     }
@@ -184,7 +184,7 @@ class KunenaDate extends Date
         try {
             $offset = new DateTimeZone($offset);
             $this->setTimezone($offset);
-        } catch (Exception $e) {
+        } catch (Exception) {
             trigger_error('Kunena: Timezone issue!');
         }
 
@@ -314,7 +314,7 @@ class KunenaDate extends Date
     {
         try {
             return new DateTimeZone($timezone !== '' ? $timezone : 'UTC');
-        } catch (Exception $e) {
+        } catch (Exception) {
             return new DateTimeZone('UTC');
         }
     }

@@ -54,7 +54,7 @@ class SearchFormDisplay extends KunenaControllerDisplay
     /**
      * Prepare search form display.
      *
-     * @return  mixed
+     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0

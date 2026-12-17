@@ -188,7 +188,7 @@ abstract class KunenaDatabaseObject
             if (!$table->delete()) {
                 return false;
             }
-        } catch (KunenaException $e) {
+        } catch (KunenaException) {
             return false;
         }
 
@@ -342,12 +342,8 @@ abstract class KunenaDatabaseObject
         $isNew = !$this->_exists;
 
         // Check the table object.
-        try {
-            if (!$table->check()) {
-                return $this->_saving = false;
-            }
-        } catch (KunenaException $e) {
-            throw new KunenaException($e->getMessage());
+        if (!$table->check()) {
+            return $this->_saving = false;
         }
 
         // Include the Kunena plugins for the on save events.

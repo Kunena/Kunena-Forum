@@ -83,10 +83,10 @@ class CategoryModel extends CategoriesModel
     public function getLastestCategories()
     {
         if ($this->items === false) {
-            $this->items              = [];
-            $user                     = KunenaFactory::getUser();
-            list($total, $categories) = KunenaCategoryHelper::getLatestSubscriptions($user->userid);
-            $this->items              = $categories;
+            $this->items    = [];
+            $user           = KunenaFactory::getUser();
+            [, $categories] = KunenaCategoryHelper::getLatestSubscriptions($user->userid);
+            $this->items    = $categories;
         }
 
         return $this->items;
@@ -403,7 +403,7 @@ class CategoryModel extends CategoriesModel
     }
 
     /**
-     * @return  mixed
+     * @return  array|null
      *
      * @since   Kunena 6.0
      *
@@ -474,7 +474,7 @@ class CategoryModel extends CategoriesModel
         }
 
         if (\count($actionDropdown) == 1) {
-            return;
+            return null;
         }
 
         return $actionDropdown;
@@ -504,7 +504,7 @@ class CategoryModel extends CategoriesModel
     }
 
     /**
-     * @return  mixed
+     * @return  array|null
      *
      * @since   Kunena 6.0
      */
@@ -514,7 +514,7 @@ class CategoryModel extends CategoriesModel
         $actionDropdown[] = HTMLHelper::_('select.option', 'unsubscribe', Text::_('COM_KUNENA_UNSUBSCRIBE_SELECTED'));
 
         if (\count($actionDropdown) == 1) {
-            return;
+            return null;
         }
 
         return $actionDropdown;

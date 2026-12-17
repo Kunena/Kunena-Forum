@@ -141,7 +141,6 @@ abstract class KunenaMenuHelper
         } else {
             $path           = $base->tree;
             $start          = (int) $params->get('startLevel');
-            $end            = 0;
             $showAll        = 1;
             $items          = $menu->getItems('menutype', $params->get('menutype'));
             $hidden_parents = [];
@@ -162,7 +161,6 @@ abstract class KunenaMenuHelper
 
                     if (
                         ($start && $start > $item->level)
-                        || ($end && $item->level > $end)
                         || (!$showAll && $item->level > 1 && !\in_array($item->parent_id, $path))
                         || ($start > 1 && !\in_array($item->tree[$start - 2], $path))
                     ) {

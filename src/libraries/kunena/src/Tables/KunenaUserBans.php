@@ -251,7 +251,7 @@ class KunenaUserBans extends KunenaTable
         $this->reset();
 
         // Check for a valid id to load.
-        if ($userid === null || \intval($userid) < 1) {
+        if ($userid < 1) {
             return false;
         }
 

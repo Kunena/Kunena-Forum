@@ -24,7 +24,6 @@ use Kunena\Forum\Libraries\Template\KunenaTemplate;
 $this->addStyleSheet('rating.css');
 
 $message         = $this->message;
-$author          = $message->getAuthor();
 $topic           = $message->getTopic();
 $userTopic       = $topic->getUserTopic();
 $category        = $message->getCategory();

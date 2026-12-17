@@ -34,7 +34,7 @@ $category        = $this->topic->getCategory();
 $txt             = '';
 
 if ($this->topic->ordering) {
-    $txt = $this->topic->getCategory()->class_sfx ? $txt . '' : $txt . '-stickymsg';
+    $txt = $this->topic->getCategory()->class_sfx ? $txt : $txt . '-stickymsg';
 }
 
 if ($this->topic->hold == 1) {

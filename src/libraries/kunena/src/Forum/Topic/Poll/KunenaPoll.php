@@ -19,7 +19,6 @@ use Exception;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Filter\InputFilter;
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\Table\Table;
 use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\Exception\ExecutionFailureException;
@@ -866,14 +865,10 @@ class KunenaPoll
      */
     public function setOptions(array $options): void
     {
-        if (!\is_array($options)) {
-            return;
-        }
-
         $filter     = InputFilter::getInstance();
         $newOptions = [];
 
-        foreach ($options as $key => &$value) {
+        foreach ($options as $key => $value) {
             $value = mb_substr(trim($filter->clean($value, 'html')), 0, 100);
 
             if (!empty($value)) {

@@ -177,7 +177,7 @@ class KunenaPermissionCheck
                 $query  = $db->createQuery()->select($db->quoteName('title'))->from($db->quoteName('#__usergroups'))->where($db->quoteName('id') . ' = ' . (int) $category->pubAccess);
                 $access = (string) ($db->setQuery($query)->loadResult() ?: $category->pubAccess);
             }
-        } catch (Throwable $e) {
+        } catch (Throwable) {
             // The id is shown.
         }
 

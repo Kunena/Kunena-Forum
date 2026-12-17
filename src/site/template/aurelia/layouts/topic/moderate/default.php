@@ -48,7 +48,7 @@ if (isset($this->message) && (int) $this->message->userid > 0) {
         if (KunenaBan::getInstanceByUserid((int) $this->message->userid, true)->canBan()) {
             $banLink = $this->message->getAuthor()->getURL() . '#banuser';
         }
-    } catch (Exception $e) {
+    } catch (Exception) {
         $banLink = '';
     }
 }

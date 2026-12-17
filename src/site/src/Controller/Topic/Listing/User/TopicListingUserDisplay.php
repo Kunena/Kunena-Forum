@@ -54,7 +54,7 @@ class TopicListingUserDisplay extends ListDisplay
     /**
      * Prepare user's topic list.
      *
-     * @return  mixed
+     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0

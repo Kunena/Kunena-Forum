@@ -53,7 +53,7 @@ abstract class KunenaCategoryTranslation
 
         try {
             $db->setQuery($query)->execute();
-        } catch (Exception $e) {
+        } catch (Exception) {
             // The table is not there yet.
         }
     }
@@ -78,7 +78,7 @@ abstract class KunenaCategoryTranslation
 
         try {
             return (array) $db->setQuery($query)->loadObjectList('language');
-        } catch (Exception $e) {
+        } catch (Exception) {
             return [];
         }
     }
@@ -103,7 +103,7 @@ abstract class KunenaCategoryTranslation
 
         try {
             return (array) $db->setQuery($query)->loadObjectList('category_id');
-        } catch (Exception $e) {
+        } catch (Exception) {
             // The table is not there yet (the extension was not updated).
             return [];
         }

@@ -18,9 +18,7 @@ namespace Kunena\Forum\Libraries\Table;
 use Closure;
 use InvalidArgumentException;
 use Joomla\CMS\Factory;
-use Joomla\CMS\Table\Table;
 use Joomla\Database\DatabaseDriver;
-use Joomla\Database\DatabaseQuery;
 use Joomla\Database\QueryInterface;
 use Kunena\Forum\Libraries\Database\KunenaDatabaseObject;
 use RuntimeException;
@@ -419,11 +417,7 @@ abstract class KunenaTableObject
      */
     public function delete($keys = null): bool
     {
-        try {
-            $keys = $this->getKeyValues($keys);
-        } catch (UnexpectedValueException $e) {
-            throw $e;
-        }
+        $keys = $this->getKeyValues($keys);
 
         $k = static::$tbl;
 
@@ -687,7 +681,7 @@ abstract class KunenaTableObject
     /**
      * @internal
      *
-     * @return  DatabaseQuery
+     * @return  QueryInterface
      *
      * @since   Kunena 6.0
      */

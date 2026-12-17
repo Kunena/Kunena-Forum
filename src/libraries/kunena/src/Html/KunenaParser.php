@@ -111,7 +111,7 @@ abstract class KunenaParser
             ->select([$db->quoteName('code'), $db->quoteName('location', 'file')])
             ->from($db->quoteName('#__kunena_smileys'));
 
-        if ($emoticonbar == true) {
+        if ($emoticonbar) {
             $query->where($db->quoteName('emoticonbar') . ' = 1');
         }
 
@@ -578,6 +578,8 @@ abstract class KunenaParser
                 array_pop($places);
             }
         }
+
+        unset($places);
 
         $rounds[$start] = $round;
 

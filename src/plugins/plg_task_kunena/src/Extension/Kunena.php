@@ -328,7 +328,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
 
             try {
                 $mailsToSend = $db->loadObjectList();
-            } catch (ExecutionFailureException $e) {
+            } catch (ExecutionFailureException) {
                 $mailsToSend = [];
             }
 
@@ -343,7 +343,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
             foreach($mailsToSend as $mail) {
                 $message = KunenaMessageHelper::get($mail->messageId);
 
-                if (!$message || !$message->exists()) {
+                if (!$message->exists()) {
                     // Message no longer exists: mark as processed so it doesn't loop forever
                     $processedIds[] = $mail->id;
                     continue;
@@ -427,7 +427,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
                 return Status::WILL_RESUME;
             }
 
-        } while (!empty($mailsToSend));
+        } while (true);
 
         // Log the number of notifications processed
         if ($processedCount > 0) {

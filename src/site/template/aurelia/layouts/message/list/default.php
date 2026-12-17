@@ -25,7 +25,6 @@ use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
-$view    = Factory::getApplication()->getInput()->getWord('view');
 // In the tabs of a profile the list is a part of the page, whose h1 is the name of the user: one h1 per page (the input of
 // a tab has no view, the request of the page has).
 $heading = Factory::getApplication()->getInput()->getWord('view') === 'user' ? 'h2' : 'h1';
@@ -168,9 +167,6 @@ $ids = [
                                     <?php if (!empty($this->moreUri)) {
                                         echo HTMLHelper::_('kunenaforum.link', $this->moreUri, Text::_('COM_KUNENA_MORE'), null, 'btn btn-outline-primary float-start', 'nofollow');
                                     } ?>
-                                    <?php
-                                    if (!empty($this->actions)) :
-                                    ?>
                                         <?php echo HTMLHelper::_('select.genericlist', $this->actions, 'task', 'class="form-select kchecktask" aria-label="' . Text::_('COM_KUNENA_BULK_ACTIONS_LABEL') . '"', 'value', 'text', 0, $ids['task']); ?>
                                         <?php
                                         if (isset($this->actions['move'])) :
@@ -179,7 +175,6 @@ $ids = [
                                         endif; ?>
                                         <input type="submit" name="kcheckgo" class="btn btn-outline-primary border"
                                             value="<?php echo Text::_('COM_KUNENA_GO') ?>" />
-                                    <?php endif; ?>
                                 </div>
                             </div>
                         </th>

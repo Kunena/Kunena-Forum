@@ -173,7 +173,7 @@ class Kunena extends PrivacyPlugin implements SubscriberInterface, DatabaseAware
             // user who caused it as its sender: his export had the notifications of the subscribers of his topics, of his followers
             // and of the moderators, with their ids and when they read them.
             $domains[] = $this->createKunenaTableDomain('inbox_sent', '#__kunena_inbox', 'sender_id', $user->id, static fn (array $item): bool => ($item['type'] ?? '') === 'message');
-        } catch (Exception $e) {
+        } catch (Exception) {
             // The inbox plugin is not installed.
         }
 
@@ -289,7 +289,7 @@ class Kunena extends PrivacyPlugin implements SubscriberInterface, DatabaseAware
                 $inbox::delete((int) $user->id, array_map('intval', (array) $db->setQuery($query)->loadColumn()));
                 KunenaHelper::deleteUserData('#__kunena_inbox_blocks', 'user_id', $user->id);
                 KunenaHelper::deleteUserData('#__kunena_inbox_blocks', 'blocked_id', $user->id);
-            } catch (Exception $e) {
+            } catch (Exception) {
                 // The inbox is not installed.
             }
         }

@@ -164,9 +164,7 @@ class Dispatcher extends ComponentDispatcher
         }
 
         // Prepare and display the output.
-        $params       = new \stdClass();
-        $params->text = '';
-        $dispatcher   = Factory::getContainer()->get(DispatcherInterface::class);
+        $dispatcher = Factory::getContainer()->get(DispatcherInterface::class);
         $dispatcher->dispatch(
             'onKunenaBeforeRender',
             new KunenaBeforeRenderEvent(

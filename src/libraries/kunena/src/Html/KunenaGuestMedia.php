@@ -151,6 +151,8 @@ final class KunenaGuestMedia
         $from = 0;
 
         foreach ($tags as $tag) {
+            // With PREG_OFFSET_CAPTURE each match is an array of its text and its offset.
+            /** @noinspection SuspiciousAssignmentsInspection */
             [$opening, $start] = $tag[0];
 
             // In a block which is gone already.

@@ -311,13 +311,14 @@ tr[class^="category"] {
 /* The colours of a category from its class suffix (-red, -green, -yellow, -blue, -grey, -pink): Aurelia gives a pale colour, on
    which the light text of the dark scheme cannot be read. Here a tint of the surface, so the text stays readable in both schemes;
    every other row a little stronger, as in Aurelia. */
+// The names are quoted: a bare red or grey is a colour, which Sass may write another way in the name of the class.
 $agora-category-colours: (
-  red: #e5484d,
-  green: #30a46c,
-  yellow: #e2b400,
-  blue: #0090ff,
-  grey: #8b8d98,
-  pink: #d6409f,
+  "red": #e5484d,
+  "green": #30a46c,
+  "yellow": #e2b400,
+  "blue": #0090ff,
+  "grey": #8b8d98,
+  "pink": #d6409f,
 );
 
 @each $name, $colour in $agora-category-colours {

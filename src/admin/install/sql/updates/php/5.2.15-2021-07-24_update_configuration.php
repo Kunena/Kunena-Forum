@@ -17,8 +17,9 @@ use Joomla\CMS\Language\Text;
 use Joomla\Database\Exception\ExecutionFailureException;
 use Kunena\Forum\Libraries\Error\KunenaError;
 
-// Kunena 5.2.0: Convert all configuration options to the news ones in K6.0
 /**
+ * Gives the settings of Kunena 5.2 the names which Kunena 6.0 reads (board_title is boardTitle).
+ *
  * @param $parent
  *
  * @return array
@@ -67,6 +68,7 @@ function kunena_5215_2021_07_24_update_configuration($parent)
         'minimal_user_posts_add_url_image', 'plugins',
     ];
 
+    // A name which starts with another one is already changed in part when its turn comes: it is looked for as it is by then.
     $i = 0;
     foreach ($oldParams as $p => $oldParam) {
         if ($p == 'useredittime') {
@@ -95,6 +97,10 @@ function kunena_5215_2021_07_24_update_configuration($parent)
 
         if ($p == 'messages_per_page_search') {
             $p = 'messagesPerPage_search';
+        }
+
+        if ($p == 'post_dateformat_hover') {
+            $p = 'postDateFormat_hover';
         }
 
         $query = "UPDATE `#__kunena_configuration` SET `params` = REPLACE(params, '{$p}', '{$listConfigParams[$i]}');";

@@ -488,7 +488,6 @@ class KunenaPoll
         }
 
         return 0;
-
     }
 
     /**

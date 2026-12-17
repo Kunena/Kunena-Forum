@@ -349,7 +349,7 @@ abstract class KunenaMessageThankyouHelper
             $userids = [];
 
             foreach ($results as $result) {
-                self::$_instances [$result->postid]->_add($result->userid, $result->time);
+                self::$_instances [$result->postid]->addUser($result->userid, $result->time);
                 $userids[(int) $result->userid] = (int) $result->userid;
             }
 

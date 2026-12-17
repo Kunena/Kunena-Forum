@@ -239,9 +239,8 @@ class AttachmentDisplay extends KunenaControllerDisplay
                 'Expires: ' . gmdate('D, d M Y H:i:s', time() + $maxage) . ' GMT',
                 'Cache-Control: public, max-age=' . $maxage,
             ];
-        }
-        // No guest access -- force re-validate.
-        else {
+        } else {
+            // No guest access -- force re-validate.
             $headers = [
                 'Expires: 0',
                 'Cache-Control: must-revalidate, post-check=0, pre-check=0',

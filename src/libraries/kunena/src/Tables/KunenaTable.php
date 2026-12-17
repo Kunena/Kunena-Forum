@@ -373,14 +373,12 @@ abstract class KunenaTable extends Table
                 // If the value is null and we want to update nulls then set it.
                 if ($nulls) {
                     $val = 'NULL';
-                }
-                // If the value is null and we do not want to update nulls then ignore this field.
-                else {
+                } else {
+                    // If the value is null and we do not want to update nulls then ignore this field.
                     continue;
                 }
-            }
-            // The field is not null so we prep it for update.
-            else {
+            } else {
+                // The field is not null so we prep it for update.
                 $val = $this->getDatabase()->quote($v);
             }
 

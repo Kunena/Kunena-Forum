@@ -20,7 +20,6 @@ use Exception;
 use Joomla\CMS\Factory;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\Layout\LayoutHelper;
 use Joomla\CMS\Pagination\PaginationObject;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
@@ -204,7 +203,7 @@ class KunenaPagination
      *
      * @since   1.5
      */
-    protected function _buildDataObject()
+    protected function buildDataObject()
     {
         $data = new stdClass();
 
@@ -285,84 +284,6 @@ class KunenaPagination
     }
 
     /**
-     * Method to create an active pagination link to the item
-     *
-     * @param   PaginationObject  $item  The object with which to make an active link.
-     *
-     * @return  string  HTML link
-     *
-     * @since   1.5
-     */
-    protected function _item_active(PaginationObject $item)
-    {
-        return LayoutHelper::render('joomla.pagination.link', ['data' => $item, 'active' => true]);
-    }
-
-    /**
-     * Method to create an inactive pagination string
-     *
-     * @param   PaginationObject  $item  The item to be processed
-     *
-     * @return  string
-     *
-     * @since   1.5
-     */
-    protected function _item_inactive(PaginationObject $item)
-    {
-        return LayoutHelper::render('joomla.pagination.link', ['data' => $item, 'active' => false]);
-    }
-
-    /**
-     * Create the HTML for a list footer
-     *
-     * @param   array  $list  Pagination list data structure.
-     *
-     * @return  string  HTML for a list footer
-     *
-     * @since   1.5
-     */
-    protected function _list_footer(array $list): string
-    {
-        $html = "<div class=\"list-footer\">\n";
-
-        $html .= "\n<div class=\"limit\">" . Text::_('JGLOBAL_DISPLAY_NUM') . $list['limitfield'] . "</div>";
-        $html .= $list['pageslinks'];
-        $html .= "\n<div class=\"counter\">" . $list['pagescounter'] . "</div>";
-
-        $html .= "\n<input type=\"hidden\" name=\"" . $list['prefix'] . "limitstart\" value=\"" . $list['limitstart'] . "\" />";
-        $html .= "\n</div>";
-
-        return $html;
-    }
-
-    /**
-     * Create the html for a list footer
-     *
-     * @param   array  $list  Pagination list data structure.
-     *
-     * @return  string  HTML for a list start, previous, next,end
-     *
-     * @since   1.5
-     */
-    protected function _list_render(array $list): string
-    {
-        // Reverse output rendering for right-to-left display.
-        $html = '<ul>';
-        $html .= '<li class="pagination-start">' . $list['start']['data'] . '</li>';
-        $html .= '<li class="pagination-prev">' . $list['previous']['data'] . '</li>';
-
-        foreach ($list['pages'] as $page) {
-            $html .= '<li>' . $page['data'] . '</li>';
-        }
-
-        $html .= '<li class="pagination-next">' . $list['next']['data'] . '</li>';
-        $html .= '<li class="pagination-end">' . $list['end']['data'] . '</li>';
-        $html .= '</ul>';
-
-        return $html;
-    }
-
-    /**
      * Method to get an additional URL parameter (if it exists) to be added to
      * all pagination class generated links.
      *
@@ -387,7 +308,7 @@ class KunenaPagination
     public function getData()
     {
         // Do not have static cache here (if needed, keep it in object context).
-        return $this->_buildDataObject();
+        return $this->buildDataObject();
     }
 
     /**
@@ -505,7 +426,7 @@ class KunenaPagination
         }
 
         // Build the page navigation list.
-        $data = $this->_buildDataObject();
+        $data = $this->buildDataObject();
 
         $list           = [];
         $list['prefix'] = $this->prefix;

@@ -66,8 +66,10 @@ class KunenaScheduledTasks
         }
 
         // 0: done, 123: will resume (a long task which goes on at the next run).
-        if (isset($task['last_exit_code']) && $task['last_exit_code'] !== '' && !\in_array((int) $task['last_exit_code'], [0, 123], true)
-            && !empty($task['last_execution'])) {
+        if (
+            isset($task['last_exit_code']) && $task['last_exit_code'] !== '' && !\in_array((int) $task['last_exit_code'], [0, 123], true)
+            && !empty($task['last_execution'])
+        ) {
             return 'failed';
         }
 

@@ -687,7 +687,7 @@ class TopicsController extends KunenaController
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    public function approve_posts()
+    public function approve_posts() // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps -- the task name in the request (task=topics.approve_posts)
     {
         if (!Session::checkToken('post')) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_ERROR_TOKEN'), 'error');
@@ -759,7 +759,7 @@ class TopicsController extends KunenaController
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    public function delete_posts()
+    public function delete_posts() // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps -- the task name in the request (task=topics.delete_posts)
     {
         if (!Session::checkToken('post')) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_ERROR_TOKEN'), 'error');
@@ -803,7 +803,7 @@ class TopicsController extends KunenaController
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    public function restore_posts()
+    public function restore_posts() // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps -- the task name in the request (task=topics.restore_posts)
     {
         if (!Session::checkToken('post')) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_ERROR_TOKEN'), 'error');
@@ -871,7 +871,7 @@ class TopicsController extends KunenaController
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    public function permdel_posts()
+    public function permdel_posts() // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps -- the task name in the request (task=topics.permdel_posts)
     {
         if (!Session::checkToken('post')) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_ERROR_TOKEN'), 'error');

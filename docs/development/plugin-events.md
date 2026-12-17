@@ -241,7 +241,7 @@ These events let a plugin see or change what Kunena shows.
   - `kunena.topic`, subject the `KunenaTopic`: `src/site/src/Controller/Topic/Item/TopicItemDisplay.php`,
     `src/site/src/Controller/Topic/Form/Edit/TopicFormEditDisplay.php`,
     `src/site/src/Controller/Topic/Form/Reply/TopicFormReplyDisplay.php`, and `src/site/src/View/Topic/HtmlView.php`
-    (`displayDefault()`, `DisplayReply()`, `displayEdit()`).
+    (`displayDefault()`, `displayReply()`, `displayEdit()`).
   - `kunena.messages`, subject one message (once per message): `src/site/src/Controller/Topic/Item/TopicItemDisplay.php`,
     `src/site/src/Controller/Topic/Form/History/TopicFormHistoryDisplay.php`, `src/site/src/Layout/Search/SearchResults.php`,
     `src/site/src/View/Topic/HtmlView.php` (`displayDefault()`, `displayThreadHistory()`), and `displayPostRows()` of

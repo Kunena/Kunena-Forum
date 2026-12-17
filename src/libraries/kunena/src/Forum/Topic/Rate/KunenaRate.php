@@ -111,7 +111,7 @@ class KunenaRate
      *
      * @since   Kunena 6.0
      */
-    public function _add(int $userid, string $time): void
+    public function addUser(int $userid, string $time): void
     {
         $this->users[$userid] = $time;
     }
@@ -237,7 +237,7 @@ class KunenaRate
         }
 
         foreach ($users as $user) {
-            $this->_add($user->userid, $user->time);
+            $this->addUser($user->userid, $user->time);
         }
     }
 

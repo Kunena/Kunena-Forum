@@ -168,7 +168,6 @@ class KunenaAnnouncement extends KunenaDatabaseObject
             }
 
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_POST_ERROR_USER_BANNED_NOACCESS'), 403);
-
         }
 
         return null;

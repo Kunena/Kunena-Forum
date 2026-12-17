@@ -46,8 +46,7 @@ if ($this->config->orderingSystem == 'mesid') {
 ?>
 
 <small class="text-muted float-end">
-    <?php if ($this->ipLink && !empty($this->message->ip)) :
-    ?>
+    <?php if ($this->ipLink && !empty($this->message->ip)) : ?>
         <?php echo KunenaIcons::ip(); ?>
         <span class="ip"> <?php echo $this->ipLink; ?> </span>
         <?php if ($this->ipMatchesCount > 0) : ?>
@@ -56,10 +55,7 @@ if ($this->config->orderingSystem == 'mesid') {
     <?php endif; ?>
     <?php echo KunenaIcons::clock(); ?>
     <?php echo $message->getTime()->toSpan('config_postDateFormat', 'config_postDateFormatHover'); ?>
-    <?php
-    if ($message->modified_time) :
-    ?> - <?php echo KunenaIcons::edit() . ' ' . $message->getModifiedTime()->toSpan('config_postDateFormat', 'config_postDateFormatHover');
-                endif; ?>
+    <?php echo $message->modified_time ? ' - ' . KunenaIcons::edit() . ' ' . $message->getModifiedTime()->toSpan('config_postDateFormat', 'config_postDateFormatHover') : ''; ?>
     <a href="#<?php echo $this->message->id; ?>" id="<?php echo $this->message->id; ?>" rel="canonical">#<?php echo $this->numLink; ?></a>
 </small>
 <div class="clear-fix"></div>
@@ -86,9 +82,7 @@ if ($this->config->orderingSystem == 'mesid') {
         ->set('ktemplate', $this->ktemplate)
         ->set('config', $this->config); ?>
     </div>
-    <div class="badger-left badger-info <?php if ($message->getAuthor()->isModerator()) :
-                                        ?> badger-moderator <?php
-                                        endif; ?> message-<?php echo $this->message->getState(); ?>">
+    <div class="badger-left badger-info <?php echo $message->getAuthor()->isModerator() ? ' badger-moderator ' : ''; ?> message-<?php echo $this->message->getState(); ?>">
         <div class="kmessage">
             <div class="mykmsg-header">
                 <?php
@@ -99,7 +93,7 @@ if ($this->config->orderingSystem == 'mesid') {
                 if ($this->pmHasBody && $this->config->privateMessage) : ?>
                     <div class="kmsg">
                         <div class="kmsgtext-hide">
-                            <?php foreach($this->message->pm as $pm) {
+                            <?php foreach ($this->message->pm as $pm) {
                                 echo $pm->displayField('body');
                             } ?>
                         </div>
@@ -115,8 +109,7 @@ if ($this->config->orderingSystem == 'mesid') {
                     endif; ?>
                 </div>
             </div>
-            <?php if ($signature) :
-            ?>
+            <?php if ($signature) : ?>
                 <div class="ksig">
                     <hr>
                     <span class="ksignature"><?php echo $signature; ?></span>
@@ -153,21 +146,21 @@ if ($this->config->orderingSystem == 'mesid') {
 <?php endif; ?>
 <?php echo $this->subLayout('Message/Item/Attachments')->set('attachments', $attachments); ?>
 <?php if (!$attachs->readable && $attachs->totalNonProtected > 0 && !$this->me->exists()) :
-        if ($attachs->image > 0 && !$this->config->showImgForGuest) {
-            if ($attachs->image > 1) {
-                echo KunenaLayout::factory('BBCode/Image')->set('title', Text::_('COM_KUNENA_SHOWIMGFORGUEST_HIDEIMG_MULTIPLES'))->setLayout('unauthorised');
-            } else {
-                echo KunenaLayout::factory('BBCode/Image')->set('title', Text::_('COM_KUNENA_SHOWIMGFORGUEST_HIDEIMG_SIMPLE'))->setLayout('unauthorised');
-            }
+    if ($attachs->image > 0 && !$this->config->showImgForGuest) {
+        if ($attachs->image > 1) {
+            echo KunenaLayout::factory('BBCode/Image')->set('title', Text::_('COM_KUNENA_SHOWIMGFORGUEST_HIDEIMG_MULTIPLES'))->setLayout('unauthorised');
+        } else {
+            echo KunenaLayout::factory('BBCode/Image')->set('title', Text::_('COM_KUNENA_SHOWIMGFORGUEST_HIDEIMG_SIMPLE'))->setLayout('unauthorised');
         }
+    }
 
-        if ($attachs->file > 0 && !$this->config->showFileForGuest) {
-            if ($attachs->file > 1) {
-                echo KunenaLayout::factory('BBCode/Image')->set('title', Text::_('COM_KUNENA_SHOWIMGFORGUEST_HIDEFILE_MULTIPLES'))->setLayout('unauthorised');
-            } else {
-                echo KunenaLayout::factory('BBCode/Image')->set('title', Text::_('COM_KUNENA_SHOWIMGFORGUEST_HIDEFILE_SIMPLE'))->setLayout('unauthorised');
-            }
-        } ?>
+    if ($attachs->file > 0 && !$this->config->showFileForGuest) {
+        if ($attachs->file > 1) {
+            echo KunenaLayout::factory('BBCode/Image')->set('title', Text::_('COM_KUNENA_SHOWIMGFORGUEST_HIDEFILE_MULTIPLES'))->setLayout('unauthorised');
+        } else {
+            echo KunenaLayout::factory('BBCode/Image')->set('title', Text::_('COM_KUNENA_SHOWIMGFORGUEST_HIDEFILE_SIMPLE'))->setLayout('unauthorised');
+        }
+    } ?>
 <?php endif; ?>
 
 <?php if ($message->modified_by && $this->config->editMarkup) :
@@ -177,7 +170,7 @@ if ($this->config->orderingSystem == 'mesid') {
         $datehover = 'data-bs-toggle="tooltip" title="' . KunenaDate::getInstance($message->modified_time)->toKunena('config_postDateFormatHover') . '"';
         $dateshown = KunenaDate::getInstance($message->modified_time)->toKunena('config_postDateFormat') . ' ';
     }
-?>
+    ?>
     <div class="alert alert-info d-none d-sm-block" <?php echo $datehover ?>>
         <?php echo Text::sprintf('COM_KUNENA_EDITING_LASTEDIT_ON_BY', $dateshown, $message->getModifier()->getLink(null, null, '', '', null, $this->category->id)); ?>
         <?php if ($message->modified_reason) {

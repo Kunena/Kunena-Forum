@@ -261,7 +261,6 @@ abstract class KunenaRateHelper
         }
 
         return round($db->loadResult());
-
     }
 
     /**

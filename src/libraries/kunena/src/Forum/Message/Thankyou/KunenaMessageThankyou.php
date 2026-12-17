@@ -69,7 +69,7 @@ class KunenaMessageThankyou
      *
      * @since   Kunena 6.0
      */
-    public function _add(int $userid, string $time): void
+    public function addUser(int $userid, string $time): void
     {
         $this->users[$userid] = $time;
     }

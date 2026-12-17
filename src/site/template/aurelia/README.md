@@ -43,7 +43,7 @@ Main template class, which defines template overrides and custom method calls.
 
 ## ./config.xml
 
-Template configuration options. Can be used both inside the template and LESS files.
+Template configuration options. Can be used both inside the template and its stylesheets.
 
 ## ./kunena_tpml_aurelia.xml
 

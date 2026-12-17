@@ -124,7 +124,7 @@ class KunenaTableMap
      *
      * @throws  RuntimeException
      */
-    protected function _lock(): bool
+    protected function lock(): bool
     {
         $this->_db->lockTable($this->_tbl);
         $this->_locked = true;
@@ -139,7 +139,7 @@ class KunenaTableMap
      *
      * @since   Kunena 6.0
      */
-    protected function _unlock(): bool
+    protected function unlock(): bool
     {
         $this->_db->unlockTables();
         $this->_locked = false;
@@ -670,7 +670,7 @@ class KunenaTableMap
         $this->{$m} = $items;
 
         if ($this->_locked) {
-            $this->_unlock();
+            $this->unlock();
         }
 
         return true;

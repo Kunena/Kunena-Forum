@@ -1732,7 +1732,7 @@ class KunenaUser
      *
      * @since   Kunena 6.0
      */
-    public function GetUserGroup(int $userid): string
+    public function getUserGroup(int $userid): string
     {
         $groups = array_values(array_filter(array_map('intval', Access::getGroupsByUser($userid, false))));
 
@@ -1793,7 +1793,6 @@ class KunenaUser
         }
 
         return $this->websiteurl;
-
     }
 
     /**

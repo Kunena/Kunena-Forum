@@ -81,6 +81,6 @@ class KunenaUserGroupTitlesTest extends IntegrationTestCase implements DBTestInt
     {
         $user = (new ReflectionClass(KunenaUser::class))->newInstanceWithoutConstructor();
 
-        $this->assertSame('Registered<br/>VIP &amp; friends<br/>Super Users<br/>', $user->GetUserGroup(60));
+        $this->assertSame('Registered<br/>VIP &amp; friends<br/>Super Users<br/>', $user->getUserGroup(60));
     }
 }

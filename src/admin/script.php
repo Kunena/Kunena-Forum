@@ -30,6 +30,7 @@ use Kunena\Forum\Libraries\Install\KunenaModelInstall;
  *
  * @since Kunena 6.0
  */
+// phpcs:ignore PSR1.Classes.ClassDeclaration.MissingNamespace, Squiz.Classes.ValidClassName.NotPascalCase -- Joomla calls the installer script of com_kunena by this name, outside a namespace
 class Com_KunenaInstallerScript extends InstallerScript
 {
     /**

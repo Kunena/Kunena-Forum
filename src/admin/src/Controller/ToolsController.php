@@ -397,7 +397,7 @@ class ToolsController extends FormController
             $deleted = 0;
 
             // Each account is deleted by Joomla, for who may delete it (the right to delete the users, never himself nor a Super
-            // user: KunenaAccountActionPolicy), as the other deletes of accounts do. The rows were deleted with SQL by any manager
+            // User: KunenaAccountActionPolicy), as the other deletes of accounts do. The rows were deleted with SQL by any manager
             // of the forum, a Super User too, and the clean-up of the delete (of Joomla, and of the forum: his subscriptions,
             // roles, sessions...) never ran.
             foreach ($lifeBanned as $id) {

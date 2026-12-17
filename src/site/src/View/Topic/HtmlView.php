@@ -435,7 +435,7 @@ class HtmlView extends KunenaView
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function _prepareDocument($type)
+    protected function _prepareDocument($type) // phpcs:ignore PSR2.Methods.MethodDeclaration.Underscore -- the name of every view of Kunena (and of Joomla's components)
     {
         $app       = Factory::getApplication();
         $menu_item = $app->getMenu()->getActive(); // Get the active item
@@ -717,7 +717,6 @@ class HtmlView extends KunenaView
                 $result = $displayEvent->getArgument('result', []);
 
                 $contents .= implode(' ', $result);
-
             }
 
             $profiles[$key] = $contents;
@@ -1180,7 +1179,6 @@ class HtmlView extends KunenaView
             if ($usertype == 'guest') {
                 $contents = preg_replace_callback('|\[K=(\w+)(?:\:(\w+))?\]|', [$this, 'fillMessageInfo'], $contents);
             }
-
         }
 
         $contents = preg_replace_callback('|\[K=(\w+)(?:\:(\w+))?\]|', [$this, 'fillMessageInfo'], $contents);
@@ -1380,7 +1378,7 @@ class HtmlView extends KunenaView
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function DisplayCreate($tpl = null)
+    protected function displayCreate($tpl = null)
     {
         $this->setLayout('edit');
 
@@ -1471,7 +1469,7 @@ class HtmlView extends KunenaView
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function DisplayReply($tpl = null)
+    protected function displayReply($tpl = null)
     {
         $this->setLayout('edit');
 

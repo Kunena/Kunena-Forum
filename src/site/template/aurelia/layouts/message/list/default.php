@@ -49,7 +49,7 @@ $ids = [
 <div class="row">
     <div class="col-md-12">
         <div class="float-start">
-            <<?php echo $heading; ?>>
+            <?php echo '<' . $heading . '>'; ?>
                 <?php echo $this->escape($this->headerText); ?>
                 <small class="d-none d-sm-block">
                     (<?php echo Text::sprintf($this->messagemore, $this->formatLargeNumber($this->pagination->total)); ?>
@@ -68,7 +68,7 @@ $ids = [
                 <?php if ($newPosts) : ?>
                     <span class="badge bg-success"><?php echo Text::plural('COM_KUNENA_LIST_N_NEW_POSTS', $newPosts); ?></span>
                 <?php endif; ?>
-            </<?php echo $heading; ?>>
+            <?php echo '</' . $heading . '>'; ?>
         </div>
 
 <div class="float-end" id="<?php echo $ids['time']; ?>">

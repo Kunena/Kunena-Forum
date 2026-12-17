@@ -95,16 +95,14 @@ foreach ($this->sections as $section) :
             <?php endif; ?>
         </h2>
 
-        <<?php echo $sectionTag; ?> class="card-header" id="category-header<?php echo (int) $section->id; ?>">
+        <?php echo '<' . $sectionTag . ' class="card-header" id="category-header' . (int) $section->id . '">'; ?>
             <?php echo $this->getCategoryLink($section, $this->escape($section->name), null, $this->ktemplate->tooltips(), true, false); ?>
             <small class="d-none d-sm-inline nowrap" id="ksection-count<?php echo $section->id; ?>">
                 <?php echo KunenaCategory::getInstance()->totalCount($section->getTopics()); ?>
             </small>
-        </<?php echo $sectionTag; ?>>
+        <?php echo '</' . $sectionTag . '>'; ?>
 
-        <div class="<?php if (!empty($section->class_sfx)) :
-                    ?>section<?php echo $this->escape($section->class_sfx); ?><?php
-                                                                            endif; ?> collapse show shadow-lg rounded table-responsive" id="section<?php echo $section->id; ?>">
+        <div class="<?php echo !empty($section->class_sfx) ? 'section' . $this->escape($section->class_sfx) : ''; ?> collapse show shadow-lg rounded table-responsive" id="section<?php echo $section->id; ?>">
             <table class="table<?php echo $this->ktemplate->borderless(); ?> align-middle mb-0">
                 <?php if (!empty($section->description) || !empty($this->categories[$section->id])) : ?>
                     <thead>

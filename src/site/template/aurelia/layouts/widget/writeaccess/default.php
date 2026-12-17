@@ -39,7 +39,6 @@ $config = KunenaFactory::getConfig();
     <div class="row-fluid collapse show" id="writeaccess">
         <div class="card card-block bg-faded p-2">
             <ul class="unstyled col-md-6">
-                <li>
                     <?php
                     if ($topic->getCategory()->isAuthorised('topic.create')) { ?>
                 <li>
@@ -149,7 +148,6 @@ $config = KunenaFactory::getConfig();
                 </li>
             <?php }
             ?>
-            </li>
             </ul>
         </div>
     </div>

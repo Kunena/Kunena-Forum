@@ -86,12 +86,12 @@ foreach ($this->sections as $section) :
     <div class="kfrontend section agora-section">
         <div class="agora-section-head">
             <div class="agora-section-title">
-                <<?php echo $sectionTag; ?> id="category-header<?php echo (int) $section->id; ?>">
+                <?php echo '<' . $sectionTag . ' id="category-header' . (int) $section->id . '">'; ?>
                     <?php echo $this->getCategoryLink($section, $this->escape($section->name), null, $this->ktemplate->tooltips(), true, false); ?>
                     <small class="nowrap" id="ksection-count<?php echo $section->id; ?>">
                         <?php echo KunenaCategory::getInstance()->totalCount($section->getTopics()); ?>
                     </small>
-                </<?php echo $sectionTag; ?>>
+                <?php echo '</' . $sectionTag . '>'; ?>
                 <?php if (!empty($section->description)) : ?>
                     <div class="agora-section-desc"><?php echo $section->displayField('description'); ?></div>
                 <?php endif; ?>
@@ -109,9 +109,7 @@ foreach ($this->sections as $section) :
             <?php endif; ?>
         </div>
 
-        <div class="<?php if (!empty($section->class_sfx)) :
-                    ?>section<?php echo $this->escape($section->class_sfx); ?><?php
-                                                                            endif; ?> collapse show" id="section<?php echo $section->id; ?>">
+        <div class="<?php echo !empty($section->class_sfx) ? 'section' . $this->escape($section->class_sfx) : ''; ?> collapse show" id="section<?php echo $section->id; ?>">
             <table class="table<?php echo $this->ktemplate->borderless(); ?> align-middle mb-0">
 
                 <tbody>

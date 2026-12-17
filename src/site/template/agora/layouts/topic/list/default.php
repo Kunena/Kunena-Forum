@@ -80,7 +80,7 @@ $ids = [
 <header class="agora-list-head">
     <div class="agora-list-title">
         <span class="agora-stats-head-icon" aria-hidden="true"><?php echo KunenaIcons::file(); ?></span>
-        <<?php echo $heading; ?>>
+        <?php echo '<' . $heading . '>'; ?>
             <?php echo $this->escape($this->headerText); ?>
 
             <?php if ($layout != 'unread') : ?>
@@ -93,7 +93,7 @@ $ids = [
             ?>
             <?php // Always there, hidden without a number: topiclist.js gives it the one of the list it loads. ?>
             <span class="badge bg-success" data-ktopics-unread<?php echo $unreadTopics ? '' : ' hidden'; ?>><?php echo Text::plural('COM_KUNENA_LIST_N_UNREAD_TOPICS', $unreadTopics); ?></span>
-        </<?php echo $heading; ?>>
+        <?php echo '</' . $heading . '>'; ?>
     </div>
 
     <div class="agora-list-actions">

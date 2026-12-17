@@ -77,16 +77,17 @@ class ConfigModel extends BaseModel
         // A saved number out of the range of its field (saved before the field had that range, or by an import) is shown at the
         // nearest end of the range: the save checks every field with its range, so the admin could save none of the settings any
         // more, and the field was often hidden (showon) or in another tab. He sees the value which is saved.
-        // The fieldname and the group of a field are protected, and FormField::__get() gives them.
-        /** @psalm-suppress InaccessibleProperty */
         foreach ($form->getFieldset() as $field) {
-            $element = $form->getFieldXml($field->fieldname, $field->group);
+            // The name and the group of a field are protected: FormField gives them through __get() only.
+            $name    = $field->__get('fieldname');
+            $group   = $field->__get('group');
+            $element = $form->getFieldXml($name, $group);
 
             if (!$element || (string) $element['type'] !== 'number') {
                 continue;
             }
 
-            $value = $form->getValue($field->fieldname, $field->group);
+            $value = $form->getValue($name, $group);
 
             if (!is_numeric($value)) {
                 continue;
@@ -95,9 +96,9 @@ class ConfigModel extends BaseModel
             $number = $value + 0;
 
             if (isset($element['min']) && is_numeric((string) $element['min']) && $number < (float) $element['min']) {
-                $form->setValue($field->fieldname, $field->group, (string) $element['min']);
+                $form->setValue($name, $group, (string) $element['min']);
             } elseif (isset($element['max']) && is_numeric((string) $element['max']) && $number > (float) $element['max']) {
-                $form->setValue($field->fieldname, $field->group, (string) $element['max']);
+                $form->setValue($name, $group, (string) $element['max']);
             }
         }
 

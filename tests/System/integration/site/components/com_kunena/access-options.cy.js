@@ -91,13 +91,17 @@ describe('Kunena options: who may come in', () => {
     cy.get('#klogin-username-full').should('not.exist');
     cy.contains('Please Log In').should('not.exist');
 
-    // The user is logged in and on the category: the address asked for, or where the forum sends it (a SEF address).
+    // The user is logged in and on the category. Its address may still be the one which the visitor was sent to: it has the number of
+    // the category, not its name, which is only for who may read it (/forum/3 for /forum/sub1). The canonical link has the name.
     cy.request(`${base}&view=category&catid=3`).then((response) => {
       const redirect = (response.redirects || []).pop();
-      const target = redirect ? redirect.replace(/^\d+: /, '') : null;
+      const target = redirect ? redirect.replace(/^\d+: /, '') : `${Cypress.config('baseUrl')}${base.slice(1)}&view=category&catid=3`;
 
-      cy.location('href').should('satisfy', (href) => href.includes('catid=3') || href === target);
+      cy.get('link[rel="canonical"]').should(($link) => {
+        expect($link[0].href, 'the page after the login').to.eq(target);
+      });
     });
+    cy.contains(topicWords).should('exist');
   });
 
   it('shows no profile to a visitor when the profiles are private', () => {

@@ -55,7 +55,7 @@ if ($saveOrder) {
                             <td class="w-1 text-center">
                                 <?php echo HTMLHelper::_('grid.checkall'); ?>
                             </td>
-                            <td scope="col" class="w-1 text-center d-none d-md-table-cell">
+                            <td class="w-1 text-center d-none d-md-table-cell">
                                 <?php echo HTMLHelper::_('searchtools.sort', '', 'ordering', $listDirn, $listOrder); ?>
                             </td>
                             <th scope="col" class="w-1">

@@ -38,7 +38,7 @@ use Kunena\Forum\Libraries\Version\KunenaVersion;
                                 <td colspan="2"><?php echo Text::_('COM_KUNENA_A_PRUNE_DESC') ?></td>
                             </tr>
                             <tr>
-                                <td width="20%"><?php echo Text::_('COM_KUNENA_A_PRUNE_NOPOSTS') ?></td>
+                                <td style="width: 20%"><?php echo Text::_('COM_KUNENA_A_PRUNE_NOPOSTS') ?></td>
                                 <td>
                                     <div class="input-group w-auto">
                                         <input class="form-control" type="number" min="1" step="1" required name="pruneDays" value="30" aria-label="<?php echo Text::_('COM_KUNENA_A_PRUNE_DAYS') ?>"/>

@@ -24,7 +24,7 @@ use Kunena\Forum\Libraries\Version\KunenaVersion;
 $iconPath = json_encode(Uri::root(true) . '/');
 $this->document->addScriptDeclaration(
     "function update_smiley(newimage) {
-	document.smiley_image.src = {$iconPath} + newimage;
+	document.getElementById('ksmiley-image').src = {$iconPath} + newimage;
 }"
 );
 
@@ -50,15 +50,14 @@ $wa->useScript('multiselect');
                     <legend><?php echo !$this->state->get('item.id') ? Text::_('COM_KUNENA_EMOTICONS_NEW_SMILEY') : Text::_('COM_KUNENA_EMOTICONS_EDIT_SMILEY'); ?></legend>
                     <table class="table table-bordered table-striped">
                         <tr>
-                            <td width="20%">
+                            <td style="width: 20%">
                                 <label for="ksmiley-code"><?php echo Text::_('COM_KUNENA_EMOTICONS_CODE'); ?></label>
                             </td>
-                            <td width="80%">
+                            <td style="width: 80%">
                                 <input id="ksmiley-code" class="form-control" type="text" name="smileyCode" maxlength="12"
                                            value="<?php echo $this->escape((string) ($this->smileySelected->code ?? '')) ?>"/>
-                                <img loading=lazy name="smiley_image"
+                                <img loading=lazy id="ksmiley-image"
                                      src="<?php echo isset($this->smileySelected) ? $this->escape(KunenaFactory::getTemplate()->getSmileyPath($this->smileySelected->location, true)) : '' ?>"
-                                     border="0"
                                      alt="<?php echo $this->escape((string) ($this->smileySelected->code ?? 'smiley')) ?>"/>
                             </td>
                         </tr>

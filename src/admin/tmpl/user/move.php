@@ -35,8 +35,8 @@ use Kunena\Forum\Libraries\Version\KunenaVersion;
                     <table class="table table-striped">
                         <thead>
                         <tr>
-                            <th width="25%"><?php echo Text::_('COM_KUNENA_MOVE_USERMESSAGES_TITLE'); ?></th>
-                            <th width="25%"><?php echo Text::_('COM_KUNENA_MOVE_USERMESSAGES_OPTION'); ?></th>
+                            <th style="width: 25%"><?php echo Text::_('COM_KUNENA_MOVE_USERMESSAGES_TITLE'); ?></th>
+                            <th style="width: 25%"><?php echo Text::_('COM_KUNENA_MOVE_USERMESSAGES_OPTION'); ?></th>
                             <th><?php echo Text::_('COM_KUNENA_MOVE_USERMESSAGES_DESCRIPTION'); ?></th>
                         </tr>
                         </thead>

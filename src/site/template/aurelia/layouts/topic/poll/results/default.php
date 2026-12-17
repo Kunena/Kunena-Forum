@@ -90,7 +90,7 @@ if ($this->show_title && $this->poll->polltimetolive != '1000-01-01 00:00:00') {
                 echo Text::_('COM_KUNENA_POLL_VOTERS_TOTAL') . " <b>" . $this->usercount . "</b> ";
 
                 if (!empty($this->users_voted_list)) :
-                echo ' ( ' . implode(', ', $this->users_voted_list) . ' <span style="display: none;" id="kpoll-moreusers-span">, ' . implode(', ', $this->users_voted_morelist) . ' </span>) '; ?>
+                echo ' ( ' . implode(', ', $this->users_voted_list); ?> <span style="display: none;" id="kpoll-moreusers-span">, <?php echo implode(', ', $this->users_voted_morelist); ?> </span>)
                     <?php
                     if ($this->usercount > '5') :
                         ?>

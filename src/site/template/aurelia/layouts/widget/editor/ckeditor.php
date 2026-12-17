@@ -120,7 +120,7 @@ $template = KunenaTemplate::getInstance();
 </ul>
 <div class="tab-content" id="myTabContent">
     <div class="tab-pane fade show active" id="message-tab" role="tabpanel" aria-labelledby="home-tab">
-        <textarea class="span12" name="message" id="message" rows="12" tabindex="7"
+        <textarea class="span12" name="message" id="message" rows="12" tabindex="7" aria-label="<?php echo Text::_('COM_KUNENA_MESSAGE_TAB_MESSAGE') ?>"
             placeholder="<?php echo Text::_('COM_KUNENA_ENTER_MESSAGE') ?>"><?php // The template of the category in an empty form only: the text of a refused post (and of a draft) has it already, it was added again
                                                                             // on each retry.
                                                                             if (empty($this->message->message) && !empty($this->message->getCategory()->topictemplate) && !$this->message->getTopic()->first_post_id && $topictemplate) {
@@ -132,7 +132,7 @@ $template = KunenaTemplate::getInstance();
                                                                             } ?></textarea>
     </div>
     <div class="tab-pane fade" id="message_private-tab" role="tabpanel" aria-labelledby="profile-tab">
-        <textarea class="span12" name="message_private" id="message_private" rows="12" tabindex="7"
+        <textarea class="span12" name="message_private" id="message_private" rows="12" tabindex="7" aria-label="<?php echo Text::_('COM_KUNENA_MESSAGE_TAB_PRIVATE_MESSAGE') ?>"
             placeholder="<?php echo Text::_('COM_KUNENA_ENTER_PRIVATE_MESSAGE') ?>"><?php if (!empty($this->privateMessage->body)) {
                                                                                         echo $this->escape($this->privateMessage->body);
                                                                                     } ?></textarea>

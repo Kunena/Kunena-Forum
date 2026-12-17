@@ -446,8 +446,7 @@ $this->document->addScript(Uri::root() . 'media/kunena/core/js/category-edit.js'
                                                         if (empty($this->moderators)) :
                                                             ?>
                                                             <tr>
-                                                                <td colspan="5"
-                                                                    align="center"><?php echo Text::_('COM_KUNENA_NOMODS') ?></td>
+                                                                <td colspan="5" class="text-center"><?php echo Text::_('COM_KUNENA_NOMODS') ?></td>
                                                             </tr>
                                                         <?php else :
                                                             foreach ($this->moderators as $ml) :

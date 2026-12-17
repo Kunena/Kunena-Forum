@@ -52,7 +52,7 @@ $listDirn  = $this->escape($this->state->get('list.direction'));
                     <table class="table itemList" id="rankList">
                         <thead>
                             <tr>
-                                <td scope="col" class="w-1 text-center">
+                                <td class="w-1 text-center">
                                     <?php echo HTMLHelper::_('grid.checkall'); ?>
                                 </td>
                                 <th scope="col" class="w-5">

@@ -405,8 +405,8 @@ $template = KunenaTemplate::getInstance();
                                                         $userlist = implode(', ', $userlist);
                                                     ?>
                                                         <tr>
-                                                            <td width="30"><?php echo ++$i; ?></td>
-                                                            <td width="60">
+                                                            <td style="width: 30px"><?php echo ++$i; ?></td>
+                                                            <td style="width: 60px">
                                                                 <strong><?php echo $this->escape($ip); ?></strong>
                                                             </td>
                                                             <td>

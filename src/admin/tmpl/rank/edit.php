@@ -26,7 +26,7 @@ use Kunena\Forum\Libraries\Version\KunenaVersion;
 $iconPath = json_encode(Uri::root(true) . '/');
 $this->document->addScriptDeclaration(
     "function update_rank(newimage) {
-	document.rankImage.src = {$iconPath} + newimage;
+	document.getElementById('krank-image').src = {$iconPath} + newimage;
 }"
 );
 
@@ -53,10 +53,10 @@ $wa->useScript('multiselect');
                     <table class="table table-bordered table-striped">
 
                         <tr>
-                            <td width="20%">
+                            <td style="width: 20%">
                                 <label for="krank-title"><?php echo Text::_('COM_KUNENA_RANKS'); ?></label>
                             </td>
-                            <td width="80%">
+                            <td style="width: 80%">
                                 <input id="krank-title" class="form-control" type="text" name="rankTitle"
                                            value="<?php echo $this->escape((string) ($this->rankSelected->rankTitle ?? '')) ?>"/>
                             </td>
@@ -70,13 +70,12 @@ $wa->useScript('multiselect');
                                 <?php
                                 if (!$this->state->get('item.id')) :
                                     ?>
-                                    <img loading=lazy name="rankImage" src="" border="0"
+                                    <img loading=lazy id="krank-image" src=""
                                          alt="<?php echo $this->escape(Text::_((string) ($this->rankSelected->rankTitle ?? ''))) ?>"/>
                                 <?php else :
                                     ?>
-                                    <img loading=lazy name="rankImage"
+                                    <img loading=lazy id="krank-image"
                                          src="<?php echo $this->escape(KunenaFactory::getTemplate()->getRankPath($this->rankSelected->rankImage ?? '', true)); ?>"
-                                         border="0"
                                          alt="<?php echo $this->escape(Text::_((string) ($this->rankSelected->rankTitle ?? 'rank'))) ?>"/>
                                 <?php endif; ?>
                             </td>

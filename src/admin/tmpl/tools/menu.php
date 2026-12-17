@@ -40,7 +40,7 @@ use Kunena\Forum\Libraries\Version\KunenaVersion;
                             <?php if ($this->legacy) :
                                 ?>
                                 <tr>
-                                    <th width="20%"><?php echo Text::_('COM_KUNENA_A_MENU_MANAGER_LEGACY') ?></th>
+                                    <th style="width: 20%"><?php echo Text::_('COM_KUNENA_A_MENU_MANAGER_LEGACY') ?></th>
                                     <th colspan="3"><?php echo count($this->legacy) ?></th>
                                 </tr>
                                 <?php foreach ($this->legacy as $item) :

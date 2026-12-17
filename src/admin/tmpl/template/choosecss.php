@@ -36,7 +36,7 @@ use Kunena\Forum\Libraries\Version\KunenaVersion;
                         <table class="table table-striped">
                             <thead>
                             <tr>
-                                <th width="1%"></th>
+                                <th style="width: 1%"></th>
                                 <th>
                                     <?php echo $this->escape($this->dir); ?>
                                 </th>

@@ -287,7 +287,7 @@ return new class () implements ServiceProviderInterface {
 
                     $file = JPATH_MANIFESTS . '/packages/pkg_kunena.xml';
 
-                    $manifest    = simplexml_load_file($file);
+                    $manifest    = simplexml_load_string((string) file_get_contents($file));
                     $version     = (string) $manifest->version;
                     $build       = (string) $manifest->version;
                     $date        = (string) $manifest->creationDate;
@@ -405,7 +405,7 @@ return new class () implements ServiceProviderInterface {
                     $file    = JPATH_MANIFESTS . '/packages/pkg_kunena.xml';
 
                     if (file_exists($file)) {
-                        $manifest = simplexml_load_file($file);
+                        $manifest = simplexml_load_string((string) file_get_contents($file));
                         $version  = (string) $manifest->version;
                         $date     = (string) $manifest->creationDate;
                     } else {

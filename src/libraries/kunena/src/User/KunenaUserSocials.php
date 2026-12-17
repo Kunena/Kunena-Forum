@@ -670,7 +670,7 @@ JSON;
     public static function getProviders(): object
     {
         if (self::$providers !== null) {
-            return unserialize(serialize(self::$providers));
+            return unserialize(serialize(self::$providers), ['allowed_classes' => [stdClass::class]]);
         }
 
         $rows = self::getCustomProviderRows();
@@ -705,7 +705,7 @@ JSON;
         self::$providers = $providers;
 
         // A copy: the callers put the value of the user in the objects.
-        return unserialize(serialize($providers));
+        return unserialize(serialize($providers), ['allowed_classes' => [stdClass::class]]);
     }
 
     /**

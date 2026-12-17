@@ -288,7 +288,7 @@ class KunenaUpdateCheck
             $name = basename($folder);
 
             if (!\in_array($name, self::SHIPPED_TEMPLATES, true)) {
-                $xml     = is_file($folder . '/' . $name . '.xml') ? @simplexml_load_file($folder . '/' . $name . '.xml') : false;
+                $xml     = is_file($folder . '/' . $name . '.xml') ? @simplexml_load_string((string) file_get_contents($folder . '/' . $name . '.xml')) : false;
                 $found[] = $name . ($xml && (string) $xml->version !== '' ? ' ' . (string) $xml->version : '');
             }
         }

@@ -167,7 +167,8 @@ abstract class KunenaCategoryIcon
             throw new RuntimeException(Text::_('COM_KUNENA_CATEGORY_ICON_IMAGE_WRONG_TYPE'));
         }
 
-        if (!is_dir(self::folder()) && !@mkdir(self::folder(), 0755, true)) {
+        // Two uploads at the same time may both find no folder: the second mkdir() fails, the first made it.
+        if (!is_dir(self::folder()) && !@mkdir(self::folder(), 0755, true) && !is_dir(self::folder())) {
             throw new RuntimeException(Text::_('COM_KUNENA_CATEGORY_ICON_IMAGE_UPLOAD_FAILED'));
         }
 

@@ -487,7 +487,7 @@ class Com_KunenaInstallerScript extends InstallerScript
         $app = Factory::getApplication();
         $app->getLanguage()->load('com_kunena.install', JPATH_ADMINISTRATOR . '/components/com_kunena');
 
-        $xml = simplexml_load_file(__DIR__ . '/install/kunena.install.upgrade.xml');
+        $xml = simplexml_load_string((string) file_get_contents(__DIR__ . '/install/kunena.install.upgrade.xml'));
 
         if ($xml === false) {
             $app->enqueueMessage(Text::_('COM_KUNENA_INSTALL_DB_UPGRADE_FAILED_XML'), 'error');

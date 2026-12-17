@@ -1411,8 +1411,9 @@ class KunenaAttachment extends KunenaDatabaseObject
         $userFolder     = 'media/kunena/attachments/' . (int) $this->userid;
         $uploadBasePath = JPATH_ROOT . '/' . $userFolder . '/';
 
-        if (!is_dir($uploadBasePath)) {
-            mkdir($uploadBasePath);
+        // Two uploads of the user at the same time may both find no folder: the second mkdir() fails, the first made it.
+        if (!is_dir($uploadBasePath) && !@mkdir($uploadBasePath) && !is_dir($uploadBasePath)) {
+            throw new RuntimeException(Text::_('COM_KUNENA_UPLOAD_ERROR_NOT_UPLOADED'), 500);
         }
 
         $upload->splitFilename($fileInput['name']);

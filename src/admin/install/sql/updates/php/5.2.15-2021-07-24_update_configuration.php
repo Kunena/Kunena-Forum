@@ -94,7 +94,6 @@ function kunena_5215_2021_07_24_update_configuration($parent)
             $p = 'messagesPerPage_search';
         }
 
-        $query = $db->createQuery();
         $query = "UPDATE `#__kunena_configuration` SET `params` = REPLACE(params, '{$p}', '{$listConfigParams[$i]}');";
 
         $db->setQuery($query);

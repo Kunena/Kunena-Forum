@@ -578,7 +578,7 @@ class ToolsModel extends AdminModel
             return;
         }
 
-        $xml = simplexml_load_file(JPATH_SITE . '/templates/' . $template . '/templateDetails.xml');
+        $xml = simplexml_load_string((string) file_get_contents(JPATH_SITE . '/templates/' . $template . '/templateDetails.xml'));
 
         if (!$xml || $xml->getName() != 'extension') {
             return false;

@@ -152,7 +152,7 @@ class raw extends KunenaView
         $xmlfile = JPATH_ROOT . '/media/kunena/topic_icons/' . $categoryIconset . '/topicIcons.xml';
 
         if (is_file($xmlfile)) {
-            $xml = simplexml_load_file($xmlfile);
+            $xml = simplexml_load_string((string) file_get_contents($xmlfile));
 
             foreach ($xml->icons as $icons) {
                 $type   = (string) $icons->attributes()->type;

@@ -4519,7 +4519,7 @@ class TopicController extends KunenaController
             $xmlfile = JPATH_ROOT . '/media/kunena/topic_icons/default/topicicons.xml';
         }
 
-        $xml = is_file($xmlfile) ? simplexml_load_file($xmlfile) : false;
+        $xml = is_file($xmlfile) ? simplexml_load_string((string) file_get_contents($xmlfile)) : false;
 
         foreach ($xml ? $xml->icons : [] as $icons) {
             $type = (string) $icons->attributes()->type;
@@ -4598,7 +4598,7 @@ class TopicController extends KunenaController
         $xmlfile = JPATH_ROOT . '/media/kunena/topic_icons/' . $categoryIconset . '/topicicons.xml';
 
         if (is_file($xmlfile)) {
-            $xml = simplexml_load_file($xmlfile);
+            $xml = simplexml_load_string((string) file_get_contents($xmlfile));
 
             foreach ($xml->icons as $icons) {
                 $type   = (string) $icons->attributes()->type;

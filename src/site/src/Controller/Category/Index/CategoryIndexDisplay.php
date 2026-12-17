@@ -440,12 +440,7 @@ class CategoryIndexDisplay extends KunenaControllerDisplay
         }
 
         if ($menu_item) {
-            $registry = new Registry();
-
-            if (!empty($registry->params)) {
-                $registry->loadString($menu_item->getParams());
-            }
-
+            $registry           = new Registry();
             $params             = $registry->loadString($menu_item->getParams());
             $params_title       = $params->get('page_title');
             $params_description = $params->get('menu-meta_description');

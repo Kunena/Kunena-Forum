@@ -360,7 +360,7 @@ class KunenaTemplate
         $this->params->loadString($content, $format);
 
         // Load default values from configuration definition file.
-        $this->xml = simplexml_load_file($xml_path);
+        $this->xml = simplexml_load_string((string) file_get_contents($xml_path));
 
         if ($this->xml) {
             foreach ($this->xml->xpath('//field') as $node) {
@@ -1741,7 +1741,7 @@ HTML;
      */
     public function getTemplateDetails(): SimpleXMLElement
     {
-        return simplexml_load_file(KPATH_SITE . "/template/{$this->name}/config/template.xml");
+        return simplexml_load_string((string) file_get_contents(KPATH_SITE . "/template/{$this->name}/config/template.xml"));
     }
 
     /**
@@ -2362,7 +2362,7 @@ HTML;
             return self::$xmlFileCache[$cacheKey]['xml'];
         }
 
-        $xml = simplexml_load_file($xmlfile);
+        $xml = simplexml_load_string((string) file_get_contents($xmlfile));
 
         if ($xml instanceof SimpleXMLElement) {
             self::$xmlFileCache[$cacheKey] = [

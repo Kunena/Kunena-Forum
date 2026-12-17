@@ -85,7 +85,7 @@ abstract class KunenaTemplateHelper
     {
         // The path of a template of the folder of the templates: the callers check the name (isSafeTemplateName(), the list of
         // the folders) (psalm.xml, TaintedSSRF and TaintedFile).
-        $xml = simplexml_load_file($path);
+        $xml = simplexml_load_string((string) file_get_contents($path));
 
         if (!$xml || $xml->getName() != 'kinstall') {
             return false;

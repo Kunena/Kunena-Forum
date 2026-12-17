@@ -261,7 +261,7 @@ class KunenaAccess
         }
 
         // User has disabled KunenaAccess control
-        $key = preg_replace('/[^\w\d]/', '-', $category->accesstype);
+        $key = preg_replace('/[^\w]/', '-', $category->accesstype);
 
         if (!isset($list[$key])) {
             $list[$key]['access'] = [
@@ -322,7 +322,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             foreach ($list as $access) {
                 if (method_exists($access, 'getAccessOptions')) {
-                    $string               = Text::_('COM_KUNENA_INTEGRATION_TYPE_' . preg_replace('/[^\w\d]/', '_', $type));
+                    $string               = Text::_('COM_KUNENA_INTEGRATION_TYPE_' . preg_replace('/[^\w]/', '_', $type));
                     $accesstypes[$string] = HTMLHelper::_('select.option', $type, $string);
                     $exists |= $type == $category->accesstype;
 

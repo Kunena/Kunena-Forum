@@ -3271,33 +3271,47 @@ class KunenaBBCodeLibrary extends BBCodeLibrary // phpcs:ignore PSR1.Classes.Cla
     }
 
     /**
-     * Load eBay object item from cache
+     * An item of eBay from the cache, for the cache time of the forum (also when the cache of the site is off): each time a post with
+     * the item was rendered, the page waited for two requests to eBay. An item which eBay does not give is kept too, as no item.
      *
-     * @param   int  $ItemID  The eBay ID of object to query.
-     * @param   KunenaConfig $config  Kunena configuration object
+     * @param   int           $ItemID  The eBay ID of object to query.
+     * @param   KunenaConfig  $config  Kunena configuration object
      *
-     * @return  string
+     * @return  stdClass
      *
      * @since   Kunena 6.0
-     * @throws Exception
+     * @throws Exception  eBay does not give the item.
      */
     public static function getEbayItemFromCache(int $ItemID, KunenaConfig $config): stdClass
     {
-        $options = ['defaultgroup' => 'Kunena_ebay_request'];
-        $cache   = Factory::getContainer()->get(CacheControllerFactoryInterface::class)->createCacheController('output', $options);
-        $cache->setCaching(true);
+        // The setting is in seconds, the cache of Joomla counts in minutes (at least one).
+        $minutes = (int) ceil(max(60, (int) $config->cacheTime) / 60);
+        $cache   = Factory::getContainer()->get(CacheControllerFactoryInterface::class)
+            ->createCacheController('output', ['defaultgroup' => 'Kunena_ebay_request', 'caching' => true, 'lifetime' => $minutes]);
 
-        if ($config->cacheTime == 0) {
-            $config->cacheTime = 60;
+        // With the keys of the forum: corrected keys ask eBay again at once.
+        $key  = 'item.' . md5(json_encode([$ItemID, $config->ebayApiKey, $config->ebayCertId, $config->ebayAffiliateId]));
+        $item = $cache->get($key);
+
+        if ($item instanceof stdClass) {
+            return $item;
         }
 
-        $cache->setLifeTime($config->cacheTime);
+        if ($item === '') {
+            throw new Exception('Render ebay item: eBay did not give the item a moment ago');
+        }
 
-        /**
-         * TOOD : fix method call() give an error
-         */
-        //return $cache->call(['KunenaBbcodeLibrary', 'getEbayItem'], $ItemID);
-        return KunenaBbcodeLibrary::getEbayItem($ItemID, $config);
+        try {
+            $item = static::getEbayItem($ItemID, $config);
+        } catch (Exception $e) {
+            $cache->store('', $key);
+
+            throw $e;
+        }
+
+        $cache->store($item, $key);
+
+        return $item;
     }
 
     /**

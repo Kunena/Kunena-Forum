@@ -44,9 +44,9 @@ echo $this->subLayout('Message/Item/Reactions')
 ?>
 
 <?php if (!$fullactions) :
-?>
-    <?php if (empty($this->message_closed)) :
     ?>
+    <?php if (empty($this->message_closed)) :
+        ?>
         <div class="kmessagepadding">
             <?php if ($this->quickReply && $quick == 0) : ?>
                 <button type="button" class="btn btn-outline-primary border kicon-button btn-small" data-kunena-dialog-toggle="kreply<?php echo $this->message->displayField('id'); ?>_form" aria-controls="kreply<?php echo $this->message->displayField('id'); ?>_form" aria-expanded="false">
@@ -66,7 +66,7 @@ echo $this->subLayout('Message/Item/Reactions')
             <?php echo $this->messageButtons->get('edit'); ?>
             <?php
             if ($this->message->isAuthorised('delete')) :
-            ?>
+                ?>
                 <?php echo $this->messageButtons->get('delete'); ?>
             <?php endif; ?>
             <?php echo $this->messageButtons->get('thankyou'); ?>
@@ -75,7 +75,7 @@ echo $this->subLayout('Message/Item/Reactions')
             <?php echo $this->messageButtons->get('bookmark'); ?>
 
             <?php if ($this->messageButtons->get('moderate')) :
-            ?>
+                ?>
                 <br />
                 <br />
                 <?php echo $this->messageButtons->get('moderate'); ?>
@@ -91,12 +91,12 @@ echo $this->subLayout('Message/Item/Reactions')
         </div>
 
     <?php else :
-    ?>
+        ?>
 
         <div class="kreplymessage">
             <?php echo $this->message_closed; ?>
         </div>
-<?php endif;
+    <?php endif;
 endif; ?>
 
 <?php if ($fullactions) : ?>
@@ -120,7 +120,7 @@ endif; ?>
                 $this->messageButtons->get('quote_dropdown') ||
                 $this->messageButtons->get('edit_dropdown') ||
                 $this->messageButtons->get('delete_dropdown')
-            ) : ?>
+) : ?>
                 <div class="btn-group">
                     <button type="button" class="btn btn-outline-primary border" data-bs-toggle="dropdown" aria-expanded="false">
                         <?php echo KunenaIcons::edit() . ' ' . Text::_('COM_KUNENA_MESSAGE_ACTIONS_LABEL_ACTION'); ?>
@@ -176,5 +176,5 @@ endif; ?>
         <div class="kreplymessage">
             <?php echo $this->message_closed; ?>
         </div>
-<?php endif;
+    <?php endif;
 endif;

@@ -312,7 +312,7 @@ $template = KunenaTemplate::getInstance();
                                                     <?php
                                                     if (!empty($this->subsCatsList)) :
                                                         foreach ($this->subsCatsList as $cat) :
-                                                    ?>
+                                                            ?>
                                                             <tr>
                                                                 <td>
                                                                     <input type="checkbox" class="form-check-input" name="catsubs[]" id="catsubs<?php echo (int) $cat->id; ?>" value="<?php echo (int) $cat->id; ?>" />
@@ -355,7 +355,7 @@ $template = KunenaTemplate::getInstance();
                                                     <?php
                                                     if ($this->sub) :
                                                         foreach ($this->sub as $topic) :
-                                                    ?>
+                                                            ?>
                                                             <tr>
                                                                 <td>
                                                                     <input type="checkbox" class="form-check-input" name="topicsubs[]" id="topicsubs<?php echo (int) $topic->id; ?>" value="<?php echo (int) $topic->id; ?>" />
@@ -403,7 +403,7 @@ $template = KunenaTemplate::getInstance();
 
                                                         // Each name is escaped above: the list was escaped a second time (&amp;).
                                                         $userlist = implode(', ', $userlist);
-                                                    ?>
+                                                        ?>
                                                         <tr>
                                                             <td style="width: 30px"><?php echo ++$i; ?></td>
                                                             <td style="width: 60px">

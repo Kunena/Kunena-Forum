@@ -1331,7 +1331,6 @@ class ToolsController extends FormController
             $this->app->enqueueMessage($result[0], 'message');
         }
         $this->app->redirect(KunenaRoute::_($this->baseurl, false));
-
     }
 
     /**
@@ -1745,8 +1744,10 @@ class ToolsController extends FormController
 
         $block = (bool) $this->input->post->getInt('block', 0);
 
-        if (!$this->accountActionAllowed(KunenaAccountActionPolicy::REMOVE, $from)
-            || ($block && !$this->accountActionAllowed(KunenaAccountActionPolicy::BLOCK, $from))) {
+        if (
+            !$this->accountActionAllowed(KunenaAccountActionPolicy::REMOVE, $from)
+            || ($block && !$this->accountActionAllowed(KunenaAccountActionPolicy::BLOCK, $from))
+        ) {
             return;
         }
 

@@ -33,17 +33,17 @@ $announcement = $this->announcement;
     <td class="nowrap">
         <div class="overflow">
             <?php echo HTMLHelper::_(
-    'kunenaforum.link',
-    $announcement->getUri(),
-    $announcement->displayField('title'),
-    null,
-    'follow'
+                'kunenaforum.link',
+                $announcement->getUri(),
+                $announcement->displayField('title'),
+                null,
+                'follow'
 ); ?>
         </div>
     </td>
 
     <?php if ($this->checkbox) :
-    ?>
+        ?>
         <td class="center">
             <?php $isBanner = (int) KunenaAnnouncementHelper::getBanner()?->id === (int) $announcement->id; ?>
             <?php if (KunenaUserHelper::getMyself()->isAdmin()) : ?>
@@ -97,7 +97,7 @@ $announcement = $this->announcement;
     </td>
 
     <?php if ($this->checkbox) :
-    ?>
+        ?>
         <td class="center">
             <?php echo HTMLHelper::_('kunenagrid.id', $row, $announcement->id); ?>
         </td>

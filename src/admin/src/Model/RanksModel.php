@@ -135,7 +135,7 @@ class RanksModel extends ListModel
         $filter = $this->getState('filter.search');
 
         if (!empty($filter)) {
-            // Searching on title down't work as expected because title is stored as language string
+            // Searching on title doesn't work as expected because title is stored as language string
             $title = $db->quote('%' . $db->escape($filter, true) . '%');
             $query->where('(a.rankTitle LIKE ' . $title . ')');
         }

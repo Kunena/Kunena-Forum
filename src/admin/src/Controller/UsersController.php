@@ -508,7 +508,7 @@ class UsersController extends KunenaController
     }
 
     /**
-     * Set an user as global moderator, works only if you are an admin
+     * Set a user as global moderator, works only if you are an admin
      *
      * @return  void
      *

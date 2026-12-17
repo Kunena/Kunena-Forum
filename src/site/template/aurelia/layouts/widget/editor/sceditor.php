@@ -30,7 +30,7 @@ if (!LanguageHelper::exists($userLanguage)) {
 }
 $joomlaLanguage = Factory::getApplication()->getLanguage()->getLocale();
 
-if($this->config->debug && file_exists('media/kunena/core/js/dev/sceditor/sceditor.js') && file_exists('media/kunena/core/js/dev/sceditor/bbcode.js')) {
+if ($this->config->debug && file_exists('media/kunena/core/js/dev/sceditor/sceditor.js') && file_exists('media/kunena/core/js/dev/sceditor/bbcode.js')) {
     $this->wa->registerAndUseScript('sceditor/sceditor', 'media/kunena/core/js/dev/sceditor/sceditor.js')
     ->registerAndUseScript('sceditor/bbcode', 'media/kunena/core/js/dev/sceditor/bbcode.js');
 } else {
@@ -49,7 +49,8 @@ if ($userLanguage != 'default' && $userLanguage != 'active') {
     $this->wa->registerAndUseScript('sceditor/sclang', 'media/kunena/core/js/sceditor/languages/' . $jlang . '.js');
     $this->doc->addScriptOptions('com_kunena.sceditor_joomladefaultlanguage', $jlang);
 } else {
-    $this->doc->addScriptOptions('com_kunena.sceditor_joomladefaultlanguage', ''); }
+    $this->doc->addScriptOptions('com_kunena.sceditor_joomladefaultlanguage', '');
+}
 
 // Load undo plugin in first before loading sceditor.js config script
 $this->wa->registerAndUseScript('sceditor/autoyoubutbe', 'media/kunena/core/js/sceditor/autoyoutube.js')
@@ -106,7 +107,7 @@ $template = KunenaTemplate::getInstance();
         <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#message-tab" type="button" role="tab" aria-controls="message-tab" aria-selected="true"><?php echo Text::_('COM_KUNENA_MESSAGE_TAB_MESSAGE') ?></button>
     </li>
     <?php // A visitor has no private part: the text of this tab was lost. ?>
-    <?php if ($this->config->privateMessage && KunenaUserHelper::getMyself()->exists()): ?>
+    <?php if ($this->config->privateMessage && KunenaUserHelper::getMyself()->exists()) : ?>
         <li class="nav-item" role="presentation">
             <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#message_private-tab" type="button" role="tab" aria-controls="message_private-tab" aria-selected="false"><?php echo Text::_('COM_KUNENA_MESSAGE_TAB_PRIVATE_MESSAGE') ?></button>
         </li>
@@ -117,13 +118,13 @@ $template = KunenaTemplate::getInstance();
         <textarea class="span12" name="message" id="message" rows="12" tabindex="7" aria-label="<?php echo Text::_('COM_KUNENA_MESSAGE_TAB_MESSAGE') ?>"
             placeholder="<?php echo Text::_('COM_KUNENA_ENTER_MESSAGE') ?>"><?php // The template of the category in an empty form only: the text of a refused post (and of a draft) has it already, it was added again
                                                                             // on each retry.
-                                                                            if (empty($this->message->message) && !empty($this->message->getCategory()->topictemplate) && !$this->message->getTopic()->first_post_id && $topictemplate) {
-                                                                                echo $this->escape($this->message->getCategory()->topictemplate);
-                                                                            }
+            if (empty($this->message->message) && !empty($this->message->getCategory()->topictemplate) && !$this->message->getTopic()->first_post_id && $topictemplate) {
+                echo $this->escape($this->message->getCategory()->topictemplate);
+            }
 
-                                                                            if (!empty($this->message->message)) {
-                                                                                echo $this->escape($this->message->message);
-                                                                            } ?>
+            if (!empty($this->message->message)) {
+                echo $this->escape($this->message->message);
+            } ?>
 </textarea>
     </div>
     <div class="tab-pane fade" id="message_private-tab" role="tabpanel" aria-labelledby="profile-tab">
@@ -131,7 +132,7 @@ $template = KunenaTemplate::getInstance();
         <textarea class="span12" name="message_private" id="message_private" rows="12" tabindex="7" aria-label="<?php echo Text::_('COM_KUNENA_MESSAGE_TAB_PRIVATE_MESSAGE') ?>"
             placeholder="<?php echo Text::_('COM_KUNENA_ENTER_PRIVATE_MESSAGE') ?>"><?php if (!empty($this->privateMessage->body)) {
                                                                                         echo $this->escape($this->privateMessage->body);
-                                                                                    } ?>
+                         } ?>
 </textarea>
     </div>
 </div>

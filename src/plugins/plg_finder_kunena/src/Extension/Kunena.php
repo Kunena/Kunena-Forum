@@ -182,7 +182,7 @@ final class Kunena extends Adapter implements SubscriberInterface
             'onBuildIndex'         => 'onBuildIndex',
         ]);
     }
-    
+
     /**
      * Inject the indexer used by the Smart Search debug view.
      *
@@ -200,7 +200,7 @@ final class Kunena extends Adapter implements SubscriberInterface
     {
         $this->indexer = $indexer;
     }
-    
+
     /**
      * Build one Finder result for the Smart Search debug view.
      *
@@ -233,7 +233,7 @@ final class Kunena extends Adapter implements SubscriberInterface
         $row   = $event->getItem();
         $isNew = $event->getIsNew();
 
-        // If a category will be change, we want to see, if the accesstype and access level has changed
+        // If a category will be changed, we want to see, if the accesstype and access level has changed
         if (($row instanceof TableKunenaCategories) && !$isNew && $row->id) {
             $old_table = clone $row;
             $old_table->load();
@@ -521,7 +521,7 @@ final class Kunena extends Adapter implements SubscriberInterface
     }
 
     /**
-     * Method to setup the indexer to be run.
+     * Method to set up the indexer to be run.
      *
      * @return   boolean  True on success.
      *

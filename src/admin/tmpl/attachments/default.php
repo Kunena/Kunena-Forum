@@ -81,7 +81,7 @@ $listDirn  = $this->escape($this->state->get('list.direction'));
 
                         foreach ($this->items as $id => $attachment) :
                             $message = $attachment->getMessage();
-                        ?>
+                            ?>
                             <tr>
                                 <td class="text-center">
                                     <?php echo HTMLHelper::_('grid.id', $i, intval($attachment->id)) ?>

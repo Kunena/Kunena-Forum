@@ -98,15 +98,15 @@ KunenaFactory::getTemplate()->addScriptOptions('com_kunena.usersearch_url', Kune
             <?php if ($config->userlistPosts) : ?>
                 <th scope="col" class="col-md-1 center d-none d-md-table-cell">
                     <?php echo HTMLHelper::_(
-                    'kunenagrid.sort',
-                    'COM_KUNENA_USRL_POSTS',
-                    'posts',
-                    $this->state->get('list.direction'),
-                    $this->state->get('list.ordering'),
-                    '',
-                    '',
-                    'kuserlist-form'
-                );
+                        'kunenagrid.sort',
+                        'COM_KUNENA_USRL_POSTS',
+                        'posts',
+                        $this->state->get('list.direction'),
+                        $this->state->get('list.ordering'),
+                        '',
+                        '',
+                        'kuserlist-form'
+                    );
                     ?>
                 </th>
             <?php endif;
@@ -115,15 +115,15 @@ KunenaFactory::getTemplate()->addScriptOptions('com_kunena.usersearch_url', Kune
             <?php if ($config->userlistKarma && $config->showKarma) : ?>
                 <th scope="col" class="col-md-1 center d-none d-md-table-cell">
                     <?php echo HTMLHelper::_(
-                    'kunenagrid.sort',
-                    'COM_KUNENA_USRL_KARMA',
-                    'karma',
-                    $this->state->get('list.direction'),
-                    $this->state->get('list.ordering'),
-                    '',
-                    '',
-                    'kuserlist-form'
-                );
+                        'kunenagrid.sort',
+                        'COM_KUNENA_USRL_KARMA',
+                        'karma',
+                        $this->state->get('list.direction'),
+                        $this->state->get('list.ordering'),
+                        '',
+                        '',
+                        'kuserlist-form'
+                    );
                     ?>
                 </th>
             <?php endif;
@@ -131,8 +131,7 @@ KunenaFactory::getTemplate()->addScriptOptions('com_kunena.usersearch_url', Kune
             
             <?php if ($config->userListUserType) : ?>
                 <th scope="col" class="col-md-1 center d-none d-md-table-cell">
-                    <?php echo Text::_('COM_KUNENA_USRL_USERTYPE'
-                    );
+                    <?php echo Text::_('COM_KUNENA_USRL_USERTYPE');
                     ?>
                 </th>
             <?php endif;
@@ -182,15 +181,15 @@ KunenaFactory::getTemplate()->addScriptOptions('com_kunena.usersearch_url', Kune
             <?php if ($config->userlistLastVisitDate) : ?>
                 <th scope="col" class="col-md-2 d-none d-md-table-cell">
                     <?php echo HTMLHelper::_(
-                    'kunenagrid.sort',
-                    'COM_KUNENA_USRL_LAST_LOGIN',
-                    'lastvisitDate',
-                    $this->state->get('list.direction'),
-                    $this->state->get('list.ordering'),
-                    '',
-                    '',
-                    'kuserlist-form'
-                );
+                        'kunenagrid.sort',
+                        'COM_KUNENA_USRL_LAST_LOGIN',
+                        'lastvisitDate',
+                        $this->state->get('list.direction'),
+                        $this->state->get('list.ordering'),
+                        '',
+                        '',
+                        'kuserlist-form'
+                    );
                     ?>
                 </th>
             <?php endif;
@@ -200,15 +199,15 @@ KunenaFactory::getTemplate()->addScriptOptions('com_kunena.usersearch_url', Kune
                 ?>
                 <th scope="col" class="col-md-1 center d-none d-md-table-cell">
                     <?php echo HTMLHelper::_(
-                    'kunenagrid.sort',
-                    'COM_KUNENA_USRL_HITS',
-                    'uhits',
-                    $this->state->get('list.direction'),
-                    $this->state->get('list.ordering'),
-                    '',
-                    '',
-                    'kuserlist-form'
-                );
+                        'kunenagrid.sort',
+                        'COM_KUNENA_USRL_HITS',
+                        'uhits',
+                        $this->state->get('list.direction'),
+                        $this->state->get('list.ordering'),
+                        '',
+                        '',
+                        'kuserlist-form'
+                    );
                     ?>
                 </th>
             <?php endif;
@@ -221,7 +220,7 @@ KunenaFactory::getTemplate()->addScriptOptions('com_kunena.usersearch_url', Kune
         $this->ktemplate = KunenaFactory::getTemplate();
 
         foreach ($this->users as $user) :
-        $avatar = $config->userlistAvatar ? $user->getAvatarImage($this->ktemplate->params->get('avatarType'), 'thumb') : null;
+            $avatar = $config->userlistAvatar ? $user->getAvatarImage($this->ktemplate->params->get('avatarType'), 'thumb') : null;
             ?>
             <tr>
                 <td class="col-md-1 center">

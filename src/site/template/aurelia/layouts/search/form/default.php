@@ -80,7 +80,7 @@ KunenaFactory::getTemplate()->addScriptOptions('com_kunena.usersearch_url', Kune
                                         <div class="form-check">
                                             <input class="form-check-input" type="checkbox" name="exactname" id="kexactname" value="1" <?php if ($this->state->get('query.exactname')) {
                                                                                                                                             echo ' checked="checked" ';
-                                                                                                                                        } ?> />
+                                                                                                                                       } ?> />
                                             <label class="form-check-label" for="kexactname"><?php echo Text::_('COM_KUNENA_SEARCH_EXACT'); ?></label>
                                         </div>
                                     </div>
@@ -150,7 +150,7 @@ KunenaFactory::getTemplate()->addScriptOptions('com_kunena.usersearch_url', Kune
                                         </fieldset>
 
                                         <?php if ($this->isModerator) :
-                                        ?>
+                                            ?>
                                             <fieldset>
                                                 <legend class="fs-6 fw-semibold">
                                                     <?php echo Text::_('COM_KUNENA_SEARCH_SHOW'); ?>
@@ -166,7 +166,7 @@ KunenaFactory::getTemplate()->addScriptOptions('com_kunena.usersearch_url', Kune
                                                     <div class="form-check">
                                                         <input class="form-check-input" type="radio" name="show" id="kshow<?php echo $showValue; ?>" value="<?php echo $showValue; ?>" <?php if ($this->state->get('query.show') == $showValue) {
                                                                                                                                                                                             echo 'checked="checked"';
-                                                                                                                                                                                        } ?> />
+                                                                                                                          } ?> />
                                                         <label class="form-check-label" for="kshow<?php echo $showValue; ?>"><?php echo Text::_($showText); ?></label>
                                                     </div>
                                                 <?php endforeach; ?>
@@ -183,7 +183,7 @@ KunenaFactory::getTemplate()->addScriptOptions('com_kunena.usersearch_url', Kune
                                         <div class="form-check">
                                             <input class="form-check-input" type="checkbox" name="childforums" id="kchildforums" value="1" <?php if ($this->state->get('query.childforums')) {
                                                                                                                                                 echo 'checked="checked"';
-                                                                                                                                            } ?> />
+                                                                                                                                           } ?> />
                                             <label class="form-check-label" for="kchildforums"><?php echo Text::_('COM_KUNENA_SEARCH_SEARCHIN_CHILDREN'); ?></label>
                                         </div>
                                     </fieldset>

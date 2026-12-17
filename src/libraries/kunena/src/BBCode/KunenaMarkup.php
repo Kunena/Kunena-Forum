@@ -20,7 +20,7 @@ namespace Kunena\Forum\Libraries\BBCode;
  *
  * The BBCode parser stays the only place which creates HTML for a message: everything which is not understood stays
  * plain text, and plain text is escaped by the parser. Links and images are only converted when their address is
- * a http(s) address, a mail address or a path of the site, so "javascript:" and "data:" addresses never get through.
+ * an http(s) address, a mail address or a path of the site, so "javascript:" and "data:" addresses never get through.
  *
  * Existing BBCode is not touched: code blocks and links are protected, so a message in BBCode looks the same with
  * and without this conversion.

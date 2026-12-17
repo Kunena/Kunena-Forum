@@ -221,7 +221,7 @@ class Dispatcher extends ComponentDispatcher
             ?>
             <h2><?php echo Text::_('COM_KUNENA_INSTALL_OFFLINE_TOPIC') ?></h2>
             <div><?php echo Text::_('COM_KUNENA_INSTALL_OFFLINE_DESC') ?></div>
-<?php
+            <?php
 
                         return;
         }

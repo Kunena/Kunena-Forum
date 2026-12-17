@@ -672,7 +672,7 @@ class TopicsModel extends KunenaModel
                         $latestCategory = explode(',', (string) $latestCategory);
                     }
 
-                    // Check if it selected show all, else show only the category(ies) selected in the list are showed
+                    // Check if it selected show all, else show only the category(ies) selected in the list are shown
                     if (\is_array($latestCategory) && \count($latestCategory) == 1 && $latestCategory[0] == 0) {
                         $latestCategory = false;
                     }

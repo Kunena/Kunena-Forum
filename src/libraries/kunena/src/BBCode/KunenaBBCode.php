@@ -184,7 +184,7 @@ class KunenaBBCode extends BBCode
         $this->SetSmileyDir(JPATH_ROOT);
         $this->SetSmileyURL($relative ? Uri::root(true) : rtrim(Uri::root(), '/'));
         $this->SetDetectURLs(true);
-        // The following call works with a hack in Nbbc\BBCode class in he method fillTemplate
+        // The following call works with a hack in Nbbc\BBCode class in the method fillTemplate
         $this->SetURLPattern([$this, 'parseUrl']);
         $this->SetURLTarget('_blank');
 
@@ -2050,7 +2050,7 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
             ->set('canLink', $bbcode->autoLink_disable == 0);
 
         if (Factory::getApplication()->getIdentity()->id == 0 && $this->config->showFileForGuest == 0) {
-            // Hide between content from non registered users
+            // Hide between content from non-registered users
             return (string) $layout
                 ->set('title', Text::_('COM_KUNENA_SHOWIMGFORGUEST_HIDEFILE'))
                 ->setLayout('unauthorised');
@@ -2191,7 +2191,7 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
         // When image is set to don't show to guest, it should display the smilies: an emoticon of the site (emoticonUrl() above,
         // which finds its file), not any address with "media/kunena/emoticons" in it, which showed any picture to the guests.
         if (Factory::getApplication()->getIdentity()->id == 0 && $this->config->showImgForGuest == 0 && $emoticonUrl === null) {
-            // Hide between content from non registered users.
+            // Hide between content from non-registered users.
             return (string) $layout->set('title', Text::_('COM_KUNENA_SHOWIMGFORGUEST_HIDEIMG'))->setLayout('unauthorised');
         }
 

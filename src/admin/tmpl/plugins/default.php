@@ -109,7 +109,7 @@ $joomlaVersion = new Version();
                             if (!empty($item->note)) {
                                 $linkModal .= "<div class=\"small\">" . Text::sprintf('JGLOBAL_LIST_NOTE', $this->escape($item->note)) . "</div>";
                             }
-                        ?>
+                            ?>
                             <tr class="row<?php echo $i % 2; ?>" data-dragable-group="<?php echo $item->folder; ?>">
                                 <td class="text-center">
                                     <?php echo HTMLHelper::_('grid.id', $i, $item->extension_id, false, 'cid', 'cb', $item->name); ?>
@@ -142,9 +142,9 @@ $joomlaVersion = new Version();
                                         <?php echo $linkModal; ?>
                                         <?php if (version_compare($joomlaVersion->getShortVersion(), '5.1', '<')) : ?>
                                             <?php echo HTMLHelper::_(
-                            'bootstrap.renderModal',
-                            'plugin' . $item->extension_id . 'Modal',
-                            [
+                                                'bootstrap.renderModal',
+                                                'plugin' . $item->extension_id . 'Modal',
+                                                [
                                                     'url'         => $link,
                                                     'title'       => Text::_($item->name),
                                                     'height'      => '400px',
@@ -167,7 +167,7 @@ $joomlaVersion = new Version();
                                                         . ' onclick="Joomla.iframeButtonClick({iframeSelector: \'#plugin' . $item->extension_id . 'Modal\', buttonSelector: \'#applyBtn\'})">'
                                                         . Text::_('JAPPLY') . '</button>',
                                                 ]
-                        ); ?>
+                                            ); ?>
                                         <?php endif; ?>
                                     <?php else : ?>
                                         <?php echo $item->name; ?>

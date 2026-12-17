@@ -164,7 +164,9 @@ $wa->useScript('multiselect');
                                                              <?php if ($field->hidden) : ?> 
                                                                  <tr style="display: none"> <td class="paramlist_key"><?php echo $field->label; ?></td> 
                                                                  <td class="paramlist_value"><?php echo $field->input; ?></td> <td class="paramlist_key"><?php echo $field->description; ?></td> 
-                                                                 </tr> <?php else : ?> <tr> <td style="width: 40%" class="paramlist_key"><?php echo $field->label; ?></td> 
+                                                                 </tr> 
+                                                             <?php else :
+                                                                    ?> <tr> <td style="width: 40%" class="paramlist_key"><?php echo $field->label; ?></td> 
                                                                  <td class="paramlist_value"><?php echo $field->input; ?></td> <td class="paramlist_key"><?php echo Text::_($field->description); ?></td> </tr> 
                                                              <?php endif; ?>
                                                         <?php endforeach; ?>

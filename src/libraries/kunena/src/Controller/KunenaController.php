@@ -390,7 +390,7 @@ class KunenaController extends BaseController
 
         echo json_encode($response);
 
-        // It's much faster and safer to exit now than let Joomla to send the response.
+        // It's much faster and safer to exit now than let Joomla send the response.
         Factory::getApplication()->close();
     }
 

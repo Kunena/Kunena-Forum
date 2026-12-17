@@ -153,7 +153,7 @@ class UserController extends KunenaController
             }
         }
 
-        // Else the user does not exists.
+        // Else the user does not exist.
         if (!$this->me) {
             throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_USER_UNKNOWN'), 404);
         }

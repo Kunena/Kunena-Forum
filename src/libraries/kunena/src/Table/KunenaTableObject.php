@@ -142,7 +142,7 @@ abstract class KunenaTableObject
 
                     if (isset(static::$instances[$this->_key])) {
                         // If we already had loaded the object, we can stop now.
-                        // This is because of we keep only one global instance from the object.
+                        // This is because we keep only one global instance from the object.
                         return;
                     }
                 }

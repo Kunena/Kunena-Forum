@@ -908,7 +908,6 @@ class ToolsModel extends AdminModel
         }
 
         return Text::_('COM_KUNENA_ADMIN_SOCIALS_ARE_PRESENT');
-
     }
 
     /**

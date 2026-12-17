@@ -9,6 +9,7 @@
  * @license        https://www.gnu.org/copyleft/gpl.html GNU/GPL
  * @link           https://www.kunena.org
  **/
+
 \defined('_JEXEC') or die();
 
 use Joomla\CMS\Factory;
@@ -68,7 +69,6 @@ function kunena_5215_2021_07_24_update_configuration($parent)
 
     $i = 0;
     foreach ($oldParams as $p => $oldParam) {
-
         if ($p == 'useredittime') {
             $p = 'userEdittime';
         }

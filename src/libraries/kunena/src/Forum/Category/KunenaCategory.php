@@ -1598,7 +1598,7 @@ class KunenaCategory extends KunenaDatabaseObject
 
     /**
      * This function formats a number to n significant digits when above
-     * 10,000. Starting at 10,0000 the out put changes to 10k, starting
+     * 10,000. Starting at 10,000 the output changes to 10k, starting
      * at 1,000,000 the output switches to 1m. Both k and m are defined
      * in the language file. The significant digits are used to limit the
      * number of digits displayed when in 10k or 1m mode.

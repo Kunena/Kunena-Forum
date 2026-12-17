@@ -85,19 +85,19 @@ class AjaxDisplay extends KunenaControllerDisplay
         }*/ elseif ($this->config->boardOffline && !$this->me->isAdmin()) {
             // Forum is offline.
             $content = new KunenaExceptionAuthorise(Text::_('COM_KUNENA_FORUM_IS_OFFLINE'), 503);
-        } elseif ($this->config->regOnly && !$this->me->exists()) {
-            // Forum is for registered users only.
-            $content = new KunenaExceptionAuthorise(Text::_('COM_KUNENA_LOGIN_NOTIFICATION'), 401);
-        } else {
-            $display = $this->input->getCmd('display', 'Undefined') . '/' . $format . '/Display';
+} elseif ($this->config->regOnly && !$this->me->exists()) {
+    // Forum is for registered users only.
+    $content = new KunenaExceptionAuthorise(Text::_('COM_KUNENA_LOGIN_NOTIFICATION'), 401);
+} else {
+    $display = $this->input->getCmd('display', 'Undefined') . '/' . $format . '/Display';
 
-            try {
-                $content = KunenaRequest::factory($display, $this->input, $this->options)
-                    ->setPrimary()->execute()->render();
-            } catch (Exception $e) {
-                $content = $e;
-            }
-        }
+    try {
+        $content = KunenaRequest::factory($display, $this->input, $this->options)
+            ->setPrimary()->execute()->render();
+    } catch (Exception $e) {
+        $content = $e;
+    }
+}
 
         return $this->$function($content);
     }
@@ -176,7 +176,7 @@ class AjaxDisplay extends KunenaControllerDisplay
 
         echo json_encode($response);
 
-        // It's much faster and safer to exit now than let Joomla to send the response.
+        // It's much faster and safer to exit now than let Joomla send the response.
         $this->app->close();
     }
 }

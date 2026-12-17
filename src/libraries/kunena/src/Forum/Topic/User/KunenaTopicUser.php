@@ -143,7 +143,7 @@ class KunenaTopicUser
         // Create the table object
         $table = $this->getTable();
 
-        // Lets bind the data
+        // Let's bind the data
         $this->bind($table->getProperties());
         $this->_exists     = false;
         $this->topic_id    = $topic->id;

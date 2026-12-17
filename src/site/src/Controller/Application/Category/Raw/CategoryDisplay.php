@@ -109,6 +109,5 @@ class CategoryDisplay extends KunenaControllerDisplay
      */
     protected function prepareDocument()
     {
-
     }
 }

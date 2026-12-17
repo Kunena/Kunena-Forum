@@ -109,7 +109,7 @@ class TopicPollDisplay extends KunenaControllerDisplay
             $this->userhasvoted = 0;
         }
 
-        // Check if the poll has ended or if it still active
+        // Check if the poll has ended or if it is still active
         if ($this->poll->polltimetolive != '1000-01-01 00:00:00') {
             $origin                   = new DateTimeImmutable('now');
             // The end is stored in UTC (as the vote reads it): read in the time zone of PHP, the poll was shown as ended (or open)

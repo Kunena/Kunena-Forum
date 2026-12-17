@@ -67,7 +67,7 @@ if (isset($this->message) && (int) $this->message->userid > 0) {
             <input type="hidden" name="id" value="<?php echo $this->topic->id; ?>" />
             <?php
             if (isset($this->message)) :
-            ?>
+                ?>
                 <input type="hidden" name="mesid" value="<?php echo $this->message->id; ?>" />
             <?php endif; ?>
             <?php echo HTMLHelper::_('form.token'); ?>
@@ -84,7 +84,7 @@ if (isset($this->message) && (int) $this->message->userid > 0) {
                             aria-selected="false"><?php echo Text::_('COM_KUNENA_TITLE_MODERATE_TAB_MOVE_OPTIONS'); ?></a>
                     </li>
                     <?php if (isset($this->message) && $this->message->getAuthor()->id != 0) :
-                    ?>
+                        ?>
                         <li class="nav-item">
                             <a class="nav-link" id="tab3-tab" data-bs-toggle="tab" href="#tab3" role="tab"
                                 aria-controls="tab3"
@@ -106,57 +106,57 @@ if (isset($this->message) && (int) $this->message->userid > 0) {
                             <dt> <?php echo Text::_('COM_KUNENA_CATEGORY'); ?> </dt>
                             <dd> <?php echo $this->category->displayField('name') ?> </dd>
                             <?php if (isset($this->userLink)) :
-                            ?>
+                                ?>
                                 <dt> <?php echo Text::_('JGLOBAL_USERNAME'); ?> </dt>
                                 <dd><strong> <?php echo $this->userLink; ?></strong></dd>
                             <?php endif; ?>
                         </dl>
                        <?php $canModerate = KunenaUserHelper::getMyself()->isModerator($this->category);?>
                         <?php // The icon belongs to the topic: it is changed when moderating the topic, not one of its messages. ?>
-                        <?php if (!isset($this->message) && ($this->config->topicIcons || $canModerate || $this->me->authorise('core.admin'))): ?>
+                        <?php if (!isset($this->message) && ($this->config->topicIcons || $canModerate || $this->me->authorise('core.admin'))) : ?>
     <div><?php echo Text::_('COM_KUNENA_MODERATION_CHANGE_TOPIC_ICON'); ?>:</div>
     <br />
     <div class="kmoderate-topicIcons">
-        <?php foreach ($this->topicIcons as $icon):      ?>
+                            <?php foreach ($this->topicIcons as $icon) :      ?>
             <input type="radio" 
                    id="radio<?php echo $icon->id; ?>" 
                    name="topic_emoticon"
                    value="<?php echo $icon->id; ?>" 
-                   <?php echo !empty($icon->checked) ? ' checked="checked" ' : ''; ?> 
+                                <?php echo !empty($icon->checked) ? ' checked="checked" ' : ''; ?> 
             />
             
-            <?php
-            if (!$this->category->iconset) {
-                $this->category->iconset = 'default';
-            }
+                                <?php
+                                if (!$this->category->iconset) {
+                                    $this->category->iconset = 'default';
+                                }
 
-            $topicicontype = $this->ktemplate->params->get('topicicontype');
-            ?>
+                                $topicicontype = $this->ktemplate->params->get('topicicontype');
+                                ?>
             
             <label class="radio inline" for="radio<?php echo $icon->id; ?>" title="<?php echo Text::_($icon->title); ?>">
-                <?php if ($topicicontype === 'svg'): ?>
-                    <?php echo KunenaSvgIcons::loadsvg($icon->svg, 'usertopicIcons', $this->category->iconset); ?>
-                <?php elseif ($topicicontype === 'fa'): ?>
+                                <?php if ($topicicontype === 'svg') : ?>
+                                    <?php echo KunenaSvgIcons::loadsvg($icon->svg, 'usertopicIcons', $this->category->iconset); ?>
+                                <?php elseif ($topicicontype === 'fa') : ?>
                     <i class="fa fa-<?php echo $icon->fa; ?> glyphicon-topic fa-2x"></i>
-                <?php else: ?>
+                                <?php else : ?>
                     <img loading="lazy"
                          src="<?php echo $icon->relpath; ?>"
                          alt="<?php echo $icon->name; ?>"
                          style="border:0;" 
                     />
-                <?php endif; ?>
+                                <?php endif; ?>
             </label>
-        <?php endforeach; ?>
+                            <?php endforeach; ?>
     </div>
-<?php endif; ?>
+                        <?php endif; ?>
 
-<?php if (!isset($this->message) && $labels && !$this->config->topicIcons && !$canModerate && !$this->me->authorise('core.admin')): ?>
+<?php if (!isset($this->message) && $labels && !$this->config->topicIcons && !$canModerate && !$this->me->authorise('core.admin')) : ?>
     <div>
         <strong><?php echo Text::_('COM_KUNENA_MODERATION_CHANGE_LABEL'); ?>:</strong>
     </div>
     <br />
     <div class="kmoderate-topicIcons">
-        <?php foreach ($this->topicIcons as $icon): ?>
+        <?php foreach ($this->topicIcons as $icon) : ?>
             <label for="radio<?php echo $icon->id ?>"></label><input type="radio"
                                                                      id="radio<?php echo $icon->id ?>"
                                                                      name="topic_emoticon"
@@ -164,11 +164,11 @@ if (isset($this->message) && (int) $this->message->userid > 0) {
                    <?php echo !empty($icon->checked) ? ' checked="checked" ' : '' ?> 
             />
             <label class="radio inline" for="radio<?php echo $icon->id; ?>" title="<?php echo Text::_($icon->title); ?>">
-                <?php if ($topicicontype === 'svg'): ?>
+                <?php if ($topicicontype === 'svg') : ?>
                     <?php echo KunenaSvgIcons::loadsvg($icon->svg, 'usertopicIcons', $this->category->iconset); ?>
-                <?php elseif ($topicicontype === 'fa'): ?>
+                <?php elseif ($topicicontype === 'fa') : ?>
                     <i class="fa fa-<?php echo $icon->fa; ?> glyphicon-topic fa-2x"></i>
-                <?php else: ?>
+                <?php else : ?>
                     <img loading="lazy"
                          src="<?php echo $icon->relpath; ?>"
                          alt="<?php echo $icon->name; ?>"
@@ -181,7 +181,7 @@ if (isset($this->message) && (int) $this->message->userid > 0) {
     <br />
 <?php endif; ?>
                         <?php if (isset($this->message)) :
-                        ?>
+                            ?>
                             <hr />
                             <br />
                             <h3>
@@ -219,15 +219,15 @@ if (isset($this->message) && (int) $this->message->userid > 0) {
                                 for="modtopicslist"> <?php echo Text::_('COM_KUNENA_MODERATION_DEST_TOPIC'); ?> </label>
 
                             <div class="controls" id="modtopicslist"> <?php echo HTMLHelper::_(
-                                                                            'select.genericlist',
-                                                                            $this->getTopicOptions(),
-                                                                            'targettopic',
-                                                                            'class="form-select"',
-                                                                            'value',
-                                                                            'text',
-                                                                            isset($this->message) ? -2 : 0,
-                                                                            'kmod_topics'
-                                                                        ); ?> </div>
+                                'select.genericlist',
+                                $this->getTopicOptions(),
+                                'targettopic',
+                                'class="form-select"',
+                                'value',
+                                'text',
+                                isset($this->message) ? -2 : 0,
+                                'kmod_topics'
+                            ); ?> </div>
                         </div>
                         <div class="control-group" id="kmod_targetid" style="display: none;">
                             <label class="control-label"
@@ -247,13 +247,13 @@ if (isset($this->message) && (int) $this->message->userid > 0) {
                             <div class="controls">
                                 <label for="ktitle_moderate_subject"></label><input type="text" class="form-control" name="subject" id="ktitle_moderate_subject"
                                                                                     value="<?php echo !isset($this->message)
-                                                ? $this->topic->displayField('subject')
-                                                : $this->message->displayField('subject'); ?>"
+                                                                                    ? $this->topic->displayField('subject')
+                                                                                    : $this->message->displayField('subject'); ?>"
                                                                                     maxlength="<?php echo $this->escape($this->ktemplate->params->get('SubjectLengthMessage')); ?>" />
                             </div>
                         </div>
                         <?php if (!empty($this->replies)) :
-                        ?>
+                            ?>
                             <div class="control-group kmod-moveoption"<?php echo !isset($this->message) ? ' style="display: none;"' : ''; ?>>
                                 <div class="controls">
                                     <label class="checkbox">
@@ -278,13 +278,13 @@ if (isset($this->message) && (int) $this->message->userid > 0) {
                             </div>
                         </div>
                         <?php if (!isset($this->message)) :
-                        ?>
+                            ?>
                             <div class="control-group">
                                 <div class="controls">
                                     <label class="checkbox">
                                         <input type="checkbox" <?php if ($this->config->boxGhostMessage) {
                                                                     echo ' checked="checked"';
-                                                                } ?>
+                                                               } ?>
                                             name="shadow" value="1" />
                                         <?php echo Text::_('COM_KUNENA_MODERATION_TOPIC_SHADOW'); ?> </label>
                                 </div>
@@ -292,7 +292,7 @@ if (isset($this->message) && (int) $this->message->userid > 0) {
                         <?php endif; ?>
                     </div>
                     <?php if (isset($this->message) && $this->message->getAuthor()->id != 0) :
-                    ?>
+                        ?>
                         <div class="tab-pane fade" id="tab3" role="tabpanel" aria-labelledby="tab3-tab">
                             <?php echo $this->subLayout('User/Ban/History')->set('profile', $this->message->getAuthor())->set('headerText', Text::_('COM_KUNENA_TITLE_MODERATE_TAB_BAN_HISTORY'))->set('banHistory', $this->banHistory)->set('me', KunenaUserHelper::getMyself()); // The forum user: the history asks isModerator() (the Joomla user of $this->me gave a fatal error). ?>
                         </div>

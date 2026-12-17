@@ -73,7 +73,7 @@ use Throwable;
  */
 class KunenaAttachment extends KunenaDatabaseObject
 {
-    // Higher protection level means that the KunenaAttachment is visible to less people.
+    // Higher protection level means that the KunenaAttachment is visible to fewer people.
     // Protection level can be checked as bitmask: PROTECTION_ACL + PROTECTION_FRIENDS.
     // To filter out KunenaAttachments when doing a database query, you can use:
     // Visible for author = value < PROTECTION_AUTHOR * 2

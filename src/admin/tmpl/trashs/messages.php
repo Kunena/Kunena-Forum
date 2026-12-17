@@ -76,7 +76,7 @@ $listDirn  = $this->escape($this->state->get('list.direction'));
                         $itemid = KunenaRoute::fixMissingItemID();
 
                         foreach ($this->items as $id => $row) :
-                        ?>
+                            ?>
                             <tr>
                                 <td><?php echo HTMLHelper::_('grid.id', $i++, intval($row->id)) ?></td>
                                 <th><?php echo intval($row->id); ?></th>
@@ -91,7 +91,7 @@ $listDirn  = $this->escape($this->state->get('list.direction'));
                                 <td><?php echo $this->escape($row->ip); ?></td>
                                 <td><?php echo HTMLHelper::date($row->time, Text::_('DATE_FORMAT_LC6')); ?></td>
                             </tr>
-                        <?php
+                            <?php
                         endforeach; ?>
                     </tbody>
                 </table>

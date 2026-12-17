@@ -444,7 +444,7 @@ class KunenaTableMap
             $keyName  = $this->_tbl_key;
             $keyValue = $this->{$keyName};
 
-            // If empty primary key there's is no need to load anything
+            // If empty primary key there is no need to load anything
             if (empty($keyValue)) {
                 return true;
             }

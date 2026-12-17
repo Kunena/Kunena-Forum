@@ -311,7 +311,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
         $processedCount = 0;
         /** @var list<int> $failedIds The ids which failed in this run (filled in the loop). */
         $failedIds = [];
-        
+
         // Process the notifications by batch
         do {
             $query = $db->createQuery()
@@ -325,7 +325,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
             if (!empty($failedIds)) {
                 $query->where($db->quoteName('id') . ' NOT IN (' . implode(',', array_map('intval', $failedIds)) . ')');
             }
-            
+
             $db->setQuery($query);
 
             try {
@@ -342,7 +342,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
             // Table to store the IDs of the notifications which are processed
             $processedIds = [];
 
-            foreach($mailsToSend as $mail) {
+            foreach ($mailsToSend as $mail) {
                 $message = KunenaMessageHelper::get($mail->messageId);
 
                 if (!$message->exists()) {
@@ -428,7 +428,6 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
 
                 return Status::WILL_RESUME;
             }
-
         } while (true);
 
         // Log the number of notifications processed

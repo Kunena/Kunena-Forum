@@ -87,8 +87,10 @@ class HtmlView extends BaseHtmlView
                 continue;
             }
 
-            if (!$forumItem || ($forumItem->language !== $siteLanguage && $item->language === $siteLanguage)
-                || ($forumItem->language !== $siteLanguage && $forumItem->language !== '*' && $item->language === '*')) {
+            if (
+                !$forumItem || ($forumItem->language !== $siteLanguage && $item->language === $siteLanguage)
+                || ($forumItem->language !== $siteLanguage && $forumItem->language !== '*' && $item->language === '*')
+            ) {
                 $forumItem = $item;
             }
         }

@@ -236,7 +236,7 @@ abstract class KunenaTable extends Table
                 $keys[$key] = $this->$key;
             }
 
-            // If empty primary key there's is no need to load anything
+            // If empty primary key there is no need to load anything
             if ($empty) {
                 return true;
             }

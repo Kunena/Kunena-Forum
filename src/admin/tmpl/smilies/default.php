@@ -68,11 +68,13 @@ if ($saveOrder) {
                             </th>
                         </tr>
                     </thead>
-                    <tbody <?php if ($saveOrder) : ?> class="js-draggable" data-url="<?php echo $saveOrderingUrl; ?>" data-direction="<?php echo strtolower($listDirn); ?>" data-nested="false" <?php endif; ?>>
+                    <tbody <?php if ($saveOrder) :
+                        ?> class="js-draggable" data-url="<?php echo $saveOrderingUrl; ?>" data-direction="<?php echo strtolower($listDirn); ?>" data-nested="false" <?php
+                           endif; ?>>
                         <?php
                         $i = 0;
                         foreach ($this->items as $id => $row) :
-                        ?>
+                            ?>
                             <tr data-draggable-group="0" data-item-id="<?php echo (int) $row->id; ?>">
                                 <td class="text-center">
                                     <?php echo HTMLHelper::_('grid.id', $i, intval($row->id)) ?>

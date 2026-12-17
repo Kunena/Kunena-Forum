@@ -272,7 +272,6 @@ HTML;
 				{$text}
 				</a>
 HTML;
-
     }
 
     /**

@@ -213,7 +213,7 @@ class TopicItemDisplay extends KunenaControllerDisplay
             $this->message = KunenaMessageHelper::get($mesid);
             $this->topic   = $this->message->getTopic();
         } else {
-            // Note that redirect loops throw RuntimeException because of we added \Kunena\Forum\Libraries\Forum\Topic\Topic::getTopic() call!
+            // Note that redirect loops throw RuntimeException because we added \Kunena\Forum\Libraries\Forum\Topic\Topic::getTopic() call!
             $this->topic   = KunenaTopicHelper::get($id)->getTopic();
 
             // The first and the last post are both needed: load them with one query.

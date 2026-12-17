@@ -59,7 +59,7 @@ class SearchController extends KunenaController
     }
 
     /**
-     * Custom getModel() else it want to load from LegacyModelLoaderTrait
+     * Custom getModel() else it wants to load from LegacyModelLoaderTrait
      *
      * @param   string  $name    The name of the model.
      * @param   string  $prefix  The prefix of the class of the model.

@@ -94,7 +94,7 @@ class UserController extends FormController
     }
 
     /**
-     * Internal method to save an user
+     * Internal method to save a user
      *
      * @param   string  $type  type
      *

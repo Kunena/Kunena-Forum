@@ -136,7 +136,7 @@ class AttachmentsModel extends ListModel
     }
 
     /**
-     * Retrieve the KunenaAttachment objects associated with user informations and message informations
+     * Retrieve the KunenaAttachment objects associated with user information and message information
      *
      * @param   string   $query       The query.
      * @param   integer  $limitstart  Offset.

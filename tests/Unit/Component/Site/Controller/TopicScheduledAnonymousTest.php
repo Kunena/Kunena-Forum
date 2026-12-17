@@ -44,9 +44,9 @@ class TopicScheduledAnonymousTest extends UnitTestCase
 
         $this->assertSame(1, preg_match('/public function edit\(\)\s*\{(.*?)\n    \}\n/s', $source, $m));
 
-        $refusal = strpos($m[1], "if (\$fields['anonymous'] && \$message->hold == 1 && \$message->scheduled_time > 0");
-        $this->assertNotFalse($refusal);
+        $this->assertSame(1, preg_match("/if \\(\\s*\\\$fields\\['anonymous'\\] && \\\$message->hold == 1 && \\\$message->scheduled_time > 0/", $m[1], $found, PREG_OFFSET_CAPTURE));
+        $refusal = $found[0][1];
         $this->assertLessThan(strpos($m[1], '$message->edit($fields);'), $refusal, 'Refused before the edit is made.');
-        $this->assertSame(1, preg_match("/if \\(\\\$fields\\['anonymous'\\] && \\\$message->hold == 1 && \\\$message->scheduled_time > 0[^{]*\\{\\s*\\\$this->app->enqueueMessage\\(Text::_\\('COM_KUNENA_POST_SCHEDULE_ERROR_ANONYMOUS'\\), 'error'\\);\\s*\\\$this->setRedirectBack\\(\\);\\s*return;/", $m[1]));
+        $this->assertSame(1, preg_match("/if \\(\\s*\\\$fields\\['anonymous'\\] && \\\$message->hold == 1 && \\\$message->scheduled_time > 0[^{]*\\{\\s*\\\$this->app->enqueueMessage\\(Text::_\\('COM_KUNENA_POST_SCHEDULE_ERROR_ANONYMOUS'\\), 'error'\\);\\s*\\\$this->setRedirectBack\\(\\);\\s*return;/", $m[1]));
     }
 }

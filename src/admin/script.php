@@ -155,7 +155,6 @@ class Com_KunenaInstallerScript extends InstallerScript
         // Convert Config settings to com_kunena component parameters on update and when installed version is < 7.0.0
         if ($type === 'update') {
             if (version_compare($this->installedVersion, '7.0.0', '<')) {
-
                 try {
                     // Get the configuration settings
                     /** @var DatabaseDriver  $db */
@@ -187,7 +186,7 @@ class Com_KunenaInstallerScript extends InstallerScript
                         }
                     }
 
-                    // Convert Config parameters that are now arrays to avoid loosing the setting value on import
+                    // Convert Config parameters that are now arrays to avoid losing the setting value on import
                     $arrayConversions = ['latestCategory', 'rssExcludedCategories', 'rssIncludedCategories'];
 
                     foreach ($processConfig as $param => $value) {

@@ -809,7 +809,7 @@ class KunenaUpload
             }
         }
 
-        // Need to set the filename to null else it will delete a file at Joomla! root if it have the same name that the one uploaded
+        // Need to set the filename to null else it will delete a file at Joomla! root if it has the same name as the one uploaded
         $this->filename = null;
 
         throw new RuntimeException(

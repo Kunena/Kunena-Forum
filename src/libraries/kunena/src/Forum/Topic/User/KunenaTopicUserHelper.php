@@ -141,7 +141,7 @@ abstract class KunenaTopicUserHelper
     }
 
     /**
-     * Get all user ids who have participated to the given topics.
+     * Get all user ids who have participated in the given topics.
      *
      * @param   array|KunenaTopic[]  $topics  topics
      * @param   string               $value   Row to pick up as value.

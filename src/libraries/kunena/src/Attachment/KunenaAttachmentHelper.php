@@ -201,7 +201,7 @@ abstract class KunenaAttachmentHelper
             return $name;
         }
 
-        // Lets find out if we need to rename the filename.
+        // Let's find out if we need to rename the filename.
         $basename  = preg_replace('/[[:space:]]/', '', File::makeSafe($basename));
         $extension = trim($extension, '.');
 

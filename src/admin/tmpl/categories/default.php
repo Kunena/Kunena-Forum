@@ -84,7 +84,9 @@ if ($saveOrder) {
                             </th>
                         </tr>
                     </thead>
-                    <tbody <?php if ($saveOrder) : ?> class="js-draggable" data-url="<?php echo $saveOrderingUrl; ?>" data-direction="<?php echo strtolower($listDirn); ?>" data-nested="false" <?php endif; ?>>
+                    <tbody <?php if ($saveOrder) :
+                        ?> class="js-draggable" data-url="<?php echo $saveOrderingUrl; ?>" data-direction="<?php echo strtolower($listDirn); ?>" data-nested="false" <?php
+                           endif; ?>>
                         <?php
                         $img_no  = '<span class="icon-unpublish" aria-hidden="true"></span>';
                         $img_yes = '<span class="icon-publish" aria-hidden="true"></span>';
@@ -119,7 +121,7 @@ if ($saveOrder) {
                             } else {
                                 $parentsStr = '';
                             }
-                        ?>
+                            ?>
                             <tr class="row<?php echo $i % 2; ?>" data-draggable-group="<?php echo $item->parentid; ?>" data-item-id="<?php echo $item->id ?>" data-parents="<?php echo $parentsStr ?>" data-level="<?php echo $item->level ?>">
                                 <td class="text-center">
                                     <?php echo HTMLHelper::_('grid.id', $i, $item->id, false, 'cid', 'cb', $item->name); ?>
@@ -153,13 +155,13 @@ if ($saveOrder) {
                                     <div class="break-word">
                                        <?php
 
-echo str_repeat('<span class="gi">&mdash;</span>', $item->level);
-if ($item->checked_out) {
-    $canCheckin = $item->checked_out == $this->user->id || $this->user->authorise('core.admin', 'com_checkin');
-    $editor     = KunenaFactory::getUser($item->checked_out)->getName();
-    echo HTMLHelper::_('jgrid.checkedout', $i, $editor, $item->checked_out_time, 'category.', $canCheckin);
-}
-?>
+                                        echo str_repeat('<span class="gi">&mdash;</span>', $item->level);
+                                        if ($item->checked_out) {
+                                            $canCheckin = $item->checked_out == $this->user->id || $this->user->authorise('core.admin', 'com_checkin');
+                                            $editor     = KunenaFactory::getUser($item->checked_out)->getName();
+                                            echo HTMLHelper::_('jgrid.checkedout', $i, $editor, $item->checked_out_time, 'category.', $canCheckin);
+                                        }
+                                        ?>
                                         <a href="<?php echo Route::_('index.php?option=com_kunena&view=category&layout=edit&catid=' . (int) $item->id); ?>">
                                             <?php echo $this->escape($item->name); ?>
                                         </a>
@@ -179,12 +181,12 @@ if ($item->checked_out) {
                                     <div role="tooltip" id="cblocked<?php echo $i; ?>-desc"><?php echo $item->locked ? Text::_('COM_KUNENA_TASK_UNLOCK_CATEGORY') : Text::_('COM_KUNENA_TASK_LOCK_CATEGORY'); ?></div>
                                 </td>
                                 <?php if ($item->isSection()) :
-                                ?>
+                                    ?>
                                     <td class="text-center " colspan="3">
                                         <?php echo Text::_('COM_KUNENA_SECTION'); ?>
                                     </td>
                                 <?php else :
-                                ?>
+                                    ?>
                                     <td class="text-center">
                                         <a href="#" class="js-grid-item-action tbody-icon <?php echo $item->review ? 'active' : ''; ?>" data-item-id="cb<?php echo $i; ?>" data-item-task="<?php echo $categoryReviewTask ?>" data-item-form-id="" aria-labelledby="cbreview<?php echo $i; ?>-desc"><?php echo $item->review ? $img_yes : $img_no; ?></a>
                                         <div role="tooltip" id="cbreview<?php echo $i; ?>-desc"><?php echo $item->review ? Text::_('COM_KUNENA_TASK_UNREVIEW_CATEGORY') : Text::_('COM_KUNENA_TASK_REVIEW_CATEGORY'); ?></div>

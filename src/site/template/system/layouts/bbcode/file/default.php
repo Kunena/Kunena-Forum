@@ -30,7 +30,7 @@ $size     = $this->size;
     </h4>
 
     <?php if ($url) :
-    ?>
+        ?>
 
         <?php echo Text::_('COM_KUNENA_FILENAME'); ?>
         <?php // The address has the name of the file of the member: escaped as the title is. ?>

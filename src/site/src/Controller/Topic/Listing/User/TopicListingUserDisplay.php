@@ -234,7 +234,6 @@ class TopicListingUserDisplay extends ListDisplay
                 if (!empty($params['Itemid'])) {
                     $this->redirectToMenuItem($params);
                 }
-
             } catch (Exception $e) {
                 throw new RuntimeException('Failed to create controller: ' . $e->getMessage());
             }

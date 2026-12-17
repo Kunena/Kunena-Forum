@@ -612,7 +612,7 @@ class KunenaUser
 
     /**
      * Check if the user is allowed to have urls and images in message or signature, it's always allowed for moderator and admin
-     * Note : since Kunena 6.4.0 it return true in case of admin and mod else false if the user isn't allowed
+     * Note : since Kunena 6.4.0 it returns true in case of admin and mod else false if the user isn't allowed
      *
      * @return boolean
      * @throws Exception
@@ -1994,7 +1994,7 @@ class KunenaUser
             // Assuming all is well at this point lets bind the data
             $this->bind($table->getProperties());
 
-            // Set showOnline if user doesn't exists (if we will save the user)
+            // Set showOnline if user doesn't exist (if we will save the user)
             if (!$this->_exists) {
                 $this->showOnline = 1;
             }

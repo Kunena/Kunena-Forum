@@ -373,7 +373,7 @@ class CategoriesModel extends KunenaModel
     }
 
     /**
-     * Save the new order of categories choosed by user in the table TableKunenaCategories
+     * Save the new order of categories chosen by user in the table TableKunenaCategories
      *
      * @param   TableKunenaCategories  $tableObject
      * @param   array|null             $pks          pks

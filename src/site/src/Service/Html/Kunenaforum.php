@@ -274,7 +274,7 @@ class Kunenaforum
         $html[] = '<ul class="checklist list-unstyled">';
 
         foreach ($options as $item) {
-            // Setup  the variable attributes.
+            // Set up the variable attributes.
             $eid     = "checklist_{$name}_{$item}";
             $checked = $selected === true || \in_array($item, $selected) ? ' checked="checked"' : '';
 

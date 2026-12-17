@@ -472,7 +472,7 @@ class KunenaPagination
     }
 
     /**
-     * Create and return the pagination pages counter string, ie. Page 2 of 4.
+     * Create and return the pagination pages counter string, i.e. Page 2 of 4.
      *
      * @return string|null Pagination pages counter string.
      *
@@ -490,7 +490,7 @@ class KunenaPagination
     }
 
     /**
-     * Create and return the pagination page list string, ie. Previous, Next, 1 2 3 ... x.
+     * Create and return the pagination page list string, i.e. Previous, Next, 1 2 3 ... x.
      *
      * @return  string  Pagination page list string.
      *

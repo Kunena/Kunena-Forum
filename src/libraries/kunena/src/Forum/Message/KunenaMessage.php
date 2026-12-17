@@ -450,7 +450,6 @@ class KunenaMessage extends KunenaDatabaseObject
     public function __destruct()
     {
         unset($this->_db, $this->_topic);
-
     }
 
     /**
@@ -2430,7 +2429,7 @@ class KunenaMessage extends KunenaDatabaseObject
             // If topic was unapproved or deleted, use the same state for the new message
             $message->hold = $topic->hold;
         } else {
-            // Otherwise message is either unapproved or published depending if the category is moderated or not
+            // Otherwise message is either unapproved or published depending on whether the category is moderated or not
             $message->hold = $category->review ? (int) !$category->isAuthorised('moderate', $user) : 0;
         }
 

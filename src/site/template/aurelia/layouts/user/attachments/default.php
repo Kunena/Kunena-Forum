@@ -44,7 +44,7 @@ $attachments = $this->attachments;
                         #
                     </th>
                     <?php if ($this->me->userid == $this->profile->userid || KunenaUserHelper::getMyself()->isModerator()) :
-                    ?>
+                        ?>
                         <th scope="col" class="col-md-1 center">
                             <label>
                                 <input type="checkbox" name="checkall-toggle" value="cid"
@@ -69,7 +69,7 @@ $attachments = $this->attachments;
                         <?php echo Text::_('COM_KUNENA_PREVIEW'); ?>
                     </th>
                     <?php if ($this->me->userid == $this->profile->userid || KunenaUserHelper::getMyself()->isModerator()) :
-                    ?>
+                        ?>
                         <th scope="col" class="col-md-1 center">
                             <?php echo Text::_('COM_KUNENA_DELETE'); ?>
                         </th>
@@ -78,14 +78,14 @@ $attachments = $this->attachments;
             </thead>
             <tbody>
                 <?php if (!$attachments) :
-                ?>
+                    ?>
                     <tr>
                         <td colspan="8">
                             <?php echo Text::_('COM_KUNENA_USER_NO_ATTACHMENTS'); ?>
                         </td>
                     </tr>
-                    <?php else :
-                    $i = $this->pagination->limitstart;
+                <?php else :
+                        $i = $this->pagination->limitstart;
 
                     foreach ($attachments as $attachment) :
                         $message = $attachment->getMessage();
@@ -105,16 +105,16 @@ $attachments = $this->attachments;
                         }
 
                         if ($readable && $attachment->isAuthorised('read', $this->me)) :
-                    ?>
+                            ?>
                             <tr>
                                 <td class="center"><?php echo ++$i; ?></td>
-                                <?php
-                                if ($canDelete) :
+                            <?php
+                            if ($canDelete) :
                                 ?>
                                     <td class="center">
-                                        <?php echo HTMLHelper::_('grid.id', $i, \intval($attachment->id)); ?>
+                                    <?php echo HTMLHelper::_('grid.id', $i, \intval($attachment->id)); ?>
                                     </td>
-                                <?php endif; ?>
+                            <?php endif; ?>
                                 <td class="center">
                                     <?php echo $attachment->isImage() ? KunenaIcons::picture() : KunenaIcons::file(); ?>
                                 </td>
@@ -137,7 +137,7 @@ $attachments = $this->attachments;
                                     <?php echo $attachment->getLayout()->render('thumbnail'); ?>
                                 </td>
                                 <?php if ($canDelete) :
-                                ?>
+                                    ?>
                                     <td class="center">
                                         <button type="button" class="btn center" command="show-modal" commandfor="modaldelete<?php echo $i ?>"
                                             aria-label="<?php echo $this->escape(Text::sprintf('COM_KUNENA_FILES_DELETE_NAMED', $attachment->getFilename(false))); ?>"><?php echo KunenaIcons::delete(); ?></button>
@@ -171,7 +171,7 @@ $attachments = $this->attachments;
             </tbody>
         </table>
         <?php if (($attachments && $this->me->userid == $this->profile->userid) || ($attachments && KunenaUserHelper::getMyself()->isModerator())) :
-        ?>
+            ?>
             <button type="button" class="btn btn-outline-primary border float-end" command="show-modal"
                 commandfor="modaldeleteall"><?php echo Text::_('COM_KUNENA_FILES_DELETE'); ?></button>
 

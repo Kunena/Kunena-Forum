@@ -93,7 +93,7 @@ $this->document->addScript(Uri::root() . 'administrator/components/com_kunena/tm
                                 $userBlockTask    = $user->isBlocked() ? 'users.unblock' : 'users.block';
                                 $userBannedTask   = $user->isBanned() ? 'users.unban' : 'users.ban';
                                 $userModerateTask = $user->moderator ? 'users.unmoderate' : 'users.moderate';
-                            ?>
+                                ?>
                                 <tr>
                                     <td class="text-center">
                                         <?php echo HTMLHelper::_('grid.id', $i, intval($user->userid)) ?>

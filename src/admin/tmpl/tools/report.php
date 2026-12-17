@@ -34,17 +34,18 @@ document.addEventListener("DOMContentLoaded", function() {
             return;
         }
         
-        // Modern Clipboard API
-        navigator.clipboard.writeText(input.value).then(function() {
-            // Only select text when copy worked without error
-            input.select(); 
-            input.setSelectionRange(0, 99999);
-            
-            // Using standard concatenation to avoid Joomla parsing issues
-            console.log("Copying successful for ID: " + inputId);
-        }).catch(function(err) {
-            console.error("Modern copy failed. Check HTTPS/Permissions: ", err);
-        });
+        // Selected in any case: the report can be copied with the keyboard when the browser refuses to copy it.
+        input.focus();
+        input.select();
+
+        // Without HTTPS the browser has no navigator.clipboard.
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(input.value).catch(function() {
+                document.execCommand("copy");
+            });
+        } else {
+            document.execCommand("copy");
+        }
     };
 
     // Button 1

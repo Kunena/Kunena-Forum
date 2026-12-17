@@ -34,7 +34,8 @@ class KunenaOrphanFilesTest extends UnitTestCase
 
         $this->root = sys_get_temp_dir() . '/kunena-orphans-' . bin2hex(random_bytes(4));
 
-        foreach ([
+        foreach (
+            [
             'media/kunena/attachments/index.html'          => self::NOW - 999999,
             'media/kunena/attachments/62/used.jpg'         => self::NOW - 999999,
             'media/kunena/attachments/62/thumb/used.jpg'   => self::NOW - 999999,
@@ -45,7 +46,8 @@ class KunenaOrphanFilesTest extends UnitTestCase
             'media/kunena/attachments/62/index.html'       => self::NOW - 999999,
             'media/kunena/avatars/users/avatar62.png'      => self::NOW - 999999,
             'media/kunena/avatars/users/avatar99.png'      => self::NOW - 999999,
-        ] as $file => $time) {
+            ] as $file => $time
+        ) {
             @mkdir(\dirname($this->root . '/' . $file), 0777, true);
             file_put_contents($this->root . '/' . $file, 'xx');
             touch($this->root . '/' . $file, $time);

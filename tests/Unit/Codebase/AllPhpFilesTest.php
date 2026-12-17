@@ -50,7 +50,7 @@ class AllPhpFilesTest extends UnitTestCase
     /**
      * Files whose class is not where its namespace says (found by the first run of this test). A new file like this fails; a file
      * which is put right is taken out of the list. Why they are different:
-     * - the views for a format of Kunena 5 (view.raw.php), which Joomla's MVC factory no longer loads (it looks for RawView);
+     * - HtmlViewRaw.php of the categories of the backend: Joomla's MVC factory looks for RawView.php;
      * - attachment.php is a standalone entry point, and KunenaInstaller is loaded by the installer;
      * - View/Default is a folder with the name of a keyword;
      * - the other ones differ in the case of a letter (item/Item, ForumJump/Forumjump), which an autoloader on Linux does not accept.
@@ -61,9 +61,7 @@ class AllPhpFilesTest extends UnitTestCase
         'src/site/src/Application/attachment.php',
         'src/site/src/Controller/User/Item/UserItemDisplay.php',
         'src/site/src/Layout/Widget/WidgetForumjump.php',
-        'src/site/src/View/Category/view.raw.php',
         'src/site/src/View/Default/HtmlView.php',
-        'src/site/src/View/User/view.raw.php',
     ];
 
     /**
@@ -98,7 +96,7 @@ class AllPhpFilesTest extends UnitTestCase
         return self::$files;
     }
 
-    public static function files_(): array
+    public static function fileCases(): array
     {
         $cases = [];
 
@@ -111,7 +109,7 @@ class AllPhpFilesTest extends UnitTestCase
 
     public static function firstParty(): array
     {
-        return array_filter(self::files_(), static fn ($case) => !str_starts_with($case[0], self::EXTERNAL));
+        return array_filter(self::fileCases(), static fn ($case) => !str_starts_with($case[0], self::EXTERNAL));
     }
 
     public function testTheSourceHasManyFiles(): void
@@ -119,7 +117,7 @@ class AllPhpFilesTest extends UnitTestCase
         $this->assertGreaterThan(800, \count(self::files()));
     }
 
-    #[DataProvider('files_')]
+    #[DataProvider('fileCases')]
     public function testTheFileCanBeParsed(string $file): void
     {
         try {

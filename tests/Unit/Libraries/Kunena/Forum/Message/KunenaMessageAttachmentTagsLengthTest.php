@@ -125,14 +125,16 @@ class KunenaMessageAttachmentTagsLengthTest extends UnitTestCase
         $message = $this->createPartialMock(KunenaMessage::class, ['getCategory']);
         $message->expects($this->exactly(\count($files)))->method('getCategory')->willReturn($category);
 
-        foreach ([
+        foreach (
+            [
             'id'               => 10,
             'message'          => $text,
             '_config'          => self::bare(KunenaConfig::class, ['config' => ['attachmentLimit' => 0]]),
             '_topic'           => self::bare(KunenaTopic::class, ['attachments' => 0]),
             '_attachments_add' => $attachments,
             '_attachments_del' => [],
-        ] as $name => $value) {
+            ] as $name => $value
+        ) {
             (new ReflectionProperty(KunenaMessage::class, $name))->setValue($message, $value);
         }
 

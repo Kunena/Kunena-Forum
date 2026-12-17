@@ -26,7 +26,6 @@ class FeedDisabledStatusTest extends UnitTestCase
         return [
             'category feed controller' => ['src/site/src/Controller/Application/Category/Feed/CategoryDisplay.php'],
             'topics feed controller'   => ['src/site/src/Controller/Application/Topics/Feed/TopicsDisplay.php'],
-            'category feed view'       => ['src/site/src/View/Category/HtmlViewFeed.php'],
         ];
     }
 

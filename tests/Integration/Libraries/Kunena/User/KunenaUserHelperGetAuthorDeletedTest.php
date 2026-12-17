@@ -91,7 +91,6 @@ class KunenaUserHelperGetAuthorDeletedTest extends IntegrationTestCase implement
             'names'     => $this->replace(KunenaUserName::class, 'displayNames', []),
             'field'     => $this->replace(KunenaUserName::class, 'displayNameField', null),
         ];
-
     }
 
     protected function tearDown(): void

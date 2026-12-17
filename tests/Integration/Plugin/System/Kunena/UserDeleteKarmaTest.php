@@ -144,7 +144,6 @@ class UserDeleteKarmaTest extends IntegrationTestCase implements DBTestInterface
                 $this->userColumns[] = $column;
             }
         }
-
     }
 
     protected function tearDown(): void

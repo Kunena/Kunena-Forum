@@ -44,25 +44,25 @@ $config = KunenaFactory::getConfig();
                 <li>
                     <b><?php echo Text::_('COM_KUNENA_ACCESS_ALLOWED'); ?></b> <?php echo Text::_('COM_KUNENA_ACCESS_ALLOWED_CREATETOPIC'); ?>
                 </li>
-            <?php } else { ?>
+                    <?php } else { ?>
                 <li>
                     <b><?php echo Text::_('COM_KUNENA_ACCESS_NOTALLOWED'); ?></b> <?php echo Text::_('COM_KUNENA_ACCESS_ALLOWED_CREATETOPIC'); ?>
                 </li>
-            <?php }
+                    <?php }
 
                     if ($topic->isAuthorised('reply', KunenaUserHelper::getMyself())) { ?>
                 <li>
                     <b><?php echo Text::_('COM_KUNENA_ACCESS_ALLOWED'); ?></b> <?php echo Text::_('COM_KUNENA_ACCESS_ALLOWED_REPLY'); ?>
                 </li>
-            <?php } else { ?>
+                    <?php } else { ?>
                 <li>
                     <b><?php echo Text::_('COM_KUNENA_ACCESS_NOTALLOWED'); ?></b> <?php echo Text::_('COM_KUNENA_ACCESS_ALLOWED_REPLY'); ?>
                 </li>
-                <?php }
+                    <?php }
 
                     if ($topic->isAuthorised('edit') || $topic->isAuthorised('reply')) {
                         if ($config->imageUpload == '') {
-                ?>
+                            ?>
                     <li>
                         <b><?php echo Text::_('COM_KUNENA_ACCESS_NOTALLOWED'); ?></b> <?php echo Text::_('COM_KUNENA_ACCESS_ALLOWED_IMAGE_ADDATTACH'); ?>
                     </li> <?php
@@ -120,34 +120,34 @@ $config = KunenaFactory::getConfig();
                     <li>
                         <b><?php echo Text::_('COM_KUNENA_ACCESS_NOTALLOWED'); ?></b> <?php echo Text::_('COM_KUNENA_ACCESS_ALLOWED_EDITPOST'); ?>
                     </li>
-                    <?php
+                                    <?php
                         } elseif ($config->userEdit == 4 && $topic->getFirstPostAuthor()->userid != KunenaUserHelper::getMyself()->userid) {
                             if (KunenaUserHelper::getMyself()->isAdmin()) {
-                    ?>
+                                ?>
                         <li>
                             <b><?php echo Text::_('COM_KUNENA_ACCESS_ALLOWED'); ?></b> <?php echo Text::_('COM_KUNENA_ACCESS_ALLOWED_EDITPOST'); ?>
                         </li>
-                    <?php
+                                        <?php
                             } else {
-                    ?>
+                                ?>
                         <li>
                             <b><?php echo Text::_('COM_KUNENA_ACCESS_NOTALLOWED'); ?></b> <?php echo Text::_('COM_KUNENA_ACCESS_ALLOWED_EDITPOST'); ?>
                         </li>
-                    <?php
+                                        <?php
                             }
                         } else {
-                    ?>
+                            ?>
                     <li>
                         <b><?php echo Text::_('COM_KUNENA_ACCESS_ALLOWED'); ?></b> <?php echo Text::_('COM_KUNENA_ACCESS_ALLOWED_EDITPOST'); ?>
                     </li>
-                <?php
+                                    <?php
                         }
                     } else { ?>
                 <li>
                     <b><?php echo Text::_('COM_KUNENA_ACCESS_NOTALLOWED'); ?></b> <?php echo Text::_('COM_KUNENA_ACCESS_ALLOWED_EDITPOST'); ?>
                 </li>
-            <?php }
-            ?>
+                    <?php }
+                    ?>
             </ul>
         </div>
     </div>

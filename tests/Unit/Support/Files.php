@@ -11,6 +11,7 @@
  **/
 
 namespace Kunena\Tests\Unit\Support;
+
 use RuntimeException;
 
 /**

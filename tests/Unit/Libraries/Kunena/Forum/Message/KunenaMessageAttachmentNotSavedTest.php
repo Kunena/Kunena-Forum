@@ -65,14 +65,16 @@ class KunenaMessageAttachmentNotSavedTest extends UnitTestCase
         $message = $this->createPartialMock(KunenaMessage::class, ['getCategory']);
         $message->expects($this->once())->method('getCategory')->willReturn($category);
 
-        foreach ([
+        foreach (
+            [
             'id'               => 10,
             'message'          => 'See [attachment:1]photo.jpg[/attachment]',
             '_config'          => self::bare(KunenaConfig::class, ['config' => ['attachmentLimit' => 0]]),
             '_topic'           => $topic,
             '_attachments_add' => [1 => $attachment],
             '_attachments_del' => [],
-        ] as $name => $value) {
+            ] as $name => $value
+        ) {
             (new ReflectionProperty(KunenaMessage::class, $name))->setValue($message, $value);
         }
 

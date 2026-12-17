@@ -1,7 +1,5 @@
 <?php
 
-use Joomla\CMS\Language\Text;
-use Kunena\Forum\Libraries\User\KunenaUserIgnore;
 /**
  * Kunena Component
  *
@@ -12,6 +10,9 @@ use Kunena\Forum\Libraries\User\KunenaUserIgnore;
  * @license         https://www.gnu.org/copyleft/gpl.html GNU/GPL
  * @link            https://www.kunena.org
  **/
+
+use Joomla\CMS\Language\Text;
+use Kunena\Forum\Libraries\User\KunenaUserIgnore;
 
 defined('_JEXEC') or die();
 

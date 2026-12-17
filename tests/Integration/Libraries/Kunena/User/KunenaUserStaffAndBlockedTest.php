@@ -196,6 +196,6 @@ class KunenaUserStaffAndBlockedTest extends IntegrationTestCase implements DBTes
             $this->replace(\Kunena\Forum\Libraries\Integration\KunenaProfile::class, 'instance', $savedProfile);
         }
 
-        $this->assertSame([self::MEMBER],array_map(static fn ($row) => (int) $row->targetuserid, $statistics->topThanks));
+        $this->assertSame([self::MEMBER], array_map(static fn ($row) => (int) $row->targetuserid, $statistics->topThanks));
     }
 }

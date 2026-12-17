@@ -34,7 +34,8 @@ class KunenaObsoleteFilesTest extends UnitTestCase
 
         $this->root = sys_get_temp_dir() . '/kunena-obsolete-' . bin2hex(random_bytes(4));
 
-        foreach ([
+        foreach (
+            [
             'media/kunena/kunena/core/images/spacer.gif',
             'media/kunena/kunena/core/images/icons/top_arrow.gif',
             'media/kunena/ranks/rank1.gif',
@@ -42,7 +43,8 @@ class KunenaObsoleteFilesTest extends UnitTestCase
             'media/kunena/ranks/rank1.svg',
             'administrator/components/com_kunena/media/css/dashboard.css',
             'media/kunena/core/css/kunena.css',
-        ] as $file) {
+            ] as $file
+        ) {
             @mkdir(\dirname($this->root . '/' . $file), 0777, true);
             file_put_contents($this->root . '/' . $file, 'x');
         }

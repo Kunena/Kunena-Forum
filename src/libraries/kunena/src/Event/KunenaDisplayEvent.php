@@ -74,7 +74,7 @@ class KunenaDisplayEvent extends AbstractImmutableEvent
      * @return  Object
      * @since   7.0.0
      */
-    public function getView(): Object
+    public function getView(): object
     {
         return $this->arguments['view'];
     }
@@ -113,7 +113,7 @@ class KunenaDisplayEvent extends AbstractImmutableEvent
      * @return  Object
      * @since   7.0.0
      */
-    protected function onSetView(Object $value): Object
+    protected function onSetView(object $value): object
     {
         return $value;
     }
@@ -155,7 +155,7 @@ class KunenaDisplayEvent extends AbstractImmutableEvent
      *
      * @since   7.0.0
      */
-    public function setView(Object $view)
+    public function setView(object $view)
     {
         return $this->setArgument('view', $view);
     }

@@ -38,12 +38,12 @@ $topicPages      = $topic->getPagination(null, KunenaConfig::getInstance()->mess
 <tr class="category<?php echo $this->escape($category->class_sfx) . $txt; ?>">
     <?php
     if ($topic->unread) :
-    ?>
+        ?>
         <th scope="row" class="d-none d-md-table-cell topic-item-unread">
             <?php echo $this->getTopicLink($topic, 'unread', $topic->getIcon($topic->getCategory()->iconset), $topic->subject, null, $category, true, true); ?>
         </th>
     <?php else :
-    ?>
+        ?>
         <th scope="row" class="d-none d-md-table-cell">
             <?php echo $this->getTopicLink($topic, $this->message, $topic->getIcon($topic->getCategory()->iconset), $topic->subject, null, $category, true, false); ?>
         </th>
@@ -75,22 +75,22 @@ $topicPages      = $topic->getPagination(null, KunenaConfig::getInstance()->mess
         </div>
         <div class="float-end">
             <?php if ($userTopic->favorite) :
-            ?>
+                ?>
                 <span <?php echo KunenaTemplate::getInstance()->tooltips(true); ?> data-bs-toggle="tooltip" title="<?php echo Text::_('COM_KUNENA_FAVORITE'); ?>"><?php echo KunenaIcons::star(); ?></span>
             <?php endif; ?>
 
             <?php if ($userTopic->posts) :
-            ?>
+                ?>
                 <span <?php echo KunenaTemplate::getInstance()->tooltips(true); ?> data-bs-toggle="tooltip" title="<?php echo Text::_('COM_KUNENA_MYPOSTS'); ?>"><?php echo KunenaIcons::flag(); ?></span>
             <?php endif; ?>
 
             <?php if ($topic->attachments) :
-            ?>
+                ?>
                 <span <?php echo KunenaTemplate::getInstance()->tooltips(true); ?> data-bs-toggle="tooltip" title="<?php echo Text::_('COM_KUNENA_ATTACH'); ?>"><?php echo KunenaIcons::attach(); ?></span>
             <?php endif; ?>
 
             <?php if ($topic->poll_id && $category->allowPolls) :
-            ?>
+                ?>
                 <span <?php echo KunenaTemplate::getInstance()->tooltips(true); ?> data-bs-toggle="tooltip" title="<?php echo Text::_('COM_KUNENA_ADMIN_POLLS'); ?>"><?php echo KunenaIcons::poll(); ?></span>
             <?php endif; ?>
         </div>
@@ -100,14 +100,14 @@ $topicPages      = $topic->getPagination(null, KunenaConfig::getInstance()->mess
             <br />
             <?php echo Text::_('COM_KUNENA_TOPIC_STARTED_ON') ?>
             <?php if ($config->postDateFormat != 'none') :
-            ?>
+                ?>
                 <?php echo $topic->getFirstPostTime()->toKunena('config_postDateFormat'); ?>,
             <?php endif; ?>
             <?php echo Text::_('COM_KUNENA_BY') ?>
             <?php echo $topic->getAuthor()->getLink(null, Text::sprintf('COM_KUNENA_VIEW_USER_LINK_TITLE', $topic->getFirstPostAuthor()->getName()), '', '', KunenaTemplate::getInstance()->tooltips(), $category->id); ?>
             <div class="float-end">
                 <?php if ($topic->locked != 0) :
-                ?>
+                    ?>
                     <?php echo $this->subLayout('Widget/Lock')->set('topic', $topic); ?>
                 <?php endif; ?>
             </div>
@@ -117,7 +117,7 @@ $topicPages      = $topic->getPagination(null, KunenaConfig::getInstance()->mess
             <?php echo $this->getTopicLink($topic, 'last', Text::_('COM_KUNENA_GEN_LAST_POST'), null, null, $category, false, true); ?>
             <?php
             if ($config->postDateFormat != 'none') :
-            ?>
+                ?>
                 <?php echo $topic->getLastPostTime()->toKunena('config_postDateFormat'); ?> <br>
             <?php endif; ?>
             <?php echo Text::_('COM_KUNENA_BY') . ' ' . $topic->getLastPostAuthor()->getLink(null, null, '', '', null, $category->id); ?>
@@ -136,16 +136,16 @@ $topicPages      = $topic->getPagination(null, KunenaConfig::getInstance()->mess
     <td class="d-none d-md-table-cell">
         <div class="row">
             <?php if ($config->avatarOnCategory) :
-            ?>
+                ?>
                 <div class="col-6 col-md-3">
                     <?php // The avatar is the one of the last poster: the link goes to him (it went to the author of the listed post). ?>
                     <?php echo $topic->getLastPostAuthor()->getLink($avatar, Text::sprintf('COM_KUNENA_VIEW_USER_LINK_TITLE', $topic->getLastPostAuthor()->getName()), '', '', KunenaTemplate::getInstance()->tooltips(), $category->id, $config->avatarEdit); ?>
                 </div>
                 <div class="col-6 col-md-9">
-                <?php else :
+            <?php else :
                 ?>
                     <div class="col-md-12">
-                    <?php endif; ?>
+            <?php endif; ?>
                     <span class="lastpostlink"><?php echo $this->getTopicLink($topic, 'last', Text::_('COM_KUNENA_GEN_LAST_POST'), null, KunenaTemplate::getInstance()->tooltips(), $category, false, true); ?>
                         <?php echo ' ' . Text::_('COM_KUNENA_BY') . ' ' . $topic->getLastPostAuthor()->getLink(null, Text::sprintf('COM_KUNENA_VIEW_USER_LINK_TITLE', $topic->getLastPostAuthor()->getName()), '', '', KunenaTemplate::getInstance()->tooltips(), $category->id); ?>
                     </span>
@@ -156,7 +156,7 @@ $topicPages      = $topic->getPagination(null, KunenaConfig::getInstance()->mess
     </td>
 
     <?php if (!empty($this->checkbox)) :
-    ?>
+        ?>
         <td class="center">
             <label>
                 <input class="kcheck" type="checkbox" name="posts[<?php echo $message->id; ?>]" value="1"

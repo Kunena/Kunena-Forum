@@ -28,7 +28,7 @@ if (empty($this->results)) {
 </h2>
 
 <?php if ($this->error) :
-?>
+    ?>
     <div class="alert alert-danger" role="alert">
         <?php echo $this->error; ?>
     </div>

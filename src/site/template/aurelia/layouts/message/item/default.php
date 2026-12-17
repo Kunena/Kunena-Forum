@@ -52,8 +52,8 @@ $list = [];
         <?php echo KunenaIcons::clock(); ?>
         <?php echo $message->getTime()->toSpan('config_postDateFormat', 'config_postDateFormatHover'); ?>
         <?php if ($message->modified_time) :
-        ?> - <?php echo KunenaIcons::edit() . ' ' . $message->getModifiedTime()->toSpan('config_postDateFormat', 'config_postDateFormatHover');
-            endif; ?>
+            ?> - <?php echo KunenaIcons::edit() . ' ' . $message->getModifiedTime()->toSpan('config_postDateFormat', 'config_postDateFormatHover');
+        endif; ?>
         <a href="#<?php echo $this->message->id; ?>" id="<?php echo $this->message->id; ?>" rel="canonical">#<?php echo $this->getNumlink($this->location); ?></a>
         <span class="kmsg-author-phone d-flex d-sm-none align-items-center gap-2 mt-1">
             <?php if ($avatar) : ?>
@@ -151,7 +151,7 @@ $list = [];
         $datehover = 'data-bs-toggle="tooltip" title="' . KunenaDate::getInstance($message->modified_time)->toKunena('config_postDateFormatHover') . '"';
         $dateshown = KunenaDate::getInstance($message->modified_time)->toKunena('config_postDateFormat') . ' ';
     }
-?>
+    ?>
     <div class="alert alert-info d-none d-sm-block" <?php echo $datehover ?>>
         <?php echo Text::sprintf('COM_KUNENA_EDITING_LASTEDIT_ON_BY', $dateshown, $message->getModifier()->getLink(null, null, '', '', null, $this->category->id)); ?>
         <?php if ($message->modified_reason) {

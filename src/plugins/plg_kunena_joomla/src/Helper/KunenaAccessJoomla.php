@@ -605,9 +605,8 @@ class KunenaAccessJoomla extends KunenaAccessAbstract
                 if (\in_array($category->access, $accesslevels)) {
                     $catlist[$category->id] = $category->id;
                 }
-            }
-            // Check against Joomla user group
-            elseif ($category->accesstype == 'joomla.group') {
+            } elseif ($category->accesstype == 'joomla.group') {
+                // Check against Joomla user group
                 $pubAccess   = \in_array($category->pubAccess, $category->pubRecurse ? $groups_r : $groups);
                 // No secondary group when it is none or the primary group (the hint of the form: the same group disables it), as
                 // getCategoryAccess() and authoriseUsers() take it: "Registered only" with the same secondary group and its default

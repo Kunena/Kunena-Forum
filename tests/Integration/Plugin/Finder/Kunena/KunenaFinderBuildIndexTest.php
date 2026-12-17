@@ -79,7 +79,7 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
         }
 
         spl_autoload_register(static function ($class) use ($root) {
-            if (strpos($class, 'Nbbc\\') === 0&& is_file($file = $root . '/src/libraries/kunena/External/Nbbc/src/' . substr($class, 5) . '.php')) {
+            if (strpos($class, 'Nbbc\\') === 0 && is_file($file = $root . '/src/libraries/kunena/External/Nbbc/src/' . substr($class, 5) . '.php')) {
                 require_once $file;
             }
         });

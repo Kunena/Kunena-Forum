@@ -149,9 +149,8 @@ use Joomla\CMS\HTML\HTMLHelper;
             } else {
                 echo '<ul class="dropdown-menu" style="left:0;top:40px;">';
             }
-        }
-        // The next item is shallower.
-        elseif ($item->shallower) {
+        } elseif ($item->shallower) {
+            // The next item is shallower.
             echo '</li>';
             $nlevel = $item->level;
 
@@ -165,9 +164,8 @@ use Joomla\CMS\HTML\HTMLHelper;
                 echo '</ul></li>';
                 $extrastyle = '';
             }
-        }
-        // The next item is on the same level.
-        else {
+        } else {
+            // The next item is on the same level.
             echo '</li>';
         }
 

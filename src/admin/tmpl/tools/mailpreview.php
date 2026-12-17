@@ -87,12 +87,11 @@ $languageName = $data['languages'][$data['language']] ?? $data['language'];
             <h3 id="kd-mails-subject" class="kd-panel__title"><?php echo $this->escape($rendered['subject']) ?></h3>
 
             <p class="kd-form__label mt-3"><?php echo Text::_('COM_KUNENA_TOOLS_MAILS_TEXT') ?></p>
-            <?php // The addresses are links, as mail programs show them (the link to unsubscribe can be tried). ?>
-            <pre class="kd-mail-text"><?php echo preg_replace(
-                '#https?://[^\s<]+#',
-                '<a href="$0" target="_blank" rel="noopener">$0</a>',
-                $this->escape($rendered['body'])
-            ) ?></pre>
+            <?php
+            // The addresses are links, as mail programs show them (the link to unsubscribe can be tried).
+            $mailText = preg_replace('#https?://[^\s<]+#', '<a href="$0" target="_blank" rel="noopener">$0</a>', $this->escape($rendered['body']));
+            ?>
+            <pre class="kd-mail-text"><?php echo $mailText ?></pre>
 
             <?php if (trim($rendered['html']) !== '') : ?>
                 <p class="kd-form__label mt-3"><?php echo Text::_('COM_KUNENA_TOOLS_MAILS_HTML') ?></p>

@@ -112,7 +112,7 @@ $fullactions     = $this->ktemplate->params->get('fullactions');
 ) : ?>
                 <div class="btn-group">
                     <button type="button" class="btn border" data-bs-toggle="dropdown" aria-expanded="false">
-                        <?php echo KunenaIcons::pencil(); ?><?php echo Text::_('COM_KUNENA_TOPIC_ACTIONS_LABEL_ACTION') ?>
+                                                                                        <?php echo KunenaIcons::pencil(); ?><?php echo Text::_('COM_KUNENA_TOPIC_ACTIONS_LABEL_ACTION') ?>
                     </button>
                     <button type="button" class="btn border dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false"
                             tabindex="-1" aria-hidden="true"></button>

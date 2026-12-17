@@ -14,7 +14,6 @@ namespace Kunena\Forum\Libraries\Version;
 
 \defined('_JEXEC') or die();
 
-use Exception;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
@@ -168,13 +167,4 @@ class KunenaVersion
 
         return '';
     }
-}
-
-/**
- * Class KunenaVersionException
- *
- * @since   Kunena 6.0
- */
-class KunenaVersionException extends Exception
-{
 }

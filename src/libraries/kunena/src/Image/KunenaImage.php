@@ -310,6 +310,5 @@ class KunenaImage extends Image
         $this->handle = $handle;
 
         return $this;
-
     }
 }

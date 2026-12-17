@@ -614,7 +614,6 @@ class TopicsModel extends KunenaModel
                 Factory::getApplication()->getDocument()->getType() == 'feed'
                 && \is_array($this->config->rssExcludedCategories) && $this->config->rssExcludedCategories[0] != 0
             ) {
-
                 if (\in_array($catid, $this->config->rssExcludedCategories)) {
                     $latestCategory   = $this->config->rssExcludedCategories;
                     $latestCategoryIn = 0;

@@ -82,7 +82,7 @@ $suspects = $this->tool['suspects'];
                                 <a href="<?php echo $this->escape($link) ?>" target="_blank" rel="noopener"><?php echo $this->escape($row['subject']) ?></a>
                                 <br><span class="kd-form__hint">
                                     <?php echo HTMLHelper::_('date', (int) $row['time'], Text::_('DATE_FORMAT_LC2')) ?>
-                                    <?php if ($row['ip']) : ?> · <code><?php echo $this->escape($row['ip']) ?></code><?php endif ?>
+                                    <?php echo $row['ip'] ? ' · <code>' . $this->escape($row['ip']) . '</code>' : ''; ?>
                                 </span>
                             </th>
                             <td>

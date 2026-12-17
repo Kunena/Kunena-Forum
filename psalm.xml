@@ -132,7 +132,6 @@
                 <file name="src/admin/src/Controller/ToolsController.php" />
                 <!-- The raw views answer in JSON too; the tweet is the HTML which renderTweet() builds for the page. -->
                 <file name="src/site/src/Controllers/MiscController.php" />
-                <file name="src/site/src/View/Category/view.raw.php" />
                 <!-- The plain-text body of the notification e-mails (the else of plainEmail): not HTML; the HTML branch of these
                      files escapes the names. -->
                 <file name="src/site/template/aurelia/layouts/email/subscription/default.php" />

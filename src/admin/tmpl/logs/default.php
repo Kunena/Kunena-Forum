@@ -141,7 +141,7 @@ $listDirn  = $this->escape($this->state->get('list.direction'));
                         $i = 0;
                         foreach ($this->items as $item) :
                             $date = new KunenaDate($item->time);
-                        ?>
+                            ?>
                             <tr>
                                 <th class="w-1 text-center">
                                     <?php echo !$this->group ? $this->escape($item->id) : (int) $item->count; ?>
@@ -186,7 +186,7 @@ $listDirn  = $this->escape($this->state->get('list.direction'));
                                     </td>
                                 <?php endif; ?>
                             </tr>
-                        <?php
+                            <?php
                             $i++;
                         endforeach; ?>
                     </tbody>

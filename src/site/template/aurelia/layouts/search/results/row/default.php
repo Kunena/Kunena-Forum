@@ -40,9 +40,8 @@ $searchwords          = (array) ($this->searchwords ?? []);
         </ul>
     </div>
     <div class="col-md-10">
-        <small class="text-muted float-end d-none d-sm-inline-block mb-1"> <?php echo KunenaIcons::clock(); ?> <?php echo $message->getTime()->toSpan(); ?><?php if ($message->modified_time) : ?> - <?php echo KunenaIcons::edit() . ' ' . $message->getModifiedTime()->toSpan(); ?>
-        <?php endif; ?></small>
-        <div class="badger-left badger-info <?php if ($message->getAuthor()->isModerator()) : ?> badger-moderator <?php endif; ?> message-<?php echo $message->getState(); ?> khistory">
+        <small class="text-muted float-end d-none d-sm-inline-block mb-1"> <?php echo KunenaIcons::clock(); ?> <?php echo $message->getTime()->toSpan(); ?><?php echo $message->modified_time ? ' - ' . KunenaIcons::edit() . ' ' . $message->getModifiedTime()->toSpan() : ''; ?></small>
+        <div class="badger-left badger-info <?php echo $message->getAuthor()->isModerator() ? ' badger-moderator ' : ''; ?> message-<?php echo $message->getState(); ?> khistory">
             <div class="mykmsg-header alert alert-secondary">
                 <?php
                 $title   = KunenaMessage::getInstance()->getsubstr($this->escape($message->subject), 0, $subjectlengthmessage);

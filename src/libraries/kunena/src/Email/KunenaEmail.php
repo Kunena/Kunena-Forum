@@ -15,7 +15,6 @@ namespace Kunena\Forum\Libraries\Email;
 
 \defined('_JEXEC') or die();
 
-use ErrorException;
 use Exception;
 use Joomla\CMS\Log\Log;
 use Joomla\CMS\Mail\Mail;
@@ -46,7 +45,7 @@ abstract class KunenaEmail
      *
      * @since   Kunena 6.0
      */
-    public static function on_mail_error(int $errno, string $errstr, string $errfile, string $errline): bool
+    public static function onMailError(int $errno, string $errstr, string $errfile, string $errline): bool
     {
         if (strpos($errstr, "mail(): Failed to connect to mail server") !== false) {
             static::$mailer_error_status = new MailerBrokenException(
@@ -151,21 +150,5 @@ abstract class KunenaEmail
         }
 
         return $success;
-    }
-}
-
-/**
- * @since   Kunena 5.1.15
- */
-class MailerBrokenException extends ErrorException
-{
-    /**
-     * @return  string
-     *
-     * @since   Kunena 5.1.15
-     */
-    public function errorMessage(): string
-    {
-        return "{$this->code} - {$this->message}\n at: {$this->file}:{$this->line}";
     }
 }

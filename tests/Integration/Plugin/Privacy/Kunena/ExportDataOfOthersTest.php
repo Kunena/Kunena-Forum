@@ -132,10 +132,12 @@ class ExportDataOfOthersTest extends IntegrationTestCase implements DBTestInterf
     {
         // A private message of his to 7; and a notification of 7 about his reply (7 subscribed to the topic).
         // Not with insertRows(): the helper of the tests would empty the table before the next test, after it was dropped.
-        foreach ([
+        foreach (
+            [
             ['user_id' => self::OTHER, 'sender_id' => self::USER, 'type' => 'message', 'subject' => 'Hello', 'body' => 'Hi'],
             ['user_id' => self::OTHER, 'sender_id' => self::USER, 'type' => 'subscription', 'subject' => 'A topic of 7', 'body' => '', 'read_time' => 1234],
-        ] as $row) {
+            ] as $row
+        ) {
             $row = (object) $row;
             $this->getDBDriver()->insertObject('#__kunena_inbox', $row);
         }

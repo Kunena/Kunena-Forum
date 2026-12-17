@@ -32,5 +32,4 @@ class CreditsModel extends ListModel
      * @since  Kunena 8.0
      */
     protected $option = 'com_kunena';
-
 }

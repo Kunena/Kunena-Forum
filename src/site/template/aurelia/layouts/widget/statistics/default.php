@@ -28,12 +28,12 @@ use Kunena\Forum\Libraries\Icons\KunenaIcons;
     </div>
     <h2 class="card-header">
         <?php if ($this->statisticsUrl) :
-        ?>
+            ?>
             <a href="<?php echo $this->statisticsUrl; ?>">
                 <?php echo Text::_('COM_KUNENA_STATISTICS'); ?>
             </a>
         <?php else :
-        ?>
+            ?>
             <?php echo Text::_('COM_KUNENA_STATISTICS'); ?>
         <?php endif; ?>
     </h2>

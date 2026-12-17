@@ -38,10 +38,6 @@ class NamesEscapedOnceTest extends UnitTestCase
                 'src/site/src/Controller/Application/Category/Feed/CategoryDisplay.php',
                 "KunenaFactory::getUser(\$topic->last_post_userid)->getName(\$topic->last_post_guest_name, false))",
             ],
-            'the last author in the older feed view' => [
-                'src/site/src/View/Category/HtmlViewFeed.php',
-                "KunenaFactory::getUser(\$topic->last_post_userid)->getName(\$topic->last_post_guest_name, false))",
-            ],
         ];
     }
 

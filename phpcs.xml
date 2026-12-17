@@ -31,10 +31,12 @@
         <exclude name="PSR2.Methods.MethodDeclaration.Underscore"/>
     </rule>
 
-    <!-- The installer scripts: Joomla looks for the class <element>InstallerScript, in no namespace. -->
+    <!-- The installer scripts: Joomla looks for the class <element>InstallerScript, in no namespace. KunenaAdminTemplate of
+         the backend is loaded by KunenaFactory::getAdminTemplate() (require_once), under that name. -->
     <rule ref="PSR1.Classes.ClassDeclaration.MissingNamespace">
         <exclude-pattern>*/script.php</exclude-pattern>
         <exclude-pattern>*/install.script.php</exclude-pattern>
+        <exclude-pattern>src/admin/tmpl/template.php</exclude-pattern>
     </rule>
     <rule ref="Squiz.Classes.ValidClassName.NotPascalCase">
         <exclude-pattern>*/script.php</exclude-pattern>

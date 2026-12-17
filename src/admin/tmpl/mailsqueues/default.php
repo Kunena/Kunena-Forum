@@ -98,7 +98,8 @@ $listDirn  = $this->escape($this->state->get('list.direction'));
                                         <?php echo $row->send ? '<span class="badge bg-success">' . Text::_('JYES') . '</span>' : '<span class="badge bg-secondary">' . Text::_('JNO') . '</span>'; ?>
                                     </td>
                                 </tr>
-                            <?php $i++; endforeach; ?>
+                                <?php $i++; ?>
+                            <?php endforeach; ?>
                         </tbody>
                     </table>
                 <?php echo $this->pagination->getListFooter(); ?>

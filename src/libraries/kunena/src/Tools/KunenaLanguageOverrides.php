@@ -121,8 +121,10 @@ class KunenaLanguageOverrides
             $files = array_merge($files, glob($folder . '/en-GB/*.ini') ?: []);
         }
 
-        foreach ([JPATH_SITE . '/language/en-GB', JPATH_ADMINISTRATOR . '/language/en-GB', JPATH_PLUGINS . '/*/*/language/en-GB',
-            JPATH_SITE . '/modules/*/language/en-GB', JPATH_ADMINISTRATOR . '/modules/*/language/en-GB'] as $pattern) {
+        foreach (
+            [JPATH_SITE . '/language/en-GB', JPATH_ADMINISTRATOR . '/language/en-GB', JPATH_PLUGINS . '/*/*/language/en-GB',
+            JPATH_SITE . '/modules/*/language/en-GB', JPATH_ADMINISTRATOR . '/modules/*/language/en-GB'] as $pattern
+        ) {
             foreach (glob($pattern . '/*.ini') ?: [] as $file) {
                 if (stripos(basename($file), 'kunena') !== false) {
                     $files[] = $file;
@@ -180,8 +182,10 @@ class KunenaLanguageOverrides
         foreach ($values as $value) {
             $parts = explode('|', (string) $value);
 
-            if (\count($parts) !== 3 || !\in_array($parts[0], self::CLIENTS, true) || !preg_match('/^[a-z]{2,3}-[A-Z]{2}$/', $parts[1])
-                || !preg_match('/^[A-Z0-9_.\-]+$/', $parts[2]) || !self::isKunena($parts[2])) {
+            if (
+                \count($parts) !== 3 || !\in_array($parts[0], self::CLIENTS, true) || !preg_match('/^[a-z]{2,3}-[A-Z]{2}$/', $parts[1])
+                || !preg_match('/^[A-Z0-9_.\-]+$/', $parts[2]) || !self::isKunena($parts[2])
+            ) {
                 continue;
             }
 

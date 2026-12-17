@@ -34,7 +34,8 @@ class FormFieldLabelsTest extends UnitTestCase
     {
         $forms = [];
 
-        foreach ([
+        foreach (
+            [
             'src/admin/tmpl/category/edit.php',
             'src/admin/tmpl/rank/edit.php',
             'src/admin/tmpl/smiley/edit.php',
@@ -42,7 +43,8 @@ class FormFieldLabelsTest extends UnitTestCase
             'src/admin/tmpl/template/editcss.php',
             'src/admin/tmpl/template/editscss.php',
             'src/site/template/aurelia/layouts/category/manage/default.php',
-        ] as $file) {
+            ] as $file
+        ) {
             $forms[basename(\dirname($file)) . '/' . basename($file)] = [$file];
         }
 

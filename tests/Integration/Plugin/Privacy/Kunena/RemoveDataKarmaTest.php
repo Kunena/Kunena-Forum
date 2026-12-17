@@ -52,7 +52,6 @@ class RemoveDataKarmaTest extends IntegrationTestCase implements DBTestInterface
 
         $this->savedContainer = Factory::$container;
         Factory::$container   = $container;
-
     }
 
     protected function tearDown(): void

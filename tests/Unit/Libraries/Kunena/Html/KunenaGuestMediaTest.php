@@ -204,13 +204,14 @@ class KunenaGuestMediaTest extends UnitTestCase
     {
         $this->assertTrue(class_exists(KunenaApi::class));
 
-        foreach ([
+        foreach (
+            [
             'src/libraries/kunena/src/Api/KunenaApi.php',
             'src/site/src/Controller/Application/Category/Feed/CategoryDisplay.php',
             'src/site/src/Controller/Application/Topics/Feed/TopicsDisplay.php',
             'src/site/src/Controller/Topic/History/TopicHistoryDisplay.php',
-            'src/site/src/View/Category/HtmlViewFeed.php',
-        ] as $file) {
+            ] as $file
+        ) {
             $this->assertStringContainsString('KunenaGuestMedia::remove(', Files::read($file), $file);
         }
     }

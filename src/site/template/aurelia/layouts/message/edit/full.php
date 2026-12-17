@@ -65,13 +65,13 @@ if ($me->canDoCaptcha() && KunenaConfig::getInstance()->quickReply) {
         <input type="hidden" name="catid" value="<?php echo $category->displayField('id'); ?>" />
         <?php
         if (!$config->allowChangeSubject) :
-        ?>
+            ?>
             <?php // The subject of the post which is answered (the last one): the one of the first post of the page renamed the topic back. ?>
             <input type="hidden" name="subject" value="<?php echo $this->escape($replyTo->subject); ?>" />
         <?php endif; ?>
         <?php
         if ($me->exists()) :
-        ?>
+            ?>
             <input type="hidden" id="kurl_users" name="kurl_users" value="<?php echo KunenaRoute::_('index.php?option=com_kunena&view=user&layout=listmention&format=raw') ?>" />
         <?php endif; ?>
         <?php echo HTMLHelper::_('form.token'); ?>
@@ -84,7 +84,7 @@ if ($me->canDoCaptcha() && KunenaConfig::getInstance()->quickReply) {
 
         <div class="card-body">
             <?php if (!$me->exists()) :
-            ?>
+                ?>
                 <div class="mb-3">
                     <label class="form-label" for="authorname">
                         <?php echo Text::_('COM_KUNENA_GEN_NAME'); ?>:
@@ -94,7 +94,7 @@ if ($me->canDoCaptcha() && KunenaConfig::getInstance()->quickReply) {
             <?php endif; ?>
 
             <?php if ($config->askEmail && !$me->exists()) :
-            ?>
+                ?>
                 <div class="mb-3">
                     <label class="form-label" for="email">
                         <?php echo $config->showEmail == '0' ? Text::_('COM_KUNENA_POST_EMAIL_NEVER') : Text::_('COM_KUNENA_POST_EMAIL_REGISTERED'); ?>
@@ -124,19 +124,19 @@ if ($me->canDoCaptcha() && KunenaConfig::getInstance()->quickReply) {
             <?php endif; ?>
             <?php // Not for a member who follows the topic already (as the form of a reply): an empty box did not end his subscription. ?>
             <?php if ($topic->isAuthorised('subscribe') && !$topic->getUserTopic()->subscribed) :
-            ?>
+                ?>
                 <div class="mb-2">
                     <div class="form-check">
                         <input class="form-check-input" type="checkbox" name="subscribeMe" id="subscribeMe<?php echo (int) $message->id; ?>" value="1" <?php if (($config->subscriptionsChecked == 1 && $me->canSubscribe != 0) || ($config->subscriptionsChecked == 0 && $me->canSubscribe == 1) || $category->getSubscribed($me->userid)) {
                                                                                                                                             echo 'checked="checked"';
-                                                                                                                                        } ?> />
+                                                                                                          } ?> />
                         <label class="form-check-label" for="subscribeMe<?php echo (int) $message->id; ?>"><?php echo Text::_('COM_KUNENA_POST_NOTIFIED'); ?></label>
                     </div>
                 </div>
             <?php endif; ?>
             <?php
             if ($me->exists() && $category->allowAnonymous) :
-            ?>
+                ?>
                 <div class="mb-2">
                     <div class="form-check">
                         <input type="checkbox" id="kanonymous<?php echo $message->displayField('id'); ?>" name="anonymous" value="1" class="form-check-input"
@@ -154,7 +154,7 @@ if ($me->canDoCaptcha() && KunenaConfig::getInstance()->quickReply) {
         <div class="card-footer d-flex flex-wrap align-items-center gap-2">
             <small class="text-muted me-auto"><?php echo Text::_('COM_KUNENA_QMESSAGE_NOTE'); ?></small>
             <input type="submit" class="btn btn-outline-primary border kreply-submit" name="Submit" value="<?php echo Text::_('COM_KUNENA_SUBMIT'); ?>" data-bs-toggle="tooltip" title="<?php echo Text::_('COM_KUNENA_EDITOR_HELPLINE_SUBMIT');
-                                                                                                                                                                                        ?>" />
+            ?>" />
             <?php // Cancel empties the editor (its reset) and forgets the text which was kept for the form (form-recover.js). ?>
             <input type="reset" name="reset" class="btn btn-outline-primary border" value="<?php echo ' ' . Text::_('COM_KUNENA_CANCEL') . ' '; ?>" data-bs-toggle="tooltip" title="<?php echo Text::_('COM_KUNENA_EDITOR_HELPLINE_CANCEL'); ?>" />
         </div>

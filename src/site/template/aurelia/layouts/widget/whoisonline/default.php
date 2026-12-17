@@ -28,12 +28,12 @@ use Kunena\Forum\Libraries\Template\KunenaTemplate;
     </div>
     <h2 class="card-header">
         <?php if ($this->usersUrl) :
-        ?>
+            ?>
             <a href="<?php echo $this->usersUrl; ?>">
                 <?php echo Text::_('COM_KUNENA_MEMBERS'); ?>
             </a>
         <?php else :
-        ?>
+            ?>
             <?php echo Text::_('COM_KUNENA_MEMBERS'); ?>
         <?php endif; ?>
     </h2>
@@ -61,16 +61,16 @@ use Kunena\Forum\Libraries\Template\KunenaTemplate;
                             $direction = $template->params->get('whoisonlineName');
 
                             if ($direction == 'both') :
-                            ?>
+                                ?>
                                 <li><?php echo $this->setLayout('both'); ?></li>
-                            <?php
+                                <?php
                             elseif ($direction == 'avatar') :
-                            ?>
+                                ?>
                                 <li><?php echo $this->setLayout('avatar'); ?></li>
                             <?php else :
-                            ?>
+                                ?>
                                 <li><?php echo $this->setLayout('name'); ?></li>
-                            <?php
+                                <?php
                             endif;
                             ?>
 

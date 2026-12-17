@@ -139,7 +139,7 @@ abstract class KunenaError
     {
         if (error_reporting() == 0 || !strstr($errfile, 'kunena')) {
             if (strpos($errstr, "mail()") !== false) {
-                return KunenaEmail::on_mail_error($errno, $errstr, $errfile, $errline);
+                return KunenaEmail::onMailError($errno, $errstr, $errfile, $errline);
             }
 
             return false;

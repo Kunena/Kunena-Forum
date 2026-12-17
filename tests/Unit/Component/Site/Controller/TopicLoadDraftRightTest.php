@@ -30,11 +30,13 @@ class TopicLoadDraftRightTest extends UnitTestCase
         $this->assertNotFalse($start);
         $body = substr($source, $start, (int) strpos($source, "\n    }\n", $start) - $start);
 
-        foreach ([
+        foreach (
+            [
             "KunenaMessageHelper::get((int) \$draft->message_id)->isAuthorised('edit')",
             "KunenaMessageHelper::get((int) \$draft->parent_id)->isAuthorised('reply')",
             "KunenaCategoryHelper::get((int) \$draft->catid)->isAuthorised('topic.create')",
-        ] as $check) {
+            ] as $check
+        ) {
             $this->assertStringContainsString($check, $body);
         }
 

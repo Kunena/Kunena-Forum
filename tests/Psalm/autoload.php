@@ -18,7 +18,7 @@
 
 use Composer\Autoload\ClassLoader;
 
-$joomlaRoot =rtrim((string) getenv('KUNENA_TEST_JOOMLA'), '/\\');
+$joomlaRoot = rtrim((string) getenv('KUNENA_TEST_JOOMLA'), '/\\');
 
 if ($joomlaRoot === '' || !is_file($joomlaRoot . '/libraries/vendor/autoload.php')) {
     fwrite(STDERR, "Set KUNENA_TEST_JOOMLA to a Joomla installation (the folder with libraries/vendor/autoload.php).\n");

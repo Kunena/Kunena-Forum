@@ -183,6 +183,7 @@ class HtmlView extends KunenaView
      *
      * @since   Kunena 6.0
      */
+    // phpcs:ignore PSR2.Methods.MethodDeclaration.Underscore -- the name of every view of Kunena (and of Joomla's components)
     protected function _prepareDocument()
     {
     }
@@ -334,7 +335,6 @@ class HtmlView extends KunenaView
                 if ($usertype == 'guest') {
                     $contents = preg_replace_callback('|\[K=(\w+)(?:\:([\w_-]+))?\]|', [$this, 'fillTopicInfo'], $contents);
                 }
-
             }
 
             if ($usertype != 'guest') {
@@ -414,7 +414,6 @@ class HtmlView extends KunenaView
                 if ($usertype == 'guest') {
                     $contents = preg_replace_callback('|\[K=(\w+)(?:\:([\w_-]+))?\]|', [$this, 'fillTopicInfo'], $contents);
                 }
-
             }
 
             if ($usertype != 'guest') {

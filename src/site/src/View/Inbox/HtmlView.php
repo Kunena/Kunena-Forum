@@ -75,6 +75,7 @@ class HtmlView extends KunenaView
      *
      * @since   Kunena 8.0
      */
+    // phpcs:ignore PSR2.Methods.MethodDeclaration.Underscore -- the name of every view of Kunena (and of Joomla's components)
     protected function _prepareDocument()
     {
     }

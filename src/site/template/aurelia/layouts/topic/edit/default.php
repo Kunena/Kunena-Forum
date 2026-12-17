@@ -226,32 +226,24 @@ Text::script('COM_KUNENA_POST_CANCEL_CONFIRM');
     <input id="kurl_category_template_text" type="hidden" value="<?php echo KunenaRoute::_('index.php?option=com_kunena&view=topic&task=categorytemplate&format=json&' . Session::getFormToken() . '=1', false); ?>" />
     <input id="kcategory_poll" type="hidden" name="kcategory_poll" value="<?php echo $this->message->catid; ?>" />
     <input id="kpreview_url" type="hidden" name="kpreview_url" value="<?php echo KunenaRoute::_('index.php?option=com_kunena&view=topic&layout=edit&format=raw', false) ?>" />
-    <?php if (!$this->config->allowChangeSubject) :
-    ?>
+    <?php if (!$this->config->allowChangeSubject) : ?>
         <input type="hidden" name="subject" value="<?php echo $this->escape($this->message->subject); ?>" />
     <?php endif; ?>
-    <?php
-    if ($this->message->exists()) :
-    ?>
+    <?php if ($this->message->exists()) : ?>
         <input type="hidden" name="task" value="edit" />
         <input id="kmessageid" type="hidden" name="mesid" value="<?php echo \intval($this->message->id) ?>" />
-    <?php else :
-    ?>
+    <?php else : ?>
         <input type="hidden" name="task" value="post" />
         <input type="hidden" name="parentid" value="<?php echo \intval($this->message->parent) ?>" />
     <?php endif; ?>
-    <?php
-    if ($this->selectcatlist === false) :
-    ?>
+    <?php if ($this->selectcatlist === false) : ?>
         <input type="hidden" name="catid" value="<?php echo \intval($this->message->catid) ?>" />
     <?php endif; ?>
     <?php
     if ($this->category->id > 0) : ?>
         <input type="hidden" id="poll_catid" value="<?php echo \intval($this->message->catid) ?>" />
     <?php endif; ?>
-    <?php
-    if ($this->category->id && $this->category->id != $this->message->catid) :
-    ?>
+    <?php if ($this->category->id && $this->category->id != $this->message->catid) : ?>
         <input type="hidden" name="return" value="<?php echo \intval($this->category->id) ?>" />
     <?php endif; ?>
     <?php
@@ -264,7 +256,7 @@ Text::script('COM_KUNENA_POST_CANCEL_CONFIRM');
             $app     = Factory::getApplication();
             $pollEnd = str_replace('T', ' ', KunenaDate::toDateTimeLocal($pollEnd, (string) $app->getIdentity()->getParam('timezone', $app->get('offset', 'UTC')))) . substr($pollEnd, -3);
         }
-    ?>
+        ?>
         <input type="hidden" id="poll_exist_edit" name="poll_exist_edit" value="<?php echo \intval($this->message->getTopic()->getPoll()->id) ?>" />
         <input type="hidden" id="ckeditor_dialog_polltitle" name="ckeditor_dialog_polltitle" value="<?php echo $this->escape($this->message->getTopic()->getPoll()->title) ?>" />
         <input type="hidden" id="ckeditor_dialog_polltimetolive" name="ckeditor_dialog_polltimetolive" value="<?php echo $this->escape($pollEnd) ?>" />
@@ -274,8 +266,7 @@ Text::script('COM_KUNENA_POST_CANCEL_CONFIRM');
     <?php endif; ?>
     <input type="hidden" id="kunena_upload" name="kunena_upload" value="<?php echo \intval($this->message->catid) ?>" />
     <input type="hidden" id="kunena_upload_files_url" value="<?php echo KunenaRoute::_('index.php?option=com_kunena&view=topic&task=upload&format=json&' . Session::getFormToken() . '=1', false) ?>" />
-    <?php if ($this->me->exists()) :
-    ?>
+    <?php if ($this->me->exists()) : ?>
         <input type="hidden" id="kurl_users" name="kurl_users" value="<?php echo KunenaRoute::_('index.php?option=com_kunena&view=user&layout=listmention&format=raw') ?>" />
     <?php endif; ?>
     <?php echo HTMLHelper::_('form.token'); ?>
@@ -418,16 +409,16 @@ Text::script('COM_KUNENA_POST_CANCEL_CONFIRM');
                                             $this->category->iconset = 'default';
                                         endif; ?>
                                         <?php echo KunenaSvgIcons::loadsvg($icon->svg, 'usertopicIcons', $this->category->iconset); ?>
-                                    <?php elseif ($this->config->topicIcons && $topicicontype == 'fa') : ?>
-                                        <label class="radio inline" for="radio<?php echo $icon->id; ?>"><i class="fa fa-<?php echo $icon->fa; ?> glyphicon-topic fa-2x"></i>
-                                        <?php else : ?>
-                                            <label class="radio inline" for="radio<?php echo $icon->id; ?>"><img loading=lazy src="<?php echo $icon->relpath; ?>" alt="<?php echo $icon->name; ?>" style="border:0;" />
-                                            <?php endif; ?>
-                                            <?php if ($this->ktemplate->params->get('topicIconLabels', 1)) : ?>
-                                                <span class="d-block small text-center"><?php echo Text::_($icon->title); ?></span>
-                                            <?php endif; ?>
-                                            </label>
-                                        <?php endforeach; ?>
+                                <?php elseif ($this->config->topicIcons && $topicicontype == 'fa') : ?>
+                                    <label class="radio inline" for="radio<?php echo $icon->id; ?>"><i class="fa fa-<?php echo $icon->fa; ?> glyphicon-topic fa-2x"></i>
+                                <?php else : ?>
+                                    <label class="radio inline" for="radio<?php echo $icon->id; ?>"><img loading=lazy src="<?php echo $icon->relpath; ?>" alt="<?php echo $icon->name; ?>" style="border:0;" />
+                                <?php endif; ?>
+                                <?php if ($this->ktemplate->params->get('topicIconLabels', 1)) : ?>
+                                    <span class="d-block small text-center"><?php echo Text::_($icon->title); ?></span>
+                                <?php endif; ?>
+                                </label>
+                            <?php endforeach; ?>
                         </div>
                     </div>
                 </div>
@@ -581,9 +572,7 @@ Text::script('COM_KUNENA_POST_CANCEL_CONFIRM');
             <div class="form-group row" id="kanynomous-check">
                 <div class="controls">
                     <div class="form-check">
-                        <input type="checkbox" class="form-check-input" id="kanonymous" name="anonymous" value="1" <?php if ($this->postAnonymous) {
-                                                                                                                            echo 'checked="checked"';
-                                                                                                                        } ?> />
+                        <input type="checkbox" class="form-check-input" id="kanonymous" name="anonymous" value="1" <?php echo $this->postAnonymous ? 'checked="checked"' : ''; ?> />
                         <label class="form-check-label" for="kanonymous"><?php echo Text::_('COM_KUNENA_POST_AS_ANONYMOUS_DESC'); ?></label>
                     </div>
                 </div>
@@ -623,14 +612,9 @@ Text::script('COM_KUNENA_POST_CANCEL_CONFIRM');
     }
     ?>
     <div id="kattach-list">
-        <?php
-        if ($this->message->exists()) :
-            if ($this->message->getNbAttachments()->totalPrivate > 0) :
-        ?>
-                <input id="attachment_private" type="hidden" name="attachment_private" value="<?php echo implode(',', array_keys($this->message->getAttachments(false, 'private'))); ?>" />
-        <?php
-            endif;
-        endif; ?>
+        <?php if ($this->message->exists() && $this->message->getNbAttachments()->totalPrivate > 0) : ?>
+            <input id="attachment_private" type="hidden" name="attachment_private" value="<?php echo implode(',', array_keys($this->message->getAttachments(false, 'private'))); ?>" />
+        <?php endif; ?>
     </div>
     <div id="poll_options">
         <!-- Placeholder for polls options if inserted in message -->

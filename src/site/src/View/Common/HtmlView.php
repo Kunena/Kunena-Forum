@@ -482,14 +482,12 @@ class HtmlView extends KunenaView
             }
 
             return $name;
-
         } elseif ($my->userid == 0 && !KunenaFactory::getConfig()->userlistAllowed) {
             return false;
         }
         $link = KunenaFactory::getProfile()->getUserListURL($action);
 
         return '<a href="' . $link . '" rel="' . $rel . '" class="' . $class . '">' . $name . '</a>';
-
     }
 
     /**
@@ -552,7 +550,6 @@ class HtmlView extends KunenaView
         }
 
         return KunenaRoute::_("index.php?option=com_kunena&view=topics&layout=default&{$rssType}{$params}&format=feed&type=" . KunenaFeedLink::type(), $xhtml);
-
     }
 
     /**
@@ -665,7 +662,6 @@ class HtmlView extends KunenaView
             }
 
             $contents = $this->loadTemplateFile($tpl);
-
         }
 
         $contents = preg_replace_callback('|\[K=(\w+)(?:\:([\w_-]+))?\]|', [$this, 'fillLoginBoxInfo'], $contents);

@@ -423,7 +423,7 @@ class SearchModel extends KunenaModel
     {
         // Accept individual words and quoted strings
         // A phrase in single quotes begins and ends at the border of a word: an apostrophe in a word (l'été, don't) opened a phrase,
-        // and a search for both don't and won't looked for "don", "t won" and "t".
+        // and the words "don", "t won" and "t" were searched for instead of the two words don't and won't.
         $splitPattern = '/[\s,]*(?<![^\s,])\'([^\']+)\'(?![^\s,])[\s,]*|[\s,]*"([^"]+)"[\s,]*|[\s,]+/u';
         // Not more text than a search needs: every word is a condition of the query (several scans of the text of every post),
         // and a request with thousands of words kept the database busy for all the visitors, without an account.

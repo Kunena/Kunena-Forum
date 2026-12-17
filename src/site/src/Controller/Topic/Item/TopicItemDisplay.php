@@ -481,8 +481,10 @@ class TopicItemDisplay extends KunenaControllerDisplay
                 }
 
                 // A protected file (private, or for some groups) is no image for the visitors of a shared link.
-                if (!$attach->isImage() || (int) $attach->protected > KunenaAttachment::PROTECTION_PUBLIC
-                    || !is_file(JPATH_SITE . '/' . $attach->folder . '/' . $attach->filename)) {
+                if (
+                    !$attach->isImage() || (int) $attach->protected > KunenaAttachment::PROTECTION_PUBLIC
+                    || !is_file(JPATH_SITE . '/' . $attach->folder . '/' . $attach->filename)
+                ) {
                     continue;
                 }
 
@@ -492,8 +494,10 @@ class TopicItemDisplay extends KunenaControllerDisplay
 
         // The first image: the address ends at its own [/img] (".*" took everything up to the last [/img] of the message).
         // With "Show Images for Guests" off the message shows a guest a note in place of the image: the head gives him no address of it.
-        if (preg_match('#\[img(?:[\s=][^\]]*)?\]\s*(https?://[^\s\[\]"<>]+)\s*\[/img\]#iu', $message, $match)
-            && $this->config->showImgForGuest) {
+        if (
+            preg_match('#\[img(?:[\s=][^\]]*)?\]\s*(https?://[^\s\[\]"<>]+)\s*\[/img\]#iu', $message, $match)
+            && $this->config->showImgForGuest
+        ) {
             return $match[1];
         }
 

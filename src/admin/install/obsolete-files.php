@@ -88,6 +88,7 @@ return [
     'components/com_kunena/src/View/Topic/HtmlViewJson.php',
     'components/com_kunena/src/View/Topic/HtmlViewRaw.php',
     'components/com_kunena/src/View/Topic/view.json.php',
+    'components/com_kunena/src/View/Topic/view.raw.php',
     'components/com_kunena/src/View/Topics/HtmlViewFeed.php',
     'components/com_kunena/src/View/Topics/HtmlViewJson.php',
     'components/com_kunena/src/View/Topics/view.feed.php',

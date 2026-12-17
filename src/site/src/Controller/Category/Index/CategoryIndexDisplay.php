@@ -467,7 +467,6 @@ class CategoryIndexDisplay extends KunenaControllerDisplay
                 $robots = $params->get('robots');
                 $this->setMetaData('robots', $robots);
             }
-
         }
 
         [$width, $height] = KunenaSocialMeta::imageSize((string) $image);

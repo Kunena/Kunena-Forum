@@ -194,6 +194,22 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
     }
 
     /**
+     * The message of an error, as text in a page. The message of an exception can hold a value of the request (a database error
+     * quotes the query, a message names what it did not find): printed as it was, a request with HTML in it put that HTML in the
+     * page of the error.
+     *
+     * @param   Throwable  $e  The error.
+     *
+     * @return  string
+     *
+     * @since   Kunena 8.0
+     */
+    protected static function errorMessage(Throwable $e): string
+    {
+        return htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8');
+    }
+
+    /**
      * The view as a string, without the cache.
      *
      * @return  string
@@ -220,7 +236,7 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
                 ->set('body', $e->getMessage());
         } catch (Exception $e) {
             if (!$this->primary) {
-                return "<div class=\"alert alert-danger\" role=\"alert\"><b>Exception</b> in layout <b>{$this->name}!</b>" . (JDEBUG ? '<br>' . $e->getMessage() : '') . '</div>';
+                return "<div class=\"alert alert-danger\" role=\"alert\"><b>Exception</b> in layout <b>{$this->name}!</b>" . (JDEBUG ? '<br>' . self::errorMessage($e) : '') . '</div>';
             }
 
             $title    = '500 Internal Server Error';
@@ -230,7 +246,7 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
             Factory::getApplication()->sendHeaders();
             $output = KunenaLayout::factory('Misc/Default', 'pages')
                 ->set('header', $title)
-                ->set('body', $e->getMessage());
+                ->set('body', self::errorMessage($e));
         }
 
         return (string) $output;

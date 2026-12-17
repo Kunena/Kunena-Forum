@@ -319,6 +319,7 @@ abstract class KunenaCategoryHelper
 
     /**
      * Returns the global Category object, only creating it if it doesn't already exist.
+     * The identifier only chooses the category (an id): the object comes from the database, not from the identifier.
      *
      * @param   KunenaCategory|int|null   $identifier  The category to load - Can be only an integer.
      * @param   bool                      $reload      Reload category from the database.
@@ -328,6 +329,7 @@ abstract class KunenaCategoryHelper
      * @since   Kunena 1.6
      *
      * @throws  Exception
+     * @psalm-taint-escape input
      */
     public static function get($identifier = null, $reload = false): KunenaCategory
     {

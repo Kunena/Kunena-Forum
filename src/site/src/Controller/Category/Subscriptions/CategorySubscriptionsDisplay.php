@@ -42,7 +42,7 @@ class CategorySubscriptionsDisplay extends KunenaControllerDisplay
     public mixed $total = null;
 
     /**
-     * @var     Pagination
+     * @var     KunenaPagination|null
      * @since   Kunena 6.0
      */
     public mixed $pagination = null;

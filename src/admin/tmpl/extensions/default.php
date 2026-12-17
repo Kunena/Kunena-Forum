@@ -21,7 +21,12 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Kunena\Forum\Administrator\View\Extensions\HtmlView;
 
-/** @var HtmlView $this */
+/**
+ * The template runs inside the view (its loadTemplate()), which may read its protected properties.
+ *
+ * @var HtmlView $this
+ * @psalm-scope-this HtmlView
+ */
 
 $installer = Route::_('index.php?option=com_installer&task=install.install', false);
 $return    = base64_encode('index.php?option=com_kunena&view=extensions');

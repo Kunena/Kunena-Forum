@@ -105,6 +105,7 @@ abstract class KunenaUserHelper
 
     /**
      * Returns the global \Kunena\Forum\Libraries\User\KunenaUser object, only creating it if it doesn't already exist.
+     * The identifier only chooses the user (an id or a username): the object comes from the database, not from the identifier.
      *
      * @param   mixed  $identifier  The user to load - Can be an integer or string - If string, it is converted to ID
      *                              automatically.
@@ -114,6 +115,7 @@ abstract class KunenaUserHelper
      *
      * @throws Exception
      * @since   Kunena 6.0
+     * @psalm-taint-escape input
      */
     public static function get($identifier = null, $reload = false): ?KunenaUser
     {

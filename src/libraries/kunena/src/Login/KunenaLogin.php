@@ -139,7 +139,9 @@ class KunenaLogin
     }
 
     /**
-     * @return  null
+     * The address of the registration: null when the registration of the users is off, false when no login plugin gives one.
+     *
+     * @return  string|false|null
      *
      * @since   Kunena 6.0
      */

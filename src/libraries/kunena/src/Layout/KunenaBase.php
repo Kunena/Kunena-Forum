@@ -461,12 +461,16 @@ class KunenaBase extends KunenaLayoutBase
 
     /**
      * Method to get the layout path. If layout file isn't found, fall back to default layout.
+     * The path is a file found in the folders of the templates (includePaths), and the name of the layout is reduced to
+     * [a-z0-9_] by getLayout(): no value of the request chooses another file.
      *
      * @param   string  $layout  The layout name, defaulting to the current one.
      *
      * @return  mixed  The layout file name if found, false otherwise.
      *
      * @since   Kunena 6.0
+     * @psalm-taint-escape include
+     * @psalm-taint-escape file
      */
     public function getPath($layout = null)
     {

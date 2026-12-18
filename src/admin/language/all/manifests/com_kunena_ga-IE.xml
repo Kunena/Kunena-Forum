@@ -14,7 +14,21 @@
 
     <fileset>
         <files folder="admin" target="administrator/language/ga-IE">
+            <filename>com_kunena.controllers.ini</filename>
             <filename>com_kunena.ini</filename>
+            <filename>com_kunena.models.ini</filename>
+            <filename>com_kunena.libraries.ini</filename>
+            <filename>com_kunena.sys.ini</filename>
+            <filename>com_kunena.views.ini</filename>
+            <filename>com_kunena.install.ini</filename>
+        </files>
+        <files folder="site" target="language/ga-IE">
+            <filename>com_kunena.ini</filename>
+            <filename>com_kunena.models.ini</filename>
+            <filename>com_kunena.templates.ini</filename>
+            <filename>com_kunena.views.ini</filename>
+            <filename>kunena_tmpl_aurelia.ini</filename>
+            <filename>kunena_tmpl_agora.ini</filename>
         </files>
     </fileset>
 </extension>

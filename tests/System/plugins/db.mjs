@@ -115,6 +115,9 @@ function queryTestDB(joomlaQuery, config) {
         user: config.env.db_user,
         password: config.env.db_password,
         database: config.env.db_name,
+        // mysql2 refuses the login of MySQL 8 (a password encrypted with the key of the server) over a connection without TLS.
+        // Nobody can be in between on this machine itself; a database elsewhere still needs TLS.
+        allowPublicKeyRetrieval: ['localhost', '127.0.0.1', '::1'].includes(config.env.db_host),
       };
     }
 

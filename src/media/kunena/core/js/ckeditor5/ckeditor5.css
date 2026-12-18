@@ -6994,157 +6994,116 @@ div.ck.ck-balloon-panel.ck-mention-balloon {
 
 :root, :host {
   --ck-show-blocks-border-color: var(--ck-color-base-text-light);
-  --ck-show-blocks-label-address-ltr: none;
-  --ck-show-blocks-label-address-rtl: none;
-  --ck-show-blocks-label-aside-ltr: none;
-  --ck-show-blocks-label-aside-rtl: none;
-  --ck-show-blocks-label-blockquote-ltr: none;
-  --ck-show-blocks-label-blockquote-rtl: none;
-  --ck-show-blocks-label-details-ltr: none;
-  --ck-show-blocks-label-details-rtl: none;
-  --ck-show-blocks-label-div-ltr: none;
-  --ck-show-blocks-label-div-rtl: none;
-  --ck-show-blocks-label-footer-ltr: none;
-  --ck-show-blocks-label-footer-rtl: none;
-  --ck-show-blocks-label-h1-ltr: none;
-  --ck-show-blocks-label-h1-rtl: none;
-  --ck-show-blocks-label-h2-ltr: none;
-  --ck-show-blocks-label-h2-rtl: none;
-  --ck-show-blocks-label-h3-ltr: none;
-  --ck-show-blocks-label-h3-rtl: none;
-  --ck-show-blocks-label-h4-ltr: none;
-  --ck-show-blocks-label-h4-rtl: none;
-  --ck-show-blocks-label-h5-ltr: none;
-  --ck-show-blocks-label-h5-rtl: none;
-  --ck-show-blocks-label-h6-ltr: none;
-  --ck-show-blocks-label-h6-rtl: none;
-  --ck-show-blocks-label-header-ltr: none;
-  --ck-show-blocks-label-header-rtl: none;
-  --ck-show-blocks-label-main-ltr: none;
-  --ck-show-blocks-label-main-rtl: none;
-  --ck-show-blocks-label-nav-ltr: none;
-  --ck-show-blocks-label-nav-rtl: none;
-  --ck-show-blocks-label-pre-ltr: none;
-  --ck-show-blocks-label-pre-rtl: none;
-  --ck-show-blocks-label-ol-ltr: none;
-  --ck-show-blocks-label-ol-rtl: none;
-  --ck-show-blocks-label-ul-ltr: none;
-  --ck-show-blocks-label-ul-rtl: none;
-  --ck-show-blocks-label-p-ltr: none;
-  --ck-show-blocks-label-p-rtl: none;
-  --ck-show-blocks-label-section-ltr: none;
-  --ck-show-blocks-label-section-rtl: none;
-  --ck-show-blocks-label-figcaption-ltr: none;
-  --ck-show-blocks-label-figcaption-rtl: none;
+  --ck-show-blocks-label-address: none;
+  --ck-show-blocks-label-aside: none;
+  --ck-show-blocks-label-blockquote: none;
+  --ck-show-blocks-label-details: none;
+  --ck-show-blocks-label-div: none;
+  --ck-show-blocks-label-footer: none;
+  --ck-show-blocks-label-h1: none;
+  --ck-show-blocks-label-h2: none;
+  --ck-show-blocks-label-h3: none;
+  --ck-show-blocks-label-h4: none;
+  --ck-show-blocks-label-h5: none;
+  --ck-show-blocks-label-h6: none;
+  --ck-show-blocks-label-header: none;
+  --ck-show-blocks-label-main: none;
+  --ck-show-blocks-label-nav: none;
+  --ck-show-blocks-label-pre: none;
+  --ck-show-blocks-label-ol: none;
+  --ck-show-blocks-label-ul: none;
+  --ck-show-blocks-label-p: none;
+  --ck-show-blocks-label-section: none;
+  --ck-show-blocks-label-figcaption: none;
 }
 
 .ck.ck-editor__editable.ck-editor__editable_inline.ck-show-blocks:not(.ck-widget) {
   & address {
-    --ck-show-blocks-label-ltr: var(--ck-show-blocks-label-address-ltr);
-    --ck-show-blocks-label-rtl: var(--ck-show-blocks-label-address-rtl);
+    --ck-show-blocks-label: var(--ck-show-blocks-label-address);
   }
 
   & aside {
-    --ck-show-blocks-label-ltr: var(--ck-show-blocks-label-aside-ltr);
-    --ck-show-blocks-label-rtl: var(--ck-show-blocks-label-aside-rtl);
+    --ck-show-blocks-label: var(--ck-show-blocks-label-aside);
   }
 
   & blockquote {
-    --ck-show-blocks-label-ltr: var(--ck-show-blocks-label-blockquote-ltr);
-    --ck-show-blocks-label-rtl: var(--ck-show-blocks-label-blockquote-rtl);
+    --ck-show-blocks-label: var(--ck-show-blocks-label-blockquote);
   }
 
   & details {
-    --ck-show-blocks-label-ltr: var(--ck-show-blocks-label-details-ltr);
-    --ck-show-blocks-label-rtl: var(--ck-show-blocks-label-details-rtl);
+    --ck-show-blocks-label: var(--ck-show-blocks-label-details);
   }
 
   & div:not(.ck-widget, .ck-widget *) {
-    --ck-show-blocks-label-ltr: var(--ck-show-blocks-label-div-ltr);
-    --ck-show-blocks-label-rtl: var(--ck-show-blocks-label-div-rtl);
+    --ck-show-blocks-label: var(--ck-show-blocks-label-div);
   }
 
   & footer {
-    --ck-show-blocks-label-ltr: var(--ck-show-blocks-label-footer-ltr);
-    --ck-show-blocks-label-rtl: var(--ck-show-blocks-label-footer-rtl);
+    --ck-show-blocks-label: var(--ck-show-blocks-label-footer);
   }
 
   & h1 {
-    --ck-show-blocks-label-ltr: var(--ck-show-blocks-label-h1-ltr);
-    --ck-show-blocks-label-rtl: var(--ck-show-blocks-label-h1-rtl);
+    --ck-show-blocks-label: var(--ck-show-blocks-label-h1);
   }
 
   & h2 {
-    --ck-show-blocks-label-ltr: var(--ck-show-blocks-label-h2-ltr);
-    --ck-show-blocks-label-rtl: var(--ck-show-blocks-label-h2-rtl);
+    --ck-show-blocks-label: var(--ck-show-blocks-label-h2);
   }
 
   & h3 {
-    --ck-show-blocks-label-ltr: var(--ck-show-blocks-label-h3-ltr);
-    --ck-show-blocks-label-rtl: var(--ck-show-blocks-label-h3-rtl);
+    --ck-show-blocks-label: var(--ck-show-blocks-label-h3);
   }
 
   & h4 {
-    --ck-show-blocks-label-ltr: var(--ck-show-blocks-label-h4-ltr);
-    --ck-show-blocks-label-rtl: var(--ck-show-blocks-label-h4-rtl);
+    --ck-show-blocks-label: var(--ck-show-blocks-label-h4);
   }
 
   & h5 {
-    --ck-show-blocks-label-ltr: var(--ck-show-blocks-label-h5-ltr);
-    --ck-show-blocks-label-rtl: var(--ck-show-blocks-label-h5-rtl);
+    --ck-show-blocks-label: var(--ck-show-blocks-label-h5);
   }
 
   & h6 {
-    --ck-show-blocks-label-ltr: var(--ck-show-blocks-label-h6-ltr);
-    --ck-show-blocks-label-rtl: var(--ck-show-blocks-label-h6-rtl);
+    --ck-show-blocks-label: var(--ck-show-blocks-label-h6);
   }
 
   & header {
-    --ck-show-blocks-label-ltr: var(--ck-show-blocks-label-header-ltr);
-    --ck-show-blocks-label-rtl: var(--ck-show-blocks-label-header-rtl);
+    --ck-show-blocks-label: var(--ck-show-blocks-label-header);
   }
 
   & main {
-    --ck-show-blocks-label-ltr: var(--ck-show-blocks-label-main-ltr);
-    --ck-show-blocks-label-rtl: var(--ck-show-blocks-label-main-rtl);
+    --ck-show-blocks-label: var(--ck-show-blocks-label-main);
   }
 
   & nav {
-    --ck-show-blocks-label-ltr: var(--ck-show-blocks-label-nav-ltr);
-    --ck-show-blocks-label-rtl: var(--ck-show-blocks-label-nav-rtl);
+    --ck-show-blocks-label: var(--ck-show-blocks-label-nav);
   }
 
   & pre {
-    --ck-show-blocks-label-ltr: var(--ck-show-blocks-label-pre-ltr);
-    --ck-show-blocks-label-rtl: var(--ck-show-blocks-label-pre-rtl);
+    --ck-show-blocks-label: var(--ck-show-blocks-label-pre);
   }
 
   & ol {
-    --ck-show-blocks-label-ltr: var(--ck-show-blocks-label-ol-ltr);
-    --ck-show-blocks-label-rtl: var(--ck-show-blocks-label-ol-rtl);
+    --ck-show-blocks-label: var(--ck-show-blocks-label-ol);
   }
 
   & ul {
-    --ck-show-blocks-label-ltr: var(--ck-show-blocks-label-ul-ltr);
-    --ck-show-blocks-label-rtl: var(--ck-show-blocks-label-ul-rtl);
+    --ck-show-blocks-label: var(--ck-show-blocks-label-ul);
   }
 
   & p {
-    --ck-show-blocks-label-ltr: var(--ck-show-blocks-label-p-ltr);
-    --ck-show-blocks-label-rtl: var(--ck-show-blocks-label-p-rtl);
+    --ck-show-blocks-label: var(--ck-show-blocks-label-p);
   }
 
   & section {
-    --ck-show-blocks-label-ltr: var(--ck-show-blocks-label-section-ltr);
-    --ck-show-blocks-label-rtl: var(--ck-show-blocks-label-section-rtl);
+    --ck-show-blocks-label: var(--ck-show-blocks-label-section);
   }
 
   & :where(figure.image, figure.table) figcaption {
-    --ck-show-blocks-label-ltr: var(--ck-show-blocks-label-figcaption-ltr);
-    --ck-show-blocks-label-rtl: var(--ck-show-blocks-label-figcaption-rtl);
+    --ck-show-blocks-label: var(--ck-show-blocks-label-figcaption);
   }
 
   & :where(address, aside, blockquote, details, div:not(.ck-widget, .ck-widget *), footer, h1, h2, h3, h4, h5, h6, header, main, nav, pre, ol, ul, p, section, :where(figure.image, figure.table) figcaption) {
+    background-image: var(--ck-show-blocks-label);
     background-repeat: no-repeat;
     padding-top: 15px;
   }
@@ -7154,12 +7113,10 @@ div.ck.ck-balloon-panel.ck-mention-balloon {
   }
 
   &:dir(ltr) :where(address, aside, blockquote, details, div:not(.ck-widget, .ck-widget *), footer, h1, h2, h3, h4, h5, h6, header, main, nav, pre, ol, ul, p, section, :where(figure.image, figure.table) figcaption) {
-    background-image: var(--ck-show-blocks-label-ltr);
     background-position: 1px 1px;
   }
 
   &:dir(rtl) :where(address, aside, blockquote, details, div:not(.ck-widget, .ck-widget *), footer, h1, h2, h3, h4, h5, h6, header, main, nav, pre, ol, ul, p, section, :where(figure.image, figure.table) figcaption) {
-    background-image: var(--ck-show-blocks-label-rtl);
     background-position: calc(100% - 1px) 1px;
   }
 }

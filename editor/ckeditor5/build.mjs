@@ -55,7 +55,7 @@ const showBlocksElements = [
 	'header', 'main', 'nav', 'pre', 'ol', 'ul', 'p', 'section', 'figcaption',
 ];
 const showBlocksLabels = showBlocksElements
-	.flatMap((element) => ['ltr', 'rtl'].map((direction) => `  --ck-show-blocks-label-${element}-${direction}: none;`))
+	.map((element) => `  --ck-show-blocks-label-${element}: none;`)
 	.join('\n');
 
 let fixedCss = css

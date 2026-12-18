@@ -16,6 +16,7 @@ use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Language;
 use Joomla\CMS\Menu\AbstractMenu;
+use Joomla\Input\Input;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Site\Controller\Application\Home\Initial\HomeDisplay;
 use Kunena\Tests\Unit\UnitTestCase;
@@ -92,5 +93,22 @@ class HomeDisplayTest extends UnitTestCase
         $menu    = $this->menu([101 => $first, 102 => $second, 103 => $recent]);
 
         $this->assertSame($recent, self::invoke($display, 'getDefaultMenuItem', $menu, $first));
+    }
+
+    /**
+     * A new forum has no menu until an administrator makes it on the dashboard: the visitors got an error 500 ("You do not have
+     * permissions to access this page"), the page of the category list itself worked.
+     */
+    public function testAForumWithoutAMenuShowsTheCategoryList(): void
+    {
+        $input   = new Input(['option' => 'com_kunena', 'defaultmenu' => 5]);
+        $display = self::bare(HomeDisplay::class, ['input' => $input]);
+
+        self::invoke($display, 'showDefaultPage', $this->menu([]), null);
+
+        $this->assertSame('category', $input->getCmd('view'));
+        $this->assertSame('list', $input->getCmd('layout'));
+        $this->assertNull($input->get('defaultmenu'));
+        $this->assertNull($input->get('Itemid'), 'No other menu item becomes the active one.');
     }
 }

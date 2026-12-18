@@ -87,24 +87,7 @@ class HomeDisplay extends KunenaControllerDisplay
                 }
             }
 
-            if (!$default) {
-                throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_NO_ACCESS'), 500);
-            }
-
-            // Add query variables from shown menu item.
-            foreach ($default->query as $var => $value) {
-                $this->input->set($var, $value);
-            }
-
-            // Remove query variables coming from the home menu item.
-            $this->input->set('defaultmenu', null);
-
-            // The forum of the home menu item stays the forum of the page which it shows (read before the active item changes).
-            KunenaCategoryHelper::getForumScope();
-
-            // Set active menu item to point the real page.
-            $this->input->set('Itemid', $default->id);
-            $menu->setActive($default->id);
+            $this->showDefaultPage($menu, $default ?: null);
         }
 
         // Reset our router.
@@ -124,6 +107,41 @@ class HomeDisplay extends KunenaControllerDisplay
         }
 
         return $controller->execute();
+    }
+
+    /**
+     * Gives the request the page of the default menu item. Without one (a new forum whose menu nobody made yet) it is the category
+     * list, as without an active menu item: that was an error 500, while the list itself could be opened with its own address. The
+     * list checks the rights of the user, and the dispatcher the setting of the direct access.
+     *
+     * @param   AbstractMenu  $menu     Joomla menu.
+     * @param   ?object       $default  The default menu item.
+     *
+     * @return  void
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    protected function showDefaultPage(AbstractMenu $menu, ?object $default): void
+    {
+        // Add query variables from shown menu item.
+        foreach ($default ? $default->query : ['view' => 'category', 'layout' => 'list'] as $var => $value) {
+            $this->input->set($var, $value);
+        }
+
+        // Remove query variables coming from the home menu item.
+        $this->input->set('defaultmenu', null);
+
+        if (!$default) {
+            return;
+        }
+
+        // The forum of the home menu item stays the forum of the page which it shows (read before the active item changes).
+        KunenaCategoryHelper::getForumScope();
+
+        // Set active menu item to point the real page.
+        $this->input->set('Itemid', $default->id);
+        $menu->setActive($default->id);
     }
 
     /**

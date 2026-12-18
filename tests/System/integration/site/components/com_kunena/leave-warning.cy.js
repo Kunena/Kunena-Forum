@@ -234,25 +234,50 @@ describe('Kunena writing: a warning before leaving the posting form', () => {
     });
   });
 
-  it('does not warn on an untouched edit form, and warns on the form returned after a failed save', () => {
+  const openEdit = () => {
     cy.visit(`${base}&view=topic&layout=edit&catid=${ids.category}&id=${ids.topic}&mesid=${ids.message}`);
     cy.get('#postform').should('have.attr', 'data-kunena-leave-warning');
     cy.get('#postform').should('not.have.attr', 'data-kunena-unsent');
     editorReady();
     shouldWarn(false);
+  };
+  const nothingIsSaved = () => {
+    cy.task('queryDB', `SELECT m.subject, t.message FROM #__kunena_messages AS m INNER JOIN #__kunena_messages_text AS t ON t.mesid = m.id WHERE m.id = ${ids.message}`).then((rows) => {
+      expect(rows[0].subject, 'the subject in the database').to.eq(`Leave warning ${stamp}`);
+      expect(rows[0].message, 'the text in the database').to.eq('The [b]stored[/b] text of the message.');
+    });
+  };
+
+  it('does not warn on an untouched edit form, and warns on the form returned after a failed save', () => {
+    openEdit();
 
     cy.get('#postform input[name="subject"]').clear().type(`Leave warning changed ${stamp}`);
-    // A token value which the filter of Joomla empties: edit() fails the token check and returns to the form.
-    cy.get('#postform input[type="hidden"][value="1"]').filter((index, input) => /^[0-9a-f]{32}$/.test(input.name)).invoke('val', '***');
+    // A text longer than a message can be, put in the request itself: edit() refuses it and returns to the form with what was typed.
+    cy.window().then((win) => win.document.getElementById('postform').addEventListener('formdata', (event) => {
+      event.formData.set('message', 'Too long. '.repeat(7000));
+    }));
     cy.get('#form_submit_button').should('not.be.disabled').click();
 
     cy.get('#postform').should('have.attr', 'data-kunena-unsent', '1');
     cy.get('#postform input[name="subject"]').should('have.value', `Leave warning changed ${stamp}`);
     editorReady();
     shouldWarn(true);
-    cy.task('queryDB', `SELECT m.subject, t.message FROM #__kunena_messages AS m INNER JOIN #__kunena_messages_text AS t ON t.mesid = m.id WHERE m.id = ${ids.message}`).then((rows) => {
-      expect(rows[0].subject, 'the subject in the database').to.eq(`Leave warning ${stamp}`);
-      expect(rows[0].message, 'the text in the database').to.eq('The [b]stored[/b] text of the message.');
-    });
+    nothingIsSaved();
+  });
+
+  it('keeps nothing of a save without a valid token, which may come from another site', () => {
+    openEdit();
+
+    cy.get('#postform input[name="subject"]').clear().type(`Leave warning changed ${stamp}`);
+    // A token value which the filter of Joomla empties: edit() fails the token check and returns to the form with the saved text.
+    cy.get('#postform input[type="hidden"][value="1"]').filter((index, input) => /^[0-9a-f]{32}$/.test(input.name)).invoke('val', '***');
+    cy.get('#form_submit_button').should('not.be.disabled').click();
+
+    cy.contains('joomla-alert', 'obsolete form from another session').should('be.visible');
+    cy.get('#postform').should('not.have.attr', 'data-kunena-unsent');
+    cy.get('#postform input[name="subject"]').should('have.value', `Leave warning ${stamp}`);
+    editorReady();
+    shouldWarn(false);
+    nothingIsSaved();
   });
 });

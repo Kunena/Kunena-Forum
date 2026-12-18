@@ -57,8 +57,8 @@ class LanguagePlaceholdersTest extends UnitTestCase
                 $checked++;
                 $error = self::error($text, $values);
 
-                // "% secondes": PHP takes the "% s" of a word as the placeholder.
-                if ($error === null && preg_match('/% [sd]\p{L}/u', $text)) {
+                // "% secondes": PHP takes the "% s" of a word as the placeholder ("%% des" is a percent sign and a word).
+                if ($error === null && preg_match('/% [sd]\p{L}/u', str_replace('%%', '', $text))) {
                     $error = 'A placeholder inside a word';
                 }
 

@@ -124,6 +124,20 @@ class UpdateSqlFilesTest extends UnitTestCase
     }
 
     /**
+     * The icon set of a new category is "default": so says the schema, and 7.0.10 and 7.0.11 made the table so. The install of 8.0
+     * had no default, so a new forum and an upgraded one had another table.
+     */
+    public function testTheIconSetOfACategoryHasTheSameDefaultEverywhere(): void
+    {
+        $statement = "ALTER TABLE `#__kunena_categories` MODIFY `iconset` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT 'default'";
+        $block     = simplexml_load_string(Files::read(self::UPGRADE))->xpath('//version[@version="8.0.0-DEV"]/query');
+
+        $this->assertMatchesRegularExpression("/`iconset`\s+varchar\(191\) NULL\s+DEFAULT 'default',/", Files::read('src/admin/sql/install/mysql/create_tables.utf8.sql'));
+        $this->assertContains($statement, array_map(static fn ($query): string => trim((string) $query), $block));
+        $this->assertStringContainsString($statement . ';', Files::read(self::UPDATES . '8.0.0-DEV.sql'));
+    }
+
+    /**
      * Kunena runs its own updates: the manifest must not make Joomla run the update files as well. Joomla lists Kunena on its Database
      * page through the row of #__schemas which the installer script writes.
      */

@@ -30,7 +30,6 @@ use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
 use Joomla\Component\Content\Site\Helper\RouteHelper;
-use Joomla\Filesystem\Folder;
 use Joomla\Http\Http;
 use Joomla\Http\Transport\Stream;
 use Joomla\Registry\Registry;
@@ -41,6 +40,7 @@ use Kunena\Forum\Libraries\Attachment\KunenaAttachmentHelper;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Event\KunenaBbcodeConstructEvent;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
+use Kunena\Forum\Libraries\Folder\KunenaFolder;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
@@ -3478,9 +3478,7 @@ class KunenaBBCodeLibrary extends BBCodeLibrary // phpcs:ignore PSR1.Classes.Cla
                     }
                 }
 
-                if (!is_dir(JPATH_CACHE . '/kunena_tweet')) {
-                    Folder::create(JPATH_CACHE . '/kunena_tweet');
-                }
+                KunenaFolder::create(JPATH_CACHE . '/kunena_tweet');
 
                 $tweet_data->error = false;
 

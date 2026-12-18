@@ -27,12 +27,12 @@ use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\CMS\Uri\Uri;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Filesystem\File;
-use Joomla\Filesystem\Folder;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Database\KunenaDatabaseObject;
 use Kunena\Forum\Libraries\Event\KunenaAfterAttachmentUploadEvent;
 use Kunena\Forum\Libraries\Exception\KunenaExceptionAuthorise;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
+use Kunena\Forum\Libraries\Folder\KunenaFolder;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Html\KunenaParser;
@@ -1189,7 +1189,7 @@ class KunenaAttachment extends KunenaDatabaseObject
         }
 
         // Create target directory if it does not exist.
-        if (!is_dir(JPATH_ROOT . "/{$this->folder}") && !Folder::create(JPATH_ROOT . "/{$this->folder}")) {
+        if (!KunenaFolder::create(JPATH_ROOT . "/{$this->folder}")) {
             throw new RuntimeException(Text::_('Failed to create KunenaAttachment directory.'));
         }
 

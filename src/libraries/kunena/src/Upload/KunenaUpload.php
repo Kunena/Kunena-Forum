@@ -20,12 +20,12 @@ use finfo;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\Filesystem\File;
-use Joomla\Filesystem\Folder;
 use Joomla\String\StringHelper;
 use Kunena\Forum\Libraries\Attachment\KunenaPendingAttachment;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\File\KunenaFile;
+use Kunena\Forum\Libraries\Folder\KunenaFolder;
 use Kunena\Forum\Libraries\Path\KunenaPath;
 use RuntimeException;
 use StdClass;
@@ -172,7 +172,7 @@ class KunenaUpload
             $folder = $this->getFolder();
 
             // Create target directory if it does not exist.
-            if (!is_dir($folder) && !Folder::create($folder)) {
+            if (!KunenaFolder::create($folder)) {
                 throw new RuntimeException(Text::_('Failed to create upload directory.'), 500);
             }
 

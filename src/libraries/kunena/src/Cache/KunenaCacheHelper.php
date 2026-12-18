@@ -20,6 +20,7 @@ use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Factory;
 use Joomla\Filesystem\Folder;
 use Kunena\Forum\Libraries\Access\KunenaAccess;
+use Kunena\Forum\Libraries\Folder\KunenaFolder;
 use Kunena\Forum\Libraries\Menu\KunenaMenuHelper;
 
 /**
@@ -95,7 +96,7 @@ abstract class KunenaCacheHelper
             Folder::delete($cacheDir);
         }
 
-        Folder::create($cacheDir);
+        KunenaFolder::create($cacheDir);
     }
 
     /**
@@ -195,6 +196,6 @@ abstract class KunenaCacheHelper
             Folder::delete($cacheDir);
         }
 
-        Folder::create($cacheDir);
+        KunenaFolder::create($cacheDir);
     }
 }

@@ -32,6 +32,7 @@ use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Error\KunenaError;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
+use Kunena\Forum\Libraries\Folder\KunenaFolder;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
@@ -731,9 +732,7 @@ class KunenaTemplate
         // Load the cache.
         $cacheDir = JPATH_SITE . '/cache/kunena';
 
-        if (!is_dir($cacheDir)) {
-            Folder::create($cacheDir);
-        }
+        KunenaFolder::create($cacheDir);
 
         if (!is_file($inputFile)) {
             $inputFile = KPATH_SITE . '/template/' . $this->name . '/' . $inputFile;
@@ -741,9 +740,7 @@ class KunenaTemplate
 
         $outputDir = KPATH_MEDIA . "/cache/{$this->name}/css";
 
-        if (!is_dir($outputDir)) {
-            Folder::create($outputDir);
-        }
+        KunenaFolder::create($outputDir);
 
         $outputPath = $outputDir . "/" . $outputFile;
 

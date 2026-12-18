@@ -18,7 +18,6 @@ namespace Kunena\Forum\Libraries\Image;
 use Exception;
 use Joomla\CMS\Language\Text;
 use Joomla\Filesystem\File;
-use Joomla\Filesystem\Folder;
 use Kunena\Forum\Libraries\Folder\KunenaFolder;
 use Kunena\Forum\Libraries\Path\KunenaPath;
 
@@ -49,7 +48,7 @@ class KunenaImageHelper
     public static function version($file, $folder, $filename, $maxWidth = 800, $maxHeight = 800, $quality = 70, $scale = KunenaImage::SCALE_INSIDE, $crop = 0)
     {
         // Create target directory if it does not exist.
-        if (!is_dir($folder) && !Folder::create($folder)) {
+        if (!KunenaFolder::create($folder)) {
             return false;
         }
 

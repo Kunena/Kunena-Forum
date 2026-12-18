@@ -23,7 +23,7 @@
   "devDependencies": {
     "cypress": "^16.5.1",
     "joomla-cypress": "^2.0.0",
-    "mysql2": "^3.26.6",
+    "mysql2": "^3.27.0",
     "pg": "^8.23.1",
     "smtp-tester": "^2.1.0"
   }

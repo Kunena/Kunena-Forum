@@ -63,14 +63,6 @@ abstract class KunenaEmail
     }
 
     /**
-     * @param   Mail $mail      mail
-     * @param   array                 $receivers receivers
-     *
-     * @return boolean
-     * @throws Exception
-     * @since Kunena 6.0
-     */
-    /**
      * The address of a link in an e-mail of the forum with the source of the visit (utm_source=kunena&utm_medium=email), for the
      * statistics of the site, when the option "UTM Source" is on. The option was in the configuration and nothing read it.
      *
@@ -95,6 +87,36 @@ abstract class KunenaEmail
         return $parts[0] . (str_contains($parts[0], '?') ? '&' : '?') . 'utm_source=kunena&utm_medium=email' . (isset($parts[1]) ? '#' . $parts[1] : '');
     }
 
+    /**
+     * The text of an e-mail which the code makes (the mentions, the digest): the HTML with its plain text next to it, as a mail with
+     * HTML only counts as a sign of spam for the mail servers, or the plain text only with the option "Plain Text Emails".
+     *
+     * @param   Mail       $mail   The mail.
+     * @param   string     $html   The HTML.
+     * @param   string     $text   The plain text.
+     * @param   bool|null  $plain  The option; null reads the configuration.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    public static function setBody(Mail $mail, string $html, string $text, ?bool $plain = null): void
+    {
+        $plain ??= (bool) (KunenaConfig::getInstance()->plainEmail ?? false);
+
+        $mail->isHtml(!$plain);
+        $mail->setBody($plain ? $text : $html);
+        $mail->AltBody = $plain ? '' : $text;
+    }
+
+    /**
+     * @param   Mail   $mail       mail
+     * @param   array  $receivers  receivers
+     *
+     * @return boolean
+     * @throws Exception
+     * @since Kunena 6.0
+     */
     public static function send($mail, array $receivers)
     {
         if (isset(static::$mailer_error_status)) {

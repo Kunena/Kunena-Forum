@@ -47,7 +47,12 @@ class MailLinksAndNamesTest extends UnitTestCase
 
     public function testTheNameOfAUserIsEscapedOnce(): void
     {
-        foreach (['src/libraries/kunena/src/Email/KunenaDigest.php', 'src/admin/src/Controller/CategoryController.php', 'src/admin/tmpl/attachments/default.php'] as $file) {
+        // The digest has the name in its plain text too: there as it is, in the HTML escaped.
+        $digest = Files::read('src/libraries/kunena/src/Email/KunenaDigest.php');
+        $this->assertStringContainsString("\$author = (string) \$message->getAuthor()->getName('', false);", $digest);
+        $this->assertStringContainsString("'<li><strong>' . self::escape(\$author) . '</strong>", $digest);
+
+        foreach (['src/admin/src/Controller/CategoryController.php', 'src/admin/tmpl/attachments/default.php'] as $file) {
             $source = Files::read($file);
 
             $this->assertSame(0, preg_match('/escape\([^;\n]*->getName\(\)\)/', $source), $file);

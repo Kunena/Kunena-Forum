@@ -52,10 +52,48 @@ if ($approved) {
         ) . "\n" : '');
 }
 
+// New post email for subscribers (plain text)
+if ($config->mailFull) {
+    $full = Text::_('COM_KUNENA_MESSAGE') . ': ';
+    $full .= "\n";
+    $full .= $this->message->displayField('message', false);
+} else {
+    $full = '';
+}
+
+$unsubscribe = '';
+
+if (!$approved && !empty($this->unsubscribeUrl)) {
+    $unsubscribe = "
+
+" . Text::_('COM_KUNENA_EMAIL_UNSUBSCRIBE_DESC') . "
+" . $this->unsubscribeUrl;
+}
+
+$alt = <<<EOS
+{$msg1}
+
+{$this->text('COM_KUNENA_MESSAGE_SUBJECT')} : {$subject}
+
+{$this->text('COM_KUNENA_CATEGORY')} : {$this->message->getCategory()->name}
+
+{$this->text('COM_KUNENA_VIEW_POSTED')} : {$author->getName('???', false)}
+
+{$this->text('COM_KUNENA_EMAIL_MESSAGE_LINK_URL')} : {$this->messageLink}
+{$full}
+
+{$msg2}
+{$more}
+
+{$this->text('COM_KUNENA_POST_EMAIL_NOTIFICATION3')}{$unsubscribe}
+EOS;
+
 if (!$config->plainEmail) :
 // New post email for subscribers (HTML)
     $this->mail->isHtml(true);
     $this->mail->Encoding = 'base64';
+    // With the text next to the HTML: a mail with HTML only counts as a sign of spam for the mail servers.
+    $this->mail->AltBody = $alt;
     ?>
     <html xmlns="http://www.w3.org/1999/xhtml" lang="<?php echo htmlspecialchars(Factory::getApplication()->getLanguage()->getTag(), ENT_QUOTES, 'UTF-8'); ?>">
     <head>
@@ -263,42 +301,7 @@ if (!$config->plainEmail) :
 
     </body>
     </html>
-<?php else : ?>
-    <?php
+<?php else :
     $this->mail->isHTML(false);
-
-    if ($config->mailFull) {
-        $full = Text::_('COM_KUNENA_MESSAGE') . ': ';
-        $full .= "\n";
-        $full .= $this->message->displayField('message', false);
-    } else {
-        $full = '';
-    }
-
-    $unsubscribe = '';
-
-    if (!$approved && !empty($this->unsubscribeUrl)) {
-        $unsubscribe = "
-
-" . Text::_('COM_KUNENA_EMAIL_UNSUBSCRIBE_DESC') . "
-" . $this->unsubscribeUrl;
-    }
-
-    $alt = <<<EOS
-{$msg1}
-
-{$this->text('COM_KUNENA_MESSAGE_SUBJECT')} : {$subject}
-
-{$this->text('COM_KUNENA_CATEGORY')} : {$this->message->getCategory()->name}
-
-{$this->text('COM_KUNENA_VIEW_POSTED')} : {$author->getName('???', false)}
-
-{$this->text('COM_KUNENA_EMAIL_MESSAGE_LINK_URL')} : {$this->messageLink}
-{$full}
-
-{$msg2}{$more}
-
-{$this->text('COM_KUNENA_POST_EMAIL_NOTIFICATION3')}{$unsubscribe}
-EOS;
     echo $alt;
 endif; ?>

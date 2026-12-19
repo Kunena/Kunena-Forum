@@ -34,7 +34,7 @@ class KunenaDigestOptionsTest extends UnitTestCase
 
     public function testTheTextOfThePostsFollowsTheOptionIncludePostContents(): void
     {
-        $this->assertStringContainsString("(\$config->mailFull ? self::escape((string) mb_substr(", $this->send());
+        $this->assertStringContainsString("\$excerpt = \$config->mailFull ? (string) mb_substr(", $this->send());
     }
 
     public function testTheSenderIsTheSenderNameOfTheForum(): void

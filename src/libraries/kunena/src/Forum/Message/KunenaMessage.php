@@ -2888,6 +2888,7 @@ class KunenaMessage extends KunenaDatabaseObject
                 $subject = MailHelper::cleanSubject(Text::sprintf('COM_KUNENA_MENTION_EMAIL_SUBJECT', $authorName, $topic->subject));
                 $body    = '<p>' . Text::sprintf('COM_KUNENA_MENTION_EMAIL_BODY', htmlspecialchars($authorName, ENT_QUOTES, 'UTF-8'), htmlspecialchars($topic->subject, ENT_QUOTES, 'UTF-8')) . '</p>'
                     . '<p><a href="' . htmlspecialchars($url, ENT_QUOTES, 'UTF-8') . '">' . Text::_('COM_KUNENA_MENTION_EMAIL_LINK') . '</a></p>';
+                $text    = Text::sprintf('COM_KUNENA_MENTION_EMAIL_BODY', $authorName, $topic->subject) . "\n\n" . Text::_('COM_KUNENA_MENTION_EMAIL_LINK') . ":\n" . $url;
 
                 $mail = Factory::getContainer()->get(MailerFactoryInterface::class)->createMailer();
                 $mail->setSubject($subject);
@@ -2909,8 +2910,7 @@ class KunenaMessage extends KunenaDatabaseObject
                     continue;
                 }
 
-                $mail->isHtml(true);
-                $mail->setBody($body);
+                KunenaEmail::setBody($mail, $body, $text);
 
                 if (KunenaEmail::send($mail, [$recipient->email])) {
                     $sent++;

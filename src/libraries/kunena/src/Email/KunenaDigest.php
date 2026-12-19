@@ -514,19 +514,27 @@ abstract class KunenaDigest
             $base   = rtrim(KunenaRoute::siteHost(), '/');
             $count  = array_sum(array_map('count', $topics));
             $body   = '<p>' . Text::plural('COM_KUNENA_DIGEST_INTRO', $count, self::escape((string) $config->boardTitle)) . '</p>';
+            // The same as plain text, next to the HTML.
+            $text = Text::plural('COM_KUNENA_DIGEST_INTRO', $count, (string) $config->boardTitle) . "\n";
 
             foreach ($topics as $list) {
                 $topic = $list[0]->getTopic();
                 $body .= '<h2 style="font-size:1.1em;margin:1.2em 0 .4em">'
                     . '<a href="' . self::escape(KunenaEmail::utm($base . $list[0]->getPermaUrl(null, false))) . '">' . self::escape((string) $topic->subject) . '</a></h2><ul>';
 
+                $text .= "\n" . $topic->subject . "\n";
+
                 foreach ($list as $message) {
-                    $body .= '<li><strong>' . self::escape((string) $message->getAuthor()->getName('', false)) . '</strong> &middot; '
-                        . self::escape($message->getTime()->toKunena('datetime', $timezone)) . '<br>'
-                        // The text of the post only with "Include post contents" (mailFull), as the e-mails of the subscriptions: the
-                        // digest had a part of it with the option off.
-                        . ($config->mailFull ? self::escape((string) mb_substr(trim(preg_replace('/\s+/', ' ', strip_tags(KunenaParser::stripBBCode((string) $message->message, 0, false)))), 0, 200, 'UTF-8')) : '')
-                        . ' <a href="' . self::escape(KunenaEmail::utm($base . $message->getPermaUrl(null, false))) . '">' . Text::_('COM_KUNENA_DIGEST_READ') . '</a></li>';
+                    $author = (string) $message->getAuthor()->getName('', false);
+                    $time   = (string) $message->getTime()->toKunena('datetime', $timezone);
+                    $url    = KunenaEmail::utm($base . $message->getPermaUrl(null, false));
+                    // The text of the post only with "Include post contents" (mailFull), as the e-mails of the subscriptions: the
+                    // digest had a part of it with the option off.
+                    $excerpt = $config->mailFull ? (string) mb_substr(trim(preg_replace('/\s+/', ' ', strip_tags(KunenaParser::stripBBCode((string) $message->message, 0, false)))), 0, 200, 'UTF-8') : '';
+
+                    $body .= '<li><strong>' . self::escape($author) . '</strong> &middot; ' . self::escape($time) . '<br>' . self::escape($excerpt)
+                        . ' <a href="' . self::escape($url) . '">' . Text::_('COM_KUNENA_DIGEST_READ') . '</a></li>';
+                    $text .= '- ' . $author . ', ' . $time . "\n" . ($excerpt !== '' ? '  ' . $excerpt . "\n" : '') . '  ' . $url . "\n";
                 }
 
                 $body .= '</ul>';
@@ -534,20 +542,23 @@ abstract class KunenaDigest
 
             if ($more) {
                 $body .= '<p>' . Text::plural('COM_KUNENA_DIGEST_MORE', $more) . '</p>';
+                $text .= "\n" . Text::plural('COM_KUNENA_DIGEST_MORE', $more) . "\n";
             }
+
+            $settings = $base . KunenaRoute::_('index.php?option=com_kunena&view=user&layout=edit', false);
 
             $body .= '<p style="font-size:.9em;color:#666">' . Text::sprintf(
                 'COM_KUNENA_DIGEST_FOOTER',
-                '<a href="' . self::escape($base . KunenaRoute::_('index.php?option=com_kunena&view=user&layout=edit', false)) . '">' . Text::_('COM_KUNENA_DIGEST_SETTINGS') . '</a>'
+                '<a href="' . self::escape($settings) . '">' . Text::_('COM_KUNENA_DIGEST_SETTINGS') . '</a>'
             ) . '</p>';
+            $text .= "\n" . Text::sprintf('COM_KUNENA_DIGEST_FOOTER', Text::_('COM_KUNENA_DIGEST_SETTINGS')) . "\n" . $settings;
 
             try {
                 $mail = Factory::getContainer()->get(MailerFactoryInterface::class)->createMailer();
                 $mail->setSubject(MailHelper::cleanSubject(Text::plural('COM_KUNENA_DIGEST_SUBJECT', $count, (string) $config->boardTitle)));
                 // The name of the sender of the e-mails of the forum (emailSenderName), as the e-mails of the subscriptions.
                 $mail->setSender([$config->email, !empty($config->emailSenderName) ? MailHelper::cleanAddress((string) $config->emailSenderName) : (string) $config->boardTitle]);
-                $mail->isHtml(true);
-                $mail->setBody($body);
+                KunenaEmail::setBody($mail, $body, $text);
 
                 return (bool) KunenaEmail::send($mail, [$user->email]);
             } catch (Exception) {

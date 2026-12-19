@@ -233,6 +233,12 @@
 			overwrite="true">
 			<filterchain refid="filter" />
 		</copy>
+		<!-- The texts of script.php: Joomla reads them from the package, before anything is installed -->
+		<copy
+			todir="${build_dir}/distribution/language"
+			overwrite="true">
+			<fileset dir="src/language" />
+		</copy>
 		<copy
 			file="COPYRIGHT.php"
 			todir="${build_dir}/distribution"

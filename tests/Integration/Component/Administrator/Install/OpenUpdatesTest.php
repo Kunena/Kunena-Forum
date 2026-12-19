@@ -16,6 +16,7 @@ use Com_KunenaInstallerScript;
 use Joomla\CMS\Application\AdministratorApplication;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Installer\InstallerScriptInterface;
+use Joomla\CMS\Language\Language;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Kunena\Tests\Integration\DBTestInterface;
@@ -40,6 +41,8 @@ class OpenUpdatesTest extends IntegrationTestCase implements DBTestInterface
 
     private mixed $savedApplication = null;
 
+    private ?Language $savedLanguage = null;
+
     private bool $containerChanged = false;
 
     protected function setUp(): void
@@ -56,6 +59,7 @@ class OpenUpdatesTest extends IntegrationTestCase implements DBTestInterface
 
         $this->savedContainer   = Factory::$container;
         $this->savedApplication = Factory::$application;
+        $this->savedLanguage    = Factory::$language;
         $this->containerChanged = true;
         Factory::$container     = $container;
 
@@ -67,6 +71,7 @@ class OpenUpdatesTest extends IntegrationTestCase implements DBTestInterface
         if ($this->containerChanged) {
             Factory::$container   = $this->savedContainer;
             Factory::$application = $this->savedApplication;
+            Factory::$language    = $this->savedLanguage;
 
             $this->getDBDriver()->setQuery('DROP TABLE IF EXISTS #__extensions')->execute();
         }
@@ -134,7 +139,7 @@ class OpenUpdatesTest extends IntegrationTestCase implements DBTestInterface
             'only plain queries are left'                 => [[['6.4.5', ''], ['6.4.19', '6.4.5']], true, ''],
             'the dashboard was opened'                    => [[['6.4.2', ''], ['6.4.19', '']], true, ''],
             'Kunena 7 is installed since'                 => [[['6.4.19', '6.4.2'], ['7.0.11', '']], true, ''],
-            'the version is too old'                      => [[['6.4.2', '']], false, '6.4.5 or higher'],
+            'the version is too old'                      => [[['6.4.2', '']], false, 'You cannot upgrade from Kunena 6.4.2 to this version: that is possible from version 6.4.5 or later.'],
         ];
     }
 
@@ -167,6 +172,10 @@ class OpenUpdatesTest extends IntegrationTestCase implements DBTestInterface
         $container->share(DatabaseInterface::class, static fn () => $driver);
         $container->share(AdministratorApplication::class, static fn () => $app);
         Factory::$application = $app;
+
+        // Joomla loads the texts of the script from the folder of the unpacked package, before the script runs.
+        Factory::$language = new Language('en-GB');
+        $this->assertTrue(Factory::$language->load('pkg_kunena.sys', Files::path('src')));
 
         $provider = require Files::path('src/script.php');
         $provider->register($container);

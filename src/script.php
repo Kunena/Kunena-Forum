@@ -566,26 +566,12 @@ return new class () implements ServiceProviderInterface {
                     reset($this->versions[$name]);
                     if (version_compare($version, next($this->versions[$name]), '<=')) {
                         $app->enqueueMessage(
-                            \sprintf(
-                                "%s %s is not supported. Minimum required version is %s %s, but it is highly recommended to use %s %s or later.",
-                                $name,
-                                $version,
-                                $name,
-                                $minor,
-                                $name,
-                                $recommended
-                            ),
+                            Text::sprintf('PKG_KUNENA_CHECK_VERSION_RECOMMENDED', $name, $version, $minor, $recommended),
                             'notice'
                         );
                     } else {
                         $app->enqueueMessage(
-                            \sprintf(
-                                "%s %s is not supported. Minimum required version is %s %s.",
-                                $name,
-                                $version,
-                                $name,
-                                $minor
-                            ),
+                            Text::sprintf('PKG_KUNENA_CHECK_VERSION', $name, $version, $minor),
                             'notice'
                         );
                     }
@@ -642,7 +628,7 @@ return new class () implements ServiceProviderInterface {
                         return true;
                     }
 
-                    $app->enqueueMessage(\sprintf("Database driver '%s' is not supported. Please use MySQL instead.", $name), 'notice');
+                    $app->enqueueMessage(Text::sprintf('PKG_KUNENA_CHECK_DATABASE', $name), 'notice');
 
                     return false;
                 }
@@ -664,7 +650,7 @@ return new class () implements ServiceProviderInterface {
                     foreach ($extensions as $name) {
                         if (!\extension_loaded($name)) {
                             $pass = 0;
-                            $app->enqueueMessage(\sprintf("Required PHP extension '%s' is missing. Please install it into your system.", $name), 'notice');
+                            $app->enqueueMessage(Text::sprintf('PKG_KUNENA_CHECK_EXTENSION', $name), 'notice');
                         }
                     }
 
@@ -686,7 +672,7 @@ return new class () implements ServiceProviderInterface {
 
                     // Do not install over Git repository (K1.6+).
                     if (class_exists('Kunena\Forum\Libraries\Forum\KunenaForum') && method_exists('KunenaForum', 'isDev') && KunenaForum::isDev()) {
-                        $app->enqueueMessage('Oops! You should not install Kunena over your Git repository!', 'notice');
+                        $app->enqueueMessage(Text::_('PKG_KUNENA_CHECK_GIT'), 'notice');
 
                         return false;
                     }
@@ -711,22 +697,15 @@ return new class () implements ServiceProviderInterface {
                         return true;
                     }
 
-                    // Don't allow to upgrade before the version 5.1.0
-                    if (version_compare($installed, '5.1.0', '<')) {
-                        $app->enqueueMessage('You should not upgrade Kunena from the version ' . $installed . ', you can do the upgrade only since 5.1.0', 'notice');
-
-                        return false;
-                    }
-
                     // Don't allow to upgrade before the version 6.4.5
                     if (version_compare($installed, '6.4.5', '<')) {
-                        $app->enqueueMessage('You cannot not upgrade Kunena from version ' . $installed . ', you can only upgrade from version 6.4.5 or higher', 'notice');
+                        $app->enqueueMessage(Text::sprintf('PKG_KUNENA_CHECK_UPGRADE', $installed, '6.4.5'), 'notice');
 
                         return false;
                     }
 
                     if ($this->hasUnfinishedUpdate($installed)) {
-                        $app->enqueueMessage('The previous update of Kunena is not finished yet. Open the dashboard of Kunena (Components > Kunena Forum) once, so that Kunena ' . $installed . ' finishes it, and then install this version again. Nothing has been changed.', 'notice');
+                        $app->enqueueMessage(Text::sprintf('PKG_KUNENA_CHECK_UNFINISHED', $installed), 'notice');
 
                         return false;
                     }

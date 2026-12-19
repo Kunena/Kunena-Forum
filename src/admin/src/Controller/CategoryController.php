@@ -196,8 +196,6 @@ class CategoryController extends KunenaController
             }
         }
 
-        array_splice($post, 2, 1);
-
         if ($category->exists() && !$category->isAuthorised('admin')) {
             // Category exists and user is not admin in category
             $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_A_CATEGORY_NO_ADMIN', $this->escape($category->name)), 'error');

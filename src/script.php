@@ -725,7 +725,46 @@ return new class () implements ServiceProviderInterface {
                         return false;
                     }
 
+                    if ($this->hasUnfinishedUpdate($installed)) {
+                        $app->enqueueMessage('The previous update of Kunena is not finished yet. Open the dashboard of Kunena (Components > Kunena Forum) once, so that Kunena ' . $installed . ' finishes it, and then install this version again. Nothing has been changed.', 'notice');
+
+                        return false;
+                    }
+
                     return true;
+                }
+
+                /**
+                 * Has Kunena 6 steps of its last updates left which only Kunena 6 can run?
+                 *
+                 * Kunena 6 runs the steps of the database when its dashboard is opened, and keeps the version before the update
+                 * in the column "state" until then. The steps up to 6.4.3 use the library, the plugins and the configuration of
+                 * Kunena 6: while this version is installed the plugins are still the old ones, which stops PHP halfway. The steps
+                 * after 6.4.3 are plain queries, which the install script of the component runs (readOpenUpdates()).
+                 *
+                 * @param   string  $installed  The installed version.
+                 *
+                 * @return  boolean
+                 *
+                 * @since   Kunena 8.0
+                 */
+                protected function hasUnfinishedUpdate(string $installed): bool
+                {
+                    if (version_compare($installed, '7.0.0-DEV', '>=')) {
+                        return false;
+                    }
+
+                    $query = $this->db->createQuery()
+                        ->select($this->db->quoteName('state'))
+                        ->from($this->db->quoteName('#__kunena_version'));
+
+                    foreach ($this->db->setQuery($query)->loadColumn() as $state) {
+                        if (preg_match('/^\d+\.\d+/', (string) $state) && version_compare($state, '6.4.3', '<')) {
+                            return true;
+                        }
+                    }
+
+                    return false;
                 }
             }
         );

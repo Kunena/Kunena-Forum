@@ -15,10 +15,12 @@ namespace Kunena\Tests\Unit\Codebase;
 use Com_KunenaInstallerScript;
 use Error;
 use Exception;
+use Joomla\CMS\Plugin\PluginHelper;
 use Kunena\Forum\Libraries\Install\KunenaModelInstall;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
+use ReflectionProperty;
 use SimpleXMLElement;
 use Throwable;
 
@@ -101,6 +103,40 @@ class InstallerScriptVersionTest extends UnitTestCase
     }
 
     /**
+     * @return  array<string,array{0:array<array{from:string,to:string}>,1:string,2:bool}>
+     */
+    public static function openUpdates(): array
+    {
+        $open = [['from' => '6.4.2', 'to' => '6.4.19']];
+
+        return [
+            'nothing was left open'                          => [[], '6.4.7-DEV', false],
+            'a step of the open update'                      => [$open, '6.4.7-DEV', true],
+            'a step of the version it came from'             => [$open, '6.4.2', false],
+            'a step before the open update'                  => [$open, '6.4.0-RC4-DEV', false],
+            'a step of the version it went to'               => [$open, '6.4.19', true],
+            'a step which 7.0 has run'                       => [$open, '7.0.0-DEV', false],
+            'the second of two open updates'                 => [[['from' => '6.4.2', 'to' => '6.4.5'], ['from' => '6.4.5', 'to' => '6.4.19']], '6.4.7-DEV', true],
+            'a step between the open update and a later one' => [[['from' => '6.4.2', 'to' => '6.4.5']], '6.4.7-DEV', false],
+        ];
+    }
+
+    /**
+     * Kunena 6 ran the steps when its dashboard was opened: without that visit they were never run by the next version.
+     *
+     * @param   array<array{from:string,to:string}>  $open  The open updates.
+     */
+    #[DataProvider('openUpdates')]
+    public function testTheStepsWhichAnEarlierUpdateLeftOpenRun(array $open, string $block, bool $runs): void
+    {
+        require_once Files::path('src/admin/script.php');
+
+        $script = self::bare(Com_KunenaInstallerScript::class, ['installedVersion' => '7.0.11', 'openUpdates' => $open]);
+
+        $this->assertSame($runs, self::invoke($script, 'runsUpgradeBlock', $block));
+    }
+
+    /**
      * @return  array<string,array{0:Throwable}>
      */
     public static function failures(): array
@@ -147,6 +183,39 @@ class InstallerScriptVersionTest extends UnitTestCase
         $this->assertCount(\count($actions->children()) - 1, $run);
         $this->assertContains("ALTER TABLE `#__kunena_messages` ADD `scheduled_time` int(11) NOT NULL default '0' AFTER `modified_reason`", $run);
         $this->assertContains("ALTER TABLE `#__kunena_messages` ADD `scheduled_review` tinyint(4) NOT NULL default '0' AFTER `scheduled_time`", $run);
+    }
+
+    /**
+     * The plugins of Kunena 6 do not fit the library of this version: loading one while a step runs stopped the update halfway.
+     */
+    public function testTheStepsRunWithoutThePluginsOfKunenaSix(): void
+    {
+        $this->requireJoomla();
+        require_once Files::path('src/admin/script.php');
+
+        $property = new ReflectionProperty(PluginHelper::class, 'plugins');
+        $saved    = $property->getValue();
+        $plugins  = [(object) ['type' => 'kunena', 'name' => 'kunena'], (object) ['type' => 'content', 'name' => 'loadmodule']];
+        $property->setValue(null, $plugins);
+
+        $script = self::bare(Com_KunenaInstallerScript::class, ['installedVersion' => '6.4.19']);
+        $during = null;
+
+        try {
+            self::invoke($script, 'withoutKunenaPlugins', static function () use (&$during): void {
+                $during = [PluginHelper::isEnabled('kunena'), PluginHelper::isEnabled('content', 'loadmodule')];
+
+                throw new Exception('A step failed');
+            });
+            $this->fail('The failure of a step is not hidden.');
+        } catch (Exception $e) {
+            $this->assertSame('A step failed', $e->getMessage());
+            $this->assertSame($plugins, $property->getValue(), 'The plugins are back after the steps.');
+        } finally {
+            $property->setValue(null, $saved);
+        }
+
+        $this->assertSame([false, true], $during);
     }
 
     public function testTheInstallerScriptDoesNotTrustAnUnreadableVersion(): void

@@ -18,6 +18,7 @@ use Joomla\CMS\Installer\Adapter\ComponentAdapter;
 use Joomla\CMS\Installer\InstallerAdapter;
 use Joomla\CMS\Installer\InstallerScript;
 use Joomla\CMS\Language\Text;
+use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\CMS\Schema\ChangeSet;
 use Joomla\Database\DatabaseDriver;
 use Joomla\Database\ParameterType;
@@ -59,6 +60,14 @@ class Com_KunenaInstallerScript extends InstallerScript
     protected string $installedVersion = '';
 
     /**
+     * The updates of the database which the earlier versions left open: the version before and after each of these updates
+     *
+     * @var    array<array{from:string,to:string}>
+     * @since  Kunena 8.0
+     */
+    protected array $openUpdates = [];
+
+    /**
      * Function called before extension installation/update/removal procedure commences
      *
      * @param   string            $type    The type of change (install, update or discover_install, not uninstall)
@@ -74,6 +83,7 @@ class Com_KunenaInstallerScript extends InstallerScript
         }
 
         $this->installedVersion = $this->readInstalledVersion();
+        $this->openUpdates      = $type === 'update' ? $this->readOpenUpdates() : [];
 
         if ($type === 'update') {
             if (version_compare($this->installedVersion, '7.0.0', '<')) {
@@ -138,6 +148,105 @@ class Com_KunenaInstallerScript extends InstallerScript
         }
 
         return self::DEVELOPMENT_VERSION;
+    }
+
+    /**
+     * The updates whose steps of the database have never run.
+     *
+     * Kunena 6 ran the steps when its dashboard was opened, not at the end of the update. Until then the row of the new version
+     * has the version before the update in its column "state". A forum which was updated from 6.4.2 to 6.4.19 and then to this
+     * version, without a visit to the dashboard, would never get the steps between 6.4.2 and 6.4.19. Kunena 7 and later run the
+     * steps at the end of the update and leave the column empty. An update from Kunena 6 itself with steps up to 6.4.3 left is
+     * refused by the install script of the package (hasUnfinishedUpdate()): those need the code of Kunena 6.
+     *
+     * @return  array<array{from:string,to:string}>
+     *
+     * @since   Kunena 8.0
+     */
+    private function readOpenUpdates(): array
+    {
+        try {
+            /** @var DatabaseDriver  $db */
+            $db    = Factory::getContainer()->get('DatabaseDriver');
+            $query = $db->createQuery()
+                ->select($db->quoteName(['state', 'version'], ['from', 'to']))
+                ->from($db->quoteName('#__kunena_version'))
+                ->order($db->quoteName('id'));
+            $updates = (array) $db->setQuery($query)->loadAssocList();
+        } catch (Throwable) {
+            return [];
+        }
+
+        return array_values(
+            array_filter(
+                $updates,
+                static fn (array $update): bool => preg_match('/^\d+\.\d+/', (string) $update['from'])
+                    && preg_match('/^\d+\.\d+/', (string) $update['to'])
+            )
+        );
+    }
+
+    /**
+     * Run something while the plugins of Kunena are not loaded.
+     *
+     * The package installs the component before the plugins: the plugins are still those of the old version when the steps of the
+     * upgrade run. Those of Kunena 6 do not fit the classes of the library any more, which is a fatal error of PHP: a step which
+     * saved a private attachment stopped the update halfway, and every page of the site with it.
+     *
+     * @param   callable  $run  What to run.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    private function withoutKunenaPlugins(callable $run): void
+    {
+        $helper = new class () extends PluginHelper {
+            /**
+             * @param   ?array  $plugins  The plugins Joomla knows from now on, null for all but those of Kunena.
+             *
+             * @return  array  The plugins it knew until now.
+             */
+            public static function replace(?array $plugins): array
+            {
+                $known = static::load();
+
+                static::$plugins = $plugins ?? array_filter($known, static fn (object $plugin): bool => $plugin->type !== 'kunena');
+
+                return $known;
+            }
+        };
+
+        $known = $helper::replace(null);
+
+        try {
+            $run();
+        } finally {
+            $helper::replace($known);
+        }
+    }
+
+    /**
+     * The steps of the earlier updates have run now: the next update must not run them again.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    private function closeOpenUpdates(): void
+    {
+        if (!$this->openUpdates) {
+            return;
+        }
+
+        /** @var DatabaseDriver  $db */
+        $db    = Factory::getContainer()->get('DatabaseDriver');
+        $query = $db->createQuery()
+            ->update($db->quoteName('#__kunena_version'))
+            ->set($db->quoteName('state') . ' = ' . $db->quote(''));
+        $db->setQuery($query)->execute();
+
+        $this->openUpdates = [];
     }
 
     /**
@@ -232,7 +341,11 @@ class Com_KunenaInstallerScript extends InstallerScript
             }
 
             try {
-                $this->upgradeDatabase();
+                if (version_compare($this->installedVersion, '7.0.0-DEV', '<')) {
+                    $this->withoutKunenaPlugins(fn () => $this->upgradeDatabase());
+                } else {
+                    $this->upgradeDatabase();
+                }
             } catch (Exception $e) {
                 Factory::getApplication()->enqueueMessage($e->getMessage(), 'error');
             }
@@ -428,7 +541,31 @@ class Com_KunenaInstallerScript extends InstallerScript
     {
         return $blockVersion == '@' . 'kunenaversion' . '@'
             || version_compare(strtolower($blockVersion), strtolower($this->installedVersion), '>')
-            || $this->isOpenDevelopmentBlock($blockVersion);
+            || $this->isOpenDevelopmentBlock($blockVersion)
+            || $this->isBlockOfOpenUpdate($blockVersion);
+    }
+
+    /**
+     * Is this a block which an earlier update should have run, but left open?
+     *
+     * @param   string  $blockVersion  The version of the block in the upgrade file.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    private function isBlockOfOpenUpdate(string $blockVersion): bool
+    {
+        foreach ($this->openUpdates as $update) {
+            if (
+                version_compare(strtolower($blockVersion), strtolower($update['from']), '>')
+                && version_compare(strtolower($blockVersion), strtolower($update['to']), '<=')
+            ) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**
@@ -495,8 +632,6 @@ class Com_KunenaInstallerScript extends InstallerScript
             return false;
         }
 
-        // The column "state" in kunena_version indicate from which version to update
-
         $modelInstall = new KunenaModelInstall();
         $status       = [];
 
@@ -524,6 +659,8 @@ class Com_KunenaInstallerScript extends InstallerScript
                 $app->enqueueMessage(Text::sprintf('COM_KUNENA_INSTALL_VERSION_UPGRADED', $vernum), 'success');
             }
         }
+
+        $this->closeOpenUpdates();
 
         return true;
     }

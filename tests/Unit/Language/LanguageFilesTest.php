@@ -54,11 +54,27 @@ class LanguageFilesTest extends UnitTestCase
                 $file . ' line ' . ($number + 1) . ' is not a string of a language file.'
             );
 
-            // A double quote inside the text must be escaped (\") or written as "_QQ_".
+            // A double quote inside the text must be escaped (\").
             $text = str_replace('\\"', '', (string) preg_replace('/^[A-Za-z0-9_.]+\s*=\s*"(.*)"$/', '$1', $line));
 
             $this->assertStringNotContainsString('"', $text, $file . ' line ' . ($number + 1) . ' has a double quote inside the text.');
         }
+    }
+
+    /**
+     * Joomla 4 and later show "_QQ_", the quote of the language files of old Joomla versions, as it is written: a quote is \".
+     */
+    public function testNoLanguageUsesTheQuotesOfOldJoomlaVersions(): void
+    {
+        $found = [];
+
+        foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator(Files::path('src'), FilesystemIterator::SKIP_DOTS)) as $file) {
+            if ($file->getExtension() === 'ini' && str_contains((string) file_get_contents($file->getPathname()), '_QQ_')) {
+                $found[] = basename(\dirname($file->getPathname())) . '/' . $file->getFilename();
+            }
+        }
+
+        $this->assertSame([], $found, 'Language files with "_QQ_" in a text: write \" instead.');
     }
 
     public static function newTexts(): array

@@ -656,7 +656,7 @@ class CategoriesController extends KunenaController
         $cid = $this->input->get('cid', [], 'array');
         $cid = ArrayHelper::toInteger($cid);
 
-        $this->orderUpDown(array_shift($cid), -1);
+        $this->orderUpDown((int) array_shift($cid), -1);
         $this->setRedirect(KunenaRoute::_($this->baseurl, false));
     }
 
@@ -720,7 +720,7 @@ class CategoriesController extends KunenaController
         $cid = $this->input->get('cid', [], 'array');
         $cid = ArrayHelper::toInteger($cid);
 
-        $this->orderUpDown(array_shift($cid), 1);
+        $this->orderUpDown((int) array_shift($cid), 1);
         $this->setRedirect(KunenaRoute::_($this->baseurl, false));
     }
 
@@ -828,7 +828,7 @@ class CategoriesController extends KunenaController
             // A target which does not exist: isAdmin() of it is the check of a global administrator, and the move wrote that id as
             // the parent (the categories were lost under no parent).
             if (!$target->exists() || !$this->me->isAdmin($target)) {
-                $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_A_CATEGORY_NO_ADMIN', $this->escape($target->name)), 'error');
+                $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_A_CATEGORY_NO_ADMIN', $this->escape((string) $target->name)), 'error');
                 $this->setRedirect(KunenaRoute::_($this->baseurl, false));
 
                 return false;
@@ -838,7 +838,7 @@ class CategoriesController extends KunenaController
                 $category = KunenaCategoryHelper::get($cat);
 
                 if (!$category->exists() || !$this->me->isAdmin($category->getParent())) {
-                    $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_A_CATEGORY_NO_ADMIN', $this->escape($category->name)), 'error');
+                    $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_A_CATEGORY_NO_ADMIN', $this->escape((string) $category->name)), 'error');
                     $this->setRedirect(KunenaRoute::_($this->baseurl, false));
 
                     return false;

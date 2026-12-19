@@ -12,9 +12,11 @@
 
 namespace Kunena\Tests\Integration\Component\Administrator\Controller;
 
+use Kunena\Forum\Administrator\Controller\CategoriesController;
 use Kunena\Forum\Administrator\Controller\UserController;
 use Kunena\Forum\Administrator\Controller\UsersController;
 use Kunena\Tests\Integration\Component\ControllerTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * The tasks of the backend for an unknown user or category (a text in the request is the id 0): nothing changes, and a message says
@@ -62,5 +64,25 @@ class UnknownIdTasksTest extends ControllerTestCase
         $this->runTask('movemessages', 10, ['catid' => 3], 'post', 'administrator');
 
         $this->assertSame([1 => 2, 2 => 2], $this->column('#__kunena_messages', 'catid'), json_encode($this->messages));
+    }
+
+    public static function requests(): array
+    {
+        return [
+            'batch, unknown target'        => ['batchcategories', ['cid' => [2], 'batch_catid_target' => 99999999]],
+            'batch, unknown category'      => ['batchcategories', ['cid' => [99999999], 'batch_catid_target' => 1]],
+            'orderup without a category'   => ['orderup', []],
+            'orderdown without a category' => ['orderdown', []],
+        ];
+    }
+
+    #[DataProvider('requests')]
+    public function testARequestWithoutAKnownCategoryIsNoFatalError(string $task, array $request): void
+    {
+        $this->posts();
+        $this->class = CategoriesController::class;
+        $this->runTask($task, 10, $request, 'post', 'administrator');
+
+        $this->assertNotNull($this->redirect);
     }
 }

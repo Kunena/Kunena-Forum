@@ -137,7 +137,8 @@ class UsersController extends KunenaController
         }
 
         $cid = $this->input->get('cid', [], 'array');
-        $cid = ArrayHelper::toInteger($cid, []);
+        // A text in the request is the id 0: no user (the messages of all the users were trashed or moved).
+        $cid = array_filter(ArrayHelper::toInteger($cid, []), static fn (int $id): bool => $id > 0);
 
         if ($cid) {
             foreach ($cid as $id) {
@@ -178,7 +179,8 @@ class UsersController extends KunenaController
         }
 
         $cid = $this->input->get('cid', [], 'array');
-        $cid = ArrayHelper::toInteger($cid, []);
+        // A text in the request is the id 0: no user (the messages of all the users were trashed or moved).
+        $cid = array_filter(ArrayHelper::toInteger($cid, []), static fn (int $id): bool => $id > 0);
 
         if (empty($cid)) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_PROFILE_NO_USER'), 'error');

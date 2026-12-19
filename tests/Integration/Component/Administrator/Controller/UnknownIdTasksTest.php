@@ -1,0 +1,66 @@
+<?php
+
+/**
+ * Kunena Component
+ *
+ * @package         Kunena.Tests
+ *
+ * @copyright       Copyright (C) 2008 - @currentyear@ Kunena Team. All rights reserved.
+ * @license         https://www.gnu.org/copyleft/gpl.html GNU/GPL
+ * @link            https://www.kunena.org
+ **/
+
+namespace Kunena\Tests\Integration\Component\Administrator\Controller;
+
+use Kunena\Forum\Administrator\Controller\UserController;
+use Kunena\Forum\Administrator\Controller\UsersController;
+use Kunena\Tests\Integration\Component\ControllerTestCase;
+
+/**
+ * The tasks of the backend for an unknown user or category (a text in the request is the id 0): nothing changes, and a message says
+ * why. The id 0 trashed or moved the messages of all the users.
+ */
+class UnknownIdTasksTest extends ControllerTestCase
+{
+    private string $class = UsersController::class;
+
+    protected array $rights = ['core.manage:com_kunena', 'core.manage:com_users', 'core.edit.state:com_users'];
+
+    protected function controller(): string
+    {
+        return $this->class;
+    }
+
+    private function posts(): void
+    {
+        foreach ([10, 20, 21] as $id) {
+            $this->user($id);
+        }
+
+        foreach ([1 => 20, 2 => 21] as $id => $userid) {
+            $this->insertRow('#__kunena_topics', ['id' => $id, 'category_id' => 2, 'subject' => 'T', 'posts' => 1, 'first_post_id' => $id, 'first_post_time' => time(), 'first_post_userid' => $userid, 'last_post_id' => $id, 'last_post_time' => time(), 'last_post_userid' => $userid, 'language' => '*']);
+            $this->insertRow('#__kunena_messages', ['id' => $id, 'thread' => $id, 'catid' => 2, 'userid' => $userid, 'name' => 'N', 'subject' => 'T', 'time' => time(), 'ip' => '']);
+            $this->insertRow('#__kunena_messages_text', ['mesid' => $id, 'message' => 'M']);
+        }
+    }
+
+    public function testTrashOfNoUserTrashesNothing(): void
+    {
+        $this->posts();
+
+        $this->runTask('trashusermessages', 10, ['cid' => ['abc']], 'post', 'administrator');
+
+        $this->assertSame([1 => 0, 2 => 0], $this->column('#__kunena_messages', 'hold'), json_encode($this->messages));
+    }
+
+    public function testMoveOfNoUserMovesNothing(): void
+    {
+        $this->posts();
+        $this->class                                = UserController::class;
+        $this->userState['kunena.usermove.userids'] = [0];
+
+        $this->runTask('movemessages', 10, ['catid' => 3], 'post', 'administrator');
+
+        $this->assertSame([1 => 2, 2 => 2], $this->column('#__kunena_messages', 'catid'), json_encode($this->messages));
+    }
+}

@@ -369,6 +369,11 @@ class KunenaUserCleanup
     {
         $messages = [];
 
+        // No user: getLatestMessages() leaves out its filter for the user 0, and gave the messages of everybody.
+        if ($userid <= 0) {
+            return $messages;
+        }
+
         foreach ($modes as $mode) {
             $params = ['starttime' => '-1', 'nolimit' => -1, 'user' => $userid];
 

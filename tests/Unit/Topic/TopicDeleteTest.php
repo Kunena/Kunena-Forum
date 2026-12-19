@@ -66,7 +66,7 @@ class TopicDeleteTest extends TestCase
             $this->markTestSkipped('The PDO SQLite extension is required.');
         }
 
-        \define('_JEXEC', 1);
+        \defined('_JEXEC') || \define('_JEXEC', 1);
         require_once __DIR__ . '/fixtures/delete_stubs.php';
         require_once __DIR__ . '/../../../src/libraries/kunena/src/Forum/Topic/KunenaTopic.php';
 

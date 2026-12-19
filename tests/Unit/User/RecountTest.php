@@ -25,7 +25,7 @@ class RecountTest extends TestCase
             $this->markTestSkipped('The PDO SQLite extension is required.');
         }
 
-        \define('_JEXEC', 1);
+        \defined('_JEXEC') || \define('_JEXEC', 1);
         require_once __DIR__ . '/fixtures/recount_banned_stubs.php';
         require_once __DIR__ . '/../../../src/libraries/kunena/src/User/KunenaUserHelper.php';
 

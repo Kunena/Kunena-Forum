@@ -19,54 +19,50 @@ class RecountBannedTest extends TestCase
 {
     #[RunInSeparateProcess]
     #[PreserveGlobalState(false)]
-    public function testRecountBuildsAValidGroupedBanQuery(): void
+    public function testRecountTakesTheLatestBanOfEachUser(): void
     {
         if (!\extension_loaded('pdo_sqlite')) {
             $this->markTestSkipped('The PDO SQLite extension is required.');
         }
 
-        \define('_JEXEC', 1);
+        \defined('_JEXEC') || \define('_JEXEC', 1);
         require_once __DIR__ . '/fixtures/recount_banned_stubs.php';
         require_once __DIR__ . '/../../../src/libraries/kunena/src/User/KunenaUserHelper.php';
 
-        $query = new class () {
-            public string $update;
-            public string $join;
-            public string $set;
+        $newQuery = static fn () => new class () {
+            private array $parts = [];
 
-            public function update($table)
+            public function __call($name, $arguments)
             {
-                $this->update = $table;
+                $this->parts[$name] = $arguments[0];
 
                 return $this;
             }
 
-            public function join($type, $expression)
+            public function __toString(): string
             {
-                $this->join = $type . ' ' . $expression;
+                $sql = '';
 
-                return $this;
-            }
+                foreach (['update', 'set', 'select', 'from', 'where'] as $name) {
+                    if (isset($this->parts[$name])) {
+                        $sql .= ($sql === '' ? '' : ' ') . strtoupper($name) . ' ' . $this->parts[$name];
+                    }
+                }
 
-            public function set($expression)
-            {
-                $this->set = $expression;
-
-                return $this;
+                return $sql;
             }
         };
-        $database = new class ($query) {
+        $database = new class ($newQuery) {
             public bool $executed = false;
-            public $query;
+            public string $query = '';
 
-            public function __construct($query)
+            public function __construct(private \Closure $newQuery)
             {
-                $this->query = $query;
             }
 
             public function createQuery()
             {
-                return $this->query;
+                return ($this->newQuery)();
             }
 
             public function quoteName($name, $alias = null)
@@ -78,9 +74,7 @@ class RecountBannedTest extends TestCase
 
             public function setQuery($query)
             {
-                if ($query !== $this->query) {
-                    throw new \LogicException('Unexpected query');
-                }
+                $this->query = (string) $query;
             }
 
             public function execute()
@@ -97,18 +91,22 @@ class RecountBannedTest extends TestCase
 
         $this->assertSame(2, KunenaUserHelper::recountBanned());
         $this->assertTrue($database->executed);
-        $this->assertSame('`#__kunena_users` AS `u`', $query->update);
-        $this->assertSame('`u`.`banned`=`b`.`banned`', $query->set);
-        $this->assertSame(1, preg_match('/^INNER \((.*)\) AS b ON `u`\.`userid`=`b`\.`userid`$/s', $query->join, $matches));
+        $this->assertStringNotContainsString('JOIN', $database->query, 'An update joined to a derived table fails on MariaDB 10.11 (issue #10344).');
 
         $sqlite = new \PDO('sqlite::memory:');
         $sqlite->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
+        $sqlite->exec('CREATE TABLE `#__kunena_users` (`userid` INTEGER, `banned` INTEGER)');
         $sqlite->exec('CREATE TABLE `#__kunena_users_banned` (`userid` INTEGER, `expiration` INTEGER)');
+        $sqlite->exec('INSERT INTO `#__kunena_users` VALUES (1, 0), (2, 0), (3, 50)');
         $sqlite->exec('INSERT INTO `#__kunena_users_banned` VALUES (1, 100), (1, 300), (2, 200)');
 
+        // SQLite takes no alias before the column which is set.
+        $sqlite->exec(str_replace('SET `u`.`banned`', 'SET `banned`', $database->query));
+
         $this->assertSame(
-            [['userid' => 1, 'banned' => 300], ['userid' => 2, 'banned' => 200]],
-            $sqlite->query($matches[1] . ' ORDER BY `userid`')->fetchAll(\PDO::FETCH_ASSOC)
+            [['userid' => 1, 'banned' => 300], ['userid' => 2, 'banned' => 200], ['userid' => 3, 'banned' => 50]],
+            $sqlite->query('SELECT `userid`, `banned` FROM `#__kunena_users` ORDER BY `userid`')->fetchAll(\PDO::FETCH_ASSOC),
+            'The latest ban counts, and a user without a ban is left alone.'
         );
     }
 }

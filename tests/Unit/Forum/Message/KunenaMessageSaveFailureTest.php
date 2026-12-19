@@ -30,7 +30,7 @@ class KunenaMessageSaveFailureTest extends TestCase
     #[PreserveGlobalState(false)]
     public function testSaveFailureCleansUpOnlyANewEmptyTopic(bool $existingTopic, string $outcome, int $deletions): void
     {
-        \define('_JEXEC', 1);
+        \defined('_JEXEC') || \define('_JEXEC', 1);
         require_once __DIR__ . '/fixtures/save_stubs.php';
         require_once __DIR__ . '/../../../../src/libraries/kunena/src/Forum/Message/KunenaMessage.php';
 

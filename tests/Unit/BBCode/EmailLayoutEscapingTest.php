@@ -14,6 +14,7 @@
 
 namespace Kunena\Tests\Unit\BBCode;
 
+use Joomla\CMS\Factory;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -26,6 +27,8 @@ class EmailLayoutEscapingTest extends TestCase
     private const EVIL_LINK   = '<a href="https://evil.example/login">Verify your account</a>';
     private const EVIL_IMAGE  = '<img src="https://evil.example/pixel.gif">';
     private const EVIL_SCRIPT = '<script>alert(1)</script>';
+
+    private mixed $application = null;
 
     protected function setUp(): void
     {
@@ -42,6 +45,24 @@ class EmailLayoutEscapingTest extends TestCase
         if (!class_exists('Kunena\Forum\Libraries\Config\KunenaConfig', false)) {
             class_alias(\Kunena\Tests\Unit\BBCode\Fixtures\GenericConfig::class, 'Kunena\Forum\Libraries\Config\KunenaConfig');
         }
+
+        if (!class_exists(Factory::class)) {
+            require_once __DIR__ . '/fixtures/factory_stub.php';
+        }
+
+        // The mails of the queue are made on the command line, where the layouts ask the application for the address of the site.
+        $this->application    = Factory::$application;
+        Factory::$application = new class () {
+            public function get($name, $default = null)
+            {
+                return $default;
+            }
+        };
+    }
+
+    protected function tearDown(): void
+    {
+        Factory::$application = $this->application;
     }
 
     public static function layouts(): array

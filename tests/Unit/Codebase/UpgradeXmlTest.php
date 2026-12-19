@@ -86,6 +86,27 @@ class UpgradeXmlTest extends UnitTestCase
     }
 
     /**
+     * The other users of the address of a message are counted in the key (ip, userid) alone, which replaces the key of the address:
+     * with the key of the address only, every message of the address was read for each topic page of the staff. A new forum has
+     * the key, and an upgrade (the block of 8.0 and the update file) adds it and removes the old one.
+     */
+    public function testTheMessagesHaveTheKeyOfTheAddressAndTheUser(): void
+    {
+        $xml     = new SimpleXMLElement(Files::read(self::UPGRADE));
+        $queries = implode("\n", array_map(static fn ($query) => self::normalise((string) $query), $xml->xpath("//upgrade/version[@version='8.0.0-DEV']/query")));
+        $update  = Files::read(self::UPDATE);
+        $install = Files::read(self::INSTALL);
+
+        $this->assertStringContainsString('KEY `ip_userid` (ip, userid),', $install);
+        $this->assertStringNotContainsString('KEY `ip` (ip),' . "\n" . '    KEY `userid` (userid),' . "\n" . '    KEY `locked`', $install);
+
+        foreach ([$queries, $update] as $statements) {
+            $this->assertStringContainsString('ALTER TABLE `#__kunena_messages` ADD INDEX `ip_userid` (`ip`, `userid`)', $statements);
+            $this->assertStringContainsString('ALTER TABLE `#__kunena_messages` DROP INDEX `ip`', $statements);
+        }
+    }
+
+    /**
      * The recipients of a queued notification are kept in a mediumtext: a text holds 64 KB, about 530 recipients, so the notification
      * of a topic with more subscribers was not queued (nobody got it, the author got an error). A new forum has the type, and an upgrade
      * (the block of 8.0 and the update file) changes it.

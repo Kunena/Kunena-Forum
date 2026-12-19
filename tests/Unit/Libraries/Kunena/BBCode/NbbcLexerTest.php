@@ -111,4 +111,38 @@ class NbbcLexerTest extends UnitTestCase
         $this->assertSame($text, $out);
         $this->assertSame(PREG_NO_ERROR, preg_last_error());
     }
+
+    /**
+     * Empty brackets, and a control character next to a bracket (it is taken out, nothing is left of it), gave ord() an empty text,
+     * which is deprecated in PHP 8.5.
+     */
+    public function testAnEmptyTokenGivesNoNoticeOfPhp(): void
+    {
+        $notices = [];
+        set_error_handler(static function (int $level, string $message) use (&$notices): bool {
+            $notices[] = $message;
+
+            return true;
+        });
+
+        try {
+            $this->assertSame('a [] b', self::html('a [] b'));
+            $this->assertSame('a<b>x</b>', self::html("a\x01[b]x[/b]\x01"));
+
+            // As in [code]: everything is text.
+            $lexer           = new BBCodeLexer("\x01[b]");
+            $lexer->verbatim = true;
+            $out             = '';
+
+            while ($lexer->nextToken() !== BBCode::BBCODE_EOI) {
+                $out .= $lexer->text;
+            }
+
+            $this->assertSame('[b]', $out);
+        } finally {
+            restore_error_handler();
+        }
+
+        $this->assertSame([], $notices);
+    }
 }

@@ -107,7 +107,6 @@ class KunenaImageOptimizerNameTest extends IntegrationTestCase implements DBTest
         }
 
         $type === 'png' ? imagepng($image, $path) : imagewebp($image, $path);
-        imagedestroy($image);
     }
 
     private function replace(string $class, string $name, mixed $value): mixed

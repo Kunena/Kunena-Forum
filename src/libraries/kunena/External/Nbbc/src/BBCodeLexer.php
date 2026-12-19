@@ -289,7 +289,9 @@ class BBCodeLexer {
                 } else {
                     // This must be either whitespace, a newline, or a tag.
                     $this->state = self::BBCODE_LEXSTATE_TEXT;
-                    switch (ord(substr($this->text, 0, 1))) {
+                    // Change made by Kunena: ord('') is deprecated in PHP 8.5
+                    switch ($this->text === '' ? 0 : ord($this->text[0])) {
+                    // End of change made by Kunena
                         case 10:
                         case 13:
                             // Newline.
@@ -322,7 +324,9 @@ class BBCodeLexer {
                 }
             } else {
                 // This must be either whitespace, a newline, or a tag.
-                switch (ord(substr($this->text, 0, 1))) {
+                // Change made by Kunena: ord('') is deprecated in PHP 8.5
+                switch ($this->text === '' ? 0 : ord($this->text[0])) {
+                // End of change made by Kunena
                     case 10:
                     case 13:
                         // Newline.
@@ -531,7 +535,9 @@ class BBCodeLexer {
         $tag = substr($tag, 1, strlen($tag) - 2);
 
         // The starting bracket *must* be followed by a non-whitespace character.
-        $ch = ord(substr($tag, 0, 1));
+        // Change made by Kunena: ord('') is deprecated in PHP 8.5
+        $ch = $tag === '' ? 0 : ord($tag[0]);
+        // End of change made by Kunena
         if ($ch >= 0 && $ch <= 32) {
             return $result;
         }

@@ -80,8 +80,8 @@ class KunenaControllerFactoryTest extends UnitTestCase
         $factory = $this->controllerFactory();
 
         $this->assertSame(
-            'Kunena\\Forum\\Site\\View\\Category\\HtmlView',
-            $this->invoke($factory, 'getClassName', 'View\\Category\\HtmlView', 'site')
+            'Kunena\\Forum\\Site\\View\\Topics\\HtmlView',
+            $this->invoke($factory, 'getClassName', 'View\\Topics\\HtmlView', 'site')
         );
         $this->assertSame(
             'Kunena\\Forum\\Site\\Model\\CategoryModel',

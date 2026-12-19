@@ -31,6 +31,7 @@ grep -rnE "sendNotification\(|KunenaCategoryHelper::recount\(|filterByUserUnread
 grep -rnE "kunenagrid\.(boolean|behavior|order|orderUp|orderDown|checkedOut)|kunenaforum\.sortablelist|Kunenaforum::sortablelist" .
 grep -rnE "plugins\.resync|layout=galleryimages|Application/attachment\.php|Pedrollo\\\\GravatarLib" .
 grep -rnE "socials->(google|skype|yim)\b" .
+grep -rnE "Site.+View.+(Category|Credits|Default|Home|Inbox|Misc|Search|Statistics|Topic|User).+HtmlView|KunenaModelSchema|KunenaTableObject" .
 ```
 
 ## Removed classes
@@ -41,6 +42,8 @@ grep -rnE "socials->(google|skype|yim)\b" .
 | `Kunena\Forum\Site\KunenaApplication` (`site/src/Application/attachment.php`) | The light application of Kunena 2 for the attachments. It could be opened without the router of Joomla, and it showed the paths of the server in an error. | The attachments are served by the component: `KunenaAttachment::getUrl()`, which routes `index.php?option=com_kunena&view=attachment&id=<id>&format=raw`. |
 | `KunenaViewTopic` and `KunenaViewTopics` (`site/src/View/Topic/HtmlViewJson.php`, `HtmlViewRaw.php`, `site/src/View/Topics/HtmlViewJson.php`) | Views of Kunena 2 without a namespace, extending a class which no longer exists. They could not be loaded. | Nothing. |
 | `Kunena\Forum\Site\Controller\Application\Topic\Flat\ApplicationTopicFlatDisplay`, and the `Indented` and `Threaded` ones | The topic layouts are chosen by `getTopicLayout()` and shown by the display controller of the topic. | Addresses with `layout=flat`, `threaded` or `indented` open the topic page in that layout. |
+| `Kunena\Forum\Site\View\<name>\HtmlView` of `Category`, `Credits`, `Default`, `Home`, `Inbox`, `Misc`, `Search`, `Statistics`, `Topic` and `User` (`site/src/View`) | The views of the templates without pages. Every page of the site is shown by a display controller, and an address which came to one of these views was a 404. | The display controllers (`site/src/Controller`) and the layouts. `KunenaForum::display()` still shows the lists of `Topics`. |
+| `Kunena\Forum\Libraries\Install\KunenaModelSchema` and `Kunena\Forum\Libraries\Table\KunenaTableObject` | Nothing used them. | The SQL files of `admin/sql`, and the tables of Joomla (`Joomla\CMS\Table\Table`). |
 
 ## Removed methods
 
@@ -52,6 +55,7 @@ grep -rnE "socials->(google|skype|yim)\b" .
 | `Kunenagrid::boolean()`, `behavior()`, `order()`, `orderUp()`, `orderDown()`, `checkedOut()` | Nothing called them. See [the template guide](../templates/upgrading-to-8.0.md#removed-layouts-html-helpers-and-events). |
 | `PluginsController::resync()` (the task `plugins.resync` of the backend) | Nothing: it rebuilt the file of the markItUp editor. |
 | `KunenaViewUser::displayGalleryimages()` (`view=user&layout=galleryimages&format=raw`) | The JSON task `index.php?option=com_kunena&view=user&task=galleryimages&format=json&<token>=1&gallery_name=<name>`. |
+| `UserItem::displayCategoriesSubscriptions()` | Nothing called it: the tab of the profile shows the list of the categories. |
 | `UserEditAvatarDisplay::getGallery()` and its property `$imageFilter` | The avatar gallery is read by the task `galleryimages` above. |
 
 ## Changed signatures

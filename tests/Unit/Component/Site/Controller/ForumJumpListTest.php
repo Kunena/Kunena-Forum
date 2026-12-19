@@ -27,9 +27,8 @@ class ForumJumpListTest extends UnitTestCase
     public static function jumps(): array
     {
         return [
-            'the page of a topic'  => ['src/site/src/Controller/Topic/Item/TopicItemDisplay.php'],
-            'the lists of topics'  => ['src/site/src/Controller/Topic/Listing/ListDisplay.php'],
-            'the older topic view' => ['src/site/src/View/Topic/HtmlView.php'],
+            'the page of a topic'    => ['src/site/src/Controller/Topic/Item/TopicItemDisplay.php'],
+            'the lists of topics'    => ['src/site/src/Controller/Topic/Listing/ListDisplay.php'],
             'the page of a category' => ['src/site/src/Controller/Category/Index/CategoryIndexDisplay.php'],
         ];
     }

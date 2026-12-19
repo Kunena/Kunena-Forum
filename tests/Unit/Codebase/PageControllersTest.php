@@ -235,10 +235,11 @@ class PageControllersTest extends UnitTestCase
         $views = array_unique(array_map(static fn ($page) => explode('/', $page)[0], self::PAGES));
 
         foreach ($views as $view) {
-            // A view of the forum has a folder with its controllers or a class for the view.
+            // A view of the forum has a folder with its controllers. The pages of the inbox and of a text of the menu item (misc)
+            // have none: they show the content which they get. The lists of topics are in the folder of the topic.
             $this->assertTrue(
-                is_dir(Files::path('src/site/src/Controller/' . ucfirst($view))) || is_dir(Files::path('src/site/src/View/' . ucfirst($view))),
-                "The view $view has no controller and no view class."
+                \in_array($view, ['inbox', 'misc'], true) || is_dir(Files::path('src/site/src/Controller/' . ($view === 'topics' ? 'Topic' : ucfirst($view)))),
+                "The view $view has no controller."
             );
         }
     }

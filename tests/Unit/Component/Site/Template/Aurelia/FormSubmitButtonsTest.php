@@ -26,7 +26,6 @@ class FormSubmitButtonsTest extends UnitTestCase
         'src/site/src/Controller/Category/Index/CategoryIndexDisplay.php',
         'src/site/src/Controller/Topic/Listing/ListDisplay.php',
         'src/site/src/Controller/Topic/Item/TopicItemDisplay.php',
-        'src/site/src/View/Topic/HtmlView.php',
     ];
 
     private const TIME_FILTERS = [

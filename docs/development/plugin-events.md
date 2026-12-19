@@ -234,45 +234,35 @@ These events let a plugin see or change what Kunena shows.
 
 ### onKunenaPrepare
 
-- When: before a topic, its messages, a list of topics or messages, or a profile box is shown.
+- When: before a topic, its messages, or a list of topics or messages is shown.
 - Arguments: `context` (string); `subject` (the object to show); `params` (a `Joomla\Registry\Registry` with `ksource` =
   `kunena`, `kunena_view` and `kunena_layout`); `page` (`0`). A listener may change the subject object.
 - Contexts, at each call site:
   - `kunena.topic`, subject the `KunenaTopic`: `src/site/src/Controller/Topic/Item/TopicItemDisplay.php`,
-    `src/site/src/Controller/Topic/Form/Edit/TopicFormEditDisplay.php`,
-    `src/site/src/Controller/Topic/Form/Reply/TopicFormReplyDisplay.php`, and `src/site/src/View/Topic/HtmlView.php`
-    (`displayDefault()`, `displayReply()`, `displayEdit()`).
+    `src/site/src/Controller/Topic/Form/Edit/TopicFormEditDisplay.php` and
+    `src/site/src/Controller/Topic/Form/Reply/TopicFormReplyDisplay.php`.
   - `kunena.messages`, subject one message (once per message): `src/site/src/Controller/Topic/Item/TopicItemDisplay.php`,
-    `src/site/src/Controller/Topic/Form/History/TopicFormHistoryDisplay.php`, `src/site/src/Layout/Search/SearchResults.php`,
-    `src/site/src/View/Topic/HtmlView.php` (`displayDefault()`, `displayThreadHistory()`), and `displayPostRows()` of
-    `src/site/src/View/Misc/HtmlView.php`, `src/site/src/View/Search/HtmlView.php`, `src/site/src/View/Statistics/HtmlView.php`,
-    `src/site/src/View/Topics/HtmlView.php` and `src/site/src/View/User/HtmlView.php`.
+    `src/site/src/Controller/Topic/Form/History/TopicFormHistoryDisplay.php`, `src/site/src/Layout/Search/SearchResults.php`
+    and `displayPostRows()` of `src/site/src/View/Topics/HtmlView.php`.
   - `kunena.topics`: in `displayTopicRows()` of `src/site/src/View/Topics/HtmlView.php` the subject is one topic (once per
-    topic); in `displayTopicRows()` of `src/site/src/View/Misc/HtmlView.php`, `src/site/src/View/Search/HtmlView.php`,
-    `src/site/src/View/Statistics/HtmlView.php` and `src/site/src/View/User/HtmlView.php` it is the whole `$this->topics` list.
-  - `kunena.user`, subject the `KunenaUser` of the profile box: `src/site/src/View/Topic/HtmlView.php`
-    (`getMessageProfileBox()`).
+    topic).
 - Result: nothing is read back; Kunena shows the subject as the listeners left it.
 - Dispatched in: the files above, on the dispatcher of the application. The call in
   `src/site/src/Controller/Topic/Listing/ListDisplay.php` (context `kunena.topic.list`) is commented out: it never fires.
 - Event class: `Kunena\Forum\Libraries\Event\KunenaPrepareEvent` (extends Joomla's
   `Joomla\CMS\Event\Content\ContentPrepareEvent`: `getContext()`, `getItem()`, `getParams()`, `getPage()`).
-- Listeners: `plg_kunena_comprofiler` (context `kunena.user`).
+- Listeners: `plg_kunena_comprofiler` (context `kunena.user`, the profile box of the old topic view: removed in 8.0, it never
+  fires).
 
 ### onKunenaDisplay
 
 - When: around the display of a view of the older controllers (`KunenaController::display()`, html only): once with type
-  `start` before the view is shown and once with type `end` after it. And when the profile box of a message is built in the
-  topic view (`getMessageProfileBox()`), with type `topic.profile`. It does not fire when `KunenaController::display()` cannot
+  `start` before the view is shown and once with type `end` after it. It does not fire when `KunenaController::display()` cannot
   show the requested view or layout and answers with a 404.
-- Arguments: `type` (string: `start`, `end` or `topic.profile`); `view` (the view object); `params` (a
-  `Joomla\Registry\Registry`, only with `topic.profile`).
+- Arguments: `type` (string: `start` or `end`); `view` (the view object).
 - Context: none; the `type` says where it fires.
-- Result: for `start` and `end`, nothing. For `topic.profile`, Kunena reads the argument `result` (an array of html strings) and
-  appends it, joined with spaces, to the profile box. The event is not result aware: a listener sets the whole array with
-  `$event->setArgument('result', [...])`.
-- Dispatched in: `src/libraries/kunena/src/Controller/KunenaController.php` and `src/site/src/View/Topic/HtmlView.php`, on the
-  dispatcher of the application.
+- Result: nothing. The type `topic.profile` (html for the profile box of the old topic view) was removed with that view in 8.0.
+- Dispatched in: `src/libraries/kunena/src/Controller/KunenaController.php`, on the dispatcher of the application.
 - Event class: `Kunena\Forum\Libraries\Event\KunenaDisplayEvent` (immutable, needs `type`).
 - Listeners: `plg_kunena_comprofiler` (`start` and `end`).
 
@@ -294,10 +284,8 @@ These events let a plugin see or change what Kunena shows.
   or removes buttons in it); `object` (the controller or view that built them).
 - Contexts, at each call site:
   - `category.action`: `src/site/src/Controller/Category/Index/Actions/CategoryIndexActionsDisplay.php`.
-  - `topic.action`: `src/site/src/Controller/Topic/Item/Actions/TopicItemActionsDisplay.php`, and `getTopicActions()` of
-    `src/site/src/View/Topic/HtmlView.php`.
-  - `message.action`: `src/site/src/Controller/Message/Item/Actions/MessageItemActionsDisplay.php`, and
-    `getMessageActions()` of `src/site/src/View/Topic/HtmlView.php`.
+  - `topic.action`: `src/site/src/Controller/Topic/Item/Actions/TopicItemActionsDisplay.php`.
+  - `message.action`: `src/site/src/Controller/Message/Item/Actions/MessageItemActionsDisplay.php`.
 - Result: nothing is read back from the event; the layout shows the buttons of the registry as the listeners left them.
 - Dispatched in: the files above, on the dispatcher of the application.
 - Event class: `Kunena\Forum\Libraries\Event\KunenaGetButtonsEvent`.

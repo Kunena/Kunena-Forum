@@ -671,29 +671,4 @@ class UserItem extends KunenaLayout
 
         KunenaForum::display('topics', 'user', 'embed', $params);
     }
-
-    /**
-     * Method to display categories subscriptions
-     *
-     * @return  void
-     *
-     * @throws  Exception
-     * @since   Kunena 6.0
-     */
-    public function displayCategoriesSubscriptions()
-    {
-        if ($this->config->categorySubscriptions == 'disabled') {
-            return;
-        }
-
-        $params = [
-            'userid'           => $this->profile->userid,
-            'limit'            => 6,
-            'filter_order'     => 'time',
-            'limitstart'       => 0,
-            'filter_order_Dir' => 'desc',
-        ];
-
-        KunenaForum::display('category', 'user', 'embed', $params);
-    }
 }

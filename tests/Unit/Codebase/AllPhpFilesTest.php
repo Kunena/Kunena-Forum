@@ -42,8 +42,8 @@ class AllPhpFilesTest extends UnitTestCase
      * The namespaces of the code of Kunena and the folders they are in.
      */
     private const ROOTS = [
-        'Kunena\\Forum\\Libraries\\' => 'src/libraries/kunena/src/',
-        'Kunena\\Forum\\Site\\'      => 'src/site/src/',
+        'Kunena\\Forum\\Libraries\\'     => 'src/libraries/kunena/src/',
+        'Kunena\\Forum\\Site\\'          => 'src/site/src/',
         'Kunena\\Forum\\Administrator\\' => 'src/admin/src/',
     ];
 
@@ -52,7 +52,6 @@ class AllPhpFilesTest extends UnitTestCase
      * which is put right is taken out of the list. Why they are different:
      * - HtmlViewRaw.php of the categories of the backend: Joomla's MVC factory looks for RawView.php;
      * - attachment.php is a standalone entry point, and KunenaInstaller is loaded by the installer;
-     * - View/Default is a folder with the name of a keyword;
      * - the other ones differ in the case of a letter (item/Item, ForumJump/Forumjump), which an autoloader on Linux does not accept.
      */
     private const KNOWN_MISMATCHES = [
@@ -61,7 +60,6 @@ class AllPhpFilesTest extends UnitTestCase
         'src/site/src/Application/attachment.php',
         'src/site/src/Controller/User/Item/UserItemDisplay.php',
         'src/site/src/Layout/Widget/WidgetForumjump.php',
-        'src/site/src/View/Default/HtmlView.php',
     ];
 
     /**

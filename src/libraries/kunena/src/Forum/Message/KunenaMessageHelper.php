@@ -709,42 +709,132 @@ abstract class KunenaMessageHelper
             return;
         }
 
-        $idlist = implode(',', $ids);
-        $db     = Factory::getContainer()->get('DatabaseDriver');
-        $query  = $db->createQuery();
+        $db = Factory::getContainer()->get('DatabaseDriver');
+
+        foreach (array_chunk($ids, 100) as $chunk) {
+            $query = $db->createQuery()
+                ->select($db->quoteName(['id', 'catid', 'thread', 'time', 'hold']))
+                ->from($db->quoteName('#__kunena_messages'))
+                ->where($db->quoteName('id') . ' IN (' . implode(',', array_map('intval', $chunk)) . ')');
+
+            try {
+                $targets = (array) $db->setQuery($query)->loadObjectList('id');
+            } catch (ExecutionFailureException $e) {
+                KunenaError::displayDatabaseError($e);
+
+                continue;
+            }
+
+            $byThread = [];
+
+            foreach ($targets as $target) {
+                $instance              = self::$_location[(int) $target->id];
+                $instance->id          = (int) $target->id;
+                $instance->category_id = (int) $target->catid;
+                $instance->topic_id    = (int) $target->thread;
+
+                $byThread[(int) $target->thread][(int) $target->id] = $target;
+            }
+
+            $few = [];
+
+            // A topic is read on its own from three messages on. A list of topics looks up two messages of each topic (the first or
+            // the first unread one, and the last): they stay in one query for the whole list.
+            foreach ($byThread as $thread => $messages) {
+                if (\count($messages) < 3) {
+                    array_push($few, ...array_keys($messages));
+                } else {
+                    self::loadLocationOfTopic($db, $thread, $messages);
+                }
+            }
+
+            if ($few) {
+                self::loadLocationOfMessages($db, $few);
+            }
+        }
+    }
+
+    /**
+     * The places of messages of topics which have only one or two of them in the lookup (a list of topics), in one query: each
+     * message is joined to the messages of its topic.
+     *
+     * @param   DatabaseInterface  $db   The database.
+     * @param   int[]              $ids  The messages.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    protected static function loadLocationOfMessages(DatabaseInterface $db, array $ids): void
+    {
         // The messages of the same second are in the order of their ids, as on the page of the topic: they counted as neither before
         // nor after each other, so they had the same place, and the link of one of them opened the page of the other.
-        $query->select(
-            'm.id, mm.hold, m.catid AS category_id, m.thread AS topic_id,
+        $query = $db->createQuery()
+            ->select(
+                'm.id, mm.hold,
 				SUM(mm.time<m.time OR (mm.time=m.time AND mm.id<m.id)) AS before_count,
 				SUM(mm.time>m.time OR (mm.time=m.time AND mm.id>m.id)) AS after_count'
-        )
+            )
             ->from($db->quoteName('#__kunena_messages', 'm'))
             ->innerJoin($db->quoteName('#__kunena_messages', 'mm') . ' ON ' . $db->quoteName('m.thread') . ' = ' . $db->quoteName('mm.thread'))
-            ->where($db->quoteName('m.id') . ' IN (' . $idlist . ')')
+            ->where($db->quoteName('m.id') . ' IN (' . implode(',', $ids) . ')')
             ->group([$db->quoteName('m.id'), $db->quoteName('mm.hold')]);
-        $db->setQuery($query);
-
-        $results = [];
 
         try {
-            $results = (array) $db->loadObjectList();
+            $results = (array) $db->setQuery($query)->loadObjectList();
         } catch (ExecutionFailureException $e) {
             KunenaError::displayDatabaseError($e);
+
+            return;
         }
 
-        if (!empty($results)) {
-            foreach ($results as $result) {
-                $instance = self::$_location[$result->id];
+        foreach ($results as $result) {
+            self::$_location[(int) $result->id]->hold[(int) $result->hold] = ['before' => (int) $result->before_count, 'after' => (int) $result->after_count];
+        }
+    }
 
-                if (!isset($instance->id)) {
-                    $instance->id                    = $result->id;
-                    $instance->category_id           = $result->category_id;
-                    $instance->topic_id              = $result->topic_id;
-                    self::$_location[$instance->id]  = $instance;
-                }
+    /**
+     * The places of several messages of one topic: the topic is read once, and each row is compared with each message. (Joined to
+     * every message of the topic once for each message, a page of search results in a topic of 20,000 messages read 300,000 rows.)
+     *
+     * @param   DatabaseInterface  $db        The database.
+     * @param   int                $thread    The topic.
+     * @param   object[]           $messages  The messages (id, time, hold), by id.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    protected static function loadLocationOfTopic(DatabaseInterface $db, int $thread, array $messages): void
+    {
+        $columns = [$db->quoteName('hold'), 'COUNT(*) AS ' . $db->quoteName('total')];
 
-                $instance->hold[$result->hold] = ['before' => $result->before_count, 'after' => $result->after_count];
+        foreach ($messages as $id => $message) {
+            $time      = (int) $message->time;
+            $columns[] = 'SUM(' . $db->quoteName('time') . ' < ' . $time . ' OR (' . $db->quoteName('time') . ' = ' . $time . ' AND '
+                . $db->quoteName('id') . ' < ' . (int) $id . ')) AS ' . $db->quoteName('before_' . (int) $id);
+        }
+
+        $query = $db->createQuery()
+            ->select($columns)
+            ->from($db->quoteName('#__kunena_messages'))
+            ->where($db->quoteName('thread') . ' = ' . $thread)
+            ->group($db->quoteName('hold'));
+
+        try {
+            $counts = (array) $db->setQuery($query)->loadObjectList();
+        } catch (ExecutionFailureException $e) {
+            KunenaError::displayDatabaseError($e);
+
+            return;
+        }
+
+        foreach ($messages as $id => $message) {
+            foreach ($counts as $count) {
+                $before = (int) $count->{'before_' . (int) $id};
+                $self   = (int) $count->hold === (int) $message->hold ? 1 : 0;
+
+                self::$_location[(int) $id]->hold[(int) $count->hold] = ['before' => $before, 'after' => (int) $count->total - $before - $self];
             }
         }
     }

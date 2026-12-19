@@ -488,7 +488,7 @@ class Spamwords extends CMSPlugin implements SubscriberInterface
   with `$event->addResult($message)`.
 - Context: none.
 - Result: Kunena shows the first result as a message.
-- Dispatched in: `src/admin/src/Controller/ToolsController.php`, on the dispatcher of the application.
+- Dispatched in: `src/admin/src/Controller/Tools/ToolsRepairTrait.php`, on the dispatcher of the application.
 - Event class: `Kunena\Forum\Libraries\Event\KunenaBeforeModifySocialsEvent` (result aware, results are strings).
 - Note: Kunena first checks that the plugin `modifysocials` of the `system` group is enabled, then loads the plugin group
   `modifysocials`.
@@ -500,14 +500,14 @@ class Spamwords extends CMSPlugin implements SubscriberInterface
   with `$event->addResult($message)`.
 - Context: none.
 - Result: Kunena shows the first result as a message.
-- Dispatched in: `src/admin/src/Controller/ToolsController.php`, on the dispatcher of the application.
+- Dispatched in: `src/admin/src/Controller/Tools/ToolsRepairTrait.php`, on the dispatcher of the application.
 - Event class: `Kunena\Forum\Libraries\Event\KunenaBeforeDeleteSocialsEvent` (result aware, results are strings).
 - Note: the same plugin checks as `onKunenaBeforeModifySocials`.
 
 ## Joomla content plugins
 
 Kunena also runs Joomla `content` plugins on forum text through Joomla's `onContentPrepare`: with the context
-`com_kunena.bbcode` for the text of an article in the BBCode tag `[article]` (`src/libraries/kunena/src/BBCode/KunenaBBCode.php`),
+`com_kunena.bbcode` for the text of an article in the BBCode tag `[article]` (`src/libraries/kunena/src/BBCode/Library/BBCodeLinksTrait.php`),
 and with the context `kunena.contentprepare.<target>` when the option of the Kunena system plugin is on
 (`src/libraries/kunena/src/Html/KunenaParser.php`). The Joomla events that Kunena only listens to or forwards are not
 listed on this page.

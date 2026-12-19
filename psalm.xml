@@ -130,7 +130,7 @@
                 <file name="src/site/src/Controllers/UserController.php" />
                 <file name="src/site/src/Controller/Application/Category/Raw/CategoryDisplay.php" />
                 <!-- The tools answer the AJAX of the recount in JSON; the other texts of the file are escaped. -->
-                <file name="src/admin/src/Controller/ToolsController.php" />
+                <file name="src/admin/src/Controller/Tools/ToolsRepairTrait.php" />
                 <!-- The raw views answer in JSON too; the tweet is the HTML which renderTweet() builds for the page. -->
                 <file name="src/site/src/Controllers/MiscController.php" />
                 <!-- The plain-text body of the notification e-mails (the else of plainEmail): not HTML; the HTML branch of these
@@ -163,7 +163,7 @@
                      broken links reads like the link preview: http/https only, every address of the DNS public, pinned. -->
                 <file name="src/site/src/Controller/Application/Attachment/Initial/AttachmentDisplay.php" />
                 <file name="src/admin/src/Controller/AttachmentsController.php" />
-                <file name="src/admin/src/Controller/ToolsController.php" />
+                <file name="src/admin/src/Controller/Tools/ToolsTransferTrait.php" />
                 <file name="src/admin/src/Controller/SmiliesController.php" />
                 <file name="src/site/src/Controllers/Topic/TopicFormDataTrait.php" />
                 <file name="src/site/src/Controllers/TopicController.php" />
@@ -182,7 +182,7 @@
                      broken links reads like the link preview: http/https only, every address of the DNS public, pinned. -->
                 <file name="src/site/src/Controller/Application/Attachment/Initial/AttachmentDisplay.php" />
                 <file name="src/admin/src/Controller/AttachmentsController.php" />
-                <file name="src/admin/src/Controller/ToolsController.php" />
+                <file name="src/admin/src/Controller/Tools/ToolsTransferTrait.php" />
                 <file name="src/admin/src/Controller/SmiliesController.php" />
                 <file name="src/site/src/Controllers/Topic/TopicFormDataTrait.php" />
                 <file name="src/site/src/Controllers/TopicController.php" />

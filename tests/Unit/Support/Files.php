@@ -31,7 +31,10 @@ abstract class Files
 
     /** A class which is split into traits: the tests read it as one file, with the parts of this folder after it. */
     private const PARTS = [
-        'src/site/src/Controllers/TopicController.php' => 'src/site/src/Controllers/Topic',
+        'src/admin/src/Controller/ToolsController.php'             => 'src/admin/src/Controller/Tools',
+        'src/libraries/kunena/src/BBCode/KunenaBBCode.php'         => 'src/libraries/kunena/src/BBCode/Library',
+        'src/libraries/kunena/src/Forum/Message/KunenaMessage.php' => 'src/libraries/kunena/src/Forum/Message/Message',
+        'src/site/src/Controllers/TopicController.php'             => 'src/site/src/Controllers/Topic',
     ];
 
     public static function read(string $relative): string

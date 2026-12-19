@@ -21,6 +21,7 @@ sent. A message that is opened and sent without a change of its text is sent exa
   the table add and remove rows and columns. BBCode has no joined cells: the text goes into the first cell, the others stay empty.
   A `[table]` which the editor cannot show as it is written, for example a centered one, stays in the text.
 - The lists of Word are pasted as lists.
+- A pasted heading is a line in bold: BBCode has no headings.
 - Pasting an image into the editor is refused, with a warning: an image is added as an attachment.
 - A tag the editor does not know, for example `[spoiler]` or `[attachment=12]`, stays in the text as it was written.
 

@@ -52,6 +52,7 @@ import {
 	TableToolbar,
 	Underline,
 	Undo,
+	UpcastWriter,
 } from 'ckeditor5';
 
 import { bbcodeToHtml, htmlToBbcode, SIZES } from './bbcode.js';
@@ -243,6 +244,32 @@ class KunenaBlockImagePaste extends Plugin {
 	}
 }
 
+/** BBCode has no headings: a pasted heading (from Word, a web page) is a paragraph in bold, so the structure of the text stays visible. */
+class KunenaPasteHeadings extends Plugin {
+	static get pluginName() {
+		return 'KunenaPasteHeadings';
+	}
+
+	init() {
+		this.editor.plugins.get('ClipboardPipeline').on('inputTransformation', (event, data) => {
+			const writer = new UpcastWriter(this.editor.editing.view.document);
+			const headings = [...writer.createRangeIn(data.content).getItems()].filter((item) => item.is('element') && /^h[1-6]$/.test(item.name));
+
+			headings.forEach((heading) => {
+				const children = [...heading.getChildren()];
+				const paragraph = writer.rename('p', heading);
+
+				if (paragraph && children.length) {
+					const bold = writer.createElement('strong');
+
+					writer.appendChild(children, bold);
+					writer.appendChild(bold, paragraph);
+				}
+			});
+		});
+	}
+}
+
 const FONT_SIZES = Object.entries(SIZES).map(([size, css]) => ({
 	title: text(`COM_KUNENA_EDITOR_SIZE_${size}`, css),
 	model: size,
@@ -321,7 +348,7 @@ function config(textarea, options) {
 			Alignment, List, ListProperties, BlockQuote, CodeBlock, Link, Image, ImageInline, ImageInsertViaUrl, ImageResize, SourceEditing,
 			// The lists of Word are lists, and a pasted table is a table ([table]): they were loose lines.
 			PasteFromOffice, Table, TableToolbar,
-			GeneralHtmlSupport, KunenaBBCode, KunenaTags, KunenaDialogs, KunenaBlockImagePaste,
+			GeneralHtmlSupport, KunenaBBCode, KunenaTags, KunenaDialogs, KunenaBlockImagePaste, KunenaPasteHeadings,
 			...(mentions ? [Mention, KunenaMention] : []),
 		],
 		...(mentions ? { mention: mentionConfig(options.mentions) } : {}),

@@ -56,7 +56,7 @@ vendor/bin/phpcs path/to/changed/File.php
 
 - The unit tests need the framework of a Joomla installation in `KUNENA_TEST_JOOMLA`; without it some tests fail.
 - `bash factory/checks.sh` runs these checks the way the software factory does (it reads `KUNENA_TEST_JOOMLA` from the
-  environment or from `factory/checks.env`), plus `php -l` on the PHP files the branch changed and the `Integration` suite
+  environment or from `factory/checks.env`), plus `php -l` and phpcs on the PHP files the branch changed, Psalm, the JavaScript tests and the `Integration` suite
   on the database `<database of that Joomla>_phpunit` (a skipped integration test fails the checks). A mistake in
   the code style fails the checks, as in the CI.
 - The Cypress tests need a Joomla site. `bash factory/checks.sh` does not run them; the gate of the software factory does
@@ -73,7 +73,7 @@ vendor/bin/phpcs path/to/changed/File.php
 - A spec or script which sends the tasks of the controllers as an administrator uses only ids which are no rows (text, `-1`,
   `99999999`), as `garbage-requests.cy.js` does: a real id deletes the data of the test site. Dump its database first.
 - ESLint is not installed, and `npx` of a tool which is not in `node_modules/.bin` downloads it: check a JavaScript file with
-  `node --check`.
+  `node --check`; `npm run test:js` checks the syntax of all of them and runs the tests of the editor (no package of npm needed).
 - Never run `php-cs-fixer fix` without `--dry-run` on files you did not change.
 - `phpcs.xml` is the ruleset of PHP_CodeSniffer (PSR-12 without the rules Joomla's names and files break); PhpStorm uses it as
   its "Custom" coding standard. `vendor/bin/phpcs` without a path checks `src` and `tests`; run `phpcbf` only on files you changed.

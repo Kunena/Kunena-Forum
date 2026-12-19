@@ -88,6 +88,20 @@ jobs:
       continue-on-error: true
       run: cs2pr $GITHUB_WORKSPACE/php-cs-fixer-report.xml --graceful-warnings --colorize
 
+  javascript:
+    runs-on: ubuntu-latest
+    name: JavaScript
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7.0.1
+    - name: Install Node
+      uses: actions/setup-node@v7.2.0
+      with:
+        node-version: '24'
+    - name: Syntax of every script, and the tests of the editor
+      # They need no package of npm.
+      run: npm run test:js
+
   analyse:
     runs-on: ubuntu-latest
     name: Static analysis and security

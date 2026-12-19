@@ -17,7 +17,7 @@
     "cypress:run": "cypress run --config-file cypress.config.js",
     "build:editor": "node editor/ckeditor5/build.mjs",
     "build:sceditor": "node editor/sceditor/build.mjs",
-    "test:js": "node --test tests/Js"
+    "test:js": "node --test \"tests/Js/**/*.test.mjs\""
   },
   "browserslist": [
     "last 2 major version",

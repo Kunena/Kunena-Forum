@@ -55,6 +55,15 @@ if [ ! -f vendor/autoload.php ] || [ composer.lock -nt vendor/composer/installed
   composer install --no-progress --no-interaction
 fi
 
+# Psalm takes the longest of the checks (a minute or more): it runs next to the others, its result comes after them.
+psalm_log="$(mktemp)"
+vendor/bin/psalm --no-progress > "$psalm_log" 2>&1 &
+psalm=$!
+trap 'kill "$psalm" 2>/dev/null || true' EXIT
+
+echo "== JavaScript (syntax and the tests of the editor)"
+npm run --silent test:js
+
 # The PHP files the branch changed.
 changed=()
 while IFS= read -r file; do
@@ -90,10 +99,10 @@ until mkdir "$lock" 2>/dev/null; do
   fi
   sleep 2
 done
-trap 'rmdir "$lock" 2>/dev/null || true' EXIT
+trap 'rmdir "$lock" 2>/dev/null || true; kill "$psalm" 2>/dev/null || true' EXIT
 vendor/bin/phpunit --testsuite Integration --no-progress --colors=never --fail-on-skipped
 rmdir "$lock" 2>/dev/null || true
-trap - EXIT
+trap 'kill "$psalm" 2>/dev/null || true' EXIT
 
 # A mistake in the code style fails the checks, as in the CI.
 if [ "${#changed[@]}" -gt 0 ]; then
@@ -103,7 +112,26 @@ if [ "${#changed[@]}" -gt 0 ]; then
       echo "php-cs-fixer: the files above differ from the code style." >&2
       exit 1
     }
+
+  # phpcs checks src and tests (phpcs.xml); a changed file elsewhere is not for it.
+  styled=()
+  for file in "${changed[@]}"; do
+    case "$file" in src/* | tests/*) styled+=("$file") ;; esac
+  done
+
+  if [ "${#styled[@]}" -gt 0 ]; then
+    echo "== phpcs (on the changed files)"
+    vendor/bin/phpcs -q -- "${styled[@]}"
+  fi
 fi
+
+echo "== psalm (static and taint analysis)"
+if ! wait "$psalm"; then
+  cat "$psalm_log"
+  exit 1
+fi
+trap - EXIT
+rm -f "$psalm_log"
 
 # Last, as it takes the longest: nothing above may fail first.
 if [ "${FACTORY_CYPRESS:-0}" = "1" ]; then

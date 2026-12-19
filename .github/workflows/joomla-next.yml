@@ -1,0 +1,83 @@
+# The tests of Kunena with the next versions of Joomla (their nightly builds), so that a change of Joomla is known before its release.
+#
+# GitHub starts a schedule only from the default branch of the repository. As long as that is another branch than this one, nothing
+# runs every week, unless a workflow there starts this one:
+#
+#   jobs:
+#     next:
+#       uses: Kunena/Kunena-Forum/.github/workflows/joomla-next.yml@K8.0
+#       with:
+#         ref: K8.0
+name: Next Joomla
+
+on:
+  schedule:
+    - cron: '0 5 * * 1' # Every Monday at 05:00 UTC
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        description: The branch of Kunena to test.
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  next:
+    runs-on: ubuntu-latest
+    env:
+      KUNENA_TEST_DB_HOST: 127.0.0.1
+      KUNENA_TEST_DB_NAME: kunena_phpunit
+      KUNENA_TEST_DB_USER: root
+      KUNENA_TEST_DB_PASSWORD: root
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    strategy:
+      fail-fast: false
+      matrix:
+        joomla: [minor, major]
+    name: Next ${{ matrix.joomla }} version of Joomla
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7.0.1
+      with:
+        ref: ${{ inputs.ref }}
+    - name: Install PHP
+      uses: shivammathur/setup-php@v2
+      with:
+        php-version: '8.4'
+        extensions: intl, fileinfo, mbstring, mysqli, gd, zip, dom, simplexml
+        coverage: none
+    - name: Composer Install
+      run: composer install --no-progress --no-interaction --optimize-autoloader
+    - name: Unpack the nightly build of Joomla and link Kunena into it
+      # The update server of Joomla names the version of the build of last night.
+      run: |
+        joomla="$RUNNER_TEMP/joomla"
+        version="$(curl -fsSL --retry 3 "https://update.joomla.org/core/nightlies/next_${{ matrix.joomla }}_extension.xml" | sed -n 's:.*<version>\([0-9A-Za-z.-]*\)</version>.*:\1:p' | head -n 1)"
+        echo "Joomla $version" | tee -a "$GITHUB_STEP_SUMMARY"
+        curl -fsSL --retry 3 -o "$RUNNER_TEMP/joomla.zip" "https://developer.joomla.org/nightlies/Joomla_$version-Development-Full_Package.zip"
+        unzip -q "$RUNNER_TEMP/joomla.zip" -d "$joomla"
+        bash tests/link-joomla.sh "$joomla"
+        echo "KUNENA_TEST_JOOMLA=$joomla" >> "$GITHUB_ENV"
+    - name: Unit tests
+      run: vendor/bin/phpunit --testsuite Unit --no-progress --display-deprecations
+    - name: Integration tests
+      if: ${{ !cancelled() }}
+      run: vendor/bin/phpunit --testsuite Integration --no-progress --fail-on-skipped --display-deprecations
+    - name: Static analysis (Psalm)
+      # Finds the classes and methods which Joomla took out or changed, also where no test comes.
+      if: ${{ !cancelled() }}
+      run: vendor/bin/psalm --no-progress --output-format=github

@@ -104,6 +104,12 @@ same. These are the changes an override can notice:
 - A script of an override that waits for the scripts of Kunena should use `DOMContentLoaded`. Kunena's scripts start then, not in
   `jQuery(document).ready()`.
 
+## Changes in the index of Aurelia
+
+The ids `kcat-icon`, `kcatcount`, `kcat-avatar` and `kcat-last` of the index are classes now, as in Agora: every category had the same
+ids. Change `#kcat-icon` to `.kcat-icon` in your own styles and scripts. An override of `layouts/category/index/default.php` needs the
+classes for the styles of Aurelia.
+
 ## Removed layouts, HTML helpers and events
 
 | Removed | Use instead |

@@ -122,6 +122,11 @@ class Dispatcher extends ComponentDispatcher
             }
         }
 
+        // The variables of the menu item which are not of the page of the address (layout=list of the index for a topic).
+        foreach (KunenaRoute::inheritedVariables($app->getMenu()->getActive()->query ?? [], $input->get->getArray([])) as $name) {
+            $input->set($name, $input->post->get($name, null, 'raw'));
+        }
+
         $input->set('limitstart', $input->getInt('limitstart', $input->getInt('start')));
         $view    = $input->getWord('func', $input->getWord('view', 'home'));
         $subview = $input->getWord('layout', 'default');

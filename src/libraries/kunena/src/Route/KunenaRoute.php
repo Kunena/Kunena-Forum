@@ -854,7 +854,9 @@ abstract class KunenaRoute
         self::$current = new Uri('index.php');
 
         if ($active) {
-            foreach ($active->query as $key => $value) {
+            $query = array_diff_key($active->query, array_flip(self::inheritedVariables($active->query, $input->get->getArray([]))));
+
+            foreach ($query as $key => $value) {
                 self::$current->setVar($key, $value);
             }
 
@@ -964,6 +966,36 @@ abstract class KunenaRoute
         }
 
         return $params;
+    }
+
+    /**
+     * The variables which a request has only from its menu item and which are not of its page. Without friendly addresses Joomla
+     * gives all the variables of the menu item in Itemid to the request: view=topic&id=9&Itemid=<index> got layout=list, a page
+     * which a topic does not have (a 404), and a category under the index had no topics.
+     *
+     * @param   array  $menuQuery  The variables of the link of the menu item.
+     * @param   array  $get        The variables of the address itself.
+     *
+     * @return  array  The names.
+     *
+     * @since   Kunena 8.0
+     */
+    public static function inheritedVariables(array $menuQuery, array $get): array
+    {
+        $view = $get['view'] ?? null;
+
+        if (($menuQuery['option'] ?? '') !== 'com_kunena' || !\is_string($view) || $view === '') {
+            return [];
+        }
+
+        $menuView = (string) ($menuQuery['view'] ?? '');
+
+        // One category is not the page of a menu item of all the categories
+        if ($view === $menuView && !($view === 'category' && !empty($get['catid']) && empty($menuQuery['catid']))) {
+            return [];
+        }
+
+        return array_values(array_diff(array_keys($menuQuery), ['option', 'view', 'Itemid'], array_keys($get)));
     }
 
     /**

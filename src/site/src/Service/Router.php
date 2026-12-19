@@ -326,6 +326,14 @@ class Router extends RouterView
 
         // Check all URI variables and remove those which aren't needed
         foreach ($query as $var => $value) {
+            if (
+                $var === 'layout' && $view === 'category' && !empty($query['catid']) && empty($menuitem->query['catid'])
+                && \in_array($value, ['list', 'user'], true)
+            ) {
+                // parse() does not give the layout of the menu item to a category: the address names it
+                continue;
+            }
+
             if (isset($defaults[$var]) && !isset($menuitem->query[$var]) && $value == $defaults[$var]) {
                 // Remove URI variable which has default value
                 unset($query[$var]);
@@ -617,6 +625,11 @@ class Router extends RouterView
                         $inherited = false;
                     }
 
+                    if (isset($variables['catid']) && self::isPageOfMenuItemOnly($menuView, $vars, $inherited)) {
+                        unset($vars['layout']);
+                        $inherited = false;
+                    }
+
                     $vars    = $variables + $vars;
                     continue;
                 }
@@ -656,6 +669,12 @@ class Router extends RouterView
                 } else {
                     // Invalid parameter, skip it
                     continue;
+                }
+
+                // The number of a category, as its alias above
+                if ($var === 'catid' && self::isPageOfMenuItemOnly($menuView, $vars, $inherited)) {
+                    unset($vars['layout']);
+                    $inherited = false;
                 }
 
                 // The layout of the menu item belongs to its view: a topic of a category list has no list layout
@@ -705,6 +724,24 @@ class Router extends RouterView
         }
 
         return $vars;
+    }
+
+    /**
+     * Whether the layout which an address has from its menu item is a page of that menu item only: the index (layout=list) and the
+     * category subscriptions (layout=user) are no pages of one category. A category under the index showed the index of its
+     * children, without its topics.
+     *
+     * @param   string  $menuView   The view of the menu item.
+     * @param   array   $vars       The variables so far.
+     * @param   bool    $inherited  The layout is the one of the menu item.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    private static function isPageOfMenuItemOnly(string $menuView, array $vars, bool $inherited): bool
+    {
+        return $inherited && $menuView === 'category' && \in_array($vars['layout'] ?? '', ['list', 'user'], true);
     }
 
     /**

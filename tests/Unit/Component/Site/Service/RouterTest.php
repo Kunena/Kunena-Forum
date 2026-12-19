@@ -192,12 +192,26 @@ class RouterTest extends UnitTestCase
         $this->assertEquals($expected, $this->parse(['3', '123-topicname'], self::MENU_LIST));
     }
 
-    public function testACategoryUnderTheCategoryListMenuItemKeepsTheListLayout(): void
+    /**
+     * The list is the page of the menu item, not of the category: with its layout the category showed the index of its children,
+     * without its topics, on a site whose only menu item of the forum is the index.
+     */
+    public function testACategoryUnderTheCategoryListMenuItemDropsTheListLayout(): void
     {
-        $expected = ['catid' => 3, 'view' => 'category', 'layout' => 'list'];
+        $expected = ['catid' => 3, 'view' => 'category'];
 
         $this->assertEquals($expected, $this->parse(['subcategory2'], self::MENU_LIST));
         $this->assertEquals($expected, $this->parse(['3'], self::MENU_LIST));
+        $this->assertEquals($expected, $this->parse(['main-forum', 'subcategory2'], self::MENU_LIST));
+        $this->assertEquals($expected + ['layout' => 'list'], $this->parse(['subcategory2', 'list'], self::MENU_LIST));
+    }
+
+    public function testACategoryUnderAnotherPageOfACategoryKeepsItsLayout(): void
+    {
+        $this->assertEquals(
+            ['catid' => 3, 'view' => 'category', 'layout' => 'manage'],
+            $this->parse(['subcategory2'], ['view' => 'category', 'layout' => 'manage'])
+        );
     }
 
     public function testALayoutInTheUrlReplacesTheLayoutOfTheMenuItem(): void

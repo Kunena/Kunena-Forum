@@ -51,8 +51,8 @@ use Kunena\Forum\Libraries\User\KunenaUserIgnore;
 use RuntimeException;
 
 /**
- * What a reader does with a topic or a message: thank, react, rate, vote, bookmark, subscribe and report. A part of the
- * TopicController.
+ * What a reader does with a topic or a message: thanks, reactions, ratings, votes, bookmarks, subscriptions and reports. A part
+ * of the TopicController.
  *
  * @psalm-require-extends KunenaController
  *

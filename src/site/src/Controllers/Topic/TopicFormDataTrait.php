@@ -251,6 +251,7 @@ trait TopicFormDataTrait
 
         /**
          * A file in the folder of Joomla, not an address; the name of the set is checked above (for the taint analysis of Psalm).
+         * @noinspection PhpUndefinedClassInspection The taint kinds of Psalm 7 (url_*), which PhpStorm reads as classes.
          * @psalm-taint-escape url_component
          * @psalm-taint-escape url_path
          */

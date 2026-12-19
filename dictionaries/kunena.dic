@@ -530,6 +530,7 @@ kcredits
 kdate
 kdeleted
 kdesktop
+kdialog
 kdigest
 kdiscuss
 kdisplayagebirthdate
@@ -579,6 +580,7 @@ klogout
 kmark
 kmention
 kmentionemail
+kmenu
 kmessage
 kmessageid
 kmessageordering
@@ -918,6 +920,8 @@ pageslinks
 pagetitles
 paramdata
 paramparts
+paramsdisplayindexchildren
+paramsdisplayindexparent
 paramstime
 paramsunwritable
 paramswritable
@@ -1113,6 +1117,7 @@ sampletext
 satus
 savedraft
 savethankyou
+sceditors
 scheduledtasks
 schedulerunner
 sdescription

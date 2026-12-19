@@ -83,4 +83,21 @@ class KunenaUserSocialsTest extends UnitTestCase
         $this->assertSame(0, $socials->qzone->nourl);
         $this->assertSame('12345678', $socials->qzone->value);
     }
+
+    public function testAnAddressWhichWasChangedStays(): void
+    {
+        $this->requireJoomla();
+
+        $socials = new KunenaUserSocials();
+        $socials->bind(json_decode('{
+            "weibo": {"value": "a", "url": "https://example.org/##VALUE##", "title": "W", "nourl": 1, "fa": "x"},
+            "apple": {"value": "b", "url": "##VALUE##", "title": "A", "nourl": 1, "fa": "y"}
+        }'));
+        self::invoke($socials, 'normalize');
+
+        $this->assertSame('https://example.org/##VALUE##', $socials->weibo->url);
+        $this->assertSame(1, $socials->weibo->nourl);
+        $this->assertSame('##VALUE##', $socials->apple->url);
+        $this->assertSame(1, $socials->apple->nourl, 'A network without a profile page stays unlinked.');
+    }
 }

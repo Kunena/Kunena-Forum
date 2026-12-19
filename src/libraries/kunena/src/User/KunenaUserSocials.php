@@ -346,6 +346,10 @@ class KunenaUserSocials
             if (!\is_object($this->$key ?? null)) {
                 $default->value = \is_string($this->$key ?? null) ? $this->$key : '';
                 $this->$key     = $default;
+            } elseif (!empty($this->$key->nourl) && ($this->$key->url ?? '') === '##VALUE##' && !$default->nourl) {
+                // Stored before this network had a link to the profile (Weibo, Qzone). An address which was changed stays.
+                $this->$key->url   = $default->url;
+                $this->$key->nourl = $default->nourl;
             }
         }
     }

@@ -21,8 +21,9 @@ use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
 
 /**
- * The place of messages of several topics and states, looked up together (the search results, the tabs of a profile): each topic
- * is read once for all its messages, and each message counts the messages of each state before and after it.
+ * The place of messages of several topics and states, looked up together (the search results, the tabs of a profile): a topic with
+ * three messages or more in the lookup (the topic 1) is read once for all of them, the messages of the other topics (the topic 2) are
+ * looked up in one query. Each message counts the messages of each state before and after it.
  */
 class KunenaMessageHelperLocationTest extends IntegrationTestCase implements DBTestInterface
 {
@@ -59,7 +60,7 @@ class KunenaMessageHelperLocationTest extends IntegrationTestCase implements DBT
             $this->insertRow('#__kunena_messages', ['id' => $id, 'thread' => $thread, 'catid' => 2, 'time' => $time, 'hold' => $hold]);
         }
 
-        KunenaMessageHelper::loadLocation([3, 10, 11, 99]);
+        KunenaMessageHelper::loadLocation([1, 2, 3, 10, 11, 99]);
     }
 
     protected function tearDown(): void
@@ -83,6 +84,35 @@ class KunenaMessageHelperLocationTest extends IntegrationTestCase implements DBT
         $this->assertSame(1, KunenaMessageHelper::getLocation(3, 'desc', [0 => 0]));
         $this->assertSame(1, KunenaMessageHelper::getLocation(3, 'desc', [0 => 0, 1 => 1, 2 => 2]));
         $this->assertSame(2, KunenaMessageHelper::getLocation(3, 'both', [0 => 0]));
+    }
+
+    public function testTheMessagesOfTheSameSecondAreInTheOrderOfTheirIds(): void
+    {
+        $this->assertSame(2, KunenaMessageHelper::getLocation(2, 'asc', [0 => 0, 1 => 1, 2 => 2]));
+        $this->assertSame(2, KunenaMessageHelper::getLocation(2, 'desc', [0 => 0, 1 => 1, 2 => 2]));
+        $this->assertSame(1, KunenaMessageHelper::getLocation(1, 'asc', [0 => 0, 1 => 1, 2 => 2]));
+        $this->assertSame(2, KunenaMessageHelper::getLocation(1, 'desc', [0 => 0]));
+    }
+
+    public function testTwoMessagesOfEachTopicOfAListAreLookedUpInOneQuery(): void
+    {
+        foreach ([3, 4, 5] as $topic) {
+            foreach ([1, 2] as $number) {
+                $this->insertRow('#__kunena_messages', ['id' => $topic * 10 + $number, 'thread' => $topic, 'catid' => 2, 'time' => 100 * $number, 'hold' => 0]);
+            }
+        }
+
+        $db     = $this->getDBDriver();
+        $before = $db->getCount();
+
+        KunenaMessageHelper::loadLocation([31, 32, 41, 42, 51, 52]);
+
+        // The messages, and their places: not one more query for each topic.
+        $this->assertSame(2, $db->getCount() - $before);
+
+        foreach ([31 => 0, 32 => 1, 41 => 0, 42 => 1, 51 => 0, 52 => 1] as $id => $place) {
+            $this->assertSame($place, KunenaMessageHelper::getLocation($id, 'asc', [0 => 0]));
+        }
     }
 
     public function testTheMessagesOfAnotherTopicAreNotCounted(): void

@@ -722,25 +722,27 @@ abstract class KunenaMessageHelper
                 $byThread[(int) $target->thread][(int) $target->id] = $target;
             }
 
-            $single = [];
+            $few = [];
 
+            // A topic is read on its own from three messages on. A list of topics looks up two messages of each topic (the first or
+            // the first unread one, and the last): they stay in one query for the whole list.
             foreach ($byThread as $thread => $messages) {
-                if (\count($messages) === 1) {
-                    $single[] = (int) key($messages);
+                if (\count($messages) < 3) {
+                    array_push($few, ...array_keys($messages));
                 } else {
                     self::loadLocationOfTopic($db, $thread, $messages);
                 }
             }
 
-            if ($single) {
-                self::loadLocationOfMessages($db, $single);
+            if ($few) {
+                self::loadLocationOfMessages($db, $few);
             }
         }
     }
 
     /**
-     * The places of messages which are each alone of their topic in the lookup (the last messages of a list of topics), in one
-     * query: each message is joined to the messages of its topic.
+     * The places of messages of topics which have only one or two of them in the lookup (a list of topics), in one query: each
+     * message is joined to the messages of its topic.
      *
      * @param   DatabaseInterface  $db   The database.
      * @param   int[]              $ids  The messages.

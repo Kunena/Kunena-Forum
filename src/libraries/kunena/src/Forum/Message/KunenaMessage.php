@@ -1714,12 +1714,17 @@ class KunenaMessage extends KunenaDatabaseObject
     {
         $me = KunenaUserHelper::getMyself();
 
+        // Every guest has the user id 0, so the uploads of a guest are known by the session.
+        $guestUploads = $me->exists() ? [] : (array) Factory::getApplication()->getUserState('com_kunena.guest_uploads', []);
+
         // 'none' skips the authorisation of the attachments, so the ids from the request are checked here: an attachment
         // may be added when it already belongs to this message, or when it is the user's own (or the user is a moderator).
         // Without this, the pending upload of somebody else could be taken over by guessing its id.
         foreach ($this->getAttachments($ids, 'none') as $id => $attachment) {
             $ofThisMessage = $this->id && $attachment->mesid == $this->id;
-            $mayAdd        = $me->exists() && ($attachment->userid == $me->userid || $me->isModerator($this->getCategory()));
+            $mayAdd        = $me->exists()
+                ? $attachment->userid == $me->userid || $me->isModerator($this->getCategory())
+                : !$attachment->mesid && \in_array((int) $attachment->id, $guestUploads, true);
 
             if ($ofThisMessage || $mayAdd) {
                 $this->_attachments_add[$id] = $attachment;

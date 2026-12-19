@@ -774,6 +774,13 @@ class TopicController extends KunenaController
 
                 $attachment->saveFile($uploadFile, $basename, $extension, true);
 
+                if (!$this->me->exists()) {
+                    // Every guest has the user id 0: the session remembers the uploads of this guest (KunenaMessage::addAttachments()).
+                    $guestUploads   = (array) $this->app->getUserState('com_kunena.guest_uploads', []);
+                    $guestUploads[] = (int) $attachment->id;
+                    $this->app->setUserState('com_kunena.guest_uploads', $guestUploads);
+                }
+
                 // Set id and override response variables just in case if attachment was modified.
                 $response->id       = $attachment->id;
                 $response->hash     = $attachment->hash;
@@ -1211,8 +1218,14 @@ class TopicController extends KunenaController
         $attachments = KunenaAttachmentHelper::getByUserid($this->me, $params);
 
         if (!empty($attachments)) {
-            foreach ($attachments as $attachment) {                
-                $attachment->delete();               
+            // Every guest has the user id 0: only the uploads of this session are deleted, the others belong to guests who may
+            // still be writing their post.
+            $guestUploads = $this->me->exists() ? null : (array) $this->app->getUserState('com_kunena.guest_uploads', []);
+
+            foreach ($attachments as $attachment) {
+                if ($guestUploads === null || \in_array((int) $attachment->id, $guestUploads, true)) {
+                    $attachment->delete();
+                }
             }
         }
     }

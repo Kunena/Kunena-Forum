@@ -19,7 +19,7 @@ $content = $this->execute('User/Ban/Form');
 
 $this->addBreadcrumb(
     $content->headerText,
-    'index.php?option=com_kunena&view=user&layout=moderate'
+    'index.php?option=com_kunena&view=user&layout=moderate&userid=' . (int) $content->profile->userid
 );
 
 echo $content;

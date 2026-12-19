@@ -18,12 +18,14 @@ namespace Kunena\Forum\Site;
 use Joomla\CMS\Language\Text;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 
+$content = $this->execute('Announcement/Listing');
+
 $this->addBreadcrumb(
     Text::_('COM_KUNENA_ANN_ANNOUNCEMENTS'),
     KunenaRoute::normalize("index.php?option=com_kunena&view=announcement&layout=listing")
 );
 
-echo $this->subRequest('Announcement/Listing');
+echo $content;
 ?>
 
 <div class="clearfix"></div>

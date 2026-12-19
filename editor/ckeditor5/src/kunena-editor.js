@@ -55,7 +55,7 @@ import {
 	UpcastWriter,
 } from 'ckeditor5';
 
-import { bbcodeToHtml, htmlToBbcode, SIZES } from './bbcode.js';
+import { bbcodeToHtml, CODE_LANGUAGES, htmlToBbcode, SIZES } from './bbcode.js';
 import { DIALOG_BUTTONS, KunenaDialogs } from './dialogs.js';
 import { ICONS } from './icons.js';
 
@@ -276,9 +276,9 @@ const FONT_SIZES = Object.entries(SIZES).map(([size, css]) => ({
 	view: { name: 'span', styles: { 'font-size': css }, attributes: { 'data-kunena-size': size } },
 }));
 
-const CODE_LANGUAGES = [
+const CODE_BLOCK_LANGUAGES = [
 	{ language: 'plaintext', label: 'Plain text' },
-	...['php', 'javascript', 'css', 'html', 'xml', 'sql', 'json', 'bash', 'python', 'java', 'c', 'cpp', 'csharp', 'ruby', 'go', 'yaml', 'ini', 'diff'].map((language) => ({ language, label: language })),
+	...CODE_LANGUAGES.map((language) => ({ language, label: language })),
 ];
 
 /**
@@ -357,7 +357,7 @@ function config(textarea, options) {
 		language: options.language || option('com_kunena.ckeditor_language', 'en'),
 		fontSize: { options: FONT_SIZES, supportAllValues: false },
 		alignment: { options: buttons.alignments.length ? buttons.alignments : ['left'] },
-		codeBlock: { languages: CODE_LANGUAGES },
+		codeBlock: { languages: CODE_BLOCK_LANGUAGES },
 		list: { properties: { styles: true, startIndex: false, reversed: false } },
 		image: { insert: { type: 'inline' } },
 		// No button to join cells: BBCode has no joined cells.

@@ -46,6 +46,7 @@ const same = [
 	['a code block', '[code]\n  one <two> & "three"\n[/code]'],
 	['a code block with a language', '[code=php]\n\t$a = 1; // :P\n[/code]'],
 	['a code block with type', '[code type=php]\n  [i]x[/i] :)\n[/code]'],
+	['a code block with a hyphen in its language', '[code type=php-brief]\n$a = 1;\n[/code]'],
 	['a list', '[list]\n[*]one\n[*]two\n[/list]'],
 	['a numbered list', '[list=1]\n[*]one\n[*]two\n[/list]'],
 	['a list with letters', '[list=a]\n[*]one\n[/list]'],
@@ -157,6 +158,35 @@ test('a table of the editor becomes BBCode, a joined cell is followed by empty o
 		'[table]\n[tr][td]A[/td][td][/td][td]B[/td][/tr]\n[tr][td][/td][td][/td][td]C[/td][/tr]\n[tr][td]D[/td][td]E[/td][td]F[/td][/tr]\n[/table]',
 	);
 	assert.equal(htmlToBbcode('<table><tbody></tbody></table>'), '');
+});
+
+test('the language of a code block in quotes stays (Kunena shows it with and without them)', () => {
+	assert.equal(roundTrip('[code="css"]\na {}\n[/code]'), '[code=css]\na {}\n[/code]');
+	assert.equal(roundTrip('[code type="css"]\na {}\n[/code]'), '[code type=css]\na {}\n[/code]');
+});
+
+test('a language which the editor does not know stays, unless another one is chosen', () => {
+	const html = bbcodeToHtml('[code type=html4strict]\n<p>\n[/code]');
+
+	assert.match(html, /language-html4strict/);
+	assert.equal(htmlToBbcode(html.replace('language-html4strict', 'language-plaintext')), '[code type=html4strict]\n<p>\n[/code]');
+	assert.equal(htmlToBbcode(html.replace('language-html4strict', 'language-css')), '[code type=css]\n<p>\n[/code]');
+});
+
+test('a code block of a language which becomes plain text in the editor loses its language', () => {
+	const html = bbcodeToHtml('[code=php]\n$a;\n[/code]');
+
+	assert.equal(htmlToBbcode(html.replace('language-php', 'language-plaintext')), '[code]\n$a;\n[/code]');
+});
+
+test('a code block ends where it was closed after a Turkish İ (two characters in lower case)', () => {
+	assert.equal(roundTrip('İİ İstanbul\n[code]\nbreak;\n[/CODE]\nson'), 'İİ İstanbul\n[code]\nbreak;\n[/code]\nson');
+});
+
+test('the address of a link with a styled text is the text without the tags', () => {
+	assert.equal(bbcodeToHtml('[url][size=4]www.example.org[/size][/url]').match(/href="([^"]*)"/)[1], 'www.example.org');
+	assert.equal(roundTrip('[url][b]http://example.org[/b][/url]'), '[url=http://example.org][b]http://example.org[/b][/url]');
+	assert.equal(roundTrip('[email][b]a@example.org[/b][/email]'), '[email=a@example.org][b]a@example.org[/b][/email]');
 });
 
 test('Windows line endings are read as line breaks', () => {

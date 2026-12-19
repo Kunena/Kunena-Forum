@@ -16,6 +16,11 @@
  * @link            https://www.kunena.org
  */
 
+/** The languages of a code block which the editor offers: another one is kept as it was written. */
+export const CODE_LANGUAGES = ['php', 'javascript', 'css', 'html', 'xml', 'sql', 'json', 'bash', 'python', 'java', 'c', 'cpp', 'csharp', 'ruby', 'go', 'yaml', 'ini', 'diff'];
+
+const EDITOR_LANGUAGES = new Set(['plaintext', ...CODE_LANGUAGES]);
+
 /** The sizes of Kunena ([size=1] to [size=6], layouts/bbcode/size of the templates). */
 export const SIZES = { 1: '0.6em', 2: '0.8em', 3: '1em', 4: '1.2em', 5: '1.4em', 6: '1.8em' };
 
@@ -68,7 +73,9 @@ function tokenize(bbcode) {
 
 		// The text of a code block is not BBCode: up to its closing tag, as it is.
 		if (tag === 'code' && match[1] !== '/') {
-			const end = bbcode.toLowerCase().indexOf('[/code]', last);
+			// No toLowerCase(): it makes two characters of a Turkish İ, and every place after it is wrong.
+			const length = bbcode.slice(last).search(/\[\/code\]/i);
+			const end = length < 0 ? -1 : last + length;
 
 			if (end !== -1) {
 				tokens.push({ text: bbcode.slice(last, end), verbatim: true });
@@ -212,6 +219,13 @@ function textOf(node) {
 }
 
 /**
+ * The address of a link without a parameter: its text without the tags in it ([url][size=4]www.example.org[/size][/url]).
+ */
+function addressOf(node) {
+	return node.children.map((child) => child.text ?? addressOf(child)).join('');
+}
+
+/**
  * The spaces which HTML would join or drop (the editor shows HTML): a space at the start of a line and every space after another
  * one are non-breaking spaces, which become spaces again in the BBCode (an indented list, a table of Markdown keep their columns).
  */
@@ -250,8 +264,8 @@ function inlineHtml(nodes, options) {
 		} else if (node.tag === 'url') {
 			html += linkHtml(node, options);
 		} else if (node.tag === 'email') {
-			const address = mainParam(node.param) || textOf(node);
-			const text = mainParam(node.param) ? inner() : escapeHtml(address);
+			const address = mainParam(node.param) || addressOf(node);
+			const text = mainParam(node.param) || node.children.some((child) => child.tag) ? inner() : escapeHtml(address);
 			html += `<a href="mailto:${escapeHtml(address)}">${text}</a>`;
 		} else if (node.tag === 'img') {
 			const src = emoticonSource(textOf(node).trim(), options.smileyPath);
@@ -280,8 +294,8 @@ function inlineHtml(nodes, options) {
 function linkHtml(node, options) {
 	const param = node.param.startsWith('=') ? node.param.slice(1) : '';
 	const target = /\s+target=(\S+)\s*$/.exec(param);
-	const href = mainParam('=' + (target ? param.slice(0, target.index) : param)) || textOf(node);
-	const text = param ? inlineHtml(node.children, options) : escapeHtml(href);
+	const href = mainParam('=' + (target ? param.slice(0, target.index) : param)) || addressOf(node);
+	const text = param || node.children.some((child) => child.tag) ? inlineHtml(node.children, options) : escapeHtml(href);
 	const attrs = [`href="${escapeHtml(href)}"`];
 
 	if (target) {
@@ -347,11 +361,14 @@ function blocksHtml(nodes, options, align = '') {
 function blockHtml(node, options, align) {
 	if (node.tag === 'code') {
 		const param = node.param;
-		const language = (/^=\s*(\w+)/.exec(param) ?? /type=["']?(\w+)/.exec(param) ?? [])[1] ?? 'plaintext';
+		const language = (/^=\s*["']?([\w-]+)/.exec(param) ?? /type=["']?([\w-]+)/.exec(param) ?? [])[1] ?? 'plaintext';
 		const form = param.startsWith('=') ? 'equals' : (param.trim() ? 'type' : 'none');
 		const text = textOf(node).replace(/^\n/, '').replace(/\n$/, '');
 
-		return `<pre data-kunena-code="${form}"><code class="language-${escapeHtml(language)}">${escapeHtml(text)}</code></pre>`;
+		// The language as well: the editor makes plain text of a language which it does not know (html4strict).
+		const written = EDITOR_LANGUAGES.has(language) ? form : `${form}:${language}`;
+
+		return `<pre data-kunena-code="${written}"><code class="language-${escapeHtml(language)}">${escapeHtml(text)}</code></pre>`;
 	}
 
 	if (node.tag === 'quote') {
@@ -646,9 +663,11 @@ function blockBbcode(node) {
 		}
 		case 'pre': {
 			const code = node.children.find((child) => child.name === 'code') ?? node;
-			const language = ((code.attrs.class ?? '').match(/language-(\w+)/) ?? [])[1] ?? 'plaintext';
-			const form = node.attrs['data-kunena-code'] ?? (language === 'plaintext' ? 'none' : 'type');
-			const open = form === 'none' || language === 'plaintext' ? '[code]' : (form === 'equals' ? `[code=${language}]` : `[code type=${language}]`);
+			const chosen = ((code.attrs.class ?? '').match(/language-([\w-]+)/) ?? [])[1] ?? 'plaintext';
+			const [written, unknown] = (node.attrs['data-kunena-code'] ?? '').split(':');
+			const language = chosen === 'plaintext' && unknown ? unknown : chosen;
+			const form = written && written !== 'none' ? written : 'type';
+			const open = language === 'plaintext' ? '[code]' : (form === 'equals' ? `[code=${language}]` : `[code type=${language}]`);
 
 			return { text: `${open}\n${plainText(code)}\n[/code]` };
 		}

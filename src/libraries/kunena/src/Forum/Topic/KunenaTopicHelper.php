@@ -336,22 +336,25 @@ abstract class KunenaTopicHelper
             // The first unread message is the earliest in time (by id when two have the same time): a scheduled reply keeps the
             // id it got when it was written and is published later, so the lowest id sent the link past the earlier unread replies.
             // (The first id of the list: a cut of the list by group_concat_max_len only shortens its end.)
+            // It starts from the topics and joins each one's messages after the last time it was read (by the user, by "Mark
+            // Topics Read" of its category, or in the session): MySQL then skips the read messages of a topic in the index, where
+            // those times in the WHERE made it read every message of a big topic. (GREATEST of integers: a string would compare
+            // the times as strings.)
             $query->select($db->quoteName('m.thread') . ' AS ' . $db->quoteName('id')
                 . ', CAST(SUBSTRING_INDEX(GROUP_CONCAT(' . $db->quoteName('m.id') . ' ORDER BY ' . $db->quoteName('m.time') . ', ' . $db->quoteName('m.id') . "), ',', 1) AS UNSIGNED) AS " . $db->quoteName('lastread')
                 . ', SUM(1) AS ' . $db->quoteName('unread'))
-                ->from($db->quoteName('#__kunena_messages', 'm'))
-                ->leftJoin($db->quoteName('#__kunena_user_read', 'ur') . ' ON ' . $db->quoteName('ur.topic_id') . ' = ' . $db->quoteName('m.thread') . ' AND ' . $db->quoteName('ur.user_id') . ' = ' . $db->quote($user->userid))
-                // The time the user marked the category of the topic read ("Mark Topics Read"): the messages before it were counted
-                // as new, and the link to the first unread message went to one of them.
-                ->leftJoin($db->quoteName('#__kunena_topics', 'tt') . ' ON ' . $db->quoteName('tt.id') . ' = ' . $db->quoteName('m.thread'))
+                ->from($db->quoteName('#__kunena_topics', 'tt'))
+                ->leftJoin($db->quoteName('#__kunena_user_read', 'ur') . ' ON ' . $db->quoteName('ur.topic_id') . ' = ' . $db->quoteName('tt.id') . ' AND ' . $db->quoteName('ur.user_id') . ' = ' . $db->quote($user->userid))
                 ->leftJoin($db->quoteName('#__kunena_user_categories', 'uc') . ' ON ' . $db->quoteName('uc.category_id') . ' = ' . $db->quoteName('tt.category_id') . ' AND ' . $db->quoteName('uc.user_id') . ' = ' . $db->quote($user->userid))
-                ->where($db->quoteName('m.hold') . ' = 0')
+                ->innerJoin(
+                    $db->quoteName('#__kunena_messages', 'm') . ' ON ' . $db->quoteName('m.thread') . ' = ' . $db->quoteName('tt.id')
+                    . ' AND ' . $db->quoteName('m.hold') . ' = 0'
+                    . ' AND ' . $db->quoteName('m.time') . ' > GREATEST(' . (int) $session->getAllReadTime()
+                    . ', COALESCE(' . $db->quoteName('ur.time') . ', 0), COALESCE(' . $db->quoteName('uc.allreadtime') . ', 0))'
+                )
+                ->where($db->quoteName('tt.id') . ' IN (' . $idstr . ')')
                 ->andWhere($db->quoteName('m.moved') . ' = 0')
-                ->andWhere($db->quoteName('m.thread') . ' IN (' . $idstr . ')')
-                ->andWhere($db->quoteName('m.time') . ' > ' . $db->quote($session->getAllReadTime()))
-                ->andWhere('(' . $db->quoteName('ur.time') . ' IS NULL OR ' . $db->quoteName('m.time') . ' > ' . $db->quoteName('ur.time') . ')')
-                ->andWhere('(' . $db->quoteName('uc.allreadtime') . ' IS NULL OR ' . $db->quoteName('m.time') . ' > ' . $db->quoteName('uc.allreadtime') . ')')
-                ->group($db->quoteName('thread'));
+                ->group($db->quoteName('m.thread'));
             $db->setQuery($query);
 
             try {

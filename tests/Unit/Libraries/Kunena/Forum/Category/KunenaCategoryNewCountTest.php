@@ -65,9 +65,9 @@ class KunenaCategoryNewCountTest extends UnitTestCase
         $this->assertStringContainsString("\$db->quoteName('t.last_post_time') . ' > ' . \$db->quoteName('ur.time')", $m[1]);
         $this->assertStringNotContainsString("quoteName('ur.message_id')", $m[1]);
 
-        // The rule of the lists.
+        // The rule of the lists: the messages after the time the topic was read (one of the times they must be later than).
         $this->assertStringContainsString(
-            "\$db->quoteName('m.time') . ' > ' . \$db->quoteName('ur.time')",
+            "\$db->quoteName('m.time') . ' > GREATEST(' . (int) \$session->getAllReadTime()\n                    . ', COALESCE(' . \$db->quoteName('ur.time') . ', 0)",
             Files::read('src/libraries/kunena/src/Forum/Topic/KunenaTopicHelper.php')
         );
     }

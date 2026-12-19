@@ -5,7 +5,28 @@ on: [push, pull_request]
 jobs:
   run:    
     runs-on: ${{ matrix.operating-system }}
+    env:
+      # The Joomla whose framework the tests use: the minimum version of Kunena (src/script.php).
+      JOOMLA_VERSION: '6.2.2'
+      KUNENA_TEST_DB_HOST: 127.0.0.1
+      KUNENA_TEST_DB_NAME: kunena_phpunit
+      KUNENA_TEST_DB_USER: root
+      KUNENA_TEST_DB_PASSWORD: root
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
     strategy:
+      # The result of every PHP version, also when one of them fails.
+      fail-fast: false
       matrix:
         operating-system: [ubuntu-latest]
         php-versions: ['8.4', '8.5', '8.6']
@@ -17,7 +38,7 @@ jobs:
       uses: shivammathur/setup-php@v2
       with:
         php-version: ${{ matrix.php-versions }}
-        extensions: intl, fileinfo, mbstring
+        extensions: intl, fileinfo, mbstring, mysqli, gd, zip, dom, simplexml
         ini-values: post_max_size=256M, upload_max_filesize=256M, max_execution_time=300, max_input_time=300
         tools: cs2pr
     - name: Check PHP Version
@@ -27,10 +48,26 @@ jobs:
        composer validate --no-check-all --strict
        composer install --no-progress --no-interaction --optimize-autoloader --ignore-platform-req=php+
        pwd
+    - name: Unpack Joomla and link Kunena into it
+      run: |
+        # Outside the checkout, and without ".." in the path: Joomla refuses that.
+        joomla="$RUNNER_TEMP/joomla"
+        curl -fsSL --retry 3 -o "$RUNNER_TEMP/joomla.zip" "https://github.com/joomla/joomla-cms/releases/download/$JOOMLA_VERSION/Joomla_$JOOMLA_VERSION-Stable-Full_Package.zip"
+        unzip -q "$RUNNER_TEMP/joomla.zip" -d "$joomla"
+        bash tests/link-joomla.sh "$joomla"
+        echo "KUNENA_TEST_JOOMLA=$joomla" >> "$GITHUB_ENV"
+    - name: Unit tests
+      run: vendor/bin/phpunit --testsuite Unit --no-progress --display-deprecations
+    - name: Integration tests
+      # Also when a unit test fails: both results in one run. A skipped test fails: without its database the suite is skipped.
+      if: ${{ !cancelled() }}
+      run: vendor/bin/phpunit --testsuite Integration --no-progress --fail-on-skipped --display-deprecations
     - name: Check the code style (php-cs-fixer)
+      if: ${{ !cancelled() }}
       continue-on-error: true
       run: |
         vendor/bin/php-cs-fixer fix --dry-run --config=.php-cs-fixer.dist.php --format=checkstyle > $GITHUB_WORKSPACE/php-cs-fixer-report.xml
     - name: Show the code style results in PR
+      if: ${{ !cancelled() }}
       continue-on-error: true
       run: cs2pr $GITHUB_WORKSPACE/php-cs-fixer-report.xml --graceful-warnings --colorize

@@ -12,9 +12,12 @@
 
 namespace Kunena\Tests\Unit\Component\Site\Service;
 
+use Joomla\CMS\Factory;
+use Joomla\DI\Container;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Site\Service\Router;
+use Kunena\Tests\Unit\Support\EmptyDatabase;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 
@@ -32,11 +35,15 @@ class RouterTest extends UnitTestCase
 
     private Router $router;
 
+    private ?Container $savedContainer = null;
+
     protected function setUp(): void
     {
         $this->requireJoomla();
 
-        $this->saved = KunenaCategoryHelper::$_instances;
+        // First: loading the helper of the categories reads them.
+        $this->savedContainer = EmptyDatabase::install();
+        $this->saved          = KunenaCategoryHelper::$_instances;
 
         // main-forum (1) > welcome-mat (2) > subcategory2 (3); other (4) is under main-forum.
         KunenaCategoryHelper::$_instances = [
@@ -83,6 +90,7 @@ class RouterTest extends UnitTestCase
     protected function tearDown(): void
     {
         KunenaCategoryHelper::$_instances = $this->saved;
+        Factory::$container               = $this->savedContainer;
     }
 
     private static function category(int $id, int $parent, string $alias): KunenaCategory

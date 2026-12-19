@@ -12,7 +12,9 @@
 
 namespace Kunena\Tests\Unit\Libraries\Kunena\Forum;
 
+use Joomla\CMS\Factory;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
+use Kunena\Tests\Unit\Support\EmptyDatabase;
 use Kunena\Tests\Unit\UnitTestCase;
 use ReflectionProperty;
 
@@ -56,6 +58,13 @@ class KunenaForumVersionTypesTest extends UnitTestCase
 
         (new ReflectionProperty(KunenaForum::class, 'version_date'))->setValue(null, null);
 
-        $this->assertNotSame('', KunenaForum::versionDate());
+        // It reads next to the manifest whether the sample data was installed.
+        $container = EmptyDatabase::install();
+
+        try {
+            $this->assertNotSame('', KunenaForum::versionDate());
+        } finally {
+            Factory::$container = $container;
+        }
     }
 }

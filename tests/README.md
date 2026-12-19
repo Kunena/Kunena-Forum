@@ -28,6 +28,11 @@ That loads the real framework of Joomla (as `tests/Unit/bootstrap.php` of Joomla
 database server of that installation with the database `<its database>_phpunit` (made when it is not there; the database of the
 site itself is never used). See `Integration/README.md` for other ways to give a database, and `System/README.md` for Cypress.
 
+That Joomla does not have to be a site: `bash tests/link-joomla.sh /path/to/joomla` links the Kunena of this checkout into a Joomla
+which is only unpacked, and the `KUNENA_TEST_DB_*` variables give the database. The CI does this for each PHP version
+(`.github/workflows/main.yml`), so a unit test must not read the database of the Joomla it runs with: give it
+`Support/EmptyDatabase.php` when the code reads something on its way.
+
 ## Where a new test goes
 
 - A class of `src/libraries/kunena/src/Forum/Category/KunenaCategory.php` gets

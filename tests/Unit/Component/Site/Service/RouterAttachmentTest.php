@@ -14,9 +14,11 @@ namespace Kunena\Tests\Unit\Component\Site\Service;
 
 use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Factory;
+use Joomla\DI\Container;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Site\Service\Router;
+use Kunena\Tests\Unit\Support\EmptyDatabase;
 use Kunena\Tests\Unit\UnitTestCase;
 use ReflectionProperty;
 
@@ -29,10 +31,18 @@ class RouterAttachmentTest extends UnitTestCase
 {
     private Router $router;
 
+    private bool $containerChanged = false;
+
+    private ?Container $savedContainer = null;
+
     protected function setUp(): void
     {
         $this->requireJoomla();
         $this->loadRoute();
+
+        // The router reads the aliases of the segments: there are none.
+        $this->savedContainer   = EmptyDatabase::install();
+        $this->containerChanged = true;
 
         // build() reads the constant which the component defines when it starts.
         \defined('KUNENA_PROFILER') or \define('KUNENA_PROFILER', 0);
@@ -65,6 +75,13 @@ class RouterAttachmentTest extends UnitTestCase
                 return [];
             }
         };
+    }
+
+    protected function tearDown(): void
+    {
+        if ($this->containerChanged) {
+            Factory::$container = $this->savedContainer;
+        }
     }
 
     /**

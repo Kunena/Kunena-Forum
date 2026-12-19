@@ -30,7 +30,7 @@ if (PHP_SAPI === 'cli') {
     $liveSite   = trim((string) Factory::getApplication()->get('live_site', ''));
     $headerBase = $liveSite !== ''
         ? rtrim($liveSite, '/')
-        : ((($this->messageUrl ?? '') !== '') ? (new Uri($this->messageUrl))->toString(array('scheme', 'host', 'port')) : rtrim(Uri::root(), '/'));
+        : ((($this->messageUrl ?? '') !== '') ? (new Uri($this->messageUrl))->toString(['scheme', 'host', 'port']) : rtrim(Uri::root(), '/'));
 } else {
     $headerBase = rtrim(Uri::root(), '/');
 }

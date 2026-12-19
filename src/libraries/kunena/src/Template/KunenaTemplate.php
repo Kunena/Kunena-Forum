@@ -447,7 +447,7 @@ class KunenaTemplate
             ->where($db->quoteName('home') . ' = ' . $db->quote('1'));
 
             return (string) $db->setQuery($query, 0, 1)->loadResult();
-        } catch (\Exception) {
+        } catch (Exception) {
             return '';
         }
     }

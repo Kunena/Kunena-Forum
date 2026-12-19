@@ -296,19 +296,19 @@ class plgTaskKunenaInstallerScript extends InstallerScript // phpcs:ignore PSR1.
             return;
         }
 
-        /** @var \Joomla\Component\Scheduler\Administrator\Extension\SchedulerComponent $component */
+        /** @var SchedulerComponent $component */
         $component = Factory::getApplication()->bootComponent('com_scheduler');
 
-        /** @var \Joomla\Component\Scheduler\Administrator\Model\TaskModel $model */
+        /** @var TaskModel $model */
         $model = $component->getMVCFactory()->createModel('Task', 'Administrator', ['ignore_request' => true]);
         $task  = [
             'title'           => 'Kunena - Unsubscribe inactive users from categories',
             'type'            => 'unsubscribe.inactiveusers',
             'execution_rules' => [
-                'rule-type'      => 'interval-days',
-                'interval-days'  => 1,
-                'exec-time'      => gmdate('H:i'),
-                'exec-day'       => gmdate('d'),
+                'rule-type'     => 'interval-days',
+                'interval-days' => 1,
+                'exec-time'     => gmdate('H:i'),
+                'exec-day'      => gmdate('d'),
             ],
             'state'  => 1,
             'params' => ['years' => 1],

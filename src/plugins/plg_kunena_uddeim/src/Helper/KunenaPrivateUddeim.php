@@ -19,6 +19,7 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Integration\KunenaPrivate;
+use uddeIMAPI;
 
 /**
  * Class KunenaPrivateUddeIM
@@ -27,7 +28,7 @@ use Kunena\Forum\Libraries\Integration\KunenaPrivate;
 class KunenaPrivateUddeim extends KunenaPrivate
 {
     /**
-     * @var null|\uddeIMAPI
+     * @var null|uddeIMAPI
      * @since Kunena 6.0
      */
     protected mixed $uddeim = null;
@@ -45,7 +46,7 @@ class KunenaPrivateUddeim extends KunenaPrivate
             return;
         }
 
-        $this->uddeim = new \uddeIMAPI();
+        $this->uddeim = new uddeIMAPI();
 
         if ($this->uddeim->version() < 1) {
             return;

@@ -15,12 +15,12 @@ namespace Kunena\Forum\Site;
 
 \defined('_JEXEC') or die();
 
-use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Uri\Uri;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
+use Kunena\Forum\Libraries\Route\KunenaRoute;
 
 $author            = $this->message->getAuthor();
 $config            = KunenaConfig::getInstance();
@@ -30,7 +30,7 @@ if (PHP_SAPI === 'cli') {
     $liveSite   = trim((string) Factory::getApplication()->get('live_site', ''));
     $headerBase = $liveSite !== ''
         ? rtrim($liveSite, '/')
-        : ((($this->messageUrl ?? '') !== '') ? (new Uri($this->messageUrl))->toString(array('scheme', 'host', 'port')) : rtrim(Uri::root(), '/'));
+        : ((($this->messageUrl ?? '') !== '') ? (new Uri($this->messageUrl))->toString(['scheme', 'host', 'port']) : rtrim(Uri::root(), '/'));
 } else {
     $headerBase = rtrim(Uri::root(), '/');
 }

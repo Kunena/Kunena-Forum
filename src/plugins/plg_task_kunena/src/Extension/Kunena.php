@@ -44,6 +44,7 @@ use Kunena\Forum\Libraries\Forum\Message\KunenaMessageSchedule;
 use Kunena\Forum\Libraries\Path\KunenaPath;
 use Kunena\Forum\Libraries\Upload\KunenaUpload;
 use Kunena\Forum\Libraries\User\KunenaBan;
+use Throwable;
 
 /**
  * A task plugin.
@@ -378,7 +379,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
                         $sentusers,
                         $persistRecipientSent
                     );
-                } catch (\Throwable $e) {
+                } catch (Throwable $e) {
                     $sent = false;
                     $this->logTask(Text::sprintf('PLG_TASK_SENDNOTIFICATIONSKUNENA_SEND_EXCEPTION', (int) $mail->id, $e->getMessage()), 'error');
                 }
@@ -587,7 +588,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
      * @return integer  The routine exit code.
      *
      * @since  7.1.0
-     * @throws \Exception
+     * @throws Exception
      */
     protected function unsubscribeInactiveUsers(ExecuteTaskEvent $event): int
     {
@@ -630,7 +631,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
             $count = $db->getAffectedRows();
 
             $this->logTask(Text::sprintf('PLG_TASK_KUNENA_UNSUBSCRIBE_INACTIVE_SUCCESS', $count));
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             $this->logTask(Text::sprintf('PLG_TASK_KUNENA_UNSUBSCRIBE_INACTIVE_ERROR', $e->getMessage()));
 
             return Status::KNOCKOUT;

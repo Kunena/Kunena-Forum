@@ -1043,7 +1043,7 @@ final class Kunena extends Adapter implements SubscriberInterface
             (int) $category->pubAccess,
             $this->viewLevels,
             ($this->userGroups ?? []) + [
-                'pubRecurse'   => (bool) $category->pubRecurse,
+                'pubRecurse' => (bool) $category->pubRecurse,
                 // The secondary group which is the primary one is no secondary group (the way to switch it off, as the forum
                 // reads it): with its own "child groups" it gave the category to the groups under it.
                 'adminAccess'  => (int) $category->adminAccess === (int) $category->pubAccess ? 0 : (int) $category->adminAccess,

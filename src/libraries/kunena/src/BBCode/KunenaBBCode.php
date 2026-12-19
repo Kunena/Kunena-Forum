@@ -888,7 +888,7 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
             'class'         => 'link',
             'allow_in'      => ['listitem', 'block', 'columns', 'inline'],
             'content'       => BBCode::BBCODE_REQUIRED,
-            'plain_start'   => "<a href=\"mailto:{\$link}\">",
+            'plain_start'   => "<a href=\"mailto:{\$link/h}\">",
             'plain_end'     => "</a>",
             'plain_content' => ['_content', '_default'],
             'plain_link'    => ['_default', '_content'],

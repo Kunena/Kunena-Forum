@@ -87,6 +87,7 @@
 *.py      text eol=lf
 *.jar     binary
 *.js      text eol=lf
+*.mjs     text eol=lf
 *.json    text eol=lf
 *.lock    text eol=lf
 *.less    text eol=lf

@@ -21,17 +21,13 @@ jobs:
           coverage: none
           tools: composer:v2
 
+      # With the development packages: Phing is one of them, in the version of composer.lock (the latest phing.phar was downloaded
+      # without a check of the file).
       - name: Install dependencies
-        run: composer install --no-dev --optimize-autoloader
-
-      - name: Install Phing
-        run: |
-          wget https://www.phing.info/get/phing-latest.phar
-          chmod +x phing-latest.phar
-          sudo mv phing-latest.phar /usr/local/bin/phing
+        run: composer install --no-progress --no-interaction
 
       - name: Run Phing build
-        run: phing
+        run: php build.php
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v7.0.2
@@ -45,6 +41,9 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
+          # FTP over TLS: the password and the packages went over the internet unencrypted.
+          protocol: ftps
+          security: strict
           local-dir: build/
           server-dir: /public_html/update/nightlybuilds/
           dangerous-clean-slate: true

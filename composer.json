@@ -8,7 +8,7 @@
 		"friendsofphp/php-cs-fixer" : "~3.95.33",
 		"phing/phing" : "dev-main",
 		"squizlabs/php_codesniffer": "^4.0.4",
-		"vimeo/psalm": "^7.44.0"
+		"vimeo/psalm": "^7.45.0"
 	},
 	"config" : {
 		"allow-plugins" : {}

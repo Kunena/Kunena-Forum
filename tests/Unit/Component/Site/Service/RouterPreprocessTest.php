@@ -87,11 +87,11 @@ class RouterPreprocessTest extends UnitTestCase
     public static function carried(): array
     {
         return [
-            'any view under the home menu item'       => [['view' => 'home'], ['view' => 'topics', 'mode' => 'replies']],
-            'the view of the menu item'               => [['view' => 'topics', 'mode' => 'replies'], ['view' => 'topics', 'mode' => 'noreplies']],
-            'a category under the category list'      => [['view' => 'category', 'layout' => 'list'], ['view' => 'category', 'catid' => 3]],
-            'a topic under the category list'         => [['view' => 'category', 'layout' => 'list'], ['view' => 'topic', 'catid' => 3, 'id' => 9]],
-            'an address without a view'               => [['view' => 'topics'], ['task' => 'x']],
+            'any view under the home menu item'  => [['view' => 'home'], ['view' => 'topics', 'mode' => 'replies']],
+            'the view of the menu item'          => [['view' => 'topics', 'mode' => 'replies'], ['view' => 'topics', 'mode' => 'noreplies']],
+            'a category under the category list' => [['view' => 'category', 'layout' => 'list'], ['view' => 'category', 'catid' => 3]],
+            'a topic under the category list'    => [['view' => 'category', 'layout' => 'list'], ['view' => 'topic', 'catid' => 3, 'id' => 9]],
+            'an address without a view'          => [['view' => 'topics'], ['task' => 'x']],
         ];
     }
 
@@ -104,7 +104,7 @@ class RouterPreprocessTest extends UnitTestCase
     public static function notCarried(): array
     {
         return [
-            'the recent topics under the index' => [['view' => 'category', 'layout' => 'list'], ['view' => 'topics', 'mode' => 'replies']],
+            'the recent topics under the index'  => [['view' => 'category', 'layout' => 'list'], ['view' => 'topics', 'mode' => 'replies']],
             'a profile under the index'          => [['view' => 'category', 'layout' => 'list'], ['view' => 'user', 'userid' => 797]],
             'the search under the recent topics' => [['view' => 'topics'], ['view' => 'search']],
             'a topic without its category'       => [['view' => 'topics'], ['view' => 'topic', 'id' => 9]],
@@ -139,6 +139,31 @@ class RouterPreprocessTest extends UnitTestCase
         $query = $this->router->preprocess(['option' => 'com_kunena', 'view' => 'search', 'mode' => 'replies', 'query' => 'x', 'Itemid' => self::RECENT]);
 
         $this->assertSame(['option' => 'com_kunena', 'view' => 'search', 'query' => 'x', 'Itemid' => self::HOME], $query);
+    }
+
+    public static function samePageName(): array
+    {
+        $index  = ['view' => 'category', 'layout' => 'list'];
+        $topics = ['view' => 'topics', 'layout' => 'user'];
+
+        return [
+            'the list of the users under the index'           => [$index, ['view' => 'user', 'layout' => 'list'], 'list'],
+            'a profile under the index'                       => [$index, ['view' => 'user', 'layout' => 'list', 'userid' => 797], null],
+            'the search under the index'                      => [$index, ['view' => 'search', 'layout' => 'list'], null],
+            'the category subscriptions under the own topics' => [$topics, ['view' => 'category', 'layout' => 'user'], 'user'],
+            'a category under the own topics'                 => [$topics, ['view' => 'category', 'layout' => 'user', 'catid' => 3], null],
+            'the own topics under the category subscriptions' => [['view' => 'category', 'layout' => 'user'], ['view' => 'topics', 'layout' => 'user'], 'user'],
+        ];
+    }
+
+    /**
+     * The layout of the menu item can be the name of a page of the other view too: without it the link to the list of the users
+     * (view=user&layout=list), under the menu item of the index, was the address of the own profile (a 403 for a guest).
+     */
+    #[DataProvider('samePageName')]
+    public function testALayoutWhichIsAPageOfTheViewStays(array $menuQuery, array $query, ?string $layout): void
+    {
+        $this->assertSame($layout, Router::withoutMenuItemVariables($menuQuery, $query)['layout'] ?? null);
     }
 
     public function testAnAddressWhichTheMenuItemCarriesKeepsIt(): void

@@ -168,6 +168,8 @@ class Router extends RouterView
     /**
      * The address without the variables of the menu item which it leaves: Joomla gives the variables of the active menu item to
      * the request (layout=list of the index, mode=replies of the recent topics), and they belong to the view of that menu item.
+     * A layout which is a page of the view of the address too stays: view=user&layout=list is the list of the users, and without
+     * its layout it was the own profile. Not for one category or one profile: those have no such page.
      *
      * @param   array  $menuQuery  The variables of the link of the menu item.
      * @param   array  $query      The variables of the address.
@@ -178,6 +180,16 @@ class Router extends RouterView
      */
     public static function withoutMenuItemVariables(array $menuQuery, array $query): array
     {
+        $view  = (string) ($query['view'] ?? '');
+        $pages = ['user' => 'list', 'category' => 'user', 'topics' => 'user'];
+
+        if (
+            isset($pages[$view], $query['layout']) && $query['layout'] === $pages[$view]
+            && !($view === 'user' && !empty($query['userid'])) && !($view === 'category' && !empty($query['catid']))
+        ) {
+            unset($menuQuery['layout']);
+        }
+
         foreach ($menuQuery as $name => $value) {
             if ($name !== 'option' && $name !== 'view' && isset($query[$name]) && (string) $query[$name] === (string) $value) {
                 unset($query[$name]);

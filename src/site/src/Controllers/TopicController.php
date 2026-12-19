@@ -166,6 +166,10 @@ class TopicController extends KunenaController
      */
     public function setinline()
     {
+        if (!Session::checkToken('request')) {
+            throw new RuntimeException(Text::_('Forbidden'), 403);
+        }
+
         $attachs_id = $this->input->getString('files_id', '');
         $attachs_id = json_decode($attachs_id);
 
@@ -184,6 +188,11 @@ class TopicController extends KunenaController
         }
 
         $instances = KunenaAttachmentHelper::getById($attach_ids_final, 'none');
+
+        // 'none' skips the authorisation of the attachments, so every one of them has to be checked here.
+        foreach ($instances as $instance) {
+            $this->checkpermissions($instance->userid);
+        }
 
         $this->changeinline($instances, '1');
     }
@@ -292,6 +301,10 @@ class TopicController extends KunenaController
      */
     public function removeinlineonattachment()
     {
+        if (!Session::checkToken('request')) {
+            throw new RuntimeException(Text::_('Forbidden'), 403);
+        }
+
         $attach_id = $this->input->getInt('file_id', 0);
 
         $instance = KunenaAttachmentHelper::get($attach_id);
@@ -299,6 +312,82 @@ class TopicController extends KunenaController
         $this->checkpermissions($instance->userid);
 
         $this->changeinline($instance, '0');
+    }
+
+    /**
+     * Can the current user change an attachment which belongs to the given user: guests never can (their user id 0
+     * must not match anything), everybody else needs to own it, or to be a moderator or an administrator.
+     *
+     * @param   mixed  $attachment_userid  The owner of the attachment, taken from the attachment itself.
+     *
+     * @return  boolean
+     *
+     * @throws  Exception
+     * @since   Kunena 6.4
+     */
+    protected function canManageAttachment($attachment_userid): bool
+    {
+        return $this->me->exists()
+            && ($this->me->userid == $attachment_userid || $this->me->isAdmin() || $this->me->isModerator());
+    }
+
+    /**
+     * May the current user do this poll action on the topic. A refusal is shown to the user and the action is skipped.
+     *
+     * @param   object  $topic   The topic of the poll.
+     * @param   string  $action  poll.create, poll.edit or poll.delete.
+     *
+     * @return  boolean
+     *
+     * @throws  Exception
+     * @since   Kunena 6.4
+     */
+    protected function canUsePoll(object $topic, string $action): bool
+    {
+        try {
+            $topic->tryAuthorise($action);
+        } catch (Exception $e) {
+            $this->app->enqueueMessage($e->getMessage(), 'error');
+
+            return false;
+        }
+
+        return true;
+    }
+
+    /**
+     * Keep only the attachments which may be made private together with the message: the ones of the current user or
+     * of the author of the message, which are not attached to another message. Anything else (an unknown id, the file
+     * of somebody else) is dropped, otherwise the id could be used to read or to lock the attachments of others.
+     *
+     * @param   array          $ids      The ids sent with the request.
+     * @param   KunenaMessage  $message  The message which gets the private part.
+     *
+     * @return  integer[]
+     *
+     * @throws  Exception
+     * @since   Kunena 6.4
+     */
+    protected function filterPrivateAttachmentIds(array $ids, KunenaMessage $message): array
+    {
+        $ids = array_values(array_filter(array_map('intval', $ids)));
+
+        if (!$ids || !$this->me->exists()) {
+            return [];
+        }
+
+        $owners  = [(int) $this->me->userid, (int) $message->userid];
+        $allowed = [];
+
+        foreach (KunenaAttachmentHelper::getById($ids, 'none') as $id => $attachment) {
+            $unattached = !$attachment->mesid || $attachment->mesid == $message->id;
+
+            if ($attachment->exists() && $unattached && \in_array((int) $attachment->userid, $owners, true)) {
+                $allowed[] = (int) $id;
+            }
+        }
+
+        return $allowed;
     }
 
     /**
@@ -310,9 +399,7 @@ class TopicController extends KunenaController
      */
     protected function checkpermissions($attachment_userid)
     {
-        $me = KunenaUserHelper::getMyself();
-        
-        if ($me->userid != $attachment_userid && !$me->isAdmin() && !$me->isModerator()) {
+        if (!$this->canManageAttachment($attachment_userid)) {
             throw new RuntimeException(Text::_('Forbidden'), 403);
         }
     }
@@ -337,14 +424,15 @@ class TopicController extends KunenaController
         }
 
         $attach_id = $this->input->getInt('files_id_delete', 0);
-        $userid = $this->input->getInt('userid', 0);
         $success   = [];
         $instance  = KunenaAttachmentHelper::get($attach_id);
 
-        if (
-            KunenaUserHelper::getMyself()->userid == $userid || KunenaUserHelper::getMyself()->isAdmin()
-            || KunenaUserHelper::getMyself()->isModerator()
-        ) {
+        if (!$instance->exists()) {
+            throw new RuntimeException(Text::_('Not found'), 404);
+        }
+
+        // The owner comes from the attachment, never from the request.
+        if ($this->canManageAttachment($instance->userid)) {
             $editor_text = $this->app->input->get->get('editor_text', '', 'raw');
 
             $success['text_prepared'] = $instance->removeBBCodeInMessage($editor_text);
@@ -613,6 +701,13 @@ class TopicController extends KunenaController
 
                 $attachment->saveFile($uploadFile, $basename, $extension, true);
 
+                if (!$me->exists()) {
+                    // Every guest has the user id 0: the session remembers which uploads are his (KunenaMessage::addAttachments()).
+                    $guestUploads   = (array) $this->app->getUserState('com_kunena.guest_uploads', []);
+                    $guestUploads[] = (int) $attachment->id;
+                    $this->app->setUserState('com_kunena.guest_uploads', $guestUploads);
+                }
+
                 // Set id and override response variables just in case if attachment was modified.
                 $response->id       = $attachment->id;
                 $response->hash     = $attachment->hash;
@@ -670,14 +765,16 @@ class TopicController extends KunenaController
             'quote'             => 0,
         ];
 
-        $this->app->setUserState('com_kunena.postfields', $fields);
-
+        // A request without a valid token may come from another site, so nothing of it is kept in the session: the data
+        // is shown again in the form, and a forged request could otherwise put its own values in the form of the user.
         if (!Session::checkToken('post')) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_ERROR_TOKEN'), 'error');
             $this->setRedirectBack();
 
             return;
         }
+
+        $this->app->setUserState('com_kunena.postfields', $fields);
 
         if (!$this->catid) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_ACTION_NO_CATEGORY_SELECTED'), 'error');
@@ -695,7 +792,7 @@ class TopicController extends KunenaController
             $category = KunenaCategoryHelper::get($this->catid);
 
             try {
-                $category->isAuthorised('topic.create');
+                $category->tryAuthorise('topic.create');
             } catch (Exception $e) {
                 $this->app->enqueueMessage($e->getMessage(), 'error');
                 $this->setRedirectBack();
@@ -709,7 +806,7 @@ class TopicController extends KunenaController
             $parent = KunenaMessageHelper::get($this->id);
 
             try {
-                $parent->isAuthorised('reply');
+                $parent->tryAuthorise('reply');
             } catch (Exception $e) {
                 $this->app->enqueueMessage($e->getMessage(), 'error');
                 $this->setRedirectBack();
@@ -942,13 +1039,7 @@ class TopicController extends KunenaController
         $poll_title   = $fields['poll_title'];
         $poll_options = $fields['poll_options'];
 
-        if (!empty($poll_options) && !empty($poll_title)) {
-            try {
-                $topic->isAuthorised('poll.create', null, false);
-            } catch (Exception $e) {
-                $this->app->enqueueMessage($e->getMessage(), 'error');
-            }
-
+        if (!empty($poll_options) && !empty($poll_title) && $this->canUsePoll($topic, 'poll.create')) {
             $poll        = $topic->getPoll();
             $poll->title = $poll_title;
 
@@ -1033,18 +1124,22 @@ class TopicController extends KunenaController
     * 
     * @since   Kunena 6.4    
     */    
-    public function removeOrphanedAttachments()    
-    {        
-        $params['file'] = '1';        
+    protected function removeOrphanedAttachments()
+    {
+        $params['file'] = '1';
         $params['image'] = '1';
- 
+
         $attachments = KunenaAttachmentHelper::getByUserid($this->me, $params);
-       
+
         if (!empty($attachments)) {
+            // Every guest has the user id 0: only the uploads of this session are deleted, the others belong to guests who may
+            // still be writing their post.
+            $guestUploads = $this->me->exists() ? null : (array) $this->app->getUserState('com_kunena.guest_uploads', []);
+
             foreach ($attachments as $attachment) {
-                if($attachment->mesid == 0) {
-                    $attachment->delete();    
-                } 
+                if ($attachment->mesid == 0 && ($guestUploads === null || \in_array((int) $attachment->id, $guestUploads, true))) {
+                    $attachment->delete();
+                }
             }
         }
     }
@@ -1261,7 +1356,12 @@ class TopicController extends KunenaController
             return;    
         }
         
-        $attachIds          = explode(',', $attachIds[0]);
+        $attachIds = $this->filterPrivateAttachmentIds(explode(',', (string) ($attachIds[0] ?? '')), $message);
+
+        if (!trim($body) && !$attachIds) {
+            return;
+        }
+
         $moderator          = $this->me->isModerator($message->getCategory());
         $parent             = $message->getParent();
         $author             = $message->getAuthor();
@@ -1338,8 +1438,9 @@ class TopicController extends KunenaController
             'params'            => '',
         ];
 
+        // A request without a valid token may come from another site, so nothing of it is kept in the session: the data
+        // is shown again in the form, and a forged request could otherwise put its own values in the form of the user.
         if (!Session::checkToken('post')) {
-            $this->app->setUserState('com_kunena.postfields', $fields);
             $this->app->enqueueMessage(Text::_('COM_KUNENA_ERROR_TOKEN'), 'error');
             $this->setRedirectBack();
 
@@ -1347,7 +1448,7 @@ class TopicController extends KunenaController
         }
 
         try {
-            $message->isAuthorised('edit');
+            $message->tryAuthorise('edit');
         } catch (Exception $e) {
             $this->app->setUserState('com_kunena.postfields', $fields);
             $this->app->enqueueMessage($e->getMessage(), 'error');
@@ -1529,31 +1630,20 @@ class TopicController extends KunenaController
 
                 if (!$topic->poll_id) {
                     // Create a new poll
-                    try {
-                        $topic->isAuthorised('poll.create');
-                    } catch (Exception $e) {
-                        $this->app->enqueueMessage($e->getMessage(), 'error');
-                    }
-
-                    try {
-                        $poll->save();
-                    } catch (Exception $e) {
-                        $this->app->enqueueMessage($e->getMessage(), 'error');
-                    }
-
-                    $topic->poll_id = $poll->id;
-                    $topic->save();
-                    $this->app->enqueueMessage(Text::_('COM_KUNENA_POLL_CREATED'), 'success');
-
-                } else {
-                    if ($this->config->allowEditPoll || (!$this->config->allowEditPoll && !$poll->getUserCount())) {
-                        // Edit existing poll
+                    if ($this->canUsePoll($topic, 'poll.create')) {
                         try {
-                            $topic->isAuthorised('poll.edit');
+                            $poll->save();
                         } catch (Exception $e) {
                             $this->app->enqueueMessage($e->getMessage(), 'error');
                         }
 
+                        $topic->poll_id = $poll->id;
+                        $topic->save();
+                        $this->app->enqueueMessage(Text::_('COM_KUNENA_POLL_CREATED'), 'success');
+                    }
+                } else {
+                    if (($this->config->allowEditPoll || !$poll->getUserCount()) && $this->canUsePoll($topic, 'poll.edit')) {
+                        // Edit existing poll
                         try {
                             $poll->save();
                         } catch (Exception $e) {
@@ -1563,14 +1653,8 @@ class TopicController extends KunenaController
                         $this->app->enqueueMessage(Text::_('COM_KUNENA_POLL_EDITED'), 'success');
                     }
                 }
-            } elseif ($poll->exists() && $topic->isAuthorised('poll.edit')) {
+            } elseif ($poll->exists() && $topic->isAuthorised('poll.edit') && $this->canUsePoll($topic, 'poll.delete')) {
                 // Delete poll
-                try {
-                    $topic->isAuthorised('poll.delete');
-                } catch (Exception $e) {
-                    $this->app->enqueueMessage($e->getMessage(), 'error');
-                }
-
                 try {
                     $poll->delete();
                 } catch (Exception $e) {
@@ -1631,7 +1715,7 @@ class TopicController extends KunenaController
             return;
         }
         
-        $attachIds = explode(',', $attachIds[0]);
+        $attachIds = $this->filterPrivateAttachmentIds(explode(',', (string) ($attachIds[0] ?? '')), $message);
         
         $finder    = new KunenaPrivateMessageFinder();
         $finder
@@ -1709,7 +1793,7 @@ class TopicController extends KunenaController
         $message = KunenaMessageHelper::get($this->mesid);
 
         try {
-            $message->isAuthorised($type);
+            $message->tryAuthorise($type);
         } catch (Exception $e) {
             $this->app->enqueueMessage($e->getMessage(), 'error');
             $this->setRedirectBack();
@@ -1805,7 +1889,7 @@ class TopicController extends KunenaController
         $topic = KunenaTopicHelper::get($this->id);
 
         try {
-            $topic->isAuthorised('read');
+            $topic->tryAuthorise('read');
         } catch (Exception $e) {
             $this->app->enqueueMessage($e->getMessage(), 'error');
             $this->setRedirectBack();
@@ -1882,7 +1966,7 @@ class TopicController extends KunenaController
         $topic = KunenaTopicHelper::get($this->id);
 
         try {
-            $topic->isAuthorised('read');
+            $topic->tryAuthorise('read');
         } catch (Exception $e) {
             $this->app->enqueueMessage($e->getMessage(), 'error');
             $this->setRedirectBack();
@@ -1923,7 +2007,7 @@ class TopicController extends KunenaController
         $topic = KunenaTopicHelper::get($this->id);
 
         try {
-            $topic->isAuthorised('read');
+            $topic->tryAuthorise('read');
         } catch (Exception $e) {
             $this->app->enqueueMessage($e->getMessage(), 'error');
             $this->setRedirectBack();
@@ -1964,7 +2048,7 @@ class TopicController extends KunenaController
         $topic = KunenaTopicHelper::get($this->id);
         
         try {
-            $topic->isAuthorised('sticky');
+            $topic->tryAuthorise('sticky');
         } catch (Exception $e) {
             $this->app->enqueueMessage($e->getMessage(), 'error');
             $this->setRedirectBack();
@@ -2015,7 +2099,7 @@ class TopicController extends KunenaController
         $topic = KunenaTopicHelper::get($this->id);
 
         try {
-            $topic->isAuthorised('sticky');
+            $topic->tryAuthorise('sticky');
         } catch (Exception $e) {
             $this->app->enqueueMessage($e->getMessage(), 'error');
             $this->setRedirectBack();
@@ -2064,7 +2148,7 @@ class TopicController extends KunenaController
         $topic = KunenaTopicHelper::get($this->id);
 
         try {
-            $topic->isAuthorised('lock');
+            $topic->tryAuthorise('lock');
         } catch (Exception $e) {
             $this->app->enqueueMessage($e->getMessage(), 'error');
             $this->setRedirectBack();
@@ -2113,7 +2197,7 @@ class TopicController extends KunenaController
         $topic = KunenaTopicHelper::get($this->id);
 
         try {
-            $topic->isAuthorised('lock');
+            $topic->tryAuthorise('lock');
         } catch (Exception $e) {
             $this->app->enqueueMessage($e->getMessage(), 'error');
             $this->setRedirectBack();
@@ -2177,7 +2261,7 @@ class TopicController extends KunenaController
         $category = $topic->getCategory();
 
         try {
-            $target->isAuthorised('delete');
+            $target->tryAuthorise('delete');
         } catch (Exception $e) {
             $this->app->enqueueMessage($e->getMessage(), 'error');
             $this->setRedirectBack();
@@ -2246,7 +2330,7 @@ class TopicController extends KunenaController
         $category = $topic->getCategory();
         
         try {
-            $target->isAuthorised('undelete');
+            $target->tryAuthorise('undelete');
         } catch (Exception $e) {
             $this->app->enqueueMessage($e->getMessage(), 'error');
             $this->setRedirectBack();
@@ -2309,7 +2393,7 @@ class TopicController extends KunenaController
         $category = $topic->getCategory();
 
         try {
-            $topic->isAuthorised('permdelete');
+            $topic->tryAuthorise('permdelete');
         } catch (Exception $e) {
             $this->app->enqueueMessage($e->getMessage(), 'error');
             $this->setRedirectBack();
@@ -2380,7 +2464,7 @@ class TopicController extends KunenaController
         $category = $topic->getCategory();
 
         try {
-            $target->isAuthorised('approve');
+            $target->tryAuthorise('approve');
         } catch (Exception $e) {
             $this->app->enqueueMessage($e->getMessage(), 'error');
             $this->setRedirect($target->getUrl($this->return, false));
@@ -2467,7 +2551,7 @@ class TopicController extends KunenaController
         }
 
         try {
-            $object->isAuthorised('move');
+            $object->tryAuthorise('move');
         } catch (Exception $e) {
             $this->app->enqueueMessage($e->getMessage(), 'error');
             $this->setRedirect($redirect);
@@ -2475,7 +2559,7 @@ class TopicController extends KunenaController
         }
 
         try {
-            $target->isAuthorised('read');
+            $target->tryAuthorise('read');
         } catch (Exception $e) {
             $this->app->enqueueMessage($e->getMessage(), 'error');
             $this->setRedirect($redirect);
@@ -2586,7 +2670,7 @@ class TopicController extends KunenaController
         }
 
         try {
-            $target->isAuthorised('read');
+            $target->tryAuthorise('read');
         } catch (Exception $e) {
             // Deny access if user cannot read target
             $this->app->enqueueMessage($e->getMessage(), 'error');
@@ -2708,7 +2792,7 @@ class TopicController extends KunenaController
         $poll  = $topic->getPoll();
 
         try {
-            $topic->isAuthorised('poll.vote');
+            $topic->tryAuthorise('poll.vote');
         } catch (Exception $e) {
             $this->app->enqueueMessage($e->getMessage(), 'error');
             $this->setRedirect($topic->getUrl($this->return, false));
@@ -2755,6 +2839,15 @@ class TopicController extends KunenaController
         }
 
         $topic = KunenaTopicHelper::get($this->id);
+
+        // Only the moderators of the category (the ones who see the reset button) may reset a poll.
+        if (!$topic->exists() || !$topic->poll_id || !$this->me->isModerator($topic->getCategory())) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_NO_ACCESS'), 'error');
+            $this->setRedirectBack();
+
+            return;
+        }
+
         $topic->resetvotes();
 
         if ($this->config->logModeration) {

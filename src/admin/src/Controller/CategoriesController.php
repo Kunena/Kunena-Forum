@@ -530,14 +530,14 @@ class CategoriesController extends KunenaController
         $categories = KunenaCategoryHelper::getCategories($cid);
 
         foreach ($categories as $category) {
-            if (!isset($order[$category->id]) || $category->get('ordering') == $order[$category->id]) {
+            if (!isset($order[$category->id]) || $category->ordering == $order[$category->id]) {
                 continue;
             }
 
-            if (!$category->getParent()->tryAuthorise('admin')) {
+            if (!$category->getParent()->isAuthorised('admin')) {
                 $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_A_CATEGORY_NO_ADMIN', $this->escape($category->getParent()->name)), 'error');
             } elseif (!$category->isCheckedOut($this->me->userid)) {
-                $category->set('ordering', $order[$category->id]);
+                $category->ordering = $order[$category->id];
 
                 try {
                     $category->save();
@@ -675,7 +675,7 @@ class CategoriesController extends KunenaController
 
         $category = KunenaCategoryHelper::get($id);
 
-        if (!$category->getParent()->tryAuthorise('admin')) {
+        if (!$category->getParent()->isAuthorised('admin')) {
             $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_A_CATEGORY_NO_ADMIN', $this->escape($category->getParent()->name)), 'error');
 
             return;

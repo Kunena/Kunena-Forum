@@ -242,7 +242,7 @@ class CategoryController extends KunenaController
             foreach ((array) $post['rmmod'] as $userid => $value) {
                 $user = KunenaFactory::getUser($userid);
 
-                if ($category->tryAuthorise('admin', null, false) && $category->removeModerator($user)) {
+                if ($category->isAuthorised('admin') && $category->removeModerator($user)) {
                     $this->app->enqueueMessage(
                     	Text::sprintf(
                         	'COM_KUNENA_VIEW_CATEGORY_EDIT_MODERATOR_REMOVED',
@@ -446,7 +446,7 @@ class CategoryController extends KunenaController
         $categories = KunenaCategoryHelper::getCategories($cid);
 
         foreach ($categories as $category) {
-            if ($category->get($variable) == $value) {
+            if ($category->$variable == $value) {
                 continue;
             }
 
@@ -456,7 +456,7 @@ class CategoryController extends KunenaController
                 	'notice'
                 );
             } elseif (!$category->isCheckedOut($this->me->userid)) {
-                $category->set($variable, $value);
+                $category->$variable = $value;
 
                 try {
                     $category->save();

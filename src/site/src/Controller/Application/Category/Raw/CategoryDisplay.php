@@ -62,13 +62,14 @@ class CategoryDisplay extends KunenaControllerDisplay
         if ($this->me->exists()) {
             $category = $model->getCategory();
 
-            try {
-                $category->isAuthorised('read');
-            } catch (Exception $response) {
-                // TODO: how to throw or show the exception ?
-            }
+            $topics = [];
 
-            $topics = $model->getTopics();
+            try {
+                $category->tryAuthorise('read');
+                $topics = $model->getTopics();
+            } catch (Exception $e) {
+                // No access: the list stays empty, and the reason is not told to the visitor.
+            }
 
             foreach ($topics as $topic) {
                 $item                    = new \StdClass();

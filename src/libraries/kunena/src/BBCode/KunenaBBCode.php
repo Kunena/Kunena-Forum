@@ -2495,6 +2495,12 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
 
         // Display tag in activity streams etc..
         if (!isset($attachments) || !empty($bbcode->parent->forceMinimal)) {
+            // The attachment is chosen by its id, so it has to exist and the reader has to be allowed to see it before anything of it
+            // (its link, its name, its size) is shown.
+            if (!$attachment || !$attachment->exists() || !$attachment->isAuthorised('read')) {
+                return '';
+            }
+
             if ($attachment->isImage()) {
                 $hide = $this->config->showImgForGuest == 0 && Factory::getApplication()->getIdentity()->id == 0;
 

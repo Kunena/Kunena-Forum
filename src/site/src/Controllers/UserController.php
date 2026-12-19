@@ -48,6 +48,7 @@ use Kunena\Forum\Libraries\Login\KunenaLogin;
 use Kunena\Forum\Libraries\Path\KunenaPath;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\Upload\KunenaUpload;
+use Kunena\Forum\Libraries\User\KunenaAvatarPath;
 use Kunena\Forum\Libraries\User\KunenaBan;
 use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
@@ -629,8 +630,15 @@ class UserController extends KunenaController
         // Save avatar from gallery
         $avatar_gallery = $input->$method->get('avatar_gallery', '', 'string');
 
-        if (!empty($avatar_gallery)) {
-            $user->avatar = $avatar_gallery;
+        // Only a picture of the avatar gallery may be chosen. The value is a path which is later used to read, resize and
+        // delete files, so it is not taken from the request as it is (no ../, nothing outside the gallery, and not the
+        // uploaded picture of another user).
+        if (!empty($avatar_gallery) && KunenaAvatarPath::isGallery($avatar_gallery)) {
+            $galleryFile = KunenaAvatarPath::getPath(KPATH_MEDIA . '/avatars', $avatar_gallery);
+
+            if ($galleryFile !== null && is_file($galleryFile)) {
+                $user->avatar = $avatar_gallery;
+            }
         }
     }
 
@@ -791,9 +799,14 @@ class UserController extends KunenaController
         if (!empty($DelAvatar) || !empty($DelProfileInfo)) {
             $avatar_deleted = '';
 
-            // Delete avatar from file system
-            if (is_file(JPATH_ROOT . '/media/kunena/avatars/' . $user->avatar) && !stristr($user->avatar, 'gallery/')) {
-                File::delete(JPATH_ROOT . '/media/kunena/avatars/' . $user->avatar);
+            // Delete avatar from file system: only the picture which this user has uploaded, never a gallery picture, the
+            // picture of somebody else, or a path which leaves the folder with the avatars.
+            $avatarFile = KunenaAvatarPath::isUploadOf($user->avatar, (int) $user->userid)
+                ? KunenaAvatarPath::getPath(JPATH_ROOT . '/media/kunena/avatars', $user->avatar)
+                : null;
+
+            if ($avatarFile !== null && is_file($avatarFile)) {
+                File::delete($avatarFile);
                 $avatar_deleted = Text::_('COM_KUNENA_MODERATE_DELETED_BAD_AVATAR_FILESYSTEM');
             }
 
@@ -1143,7 +1156,7 @@ class UserController extends KunenaController
             $response = (object) $upload->ajaxUpload($options);
 
             if (!empty($response->completed)) {
-                $this->deleteOldAvatars(true);
+                $this->deleteOldAvatars($user);
 
                 // We have it all, lets update the avatar in user table
                 $uploadFile = $upload->getProtectedFile();
@@ -1196,22 +1209,26 @@ class UserController extends KunenaController
             throw new RuntimeException('Delete avatar cannot be done, user not exist');
         }
 
-        if (!empty($user->avatar)) {
-            if (preg_match('|^users/|', $user->avatar)) {
-                // Delete old uploaded avatars:
-                if (is_dir(KPATH_MEDIA . '/avatars/resized')) {
-                    $deletelist = Folder::folders(KPATH_MEDIA . '/avatars/resized', '.', false, true);
+        // Only the picture which this user has uploaded is deleted (users/avatar<id>.<ext>). The value of the avatar is
+        // data of the user, so a path with ../ or the file of another user must never reach File::delete().
+        if (!empty($user->avatar) && KunenaAvatarPath::isUploadOf($user->avatar, (int) $user->userid)) {
+            // Delete old uploaded avatars:
+            if (is_dir(KPATH_MEDIA . '/avatars/resized')) {
+                $deletelist = Folder::folders(KPATH_MEDIA . '/avatars/resized', '.', false, true);
 
-                    foreach ($deletelist as $delete) {
-                        if (is_file($delete . '/' . $user->avatar)) {
-                            File::delete($delete . '/' . $user->avatar);
-                        }
+                foreach ($deletelist as $delete) {
+                    $resized = KunenaAvatarPath::getPath($delete, $user->avatar);
+
+                    if ($resized !== null && is_file($resized)) {
+                        File::delete($resized);
                     }
                 }
+            }
 
-                if (is_file(KPATH_MEDIA . '/avatars/' . $user->avatar)) {
-                    File::delete(KPATH_MEDIA . '/avatars/' . $user->avatar);
-                }
+            $original = KunenaAvatarPath::getPath(KPATH_MEDIA . '/avatars', $user->avatar);
+
+            if ($original !== null && is_file($original)) {
+                File::delete($original);
             }
         }
     }

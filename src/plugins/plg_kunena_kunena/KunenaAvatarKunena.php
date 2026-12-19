@@ -22,6 +22,7 @@ use Kunena\Forum\Libraries\Image\KunenaImage;
 use Kunena\Forum\Libraries\Image\KunenaImageHelper;
 use Kunena\Forum\Libraries\Integration\KunenaAvatar;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
+use Kunena\Forum\Libraries\User\KunenaAvatarPath;
 use Kunena\Forum\Libraries\User\KunenaUser;
 use Exception;
 
@@ -84,7 +85,9 @@ class KunenaAvatarKunena extends KunenaAvatar
         $avatar = $user->avatar;
         $config = KunenaFactory::getConfig();
 
-        if (!empty($avatar)) {
+        // The value of the avatar becomes a path to read, resize and write files. A value which is not one of the forms
+        // Kunena makes (users/avatar<id>.<ext>, gallery/...) is ignored and the default avatar is shown.
+        if (!empty($avatar) && KunenaAvatarPath::isValid($avatar)) {
             $path     = KPATH_MEDIA . "/avatars";
             $origPath = "{$path}/{$avatar}";
 

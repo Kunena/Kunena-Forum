@@ -103,4 +103,14 @@ class TopicControllerAuthorisationTest extends TestCase
         $this->assertStringContainsString('isModerator($topic->getCategory())', $body);
         $this->assertLessThan(strpos($body, '$topic->resetvotes()'), strpos($body, 'isModerator('), 'Authorise before resetting.');
     }
+
+    public function testAGuestOnlyCleansUpTheUploadsOfTheOwnSession(): void
+    {
+        $body = $this->method('removeOrphanedAttachments');
+
+        // All guests have the user id 0: the post of one deleted the waiting uploads of all others.
+        $this->assertStringContainsString("getUserState('com_kunena.guest_uploads', [])", $body);
+        $this->assertStringContainsString('\in_array((int) $attachment->id, $guestUploads, true)', $body);
+        $this->assertStringContainsString('protected function removeOrphanedAttachments()', self::$source, 'Not a task of its own.');
+    }
 }

@@ -310,22 +310,29 @@ class MessageListingRecentDisplay extends ListDisplay
 
                 if ($view == 'user') {
                     // The name as text: the layout escapes the header.
-                    $userName              = $user->getName('', false);
-                    $charMapApostropheOnly = ['s', 'S', 'z', 'Z'];
-
-                    if (\in_array(substr($userName, -1), $charMapApostropheOnly)) {
-                        $userName2 = "";
-                    } else {
-                        $userName2 = "'s ";
-                    }
-
-                    $this->headerText = Text::sprintf(Text::_('COM_KUNENA_VIEW_TOPICS_POSTS_MODE_DEFAULT_NEW'), $userName, $userName2);
+                    $this->headerText = $this->getMemberHeader($user->getName('', false));
                 }
 
                 $actions = ['approve', 'delete', 'move', 'permdelete'];
         }
 
         $this->actions = $this->getMessageActions($this->messages, $actions);
+    }
+
+    /**
+     * The title of the recent posts of one member. Each language has its own way to say whose posts they are ("John's", "von John"):
+     * it is in the language text, not here.
+     *
+     * @param   string  $name  The name of the member, as text
+     *
+     * @return  string
+     *
+     * @since   Kunena 8.0
+     */
+    protected function getMemberHeader(string $name): string
+    {
+        // The empty value is for a language override of a site from before 8.0 ("%s%s recent posts"): without it PHP throws an error.
+        return Text::sprintf('COM_KUNENA_VIEW_TOPICS_POSTS_MODE_DEFAULT_NEW', $name, '');
     }
 
     /**

@@ -29,6 +29,7 @@ use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
 use ReflectionClass;
 use ReflectionProperty;
+use RuntimeException;
 
 /**
  * The name of a category is a TINYTEXT (255 bytes) which the form does not limit: a longer name was an error of the database,
@@ -137,7 +138,7 @@ class TableKunenaCategoriesNameTest extends IntegrationTestCase implements DBTes
         $table = new TableKunenaCategories($this->getDBDriver());
         $table->bind(['name' => 'Orphan', 'alias' => 'long-name', 'parentid' => 99999, 'params' => '{}', 'published' => 1]);
 
-        $this->expectException(\RuntimeException::class);
+        $this->expectException(RuntimeException::class);
         $table->check();
     }
 
@@ -149,5 +150,25 @@ class TableKunenaCategoriesNameTest extends IntegrationTestCase implements DBTes
         $table->bind(['name' => 'Child', 'alias' => 'long-name', 'parentid' => 5, 'params' => '{}', 'published' => 1]);
 
         $this->assertTrue($table->check());
+    }
+
+    /**
+     * Categories with the same number get the order of the list (their name): the database put them in any order, another one than
+     * the administrator saw, and not always the same.
+     */
+    public function testCategoriesWithTheSameNumberAreOrderedByName(): void
+    {
+        foreach ([5 => [0, 'Section', 1], 6 => [5, 'Zebra', 2], 7 => [5, 'Mole', 2], 8 => [5, 'Ant', 2], 9 => [5, 'Last', 7], 10 => [5, 'Yak', 1], 11 => [6, 'Other parent', 4]] as $id => [$parent, $name, $ordering]) {
+            $this->insertRow('#__kunena_categories', ['id' => $id, 'parentid' => $parent, 'name' => $name, 'alias' => "$id-order", 'ordering' => $ordering, 'published' => 1]);
+        }
+
+        $numbers = fn (): array => array_map('intval', array_column($this->fetchAll('SELECT id, ordering FROM #__kunena_categories ORDER BY id'), 'ordering', 'id'));
+        $table   = new TableKunenaCategories($this->getDBDriver());
+
+        $this->assertTrue($table->reOrder('parentid = 5'));
+        $this->assertSame([5 => 1, 6 => 4, 7 => 3, 8 => 2, 9 => 5, 10 => 1, 11 => 4], $numbers(), 'Only the categories of that parent.');
+
+        $this->assertTrue($table->reOrder());
+        $this->assertSame([5 => 1, 6 => 4, 7 => 3, 8 => 2, 9 => 5, 10 => 1, 11 => 1], $numbers(), 'The categories of every parent.');
     }
 }

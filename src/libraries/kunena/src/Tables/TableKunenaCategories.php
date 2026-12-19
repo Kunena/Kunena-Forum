@@ -455,7 +455,10 @@ class TableKunenaCategories extends KunenaTable
     }
 
     /**
-     * @param   string  $where  where
+     * Numbers the categories of one parent (the condition), or those of every parent, from 1. Categories with the same number get
+     * the order of the list, which is by name.
+     *
+     * @param   string|array  $where  where
      *
      * @return bool
      *
@@ -474,13 +477,47 @@ class TableKunenaCategories extends KunenaTable
             $success = true;
 
             foreach ($parents as $parentid) {
-                $success &= parent::reOrder("parentid={$this->getDatabase()->quote($parentid)}");
+                $success &= $this->reOrder("parentid={$this->getDatabase()->quote($parentid)}");
             }
 
             return $success;
         }
 
+        $this->numberByOrderingAndName($where);
+
         return parent::reOrder($where);
+    }
+
+    /**
+     * Table::reorder() sorts by the number only: the database may put categories with the same number in any order. This gives every
+     * category its own number first, in the order of KunenaCategoryHelper::loadCategories().
+     *
+     * @param   string|array  $where  The condition of the categories (those of one parent).
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    private function numberByOrderingAndName($where): void
+    {
+        $db       = $this->getDatabase();
+        $ordering = $db->quoteName('ordering');
+        $id       = $db->quoteName('id');
+
+        $numbers = $db->createQuery()
+            ->select($db->quoteName('id', 'category_id'))
+            ->selectRowNumber($ordering . ', ' . $db->quoteName('name') . ', ' . $id, 'new_ordering')
+            ->from($db->quoteName('#__kunena_categories'))
+            ->where($where)
+            ->where($ordering . ' >= 0');
+
+        $query = $db->createQuery()
+            ->update($db->quoteName('#__kunena_categories'))
+            ->innerJoin('(' . $numbers . ') AS numbers')
+            ->set($ordering . ' = numbers.new_ordering')
+            ->where($id . ' = numbers.category_id');
+
+        $db->setQuery($query)->execute();
     }
 
     /**

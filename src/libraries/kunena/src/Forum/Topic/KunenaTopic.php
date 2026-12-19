@@ -1353,31 +1353,11 @@ class KunenaTopic extends KunenaDatabaseObject
      */
     public function hasUnapprovedOf(int $userid): bool
     {
-        static $known = [];
-
-        if ($userid <= 0 || !$this->id) {
+        if (!$this->id) {
             return false;
         }
 
-        $key = $this->id . ':' . $userid;
-
-        if (!isset($known[$key])) {
-            $db    = Factory::getContainer()->get('DatabaseDriver');
-            $query = $db->createQuery()
-                ->select('COUNT(*)')
-                ->from($db->quoteName('#__kunena_messages'))
-                ->where($db->quoteName('thread') . ' = ' . (int) $this->id)
-                ->where($db->quoteName('hold') . ' = 1')
-                ->where($db->quoteName('userid') . ' = ' . $userid);
-
-            try {
-                $known[$key] = (int) $db->setQuery($query)->loadResult() > 0;
-            } catch (Exception) {
-                $known[$key] = false;
-            }
-        }
-
-        return $known[$key];
+        return KunenaTopicHelper::hasUnapprovedOf((int) $this->id, $userid);
     }
 
     /**

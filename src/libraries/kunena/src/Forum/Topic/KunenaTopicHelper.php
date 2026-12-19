@@ -55,6 +55,12 @@ abstract class KunenaTopicHelper
     protected static array $_also = [];
 
     /**
+     * @var     array<string, bool>  Whether a user has messages which wait for approval in a topic, by "topic:user".
+     * @since   Kunena 8.0
+     */
+    protected static array $_unapprovedOf = [];
+
+    /**
      * Load these topics with the next topics which are loaded, with one query (a page which loads messages, and with them their
      * topics, and other topics too: the tabs of a profile).
      *
@@ -84,7 +90,58 @@ abstract class KunenaTopicHelper
      */
     public static function cleanup(): void
     {
-        self::$_instances = [];
+        self::$_instances    = [];
+        self::$_unapprovedOf = [];
+    }
+
+    /**
+     * Has the user messages in the topic which wait for approval? The topics of the request which are not known yet are looked up
+     * with it in one query: a list of topics asks it for each of its topics (the link to the last message), with one query each.
+     *
+     * @param   int  $topicId  The topic.
+     * @param   int  $userid   The user.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    public static function hasUnapprovedOf(int $topicId, int $userid): bool
+    {
+        if ($topicId <= 0 || $userid <= 0) {
+            return false;
+        }
+
+        if (!isset(self::$_unapprovedOf[$topicId . ':' . $userid])) {
+            $ids = [$topicId => $topicId];
+
+            foreach (array_keys(self::$_instances) as $id) {
+                if ($id > 0 && !isset(self::$_unapprovedOf[$id . ':' . $userid])) {
+                    $ids[(int) $id] = (int) $id;
+                }
+            }
+
+            foreach ($ids as $id) {
+                self::$_unapprovedOf[$id . ':' . $userid] = false;
+            }
+
+            $db    = Factory::getContainer()->get('DatabaseDriver');
+            $query = $db->createQuery()
+                ->select('DISTINCT ' . $db->quoteName('thread'))
+                ->from($db->quoteName('#__kunena_messages'))
+                ->where($db->quoteName('thread') . ' IN (' . implode(',', $ids) . ')')
+                ->where($db->quoteName('hold') . ' = 1')
+                ->where($db->quoteName('userid') . ' = ' . $userid);
+
+            try {
+                foreach ((array) $db->setQuery($query)->loadColumn() as $id) {
+                    self::$_unapprovedOf[(int) $id . ':' . $userid] = true;
+                }
+            } catch (Exception) {
+                // None is known: the topics stay without messages which wait for approval.
+            }
+        }
+
+        return self::$_unapprovedOf[$topicId . ':' . $userid];
     }
 
     /**

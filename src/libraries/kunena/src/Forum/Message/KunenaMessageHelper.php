@@ -413,6 +413,12 @@ abstract class KunenaMessageHelper
             if ($mes_instance->exists()) {
                 $hold         = KunenaAccess::getInstance()->getAllowedHold($me->userid, $mes_instance->catid, false);
                 $own          = $me->exists() && !isset($hold[1]) ? (int) $me->userid : 0;
+
+                // Counted only in a topic where the user has such messages: the count joins every message of the topic to the
+                // message, once for each message of the page of the topic, also when the user has none.
+                if ($own > 0 && !KunenaTopicHelper::hasUnapprovedOf((int) $mes_instance->thread, $own)) {
+                    $own = 0;
+                }
             }
         }
 

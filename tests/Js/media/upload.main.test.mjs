@@ -1,0 +1,264 @@
+/**
+ * The files of a message (src/media/kunena/core/js/upload.main.js): the script runs in a small DOM (tests/Js/support/dom.mjs), with an
+ * uploader, an editor and a server of the test.
+ *
+ * Run: npm run test:js
+ */
+
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createContext, Script } from 'node:vm';
+import { createDocument } from '../support/dom.mjs';
+
+const script = new Script(readFileSync(new URL('../../../src/media/kunena/core/js/upload.main.js', import.meta.url), 'utf8'));
+const tag = (id, name) => `[attachment=${id}]${name}[/attachment]`;
+
+/** The form of a message with the script started: the page, the text of the editor, the requests and the callbacks of the uploader. */
+async function form({ options = {}, text = '', messageId = '', files = {}, server = () => ({}) } = {}) {
+	const document = createDocument({
+		'kattachments-message-container': 'div', files: 'div', 'kattach-list': 'div', progress: 'div', 'progress-bar': 'div',
+		'remove-all': 'button', 'insert-all': 'button', 'set-secure-all': 'button', form_submit_button: 'button', fileupload: 'input',
+		message: 'textarea', kmessageid: 'input', kunena_upload: 'input', postcatid: 'select', kunena_upload_files_url: 'input',
+	});
+	const byId = (id) => document.getElementById(id);
+	const page = { document, byId, text, requests: [], uploader: null };
+	const all = {
+		'com_kunena.ckeditor_config': {},
+		'com_kunena.kunena_upload_files_rem': '/remove',
+		'com_kunena.kunena_upload_files_set_inline': '/inline?x=1',
+		'com_kunena.kunena_upload_files_set_private': '/private?x=1',
+		'com_kunena.kunena_upload_files_preload': '/preload',
+		...options,
+	};
+	const editor = {
+		insertText: (added) => { page.text += added; },
+		getData: () => page.text,
+		removeText: (pattern) => { page.text = page.text.replace(pattern, ''); },
+	};
+	const window = { KunenaEditor: { get: () => editor }, KunenaUploader: { attach: (input, callbacks) => { page.uploader = callbacks; } } };
+
+	byId('kmessageid').value = messageId;
+	byId('kunena_upload').value = '3';
+
+	script.runInContext(createContext({
+		document,
+		window,
+		KunenaUploader: window.KunenaUploader,
+		Joomla: { Text: { _: (key) => key }, getOptions: (key) => all[key] },
+		URLSearchParams,
+		console: { error() {} },
+		fetch: async (url, { body }) => {
+			const request = { url: url.split('?')[0], ids: JSON.parse(new URLSearchParams(url.split('?')[1]).get('files_id')), fields: Object.fromEntries(body ?? []) };
+
+			page.requests.push(request);
+
+			const answer = request.url === '/preload' ? { files } : { result: true, ...server(request) };
+
+			return { ok: !answer.refused, json: async () => answer };
+		},
+	}));
+	await new Promise(setImmediate);
+
+	page.shown = (id) => byId(id).style.display !== 'none';
+	page.names = () => byId('kattach-list').children.map((input) => input.name);
+	page.buttons = (kind) => document.querySelectorAll('#files button').filter((button) => button.dataset.kunenaAttachment === kind);
+	/** Files are chosen: their items in the list, or false when they are refused. */
+	page.choose = (...names) => {
+		const chosen = names.map((name) => ({ name, size: 10, type: 'image/png' }));
+
+		return page.uploader.accept(chosen) === false ? false : chosen.map((file) => page.uploader.add(file));
+	};
+	page.done = (item, id, name) => page.uploader.done({ success: true, location: '/' + name, data: { id, filename: name } }, item);
+	page.upload = (id, name) => page.done(page.choose(name)[0], id, name);
+
+	return page;
+}
+
+test('the form waits for every upload', async () => {
+	const page = await form();
+	const submit = page.byId('form_submit_button');
+	const [first, second] = page.choose('a.png', 'b.png');
+
+	assert.equal(submit.disabled, true);
+	page.done(first, 1, 'a.png');
+	assert.equal(submit.disabled, true, 'the second file is still on its way');
+	page.uploader.fail('Network error', second);
+	assert.equal(submit.disabled, false);
+	assert.match(second.textContent, /Network error/);
+	assert.deepEqual(page.names(), ['attachments[1]', 'attachment[1]'], 'only the file which is on the server is sent with the form');
+});
+
+test('the removal of a file does not enable the form while another one is on its way', async () => {
+	const page = await form();
+
+	page.upload(1, 'a.png');
+	page.choose('b.png');
+	await page.buttons('remove')[0].click();
+	assert.equal(page.byId('form_submit_button').disabled, true);
+});
+
+test('a file which the server refused shows its message as a text and does not count against the limit', async () => {
+	const page = await form({ options: { 'com_kunena.kunena_upload_files_maxfiles': '1' } });
+	const [item] = page.choose('a.exe');
+
+	page.uploader.done({ success: false, message: '<b>Not allowed</b>' }, item);
+	assert.equal(page.byId('form_submit_button').disabled, false);
+	assert.equal(item.querySelector('.alert').textContent, '<b>Not allowed</b>');
+	assert.notEqual(page.choose('b.png'), false, 'the place of the refused file is free again');
+	assert.equal(page.choose('c.png'), false);
+	assert.ok(page.byId('alert_max_file'));
+});
+
+test('a limit of 0 files is no limit', async () => {
+	const page = await form({ options: { 'com_kunena.kunena_upload_files_maxfiles': '0' } });
+
+	assert.equal(page.choose('a', 'b', 'c').length, 3);
+});
+
+test('an upload is checked against the category which is chosen in the form', async () => {
+	const page = await form();
+	const file = { name: 'a.png', size: 10, type: 'image/png' };
+
+	assert.equal(page.uploader.params(file).catid, '3');
+	page.byId('postcatid').value = '8';
+	assert.equal(page.uploader.params(file).catid, '8');
+});
+
+test('Insert puts the file into the text, and the file can no longer be made private', async () => {
+	const page = await form({ options: { 'com_kunena.privateMessage': 1 } });
+
+	page.upload(5, 'a.png');
+	await page.buttons('insert')[0].click();
+	assert.equal(page.text, ' ' + tag(5, 'a.png'));
+	assert.equal(page.buttons('private')[0].style.display, 'none');
+	assert.deepEqual(page.requests, [{ url: '/inline', ids: [5], fields: {} }]);
+});
+
+test('Private keeps the file out of the text, and the form names it', async () => {
+	const page = await form({ options: { 'com_kunena.privateMessage': 1 } });
+
+	page.upload(5, 'a.png');
+	page.upload(6, 'b.png');
+	await page.buttons('private')[0].click();
+	assert.equal(page.buttons('insert')[0].style.display, 'none');
+	assert.equal(page.byId('attachment_private').value, '5');
+	await page.buttons('private')[1].click();
+	assert.equal(page.byId('attachment_private').value, '5,6');
+	assert.equal(page.byId('set-secure-all').disabled, true);
+});
+
+test('a file which the server does not make private stays a normal one', async () => {
+	const page = await form({ options: { 'com_kunena.privateMessage': 1 }, server: () => ({ refused: true }) });
+
+	page.upload(5, 'a.png');
+	await page.buttons('private')[0].click();
+	assert.equal(page.buttons('private')[0].disabled, false);
+	assert.equal(page.byId('attachment_private'), null);
+});
+
+test('Remove takes the file from the server, the list and the text', async () => {
+	const page = await form({ text: `before ${tag(5, 'a.png')} after ${tag(55, 'c.png')}` });
+
+	page.upload(5, 'a.png');
+	await page.buttons('remove')[0].click();
+	assert.equal(page.requests[0].fields.files_id_delete, '5');
+	assert.equal(page.text, `before  after ${tag(55, 'c.png')}`);
+	assert.deepEqual(page.names(), []);
+	assert.equal(page.byId('files').children.length, 0);
+	assert.equal(page.shown('remove-all'), false);
+});
+
+test('a file which the server does not remove stays, with the reason', async () => {
+	for (const [answer, reason] of [[{ refused: true, message: 'No right' }, 'No right'], [{ result: false }, 'COM_KUNENA_UPLOADED_LABEL_ERROR_REMOVE_FILE']]) {
+		const page = await form({ text: tag(5, 'a.png'), server: () => answer });
+
+		page.upload(5, 'a.png');
+		await page.buttons('remove')[0].click();
+		assert.equal(page.document.querySelectorAll('.attachment-removal-error').length, 1);
+		assert.equal(page.document.querySelectorAll('.attachment-removal-error')[0].textContent, reason);
+		assert.equal(page.text, tag(5, 'a.png'));
+		assert.equal(page.names().length, 2);
+	}
+});
+
+test('Insert all puts in every file once: not a private one, nor one which is in the text', async () => {
+	const page = await form({ options: { 'com_kunena.privateMessage': 1 }, text: tag(1, 'a.png') });
+
+	page.upload(1, 'a.png');
+	page.upload(2, 'b.png');
+	page.upload(3, 'c.png');
+	await page.buttons('private')[2].click();
+	await page.byId('insert-all').click();
+	assert.equal(page.text, tag(1, 'a.png') + tag(2, 'b.png'));
+	assert.deepEqual(page.requests.at(-1), { url: '/inline', ids: ['2'], fields: {} });
+});
+
+test('Remove all leaves the files of a quoted message alone', async () => {
+	const quote = `[quote]${tag(99, 'theirs.png')}[/quote]`;
+	const page = await form({ text: quote + tag(1, 'a.png') });
+
+	page.upload(1, 'a.png');
+	page.upload(2, 'b.png');
+	await page.byId('remove-all').click();
+	assert.deepEqual(page.requests.map((request) => request.fields.files_id_delete), ['1', '2']);
+	assert.equal(page.text, quote);
+});
+
+test('Remove all stops at the first file which the server does not remove', async () => {
+	const page = await form({ server: () => ({ refused: true }) });
+
+	page.upload(1, 'a.png');
+	page.upload(2, 'b.png');
+	await page.byId('remove-all').click();
+	assert.equal(page.requests.length, 1);
+	assert.equal(page.byId('files').children.length, 2);
+	assert.equal(page.shown('remove-all'), true);
+});
+
+test('Private for all the files leaves out the files which are in the text', async () => {
+	const page = await form({ options: { 'com_kunena.privateMessage': 1 }, text: tag(1, 'a.png') });
+
+	page.upload(1, 'a.png');
+	page.upload(2, 'b.png');
+	await page.byId('set-secure-all').click();
+	assert.deepEqual(page.requests, [{ url: '/private', ids: ['2'], fields: {} }]);
+	assert.equal(page.byId('attachment_private').value, '2');
+	assert.deepEqual(page.buttons('private').map((button) => button.disabled), [false, true]);
+});
+
+test('an edited message opens with its files: a protected one by its hash, a private one without Insert', async () => {
+	const page = await form({
+		messageId: '12',
+		options: { 'com_kunena.privateMessage': 1 },
+		files: {
+			1: { id: 1, name: 'a.png', image: true, path: '/a.png', protected: 0 },
+			2: { id: 2, name: 'b.pdf', hash: 'abc', protected: 1 },
+			3: { id: 3, name: 'c.pdf', protected: 32 },
+		},
+	});
+
+	assert.equal(page.requests[0].fields.mes_id, '12');
+	assert.deepEqual(page.byId('kattach-list').children.filter((input) => input.placeholder).map((input) => input.placeholder), ['a.png', 'abc', 'c.pdf']);
+	assert.deepEqual(page.buttons('insert').map((button) => button.style.display === 'none'), [false, false, true]);
+	assert.deepEqual(page.buttons('private').map((button) => button.disabled), [false, false, true]);
+	await page.byId('insert-all').click();
+	assert.equal(page.text, tag(1, 'a.png') + tag(2, 'abc'));
+});
+
+test('the uploads of a post which was refused are back, the private ones named again', async () => {
+	const page = await form({ options: { 'com_kunena.pending_files': [{ id: 7, name: 'a.png' }, { id: 8, name: 'b.png', protected: 32 }] } });
+
+	assert.deepEqual(page.names(), ['attachments[7]', 'attachment[7]', 'attachments[8]', 'attachment[8]', 'attachment_private']);
+	assert.equal(page.byId('attachment_private').value, '8');
+});
+
+test('the name of a file is a text, never markup', async () => {
+	const page = await form();
+	const name = '<img src=x onerror=alert(1)>.png';
+	const [item] = page.choose(name);
+
+	assert.equal(item.querySelector('span').textContent, name);
+	assert.equal(item.markup, '');
+	assert.equal(item.querySelectorAll('img').length, 0);
+});

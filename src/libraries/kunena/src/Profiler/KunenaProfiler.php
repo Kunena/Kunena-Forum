@@ -18,6 +18,7 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Profiler\Profiler;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\Monitor\DebugMonitor;
+use Kunena\Forum\Libraries\Html\KunenaNonce;
 use Throwable;
 
 /**
@@ -553,7 +554,8 @@ JS;
 
         if (!self::$cssPrinted) {
             self::$cssPrinted = true;
-            $assets           = '<style>' . self::panelCss() . '</style><script>' . self::panelScript() . '</script>';
+            $nonce            = KunenaNonce::attribute();
+            $assets           = '<style' . $nonce . '>' . self::panelCss() . '</style><script' . $nonce . '>' . self::panelScript() . '</script>';
         }
 
         $rows = '';

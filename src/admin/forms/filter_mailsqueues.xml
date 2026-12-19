@@ -14,7 +14,7 @@
             type="list"
             label="JGLOBAL_SORT_BY"
             default="a.id DESC"
-            onchange="this.form.submit();"
+            class="js-select-submit-on-change"
             validate="options"
         >
             <option value="">JGLOBAL_SORT_BY</option>
@@ -26,7 +26,7 @@
             type="limitbox"
             label="JGLOBAL_LIST_LIMIT"
             default="25"
-            onchange="this.form.submit();"
+            class="js-select-submit-on-change"
         />
     </fields>
 </form>

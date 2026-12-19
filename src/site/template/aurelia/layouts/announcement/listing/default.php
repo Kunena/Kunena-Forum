@@ -88,7 +88,7 @@ HTMLHelper::_('behavior.core');
                     ?>
                     <th scope="col" class="col-md-1 center">
                         <label>
-                            <input type="checkbox" name="toggle" value="" onclick="Joomla.checkAll(this);" aria-label="<?php echo Text::_('COM_KUNENA_CHECK_ALL'); ?>"/>
+                            <input type="checkbox" name="toggle" value="" data-kunena-check-all aria-label="<?php echo Text::_('COM_KUNENA_CHECK_ALL'); ?>"/>
                         </label>
                         <span class="visually-hidden"><?php echo Text::_('COM_KUNENA_CHECK_ALL'); ?></span>
                     </th>

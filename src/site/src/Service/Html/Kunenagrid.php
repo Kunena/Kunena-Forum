@@ -50,7 +50,7 @@ class Kunenagrid
             $direction = ($direction == 'desc') ? 'asc' : 'desc';
         }
 
-        $html = '<a href="javascript:kunenatableOrdering(\'' . $order . '\',\'' . $direction . '\',\'' . $task . '\',\'' . $form . '\');" data-bs-toggle="tooltip" title="' . Text::_('COM_KUNENA_LIB_CLICK_TO_SORT_THIS_COLUMN') . '">';
+        $html = '<a href="#" data-kunena-sort="' . $order . '" data-kunena-direction="' . $direction . '" data-kunena-form="' . $form . '" data-bs-toggle="tooltip" title="' . Text::_('COM_KUNENA_LIB_CLICK_TO_SORT_THIS_COLUMN') . '">';
         $html .= Text::_($title);
 
         if ($order == $selected) {
@@ -78,7 +78,7 @@ class Kunenagrid
             return '';
         }
 
-        return '<input type="checkbox" id="cb' . $rowNum . '" name="' . $name . '[]" value="' . $recId . '" onclick="Joomla.isChecked(this.checked);" data-bs-toggle="tooltip" title="' . Text::sprintf('COM_KUNENA_LIB_CHECKBOX_ROW_N', ($rowNum + 1)) . '" />';
+        return '<input type="checkbox" id="cb' . $rowNum . '" name="' . $name . '[]" value="' . $recId . '" data-kunena-checked data-bs-toggle="tooltip" title="' . Text::sprintf('COM_KUNENA_LIB_CHECKBOX_ROW_N', ($rowNum + 1)) . '" />';
     }
 
     /**
@@ -161,7 +161,7 @@ class Kunenagrid
             }
 
             $html[] = '<a class="btn btn-outline-primary btn-xs ' . $active . '" ';
-            $html[] = ' href="javascript:void(0);" onclick="return Joomla.listItemTask(\'' . $checkbox . $i . '\',\'' . $prefix . $task . '\')"';
+            $html[] = ' href="#" data-kunena-item="' . $checkbox . $i . '" data-kunena-item-task="' . $prefix . $task . '"';
             $html[] = ' data-bs-toggle="tooltip" title="' . $title . '" aria-label="' . htmlspecialchars((string) $alt, ENT_QUOTES, 'UTF-8') . '">';
             $html[] = $icon;
             $html[] = '</a>';
@@ -183,7 +183,7 @@ class Kunenagrid
             }
 
             $html[] = '<a class="grid_' . $task . ' hasTip" alt="' . $alt . '"';
-            $html[] = ' href="#" onclick="return Joomla.listItemTask(\'' . $checkbox . $i . '\',\'' . $prefix . $task . '\')"';
+            $html[] = ' href="#" data-kunena-item="' . $checkbox . $i . '" data-kunena-item-task="' . $prefix . $task . '"';
             $html[] = 'data-bs-toggle="tooltip" title="' . $title . '">';
             $html[] = $img;
             $html[] = '</a>';

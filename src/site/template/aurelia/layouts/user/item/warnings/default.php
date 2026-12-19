@@ -84,7 +84,7 @@ $now = time();
                                         <input type="hidden" name="id" value="<?php echo (int) $warning->id; ?>"/>
                                         <?php echo HTMLHelper::_('form.token'); ?>
                                         <button type="submit" class="btn btn-sm btn-outline-danger"
-                                                onclick="return confirm(<?php echo $this->escape(json_encode(Text::_('COM_KUNENA_WARNING_REMOVE_CONFIRM'))); ?>);">
+                                                data-kunena-confirm="<?php echo $this->escape(Text::_('COM_KUNENA_WARNING_REMOVE_CONFIRM')); ?>">
                                             <?php echo Text::_('COM_KUNENA_WARNING_REMOVE'); ?>
                                         </button>
                                     </form>

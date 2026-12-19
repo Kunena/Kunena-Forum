@@ -19,8 +19,6 @@ use Kunena\Forum\Libraries\Install\KunenaObsoleteFiles;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\Version\KunenaVersion;
 
-Text::script('COM_KUNENA_TOOLS_PRUNE_FILES_CONFIRM');
-
 $files     = $this->obsoleteFiles;
 $deletable = array_filter($files, static fn ($file) => $file['status'] === KunenaObsoleteFiles::OBSOLETE);
 $size      = array_sum(array_column($deletable, 'size'));
@@ -51,7 +49,7 @@ $statuses  = [
             </div>
             <?php if ($canDelete) : ?>
                 <div class="kd-hero__actions">
-                    <button type="submit" class="kd-btn kd-btn--danger" name="task" value="tools.pruneFiles" data-kd-confirm>
+                    <button type="submit" class="kd-btn kd-btn--danger" name="task" value="tools.pruneFiles" data-kunena-confirm="<?php echo $this->escape(Text::_('COM_KUNENA_TOOLS_PRUNE_FILES_CONFIRM')) ?>">
                         <span class="fa-solid fa-trash-can" aria-hidden="true"></span>
                         <?php echo Text::_('COM_KUNENA_TOOLS_PRUNE_FILES_DELETE') ?>
                     </button>
@@ -69,7 +67,7 @@ $statuses  = [
                     <tr>
                         <td class="w-1 text-center">
                             <?php if ($canDelete) : ?>
-                                <input type="checkbox" class="form-check-input" id="kd-prune-all" checked
+                                <input type="checkbox" class="form-check-input" id="kd-prune-all" data-kd-all="kd-prune__file" checked
                                        title="<?php echo $this->escape(Text::_('COM_KUNENA_TOOLS_PRUNE_FILES_SELECT_ALL')) ?>"
                                        aria-label="<?php echo $this->escape(Text::_('COM_KUNENA_TOOLS_PRUNE_FILES_SELECT_ALL')) ?>">
                             <?php endif ?>
@@ -108,26 +106,3 @@ $statuses  = [
         </footer>
     </div>
 </form>
-
-<script>
-    (function () {
-        var all = document.getElementById('kd-prune-all');
-        var boxes = document.querySelectorAll('#kunena .kd-prune__file');
-
-        if (all) {
-            all.addEventListener('change', function () {
-                boxes.forEach(function (box) {
-                    box.checked = all.checked;
-                });
-            });
-        }
-
-        document.querySelectorAll('#kunena [data-kd-confirm]').forEach(function (button) {
-            button.addEventListener('click', function (event) {
-                if (!window.confirm(Joomla.Text._('COM_KUNENA_TOOLS_PRUNE_FILES_CONFIRM'))) {
-                    event.preventDefault();
-                }
-            });
-        });
-    })();
-</script>

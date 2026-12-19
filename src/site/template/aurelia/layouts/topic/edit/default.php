@@ -216,7 +216,17 @@ Text::script('COM_KUNENA_POST_CANCEL_CONFIRM');
     <?php echo $this->escape($this->headerText) ?>
 </h1>
 
-<form action="<?php echo KunenaRoute::_('index.php?option=com_kunena') ?>" method="post" class="form-validate" role="form" id="postform" name="postform" enctype="multipart/form-data" data-page-identifier="1" data-kunena-submit-once data-kunena-leave-warning<?php echo $this->unsentFields ? ' data-kunena-unsent="1"' : ''; ?>>
+<?php
+// The first field which has to be filled gets the focus (actions.js): the name of a guest, the subject, else the message.
+$focus = 'message';
+
+if (!$this->message->name) {
+    $focus = 'authorname';
+} elseif (!$this->topic->subject) {
+    $focus = $this->config->allowChangeSubject ? 'subject' : '';
+}
+?>
+<form action="<?php echo KunenaRoute::_('index.php?option=com_kunena') ?>" method="post" class="form-validate" role="form" id="postform" name="postform" enctype="multipart/form-data" data-page-identifier="1" data-kunena-submit-once data-kunena-leave-warning<?php echo $focus ? ' data-kunena-focus="' . $focus . '"' : ''; ?><?php echo $this->unsentFields ? ' data-kunena-unsent="1"' : ''; ?>>
     <input type="hidden" name="view" value="topic" />
     <?php $draftId = Factory::getApplication()->getInput()->getInt('draftid', 0); ?>
     <?php if ($draftId) : ?>
@@ -598,19 +608,6 @@ Text::script('COM_KUNENA_POST_CANCEL_CONFIRM');
         </div>
     </div>
 
-    <?php
-    if (!$this->message->name) {
-        echo '<script>document.postform.authorname.focus();</script>';
-    } else {
-        if (!$this->topic->subject) {
-            if ($this->config->allowChangeSubject) {
-                echo '<script >document.postform.subject.focus();</script>';
-            }
-        } else {
-            echo '<script>document.postform.message.focus();</script>';
-        }
-    }
-    ?>
     <div id="kattach-list">
         <?php if ($this->message->exists() && $this->message->getNbAttachments()->totalPrivate > 0) : ?>
             <input id="attachment_private" type="hidden" name="attachment_private" value="<?php echo implode(',', array_keys($this->message->getAttachments(false, 'private'))); ?>" />

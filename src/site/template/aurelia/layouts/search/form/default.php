@@ -196,7 +196,7 @@ KunenaFactory::getTemplate()->addScriptOptions('com_kunena.usersearch_url', Kune
                         <button type="submit" class="btn btn-outline-primary">
                             <?php echo KunenaIcons::search(); ?><?php echo ' ' . Text::_('COM_KUNENA_SEARCH_SEND') . ' '; ?>
                         </button>
-                        <button type="reset" class="btn btn-outline-primary" onclick="window.history.back();">
+                        <button type="reset" class="btn btn-outline-primary" data-kunena-back>
                             <?php echo KunenaIcons::cancel(); ?><?php echo ' ' . Text::_('COM_KUNENA_CANCEL') . ' '; ?>
                         </button>
                     </div>

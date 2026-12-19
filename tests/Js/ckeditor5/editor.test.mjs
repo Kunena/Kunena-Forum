@@ -1,0 +1,298 @@
+/**
+ * Our own parts of CKEditor 5 (editor/ckeditor5/src): the API for the scripts of the templates, the toolbar, the mentions
+ * (kunena-editor.js) and the dialogs of the poll, the map, the video and the emoticons (dialogs.js).
+ * Run: npm run test:js
+ */
+
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { Event } from '../support/dom.mjs';
+import { openPage } from '../support/page.mjs';
+import { ClassicEditor, usePage } from '../support/ckeditor.mjs';
+
+// The modal of Bootstrap: shown at once, and gone at once after hide().
+const modals = new Map();
+const Modal = {
+	getOrCreateInstance(element) {
+		const modal = {
+			shown: false,
+			show() { modal.shown = true; },
+			hide() { element.dispatchEvent(new Event('hidden.bs.modal')); },
+			dispose() { modals.delete(element); },
+		};
+
+		modals.set(element, modal);
+
+		return modal;
+	},
+	getInstance: (element) => modals.get(element),
+};
+
+const open = (html = '', more = {}) => {
+	const page = usePage(openPage(`<div id="kunena"><form id="postform"><textarea id="message" name="message"></textarea><div id="poll_options"></div>${html}</form></div>`, {
+		globals: { bootstrap: { Modal } }, ...more,
+	}));
+
+	page.dialog = {
+		ok: () => page.find('.modal-footer .btn-primary').click(),
+		// A field by its label.
+		field: (label) => page.byId(page.all('.modal-body label').find((one) => one.textContent === label).getAttribute('for')),
+		isOpen: () => page.find('.modal') !== null,
+	};
+
+	return page;
+};
+
+// The first page: kunena-editor.js puts its API on the window when it is loaded.
+open();
+const { default: KunenaEditor, toolbar } = await import('../../../editor/ckeditor5/src/kunena-editor.js');
+const { bbcodeToHtml } = await import('../../../editor/ckeditor5/src/bbcode.js');
+
+const start = async (message = '', { html = '', editor = {}, ...more } = {}) => {
+	const page = open(html, more);
+
+	page.byId('message').value = message;
+	page.kunena = await KunenaEditor.create('message', editor);
+	page.editor = ClassicEditor.created.at(-1);
+
+	return page;
+};
+
+/* ---- kunena-editor.js: the message ---- */
+
+test('a message which is not changed is sent as it was written', async () => {
+	const page = await start('[i][b]x[/b][/i]');
+
+	page.editor.text = '[b][i]x[/i][/b]';
+	page.byId('postform').requestSubmit();
+	assert.equal(page.byId('message').value, '[i][b]x[/b][/i]');
+	page.editor.write('[b][i]xy[/i][/b]');
+	assert.equal(page.byId('message').value, '[b][i]xy[/i][/b]', 'the drafts read the textarea');
+	page.editor.text = 'typed in the source';
+	page.byId('postform').requestSubmit();
+	assert.equal(page.byId('message').value, 'typed in the source');
+});
+
+test('Cancel brings the message of the page back, and the next submit sends that one', async () => {
+	const page = await start('old');
+
+	page.editor.write('new');
+	page.byId('message').value = 'old';
+	page.fire(page.byId('postform'), 'reset');
+	await page.wait(0);
+	assert.equal(page.editor.getData(), 'old');
+	page.editor.text = 'rewritten by the editor';
+	page.byId('postform').requestSubmit();
+	assert.equal(page.byId('message').value, 'old');
+});
+
+test('the text of the source view is taken over before it is read', async () => {
+	const page = await start('a');
+	const source = page.editor.plugins.get('SourceEditing');
+
+	page.kunena.getData();
+	assert.equal(source.updates, 0);
+	page.kunena.setSourceMode(1);
+	assert.equal(page.kunena.isSourceMode(), true);
+	page.kunena.getData();
+	assert.equal(source.updates, 1);
+});
+
+test('a script gets the editor at once, or when it is ready', async () => {
+	const calls = [];
+	const ready = (id) => KunenaEditor.ready(id, (editor) => calls.push([id, editor.textarea.id]));
+
+	ready('later');
+	ready('later');
+	const page = await start();
+	assert.deepEqual(calls, []);
+	ready('message');
+	assert.deepEqual(calls, [['message', 'message']]);
+	page.find('form').append(Object.assign(page.document.createElement('textarea'), { id: 'later' }));
+	await KunenaEditor.create(page.byId('later'));
+	assert.equal(calls.length, 3);
+	assert.equal(KunenaEditor.get('message'), page.kunena);
+	assert.equal(KunenaEditor.get('none'), null);
+});
+
+test('a text is inserted, and a script hears of a change', async () => {
+	const page = await start('a');
+	const heard = [];
+
+	page.kunena.on('change', (editor) => heard.push(editor.getData()));
+	page.kunena.insertText(12);
+	assert.deepEqual(heard, ['a12']);
+	page.kunena.setData(null);
+	assert.equal(page.editor.getData(), '');
+});
+
+/* ---- kunena-editor.js: the buttons ---- */
+
+test('a button of a tag puts the selected text between its tags', async () => {
+	const page = await start();
+
+	page.editor.selected = 'secret';
+	page.editor.button('hidetext').fire('execute');
+	assert.equal(page.editor.getData(), '[hide]secret[/hide]');
+	assert.equal(page.editor.focused, 1);
+	assert.equal(page.editor.button('hidetext').template.attributes['data-kunena-button'], 'hidetext');
+});
+
+test('the poll button and a command are switched off and on', async () => {
+	const page = await start();
+
+	page.kunena.setCommandEnabled('polls', false);
+	assert.equal(page.editor.button('polls').isEnabled, false);
+	page.kunena.setCommandEnabled('polls', true);
+	assert.equal(page.editor.button('polls').isEnabled, true);
+	page.kunena.setCommandEnabled('bold', false);
+	assert.deepEqual([...page.editor.commands.get('bold').disabledBy], ['kunena']);
+	page.kunena.setCommandEnabled('bold', true);
+	assert.deepEqual([...page.editor.commands.get('bold').disabledBy], []);
+});
+
+test('the toolbar leaves the removed buttons out, with the names of both older editors', () => {
+	const all = toolbar('').items;
+
+	assert.deepEqual(all.filter((name) => !toolbar('Bold, JustifyRight,X_Social,unknown').items.includes(name)), ['bold', 'x']);
+	assert.deepEqual(toolbar('JustifyRight').alignments, ['left', 'center', 'justify']);
+	assert.ok(!toolbar('left,center,right,justify').items.includes('alignment'));
+	assert.deepEqual(toolbar('unlink').items, all.filter((name) => name !== 'link'));
+	assert.ok(toolbar('', ['map']).items.includes('map'));
+});
+
+test('the toolbar has no separator at an end or next to another', () => {
+	const { items } = toolbar('undo,redo,textcolor,fontsize,link,image,source,spoiler,hidetext,confidential,ebay,instagram,x_social,soundcloud');
+
+	assert.deepEqual(items, ['bold', 'italic', 'underline', 'strikethrough', 'subscript', 'superscript', '|', 'alignment', 'bulletedList', 'numberedList', 'blockQuote', 'codeBlock']);
+});
+
+test('the configuration of the site reaches the editor', async () => {
+	const page = await start('', { options: { 'com_kunena.ckeditor_buttons_configuration': 'Bold', 'com_kunena.ckeditor_remove_buttons_url_image': true, 'com_kunena.ckeditor_language': 'nl' } });
+	const { config } = page.editor;
+
+	assert.deepEqual(['bold', 'link', 'insertImageViaUrl', 'italic', 'polls'].map((name) => config.toolbar.items.includes(name)), [false, false, false, true, true]);
+	assert.equal(config.language, 'nl');
+	assert.equal(config.mention, undefined);
+	assert.equal(page.editor.data.processor.toView('[b]x[/b]'), bbcodeToHtml('[b]x[/b]', {}));
+});
+
+/* ---- kunena-editor.js: the mentions ---- */
+
+test('a chosen user is written as a mention with the id', async () => {
+	const page = await start('Hi ', { editor: { mentions: async (query) => [{ id: 12, username: query + 'na', avatar: '/a.png' }, { userid: 13, id: 1, username: 'Other' }] } });
+	const [feed] = page.editor.config.mention.feeds;
+	const [anna, other] = await feed.feed('An');
+	const shown = feed.itemRenderer({ ...anna, username: '<b>Anna</b>' });
+
+	assert.deepEqual([anna.id, anna.userid, other.userid], ['@Anna', 12, 13]);
+	assert.equal(shown.textContent, ' <b>Anna</b>', 'a name is text');
+	assert.equal(feed.itemRenderer(other).querySelector('img').getAttribute('src') ?? '', '');
+
+	const event = page.editor.commands.get('mention').fire('execute', [{ mention: anna, range: 'here' }]);
+
+	assert.equal(event.stopped, true);
+	assert.equal(page.editor.getData(), 'Hi [mention userid=12]Anna[/mention] ');
+	assert.equal(page.editor.insertedAt, 'here');
+	assert.equal(page.editor.commands.get('mention').fire('execute', [{ mention: '@text' }]).stopped, false);
+});
+
+/* ---- dialogs.js ---- */
+
+const poll = (page) => page.all('#poll_options input').map((input) => [input.name, input.value]);
+
+test('poll: a new poll has two options at least, and its values are fields of the form', async () => {
+	const page = await start();
+
+	page.editor.button('polls').fire('execute');
+	page.find('.btn-outline-primary').click();
+	assert.equal(page.all('.kunena-poll-option').length, 2);
+	page.find('.btn-outline-primary').click();
+	assert.deepEqual(page.texts('.kunena-poll-options label'), ['Option 1', 'Option 2', 'Option 3']);
+	page.all('.kunena-poll-options input[type="checkbox"]')[1].checked = true;
+	page.find('.btn-outline-danger').click();
+	assert.deepEqual(page.texts('.kunena-poll-options label'), ['Option 1', 'Option 2']);
+	page.dialog.field('Title of the poll').value = 'Best "one"?';
+	page.dialog.field('Vote until').value = '2030-05-01';
+	page.all('.kunena-poll-option').forEach((input, index) => { input.value = `O${index}`; });
+	page.dialog.ok();
+	assert.equal(page.dialog.isOpen(), false);
+	assert.deepEqual(poll(page), [['poll_title', 'Best "one"?'], ['poll_time_to_live', '2030-05-01'], ['polloptionsID[new1]', 'O0'], ['polloptionsID[new3]', 'O1']]);
+
+	// The dialog is opened again: the same poll, and a new option gets a number of its own.
+	page.editor.button('polls').fire('execute');
+	page.find('.btn-outline-primary').click();
+	page.dialog.ok();
+	assert.deepEqual(poll(page).map(([name]) => name), ['poll_title', 'poll_time_to_live', 'polloptionsID[new1]', 'polloptionsID[new3]', 'polloptionsID[new4]']);
+});
+
+test('poll: the options of a saved poll keep their ids', async () => {
+	const page = await start('', { html: `<input id="nb_options_allowed" value="3"><input id="ckeditor_dialog_polltitle" value="Old"><input id="ckeditor_dialog_polltimetolive" value="2030-05-01 23:59:59">
+		<input class="ckeditor_dialog_polloption" name="polloption71" value="A"><input class="ckeditor_dialog_polloption" name="polloption72" value="B">` });
+
+	page.editor.button('polls').fire('execute');
+	assert.deepEqual([page.dialog.field('Title of the poll').value, page.dialog.field('Vote until').value], ['Old', '2030-05-01']);
+	assert.equal(page.find('.btn-outline-primary').disabled, false);
+	page.find('.btn-outline-primary').click();
+	assert.equal(page.find('.btn-outline-primary').disabled, true, 'three options are allowed');
+	page.dialog.ok();
+	assert.deepEqual(poll(page).slice(2), [['polloptionsID[71]', 'A'], ['polloptionsID[72]', 'B'], ['polloptionsID[new1]', '']]);
+});
+
+test('poll: a dialog which is closed changes nothing', async () => {
+	const page = await start();
+
+	page.editor.button('polls').fire('execute');
+	page.find('.btn-outline-primary').click();
+	Modal.getInstance(page.find('.modal')).hide();
+	assert.deepEqual(poll(page), []);
+	assert.equal(page.dialog.isOpen(), false);
+});
+
+test('map: the place is needed, the zoom and the type go along', async () => {
+	const page = await start();
+
+	page.editor.button('map').fire('execute');
+	page.dialog.ok();
+	assert.equal(page.dialog.isOpen(), true);
+	page.dialog.field('Address or place').value = ' Dam 1, Amsterdam ';
+	page.dialog.field('Type of the map').value = 'SATELLITE';
+	page.dialog.ok();
+	assert.equal(page.editor.getData(), '[map type=SATELLITE zoom=10]Dam 1, Amsterdam[/map]');
+});
+
+test('video: an address, or a provider with the id', async () => {
+	const page = await start();
+	const video = (fields) => {
+		page.editor.text = '';
+		page.editor.button('video').fire('execute');
+		Object.entries(fields).forEach(([label, value]) => { page.dialog.field(label).value = value; });
+		page.dialog.ok();
+
+		const result = page.dialog.isOpen() ? 'open' : page.editor.getData();
+
+		page.find('.modal') && Modal.getInstance(page.find('.modal')).hide();
+
+		return result;
+	};
+
+	assert.equal(video({}), 'open');
+	assert.equal(video({ Provider: 'Vimeo' }), 'open');
+	assert.equal(video({ 'Id of the video': '7' }), 'open');
+	assert.equal(video({ 'Address of the video': ' https://example.org/v ' }), '[video]https://example.org/v[/video]');
+	assert.equal(video({ Provider: 'Vimeo', 'Id of the video': ' 7 ', Width: '400' }), '[video type=Vimeo]7[/video]');
+	assert.equal(video({ Provider: 'Vimeo', 'Id of the video': '7', Size: '50', Width: '400', Height: '300' }), '[video type=Vimeo size=50 width=400 height=300]7[/video]');
+});
+
+test('emoticons: the chosen one is written and the dialog closes', async () => {
+	for (const emoticons of ['{":)":"smile.png","B)":"cool.png"}', { ':)': 'smile.png', 'B)': 'cool.png' }]) {
+		const page = await start('Hi ', { options: { 'com_kunena.ckeditor_emoticons': emoticons, 'com_kunena.ckeditor_smiley_path': '/e/' } });
+
+		page.editor.button('emoticons').fire('execute');
+		assert.deepEqual(page.all('.kunena-emoticons img').map((image) => image.getAttribute('src')), ['/e/smile.png', '/e/cool.png']);
+		assert.equal(page.find('.modal-footer .btn-primary'), null);
+		page.all('.kunena-emoticons button')[1].click();
+		assert.equal(page.editor.getData(), 'Hi B) ');
+		assert.equal(page.dialog.isOpen(), false);
+	}
+});

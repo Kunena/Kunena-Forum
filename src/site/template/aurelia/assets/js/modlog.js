@@ -50,14 +50,15 @@
 					credentials: 'same-origin',
 					headers: {'X-Requested-With': 'XMLHttpRequest'},
 				});
+				const html = response.ok ? await response.text() : '';
 
 				if (number !== loadNumber) {
-					// A newer filter was asked for meanwhile.
+					// A newer filter was asked for meanwhile (also while the text of this answer was on its way).
 					return;
 				}
 
 				const fresh = response.ok
-					? new DOMParser().parseFromString(await response.text(), 'text/html').getElementById('kmodlog-results')
+					? new DOMParser().parseFromString(html, 'text/html').getElementById('kmodlog-results')
 					: null;
 
 				if (!fresh) {

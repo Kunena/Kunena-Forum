@@ -92,10 +92,8 @@ class KunenaAdminTemplate
 
         // Check if the item can be clicked.
         if ($item->base !== null) {
-            $limit = 'limitstart.value=' . (int) $item->base;
-
-            return '<li class="page-item d-none d-md-block"><a class="page-link" href="#" title="' . $item->text . '" onclick="document.adminForm.' . $item->prefix . $limit . ';
-			 Joomla.submitform();return false;">' . $display . '</a></li>';
+            return '<li class="page-item d-none d-md-block"><a class="page-link" href="#" title="' . $item->text . '" data-kunena-start="' . (int) $item->base
+                . '" data-kunena-start-field="' . htmlspecialchars($item->prefix . 'limitstart', ENT_QUOTES, 'UTF-8') . '">' . $display . '</a></li>';
         }
 
         // Check if the item is the active (or current) page.

@@ -51,7 +51,7 @@ use Kunena\Forum\Libraries\Version\KunenaVersion;
                                     <td>
                                         <label for="cb<?php echo $id; ?>"></label><input type="radio" id="cb<?php echo $id; ?>" name="filename"
                                                                                          value="<?php echo $this->escape($file); ?>"
-                                                                                         onclick="Joomla.isChecked(this.checked);"/>
+                                                                                         data-kunena-checked/>
                                     </td>
                                     <td>
                                         <?php echo $this->escape($file); ?>

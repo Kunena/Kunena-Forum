@@ -108,7 +108,7 @@ use Kunena\Forum\Libraries\Route\KunenaRoute;
             <div class="controls center" id="ann-publish">
                 <input name="submit" class="btn btn-outline-primary" type="submit"
                        value="<?php echo Text::_('COM_KUNENA_SAVE'); ?>"/>
-                <input onclick="window.history.back();" name="cancel" class="btn btn-outline-primary border"
+                <input data-kunena-back name="cancel" class="btn btn-outline-primary border"
                        type="button"
                        value="<?php echo Text::_('COM_KUNENA_CANCEL'); ?>"/>
             </div>

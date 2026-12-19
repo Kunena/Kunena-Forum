@@ -53,6 +53,16 @@ class DisplayController extends BaseController
         $document = $this->app->getDocument();
         $view     = Factory::getApplication()->getInput()->getCmd('view', '');
 
+        // What the buttons of the lists and the forms do, by their attributes (data-kunena-task, data-kunena-confirm...): the same
+        // script as on the forum.
+        $document->getWebAssetManager()->registerAndUseScript(
+            'kunena_actions',
+            Uri::root(true) . '/media/kunena/core/js/actions.js',
+            ['version' => 'auto'],
+            ['defer' => true],
+            ['core']
+        );
+
         // The views of Kunena in the menu on the left get an icon: the manifest of a component can not give icons to the
         // items below the main one.
         $document->getWebAssetManager()->addInlineScript(

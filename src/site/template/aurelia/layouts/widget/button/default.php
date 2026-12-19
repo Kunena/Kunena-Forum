@@ -33,7 +33,7 @@ $success       = !empty($this->success) ? ' btn-outline-success' : '';
 $primary       = !empty($this->primary) ? ' btn-outline-primary' : '';
 $normal        = !empty($this->normal) ? 'btn-small dropdown-item' : 'btn btn-outline-primary border';
 $icon          = $this->icon;
-$confirm       = !empty($this->confirm) ? ' onclick="return confirm(' . htmlspecialchars(json_encode((string) $this->confirm), ENT_QUOTES, 'UTF-8') . ');"' : '';
+$confirm       = !empty($this->confirm) ? ' data-kunena-confirm="' . htmlspecialchars((string) $this->confirm, ENT_QUOTES, 'UTF-8') . '"' : '';
 ?>
 
 <?php if ($dialog !== '') : ?>

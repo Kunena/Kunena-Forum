@@ -85,13 +85,35 @@ before. The options are `url`, `params(file)`, `accept(files)`, `add(file)`, `pr
 - The buttons of a file in the posting form have `data-kunena-attachment="insert"`, `"private"` or `"remove"`. A script finds them by
   that attribute, not by the text of the button.
 
+### The buttons and links
+
+The layouts have no script in an attribute (`onclick="..."`) and no `javascript:` link any more: a Content Security Policy without
+`'unsafe-inline'` stops them. An element says with an attribute what it does, and `media/kunena/core/js/actions.js`, which every
+template loads, does it:
+
+| Attribute | What it does |
+|---|---|
+| `data-kunena-confirm="question"` (a button, a link or a form) | Asks first. |
+| `data-kunena-back` | Goes to the page before this one. |
+| `data-kunena-task="task"` | Sends the form `adminForm` with this task. |
+| `data-kunena-item="cb3" data-kunena-item-task="publish"` | Sends the task for one row of a list. |
+| `data-kunena-check-all`, `data-kunena-checked` | The box of all the rows, the box of one row. |
+| `data-kunena-submit` (a select) | A choice sends the form. |
+| `data-kunena-sort="column" data-kunena-direction="asc" data-kunena-form="id"` | Sorts the list of the form. |
+| `data-kunena-focus="name"` (a form) | The field with this name gets the focus. |
+
+- An override with the old `onclick` keeps working on a site without such a policy: `kunenatableOrdering()` and
+  `kShowAccessType()` are still there.
+- A `<script>` in a layout needs the nonce of the page: `<script<?php echo KunenaNonce::attribute(); ?>>`
+  (`Kunena\Forum\Libraries\Html\KunenaNonce`).
+
 ## Changes in the scripts of Aurelia
 
 The scripts in `components/com_kunena/template/aurelia/assets/js` are rewritten in plain JavaScript. The markup they work on is the
 same. These are the changes an override can notice:
 
-- `kShowAccessType(htmlclass, select)` (the list of the access types of a category) takes the `<select>` element. The layouts call it
-  with `this`. A jQuery object, as old overrides pass with `$(this)`, still works.
+- `kShowAccessType(htmlclass, select)` (the list of the access types of a category) takes the `<select>` element. The page
+  calls it when a type is chosen. A jQuery object, as old overrides pass with `$(this)`, still works.
 - The global `dataFeed()` of `edit.js` (the users for the mentions of CKEditor 4) is gone. The mentions are part of the editor.
 - The jQuery plugin `$.fn.insertAtCaret` of `upload.main.js` is gone.
 - The list of the destinations of the bulk actions no longer triggers the jQuery event `list:updated`.

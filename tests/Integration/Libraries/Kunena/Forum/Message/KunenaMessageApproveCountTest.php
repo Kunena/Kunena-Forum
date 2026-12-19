@@ -38,6 +38,7 @@ use Kunena\Tests\Integration\DBTestHelper;
 use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
+use Kunena\Tests\Unit\Support\Files;
 use ReflectionClass;
 use ReflectionProperty;
 
@@ -580,7 +581,7 @@ class KunenaMessageApproveCountTest extends IntegrationTestCase implements DBTes
 
         $this->assertSame('Tom &amp; Jerry', $message->name);
 
-        $controller = (string) file_get_contents(\dirname(__DIR__, 6) . '/src/site/src/Controllers/TopicController.php');
+        $controller = Files::read('src/site/src/Controllers/TopicController.php');
 
         $this->assertSame(2, substr_count($controller, "getString('authorname', \$this->me->getName('', false))"));
         $this->assertStringNotContainsString("getString('authorname', \$this->me->getName())", $controller);

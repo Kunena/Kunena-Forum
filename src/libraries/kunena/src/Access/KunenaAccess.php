@@ -307,7 +307,15 @@ class KunenaAccess
 	});
 }
 document.addEventListener('DOMContentLoaded', function () {
-	kShowAccessType('kaccess', document.getElementById('accesstype'));
+	var select = document.getElementById('accesstype');
+
+	kShowAccessType('kaccess', select);
+
+	if (select) {
+		select.addEventListener('change', function () {
+			kShowAccessType('kaccess', select);
+		});
+	}
 });"
             );
         }
@@ -339,7 +347,7 @@ document.addEventListener('DOMContentLoaded', function () {
             $accesstypes[$string] = HTMLHelper::_('select.option', $category->accesstype, $string);
         }
 
-        return HTMLHelper::_('select.genericlist', $accesstypes, 'accesstype', 'class="form-select" onchange="kShowAccessType(\'kaccess\', this)"', 'value', 'text', $category->accesstype);
+        return HTMLHelper::_('select.genericlist', $accesstypes, 'accesstype', 'class="form-select"', 'value', 'text', $category->accesstype);
     }
 
     /**

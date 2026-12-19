@@ -14,6 +14,7 @@
 defined('_JEXEC') or die();
 
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
+use Kunena\Forum\Libraries\Html\KunenaNonce;
 use Kunena\Forum\Libraries\Path\KunenaPath;
 use KunenaScssPhp\ScssPhp\Exception\SassException;
 
@@ -245,7 +246,7 @@ class KunenaTemplateAgora extends KunenaTemplateAurelia // phpcs:ignore PSR1.Cla
             return '';
         }
 
-        return '<script>(function (el) { try {'
+        return '<script' . KunenaNonce::attribute() . '>(function (el) { try {'
             . ' window.kunenaAgoraTheme = function (forum) {'
             . ' var node, theme, rgb, i, lum;'
             . ' for (node = forum.parentElement; node; node = node.parentElement) {'

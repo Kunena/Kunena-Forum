@@ -96,7 +96,7 @@ describe('Kunena pages for an administrator', () => {
     'the list of the banned users': ['view=user&layout=banmanager', 'body'],
     'the form to ban a user': ['view=user&layout=moderate&userid=%otheruser%', 'body'],
     'the inbox': ['view=inbox', 'body'],
-    'the list of the announcements': ['view=announcement&layout=listing', 'a[onclick*="banner"]'],
+    'the list of the announcements': ['view=announcement&layout=listing', 'a[data-kunena-item-task="banner"]'],
     'the form of a new announcement': ['view=announcement&layout=create', 'body'],
     'the form to edit an announcement': ['view=announcement&layout=edit&id=%announcement%', 'body'],
   };
@@ -146,7 +146,7 @@ describe('Kunena pages for an administrator', () => {
   it('shows the administrator the star which chooses the default announcement', () => {
     cy.visit(`${base}&view=announcement&layout=listing`);
 
-    cy.get('a[onclick*="banner"]').should('have.length.greaterThan', 0);
+    cy.get('a[data-kunena-item-task="banner"]').should('have.length.greaterThan', 0);
     cy.get('select#kchecktask option[value="banner"]').should('exist');
   });
 

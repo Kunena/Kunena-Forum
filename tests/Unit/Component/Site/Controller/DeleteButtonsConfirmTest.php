@@ -18,7 +18,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * The delete and permanent-delete buttons of a topic and of a message ask the browser to confirm first: each one sets a confirm
- * text, which the button widget turns into onclick="return confirm(...)". The undelete buttons ask nothing.
+ * text, which the button widget turns into the attribute data-kunena-confirm. The undelete buttons ask nothing.
  */
 class DeleteButtonsConfirmTest extends UnitTestCase
 {

@@ -47,7 +47,7 @@ $announcement = $this->announcement;
         <td class="center">
             <?php $isBanner = (int) KunenaAnnouncementHelper::getBanner()?->id === (int) $announcement->id; ?>
             <?php if (KunenaUserHelper::getMyself()->isAdmin()) : ?>
-                <a href="#" onclick="Joomla.listItemTask('cb<?php echo (int) $row; ?>', 'banner'); return false;"
+                <a href="#" data-kunena-item="cb<?php echo (int) $row; ?>" data-kunena-item-task="banner"
                     title="<?php echo Text::_($isBanner ? 'COM_KUNENA_ANN_BANNER_NEWEST_ACTION' : 'COM_KUNENA_ANN_BANNER_ACTION'); ?>">
                     <?php echo $isBanner ? '<span class="text-warning">' . KunenaIcons::star() . '</span>' : KunenaIcons::starOpen(); ?>
                 </a>

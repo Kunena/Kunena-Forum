@@ -51,8 +51,7 @@
 		<field
 			name="limit"
 			type="limitbox"
-			class="input-mini"
-			default="25"
-			onchange="this.form.submit();" />
+			class="input-mini js-select-submit-on-change"
+			default="25" />
 	</fields>
 </form>

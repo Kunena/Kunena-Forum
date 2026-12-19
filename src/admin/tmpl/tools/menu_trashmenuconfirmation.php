@@ -34,7 +34,7 @@ use Joomla\CMS\Language\Text;
                 <button class="btn" type="button" data-bs-dismiss="modal">
                     <?php echo Text::_('JCANCEL'); ?>
                 </button>
-                <button class="btn btn-warning" type="submit" onclick="Joomla.submitbutton('tools.trashmenu');">
+                <button class="btn btn-warning" type="submit" data-kunena-task="tools.trashmenu">
                     <?php echo Text::_('COM_KUNENA_TOOLS_BUTTON_RESTOREMENU_CONFIRMATION_PROCESS'); ?>
                 </button>
             </div>

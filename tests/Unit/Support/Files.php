@@ -29,9 +29,18 @@ abstract class Files
         return self::root() . '/' . ltrim($relative, '/');
     }
 
+    /** A class which is split into traits: the tests read it as one file, with the parts of this folder after it. */
+    private const PARTS = [
+        'src/site/src/Controllers/TopicController.php' => 'src/site/src/Controllers/Topic',
+    ];
+
     public static function read(string $relative): string
     {
         $content = file_get_contents(self::path($relative));
+
+        foreach (isset(self::PARTS[$relative]) ? glob(self::path(self::PARTS[$relative]) . '/*Trait.php') : [] as $part) {
+            $content .= substr((string) file_get_contents($part), \strlen('<?php'));
+        }
 
         if ($content === false) {
             throw new RuntimeException('The file ' . $relative . ' can not be read.');

@@ -23,6 +23,7 @@ use Kunena\Forum\Administrator\Helper\ConfigHelper;
 use Kunena\Forum\Libraries\Attachment\KunenaAttachmentHelper;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\KunenaStatistics;
+use Kunena\Forum\Libraries\Html\KunenaNonce;
 use Kunena\Forum\Libraries\Icons\KunenaSvgIcons;
 use Kunena\Forum\Libraries\Integration\KunenaPlugins;
 use Kunena\Forum\Libraries\Template\KunenaTemplateHelper;
@@ -272,7 +273,7 @@ $tile = function (array $item): void {
                 <p class="kd-cards__empty" hidden><?php echo Text::_('COM_KUNENA_CPANEL_SETTINGS_NO_MATCH'); ?></p>
             </div>
         </section>
-        <script>
+        <script<?php echo KunenaNonce::attribute(); ?>>
             (function () {
                 var input = document.getElementById('kd-settings-filter');
                 var items = document.querySelectorAll('#kd-settings .kd-card');

@@ -347,7 +347,7 @@ class KunenaPagination
                 'select.genericlist',
                 $limits,
                 $this->prefix . 'limit',
-                'class="inputbox input-mini form-control" size="1" onchange="Joomla.submitform();"',
+                'class="inputbox input-mini form-control" size="1" data-kunena-submit',
                 'value',
                 'text',
                 $selected
@@ -357,7 +357,7 @@ class KunenaPagination
                 'select.genericlist',
                 $limits,
                 $this->prefix . 'limit',
-                'class="inputbox input-mini form-control" size="1" onchange="this.form.submit()"',
+                'class="inputbox input-mini form-control" size="1" data-kunena-submit',
                 'value',
                 'text',
                 $selected

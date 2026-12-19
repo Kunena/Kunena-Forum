@@ -20,8 +20,6 @@ use Kunena\Forum\Libraries\Forum\KunenaDiagnostics;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\Version\KunenaVersion;
 
-Text::script('COM_KUNENA_DIAGNOSTICS_DELETE_CONFIRM');
-
 $base = 'administrator/index.php?option=com_kunena';
 $page = KunenaRoute::_($base . '&view=tools&layout=diagnostics');
 
@@ -44,7 +42,7 @@ $actions = static function (string $check, bool $show) use ($base): string {
     }
 
     if (KunenaDiagnostics::canDelete($check)) {
-        $html .= '<a class="kd-btn kd-btn--danger kd-btn--sm" data-kd-confirm href="' . KunenaRoute::_($base . "&task=tools.diagnostics&delete={$check}&{$token}") . '">'
+        $html .= '<a class="kd-btn kd-btn--danger kd-btn--sm" data-kunena-confirm="' . htmlspecialchars(Text::_('COM_KUNENA_DIAGNOSTICS_DELETE_CONFIRM'), ENT_QUOTES, 'UTF-8') . '" href="' . KunenaRoute::_($base . "&task=tools.diagnostics&delete={$check}&{$token}") . '">'
             . '<span class="fa-solid fa-trash-can" aria-hidden="true"></span>' . Text::_('COM_KUNENA_DIAGNOSTICS_DELETE') . '</a>';
     }
 
@@ -218,13 +216,3 @@ $actions = static function (string $check, bool $show) use ($base): string {
         <?php echo KunenaVersion::getLongVersionHTML(); ?>
     </footer>
 </div>
-
-<script>
-    document.querySelectorAll('#kunena [data-kd-confirm]').forEach(function (link) {
-        link.addEventListener('click', function (event) {
-            if (!window.confirm(Joomla.Text._('COM_KUNENA_DIAGNOSTICS_DELETE_CONFIRM'))) {
-                event.preventDefault();
-            }
-        });
-    });
-</script>

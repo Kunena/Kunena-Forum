@@ -125,7 +125,8 @@
              Content-type: application/json, which the browser does not show as HTML (the texts of the user are in them). -->
         <TaintedHtml>
             <errorLevel type="suppress">
-                <file name="src/site/src/Controllers/TopicController.php" />
+                <file name="src/site/src/Controllers/Topic/TopicAttachmentsTrait.php" />
+                <file name="src/site/src/Controllers/Topic/TopicFormDataTrait.php" />
                 <file name="src/site/src/Controllers/UserController.php" />
                 <file name="src/site/src/Controller/Application/Category/Raw/CategoryDisplay.php" />
                 <!-- The tools answer the AJAX of the recount in JSON; the other texts of the file are escaped. -->
@@ -164,6 +165,7 @@
                 <file name="src/admin/src/Controller/AttachmentsController.php" />
                 <file name="src/admin/src/Controller/ToolsController.php" />
                 <file name="src/admin/src/Controller/SmiliesController.php" />
+                <file name="src/site/src/Controllers/Topic/TopicFormDataTrait.php" />
                 <file name="src/site/src/Controllers/TopicController.php" />
                 <file name="src/plugins/plg_kunena_kunena/src/Helper/KunenaAvatarKunena.php" />
                 <file name="src/libraries/kunena/src/Tools/KunenaBrokenLinks.php" />
@@ -182,6 +184,7 @@
                 <file name="src/admin/src/Controller/AttachmentsController.php" />
                 <file name="src/admin/src/Controller/ToolsController.php" />
                 <file name="src/admin/src/Controller/SmiliesController.php" />
+                <file name="src/site/src/Controllers/Topic/TopicFormDataTrait.php" />
                 <file name="src/site/src/Controllers/TopicController.php" />
                 <file name="src/plugins/plg_kunena_kunena/src/Helper/KunenaAvatarKunena.php" />
                 <file name="src/libraries/kunena/src/Tools/KunenaBrokenLinks.php" />

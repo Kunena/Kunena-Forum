@@ -48,7 +48,7 @@ $attachments = $this->attachments;
                         <th scope="col" class="col-md-1 center">
                             <label>
                                 <input type="checkbox" name="checkall-toggle" value="cid"
-                                    data-bs-toggle="tooltip" title="<?php echo Text::_('COM_KUNENA_CHECK_ALL'); ?>" onclick="Joomla.checkAll(this)" />
+                                    data-bs-toggle="tooltip" title="<?php echo Text::_('COM_KUNENA_CHECK_ALL'); ?>" data-kunena-check-all />
                             </label>
                             <span class="visually-hidden"><?php echo Text::_('COM_KUNENA_CHECK_ALL'); ?></span>
                         </th>
@@ -155,7 +155,7 @@ $attachments = $this->attachments;
                                                 </div>
                                                 <div class="modal-footer">
                                                     <button type="button" class="btn btn-outline-primary border"
-                                                        onclick="return Joomla.listItemTask('cb<?php echo $i; ?>','delfile');"><?php echo Text::_('COM_KUNENA_FILES_CONFIRM_DELETE_MODAL_BUTTON') ?></button>
+                                                        data-kunena-item="cb<?php echo $i; ?>" data-kunena-item-task="delfile"><?php echo Text::_('COM_KUNENA_FILES_CONFIRM_DELETE_MODAL_BUTTON') ?></button>
                                                     <?php // The safe choice has the focus: the file stays. ?>
                                                     <button type="button" command="close" commandfor="modaldelete<?php echo $i ?>" autofocus
                                                         class="btn btn-outline-primary"><?php echo Text::_('COM_KUNENA_FILES_CANCEL_DELETE_MODAL_BUTTON') ?></button>

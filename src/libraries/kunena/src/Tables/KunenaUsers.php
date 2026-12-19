@@ -410,8 +410,9 @@ class KunenaUsers extends KunenaTable
             return false;
         }
 
-        // The Joomla parameters are kept apart, they are no part of the Kunena user (and are not asked for again).
-        KunenaUserHelper::cacheJoomlaParams((int) $data['userid'], $data['joomlaParams'] ?? null);
+        // The Joomla parameters are kept apart, they are no part of the Kunena user (and are not asked for again). The id is the one
+        // which was asked for: a user without a profile has none in the row (ku.userid), his parameters were read again.
+        KunenaUserHelper::cacheJoomlaParams((int) $this->$k, $data['joomlaParams'] ?? null);
         unset($data['joomlaParams']);
 
         if ($data['posts'] !== null) {

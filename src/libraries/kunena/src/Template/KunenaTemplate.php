@@ -2207,6 +2207,10 @@ HTML;
     {
         $this->loadLanguage();
 
+        // What the buttons and links of the layouts do, by their attributes (data-kunena-confirm, data-kunena-back...): here, so that
+        // a template of its own which uses the layouts of Aurelia has it too.
+        $this->addScript('actions.js');
+
         if ($this->config->sef) {
             $sef = '/forum';
         } else {

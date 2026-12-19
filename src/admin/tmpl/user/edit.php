@@ -332,7 +332,7 @@ $template = KunenaTemplate::getInstance();
                                                     <?php endif; ?>
                                                 </table>
                                                 <?php if (!empty($this->subsCatsList)) : ?>
-                                                    <button type="button" class="btn btn-danger" onclick="Joomla.submitbutton('user.removecategorysubscriptions');return false;">
+                                                    <button type="button" class="btn btn-danger" data-kunena-task="user.removecategorysubscriptions">
                                                         <?php echo Text::_('COM_KUNENA_USER_REMOVE_SELECTED_CAT_SUBSCRIPTIONS'); ?>
                                                     </button>
                                                 <?php endif; ?>
@@ -373,7 +373,7 @@ $template = KunenaTemplate::getInstance();
                                                     <?php endif; ?>
                                                 </table>
                                                 <?php if ($this->sub) : ?>
-                                                    <button type="button" class="btn btn-danger" onclick="Joomla.submitbutton('user.removetopicsubscriptions');return false;">
+                                                    <button type="button" class="btn btn-danger" data-kunena-task="user.removetopicsubscriptions">
                                                         <?php echo Text::_('COM_KUNENA_USER_REMOVE_SELECTED_TOPIC_SUBSCRIPTIONS'); ?>
                                                     </button>
                                                 <?php endif; ?>

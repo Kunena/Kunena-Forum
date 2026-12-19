@@ -18,9 +18,9 @@ describe('Kunena user list: the sort by a hidden name', () => {
     cy.doFrontendLogin('ci-user', 'ci-user-17082005-x', false);
     cy.request(`${base}&view=user&layout=list`).its('body').then((body) => {
       expect(body, 'the list').to.contain('kuserlist-form');
-      expect(body, 'the sort by the username').not.to.contain("kunenatableOrdering('username'");
+      expect(body, 'the sort by the username').not.to.contain('data-kunena-sort="username"');
     });
     // An address with the order: the list is not sorted by the usernames (the order falls back to the id).
-    cy.request(`${base}&view=user&layout=list&filter_order=username&filter_order_Dir=asc`).its('body').should('not.contain', "kunenatableOrdering('username'");
+    cy.request(`${base}&view=user&layout=list&filter_order=username&filter_order_Dir=asc`).its('body').should('not.contain', 'data-kunena-sort="username"');
   });
 });

@@ -25,9 +25,25 @@ use Kunena\Forum\Libraries\Version\KunenaVersion;
 
 $iconPath = json_encode(Uri::root(true) . '/');
 $this->document->addScriptDeclaration(
-    "function update_rank(newimage) {
-	document.getElementById('krank-image').src = {$iconPath} + newimage;
-}"
+    "document.addEventListener('DOMContentLoaded', function () {
+	// The image which is chosen in the list.
+	var list = document.getElementById('rankImage');
+	var image = document.getElementById('krank-image');
+	var show = function () {
+		image.src = {$iconPath} + list.value;
+	};
+
+	if (!list || !image) {
+		return;
+	}
+
+	list.addEventListener('change', show);
+
+	// A new one has no image yet: the first of the list is chosen.
+	if (!image.getAttribute('src')) {
+		show();
+	}
+});"
 );
 
 /** @var WebAssetManager $wa */

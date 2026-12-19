@@ -198,13 +198,14 @@
 					credentials: 'same-origin',
 					headers: {'X-Requested-With': 'XMLHttpRequest'},
 				});
+				const html = response.ok ? await response.text() : '';
 
 				if (number !== loadNumber) {
-					// A newer filter was asked for meanwhile.
+					// A newer filter was asked for meanwhile (also while the text of this answer was on its way).
 					return;
 				}
 
-				if (!response.ok || !replaceList(new DOMParser().parseFromString(await response.text(), 'text/html'))) {
+				if (!response.ok || !replaceList(new DOMParser().parseFromString(html, 'text/html'))) {
 					// Let the browser show what is wrong.
 					window.location.href = url;
 

@@ -80,7 +80,7 @@ $topics   = $topicIds ? KunenaTopicHelper::getTopics(array_values(array_unique($
                     </a>
                     <a class="btn btn-outline-danger btn-sm"
                        href="<?php echo KunenaRoute::_('index.php?option=com_kunena&view=topic&task=deletedraft&draftid=' . (int) $draft->id . '&' . $token); ?>"
-                       onclick="return confirm('<?php echo Text::_('COM_KUNENA_DRAFT_DELETE_CONFIRM', true); ?>');">
+                       data-kunena-confirm="<?php echo $this->escape(Text::_('COM_KUNENA_DRAFT_DELETE_CONFIRM')); ?>">
                         <?php echo KunenaIcons::delete(); ?> <?php echo Text::_('COM_KUNENA_DELETE'); ?>
                     </a>
                 </td>

@@ -74,7 +74,7 @@ $dates = [
         </div>
 
         <div class="agora-ann-edit-actions">
-            <input onclick="window.history.back();" name="cancel" class="btn btn-outline-secondary" type="button"
+            <input data-kunena-back name="cancel" class="btn btn-outline-secondary" type="button"
                    value="<?php echo Text::_('COM_KUNENA_CANCEL'); ?>"/>
             <input name="submit" class="btn btn-primary" type="submit" value="<?php echo Text::_('COM_KUNENA_SAVE'); ?>"/>
         </div>

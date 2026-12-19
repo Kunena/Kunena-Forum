@@ -38,11 +38,12 @@ which is only unpacked, and the `KUNENA_TEST_DB_*` variables give the database. 
 - A class of `src/libraries/kunena/src/Forum/Category/KunenaCategory.php` gets
   `tests/Unit/Libraries/Kunena/Forum/Category/KunenaCategoryTest.php`, namespace `Kunena\Tests\Unit\Libraries\Kunena\Forum\Category`.
 - Extend `UnitTestCase` (helpers: `requireJoomla()`, `invoke()`, `bare()`); use `IntegrationTestCase` with `DBTestInterface` and
-  `DBTestTrait` when the test needs the database.
+  `DBTestTrait` when the test needs the database. A test of the library which also needs an application, a configuration or a user
+  extends `Integration/LibraryTestCase.php`, which puts everything back after the test.
 - A script of the forum (`src/**/*.js`) gets its test in `tests/Js` (`npm run test:js`, Node only): `openPage(html, {options, server})`
   of `Js/support/page.mjs` is a page with the options of Joomla, the answers of the server and a clock of the test
   (`await page.wait(500)`), on the small DOM of `Js/support/dom.mjs`. That DOM draws nothing and knows only what the scripts use: it
-  throws at a selector it does not know.
+  throws at a selector it does not know. `Js/support/ckeditor.mjs` stands in for the package `ckeditor5`.
 - A bug which only shows in the browser gets a Cypress spec in `System/integration/...`.
 
 ## Cypress against the checkout

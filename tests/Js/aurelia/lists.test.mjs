@@ -162,6 +162,110 @@ test('topiclist, modlog: a text and a category chosen right after it are one pag
 	}
 });
 
+test('topiclist, modlog: a list whose text comes after the one of a newer filter is not shown', async () => {
+	for (const [script, html, text, select, value] of [['topiclist', (id) => topics([row(1, 10, id)]), 'subject', 'catid', '3'], ['modlog', log, 'q', 'fcat', '4']]) {
+		const late = lateAnswer();
+		const page = openPage(html('old'), {
+			server: (request) => (request.query[select] ? html('newer') : { body: late.answer }), options: { 'com_kunena.topiclist': { interval: 30 } },
+		}).run(js(script));
+
+		page.type(page.byId(text), 'slow');
+		await page.wait(400);
+		page.choose(page.byId(select), value);
+		await settle();
+		late.send(html('older'));
+		await settle();
+		assert.match(page.document.body.textContent, /newer/, script);
+		assert.equal(page.history.length, 1, script);
+		assert.deepEqual(page.location.visited, [], script);
+	}
+});
+
+test('topiclist: a refresh does not start while another load is on its way, and works again after it', async () => {
+	const answers = [lateAnswer(), lateAnswer()];
+	let asked = 0;
+	const page = topicList([row(1, 10)], () => [], { server: () => answers[asked++]?.answer ?? topics([row(4, 40)]) });
+
+	// A refresh.
+	await page.wait(60000);
+	assert.equal(page.requests.length, 1);
+	answers[0].send(500);
+	await settle();
+
+	// A filter: the list is grey until it is there.
+	page.choose(page.byId('catid'), '3');
+	page.byId('catid').blur();
+	assert.equal(page.find('.topic-list').style.opacity, '.5');
+	await page.wait(60000);
+	assert.equal(page.requests.length, 2);
+	answers[1].send(topics([row(2, 20)]));
+	await settle();
+	assert.equal(page.find('.topic-list').style.opacity, '');
+	await page.wait(30000);
+	assert.equal(page.requests.length, 3);
+	assert.equal(page.find('tr').dataset.topicId, '4');
+});
+
+test('topiclist: the list stays while a filter has the focus, and a new list has its tooltips and pages', async () => {
+	const tips = [];
+	const tip = '<a data-bs-toggle="tooltip" href="/t">t</a>';
+	const page = topicList([row(1, 10)], () => [row(1, 11, 'Topic', tip)], { globals: { bootstrap: { Tooltip: class { constructor(element) { tips.push(element); } } } } });
+
+	page.byId('catid').focus();
+	await page.wait(30000);
+	page.byId('catid').blur();
+	assert.equal(page.requests.length, 0);
+
+	// A box which checks all is no choice of a topic, and the focus on a link of the list is no typing.
+	page.byId('ktopicsform').querySelector('td').append(Object.assign(page.document.createElement('input'), { type: 'checkbox', className: 'kcheckall', checked: true }));
+	await page.wait(30000);
+	assert.equal(page.requests.length, 1);
+	assert.deepEqual(tips, page.all('[data-bs-toggle]'));
+	page.find('[data-ktopics-pagination]').replaceChildren();
+	page.byId('ktopicsfilter').requestSubmit();
+	await settle();
+	assert.equal(page.all('#page2').length, 1);
+	assert.equal(tips.length, 2);
+	assert.deepEqual(page.history, ['http://localhost/forum/recent'], 'the empty filters are left out');
+});
+
+test('topiclist: the same topics in another order are the new list, without a blink', async () => {
+	const page = topicList([row(1, 10), row(2, 20)], () => [row(2, 20), row(1, 10)]);
+
+	await page.wait(30000);
+	assert.deepEqual(page.all('tr').map((one) => one.dataset.topicId), ['2', '1']);
+	assert.deepEqual(page.blinking(), []);
+});
+
+test('topiclist: an answer without a list, and Back without filters', async () => {
+	const page = topicList([row(1, 10)], () => [], { server: () => '<p>Please log in</p>' });
+
+	await page.wait(30000);
+	assert.equal(page.all('tr').length, 1);
+	page.byId('subject').value = 'x';
+	page.byId('catid').value = '3';
+	page.location.url = new URL('http://localhost/forum/recent');
+	page.fire(page.window, 'popstate');
+	await settle();
+	assert.deepEqual([page.byId('subject').value, page.byId('catid').value, page.byId('lang').value], ['', '0', 'nl']);
+	assert.deepEqual(page.location.visited, ['http://localhost/forum/recent']);
+});
+
+test('topiclist, categorylist: a page without a list or without the option does nothing', async () => {
+	const pages = [
+		['topiclist', topics([row(1, 10)]), {}], ['topiclist', '<p>No list</p>', { 'com_kunena.topiclist': { interval: 30 } }],
+		['categorylist', index(category(1, 1, 'a', 'one')), {}], ['categorylist', '<p>No list</p>', { 'com_kunena.categorylist': { interval: 30 } }],
+	];
+
+	for (const [script, html, options] of pages) {
+		const page = openPage(html, { options }).run(js(script));
+
+		await page.wait(60000);
+		assert.equal(page.requests.length, 0, script);
+		assert.equal(page.all('style').length, 0, script);
+	}
+});
+
 /* ---- categorylist.js ---- */
 
 const category = (id, post, sig, text) => `<tr class="category" data-category-id="${id}" data-last-post="${post}" data-sig="${sig}"><td>${text}</td></tr>`;
@@ -188,6 +292,36 @@ test('categorylist: a category which is new or gone waits for the next page', as
 	const page = await categoryList(index(category(1, 1, 'a', 'one'), category(2, 2, 'b', 'two')), index(category(1, 9, 'x', 'ONE'), category(3, 2, 'b', 'three')));
 
 	assert.deepEqual(page.texts('tr'), ['one', 'two']);
+});
+
+test('categorylist: a row which is the same stays, and the number of topics moves on', async () => {
+	const before = index(category(1, 1, 'a', 'one'));
+	const page = openPage(before, { server: () => before.replace('>1<', '> 5 <'), options: { 'com_kunena.categorylist': { interval: 30 } } }).run(js('categorylist')).run(js('categorylist'));
+	const kept = page.find('tr');
+
+	assert.equal(page.all('#kunena-blink-style').length, 1, 'the style is there once');
+	await page.wait(30000);
+	assert.equal(page.find('tr'), kept);
+	assert.equal(page.byId('ksection-count1').textContent, '5');
+});
+
+test('categorylist: one refresh at a time, none in the background, and again after one which fails', async () => {
+	const late = lateAnswer();
+	let asked = 0;
+	const page = openPage(index(category(1, 1, 'a', 'one')), {
+		server: () => (asked++ ? index(category(1, 2, 'b', 'two')) : late.answer), options: { 'com_kunena.categorylist': { interval: 30 } },
+	}).run(js('categorylist'));
+
+	await page.wait(60000);
+	assert.equal(page.requests.length, 1);
+	late.send(new Error('offline'));
+	await settle();
+	page.hide(true);
+	await page.wait(60000);
+	assert.equal(page.requests.length, 1);
+	page.hide(false);
+	await settle();
+	assert.deepEqual(page.texts('tr'), ['two']);
 });
 
 /* ---- modlog.js ---- */

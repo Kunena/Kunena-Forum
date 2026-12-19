@@ -163,7 +163,7 @@ $options = !$this->state->get('searchwords')
             <button type="submit" class="btn btn-primary">
                 <?php echo KunenaIcons::search(); ?> <?php echo Text::_('COM_KUNENA_SEARCH_SEND'); ?>
             </button>
-            <button type="reset" class="btn btn-outline-secondary" onclick="window.history.back();">
+            <button type="reset" class="btn btn-outline-secondary" data-kunena-back>
                 <?php echo KunenaIcons::cancel(); ?> <?php echo Text::_('COM_KUNENA_CANCEL'); ?>
             </button>
         </div>

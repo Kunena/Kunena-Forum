@@ -1,0 +1,1065 @@
+<?php
+
+/**
+ * Kunena Component
+ *
+ * @package         Kunena.Site
+ * @subpackage      Controllers
+ *
+ * @copyright       Copyright (C) 2008 - @currentyear@ Kunena Team. All rights reserved.
+ * @license         https://www.gnu.org/copyleft/gpl.html GNU/GPL
+ * @link            https://www.kunena.org
+ **/
+
+namespace Kunena\Forum\Site\Controllers\Topic;
+
+\defined('_JEXEC') or die();
+
+use Exception;
+use Joomla\CMS\Date\Date;
+use Joomla\CMS\Language\Text;
+use Joomla\CMS\Session\Session;
+use Joomla\CMS\Uri\Uri;
+use Kunena\Forum\Libraries\Controller\KunenaController;
+use Kunena\Forum\Libraries\Factory\KunenaFactory;
+use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
+use Kunena\Forum\Libraries\Forum\KunenaForum;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
+use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
+use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicAnswer;
+use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
+use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicLockReason;
+use Kunena\Forum\Libraries\Html\KunenaParser;
+use Kunena\Forum\Libraries\Log\KunenaLog;
+use Kunena\Forum\Libraries\User\KunenaUserHelper;
+
+/**
+ * What the moderators do with a topic or a message (and the author with his own: solved, the answer, delete). A part of the
+ * TopicController.
+ *
+ * @psalm-require-extends KunenaController
+ *
+ * @since   Kunena 8.0
+ */
+trait TopicModerationTrait
+{
+    /**
+     * Report the author of a message to stopforumspam.com (admins and moderators): the user name, the e-mail address and the IP
+     * address of the author, with the address and the start of the message as evidence.
+     *
+     * @return  void
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    public function reportspam()
+    {
+        if (!Session::checkToken('get')) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_ERROR_TOKEN'), 'error');
+            $this->setRedirectBack();
+
+            return;
+        }
+
+        $message  = KunenaMessageHelper::get($this->mesid);
+        $category = $message->exists() ? $message->getCategory() : null;
+        $author   = $message->userid ? KunenaUserHelper::get($message->userid) : null;
+
+        // Only admins and moderators, only for the message of another user who is no admin or moderator, and only with the key. A
+        // moderator of some categories only is a moderator too: isModerator() without a category is true only for the moderators of
+        // the whole forum, and the address, the e-mail address and the name of a moderator of another category were sent.
+        if (
+            !$category || empty($this->config->stopForumSpamKey) || !$this->me->exists() || !$this->me->isModerator($category)
+            || $message->userid == $this->me->userid || ($author && $author->isModeratorAnywhere())
+        ) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_REPORTSPAM_NOT_ALLOWED'), 'error');
+            $this->setRedirectBack();
+
+            return;
+        }
+
+        $ip = (string) $message->ip;
+
+        if ($ip === '') {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_STOPFORUMSPAM_REPORT_NO_IP_GIVEN'), 'error');
+            $this->setRedirectBack();
+
+            return;
+        }
+
+        // A private or reserved address is of no use for the service.
+        if (!filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) && !$this->config->debug) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_REPORTSPAM_PRIVATE_IP'), 'error');
+            $this->setRedirectBack();
+
+            return;
+        }
+
+        // The evidence: where the message is, and the start of it.
+        $url      = Uri::getInstance()->toString(['scheme', 'host', 'port']) . $message->getPermaUrl(null, false);
+        $text     = trim(preg_replace('/\s+/', ' ', strip_tags(KunenaParser::stripBBCode((string) $message->message, 0, false))));
+        $evidence = $url . ' - ' . (\function_exists('mb_substr') ? mb_substr($text, 0, 800) : substr($text, 0, 800));
+
+        $data = [
+            'username'         => $author ? $author->username : (string) $message->name,
+            'ip'               => $ip,
+            'email'            => $author ? $author->email : (string) $message->email,
+            'stopForumSpamKey' => $this->config->stopForumSpamKey,
+            'evidence'         => $evidence,
+        ];
+
+        try {
+            $result = KunenaUserHelper::storeCheckStopforumspam($data, 'add');
+        } catch (Exception $e) {
+            $this->app->enqueueMessage($e->getMessage(), 'error');
+            $this->setRedirectBack();
+
+            return;
+        }
+
+        if ($result && $result->getStatusCode() == 200) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_STOPFORUMSPAM_REPORT_SUCCESS'), 'success');
+        } else {
+            // The reason of a refusal is in the answer of the service.
+            $reasons = [];
+            preg_match('/<p>.*<\/p>/', $result ? (string) $result->getBody() : '', $reasons);
+            $reason = isset($reasons[0]) ? strip_tags($reasons[0]) : ($result ? 'HTTP ' . $result->getStatusCode() : 'no answer');
+            $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_STOPFORUMSPAM_REPORT_FAILED', $reason), 'error');
+        }
+
+        $this->setRedirectBack();
+    }
+
+    /**
+     * @return  void
+     *
+     * @throws  Exception
+     * @since   Kunena 6.0
+     */
+    public function sticky()
+    {
+        if (!Session::checkToken('get')) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_ERROR_TOKEN'), 'error');
+            $this->setRedirectBack();
+
+            return;
+        }
+
+        $topic = KunenaTopicHelper::get($this->id);
+
+        try {
+            $topic->tryAuthorise('sticky');
+        } catch (Exception $e) {
+            $this->app->enqueueMessage($e->getMessage(), 'error');
+            $this->setRedirectBack();
+
+            return; // -- aborts
+        }
+
+        try {
+            if (!$topic->sticky(1)) {
+                throw new Exception(Text::_('COM_KUNENA_POST_STICKY_NOT_SET'));
+            }
+
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_POST_STICKY_SET'), 'success');
+
+            if ($this->config->logModeration) {
+                KunenaLog::log(
+                    KunenaLog::TYPE_MODERATION,
+                    KunenaLog::LOG_TOPIC_STICKY,
+                    [],
+                    $topic->getCategory(),
+                    $topic
+                );
+            }
+
+            // Activity integration
+            $activity = KunenaFactory::getActivityIntegration();
+            $activity->onAfterSticky($topic, 1);
+        } catch (Exception $e) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_POST_STICKY_NOT_SET') . $e->getMessage(), 'error');
+        }
+
+        $this->setRedirectBack();
+    }
+
+    /**
+     * @return  void
+     *
+     * @throws  Exception
+     * @since   Kunena 6.0
+     */
+    public function unsticky()
+    {
+        if (!Session::checkToken('get')) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_ERROR_TOKEN'), 'error');
+            $this->setRedirectBack();
+
+            return;
+        }
+
+        $topic = KunenaTopicHelper::get($this->id);
+
+        try {
+            $topic->tryAuthorise('sticky');
+        } catch (Exception $e) {
+            $this->app->enqueueMessage($e->getMessage(), 'error');
+            $this->setRedirectBack();
+
+            return; // -- abort
+        }
+
+        if ($topic->sticky(0)) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_POST_STICKY_UNSET'), 'success');
+
+            if ($this->config->logModeration) {
+                KunenaLog::log(
+                    KunenaLog::TYPE_MODERATION,
+                    KunenaLog::LOG_TOPIC_UNSTICKY,
+                    [],
+                    $topic->getCategory(),
+                    $topic
+                );
+            }
+
+            // Activity integration
+            $activity = KunenaFactory::getActivityIntegration();
+            $activity->onAfterSticky($topic, 0);
+        } else {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_POST_STICKY_NOT_UNSET'), 'error');
+        }
+
+        $this->setRedirectBack();
+    }
+
+    /**
+     * Mark the topic as solved (the topic icon solved), or back to not solved: for the author of the topic and the moderators.
+     *
+     * @return  void
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    public function solved()
+    {
+        if (!Session::checkToken('get')) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_ERROR_TOKEN'), 'error');
+            $this->setRedirectBack();
+
+            return;
+        }
+
+        $topic    = KunenaTopicHelper::get($this->id);
+        $category = $topic->getCategory();
+
+        try {
+            $topic->tryAuthorise('read');
+        } catch (Exception $e) {
+            $this->app->enqueueMessage($e->getMessage(), 'error');
+            $this->setRedirectBack();
+
+            return; // -- abort
+        }
+
+        // The author of the topic (when it is not locked and he is not banned) and the moderators of the category. Not in a locked
+        // category either, where the author may not write any more (only the lock of the topic was checked).
+        $moderator = $this->me->isModerator($category);
+        $owner     = $this->me->exists() && (int) $topic->first_post_userid === (int) $this->me->userid && !$topic->locked
+            && !$category->locked && !$this->me->isBanned();
+        $icons     = KunenaFactory::getTemplate()->getUserTopicIcons();
+
+        if (!$this->config->topicIcons || !isset($icons[KunenaTopic::ICON_SOLVED]) || (!$moderator && !$owner)) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_NO_ACCESS'), 'error');
+            $this->setRedirectBack();
+
+            return;
+        }
+
+        $solved         = (int) $topic->icon_id === KunenaTopic::ICON_SOLVED;
+        $topic->icon_id = $solved ? 0 : KunenaTopic::ICON_SOLVED;
+
+        // A topic marked as not solved has no accepted answer, as the removal of the answer takes the icon away
+        // (KunenaTopicAnswer::toggle()): the box "Accepted answer" stayed on a topic marked as not solved.
+        if ($solved) {
+            $topic->answer_id = 0;
+        }
+
+        try {
+            $topic->save();
+        } catch (Exception $e) {
+            $this->app->enqueueMessage($e->getMessage(), 'error');
+            $this->setRedirectBack();
+
+            return;
+        }
+
+        if ($this->config->logModeration) {
+            KunenaLog::log(
+                $moderator ? KunenaLog::TYPE_MODERATION : KunenaLog::TYPE_ACTION,
+                KunenaLog::LOG_TOPIC_ICON,
+                ['icon_id' => (int) $topic->icon_id],
+                $category,
+                $topic
+            );
+        }
+
+        $this->app->enqueueMessage(Text::_($solved ? 'COM_KUNENA_TOPIC_MARKED_NOT_SOLVED' : 'COM_KUNENA_TOPIC_MARKED_SOLVED'), 'success');
+        $this->setRedirectBack();
+    }
+
+    /**
+     * Accept a reply as the answer of its topic, or remove it when it is the answer: for the author of the topic (when it is not
+     * locked) and the moderators. Accepting marks the topic as solved, removing marks it as not solved (with the topic icons).
+     *
+     * @return  void
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    public function answer()
+    {
+        if ($this->refusedInReadOnlyMode()) {
+            return;
+        }
+
+        if (!Session::checkToken('get')) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_ERROR_TOKEN'), 'error');
+            $this->setRedirectBack();
+
+            return;
+        }
+
+        $message = KunenaMessageHelper::get($this->mesid);
+
+        try {
+            $message->tryAuthorise('read');
+        } catch (Exception $e) {
+            $this->app->enqueueMessage($e->getMessage(), 'error');
+            $this->setRedirectBack();
+
+            return; // -- abort
+        }
+
+        $topic     = $message->getTopic();
+        $category  = $topic->getCategory();
+        $moderator = $this->me->isModerator($category);
+        $enabled   = !isset($this->config->acceptedAnswers) || (bool) $this->config->acceptedAnswers;
+
+        if (!KunenaTopicAnswer::mayChoose($topic, $message, $this->me, $moderator, $enabled)) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_NO_ACCESS'), 'error');
+            $this->setRedirectBack();
+
+            return;
+        }
+
+        $solvedIcon = $this->config->topicIcons && isset(KunenaFactory::getTemplate()->getUserTopicIcons()[KunenaTopic::ICON_SOLVED]);
+        $accepted   = KunenaTopicAnswer::toggle($topic, $message, $solvedIcon);
+
+        try {
+            $topic->save();
+        } catch (Exception $e) {
+            $this->app->enqueueMessage($e->getMessage(), 'error');
+            $this->setRedirectBack();
+
+            return;
+        }
+
+        if ($this->config->logModeration) {
+            KunenaLog::log(
+                $moderator ? KunenaLog::TYPE_MODERATION : KunenaLog::TYPE_ACTION,
+                $accepted ? KunenaLog::LOG_POST_ANSWER : KunenaLog::LOG_POST_UNANSWER,
+                ['mesid' => (int) $message->id],
+                $category,
+                $topic,
+                $message->getAuthor()
+            );
+        }
+
+        $this->app->enqueueMessage(Text::_($accepted ? 'COM_KUNENA_TOPIC_ANSWER_ACCEPTED' : 'COM_KUNENA_TOPIC_ANSWER_REMOVED'), 'success');
+        $this->setRedirect($message->getUrl($category, false));
+    }
+
+    /**
+     * Lock the topic, with a reason of the list or without one: for the moderators, and for the author of the topic with a
+     * reason when the setting lockByAuthor is on.
+     *
+     * @return  void
+     *
+     * @throws  Exception
+     * @since   Kunena 6.0
+     */
+    public function lock()
+    {
+        if (!Session::checkToken('get')) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_ERROR_TOKEN'), 'error');
+            $this->setRedirectBack();
+
+            return;
+        }
+
+        $topic   = KunenaTopicHelper::get($this->id);
+        $value   = $this->input->getRaw('reason', '');
+        $reasons = KunenaTopicLockReason::fromConfig($this->config);
+        $reason  = '';
+        $denied  = '';
+
+        try {
+            $topic->tryAuthorise('lock');
+            $moderator = true;
+        } catch (Exception $e) {
+            $moderator = false;
+            $denied    = $e->getMessage();
+        }
+
+        if ($moderator) {
+            // A moderator locks without a reason, or with one of the list.
+            if (!\is_string($value) || trim($value) !== '') {
+                $reason = KunenaTopicLockReason::clean($value, $reasons);
+
+                if ($reason === null) {
+                    $this->app->enqueueMessage(Text::_('COM_KUNENA_TOPIC_LOCK_REASON_INVALID'), 'error');
+                    $this->setRedirectBack();
+
+                    return;
+                }
+            }
+        } else {
+            // The author of the topic locks it only with a reason of the list.
+            try {
+                $topic->tryAuthorise('read');
+            } catch (Exception $e) {
+                $this->app->enqueueMessage($e->getMessage(), 'error');
+                $this->setRedirectBack();
+
+                return; // -- abort
+            }
+
+            $lockByAuthor = isset($this->config->lockByAuthor) && (bool) $this->config->lockByAuthor;
+
+            if (!KunenaTopicLockReason::authorMayLock($topic, $this->me, $lockByAuthor, $reasons)) {
+                $this->app->enqueueMessage($denied, 'error');
+                $this->setRedirectBack();
+
+                return; // -- abort
+            }
+
+            $reason = KunenaTopicLockReason::clean($value, $reasons);
+
+            if ($reason === null) {
+                $this->app->enqueueMessage(Text::_('COM_KUNENA_NO_ACCESS'), 'error');
+                $this->setRedirectBack();
+
+                return;
+            }
+        }
+
+        if ($topic->lock(1, $reason)) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_POST_LOCK_SET'), 'success');
+
+            if ($this->config->logModeration) {
+                KunenaLog::log(
+                    $moderator ? KunenaLog::TYPE_MODERATION : KunenaLog::TYPE_ACTION,
+                    KunenaLog::LOG_TOPIC_LOCK,
+                    ['reason' => $reason],
+                    $topic->getCategory(),
+                    $topic
+                );
+            }
+
+            // Activity integration
+            $activity = KunenaFactory::getActivityIntegration();
+            $activity->onAfterLock($topic, 1);
+        } else {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_POST_LOCK_NOT_SET'), 'error');
+        }
+
+        $this->setRedirectBack();
+    }
+
+    /**
+     * @return  void
+     *
+     * @throws  Exception
+     * @since   Kunena 6.0
+     */
+    public function unlock()
+    {
+        if (!Session::checkToken('get')) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_ERROR_TOKEN'), 'error');
+            $this->setRedirectBack();
+
+            return;
+        }
+
+        $topic = KunenaTopicHelper::get($this->id);
+
+        try {
+            $topic->tryAuthorise('lock');
+        } catch (Exception $e) {
+            $this->app->enqueueMessage($e->getMessage(), 'error');
+            $this->setRedirectBack();
+
+            return; // -- abort
+        }
+
+        if ($topic->lock(0)) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_POST_LOCK_UNSET'), 'success');
+
+            if ($this->config->logModeration) {
+                KunenaLog::log(
+                    KunenaLog::TYPE_MODERATION,
+                    KunenaLog::LOG_TOPIC_UNLOCK,
+                    [],
+                    $topic->getCategory(),
+                    $topic
+                );
+            }
+
+            // Activity integration
+            $activity = KunenaFactory::getActivityIntegration();
+            $activity->onAfterLock($topic, 0);
+        } else {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_POST_LOCK_NOT_UNSET'), 'error');
+        }
+
+        $this->setRedirectBack();
+    }
+
+    /**
+     * @return  void
+     *
+     * @throws  Exception
+     * @since   Kunena 6.0
+     */
+    public function delete()
+    {
+        if (!Session::checkToken('get')) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_ERROR_TOKEN'), 'error');
+            $this->setRedirectBack();
+
+            return;
+        }
+
+        if ($this->mesid) {
+            // Delete message
+            $message = $target = KunenaMessageHelper::get($this->mesid);
+            $topic   = $message->getTopic();
+            $log     = KunenaLog::LOG_POST_DELETE;
+            $hold    = KunenaForum::DELETED;
+            $msg     = Text::_('COM_KUNENA_POST_SUCCESS_DELETE');
+        } else {
+            // Delete topic
+            $topic = $target = KunenaTopicHelper::get($this->id);
+            $log   = KunenaLog::LOG_TOPIC_DELETE;
+            $hold  = KunenaForum::TOPIC_DELETED;
+            $msg   = Text::_('COM_KUNENA_TOPIC_SUCCESS_DELETE');
+        }
+
+        $category = $topic->getCategory();
+
+        try {
+            $target->tryAuthorise('delete');
+        } catch (Exception $e) {
+            $this->app->enqueueMessage($e->getMessage(), 'error');
+            $this->setRedirectBack();
+
+            return; // -- abort
+        }
+
+        try {
+            $target->publish($hold);
+
+            if ($this->config->logModeration) {
+                KunenaLog::log(
+                    $this->me->isModerator($category) ? KunenaLog::TYPE_MODERATION : KunenaLog::TYPE_ACTION,
+                    $log,
+                    isset($message) ? ['mesid' => $message->id] : [],
+                    $category,
+                    $topic
+                );
+            }
+
+            $this->app->enqueueMessage($msg, 'success');
+        } catch (Exception $e) {
+            $this->app->enqueueMessage($e->getMessage(), 'error');
+        }
+
+        if (!$target->isAuthorised('read')) {
+            if ($target instanceof KunenaMessage && $target->getTopic()->isAuthorised('read')) {
+                $target = $target->getTopic();
+                $target = KunenaMessageHelper::get($target->last_post_id);
+            } else {
+                $target = $target->getCategory();
+            }
+        }
+
+        $this->setRedirect($target->getUrl($this->return, false));
+    }
+
+    /**
+     * @return  void
+     *
+     * @throws  Exception
+     * @since   Kunena 6.0
+     */
+    public function undelete()
+    {
+        if (!Session::checkToken('get')) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_ERROR_TOKEN'), 'error');
+            $this->setRedirectBack();
+
+            return;
+        }
+
+        if ($this->mesid) {
+            // Undelete message
+            $message = $target = KunenaMessageHelper::get($this->mesid);
+            $topic   = $message->getTopic();
+            $log     = KunenaLog::LOG_POST_UNDELETE;
+            $msg     = Text::_('COM_KUNENA_POST_SUCCESS_UNDELETE');
+        } else {
+            // Undelete topic
+            $topic = $target = KunenaTopicHelper::get($this->id);
+            $log   = KunenaLog::LOG_TOPIC_UNDELETE;
+            $msg   = Text::_('COM_KUNENA_TOPIC_SUCCESS_UNDELETE');
+        }
+
+        $category = $topic->getCategory();
+
+        try {
+            $target->tryAuthorise('undelete');
+        } catch (Exception $e) {
+            $this->app->enqueueMessage($e->getMessage(), 'error');
+            $this->setRedirectBack();
+
+            return; // -- abort
+        }
+
+        // Only what is deleted is restored: a message or a topic which waits for approval (an old link, a stale page) was published
+        // without the approval, its notifications and the mails of its mentions.
+        if ((int) $target->hold < KunenaForum::DELETED) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_MODERATE_UNDELETE_NOT_DELETED'), 'notice');
+            $this->setRedirectBack();
+
+            return;
+        }
+
+        // A message of a topic in the trash (the trash puts its messages there with it): restoring it published the topic again with
+        // that message only, the other messages stayed in the trash and the topic had no button to restore them any more.
+        if (isset($message) && (int) $topic->hold >= KunenaForum::DELETED) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_MODERATE_APPROVE_TOPIC_DELETED'), 'notice');
+            $this->setRedirectBack();
+
+            return;
+        }
+
+        try {
+            $target->publish(KunenaForum::PUBLISHED);
+
+            if ($this->config->logModeration) {
+                KunenaLog::log(
+                    $this->me->isModerator($category) ? KunenaLog::TYPE_MODERATION : KunenaLog::TYPE_ACTION,
+                    $log,
+                    isset($message) ? ['mesid' => $message->id] : [],
+                    $category,
+                    $topic
+                );
+            }
+
+            $this->app->enqueueMessage($msg, 'success');
+        } catch (Exception $e) {
+            $this->app->enqueueMessage($e->getMessage(), 'error');
+        }
+
+        $this->setRedirect($target->getUrl($this->return, false));
+    }
+
+    /**
+     * @return  void
+     *
+     * @throws  Exception
+     * @since   Kunena 6.0
+     */
+    public function permdelete()
+    {
+        if (!Session::checkToken('get')) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_ERROR_TOKEN'), 'error');
+            $this->setRedirectBack();
+
+            return;
+        }
+
+        if ($this->mesid) {
+            // Delete message
+            $message = $target = KunenaMessageHelper::get($this->mesid);
+            $log     = KunenaLog::LOG_POST_DESTROY;
+            $topic   = KunenaTopicHelper::get($target->getTopic());
+        } else {
+            // Delete topic
+            $topic = $target = KunenaTopicHelper::get($this->id);
+            $log   = KunenaLog::LOG_TOPIC_DESTROY;
+        }
+
+        $category = $topic->getCategory();
+
+        try {
+            $topic->tryAuthorise('permdelete');
+        } catch (Exception $e) {
+            $this->app->enqueueMessage($e->getMessage(), 'error');
+            $this->setRedirectBack();
+
+            return; // -- abort
+        }
+
+        // The files of the message go with it: the topic counts them no more. One file was taken off the topic before the check
+        // of the rights (also when the delete was refused), and whether the message had a file or not.
+        if (isset($message)) {
+            $files = \count($message->getAttachments(false, 'none'));
+
+            if ($files) {
+                $topic->attachments = max(0, (int) $topic->attachments - $files);
+                $topic->save(false);
+            }
+        }
+
+        try {
+            $target->delete();
+
+            if ($this->config->logModeration) {
+                KunenaLog::log(
+                    $this->me->isModerator($category) ? KunenaLog::TYPE_MODERATION : KunenaLog::TYPE_ACTION,
+                    $log,
+                    isset($message) ? ['mesid' => $message->id] : [],
+                    $category,
+                    $topic
+                );
+            }
+
+            if ($topic->exists()) {
+                $this->app->enqueueMessage(Text::_('COM_KUNENA_POST_SUCCESS_DELETE'), 'success');
+                $url = $topic->getUrl($this->return, false);
+            } else {
+                $this->app->enqueueMessage(Text::_('COM_KUNENA_TOPIC_SUCCESS_DELETE'), 'success');
+                $url = $topic->getCategory()->getUrl($this->return, false);
+            }
+        } catch (Exception $e) {
+            $this->app->enqueueMessage($e->getMessage(), 'error');
+        }
+
+        if (isset($url)) {
+            $this->setRedirect($url);
+        }
+    }
+
+    /**
+     * @return  void
+     *
+     * @throws  Exception
+     * @since   Kunena 6.0
+     */
+    public function approve()
+    {
+        if (!Session::checkToken('get')) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_ERROR_TOKEN'), 'error');
+            $this->setRedirectBack();
+
+            return;
+        }
+
+        // Load language file from the template.
+        KunenaFactory::getTemplate()->loadLanguage();
+
+        if ($this->mesid) {
+            // Approve message
+            $target  = KunenaMessageHelper::get($this->mesid);
+            $message = $target;
+            $log     = KunenaLog::LOG_POST_APPROVE;
+        } else {
+            // Approve topic
+            $target  = KunenaTopicHelper::get($this->id);
+            $message = KunenaMessageHelper::get($target->first_post_id);
+            $log     = KunenaLog::LOG_TOPIC_APPROVE;
+        }
+
+        $topic    = $message->getTopic();
+        $category = $topic->getCategory();
+
+        try {
+            $target->tryAuthorise('approve');
+        } catch (Exception $e) {
+            $this->app->enqueueMessage($e->getMessage(), 'error');
+            $this->setRedirect($target->getUrl($this->return, false));
+
+            return; // -- abort
+        }
+
+        // Only an unapproved message tells its author that it was approved.
+        $wasUnapproved = $target->hold == 1;
+
+        // Only a message which waits for approval is approved: a deleted message came back published (an old link, a stale page),
+        // and an approved one was approved again with its notifications.
+        if (!$wasUnapproved) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_MODERATE_APPROVE_NOT_WAITING'), 'notice');
+            $this->setRedirect($target->getUrl($this->return, false));
+
+            return;
+        }
+
+        // A message of a topic in the trash: approving it published the topic again with that message only (its other messages
+        // stayed in the trash). The topic is restored first.
+        if ($target instanceof KunenaMessage && (int) $topic->hold >= KunenaForum::DELETED) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_MODERATE_APPROVE_TOPIC_DELETED'), 'notice');
+            $this->setRedirect($target->getUrl($this->return, false));
+
+            return;
+        }
+
+        try {
+            $target->publish(KunenaForum::PUBLISHED);
+        } catch (Exception $e) {
+            $this->app->enqueueMessage($e->getMessage(), 'error');
+            $this->setRedirect($target->getUrl($this->return, false));
+
+            return;
+        }
+
+        if ($this->config->logModeration) {
+            KunenaLog::log(
+                $this->me->isModerator($category) ? KunenaLog::TYPE_MODERATION : KunenaLog::TYPE_ACTION,
+                $log,
+                ['mesid' => $message->id],
+                $category,
+                $topic,
+                $message->getAuthor()
+            );
+        }
+
+        $this->app->enqueueMessage(Text::_('COM_KUNENA_MODERATE_APPROVE_SUCCESS'), 'success');
+
+        // The subscribers are told about a message once: a published message which an edit sent back to review (issue #1862) is
+        // approved without telling them again. It was "not if its author changed it", which also left out the first approval of a
+        // message which its author changed while it waited.
+        // Before the notification below marks the message: the mentions of a message published before are told once.
+        $publishedBefore = (bool) $message->notified;
+
+        if (!$message->notified) {
+            // A topic sends the notification of its first post; a message (a reply) sends its own (KunenaMessage has no
+            // sendNotification() anymore).
+            if ($target instanceof KunenaMessage) {
+                $target->processNotification(null, $wasUnapproved, true);
+            } else {
+                $target->sendNotification(null, $wasUnapproved, true);
+            }
+        }
+
+        // The users mentioned in the message: a message which waits for approval tells none of them (sendMentionNotifications()).
+        KunenaMessageHelper::get($message->id, true)->sendApprovalMentionNotifications($publishedBefore);
+
+        $this->setRedirect($target->getUrl($this->return, false));
+    }
+
+    /**
+     * @return  void
+     *
+     * @throws  Exception
+     * @since   Kunena 6.0
+     */
+    public function move()
+    {
+        if (!Session::checkToken('post')) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_ERROR_TOKEN'), 'error');
+            $this->setRedirectBack();
+
+            return;
+        }
+
+        $topicId        = $this->app->getInput()->getInt('id', 0);
+        $messageId      = $this->app->getInput()->getInt('mesid', 0);
+        $targetCategory = $this->app->getInput()->getInt('targetcategory', 0);
+        $targetTopic    = $this->app->getInput()->getInt('targettopic', 0);
+
+        if ($messageId) {
+            $message = $object = KunenaMessageHelper::get($messageId);
+            $topic   = $message->getTopic();
+        } else {
+            $topic   = $object = KunenaTopicHelper::get($topicId);
+            $message = KunenaMessageHelper::get($topic->first_post_id);
+        }
+
+        // A message stays in its topic unless the moderator chose a target topic: submitting the form without a choice must not split it.
+        if ($messageId && $targetTopic == -2) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_MODERATION_NOTHING_CHANGED'), 'notice');
+            $this->setRedirect($message->getUrl($this->return, false));
+
+            return;
+        }
+
+        if ($targetTopic < 0) {
+            $targetTopic = $this->app->getInput()->getInt('targetid', 0);
+
+            // "Enter topic ID" without an id (or not a number): the message was moved into a new topic (a split which nobody asked
+            // for), the topic into the category instead of the topic.
+            if ($targetTopic <= 0) {
+                $this->app->enqueueMessage(Text::_('COM_KUNENA_MODERATION_NO_TARGET_ID'), 'notice');
+                $this->setRedirect($message->getUrl($this->return, false));
+
+                return;
+            }
+        }
+
+        if ($targetTopic) {
+            $target = KunenaTopicHelper::get($targetTopic);
+        } else {
+            $target = KunenaCategoryHelper::get($targetCategory);
+        }
+
+        $redirect = $topic->getUrl($this->return, false, 'first');
+
+        try {
+            $object->tryAuthorise('move');
+        } catch (Exception $e) {
+            $this->app->enqueueMessage($e->getMessage(), 'error');
+            $this->setRedirect($redirect);
+
+            return; // -- abort
+        }
+
+        try {
+            $target->tryAuthorise('read');
+        } catch (Exception $e) {
+            $this->app->enqueueMessage($e->getMessage(), 'error');
+            $this->setRedirect($redirect);
+
+            return; // -- abort
+        }
+
+        // The moderator may write in the target, or moderates it: else the move puts posts where he may not write (a locked
+        // category, a topic which he may not answer in a category which he does not moderate).
+        if ($target instanceof KunenaTopic) {
+            $allowed = $target->isAuthorised('reply') || $target->getCategory()->isAuthorised('moderate');
+        } else {
+            $allowed = $target->isAuthorised('topic.create') || $target->isAuthorised('moderate');
+        }
+
+        if (!$allowed) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_NO_ACCESS'), 'error');
+            $this->setRedirect($redirect);
+
+            return; // -- abort
+        }
+
+        $changesubject  = $this->app->getInput()->getBool('changesubject', false);
+        // As it is written, as in a post: the form sends the subject of the topic with each save, and one with a "<" was cut.
+        $subject        = trim($this->postedText('subject'));
+        $shadow         = $this->app->getInput()->getBool('shadow', false);
+        $topic_emoticon = $this->app->getInput()->getInt('topic_emoticon', null);
+        $keep_poll      = $this->app->getInput()->getInt('keep_poll', false);
+
+        // An icon which the forms offer, as for a post (an icon of the system, 500-505, or a number larger than the column was
+        // taken from the form of the moderation): another one keeps the icon of the topic.
+        if (!$this->isTopicIconOfForm($target instanceof KunenaTopic ? $target->getCategory() : $target, $topic_emoticon)) {
+            $topic_emoticon = null;
+        }
+
+        if ($object instanceof KunenaMessage) {
+            $mode = $this->app->getInput()->getWord('mode', 'selected');
+
+            switch ($mode) {
+                case 'newer':
+                    $ids = new Date($object->time);
+                    break;
+                case 'selected':
+                default:
+                    $ids = $object->id;
+                    break;
+            }
+        } else {
+            $ids = false;
+        }
+
+        // A topic which stays in its category and is not merged is only changed (icon, subject), not moved.
+        $onlyChanged = !$messageId && !$targetTopic && $targetCategory == $topic->category_id;
+
+        try {
+            // The category which the topic leaves, for the log: a topic moved without a shadow is in the target category after it.
+            $sourceCategory = $topic->getCategory();
+            $targetobject   = $topic->move($target, $ids, $shadow, $subject, $changesubject, $topic_emoticon, $keep_poll);
+        } catch (Exception $e) {
+            // Nothing was moved: only the error is shown (it was followed by the message of success) and nothing is logged.
+            $this->app->enqueueMessage($e->getMessage(), 'error');
+            $this->setRedirect($redirect);
+
+            return;
+        }
+
+        if ($this->config->logModeration) {
+            KunenaLog::log(
+                KunenaLog::TYPE_MODERATION,
+                $messageId ? KunenaLog::LOG_POST_MODERATE : KunenaLog::LOG_TOPIC_MODERATE,
+                [
+                    'move'    => ['id' => $topicId, 'mesid' => $messageId, 'mode' => isset($mode) ? $mode : 'topic'],
+                    'target'  => ['category_id' => $targetCategory, 'topic_id' => $targetTopic],
+                    'options' => ['emo' => $topic_emoticon, 'subject' => $subject, 'changeAll' => $changesubject, 'shadow' => $shadow],
+                ],
+                // The category it came from (the target is in the data): the target was logged twice for a move without a shadow,
+                // and the move was found in the logs of no source category.
+                $sourceCategory,
+                $topic,
+                $message->getAuthor()
+            );
+        }
+
+        $this->app->enqueueMessage(Text::_($onlyChanged ? 'COM_KUNENA_MODERATION_TOPIC_SAVED' : 'COM_KUNENA_ACTION_TOPIC_SUCCESS_MOVE'), 'success');
+
+        // Go to where the messages are now (the new or merged topic), not to the topic they left.
+        if ($targetobject instanceof KunenaTopic) {
+            $redirect = $targetobject->getUrl($this->return, false, 'last');
+        }
+
+        $this->setRedirect($redirect);
+    }
+
+    /**
+     * @return  void
+     *
+     * @throws  Exception
+     * @since   Kunena 6.0
+     */
+    public function resetvotes()
+    {
+        if (!Session::checkToken('get')) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_ERROR_TOKEN'), 'error');
+            $this->setRedirectBack();
+
+            return;
+        }
+
+        $topic = KunenaTopicHelper::get($this->id);
+
+        // Only moderators of the category may reset the votes of a poll. Not through the shadow of a moved topic: it keeps the
+        // poll, and a moderator of the old category reset the votes of a poll of a category which he does not moderate.
+        if (!$topic->exists() || $topic->moved_id || !$this->me->isModerator($topic->getCategory())) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_NO_ACCESS'), 'error');
+            $this->setRedirectBack();
+
+            return;
+        }
+
+        $topic->resetvotes();
+
+        if ($this->config->logModeration) {
+            KunenaLog::log(
+                KunenaLog::TYPE_MODERATION,
+                KunenaLog::LOG_POLL_MODERATE,
+                [],
+                $topic->getCategory(),
+                $topic,
+                null
+            );
+        }
+
+        $this->app->enqueueMessage(Text::_('COM_KUNENA_TOPIC_VOTE_RESET_SUCCESS'), 'success');
+        $this->setRedirect($topic->getUrl($this->return, false));
+    }
+}

@@ -49,7 +49,7 @@ class FeatureWiringTest extends UnitTestCase
         $this->assertFileHas('src/libraries/kunena/src/Forum/Announcement/KunenaAnnouncementHelper.php', 'public static function getBanner()', 'public static function isVisible(');
         $this->assertFileHas('src/site/src/Controller/Widget/Announcement/WidgetAnnouncementDisplay.php', 'KunenaAnnouncementHelper::getBanner()');
         $this->assertFileHas('src/site/src/View/Common/HtmlView.php', 'KunenaAnnouncementHelper::getBanner()');
-        $this->assertFileHas(self::AURELIA . '/layouts/announcement/listing/row/default.php', "'banner'", 'KunenaIcons::star()');
+        $this->assertFileHas(self::AURELIA . '/layouts/announcement/listing/row/default.php', 'data-kunena-item-task="banner"', 'KunenaIcons::star()');
         $this->assertFileHas('src/site/src/Layout/Announcement/AnnouncementListing.php', "'banner'");
     }
 

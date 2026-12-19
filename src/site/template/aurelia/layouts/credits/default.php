@@ -70,14 +70,13 @@ use Joomla\CMS\Language\Text;
 
             <p>
                 <?php echo Text::_('COM_KUNENA_CREDITS_GO_BACK'); ?>
-                <a href="javascript:window.history.back()" data-bs-toggle="tooltip" title="<?php echo Text::_('COM_KUNENA_CREDITS_GO_BACK'); ?>">
+                <a href="#" data-kunena-back data-bs-toggle="tooltip" title="<?php echo Text::_('COM_KUNENA_CREDITS_GO_BACK'); ?>">
                     <?php echo Text::_('COM_KUNENA_USER_RETURN_B'); ?>
                 </a>
             </p>
 
             <p class="center">
-                <?php echo Text::_('COM_KUNENA_COPYRIGHT'); ?> &copy; 2008 - 2025 <a href="https://www.kunena.org"
-                                                                                     target="_blank" rel="noopener noreferrer">Kunena</a>,
+                <?php echo Text::_('COM_KUNENA_COPYRIGHT'); ?> &copy; 2008 - <?php echo date('Y'); ?> <a href="https://www.kunena.org" target="_blank" rel="noopener noreferrer">Kunena</a>,
                 <?php echo Text::_('COM_KUNENA_LICENSE'); ?>: <a href="https://www.gnu.org/copyleft/gpl.html"
                                                                  target="_blank" rel="noopener noreferrer">GNU GPL</a>
             </p>

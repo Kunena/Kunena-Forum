@@ -14,6 +14,7 @@
 \defined('_JEXEC') or die();
 
 use Joomla\CMS\Language\Text;
+use Kunena\Forum\Libraries\Html\KunenaNonce;
 
 /*
  * The variables of the plugin: Inbox::render() sets them and includes this file.
@@ -169,7 +170,7 @@ $e = static fn (string $text): string => htmlspecialchars($text, ENT_QUOTES, 'UT
         </div>
     </details>
 </div>
-<script>
+<script<?php echo KunenaNonce::attribute(); ?>>
 (function () {
     var root = document.getElementById('kinbox');
 

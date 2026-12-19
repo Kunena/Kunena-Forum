@@ -215,18 +215,3 @@ $tmpParams      = KunenaFactory::getTemplate()->params;
     <input type="hidden" name="task" value="statustext"/>
     <?php echo HTMLHelper::_('form.token'); ?>
 </form>
-<script>
-    const status = document.querySelector('input[name=status]')
-    if (status !== null) {
-        status.addEventListener('change', () => {
-            document.getElementById('status-form').submit();
-        });
-    }
-
-    const btnStatusText = document.getElementById('btn_statustext')
-    if (btnStatusText) {
-        btnStatusText.addEventListener('click', () => {
-            document.getElementById('status-text-form').submit();
-        });
-    }
-</script>

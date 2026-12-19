@@ -11,7 +11,7 @@ describe('Kunena announcements', () => {
     cy.visit(listing);
 
     // The heading depends on the language of the site: the form with the list is checked, not its text.
-    cy.get('#adminForm h2').should('be.visible');
+    cy.get('#adminForm :is(h1, h2)').first().should('be.visible');
     cy.get('#adminForm table tbody tr').should('have.length.greaterThan', 0);
   });
 
@@ -19,7 +19,7 @@ describe('Kunena announcements', () => {
     cy.visit(listing);
 
     // The star is a link which runs the task banner: only an administrator gets it.
-    cy.get('a[onclick*="banner"]').should('not.exist');
+    cy.get('a[data-kunena-item-task="banner"]').should('not.exist');
     cy.get('select#kchecktask').should('not.exist');
   });
 
@@ -35,6 +35,6 @@ describe('Kunena announcements', () => {
     });
 
     cy.visit(listing);
-    cy.get('a[onclick*="banner"]').should('not.exist');
+    cy.get('a[data-kunena-item-task="banner"]').should('not.exist');
   });
 });

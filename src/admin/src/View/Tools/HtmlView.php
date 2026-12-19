@@ -351,6 +351,7 @@ class HtmlView extends BaseHtmlView
             $this->canDeleteFiles = $this->getCurrentUser()->authorise('core.admin', 'com_kunena');
 
             $this->setToolBarPruneFiles();
+            $this->useToolsScript();
         } elseif (\in_array($layout, self::TOOLS, true)) {
             $this->canAdmin = $this->getCurrentUser()->authorise('core.admin', 'com_kunena');
             $this->tool     = $this->loadTool($layout);
@@ -360,20 +361,31 @@ class HtmlView extends BaseHtmlView
             // The suggestions of the user fields: the address with the token of the session.
             $this->usersEndpoint = Route::_('index.php?option=com_kunena&task=tools.searchUsers&format=json&' . Session::getFormToken() . '=1', false);
 
-            // The confirmations, the "select all" boxes, the dialog and the suggestions of the tools. A full URL: the asset
-            // manager would look for a relative one in the media folder.
-            Text::script('COM_KUNENA_TOOLS_CONFIRM');
-            Text::script('COM_KUNENA_TOOLS_USER_NO_MATCH');
-            $this->getDocument()->getWebAssetManager()->registerAndUseScript(
-                'kunena_admin_tools',
-                Uri::base() . 'components/com_kunena/media/js/kunena-tools.js',
-                ['version' => 'auto'],
-                ['defer' => true],
-                ['core']
-            );
+            $this->useToolsScript();
         }
 
         parent::display($tpl);
+    }
+
+    /**
+     * The confirmations, the "select all" boxes, the dialog and the suggestions of the tools (kunena-tools.js).
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    private function useToolsScript(): void
+    {
+        // A full URL: the asset manager would look for a relative one in the media folder.
+        Text::script('COM_KUNENA_TOOLS_CONFIRM');
+        Text::script('COM_KUNENA_TOOLS_USER_NO_MATCH');
+        $this->getDocument()->getWebAssetManager()->registerAndUseScript(
+            'kunena_admin_tools',
+            Uri::base() . 'components/com_kunena/media/js/kunena-tools.js',
+            ['version' => 'auto'],
+            ['defer' => true],
+            ['core']
+        );
     }
 
     /**

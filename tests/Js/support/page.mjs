@@ -216,7 +216,8 @@ export function openPage(html, { options = {}, texts = {}, url = 'http://localho
 				status,
 				statusText: '',
 				json: async () => (typeof answer === 'string' ? JSON.parse(answer) : answer),
-				text: async () => String(answer),
+				// {body: a promise}: the headers are there, the text comes later.
+				text: async () => String(await (answer?.body ?? answer)),
 			});
 		}).catch(reject);
 	});

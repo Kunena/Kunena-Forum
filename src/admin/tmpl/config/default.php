@@ -18,6 +18,7 @@ use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Kunena\Forum\Administrator\Helper\ConfigHelper;
+use Kunena\Forum\Libraries\Html\KunenaNonce;
 use Kunena\Forum\Libraries\Version\KunenaVersion;
 
 $this->getDocument()->getWebAssetManager()
@@ -156,7 +157,7 @@ $navGroups     = array_filter($navGroups);
     <?php echo HTMLHelper::_('form.token'); ?>
 </form>
 
-<script>
+<script<?php echo KunenaNonce::attribute(); ?>>
     (function () {
         var root = document.getElementById('kd-config');
         var form = document.getElementById('adminForm');

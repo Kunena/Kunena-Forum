@@ -14,7 +14,7 @@
 			label="COM_KUNENA_ATTACHMENTS_FILTER_SIZE"
 			description="COM_KUNENA_ATTACHMENTS_FILTER_SIZE_DESC"
 			hint="COM_KUNENA_ATTACHMENTS_FILTER_SIZE_HINT"
-			onchange="this.form.submit();" />
+			class="js-select-submit-on-change" />
 	</fields>
 	<fields name="list">
 		<field

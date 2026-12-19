@@ -309,7 +309,7 @@ if (isset($this->message) && (int) $this->message->userid > 0) {
                     <?php echo KunenaIcons::save() . ' ' . Text::_('COM_KUNENA_POST_MODERATION_PROCEED'); ?>
                 </button>
 
-                <a href="javascript:window.history.back();"
+                <a href="#" data-kunena-back
                     class="btn btn-outline-primary border"> <?php echo KunenaIcons::cancel() . ' ' . Text::_('COM_KUNENA_BACK'); ?> </a>
             </div>
         </form>

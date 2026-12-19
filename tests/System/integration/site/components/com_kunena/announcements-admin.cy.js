@@ -75,7 +75,7 @@ describe('Kunena announcements for an administrator', () => {
     cy.contains('tr', 'Cypress announcement newer').find('.text-warning').should('exist');
     cy.contains('tr', 'Cypress announcement older').find('.text-warning').should('not.exist');
 
-    cy.contains('tr', 'Cypress announcement older').find('a[onclick*="banner"]').click();
+    cy.contains('tr', 'Cypress announcement older').find('a[data-kunena-item-task="banner"]').click();
 
     cy.contains('tr', 'Cypress announcement older').find('.text-warning').should('exist');
     cy.contains('tr', 'Cypress announcement newer').find('.text-warning').should('not.exist');

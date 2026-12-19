@@ -81,16 +81,16 @@ describe('Kunena backend user edit: remove chosen subscriptions', () => {
     cy.get('input[type=checkbox][name="catsubs[]"][value="4"]').should('exist');
     cy.get('input[type=checkbox][name="topicsubs[]"]').should('have.length', 2);
     cy.then(() => cy.get(`input[type=checkbox][name="topicsubs[]"][value="${ids.topics[0].id}"]`).should('exist'));
-    cy.get('button[onclick*="user.removecategorysubscriptions"]').should('have.length', 1);
-    cy.get('button[onclick*="user.removetopicsubscriptions"]').should('have.length', 1);
+    cy.get('button[data-kunena-task="user.removecategorysubscriptions"]').should('have.length', 1);
+    cy.get('button[data-kunena-task="user.removetopicsubscriptions"]').should('have.length', 1);
   });
 
   it('shows no checkbox and no button for a user without subscriptions', () => {
     cy.then(() => cy.visit(edit(ids.none)));
     cy.get('input[name="catsubs[]"]').should('not.exist');
     cy.get('input[name="topicsubs[]"]').should('not.exist');
-    cy.get('button[onclick*="user.removecategorysubscriptions"]').should('not.exist');
-    cy.get('button[onclick*="user.removetopicsubscriptions"]').should('not.exist');
+    cy.get('button[data-kunena-task="user.removecategorysubscriptions"]').should('not.exist');
+    cy.get('button[data-kunena-task="user.removetopicsubscriptions"]').should('not.exist');
     cy.get('#tab4').should('contain.text', 'No categories subscribed');
     cy.get('#tab5').should('contain.text', 'No subscriptions found for this user');
   });

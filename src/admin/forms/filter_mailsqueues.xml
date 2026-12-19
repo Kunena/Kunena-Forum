@@ -4,7 +4,7 @@
         <field
             name="search"
             type="text"
-            label="COM_USERS_SEARCH_USERS"
+            label="JSEARCH_FILTER"
             hint="JSEARCH_FILTER"
         />
     </fields>

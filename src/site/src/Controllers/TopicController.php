@@ -4356,8 +4356,13 @@ class TopicController extends KunenaController
                             return;
                         }
 
-                        KunenaEmail::send($groupMail, $receivers);
-                        $mailSent = true;
+                        // One mail for each moderator, and the report is sent when one of them got it: the result was not read, and
+                        // the reporter was told that a report was sent which the mail server had refused.
+                        foreach ($receivers as $receiver) {
+                            if (KunenaEmail::send($groupMail, [$receiver])) {
+                                $mailSent = true;
+                            }
+                        }
                     } finally {
                         if ($switch) {
                             KunenaFactory::loadLanguageMail('com_kunena', 'site', $currentLanguage);

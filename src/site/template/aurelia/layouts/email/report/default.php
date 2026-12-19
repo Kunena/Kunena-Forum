@@ -34,10 +34,29 @@ if (PHP_SAPI === 'cli') {
     $headerBase = rtrim(Uri::root(), '/');
 }
 
+// Report moderator email (plain text)
+$alt = <<<EOS
+{$this->text('COM_KUNENA_REPORT_RSENDER')} {$this->me->username} ({$this->me->name})
+{$this->text('COM_KUNENA_REPORT_RREASON')} {$this->title}
+{$this->text('COM_KUNENA_REPORT_RMESSAGE')} {$this->content}
+
+{$this->text('COM_KUNENA_REPORT_POST_POSTER')} {$user->username} ({$user->name})
+{$this->text('COM_KUNENA_REPORT_POST_SUBJECT')}: {$this->message->getTopic()->subject}
+
+{$this->text('COM_KUNENA_REPORT_POST_MESSAGE')}
+-----
+{$this->message->displayField('message', false)}
+-----
+
+{$this->text('COM_KUNENA_REPORT_POST_LINK')} {$this->messageLink}
+EOS;
+
 // Report moderator email (HTML)
 if (!$config->plainEmail) :
     $this->mail->isHTML(true);
     $this->mail->Encoding = 'base64';
+    // With the text next to the HTML: a mail with HTML only counts as a sign of spam for the mail servers.
+    $this->mail->AltBody = $alt;
     ?>
     <html xmlns="http://www.w3.org/1999/xhtml" lang="<?php echo htmlspecialchars(Factory::getApplication()->getLanguage()->getTag(), ENT_QUOTES, 'UTF-8'); ?>">
     <head>
@@ -227,20 +246,5 @@ if (!$config->plainEmail) :
 <?php else : ?>
     <?php
     $this->mail->isHTML(false);
-    $alt = <<<EOS
-{$this->text('COM_KUNENA_REPORT_RSENDER')} {$this->me->username} ({$this->me->name})
-{$this->text('COM_KUNENA_REPORT_RREASON')} {$this->title}
-{$this->text('COM_KUNENA_REPORT_RMESSAGE')} {$this->content}
-
-{$this->text('COM_KUNENA_REPORT_POST_POSTER')} {$user->username} ({$user->name})
-{$this->text('COM_KUNENA_REPORT_POST_SUBJECT')}: {$this->message->getTopic()->subject}
-
-{$this->text('COM_KUNENA_REPORT_POST_MESSAGE')}
------
-{$this->message->displayField('message', false)}
------
-
-{$this->text('COM_KUNENA_REPORT_POST_LINK')} {$this->messageLink}
-EOS;
     echo $alt;
 endif; ?>

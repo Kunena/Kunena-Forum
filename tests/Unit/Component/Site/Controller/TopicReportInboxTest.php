@@ -39,6 +39,20 @@ class TopicReportInboxTest extends UnitTestCase
         $this->assertStringContainsString('if ($handled || $mailSent || $inboxed) {', $body);
     }
 
+    /**
+     * The reporter was told that the report was sent when the mail server refused it: the result of KunenaEmail::send() was not
+     * read. One mail for each moderator: the report is sent when one of them got it.
+     */
+    public function testAReportWhichTheMailServerRefusesIsNotSent(): void
+    {
+        $body = self::report();
+
+        $this->assertStringContainsString('if (KunenaEmail::send($groupMail, [$receiver])) {', $body);
+        $this->assertSame(0, preg_match('/^\s*KunenaEmail::send\(/m', $body), 'The result of every mail is read.');
+        $this->assertSame(1, preg_match_all('/^ +if \(KunenaEmail::send\([^\n]+\{\n +\$mailSent = true;\n/m', $body));
+        $this->assertSame(2, substr_count($body, '$mailSent = true;'), 'Only in the two ifs of the result.');
+    }
+
     public function testAReportWhichIsNotSentIsAnError(): void
     {
         $this->assertStringContainsString("Text::_('COM_KUNENA_REPORT_NOT_SEND'), 'error');", self::report());

@@ -645,6 +645,31 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     /**
+     * The users of a list (by user id) who are not blocked in Joomla.
+     *
+     * @param   array  $list  The list, by user id.
+     *
+     * @return  array
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    public static function withoutBlocked(array $list): array
+    {
+        if (!$list) {
+            return $list;
+        }
+
+        foreach (KunenaUserHelper::loadUsers(array_keys($list)) as $userid => $user) {
+            if ($user->isBlocked()) {
+                unset($list[$userid]);
+            }
+        }
+
+        return $list;
+    }
+
+    /**
      * @param   mixed  $user  user
      *
      * @return  array
@@ -708,6 +733,10 @@ document.addEventListener('DOMContentLoaded', function () {
         // no moderator, were not told.
         $modlist   = self::withoutBanned($modlist);
         $adminlist = self::withoutBanned($adminlist);
+
+        // Nor the moderators who are blocked in Joomla: the query below leaves them out, after the administrators were chosen for a
+        // category without a moderator. A report for a category with a blocked only moderator went to nobody.
+        $modlist = self::withoutBlocked($modlist);
 
         if ($type) {
             $subscribers = $this->loadSubscribers($topic, $type);

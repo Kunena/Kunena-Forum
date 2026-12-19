@@ -76,7 +76,7 @@ class KunenaAccessBannedModeratorsTest extends IntegrationTestCase implements DB
         $language = $this->createStub(Language::class);
         $language->method('transliterate')->willReturnArgument(0);
         $config = (new ReflectionClass(KunenaConfig::class))->newInstanceWithoutConstructor();
-        (new ReflectionProperty(KunenaConfig::class, 'config'))->setValue($config, ['threadsPerPage' => 20, 'ratingEnabled' => 0, 'readOnly' => 0]);
+        (new ReflectionProperty(KunenaConfig::class, 'config'))->setValue($config, ['threadsPerPage' => 20, 'ratingEnabled' => 0, 'readOnly' => 0, 'useSystemEmails' => 0]);
 
         $this->saved = [
             'categories'  => $this->replace(KunenaCategoryHelper::class, '_instances', []),
@@ -100,12 +100,16 @@ class KunenaAccessBannedModeratorsTest extends IntegrationTestCase implements DB
             ['id' => 42, 'name' => 'Banned', 'username' => 'banned', 'email' => 'banned@example.com', 'params' => '{}'],
             ['id' => 43, 'name' => 'Moderator', 'username' => 'moderator', 'email' => 'moderator@example.com', 'params' => '{}'],
             ['id' => 44, 'name' => 'Former', 'username' => 'former', 'email' => 'former@example.com', 'params' => '{}'],
+            ['id' => 45, 'name' => 'Blocked', 'username' => 'blocked', 'email' => 'blocked@example.com', 'params' => '{}', 'block' => 1],
         ]);
         $this->insertRows('#__kunena_users', [
             ['userid' => 42, 'banned' => '9999-12-31 23:59:59'],
             ['userid' => 43],
             ['userid' => 44, 'banned' => '2001-01-01 00:00:00'],
+            ['userid' => 45],
         ]);
+        $this->insertRows('#__kunena_categories', [['id' => 7, 'name' => 'Category', 'published' => 1]]);
+        $this->insertRows('#__kunena_topics', [['id' => 9, 'category_id' => 7, 'subject' => 'Topic']]);
     }
 
     protected function tearDown(): void
@@ -154,6 +158,32 @@ class KunenaAccessBannedModeratorsTest extends IntegrationTestCase implements DB
         $this->assertStringContainsString('$modlist   = self::withoutBanned($modlist);', $body);
         $this->assertStringContainsString('$adminlist = self::withoutBanned($adminlist);', $body);
         $this->assertLessThan(strpos($body, 'if (empty($modlist)) {'), strpos($body, 'self::withoutBanned($modlist)'));
+    }
+
+    /**
+     * The user 45 is blocked in Joomla: he gets no mail, and a report for him only went to nobody.
+     */
+    public function testTheAdministratorsGetTheReportsWhenTheOnlyModeratorIsBlocked(): void
+    {
+        $this->assertSame([43], $this->receivers([43 => 43]), 'A moderator: not the administrator.');
+        $this->assertSame([44], $this->receivers([45 => 45]), 'The only moderator is blocked: the administrator.');
+        $this->assertSame([43], $this->receivers([43 => 43, 45 => 45]), 'One of two moderators is blocked: the other one.');
+        $this->assertSame([44], $this->receivers([42 => 42, 45 => 45]), 'One is banned and one is blocked: the administrator.');
+    }
+
+    /**
+     * The ids of the users who get a report of a topic, with these moderators of its category and the user 44 as administrator.
+     */
+    private function receivers(array $moderators): array
+    {
+        $access = (new ReflectionClass(KunenaAccess::class))->newInstanceWithoutConstructor();
+        (new ReflectionProperty(KunenaAccess::class, 'moderatorsByCatid'))->setValue($access, [7 => $moderators]);
+        (new ReflectionProperty(KunenaAccess::class, 'adminsByCatid'))->setValue($access, [0 => [44 => 44]]);
+
+        $ids = array_map(static fn ($user) => (int) $user->id, $access->getSubscribers(7, 9, false, true, false));
+        sort($ids);
+
+        return $ids;
     }
 
     public function testThePagesDoNotNameBannedModerators(): void

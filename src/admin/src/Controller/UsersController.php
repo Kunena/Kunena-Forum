@@ -879,25 +879,31 @@ class UsersController extends KunenaController
         }
 
         $cid = $this->input->get('cid', [], 'array');
-        $cid = ArrayHelper::toInteger($cid, []);
+        // A text in the request is the id 0: no user.
+        $cid = array_filter(ArrayHelper::toInteger($cid, []), static fn (int $id): bool => $id > 0);
 
-        if (!empty($cid)) {
-            foreach ($cid as $userid) {
-                $query = $this->db->createQuery();
-                $query->update($this->db->quoteName('#__kunena_user_categories'))
-                    ->set($this->db->quoteName('subscribed') . ' = 0')
-                    ->where($this->db->quoteName('user_id') . ' = ' . $userid);
-                $this->db->setQuery($query);
+        if (empty($cid)) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_PROFILE_NO_USER'), 'error');
+            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
 
-                try {
-                    $this->db->execute();
-                } catch (Exception $e) {
-                    $this->app->enqueueMessage($e->getMessage(), 'error');
+            return;
+        }
 
-                    $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+        foreach ($cid as $userid) {
+            $query = $this->db->createQuery();
+            $query->update($this->db->quoteName('#__kunena_user_categories'))
+                ->set($this->db->quoteName('subscribed') . ' = 0')
+                ->where($this->db->quoteName('user_id') . ' = ' . $userid);
+            $this->db->setQuery($query);
 
-                    return;
-                }
+            try {
+                $this->db->execute();
+            } catch (Exception $e) {
+                $this->app->enqueueMessage($e->getMessage(), 'error');
+
+                $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+
+                return;
             }
         }
 
@@ -923,25 +929,31 @@ class UsersController extends KunenaController
         }
 
         $cid = $this->input->get('cid', [], 'array');
-        $cid = ArrayHelper::toInteger($cid, []);
+        // A text in the request is the id 0: no user.
+        $cid = array_filter(ArrayHelper::toInteger($cid, []), static fn (int $id): bool => $id > 0);
 
-        if (!empty($cid)) {
-            foreach ($cid as $userid) {
-                $query = $this->db->createQuery();
-                $query->update($this->db->quoteName('#__kunena_user_topics'))
-                    ->set($this->db->quoteName('subscribed') . ' = 0')
-                    ->where($this->db->quoteName('user_id') . ' = ' . $userid);
-                $this->db->setQuery($query);
+        if (empty($cid)) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_PROFILE_NO_USER'), 'error');
+            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
 
-                try {
-                    $this->db->execute();
-                } catch (Exception $e) {
-                    $this->app->enqueueMessage($e->getMessage(), 'error');
+            return;
+        }
 
-                    $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+        foreach ($cid as $userid) {
+            $query = $this->db->createQuery();
+            $query->update($this->db->quoteName('#__kunena_user_topics'))
+                ->set($this->db->quoteName('subscribed') . ' = 0')
+                ->where($this->db->quoteName('user_id') . ' = ' . $userid);
+            $this->db->setQuery($query);
 
-                    return;
-                }
+            try {
+                $this->db->execute();
+            } catch (Exception $e) {
+                $this->app->enqueueMessage($e->getMessage(), 'error');
+
+                $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+
+                return;
             }
         }
 
@@ -979,22 +991,27 @@ class UsersController extends KunenaController
             return;
         }
 
-        if (empty($catids)) {
+        $categories = $catids ? KunenaCategoryHelper::getCategories($catids) : [];
+        $done       = false;
+
+        if (empty($categories)) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_USERS_BATCH_NO_CATEGORIES_SELECTED'), 'error');
             $this->setRedirect(KunenaRoute::_($this->baseurl, false));
 
             return;
         }
 
-        $categories = KunenaCategoryHelper::getCategories($catids);
-
         foreach ($userids as $userid) {
             foreach ($categories as $category) {
-                $category->subscribe(true, $userid);
+                $done = $category->subscribe(true, $userid) || $done;
             }
         }
 
-        $this->app->enqueueMessage(Text::_('COM_KUNENA_USERS_ADD_CATEGORIES_SUBSCRIPTIONS_DONE'), 'success');
+        // Nobody was subscribed (an unknown user or category): the reason is shown, not "done".
+        if ($done) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_USERS_ADD_CATEGORIES_SUBSCRIPTIONS_DONE'), 'success');
+        }
+
         $this->setRedirect(KunenaRoute::_($this->baseurl, false));
     }
 }

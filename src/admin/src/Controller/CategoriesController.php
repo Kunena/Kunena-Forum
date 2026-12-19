@@ -893,6 +893,7 @@ class CategoriesController extends KunenaController
 
         if ($catParent && $task == 'move') {
             $failed = false;
+            $moved  = false;
 
             foreach ($cid as $cat) {
                 // A category cannot become a child of itself or of one of its own descendants.
@@ -934,6 +935,7 @@ class CategoriesController extends KunenaController
 
                     try {
                         $category->save();
+                        $moved = true;
                     } catch (Exception $e) {
                         // The other categories are moved all the same, and the page is the list: the batch stopped half done on an
                         // empty page.
@@ -949,7 +951,7 @@ class CategoriesController extends KunenaController
             // had among its old siblings, the same as one of its new siblings, and the order of the list changed with every save.
             (new TableKunenaCategories($this->db))->reOrder('parentid=' . $this->db->quote(\intval($catParent)));
 
-            if (!$failed) {
+            if ($moved && !$failed) {
                 $this->app->enqueueMessage(Text::_('COM_KUNENA_CATEGORIES_LABEL_BATCH_MOVE_SUCCESS'), 'success');
             }
         }

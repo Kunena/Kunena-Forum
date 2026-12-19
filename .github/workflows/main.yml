@@ -16,13 +16,13 @@ jobs:
       KUNENA_TEST_DB_PASSWORD: root
     services:
       mysql:
-        image: mysql:8.4
+        image: ${{ matrix.database }}
         env:
           MYSQL_ROOT_PASSWORD: root
         ports:
           - 3306:3306
         options: >-
-          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot || mariadb-admin ping -h 127.0.0.1 -proot"
           --health-interval=5s
           --health-timeout=5s
           --health-retries=20
@@ -32,7 +32,17 @@ jobs:
       matrix:
         operating-system: [ubuntu-latest]
         php-versions: ['8.4', '8.5', '8.6']
-    name: PHP ${{ matrix.php-versions }} Test on ${{ matrix.operating-system }}
+        database: ['mysql:8.4']
+        # MariaDB runs the integration tests only: the oldest version which Kunena takes (src/script.php) and the newest one with
+        # long-term support. The other checks do not depend on the database.
+        include:
+          - operating-system: ubuntu-latest
+            php-versions: '8.4'
+            database: 'mariadb:10.6'
+          - operating-system: ubuntu-latest
+            php-versions: '8.4'
+            database: 'mariadb:12.3'
+    name: ${{ startsWith(matrix.database, 'mysql') && format('PHP {0} Test on {1}', matrix.php-versions, matrix.operating-system) || format('Integration tests on {0}', matrix.database) }}
     steps:
     - name: Checkout
       uses: actions/checkout@v7.0.1
@@ -58,7 +68,10 @@ jobs:
         unzip -q "$RUNNER_TEMP/joomla.zip" -d "$joomla"
         bash tests/link-joomla.sh "$joomla"
         echo "KUNENA_TEST_JOOMLA=$joomla" >> "$GITHUB_ENV"
+    - name: Show the version of the database
+      run: php -r 'echo (new mysqli(getenv("KUNENA_TEST_DB_HOST"), getenv("KUNENA_TEST_DB_USER"), getenv("KUNENA_TEST_DB_PASSWORD")))->server_info, PHP_EOL;'
     - name: Unit tests
+      if: ${{ startsWith(matrix.database, 'mysql') }}
       run: vendor/bin/phpunit --testsuite Unit --no-progress --display-deprecations
     - name: Integration tests
       # Also when a unit test fails: both results in one run. A skipped test fails: without its database the suite is skipped.
@@ -66,12 +79,12 @@ jobs:
       run: vendor/bin/phpunit --testsuite Integration --no-progress --fail-on-skipped --display-deprecations
     - name: Check the code style (php-cs-fixer)
       # Also when a test fails. A mistake in the style fails the job; the next step shows where it is.
-      if: ${{ !cancelled() }}
+      if: ${{ !cancelled() && startsWith(matrix.database, 'mysql') }}
       # PHP CS Fixer does not support PHP 8.6 yet and stops there without the option.
       run: |
         vendor/bin/php-cs-fixer fix --dry-run --allow-unsupported-php-version=yes --config=.php-cs-fixer.dist.php --format=checkstyle > $GITHUB_WORKSPACE/php-cs-fixer-report.xml
     - name: Show the code style results in PR
-      if: ${{ !cancelled() }}
+      if: ${{ !cancelled() && startsWith(matrix.database, 'mysql') }}
       continue-on-error: true
       run: cs2pr $GITHUB_WORKSPACE/php-cs-fixer-report.xml --graceful-warnings --colorize
 

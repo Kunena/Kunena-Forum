@@ -1,6 +1,7 @@
 # Integration tests
 
-These tests run on a real MySQL / MariaDB database, like the integration tests of Joomla.
+These tests run on a real MySQL / MariaDB database, like the integration tests of Joomla. The CI runs them on
+MySQL, on the oldest MariaDB which Kunena takes and on the newest one with long-term support (`.github/workflows/main.yml`).
 
 ## The database
 

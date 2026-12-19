@@ -49,6 +49,20 @@ const same = [
 	['a list', '[list]\n[*]one\n[*]two\n[/list]'],
 	['a numbered list', '[list=1]\n[*]one\n[*]two\n[/list]'],
 	['a list with letters', '[list=a]\n[*]one\n[/list]'],
+	['a table', '[table]\n[tr][td]a[/td][td][b]b[/b][/td][/tr]\n[tr][td]c[/td][td][/td][/tr]\n[/table]'],
+	['a table with a heading row', '[table]\n[tr][th]a[/th][th]b[/th][/tr]\n[tr][td]c[/td][td]d[/td][/tr]\n[/table]'],
+	['a table with a heading column', '[table]\n[tr][th]a[/th][td]b[/td][/tr]\n[tr][th]c[/th][td]d[/td][/tr]\n[/table]'],
+	['lines and a list in a cell', '[table]\n[tr][td]one\ntwo[/td][td][list]\n[*]x\n[/list][/td][/tr]\n[/table]'],
+	['a table in a cell', '[table]\n[tr][td][table]\n[tr][td]in[/td][/tr]\n[/table][/td][/tr]\n[/table]'],
+	['text around a table', 'before\n[table]\n[tr][td]a[/td][/tr]\n[/table]\nafter'],
+	['a table which is not closed', '[table][tr][td]a[/td][/tr]'],
+	['a table with cells which are not closed', '[table][tr][td]a[td]b[/tr][/table]'],
+	['a table with text between its rows', '[table]intro[tr][td][b]a[/b][/td][/tr][/table]'],
+	['a table with a heading in the middle', '[table][tr][td]a[/td][th]b[/th][/tr][/table]'],
+	['a table with a parameter', '[table class=x][tr][td]a[/td][/tr][/table]'],
+	['a table without cells', '[table][/table] [table][tr][/tr][/table]'],
+	['a centered table', '[center][table][tr][td]a[/td][/tr][/table][/center]'],
+	['cells without a table', '[td]a[/td] [tr]b[/tr] [th]c[/th]'],
 	['centered text', '[center]middle[/center]'],
 	['right aligned lines', '[right]one\ntwo[/right]'],
 	['text around a quote', 'before\n[quote]in[/quote]\nafter'],
@@ -123,6 +137,26 @@ test('the text before the first item of a list is kept (before the list)', () =>
 test('an e-mail address with a % which is no escape is kept as it is written', () => {
 	// decodeURIComponent() threw: the editor stopped converting, and the edits of the message were lost on submit.
 	assert.equal(roundTrip('[email]a%b@example.org[/email]'), '[email]a%b@example.org[/email]');
+});
+
+test('a table is a table in the editor', () => {
+	assert.equal(
+		bbcodeToHtml('[table]\n [tr][th]a[/th][/tr]\n [tr][td]b[/td][/tr]\n[/table]'),
+		'<table><thead><tr><th><p>a</p></th></tr></thead><tbody><tr><td><p>b</p></td></tr></tbody></table>',
+	);
+	assert.ok(!bbcodeToHtml('[table][tr][td]<img src=x onerror=x()>[/td][/tr][/table]').includes('<img'));
+});
+
+test('a table of the editor becomes BBCode, a joined cell is followed by empty ones', () => {
+	assert.equal(
+		htmlToBbcode('<figure class="table"><table><thead><tr><th>A</th><th>&nbsp;</th></tr></thead><tbody><tr><td><p>1</p><p>2</p></td><td><a href="https://example.org">x</a></td></tr></tbody></table></figure>'),
+		'[table]\n[tr][th]A[/th][th][/th][/tr]\n[tr][td]1\n2[/td][td][url=https://example.org]x[/url][/td][/tr]\n[/table]',
+	);
+	assert.equal(
+		htmlToBbcode('<table><tbody><tr><td colspan="2" rowspan="2">A</td><td>B</td></tr><tr><td>C</td></tr><tr><td>D</td><td>E</td><td>F</td></tr></tbody></table>'),
+		'[table]\n[tr][td]A[/td][td][/td][td]B[/td][/tr]\n[tr][td][/td][td][/td][td]C[/td][/tr]\n[tr][td]D[/td][td]E[/td][td]F[/td][/tr]\n[/table]',
+	);
+	assert.equal(htmlToBbcode('<table><tbody></tbody></table>'), '');
 });
 
 test('Windows line endings are read as line breaks', () => {

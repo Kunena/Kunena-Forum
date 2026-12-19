@@ -17,6 +17,10 @@ sent. A message that is opened and sent without a change of its text is sent exa
 - **New window** in the form of a link writes `target=_blank` ([links in a new window](link-target.md)).
 - A `[code]` block is shown as a code block, and its text stays as written ([code highlighting](code-highlighting.md)).
 - An emoticon is inserted as its code, for example `:D`, and is shown as an image in the message.
+- A table which is pasted (from a web page, Word or Excel) is a table in the editor, and a `[table]` in the message. The buttons of
+  the table add and remove rows and columns. BBCode has no joined cells: the text goes into the first cell, the others stay empty.
+  A `[table]` which the editor cannot show as it is written, for example a centered one, stays in the text.
+- The lists of Word are pasted as lists.
 - Pasting an image into the editor is refused, with a warning: an image is added as an attachment.
 - A tag the editor does not know, for example `[spoiler]` or `[attachment=12]`, stays in the text as it was written.
 

@@ -42,11 +42,14 @@ import {
 	ListProperties,
 	Mention,
 	Paragraph,
+	PasteFromOffice,
 	Plugin,
 	SourceEditing,
 	Strikethrough,
 	Subscript,
 	Superscript,
+	Table,
+	TableToolbar,
 	Underline,
 	Undo,
 } from 'ckeditor5';
@@ -316,6 +319,8 @@ function config(textarea, options) {
 		plugins: [
 			Essentials, Paragraph, Autoformat, Undo, Clipboard, Bold, Italic, Underline, Strikethrough, Subscript, Superscript, FontColor, FontSize,
 			Alignment, List, ListProperties, BlockQuote, CodeBlock, Link, Image, ImageInline, ImageInsertViaUrl, ImageResize, SourceEditing,
+			// The lists of Word are lists, and a pasted table is a table ([table]): they were loose lines.
+			PasteFromOffice, Table, TableToolbar,
 			GeneralHtmlSupport, KunenaBBCode, KunenaTags, KunenaDialogs, KunenaBlockImagePaste,
 			...(mentions ? [Mention, KunenaMention] : []),
 		],
@@ -328,6 +333,8 @@ function config(textarea, options) {
 		codeBlock: { languages: CODE_LANGUAGES },
 		list: { properties: { styles: true, startIndex: false, reversed: false } },
 		image: { insert: { type: 'inline' } },
+		// No button to join cells: BBCode has no joined cells.
+		table: { contentToolbar: ['tableColumn', 'tableRow'] },
 		link: {
 			addTargetToExternalLinks: false,
 			decorators: {

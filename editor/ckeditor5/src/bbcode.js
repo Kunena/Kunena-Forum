@@ -5,7 +5,7 @@
  * it is loaded, and the HTML of the editor back into BBCode when it is saved.
  *
  * The tags which the editor shows as formatted text: b, i, u, s, sub, sup, color, size, left, center, right, justify, quote, code,
- * url, email, img, list and *. Every other tag (spoiler, hide, video, map...) and every tag which is not closed stays in the editor
+ * url, email, img, list, *, table, tr, th and td. Every other tag (spoiler, hide, video, map...) and every tag which is not closed stays in the editor
  * as its text, so it comes back as it was written. The parameters which the editor has no field for (the target of a link, the
  * parameters of an image, the form of a [code] tag, the author of a quote) are kept in data- attributes and written back.
  *
@@ -21,7 +21,7 @@ export const SIZES = { 1: '0.6em', 2: '0.8em', 3: '1em', 4: '1.2em', 5: '1.4em',
 
 const INLINE = { b: 'strong', i: 'i', u: 'u', s: 's', sub: 'sub', sup: 'sup' };
 const ALIGN = { left: 'left', center: 'center', right: 'right', justify: 'justify' };
-const KNOWN = new Set(['b', 'i', 'u', 's', 'sub', 'sup', 'color', 'size', 'left', 'center', 'right', 'justify', 'quote', 'code', 'url', 'email', 'img', 'list', '*']);
+const KNOWN = new Set(['b', 'i', 'u', 's', 'sub', 'sup', 'color', 'size', 'left', 'center', 'right', 'justify', 'quote', 'code', 'url', 'email', 'img', 'list', '*', 'table', 'tr', 'th', 'td']);
 
 export function escapeHtml(text) {
 	return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -146,19 +146,54 @@ function parse(tokens) {
 	return unclosed(root);
 }
 
+/** The rows of a table, or the cells of a row: without the white space between them, null when there is anything else. */
+function parts(node, tags) {
+	const found = node.children.filter((child) => child.text === undefined || child.text.trim() !== '');
+
+	return found.length && found.every((child) => tags.includes(child.tag) && child.closed && !child.param) ? found : null;
+}
+
 /**
- * The tags which were not closed are text again: their opening tag, then their children.
+ * The rows of a table (lists of cells) and the number of its heading rows, or null when the editor cannot show the table as it is
+ * written: a tag which is not closed, a parameter, text between the cells, a heading in the middle. Such a table stays text.
  */
-function unclosed(node) {
+function tableOf(node) {
+	const rows = node.param ? null : parts(node, ['tr'])?.map((row) => parts(row, ['th', 'td']));
+
+	if (!rows || rows.includes(null)) {
+		return null;
+	}
+
+	const isHead = (cell) => cell.tag === 'th';
+	const firstBody = rows.findIndex((cells) => !cells.every(isHead));
+	const headings = firstBody < 0 ? rows.length : firstBody;
+	const body = rows.slice(headings);
+	// The heading columns of the editor: the same number of first cells in every row.
+	const columns = body.length ? body[0].findIndex((cell) => !isHead(cell)) : 0;
+
+	return body.every((cells) => cells.every((cell, index) => isHead(cell) === index < columns)) ? { rows, headings } : null;
+}
+
+const TABLE_PARTS = { tr: 'table', th: 'tr', td: 'tr' };
+
+/**
+ * The tags which were not closed are text again: their opening tag, then their children. So are the tags of a table which the editor
+ * cannot show (an aligned one too: a table of the editor has no alignment), and cells without a table.
+ */
+function unclosed(node, aligned = false) {
 	const children = [];
 
 	for (const child of node.children) {
+		const inAlign = aligned || ALIGN[child.tag] !== undefined;
+
 		if (child.text !== undefined) {
 			children.push(child);
+		} else if (child.closed && (child.tag === 'table' ? aligned || !tableOf(child) : TABLE_PARTS[child.tag] && TABLE_PARTS[child.tag] !== node.tag)) {
+			children.push({ text: child.raw }, ...unclosed({ ...child, tag: '' }, aligned).children, { text: child.closeRaw });
 		} else if (child.closed || child.tag === '*') {
-			children.push(unclosed(child));
+			children.push(unclosed(child, inAlign));
 		} else {
-			children.push({ text: child.raw }, ...unclosed(child).children);
+			children.push({ text: child.raw }, ...unclosed({ ...child, tag: '' }, aligned).children);
 		}
 	}
 
@@ -293,7 +328,7 @@ function blocksHtml(nodes, options, align = '') {
 			continue;
 		}
 
-		if (['quote', 'code', 'list', ...Object.keys(ALIGN)].includes(node.tag)) {
+		if (['quote', 'code', 'list', 'table', ...Object.keys(ALIGN)].includes(node.tag)) {
 			flush(false);
 			html += blockHtml(node, options, align);
 			afterBlock = true;
@@ -339,6 +374,14 @@ function blockHtml(node, options, align) {
 		const introHtml = intro.some((child) => child.text === undefined || child.text.trim() !== '') ? blocksHtml(trimBreaks(intro), options) : '';
 
 		return `${introHtml}<${tag}${style}>${items.map((item) => `<li>${blocksHtml(trimBreaks(item.children), options) || '<p>&nbsp;</p>'}</li>`).join('')}</${tag}>`;
+	}
+
+	if (node.tag === 'table') {
+		const { rows, headings } = tableOf(node);
+		const rowHtml = (cells) => `<tr>${cells.map((cell) => `<${cell.tag}>${blocksHtml(trimBreaks(cell.children), options) || '<p>&nbsp;</p>'}</${cell.tag}>`).join('')}</tr>`;
+		const part = (name, list) => (list.length ? `<${name}>${list.map(rowHtml).join('')}</${name}>` : '');
+
+		return `<table>${part('thead', rows.slice(0, headings))}${part('tbody', rows.slice(headings))}</table>`;
 	}
 
 	// left, center, right, justify: the paragraphs inside are aligned.
@@ -623,9 +666,45 @@ function blockBbcode(node) {
 
 			return { text: `[list${type ? '=' + type : ''}]\n${items.join('\n')}\n[/list]` };
 		}
+		case 'table':
+			return { text: tableBbcode(node) };
 		default:
 			return { text: blocksBbcode(node.children) };
 	}
+}
+
+/**
+ * The BBCode of a table. BBCode has no joined cells: the text is in the first one, the others are empty, so the columns stay in line.
+ */
+function tableBbcode(table) {
+	const rows = table.children
+		.flatMap((child) => (['thead', 'tbody', 'tfoot'].includes(child.name) ? child.children : [child]))
+		.filter((child) => child.name === 'tr');
+	const grid = rows.map(() => []);
+
+	rows.forEach((row, y) => {
+		let x = 0;
+
+		for (const cell of row.children.filter((child) => child.name === 'td' || child.name === 'th')) {
+			while (grid[y][x] !== undefined) {
+				x++;
+			}
+
+			const text = blocksBbcode(cell.children);
+			const width = Math.max(1, parseInt(cell.attrs.colspan, 10) || 1);
+			const height = Math.max(1, parseInt(cell.attrs.rowspan, 10) || 1);
+
+			for (let dy = 0; dy < height && y + dy < rows.length; dy++) {
+				for (let dx = 0; dx < width; dx++) {
+					grid[y + dy][x + dx] = `[${cell.name}]${dx || dy || text.trim() === '' ? '' : text}[/${cell.name}]`;
+				}
+			}
+		}
+	});
+
+	const lines = grid.filter((cells) => cells.length).map((cells) => `[tr]${Array.from(cells, (cell) => cell ?? '[td][/td]').join('')}[/tr]`);
+
+	return lines.length ? `[table]\n${lines.join('\n')}\n[/table]` : '';
 }
 
 /**

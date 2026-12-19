@@ -4509,6 +4509,12 @@ class TopicController extends KunenaController
         }
 
         $iconset = (string) $category->iconset;
+        /**
+         * A file in the folder of Joomla, not an address; the name of the set is checked below, before the file is read (for the
+         * taint analysis of Psalm).
+         * @psalm-taint-escape url_component
+         * @psalm-taint-escape url_path
+         */
         $xmlfile = JPATH_ROOT . '/media/kunena/topic_icons/' . $iconset . '/topicicons.xml';
 
         // As KunenaTemplate::getTopicIcon() shows them: without a set of its own, the default one.
@@ -4593,6 +4599,11 @@ class TopicController extends KunenaController
         // The titles of the icons are in the language files of the templates, which a task does not load.
         $template->loadLanguage();
 
+        /**
+         * A file in the folder of Joomla, not an address; the name of the set is checked above (for the taint analysis of Psalm).
+         * @psalm-taint-escape url_component
+         * @psalm-taint-escape url_path
+         */
         $xmlfile = JPATH_ROOT . '/media/kunena/topic_icons/' . $categoryIconset . '/topicicons.xml';
 
         if (is_file($xmlfile)) {

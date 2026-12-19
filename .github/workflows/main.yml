@@ -2,12 +2,14 @@ name: CI
 
 on: [push, pull_request]
 
+env:
+  # The Joomla whose framework the tests and Psalm use: the minimum version of Kunena (src/script.php).
+  JOOMLA_VERSION: '6.2.2'
+
 jobs:
   run:    
     runs-on: ${{ matrix.operating-system }}
     env:
-      # The Joomla whose framework the tests use: the minimum version of Kunena (src/script.php).
-      JOOMLA_VERSION: '6.2.2'
       KUNENA_TEST_DB_HOST: 127.0.0.1
       KUNENA_TEST_DB_NAME: kunena_phpunit
       KUNENA_TEST_DB_USER: root
@@ -72,3 +74,36 @@ jobs:
       if: ${{ !cancelled() }}
       continue-on-error: true
       run: cs2pr $GITHUB_WORKSPACE/php-cs-fixer-report.xml --graceful-warnings --colorize
+
+  analyse:
+    runs-on: ubuntu-latest
+    name: Static analysis and security
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7.0.1
+    - name: Install PHP
+      # One version: Psalm and phpcs give the same result on each of them. The versions of PHP are tested above.
+      uses: shivammathur/setup-php@v2
+      with:
+        php-version: '8.4'
+        extensions: intl, fileinfo, mbstring, mysqli, gd, zip, dom, simplexml
+        coverage: none
+    - name: Composer Install
+      run: composer install --no-progress --no-interaction --optimize-autoloader
+    - name: Packages with a known vulnerability (composer audit)
+      # It can fail without a change of Kunena: when a vulnerability becomes known. An abandoned package is only reported.
+      run: composer audit --locked --abandoned=report
+    - name: Code style (phpcs)
+      if: ${{ !cancelled() }}
+      run: vendor/bin/phpcs -q
+    - name: Unpack Joomla and link Kunena into it
+      # For Psalm, which reads the classes of Joomla.
+      if: ${{ !cancelled() }}
+      run: |
+        curl -fsSL --retry 3 -o "$RUNNER_TEMP/joomla.zip" "https://github.com/joomla/joomla-cms/releases/download/$JOOMLA_VERSION/Joomla_$JOOMLA_VERSION-Stable-Full_Package.zip"
+        unzip -q "$RUNNER_TEMP/joomla.zip" -d "$RUNNER_TEMP/joomla"
+        bash tests/link-joomla.sh "$RUNNER_TEMP/joomla"
+        echo "KUNENA_TEST_JOOMLA=$RUNNER_TEMP/joomla" >> "$GITHUB_ENV"
+    - name: Static and taint analysis (Psalm)
+      if: ${{ !cancelled() }}
+      run: vendor/bin/psalm --no-progress --output-format=github

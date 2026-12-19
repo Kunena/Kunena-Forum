@@ -44,7 +44,7 @@ $paths  = [
     'JPATH_PUBLIC'             => $joomlaRoot,
     'JPATH_ADMINISTRATOR'      => $joomlaRoot . '/administrator',
     'JPATH_API'                => $joomlaRoot . '/api',
-    'JPATH_CACHE'              => $joomlaRoot . '/cache',
+    'JPATH_CACHE'              => $joomlaRoot . '/administrator/cache',
     'JPATH_COMPONENT'          => $kunena . '/site',
     'JPATH_CONFIGURATION'      => $joomlaRoot,
     'JPATH_INSTALLATION'       => $joomlaRoot . '/installation',
@@ -67,6 +67,13 @@ foreach ($paths as $name => $path) {
 }
 
 $map = $joomlaRoot . '/administrator/cache/autoload_psr4.php';
+
+// A Joomla which has only been unpacked (the CI) does not have the list yet: Joomla makes it, as for the unit tests.
+if (!is_file($map) && is_file($joomlaRoot . '/libraries/namespacemap.php')) {
+    require_once $joomlaRoot . '/libraries/namespacemap.php';
+
+    (new \JNamespacePsr4Map())->create();
+}
 
 if (is_file($map) && $loader instanceof ClassLoader) {
     foreach ((array) require $map as $namespace => $folders) {

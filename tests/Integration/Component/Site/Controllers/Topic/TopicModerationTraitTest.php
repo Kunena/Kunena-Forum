@@ -1,0 +1,505 @@
+<?php
+
+/**
+ * Kunena Component
+ *
+ * @package         Kunena.Tests
+ *
+ * @copyright       Copyright (C) 2008 - @currentyear@ Kunena Team. All rights reserved.
+ * @license         https://www.gnu.org/copyleft/gpl.html GNU/GPL
+ * @link            https://www.kunena.org
+ **/
+
+namespace Kunena\Tests\Integration\Component\Site\Controllers\Topic;
+
+use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
+use Kunena\Forum\Libraries\Log\KunenaLog;
+use Kunena\Forum\Libraries\Template\KunenaTemplate;
+use Kunena\Forum\Site\Controllers\TopicController;
+use Kunena\Tests\Integration\Component\ControllerTestCase;
+use ReflectionProperty;
+
+/**
+ * The tasks of the moderators with a topic or a message (TopicModerationTrait), in the database: who may not do them changes
+ * nothing, only the chosen topic or message is changed, and the moderation log has an entry for what was done only.
+ */
+class TopicModerationTraitTest extends ControllerTestCase
+{
+    private const ADMIN = 10;
+
+    /**
+     * Moderates CATEGORY and OTHER_CATEGORY.
+     */
+    private const MODERATOR = 11;
+
+    /**
+     * Moderates OTHER_CATEGORY only.
+     */
+    private const OTHER_MODERATOR = 12;
+
+    /**
+     * Moderates CATEGORY, and is banned.
+     */
+    private const BANNED_MODERATOR = 13;
+
+    private const AUTHOR = 20;
+
+    private const MEMBER = 21;
+
+    /**
+     * The topic of the author, with three posts (FIRST, REPLY, LAST) and one which waits for approval. It has a poll.
+     */
+    private const TOPIC = 1;
+
+    private const FIRST = 1;
+
+    private const REPLY = 2;
+
+    private const LAST = 3;
+
+    private const WAITING = 4;
+
+    /**
+     * A topic with two posts (5, 6) in the same category. It has a poll.
+     */
+    private const OTHER_TOPIC = 2;
+
+    /**
+     * A topic with one post (7) in the category which only its moderators read.
+     */
+    private const CLOSED_TOPIC = 3;
+
+    protected array $settings = ['logModeration' => 1];
+
+    protected function controller(): string
+    {
+        return TopicController::class;
+    }
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $template = $this->createStub(KunenaTemplate::class);
+        $template->method('getUserTopicIcons')->willReturn([KunenaTopic::ICON_SOLVED => (object) ['id' => KunenaTopic::ICON_SOLVED]]);
+        $this->replace(KunenaTemplate::class, '_instances', ['agora' => $template]);
+        // The entries are written at the end of the request: the test reads them before.
+        $this->replace(KunenaLog::class, 'entries', []);
+        $this->replace(KunenaLog::class, 'flushRegistered', true);
+
+        foreach ([self::ADMIN, self::MODERATOR, self::OTHER_MODERATOR, self::AUTHOR, self::MEMBER] as $id) {
+            $this->user($id);
+        }
+
+        $this->user(self::BANNED_MODERATOR, ['banned' => '9999-12-31 23:59:59']);
+
+        foreach ([[self::ADMIN, 0, 2], [self::MODERATOR, self::CATEGORY, 1], [self::MODERATOR, self::OTHER_CATEGORY, 1], [self::OTHER_MODERATOR, self::OTHER_CATEGORY, 1], [self::BANNED_MODERATOR, self::CATEGORY, 1]] as [$userid, $category, $role]) {
+            $this->insertRow('#__kunena_user_categories', ['user_id' => $userid, 'category_id' => $category, 'role' => $role, 'params' => '']);
+        }
+
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_categories SET numTopics = 2, numPosts = 5 WHERE id = ' . self::CATEGORY)->execute();
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_categories SET numTopics = 1, numPosts = 1 WHERE id = ' . self::CLOSED_CATEGORY)->execute();
+
+        $this->topic(self::TOPIC, self::CATEGORY, [self::FIRST => self::AUTHOR, self::REPLY => self::MEMBER, self::LAST => self::MEMBER], 1);
+        $this->message(self::WAITING, self::TOPIC, self::CATEGORY, self::MEMBER, 1);
+        $this->topic(self::OTHER_TOPIC, self::CATEGORY, [5 => self::MEMBER, 6 => self::MEMBER], 2);
+        $this->topic(self::CLOSED_TOPIC, self::CLOSED_CATEGORY, [7 => self::ADMIN]);
+
+        foreach ([1 => self::TOPIC, 2 => self::OTHER_TOPIC] as $poll => $topic) {
+            $this->insertRow('#__kunena_polls', ['id' => $poll, 'title' => "Poll $poll", 'threadid' => $topic, 'polltimetolive' => '1000-01-01 00:00:00']);
+            $this->insertRow('#__kunena_polls_options', ['id' => $poll, 'pollid' => $poll, 'text' => 'Yes', 'votes' => 1]);
+            $this->insertRow('#__kunena_polls_users', ['pollid' => $poll, 'userid' => self::MEMBER, 'votes' => 1, 'lasttime' => '2026-01-01 00:00:00', 'lastvote' => $poll]);
+        }
+    }
+
+    private function message(int $id, int $topic, int $category, int $userid, int $hold = 0): void
+    {
+        // The subscribers were told about it already: the approval sends no mail.
+        $this->insertRow('#__kunena_messages', [
+            'id'   => $id, 'parent' => 0, 'thread' => $topic, 'catid' => $category, 'userid' => $userid, 'name' => "Name $userid", 'subject' => "Topic $topic",
+            'time' => 1000 + $id, 'hold' => $hold, 'ip' => '', 'notified' => 1,
+        ]);
+        $this->insertRow('#__kunena_messages_text', ['mesid' => $id, 'message' => "Message $id"]);
+    }
+
+    /**
+     * A topic with its posts (message => user).
+     */
+    private function topic(int $id, int $category, array $posts, int $poll = 0): void
+    {
+        $first = array_key_first($posts);
+        $last  = array_key_last($posts);
+
+        $this->insertRow('#__kunena_topics', [
+            'id'            => $id, 'category_id' => $category, 'subject' => "Topic $id", 'hold' => 0, 'posts' => \count($posts), 'poll_id' => $poll, 'language' => '*',
+            'first_post_id' => $first, 'first_post_time' => 1000 + $first, 'first_post_userid' => $posts[$first],
+            'last_post_id'  => $last, 'last_post_time' => 1000 + $last, 'last_post_userid' => $posts[$last],
+        ]);
+
+        foreach ($posts as $message => $userid) {
+            $this->message($message, $id, $category, $userid);
+        }
+    }
+
+    private function task(string $task, int $userid, array $request, ?string $token = null): void
+    {
+        $this->runTask($task, $userid, $request, $token ?? ($task === 'move' ? 'post' : 'get'), 'site');
+    }
+
+    /**
+     * All that the tasks change.
+     */
+    private function state(): array
+    {
+        return array_map(
+            fn ($table) => $this->fetchAll("SELECT * FROM #__kunena_$table ORDER BY 1, 2"),
+            ['topics', 'messages', 'messages_text', 'categories', 'polls_options', 'polls_users']
+        );
+    }
+
+    /**
+     * The operations of the moderation log.
+     */
+    private function logged(): array
+    {
+        return array_map(static fn ($entry) => $entry->getData()['operation'], (new ReflectionProperty(KunenaLog::class, 'entries'))->getValue());
+    }
+
+    private function holds(): array
+    {
+        return $this->column('#__kunena_messages', 'hold');
+    }
+
+    private function threads(): array
+    {
+        return $this->column('#__kunena_messages', 'thread');
+    }
+
+    /**
+     * Every task with a request which a moderator may do (an administrator for "permdelete").
+     */
+    private static function requests(): array
+    {
+        $topic   = ['id' => self::TOPIC, 'catid' => self::CATEGORY];
+        $message = $topic + ['mesid' => self::REPLY];
+
+        return [
+            ['sticky', $topic],
+            ['unsticky', $topic],
+            ['lock', $topic],
+            ['unlock', $topic],
+            ['delete', $topic],
+            ['delete', $message],
+            ['undelete', $topic],
+            ['undelete', $message],
+            ['permdelete', $topic],
+            ['permdelete', $message],
+            ['approve', $topic],
+            ['approve', $topic + ['mesid' => self::WAITING]],
+            ['solved', $topic],
+            ['answer', $message],
+            ['resetvotes', $topic],
+            ['reportspam', $message],
+            ['move', $topic + ['targetcategory' => self::OTHER_CATEGORY]],
+            ['move', $message + ['targetcategory' => self::OTHER_CATEGORY]],
+        ];
+    }
+
+    public function testNoTaskRunsWithoutItsToken(): void
+    {
+        $before = $this->state();
+
+        foreach (self::requests() as [$task, $request]) {
+            foreach (['', 'wrong', $task === 'move' ? 'get' : 'post'] as $token) {
+                $this->task($task, self::ADMIN, $request, $token);
+
+                $this->assertOnlyMessage('COM_KUNENA_ERROR_TOKEN', 'error');
+                $this->assertSame($before, $this->state(), "$task, token: $token");
+            }
+        }
+
+        $this->assertSame([], $this->logged());
+    }
+
+    /**
+     * A guest, a member, a moderator of another category and a banned moderator: nothing is changed, and an error is shown.
+     */
+    public function testWhoDoesNotModerateTheCategoryChangesNothing(): void
+    {
+        $before = $this->state();
+
+        foreach ([0, self::MEMBER, self::OTHER_MODERATOR, self::BANNED_MODERATOR] as $userid) {
+            foreach (self::requests() as [$task, $request]) {
+                $this->task($task, $userid, $request);
+
+                $what = "$task by $userid " . json_encode($request);
+                $this->assertSame(['error'], array_column($this->messages, 1), $what);
+                $this->assertSame($before, $this->state(), $what);
+            }
+        }
+
+        $this->assertSame([], $this->logged());
+    }
+
+    /**
+     * Not the first topic, nor a topic of the category, is taken for a number which is no topic or message.
+     */
+    public function testAnUnknownTopicOrMessageChangesNothing(): void
+    {
+        $before = $this->state();
+
+        foreach (self::requests() as [$task, $request]) {
+            foreach ([['id' => 0, 'mesid' => 0], ['id' => 99999999, 'mesid' => 0], ['id' => self::TOPIC, 'mesid' => 99999999]] as $ids) {
+                if ($ids['mesid'] && !\in_array($task, ['delete', 'undelete', 'permdelete', 'approve', 'answer', 'reportspam', 'move'], true)) {
+                    // The tasks of a topic do not read the number of a message.
+                    continue;
+                }
+
+                $this->task($task, self::ADMIN, $ids + $request);
+
+                $what = $task . ' ' . json_encode($ids);
+                $this->assertNotContains('success', array_column($this->messages, 1), $what);
+                $this->assertSame($before, $this->state(), $what);
+            }
+        }
+
+        $this->assertSame([], $this->logged());
+    }
+
+    public function testStickyAndLockAreOfTheChosenTopicOnly(): void
+    {
+        foreach (['sticky' => ['ordering', 1], 'unsticky' => ['ordering', 0], 'lock' => ['locked', 1], 'unlock' => ['locked', 0]] as $task => [$column, $value]) {
+            $this->task($task, self::MODERATOR, ['id' => self::TOPIC]);
+
+            $this->assertSame(['success'], array_column($this->messages, 1), $task);
+            $this->assertSame([self::TOPIC => $value, self::OTHER_TOPIC => 0, self::CLOSED_TOPIC => 0], $this->column('#__kunena_topics', $column), $task);
+        }
+
+        $this->assertSame([KunenaLog::LOG_TOPIC_STICKY, KunenaLog::LOG_TOPIC_UNSTICKY, KunenaLog::LOG_TOPIC_LOCK, KunenaLog::LOG_TOPIC_UNLOCK], $this->logged());
+    }
+
+    /**
+     * The topic goes to the trash with its published posts, and comes back with them: the one which waited for approval still does.
+     */
+    public function testATopicGoesToTheTrashAndComesBack(): void
+    {
+        $before = $this->holds();
+
+        $this->task('delete', self::MODERATOR, ['id' => self::TOPIC]);
+
+        $this->assertOnlyMessage('COM_KUNENA_TOPIC_SUCCESS_DELETE', 'success');
+        $this->assertGreaterThanOrEqual(2, $this->column('#__kunena_topics', 'hold')[self::TOPIC]);
+        $this->assertSame([5 => 0, 6 => 0, 7 => 0], \array_slice($this->holds(), 4, null, true));
+        $this->assertSame([self::CATEGORY => 1, self::OTHER_CATEGORY => 0, self::CLOSED_CATEGORY => 1], $this->column('#__kunena_categories', 'numTopics', 'parentid > 0'));
+        $this->assertSame([self::CATEGORY => 2, self::OTHER_CATEGORY => 0, self::CLOSED_CATEGORY => 1], $this->column('#__kunena_categories', 'numPosts', 'parentid > 0'));
+
+        $this->task('undelete', self::ADMIN, ['id' => self::TOPIC]);
+
+        $this->assertOnlyMessage('COM_KUNENA_TOPIC_SUCCESS_UNDELETE', 'success');
+        $this->assertSame($before, $this->holds());
+        $this->assertSame([self::TOPIC => 0, self::OTHER_TOPIC => 0, self::CLOSED_TOPIC => 0], $this->column('#__kunena_topics', 'hold'));
+        $this->assertSame(2, $this->column('#__kunena_categories', 'numTopics')[self::CATEGORY]);
+        $this->assertSame(5, $this->column('#__kunena_categories', 'numPosts')[self::CATEGORY]);
+        $this->assertSame([KunenaLog::LOG_TOPIC_DELETE, KunenaLog::LOG_TOPIC_UNDELETE], $this->logged());
+    }
+
+    /**
+     * With the number of a message only that message is deleted, also when the request names a topic.
+     */
+    public function testOnlyTheChosenMessageGoesToTheTrash(): void
+    {
+        $request = ['id' => self::OTHER_TOPIC, 'mesid' => self::LAST];
+        $before  = $this->holds();
+
+        $this->task('delete', self::MODERATOR, $request);
+
+        $this->assertOnlyMessage('COM_KUNENA_POST_SUCCESS_DELETE', 'success');
+        $this->assertSame([self::LAST => 2] + $before, $this->sorted($this->holds(), self::LAST));
+        $this->assertSame([self::TOPIC => 2, self::OTHER_TOPIC => 2, self::CLOSED_TOPIC => 1], $this->column('#__kunena_topics', 'posts'));
+        $this->assertSame(self::REPLY, $this->column('#__kunena_topics', 'last_post_id')[self::TOPIC]);
+
+        $this->task('undelete', self::ADMIN, $request);
+
+        $this->assertOnlyMessage('COM_KUNENA_POST_SUCCESS_UNDELETE', 'success');
+        $this->assertSame($before, $this->holds());
+        $this->assertSame([self::TOPIC => 3, self::OTHER_TOPIC => 2, self::CLOSED_TOPIC => 1], $this->column('#__kunena_topics', 'posts'));
+    }
+
+    /**
+     * The list with one key first (assertSame() compares the order of the keys too).
+     */
+    private function sorted(array $values, int $first): array
+    {
+        return [$first => $values[$first]] + $values;
+    }
+
+    /**
+     * What is deleted for good is the work of an administrator, and of the moderators when the option lets them.
+     */
+    public function testAModeratorDeletesNothingForGoodWithoutTheOption(): void
+    {
+        $before = $this->state();
+
+        foreach ([[], ['mesid' => self::REPLY]] as $message) {
+            $this->task('permdelete', self::MODERATOR, ['id' => self::TOPIC] + $message);
+
+            $this->assertOnlyMessage('COM_KUNENA_POST_ERROR_DELETE_REPLY_AFTER', 'error');
+            $this->assertSame($before, $this->state());
+        }
+
+        $this->assertSame([], $this->logged());
+    }
+
+    public function testOnlyTheChosenMessageAndThenTheChosenTopicAreDeletedForGood(): void
+    {
+        $this->task('permdelete', self::ADMIN, ['id' => self::OTHER_TOPIC, 'mesid' => self::REPLY]);
+
+        $this->assertOnlyMessage('COM_KUNENA_POST_SUCCESS_DELETE', 'success');
+        $this->assertSame([1, 3, 4, 5, 6, 7], array_keys($this->threads()));
+        $this->assertSame([self::TOPIC => 2, self::OTHER_TOPIC => 2, self::CLOSED_TOPIC => 1], $this->column('#__kunena_topics', 'posts'));
+
+        $this->task('permdelete', self::ADMIN, ['id' => self::TOPIC]);
+
+        $this->assertOnlyMessage('COM_KUNENA_TOPIC_SUCCESS_DELETE', 'success');
+        $this->assertSame([5 => self::OTHER_TOPIC, 6 => self::OTHER_TOPIC, 7 => self::CLOSED_TOPIC], $this->threads());
+        $this->assertSame([5, 6, 7], array_map('intval', array_column($this->fetchAll('SELECT mesid FROM #__kunena_messages_text ORDER BY mesid'), 'mesid')));
+        $this->assertSame([self::OTHER_TOPIC => 2, self::CLOSED_TOPIC => 1], $this->column('#__kunena_topics', 'posts'));
+        $this->assertSame([2 => 2], $this->column('#__kunena_polls', 'threadid'), 'The poll of the other topic stays.');
+        $this->assertSame(1, $this->column('#__kunena_categories', 'numTopics')[self::CATEGORY]);
+        $this->assertSame(2, $this->column('#__kunena_categories', 'numPosts')[self::CATEGORY]);
+        $this->assertSame([KunenaLog::LOG_POST_DESTROY, KunenaLog::LOG_TOPIC_DESTROY], $this->logged());
+    }
+
+    public function testOnlyTheChosenMessageIsApproved(): void
+    {
+        $this->message(8, self::TOPIC, self::CATEGORY, self::MEMBER, 1);
+
+        $this->task('approve', self::MODERATOR, ['id' => self::TOPIC, 'mesid' => self::WAITING]);
+
+        $this->assertOnlyMessage('COM_KUNENA_MODERATE_APPROVE_SUCCESS', 'success');
+        $this->assertSame([1 => 0, 2 => 0, 3 => 0, 4 => 0, 5 => 0, 6 => 0, 7 => 0, 8 => 1], $this->holds());
+        $this->assertSame(4, $this->column('#__kunena_topics', 'posts')[self::TOPIC]);
+
+        // Once more: it does not wait any more.
+        $before = $this->state();
+        $this->task('approve', self::MODERATOR, ['id' => self::TOPIC, 'mesid' => self::WAITING]);
+
+        $this->assertOnlyMessage('COM_KUNENA_MODERATE_APPROVE_NOT_WAITING', 'notice');
+        $this->assertSame($before, $this->state());
+        $this->assertSame([KunenaLog::LOG_POST_APPROVE], $this->logged());
+    }
+
+    public function testATopicMovesWithAllItsMessagesAndNoOthers(): void
+    {
+        $this->task('move', self::MODERATOR, ['id' => self::TOPIC, 'targetcategory' => self::OTHER_CATEGORY]);
+
+        $this->assertOnlyMessage('COM_KUNENA_ACTION_TOPIC_SUCCESS_MOVE', 'success');
+        $this->assertSame([self::TOPIC => self::OTHER_CATEGORY, self::OTHER_TOPIC => self::CATEGORY, self::CLOSED_TOPIC => self::CLOSED_CATEGORY], $this->column('#__kunena_topics', 'category_id'));
+        $this->assertSame([1 => 3, 2 => 3, 3 => 3, 4 => 3, 5 => 2, 6 => 2, 7 => 4], $this->column('#__kunena_messages', 'catid'));
+        $this->assertSame([self::CATEGORY => 1, self::OTHER_CATEGORY => 1, self::CLOSED_CATEGORY => 1], $this->column('#__kunena_categories', 'numTopics', 'parentid > 0'));
+        $this->assertSame([KunenaLog::LOG_TOPIC_MODERATE], $this->logged());
+    }
+
+    /**
+     * A moderator moves nothing to where they may not read or write: the posts would be out of their hands.
+     */
+    public function testATopicIsNotMovedWhereTheModeratorMayNotWrite(): void
+    {
+        $this->insertRow('#__kunena_categories', ['id' => 5, 'parentid' => self::SECTION, 'name' => 'Locked', 'alias' => '5-locked', 'locked' => 1] + self::category());
+        $before = $this->state();
+
+        $targets = [
+            'a category which they may not read' => ['targetcategory' => self::CLOSED_CATEGORY],
+            'a topic which they may not read'    => ['targettopic' => self::CLOSED_TOPIC],
+            'a locked category'                  => ['targetcategory' => 5],
+            'a category which is not there'      => ['targetcategory' => 99999999],
+            'a topic which is not there'         => ['targettopic' => 99999999],
+            'no category'                        => [],
+        ];
+
+        foreach ($targets as $what => $target) {
+            foreach ([[], ['mesid' => self::REPLY]] as $message) {
+                $this->task('move', self::MODERATOR, ['id' => self::TOPIC] + $message + $target);
+
+                $this->assertSame(['error'], array_column($this->messages, 1), $what);
+                $this->assertSame($before, $this->state(), $what);
+            }
+        }
+
+        $this->assertSame([], $this->logged());
+    }
+
+    /**
+     * One message, or it and the newer ones, go to another topic; without a chosen topic nothing is split off.
+     */
+    public function testTheChosenMessageMovesAloneOrWithTheNewerOnes(): void
+    {
+        $before = $this->state();
+
+        $this->task('move', self::MODERATOR, ['id' => self::TOPIC, 'mesid' => self::REPLY, 'targettopic' => -2, 'targetcategory' => self::OTHER_CATEGORY]);
+        $this->assertOnlyMessage('COM_KUNENA_MODERATION_NOTHING_CHANGED', 'notice');
+
+        $this->task('move', self::MODERATOR, ['id' => self::TOPIC, 'mesid' => self::REPLY, 'targettopic' => -1, 'targetid' => 0]);
+        $this->assertOnlyMessage('COM_KUNENA_MODERATION_NO_TARGET_ID', 'notice');
+        $this->assertSame($before, $this->state());
+
+        $this->task('move', self::MODERATOR, ['id' => self::TOPIC, 'mesid' => self::REPLY, 'targettopic' => -1, 'targetid' => self::OTHER_TOPIC, 'mode' => 'selected']);
+
+        $this->assertSame([1 => 1, 2 => 2, 3 => 1, 4 => 1, 5 => 2, 6 => 2, 7 => 3], $this->threads());
+        $this->assertSame([self::TOPIC => 2, self::OTHER_TOPIC => 3, self::CLOSED_TOPIC => 1], $this->column('#__kunena_topics', 'posts'));
+
+        $this->task('move', self::MODERATOR, ['id' => self::TOPIC, 'mesid' => self::LAST, 'targettopic' => self::OTHER_TOPIC, 'mode' => 'newer']);
+
+        $this->assertSame([1 => 1, 2 => 2, 3 => 2, 4 => 2, 5 => 2, 6 => 2, 7 => 3], $this->threads());
+        $this->assertSame([self::TOPIC => 1, self::OTHER_TOPIC => 4, self::CLOSED_TOPIC => 1], $this->column('#__kunena_topics', 'posts'));
+        $this->assertSame([KunenaLog::LOG_POST_MODERATE, KunenaLog::LOG_POST_MODERATE], $this->logged());
+    }
+
+    public function testOnlyTheVotesOfThePollOfTheTopicAreReset(): void
+    {
+        // The shadow of a moved topic keeps the poll: its votes are not reset through it.
+        $this->insertRow('#__kunena_topics', ['id' => 9, 'category_id' => self::OTHER_CATEGORY, 'subject' => 'Shadow', 'moved_id' => self::TOPIC, 'poll_id' => 1]);
+        $before = $this->state();
+
+        $this->task('resetvotes', self::OTHER_MODERATOR, ['id' => 9]);
+
+        $this->assertOnlyMessage('COM_KUNENA_NO_ACCESS', 'error');
+        $this->assertSame($before, $this->state());
+
+        $this->task('resetvotes', self::MODERATOR, ['id' => self::TOPIC]);
+
+        $this->assertOnlyMessage('COM_KUNENA_TOPIC_VOTE_RESET_SUCCESS', 'success');
+        $this->assertSame([1 => 0, 2 => 1], $this->column('#__kunena_polls_options', 'votes'));
+        $this->assertSame([2 => self::MEMBER], $this->column('#__kunena_polls_users', 'userid', '1', 'pollid'));
+    }
+
+    /**
+     * The author of the topic accepts an answer and takes it back; a moderator does it too, the author of the answer does not.
+     */
+    public function testTheAnswerOfTheTopicIsChosenByItsAuthor(): void
+    {
+        $answer = fn (): array => $this->fetchAll('SELECT answer_id, icon_id FROM #__kunena_topics WHERE id = ' . self::TOPIC)[0];
+
+        $this->task('answer', self::AUTHOR, ['mesid' => self::REPLY]);
+        $this->assertEquals(['answer_id' => self::REPLY, 'icon_id' => KunenaTopic::ICON_SOLVED], $answer());
+
+        $this->task('answer', self::MEMBER, ['mesid' => self::LAST]);
+        $this->assertOnlyMessage('COM_KUNENA_NO_ACCESS', 'error');
+        $this->assertEquals(['answer_id' => self::REPLY, 'icon_id' => KunenaTopic::ICON_SOLVED], $answer());
+
+        // "Not solved" takes the answer away too.
+        $this->task('solved', self::MODERATOR, ['id' => self::TOPIC]);
+        $this->assertOnlyMessage('COM_KUNENA_TOPIC_MARKED_NOT_SOLVED', 'success');
+        $this->assertEquals(['answer_id' => 0, 'icon_id' => 0], $answer());
+
+        // Not any more in a category which the author may not read.
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_topics SET first_post_userid = ' . self::AUTHOR . ' WHERE id = ' . self::CLOSED_TOPIC)->execute();
+        $this->message(8, self::CLOSED_TOPIC, self::CLOSED_CATEGORY, self::MEMBER);
+
+        foreach (['solved' => ['id' => self::CLOSED_TOPIC], 'answer' => ['mesid' => 8]] as $task => $request) {
+            $this->task($task, self::AUTHOR, $request);
+            $this->assertSame(['error'], array_column($this->messages, 1), $task);
+            $this->assertSame([self::TOPIC => 0, self::OTHER_TOPIC => 0, self::CLOSED_TOPIC => 0], $this->column('#__kunena_topics', 'icon_id'), $task);
+        }
+    }
+}

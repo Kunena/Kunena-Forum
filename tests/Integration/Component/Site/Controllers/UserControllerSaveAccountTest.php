@@ -1,0 +1,111 @@
+<?php
+
+/**
+ * Kunena Component
+ *
+ * @package         Kunena.Tests
+ *
+ * @copyright       Copyright (C) 2008 - @currentyear@ Kunena Team. All rights reserved.
+ * @license         https://www.gnu.org/copyleft/gpl.html GNU/GPL
+ * @link            https://www.kunena.org
+ **/
+
+namespace Kunena\Tests\Integration\Component\Site\Controllers;
+
+use Joomla\Registry\Registry;
+use Kunena\Forum\Libraries\Exception\KunenaExceptionAuthorise;
+use Kunena\Forum\Libraries\Template\KunenaTemplate;
+use Kunena\Forum\Site\Controllers\UserController;
+use Kunena\Tests\Integration\Component\ControllerTestCase;
+
+/**
+ * The account of Joomla (name, e-mail address, password) in the profile of the forum: who takes over the e-mail address of a member
+ * takes over the account with a new password. Only the member and an administrator who may edit the users in Joomla change it.
+ */
+class UserControllerSaveAccountTest extends ControllerTestCase
+{
+    private const ADMIN = 10;
+
+    private const MODERATOR = 11;
+
+    private const MEMBER = 20;
+
+    private const OTHER = 21;
+
+    protected function controller(): string
+    {
+        return UserController::class;
+    }
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $template         = $this->createStub(KunenaTemplate::class);
+        $template->params = new Registry();
+        $this->replace(KunenaTemplate::class, '_instances', ['agora' => $template]);
+
+        foreach ([self::ADMIN, self::MODERATOR, self::MEMBER, self::OTHER] as $id) {
+            $this->user($id);
+        }
+
+        $this->getDBDriver()->setQuery("UPDATE #__users SET registerDate = '2026-01-01 00:00:00'")->execute();
+
+        $this->insertRow('#__kunena_user_categories', ['user_id' => self::ADMIN, 'category_id' => 0, 'role' => 2, 'params' => '']);
+        $this->insertRow('#__kunena_user_categories', ['user_id' => self::MODERATOR, 'category_id' => 0, 'role' => 1, 'params' => '']);
+    }
+
+    private function accounts(): array
+    {
+        return $this->fetchAll('SELECT id, name, username, email, password FROM #__users ORDER BY id');
+    }
+
+    private function save(int $userid, int $of, string $token = 'post'): void
+    {
+        $this->runTask('save', $userid, [
+            'userid'   => $of, 'name' => 'Taken over', 'email' => 'taken@example.org', 'password' => 'Taken-over-42!', 'password2' => 'Taken-over-42!',
+            'nickname' => 'Taken over',
+        ], $token, 'site');
+    }
+
+    public function testAModeratorAndAnAdministratorOfTheForumDoNotChangeTheAccountOfAMember(): void
+    {
+        $before = $this->accounts();
+
+        foreach ([self::MODERATOR, self::ADMIN] as $userid) {
+            $this->save($userid, self::MEMBER);
+
+            $this->assertSame($before, $this->accounts(), "by $userid");
+        }
+    }
+
+    public function testAMemberAndAGuestAreRefused(): void
+    {
+        $before = $this->accounts();
+
+        foreach ([self::OTHER, 0] as $userid) {
+            try {
+                $this->save($userid, self::MEMBER);
+                $this->fail("$userid saved the profile of another user");
+            } catch (KunenaExceptionAuthorise $e) {
+                $this->assertSame('COM_KUNENA_PROFILE_NOT_MODERATOR_RIGHT', $e->getMessage());
+            }
+
+            $this->assertSame($before, $this->accounts(), "by $userid");
+        }
+    }
+
+    public function testNothingIsSavedWithoutTheToken(): void
+    {
+        $before = $this->accounts();
+
+        $this->expectException(KunenaExceptionAuthorise::class);
+        $this->expectExceptionMessage('COM_KUNENA_ERROR_TOKEN');
+
+        try {
+            $this->save(self::MEMBER, self::MEMBER, 'wrong');
+        } finally {
+            $this->assertSame($before, $this->accounts());
+        }
+    }
+}

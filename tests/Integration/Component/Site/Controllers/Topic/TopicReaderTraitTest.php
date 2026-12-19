@@ -1,0 +1,102 @@
+<?php
+
+/**
+ * Kunena Component
+ *
+ * @package         Kunena.Tests
+ *
+ * @copyright       Copyright (C) 2008 - @currentyear@ Kunena Team. All rights reserved.
+ * @license         https://www.gnu.org/copyleft/gpl.html GNU/GPL
+ * @link            https://www.kunena.org
+ **/
+
+namespace Kunena\Tests\Integration\Component\Site\Controllers\Topic;
+
+use Kunena\Forum\Site\Controllers\TopicController;
+use Kunena\Tests\Integration\Component\ControllerTestCase;
+
+/**
+ * The tasks of the readers of a topic (TopicReaderTrait), in the database: a reader changes his own subscriptions only, and those of
+ * the topics which he may read.
+ */
+class TopicReaderTraitTest extends ControllerTestCase
+{
+    private const READER = 20;
+
+    private const OTHER = 21;
+
+    private const TOPIC = 1;
+
+    private const CLOSED_TOPIC = 2;
+
+    protected array $settings = ['allowSubscriptions' => 1, 'allowFavorites' => 1];
+
+    protected function controller(): string
+    {
+        return TopicController::class;
+    }
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->user(self::READER);
+        $this->user(self::OTHER);
+
+        foreach ([self::TOPIC => self::CATEGORY, self::CLOSED_TOPIC => self::CLOSED_CATEGORY] as $id => $category) {
+            $this->insertRow('#__kunena_topics', [
+                'id'            => $id, 'category_id' => $category, 'subject' => "Topic $id", 'hold' => 0, 'posts' => 1, 'language' => '*',
+                'first_post_id' => $id, 'first_post_time' => 1000, 'first_post_userid' => self::OTHER,
+                'last_post_id'  => $id, 'last_post_time' => 1000, 'last_post_userid' => self::OTHER,
+            ]);
+
+            foreach ([self::READER, self::OTHER] as $userid) {
+                $this->insertRow('#__kunena_user_topics', ['user_id' => $userid, 'topic_id' => $id, 'category_id' => $category, 'subscribed' => 1, 'favorite' => 1, 'params' => '']);
+            }
+        }
+    }
+
+    /**
+     * The topics which a user follows.
+     */
+    private function subscribed(int $userid): array
+    {
+        return array_keys(array_filter($this->column('#__kunena_user_topics', 'subscribed', "user_id = $userid", 'topic_id')));
+    }
+
+    public function testAReaderEndsHisOwnSubscriptionOnly(): void
+    {
+        // The user in the request is nobody whose subscription ends.
+        $this->runTask('unsubscribe', self::READER, ['id' => self::TOPIC, 'catid' => self::CATEGORY, 'userid' => self::OTHER, 'uid' => self::OTHER], 'get', 'site');
+
+        $this->assertOnlyMessage('COM_KUNENA_POST_UNSUBSCRIBED_TOPIC', 'success');
+        $this->assertSame([self::CLOSED_TOPIC], $this->subscribed(self::READER));
+        $this->assertSame([self::TOPIC, self::CLOSED_TOPIC], $this->subscribed(self::OTHER));
+    }
+
+    public function testNothingChangesWithoutTheTokenOrTheRightToRead(): void
+    {
+        foreach ([['unsubscribe', self::TOPIC, ''], ['unsubscribe', self::TOPIC, 'wrong'], ['unsubscribe', self::CLOSED_TOPIC, 'get'], ['unfavorite', self::CLOSED_TOPIC, 'get']] as [$task, $topic, $token]) {
+            $before = $this->fetchAll('SELECT * FROM #__kunena_user_topics ORDER BY 1, 2');
+            $this->runTask($task, self::READER, ['id' => $topic], $token, 'site');
+
+            $this->assertSame(['error'], array_column($this->messages, 1), "$task of $topic");
+            $this->assertSame($before, $this->fetchAll('SELECT * FROM #__kunena_user_topics ORDER BY 1, 2'), "$task of $topic");
+        }
+    }
+
+    /**
+     * The link of a mail works without a login: its signature says whose subscription it ends.
+     */
+    public function testTheLinkOfAMailNeedsItsOwnSignature(): void
+    {
+        foreach (['', str_repeat('0', 64)] as $signature) {
+            foreach ([0, self::READER] as $userid) {
+                $this->runTask('unsubscribemail', $userid, ['type' => 'topic', 'id' => self::TOPIC, 'uid' => self::OTHER, 'sig' => $signature], 'post', 'site');
+
+                $this->assertOnlyMessage('COM_KUNENA_EMAIL_UNSUBSCRIBE_INVALID', 'error');
+                $this->assertSame([self::TOPIC, self::CLOSED_TOPIC], $this->subscribed(self::OTHER));
+            }
+        }
+    }
+}

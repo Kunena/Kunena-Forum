@@ -65,8 +65,9 @@ jobs:
     - name: Check the code style (php-cs-fixer)
       if: ${{ !cancelled() }}
       continue-on-error: true
+      # PHP CS Fixer does not support PHP 8.6 yet and stops there without the option.
       run: |
-        vendor/bin/php-cs-fixer fix --dry-run --config=.php-cs-fixer.dist.php --format=checkstyle > $GITHUB_WORKSPACE/php-cs-fixer-report.xml
+        vendor/bin/php-cs-fixer fix --dry-run --allow-unsupported-php-version=yes --config=.php-cs-fixer.dist.php --format=checkstyle > $GITHUB_WORKSPACE/php-cs-fixer-report.xml
     - name: Show the code style results in PR
       if: ${{ !cancelled() }}
       continue-on-error: true

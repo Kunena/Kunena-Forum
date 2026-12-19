@@ -86,6 +86,27 @@ class UpgradeXmlTest extends UnitTestCase
     }
 
     /**
+     * The messages of a topic have a key in the order of the page of the topic (topic, state, time, id), which replaces the key of the
+     * topic: the place of a message (KunenaMessageHelper::loadLocation()) and a page far in a big topic read every row of the topic.
+     * A new forum has the key, and an upgrade (the block of 8.0 and the update file) adds it and removes the old one.
+     */
+    public function testTheMessagesHaveTheKeyOfTheOrderOfATopic(): void
+    {
+        $xml     = new SimpleXMLElement(Files::read(self::UPGRADE));
+        $queries = implode("\n", array_map(static fn ($query) => self::normalise((string) $query), $xml->xpath("//upgrade/version[@version='8.0.0-DEV']/query")));
+        $update  = Files::read(self::UPDATE);
+        $install = Files::read(self::INSTALL);
+
+        $this->assertStringContainsString('KEY `thread_hold_time` (thread, hold, time, id),', $install);
+        $this->assertStringNotContainsString('KEY `thread` (thread),', $install);
+
+        foreach ([$queries, $update] as $statements) {
+            $this->assertStringContainsString('ALTER TABLE `#__kunena_messages` ADD INDEX `thread_hold_time` (`thread`, `hold`, `time`, `id`)', $statements);
+            $this->assertStringContainsString('ALTER TABLE `#__kunena_messages` DROP INDEX `thread`', $statements);
+        }
+    }
+
+    /**
      * The other users of the address of a message are counted in the key (ip, userid) alone, which replaces the key of the address:
      * with the key of the address only, every message of the address was read for each topic page of the staff. A new forum has
      * the key, and an upgrade (the block of 8.0 and the update file) adds it and removes the old one.

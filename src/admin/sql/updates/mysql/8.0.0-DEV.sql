@@ -181,5 +181,8 @@ ALTER TABLE `#__kunena_categories` MODIFY `iconset` varchar(191) CHARACTER SET u
 -- The other users of the address of a message (in the topic view of the staff) are counted in the key (ip, userid) alone, which replaces the key of the address: without it every message of the address was read.
 ALTER TABLE `#__kunena_messages` ADD INDEX `ip_userid` (`ip`, `userid`);
 ALTER TABLE `#__kunena_messages` DROP INDEX `ip`;
+-- The messages of a topic in the order of its page (the key of the topic, the state, the time and the id), which replaces the key of the topic: the place of a message (its page) and a page of a big topic were counted from every row of the topic.
+ALTER TABLE `#__kunena_messages` ADD INDEX `thread_hold_time` (`thread`, `hold`, `time`, `id`);
+ALTER TABLE `#__kunena_messages` DROP INDEX `thread`;
 -- The recipients of a queued notification (a text holds 64 KB, about 530 recipients): the notification of a topic with more subscribers was not queued, nobody got it and the author got an error.
 ALTER TABLE `#__kunena_notifications_mailsqueue` MODIFY `emailListJson` mediumtext NOT NULL, MODIFY `sentusers` mediumtext NOT NULL;

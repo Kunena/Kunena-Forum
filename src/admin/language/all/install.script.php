@@ -38,11 +38,17 @@ class pkg_kunena_languagesInstallerScript
      */
     public function uninstall($parent)
     {
-        // Remove languages.
-        $languages = LanguageHelper::getKnownLanguages();
+        // Remove the files of all languages of the package: also those of a language which Joomla no longer has.
+        $db    = Factory::getContainer()->get(DatabaseInterface::class);
+        $query = $db->createQuery()
+            ->select($db->quoteName('element'))
+            ->from($db->quoteName('#__extensions'))
+            ->where($db->quoteName('type') . ' = ' . $db->quote('file'))
+            ->where($db->quoteName('element') . ' LIKE ' . $db->quote('com\_kunena\_%'));
 
-        foreach ($languages as $language) {
-            $this->uninstallLanguage($language['tag'], $language['name']);
+        foreach ($db->setQuery($query)->loadColumn() as $element) {
+            $tag = substr($element, \strlen('com_kunena_'));
+            $this->uninstallLanguage($tag, $tag);
         }
     }
 
@@ -64,8 +70,8 @@ class pkg_kunena_languagesInstallerScript
         $app = Factory::getApplication();
 
         // Do not install if Kunena doesn't exist.
-        if (!class_exists('Kunena\Forum\Libraries\Forum\KunenaForum') || !KunenaForum::isCompatible('7.1')) {
-            $app->enqueueMessage(\sprintf('Kunena %s has not been installed, aborting!', '7.1'), 'notice');
+        if (!class_exists('Kunena\Forum\Libraries\Forum\KunenaForum') || !KunenaForum::isCompatible('8.0')) {
+            $app->enqueueMessage(\sprintf('Kunena %s has not been installed, aborting!', '8.0'), 'notice');
 
             return false;
         }
@@ -113,6 +119,7 @@ class pkg_kunena_languagesInstallerScript
 
         if ($id) {
             $installer = new Installer();
+            $installer->setDatabase($db);
             $installer->uninstall('file', $id);
         }
 
@@ -152,7 +159,9 @@ class pkg_kunena_languagesInstallerScript
             return;
         }
 
+        // Without the database the installer throws an exception, which Joomla ignores in an uninstall: every file stayed.
         $installer = new Installer();
+        $installer->setDatabase($db);
         $installer->uninstall('file', $id);
     }
 }

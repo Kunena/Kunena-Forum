@@ -261,6 +261,13 @@ return new class () implements ServiceProviderInterface {
                 {
 
                     if ($type === 'uninstall') {
+                        // Joomla leaves the folder of the plugins of the group: it goes unless a plugin of somebody else is in it.
+                        $folder = JPATH_PLUGINS . '/kunena';
+
+                        if (is_dir($folder) && !array_diff(scandir($folder) ?: ['?'], ['.', '..', 'index.html'])) {
+                            Folder::delete($folder);
+                        }
+
                         return true;
                     }
 

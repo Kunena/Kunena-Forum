@@ -178,3 +178,6 @@ CREATE TABLE IF NOT EXISTS `#__kunena_thankyou_rewards` (
 INSERT IGNORE INTO `#__kunena_thankyou_rewards` (`message_id`, `user_id`) SELECT `postid`, `userid` FROM `#__kunena_thankyou`;
 -- The icon set of a new category is "default", as in the schema: only the tables made by 7.0.10 and 7.0.11 had it.
 ALTER TABLE `#__kunena_categories` MODIFY `iconset` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT 'default';
+-- The other users of the address of a message (in the topic view of the staff) are counted in the key (ip, userid) alone, which replaces the key of the address: without it every message of the address was read.
+ALTER TABLE `#__kunena_messages` ADD INDEX `ip_userid` (`ip`, `userid`);
+ALTER TABLE `#__kunena_messages` DROP INDEX `ip`;

@@ -86,6 +86,27 @@ class UpgradeXmlTest extends UnitTestCase
     }
 
     /**
+     * The other users of the address of a message are counted in the key (ip, userid) alone, which replaces the key of the address:
+     * with the key of the address only, every message of the address was read for each topic page of the staff. A new forum has
+     * the key, and an upgrade (the block of 8.0 and the update file) adds it and removes the old one.
+     */
+    public function testTheMessagesHaveTheKeyOfTheAddressAndTheUser(): void
+    {
+        $xml     = new SimpleXMLElement(Files::read(self::UPGRADE));
+        $queries = implode("\n", array_map(static fn ($query) => self::normalise((string) $query), $xml->xpath("//upgrade/version[@version='8.0.0-DEV']/query")));
+        $update  = Files::read(self::UPDATE);
+        $install = Files::read(self::INSTALL);
+
+        $this->assertStringContainsString('KEY `ip_userid` (ip, userid),', $install);
+        $this->assertStringNotContainsString('KEY `ip` (ip),' . "\n" . '    KEY `userid` (userid),' . "\n" . '    KEY `locked`', $install);
+
+        foreach ([$queries, $update] as $statements) {
+            $this->assertStringContainsString('ALTER TABLE `#__kunena_messages` ADD INDEX `ip_userid` (`ip`, `userid`)', $statements);
+            $this->assertStringContainsString('ALTER TABLE `#__kunena_messages` DROP INDEX `ip`', $statements);
+        }
+    }
+
+    /**
      * A new forum has the mail templates of the forum too, as the upgrade adds them: they were only in the update file and the block
      * of 8.0, so a new forum had none (Users > Mail Templates), and the option to use the mail templates did nothing.
      */

@@ -57,8 +57,8 @@ vendor/bin/phpcs path/to/changed/File.php
 - The unit tests need the framework of a Joomla installation in `KUNENA_TEST_JOOMLA`; without it some tests fail.
 - `bash factory/checks.sh` runs these checks the way the software factory does (it reads `KUNENA_TEST_JOOMLA` from the
   environment or from `factory/checks.env`), plus `php -l` on the PHP files the branch changed and the `Integration` suite
-  on the database `<database of that Joomla>_phpunit` (a skipped integration test fails the checks). The code style is
-  reported but does not fail the checks, as in the CI.
+  on the database `<database of that Joomla>_phpunit` (a skipped integration test fails the checks). A mistake in
+  the code style fails the checks, as in the CI.
 - The Cypress tests need a Joomla site. `bash factory/checks.sh` does not run them; the gate of the software factory does
   (`FACTORY_CYPRESS=1`): only the specs the branch adds or changes (none changed: no Cypress run), through
   `python3 factory/bin/site-cypress` (`--all` runs all specs except `install/`, by hand), which points the links of

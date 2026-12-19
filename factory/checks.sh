@@ -95,12 +95,14 @@ vendor/bin/phpunit --testsuite Integration --no-progress --colors=never --fail-o
 rmdir "$lock" 2>/dev/null || true
 trap - EXIT
 
-# The code style is reported, not enforced: the CI does the same
-# (continue-on-error), and files on the base branch do not all pass yet.
+# A mistake in the code style fails the checks, as in the CI.
 if [ "${#changed[@]}" -gt 0 ]; then
-  echo "== php-cs-fixer (dry run on the changed files, not blocking)"
+  echo "== php-cs-fixer (dry run on the changed files)"
   vendor/bin/php-cs-fixer fix --dry-run --diff --using-cache=no --config=.php-cs-fixer.dist.php \
-    --path-mode=intersection -- "${changed[@]}" || echo "php-cs-fixer: the files above differ from the code style."
+    --path-mode=intersection -- "${changed[@]}" || {
+      echo "php-cs-fixer: the files above differ from the code style." >&2
+      exit 1
+    }
 fi
 
 # Last, as it takes the longest: nothing above may fail first.

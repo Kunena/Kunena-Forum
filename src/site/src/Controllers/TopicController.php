@@ -48,7 +48,6 @@ use Kunena\Forum\Libraries\Html\KunenaParser;
 use Kunena\Forum\Libraries\Language\KunenaMultilanguage;
 use Kunena\Forum\Libraries\Log\KunenaLog;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
-use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Forum\Site\Controllers\Topic\TopicAttachmentsTrait;
 use Kunena\Forum\Site\Controllers\Topic\TopicDraftsTrait;
@@ -1314,6 +1313,7 @@ class TopicController extends KunenaController
         /**
          * A file in the folder of Joomla, not an address; the name of the set is checked below, before the file is read (for the
          * taint analysis of Psalm).
+         * @noinspection PhpUndefinedClassInspection The taint kinds of Psalm 7 (url_*), which PhpStorm reads as classes.
          * @psalm-taint-escape url_component
          * @psalm-taint-escape url_path
          */

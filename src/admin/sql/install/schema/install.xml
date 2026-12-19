@@ -531,8 +531,8 @@
              columns="id"/>
         <key name="thread_hold_time"
              columns="thread,hold,time,id"/>
-        <key name="ip"
-             columns="ip"/>
+        <key name="ip_userid"
+             columns="ip,userid"/>
         <key name="userid"
              columns="userid"/>
         <key name="time"

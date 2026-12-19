@@ -206,7 +206,7 @@ CREATE TABLE IF NOT EXISTS `#__kunena_messages`
     `notified`        tinyint(4)   NOT NULL default '0',
     PRIMARY KEY (id),
     KEY `thread_hold_time` (thread, hold, time, id),
-    KEY `ip` (ip),
+    KEY `ip_userid` (ip, userid),
     KEY `userid` (userid),
     KEY `locked` (locked),
     KEY `parent_hits` (parent, hits),

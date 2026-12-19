@@ -258,4 +258,22 @@ class LanguageFilesTest extends UnitTestCase
 
         $this->assertSame([], $missing, 'Texts which the code uses and no English language file has.');
     }
+
+    /**
+     * Joomla loads only the language of the open component: a text of another one ("COM_USERS_SEARCH_USERS") is shown as its key. The
+     * labels of the search fields are hidden, so only a screen reader read that key.
+     */
+    public function testTheFormsUseNoTextOfAnotherComponent(): void
+    {
+        $foreign = [];
+
+        foreach (glob(Files::path('src/{admin,site}/forms/*.xml'), GLOB_BRACE) ?: [] as $file) {
+            // The page of the plugins loads the language of com_plugins.
+            if (basename($file) !== 'filter_plugins.xml' && preg_match_all('/"(COM_(?!KUNENA)[A-Z]+_[A-Z0-9_]+)"/', (string) file_get_contents($file), $matches)) {
+                $foreign[basename($file)] = $matches[1];
+            }
+        }
+
+        $this->assertSame([], $foreign);
+    }
 }

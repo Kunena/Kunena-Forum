@@ -2606,14 +2606,15 @@ class KunenaTopic extends KunenaDatabaseObject
         $this->_authfcache = $this->_authccache = $this->_authcache = [];
 
         $db        = Factory::getContainer()->get('DatabaseDriver');
-        $query     = $db->createQuery()
-            ->update($db->quoteName('#__kunena_messages'))
+        $queries   = [];
+        $query     = $db->createQuery();
+        $query->update($db->quoteName('#__kunena_messages'))
             ->set($db->quoteName('hold') . ' = 2')
             ->where($db->quoteName('thread') . ' = :thread')
             ->bind(':thread', $this->id, ParameterType::INTEGER);
         $queries[] = $query;
-        $query     = $db->createQuery()
-            ->update($db->quoteName('#__kunena_topics'))
+        $query     = $db->createQuery();
+        $query->update($db->quoteName('#__kunena_topics'))
             ->set($db->quoteName('hold') . ' = 2')
             ->where($db->quoteName('id') . ' = :id')
             ->bind(':id', $this->id, ParameterType::INTEGER);

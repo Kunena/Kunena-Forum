@@ -12,8 +12,18 @@
 
 namespace Kunena\Tests\Unit\Libraries\Kunena\Forum\Topic;
 
+use Joomla\CMS\Application\CMSApplicationInterface;
+use Joomla\CMS\Factory;
+use Joomla\Database\DatabaseDriver;
+use Joomla\Database\DatabaseInterface;
+use Joomla\DI\Container;
+use Joomla\Event\Dispatcher;
+use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
+use Kunena\Forum\Libraries\Integration\KunenaAvatar;
+use Kunena\Forum\Libraries\User\KunenaUser;
+use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Tests\Unit\UnitTestCase;
 use ReflectionClass;
 use ReflectionProperty;
@@ -25,27 +35,52 @@ use ReflectionProperty;
  */
 class KunenaTopicPostLocationTest extends UnitTestCase
 {
-    private mixed $savedLocation = null;
+    /**
+     * [property, value] which were replaced.
+     */
+    private array $saved = [];
 
     protected function setUp(): void
     {
         $this->requireJoomla();
 
-        $property            = new ReflectionProperty(KunenaMessageHelper::class, '_location');
-        $this->savedLocation = $property->getValue();
+        // Loading the helper of the users makes the current user: it needs an application, a database and the avatars.
+        $site = $this->createStub(CMSApplicationInterface::class);
+        $site->method('getDispatcher')->willReturn(new Dispatcher());
+        $db = $this->createStub(DatabaseDriver::class);
+        $db->method('getTableColumns')->willReturn(['userid' => 'int']);
+
+        $this->replace(Factory::class, 'application', $site);
+        $this->replace(Factory::class, 'container', (new Container())->set(DatabaseInterface::class, $db)->set('DatabaseDriver', $db));
+        $this->replace(KunenaConfig::class, 'instance', self::bare(KunenaConfig::class, ['config' => []]));
+        $this->replace(KunenaAvatar::class, 'instance', new KunenaAvatar());
+
+        // A guest, also when another test left a user.
+        $this->replace(KunenaUserHelper::class, '_me', self::bare(KunenaUser::class, ['userid' => 0]));
 
         // The message 5 has two visible messages before it and seventeen after it.
-        $property->setValue(null, [5 => (object) ['hold' => [0 => ['before' => 2, 'after' => 17]]]]);
+        $this->replace(KunenaMessageHelper::class, '_location', [5 => (object) ['hold' => [0 => ['before' => 2, 'after' => 17]]]]);
     }
 
     protected function tearDown(): void
     {
-        (new ReflectionProperty(KunenaMessageHelper::class, '_location'))->setValue(null, $this->savedLocation);
+        foreach (array_reverse($this->saved) as [$property, $value]) {
+            $property->setValue(null, $value);
+        }
+
+        $this->saved = [];
+    }
+
+    private function replace(string $class, string $name, mixed $value): void
+    {
+        $property      = new ReflectionProperty($class, $name);
+        $this->saved[] = [$property, $property->getValue()];
+        $property->setValue(null, $value);
     }
 
     public function testAMessageWhoseIdIsTheNumberOfUnreadMessagesHasItsOwnPlace(): void
     {
-        // A topic of 20 messages (the ids 100 to 200), 5 of them unread. (A shadow topic: its place needs no current user.)
+        // A topic of 20 messages (the ids 100 to 200), 5 of them unread. (A shadow topic: its place needs no category.)
         $topic                = (new ReflectionClass(KunenaTopic::class))->newInstanceWithoutConstructor();
         $topic->moved_id      = 1;
         $topic->posts         = 20;

@@ -59,6 +59,8 @@
 					show([]);
 					// The list is empty now: the same subject typed again is asked again (it showed nothing).
 					last = '';
+					// A search which is still under way shows nothing any more.
+					asked++;
 				}
 
 				return;

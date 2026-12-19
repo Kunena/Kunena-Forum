@@ -1,0 +1,279 @@
+/**
+ * The lists of the forum (src/site/template/aurelia/assets/js): topiclist.js, categorylist.js, modlog.js, main.js, whoisonline.js.
+ * Run: npm run test:js
+ */
+
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { lateAnswer, openPage, settle } from '../support/page.mjs';
+
+const js = (name) => `src/site/template/aurelia/assets/js/${name}.js`;
+
+/* ---- topiclist.js ---- */
+
+const row = (id, post, text = `Topic ${id}`, more = '') => `<tr data-topic-id="${id}" data-last-post="${post}"><td><input type="checkbox" class="kcheck">${text}${more}</td></tr>`;
+const topics = (rows, { count = 2, unread = 1 } = {}) => `
+	<form id="ktopicsfilter" action="/forum/recent?old=1"><input type="search" name="subject" id="subject"><input name="author">
+		<select name="catid" id="catid"><option value="0">All</option><option value="3">News</option></select>
+		<select name="lang" id="lang" data-default="nl"><option value="">All</option><option value="nl">NL</option></select>
+		<a id="reset" data-ktopics-reset href="/forum/recent">Reset</a></form>
+	<span data-ktopics-count>${count}</span><span data-ktopics-unread>${unread}</span>
+	<div data-ktopics-pagination><a id="page2" href="/forum/recent?start=20">2</a></div>
+	<form id="ktopicsform"><table><tbody class="topic-list">${rows.join('')}</tbody></table></form>`;
+
+const topicList = (rows, fresh = rows, more = {}) => {
+	const page = openPage(topics(rows), { server: () => topics(fresh(), { count: 9, unread: 7 }), options: { 'com_kunena.topiclist': { interval: 30 } }, ...more }).run(js('topiclist'));
+
+	page.blinking = () => page.all('.kunena-topic-blink').map((one) => one.dataset.topicId);
+
+	return page;
+};
+
+test('topiclist: a new topic and a topic with a new message blink', async () => {
+	const page = topicList([row(1, 10), row(2, 20)], () => [row(3, 30), row(1, 11), row(2, 20)]);
+
+	await page.wait(29000);
+	assert.equal(page.requests.length, 0);
+	await page.wait(1000);
+	assert.equal(page.requests[0].headers['X-Kunena-Background'], '1', 'a refresh is no visit of the member');
+	assert.deepEqual(page.all('tr').map((one) => one.dataset.topicId), ['3', '1', '2']);
+	assert.deepEqual(page.blinking(), ['3', '1']);
+	assert.equal(page.find('[data-ktopics-unread]').textContent, '7');
+});
+
+test('topiclist: without news only the times move on, and nothing blinks', async () => {
+	const page = topicList([row(1, 10, 'now'), row(2, 20, 'then')], () => [row(1, 10, '1 minute ago'), row(2, 20, 'then')]);
+	const second = page.all('tr')[1];
+
+	await page.wait(30000);
+	assert.deepEqual(page.texts('tr'), ['1 minute ago', 'then']);
+	assert.equal(page.all('tr')[1], second, 'a row which is the same stays');
+	assert.deepEqual(page.blinking(), []);
+});
+
+test('topiclist: no refresh while somebody uses the list or the tab is in the background', async () => {
+	const page = topicList([row(1, 10)], () => [row(1, 11)]);
+	const box = page.find('.kcheck');
+
+	box.checked = true;
+	await page.wait(30000);
+	box.checked = false;
+	page.byId('subject').focus();
+	await page.wait(30000);
+	page.byId('subject').blur();
+	page.hide(true);
+	await page.wait(30000);
+	assert.equal(page.requests.length, 0);
+	page.hide(false);
+	await settle();
+	assert.equal(page.requests.length, 1, 'a tab which comes back asks at once');
+});
+
+test('topiclist: a box which is checked while the list is on its way keeps the list', async () => {
+	const late = lateAnswer();
+	const page = topicList([row(1, 10)], () => [], { server: () => late.answer });
+
+	await page.wait(30000);
+	page.find('.kcheck').checked = true;
+	late.send(topics([row(2, 20)]));
+	await settle();
+	assert.deepEqual(page.all('tr').map((one) => one.dataset.topicId), ['1']);
+});
+
+test('topiclist: the filters load the list of their address, with the empty ones left out', async () => {
+	const page = topicList([row(1, 10)], () => [row(5, 50)]);
+
+	page.type(page.byId('subject'), ' hello ');
+	page.type(page.byId('subject'), ' hello & ');
+	await page.wait(400);
+	assert.deepEqual(page.requests.map((request) => request.url), ['http://localhost/forum/recent?subject=hello+%26']);
+	page.choose(page.byId('catid'), '3');
+	await settle();
+	assert.equal(page.requests.at(-1).url, 'http://localhost/forum/recent?subject=hello+%26&catid=3');
+	assert.deepEqual(page.history, page.requests.map((request) => request.url));
+	assert.deepEqual([page.find('tr').dataset.topicId, page.find('[data-ktopics-count]').textContent], ['5', '9']);
+});
+
+test('topiclist: only the list of the newest filter is shown', async () => {
+	const late = lateAnswer();
+	const page = topicList([row(1, 10)], () => [], { server: (request) => (request.query.catid ? topics([row(3, 30)]) : late.answer) });
+
+	page.type(page.byId('subject'), 'slow');
+	await page.wait(400);
+	page.choose(page.byId('catid'), '3');
+	await settle();
+	late.send(topics([row(2, 20)]));
+	await settle();
+	assert.equal(page.find('tr').dataset.topicId, '3');
+	assert.equal(page.history.length, 1);
+});
+
+test('topiclist: Reset, a page of the list, and Back', async () => {
+	const page = topicList([row(1, 10)], () => [row(5, 50)]);
+
+	page.byId('subject').value = 'x';
+	page.byId('catid').value = '3';
+	page.byId('reset').click();
+	await settle();
+	assert.deepEqual([page.byId('subject').value, page.byId('catid').value, page.byId('lang').value], ['', '0', 'nl']);
+	assert.equal(page.requests.at(-1).url, 'http://localhost/forum/recent');
+	page.byId('page2').click();
+	await settle();
+	assert.equal(page.requests.at(-1).query.start, '20');
+	page.byId('page2').click({ ctrlKey: true });
+	assert.equal(page.byId('page2').clicked.defaultPrevented, false);
+	page.location.href = '/forum/recent?subject=back&catid=3';
+	page.fire(page.window, 'popstate');
+	await settle();
+	assert.deepEqual([page.byId('subject').value, page.byId('catid').value], ['back', '3']);
+	assert.equal(page.history.length, 2, 'Back adds no page to the history');
+});
+
+test('topiclist: a filter which the server refuses opens its address', async () => {
+	const page = topicList([row(1, 10)], () => [], { server: () => 500 });
+
+	page.choose(page.byId('catid'), '3');
+	await settle();
+	assert.deepEqual(page.location.visited, ['http://localhost/forum/recent?catid=3']);
+});
+
+test('topiclist, modlog: an older filter which fails does not leave the page of the newer one', async () => {
+	for (const [script, html, text, select, value] of [['topiclist', topics([row(1, 10)]), 'subject', 'catid', '3'], ['modlog', log('old'), 'q', 'fcat', '4']]) {
+		const late = lateAnswer();
+		const page = openPage(html, { server: (request) => (request.query[select] ? html : late.answer) , options: { 'com_kunena.topiclist': { interval: 30 } } }).run(js(script));
+
+		page.type(page.byId(text), 'slow');
+		await page.wait(400);
+		page.choose(page.byId(select), value);
+		late.send(new Error('offline'));
+		await settle();
+		assert.deepEqual(page.location.visited, [], script);
+	}
+});
+
+test('topiclist, modlog: a text and a category chosen right after it are one page in the history', async () => {
+	for (const [script, html, text, select, value] of [['topiclist', topics([row(1, 10)]), 'subject', 'catid', '3'], ['modlog', log('old'), 'q', 'fcat', '4']]) {
+		const page = openPage(html, { server: () => html , options: { 'com_kunena.topiclist': { interval: 30 } } }).run(js(script));
+
+		page.type(page.byId(text), 'spam');
+		page.choose(page.byId(select), value);
+		await page.wait(1000);
+		assert.equal(page.history.length, 1, script);
+	}
+});
+
+/* ---- categorylist.js ---- */
+
+const category = (id, post, sig, text) => `<tr class="category" data-category-id="${id}" data-last-post="${post}" data-sig="${sig}"><td>${text}</td></tr>`;
+const index = (...rows) => `<span id="ksection-count1">${rows.length}</span><table><tbody>${rows.join('')}</tbody></table>`;
+
+const categoryList = async (before, after) => {
+	const page = openPage(before, { server: () => after, options: { 'com_kunena.categorylist': { interval: 5 } } }).run(js('categorylist'));
+
+	await page.wait(10000);
+	assert.equal(page.requests.length, 1, 'never faster than every ten seconds');
+
+	return page;
+};
+
+test('categorylist: a category with a new message blinks, one with a new count or time does not', async () => {
+	const page = await categoryList(index(category(1, 1, 'a', 'one'), category(2, 2, 'b', 'two'), category(3, 3, 'c', 'now')),
+		index(category(1, 9, 'x', 'ONE'), category(2, 2, 'y', 'TWO'), category(3, 3, 'c', '1 minute ago')));
+
+	assert.deepEqual(page.texts('tr'), ['ONE', 'TWO', '1 minute ago']);
+	assert.deepEqual(page.texts('.kunena-topic-blink'), ['ONE']);
+});
+
+test('categorylist: a category which is new or gone waits for the next page', async () => {
+	const page = await categoryList(index(category(1, 1, 'a', 'one'), category(2, 2, 'b', 'two')), index(category(1, 9, 'x', 'ONE'), category(3, 2, 'b', 'three')));
+
+	assert.deepEqual(page.texts('tr'), ['one', 'two']);
+});
+
+/* ---- modlog.js ---- */
+
+const log = (text) => `<form id="kmodlog-filter" action="/log"><input type="search" name="q" id="q"><select name="fcat" id="fcat"><option value="0">All</option><option value="4">News</option></select>
+	<a id="reset" data-kmodlog-reset href="/log">Reset</a></form><div id="kmodlog-results">${text}<div data-kmodlog-pagination><a id="next" href="/log?start=20">2</a></div></div>`;
+
+test('modlog: the filters, their reset and the pages change the list without a new page', async () => {
+	const page = openPage(log('old'), { server: (request) => log(request.url) }).run(js('modlog'));
+
+	page.type(page.byId('q'), 'spam');
+	await page.wait(400);
+	assert.match(page.byId('kmodlog-results').textContent, /\/log\?q=spam2$/);
+	page.choose(page.byId('fcat'), '4');
+	await settle();
+	page.byId('next').click();
+	await settle();
+	page.byId('reset').click();
+	await settle();
+	assert.deepEqual([page.byId('q').value, page.byId('fcat').value], ['', '0']);
+	assert.deepEqual(page.history, ['http://localhost/log?q=spam', 'http://localhost/log?q=spam&fcat=4', 'http://localhost/log?start=20', 'http://localhost/log']);
+	assert.equal(page.byId('kmodlog-results').style.opacity, '');
+});
+
+test('modlog: an answer without a list opens its address', async () => {
+	const page = openPage(log('old'), { server: () => '<p>Please log in</p>' }).run(js('modlog'));
+
+	page.byId('kmodlog-filter').requestSubmit();
+	await settle();
+	assert.deepEqual(page.location.visited, ['http://localhost/log']);
+});
+
+/* ---- main.js ---- */
+
+const bulk = (n) => `<form id="f${n}"><input type="checkbox" class="kcheckall" id="all${n}"><input type="checkbox" class="kcheck"><input type="checkbox" class="kcheck">
+	<select id="kchecktask-${n}" class="kchecktask"><option value="">-</option><option value="move">Move</option><option value="status">Status</option></select>
+	<select id="kchecktarget-${n}" class="d-none"></select><select id="kcheckstatus-${n}"></select></form>`;
+
+test('main: a box checks the items of its own list', () => {
+	const page = openPage(bulk(1) + bulk(2)).run(js('main'));
+
+	page.byId('all1').click();
+	assert.deepEqual(page.all('.kcheck').map((box) => box.checked), [true, true, false, false]);
+	page.byId('all1').click();
+	assert.deepEqual(page.all('.kcheck').map((box) => box.checked), [false, false, false, false]);
+});
+
+test('main: the destination and the status are shown for their own action', () => {
+	const page = openPage(bulk(1) + bulk(2)).run(js('main'));
+	const shown = () => ['kchecktarget-1', 'kcheckstatus-1', 'kchecktarget-2'].map((id) => !page.byId(id).disabled && !page.byId(id).classList.contains('d-none'));
+
+	assert.deepEqual(shown(), [false, false, false]);
+	page.choose(page.byId('kchecktask-1'), 'move');
+	assert.deepEqual(shown(), [true, false, false]);
+	page.choose(page.byId('kchecktask-1'), 'status');
+	assert.deepEqual(shown(), [false, true, false]);
+});
+
+test('main: the avatars of a gallery, with their names as attributes', async () => {
+	const value = '"><img src=x onerror=alert(1)>';
+	const page = openPage('<select id="avatar_gallery_select"><option value="a b">A</option></select><ul id="gallery_list"><li>old</li></ul>', {
+		server: () => [{ value, url: '/a.png' }], options: { 'com_kunena.avatar_gallery_url': '/gallery?x=1' },
+	}).run(js('main'));
+
+	page.choose(page.byId('avatar_gallery_select'), 'a b');
+	await settle();
+	assert.deepEqual(page.requests[0].query, { x: '1', gallery_name: 'a b' });
+	assert.equal(page.find('#gallery_list input').value, value);
+	assert.equal(page.all('#gallery_list img').length, 1);
+});
+
+/* ---- whoisonline.js ---- */
+
+test('whoisonline: a role shows its users with a comma between them, the same role again shows all', () => {
+	const member = (role) => `<a class="kwho-member" data-kwho-role="${role}">${role}</a><span class="kwho-comma">,</span>`;
+	const page = openPage(`<div id="kwho"><button class="kwho-filter active" data-kwho-roles="">All</button><button class="kwho-filter" id="mods" data-kwho-roles="mod gmod">Mods</button>
+		<button class="kwho-filter" id="guests" data-kwho-roles="guest">Guests</button><div>${member('mod')}${member('user')}${member('gmod')}</div><p class="kwho-empty" hidden>None</p></div>`).run(js('whoisonline')).loaded();
+	const shown = () => page.all('.kwho-member, .kwho-comma').filter((one) => !one.hidden).map((one) => one.textContent).join('');
+
+	page.byId('mods').click();
+	assert.equal(shown(), 'mod,gmod');
+	assert.equal(page.byId('mods').getAttribute('aria-pressed'), 'true');
+	page.byId('guests').click();
+	assert.equal(shown(), '');
+	assert.equal(page.find('.kwho-empty').hidden, false);
+	page.byId('guests').click();
+	assert.equal(shown(), 'mod,user,gmod');
+	assert.equal(page.find('.kwho-empty').hidden, true);
+});

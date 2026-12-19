@@ -141,13 +141,33 @@
 
 			toast.append(badge, body, close);
 
-			// It goes by itself after some seconds, and stays while the pointer is on it.
+			// It goes by itself after some seconds, and stays while the pointer or the keyboard is on it.
+			let hovered = false;
+			let focused = false;
 			const arm = () => {
-				timer = window.setTimeout(() => remove(toast), 10000);
+				window.clearTimeout(timer);
+
+				if (!hovered && !focused) {
+					timer = window.setTimeout(() => remove(toast), 10000);
+				}
 			};
 
-			toast.addEventListener('mouseenter', () => window.clearTimeout(timer));
-			toast.addEventListener('mouseleave', arm);
+			toast.addEventListener('mouseenter', () => {
+				hovered = true;
+				arm();
+			});
+			toast.addEventListener('mouseleave', () => {
+				hovered = false;
+				arm();
+			});
+			toast.addEventListener('focusin', () => {
+				focused = true;
+				arm();
+			});
+			toast.addEventListener('focusout', (event) => {
+				focused = toast.contains(event.relatedTarget);
+				arm();
+			});
 			arm();
 
 			getContainer().append(toast);

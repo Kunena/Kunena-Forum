@@ -97,25 +97,41 @@
     // The card hides itself after a while, but not while the pointer or the focus of the keyboard is on it.
     const autoClose = (card) => {
         let left = SHOW_MS;
-        let started = Date.now();
-        let handle = window.setTimeout(() => close(card), left);
-        const pause = () => {
-            window.clearTimeout(handle);
-            left -= Date.now() - started;
-        };
-        const resume = () => {
-            started = Date.now();
-            handle = window.setTimeout(() => close(card), Math.max(2000, left));
+        let started = 0;
+        let handle = 0;
+        let hovered = false;
+        let focused = false;
+        // The time runs only while neither the pointer nor the keyboard is on the card.
+        const update = () => {
+            if (hovered || focused) {
+                if (handle) {
+                    window.clearTimeout(handle);
+                    handle = 0;
+                    left = Math.max(2000, left - (Date.now() - started));
+                }
+            } else if (!handle) {
+                started = Date.now();
+                handle = window.setTimeout(() => close(card), left);
+            }
         };
 
-        card.addEventListener('mouseenter', pause);
-        card.addEventListener('mouseleave', resume);
-        card.addEventListener('focusin', pause);
-        card.addEventListener('focusout', (event) => {
-            if (!card.contains(event.relatedTarget)) {
-                resume();
-            }
+        card.addEventListener('mouseenter', () => {
+            hovered = true;
+            update();
         });
+        card.addEventListener('mouseleave', () => {
+            hovered = false;
+            update();
+        });
+        card.addEventListener('focusin', () => {
+            focused = true;
+            update();
+        });
+        card.addEventListener('focusout', (event) => {
+            focused = card.contains(event.relatedTarget);
+            update();
+        });
+        update();
     };
 
     const card = (type, title, lines, href, linkText) => {

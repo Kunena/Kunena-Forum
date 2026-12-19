@@ -56,6 +56,9 @@
 		}
 
 		const close = () => {
+			// A search which is waiting or under way would open the list again.
+			window.clearTimeout(timer);
+			request?.abort();
 			list.hidden = true;
 			list.classList.remove('show');
 			input.setAttribute('aria-expanded', 'false');

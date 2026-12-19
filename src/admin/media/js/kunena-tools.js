@@ -53,6 +53,9 @@
         input.setAttribute('autocomplete', 'off');
 
         function close() {
+            // A search which is waiting or under way would open the list again.
+            clearTimeout(timer);
+            request++;
             list.hidden = true;
             active = -1;
             input.setAttribute('aria-expanded', 'false');
@@ -141,7 +144,11 @@
                         render(Array.isArray(users) ? users : []);
                     }
                 })
-                .catch(close);
+                .catch(function () {
+                    if (current === request) {
+                        close();
+                    }
+                });
         }
 
         input.addEventListener('input', function () {

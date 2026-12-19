@@ -1,64 +1,57 @@
 /**
- * The files of a message (src/media/kunena/core/js/upload.main.js): the script runs in a small DOM (tests/Js/support/dom.mjs), with an
- * uploader, an editor and a server of the test.
+ * The files of a message (src/media/kunena/core/js/upload.main.js): the script runs in a page of the tests (tests/Js/support/page.mjs),
+ * with an uploader, an editor and a server of the test.
  *
  * Run: npm run test:js
  */
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { createContext, Script } from 'node:vm';
-import { createDocument } from '../support/dom.mjs';
+import { openPage, settle } from '../support/page.mjs';
 
-const script = new Script(readFileSync(new URL('../../../src/media/kunena/core/js/upload.main.js', import.meta.url), 'utf8'));
 const tag = (id, name) => `[attachment=${id}]${name}[/attachment]`;
 
 /** The form of a message with the script started: the page, the text of the editor, the requests and the callbacks of the uploader. */
 async function form({ options = {}, text = '', messageId = '', files = {}, server = () => ({}) } = {}) {
-	const document = createDocument({
-		'kattachments-message-container': 'div', files: 'div', 'kattach-list': 'div', progress: 'div', 'progress-bar': 'div',
-		'remove-all': 'button', 'insert-all': 'button', 'set-secure-all': 'button', form_submit_button: 'button', fileupload: 'input',
-		message: 'textarea', kmessageid: 'input', kunena_upload: 'input', postcatid: 'select', kunena_upload_files_url: 'input',
+	const asks = [];
+	const page = openPage(`
+		<div id="kattachments-message-container"></div><div id="files"></div><div id="kattach-list"></div><div id="progress"></div>
+		<div id="progress-bar"></div><button id="remove-all"></button><button id="insert-all"></button><button id="set-secure-all"></button>
+		<button id="form_submit_button"></button><input id="fileupload"><textarea id="message"></textarea>
+		<input id="kmessageid" value="${messageId}"><input id="kunena_upload" value="3"><input id="postcatid"><input id="kunena_upload_files_url">`, {
+		options: {
+			'com_kunena.ckeditor_config': {},
+			'com_kunena.kunena_upload_files_rem': '/remove',
+			'com_kunena.kunena_upload_files_set_inline': '/inline?x=1',
+			'com_kunena.kunena_upload_files_set_private': '/private?x=1',
+			'com_kunena.kunena_upload_files_preload': '/preload',
+			...options,
+		},
+		server: (request) => {
+			const asked = { url: request.path, ids: JSON.parse(request.query.files_id ?? 'null'), fields: Object.fromEntries(request.fields) };
+
+			asks.push(asked);
+
+			const answer = asked.url === '/preload' ? { files } : { result: true, ...server(asked) };
+
+			return { ...answer, status: answer.refused ? 403 : 200 };
+		},
 	});
-	const byId = (id) => document.getElementById(id);
-	const page = { document, byId, text, requests: [], uploader: null };
-	const all = {
-		'com_kunena.ckeditor_config': {},
-		'com_kunena.kunena_upload_files_rem': '/remove',
-		'com_kunena.kunena_upload_files_set_inline': '/inline?x=1',
-		'com_kunena.kunena_upload_files_set_private': '/private?x=1',
-		'com_kunena.kunena_upload_files_preload': '/preload',
-		...options,
-	};
+	const { document, byId } = page;
+
+	page.text = text;
+	page.requests = asks;
+
 	const editor = {
 		insertText: (added) => { page.text += added; },
 		getData: () => page.text,
 		removeText: (pattern) => { page.text = page.text.replace(pattern, ''); },
 	};
-	const window = { KunenaEditor: { get: () => editor }, KunenaUploader: { attach: (input, callbacks) => { page.uploader = callbacks; } } };
 
-	byId('kmessageid').value = messageId;
-	byId('kunena_upload').value = '3';
-
-	script.runInContext(createContext({
-		document,
-		window,
-		KunenaUploader: window.KunenaUploader,
-		Joomla: { Text: { _: (key) => key }, getOptions: (key) => all[key] },
-		URLSearchParams,
-		console: { error() {} },
-		fetch: async (url, { body }) => {
-			const request = { url: url.split('?')[0], ids: JSON.parse(new URLSearchParams(url.split('?')[1]).get('files_id')), fields: Object.fromEntries(body ?? []) };
-
-			page.requests.push(request);
-
-			const answer = request.url === '/preload' ? { files } : { result: true, ...server(request) };
-
-			return { ok: !answer.refused, json: async () => answer };
-		},
-	}));
-	await new Promise(setImmediate);
+	page.window.KunenaEditor = { get: () => editor };
+	page.window.KunenaUploader = { attach: (input, callbacks) => { page.uploader = callbacks; } };
+	page.run('src/media/kunena/core/js/upload.main.js');
+	await settle();
 
 	page.shown = (id) => byId(id).style.display !== 'none';
 	page.names = () => byId('kattach-list').children.map((input) => input.name);
@@ -259,6 +252,5 @@ test('the name of a file is a text, never markup', async () => {
 	const [item] = page.choose(name);
 
 	assert.equal(item.querySelector('span').textContent, name);
-	assert.equal(item.markup, '');
 	assert.equal(item.querySelectorAll('img').length, 0);
 });

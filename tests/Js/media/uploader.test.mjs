@@ -1,0 +1,230 @@
+/** The sending of files (src/media/kunena/core/js/uploader.js) and the avatar (upload.avatar.js). Run: npm run test:js */
+
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { openPage, settle } from '../support/page.mjs';
+
+/** A page with the uploader, whose requests (page.sent) the test answers. The images have the size of `image`. */
+const open = (html, { image = { width: 100, height: 100 }, ...more } = {}) => {
+	const page = openPage(html, more);
+
+	page.sent = [];
+	page.drawn = [];
+	page.context({
+		File: class {
+			constructor(parts, name, { type = '', lastModified = 1 } = {}) {
+				Object.assign(this, { parts, name, type, lastModified, size: parts.join('').length });
+			}
+		},
+		createImageBitmap: async () => {
+			if (!image) {
+				throw new Error('no image');
+			}
+
+			return { ...image, close() {} };
+		},
+		XMLHttpRequest: class {
+			constructor() {
+				this.on = {};
+				this.upload = { addEventListener: (type, listener) => { this.progress = listener; } };
+				this.status = 200;
+				this.statusText = '';
+				page.sent.push(this);
+			}
+
+			open(method, url) { Object.assign(this, { method, url }); }
+
+			setRequestHeader() {}
+
+			addEventListener(type, listener) { this.on[type] = listener; }
+
+			send(data) { this.fields = Object.fromEntries(data.fields); }
+
+			async answer(text, status = 200) {
+				Object.assign(this, { responseText: typeof text === 'string' ? text : JSON.stringify(text), status });
+				this.on.load();
+				await settle();
+			}
+		},
+	});
+
+	const create = page.document.createElement;
+
+	page.document.createElement = (tag) => Object.assign(create(tag), tag === 'canvas' ? {
+		getContext: () => ({ drawImage: (bitmap, ...box) => page.drawn.push(box) }),
+		toBlob(done, type) { done({ type, toString: () => 'small' }); },
+	} : {});
+	page.file = (name, type = 'text/plain', text = 'text') => new (page.global('File'))([text], name, { type });
+
+	return page.run('src/media/kunena/core/js/uploader.js');
+};
+
+const attached = (options = {}, more = {}) => {
+	const page = open('<input type="file" id="f" name="file">', more);
+
+	page.calls = [];
+
+	const note = (name) => (...args) => {
+		page.calls.push([name, ...args]);
+
+		return name === 'add' ? args[0].name : undefined;
+	};
+
+	page.uploader = page.window.KunenaUploader.attach(page.byId('f'), {
+		url: '/upload', params: (file) => ({ filename: file.name }), done: note('done'), fail: note('fail'), progress: note('progress'), add: note('add'), preview: note('preview'), ...options,
+	});
+
+	return page;
+};
+const called = (page, name) => page.calls.filter((call) => call[0] === name).map((call) => call.slice(1));
+
+test('every file is sent alone, with its fields, and its answer comes with its item', async () => {
+	const page = attached();
+	const files = [page.file('a.txt'), page.file('b.txt')];
+
+	page.byId('f').files = files;
+	page.fire(page.byId('f'), 'change');
+	await settle();
+	assert.deepEqual(page.sent.map(({ method, url, fields }) => [method, url, fields.filename, fields.file]), [['POST', '/upload', 'a.txt', files[0]], ['POST', '/upload', 'b.txt', files[1]]]);
+	assert.equal(page.byId('f').value, '', 'the same file can be chosen again');
+	await page.sent[1].answer({ success: true });
+	assert.deepEqual(called(page, 'done').map(([answer, item]) => [{ ...answer }, item]), [[{ success: true }, 'b.txt']]);
+});
+
+test('an error of Kunena is an answer, an error page or a lost connection is a failure', async () => {
+	const page = attached();
+
+	page.uploader.add([page.file('a.txt'), page.file('b.txt'), page.file('c.txt')]);
+	await settle();
+	await page.sent[0].answer({ success: false, message: 'Too large' }, 413);
+	await page.sent[1].answer('<html>', 500);
+	page.sent[2].on.error();
+	await settle();
+	assert.equal(called(page, 'done')[0][0].message, 'Too large');
+	assert.deepEqual(called(page, 'fail').map(([message, item]) => [message, item]), [['HTTP 500', 'b.txt'], ['Network error', 'c.txt']]);
+});
+
+test('the progress is the one of all the files on their way', async () => {
+	const page = attached();
+
+	page.uploader.add([page.file('a.txt'), page.file('b.txt')]);
+	await settle();
+	page.sent[0].progress({ loaded: 2, total: 4 });
+	assert.deepEqual(called(page, 'progress').at(-1), [2, 8]);
+});
+
+test('accept() can refuse all the files or some of them', async () => {
+	const none = attached({ accept: () => false });
+	const one = attached({ accept: (files) => files.slice(1) });
+
+	none.uploader.add([none.file('a.txt')]);
+	one.uploader.add([one.file('a.txt'), one.file('b.txt')]);
+	await settle();
+	assert.equal(none.sent.length, 0);
+	assert.deepEqual(one.sent.map((request) => request.fields.filename), ['b.txt']);
+});
+
+test('a large photo is made smaller, a GIF, an SVG and a small photo are sent as they are', async () => {
+	const resize = { maxWidth: '800', maxHeight: 0 };
+	const page = attached({ resize }, { image: { width: 1600, height: 400 } });
+	const gif = page.file('a.gif', 'image/gif');
+	const svg = page.file('a.svg', 'image/svg+xml');
+
+	page.uploader.add([page.file('a.jpg', 'image/jpeg'), gif, svg]);
+	await settle();
+
+	const sent = Object.fromEntries(page.sent.map((request) => [request.fields.filename, request.fields.file]));
+
+	assert.equal(sent['a.jpg'].type, 'image/jpeg');
+	assert.deepEqual([...sent['a.jpg'].parts].join(), 'small');
+	assert.ok(page.drawn.some((box) => box.join() === '0,0,800,200'));
+	assert.equal(sent['a.gif'], gif);
+	assert.equal(sent['a.svg'], svg);
+
+	const small = attached({ resize }, { image: { width: 800, height: 5000 } });
+	const photo = small.file('b.jpg', 'image/jpeg');
+
+	small.uploader.add([photo]);
+	await settle();
+	assert.equal(small.sent[0].fields.file, photo);
+});
+
+test('an image which the browser cannot read is sent all the same', async () => {
+	const page = attached({ resize: { maxWidth: 10 } }, { image: null });
+
+	page.uploader.add([page.file('a.png', 'image/png')]);
+	await settle();
+	assert.equal(page.sent.length, 1);
+	assert.equal(called(page, 'preview').length, 0);
+});
+
+test('a drop of files is taken, unless an editor took it or the field is disabled; a drop of text is left alone', async () => {
+	const page = attached();
+	const drop = (types, files = [page.file('a.txt')]) => page.fire(page.document, 'drop', { dataTransfer: { types, files } });
+
+	assert.equal(drop(['text/plain']).defaultPrevented, false);
+	assert.equal(drop(['Files']).defaultPrevented, true);
+	page.byId('f').disabled = true;
+	assert.equal(drop(['Files']).defaultPrevented, false);
+	await settle();
+	assert.equal(page.sent.length, 1);
+});
+
+test('an image is shown small before it is sent, another file is not', async () => {
+	const page = attached({ previewWidth: 50, previewHeight: 50 }, { image: { width: 200, height: 100 } });
+
+	page.uploader.add([page.file('a.png', 'image/png'), page.file('a.txt')]);
+	await settle();
+	assert.deepEqual(called(page, 'preview').map((call) => call[2]), ['a.png']);
+	assert.ok(page.drawn.length > 0);
+});
+
+const avatar = async ({ server = () => ({}), userid = '7' } = {}) => {
+	const page = open(`<input type="file" id="fileupload" name="file"><input id="kunena_userid" value="${userid}"><div id="files"></div><div id="progress"><div class="bar"></div></div>
+		<button id="form_submit_button" disabled></button>`, {
+		server,
+		options: {
+			'com_kunena.avatar_delete': '<i class="icon"></i>', 'com_kunena.avatar_remove_url': '/remove?x=1', 'com_kunena.avatar_upload_url': '/avatar', 'com_kunena.avatar_preload_url': '/preload',
+		},
+	});
+
+	page.run('src/media/kunena/core/js/upload.avatar.js');
+	await settle();
+	page.byId('fileupload').files = [page.file('me.png', 'image/png'), page.file('b.png', 'image/png')];
+
+	return page;
+};
+
+test('the avatar of the user is shown and can be removed', async () => {
+	const page = await avatar({ server: (request) => (request.path === '/preload' ? { name: 'now.png', path: '/now.png' } : {}) });
+
+	assert.deepEqual(page.requests[0].fields, [['userid', '7']]);
+	assert.equal(page.find('#files img').src, 'http://localhost/now.png');
+	await page.find('#files button').click();
+	await settle();
+	assert.deepEqual(page.requests[1].query, { x: '1', userid: '7', avatar: 'now.png' });
+	assert.equal(page.byId('files').children.length, 0);
+});
+
+test('one new avatar takes the place of the old one; the removal is offered for a saved one only', async () => {
+	for (const success of [true, false]) {
+		const page = await avatar({ server: () => ({ name: 'now.png', path: '/now.png' }) });
+
+		page.fire(page.byId('fileupload'), 'change');
+		await settle();
+		assert.equal(page.sent.length, 1);
+		assert.deepEqual(page.texts('#files span'), ['me.png']);
+		await page.sent[0].answer({ success, message: success ? '' : '<b>Too large</b>' });
+		assert.equal(page.all('#files button').length, success ? 1 : 0);
+		assert.equal(page.byId('form_submit_button').disabled, false);
+		assert.deepEqual(page.texts('.alert'), success ? [] : ['<b>Too large</b>']);
+	}
+});
+
+test('an avatar which the server does not remove stays', async () => {
+	const page = await avatar({ server: (request) => (request.path === '/preload' ? { name: 'now.png', path: '/now.png' } : 403) });
+
+	await page.find('#files button').click();
+	await settle();
+	assert.equal(page.byId('files').children.length, 1);
+});

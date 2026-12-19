@@ -503,11 +503,12 @@
 
 				if (url) {
 					return params['html']
-						.replace('{url}', sceditor.escapeEntities(url, true))
+						// Functions: in a text, a $& or $` of the address would be a sign of replace().
+						.replace('{url}', () => sceditor.escapeEntities(url, true))
 						// The content is escaped by the parser already (its text): escaped again, an & of the address was saved as
 						// &amp; at every edit of the message.
-						.replace('{src}', content)
-						.replace('{type}', sceditor.escapeEntities(attrs.defaultattr, true));
+						.replace('{src}', () => content)
+						.replace('{type}', () => sceditor.escapeEntities(attrs.defaultattr, true));
 				}
 				// The tags are text, the content is escaped already (an & was &amp; at every edit).
 				return sceditor.escapeEntities(token.val, true) + content + sceditor.escapeEntities(token.closing ? token.closing.val : '', true);
@@ -981,11 +982,12 @@
 		if (Joomla.getOptions('com_kunena.kunena_url_topic_get_mentions')) {
 			var kunenaMentionUsers = null;
 
+			// The number of the last question: only its answer opens the list. A list which is closed (the name is finished, Escape)
+			// is not opened by a late answer, whose place in the text is not the one of the cursor any more.
 			var kunenaMentionRequest = 0;
 
 			// A new topic has no users yet: the users are searched with the typed text, for the category.
 			var kunenaMentionSearch = function (query, cb) {
-				var request = ++kunenaMentionRequest;
 				var catid = (document.getElementById('postcatid') || {}).value || (document.getElementById('poll_catid') || {}).value || '';
 				var url = Joomla.getOptions('com_kunena.kunena_url_topic_get_mentions') + '&catid=' + encodeURIComponent(catid) + '&q=' + encodeURIComponent(query);
 
@@ -998,14 +1000,9 @@
 						users = [];
 					}
 
-					// Only the answer to the last typed text counts.
-					if (request === kunenaMentionRequest) {
-						cb(users);
-					}
+					cb(users);
 				}).catch(function () {
-					if (request === kunenaMentionRequest) {
-						cb([]);
-					}
+					cb([]);
 				});
 			};
 
@@ -1047,6 +1044,7 @@
 				var kunenaMention = {items: [], index: 0, node: null, start: 0, end: 0};
 
 				var kunenaMentionHide = function () {
+					kunenaMentionRequest++;
 					kunenaMentionMenu.style.display = 'none';
 					kunenaMention.items = [];
 				};
@@ -1131,8 +1129,13 @@
 					}
 
 					var query = found[2].toLowerCase();
+					var request = ++kunenaMentionRequest;
 
 					var kunenaMentionDone = function (users) {
+						if (request !== kunenaMentionRequest) {
+							return;
+						}
+
 						// The users of a new topic were searched by the server (on any of the names of the user).
 						var items = Joomla.getOptions('com_kunena.mentions_search') ? users.slice(0, 8) : users.filter(function (user) {
 							return user.username.toLowerCase().indexOf(query) !== -1;

@@ -104,7 +104,7 @@
             var list = read(PINNED);
             var texts = pinned ? [pinned.getAttribute('data-kd-pin'), pinned.getAttribute('data-kd-unpin')] : ['', ''];
 
-            document.querySelectorAll('#kunena [data-kd-pin]').forEach(function (pin) {
+            document.querySelectorAll('#kunena .kd-pin').forEach(function (pin) {
                 var layout = pin.getAttribute('data-kd-pin');
                 var on = list.indexOf(layout) !== -1;
                 var card = original(layout);
@@ -155,7 +155,8 @@
         fillPinned();
 
         document.addEventListener('click', function (event) {
-            var pin = event.target.closest('#kunena [data-kd-pin]');
+            // By its class: the section of the pinned tools has a data-kd-pin too (the text of the star).
+            var pin = event.target.closest('#kunena .kd-pin');
 
             if (pin) {
                 var layout = pin.getAttribute('data-kd-pin');

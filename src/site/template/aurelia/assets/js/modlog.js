@@ -73,7 +73,10 @@
 					window.history.pushState({}, '', url);
 				}
 			} catch (e) {
-				window.location.href = url;
+				// An older filter which fails does not matter: the newer one is on its way.
+				if (number === loadNumber) {
+					window.location.href = url;
+				}
 			} finally {
 				if (number === loadNumber) {
 					box.style.opacity = '';
@@ -89,6 +92,8 @@
 
 		form.addEventListener('change', (event) => {
 			if (event.target.tagName === 'SELECT') {
+				// This load has the text which is waiting too.
+				window.clearTimeout(timer);
 				load(filterUrl(), true);
 			}
 		});

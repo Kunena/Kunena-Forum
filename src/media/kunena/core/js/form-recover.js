@@ -10,7 +10,8 @@
 /**
  * Form recovery (the option "Recover the form" of the template): what is written in a form is kept in the storage of the browser
  * while it is written, and put back when the page of the form is opened again (after a crash, a closed tab, a lost connection).
- * A submit or a reset of the form removes it.
+ * A submit or a reset of the form removes it. A form in which nothing is written is not kept: its message can be changed elsewhere, and
+ * the old text would come back at the next visit.
  *
  *   KunenaFormRecover.protect(form, {timeout: 5})   keeps the fields of the form, and restores them now
  *   KunenaFormRecover.release(form)                 removes what is kept of the form
@@ -73,28 +74,45 @@
 	// A name like "polloptions[]" holds several values of the same name.
 	const isList = (field) => (field.getAttribute('name') || '').includes('[');
 
-	// SCEditor shows its text in an iframe: it writes it to its textarea when asked.
-	const syncEditors = (form) => {
+	// The editors of SCEditor in a form, each with its textarea.
+	const sceditorsOf = (form) => {
 		if (!window.sceditor || typeof window.sceditor.instance !== 'function') {
+			return [];
+		}
+
+		return [...form.querySelectorAll('textarea')]
+			.map((textarea) => [textarea, window.sceditor.instance(textarea)])
+			.filter(([, editor]) => editor && typeof editor.val === 'function');
+	};
+
+	// The texts of SCEditor as they are now: what is written in it is seen by comparing with them (its iframe sends no event to the form).
+	const noteEditors = (state) => {
+		state.texts = new Map(sceditorsOf(state.form).map(([textarea, editor]) => [textarea, editor.val()]));
+	};
+
+	const isWrittenInEditor = (state) => sceditorsOf(state.form).some(([textarea, editor]) => {
+		if (!state.texts.has(textarea)) {
+			// An editor which was made later.
+			state.texts.set(textarea, editor.val());
+		}
+
+		return state.texts.get(textarea) !== editor.val();
+	});
+
+	const save = (state) => {
+		// Nothing is written, or the form is sent or reset: nothing is kept until the user writes.
+		state.written = state.written || isWrittenInEditor(state);
+
+		if (!state.written) {
 			return;
 		}
 
-		form.querySelectorAll('textarea').forEach((textarea) => {
-			const editor = window.sceditor.instance(textarea);
-
-			if (editor && typeof editor.updateOriginal === 'function') {
+		// SCEditor shows its text in an iframe: it writes it to its textarea when asked.
+		sceditorsOf(state.form).forEach(([, editor]) => {
+			if (typeof editor.updateOriginal === 'function') {
 				editor.updateOriginal();
 			}
 		});
-	};
-
-	const save = (state) => {
-		// Sent or reset: nothing is kept any more, until the user writes again.
-		if (state.released) {
-			return;
-		}
-
-		syncEditors(state.form);
 
 		const lists = new Set();
 		const checkedKeys = new Set();
@@ -209,7 +227,8 @@
 		}
 
 		window.clearTimeout(state.pending);
-		state.released = true;
+		state.written = false;
+		noteEditors(state);
 		fieldsOf(form).forEach((field) => storage.remove(keyOf(state, field)));
 		state.listKeys.forEach((key) => storage.remove(key));
 	};
@@ -224,18 +243,21 @@
 			prefix: window.location.hostname + window.location.pathname + window.location.search + window.location.hash + identifier(form),
 			listKeys: new Map(),
 			pending: 0,
-			released: false,
+			written: false,
+			texts: new Map(),
 		};
 		// A text is kept a moment after the last key (not at every key), and at the latest every "timeout" seconds. Writing again
 		// after a submit which did not leave the page (a check of the form stopped it) keeps the text again.
 		const later = () => {
-			state.released = false;
+			state.written = true;
 			window.clearTimeout(state.pending);
 			state.pending = window.setTimeout(() => save(state), 500);
 		};
 
 		forms.set(form, state);
 		restore(state);
+		// After the other scripts of the page, which make the editors.
+		window.setTimeout(() => noteEditors(state), 0);
 
 		form.addEventListener('input', later);
 		form.addEventListener('change', later);

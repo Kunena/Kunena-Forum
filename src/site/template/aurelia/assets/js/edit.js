@@ -167,6 +167,8 @@
 		const templateModal = byId('modal_confirm_template_category');
 		// The template text of the category which was chosen last
 		let categoryTemplate = '';
+		// The number of the last choice of a category: a late answer for an older one is not used
+		let lastChoice = 0;
 
 		if (arrayanynomousbox && Number(arrayanynomousbox[byId('postcatid')?.value]) === 1 && byId('kanonymous')) {
 			byId('kanonymous').checked = true;
@@ -198,6 +200,7 @@
 
 		byId('postcatid')?.addEventListener('change', async (e) => {
 			const catid = e.target.value;
+			const choice = ++lastChoice;
 
 			// The poll button: only in a category with polls, and not when the poll cannot be changed any more.
 			if (hasCkeditor()) {
@@ -232,7 +235,11 @@
 			const iconsUrl = byId('kurl_topicons_request')?.value;
 
 			if (iconsUrl) {
-				postJson(iconsUrl, { catid }).then(showTopicIcons).catch(() => {});
+				postJson(iconsUrl, { catid }).then((icons) => {
+					if (choice === lastChoice) {
+						showTopicIcons(icons);
+					}
+				}).catch(() => {});
 			}
 
 			// The template text of the category: into an empty editor, or after the question when the editor has a text
@@ -244,6 +251,10 @@
 
 			try {
 				const answer = await postJson(templateUrl, { catid });
+
+				if (choice !== lastChoice) {
+					return;
+				}
 
 				categoryTemplate = typeof answer?.data === 'string' ? answer.data : '';
 			} catch {

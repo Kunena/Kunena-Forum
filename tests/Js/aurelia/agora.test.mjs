@@ -1,0 +1,171 @@
+/**
+ * The script of Agora (src/site/template/agora/assets/js/agora.js) and the cards of the inbox (src/plugins/plg_kunena_inbox/tmpl/toast.js).
+ * Run: npm run test:js
+ */
+
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { Event } from '../support/dom.mjs';
+import { openPage, settle } from '../support/page.mjs';
+
+/* ---- agora.js ---- */
+
+const agora = (more = {}) => {
+	const page = openPage(`<div id="kunena" class="layout agora" data-agora-scheme="auto"><div class="agora-navbar-end"><div class="klogout"><button class="dropdown-toggle"></button></div></div>
+		<nav class="agora-tabbar"><a id="tab" href="/">x</a></nav></div><div class="tooltip"></div>`, more).run('src/site/template/agora/assets/js/agora.js').loaded();
+
+	page.scroll = async (y) => {
+		page.window.scrollY = y;
+		page.fire(page.window, 'scroll');
+		await page.wait(0);
+
+		return page.find('.agora-tabbar').classList.contains('is-folded');
+	};
+
+	return page;
+};
+
+test('agora: the tab bar folds on the way down, opens on the way up, near the top and for the keyboard', async () => {
+	const page = agora();
+
+	assert.equal(await page.scroll(60), false);
+	assert.equal(await page.scroll(300), true);
+	assert.equal(await page.scroll(296), true, 'a small movement changes nothing');
+	assert.equal(await page.scroll(250), false);
+	assert.equal(await page.scroll(600), true);
+	page.byId('tab').focus();
+	assert.equal(page.find('.agora-tabbar').classList.contains('is-folded'), false);
+	assert.equal(await page.scroll(700), true);
+	assert.equal(page.find('.klogout').classList.contains('is-folded'), true);
+	assert.equal(await page.scroll(20), false);
+});
+
+test('agora: the tab bar does not fold under an open menu', async () => {
+	const page = agora();
+
+	page.find('.dropdown-toggle').classList.add('show');
+	assert.equal(await page.scroll(300), false);
+});
+
+test('agora: the scheme of the page, also for the pop-ups at its end', () => {
+	const page = agora({ globals: { kunenaAgoraTheme: () => 'dark' } });
+
+	assert.equal(page.byId('kunena').dataset.bsTheme, 'dark');
+	assert.equal(page.find('.tooltip').dataset.bsTheme, 'dark');
+});
+
+/* ---- toast.js ---- */
+
+const message = (id, more = {}) => ({ id, type: 'message', from: 'Anna', subject: `Subject ${id}`, text: '<b>text</b>', open: `/m${id}`, ...more });
+
+const inbox = (answers, { latest = 5, unread = 0, ...more } = {}) => {
+	const page = openPage('<span data-kunena-inbox-unread></span><span data-kunena-inbox-label data-label-some="%d new" data-label-none="none"></span>', {
+		server: () => {
+			const answer = answers.shift() ?? {};
+
+			return answer instanceof Error ? answer : { success: true, data: { items: [], latest, unread, ...answer } };
+		},
+		options: { 'plg_kunena_inbox.toast': { ajax: '/inbox?x=1', interval: 30000, user: 4, latest, unread, inbox: '/inbox', strings: { message: 'From %s', more: '%d more' } } },
+		...more,
+	});
+
+	page.window.fetch = page.window.fetch.bind(null);
+	page.document.title = '(3) Forum';
+	page.cards = () => page.all('.kinbox-toast:not(.is-leaving)');
+
+	return page.run('src/plugins/plg_kunena_inbox/tmpl/toast.js');
+};
+
+test('inbox: a new message comes as a card, as text, and the number goes to the title and the menu', async () => {
+	const page = inbox([{ items: [message(6)], latest: 6, unread: 2 }]);
+
+	assert.equal(page.document.title, 'Forum');
+	await page.wait(30000);
+	assert.equal(page.requests[0].query.after, '5');
+	assert.deepEqual(page.texts('.kinbox-toast strong'), ['From Anna']);
+	assert.deepEqual(page.texts('.kinbox-toast__text'), ['<b>text</b>']);
+	assert.equal(page.document.title, '(2) Forum');
+	assert.deepEqual(page.texts('[data-kunena-inbox-label]'), ['2 new']);
+	await page.wait(30000);
+	assert.equal(page.requests[1].query.after, '6');
+});
+
+test('inbox: many messages are two cards and the number of the others', async () => {
+	const page = inbox([{ items: [6, 7, 8, 9, 10].map((id) => message(id)), latest: 10 }]);
+
+	await page.wait(30000);
+	assert.deepEqual(page.cards().map((card) => card.querySelector('strong').textContent), ['From Anna', 'From Anna', '3 more']);
+	assert.deepEqual(page.texts('.kinbox-toast__subject'), ['Subject 9', 'Subject 10']);
+});
+
+test('inbox: what another tab showed is not shown again', async () => {
+	const page = inbox([{ items: [message(6), message(7)], latest: 7 }], { stored: { 'kunena.inbox.seen.4': '6' } });
+
+	await page.wait(30000);
+	assert.deepEqual(page.texts('.kinbox-toast__subject'), ['Subject 7']);
+});
+
+test('inbox: the whole card opens the message, its close button does not', async () => {
+	const page = inbox([{ items: [message(6)], latest: 6 }]);
+
+	await page.wait(30000);
+	page.find('.kinbox-toast strong').click();
+	assert.deepEqual(page.location.visited, ['http://localhost/m6']);
+	page.find('.kinbox-toast__close').click();
+	assert.equal(page.location.visited.length, 1);
+	await page.wait(250);
+	assert.equal(page.all('.kinbox-toast').length, 0);
+});
+
+test('inbox: a card goes by itself, never while the pointer or the keyboard is on it', async () => {
+	const page = inbox([{ items: [message(6)], latest: 6 }]);
+
+	await page.wait(30000);
+
+	const card = page.find('.kinbox-toast');
+	const link = page.find('.kinbox-toast__link');
+
+	page.fire(card, 'mouseenter');
+	link.focus();
+	await page.wait(20000);
+	assert.equal(page.cards().length, 1);
+	link.blur();
+	await page.wait(20000);
+	assert.equal(page.cards().length, 1, 'the pointer is still on it');
+	link.focus();
+	page.fire(card, 'mouseleave');
+	await page.wait(20000);
+	assert.equal(page.cards().length, 1, 'the focus is still on it');
+	link.blur();
+	await page.wait(9250);
+	assert.equal(page.all('.kinbox-toast').length, 0);
+});
+
+test('inbox: a notification opens its page, and the inbox page tells the number itself', async () => {
+	const page = inbox([{ items: [{ id: 6, type: 'reply', text: 'A reply', url: '/topic' }], latest: 6, unread: 1 }]);
+
+	await page.wait(30000);
+	assert.equal(page.find('.kinbox-toast__link').href, 'http://localhost/topic');
+	assert.equal(page.find('[data-kunena-inbox-unread]').hidden, false);
+	page.document.dispatchEvent(new Event('kunena-inbox:unread', { detail: { unread: 0 } }));
+	assert.equal(page.document.title, 'Forum');
+	assert.equal(page.find('[data-kunena-inbox-unread]').hidden, true);
+	assert.deepEqual(page.texts('[data-kunena-inbox-label]'), ['none']);
+});
+
+test('inbox: errors are asked again less often, a tab in the background not at all', async () => {
+	const page = inbox([new Error('offline'), new Error('offline')]);
+
+	await page.wait(30000);
+	await page.wait(59000);
+	assert.equal(page.requests.length, 1);
+	await page.wait(1000);
+	assert.equal(page.requests.length, 2);
+	page.hide(true);
+	await page.wait(600000);
+	assert.equal(page.requests.length, 2);
+	page.hide(false);
+	await page.wait(1000);
+	await settle();
+	assert.equal(page.requests.length, 3);
+});

@@ -86,6 +86,27 @@ class UpgradeXmlTest extends UnitTestCase
     }
 
     /**
+     * The messages of a topic have a key in the order of the page of the topic (topic, state, time, id), which replaces the key of the
+     * topic: the place of a message (KunenaMessageHelper::loadLocation()) and a page far in a big topic read every row of the topic.
+     * A new forum has the key, and an upgrade (the block of 8.0 and the update file) adds it and removes the old one.
+     */
+    public function testTheMessagesHaveTheKeyOfTheOrderOfATopic(): void
+    {
+        $xml     = new SimpleXMLElement(Files::read(self::UPGRADE));
+        $queries = implode("\n", array_map(static fn ($query) => self::normalise((string) $query), $xml->xpath("//upgrade/version[@version='8.0.0-DEV']/query")));
+        $update  = Files::read(self::UPDATE);
+        $install = Files::read(self::INSTALL);
+
+        $this->assertStringContainsString('KEY `thread_hold_time` (thread, hold, time, id),', $install);
+        $this->assertStringNotContainsString('KEY `thread` (thread),', $install);
+
+        foreach ([$queries, $update] as $statements) {
+            $this->assertStringContainsString('ALTER TABLE `#__kunena_messages` ADD INDEX `thread_hold_time` (`thread`, `hold`, `time`, `id`)', $statements);
+            $this->assertStringContainsString('ALTER TABLE `#__kunena_messages` DROP INDEX `thread`', $statements);
+        }
+    }
+
+    /**
      * A new forum has the mail templates of the forum too, as the upgrade adds them: they were only in the update file and the block
      * of 8.0, so a new forum had none (Users > Mail Templates), and the option to use the mail templates did nothing.
      */

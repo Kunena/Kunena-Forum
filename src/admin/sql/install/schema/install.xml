@@ -529,8 +529,8 @@
         <key name="PRIMARY"
              unique="1"
              columns="id"/>
-        <key name="thread"
-             columns="thread"/>
+        <key name="thread_hold_time"
+             columns="thread,hold,time,id"/>
         <key name="ip"
              columns="ip"/>
         <key name="userid"

@@ -454,7 +454,7 @@ class CategoryController extends KunenaController
         $categories = KunenaCategoryHelper::getCategories($cid);
 
         foreach ($categories as $category) {
-            if ($category->get($variable) == $value) {
+            if ($category->$variable == $value) {
                 continue;
             }
 
@@ -464,7 +464,7 @@ class CategoryController extends KunenaController
                     'notice'
                 );
             } elseif (!$category->isCheckedOut($this->me->userid)) {
-                $category->set($variable, $value);
+                $category->$variable = $value;
 
                 try {
                     $category->save();

@@ -178,3 +178,5 @@ CREATE TABLE IF NOT EXISTS `#__kunena_thankyou_rewards` (
 INSERT IGNORE INTO `#__kunena_thankyou_rewards` (`message_id`, `user_id`) SELECT `postid`, `userid` FROM `#__kunena_thankyou`;
 -- The icon set of a new category is "default", as in the schema: only the tables made by 7.0.10 and 7.0.11 had it.
 ALTER TABLE `#__kunena_categories` MODIFY `iconset` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT 'default';
+-- The recipients of a queued notification (a text holds 64 KB, about 530 recipients): the notification of a topic with more subscribers was not queued, nobody got it and the author got an error.
+ALTER TABLE `#__kunena_notifications_mailsqueue` MODIFY `emailListJson` mediumtext NOT NULL, MODIFY `sentusers` mediumtext NOT NULL;

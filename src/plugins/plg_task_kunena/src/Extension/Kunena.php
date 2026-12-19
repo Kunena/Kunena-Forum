@@ -60,6 +60,13 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
     use TaskPluginTrait;
 
     /**
+     * The e-mails of a queued notification after which the recipients who are still to be sent are saved.
+     *
+     * @since  Kunena 8.0
+     */
+    private const int PENDING_SAVE_INTERVAL = 50;
+
+    /**
      * @var string[]
      */
     private const array TASKS_MAP = [
@@ -355,9 +362,12 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
                 $emailToList          = json_decode($mail->emailListJson);
                 $sentusers            = json_decode($mail->sentusers);
                 $pendingRecipients    = $emailToList;
-                $persistRecipientSent = function ($recipientIndex) use (&$pendingRecipients, $db, $mail): void {
-                    unset($pendingRecipients[$recipientIndex]);
-
+                $unsaved              = 0;
+                // The recipients who are still to be sent are saved, so a retry (after a failure, or a run which was stopped) does
+                // not send the e-mail twice. Saved after every 50 e-mails and when the sending fails: saved after each e-mail, the
+                // list of a topic with many subscribers was written again for every recipient (2,000 recipients: 2,000 writes of up
+                // to 240 KB, 12 s of a run of 31 s). A run which is stopped in between sends at most 49 e-mails again.
+                $savePending          = function () use (&$pendingRecipients, &$unsaved, $db, $mail): void {
                     $updateQuery = $db->createQuery()
                         ->update($db->quoteName('#__kunena_notifications_mailsqueue'))
                         ->set(
@@ -368,6 +378,14 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
 
                     $db->setQuery($updateQuery);
                     $db->execute();
+                    $unsaved = 0;
+                };
+                $persistRecipientSent = function ($recipientIndex) use (&$pendingRecipients, &$unsaved, $savePending): void {
+                    unset($pendingRecipients[$recipientIndex]);
+
+                    if (++$unsaved >= self::PENDING_SAVE_INTERVAL) {
+                        $savePending();
+                    }
                 };
 
                 try {
@@ -385,6 +403,11 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
                 }
 
                 if (!$sent) {
+                    // The recipients who got the e-mail since the last save are not sent again.
+                    if ($unsaved) {
+                        $savePending();
+                    }
+
                     // Keep send = 0 so the remaining recipients are retried later
                     $failedIds[] = (int) $mail->id;
                     continue;

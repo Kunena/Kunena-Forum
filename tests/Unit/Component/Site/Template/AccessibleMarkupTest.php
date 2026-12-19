@@ -1,0 +1,91 @@
+<?php
+
+/**
+ * Kunena Component
+ *
+ * @package        Kunena.UnitTest
+ *
+ * @copyright      Copyright (C) 2008 - @currentyear@ Kunena Team. All rights reserved.
+ * @license        https://www.gnu.org/copyleft/gpl.html GNU/GPL
+ * @link           https://www.kunena.org
+ **/
+
+namespace Kunena\Tests\Unit\Component\Site\Template;
+
+use FilesystemIterator;
+use Kunena\Tests\Unit\Support\Files;
+use Kunena\Tests\Unit\UnitTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
+use RecursiveDirectoryIterator;
+use RecursiveIteratorIterator;
+
+/**
+ * The markup of the layouts for the keyboard and for screen readers. A positive tabindex took the fields of the editor and of the login
+ * before everything else on the page, several pages had no main heading, and the selects of the category form had their text in the
+ * table cell next to them without a label.
+ */
+class AccessibleMarkupTest extends UnitTestCase
+{
+    public function testTheKeyboardFollowsTheOrderOfThePage(): void
+    {
+        $count = 0;
+
+        foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator(Files::path('src/site/template'), FilesystemIterator::SKIP_DOTS)) as $file) {
+            if ($file->getExtension() === 'php') {
+                $count++;
+                $this->assertDoesNotMatchRegularExpression('/\btabindex="[1-9]/', (string) file_get_contents($file->getPathname()), $file->getPathname());
+            }
+        }
+
+        $this->assertGreaterThan(200, $count);
+    }
+
+    #[DataProvider('pagesWithAMainHeading')]
+    public function testThePageHasAMainHeading(string $layout): void
+    {
+        $this->assertSame(1, preg_match_all('/<h1\b/', Files::read('src/site/template/' . $layout . '/default.php')));
+    }
+
+    public static function pagesWithAMainHeading(): array
+    {
+        return [
+            'announcements'             => ['aurelia/layouts/announcement/listing'],
+            'announcement'              => ['aurelia/layouts/announcement/item'],
+            'announcement form'         => ['aurelia/layouts/announcement/edit'],
+            'announcement form (Agora)' => ['agora/layouts/announcement/edit'],
+            'profile form'              => ['aurelia/layouts/user/edit'],
+            'category form'             => ['aurelia/layouts/category/manage'],
+        ];
+    }
+
+    public function testEveryListOfTheCategoryFormHasALabel(): void
+    {
+        $source = Files::read('src/site/template/aurelia/layouts/category/manage/default.php');
+
+        preg_match_all('~<td[^>]*>((?:(?!</td>).)*)</td>\s*<td[^>]*><\?php echo \$this->lists\[\'(\w+)\'\]; \?></td>~s', $source, $rows, PREG_SET_ORDER);
+        $this->assertGreaterThan(10, \count($rows));
+
+        foreach ($rows as [, $text, $list]) {
+            $this->assertStringContainsString('<label for="', $text, $list);
+        }
+    }
+
+    /** The id of the field of an access level is in the HTML which the integration made. */
+    public function testTheLabelOfAnAccessFieldIsForItsField(): void
+    {
+        $source = Files::read('src/site/template/aurelia/layouts/category/manage/default.php');
+
+        $this->assertSame(1, preg_match("/preg_match\('(.+?)', \(string\) \\\$accessinput\['input'\]/", $source, $found));
+        $this->assertSame(1, preg_match($found[1], '<div id="wrapper"><select name="access" id="access_1" class="x">', $field));
+        $this->assertSame('access_1', $field[1]);
+        $this->assertSame(0, preg_match($found[1], '<select name="access" data-id="no">'));
+    }
+
+    public function testTheTableOfTheIndexNamesItsColumns(): void
+    {
+        $this->assertMatchesRegularExpression(
+            '~<thead class="visually-hidden">.*<th scope="col"~s',
+            Files::read('src/site/template/agora/layouts/category/index/default.php')
+        );
+    }
+}

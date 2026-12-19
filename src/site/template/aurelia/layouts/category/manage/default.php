@@ -33,11 +33,11 @@ Factory::getApplication()->getDocument()->addScript(Uri::root() . 'media/kunena/
 ?>
 
 <div class="card">
-    <div class="card-header">
-        <i class="icon-list-view"></i>
+    <h1 class="card-header h5">
+        <i class="icon-list-view" aria-hidden="true"></i>
         <?php echo Text::_('COM_KUNENA_CPANEL_LABEL_CATEGORIES') ?>
         : <?php echo $this->category->exists() ? $this->escape($this->category->name) : Text::_((int) $this->category->parentid ? 'COM_KUNENA_CATEGORY_NEW_FRONTEND' : 'COM_KUNENA_CATEGORY_NEW_SECTION'); ?>
-    </div>
+    </h1>
     <div class="card-body">
         <form action="<?php echo KunenaRoute::_('index.php?option=com_kunena&view=category&catid=' . (int) $this->category->id) ?>"
               method="post" id="adminForm" enctype="multipart/form-data"
@@ -94,9 +94,9 @@ Factory::getApplication()->getDocument()->addScript(Uri::root() . 'media/kunena/
                                  style="padding-bottom: 9px; border-bottom: 1px solid #ddd;">
                                 <div class="tab-pane active" id="tab-general">
                                     <fieldset class="table-responsive">
-                                        <table class="table table-striped">
+                                        <table class="table table-striped" role="presentation">
                                             <tr>
-                                                <td style="width:20%;"><?php echo Text::_('COM_KUNENA_PARENT'); ?></td>
+                                                <td style="width:20%;"><label for="parentid"><?php echo Text::_('COM_KUNENA_PARENT'); ?></label></td>
                                                 <td style="width:20%;">
                                                     <?php echo $this->lists['categories']; ?>
                                                     <p><?php echo Text::_('COM_KUNENA_PARENTDESC'); ?></p>
@@ -111,12 +111,12 @@ Factory::getApplication()->getDocument()->addScript(Uri::root() . 'media/kunena/
                                                 </td>
                                             </tr>
                                             <tr>
-                                                <td style="width:20%;"><?php echo Text::_('COM_KUNENA_A_CATEGORY_ALIAS'); ?></td>
+                                                <td style="width:20%;"><label for="jform_aliases"><?php echo Text::_('COM_KUNENA_A_CATEGORY_ALIAS'); ?></label></td>
                                                 <td style="width:20%;">
-                                                    <label for="jform_aliases"></label><input class="inputbox form-control" id="jform_aliases"
-                                                                                              type="text"
-                                                                                              name="alias" size="80"
-                                                                                              value="<?php echo $this->escape($this->category->alias); ?>"/>
+                                                    <input class="inputbox form-control" id="jform_aliases"
+                                                           type="text"
+                                                           name="alias" size="80"
+                                                           value="<?php echo $this->escape($this->category->alias); ?>"/>
                                                     <?php
                                                     if ($this->lists['aliases']) :
                                                         ?>
@@ -125,7 +125,7 @@ Factory::getApplication()->getDocument()->addScript(Uri::root() . 'media/kunena/
                                                 </td>
                                             </tr>
                                             <tr>
-                                                <td style="width:20%;"><?php echo Text::_('COM_KUNENA_PUBLISHED'); ?>:</td>
+                                                <td style="width:20%;"><label for="published"><?php echo Text::_('COM_KUNENA_PUBLISHED'); ?>:</label></td>
                                                 <td style="width:20%;"><?php echo $this->lists['published']; ?></td>
                                             </tr>
                                             <?php if (KunenaMultilanguage::hasLanguages()) : ?>
@@ -214,10 +214,10 @@ Factory::getApplication()->getDocument()->addScript(Uri::root() . 'media/kunena/
 
                                 <div class="tab-pane" id="tab-access">
                                     <fieldset class="table-responsive">
-                                        <table class="table table-striped">
+                                        <table class="table table-striped" role="presentation">
                                             <thead>
                                             <tr>
-                                                <td style="width:20%;"><?php echo Text::_('COM_KUNENA_A_ACCESSTYPE_TITLE'); ?></td>
+                                                <td style="width:20%;"><label for="accesstype"><?php echo Text::_('COM_KUNENA_A_ACCESSTYPE_TITLE'); ?></label></td>
                                                 <td style="width:30%;"><?php echo $this->lists['accesstypes']; ?></td>
                                                 <td style="width:50%;"><?php echo Text::_('COM_KUNENA_A_ACCESSTYPE_DESC'); ?></td>
                                             </tr>
@@ -227,7 +227,10 @@ Factory::getApplication()->getDocument()->addScript(Uri::root() . 'media/kunena/
                                                     ?>
                                                     <tr class="kaccess kaccess-<?php echo $accesstype ?>"
                                                         style="<?php echo $this->category->accesstype != $accesstype ? 'display:none' : '' ?>">
-                                                        <td style="width:20%;"><?php echo $accessinput['title'] ?></td>
+                                                        <td style="width:20%;"><?php // The field is made by the integration of the access: its id is in its HTML.
+                                                            echo preg_match('/<(?:select|input|textarea)\b[^>]*?\sid="([^"]+)"/i', (string) $accessinput['input'], $field)
+                                                                ? '<label for="' . $field[1] . '">' . $accessinput['title'] . '</label>'
+                                                                : $accessinput['title']; ?></td>
                                                         <td style="width:20%;"><?php echo $accessinput['input'] ?></td>
                                                         <td style="width:20%;"><?php echo $accessinput['desc'] ?></td>
                                                     </tr>
@@ -241,61 +244,61 @@ Factory::getApplication()->getDocument()->addScript(Uri::root() . 'media/kunena/
                                     ?>
                                     <div class="tab-pane" id="tab-settings">
                                         <fieldset class="table-responsive">
-                                            <table class="table table-striped">
+                                            <table class="table table-striped" role="presentation">
                                                 <tr>
-                                                    <td style="width:20%;"><?php echo Text::_('COM_KUNENA_LOCKED1'); ?></td>
+                                                    <td style="width:20%;"><label for="locked"><?php echo Text::_('COM_KUNENA_LOCKED1'); ?></label></td>
                                                     <td style="width:30%;"><?php echo $this->lists['forumLocked']; ?></td>
                                                     <td style="width:50%;"><?php echo Text::_('COM_KUNENA_LOCKEDDESC'); ?></td>
                                                 </tr>
                                                 <tr>
-                                                    <td style="width:20%;"><?php echo Text::_('COM_KUNENA_REV'); ?></td>
+                                                    <td style="width:20%;"><label for="review"><?php echo Text::_('COM_KUNENA_REV'); ?></label></td>
                                                     <td style="width:30%;"><?php echo $this->lists['forumReview']; ?></td>
                                                     <td style="width:50%;"><?php echo Text::_('COM_KUNENA_REVDESC'); ?></td>
                                                 </tr>
                                                 <tr>
-                                                    <td style="width:20%;"><?php echo Text::_('COM_KUNENA_CATEGORY_ANONYMOUS_ALLOW'); ?>
+                                                    <td style="width:20%;"><label for="allowAnonymous"><?php echo Text::_('COM_KUNENA_CATEGORY_ANONYMOUS_ALLOW'); ?></label>
                                                         :
                                                     </td>
                                                     <td style="width:30%;"><?php echo $this->lists['allowAnonymous']; ?></td>
                                                     <td style="width:50%;"><?php echo Text::_('COM_KUNENA_CATEGORY_ANONYMOUS_ALLOW_DESC'); ?></td>
                                                 </tr>
                                                 <tr>
-                                                    <td style="width:20%;"><?php echo Text::_('COM_KUNENA_CATEGORY_ANONYMOUS_DEFAULT'); ?>
+                                                    <td style="width:20%;"><label for="postAnonymous"><?php echo Text::_('COM_KUNENA_CATEGORY_ANONYMOUS_DEFAULT'); ?></label>
                                                         :
                                                     </td>
                                                     <td style="width:30%;"><?php echo $this->lists['postAnonymous']; ?></td>
                                                     <td style="width:50%;"><?php echo Text::_('COM_KUNENA_CATEGORY_ANONYMOUS_DEFAULT_DESC'); ?></td>
                                                 </tr>
                                                 <tr>
-                                                    <td style="width:20%;"><?php echo Text::_('COM_KUNENA_A_POLL_CATEGORIES_ALLOWED'); ?>
+                                                    <td style="width:20%;"><label for="allowPolls"><?php echo Text::_('COM_KUNENA_A_POLL_CATEGORIES_ALLOWED'); ?></label>
                                                         :
                                                     </td>
                                                     <td style="width:30%;"><?php echo $this->lists['allowPolls']; ?></td>
                                                     <td style="width:50%;"><?php echo Text::_('COM_KUNENA_A_POLL_CATEGORIES_ALLOWED_DESC'); ?></td>
                                                 </tr>
                                                 <tr>
-                                                    <td style="width:20%;"><?php echo Text::_('COM_KUNENA_CATEGORY_CHANNELS'); ?>
+                                                    <td style="width:20%;"><label for="channels"><?php echo Text::_('COM_KUNENA_CATEGORY_CHANNELS'); ?></label>
                                                         :
                                                     </td>
                                                     <td style="width:30%;"><?php echo $this->lists['channels']; ?></td>
                                                     <td style="width:50%;"><?php echo Text::_('COM_KUNENA_CATEGORY_CHANNELS_DESC'); ?></td>
                                                 </tr>
                                                 <tr>
-                                                    <td style="width:20%;"><?php echo Text::_('COM_KUNENA_CATEGORY_TOPIC_ORDERING'); ?>
+                                                    <td style="width:20%;"><label for="topicOrdering"><?php echo Text::_('COM_KUNENA_CATEGORY_TOPIC_ORDERING'); ?></label>
                                                         :
                                                     </td>
                                                     <td style="width:30%;"><?php echo $this->lists['topicOrdering']; ?></td>
                                                     <td style="width:50%;"><?php echo Text::_('COM_KUNENA_CATEGORY_TOPIC_ORDERING_DESC'); ?></td>
                                                 </tr>
                                                 <tr>
-                                                    <td style="width:20%;"><?php echo Text::_('COM_KUNENA_A_CATEGORY_TOPICICONSET'); ?>
+                                                    <td style="width:20%;"><label for="iconset"><?php echo Text::_('COM_KUNENA_A_CATEGORY_TOPICICONSET'); ?></label>
                                                         :
                                                     </td>
                                                     <td style="width:30%;"><?php echo $this->lists['categoryIconset']; ?></td>
                                                     <td style="width:50%;"><?php echo Text::_('COM_KUNENA_A_POLL_CATEGORY_TOPICICONSET_DESC'); ?></td>
                                                 </tr>
                                                 <tr>
-                                                    <td style="width:20%;"><?php echo Text::_('COM_KUNENA_RATING_CATEGORIES_ALLOWED'); ?>
+                                                    <td style="width:20%;"><label for="allowRatings"><?php echo Text::_('COM_KUNENA_RATING_CATEGORIES_ALLOWED'); ?></label>
                                                         :
                                                     </td>
                                                     <td style="width:30%;"><?php echo $this->lists['allowRatings']; ?></td>
@@ -338,14 +341,14 @@ Factory::getApplication()->getDocument()->addScript(Uri::root() . 'media/kunena/
                                 <div class="tab-pane" id="tab-display">
                                     <fieldset class="table-responsive">
                                         <legend><?php echo Text::_('COM_KUNENA_A_CATEGORY_CFG_DISPLAY_INDEX_LEGEND'); ?></legend>
-                                        <table class="table table-striped">
+                                        <table class="table table-striped" role="presentation">
                                             <tr>
-                                                <td style="width:20%;"><?php echo Text::_('COM_KUNENA_A_CATEGORY_CFG_DISPLAY_PARENT'); ?></td>
+                                                <td style="width:20%;"><label for="paramsdisplayindexparent"><?php echo Text::_('COM_KUNENA_A_CATEGORY_CFG_DISPLAY_PARENT'); ?></label></td>
                                                 <td style="width:30%;"><?php echo $this->lists['display_parent']; ?></td>
                                                 <td style="width:50%;"><?php echo Text::_('COM_KUNENA_A_CATEGORY_CFG_DISPLAY_PARENT_DESC'); ?></td>
                                             </tr>
                                             <tr>
-                                                <td style="width:20%;"><?php echo Text::_('COM_KUNENA_A_CATEGORY_CFG_DISPLAY_CHILDREN'); ?></td>
+                                                <td style="width:20%;"><label for="paramsdisplayindexchildren"><?php echo Text::_('COM_KUNENA_A_CATEGORY_CFG_DISPLAY_CHILDREN'); ?></label></td>
                                                 <td style="width:30%;"><?php echo $this->lists['display_children']; ?></td>
                                                 <td style="width:50%;"><?php echo Text::_('COM_KUNENA_A_CATEGORY_CFG_DISPLAY_CHILDREN_DESC'); ?></td>
                                             </tr>
@@ -362,7 +365,7 @@ Factory::getApplication()->getDocument()->addScript(Uri::root() . 'media/kunena/
                                             ?>
                                             <fieldset class="mb-4">
                                                 <legend class="fs-6 fw-semibold"><?php echo $this->escape($title); ?> <small class="text-muted">(<?php echo $this->escape($code); ?>)</small></legend>
-                                                <table class="table table-striped">
+                                                <table class="table table-striped" role="presentation">
                                                     <tr>
                                                         <td style="width:20%;"><label for="kcatm-<?php echo $this->escape($code); ?>-name"><?php echo Text::_('COM_KUNENA_NAMEADD'); ?></label></td>
                                                         <td><input id="kcatm-<?php echo $this->escape($code); ?>-name" class="inputbox form-control" type="text" name="translations[<?php echo $this->escape($code); ?>][name]"

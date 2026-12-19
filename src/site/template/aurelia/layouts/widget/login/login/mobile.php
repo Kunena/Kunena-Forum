@@ -40,7 +40,7 @@ use Kunena\Forum\Libraries\Route\KunenaRoute;
                                     <?php echo Text::_('JGLOBAL_USERNAME'); ?>
                                 </label>
                             </span>
-                            <input class="form-control" id="kmobile-username" name="username" tabindex="1"
+                            <input class="form-control" id="kmobile-username" name="username"
                                    autocomplete="username" placeholder="<?php echo Text::_('JGLOBAL_USERNAME'); ?>"
                                    type="text">
                         </div>
@@ -56,7 +56,7 @@ use Kunena\Forum\Libraries\Route\KunenaRoute;
                                     <?php echo Text::_('JGLOBAL_PASSWORD'); ?>
                                 </label>
                             </span>
-                            <input class="form-control" id="kmobile-passwd" name="password" tabindex="2"
+                            <input class="form-control" id="kmobile-passwd" name="password"
                                    autocomplete="current-password"
                                    placeholder="<?php echo Text::_('JGLOBAL_PASSWORD'); ?>" type="password">
                         </div>
@@ -79,7 +79,7 @@ use Kunena\Forum\Libraries\Route\KunenaRoute;
 
                 <div id="kmobile-form-login-submit" class="control-group center">
                     <p>
-                        <button type="submit" tabindex="3" name="submit" class="btn btn-outline-primary">
+                        <button type="submit" name="submit" class="btn btn-outline-primary">
                             <?php echo Text::_('JLOGIN'); ?>
                         </button>
                     </p>

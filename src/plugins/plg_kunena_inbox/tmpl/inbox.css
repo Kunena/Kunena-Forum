@@ -283,7 +283,8 @@
 }
 
 .kinbox-row.is-unread time {
-    color: var(--kinbox-accent);
+    /* Darker than the accent in a light theme, lighter in a dark one: the accent on the colour of the row is less than 4.5:1. */
+    color: color-mix(in srgb, var(--kinbox-accent) 70%, var(--bs-body-color, currentcolor));
     font-weight: 600;
 }
 

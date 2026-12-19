@@ -28,9 +28,9 @@ HTMLHelper::_('behavior.core');
 
     <div class="row align-items-center mb-3">
         <div class="col-md-7">
-            <h2 class="mb-2 mb-md-0">
+            <h1 class="h2 mb-2 mb-md-0">
                 <?php echo Text::_('COM_KUNENA_ANN_ANNOUNCEMENTS'); ?>
-            </h2>
+            </h1>
         </div>
         <div class="col-md-5">
             <?php if (!empty($options)) : ?>

@@ -56,7 +56,17 @@ h3 {
   font-size: 1.05rem;
 }
 
-/* A heading of the second level which looks like a third (a list of the profile under its title). */
+/* The main heading of a page which looks like the lower one which it was. */
+h1.h2 {
+  font-size: 1.2rem;
+}
+
+h1.h5 {
+  font-size: 1rem;
+}
+
+/* A heading of the first or the second level which looks like a third (a list of the profile under its title). */
+h1.h3,
 h2.h3 {
   font-size: 1.05rem;
 }
@@ -305,8 +315,8 @@ hr {
 }
 
 .btn-outline-danger {
-  --bs-btn-color: var(--agora-danger);
-  --bs-btn-hover-color: var(--agora-danger);
+  --bs-btn-color: var(--agora-danger-text);
+  --bs-btn-hover-color: var(--agora-danger-text);
 }
 
 .btn-outline-success {
@@ -375,7 +385,7 @@ hr {
 
 /* The warning badges (a locked topic): a tint of the colour, as the alerts, not Bootstrap's strong orange. */
 .badge.bg-warning {
-  color: var(--agora-warning) !important;
+  color: var(--agora-warning-text) !important;
   background-color: color-mix(in srgb, var(--agora-warning) 14%, transparent) !important;
   border: 1px solid color-mix(in srgb, var(--agora-warning) 35%, transparent);
 }

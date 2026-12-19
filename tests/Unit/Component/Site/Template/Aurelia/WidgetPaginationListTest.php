@@ -31,7 +31,7 @@ class WidgetPaginationListTest extends UnitTestCase
         $this->assertSame(1, substr_count($output, '<nav'));
         $this->assertSame(1, substr_count($output, '<ul class="pagination'));
         $this->assertStringNotContainsString('d-sm-none', $output);
-        $this->assertMatchesRegularExpression('/<nav>/', $output);
+        $this->assertMatchesRegularExpression('/<nav aria-label="[^"]+">/', $output);
         $this->assertDoesNotMatchRegularExpression('/<nav[^>]*\bd-/', $output);
     }
 

@@ -36,7 +36,7 @@ $users = KunenaUserHelper::loadUsers(array_map(static fn ($row) => (int) $row->u
         <tr>
             <th scope="col"><?php echo Text::_('COM_KUNENA_USERNAME'); ?></th>
             <th scope="col"><?php echo Text::_('COM_KUNENA_FOLLOW_SINCE'); ?></th>
-            <th scope="col"></th>
+            <td></td>
         </tr>
         </thead>
         <tbody>

@@ -209,7 +209,7 @@ class CategoryManageDisplay extends KunenaControllerDisplay
         // (channels) with the first two only: a save of the category lost its channels of other categories, and with both chosen
         // only the last was kept.
         $lists ['channels']       = HTMLHelper::_('kunenaforum.categorylist', 'channels[]', 0, $channelsOptions, ['catid' => $category->id, 'action' => 'admin'], 'class="inputbox form-select" multiple="multiple"', 'value', 'text', explode(',', $category->channels));
-        $lists ['aliases']        = $aliases ? HTMLHelper::_('select.genericlist', $aliases, 'aliases', 'class="inputbox form-select"', 'value', 'text', $category->alias) : null;
+        $lists ['aliases']        = $aliases ? HTMLHelper::_('select.genericlist', $aliases, 'aliases', 'class="inputbox form-select" aria-label="' . Text::_('COM_KUNENA_A_CATEGORY_ALIAS') . '"', 'value', 'text', $category->alias) : null;
         $lists ['published']      = HTMLHelper::_('select.genericlist', $published, 'published', 'class="inputbox form-select"', 'value', 'text', $category->published);
         $lists ['forumLocked']    = HTMLHelper::_('select.genericlist', $yesno, 'locked', 'class="inputbox form-select" size="1"', 'value', 'text', $category->locked);
         $lists ['forumReview']    = HTMLHelper::_('select.genericlist', $yesno, 'review', 'class="inputbox form-select" size="1"', 'value', 'text', $category->review);

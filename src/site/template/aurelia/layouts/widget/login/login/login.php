@@ -40,7 +40,7 @@ $showHeading = isset($this->showHeading) ? $this->showHeading : true;
                     <label for="klogin-username-full" class="visually-hidden"><?php echo Text::_('JGLOBAL_USERNAME'); ?></label>
                     <div class="input-group">
                         <span class="input-group-text"><?php echo KunenaIcons::user(); ?></span>
-                        <input id="klogin-username-full" type="text" name="username" class="form-control" tabindex="1"
+                        <input id="klogin-username-full" type="text" name="username" class="form-control"
                                autocomplete="username" placeholder="<?php echo Text::_('JGLOBAL_USERNAME'); ?>"/>
                     </div>
                 </div>
@@ -49,13 +49,13 @@ $showHeading = isset($this->showHeading) ? $this->showHeading : true;
                     <label for="klogin-passwd-full" class="visually-hidden"><?php echo Text::_('JGLOBAL_PASSWORD'); ?></label>
                     <div class="input-group">
                         <span class="input-group-text"><?php echo KunenaIcons::lock(); ?></span>
-                        <input id="klogin-passwd-full" type="password" name="password" class="form-control" tabindex="2"
+                        <input id="klogin-passwd-full" type="password" name="password" class="form-control"
                                autocomplete="current-password" placeholder="<?php echo Text::_('JGLOBAL_PASSWORD'); ?>"/>
                     </div>
                 </div>
 
                 <div id="kform-login-submit" class="text-center">
-                    <button type="submit" tabindex="3" name="submit" class="btn btn-outline-primary mb-3">
+                    <button type="submit" name="submit" class="btn btn-outline-primary mb-3">
                         <?php echo Text::_('JLOGIN'); ?>
                     </button>
 

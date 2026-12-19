@@ -19,11 +19,11 @@ use Joomla\CMS\Language\Text;
 use Kunena\Forum\Libraries\User\KunenaUserName;
 
 ?>
-    <h3>
+    <h2 class="h3">
         <?php echo $this->headerText; ?>
-    </h3>
+    </h2>
 
-    <table class="table table-bordered table-striped table-hover">
+    <table class="table table-bordered table-striped table-hover" role="presentation">
         <tbody>
         <tr>
             <td class="col-md-3">
@@ -95,11 +95,11 @@ use Kunena\Forum\Libraries\User\KunenaUserName;
 
 <?php if (!empty($this->frontendForm)) :
     ?>
-    <h3>
+    <h2 class="h3">
         <?php echo Text::_('COM_KUNENA_GLOBAL_SETTINGS'); ?>
-    </h3>
+    </h2>
 
-    <table class="table table-bordered table-striped table-hover">
+    <table class="table table-bordered table-striped table-hover" role="presentation">
         <tbody>
 
         <?php foreach ($this->frontendForm as $field) :

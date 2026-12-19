@@ -13,6 +13,8 @@
 
 defined('_JEXEC') or die();
 
+use Joomla\CMS\Language\Text;
+
 $display = isset($this->display);
 
 $data = $this->pagination->getData();
@@ -28,7 +30,7 @@ if ($count == 0) {
 $last = 0;
 ?>
 
-<nav>
+<nav aria-label="<?php echo Text::_('JLIB_HTML_PAGINATION'); ?>">
     <ul class="pagination ms-0">
         <?php
         echo $this->subLayout('Widget/Pagination/Item')->set('item', $data->start)->set('extraClass', 'd-none d-sm-block');

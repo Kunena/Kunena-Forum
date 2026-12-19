@@ -15,7 +15,7 @@ defined('_JEXEC') or die();
 
 $actions      = $this->getActions();
 ?>
-<h3>
+<h1 class="h3">
     <?php echo $this->announcement->displayField('title'); ?>
 
     <?php if ($this->announcement->showdate) :
@@ -24,7 +24,7 @@ $actions      = $this->getActions();
             <?php echo $this->announcement->displayField('created', 'date_today'); ?>
         </small>
     <?php endif; ?>
-</h3>
+</h1>
 
 <?php if (!empty($actions)) :
     ?>

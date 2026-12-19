@@ -35,20 +35,20 @@ $this->doc->addScriptOptions('com_kunena.avatar_upload_url', KunenaRoute::_('ind
 $this->doc->addScriptOptions('com_kunena.avatar_gallery_url', KunenaRoute::_('index.php?option=com_kunena&view=user&task=galleryimages&format=json&' . Session::getFormToken() . '=1', false));
 $this->doc->addScriptOptions('com_kunena.avatar_delete', KunenaIcons::delete());
 ?>
-<h3>
+<h2 class="h3">
     <?php echo $this->headerText; ?>
-</h3>
+</h2>
 
 <!-- Placeholder to display errors messages or exception for attachments  -->
 <div id="kavatars-message-container" aria-live="polite"></div>
 <!-- End of placeholder -->
 
-<table class="table table-bordered table-striped">
+<table class="table table-bordered table-striped" role="presentation">
 
     <?php if ($this->config->allowAvatarUpload) : ?>
         <tr>
             <td>
-                <label for="kavatar-upload"><?php echo Text::_('COM_KUNENA_PROFILE_AVATAR_UPLOAD'); ?></label>
+                <label for="fileupload"><?php echo Text::_('COM_KUNENA_PROFILE_AVATAR_UPLOAD'); ?></label>
             </td>
             <td>
                     <span class="btn btn-outline-primary fileinput-button">
@@ -77,7 +77,7 @@ $this->doc->addScriptOptions('com_kunena.avatar_delete', KunenaIcons::delete());
     <?php if ($this->config->allowAvatarGallery && ($this->galleryOptions || $this->galleryImages)) : ?>
         <tr>
             <td class="col-md-3">
-                <label><?php echo Text::_('COM_KUNENA_PROFILE_AVATAR_GALLERY'); ?></label>
+                <label<?php echo $this->galleryOptions ? ' for="avatar_gallery_select"' : ''; ?>><?php echo Text::_('COM_KUNENA_PROFILE_AVATAR_GALLERY'); ?></label>
             </td>
             <td>
 

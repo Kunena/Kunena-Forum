@@ -71,7 +71,6 @@ $ids = [
         </div>
 
 <div class="float-end" id="<?php echo $ids['time']; ?>">
-    <h2 class="filter-sel float-end"></h2>
     <form action="<?php echo $this->escape(Uri::getInstance()->toString()); ?>"
         id="<?php echo $ids['timeselect']; ?>" name="timeselect"
         method="post" target="_self" class="form-inline d-none d-sm-block">
@@ -114,7 +113,7 @@ $ids = [
         <thead>
             <?php if (empty($this->messages)) : ?>
                 <tr>
-                    <th scope="row">&nbsp;</th>
+                    <td>&nbsp;</td>
                 </tr>
             <?php else : ?>
                 <tr>
@@ -153,15 +152,15 @@ $ids = [
         <tfoot>
             <?php if (!empty($this->messages)) : ?>
                 <tr>
-                    <th scope="col" class="center d-none d-md-table-cell">
+                    <td class="center d-none d-md-table-cell">
                         <a id="<?php echo $ids['bottom']; ?>"> </a>
                         <a href="#<?php echo $ids['top']; ?>" rel="nofollow" aria-label="<?php echo $this->escape(Text::_('COM_KUNENA_GEN_GOTOTOP')); ?>">
                             <span class="dropdown-divider"></span>
                             <?php echo KunenaIcons::arrowup(); ?>
                         </a>
-                    </th>
+                    </td>
                     <?php if (!empty($this->actions)) : ?>
-                        <th scope="col" colspan="4" class="d-none d-md-table-cell">
+                        <td colspan="4" class="d-none d-md-table-cell">
                             <div class="form-group">
                                 <div class="input-group" role="group">
                                     <?php if (!empty($this->moreUri)) {
@@ -177,7 +176,7 @@ $ids = [
                                             value="<?php echo Text::_('COM_KUNENA_GO') ?>" />
                                 </div>
                             </div>
-                        </th>
+                        </td>
                     <?php endif; ?>
                 </tr>
             <?php endif; ?>

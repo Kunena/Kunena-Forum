@@ -25,11 +25,11 @@ $this->addScript('assets/js/profile.js');
 
 $template = KunenaTemplate::getInstance();
 ?>
-<h3>
+<h2 class="h3">
     <?php echo $this->headerText; ?>
-</h3>
+</h2>
 
-<table class="table table-bordered table-striped table-hover">
+<table class="table table-bordered table-striped table-hover" role="presentation">
     <tbody>
         <?php if ($this->config->personal) : ?>
             <tr>

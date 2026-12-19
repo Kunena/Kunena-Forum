@@ -34,7 +34,7 @@ use Kunena\Forum\Libraries\Route\KunenaRoute;
 
                 <div class="mod-login__username form-group" id="kform-desktop-login-username">
                     <div class="input-group">
-                        <input id="kdesktop-username" type="text" name="username" class="form-control" tabindex="1" autocomplete="username" placeholder="<?php echo Text::_('JGLOBAL_USERNAME'); ?>">
+                        <input id="kdesktop-username" type="text" name="username" class="form-control" autocomplete="username" placeholder="<?php echo Text::_('JGLOBAL_USERNAME'); ?>">
                         <label for="kdesktop-username" class="visually-hidden"><?php echo Text::_('JGLOBAL_USERNAME'); ?></label>
                         <span class="input-group-text" data-bs-toggle="tooltip" title="Username">
                         <?php echo KunenaIcons::user(); ?>
@@ -44,7 +44,7 @@ use Kunena\Forum\Libraries\Route\KunenaRoute;
 
                 <div class="mod-login__username form-group" id="kform-desktop-login-password">
                     <div class="input-group">
-                        <input id="klogin-desktop-passwd" type="password" name="password" class="form-control" tabindex="1" autocomplete="current-password" placeholder="<?php echo Text::_('JGLOBAL_PASSWORD'); ?>">
+                        <input id="klogin-desktop-passwd" type="password" name="password" class="form-control" autocomplete="current-password" placeholder="<?php echo Text::_('JGLOBAL_PASSWORD'); ?>">
                         <label for="klogin-desktop-passwd" class="visually-hidden"><?php echo Text::_('JGLOBAL_PASSWORD'); ?></label>
                         <span class="input-group-text" data-bs-toggle="tooltip" title="password">
                         <?php echo KunenaIcons::lock(); ?>
@@ -69,7 +69,7 @@ use Kunena\Forum\Libraries\Route\KunenaRoute;
 
                 <div id="kform-login-desktop-submit" class="control-group center">
                     <p>
-                        <button type="submit" tabindex="3" name="submit" class="btn btn-outline-primary">
+                        <button type="submit" name="submit" class="btn btn-outline-primary">
                             <?php echo Text::_('JLOGIN'); ?>
                         </button>
                     </p>

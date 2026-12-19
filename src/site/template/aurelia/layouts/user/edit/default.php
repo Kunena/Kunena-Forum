@@ -40,7 +40,7 @@ $this->me      = KunenaUserHelper::getMyself();
 $tabs          = $this->getTabsEdit();
 $avatar        = KunenaFactory::getAvatarIntegration();
 ?>
-<h2>
+<h1 class="h2">
     <?php echo Text::sprintf('COM_KUNENA_USER_PROFILE', $this->escape($this->profile->getName('', false))); ?>
 
     <?php echo $this->profile->getLink(
@@ -50,7 +50,7 @@ $avatar        = KunenaFactory::getAvatarIntegration();
         '',
         'btn btn-outline-primary border float-end'
     ); ?>
-</h2>
+</h1>
 
 <form action="<?php echo KunenaRoute::_('index.php?option=com_kunena&view=user'); ?>" method="post"
     enctype="multipart/form-data" name="kuserform"

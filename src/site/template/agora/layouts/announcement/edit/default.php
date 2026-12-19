@@ -26,10 +26,10 @@ $dates = [
     ['publish_down', 'COM_KUNENA_ANN_DATE_DOWN', 'publish_down'],
 ];
 ?>
-<h2 class="agora-ann-edit-title">
+<h1 class="agora-ann-edit-title">
     <?php echo Text::_('COM_KUNENA_ANN_ANNOUNCEMENTS'); ?>:
     <?php echo $this->announcement->exists() ? Text::_('COM_KUNENA_ANN_EDIT') : Text::_('COM_KUNENA_ANN_ADD'); ?>
-</h2>
+</h1>
 
 <div class="agora-ann-edit">
     <form action="<?php echo KunenaRoute::_('index.php?option=com_kunena&view=announcement'); ?>" method="post"

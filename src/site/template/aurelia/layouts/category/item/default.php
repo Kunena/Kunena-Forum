@@ -109,14 +109,14 @@ $this->addStyleSheet('rating.css');
                 <tfoot>
                     <?php if ($this->topics) : ?>
                         <tr>
-                            <th scope="col" class="center d-none d-md-table-cell">
+                            <td class="center d-none d-md-table-cell">
                                 <a id="forumbottom"> </a>
                                 <a href="#forumtop" rel="nofollow" aria-label="<?php echo $this->escape(Text::_('COM_KUNENA_GEN_GOTOTOP')); ?>">
                                     <span class="dropdown-divider"></span>
                                     <?php echo KunenaIcons::arrowup(); ?>
                                 </a>
-                            </th>
-                            <th scope="col" colspan="4" class="d-none d-md-table-cell">
+                            </td>
+                            <td colspan="4" class="d-none d-md-table-cell">
                                 <div class="form-group">
                                     <div class="input-group" role="group">
                                         <?php if (!empty($this->moreUri)) {
@@ -184,7 +184,7 @@ $this->addStyleSheet('rating.css');
                                         <?php endif; ?>
                                     </div>
                                 </div>
-                            </th>
+                            </td>
                         </tr>
                     <?php endif; ?>
                 </tfoot>

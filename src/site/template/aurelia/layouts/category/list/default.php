@@ -68,10 +68,10 @@ use Kunena\Forum\Libraries\Template\KunenaTemplate;
                 <?php if (!empty($this->actions) && !empty($this->categories)) : ?>
                     <thead>
                     <tr>
-                        <th colspan="3"></th>
+                        <td colspan="3"></td>
                         <th class="center">
                             <label>
-                                <input class="kcheckallcategories" type="checkbox" name="toggle" value=""/>
+                                <input class="kcheckallcategories" type="checkbox" name="toggle" value="" aria-label="<?php echo Text::_('COM_KUNENA_CHECK_ALL'); ?>"/>
                             </label>
                         </th>
                     </tr>

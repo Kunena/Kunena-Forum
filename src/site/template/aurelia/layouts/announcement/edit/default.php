@@ -20,10 +20,10 @@ use Joomla\CMS\Language\Text;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 
 ?>
-<h2>
+<h1 class="h2">
     <?php echo Text::_('COM_KUNENA_ANN_ANNOUNCEMENTS'); ?>:
     <?php echo $this->announcement->exists() ? Text::_('COM_KUNENA_ANN_EDIT') : Text::_('COM_KUNENA_ANN_ADD'); ?>
-</h2>
+</h1>
 
 <div class="shadow-lg p-3 mb-5 rounded">
     <form action="<?php echo KunenaRoute::_('index.php?option=com_kunena&view=announcement'); ?>" method="post"

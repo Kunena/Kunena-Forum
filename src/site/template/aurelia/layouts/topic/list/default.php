@@ -88,7 +88,6 @@ $ids = [
 
         <?php if ($view != 'user') : ?>
             <div class="float-end" id="<?php echo $ids['time']; ?>">
-                <h2 class="filter-sel float-end"></h2>
                 <form action="<?php echo $this->escape(Uri::getInstance()->toString()); ?>"
                       id="<?php echo $ids['timeselect']; ?>" name="timeselect"
                       method="post" target="_self" class="form-inline d-none d-sm-block">
@@ -233,15 +232,15 @@ if ($this->config->enableForumJump && !$this->embedded && $this->topics) {
             </thead>
             <tfoot>
             <tr>
-                <th scope="col" class="center d-none d-md-table-cell">
+                <td class="center d-none d-md-table-cell">
                     <a id="<?php echo $ids['bottom']; ?>"> </a>
                     <a href="#<?php echo $ids['top']; ?>" rel="nofollow" aria-label="<?php echo $this->escape(Text::_('COM_KUNENA_GEN_GOTOTOP')); ?>">
                         <span class="dropdown-divider"></span>
                         <?php echo KunenaIcons::arrowup(); ?>
                     </a>
-                </th>
+                </td>
                 <?php if (!empty($this->actions) || !empty($this->moreUri)) : ?>
-                    <th scope="col" colspan="5" class="d-none d-md-table-cell">
+                    <td colspan="5" class="d-none d-md-table-cell">
                         <div class="form-group">
                             <div class="input-group" role="group">
                                 <?php if (!empty($this->topics) && !empty($this->moreUri)) {
@@ -268,17 +267,17 @@ if ($this->config->enableForumJump && !$this->embedded && $this->topics) {
                                 <?php endif; ?>
                             </div>
                         </div>
-                    </th>
+                    </td>
                 <?php endif; ?>
-                <th scope="col"></th>
-                <th scope="col"></th>
-                <th scope="col"></th>
+                <td></td>
+                <td></td>
+                <td></td>
             </tr>
             </tfoot>
             <tbody class="topic-list">
             <?php if (empty($this->topics) && empty($this->subcategories)) : ?>
                 <tr>
-                    <th scope="col" colspan="4" class="text-center"><?php echo Text::_('COM_KUNENA_VIEW_NO_TOPICS') ?></th>
+                    <td colspan="4" class="text-center fw-bold"><?php echo Text::_('COM_KUNENA_VIEW_NO_TOPICS') ?></td>
                 </tr>
             <?php else : ?>
                 <?php $counter = 2; ?>

@@ -293,7 +293,7 @@ Text::script('COM_KUNENA_POST_CANCEL_CONFIRM');
             <div class="form-group row" id="kanynomous-check-name">
                 <label for="kauthorname" class="col-sm-2 col-form-label"><?php echo Text::_('COM_KUNENA_GEN_NAME'); ?></label>
                 <div class="col-md-10">
-                    <input type="text" id="kauthorname" name="authorname" placeholder="<?php echo Text::_('COM_KUNENA_TOPIC_EDIT_PLACEHOLDER_AUTHORNAME') ?>" class="form-control" maxlength="35" tabindex="4" value="<?php echo $this->escape($this->message->name); ?>" />
+                    <input type="text" id="kauthorname" name="authorname" placeholder="<?php echo Text::_('COM_KUNENA_TOPIC_EDIT_PLACEHOLDER_AUTHORNAME') ?>" class="form-control" maxlength="35" value="<?php echo $this->escape($this->message->name); ?>" />
                     <!-- Encourage guest user to login or register -->
                     <?php
                     $login    = '<a class="btn-link" href="' . Route::_('index.php?option=com_users&view=login&return=' . base64_encode((string) Uri::getInstance())) . '"> ' . Text::_('JLOGIN') . '</a>';
@@ -310,7 +310,7 @@ Text::script('COM_KUNENA_POST_CANCEL_CONFIRM');
                 <label for="email" class="col-sm-2 col-form-label"><?php echo Text::_('COM_KUNENA_GEN_EMAIL'); ?></label>
                 <div class="col-md-10">
                     <div class="md-form mt-0">
-                        <input type="email" id="email" name="email" size="35" placeholder="<?php echo Text::_('COM_KUNENA_TOPIC_EDIT_PLACEHOLDER_EMAIL') ?>" class="form-control validate-email" maxlength="254" tabindex="5" value="<?php echo !empty($this->message->email) ? $this->escape($this->message->email) : '' ?>" required />
+                        <input type="email" id="email" name="email" size="35" placeholder="<?php echo Text::_('COM_KUNENA_TOPIC_EDIT_PLACEHOLDER_EMAIL') ?>" class="form-control validate-email" maxlength="254" value="<?php echo !empty($this->message->email) ? $this->escape($this->message->email) : '' ?>" required />
                         <br />
                         <?php echo $this->config->showEmail == '0' ? Text::_('COM_KUNENA_POST_EMAIL_NEVER') : Text::_('COM_KUNENA_POST_EMAIL_REGISTERED'); ?>
                     </div>
@@ -324,7 +324,7 @@ Text::script('COM_KUNENA_POST_CANCEL_CONFIRM');
                 <?php if (!$this->config->allowChangeSubject && $this->topic->exists() && !KunenaUserHelper::getMyself()->isModerator($this->message->getCategory())) : ?>
                     <input class="form-control" type="text" name="subject" id="subject" value="<?php echo !empty($this->message->subject) ? $this->escape($this->message->subject) : ''; ?>" disabled />
                 <?php else : ?>
-                    <input class="form-control" type="text" placeholder="<?php echo Text::_('COM_KUNENA_TOPIC_EDIT_PLACEHOLDER_SUBJECT') ?>" name="subject" id="subject" maxlength="<?php echo $this->escape($this->ktemplate->params->get('SubjectLengthMessage')); ?>" tabindex="6" value="<?php echo !empty($this->message->subject) ? $this->escape($this->message->subject) : ''; ?>" />
+                    <input class="form-control" type="text" placeholder="<?php echo Text::_('COM_KUNENA_TOPIC_EDIT_PLACEHOLDER_SUBJECT') ?>" name="subject" id="subject" maxlength="<?php echo $this->escape($this->ktemplate->params->get('SubjectLengthMessage')); ?>" value="<?php echo !empty($this->message->subject) ? $this->escape($this->message->subject) : ''; ?>" />
                 <?php endif; ?>
             </div>
         </div>
@@ -581,17 +581,17 @@ Text::script('COM_KUNENA_POST_CANCEL_CONFIRM');
     <?php endif; ?>
     <div class="form-group row">
         <div class="col-md-10 center">
-            <button id="form_submit_button" type="submit" class="btn btn-outline-success btn-md form-validate" disabled tabindex="8">
+            <button id="form_submit_button" type="submit" class="btn btn-outline-success btn-md form-validate" disabled>
                 <?php echo KunenaIcons::save() . ' ' . Text::_('COM_KUNENA_SUBMIT'); ?>
             </button>
 
             <?php if (!empty($this->config->enableDrafts) && $this->me->exists()) : ?>
-                <button id="form_draft_button" type="submit" name="savedraft" value="1" formnovalidate class="btn btn-outline-secondary btn-md" tabindex="9">
+                <button id="form_draft_button" type="submit" name="savedraft" value="1" formnovalidate class="btn btn-outline-secondary btn-md">
                     <?php echo KunenaIcons::save() . ' ' . Text::_('COM_KUNENA_DRAFT_SAVE'); ?>
                 </button>
             <?php endif; ?>
 
-            <button id="form_cancel_button" type="button" class="btn btn-outline-primary btn-md" tabindex="10">
+            <button id="form_cancel_button" type="button" class="btn btn-outline-primary btn-md">
                 <?php echo KunenaIcons::delete(); ?>
                 <?php echo ' ' . Text::_('COM_KUNENA_CANCEL') . ' '; ?>
             </button>

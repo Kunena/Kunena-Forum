@@ -263,7 +263,7 @@ if ($this->config->enableForumJump && !$this->embedded && $this->topics) {
             <tbody class="topic-list">
             <?php if (empty($this->topics) && empty($this->subcategories)) : ?>
                 <tr>
-                    <th scope="col" colspan="4" class="text-center"><?php echo Text::_('COM_KUNENA_VIEW_NO_TOPICS') ?></th>
+                    <td colspan="4" class="text-center fw-bold"><?php echo Text::_('COM_KUNENA_VIEW_NO_TOPICS') ?></td>
                 </tr>
             <?php else : ?>
                 <?php $counter = 2; ?>

@@ -111,7 +111,17 @@ foreach ($this->sections as $section) :
 
         <div class="<?php echo !empty($section->class_sfx) ? 'section' . $this->escape($section->class_sfx) : ''; ?> collapse show" id="section<?php echo $section->id; ?>">
             <table class="table<?php echo $this->ktemplate->borderless(); ?> align-middle mb-0">
-
+                <?php // The names of the columns, for a screen reader: the sighted see them from what is in them. ?>
+                <?php if (!empty($this->categories[$section->id])) : ?>
+                    <thead class="visually-hidden">
+                        <tr>
+                            <td class="d-none d-md-table-cell"></td>
+                            <th scope="col"><?php echo Text::_('COM_KUNENA_GEN_CATEGORY'); ?></th>
+                            <th scope="col" class="d-none d-lg-table-cell"><?php echo Text::_('COM_KUNENA_TOPICS') . ' / ' . rtrim(Text::_('COM_KUNENA_POSTS'), ': '); ?></th>
+                            <th scope="col"><?php echo Text::_('COM_KUNENA_GEN_LAST_POST'); ?></th>
+                        </tr>
+                    </thead>
+                <?php endif; ?>
                 <tbody>
                 <?php if ($section->isSection() && empty($this->categories[$section->id]) && empty($this->more[$section->id])) : ?>
                     <tr>

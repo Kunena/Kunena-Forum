@@ -24,11 +24,11 @@ use Kunena\Forum\Libraries\User\KunenaUserIgnore;
 
 Text::script('COM_KUNENA_CLEARED');
 ?>
-<h3>
+<h2 class="h3">
     <?php echo $this->headerText; ?>
-</h3>
+</h2>
 
-<table class="table table-bordered table-striped table-hover">
+<table class="table table-bordered table-striped table-hover" role="presentation">
     <tbody>
         <?php foreach ($this->settings as $field) : ?>
             <tr>

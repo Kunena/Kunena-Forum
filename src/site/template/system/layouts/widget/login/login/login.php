@@ -42,7 +42,7 @@ $showHeading = isset($this->showHeading) ? $this->showHeading : true;
                             <?php echo Text::_('JGLOBAL_USERNAME'); ?>
                         </label>
                     </span>
-                    <label for="klogin-username-full"></label><input id="klogin-username-full" type="text" name="username" class="input-small" tabindex="1"
+                    <label for="klogin-username-full"></label><input id="klogin-username-full" type="text" name="username" class="input-small"
                                                                      size="18" autocomplete="username" placeholder="<?php echo Text::_('JGLOBAL_USERNAME'); ?>"/>
                 </div>
             </div>
@@ -57,7 +57,7 @@ $showHeading = isset($this->showHeading) ? $this->showHeading : true;
                             <?php echo Text::_('JGLOBAL_PASSWORD'); ?>
                         </label>
                     </span>
-                    <label for="klogin-passwd-full"></label><input id="klogin-passwd-full" type="password" name="password" class="input-small" tabindex="2"
+                    <label for="klogin-passwd-full"></label><input id="klogin-passwd-full" type="password" name="password" class="input-small"
                                                                    size="18" autocomplete="current-password"
                                                                    placeholder="<?php echo Text::_('JGLOBAL_PASSWORD'); ?>"/>
                 </div>
@@ -66,7 +66,7 @@ $showHeading = isset($this->showHeading) ? $this->showHeading : true;
 
         <div id="kform-login-submit" class="control-group center">
             <p>
-                <button type="submit" tabindex="3" name="submit" class="btn btn-outline-primary btn">
+                <button type="submit" name="submit" class="btn btn-outline-primary btn">
                     <?php echo Text::_('JLOGIN'); ?>
                 </button>
             </p>

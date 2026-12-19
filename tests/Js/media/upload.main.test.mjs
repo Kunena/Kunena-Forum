@@ -15,8 +15,8 @@ const tag = (id, name) => `[attachment=${id}]${name}[/attachment]`;
 async function form({ options = {}, text = '', messageId = '', files = {}, server = () => ({}) } = {}) {
 	const asks = [];
 	const page = openPage(`
-		<div id="kattachments-message-container"></div><div id="files"></div><div id="kattach-list"></div><div id="progress"></div>
-		<div id="progress-bar"></div><button id="remove-all"></button><button id="insert-all"></button><button id="set-secure-all"></button>
+		<div id="kattachments-message-container"></div><div id="files"></div><div id="kattach-list"></div><div id="progress" hidden></div>
+		<div id="progress-bar"></div><button id="remove-all" hidden></button><button id="insert-all" hidden></button><button id="set-secure-all" hidden></button>
 		<button id="form_submit_button"></button><input id="fileupload"><textarea id="message"></textarea>
 		<input id="kmessageid" value="${messageId}"><input id="kunena_upload" value="3"><input id="postcatid"><input id="kunena_upload_files_url">`, {
 		options: {
@@ -53,7 +53,7 @@ async function form({ options = {}, text = '', messageId = '', files = {}, serve
 	page.run('src/media/kunena/core/js/upload.main.js');
 	await settle();
 
-	page.shown = (id) => byId(id).style.display !== 'none';
+	page.shown = (id) => !byId(id).hidden && byId(id).style.display !== 'none';
 	page.names = () => byId('kattach-list').children.map((input) => input.name);
 	page.buttons = (kind) => document.querySelectorAll('#files button').filter((button) => button.dataset.kunenaAttachment === kind);
 	/** Files are chosen: their items in the list, or false when they are refused. */

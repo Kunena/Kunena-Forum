@@ -261,13 +261,13 @@ EOF;
 
         if (in_array($name, $buttonsDropdown)) {
             return <<<HTML
-				<a {$id} style="" href="{$link}" rel="nofollow" data-bs-toggle="tooltip" title="{$title}">
+				<a {$id} href="{$link}" rel="nofollow" data-bs-toggle="tooltip" title="{$title}">
 				{$text}
 				</a>
 HTML;
         }
             return <<<HTML
-				<a {$id} style="" href="{$link}" rel="nofollow" data-bs-toggle="tooltip" title="{$title}">
+				<a {$id} href="{$link}" rel="nofollow" data-bs-toggle="tooltip" title="{$title}">
 				<span class="{$name}"></span>
 				{$text}
 				</a>

@@ -145,7 +145,7 @@ $template = KunenaTemplate::getInstance();
     value="<?php echo $this->config->pollNbOptions; ?>" />
 
 <!-- Hidden preview placeholder -->
-<div class="controls" id="kbbcode-preview" style="display: none;"></div>
+<div class="controls" id="kbbcode-preview" hidden></div>
 
 <!-- end of Bootstrap modal to be used with bbcode editor -->
 <div class="control-group">

@@ -25,7 +25,7 @@ test('topic: a spoiler opens and closes', () => {
 });
 
 test('topic: more and less of a profile take the place of each other', () => {
-	const page = openPage('<div><p class="heading heading-less" id="less" style="display: none">less</p><p class="heading" id="more">more</p><div class="content" style="display: none">c</div></div>').run(js('topic'));
+	const page = openPage('<div><p class="heading heading-less" id="less" hidden>less</p><p class="heading" id="more">more</p><div class="content" hidden>c</div></div>').run(js('topic'));
 	const state = () => ['less', 'more'].map((id) => page.visible(page.byId(id))).concat(page.visible(page.find('.content')));
 
 	page.byId('more').click();

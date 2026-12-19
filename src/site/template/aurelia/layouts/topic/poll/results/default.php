@@ -18,6 +18,7 @@ namespace Kunena\Forum\Site;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Session\Session;
 use Kunena\Forum\Libraries\Date\KunenaDate;
+use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Html\KunenaParser;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 
@@ -30,9 +31,9 @@ if ($this->show_title && $this->poll->polltimetolive != '1000-01-01 00:00:00') {
     // Running until the end has passed (the interval is inverted then). The whole days were compared: on its last day the poll
     // was "ended" while it still took votes.
     if (!$this->intervalTimeToLive->invert) {
-        $polllifespan = '<span style="font-size: 18px;"> (' . Text::sprintf('COM_KUNENA_POLL_RUNS_UNTILL', KunenaDate::getInstance($this->poll->polltimetolive)->toKunena('datetime')) . ')</span>';
+        $polllifespan = '<span class="kpoll-lifespan"> (' . Text::sprintf('COM_KUNENA_POLL_RUNS_UNTILL', KunenaDate::getInstance($this->poll->polltimetolive)->toKunena('datetime')) . ')</span>';
     } else {
-        $polllifespan = '<span style="font-size: 18px;"> (' . Text::sprintf('COM_KUNENA_POLL_WAS_ENDED', KunenaDate::getInstance($this->poll->polltimetolive)->toKunena('datetime')) . ')</span>';
+        $polllifespan = '<span class="kpoll-lifespan"> (' . Text::sprintf('COM_KUNENA_POLL_WAS_ENDED', KunenaDate::getInstance($this->poll->polltimetolive)->toKunena('datetime')) . ')</span>';
     }
 }
 ?>
@@ -50,12 +51,18 @@ if ($this->show_title && $this->poll->polltimetolive != '1000-01-01 00:00:00') {
     </h2>
 <?php endif; ?>
 
-<div class="" id="poll-results" <?php echo $this->show_title ? '' : 'style="display:none;"'; ?>>
+<div class="" id="poll-results" <?php echo $this->show_title ? '' : 'hidden'; ?>>
     <table class="table table-striped table-bordered table-condensed">
 
         <?php
+        // The widths of the bars: rules in the head of the page, which have its nonce (a style attribute has none).
+        $bars = [];
+
         foreach ($this->poll->getOptions() as $option) :
             $percentage = round(($option->votes * 100) / max($this->poll->getTotal(), 1), 1);
+            $bar        = 'kpoll-percent-' . str_replace('.', '-', (string) $percentage);
+
+            $bars[$bar] = "#kunena .{$bar}{width:{$percentage}%}";
             ?>
             <tr>
                 <td>
@@ -63,9 +70,8 @@ if ($this->show_title && $this->poll->polltimetolive != '1000-01-01 00:00:00') {
                 </td>
                 <td class="col-md-8">
                     <div class="progress progress-striped">
-                        <div class="progress-bar" role="progressbar" aria-valuenow="<?php echo $percentage; ?>"
-                             aria-valuemin="0" aria-valuemax="100"
-                             style="height:30px;width:<?php echo $percentage; ?>%;"></div>
+                        <div class="progress-bar kpoll-bar <?php echo $bar; ?>" role="progressbar" aria-valuenow="<?php echo $percentage; ?>"
+                             aria-valuemin="0" aria-valuemax="100"></div>
                     </div>
                 </td>
                 <td>
@@ -81,7 +87,9 @@ if ($this->show_title && $this->poll->polltimetolive != '1000-01-01 00:00:00') {
                     <?php echo $percentage; ?>%
                 </td>
             </tr>
-        <?php endforeach; ?>
+        <?php endforeach;
+
+        KunenaFactory::getTemplate()->addStyleDeclaration(implode('', $bars)); ?>
 
         <tfoot>
         <tr>
@@ -90,12 +98,12 @@ if ($this->show_title && $this->poll->polltimetolive != '1000-01-01 00:00:00') {
                 echo Text::_('COM_KUNENA_POLL_VOTERS_TOTAL') . " <b>" . $this->usercount . "</b> ";
 
                 if (!empty($this->users_voted_list)) :
-                    echo ' ( ' . implode(', ', $this->users_voted_list); ?> <span style="display: none;" id="kpoll-moreusers-span">, <?php echo implode(', ', $this->users_voted_morelist); ?> </span>)
+                    echo ' ( ' . implode(', ', $this->users_voted_list); ?> <span hidden id="kpoll-moreusers-span">, <?php echo implode(', ', $this->users_voted_morelist); ?> </span>)
                     <?php
                     if ($this->usercount > '5') :
                         ?>
                         <a href="#kpoll-moreusers-span" class="link-show-extra-users link-show-more" id="kpoll-moreusers"><?php echo Text::_('COM_KUNENA_POLLUSERS_MORE') ?></a>
-                        <a href="#kpoll-moreusers-span" class="link-show-extra-users" id="kpoll-lessusers" style="display: none;"><?php echo Text::_('COM_KUNENA_POLLUSERS_LESS') ?></a>                                                
+                        <a href="#kpoll-moreusers-span" class="link-show-extra-users" id="kpoll-lessusers" hidden><?php echo Text::_('COM_KUNENA_POLLUSERS_LESS') ?></a>
                     <?php endif;
                 endif; ?>
             </td>

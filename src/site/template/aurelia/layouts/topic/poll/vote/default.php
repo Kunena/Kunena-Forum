@@ -30,9 +30,9 @@ if ($this->poll->polltimetolive != '1000-01-01 00:00:00') {
     // Running until the end has passed (the interval is inverted then). The whole days were compared: on its last day the poll
     // was "ended" while it still took votes.
     if (!$this->intervalTimeToLive->invert) {
-        $polllifespan = '<span style="font-size: 18px;"> (' . Text::sprintf('COM_KUNENA_POLL_RUNS_UNTILL', KunenaDate::getInstance($this->poll->polltimetolive)->toKunena('datetime')) . ')</span>';
+        $polllifespan = '<span class="kpoll-lifespan"> (' . Text::sprintf('COM_KUNENA_POLL_RUNS_UNTILL', KunenaDate::getInstance($this->poll->polltimetolive)->toKunena('datetime')) . ')</span>';
     } else {
-        $polllifespan = '<span style="font-size: 18px;"> (' . Text::sprintf('COM_KUNENA_POLL_WAS_ENDED', KunenaDate::getInstance($this->poll->polltimetolive)->toKunena('datetime')) . ')</span>';
+        $polllifespan = '<span class="kpoll-lifespan"> (' . Text::sprintf('COM_KUNENA_POLL_WAS_ENDED', KunenaDate::getInstance($this->poll->polltimetolive)->toKunena('datetime')) . ')</span>';
     }
 }
 ?>
@@ -78,7 +78,7 @@ if ($this->poll->polltimetolive != '1000-01-01 00:00:00') {
                            : Text::_('COM_KUNENA_POLL_BUTTON_VOTE'); ?>"/>
                 <input id="kpoll_go_results" type="button" class="btn btn-outline-success"
                        value="<?php echo Text::_('COM_KUNENA_POLL_BUTTON_VIEW_RESULTS') ?>"/>
-                <input id="kpoll_hide_results" type="button" class="btn btn-outline-success" style="display:none;"
+                <input id="kpoll_hide_results" type="button" class="btn btn-outline-success" hidden
                        value="<?php echo Text::_('COM_KUNENA_POLL_BUTTON_HIDE_RESULTS') ?>"/>
             </div>
         </form>

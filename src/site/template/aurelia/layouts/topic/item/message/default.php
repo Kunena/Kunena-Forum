@@ -78,7 +78,7 @@ if ($direction === "left") : ?>
 
 <?php elseif ($direction === "top") : ?>
     <div class="row message message-<?php echo $this->message->getState(); ?>">
-        <div class="col-md-12 shadow-lg rounded" style="margin-left: 0;">
+        <div class="col-md-12 shadow-lg rounded ms-0">
             <?php echo $this->subLayout('Message/Item/Top')->setProperties($this->getProperties()); ?>
             <?php echo $this->subRequest('Message/Item/Actions')->set('mesid', $this->message->id); ?>
 
@@ -91,7 +91,7 @@ if ($direction === "left") : ?>
 
 <?php elseif ($direction === "bottom") : ?>
     <div class="row message message-<?php echo $this->message->getState(); ?>">
-        <div class="col-md-12 shadow-lg rounded" style="margin-left: 0;">
+        <div class="col-md-12 shadow-lg rounded ms-0">
             <?php echo $this->subLayout('Message/Item/Bottom')->setProperties($this->getProperties()); ?>
             <?php echo $this->subRequest('Message/Item/Actions')->set('mesid', $this->message->id); ?>
 

@@ -422,7 +422,7 @@ if (!$this->message->name) {
                                 <?php elseif ($this->config->topicIcons && $topicicontype == 'fa') : ?>
                                     <label class="radio inline" for="radio<?php echo $icon->id; ?>"><i class="fa fa-<?php echo $icon->fa; ?> glyphicon-topic fa-2x"></i>
                                 <?php else : ?>
-                                    <label class="radio inline" for="radio<?php echo $icon->id; ?>"><img loading=lazy src="<?php echo $icon->relpath; ?>" alt="<?php echo $icon->name; ?>" style="border:0;" />
+                                    <label class="radio inline" for="radio<?php echo $icon->id; ?>"><img loading=lazy src="<?php echo $icon->relpath; ?>" alt="<?php echo $icon->name; ?>" class="border-0" />
                                 <?php endif; ?>
                                 <?php if ($this->ktemplate->params->get('topicIconLabels', 1)) : ?>
                                     <span class="d-block small text-center"><?php echo Text::_($icon->title); ?></span>
@@ -502,23 +502,23 @@ if (!$this->message->name) {
                                    aria-label="<?php echo $this->escape(Text::_('COM_KUNENA_UPLOADED_LABEL_ADD_FILES_BUTTON')); ?>">
                         </span>
                         <?php // Buttons, not submit buttons: Enter in a field of the form clicked the first one (Insert All) and inserted every file. ?>
-                        <button id="insert-all" class="btn btn-outline-primary" type="button" style="display:none;">
+                        <button id="insert-all" class="btn btn-outline-primary" type="button" hidden>
                             <?php echo KunenaIcons::upload(); ?>
                             <span><?php echo Text::_('COM_KUNENA_UPLOADED_LABEL_INSERT_ALL_BUTTON') ?></span>
                         </button>
-                        <button id="remove-all" class="btn btn-outline-danger" type="button" style="display:none;">
+                        <button id="remove-all" class="btn btn-outline-danger" type="button" hidden>
                             <?php echo KunenaIcons::cancel(); ?>
                             <span><?php echo Text::_('COM_KUNENA_UPLOADED_LABEL_REMOVE_ALL_BUTTON') ?></span>
                         </button>
                         <?php if ($this->config->privateMessage) : ?>
-                            <button id="set-secure-all" class="btn btn-outline-primary" type="button" style="display:none;">
+                            <button id="set-secure-all" class="btn btn-outline-primary" type="button" hidden>
                                 <?php echo KunenaIcons::secure(); ?>
                                 <span><?php echo Text::_('COM_KUNENA_UPLOADED_LABEL_SET_SECURE_ALL_BUTTON') ?></span>
                             </button>
                         <?php endif; ?>
                         <div class="clearfix"></div>
                         <br />
-                        <div id="progress" class="progress" style="display: none;">
+                        <div id="progress" class="progress" hidden>
                             <div id="progress-bar" class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
                         </div>
 

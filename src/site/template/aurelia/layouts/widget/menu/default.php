@@ -143,11 +143,11 @@ use Joomla\CMS\HTML\HTMLHelper;
         // The next item is deeper.
         if ($item->deeper) {
             if ($item->level < 3) {
-                echo '<ul class="dropdown-menu" style="left:0;top:40px;">';
+                echo '<ul class="dropdown-menu kmenu-sub">';
             } elseif ($item->level == 3) {
                 echo '<ul class="dropdown-menu">';
             } else {
-                echo '<ul class="dropdown-menu" style="left:0;top:40px;">';
+                echo '<ul class="dropdown-menu kmenu-sub">';
             }
         } elseif ($item->shallower) {
             // The next item is shallower.

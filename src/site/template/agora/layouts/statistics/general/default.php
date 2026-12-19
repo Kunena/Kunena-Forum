@@ -16,6 +16,7 @@ namespace Kunena\Forum\Site;
 \defined('_JEXEC') or die();
 
 use Joomla\CMS\Language\Text;
+use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Libraries\Icons\KunenaIcons;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
@@ -42,6 +43,17 @@ $activity = [
     [(int) $this->todayReplyCount, Text::_('COM_KUNENA_STAT_TODAY_TOTAL_ANSWER')],
     [(int) $this->yesterdayReplyCount, Text::_('COM_KUNENA_STAT_YESTERDAY_TOTAL_ANSWER')],
 ];
+
+// The widths of the bars: rules in the head of the page, which have its nonce (a style attribute has none).
+$bars = [];
+
+foreach ($this->top as $top) {
+    foreach ($top as $item) {
+        $bars[(int) $item->percent] = '#kunena .kstats-percent-' . (int) $item->percent . '{width:' . (int) $item->percent . '%}';
+    }
+}
+
+KunenaFactory::getTemplate()->addStyleDeclaration(implode('', $bars));
 ?>
 <div class="statistics agora-stats">
     <header class="agora-stats-head">
@@ -108,7 +120,7 @@ $activity = [
                                 <span class="agora-stats-name"><?php echo $item->link; ?></span>
                                 <span class="agora-stats-count"><?php echo (int) $item->count; ?></span>
                                 <span class="agora-stats-bar" aria-hidden="true">
-                                    <span style="width: <?php echo (int) $item->percent; ?>%;"></span>
+                                    <span class="kstats-percent-<?php echo (int) $item->percent; ?>"></span>
                                 </span>
                             </li>
                         <?php endforeach; ?>

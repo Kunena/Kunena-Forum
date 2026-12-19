@@ -238,7 +238,7 @@ foreach ($this->sections as $section) :
                                 <?php endif; ?>
 
                                 <?php if (!empty($this->pending[$category->id])) : ?>
-                                    <div class="alert alert-warning" role="alert" style="margin-top:10px;">
+                                    <div class="alert alert-warning kcat-pending" role="alert">
                                         <a class="alert-link" href="<?php echo KunenaRoute::_('index.php?option=com_kunena&view=topics&layout=posts&mode=unapproved&userid=0&sel=-1&catid=' . \intval($category->id)); ?>" data-bs-toggle="tooltip" title="<?php echo Text::_('COM_KUNENA_SHOWCAT_PENDING') ?>" rel="nofollow"><?php echo \intval($this->pending[$category->id]) . ' ' . Text::_('COM_KUNENA_SHOWCAT_PENDING') ?></a>
                                     </div>
                                 <?php endif; ?>
@@ -273,7 +273,7 @@ foreach ($this->sections as $section) :
                                                 <?php echo $author->getLink($avatar, null, '', '', $this->ktemplate->tooltips(), $category->id, $this->config->avatarEdit); ?>
                                             </div>
                                         <?php endif; ?>
-                                        <div class="flex-grow-1 kcat-last" style="min-width: 0">
+                                        <div class="flex-grow-1 kcat-last kunena-min-w-0">
                                             <div class="lastpostlink"><?php echo $this->getLastPostLink($category, null, null, $this->ktemplate->tooltips(), 30, false, true) ?></div>
                                             <div class="lastpostby"><?php echo Text::sprintf('COM_KUNENA_BY_X', $author->getLink(null, null, '', '', $this->ktemplate->tooltips(), $category->id)); ?></div>
                                             <div class="datepost"><?php echo $time->toKunena('config_postDateFormat'); ?></div>

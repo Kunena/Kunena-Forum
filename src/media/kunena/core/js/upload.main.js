@@ -32,6 +32,8 @@
 
 	const show = (element, shown = true) => {
 		if (element) {
+			// The layout hides an element with the attribute "hidden", an older override of it with a style attribute.
+			element.hidden = !shown;
 			element.style.display = shown ? '' : 'none';
 		}
 	};

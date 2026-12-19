@@ -58,7 +58,7 @@ if ($me->canDoCaptcha() && KunenaConfig::getInstance()->quickReply) {
 }
 ?>
 
-<div class="kreply col-md-12 card" id="kreply<?php echo $message->displayField('id'); ?>_form" style="display: inline-block;">
+<div class="kreply col-md-12 card d-inline-block" id="kreply<?php echo $message->displayField('id'); ?>_form">
     <form action="<?php echo KunenaRoute::_('index.php?option=com_kunena&view=topic'); ?>" method="post" enctype="multipart/form-data" name="postform" id="postform" class="form-horizontal" data-kunena-submit-once>
         <input type="hidden" name="task" value="post" />
         <input type="hidden" name="parentid" value="<?php echo $topic->last_post_id; ?>" />

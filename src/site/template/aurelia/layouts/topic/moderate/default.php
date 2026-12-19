@@ -142,7 +142,7 @@ if (isset($this->message) && (int) $this->message->userid > 0) {
                     <img loading="lazy"
                          src="<?php echo $icon->relpath; ?>"
                          alt="<?php echo $icon->name; ?>"
-                         style="border:0;" 
+                         class="border-0"
                     />
                                 <?php endif; ?>
             </label>
@@ -172,7 +172,7 @@ if (isset($this->message) && (int) $this->message->userid > 0) {
                     <img loading="lazy"
                          src="<?php echo $icon->relpath; ?>"
                          alt="<?php echo $icon->name; ?>"
-                         style="border:0;" 
+                         class="border-0"
                     />
                 <?php endif; ?>
             </label>
@@ -229,7 +229,7 @@ if (isset($this->message) && (int) $this->message->userid > 0) {
                                 'kmod_topics'
                             ); ?> </div>
                         </div>
-                        <div class="control-group" id="kmod_targetid" style="display: none;">
+                        <div class="control-group" id="kmod_targetid" hidden>
                             <label class="control-label"
                                 for="modtopicslist"> <?php echo Text::_('COM_KUNENA_MODERATION_TARGET_TOPIC_ID'); ?> </label>
 
@@ -240,7 +240,7 @@ if (isset($this->message) && (int) $this->message->userid > 0) {
                             </div>
                         </div>
                         <?php // Subject and move options only apply when the message is moved: hidden while "- Do not move -" (the default for a message) is selected. ?>
-                        <div class="control-group kmod-moveoption" id="kmod_subject"<?php echo isset($this->message) ? ' style="display: none;"' : ''; ?>>
+                        <div class="control-group kmod-moveoption" id="kmod_subject"<?php echo isset($this->message) ? ' hidden' : ''; ?>>
                             <label class="control-label"
                                 for="kmod_subject"> <?php echo Text::_('COM_KUNENA_MODERATION_TITLE_DEST_SUBJECT'); ?> </label>
 
@@ -254,23 +254,23 @@ if (isset($this->message) && (int) $this->message->userid > 0) {
                         </div>
                         <?php if (!empty($this->replies)) :
                             ?>
-                            <div class="control-group kmod-moveoption"<?php echo !isset($this->message) ? ' style="display: none;"' : ''; ?>>
+                            <div class="control-group kmod-moveoption"<?php echo !isset($this->message) ? ' hidden' : ''; ?>>
                                 <div class="controls">
                                     <label class="checkbox">
                                         <input id="kmoderate-mode-selected" type="radio" name="mode" checked="checked"
                                             value="selected"
-                                            style="display: inline-block;" />
+                                            class="d-inline-block" />
                                         <?php echo Text::_('COM_KUNENA_MODERATION_MOVE_SELECTED'); ?> </label>
                                     <label class="checkbox">
                                         <input id="kmoderate-mode-newer" type="radio" name="mode" value="newer"
-                                            style="display: inline-block;" />
+                                            class="d-inline-block" />
                                         <?php echo Text::sprintf('COM_KUNENA_MODERATION_MOVE_NEWER', $this->escape($this->replies)); ?>
                                     </label>
                                 </div>
                             </div>
                         <?php endif; ?>
 
-                        <div class="control-group kmod-moveoption"<?php echo isset($this->message) ? ' style="display: none;"' : ''; ?>>
+                        <div class="control-group kmod-moveoption"<?php echo isset($this->message) ? ' hidden' : ''; ?>>
                             <div class="controls">
                                 <label class="checkbox">
                                     <input type="checkbox" name="changesubject" value="1" />

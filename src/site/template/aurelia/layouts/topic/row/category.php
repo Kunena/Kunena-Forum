@@ -52,7 +52,7 @@ if ($this->topic->moved_id > 0) {
 
 if (!empty($this->spacing)) : ?>
     <tr class="kcontenttablespacer">
-        <td colspan="<?php echo empty($this->checkbox) ? 4 : 5; ?>" class="p-0" style="height: .75rem"></td>
+        <td colspan="<?php echo empty($this->checkbox) ? 4 : 5; ?>" class="p-0 kunena-row-gap"></td>
     </tr>
 <?php endif; ?>
 
@@ -145,7 +145,7 @@ if (!empty($this->spacing)) : ?>
                     <?php echo $author->getLink($avatar, Text::sprintf('COM_KUNENA_VIEW_USER_LINK_TITLE', $this->topic->getLastPostAuthor()->getName()), '', '', KunenaTemplate::getInstance()->tooltips(), $category->id, $config->avatarEdit); ?>
                 </div>
             <?php endif; ?>
-            <div class="flex-grow-1" style="min-width: 0">
+            <div class="flex-grow-1 kunena-min-w-0">
                 <span class="lastpostlink"><?php echo $this->getTopicLink($this->topic, 'last', Text::_('COM_KUNENA_GEN_LAST_POST'), null, KunenaTemplate::getInstance()->tooltips(), $category, false, true); ?>
                     <?php echo ' ' . Text::_('COM_KUNENA_BY') . ' ' . $this->topic->getLastPostAuthor()->getLink(null, Text::sprintf('COM_KUNENA_VIEW_USER_LINK_TITLE', $this->topic->getLastPostAuthor()->getName()), '', '', KunenaTemplate::getInstance()->tooltips(), $category->id); ?>
                 </span>

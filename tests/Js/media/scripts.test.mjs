@@ -103,9 +103,9 @@ test('dialog: a dialog which can refuse to close is asked', () => {
 
 /* ---- poll.js ---- */
 
-const POLL = `<div id="poll-results" style="display: none">r</div><button id="kpoll_go_results"></button><button id="kpoll_hide_results" style="display: none"></button>
+const POLL = `<div id="poll-results" hidden>r</div><button id="kpoll_go_results"></button><button id="kpoll_hide_results" hidden></button>
 	<span id="kpoll-moreusers-span">few</span><a id="more" class="link-show-extra-users" href="#"></a>
-	<div id="kpoll-moreusers" style="display: none">all</div><a id="kpoll-lessusers" class="link-show-extra-users link-show-more" href="#"></a>`;
+	<div id="kpoll-moreusers" hidden>all</div><a id="kpoll-lessusers" class="link-show-extra-users link-show-more" href="#"></a>`;
 
 test('poll: the results open and close, with one of the two buttons', () => {
 	const page = openPage(POLL).run(js('poll'));

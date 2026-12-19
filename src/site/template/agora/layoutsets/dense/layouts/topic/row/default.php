@@ -71,7 +71,7 @@ if ($topic->unread) {
 
 if (!empty($this->spacing)) : ?>
     <tr class="kcontenttablespacer">
-        <td colspan="<?php echo empty($this->checkbox) ? 4 : 5; ?>" class="p-0" style="height: .5rem"></td>
+        <td colspan="<?php echo empty($this->checkbox) ? 4 : 5; ?>" class="p-0 agora-row-gap"></td>
     </tr>
 <?php endif; ?>
 

@@ -11,9 +11,16 @@
 (function () {
 	'use strict';
 
-	// The elements start hidden by their style attribute: showing one takes that away.
-	const show = (element) => element && (element.style.display = '');
-	const hide = (element) => element && (element.style.display = 'none');
+	// The elements start hidden by the attribute "hidden" (by a style attribute in an older override of the layout): showing one takes
+	// both away.
+	const toggle = (element, shown) => {
+		if (element) {
+			element.hidden = !shown;
+			element.style.display = shown ? '' : 'none';
+		}
+	};
+	const show = (element) => toggle(element, true);
+	const hide = (element) => toggle(element, false);
 	const visible = (element) => Boolean(element) && element.getClientRects().length > 0;
 
 	const init = () => {

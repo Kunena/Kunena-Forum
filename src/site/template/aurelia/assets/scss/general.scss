@@ -1834,3 +1834,89 @@ button.kreaction:hover {
   max-width: 100%;
   vertical-align: top;
 }
+
+/*
+ * The styles which were in style attributes of the layouts: a Content Security Policy without 'unsafe-inline' stops those. An inline
+ * style is stronger than every rule, so these have !important; a more exact rule with !important (Agora) still wins, as before.
+ */
+[hidden] {
+  display: none !important;
+}
+
+.kunena-w-20 {
+  width: 20% !important;
+}
+
+.kunena-w-30 {
+  width: 30% !important;
+}
+
+.kunena-min-w-0 {
+  min-width: 0 !important;
+}
+
+/* The empty row between two groups of topics. */
+.kunena-row-gap {
+  height: 0.75rem !important;
+}
+
+/* The index of the categories: the columns, the number of posts which wait for an approval. */
+.kcat-icon-width {
+  width: 64px !important;
+}
+
+.kcat-last-width {
+  width: 36% !important;
+}
+
+.kcat-pending {
+  margin-top: 10px !important;
+}
+
+/* The form of a category. */
+.kcatm-tabs {
+  padding-bottom: 9px !important;
+  border-bottom: 1px solid #ddd !important;
+}
+
+.kcatm-text {
+  width: 500px !important;
+}
+
+.kcatm-icon-image {
+  max-width: 64px !important;
+  max-height: 64px !important;
+}
+
+/* The rows of the other access types, until the script of KunenaAccess ran: it sets the style of every row. */
+.kcatm-access-closed:not([style]) {
+  display: none !important;
+}
+
+.kanonymous-check {
+  float: left !important;
+  margin-right: 10px !important;
+}
+
+.khistory-date {
+  margin-top: -5px !important;
+}
+
+.kpoll-lifespan {
+  font-size: 18px !important;
+}
+
+.kpoll-bar {
+  height: 30px !important;
+}
+
+.kdialog-text {
+  text-align: left !important;
+  resize: none !important;
+}
+
+/* The menu under an entry of the menu. Without !important: the script of Bootstrap may place it. */
+.dropdown-menu.kmenu-sub {
+  top: 40px;
+  left: 0;
+}

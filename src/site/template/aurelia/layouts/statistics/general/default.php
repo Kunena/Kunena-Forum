@@ -16,7 +16,18 @@ namespace Kunena\Forum\Site;
 \defined('_JEXEC') or die();
 
 use Joomla\CMS\Language\Text;
+use Kunena\Forum\Libraries\Factory\KunenaFactory;
 
+// The widths of the bars: rules in the head of the page, which have its nonce (a style attribute has none).
+$bars = [];
+
+foreach ($this->top as $top) {
+    foreach ($top as $item) {
+        $bars[(int) $item->percent] = '#kunena .kstats-percent-' . (int) $item->percent . '{width:' . (int) $item->percent . '%}';
+    }
+}
+
+KunenaFactory::getTemplate()->addStyleDeclaration(implode('', $bars));
 ?>
 <div class="statistics">
     <h1>
@@ -50,8 +61,7 @@ use Joomla\CMS\Language\Text;
                     </td>
                     <td colspan="6">
                         <div class="progress">
-                            <div class="progress-bar" role="progressbar"
-                                 style="width: <?php echo $item->percent; ?>%;"><?php echo $item->count; ?></div>
+                            <div class="progress-bar kstats-percent-<?php echo (int) $item->percent; ?>" role="progressbar"><?php echo $item->count; ?></div>
                         </div>
                     </td>
                 </tr>

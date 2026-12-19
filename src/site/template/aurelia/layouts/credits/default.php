@@ -58,7 +58,7 @@ use Joomla\CMS\Language\Text;
                                    src="https://www.paypalobjects.com/en_US/NL/i/btn/btn_donateCC_LG.gif">
                             <img loading=lazy width="1" height="1" alt=""
                                  src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif"
-                                 style="border:0;">
+                                 class="border-0">
                         </form>
                     </dd>
                 </div>

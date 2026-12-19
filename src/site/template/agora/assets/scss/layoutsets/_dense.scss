@@ -25,6 +25,11 @@
     }
   }
 
+  /* The empty row between two groups of topics. */
+  .agora-row-gap {
+    height: 0.5rem !important;
+  }
+
   .agora-state {
     display: inline-block;
     width: 12px;

@@ -82,7 +82,7 @@ if ($me->canDoCaptcha() && KunenaConfig::getInstance()->quickReply) {
 
                     <?php if (!$me->exists()) : ?>
                         <div class="form-group">
-                            <label class="col-md-12 control-label" style="padding:0;">
+                            <label class="col-md-12 control-label p-0">
                                 <?php echo Text::_('COM_KUNENA_GEN_NAME'); ?>:
                             </label>
                             <label>
@@ -99,14 +99,14 @@ if ($me->canDoCaptcha() && KunenaConfig::getInstance()->quickReply) {
                     <?php endif; ?>
 
                     <div class="form-group">
-                        <label for="subject<?php echo \intval($message->id); ?>" class="col-md-12 control-label" style="padding:0;">
+                        <label for="subject<?php echo \intval($message->id); ?>" class="col-md-12 control-label p-0">
                             <?php echo Text::_('COM_KUNENA_GEN_SUBJECT'); ?>:
                         </label>
                         <input type="text" id="subject<?php echo \intval($message->id); ?>" name="subject" class="form-control" maxlength="<?php echo (int) $template->params->get('SubjectLengthMessage') ?: ''; ?>" <?php echo (!$config->allowChangeSubject && !$me->isModerator($category)) ? 'disabled' : ''; ?> value="<?php echo $message->displayField('subject'); ?>" />
                     </div>
 
                     <div class="form-group">
-                        <label class="col-md-12 control-label" style="padding:0;">
+                        <label class="col-md-12 control-label p-0">
                             <?php echo Text::_('COM_KUNENA_MESSAGE'); ?>:
                         </label>
                         <?php echo '<textarea class="qreply form-control qrlocalstorage' . $message->displayField("id") . '" id="editor' . (int) $message->id . '" name="message" rows="6" cols="60" placeholder="' . Text::_('COM_KUNENA_ENTER_MESSAGE') . '"></textarea>'; ?>
@@ -126,7 +126,7 @@ if ($me->canDoCaptcha() && KunenaConfig::getInstance()->quickReply) {
                     <?php if ($me->exists() && $category->allowAnonymous) : ?>
                         <div class="control-group">
                             <div class="controls">
-                                <label for="kanonymous<?php echo $message->displayField('id'); ?>"></label><input style="float: left; margin-right: 10px;" type="checkbox" id="kanonymous<?php echo $message->displayField('id'); ?>" name="anonymous" value="1" <?php echo ($category->postAnonymous) ? 'checked="checked"' : ''; ?> />
+                                <label for="kanonymous<?php echo $message->displayField('id'); ?>"></label><input class="kanonymous-check" type="checkbox" id="kanonymous<?php echo $message->displayField('id'); ?>" name="anonymous" value="1" <?php echo ($category->postAnonymous) ? 'checked="checked"' : ''; ?> />
                                 <label for="kanonymous<?php echo \intval($message->id); ?>">
                                     <?php echo Text::_('COM_KUNENA_POST_AS_ANONYMOUS_DESC'); ?>
                                 </label>
@@ -180,7 +180,7 @@ if ($me->canDoCaptcha() && KunenaConfig::getInstance()->quickReply) {
                     <div class="card-body">
                         <?php if (!$me->exists()) : ?>
                             <div class="form-group">
-                                <label class="col-md-12 control-label" style="padding:0;">
+                                <label class="col-md-12 control-label p-0">
                                     <?php echo Text::_('COM_KUNENA_GEN_NAME'); ?>:
                                 </label>
                                 <label>
@@ -197,13 +197,13 @@ if ($me->canDoCaptcha() && KunenaConfig::getInstance()->quickReply) {
                         <?php endif; ?>
 
                         <div class="form-group">
-                            <label for="subject<?php echo \intval($message->id); ?>" class="col-md-12 control-label" style="padding:0;">
+                            <label for="subject<?php echo \intval($message->id); ?>" class="col-md-12 control-label p-0">
                                 <?php echo Text::_('COM_KUNENA_GEN_SUBJECT'); ?>:
                             </label>
                             <input type="text" id="subject<?php echo \intval($message->id); ?>" name="subject" class="form-control" maxlength="<?php echo (int) $template->params->get('SubjectLengthMessage') ?: ''; ?>" <?php echo (!$config->allowChangeSubject && !$me->isModerator($category)) ? 'disabled' : ''; ?> value="<?php echo $message->displayField('subject'); ?>" />
                         </div>
                         <div class="form-group">
-                            <div class="col-md-12 control-label" style="padding:0;">
+                            <div class="col-md-12 control-label p-0">
                                 <?php echo Text::_('COM_KUNENA_MESSAGE'); ?>:
                             </div>
                             <?php echo '<textarea class="qreply form-control qrlocalstorage' . $message->displayField("id") . '" id="editor' . (int) $message->id . '" name="message" rows="6" cols="60" placeholder="' . Text::_('COM_KUNENA_ENTER_MESSAGE') . '"></textarea>'; ?>
@@ -222,7 +222,7 @@ if ($me->canDoCaptcha() && KunenaConfig::getInstance()->quickReply) {
                         <?php if ($me->exists() && $category->allowAnonymous) : ?>
                             <div class="control-group">
                                 <div class="controls">
-                                    <label for="kanonymous<?php echo $message->displayField('id'); ?>"></label><input style="float: left; margin-right: 10px;" type="checkbox" id="kanonymous<?php echo $message->displayField('id'); ?>" name="anonymous" value="1" <?php echo ($category->postAnonymous) ? 'checked="checked"' : ''; ?> />
+                                    <label for="kanonymous<?php echo $message->displayField('id'); ?>"></label><input class="kanonymous-check" type="checkbox" id="kanonymous<?php echo $message->displayField('id'); ?>" name="anonymous" value="1" <?php echo ($category->postAnonymous) ? 'checked="checked"' : ''; ?> />
                                     <label for="kanonymous<?php echo \intval($message->id); ?>">
                                         <?php echo Text::_('COM_KUNENA_POST_AS_ANONYMOUS_DESC'); ?>
                                     </label>

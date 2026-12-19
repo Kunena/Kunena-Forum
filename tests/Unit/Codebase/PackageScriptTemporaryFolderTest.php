@@ -158,6 +158,9 @@ class PackageScriptTemporaryFolderTest extends UnitTestCase
         $versions = new ReflectionProperty($script, 'versions');
         $versions->setValue($script, ['Joomla!' => ['1.0' => '1.0.0', '0' => '1.0.0']] + $versions->getValue($script));
 
+        // The site of the tests is a development site: its folders are links to a repository, and the script refuses those.
+        (new ReflectionProperty($script, 'folders'))->setValue($script, []);
+
         $parent           = $this->createStub(InstallerAdapter::class);
         $parent->manifest = new SimpleXMLElement('<extension><version>8.0.0</version></extension>');
 

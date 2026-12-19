@@ -46,6 +46,27 @@ class PackageScriptTextsTest extends UnitTestCase
         }
     }
 
+    public function testEveryLanguageHasTheTextsWithTheSamePlaceholders(): void
+    {
+        $placeholders = static function (string $text): array {
+            preg_match_all('/%(?:\d\$)?s/', $text, $found);
+            sort($found[0]);
+
+            return $found[0];
+        };
+        $english   = Files::language('src/language/en-GB/pkg_kunena.sys.ini');
+        $languages = array_map('basename', (array) glob(Files::path('src/admin/language') . '/*-*', GLOB_ONLYDIR));
+
+        $this->assertGreaterThan(60, \count($languages));
+
+        foreach ($languages as $tag) {
+            $texts = Files::language("src/language/$tag/pkg_kunena.sys.ini");
+
+            $this->assertSame(array_keys($english), array_keys($texts), $tag);
+            $this->assertSame(array_map($placeholders, $english), array_map($placeholders, $texts), $tag);
+        }
+    }
+
     public function testTheBuildPutsTheLanguageFileInThePackage(): void
     {
         $this->assertMatchesRegularExpression(

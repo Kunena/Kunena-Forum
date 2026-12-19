@@ -92,19 +92,19 @@ abstract class KunenaError
         $app = Factory::getApplication();
 
         if (Factory::getApplication()->isClient('administrator')) {
-            $app->enqueueMessage('Exception throw at line ' . $exception->getLine() . ' in file ' . $exception->getFile() . ' with message ' . $exception->getMessage(), 'error');
+            $app->enqueueMessage(Text::sprintf('COM_KUNENA_INTERNAL_ERROR_DETAILS', $exception->getLine(), $exception->getFile(), $exception->getMessage()), 'error');
         } elseif (!JDEBUG && !KunenaFactory::getConfig()->debug && !self::$admin) {
             $app->enqueueMessage('Kunena ' . Text::sprintf(
                 'COM_KUNENA_INTERNAL_ERROR_ADMIN',
                 '<a href="https://www.kunena.org/">www.kunena.org</a>'
             ), 'error');
         } elseif (KunenaFactory::getUser()->isAdmin() && $app->isClient('site')) {
-            $app->enqueueMessage('Exception throw at line ' . $exception->getLine() . ' in file ' . $exception->getFile() . ' with message ' . $exception->getMessage(), 'error');
+            $app->enqueueMessage(Text::sprintf('COM_KUNENA_INTERNAL_ERROR_DETAILS', $exception->getLine(), $exception->getFile(), $exception->getMessage()), 'error');
         } else {
             $app->enqueueMessage('Kunena ' . Text::_('COM_KUNENA_INTERNAL_ERROR'), 'error');
         }
 
-        KunenaLog::log(KunenaLog::TYPE_ERROR, KunenaLog::LOG_ERROR_FATAL, 'Exception throw at line ' . $exception->getLine() . ' in file ' . $exception->getFile() . ' with message ' . $exception->getMessage());
+        KunenaLog::log(KunenaLog::TYPE_ERROR, KunenaLog::LOG_ERROR_FATAL, 'Exception thrown on line ' . $exception->getLine() . ' in file ' . $exception->getFile() . ' with message ' . $exception->getMessage());
     }
 
     /**

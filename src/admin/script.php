@@ -323,12 +323,16 @@ class Com_KunenaInstallerScript extends InstallerScript
                         $converted = false;
                     }
 
+                    $language = Factory::getApplication()->getLanguage();
+                    $language->load('com_kunena.install', JPATH_ADMINISTRATOR . '/components/com_kunena');
+                    $language->load('com_kunena.install', JPATH_ADMINISTRATOR);
+
                     if ($converted) {
                         // We have  been able to convert the configuration to component parameters
-                        Factory::getApplication()->enqueueMessage('Kunena Configuration settings were automatically converted to the new Configuration settings, please validate after installation completes.');
+                        Factory::getApplication()->enqueueMessage(Text::_('COM_KUNENA_INSTALL_CONFIGURATION_CONVERTED'));
                     } else {
                         // We have not been able to convert the configuration to component parameters
-                        Factory::getApplication()->enqueueMessage('We are sorry to inform you that we were not able to convert you Kunena configuration settings to the new version. You need to do this manually after installation completes.', 'error');
+                        Factory::getApplication()->enqueueMessage(Text::_('COM_KUNENA_INSTALL_CONFIGURATION_NOT_CONVERTED'), 'error');
                     }
                 } catch (Throwable) {
                     // Do nothing

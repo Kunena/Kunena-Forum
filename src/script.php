@@ -21,7 +21,6 @@ use Joomla\DI\Container;
 use Joomla\DI\ServiceProviderInterface;
 use Joomla\Filesystem\File;
 use Joomla\Filesystem\Folder;
-use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Install\KunenaModelInstall;
 use Kunena\Forum\Libraries\Menu\KunenaMenuFix;
 
@@ -131,6 +130,19 @@ return new class () implements ServiceProviderInterface {
                 protected $extensions = ['dom', 'gd', 'json', 'pcre', 'SimpleXML', 'fileinfo', 'mbstring'];
 
                 /**
+                 * The folders of the component, the library and the media.
+                 *
+                 * @var string[]
+                 * @since Kunena 8.0
+                 */
+                protected array $folders = [
+                    JPATH_SITE . '/components/com_kunena',
+                    JPATH_ADMINISTRATOR . '/components/com_kunena',
+                    JPATH_LIBRARIES . '/kunena',
+                    JPATH_SITE . '/media/kunena',
+                ];
+
+                /**
                  * Version of the currently installed Kunena component
                  *
                  * @var string
@@ -160,8 +172,6 @@ return new class () implements ServiceProviderInterface {
                  */
                 public function install(InstallerAdapter $parent): bool
                 {
-                    $this->app->enqueueMessage('Successful installed.');
-
                     return true;
                 }
 
@@ -174,8 +184,6 @@ return new class () implements ServiceProviderInterface {
                  */
                 public function update(InstallerAdapter $parent): bool
                 {
-                    $this->app->enqueueMessage('Successful updated.');
-
                     return true;
                 }
 
@@ -188,8 +196,6 @@ return new class () implements ServiceProviderInterface {
                  */
                 public function uninstall(InstallerAdapter $parent): bool
                 {
-                    $this->app->enqueueMessage('Successful uninstalled.');
-
                     return true;
                 }
 
@@ -203,6 +209,10 @@ return new class () implements ServiceProviderInterface {
                  */
                 public function preflight(string $type, InstallerAdapter $parent): bool
                 {
+                    if (!$this->checkLinkedFolders($type, $this->packageFolders($parent->manifest))) {
+                        return false;
+                    }
+
                     if ($type === 'uninstall') {
                         $items = KunenaMenuFix::getAll();
 
@@ -530,6 +540,75 @@ return new class () implements ServiceProviderInterface {
                 }
 
                 /**
+                 * The folders of the site in which the extensions of the package are installed.
+                 *
+                 * @param   SimpleXMLElement|null  $manifest  The manifest of the package.
+                 *
+                 * @return  string[]
+                 *
+                 * @since   Kunena 8.0
+                 */
+                protected function packageFolders(?SimpleXMLElement $manifest): array
+                {
+                    $folders = $this->folders;
+
+                    foreach ($manifest->files->file ?? [] as $file) {
+                        if ((string) $file['type'] === 'plugin') {
+                            $folders[] = JPATH_PLUGINS . '/' . $file['group'] . '/' . $file['id'];
+                        }
+                    }
+
+                    return $folders;
+                }
+
+                /**
+                 * Refuses to install over, or to uninstall, a Git repository: on a development site the folders of Kunena are links to
+                 * it, and Joomla would overwrite or delete the files behind them. The version says nothing about it: a nightly build is
+                 * a development version too, in folders of its own.
+                 *
+                 * @param   string    $type     The type of change (install, update, discover_install or uninstall).
+                 * @param   string[]  $folders  The folders of the package.
+                 *
+                 * @return  boolean  False when one of the folders is a link to a Git repository.
+                 *
+                 * @since   Kunena 8.0
+                 */
+                protected function checkLinkedFolders(string $type, array $folders): bool
+                {
+                    foreach ($folders as $folder) {
+                        $real   = realpath($folder);
+                        $parent = realpath(\dirname($folder));
+
+                        // Compared with the real parent: a site which is itself behind a link is no reason, and is_link() does not know
+                        // the junctions of Windows.
+                        if ($real === false || $parent === false || strcasecmp($real, $parent . DIRECTORY_SEPARATOR . basename($folder)) === 0) {
+                            continue;
+                        }
+
+                        // A folder which is a link for another reason (a disk for the media) is no repository: .git is a folder in a
+                        // checkout, a file in a worktree.
+                        for ($above = $real; !file_exists($above . '/.git'); $above = \dirname($above)) {
+                            if ($above === \dirname($above)) {
+                                continue 2;
+                            }
+                        }
+
+                        if ($type === 'uninstall') {
+                            // The language file of the package is only in its zip file, so this text is in one of the component.
+                            $this->app->getLanguage()->load('com_kunena.install', JPATH_ADMINISTRATOR . '/components/com_kunena');
+                            $this->app->getLanguage()->load('com_kunena.install', JPATH_ADMINISTRATOR);
+                        }
+
+                        $key = $type === 'uninstall' ? 'COM_KUNENA_INSTALL_UNINSTALL_GIT' : 'PKG_KUNENA_CHECK_GIT';
+                        $this->app->enqueueMessage(Text::sprintf($key, $folder), 'error');
+
+                        return false;
+                    }
+
+                    return true;
+                }
+
+                /**
                  * @param   string  $name     name
                  * @param   string  $version  version
                  *
@@ -669,13 +748,6 @@ return new class () implements ServiceProviderInterface {
                 {
                     $app = Factory::getApplication();
                     $db  = $this->db;
-
-                    // Do not install over Git repository (K1.6+).
-                    if (class_exists('Kunena\Forum\Libraries\Forum\KunenaForum') && method_exists('KunenaForum', 'isDev') && KunenaForum::isDev()) {
-                        $app->enqueueMessage(Text::_('PKG_KUNENA_CHECK_GIT'), 'notice');
-
-                        return false;
-                    }
 
                     // Get installed Kunena version.
                     $table = $db->getPrefix() . 'kunena_version';

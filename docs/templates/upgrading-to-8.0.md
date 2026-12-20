@@ -132,6 +132,29 @@ The ids `kcat-icon`, `kcatcount`, `kcat-avatar` and `kcat-last` of the index are
 ids. Change `#kcat-icon` to `.kcat-icon` in your own styles and scripts. An override of `layouts/category/index/default.php` needs the
 classes for the styles of Aurelia.
 
+## The birthdate of a user
+
+A user chooses what his profile shows: his age, his birthdate, the day and month only (his birthday), or nothing. The choice applies to
+everyone who looks, the user himself too.
+
+An override of one of these layouts which prints `$user->birthdate` (or `$this->profile->birthdate`) itself ignores that choice and shows
+a hidden date:
+
+- `layouts/user/item/summary/default.php` (Aurelia and Agora)
+- `layouts/user/profile/default.php` and `layouts/user/profile/horizontal.php`
+
+Use the three methods of `KunenaUser` instead, which Kunena 7.1.3 has too:
+
+```php
+<?php if ($user->hasBirthdate()) : ?>
+    <strong><?php echo $user->getBirthdateLabel(); ?>:</strong>
+    <span><?php echo $user->getBirthdateDisplay(); ?></span>
+<?php endif; ?>
+```
+
+The method `showsBirthdate()` of Kunena 8.0 Beta 1 is gone: its yes or no can not express the four choices. Replace it with the methods
+above.
+
 ## Removed layouts, HTML helpers and events
 
 | Removed | Use instead |

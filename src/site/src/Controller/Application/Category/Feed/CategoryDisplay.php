@@ -38,6 +38,18 @@ use Kunena\Forum\Site\Model\CategoryModel;
 class CategoryDisplay extends KunenaControllerDisplay
 {
     /**
+     * @var     mixed
+     * @since   Kunena 6.0
+     */
+    public $category = null;
+
+    /**
+     * @var     mixed
+     * @since   Kunena 6.0
+     */
+    public $topics = null;
+
+    /**
      * Return true if layout exists.
      *
      * @return  boolean

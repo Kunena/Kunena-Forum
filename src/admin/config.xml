@@ -1861,6 +1861,17 @@
                 <option value="1">JYES</option>
             </field>
             <field
+                name="defaultDisplayAgeBirthdate"
+                type="list"
+                default="2"
+                label="COM_KUNENA_A_DEFAULT_BIRTHDATE_DISPLAY"
+                description="COM_KUNENA_A_DEFAULT_BIRTHDATE_DISPLAY_DESC">
+                <option value="0">COM_KUNENA_AGE</option>
+                <option value="1">COM_KUNENA_BIRTHDATE</option>
+                <option value="2">COM_KUNENA_BIRTHDAY</option>
+                <option value="3">COM_KUNENA_HIDDEN</option>
+            </field>
+            <field
                 name="showImgFilesManageProfile"
                 type="radio"
                 default="1"

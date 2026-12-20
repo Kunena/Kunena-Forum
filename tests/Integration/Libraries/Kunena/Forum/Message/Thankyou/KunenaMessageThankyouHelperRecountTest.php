@@ -15,10 +15,13 @@ namespace Kunena\Tests\Integration\Libraries\Kunena\Forum\Message\Thankyou;
 use Joomla\CMS\Factory;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
+use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Forum\Message\Thankyou\KunenaMessageThankyouHelper;
 use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
+use ReflectionClass;
+use ReflectionProperty;
 
 /**
  * The recount of the users (Tools, Recount statistics) counts the thank yous which a member received. It only set the members
@@ -29,6 +32,8 @@ class KunenaMessageThankyouHelperRecountTest extends IntegrationTestCase impleme
     use DBTestTrait;
 
     private ?Container $savedContainer = null;
+
+    private ?KunenaConfig $savedConfig = null;
 
     /**
      * @return  string[]
@@ -53,12 +58,20 @@ class KunenaMessageThankyouHelperRecountTest extends IntegrationTestCase impleme
 
         $this->savedContainer = Factory::$container;
         Factory::$container   = $container;
+
+        // A user without a profile gets the choice of the configuration for his birthdate.
+        $config = (new ReflectionClass(KunenaConfig::class))->newInstanceWithoutConstructor();
+        (new ReflectionProperty(KunenaConfig::class, 'config'))->setValue($config, ['defaultDisplayAgeBirthdate' => '3']);
+        $instance          = new ReflectionProperty(KunenaConfig::class, 'instance');
+        $this->savedConfig = $instance->getValue();
+        $instance->setValue(null, $config);
     }
 
     protected function tearDown(): void
     {
         if ($this->savedContainer) {
             Factory::$container = $this->savedContainer;
+            (new ReflectionProperty(KunenaConfig::class, 'instance'))->setValue(null, $this->savedConfig);
         }
 
         parent::tearDown();
@@ -85,6 +98,24 @@ class KunenaMessageThankyouHelperRecountTest extends IntegrationTestCase impleme
         $this->assertEquals(
             [['userid' => 42, 'thankyou' => 2], ['userid' => 43, 'thankyou' => 0]],
             $this->fetchAll('SELECT userid, thankyou FROM #__kunena_users WHERE userid IN (42, 43) ORDER BY userid')
+        );
+    }
+
+    public function testAProfileMadeByTheRecountHasTheBirthdateChoiceOfTheConfiguration(): void
+    {
+        // The member 42 has a profile, the member 44 has none.
+        foreach ([42, 44] as $id) {
+            $this->insertRow('#__users', ['id' => $id, 'name' => "User $id", 'username' => "user$id", 'params' => '']);
+            $this->insertRow('#__kunena_thankyou', ['postid' => $id, 'userid' => 7, 'targetuserid' => $id, 'time' => '2026-01-01 00:00:00']);
+        }
+
+        $this->insertRow('#__kunena_users', ['userid' => 42, 'displayAgeBirthdate' => 1]);
+
+        KunenaMessageThankyouHelper::recount();
+
+        $this->assertEquals(
+            [['userid' => 42, 'thankyou' => 1, 'displayAgeBirthdate' => 1], ['userid' => 44, 'thankyou' => 1, 'displayAgeBirthdate' => 3]],
+            $this->fetchAll('SELECT userid, thankyou, displayAgeBirthdate FROM #__kunena_users WHERE userid IN (42, 44) ORDER BY userid')
         );
     }
 }

@@ -169,6 +169,24 @@ class KunenaUserHelperRecountTest extends IntegrationTestCase implements DBTestI
     }
 
     /**
+     * The recount makes the profile of a user who has none: with the choice of the configuration for the birthdate. A profile keeps
+     * its own.
+     */
+    public function testAProfileMadeByTheRecountHasTheBirthdateChoiceOfTheConfiguration(): void
+    {
+        (new ReflectionProperty(KunenaConfig::class, 'config'))->setValue(KunenaConfig::getInstance(), ['defaultDisplayAgeBirthdate' => '3']);
+        $this->insertRow('#__kunena_user_topics', ['user_id' => 104, 'topic_id' => 1, 'category_id' => 2, 'posts' => 1]);
+
+        KunenaUserHelper::recount();
+
+        $this->assertSame([101 => 5, 102 => 4, 103 => 0, 104 => 1], $this->posts());
+        $this->assertEquals(
+            [101 => 1, 102 => 1, 103 => 1, 104 => 3],
+            array_column($this->fetchAll('SELECT userid, displayAgeBirthdate FROM #__kunena_users'), 'displayAgeBirthdate', 'userid')
+        );
+    }
+
+    /**
      * Put a value in a static property of a class, and give back the value it had.
      */
     private function replace(string $class, string $name, mixed $value): mixed

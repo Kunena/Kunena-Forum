@@ -85,6 +85,7 @@ use SimpleXMLElement;
  * @property string $debug                        Enable Debug Mode
  * @property string $defaultAvatar                Default avatar
  * @property string $defaultAvatarSmall           Default small avatar
+ * @property int    $defaultDisplayAgeBirthdate   Display Age Or Birthdate of new users: 0 age, 1 birthdate, 2 birthday, 3 hidden
  * @property string $defaultPage                  The Default Page
  * @property string $defaultSort                  Message Ordering
  * @property string $disableRe                    Disable Re: on subject

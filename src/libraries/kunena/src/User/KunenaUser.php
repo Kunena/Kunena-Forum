@@ -1955,6 +1955,22 @@ class KunenaUser
     }
 
     /**
+     * The choice for "Display Age Or Birthdate" of a new profile: the option of the configuration, the birthday (2) when it is not
+     * one of the four choices.
+     *
+     * @return  integer
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    public static function getDefaultBirthdateChoice(): int
+    {
+        $choice = (string) (KunenaFactory::getConfig()->defaultDisplayAgeBirthdate ?? '');
+
+        return \in_array($choice, ['0', '1', '2', '3'], true) ? (int) $choice : 2;
+    }
+
+    /**
      * Is there a birthdate, birthday or age to show? The same for every visitor, the user himself included.
      *
      * @return  boolean
@@ -2059,9 +2075,10 @@ class KunenaUser
             // Assuming all is well at this point lets bind the data
             $this->bind($table->getProperties());
 
-            // Set showOnline if user doesn't exist (if we will save the user)
+            // Set showOnline and the choice for the birthdate if user doesn't exist (if we will save the user)
             if (!$this->_exists) {
-                $this->showOnline = 1;
+                $this->showOnline          = 1;
+                $this->displayAgeBirthdate = self::getDefaultBirthdateChoice();
             }
 
             return $this->_exists;
@@ -2271,6 +2288,11 @@ class KunenaUser
         // TINYTEXT: 255 bytes.
         if (\is_string($properties['personalText']) && \strlen($properties['personalText']) > 255) {
             $properties['personalText'] = mb_strcut($properties['personalText'], 0, 255, 'UTF-8');
+        }
+
+        // A user who was not loaded by load() has no choice yet: the first save stores the one of the configuration.
+        if (!$this->_exists && $properties['displayAgeBirthdate'] === null) {
+            $properties['displayAgeBirthdate'] = self::getDefaultBirthdateChoice();
         }
 
         $table->bind($properties);

@@ -280,6 +280,26 @@ class ToolsControllerSyncUsersTest extends IntegrationTestCase implements DBTest
     }
 
     /**
+     * "Add": a user without a profile gets one with the choice of the configuration for his birthdate, a profile keeps its own.
+     */
+    public function testAnAddedProfileHasTheBirthdateChoiceOfTheConfiguration(): void
+    {
+        $config = (new ReflectionClass(KunenaConfig::class))->newInstanceWithoutConstructor();
+        (new ReflectionProperty(KunenaConfig::class, 'config'))->setValue($config, ['defaultDisplayAgeBirthdate' => '3']);
+        $this->replace(KunenaConfig::class, 'instance', $config);
+        $this->insertRow('#__users', ['id' => 53, 'name' => 'User 53', 'username' => 'user53', 'params' => '']);
+        (new ReflectionProperty(AdministratorApplication::class, 'input'))->setValue(Factory::$application, new Input(['userAdd' => 1]));
+
+        $this->syncUsers();
+
+        $this->assertEquals(
+            [50 => 1, 51 => 1, 52 => 1, 53 => 3],
+            array_column($this->fetchAll('SELECT userid, displayAgeBirthdate FROM #__kunena_users'), 'displayAgeBirthdate', 'userid')
+        );
+        $this->assertSame(1, (int) $this->fetchAll('SELECT showOnline FROM #__kunena_users WHERE userid = 53')[0]['showOnline']);
+    }
+
+    /**
      * Put a value in a static property of a class, and give back the value it had.
      */
     private function replace(string $class, string $name, mixed $value): mixed

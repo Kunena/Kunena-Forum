@@ -19,6 +19,7 @@ use Joomla\CMS\Language\Text;
 use Joomla\Database\Exception\ExecutionFailureException;
 use Kunena\Forum\Libraries\Exception\KunenaException;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
+use Kunena\Forum\Libraries\User\KunenaUser;
 
 \defined('_JEXEC') or die();
 
@@ -268,9 +269,10 @@ class KunenaSampleData
 
         // Insert missing users
         $query = 'INSERT INTO ' . $db->quoteName('#__kunena_users')
-        . ' (' . $db->quoteName('userid') . ', ' . $db->quoteName('showOnline') . ')'
+        . ' (' . $db->quoteName('userid') . ', ' . $db->quoteName('showOnline') . ', ' . $db->quoteName('displayAgeBirthdate') . ')'
             . ' SELECT ' . $db->quoteName('a.id') . ' AS ' . $db->quoteName('userid')
             . ', 1 AS ' . $db->quoteName('showOnline')
+            . ', ' . KunenaUser::getDefaultBirthdateChoice() . ' AS ' . $db->quoteName('displayAgeBirthdate')
             . ' FROM ' . $db->quoteName('#__users', 'a')
             . ' LEFT JOIN ' . $db->quoteName('#__kunena_users', 'b')
             . ' ON ' . $db->quoteName('b.userid') . ' = ' . $db->quoteName('a.id')

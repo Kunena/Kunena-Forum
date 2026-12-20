@@ -5,8 +5,10 @@ raises on a command a test did not expect: no test touches GitHub, git or the
 real factory/jobs/.
 """
 
+import contextlib
 import importlib.machinery
 import importlib.util
+import io
 import json
 import subprocess
 import sys
@@ -46,6 +48,44 @@ def new_job(stage="needs-human", pr_number=None):
     }
 
 
+class CostTest(unittest.TestCase):
+    def cost(self, *entries):
+        """The cost of a job with one transcript of these entries."""
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "session" / "subagents"
+            folder.mkdir(parents=True)
+            (folder / "agent-1.jsonl").write_text(
+                "".join(json.dumps(e) + "\n" for e in entries), encoding="utf-8")
+            saved = job.transcripts_dir
+            job.transcripts_dir = lambda: Path(tmp)
+            try:
+                return job.cost_usd(new_job())
+            finally:
+                job.transcripts_dir = saved
+
+    def setUp(self):
+        folder = job.job_dir(new_job()["id"]).as_posix()
+        self.prompt = {"type": "user", "message": {"content": f"Job folder: {folder}/. Issue: #1."}}
+        model, price = next(iter(job.CONFIG["prices_usd_per_mtok"].items()))
+        self.answer = {"type": "assistant", "message": {
+            "id": "m1", "model": model, "usage": {"output_tokens": 1_000_000}}}
+        self.price = price["output"]
+
+    def test_prompt_on_the_first_line(self):
+        self.assertEqual(self.price, self.cost(self.prompt, self.answer))
+
+    def test_attachment_before_the_prompt(self):
+        self.assertEqual(self.price, self.cost({"type": "attachment", "attachment": {}}, self.prompt, self.answer))
+
+    def test_transcript_of_another_prompt_costs_nothing(self):
+        other = {"type": "user", "message": {"content": "Something else"}}
+        self.assertEqual(0.0, self.cost({"type": "attachment"}, other, self.prompt, self.answer))
+
+    def test_transcript_without_a_prompt_costs_nothing(self):
+        self.assertEqual(0.0, self.cost({"type": "attachment"}))
+        self.assertEqual(0.0, self.cost())
+
+
 class Stub:
     """Stands in for `run`: answers the commands of `answers`, a list of (prefix, stdout or
     exception), in any order, and raises on any other command."""
@@ -65,6 +105,17 @@ class Stub:
         raise AssertionError(f"unexpected command: {cmd}")
 
 
+def BLOCKED_BY(*nodes):
+    return (["gh", "issue", "view", "10491", "--json", "blockedBy"], {"blockedBy": blocked_by(*nodes)})
+
+
+def blocked_by(*nodes):
+    return {"nodes": [{"number": n, "state": state} for n, state in nodes], "totalCount": len(nodes)}
+
+
+GIT_FETCH = (["git", "fetch", "origin", job.BASE], "")
+GIT_MERGE = (["git", "merge", "--ff-only", f"origin/{job.BASE}"], "")
+NO_ARTIFACTS = ((["gh", "issue", "artifact", "list"], []), (["gh", "issue", "artifact", "create"], ""))
 PR_LIST = ["gh", "pr", "list", "--head", BRANCH]
 
 
@@ -126,7 +177,7 @@ class FindPrTest(TestCase):
 
     def test_no_lookup_before_a_branch_or_after_the_end(self):  # (g)
         stub = self.stub()
-        for stage in ("intake", "needs-info", "spec", "merged", "rejected"):
+        for stage in ("intake", "needs-info", "spec", "merged", "rejected", "done"):
             self.assertEqual(job.find_pr(new_job(stage)), new_job(stage))
         self.assertEqual(stub.calls, [])
 
@@ -152,12 +203,14 @@ class QueueTest(TestCase):
             (["gh", "pr", "view", "10492", "--json", "state"], {"state": "MERGED"}),
             (["gh", "issue", "edit", "10491", "--remove-label"], ""),
             (["git", "push", "origin", "--delete", BRANCH], ""),
+            (["gh", "issue", "close", "10491"], ""),
             (["gh", "issue", "list"], []),
         )
         job.cmd_queue()
         saved = self.read(j)
         self.assertEqual((saved["stage"], saved["pr"]), ("merged", 10492))
         self.assertIn(["gh", "issue", "edit", "10491", "--remove-label", job.LABELS["needs_human"]], stub.calls)
+        self.assertIn(["gh", "issue", "close", "10491", "--reason", "completed"], stub.calls)
 
     def test_failed_lookup_leaves_the_job(self):  # (i)
         j = new_job()
@@ -168,6 +221,243 @@ class QueueTest(TestCase):
         )
         job.cmd_queue()
         self.assertEqual(self.read(j), j)
+
+    ISSUE_VIEW = ["gh", "issue", "view", "10491", "--json", "state,stateReason"]
+
+    def queue_with_issue(self, stage, answer, listed=()):
+        """The stage of a job after `job queue`, and the commands, when `gh issue view` gives `answer`."""
+        j = new_job(stage)
+        self.write(j)
+        stub = self.stub((self.ISSUE_VIEW, answer), (PR_LIST, []),
+                         (["gh", "issue", "list"], [{"number": n, "title": "t"} for n in listed]))
+        job.cmd_queue()
+        return self.read(j), stub.calls
+
+    def test_question_of_an_issue_closed_as_completed_is_done(self):
+        saved, calls = self.queue_with_issue("needs-info", {"state": "CLOSED", "stateReason": "COMPLETED"})
+        self.assertEqual(saved["stage"], "done")
+        self.assertNotEqual(saved["ended"], new_job()["ended"])
+        # Nothing is written on GitHub.
+        self.assertEqual(sorted(c[:3] for c in calls), [["gh", "issue", "list"], ["gh", "issue", "view"]])
+
+    def test_question_stays_when_the_issue_was_not_completed(self):
+        for number, answer in enumerate(({"state": "CLOSED", "stateReason": "NOT_PLANNED"},
+                                         {"state": "OPEN", "stateReason": ""}, job.Refused("gh failed"))):
+            with self.subTest(number):
+                j = new_job("needs-info")
+                job.job_dir(j["id"]).mkdir(exist_ok=True)
+                job.save(j)
+                self.stub((self.ISSUE_VIEW, answer), (["gh", "issue", "list"], []))
+                job.cmd_queue()
+                self.assertEqual(self.read(j), j)
+
+    def test_job_waiting_for_a_human_stays(self):
+        saved, calls = self.queue_with_issue("needs-human", {"state": "CLOSED", "stateReason": "COMPLETED"})
+        self.assertEqual(saved["stage"], "needs-human")
+        self.assertNotIn(self.ISSUE_VIEW, calls)
+
+    def test_done_job_of_a_reopened_issue_does_not_run(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            saved, _ = self.queue_with_issue("done", {}, listed=[10491])
+        self.assertEqual(saved["stage"], "done")
+        self.assertTrue(out.getvalue().startswith("skip\t10491\t"), out.getvalue())
+
+
+class StatusTest(TestCase):
+    """The status of the issue on GitHub (Todo, In progress, In review...) follows the stage of the job."""
+    QUERY = ["gh", "api", "graphql", "-F", "owner={owner}"]
+    UPDATE = ["gh", "api", "graphql", "-f", "id=I_1"]
+
+    def statuses(self, state="OPEN", now="Backlog", names=("Backlog", "Todo", "In progress", "In review", "Done")):
+        return {"data": {"repository": {
+            "owner": {"planningStatuses": {"nodes": [{"id": f"IS_{n}", "name": n} for n in names]}},
+            "issue": {"id": "I_1", "state": state, "status": {"name": now}}}}}
+
+    def updates(self, stage, answer):
+        stub = self.stub((self.QUERY, answer), (self.UPDATE, {}))
+        with contextlib.redirect_stderr(io.StringIO()):
+            job.set_status(10491, stage)
+        return [c[6] for c in stub.calls if c[:5] == self.UPDATE]
+
+    def test_status_of_each_stage(self):
+        for stage, name in {"intake": "Todo", "spec": "In progress", "build": "In progress", "gate": "In progress",
+                            "review": "In review", "approve": "In review", "merging": "In review",
+                            "needs-human": "In review"}.items():
+            with self.subTest(stage):
+                self.assertEqual(self.updates(stage, self.statuses()), [f"status=IS_{name}"])
+        for stage in ("needs-info", "rejected"):
+            with self.subTest(stage):
+                self.assertEqual(self.updates(stage, self.statuses(now="Todo")), ["status=IS_Backlog"])
+
+    def test_closed_issue_is_not_reopened(self):
+        self.assertEqual(self.updates("build", self.statuses(state="CLOSED", now="Done")), [])
+
+    def test_nothing_to_change(self):
+        self.assertEqual(self.updates("build", self.statuses(now="In progress")), [])
+        self.assertEqual(self.updates("build", self.statuses(names=())), [])
+
+    def test_failure_does_not_stop_the_job(self):
+        self.assertEqual(self.updates("build", job.Refused("gh failed")), [])
+
+    def test_finished_stages_ask_nothing(self):
+        # Closing the issue makes it Done on GitHub.
+        for stage in ("merged", "done"):
+            stub = self.stub()
+            job.set_status(10491, stage)
+            self.assertEqual(stub.calls, [])
+
+    def test_advance_sets_the_status_only_when_it_changes(self):
+        seen = []
+        saved, job.set_status = job.set_status, lambda number, stage: seen.append((number, stage))
+        self.addCleanup(setattr, job, "set_status", saved)
+        self.stub(BLOCKED_BY(), GIT_FETCH, GIT_MERGE, *NO_ARTIFACTS)
+        j = new_job("spec")
+        (job.job_dir(j["id"])).mkdir()
+        (job.job_dir(j["id"]) / "spec.md").write_text("SPEC: t")
+        job.advance(j, "build")
+        self.assertEqual(seen, [])
+        (job.job_dir(j["id"]) / "decision.md").write_text("APPROVE\n")
+        job.advance(dict(j, stage="approve"), "merging")
+        self.assertEqual(seen, [])
+        job.check_reviews_done, done = lambda j: None, job.check_reviews_done
+        self.addCleanup(setattr, job, "check_reviews_done", done)
+        job.advance(dict(j, stage="review", reviews={"code": "CHANGES"}), "build")
+        self.assertEqual(seen, [(10491, "build")])
+
+
+class BlockedTest(TestCase):
+    """An issue which is "blocked by" an open issue on GitHub waits for it."""
+
+    def queue(self, issue_blocked_by, j=None):
+        if j:
+            job.job_dir(j["id"]).mkdir(exist_ok=True)
+            job.save(j)
+        self.stub((PR_LIST, []), (["gh", "issue", "list"],
+                                  [{"number": 10491, "title": "t", "blockedBy": issue_blocked_by}]))
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            job.cmd_queue()
+        return out.getvalue().strip().split("\t")
+
+    def test_new_issue_waits_for_an_open_blocker_only(self):
+        self.assertEqual(self.queue(blocked_by((12, "OPEN"), (13, "CLOSED"))), ["hold", "10491", "-", "-", "blocked by #12"])
+        self.assertEqual(self.queue(blocked_by((13, "CLOSED")))[0], "new")
+        self.assertEqual(self.queue(None)[0], "new")
+
+    def test_create_refuses_a_blocked_issue(self):
+        self.stub((["gh", "issue", "view", "10491"], {
+            "number": 10491, "title": "t", "state": "OPEN", "labels": [{"name": job.LABELS["queue"]}],
+            "blockedBy": blocked_by((12, "OPEN"))}))
+        with contextlib.redirect_stderr(io.StringIO()) as err, self.assertRaises(SystemExit):
+            job.cmd_create("10491")
+        self.assertIn("blocked by #12", err.getvalue())
+
+    def test_job_with_a_spec_waits_without_a_slot_and_goes_on_afterwards(self):
+        j = new_job("spec")
+        self.assertEqual(self.queue(blocked_by((12, "OPEN")), j)[0], "hold")
+        saved = json.loads((job.job_dir(j["id"]) / "job.json").read_text())
+        self.assertEqual(saved["blocked_by"], "#12")
+        self.assertEqual(job.running([saved]), [])
+        self.assertEqual(self.queue(blocked_by((12, "CLOSED")), saved)[0], "resume")
+
+        (job.job_dir(j["id"]) / "spec.md").write_text("SPEC: t")
+        self.stub(BLOCKED_BY((12, "OPEN")))
+        with self.assertRaisesRegex(job.Refused, "blocked by #12"):
+            job.advance(saved, "build")
+        stub = self.stub(BLOCKED_BY((12, "CLOSED")), GIT_FETCH, GIT_MERGE, *NO_ARTIFACTS)
+        job.advance(saved, "build")
+        self.assertEqual((saved["stage"], saved["blocked_by"]), ("build", ""))
+        self.assertIn(GIT_MERGE[0], stub.calls)  # the fix it waited for is in its branch
+
+    def test_job_which_is_being_built_goes_on(self):
+        self.assertEqual(self.queue(blocked_by((12, "OPEN")), new_job("build"))[0], "resume")
+
+
+class ArtifactTest(TestCase):
+    """The spec and the decision are attached to the issue."""
+
+    def attach(self, stage, there=(), surfaces=()):
+        j = dict(new_job(stage), intake={"surfaces": list(surfaces)})
+        folder = job.job_dir(j["id"])
+        folder.mkdir(exist_ok=True)
+        (folder / "spec.md").write_text(f"See {job.REPO.as_posix()}/src/a.php", encoding="utf-8")
+        (folder / "decision.md").write_text("APPROVE", encoding="utf-8")
+        bodies = []
+        stub = self.stub((["gh", "issue", "artifact", "list"], list(there)), (["gh", "issue", "artifact"], ""))
+
+        def read(cmd, *args, **kwargs):
+            if "--body-file" in cmd:
+                bodies.append(Path(cmd[cmd.index("--body-file") + 1]).read_text(encoding="utf-8"))
+            return stub(cmd, *args, **kwargs)
+        job.run = read
+        job.attach_files(j, stage)
+        return [c[3:5] + c[-2:] for c in stub.calls if c[3] != "list"], bodies
+
+    def test_spec_at_the_build_and_decision_at_the_end(self):
+        calls, bodies = self.attach("build")
+        self.assertEqual(calls, [["create", "10491", "--name", "Factory spec"]])
+        self.assertEqual(bodies, ["See ./src/a.php"])
+        self.assertEqual(self.attach("merged")[0], [["create", "10491", "--name", "Factory decision"]])
+        self.assertEqual(self.attach("needs-human")[0], [["create", "10491", "--name", "Factory decision"]])
+
+    def test_existing_artifact_gets_the_new_content(self):
+        calls, _ = self.attach("build", there=[{"number": 2, "name": "Factory spec"}])
+        self.assertEqual([c[0] for c in calls], ["edit"])
+
+    def test_security_spec_follows_after_the_merge(self):
+        self.assertEqual(self.attach("build", surfaces=["security"])[0], [])
+        self.assertEqual(self.attach("needs-human", surfaces=["security"])[0], [])
+        self.assertEqual([c[-1] for c in self.attach("merged", surfaces=["security"])[0]], ["Factory spec", "Factory decision"])
+
+    def test_failure_does_not_stop_the_job(self):
+        j = new_job("build")
+        job.job_dir(j["id"]).mkdir()
+        (job.job_dir(j["id"]) / "spec.md").write_text("t")
+        self.stub((["gh", "issue", "artifact"], job.Refused("no such command")))
+        with contextlib.redirect_stderr(io.StringIO()) as err:
+            job.attach_files(j, "build")
+        self.assertIn("not attached", err.getvalue())
+
+    def test_no_folder_of_this_computer(self):
+        saved = job.REPO
+        self.addCleanup(setattr, job, "REPO", saved)
+        job.REPO = Path(saved.anchor) / "www" / "forum"
+        root = job.REPO.as_posix()
+        forms = [root, root.lower()]
+        if job.REPO.drive:
+            forms += [str(job.REPO), str(job.REPO).replace("\\", "\\\\"), "/" + root[0].lower() + root[2:]]
+        for form in forms:
+            with self.subTest(form):
+                self.assertEqual(job.publishable(f"`{form}/src/a.php`"), "`./src/a.php`")
+        self.assertEqual(job.publishable(f"{root}-old/a"), f"{root}-old/a")
+        self.assertEqual(job.publishable(f"{Path.home().as_posix()}/x"), "~/x")
+
+
+class GateRunsTest(TestCase):
+    """A job whose gate runs keeps its worktree, also when its PR was merged by hand."""
+
+    def test_merged_job_is_cleaned_up_after_its_gate(self):
+        j = new_job("gate", 10492)
+        job.job_dir(j["id"]).mkdir()
+        job.save(j)
+        merged = (["gh", "pr", "view", "10492", "--json", "state"], {"state": "MERGED"})
+        issues = (["gh", "issue", "list"], [{"number": 10491, "title": "t"}])
+        held = job.gate_lock(j["id"])
+        self.addCleanup(held.close)
+        self.stub(merged, issues)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            job.cmd_queue()
+        self.assertTrue(out.getvalue().startswith("wait\t10491\t"), out.getvalue())
+        with self.assertRaisesRegex(job.Refused, "still runs"):
+            job.advance(j, "merged")
+
+        held.close()
+        self.stub(merged, issues, (["git", "push"], ""), (["gh", "issue", "close"], ""))
+        with contextlib.redirect_stdout(io.StringIO()):
+            job.cmd_queue()
+        self.assertEqual(json.loads((job.job_dir(j["id"]) / "job.json").read_text())["stage"], "merged")
 
 
 class BusyJobTest(TestCase):
@@ -192,6 +482,8 @@ class BusyJobTest(TestCase):
         job.save(j)
         holder = subprocess.Popen([sys.executable, "-c", self.HOLDER, str(job.job_dir(j["id"]) / ".lock")],
                                   stdout=subprocess.PIPE, text=True)
+        # Windows deletes the folder only after the process which holds the lock is gone (cleanups run last first).
+        self.addCleanup(holder.communicate)
         self.addCleanup(holder.kill)
         self.assertEqual(holder.stdout.readline().strip(), "locked")
         stub = self.stub((["gh", "issue", "list"], []))
@@ -202,7 +494,7 @@ class BusyJobTest(TestCase):
         self.assertTrue(done.wait(5), "job queue waits for the lock of a job which another process holds")
         # The busy job is only read: no lookup of its PR, and its file stays as the other process leaves it.
         self.assertEqual(stub.calls, [["gh", "issue", "list", "--label", job.LABELS["queue"], "--state", "open",
-                                       "--limit", "200", "--json", "number,title"]])
+                                       "--limit", "200", "--json", "number,title,blockedBy"]])
         self.assertEqual(json.loads((job.job_dir(j["id"]) / "job.json").read_text()), j)
 
 

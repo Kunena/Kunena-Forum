@@ -175,11 +175,36 @@ finished:
 - `ESCALATE`: `factory/bin/job advance <id> needs-human`. It marks the PR ready,
   posts the decision on it and labels the issue `factory:needs-human`.
 
+**Watching the PR.** A person can merge or close a job's PR at any moment. From
+the first `gate` on, run `factory/bin/job watch <id>` in the background, once
+per job and session. It ends when the PR is merged or closed, as GitHub reports
+it: then run `factory/bin/job queue` and stop the agents of that job. A gate
+notices a merge too: it exits 3 with `GATE: STOPPED`, without a verdict, unless
+the Integration suite or Cypress is busy; then it runs to its end. A job is
+never cleaned up while its gate runs: `job queue` shows it as `wait` until then,
+so run it again when the gate is done.
+
+**Order between issues.** An issue which is "blocked by" an open issue on GitHub
+waits: `job queue` shows `hold ... blocked by #<n>`, and `job create` and
+`spec → build` refuse. A held job with a spec gives its slot away and starts
+from the newest base. When a spec or intake says that a job needs another open
+issue first, set the link: `gh issue edit <n> --add-blocked-by <other>`.
+
+**Documents on the issue.** The scripts attach `spec.md` (at the build) and
+`decision.md` (merged or needs-human) to the issue, without the folders of this
+computer. They are public. With the surface `security` both wait for the merge.
+
+The status of the issue on GitHub follows the stage by itself: Todo (intake),
+In progress (spec, build, gate), In review (review, approve, merging,
+`needs-human`), Backlog (`needs-info`, `rejected`); a merge closes the issue as
+Done.
+
 A job is finished for this run when it reaches `merged`, `rejected`,
 `needs-info` or `needs-human`.
 
 A person can merge a job's PR by hand at any stage. `factory/bin/job queue`
-then moves the job to `merged`; stop any agents still running for it. `job
+then moves the job to `merged`; stop any agents still running for it. It also
+moves a `needs-info` job to `done` when its issue was closed as completed. `job
 queue` also finds the PR of a job that did not record it, by its branch (PRs
 from the same repository only).
 
@@ -187,7 +212,7 @@ from the same repository only).
 
 1. Run `factory/bin/job queue`. Each line is `action  issue  job  stage  note`:
    `resume` (pick it up from its stage), `new` (no job yet), `hold` (no free
-   slot), `wait` (needs the author or you) or `skip`. The script enforces
+   slot, or blocked by an open issue), `wait` (needs the author or you) or `skip`. The script enforces
    `concurrency`: every job in a running stage holds a slot, and only as many
    `new` and replied `needs-info` lines as there are free slots come out as
    `new` or `resume`; the rest are `hold`. `job create` and the

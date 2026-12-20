@@ -10,14 +10,22 @@ The gate runs the main checkout's factory/checks.sh inside the job's worktree,
 so a branch can't change the checks it is judged by. It also fails when the
 branch modifies or deletes a file matching config.json `protected_paths`
 (fnmatch patterns, where `*` also matches `/`). Adding new files is fine.
+
+When a person merges the PR while the gate runs, its verdict is of no use any more:
+the gate stops and exits 3 without a verdict, but never in the middle of the
+Integration suite or of Cypress, which share a database and a site.
 """
 
 import fnmatch
+import importlib.machinery
+import importlib.util
 import json
 import os
 import shutil
+import signal
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -30,6 +38,44 @@ FACTORY = REPO / "factory"
 CONFIG = json.loads((FACTORY / "config.json").read_text())
 CHECKS = FACTORY / "checks.sh"
 TAIL = 80
+# While one of these is there, a run uses the database or the site of the tests (or left them in use).
+SHARED = [FACTORY / "jobs" / name for name in (".integration.lock", ".site-cypress.lock", ".site-links.json")]
+
+
+class Stopped(Exception):
+    pass
+
+
+def job_script():
+    """factory/bin/job as a module: the lock of the gate and the events of a PR are there."""
+    loader = importlib.machinery.SourceFileLoader("job", str(FACTORY / "bin" / "job"))
+    module = importlib.util.module_from_spec(importlib.util.spec_from_loader("job", loader))
+    loader.exec_module(module)
+    return module
+
+
+def stop_tree(process):
+    """Stop the checks with everything they started."""
+    if os.name == "nt":
+        subprocess.run(["taskkill", "/T", "/F", "/PID", str(process.pid)], capture_output=True)
+    else:
+        os.killpg(process.pid, signal.SIGTERM)
+
+
+def watch(script, job):
+    """An event which is set when the PR of the job is merged, and the listeners to stop at the end."""
+    merged, listeners = threading.Event(), []
+
+    def wait():
+        try:
+            if script.watch_pr(job, listeners.append) == "MERGED":
+                merged.set()
+        except Exception:  # noqa: BLE001 - without events the gate just runs to its end
+            pass
+
+    if job.get("pr_url"):
+        threading.Thread(target=wait, daemon=True).start()
+    return merged, listeners
 
 
 def die(msg):
@@ -74,14 +120,27 @@ def bash():
     die("can't find Git Bash; set CLAUDE_CODE_GIT_BASH_PATH to its bash.exe")
 
 
-def run_checks(worktree, cypress=False):
+def run_checks(worktree, cypress=False, merged=None):
     """`cypress` adds the Cypress specs on the site of the tests (checks.sh, FACTORY_CYPRESS):
-    the gate asks for them, the builder's hook doesn't, as they take long."""
+    the gate asks for them, the builder's hook doesn't, as they take long. Raises Stopped
+    when the event `merged` is set and the checks could be stopped."""
     start = time.monotonic()
     env = dict(os.environ, FACTORY_CYPRESS="1" if cypress else "0")
-    res = subprocess.run([bash(), CHECKS.as_posix()], cwd=worktree, capture_output=True, env=env,
-                         text=True, encoding="utf-8", errors="replace")
-    return res.returncode, res.stdout + res.stderr, int(time.monotonic() - start)
+    checks = subprocess.Popen([bash(), CHECKS.as_posix()], cwd=worktree, env=env, stdin=subprocess.DEVNULL,
+                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8",
+                              errors="replace", start_new_session=os.name != "nt")
+    while True:
+        try:
+            log, _ = checks.communicate(timeout=2)
+            return checks.returncode, log, int(time.monotonic() - start)
+        except subprocess.TimeoutExpired:
+            if merged and merged.is_set() and not any(path.exists() for path in SHARED):
+                stop_tree(checks)
+                try:
+                    checks.communicate(timeout=10)
+                except subprocess.TimeoutExpired:
+                    pass  # something the checks started still has their output open
+                raise Stopped
 
 
 def passed_on(checks, commit):
@@ -97,6 +156,10 @@ def gate(job_id, merge):
     worktree = job["worktree"]
     if job["round"] < 1:
         die(f"{job_id} hasn't started a build round")
+    script = job_script()
+    held = script.gate_lock(job_id)  # until this process ends: the worktree stays as long
+    if not held:
+        die(f"a gate of {job_id} runs already")
     round_dir = FACTORY / "jobs" / job_id / f"round-{job['round']}"
     commit = git(worktree, "rev-parse", "HEAD").strip()
     protected = protected_changes(worktree)
@@ -104,7 +167,15 @@ def gate(job_id, merge):
     # leaves it out when this round's gate already passed on the very same commit (the sync
     # with the base branch brought nothing new).
     cypress = not (merge and passed_on(round_dir / "checks.md", commit))
-    code, log, seconds = run_checks(worktree, cypress=cypress)
+    merged, listeners = watch(script, job)
+    try:
+        code, log, seconds = run_checks(worktree, cypress=cypress, merged=merged)
+    except Stopped:
+        print(f"GATE: STOPPED ({job_id} round {job['round']}, PR #{job['pr']} is merged)")
+        sys.exit(3)
+    finally:
+        for listener in listeners:
+            listener.kill()
     verdict = "PASS" if code == 0 and not protected else "FAIL"
     name = "merge-checks" if merge else "checks"
     (round_dir / f"{name}.log").write_text(log)

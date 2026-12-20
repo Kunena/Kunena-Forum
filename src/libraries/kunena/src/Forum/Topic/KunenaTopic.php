@@ -752,9 +752,20 @@ class KunenaTopic extends KunenaDatabaseObject
         $poll   = $this->getPoll();
         $votes  = $poll->getMyVotes($user);
 
+        if ($votes && $config->pollAllowVoteOne) {
+            return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_LIB_TOPIC_AUTHORISE_FAILED_VOTE_ONLY_ONCE'), 403);
+        }
+
+        // "Maximum Number of Votes Per User", when more than one vote is allowed: each vote counts, a changed one too. It was checked
+        // only with "Single Vote Only", which refuses a second vote before, so the setting did nothing.
+        if (KunenaPoll::isOutOfVotes((int) $votes, (bool) $config->pollAllowVoteOne, (int) $config->pollNbVotesByUser)) {
+            return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_LIB_TOPIC_AUTHORISE_FAILED_VOTE_TOO_MANY_TIMES'), 403);
+        }
+
         if (!$config->pollAllowVoteOne && $votes) {
             // The time between two votes, "HH:MM:SS" (a number alone is seconds). The seconds are compared: the text of the
-            // difference ("%H:%I:%S") started again at 00 after a day, and refused a vote a day later.
+            // difference ("%H:%I:%S") started again at 00 after a day, and refused a vote a day later. (A second check added the
+            // time of the last vote, a date, as a number: 2026 plus the setting, which never refused a vote.)
             $parts = array_reverse(array_map('intval', explode(':', (string) $config->pollTimeBtVotes)));
             $wait  = ($parts[0] ?? 0) + 60 * ($parts[1] ?? 0) + 3600 * ($parts[2] ?? 0);
 
@@ -766,18 +777,6 @@ class KunenaTopic extends KunenaDatabaseObject
             if ($wait > 0 && $date_b->getTimestamp() - $date_a->getTimestamp() < $wait) {
                 return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_TOPIC_VOTE_NEED_TO_WAIT_BEFORE_TO_CHANGE_VOTE'), 403);
             }
-        }
-
-        if ($votes && $config->pollAllowVoteOne) {
-            return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_LIB_TOPIC_AUTHORISE_FAILED_VOTE_ONLY_ONCE'), 403);
-        }
-
-        if ($votes >= $config->pollNbVotesByUser && $config->pollAllowVoteOne) {
-            return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_LIB_TOPIC_AUTHORISE_FAILED_VOTE_TOO_MANY_TIMES'), 403);
-        }
-
-        if ($config->pollTimeBtVotes && (int) $poll->getMyTime($user) + (int) $config->pollTimeBtVotes > Factory::getDate()->toUnix()) {
-            return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_LIB_TOPIC_AUTHORISE_FAILED_VOTE_TOO_EARLY'), 403);
         }
 
         if ($this->locked) {

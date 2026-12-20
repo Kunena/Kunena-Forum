@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The link "first unread" of a topic goes to the unread message which is the earliest in time. It went to the lowest id: a scheduled
  * reply keeps the id it got when it was written and is published later (its time), so a reply written at 9:00 for 12:00 sent the link
  * past a reply of 11:00 which was unread too. (The query needs the session and the categories of a user: its code is read; it was run
- * on the test database.)
+ * on the test database: see the integration test KunenaTopicHelperNewStatusTest.)
  */
 class KunenaTopicHelperFirstUnreadTest extends UnitTestCase
 {
@@ -27,10 +27,9 @@ class KunenaTopicHelperFirstUnreadTest extends UnitTestCase
     {
         $source = Files::read('src/libraries/kunena/src/Forum/Topic/KunenaTopicHelper.php');
 
-        $this->assertStringContainsString(
-            "', CAST(SUBSTRING_INDEX(GROUP_CONCAT(' . \$db->quoteName('m.id') . ' ORDER BY ' . \$db->quoteName('m.time') . ', ' . \$db->quoteName('m.id') . \"), ',', 1) AS UNSIGNED) AS \" . \$db->quoteName('lastread')",
-            $source
-        );
-        $this->assertStringNotContainsString("', MIN(' . \$db->quoteName('m.id') . ') AS ' . \$db->quoteName('lastread')", $source);
+        // The time of the first unread message of each topic, then the lowest id of that time (not the lowest id of all the unread ones).
+        $this->assertStringContainsString("', MIN(' . \$db->quoteName('m.time') . ') AS ' . \$db->quoteName('time')", $source);
+        $this->assertStringContainsString("\$db->quoteName('m.time') . ' = ' . (int) \$item->time . ')'", $source);
+        $this->assertStringContainsString("\$topiclist[\$item->id]->lastread = \$item->lastread;", $source);
     }
 }

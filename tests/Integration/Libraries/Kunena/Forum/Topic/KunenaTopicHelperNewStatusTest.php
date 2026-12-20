@@ -256,4 +256,18 @@ class KunenaTopicHelperNewStatusTest extends IntegrationTestCase implements DBTe
 
         $this->assertSame([1 => [2, 2]], $this->newStatus([$topic]));
     }
+
+    public function testOfTheNewMessagesOfOneSecondTheLowestIdIsFirstAndTheUnapprovedOrMovedOnesArePassedOver(): void
+    {
+        // The first unread message is found in two steps (the time of the first one, then the lowest id of that time): an unapproved
+        // and a moved message of that second have lower ids, but are not new.
+        $topic = $this->topic(1, [10 => [1, 0], 20 => [0, 0]]);
+
+        foreach ([[0, 1], [0, 0], [0, 0]] as [$hold, $moved]) {
+            $this->insertRow('#__kunena_messages', ['id' => ++$this->messageId, 'thread' => 1, 'catid' => 2, 'time' => $this->allRead + 10, 'hold' => $hold, 'moved' => $moved]);
+        }
+
+        // Messages 1 (unapproved) and 3 (moved) are of the same second as 4 and 5; 2 is later.
+        $this->assertSame([1 => [4, 3]], $this->newStatus([$topic]));
+    }
 }

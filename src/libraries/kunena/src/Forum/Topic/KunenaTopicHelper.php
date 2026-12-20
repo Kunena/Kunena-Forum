@@ -411,13 +411,11 @@ abstract class KunenaTopicHelper
                 }
 
                 if ($newer) {
-                    // The first unread message is the earliest in time (by id when two have the same time): a scheduled reply keeps
-                    // the id it got when it was written and is published later, so the lowest id sent the link past the earlier unread
-                    // replies. (The first id of the list: a cut of the list by group_concat_max_len only shortens its end.)
+                    // The number of the new messages of each topic and the time of the first one, from the key of the topic alone (the
+                    // key has the column moved too, so no message is read from the table).
                     $query = $db->createQuery()
-                        ->select($db->quoteName('m.thread') . ' AS ' . $db->quoteName('id')
-                            . ', CAST(SUBSTRING_INDEX(GROUP_CONCAT(' . $db->quoteName('m.id') . ' ORDER BY ' . $db->quoteName('m.time') . ', ' . $db->quoteName('m.id') . "), ',', 1) AS UNSIGNED) AS " . $db->quoteName('lastread')
-                            . ', SUM(1) AS ' . $db->quoteName('unread'))
+                        ->select($db->quoteName('m.thread') . ' AS ' . $db->quoteName('id') . ', MIN(' . $db->quoteName('m.time') . ') AS ' . $db->quoteName('time')
+                            . ', COUNT(*) AS ' . $db->quoteName('unread'))
                         ->from($db->quoteName('#__kunena_messages', 'm'))
                         ->where($db->quoteName('m.hold') . ' = 0')
                         ->where($db->quoteName('m.moved') . ' = 0')
@@ -425,6 +423,28 @@ abstract class KunenaTopicHelper
                         ->group($db->quoteName('m.thread'));
 
                     $topiclist = (array) $db->setQuery($query)->loadObjectList('id');
+                    $first     = [];
+
+                    foreach ($topiclist as $id => $item) {
+                        $first[] = '(' . $db->quoteName('m.thread') . ' = ' . (int) $id . ' AND ' . $db->quoteName('m.time') . ' = ' . (int) $item->time . ')';
+                    }
+
+                    if ($first) {
+                        // The first unread message is the earliest in time, by id when two have the same time: a scheduled reply keeps
+                        // the id it got when it was written and is published later, so the lowest id sent the link past the earlier
+                        // unread replies. (All the ids of the new messages were sorted for the first one: 20,000 of a big topic.)
+                        $query = $db->createQuery()
+                            ->select($db->quoteName('m.thread') . ' AS ' . $db->quoteName('id') . ', MIN(' . $db->quoteName('m.id') . ') AS ' . $db->quoteName('lastread'))
+                            ->from($db->quoteName('#__kunena_messages', 'm'))
+                            ->where($db->quoteName('m.hold') . ' = 0')
+                            ->where($db->quoteName('m.moved') . ' = 0')
+                            ->where('(' . implode(' OR ', $first) . ')')
+                            ->group($db->quoteName('m.thread'));
+
+                        foreach ((array) $db->setQuery($query)->loadObjectList() as $item) {
+                            $topiclist[$item->id]->lastread = $item->lastread;
+                        }
+                    }
                 }
             } catch (ExecutionFailureException $e) {
                 KunenaError::displayDatabaseError($e);

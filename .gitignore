@@ -80,3 +80,7 @@ selenium.log
 tests/cache
 
 .php-cs-fixer.cache
+
+# Local worktrees and factory jobs
+.worktrees/
+factory/

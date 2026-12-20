@@ -94,6 +94,11 @@ abstract class ControllerTestCase extends LibraryTestCase
 
     protected array $blockSaved = [];
 
+    /**
+     * Joomla refuses to save the accounts (its save() returns false, as when the check of its table or a user plugin refuses one).
+     */
+    protected bool $accountSaveRefused = false;
+
     protected array $loggedOut = [];
 
     /**
@@ -289,6 +294,8 @@ abstract class ControllerTestCase extends LibraryTestCase
         $user->on = function (string $what, User $user): bool {
             if ($what === 'delete') {
                 $this->deleted[] = (int) $user->id;
+            } elseif ($this->accountSaveRefused) {
+                return false;
             } else {
                 $this->blockSaved[(int) $user->id] = (int) $user->block;
             }

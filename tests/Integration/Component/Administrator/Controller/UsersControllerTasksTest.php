@@ -315,6 +315,34 @@ class UsersControllerTasksTest extends ControllerTestCase
     }
 
     /**
+     * Joomla refuses to save the account (its check refuses an old account, a user plugin says no): the block and its end are not
+     * done and the administrator is told so. The forum said "User blocked" and kept the block while the user could still log in,
+     * and the end of a block was "done" while the account stayed blocked.
+     */
+    public function testABlockWhichJoomlaRefusesIsNotDone(): void
+    {
+        $this->accountSaveRefused = true;
+
+        $this->task('block', ['cid' => [self::MEMBER]]);
+
+        $this->assertOnlyMessage('COM_KUNENA_LIB_USER_BAN_ERROR_BLOCK_ACCOUNT', 'error');
+        $this->assertSame([], $this->column('#__kunena_users_banned', 'blocked', '1', 'userid'));
+
+        $this->accountSaveRefused = false;
+        $this->task('block', ['cid' => [self::MEMBER]]);
+        $this->assertSame([self::MEMBER => 1], $this->blockSaved);
+
+        // The account of Joomla is blocked now (the fake save of the tests does not write it).
+        $this->getDBDriver()->setQuery('UPDATE #__users SET block = 1 WHERE id = ' . self::MEMBER)->execute();
+
+        $this->accountSaveRefused = true;
+        $this->task('unblock', ['cid' => [self::MEMBER]]);
+
+        $this->assertOnlyMessage('COM_KUNENA_LIB_USER_BAN_ERROR_UNBLOCK_ACCOUNT', 'error');
+        $this->assertSame(self::LIFETIME, $this->bans()[self::MEMBER], 'The block stays, as the account does.');
+    }
+
+    /**
      * A user of the site who never visited the forum has no profile: the ban and the rights make it.
      */
     public function testAUserWithoutAProfileGetsOneForTheBanAndTheRights(): void

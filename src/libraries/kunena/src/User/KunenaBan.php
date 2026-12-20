@@ -986,15 +986,25 @@ class KunenaBan
             // Whether this ban blocked the account is kept with the ban: an account which was blocked already (by an
             // administrator, or a registration which waits for its activation) was unblocked when the block of the forum
             // ended, though the forum had never blocked it. A ban of before this was kept has no note: it unblocks as before.
+            // Joomla tells a refused save of the account by false (the check of its table, a user plugin): the ban is then not
+            // stored, else the forum said "User blocked" while the user could still log in (and the end of a block was done while
+            // the account stayed blocked).
             if ($blocks && !$user->block) {
                 $user->block = 1;
-                $user->save();
+
+                if (!$user->save()) {
+                    throw new KunenaException(Text::_('COM_KUNENA_LIB_USER_BAN_ERROR_BLOCK_ACCOUNT'));
+                }
+
                 $this->params['blockedByForum'] = 1;
             } elseif ($blocks && !isset($this->params['blockedByForum'])) {
                 $this->params['blockedByForum'] = 0;
             } elseif (!$blocks && $blockedBy && $user->block && self::forumBlocked($this->params)) {
                 $user->block = 0;
-                $user->save();
+
+                if (!$user->save()) {
+                    throw new KunenaException(Text::_('COM_KUNENA_LIB_USER_BAN_ERROR_UNBLOCK_ACCOUNT'));
+                }
             }
 
             $table->params = json_encode($this->params);

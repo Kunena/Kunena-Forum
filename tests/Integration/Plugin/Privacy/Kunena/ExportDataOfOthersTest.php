@@ -18,11 +18,13 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\User\User;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
+use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Plugin\Privacy\Kunena\Extension\Kunena;
 use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
 use ReflectionClass;
+use ReflectionProperty;
 
 /**
  * The export of the data of a user (the privacy tools of Joomla) has his data, not the data of other users, and the removal of his
@@ -37,6 +39,8 @@ class ExportDataOfOthersTest extends IntegrationTestCase implements DBTestInterf
     private const OTHER = 7;
 
     private ?Container $savedContainer = null;
+
+    private ?KunenaConfig $savedConfig = null;
 
     protected function setUp(): void
     {
@@ -59,6 +63,11 @@ class ExportDataOfOthersTest extends IntegrationTestCase implements DBTestInterf
         $this->savedContainer = Factory::$container;
         Factory::$container   = $container;
 
+        // The recount of the thank yous reads the choice for the birthdate of a new profile: a bare configuration.
+        $instance          = new ReflectionProperty(KunenaConfig::class, 'instance');
+        $this->savedConfig = $instance->getValue();
+        $instance->setValue(null, (new ReflectionClass(KunenaConfig::class))->newInstanceWithoutConstructor());
+
         // The tables of the inbox plugin, dropped after the test.
         foreach (explode(';', (string) file_get_contents($root . '/src/plugins/plg_kunena_inbox/sql/install.mysql.utf8.sql')) as $sql) {
             if (trim($sql) !== '') {
@@ -75,6 +84,7 @@ class ExportDataOfOthersTest extends IntegrationTestCase implements DBTestInterf
             }
 
             Factory::$container = $this->savedContainer;
+            (new ReflectionProperty(KunenaConfig::class, 'instance'))->setValue(null, $this->savedConfig);
         }
 
         parent::tearDown();

@@ -559,7 +559,7 @@ class HtmlView extends KunenaView
                     break;
             }
 
-            return KunenaRoute::_("index.php?option=com_kunena&view=topics&layout=default&{$rssType}{$params}?format=feed&type=rss", $xhtml);
+            return KunenaRoute::_("index.php?option=com_kunena&view=topics&layout=feed&{$rssType}{$params}&format=feed&type=rss", $xhtml);
         }
     }
 

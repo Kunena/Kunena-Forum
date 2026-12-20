@@ -388,31 +388,44 @@ abstract class KunenaTopicHelper
         if ($ids) {
             $idstr = implode(",", $ids);
 
-            $db    = Factory::getContainer()->get('DatabaseDriver');
-            $query = $db->createQuery();
-            // The first unread message is the earliest in time (by id when two have the same time): a scheduled reply keeps the
-            // id it got when it was written and is published later, so the lowest id sent the link past the earlier unread replies.
-            // (The first id of the list: a cut of the list by group_concat_max_len only shortens its end.)
-            $query->select($db->quoteName('m.thread') . ' AS ' . $db->quoteName('id')
-                . ', CAST(SUBSTRING_INDEX(GROUP_CONCAT(' . $db->quoteName('m.id') . ' ORDER BY ' . $db->quoteName('m.time') . ', ' . $db->quoteName('m.id') . "), ',', 1) AS UNSIGNED) AS " . $db->quoteName('lastread')
-                . ', SUM(1) AS ' . $db->quoteName('unread'))
-                ->from($db->quoteName('#__kunena_messages', 'm'))
-                ->leftJoin($db->quoteName('#__kunena_user_read', 'ur') . ' ON ' . $db->quoteName('ur.topic_id') . ' = ' . $db->quoteName('m.thread') . ' AND ' . $db->quoteName('ur.user_id') . ' = ' . $db->quote($user->userid))
-                // The time the user marked the category of the topic read ("Mark Topics Read"): the messages before it were counted
-                // as new, and the link to the first unread message went to one of them.
-                ->leftJoin($db->quoteName('#__kunena_topics', 'tt') . ' ON ' . $db->quoteName('tt.id') . ' = ' . $db->quoteName('m.thread'))
-                ->leftJoin($db->quoteName('#__kunena_user_categories', 'uc') . ' ON ' . $db->quoteName('uc.category_id') . ' = ' . $db->quoteName('tt.category_id') . ' AND ' . $db->quoteName('uc.user_id') . ' = ' . $db->quote($user->userid))
-                ->where($db->quoteName('m.hold') . ' = 0')
-                ->andWhere($db->quoteName('m.moved') . ' = 0')
-                ->andWhere($db->quoteName('m.thread') . ' IN (' . $idstr . ')')
-                ->andWhere($db->quoteName('m.time') . ' > ' . $db->quote($session->getAllReadTime()))
-                ->andWhere('(' . $db->quoteName('ur.time') . ' IS NULL OR ' . $db->quoteName('m.time') . ' > ' . $db->quoteName('ur.time') . ')')
-                ->andWhere('(' . $db->quoteName('uc.allreadtime') . ' IS NULL OR ' . $db->quoteName('m.time') . ' > ' . $db->quoteName('uc.allreadtime') . ')')
-                ->group($db->quoteName('thread'));
-            $db->setQuery($query);
+            $db = Factory::getContainer()->get('DatabaseDriver');
+
+            // The last time each topic was read: by the user, by "Mark Topics Read" of its category, or in the session. (GREATEST of
+            // integers: a string would compare the times as strings.)
+            $readTimes = $db->createQuery()
+                ->select($db->quoteName('tt.id'))
+                ->select('GREATEST(' . (int) $session->getAllReadTime() . ', COALESCE(' . $db->quoteName('ur.time') . ', 0), COALESCE('
+                    . $db->quoteName('uc.allreadtime') . ', 0)) AS ' . $db->quoteName('readtime'))
+                ->from($db->quoteName('#__kunena_topics', 'tt'))
+                ->leftJoin($db->quoteName('#__kunena_user_read', 'ur') . ' ON ' . $db->quoteName('ur.topic_id') . ' = ' . $db->quoteName('tt.id') . ' AND ' . $db->quoteName('ur.user_id') . ' = ' . (int) $user->userid)
+                ->leftJoin($db->quoteName('#__kunena_user_categories', 'uc') . ' ON ' . $db->quoteName('uc.category_id') . ' = ' . $db->quoteName('tt.category_id') . ' AND ' . $db->quoteName('uc.user_id') . ' = ' . (int) $user->userid)
+                ->where($db->quoteName('tt.id') . ' IN (' . $idstr . ')');
 
             try {
-                $topiclist = (array) $db->loadObjectList('id');
+                $newer = [];
+
+                // The messages of each topic after that time, with the time itself in the query: the database then starts at the first
+                // new message in the key of the topic. Joined to the read times in one query, it read every message of a big topic.
+                foreach ((array) $db->setQuery($readTimes)->loadObjectList() as $read) {
+                    $newer[] = '(' . $db->quoteName('m.thread') . ' = ' . (int) $read->id . ' AND ' . $db->quoteName('m.time') . ' > ' . (int) $read->readtime . ')';
+                }
+
+                if ($newer) {
+                    // The first unread message is the earliest in time (by id when two have the same time): a scheduled reply keeps
+                    // the id it got when it was written and is published later, so the lowest id sent the link past the earlier unread
+                    // replies. (The first id of the list: a cut of the list by group_concat_max_len only shortens its end.)
+                    $query = $db->createQuery()
+                        ->select($db->quoteName('m.thread') . ' AS ' . $db->quoteName('id')
+                            . ', CAST(SUBSTRING_INDEX(GROUP_CONCAT(' . $db->quoteName('m.id') . ' ORDER BY ' . $db->quoteName('m.time') . ', ' . $db->quoteName('m.id') . "), ',', 1) AS UNSIGNED) AS " . $db->quoteName('lastread')
+                            . ', SUM(1) AS ' . $db->quoteName('unread'))
+                        ->from($db->quoteName('#__kunena_messages', 'm'))
+                        ->where($db->quoteName('m.hold') . ' = 0')
+                        ->where($db->quoteName('m.moved') . ' = 0')
+                        ->where('(' . implode(' OR ', $newer) . ')')
+                        ->group($db->quoteName('m.thread'));
+
+                    $topiclist = (array) $db->setQuery($query)->loadObjectList('id');
+                }
             } catch (ExecutionFailureException $e) {
                 KunenaError::displayDatabaseError($e);
 

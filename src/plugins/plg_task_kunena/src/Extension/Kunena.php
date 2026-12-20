@@ -364,7 +364,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
                 $pendingRecipients    = $emailToList;
                 $unsaved              = 0;
                 // The recipients who are still to be sent are saved, so a retry (after a failure, or a run which was stopped) does
-                // not send the e-mail twice. Saved after every 50 e-mails and when the sending fails: saved after each e-mail, the
+                // not send the e-mail twice. Saved after every 50 e-mails and at the end of the notification: saved after each e-mail, the
                 // list of a topic with many subscribers was written again for every recipient (2,000 recipients: 2,000 writes of up
                 // to 240 KB, 12 s of a run of 31 s). A run which is stopped in between sends at most 49 e-mails again.
                 $savePending          = function () use (&$pendingRecipients, &$unsaved, $db, $mail): void {
@@ -402,12 +402,13 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
                     $this->logTask(Text::sprintf('PLG_TASK_SENDNOTIFICATIONSKUNENA_SEND_EXCEPTION', (int) $mail->id, $e->getMessage()), 'error');
                 }
 
-                if (!$sent) {
-                    // The recipients who got the e-mail since the last save are not sent again.
-                    if ($unsaved) {
-                        $savePending();
-                    }
+                // The recipients who got the e-mail since the last save are not sent again: after a failure, and after a run which is
+                // stopped before the end of the batch, where the notifications are marked as sent. (A sent one keeps no addresses.)
+                if ($unsaved) {
+                    $savePending();
+                }
 
+                if (!$sent) {
                     // Keep send = 0 so the remaining recipients are retried later
                     $failedIds[] = (int) $mail->id;
                     continue;

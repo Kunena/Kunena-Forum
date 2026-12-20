@@ -48,6 +48,7 @@ use Kunena\Forum\Libraries\Pagination\KunenaPagination;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\Seo\KunenaSocialMeta;
 use Kunena\Forum\Libraries\Seo\KunenaStructuredData;
+use Kunena\Forum\Libraries\User\KunenaBan;
 use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Forum\Site\Layout\Widget\WidgetModule;
@@ -297,6 +298,11 @@ class TopicItemDisplay extends KunenaControllerDisplay
         // The links of the messages and the number of replies need the position of these messages: load them together.
         KunenaMessageHelper::getMessages([$this->topic->last_post_id]);
         KunenaMessageHelper::loadLocation(array_merge(array_keys($this->messages), [(int) $this->topic->last_post_id]));
+
+        // The bans of the authors, for the button "ban" of each message (MessageItemActionsDisplay): in one query, not one for each.
+        if (!empty($this->config->quickBan) && $this->me->exists() && $this->me->isModerator($this->category)) {
+            KunenaBan::loadByUserids(array_map(static fn ($message) => (int) $message->userid, $this->messages));
+        }
 
         $this->prepareMessages($mesid);
         $doc = $this->app->getDocument();

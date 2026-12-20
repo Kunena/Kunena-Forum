@@ -295,7 +295,13 @@ export class KunenaDialogs extends Plugin {
 		const insert = (value) => {
 			editor.model.change((writer) => editor.model.insertContent(writer.createText(value)));
 
-			const focus = () => editor.editing.view.focus();
+			const focus = () => {
+				const position = editor.model.document.selection.getFirstPosition();
+
+				editor.editing.view.focus();
+				// With the focus CKEditor takes over the cursor of the browser, which is still before the inserted text.
+				editor.model.change((writer) => writer.setSelection(position));
+			};
 			const modal = document.querySelector('.kunena-editor-dialog');
 
 			// An open modal takes the focus back: the editor gets it when the modal is closed.

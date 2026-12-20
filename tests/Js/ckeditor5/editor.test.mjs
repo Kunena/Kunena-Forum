@@ -50,12 +50,32 @@ open();
 const { default: KunenaEditor, toolbar } = await import('../../../editor/ckeditor5/src/kunena-editor.js');
 const { bbcodeToHtml } = await import('../../../editor/ckeditor5/src/bbcode.js');
 
+// The cursor as in CKEditor: an insert moves the one of the model, the focus brings the one of the browser back (at the start here).
+const moveCursor = (editor) => {
+	const { model, editing: { view } } = editor;
+	const { insertContent } = model;
+	const { focus } = view;
+
+	editor.cursor = 0;
+	model.document.selection.getFirstPosition = () => editor.cursor;
+	model.change = (callback) => callback({ createText: (text) => text, setSelection: (position) => { editor.cursor = position; } });
+	model.insertContent = (...content) => {
+		insertContent(...content);
+		editor.cursor = editor.text.length;
+	};
+	view.focus = () => {
+		focus();
+		editor.cursor = 0;
+	};
+};
+
 const start = async (message = '', { html = '', editor = {}, ...more } = {}) => {
 	const page = open(html, more);
 
 	page.byId('message').value = message;
 	page.kunena = await KunenaEditor.create('message', editor);
 	page.editor = ClassicEditor.created.at(-1);
+	moveCursor(page.editor);
 
 	return page;
 };
@@ -325,5 +345,6 @@ test('the emoticons, the map and the video: the editor gets the focus when the d
 		Modal.getInstance(page.find('.modal')).hidden();
 		assert.equal(page.dialog.isOpen(), false);
 		assert.equal(page.editor.focused, 1, `${name}: the dialog is hidden`);
+		assert.equal(page.editor.cursor, inserted.length, `${name}: the cursor is after the inserted text`);
 	}
 });

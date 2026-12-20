@@ -434,6 +434,77 @@ class ArtifactTest(TestCase):
         self.assertEqual(job.publishable(f"{Path.home().as_posix()}/x"), "~/x")
 
 
+class AcceptTest(TestCase):
+    """`job accept`: a person merges a job which waits for one."""
+
+    def accept(self, gate="PASS", review="PASS", head="abc", state="OPEN", stage="needs-human", merge_checks=None, draft=False):
+        j = new_job(stage, 10495)
+        j["agents"] = {"reviewers": {"code": "haiku"}}
+        rd = job.JOBS / j["id"] / "round-1"
+        rd.mkdir(parents=True)
+        (rd / "checks.md").write_text(f"GATE: {gate}\nCOMMIT: abc\n\nlog\n")
+        if merge_checks:
+            (rd / "merge-checks.md").write_text(merge_checks)
+        (rd / "review-code.md").write_text(f"VERDICT: {review}\n")
+        (job.JOBS / j["id"] / "job.json").write_text(json.dumps(j))
+        stub = self.stub(
+            (["gh", "pr", "view", "10495", "--json", "state"], {"state": state}),
+            (["gh", "pr", "view", "10495", "--json", "headRefOid,isDraft"], {"headRefOid": head, "isDraft": draft}),
+            (["gh", "pr", "ready", "10495"], ""), (["gh", "pr", "merge", "10495"], ""))
+        # The move to `merged` has its own tests.
+        saved = job.advance
+        job.advance = lambda j, to: {**j, "stage": to}
+        self.addCleanup(setattr, job, "advance", saved)
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            try:
+                job.cmd_accept(job.resolve("10491"))
+            except (job.Refused, SystemExit) as e:
+                self.why = str(e)
+        merges = [c[4:] for c in stub.calls if c[:3] == ["gh", "pr", "merge"]]
+        return merges, json.loads((job.JOBS / j["id"] / "job.json").read_text())["stage"]
+
+    def test_merges_the_commit_which_was_checked(self):
+        self.assertEqual(self.accept(), ([[f"--{job.CONFIG['merge_method']}", "--match-head-commit", "abc"]], "merged"))
+
+    def test_a_person_merged_it_on_github(self):
+        self.assertEqual(self.accept(state="MERGED", gate="FAIL"), ([], "merged"))
+
+    def test_refuses_failed_checks(self):
+        self.assertEqual(self.accept(gate="FAIL"), ([], "needs-human"))
+
+    def test_refuses_a_review_which_asks_for_changes(self):
+        self.assertEqual(self.accept(review="CHANGES"), ([], "needs-human"))
+
+    def test_refuses_commits_which_nobody_checked(self):
+        self.assertEqual(self.accept(head="def"), ([], "needs-human"))
+        self.assertIn("didn't see", self.why)
+
+    def test_refuses_failed_checks_before_the_merge(self):
+        self.assertEqual(self.accept(merge_checks="GATE: FAIL\nCOMMIT: def\n\n"), ([], "needs-human"))
+
+    def test_merges_the_commit_of_the_checks_before_the_merge(self):
+        self.assertEqual(self.accept(head="def", merge_checks="GATE: PASS\nCOMMIT: def\n\n")[0][0][-1], "def")
+
+    def test_refuses_another_stage(self):
+        self.assertEqual(self.accept(stage="review"), ([], "review"))
+
+
+class MovesTest(TestCase):
+    def test_a_move_is_written_down_with_its_time(self):
+        j = new_job("review")
+        j["round_limit"], j["agents"], j["reviews"] = 3, {"reviewers": {"code": "haiku"}}, {"code": "PASS"}
+        rd = job.JOBS / j["id"] / "round-1"
+        rd.mkdir(parents=True)
+        (rd / "review-code.md").write_text("VERDICT: PASS\n")
+        saved = job.set_status
+        job.set_status = lambda *args: None
+        self.addCleanup(setattr, job, "set_status", saved)
+        before = job.now()
+        moves = job.advance(j, "approve")["moves"]
+        self.assertEqual([m["stage"] for m in moves], ["approve"])
+        self.assertGreaterEqual(moves[0]["at"], before)
+
+
 class GateRunsTest(TestCase):
     """A job whose gate runs keeps its worktree, also when its PR was merged by hand."""
 

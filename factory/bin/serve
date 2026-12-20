@@ -1,0 +1,238 @@
+#!/usr/bin/env python3
+"""The server of the dashboard, for this computer only, with the buttons which act.
+
+Usage: serve [<port>]      then open http://localhost:8000/dashboard.html
+
+It serves the dashboard, config.json and the job files, and it runs three commands of factory/bin/job
+for the buttons: `accept` (merge), `feedback` and `reject`. The rules about what is allowed are in that
+script; this one only decides who may ask:
+
+- It listens on 127.0.0.1, and only answers when the browser asked for localhost: another site cannot
+  reach it under a name of its own.
+- It shows a notification of Windows when the page asks for one: the browser of an app (the pane in the
+  Claude app) refuses those of a page. The page only names the job; the text is made here.
+- An action must come from the page of this server (the Origin header of the browser).
+- Only the script of dashboard.html itself runs: a job file or a title with a script in it does nothing.
+"""
+
+import base64
+import hashlib
+import http.server
+import json
+import os
+import re
+import subprocess
+import sys
+import threading
+import time
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+# Windows: read and write the job files as UTF-8, whatever the console's code page.
+if os.name == "nt" and not sys.flags.utf8_mode:
+    sys.exit(subprocess.call([sys.executable, "-X", "utf8", *sys.argv]))
+
+FACTORY = Path(__file__).resolve().parents[1]
+JOBS = FACTORY / "jobs"
+JOB = Path(__file__).resolve().parent / "job"
+STATS = Path(__file__).resolve().parent / "stats"
+# action of the page: (command of factory/bin/job, does it need a text)
+ACTIONS = {"merge": ("accept", False), "feedback": ("feedback", True), "reject": ("reject", True)}
+MAX_BODY = 50_000
+CAN_NOTIFY = os.name == "nt"
+# One action at a time: a second click never runs next to the first.
+_acting = threading.Lock()
+_stats = {"at": 0.0, "text": None}
+_counting = threading.Lock()
+# The text comes in through the environment, so nothing of a title is ever read as a command.
+# Windows shows a notification only for a program it knows: PowerShell is one on every computer.
+TOAST = r"""
+$ErrorActionPreference = 'Stop'
+$null = [Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime]
+$null = [Windows.Data.Xml.Dom.XmlDocument, Windows.Data.Xml.Dom.XmlDocument, ContentType = WindowsRuntime]
+$xml = New-Object Windows.Data.Xml.Dom.XmlDocument
+$xml.LoadXml($env:FACTORY_TOAST)
+$toast = New-Object Windows.UI.Notifications.ToastNotification $xml
+$toast.Tag = $env:FACTORY_TOAST_TAG
+$id = '{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\WindowsPowerShell\v1.0\powershell.exe'
+[Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier($id).Show($toast)
+Start-Sleep -Milliseconds 500
+"""
+
+
+def run_job(command, job_id, text):
+    """Run factory/bin/job; (worked, what it said)."""
+    res = subprocess.run([sys.executable, "-X", "utf8", str(JOB), command, job_id], input=text,
+                         cwd=FACTORY.parent, capture_output=True, text=True, encoding="utf-8")
+    return res.returncode == 0, (res.stdout if res.returncode == 0 else res.stderr or res.stdout).strip()
+
+
+def toast_xml(title, body, url):
+    def clean(text):
+        return escape(re.sub(r"[^\x20-\ud7ff\ue000-\ufffd\U00010000-\U0010ffff]", " ", text), {'"': "&quot;"})
+    return (f'<toast activationType="protocol" launch="{clean(url)}"><visual><binding template="ToastGeneric">'
+            f"<text>{clean(title)}</text><text>{clean(body)}</text></binding></visual></toast>")
+
+
+def show_toast(title, body, url, tag):
+    """Show a notification of Windows; a click on it opens the url."""
+    env = dict(os.environ, FACTORY_TOAST=toast_xml(title, body, url), FACTORY_TOAST_TAG=tag)
+    subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", TOAST], env=env, check=True,
+                   capture_output=True, timeout=20, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+
+
+def stats():
+    """What factory/bin/stats says about all jobs, counted at most once a minute."""
+    with _counting:
+        if _stats["text"] is None or time.monotonic() - _stats["at"] > 60:
+            res = subprocess.run([sys.executable, "-X", "utf8", str(STATS)], capture_output=True, text=True,
+                                 encoding="utf-8", check=True)
+            _stats.update(at=time.monotonic(), text=json.loads(res.stdout))
+        return _stats["text"]
+
+
+def page_policy(html):
+    """The Content-Security-Policy of the dashboard: its own scripts, by their hash, and nothing else."""
+    scripts = re.findall(r"<script>(.*?)</script>", html, re.S)
+    hashes = " ".join("'sha256-" + base64.b64encode(hashlib.sha256(s.encode()).digest()).decode() + "'" for s in scripts)
+    return (f"default-src 'none'; script-src {hashes}; style-src 'unsafe-inline'; img-src data:; "
+            "connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
+
+
+class Handler(http.server.SimpleHTTPRequestHandler):
+    extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map,
+                      ".md": "text/plain; charset=utf-8", ".log": "text/plain; charset=utf-8"}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, directory=str(FACTORY), **kwargs)
+
+    def hosts(self):
+        port = self.server.server_address[1]
+        return {f"localhost:{port}", f"127.0.0.1:{port}"}
+
+    def from_here(self):
+        return self.headers.get("Host") in self.hosts()
+
+    def end_headers(self):
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        # What an agent or a person on GitHub wrote is only text, also when it is opened as a page.
+        self.send_header("Content-Security-Policy", getattr(self, "policy", "sandbox; default-src 'none'"))
+        super().end_headers()
+
+    def answer(self, status, data):
+        body = json.dumps(data).encode()
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(body)
+
+    def send_head(self):
+        if not self.from_here():
+            self.send_error(403, "Only for this computer")
+            return None
+        path = self.path.split("?", 1)[0]
+        if path == "/act":  # the page asks whether this server has the buttons
+            self.answer(200, {"actions": sorted(ACTIONS), "notify": CAN_NOTIFY})
+            return None
+        if path == "/stats":
+            try:
+                self.answer(200, stats())
+            except (subprocess.CalledProcessError, OSError, ValueError) as e:
+                print(f"stats: {getattr(e, 'stderr', None) or e}", flush=True)
+                self.answer(500, {"message": "The jobs could not be counted"})
+            return None
+        if path == "/":
+            self.path = path = "/dashboard.html"
+        wanted = Path(self.translate_path(self.path)).resolve()
+        # Not the rest of factory/: checks.env is the settings of this computer.
+        if wanted not in {FACTORY / "dashboard.html", FACTORY / "config.json"} and not wanted.is_relative_to(JOBS.resolve()):
+            self.send_error(404, "File not found")
+            return None
+        if wanted == FACTORY / "dashboard.html":
+            # As the browser reads it: with the line ends of HTML.
+            self.policy = page_policy(wanted.read_text(encoding="utf-8"))
+        return super().send_head()
+
+    def do_POST(self):
+        origins = {f"http://{host}" for host in self.hosts()}
+        if not self.from_here() or self.headers.get("Origin") not in origins:
+            return self.answer(403, {"ok": False, "message": "Only the dashboard of this server can do this"})
+        if self.path not in {"/act", "/notify"} or self.headers.get_content_type() != "application/json":
+            return self.answer(404, {"ok": False, "message": "Unknown request"})
+        try:
+            length = int(self.headers.get("Content-Length", ""))
+            if not 0 < length <= MAX_BODY:
+                return self.answer(413, {"ok": False, "message": "The text is too long"})
+            asked = json.loads(self.rfile.read(length))
+            if self.path == "/notify":
+                return self.notify(asked["job"])
+            action, job_id, text = asked["action"], asked["job"], asked.get("text", "")
+            command, needs_text = ACTIONS[action]
+            if not (isinstance(text, str) and re.fullmatch(r"\d+-[A-Za-z0-9_-]+", job_id)):
+                raise ValueError
+        except (ValueError, KeyError, TypeError, AttributeError):
+            return self.answer(400, {"ok": False, "message": "Unknown action or job"})
+        if not (JOBS / job_id / "job.json").exists():
+            return self.answer(404, {"ok": False, "message": f"There is no job {job_id}"})
+        if needs_text and not text.strip():
+            return self.answer(400, {"ok": False, "message": "Write a text first"})
+        if not _acting.acquire(blocking=False):
+            return self.answer(409, {"ok": False, "message": "Another action is still busy; try again when it is done"})
+        try:
+            worked, message = run_job(command, job_id, text)
+        except Exception as e:  # noqa: BLE001 - the page has to hear why
+            worked, message = False, str(e)
+        finally:
+            _acting.release()
+        print(f"{action} {job_id}: {'done' if worked else 'refused'}: {message}", flush=True)
+        return self.answer(200 if worked else 409, {"ok": worked, "message": message.removeprefix("job: ")})
+
+    def notify(self, job_id):
+        """Tell that this job needs a person; without a job: that the notifications are on."""
+        url = f"http://localhost:{self.server.server_address[1]}/dashboard.html"
+        title, body = "Kunena factory", "Notifications are on. You hear from me when a job needs you."
+        if job_id:
+            if not re.fullmatch(r"\d+-[A-Za-z0-9_-]+", job_id):
+                raise ValueError(job_id)
+            try:
+                job = json.loads((JOBS / job_id / "job.json").read_text(encoding="utf-8"))
+            except OSError:
+                return self.answer(404, {"ok": False, "message": f"There is no job {job_id}"})
+            title, body = f"Job {job_id.split('-')[0]} needs you", str(job.get("title", ""))
+            url += f"#{job_id.split('-')[0]}/decision.md"
+        if not CAN_NOTIFY:
+            return self.answer(501, {"ok": False, "message": "This computer cannot show notifications"})
+        try:
+            show_toast(title, body, url, job_id.split("-")[0] or "on")
+        except (OSError, subprocess.SubprocessError) as e:
+            print(f"notify {job_id}: {getattr(e, 'stderr', None) or e}", flush=True)
+            return self.answer(500, {"ok": False, "message": "Windows did not show the notification"})
+        return self.answer(200, {"ok": True, "message": ""})
+
+    def log_message(self, *args):
+        pass  # the page asks every two seconds; only the actions are worth a line
+
+
+class Server(http.server.ThreadingHTTPServer):
+    # Windows would let a second server take the same port: then nobody knows which one answers.
+    allow_reuse_address = os.name != "nt"
+
+
+def main(argv):
+    if argv and argv[0] in {"-h", "--help"}:
+        print(__doc__.strip())
+        return
+    port = int(argv[0]) if argv else 8000
+    with Server(("127.0.0.1", port), Handler) as server:
+        print(f"http://localhost:{port}/dashboard.html", flush=True)
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

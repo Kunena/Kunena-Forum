@@ -1,0 +1,216 @@
+#!/usr/bin/env python3
+"""What the jobs of the factory teach, as JSON for the dashboard. It only reads.
+
+Usage: stats
+
+  usual      per stage: the median of the minutes a job was there, and from how many minutes on it is slow
+  first      of the jobs which were built: how many passed the checks and every review in round 1
+  back       per checks and reviewer: how many rounds it judged, and which jobs it sent back
+  checks     per step of checks.sh: the jobs of which it stopped a round
+  risks      per risk: jobs, how many passed in round 1, cost
+  cost       of the merged jobs and of the rejected ones
+  subjects   per PR number: the title of its commit on the base branch (for the changelog)
+  code       a few lines which the last merged job added to the code (for the picture at Build)
+"""
+
+import json
+import math
+import os
+import re
+import statistics
+import subprocess
+import sys
+from datetime import datetime
+from pathlib import Path
+
+# Windows: read git and the job files as UTF-8, whatever the console's code page.
+if os.name == "nt" and not sys.flags.utf8_mode:
+    sys.exit(subprocess.call([sys.executable, "-X", "utf8", *sys.argv]))
+
+FACTORY = Path(__file__).resolve().parents[1]
+JOBS = FACTORY / "jobs"
+STAGES = ["intake", "spec", "build", "gate", "review", "approve", "merging"]
+# The verdicts of a job which still runs can change; a job which waits for a person has them all.
+SETTLED = {"merged", "done", "rejected", "needs-human"}
+RECENT = 20
+
+
+def seconds(stamp):
+    return datetime.fromisoformat(stamp.replace("Z", "+00:00")).timestamp()
+
+
+def read_jobs():
+    jobs = []
+    for path in sorted(JOBS.glob("*/job.json")):
+        try:
+            jobs.append(json.loads(path.read_text()))
+        except (OSError, ValueError):
+            pass  # being written right now: the next look has it
+    return jobs
+
+
+def verdict(path):
+    """PASS, FAIL or CHANGES of the first line of a file, or None."""
+    try:
+        with open(path) as f:
+            m = re.fullmatch(r"(?:GATE|VERDICT):\s*(PASS|FAIL|CHANGES)", f.readline().strip())
+    except OSError:
+        return None
+    return m.group(1) if m else None
+
+
+def from_moves(job):
+    """(stage, minutes) of every stage the job left again, as factory/bin/job wrote them down."""
+    moves = job["moves"]
+    return [(a["stage"], (seconds(b["at"]) - seconds(a["at"])) / 60) for a, b in zip(moves, moves[1:])]
+
+
+def from_files(job):
+    """The same for a job from before `moves`, from the times of its files. A later round writes
+    build.md and decision.md again, so only a job of one round says how long those took."""
+    folder = JOBS / job["id"]
+
+    def at(*names):
+        times = [(folder / n).stat().st_mtime for n in names if (folder / n).exists()]
+        return max(times) if times else None
+
+    reviews = [f"round-1/{p.name}" for p in (folder / "round-1").glob("review-*.md")]
+    one = job["round"] == 1
+    points = [("intake", seconds(job["started"]), at("intake.md")), ("spec", at("intake.md"), at("spec.md"))]
+    if one:
+        points += [("build", at("spec.md"), at("build.md")), ("gate", at("build.md"), at("round-1/checks.md")),
+                   ("review", at("round-1/checks.md"), at(*reviews)), ("approve", at(*reviews), at("decision.md"))]
+    return [(stage, (end - start) / 60) for stage, start, end in points if start and end and end > start]
+
+
+def usual(jobs):
+    times = {s: [] for s in STAGES}
+    for job in jobs:
+        for stage, minutes in from_moves(job) if job.get("moves") else from_files(job):
+            if stage in times:
+                times[stage].append(minutes)
+    result = {}
+    for stage, values in times.items():
+        if len(values) < 5:
+            continue
+        values.sort()
+        # Nine of ten jobs were faster; half as long again is slow, and never below ten minutes.
+        ninth = values[math.ceil(0.9 * len(values)) - 1]
+        result[stage] = {"median": round(statistics.median(values), 1), "slow": round(max(10, 1.5 * ninth)), "n": len(values)}
+    return result
+
+
+def failed_step(folder):
+    """The step of checks.sh which stopped a round: the last one its log names."""
+    text = (folder / "checks.md").read_text()
+    if "Protected paths: changed" in text and "checks.sh passed" in text:
+        return "protected files changed"
+    log = folder / "checks.log"
+    steps = re.findall(r"^== (.+)$", log.read_text(errors="replace") if log.exists() else text, re.M)
+    return re.sub(r"\s*\(.*", "", steps[-1]).strip() if steps else "unknown"
+
+
+def lessons(jobs):
+    back, checks, risks, first = {}, {}, {}, []
+    for job in jobs:
+        if job["stage"] not in SETTLED:
+            continue
+        passed = None
+        for n in range(1, job["round"] + 1):
+            folder = JOBS / job["id"] / f"round-{n}"
+            gate = verdict(folder / "checks.md")
+            if gate is None:
+                continue
+            verdicts = {"checks": gate}
+            if gate == "PASS":
+                verdicts.update({p.stem.removeprefix("review-"): verdict(p) for p in folder.glob("review-*.md")})
+            else:
+                checks.setdefault(failed_step(folder), []).append(job["id"])
+            for who, v in verdicts.items():
+                row = back.setdefault(who, {"rounds": 0, "jobs": []})
+                row["rounds"] += 1
+                if v != "PASS":
+                    row["jobs"].append(job["id"])
+            if n == 1:
+                passed = len(verdicts) > 1 and all(v == "PASS" for v in verdicts.values())
+        if passed is None:
+            continue  # never built
+        first.append((job["started"], passed))
+        row = risks.setdefault((job["intake"] or {}).get("risk") or "unknown", {"jobs": 0, "first": 0, "cost": 0})
+        row["jobs"] += 1
+        row["first"] += passed
+        row["cost"] = round(row["cost"] + job["cost_usd"], 4)
+    first = [p for _, p in sorted(first)]
+    return {
+        "first": {"built": len(first), "passed": sum(first), "recent": len(first[-RECENT:]), "recent_passed": sum(first[-RECENT:])},
+        "back": [{"who": w, **r} for w, r in sorted(back.items(), key=lambda i: -len(i[1]["jobs"]))],
+        "checks": [{"step": s, "jobs": j} for s, j in sorted(checks.items(), key=lambda i: -len(i[1]))],
+        "risks": risks,
+    }
+
+
+def cost(jobs):
+    result = {}
+    for stage in ("merged", "rejected"):
+        costs = [j["cost_usd"] for j in jobs if j["stage"] == stage]
+        result[stage] = {"jobs": len(costs), "cost": round(sum(costs), 4), "median": round(statistics.median(costs), 4) if costs else 0}
+    return result
+
+
+def subjects(jobs):
+    """The titles of the merged PRs, from the commits on the base branch: GitHub ends them with "(#<PR>)"."""
+    base = json.loads((FACTORY / "config.json").read_text())["base_branch"]
+    wanted = {str(j["pr"]) for j in jobs if j["pr"] and j["stage"] == "merged"}
+    log = subprocess.run(["git", "log", "--format=%s", "-n", "5000", f"origin/{base}"],
+                         cwd=FACTORY.parent, capture_output=True, text=True).stdout
+    found = {}
+    for line in log.splitlines():
+        m = re.fullmatch(r"(.+?)\s*\(#(\d+)\)", line)
+        if m and m.group(2) in wanted:
+            found.setdefault(m.group(2), m.group(1))
+    return found
+
+
+def added(diff):
+    """The first piece of a diff with at least two new lines of code: {"file", "lines"}, at most four
+    lines and without their common indent. Comments and lines of only brackets don't count."""
+    file = None
+    for piece in re.split(r"^(?=\+\+\+ |@@ )", diff, flags=re.M):
+        if piece.startswith("+++ "):
+            file = piece.splitlines()[0][4:].removeprefix("b/")
+            continue
+        lines = [line[1:].replace("\t", "    ").rstrip() for line in piece.splitlines() if line.startswith("+")]
+        lines = [line for line in lines if line.strip() and not re.match(r"\s*(//|/?\*|#|<!--|use |import )", line)]
+        if file and sum(bool(re.search(r"\w", line)) for line in lines) >= 2:
+            lines = lines[:4]
+            indent = min(len(line) - len(line.lstrip()) for line in lines)
+            return {"file": Path(file).name, "lines": [line[indent:][:90] for line in lines]}
+    return None
+
+
+def code(jobs):
+    base = json.loads((FACTORY / "config.json").read_text())["base_branch"]
+
+    def git(*args):
+        return subprocess.run(["git", *args], cwd=FACTORY.parent, capture_output=True, text=True).stdout
+
+    commits = {}
+    for line in git("log", "--format=%H %s", "-n", "400", f"origin/{base}").splitlines():
+        m = re.fullmatch(r"(\w+) .*\(#(\d+)\)", line)
+        if m:
+            commits.setdefault(int(m.group(2)), m.group(1))
+    merged = sorted((j for j in jobs if j["stage"] == "merged" and j["pr"] in commits), key=lambda j: j.get("ended") or "")
+    for job in reversed(merged[-5:]):
+        found = added(git("show", "--format=", "-U0", "--diff-filter=M", commits[job["pr"]], "--", "src/*.php", "src/*.js", "src/*.scss", "src/*.css"))
+        if found:
+            return {"job": job["id"], **found}
+    return None
+
+
+def main():
+    jobs = read_jobs()
+    print(json.dumps({"usual": usual(jobs), **lessons(jobs), "cost": cost(jobs), "subjects": subjects(jobs), "code": code(jobs)}))
+
+
+if __name__ == "__main__":
+    main()

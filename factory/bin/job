@@ -11,6 +11,7 @@ Usage:
   job create <issue>             new job for an open `factory` issue; prints the job id
   job advance <job> <stage>      move a job to <stage>, or refuse
   job merge <job>                APPROVE → sync with the base branch, gate, merge the PR
+  job accept <job>               a person agrees with a needs-human job: merge its PR, as it was checked
   job feedback <job>             needs-human → build, with your feedback (stdin) as feedback-<k>.md
   job reject <job>               needs-info or needs-human → rejected, with your reason (stdin) as rejection.md
   job agents <job> <json>        record the routed agent set (called by factory/bin/route)
@@ -809,6 +810,7 @@ def advance(job, stage):
 
     job["stage"] = stage
     job["ended"] = now() if stage in TERMINAL | WAITING else None
+    job.setdefault("moves", []).append({"stage": stage, "at": now()})
     return job
 
 
@@ -848,6 +850,8 @@ def cmd_create(number):
         "stage": "intake", "round": 0, "round_limit": CONFIG["max_rounds"],
         "intake": None, "agents": None, "gate": None, "reviews": {},
         "cost_usd": 0.0, "started": now(), "ended": None,
+        # When the job came to each stage: the dashboard shows how long it is there, and marks a slow one.
+        "moves": [{"stage": "intake", "at": now()}],
     }
     write_issue_md(job)
     save(job)
@@ -984,6 +988,34 @@ def cmd_merge(job):
     print(f"{job['id']}: merged PR #{job['pr']}")
 
 
+def cmd_accept(job):
+    """A person said yes to a job the approver escalated (the Merge button of the dashboard). Only for
+    a job which is done: its checks and every review passed. It merges the commit which was checked."""
+    if job["stage"] != "needs-human":
+        die(f"{job['id']} is in {job['stage']}, not needs-human")
+    find_pr(job)
+    require(job["pr"], f"{job['id']} has no PR to merge")
+    sync(job)
+    if pr_state(job) != "MERGED":
+        require(not gate_runs(job["id"]), f"the gate of {job['id']} still runs; try again when it is done")
+        require(job["gate"] == "PASS", f"the checks of round {job['round']} didn't pass")
+        bad = [r for r, v in job["reviews"].items() if v != "PASS"]
+        require(job["reviews"] and not bad, f"not every review passed: {', '.join(bad) or 'there is none'}")
+        rd = round_dir(job)
+        last = rd / "merge-checks.md"  # written when the factory tried to merge it before
+        checks = header(last if last.exists() else rd / "checks.md")
+        require(checks.get("GATE") == "PASS", "the checks before the merge didn't pass")
+        commit = checks.get("COMMIT", "")
+        head = gh_json("pr", "view", str(job["pr"]), "--json", "headRefOid,isDraft")
+        require(commit and head["headRefOid"] == commit,
+                f"PR #{job['pr']} has commits which the checks and the reviewers didn't see")
+        if head["isDraft"]:
+            gh("pr", "ready", str(job["pr"]))
+        gh("pr", "merge", str(job["pr"]), f"--{CONFIG['merge_method']}", "--match-head-commit", commit)
+    save(advance(job, "merged"))
+    print(f"{job['id']}: merged PR #{job['pr']}")
+
+
 def cmd_watch(job_id):
     # Read without the lock of the job: this can wait for days.
     matches = [j for j in all_jobs() if job_id in {j["id"], str(j["issue"])}]
@@ -1085,6 +1117,8 @@ def main(argv):
             print(f"{job['id']}: {job['stage']} (round {job['round']})")
         elif cmd == "merge" and len(args) == 1:
             cmd_merge(resolve(args[0]))
+        elif cmd == "accept" and len(args) == 1:
+            cmd_accept(resolve(args[0]))
         elif cmd == "watch" and len(args) == 1:
             cmd_watch(args[0])
         elif cmd == "feedback" and len(args) == 1:

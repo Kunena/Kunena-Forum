@@ -3,492 +3,514 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kunena Software Factory</title>
+<title>Kunena factory</title>
 <!-- The Kunena logo (src/admin/media/icons/large/kunena-logo-48-black.png), inline: the server
      of the dashboard serves only the factory folder. -->
 <link rel="icon" type="image/png" sizes="48x48" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAExUlEQVR42u1ZDyj0Zxz/3B/unONlxCIybFBZIrWWpnlLRWprWUQSwZpSeiMqy5vWqpSqpFTTimIqUlOlSUbToHsTL0irBRsXnHN37m6/z5Pf9buwt2q9u1+7b316nt/3+/ye7//n7rnTVFVV4Z4+kfBCQp6EdxGYtCdhRUKvhNdk6L1eL8dvJXQi8Cn9Hp9J+ErC93SgSiXGKylMwpCEVTrQAnVSqIQWvcfjKYB6qYAZCFWxA6HMANRM8imkXgdUn4GgA0EHgg4EHQg68K850NLSAgAYHBxUjwNut9v3kJKSIkYlT1UZcLlcYpR58fHxAicnJ76RUMosFgtycnL8+NfX1zg4OPBTlJqaCrPZLNYreSS+m5aWJuZKOYl7y2tkHU864HQ6fQ6Eh4ejv79fPHd3d6O3txdjY2MCpKKiIlRWVqK8vFzITk9PERcX59trenoaw8PDwsiuri6xn81mEyP5c3NzqKur8zlBPomOt7W1obi4GA0NDT4+aWBgQLynJC3LRQYdIIxGI3p6euBwONDR0YHd3V0xZ4bktZyTxznH8/NzYVBFRQVWV1dRUlIiZO3t7T4ZsbCwgObmZsTExAhdfJcBKC0txeTkJBITE5GVlYW7uzvMzs6K/eQ9a2pqoLSX0DLaMriZXq8XEY+MjBSR29/fFzK73S4Uyms5J0+WLS4u4vj4GFdXV1hfXxe8pKQkRERECBnnmZmZWFpaErLc3Fyhb3t7W5QN95FlNJ5z2sJsNDY2wmq1QqvVQmkv8aCE5JTe3NwID2X57e2tiLr8zDl5fH5KZjAYxMg6Tk9P9+nZ2NjA5eWlX8mSaDjXc2xtbUVycjJGR0eFjL+eyPqePIVYo6zlkZER1NbWor6+Hn19fSIqjCwjIK/nnDw+c+Tmsoxz8ljPckYmJiYeNCCzoDz16DjXc2QpTU1NYX5+3tcjZWVlD05Ivwzw9Nja2hIKGaGmpiZUV1djaGgIh4eHyM7OFs0VHR2NvLw8XFxciIhwVEaHc/IYkJmZGRQWFoIXp83NTeTn54sss8eoT5kBGs73OK6trYm1R0dHQsa5rE9JOqmZvuHmBBuLtcamPTs7E9kgjxlgTZpMJkRFRQnFrFuWAJ1NSEjA3t6eUMZ9eFwyQ5SxxrlPbGys6AOuGR8fF3sq9fG9kJAQ0Xt0dHl5WeiT+2hnZ0eUNfeU7ZVwqsnIyFDznfKVXwlla82PrnLBg13PzaMys0aHZE3YW7d812ODC17/Jh4P+/DRxedeFz62LT/gF+rewUvD+4jXGN66A5/afsWR1+HfxBmX8w9/OdJFodOY5tc8JinqnYY0FOij8PXNJizuy8D9Op2iN+JPj9PnAI3+zpSFxTsryq9WcOv9b7+O69/0zTNJY8QfbjsMHqDb9AFKQuPwwraJn51/qeNC857OBB00+OnZRzhw2/Dc+gvOPU713MhStCYk6cLw8mobP9h/V9eVkpE/9TjQYP0N+3e2gPwg0Eifhv/4QRai0cLlDdh786s3lpADgX3pD/6sEnTgf+9A8B+aAMjANQCzSu2/YAZmAXyhUgdmNdLdNRmARcIzlRn/GkCujmkAsALguYRItdyFJXwu4VijYDIDXwLIAxCoZL8P9o8AnGT8DQUmVYx8zdugAAAAAElFTkSuQmCC">
+<script>
+  // Before the first paint: the chosen theme (dark, light or system).
+  document.documentElement.dataset.theme = localStorage.getItem('factory-theme') || 'dark'
+</script>
 <style>
-  /* Colours and type. Dark is the default; a light set follows the system setting. */
+  /* A quiet board in black and grey. Colour has a meaning: Kunena's pink waits for you, green is merged,
+     amber takes too long or went wrong. */
   :root {
-    color-scheme: dark;
-    --bg: #0e1117;
-    --panel: #151a23;
-    --col: #131821;
-    --card: #1b212c;
-    --card-hover: #222938;
-    --code: #10141b;
-    --line: #262d3a;
-    --line-strong: #3a4455;
-    --text: #eef1f6;
-    --muted: #aab2c2;
-    --faint: #7f899b;
-    --active: #56b6f7;
-    --pass: #3fcf8e;
-    --changes: #f5b544;
-    --human: #ff6b6b;
-    --merged: #b197fc;
-    --brand: #ff2e74;
-    --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 10px 24px -18px rgba(0, 0, 0, .7);
-    --logo-filter: brightness(1.55);
-    --sans: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-    --mono: ui-monospace, "Cascadia Code", SFMono-Regular, Menlo, Consolas, monospace;
+    color-scheme: light dark;
+    --bg: light-dark(#f2f2f2, #070707);
+    --panel: light-dark(#fbfbfb, #111111);
+    --raised: light-dark(#ffffff, #171717);
+    --board: light-dark(#f8faf8, #0b0e0b);
+    --glow: light-dark(#cdebd6, #1d3a27); --deep: light-dark(#dff1e4, #16301f); --box-a: light-dark(#ffffff, #20231f); --box-b: light-dark(#f3f6f3, #131613); --code: light-dark(#0d6e2c, #7fe0a0);
+    --line: light-dark(#dedede, #262626);
+    --rail: light-dark(#a3a3a3, #4a4a4a);
+    --text: light-dark(#161616, #efefef);
+    --soft: light-dark(#5c5c5c, #a0a0a0);
+    --you: light-dark(#c01458, #ff8fb9);
+    --you-bg: light-dark(#c01458, #d4246b);
+    --good: light-dark(#0d6e2c, #7aff78);
+    --warn: light-dark(#835000, #f5b64c);
+    --link: light-dark(#0a5f8a, #9ccdf0);
+    --bug: light-dark(#d3302f, #ff5a52);
+    --feature: light-dark(#7446d8, #b18cff);
+    --other: light-dark(#1b84ab, #6fd0f2);
+    --sign: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --body: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --mono: "Cascadia Code", ui-monospace, Menlo, Consolas, monospace;
+    view-transition-name: none;
   }
-  @media (prefers-color-scheme: light) {
-    :root {
-      color-scheme: light;
-      --bg: #f3f5f9;
-      --panel: #ffffff;
-      --col: #e9edf3;
-      --card: #ffffff;
-      --card-hover: #f7f9fc;
-      --code: #f1f3f7;
-      --line: #dce1e9;
-      --line-strong: #bfc8d5;
-      --text: #151a24;
-      --muted: #4d586b;
-      --faint: #6f7b8f;
-      --active: #0b68c4;
-      --pass: #0f7a55;
-      --changes: #9a5600;
-      --human: #c42b2b;
-      --merged: #6238d1;
-      --brand: #e0185c;
-      --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 10px 24px -18px rgba(16, 24, 40, .3);
-      --logo-filter: none;
-    }
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font: 15px/1.5 var(--sans);
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-  }
-  button { font: inherit; color: inherit; }
-  a { color: var(--active); }
+  [data-theme="light"] { color-scheme: light; }
+  [data-theme="dark"] { color-scheme: dark; }
+  *, ::before, ::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 var(--body); }
+  a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  h1, h2, h3, p, ol, ul { margin: 0; }
+  .wrap { max-width: 1360px; margin: 0 auto; padding: 0 28px; }
+  .soft { color: var(--soft); }
+  .nums { font-variant-numeric: tabular-nums; }
 
-  /* Header: stays in view while the page scrolls. */
-  header {
-    position: sticky; top: 0; z-index: 5;
-    display: flex; align-items: center; justify-content: space-between; gap: 12px 24px;
-    flex-wrap: wrap; padding: 12px 28px;
-    background: color-mix(in srgb, var(--bg) 86%, transparent);
-    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--line);
-  }
-  h1 { margin: 0; line-height: 0; }
-  /* The logo is grey on transparent, made for a light page: lifted a little on the dark one. */
-  h1 .logo { height: 38px; width: auto; display: block; filter: var(--logo-filter); }
-  .head-right { display: flex; align-items: center; gap: 10px 18px; flex-wrap: wrap; justify-content: flex-end; min-width: 0; }
-  .repo {
-    font-size: 13px; color: var(--muted); min-width: 0; max-width: min(760px, 62vw);
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .repo b { color: var(--text); font-weight: 650; }
-  .repo a { font-family: var(--mono); font-size: 12.5px; color: var(--active); text-decoration: none; }
-  .repo a:hover { text-decoration: underline; }
-  .repo .subject { color: var(--faint); }
-  .status {
-    display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
-    font-size: 12.5px; color: var(--muted);
-    padding: 4px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel);
-  }
-  .status .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pass); flex: none; }
-  .status.error { color: var(--human); border-color: color-mix(in srgb, var(--human) 50%, var(--line)); }
-  .status.error .dot { background: var(--human); }
-  .banner {
-    margin: 14px 28px 0; padding: 11px 15px; border-radius: 10px; font-size: 13.5px;
-    color: var(--human); border: 1px solid color-mix(in srgb, var(--human) 45%, var(--line));
-    background: color-mix(in srgb, var(--human) 9%, var(--panel));
-  }
+  /* ---- Top bar ---- */
+  .top { display: flex; align-items: center; gap: 10px 22px; flex-wrap: wrap; padding-top: 18px; padding-bottom: 18px; }
+  .logo { height: 34px; display: block; }
+  @media (prefers-color-scheme: dark) { [data-theme="system"] .logo { filter: brightness(1.55); } }
+  [data-theme="dark"] .logo { filter: brightness(1.55); }
+  .repo { flex: 1; min-width: 220px; font-size: 13.5px; color: var(--soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .repo b { color: var(--text); font-weight: 600; }
+  .tools { display: flex; align-items: center; gap: 6px; font-size: 13.5px; }
+  .tool { background: none; border: 0; border-radius: 99px; padding: 6px 12px; color: var(--soft); }
+  .tool:hover { background: var(--panel); color: var(--text); }
+  .tool[aria-pressed="true"] { color: var(--text); background: var(--panel); }
+  /* Green: the page reads the jobs. Amber: it can't read one of them. Red: it gets no answer. */
+  #status::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; vertical-align: 1px; background: var(--dot, var(--rail)); }
+  #status.ok { --dot: light-dark(#1d9a45, #7aff78); } #status.part { --dot: var(--warn); } #status.off { --dot: var(--bug); }
+  .trouble { background: var(--you-bg); color: #fff; padding: 10px 14px; border-radius: 6px; margin-bottom: 12px; }
+  .trouble:empty { display: none; }
 
-  /* Page: an overview, top to bottom. Numbers first, then what waits for you, then what
-     runs, then what is finished. */
-  .page { max-width: 1480px; margin: 0 auto; padding: 22px 28px 28px; display: grid; gap: 28px; }
-  .page > section { min-width: 0; }
-  .sec-head { display: flex; align-items: baseline; gap: 10px; margin: 0 0 12px; flex-wrap: wrap; }
-  .sec-head h2 { margin: 0; font-size: 18px; font-weight: 650; letter-spacing: -0.01em; }
-  .sec-head .count {
-    font-size: 12.5px; font-weight: 650; padding: 1px 9px; border-radius: 999px; color: var(--muted);
-    background: color-mix(in srgb, var(--muted) 16%, transparent);
-  }
-  .sec-head .sub { color: var(--faint); font-size: 13.5px; }
-  .sec-head code, .none code { font-family: var(--mono); font-size: .92em; color: var(--muted); }
-  .none {
-    color: var(--faint); font-size: 14px; padding: 16px 18px;
-    border: 1px dashed var(--line-strong); border-radius: 12px;
-  }
+  /* ---- The headline ---- */
+  .now { display: flex; align-items: end; justify-content: space-between; gap: 12px 40px; flex-wrap: wrap; padding-top: 22px; }
+  .now h1 { font: 600 clamp(30px, 4vw, 50px)/1.08 var(--sign); letter-spacing: -.035em; text-wrap: balance; }
+  .now p { color: var(--soft); max-width: 48ch; padding-bottom: 6px; }
+  .now p:only-child { max-width: none; }
+  .now p b { color: var(--text); font-weight: 600; }
 
-  /* Numbers */
-  .tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
-  .tile {
-    background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--tone, var(--line-strong));
-    border-radius: 14px; padding: 14px 16px 13px; box-shadow: var(--shadow); min-width: 0;
-  }
-  .tile .k { font-size: 13px; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .tile .v {
-    font-size: 32px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2;
-    font-variant-numeric: tabular-nums; color: var(--tone, var(--text));
-  }
-  .tile .s { font-size: 12.5px; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .tile.zero .v { color: var(--faint); }
+  /* ---- The board: the waiting issues, seven stations and what is done. What a station shows, its jobs or a
+     picture of its last work, stands in turn above and below the boxes, so it can be wider than its box. ---- */
+  .board, .loop { border: 1px solid light-dark(#cfdcd2, #263029); border-radius: 30px;
+    background: radial-gradient(ellipse 46% 62% at 4% 0%, var(--glow), transparent), radial-gradient(ellipse 42% 62% at 100% 100%, var(--deep), transparent), var(--board); }
+  .board, .loop { position: relative; left: 50%; translate: -50%; width: min(1640px, 100vw - 72px); }
+  .board { margin-top: 32px; padding: 40px 34px; }
+  .line { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); grid-template-rows: auto auto auto; column-gap: 28px; }
+  .station { display: grid; grid-template-columns: minmax(0, 1fr); grid-row: 1 / 4; grid-template-rows: subgrid; justify-items: center; --at: 50%; }
+  .box { position: relative; grid-row: 2; width: 100%; display: grid; justify-items: center; padding: 13px 4px 14px; border: 1px solid light-dark(#d3dbd4, #2f342f); border-radius: 18px;
+    background: linear-gradient(var(--box-a), var(--box-b)); text-align: center; }
+  .box svg { width: 19px; height: 19px; margin-bottom: 5px; fill: none; stroke: var(--soft); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+  .box .name { font: 600 17px/1.3 var(--sign); white-space: nowrap; }
+  .box .who { font-size: 12px; line-height: 1.35; color: var(--soft); white-space: nowrap; }
+  .box .count { position: absolute; right: 8px; top: 8px; border-radius: 99px; padding: 0 7px; background: var(--line); font-size: 12px; line-height: 19px; }
+  .station:not(:last-child) .box::after { content: "→"; position: absolute; left: 100%; width: 28px; top: 50%; translate: 0 -50%; color: var(--soft); font-size: 19px; line-height: 1; }
+  .busy .box { border-color: light-dark(#5fae77, #3f7a52); } .busy .box svg { stroke: var(--good); }
+  .yours .box { border-color: var(--you); } .yours .box svg { stroke: var(--you); }
+  .show { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; grid-row: 1; align-self: end; width: calc(200% - 2px); padding-bottom: 66px; }
+  .down .show { grid-row: 3; align-self: start; padding: 66px 0 0; }
+  .station:first-child { justify-items: start; --at: 33.3%; } .station:last-child { justify-items: end; --at: 66.7%; }
+  .station:first-child .show, .station:last-child .show { width: 150%; }
+  .show::after { content: ""; position: absolute; left: var(--at); bottom: 8px; height: 50px; border-left: 2px dotted light-dark(#a9b8ad, #3d463f); }
+  .down .show::after { bottom: auto; top: 8px; }
+  .rest { font-size: 13px; }
 
-  /* The pipeline, with who does each step and how many jobs are there now. */
-  .pipe { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
-  .pipe li {
-    position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
-    padding: 9px 12px 9px 14px; min-width: 0;
-  }
-  .pipe .name { font-size: 13.5px; font-weight: 650; display: flex; align-items: center; gap: 7px; }
-  .pipe .who { font-size: 12px; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .pipe .here {
-    margin-left: auto; font-size: 12px; font-weight: 700; min-width: 20px; text-align: center;
-    padding: 0 7px; border-radius: 999px; color: var(--active);
-    background: color-mix(in srgb, var(--active) 16%, transparent);
-  }
-  .pipe li.busy { border-color: color-mix(in srgb, var(--active) 55%, var(--line)); }
-  .pipe li.busy .name { color: var(--active); }
+  /* The pictures: each shows something of the last jobs. */
+  .pic { justify-self: center; max-width: 100%; color: var(--soft); font-size: 13px; line-height: 1.45; }
+  .pic b { color: var(--text); font-weight: 600; }
+  .pane { width: 100%; padding: 11px 14px; border: 1px solid light-dark(#d3dbd4, #232823); border-radius: 13px; background: light-dark(#ffffffb0, #0d100db0); }
+  .pic .mark { display: block; margin: 0 auto 6px; width: 34px; height: 34px; fill: var(--text); }
+  .pic.mid { text-align: center; }
+  .ticks { display: grid; gap: 6px; }
+  .ticks span::before, .tick::before { content: "✓"; color: var(--code); margin-right: 9px; font-weight: 700; }
+  .ticks .not::before { content: "!"; color: var(--warn); }
+  .diff { font: 12.5px/1.65 var(--mono); white-space: pre; }
+  .diff i { display: block; font-style: normal; color: var(--code); overflow: hidden; text-overflow: ellipsis; }
+  .diff small { display: block; font: 12px/1.5 var(--body); color: var(--soft); margin-top: 5px; overflow: hidden; text-overflow: ellipsis; }
+  .sorted { padding-block: 2px; }
+  .sorted button { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 9px; align-items: center; width: 100%; padding: 8px 0; background: none; border: 0; text-align: left; font-size: 13px; }
+  .sorted button + button { border-top: 1px solid var(--line); }
+  .sorted button:hover span { text-decoration: underline; text-underline-offset: 3px; }
+  .sorted span { color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chip { font: 600 11px/1.6 var(--mono); padding: 0 6px; border-radius: 6px; color: var(--hue); background: color-mix(in srgb, var(--hue) 17%, transparent); }
+  .chip.high { --hue: var(--bug); } .chip.medium { --hue: var(--warn); } .chip.low { --hue: var(--code); } .chip.none { --hue: var(--soft); }
+  .page-pic b { display: block; margin-bottom: 9px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .page-pic i { display: block; height: 6px; margin-top: 7px; border-radius: 3px; background: light-dark(#dbe2dc, #262d27); } .page-pic i:last-child { width: 58%; }
+  .big { font: 600 22px/1.3 var(--mono); color: var(--text); letter-spacing: -.02em; }
+  .bar { display: block; height: 8px; border-radius: 4px; margin: 8px 0; overflow: hidden; background: light-dark(#d9dfda, #232823); } .bar i { display: block; height: 100%; border-radius: 4px; background: light-dark(#2ea355, #57d27c); }
+  .spark { display: block; width: 100%; height: 44px; margin-bottom: 8px; overflow: visible; } .spark path { fill: none; stroke: light-dark(#2ea355, #57d27c); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 
-  /* Shared pieces of a job */
-  .num { font-family: var(--mono); font-size: 12px; color: var(--faint); white-space: nowrap; }
-  .pulse {
-    width: 8px; height: 8px; border-radius: 50%; background: var(--active); flex: none;
-    animation: pulse 1.6s ease-in-out infinite;
-  }
-  .flag {
-    flex: none; font-size: 10.5px; font-weight: 700; letter-spacing: .05em;
-    text-transform: uppercase; white-space: nowrap; padding: 2px 9px; border-radius: 999px;
-    color: var(--human); background: color-mix(in srgb, var(--human) 15%, transparent);
-  }
-  .flag.wait { color: var(--changes); background: color-mix(in srgb, var(--changes) 16%, transparent); }
-  .flag.ok { color: var(--merged); background: color-mix(in srgb, var(--merged) 16%, transparent); }
-  .flag.off { color: var(--muted); background: color-mix(in srgb, var(--muted) 16%, transparent); }
-  .links { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12.5px; font-weight: 600; }
-  .links a, .links span {
-    padding: 2px 9px; border-radius: 6px; text-decoration: none; white-space: nowrap;
-    color: var(--active); background: color-mix(in srgb, var(--active) 12%, transparent);
-  }
-  .links a:hover { background: color-mix(in srgb, var(--active) 22%, transparent); }
-  .meta {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px;
-    font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap;
-  }
-  [class^="risk-"] { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
-  [class^="risk-"]::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-  .risk-high { color: var(--human); }
-  .risk-medium { color: var(--changes); }
-  .risk-low { color: var(--pass); }
-  .rounds { display: grid; gap: 5px; }
-  .round { display: flex; align-items: center; gap: 4px; }
-  .round .r { font-family: var(--mono); font-size: 11px; color: var(--faint); width: 22px; flex: none; }
-  .chip {
-    flex: 1; text-align: center; font-size: 11.5px; font-weight: 600;
-    padding: 3px 0; border-radius: 6px; border: 1px dashed var(--line-strong); color: var(--faint);
-  }
-  .chip.gate { flex: 0 0 44px; }
-  .chip.wait { animation: breathe 1.6s ease-in-out infinite; border-color: var(--active); color: var(--active); }
-  .chip.PASS { border: 1px solid transparent; color: var(--pass); background: color-mix(in srgb, var(--pass) 15%, transparent); }
-  .chip.CHANGES { border: 1px solid transparent; color: var(--changes); background: color-mix(in srgb, var(--changes) 17%, transparent); }
-  .chip.FAIL { border: 1px solid transparent; color: var(--human); background: color-mix(in srgb, var(--human) 16%, transparent); }
-  .chip.bad { border: 1px solid var(--human); color: var(--human); }
-  .state { display: flex; align-items: center; gap: 7px; font-weight: 650; font-size: 13.5px; }
-  .state::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
-  .state.ok { color: var(--pass); }
-  .state.stop { color: var(--human); }
-  .todo-title { margin-top: 8px; color: var(--muted); }
-  .todo { margin: 4px 0 0; padding-left: 1.25em; color: var(--text); }
-  .todo li { margin: 2px 0; }
-  .todo li.more { list-style: none; margin-left: -1.25em; color: var(--faint); }
+  /* ---- The loop of a job which is sent back ---- */
+  .loop { height: 540px; margin-top: 44px; }
+  .loop:empty { display: none; }
+  .loop > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .loop > svg * { fill: none; stroke: light-dark(#a9b8ad, #465048); stroke-width: 2; stroke-dasharray: .1 7; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .loop > div, .turn { position: absolute; left: var(--x); top: var(--y); translate: -50% -50%; }
+  .node { width: 236px; padding: 14px 10px 15px; border: 1px solid light-dark(#d3dbd4, #2f342f); border-radius: 40px; text-align: center; background: linear-gradient(var(--box-a), var(--box-b)); }
+  .node b { display: block; font: 600 19px/1.3 var(--sign); } .node span { font-size: 13px; color: var(--soft); }
+  .loop > .pane { width: 262px; font-size: 13.5px; color: var(--soft); background: light-dark(#ffffff, #111511); } .loop .pane b { color: var(--text); }
+  .turn { font-size: 23px; line-height: 1; color: var(--text); padding: 4px; rotate: var(--r); }
+  .heart { text-align: center; }
+  .heart p { font: 13px/1.6 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--soft); } .heart p:first-child { color: var(--code); }
+  .heart h2 { font: 600 30px/1.25 var(--sign); letter-spacing: -.025em; margin: 5px 0; }
+  .loop [style*="83%"] .bar i { background: var(--warn); }
+  .share { display: grid; grid-template-columns: 5.2em 1fr auto; align-items: center; gap: 2px 10px; } .share .bar { margin: 0; } .share .bar i { background: var(--warn); }
+  .back { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; } .back .act { padding: 4px 11px; font-size: 12.5px; }
 
-  /* Waiting for you: one card per pull request, with what is asked of you. */
-  .attention { display: grid; grid-template-columns: repeat(auto-fill, minmax(370px, 1fr)); gap: 14px; }
-  .acard {
-    display: flex; flex-direction: column; gap: 11px; min-width: 0; cursor: pointer;
-    background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--pass);
-    border-radius: 14px; padding: 15px 18px 16px; box-shadow: var(--shadow);
-    transition: border-color .15s, transform .15s;
-  }
-  .acard.stop { border-top-color: var(--human); }
-  .acard:hover { transform: translateY(-1px); border-color: var(--line-strong); border-top-color: var(--pass); }
-  .acard.stop:hover { border-top-color: var(--human); }
-  .acard:focus-visible, .wrow:focus-visible { outline: 2px solid var(--active); outline-offset: 2px; }
-  .a-top { display: flex; align-items: center; gap: 10px; min-width: 0; }
-  .a-top .num { min-width: 0; flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; }
-  .a-top .meta { margin-left: auto; flex: none; flex-wrap: nowrap; }
-  .a-title { margin: 0; font-size: 16.5px; font-weight: 650; line-height: 1.35; overflow-wrap: anywhere; }
-  .hint {
-    padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--col);
-    font-size: 13.5px; line-height: 1.55; overflow-wrap: anywhere;
-  }
-  .a-foot { display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap; margin-top: auto; }
-  .a-foot .rounds { flex: 1; min-width: 210px; }
+  .card { position: relative; display: grid; gap: 7px; align-content: start; min-width: 0; padding: 11px 12px 12px; border: 1px solid light-dark(#cdd7cf, #2c332d); border-radius: 15px; background: light-dark(#fff, #101410); font-size: 12.5px; }
+  .card:hover { background: var(--raised); border-color: var(--rail); }
+  .card .top-line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; color: var(--soft); }
+  .card .t { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere;
+    background: none; border: 0; padding: 0; text-align: left; text-decoration: none; color: var(--text); font-size: 13.5px; font-weight: 600; line-height: 1.35; }
+  /* The whole card opens the job; a button on it lies above that. */
+  .card .t::after { content: ""; position: absolute; inset: 0; border-radius: 15px; }
+  .card .t:focus-visible { outline: 0; }
+  .card .t:focus-visible::after { outline: 3px solid var(--link); outline-offset: 2px; }
+  .card .act { position: relative; z-index: 1; justify-self: start; padding: 5px 12px; font-size: 12.5px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag { display: inline-flex; align-items: center; gap: 6px; min-height: 23px; padding: 1px 9px; border: 1px solid var(--line); border-radius: 12px; color: var(--soft); line-height: 1.3; }
+  .tag::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--dot, var(--rail)); }
+  .tag.bug, .tag.high { --dot: var(--bug); } .tag.feature { --dot: var(--feature); } .tag.task { --dot: var(--other); }
+  .tag.medium { --dot: var(--warn); } .tag.low { --dot: var(--other); }
+  .tag.state::before { display: none; }
+  .tag.run::before { display: block; width: 11px; height: 11px; background: none; border: 1.5px solid var(--rail); border-top-color: var(--text); animation: turn 1.1s linear infinite; }
+  @keyframes turn { to { rotate: 1turn; } }
+  .card.you { border-color: var(--you); } .card.you .state { color: var(--you); border-color: currentColor; }
+  .card.slow { border-color: var(--warn); } .card.slow .top-line span + span { color: var(--warn); font-weight: 600; }
+  .card.merged { border-color: light-dark(#8ccb9a, #24502c); } .card.merged .state { color: var(--good); }
+  .card.held { border-style: dashed; border-color: var(--rail); }
+  .rest { font-size: 13px; padding-left: 10px; }
+  ::view-transition-group(*) { animation-duration: .55s; animation-timing-function: cubic-bezier(.5, 0, .15, 1); }
 
-  /* Running: one row per job, with the step it is at. */
-  .work { display: grid; gap: 10px; }
-  .wrow {
-    display: grid; grid-template-columns: minmax(240px, 1.1fr) minmax(340px, 1.7fr) auto;
-    gap: 12px 26px; align-items: center; cursor: pointer; min-width: 0;
-    background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--active);
-    border-radius: 12px; padding: 14px 18px; box-shadow: var(--shadow);
-  }
-  .wrow:hover { border-color: var(--line-strong); border-left-color: var(--active); }
-  .wrow.waiting { border-left-color: var(--changes); }
-  .wrow.waiting:hover { border-left-color: var(--changes); }
-  .w-top { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; min-width: 0; }
-  .w-top .num { overflow: hidden; text-overflow: ellipsis; }
-  .wrow h3 { margin: 0 0 8px; font-size: 15.5px; font-weight: 650; line-height: 1.35; overflow-wrap: anywhere; }
-  .w-steps { min-width: 0; display: grid; gap: 9px; }
-  .steps { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
-  .steps li {
-    flex: 1; min-width: 0; text-align: center; font-size: 12px; font-weight: 600; color: var(--faint);
-    padding-top: 8px; border-top: 3px solid var(--line-strong);
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .steps li.was { border-top-color: var(--pass); color: var(--muted); }
-  .steps li.now { border-top-color: var(--active); color: var(--active); }
-  .wrow.waiting .steps li.now { border-top-color: var(--changes); color: var(--changes); }
+  /* ---- The open jobs ---- */
+  .open { display: grid; gap: 14px; margin-top: 44px; }
+  .open:empty { display: none; }
+  .job { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 20px 22px; display: grid; gap: 6px 32px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .job.you { border-color: var(--you); }
+  .job h2 { font: 600 21px/1.25 var(--sign); text-wrap: pretty; }
+  .job h2 button { background: none; border: 0; padding: 0; text-align: left; font: inherit; }
+  .job h2 button:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+  .job .say { font-weight: 600; margin-bottom: 4px; }
+  .job.you .say { color: var(--you); }
+  .job .say.slow { color: var(--warn); }
+  .job ul { padding-left: 1.2em; }
+  .job li { margin: 3px 0; max-width: 72ch; }
+  .facts { color: var(--soft); font-size: 14px; display: flex; flex-wrap: wrap; gap: 2px 16px; margin-top: 4px; }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .acts:empty { display: none; }
+  .act { display: inline-block; border: 0; border-radius: 99px; padding: 8px 16px; font-weight: 600; font-size: 14px; text-decoration: none;
+    background: light-dark(#e6e6e6, #242424); color: var(--text); }
+  .act.main { background: var(--you-bg); color: #fff; }
+  .act:hover { box-shadow: inset 0 0 0 1px currentColor; }
+  .job .issues { list-style: none; padding: 0; margin: 10px 0 0; }
+  .issues li, .job .issues li { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 16px; max-width: none; margin: 0; padding: 8px 0; border-top: 1px solid var(--line); }
+  .issues .t { flex: 1; min-width: min(260px, 100%); overflow-wrap: anywhere; }
+  .job.wait { display: block; }
+  .rounds { display: grid; gap: 4px; align-content: start; font-size: 14px; }
+  ul + .rounds { margin-top: 12px; }
+  .round { display: flex; flex-wrap: wrap; gap: 2px 14px; }
+  .round .r { color: var(--soft); min-width: 4.6em; }
+  .v { white-space: nowrap; }
+  .v i { font-style: normal; font-weight: 700; display: inline-block; width: 1.15em; }
+  .v.good i, .flag.good { color: var(--good); }
+  .v.bad { color: var(--warn); font-weight: 600; }
+  .v.idle { color: var(--soft); }
+  .v.run i { animation: blink 1.6s ease-in-out infinite; }
+  @keyframes blink { 50% { opacity: .25; } }
 
-  /* Finished: a table. */
-  .tablewrap { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow-x: auto; box-shadow: var(--shadow); }
-  table.jobs { width: 100%; border-collapse: collapse; font-size: 14px; }
-  .jobs th {
-    text-align: left; font-size: 12px; font-weight: 650; color: var(--faint); text-transform: uppercase;
-    letter-spacing: .05em; padding: 11px 14px; border-bottom: 1px solid var(--line); white-space: nowrap;
-  }
-  .jobs td { padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
-  .jobs tbody tr:last-child td { border-bottom: 0; }
-  .jobs tbody tr { cursor: pointer; }
-  .jobs tbody tr:hover { background: var(--card-hover); }
-  .jobs tbody tr:focus-visible { outline: 2px solid var(--active); outline-offset: -2px; }
-  .jobs .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--muted); }
-  .jobs .t { font-weight: 600; }
-  .jobs tr.rejected .t { color: var(--muted); font-weight: 500; }
-  .jobs td.job { min-width: 280px; }
-  .jobs td.job .num { margin-right: 10px; }
-  .jobs .links { flex-wrap: nowrap; }
+  /* ---- History ---- */
+  .hist { margin-top: 60px; padding-bottom: 60px; }
+  .hist-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+  .hist-head h2 { font: 600 27px/1.2 var(--sign); margin-right: auto; }
+  .field { background: var(--panel); border: 1px solid var(--rail); border-radius: 12px; padding: 7px 12px; font-size: 14px; }
+  input.field { width: 230px; }
+  .field::placeholder { color: var(--soft); opacity: 1; }
+  select.field option { background: var(--raised); color: var(--text); }
+  .pick { display: flex; gap: 2px; background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: 3px; }
+  .pick button { background: none; border: 0; border-radius: 99px; padding: 4px 12px; font-size: 14px; color: var(--soft); }
+  .pick button:hover { color: var(--text); }
+  .pick button[aria-pressed="true"] { background: var(--text); color: var(--bg); font-weight: 600; }
+  table.jobs { width: 100%; border-collapse: collapse; }
+  .jobs .day th { text-align: left; padding: 26px 0 7px; border-bottom: 1px solid var(--rail); font: 600 17px/1.3 var(--sign); }
+  .jobs .day span { font: 400 13.5px var(--body); color: var(--soft); margin-left: 12px; }
+  .jobs tr[data-job] { cursor: pointer; }
+  .jobs td { padding: 9px 16px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 14px; line-height: 22px; color: var(--soft); white-space: nowrap; }
+  .jobs td:first-child { font: 600 17px/22px var(--sign); color: var(--text); }
+  .jobs td.t { white-space: normal; width: 99%; }
+  .jobs td.t button { background: none; border: 0; padding: 0; text-align: left; font-size: 15px; color: var(--text); overflow-wrap: anywhere; }
+  .jobs td:last-child { padding-right: 0; }
+  .jobs .n { text-align: right; font-variant-numeric: tabular-nums; }
+  .jobs tr[data-job]:hover td { background: var(--panel); }
+  .jobs tr[data-job]:hover td.t button { text-decoration: underline; text-underline-offset: 3px; }
+  .flag { font-weight: 600; }
+  .jobs td.high, .facts .high { color: var(--warn); font-weight: 600; }
+  .more { margin-top: 18px; }
+  .nothing { padding: 34px 0; color: var(--soft); }
+  .nothing .act { margin-left: 10px; }
+  footer { border-top: 1px solid var(--line); padding: 20px 0 34px; color: var(--soft); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 28px; }
+  .cmd { font: 13.5px var(--mono); background: var(--panel); color: var(--text); border: 0; border-radius: 5px; padding: 3px 8px; }
+  .cmd:hover { background: var(--raised); }
 
-  @media (max-width: 1180px) {
-    .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .pipe { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .wrow { grid-template-columns: 1fr; }
-  }
-  .acard.info { border-top-color: var(--changes); }
-  .acard.info:hover { border-top-color: var(--changes); }
-  .state.ask { color: var(--changes); }
-
-  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
-  @keyframes breathe { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
-  @media (prefers-reduced-motion: reduce) {
-    .pulse, .chip.wait { animation: none; }
-    .acard, .drawer, .scrim { transition: none; }
-  }
-
-  /* Drawer */
-  .scrim {
-    position: fixed; inset: 0; z-index: 20; background: rgba(5, 8, 14, .6);
-    opacity: 0; pointer-events: none; transition: opacity .2s;
-  }
-  .drawer {
-    position: fixed; top: 0; right: 0; bottom: 0; z-index: 21; width: min(980px, 100vw);
-    background: var(--panel); border-left: 1px solid var(--line);
-    display: grid; grid-template-rows: auto 1fr; transform: translateX(100%);
-    transition: transform .25s ease;
-  }
-  .open .scrim { opacity: 1; pointer-events: auto; }
-  .open .drawer { transform: none; box-shadow: -24px 0 48px -24px rgba(0, 0, 0, .5); }
-  .d-head { padding: 22px 28px 18px; border-bottom: 1px solid var(--line); position: relative; }
-  .d-head .num { font-size: 12.5px; }
-  .d-head h3 { margin: 6px 48px 10px 0; font-size: 19px; font-weight: 650; line-height: 1.3; letter-spacing: -0.01em; }
-  .close {
-    position: absolute; top: 18px; right: 18px; width: 34px; height: 34px;
-    border-radius: 9px; border: 1px solid var(--line); background: none; cursor: pointer;
-    color: var(--muted); font-size: 20px; line-height: 1;
-  }
-  .close:hover { color: var(--text); border-color: var(--line-strong); background: var(--card-hover); }
-  .d-body { display: grid; grid-template-columns: 220px 1fr; min-height: 0; }
-  .files { border-right: 1px solid var(--line); padding: 16px 10px; overflow-y: auto; }
-  .files .group {
-    font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .07em;
-    color: var(--faint); margin: 14px 10px 5px;
-  }
-  .files .group:first-child { margin-top: 0; }
-  .file {
-    display: flex; align-items: center; gap: 9px; width: 100%; text-align: left;
-    background: none; border: 0; border-radius: 7px; padding: 6px 10px; cursor: pointer;
-    font-family: var(--mono); font-size: 12.5px; color: var(--muted);
-  }
-  .file:hover { background: var(--card-hover); color: var(--text); }
-  .file.on { background: color-mix(in srgb, var(--active) 14%, transparent); color: var(--text); }
-  .file .rn { display: none; }
-  .file .v { width: 7px; height: 7px; border-radius: 50%; background: var(--line-strong); flex: none; }
-  .v.good { background: var(--pass); } .v.warn { background: var(--changes); } .v.stop { background: var(--human); }
-  .doc { overflow-y: auto; padding: 26px 32px 64px; min-width: 0; }
-
-  /* Rendered markdown */
-  .md { max-width: 720px; font-size: 15px; line-height: 1.7; }
-  .md h1, .md h2, .md h3, .md h4 { line-height: 1.3; margin: 1.7em 0 .5em; letter-spacing: -0.005em; }
-  .md h1 { font-size: 22px; } .md h2 { font-size: 17px; } .md h3 { font-size: 15px; color: var(--muted); }
-  .md > :first-child { margin-top: 0; }
-  .md p, .md ul, .md ol, .md blockquote, .md pre, .md table { margin: 0 0 1em; }
-  .md ul, .md ol { padding-left: 1.4em; }
-  .md li { margin: .25em 0; }
+  /* ---- One job: its files ---- */
+  dialog { border: 1px solid var(--line); padding: 0; background: var(--panel); color: var(--text); }
+  #panel, .sheet { border-width: 0 0 0 1px; margin: 0 0 0 auto; width: min(1120px, 100vw); max-width: none; height: 100dvh; max-height: none; }
+  #panel[open], .sheet[open] { display: flex; flex-direction: column; animation: enter .22s cubic-bezier(.2, .7, .2, 1); }
+  @keyframes enter { from { transform: translateX(48px); opacity: 0; } }
+  dialog::backdrop { background: rgb(0 0 0 / .66); }
+  .d-head { padding: 22px 28px 16px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 18px; border-bottom: 1px solid var(--line); }
+  .d-num { font: 600 44px/1 var(--sign); grid-row: span 2; }
+  .d-head h2 { font: 600 21px/1.25 var(--sign); }
+  .d-tools { display: flex; gap: 4px; align-items: start; font-size: 14px; }
+  .d-tools .tool { background: var(--bg); color: var(--text); }
+  .d-tools .tool:disabled { opacity: .4; cursor: default; }
+  .d-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 212px minmax(0, 1fr); }
+  .files { overflow-y: auto; padding: 16px 10px 24px 18px; }
+  .files h3 { font: 600 15px/1.3 var(--sign); margin: 18px 10px 4px; }
+  .files h3:first-child { margin-top: 0; }
+  .file { display: flex; justify-content: space-between; gap: 8px; width: 100%; text-align: left; background: none; border: 0; border-radius: 6px; padding: 6px 10px; font-size: 14px; }
+  .file:hover { background: var(--bg); }
+  .file[aria-current] { background: var(--text); color: var(--bg); font-weight: 600; }
+  .file i { font-style: normal; font-weight: 700; }
+  .file .good { color: var(--good); } .file .warn, .file .stop { color: var(--warn); }
+  .file[aria-current] i { color: inherit; }
+  .doc { overflow-y: auto; padding: 22px 32px 60px; background: var(--raised); overflow-wrap: anywhere; }
+  .md { max-width: 78ch; }
+  .md h1 { font: 600 27px/1.2 var(--sign); margin: 0 0 14px; }
+  .md h2 { font: 600 20px/1.3 var(--sign); margin: 28px 0 6px; }
+  .md h3, .md h4 { font: 600 16.5px/1.3 var(--sign); margin: 20px 0 4px; }
+  .md p, .md ul, .md ol { margin: 8px 0; }
+  .md ul, .md ol { padding-left: 1.5em; }
+  .md li { margin: 4px 0; }
   .md li.task { list-style: none; margin-left: -1.4em; }
-  .md li.task::before { content: "☐"; margin-right: .5em; color: var(--faint); }
-  .md li.task.done::before { content: "☑"; color: var(--pass); }
-  .md code {
-    font-family: var(--mono); font-size: 13px; background: var(--code);
-    border: 1px solid var(--line); padding: 1px 5px; border-radius: 5px;
-  }
-  .md pre {
-    background: var(--code); border: 1px solid var(--line); border-radius: 10px;
-    padding: 13px 15px; overflow-x: auto; line-height: 1.55;
-  }
-  .md pre code { background: none; border: 0; padding: 0; }
-  .md blockquote { border-left: 3px solid var(--line-strong); padding-left: 14px; color: var(--muted); }
-  .md a { color: var(--active); }
-  .md table { border-collapse: collapse; font-size: 14px; display: block; overflow-x: auto; }
-  .md th, .md td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; }
-  .md th { background: var(--code); font-weight: 650; }
-  .verdict {
-    display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .02em;
-    padding: 4px 12px; border-radius: 999px; margin-bottom: 14px;
-  }
-  .verdict + * { margin-top: .4em; }
-  .md .head { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin: -6px 0 16px; white-space: pre-line; }
-  .verdict.good { color: var(--pass); background: color-mix(in srgb, var(--pass) 15%, transparent); }
-  .verdict.warn { color: var(--changes); background: color-mix(in srgb, var(--changes) 17%, transparent); }
-  .verdict.stop { color: var(--human); background: color-mix(in srgb, var(--human) 16%, transparent); }
-  .note { color: var(--faint); font-size: 14px; }
-  .md .summary {
-    background: var(--code); border: 1px solid var(--line); border-radius: 10px;
-    padding: 14px 18px 6px; margin: 0 0 24px;
-  }
-  .md .summary h2 {
-    margin: 0 0 8px; font-size: 11.5px; font-weight: 650; text-transform: uppercase;
-    letter-spacing: .07em; color: var(--muted);
-  }
-  .md .summary ul { margin: 0 0 .6em; }
+  .md li.task::before { content: "☐ "; } .md li.task.done::before { content: "☑ "; color: var(--good); }
+  .md code { font: .88em var(--mono); background: var(--bg); padding: 1px 5px; border-radius: 4px; }
+  .md pre { background: var(--bg); padding: 13px 15px; border-radius: 7px; overflow-x: auto; overflow-wrap: normal; }
+  .md pre code { padding: 0; background: none; font-size: 12.5px; }
+  .md blockquote { margin: 10px 0; padding-left: 16px; border-left: 3px solid var(--rail); }
+  .md table { border-collapse: collapse; display: block; overflow-x: auto; }
+  .md td, .md th { text-align: left; padding: 6px 14px 6px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .verdict { font: 600 24px/1.2 var(--sign); margin-bottom: 14px; }
+  .verdict.good { color: var(--good); } .verdict.warn, .verdict.stop { color: var(--warn); }
+  .head { white-space: pre-wrap; color: var(--soft); font-size: 14px; margin-bottom: 16px; }
+  .summary { background: var(--bg); border-radius: 8px; padding: 14px 20px; margin: 0 0 20px; }
+  .md .summary h2 { margin: 0; }
 
-  footer {
-    padding: 0 28px 32px; font-size: 12.5px; color: var(--faint);
-    display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
-  }
-  footer span {
-    font-family: var(--mono); font-size: 12px; color: var(--muted);
-    padding: 3px 9px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel);
-  }
+  /* ---- Lessons and changelog ---- */
+  .sheet { width: min(860px, 100vw); }
+  .s-head { display: flex; align-items: start; justify-content: space-between; gap: 18px; padding: 24px 30px 10px; }
+  .s-head h2 { font: 600 34px/1.1 var(--sign); text-wrap: balance; }
+  .s-head .tool { background: var(--bg); color: var(--text); font-size: 14px; }
+  .s-body { flex: 1; min-height: 0; overflow-y: auto; padding: 6px 30px 40px; display: flex; flex-direction: column; }
+  .s-body > * { flex: none; }
+  .s-body p { max-width: 68ch; margin: 6px 0; }
+  .s-body h3 { font: 600 20px/1.3 var(--sign); margin: 30px 0 2px; }
+  .s-body table { border-collapse: collapse; width: 100%; margin-top: 8px; }
+  .s-body th, .s-body td { padding: 8px 18px 8px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .s-body thead th { font-weight: 400; font-size: 14px; color: var(--soft); border-bottom: 2px solid var(--rail); }
+  .s-body tbody th { font-weight: 600; }
+  .s-body .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .s-body td:last-child, .s-body th:last-child { padding-right: 0; }
+  .ref { background: none; border: 0; padding: 0 2px; color: var(--link); text-decoration: underline; text-underline-offset: 3px; font-variant-numeric: tabular-nums; }
+  .c-set { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: end; }
+  .c-set label { font-size: 14px; color: var(--soft); }
+  .c-set .field { display: block; color: var(--text); background: var(--raised); color-scheme: inherit; }
+  .c-set .check { display: flex; gap: 8px; align-items: center; padding: 8px 0; }
+  .s-body > #c-text { flex: 1 1 260px; width: 100%; min-height: 220px; margin-top: 14px; resize: vertical; font: 13.5px/1.6 var(--mono); background: var(--raised); }
 
-  @media (max-width: 760px) {
-    header { padding: 12px 16px; }
-    h1 .logo { height: 32px; }
-    .head-right { justify-content: flex-start; }
-    .repo { max-width: 100%; white-space: normal; }
-    .repo .subject { display: none; }
-    .banner { margin: 12px 16px 0; }
-    .page { padding: 16px 16px 24px; gap: 24px; }
-    .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .tile .v { font-size: 27px; }
-    .pipe { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .pipe li { padding: 8px 10px; }
-    .pipe .who { display: none; }
-    .attention { grid-template-columns: minmax(0, 1fr); }
-    .a-top { flex-wrap: wrap; }
-    .a-top .meta { margin-left: 0; flex: 1 0 100%; }
-    .wrow { padding: 13px 14px; }
+  /* ---- The question before an action ---- */
+  #ask { margin: auto; width: min(560px, calc(100vw - 32px)); border-radius: 22px; padding: 24px 26px; }
+  #ask h2 { font: 600 24px/1.2 var(--sign); margin-bottom: 8px; }
+  #ask p { margin: 8px 0; overflow-wrap: anywhere; }
+  #ask label { display: block; font-weight: 600; margin-top: 14px; }
+  #ask textarea { display: block; width: 100%; min-height: 130px; margin-top: 6px; resize: vertical; font: inherit; color: inherit; background: var(--raised); }
+  #ask .wrong { color: var(--warn); font-weight: 600; white-space: pre-wrap; }
+  #ask .wrong:empty, #ask [hidden] { display: none; }
+  #ask button:disabled { opacity: .55; cursor: default; }
+
+  #toast { position: fixed; inset: auto auto 26px 50%; translate: -50% 0; margin: 0; border: 0; padding: 9px 16px; border-radius: 8px;
+    background: var(--text); color: var(--bg); font-weight: 600; box-shadow: 0 0 0 3px var(--bg); }
+
+  @media (max-width: 1080px) {
     .jobs .opt { display: none; }
-    .jobs td.job { min-width: 0; }
-    .jobs td.job .num { display: block; }
-    .jobs th, .jobs td { padding: 10px 10px; }
-    footer { padding: 0 16px 24px; }
-    .d-head { padding: 16px; }
-    .d-body { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
-    .files {
-      border-right: 0; border-bottom: 1px solid var(--line); display: flex; gap: 4px;
-      overflow-x: auto; padding: 8px;
-    }
-    .files .group { display: none; }
-    .file { width: auto; white-space: nowrap; }
-    .file .rn { display: inline; white-space: pre; }
-    .doc { padding: 18px 16px 48px; }
   }
+  /* A narrow window turns the board: the stations go down, with what they show at the right. */
+  @media (max-width: 1120px) {
+    .board, .loop { left: 0; translate: none; width: auto; }
+    .board { margin-top: 24px; padding: 24px 22px; border-radius: 24px; }
+    .line { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 30px; }
+    .station, .station:first-child, .station:last-child { grid-row: auto; grid-template-rows: auto; grid-template-columns: 136px minmax(0, 1fr); align-items: center; justify-items: start; --at: 8px; }
+    .box { grid-row: 1; }
+    .show, .down .show, .station:first-child .show, .station:last-child .show { grid-row: 1; grid-column: 2; align-self: center; width: 100%; max-width: 460px; padding: 0 0 0 56px; }
+    .show::after, .down .show::after { left: 8px; top: 50%; bottom: auto; height: 0; width: 40px; border-left: 0; border-top: 2px dotted light-dark(#a9b8ad, #3d463f); }
+    .station:not(:last-child) .box::after { content: "↓"; left: 0; width: 100%; top: calc(100% + 15px); }
+    .pic { justify-self: start; } .pic.mid { text-align: left; } .pic .mark { margin-left: 0; }
+    .loop { height: auto; border-radius: 24px; padding: 28px 22px; display: grid; gap: 14px; justify-items: center; }
+    .loop > svg, .turn { display: none; }
+    .loop > div { position: static; translate: none; }
+    .loop > .pane { width: min(340px, 100%); margin-bottom: 12px; }
+  }
+  @media (max-width: 620px) {
+    .board { padding: 16px 12px; } .line { row-gap: 26px; }
+    .station, .station:first-child, .station:last-child { grid-template-columns: 112px minmax(0, 1fr); }
+    .box .name { font-size: 15.5px; }
+    .show, .down .show, .station:first-child .show, .station:last-child .show { padding-left: 24px; }
+    .show::after, .down .show::after { left: 4px; width: 16px; }
+    .heart h2 { font-size: 24px; } .heart p { letter-spacing: .1em; }
+  }
+  @media (max-width: 960px) {
+    .wrap { padding: 0 16px; }
+    .job { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+    .job .say { margin-top: 10px; }
+    .hist-head h2, input.field { width: 100%; }
+    .jobs td.links, .jobs .late { display: none; }
+    .s-head { padding: 16px 16px 8px; } .s-head h2 { font-size: 27px; } .s-body { padding: 4px 16px 30px; }
+    .s-body th, .s-body td { padding-right: 10px; } .s-body .jobs-of { display: none; }
+    .d-head { padding: 14px 16px 12px; grid-template-columns: auto minmax(0, 1fr); }
+    .d-tools { grid-column: 1 / -1; grid-row: 1; justify-content: end; }
+    .d-num { font-size: 32px; }
+    .d-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .files { display: flex; gap: 4px; overflow-x: auto; padding: 8px 12px; }
+    .files h3, .files h3:first-child { margin: 6px 4px 0 10px; white-space: nowrap; }
+    .file { width: auto; white-space: nowrap; }
+    .doc { padding: 16px 16px 50px; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, ::backdrop { animation: none !important; } }
 </style>
 </head>
 <body>
-<header>
+<header class="wrap top">
   <!-- The Kunena logo (src/admin/media/icons/kunena_logo.png), inline: the server of the
        dashboard serves only the factory folder. -->
-  <h1><img class="logo" alt="Kunena software factory" title="Software factory" src="data:image/png;base64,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"></h1>
-  <div class="head-right">
-    <div class="repo" id="repo"></div>
-    <div class="status" id="status">connecting…</div>
+  <img class="logo" alt="Kunena" src="data:image/png;base64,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">
+  <div class="repo" id="repo"></div>
+  <div class="tools">
+    <span class="soft nums" id="status">Connecting</span>
+    <button class="tool" id="lessons-open" hidden>Lessons</button>
+    <button class="tool" id="changelog-open">Changelog</button>
+    <button class="tool" id="notify" title="A message of the browser when a job starts to wait for you"></button>
+    <button class="tool" id="theme"></button>
   </div>
 </header>
-<div id="banner"></div>
-<main class="page" id="board"></main>
-<footer>
-  <span>/factory run</span>
-  <span>/factory run &lt;n&gt;</span>
-  <span>/factory &lt;anything&gt;</span>
-</footer>
+<main class="wrap">
+  <div class="trouble" id="trouble" role="alert"></div>
+  <div class="now" id="now"></div>
+  <div class="board"><ol class="line" id="line" aria-label="The stations of the factory and the jobs which are there"></ol></div>
+  <section class="open" id="open" aria-label="Open jobs"></section>
+  <section class="loop" id="loop" aria-label="The loop of a job which is sent back"></section>
+  <section class="hist" aria-labelledby="hist-title">
+    <div class="hist-head">
+      <h2 id="hist-title">Finished jobs</h2>
+      <input class="field" id="q" type="search" placeholder="Search, or press /" aria-label="Search by number or title">
+      <div class="pick" id="pick" role="group" aria-label="Result"></div>
+      <select class="field" id="risk" aria-label="Risk">
+        <option value="">Any risk</option><option value="high">High risk</option><option value="medium">Medium risk</option><option value="low">Low risk</option>
+      </select>
+      <select class="field" id="sort" aria-label="Order">
+        <option value="ended">Newest first</option><option value="cost">Most expensive first</option><option value="time">Longest first</option><option value="round">Most rounds first</option>
+      </select>
+    </div>
+    <div id="list"></div>
+  </section>
+  <footer>
+    <span><button class="cmd" data-copy="/factory run">/factory run</button> builds every issue with the label factory</span>
+    <span><button class="cmd" data-copy="/factory run ">/factory run 123</button> builds one issue</span>
+    <span><button class="cmd" data-copy="/factory ">/factory …</button> asks a question or gives feedback</span>
+  </footer>
+</main>
 
-<div id="overlay">
-  <div class="scrim" data-close></div>
-  <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title">
-    <div class="d-head">
-      <div class="num" id="d-num"></div>
-      <h3 id="d-title"></h3>
-      <div class="links" id="d-links"></div>
-      <button class="close" data-close aria-label="Close">×</button>
+<dialog id="panel" aria-labelledby="d-title">
+  <div class="d-head">
+    <div class="d-num" id="d-num"></div>
+    <h2 id="d-title"></h2>
+    <div class="d-tools">
+      <button class="tool" id="d-prev" title="Key K">Previous</button>
+      <button class="tool" id="d-next" title="Key J">Next</button>
+      <button class="tool" data-close title="Key Esc" autofocus>Close</button>
     </div>
-    <div class="d-body">
-      <nav class="files" id="d-files"></nav>
-      <article class="doc"><div class="md" id="d-doc"></div></article>
+    <div class="facts nums" id="d-facts"></div>
+  </div>
+  <div class="d-body">
+    <nav class="files" id="d-files" aria-label="Files of the job"></nav>
+    <article class="doc" id="d-scroll" tabindex="0" aria-label="The file"><div class="md" id="d-doc"></div></article>
+  </div>
+</dialog>
+<dialog id="lessons" class="sheet" aria-labelledby="l-title">
+  <div class="s-head"><h2 id="l-title"></h2><button class="tool" data-shut autofocus>Close</button></div>
+  <div class="s-body" id="l-body"></div>
+</dialog>
+<dialog id="changelog" class="sheet" aria-labelledby="c-title">
+  <div class="s-head"><h2 id="c-title">Changelog</h2><button class="tool" data-shut>Close</button></div>
+  <div class="s-body">
+    <div class="c-set">
+      <label>From <input class="field" type="date" id="c-from"></label>
+      <label>Until <input class="field" type="date" id="c-to"></label>
+      <label>For <select class="field" id="c-kind"><option value="markdown">GitHub (Markdown)</option><option value="bbcode">the forum (BBCode)</option><option value="text">plain text</option></select></label>
+      <label class="check"><input type="checkbox" id="c-own"> Also changes of the factory itself</label>
     </div>
-  </aside>
-</div>
+    <textarea class="field" id="c-text" aria-label="The changelog; you can change it before you copy it" spellcheck="false"></textarea>
+    <div class="acts"><button class="act main" id="c-copy"></button></div>
+  </div>
+</dialog>
+<dialog id="ask" aria-labelledby="a-title" aria-describedby="a-what">
+  <form id="a-form">
+    <h2 id="a-title"></h2>
+    <p id="a-job" class="soft"></p>
+    <p id="a-what"></p>
+    <div id="a-field"><label for="a-text" id="a-label"></label><textarea class="field" id="a-text" maxlength="20000"></textarea></div>
+    <p class="wrong" id="a-wrong" role="alert"></p>
+    <div class="acts"><button class="act main" id="a-go"></button><button class="act" type="button" id="a-no"></button></div>
+  </form>
+</dialog>
+<div id="toast" popover="manual" role="status"></div>
 
 <script>
 const POLL_MS = 2000
-// The steps of a job, in order, and who does each.
+const PAGE = 50
+// The stations, in order, and who works there.
 const STEPS = [
-  { label: 'Intake', who: 'intake · {fable}', stage: 'intake' },
-  { label: 'Spec', who: 'spec-writer · {opus}', stage: 'spec' },
-  { label: 'Build', who: 'builder · {opus}', stage: 'build' },
-  { label: 'Gate', who: 'checks.sh', stage: 'gate' },
-  { label: 'Review', who: 'routed reviewers', stage: 'review' },
-  { label: 'Approve', who: 'approver · {opus}', stage: 'approve' },
-  { label: 'Merge', who: 'sync · gate · merge', stage: 'merging' },
+  { label: 'Intake', who: '{fable}', stage: 'intake' },
+  { label: 'Spec', who: '{opus}', stage: 'spec' },
+  { label: 'Build', who: '{opus}', stage: 'build' },
+  { label: 'Checks', who: 'a script', stage: 'gate' },
+  { label: 'Review', who: '1 to 4 reviewers', stage: 'review' },
+  { label: 'Approve', who: '{opus}', stage: 'approve' },
+  { label: 'Merge', who: 'a script, or you', stage: 'merging' },
 ]
-const STAGES = new Set([...STEPS.map((s) => s.stage), 'needs-info', 'needs-human', 'merged', 'rejected'])
-const LIVE = new Set(['intake', 'spec', 'build', 'gate', 'review', 'approve', 'merging'])
-const SHORT = { code: 'code', ux: 'ux', ui: 'ui', security: 'sec' }
+// The signs of the stations, on a field of 16 by 16.
+const ICONS = {
+  queue: '<circle cx="8" cy="8" r="6.2"/><path d="M8 4.6V8l2.3 1.6"/>',
+  intake: '<circle cx="8" cy="8" r="6.2"/><path d="M5 8h5.6M8.4 5.6 10.8 8l-2.4 2.4"/>',
+  spec: '<path d="M4 1.8h5.4L12.4 5v9.2H4zM6.3 7.4h3.8M6.3 10.3h3.8"/>',
+  build: '<path d="M5.2 4.4 1.6 8l3.6 3.6M10.8 4.4 14.4 8l-3.6 3.6M9 3.2 7 12.8"/>',
+  gate: '<path d="M8 1.6 13.4 3.6v4.2c0 3.2-2.2 5.4-5.4 6.6-3.2-1.2-5.4-3.4-5.4-6.6V3.6zM5.6 8l1.7 1.7 3.2-3.4"/>',
+  review: '<path d="M1.4 8S3.8 3.8 8 3.8 14.6 8 14.6 8 12.2 12.2 8 12.2 1.4 8 1.4 8z"/><circle cx="8" cy="8" r="1.9"/>',
+  approve: '<circle cx="8" cy="5.2" r="2.9"/><path d="M2.6 14c.5-3 2.6-4.4 5.4-4.4s4.9 1.4 5.4 4.4"/>',
+  merging: '<circle cx="4" cy="3.6" r="1.7"/><circle cx="4" cy="12.4" r="1.7"/><circle cx="12" cy="8" r="1.7"/><path d="M4 5.3v5.4M4 5.3C4.4 7.4 6.6 8 10.3 8"/>',
+  done: '<circle cx="8" cy="8" r="6.2"/><path d="M5.3 8.2 7.2 10l3.6-3.9"/>',
+}
+const FINISHED = ['merged', 'done', 'rejected']
+const STAGES = new Set([...STEPS.map((s) => s.stage), 'needs-info', 'needs-human', ...FINISHED])
 
 const $ = (id) => document.getElementById(id)
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`
+const money = (n) => `$${Number(n || 0).toFixed(2)}`
+const capital = (s) => s[0].toUpperCase() + s.slice(1)
 
 let jobs = []
-let lastRender = ''
-const roundCache = new Map() // "<job>/<n>" -> verdicts of a finished round
-let openJobId = null
-let openPath = null
-let openText = null
+let problems = []
+let branch = ''
+let version = ''
+let repoUrl = ''
+const filter = { q: '', result: '', risk: '', sort: 'ended', shown: PAGE }
 
 async function fetchText(url) {
   const res = await fetch(url, { cache: 'no-store' })
   if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`)
   return res.text()
 }
+async function fetchOr(url, fallback) {
+  try { return await fetchText(url) } catch { return fallback }
+}
+const firstLine = async (url) => (await fetchOr(url, null))?.split('\n')[0].trim() ?? null
+
+// ---- The data --------------------------------------------------------------
 
 // The versions of the models, from the price list in config.json: { fable: '5.2', opus: '5.5' }.
 // A family which is listed with several versions shows the newest one.
 const VERSIONS = {}
-
+let maxRounds = 0
 async function loadVersions() {
   try {
-    const prices = JSON.parse(await fetchText('config.json')).prices_usd_per_mtok || {}
+    const config = JSON.parse(await fetchText('config.json'))
+    maxRounds = config.max_rounds || 0
+    const prices = config.prices_usd_per_mtok || {}
     for (const id of Object.keys(prices)) {
       const m = id.match(/^claude-([a-z]+)-(\d+)-(\d+)$/)
       if (!m) continue
@@ -498,37 +520,88 @@ async function loadVersions() {
     }
   } catch { /* without config.json the names stay as they are */ }
 }
+function model(name) {
+  const v = VERSIONS[name]
+  return v ? `${capital(name)} ${v.major}.${v.minor}` : capital(name)
+}
 
-// The header: the version of Kunena, and the date and the subject of the last commit of the
-// main checkout. factory/bin/job writes jobs/repo.json each time it runs.
+// The version of Kunena and the last commit of the main checkout: factory/bin/job writes
+// jobs/repo.json each time it runs.
 async function loadRepo() {
   let repo
   try { repo = JSON.parse(await fetchText('jobs/repo.json')) } catch { return }
-  const day = new Date(repo.date)
-  const date = isNaN(day) ? '' : day.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })
+  branch = repo.branch || ''
+  version = repo.version || ''
+  repoUrl = repo.url || ''
   const short = String(repo.commit || '').slice(0, 7)
   const commit = repo.url && short
-    ? `<a href="${esc(repo.url)}/commit/${esc(repo.commit)}" target="_blank" rel="noopener">${esc(short)}</a>`
-    : esc(short)
-  $('repo').innerHTML = [
-    repo.version ? `<b>Kunena ${esc(repo.version)}</b>` : '',
-    esc(date),
-    short ? `${commit} <span class="subject">${esc(repo.subject || '')}</span>` : '',
-  ].filter(Boolean).join(' · ')
-  $('repo').title = `Branch ${repo.branch || '?'}, last commit ${repo.date || '?'}`
+    ? `<a href="${esc(repo.url)}/commit/${esc(repo.commit)}" target="_blank" rel="noopener">${esc(short)}</a>` : esc(short)
+  put('repo', `${repo.version ? `<b>Kunena ${esc(repo.version)}</b> ` : ''}${commit} ${esc(plain(repo.subject || ''))}`)
+  $('repo').title = `${repo.subject || ''}\nBranch ${repo.branch || '?'}, ${repo.date || '?'}`
 }
 
-// 'opus' → 'opus 5.5'; a name without a known version stays as it is.
-function model(name) {
-  const v = VERSIONS[name]
-  return v ? `${name} ${v.major}.${v.minor}` : name
+// factory/bin/job writes each jobs/<id>/job.json. A finished job does not change any more: it is
+// read once, and again with every thirtieth look.
+const finished = new Map()
+let looks = 0
+async function loadJobs() {
+  const listing = await fetchText('jobs/')
+  if (looks++ % 30 === 0) finished.clear()
+  const ids = [...new DOMParser().parseFromString(listing, 'text/html').querySelectorAll('a')]
+    .map((a) => decodeURIComponent(a.getAttribute('href')))
+    // Only the folders of jobs (190-title/): the checks keep a lock folder here while they run.
+    .filter((h) => /^\d+-.*\/$/.test(h))
+    .map((h) => h.slice(0, -1))
+  const bad = []
+  const read = await Promise.all(ids.map(async (id) => {
+    if (finished.has(id)) return finished.get(id)
+    try {
+      const job = JSON.parse(await fetchText(`jobs/${id}/job.json`))
+      if (!STAGES.has(job.stage)) throw new Error(`unknown stage "${job.stage}"`)
+      if (FINISHED.includes(job.stage)) finished.set(id, job)
+      return job
+    } catch (err) {
+      bad.push(`Job ${id} cannot be read: ${err.message}`)
+      return null
+    }
+  }))
+  problems = bad
+  return read.filter(Boolean)
 }
 
-async function fetchFirst(url) {
-  try { return (await fetchText(url)).split('\n')[0].trim() } catch { return null }
+// The open issues with the label `factory`, from GitHub itself: factory/bin/job runs only while the
+// factory works, so a file of it would be old just when the line is clear. The repository is public,
+// so no login is needed; GitHub allows 60 of these requests an hour, for all programs of this computer.
+const QUEUE_LABEL = 'factory'
+const QUEUE_MS = 3 * 60000
+let queue = { at: 0, issues: [], failed: false }
+async function loadQueue() {
+  if (document.hidden || !repoUrl.startsWith('https://github.com/')) return
+  const key = `factory-queue-2 ${repoUrl}`
+  // Another tab or a reload asked a moment ago: its answer is still good.
+  try { const kept = JSON.parse(localStorage.getItem(key)); if (kept?.at > queue.at) queue = kept } catch { /* ask GitHub */ }
+  if (Date.now() - queue.at < QUEUE_MS) return
+  let next
+  try {
+    const res = await fetch(`https://api.github.com/repos/${repoUrl.slice(19)}/issues?state=open&labels=${QUEUE_LABEL}&sort=created&direction=asc&per_page=100`)
+    if (!res.ok) throw new Error(res.status)
+    next = { failed: false, issues: (await res.json()).filter((i) => !i.pull_request).map((i) => ({
+      number: i.number, title: i.title, url: i.html_url, created: i.created_at, kind: kindOf(i), blocked: i.issue_dependencies_summary?.blocked_by || 0 })) }
+  } catch {
+    next = { failed: true, issues: queue.issues }
+  }
+  queue = { at: Date.now(), ...next }
+  localStorage.setItem(key, JSON.stringify(queue))
 }
+// Without the issues which have a job: those are on the line, or finished.
+const waitingIssues = () => queue.issues.filter((i) => !jobs.some((j) => j.issue === i.number))
 
-// ---- Overview ---------------------------------------------------------------
+// What all jobs together teach, from factory/bin/stats through the server; null with another server.
+let stats = null
+async function loadStats() {
+  try { stats = JSON.parse(await fetchText('stats')) } catch { /* the last answer stays */ }
+  $('lessons-open').hidden = !stats
+}
 
 function verdictOf(line) {
   if (line === null) return 'pending'
@@ -537,14 +610,15 @@ function verdictOf(line) {
 }
 
 // A round's verdicts come from its files: the gate first, then each routed reviewer.
+const roundCache = new Map() // "<job>/<n>" -> verdicts of a finished round
 async function roundVerdicts(job, n) {
   const key = `${job.id}/${n}`
   if (roundCache.has(key)) return roundCache.get(key)
   const dir = `jobs/${job.id}/round-${n}/`
-  const v = { gate: verdictOf(await fetchFirst(dir + 'checks.md')), reviews: {} }
+  const v = { gate: verdictOf(await firstLine(dir + 'checks.md')), reviews: {} }
   if (v.gate === 'PASS') {
     await Promise.all(Object.keys(job.agents?.reviewers || {}).map(async (r) => {
-      v.reviews[r] = verdictOf(await fetchFirst(`${dir}review-${r}.md`))
+      v.reviews[r] = verdictOf(await firstLine(`${dir}review-${r}.md`))
     }))
   }
   const settled = v.gate === 'FAIL' || (v.gate === 'PASS' && Object.values(v.reviews).every((x) => x === 'PASS' || x === 'CHANGES'))
@@ -552,321 +626,452 @@ async function roundVerdicts(job, n) {
   return v
 }
 
-function chip(label, v, waiting, title, extra = '') {
-  const cls = ['PASS', 'CHANGES', 'FAIL'].includes(v) ? v : v === 'pending' ? (waiting ? 'wait' : '') : 'bad'
-  return `<span class="chip ${extra} ${cls}" title="${esc(title)}: ${esc(v)}">${esc(label)}</span>`
+// The points of the list under a heading of a file, shortened.
+function points(text, heading, short) {
+  const section = (text.split(new RegExp(`^## ${heading}\\s*$`, 'm'))[1] || '').split(/^## /m)[0]
+  // With numbered points, the other lists are notes ("Good to know").
+  const item = /^\d+\.\s/m.test(section) ? /^\d+\.\s+(.*)$/ : /^[-*]\s+(.*)$/
+  return section.split('\n').map((l) => l.match(item)).filter(Boolean).map((m) => {
+    const t = short(m[1]).replace(/[`*]/g, '').replace(/[.:]\s*$/, '')
+    return t.length > 130 ? `${t.slice(0, 127).trimEnd()}…` : t
+  })
 }
 
-function roundRow(job, n, v) {
-  const current = n === job.round
-  const cells = [chip('gate', v.gate, current && job.stage === 'gate', 'gate', 'gate')]
-  if (v.gate === 'PASS') {
-    for (const r of Object.keys(job.agents.reviewers)) {
-      cells.push(chip(SHORT[r] || r, v.reviews[r], current && job.stage === 'review', `${r} · ${model(job.agents.reviewers[r])}`))
-    }
+// What a job which waits still needs. Is the work itself done (the gate and every review passed, and
+// the approver only wants a person to look), or is something left to fix? `at` is its station.
+async function waitState(job, last) {
+  if (job.stage === 'needs-info') {
+    const intake = await fetchOr(`jobs/${job.id}/intake.md`, '')
+    return { at: 'intake', say: `Waits for an answer on issue #${job.issue}`, todo: points(intake, 'Questions', (t) => t.match(/^.*?\?/)?.[0] || t) }
   }
-  return `<div class="round"><span class="r">R${n}</span>${cells.join('')}</div>`
-}
-
-function elapsed(job) {
-  const end = job.ended ? new Date(job.ended) : new Date()
-  const min = Math.max(0, Math.floor((end - new Date(job.started)) / 60000))
-  return min >= 60 ? `${Math.floor(min / 60)}h${String(min % 60).padStart(2, '0')}m` : `${min}m`
-}
-
-// The example jobs keep their issue and PR numbers but have no URLs.
-const link = (url, text) =>
-  url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${text}</a>` : `<span>${text}</span>`
-
-function links(job) {
-  const out = [link(job.issue_url, `issue #${job.issue}`)]
-  if (job.pr) out.push(link(job.pr_url, `PR #${job.pr}`))
-  return out.join('')
-}
-
-// What a job in "Needs human" still needs: is the work itself done (the gate and every review
-// passed, and the approver only wants a person to look), or is something left to fix? The
-// points for the person come from the "For the human" section of decision.md.
-async function humanState(job, last) {
-  const read = async (name) => { try { return await fetchText(`jobs/${job.id}/${name}`) } catch { return '' } }
-  const decision = await read('decision.md')
-  const built = (await read('build.md')).split('\n')[0].trim()
+  const decision = await fetchOr(`jobs/${job.id}/decision.md`, '')
+  const blocked = (await firstLine(`jobs/${job.id}/build.md`)) === 'STATUS: BLOCKED'
   const reviews = last ? Object.values(last.reviews) : []
-  const passed = !!last && last.gate === 'PASS' && reviews.length > 0 && reviews.every((v) => v === 'PASS')
-  const section = decision.split(/^## For the human\s*$/m)[1] || ''
-  const todo = section.split(/^## /m)[0].split('\n')
-    .map((line) => line.match(/^(?:\d+\.|[-*])\s+(.*)$/))
-    .filter(Boolean)
-    .map((m) => {
-      const bold = m[1].match(/^\*\*(.+?)\*\*/)
-      const text = (bold ? bold[1] : m[1]).replace(/[`*]/g, '').replace(/[.:]\s*$/, '')
-      return text.length > 110 ? `${text.slice(0, 107).trimEnd()}…` : text
-    })
-  if (decision.startsWith('ESCALATE') && passed) return { done: true, todo }
-  const why = built === 'STATUS: BLOCKED' ? 'the builder is blocked'
-    : last && last.gate === 'FAIL' ? 'the checks fail'
-    : reviews.includes('CHANGES') ? 'a reviewer asked for changes'
-    : decision.startsWith('APPROVE') ? 'the merge did not go through'
-    : 'it stopped before the approval'
-  return { done: false, why, todo }
+  const todo = points(decision, 'For the human', (t) => t.match(/^\*\*(.+?)\*\*/)?.[1] || t)
+  if (decision.startsWith('ESCALATE') && last?.gate === 'PASS' && reviews.length && reviews.every((v) => v === 'PASS')) {
+    if ((await firstLine(`jobs/${job.id}/round-${job.round}/merge-checks.md`)) === 'GATE: FAIL') return { at: 'merging', say: 'Not finished: the checks before the merge fail', todo }
+    return { at: 'merging', ready: !!job.pr, say: `Built, checked and reviewed. Merge ${job.pr ? `pull request #${job.pr}` : 'it'} if you agree.`, todo }
+  }
+  const [at, why] = blocked ? ['build', 'the builder is blocked']
+    : last?.gate === 'FAIL' ? ['gate', 'the checks fail']
+    : reviews.includes('CHANGES') ? ['review', 'a reviewer asked for changes']
+    : decision.startsWith('APPROVE') ? ['merging', 'the merge did not go through']
+    : ['approve', 'it stopped before the approval']
+  return { at, say: `Not finished: ${why}`, todo }
 }
 
-function humanHint(job, state) {
-  if (!state) return ''
-  const pr = job.pr ? `PR #${job.pr}` : 'the job'
-  const head = state.done
-    ? `<div class="state ok">Built, checked and reviewed</div>`
-    : `<div class="state stop">Not finished: ${esc(state.why)}</div>`
-  const list = state.todo.length
-    ? `<div class="todo-title">${state.done ? `Your part before merging ${esc(pr)}` : 'Asked of you'}</div>
-       <ul class="todo">${state.todo.slice(0, 4).map((t) => `<li>${esc(t)}</li>`).join('')}${
-         state.todo.length > 4 ? `<li class="more">and ${state.todo.length - 4} more: open the card</li>` : ''}</ul>`
-    : `<div class="todo-title">${state.done ? `Waiting for you to merge ${esc(pr)}` : `Open the card to see what ${esc(pr)} needs`}</div>`
-  return `<div class="hint">${head}${list}</div>`
+// ---- The page --------------------------------------------------------------
+
+// Write a part of the page only when it changed, and keep the focus where it was.
+const parts = {}
+function put(id, html) {
+  if (parts[id] === html) return
+  parts[id] = html
+  const at = document.activeElement
+  const key = $(id).contains(at) ? at.dataset.key : null
+  $(id).innerHTML = html
+  if (key) $(id).querySelector(`[data-key="${CSS.escape(key)}"]`)?.focus({ preventScroll: true })
 }
 
-// The questions which intake asked the author of the issue (the "Questions" section of intake.md).
-async function infoState(job) {
-  let intake = ''
-  try { intake = await fetchText(`jobs/${job.id}/intake.md`) } catch { /* no file: no questions */ }
-  const section = (intake.split(/^## Questions\s*$/m)[1] || '').split(/^## /m)[0]
-  const todo = section.split('\n')
-    .map((line) => line.match(/^(?:\d+\.|[-*])\s+(.*)$/))
-    .filter(Boolean)
-    .map((m) => {
-      const text = m[1].replace(/[`*]/g, '')
-      const first = text.match(/^.*?\?/)
-      const short = first ? first[0] : text
-      return short.length > 90 ? `${short.slice(0, 87).trimEnd()}…` : short
-    })
-  return { todo }
+// The title without "[K8.0]": every job of this factory is for the branch in the top bar.
+const plain = (title) => branch && title.startsWith(`[${branch}] `) ? title.slice(branch.length + 3) : title
+const num = (job) => job.id.split('-')[0]
+const link = (url, text) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${text}</a>` : `<span>${text}</span>`
+
+function minutes(job) {
+  const end = job.ended ? new Date(job.ended) : new Date()
+  return Math.max(0, Math.floor((end - new Date(job.started)) / 60000))
+}
+function elapsed(job) {
+  const min = minutes(job)
+  if (min >= 48 * 60) return `${Math.round(min / 1440)} days`
+  return min >= 60 ? `${Math.floor(min / 60)} h ${String(min % 60).padStart(2, '0')}` : `${min} min`
 }
 
-function infoHint(job, state) {
-  const list = state.todo.length
-    ? `<div class="todo-title">Asked on issue #${esc(job.issue)}</div>
-       <ol class="todo">${state.todo.slice(0, 4).map((t) => `<li>${esc(t)}</li>`).join('')}${
-         state.todo.length > 4 ? `<li class="more">and ${state.todo.length - 4} more: open the card</li>` : ''}</ol>`
-    : `<div class="todo-title">Open the card to read the questions</div>`
-  return `<div class="hint"><div class="state ask">Waiting for an answer on the issue</div>${list}</div>`
+const MARKS = { PASS: ['good', '✓', 'passed'], CHANGES: ['bad', '!', 'asks for changes'], FAIL: ['bad', '✕', 'failed'], invalid: ['bad', '?', 'has no readable verdict'] }
+const REVIEWERS = { code: 'Code', ux: 'UX', ui: 'UI', security: 'Security' }
+function mark(name, v, runs, title = name) {
+  const [cls, sign, word] = MARKS[v] || (runs ? ['run', '●', 'is busy'] : ['idle', '·', 'has not started'])
+  return `<span class="v ${cls}" role="img" aria-label="${esc(name)} ${word}" title="${esc(title)} ${word}"><i>${sign}</i>${esc(name)}</span>`
+}
+function roundRow(job, n, v) {
+  const now = n === job.round
+  const reviewers = v.gate === 'PASS' ? Object.entries(job.agents?.reviewers || {}) : []
+  return `<div class="round"><span class="r">Round ${n}</span>${mark('Checks', v.gate, now && job.stage === 'gate')}${
+    reviewers.map(([r, m]) => mark(REVIEWERS[r] || r, v.reviews[r], now && job.stage === 'review', `${REVIEWERS[r] || r} (${model(m)})`)).join('')}</div>`
 }
 
-function jobName(job) {
-  const [num, ...slug] = job.id.split('-')
-  return { num, slug: slug.join('-') }
+const span = (min) => min >= 48 * 60 ? `${Math.round(min / 1440)} days` : min >= 60 ? `${Math.floor(min / 60)} h ${String(Math.round(min) % 60).padStart(2, '0')}` : `${Math.max(1, Math.round(min))} min`
+// How long a job is at its station, and whether that is much longer than other jobs were there.
+function stay(job) {
+  const at = job.moves?.at(-1)?.at
+  if (!at) return null
+  const min = Math.max(0, (Date.now() - new Date(at)) / 6e4)
+  const usual = stats?.usual[job.stage]
+  return { min, usual, slow: !!usual && !isHeld(job) && min > usual.slow }
 }
 
-function metaOf(job) {
+const isHeld = (job) => job.stage === 'spec' && !!job.blocked_by
+
+// Bug, feature or task: the type of the issue on GitHub, or else its label. Only open issues are known here.
+const KINDS = { bug: 'Bug', feature: 'Feature', enhance: 'Feature', enhancement: 'Feature', task: 'Task' }
+const kindOf = (issue) => [issue.type?.name, ...issue.labels.map((l) => l.name)].map((n) => KINDS[String(n).toLowerCase()]).find(Boolean) || ''
+const tag = (text, cls) => text ? `<span class="tag ${cls}">${esc(text)}</span>` : ''
+const station = (icon, label, who, index, { count = '', cls = '', show = '' }) => `<li class="station ${index % 2 ? 'down' : 'up'} ${cls}">
+  <div class="box"><svg viewBox="0 0 16 16" aria-hidden="true">${ICONS[icon]}</svg><div class="name">${label}</div><div class="who">${esc(who)}</div>${
+  count ? `<span class="count nums">${count}</span>` : ''}</div>${show ? `<div class="show">${show}</div>` : ''}</li>`
+
+const DOING = { intake: 'Sorting', spec: 'Planning', build: 'Building', gate: 'Checking', review: 'Reviewing', approve: 'Deciding', merging: 'Merging' }
+function card({ job, state }) {
+  const you = job.stage === 'needs-human'
+  const held = isHeld(job)
+  const here = stay(job)
+  const word = you ? 'Needs you' : job.stage === 'needs-info' ? 'Asked the author' : held ? `Waits for ${job.blocked_by}` : DOING[job.stage]
   const risk = job.intake?.risk
-  return [
-    risk ? `<span class="risk-${esc(risk)}">${esc(risk)}</span>` : '',
-    `<span>$${Number(job.cost_usd).toFixed(2)}</span>`,
-    `<span>${elapsed(job)}</span>`,
-  ].join('')
+  const kind = queue.issues.find((i) => i.number === job.issue)?.kind
+  // One button on the card, the next step; the others are in the list below the board.
+  const act = !you ? '' : canAct && state?.ready ? actButton(job, 'merge', 'Merge', 'main')
+    : `<button class="act" data-job="${esc(job.id)}" data-open="decision.md" data-key="d${esc(job.id)}">Read the decision</button>`
+  return `<div class="card ${you ? 'you' : held || state ? 'held' : here?.slow ? 'slow' : ''}" style="view-transition-name: job-${esc(num(job))}">
+    <div class="top-line nums"><span>${esc(num(job))}</span><span>${here ? span(here.min) : elapsed(job)}</span></div>
+    <button class="t" data-job="${esc(job.id)}" data-key="b${esc(job.id)}">${esc(plain(job.title))}</button>
+    <div class="tags">${tag(word, `state ${state || held ? '' : 'run'}`)}${job.round > 1 ? tag(`Round ${job.round}`, 'state') : ''}${kind ? tag(kind, kind.toLowerCase()) : ''}${risk ? tag(`${capital(risk)} risk`, risk) : ''}</div>${act}</div>`
 }
 
-// A job which waits: on you (a pull request to look at) or on the author of the issue.
-function attentionCard(job, rounds, state) {
-  const human = job.stage === 'needs-human'
-  const { num, slug } = jobName(job)
-  const cls = human ? (state.done ? '' : 'stop') : 'info'
-  const flag = human ? '<span class="flag">your call</span>' : '<span class="flag wait">asked author</span>'
-  return `
-    <article class="acard ${cls}" data-job="${esc(job.id)}" tabindex="0">
-      <div class="a-top">
-        <span class="num">${esc(num)} · ${esc(slug)}</span>
-        ${flag}
-        <div class="meta">${metaOf(job)}</div>
-      </div>
-      <h3 class="a-title">${esc(job.title)}</h3>
-      ${human ? humanHint(job, state) : infoHint(job, state)}
-      <div class="a-foot">
-        <div class="links">${links(job)}</div>
-        ${rounds.length ? `<div class="rounds">${rounds.join('')}</div>` : ''}
-      </div>
-    </article>`
+// What a station shows when no job is there: something of the last jobs, never an invented example.
+const GITHUB = 'M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z'
+const mergedJobs = () => jobs.filter((j) => j.stage === 'merged').sort((a, b) => String(b.ended || '').localeCompare(String(a.ended || '')))
+const decisions = new Map() // "<job>" -> the first line of its decision.md
+async function lastDecision() {
+  const last = mergedJobs()[0]
+  if (last && !decisions.has(last.id)) decisions.set(last.id, await firstLine(`jobs/${last.id}/decision.md`))
+}
+const bar = (part) => `<span class="bar"><i style="width: ${Math.round(100 * part)}%"></i></span>`
+function spark(days) {
+  const from = new Date(); from.setHours(0, 0, 0, 0); from.setDate(from.getDate() - days + 1)
+  const n = Array(days).fill(0)
+  for (const j of mergedJobs()) {
+    const at = Math.floor((new Date(j.ended) - from) / 864e5)
+    if (at >= 0 && at < days) n[at]++
+  }
+  const top = Math.max(1, ...n)
+  return { week: n.slice(-7).reduce((a, b) => a + b, 0), svg: `<svg class="spark" viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true"><path d="M${
+    n.map((v, i) => `${(100 * i / (days - 1)).toFixed(1)} ${(41 - 38 * v / top).toFixed(1)}`).join('L')}"/></svg>` }
+}
+const PICTURES = {
+  queue: () => `<div class="pic mid"><svg class="mark" viewBox="0 0 16 16" aria-hidden="true"><path d="${GITHUB}"/></svg>${queue.failed ? 'No answer now' : 'No issue waits'}</div>`,
+  intake: () => {
+    const last = jobs.filter((j) => j.intake).sort((a, b) => b.id.localeCompare(a.id)).slice(0, 3)
+    return last.length ? `<div class="pic pane sorted">${last.map((j) => `<button data-job="${esc(j.id)}" data-key="i${esc(j.id)}"><b class="nums">${esc(num(j))}</b><span>${esc(plain(j.title))}</span>${
+      j.stage === 'rejected' ? '<em class="chip none">REJECTED</em>' : `<em class="chip ${esc(j.intake.risk || 'none')}">${esc(String(j.intake.risk || '?').toUpperCase())}</em>`}</button>`).join('')}</div>` : ''
+  },
+  spec: (last) => last && `<div class="pic pane page-pic"><b>${esc(plain(last.title))}</b><i></i><i></i><i></i></div>`,
+  build: () => stats?.code ? `<div class="pic pane diff">${stats.code.lines.map((l) => `<i>+ ${esc(l)}</i>`).join('')}<small>${esc(stats.code.job.split('-')[0])}, ${esc(stats.code.file)}</small></div>` : '',
+  gate: (last) => last && `<div class="pic ticks">${['code style', 'static analysis', 'PHP tests', 'JavaScript tests'].map((t) => `<span>${t}</span>`).join('')}</div>`,
+  review: (last) => last && `<div class="pic ticks">${Object.entries(last.reviews || {}).map(([r, v]) => `<span class="${v === 'PASS' ? '' : 'not'}">${esc(REVIEWERS[r] || r)}</span>`).join('')}</div>`,
+  approve: (last) => {
+    const said = last && decisions.get(last.id)
+    return said ? `<div class="pic mid"><span class="big">${esc(num(last))}</span><br>${said.startsWith('APPROVE') ? '<span class="tick">approved by the factory</span>' : 'was for you to decide'}</div>` : ''
+  },
+  merging: (last) => last && `<div class="pic"><span class="big">${esc(version || branch)}</span>${bar(mergedJobs().length / jobs.length)}<span class="tick">${last.pr ? link(last.pr_url, `#${last.pr}`) : esc(num(last))} merged</span></div>`,
 }
 
-// A job which runs: its place in the pipeline and the verdicts of its rounds.
-function workRow(job, rounds) {
-  const { num, slug } = jobName(job)
-  const at = STEPS.findIndex((s) => s.stage === job.stage)
-  const steps = STEPS.map((s, i) =>
-    `<li class="${i < at ? 'was' : i === at ? 'now' : ''}"${i === at ? ' aria-current="step"' : ''}>${esc(s.label)}</li>`).join('')
-  return `
-    <article class="wrow" data-job="${esc(job.id)}" tabindex="0">
-      <div>
-        <div class="w-top"><span class="pulse" aria-label="running"></span><span class="num">${esc(num)} · ${esc(slug)}</span></div>
-        <h3>${esc(job.title)}</h3>
-        <div class="links">${links(job)}</div>
-      </div>
-      <div class="w-steps">
-        <ol class="steps">${steps}</ol>
-        ${rounds.length ? `<div class="rounds">${rounds.join('')}</div>` : ''}
-      </div>
-      <div class="meta">${metaOf(job)}</div>
-    </article>`
+const age = (date) => {
+  const days = Math.floor((Date.now() - new Date(date)) / 864e5)
+  return days < 1 ? 'opened today' : `opened ${plural(days, 'day')} ago`
+}
+const blockedBy = (i) => i.blocked ? `blocked by ${plural(i.blocked, 'issue')}` : ''
+
+const queueCards = (issues) => issues.slice(0, 2).map((i) => `<div class="card held">
+      <div class="top-line nums"><span>#${i.number}</span><span>${esc(age(i.created).replace('opened ', ''))}</span></div>
+      <a class="t" href="${esc(i.url)}" target="_blank" rel="noopener" data-key="q${i.number}">${esc(plain(i.title))}</a>
+      <div class="tags">${i.kind ? tag(i.kind, i.kind.toLowerCase()) : ''}${i.blocked ? tag('Blocked', 'state') : ''}</div></div>`).join('')
+  + (issues.length > 2 ? `<a class="rest" href="#waiting">and ${issues.length - 2} more</a>` : '')
+
+// A job which is sent back goes round: build, checks, review, and the builder again.
+function drawLoop(open) {
+  if (!stats?.first.built) return put('loop', '')
+  const { first, back, checks } = stats
+  const gate = back.find((b) => b.who === 'checks') || { rounds: 0, jobs: [] }
+  const reviewers = back.filter((b) => b.who !== 'checks' && b.rounds)
+  const again = open.filter((o) => o.job.round > 1 && ['build', 'gate', 'review'].includes(o.job.stage))
+  const STEP = { cypress: 'the browser tests', phpunit: 'the PHP tests', phpcs: 'the coding standard', psalm: 'the static analysis' }
+  put('loop', `<svg viewBox="0 0 1000 540" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="500" cy="290" rx="235" ry="135"/><path d="M500 90V130M760 385L800 420M240 385L200 420"/></svg>
+    <div class="heart" style="--x: 50%; --y: 53%"><p>Repair loop</p><h2>Sent back until it is right</h2><p>${maxRounds ? `at most ${maxRounds} rounds` : ''}</p></div>
+    <div class="node" style="--x: 50%; --y: 29%"><b>Build</b><span>write it, or repair it</span></div>
+    <div class="pane" style="--x: 50%; --y: 11%"><b>${first.passed} of ${first.built}</b> jobs right the first time${bar(first.passed / first.built)}${
+      again.length ? `<div class="back">${again.map(({ job }) => `<button class="act" data-job="${esc(job.id)}" data-key="l${esc(job.id)}">${esc(num(job))}, round ${job.round}</button>`).join('')}</div>` : ''}</div>
+    <span class="turn" aria-hidden="true" style="--x: 69.5%; --y: 41.5%; --r: 48deg">→</span>
+    <div class="node" style="--x: 71%; --y: 65%"><b>Checks</b><span>a script tests it</span></div>
+    <div class="pane" style="--x: 83%; --y: 86%"><b>${gate.jobs.length} of ${gate.rounds}</b> rounds sent back${bar(gate.jobs.length / (gate.rounds || 1))}${
+      checks[0] ? `mostly by ${esc(STEP[checks[0].step] || checks[0].step)}` : ''}</div>
+    <span class="turn" aria-hidden="true" style="--x: 50%; --y: 78.7%; --r: 180deg">→</span>
+    <div class="node" style="--x: 29%; --y: 65%"><b>Review</b><span>read it with fresh eyes</span></div>
+    <div class="pane" style="--x: 17%; --y: 86%">${reviewers.slice(0, 4).map((r) => `<div class="share"><b>${esc(REVIEWERS[r.who] || r.who)}</b>${bar(r.jobs.length / r.rounds)}<span class="nums">${r.jobs.length} of ${r.rounds}</span></div>`).join('')}</div>
+    <span class="turn" aria-hidden="true" style="--x: 30.5%; --y: 41.5%; --r: -48deg">→</span>`)
+}
+function queueList(issues) {
+  if (!issues.length) return ''
+  return `<article class="job wait" id="waiting"><h2>${plural(issues.length, 'issue waits', 'issues wait')} to start</h2>
+    ${queue.failed ? '<p class="soft">GitHub gives no answer now. This is the last list it gave.</p>' : ''}
+    <ul class="issues">${issues.map((i) => `<li>${link(i.url, `#${i.number}`)}<span class="t">${esc(plain(i.title))}</span>
+      <span class="soft">${esc([blockedBy(i), age(i.created)].filter(Boolean).join(', '))}</span>
+      <button class="act" data-copy="/factory run ${i.number}" data-key="w${i.number}" aria-label="Copy the command which builds issue ${i.number}">Copy command</button></li>`).join('')}</ul></article>`
 }
 
-// A finished job: one row of the table.
-function doneRow(job) {
-  const { num } = jobName(job)
-  const merged = job.stage === 'merged'
+const DOES = { intake: 'Intake reads the issue', spec: 'The spec is being written', build: 'The builder is at work', gate: 'The checks run', review: 'The reviewers read it', approve: 'The approver decides', merging: 'It is being merged' }
+
+const actButton = (job, action, label, cls = '') =>
+  `<button class="act ${cls}" data-act="${action}" data-for="${esc(job.id)}" data-key="${action}${esc(job.id)}">${label}</button>`
+function cardActs(job, state) {
+  const outside = (url, text, cls = '') => url ? `<a class="act ${cls}" href="${esc(url)}" target="_blank" rel="noopener">${text}</a>` : ''
+  const reject = canAct ? actButton(job, 'reject', 'Reject') : ''
+  if (job.stage === 'needs-info') return outside(job.issue_url, 'Open the issue') + reject
+  if (job.stage !== 'needs-human') return ''
+  const merge = canAct && state.ready
+  return (merge ? actButton(job, 'merge', 'Merge', 'main') : '') + outside(job.pr_url, 'Open the pull request', merge ? '' : 'main')
+    + `<button class="act" data-job="${esc(job.id)}" data-open="decision.md" data-key="d${esc(job.id)}">Read the decision</button>`
+    + (canAct ? actButton(job, 'feedback', 'Give feedback')
+      : `<button class="act" data-copy="/factory feedback on #${job.issue}: " data-key="c${esc(job.id)}">Copy the feedback command</button>`) + reject
+}
+
+function openJob({ job, state, rounds }) {
+  const you = job.stage === 'needs-human'
+  const here = stay(job)
+  const time = !here || isHeld(job) ? '' : here.slow ? ` for ${span(here.min)}. Usually this takes ${span(here.usual.median)}: is Claude still running?`
+    : `, for ${span(here.min)}${here.usual ? ` now (usually ${span(here.usual.median)})` : ''}`
+  const say = state ? (here ? `${state.say.replace(/\.$/, '')}. Waiting for ${span(here.min)}.` : state.say) : isHeld(job) ? `Waits until ${job.blocked_by} is closed` : DOES[job.stage] + time
+  const todo = state?.todo || []
   const risk = job.intake?.risk
-  const ended = job.ended ? new Date(job.ended) : null
-  const valid = ended && !isNaN(ended)
-  const day = valid
-    ? ended.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
-      + ', ' + ended.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit', hour12: false })
-    : ''
-  const full = valid ? ended.toLocaleString(undefined, { hour12: false }) : ''
-  return `
-    <tr class="${esc(job.stage)}" data-job="${esc(job.id)}" tabindex="0">
-      <td class="job"><span class="num">${esc(num)}</span><span class="t">${esc(job.title)}</span></td>
-      <td><span class="flag ${merged ? 'ok' : 'off'}">${merged ? 'merged' : 'rejected'}</span></td>
-      <td><div class="links">${links(job)}</div></td>
-      <td class="opt">${risk ? `<span class="risk-${esc(risk)}">${esc(risk)}</span>` : ''}</td>
-      <td class="n opt">${job.round || '–'}</td>
-      <td class="n">$${Number(job.cost_usd).toFixed(2)}</td>
-      <td class="n opt">${elapsed(job)}</td>
-      <td class="n opt" title="${esc(full)}">${esc(day)}</td>
-    </tr>`
+  return `<article class="job ${you ? 'you' : ''}">
+    <div>
+      <h2><button data-job="${esc(job.id)}" data-key="o${esc(job.id)}">${esc(num(job))} ${esc(plain(job.title))}</button></h2>
+      <div class="facts nums">${link(job.issue_url, `Issue #${job.issue}`)}${job.pr ? link(job.pr_url, `Pull request #${job.pr}`) : ''}${
+        risk ? `<span class="${esc(risk)}">${esc(capital(risk))} risk</span>` : ''}<span>${money(job.cost_usd)}</span><span>${elapsed(job)}</span></div>
+      <div class="acts">${cardActs(job, state)}</div>
+    </div>
+    <div>
+      <p class="say ${!state && here?.slow ? 'slow' : ''}">${esc(say)}</p>
+      ${todo.length ? `<ul>${todo.slice(0, 5).map((t) => `<li>${esc(t)}</li>`).join('')}${todo.length > 5 ? `<li class="soft">and ${todo.length - 5} more in the file</li>` : ''}</ul>` : ''}
+      ${rounds.length ? `<div class="rounds">${rounds.join('')}</div>` : ''}
+    </div>
+  </article>`
 }
 
-function tile(label, value, sub, tone) {
-  const zero = value === 0 ? 'zero' : ''
-  return `
-    <div class="tile ${zero}"${tone ? ` style="--tone: var(--${tone})"` : ''}>
-      <div class="k">${esc(label)}</div><div class="v">${esc(value)}</div><div class="s">${esc(sub)}</div>
-    </div>`
+function headline(open, issues) {
+  const count = (test) => open.filter((o) => test(o.job)).length
+  const you = count((j) => j.stage === 'needs-human')
+  const asked = count((j) => j.stage === 'needs-info')
+  const held = count(isHeld)
+  const work = open.length - you - asked - held
+  const merged = jobs.filter((j) => j.stage === 'merged').length
+  const cost = jobs.reduce((sum, j) => sum + Number(j.cost_usd || 0), 0)
+  const text = you ? `${plural(you, 'job needs', 'jobs need')} you${work ? `, ${work} at work` : ''}`
+    : work ? `${plural(work, 'job')} at work`
+    : open.length ? `${plural(open.length, 'job is', 'jobs are')} waiting`
+    : issues.length ? `${plural(issues.length, 'issue waits', 'issues wait')} to start` : ''
+  const rest = [asked && `${plural(asked, 'job waits', 'jobs wait')} for an answer of the author.`,
+    held && `${plural(held, 'job waits', 'jobs wait')} for another issue.`,
+    open.length && issues.length && `${plural(issues.length, 'issue waits', 'issues wait')} to start.`,
+    !open.length && issues.length && 'Start with <button class="cmd" data-copy="/factory run" data-key="run">/factory run</button>.<br>',
+    !open.length && !issues.length && 'Give an issue the label factory and start it with <button class="cmd" data-copy="/factory run" data-key="run">/factory run</button>.<br>']
+  put('now', `${text ? `<h1>${text}</h1>` : ''}<p>${rest.filter(Boolean).join(' ')}
+    <b>${merged}</b> of ${jobs.length} jobs merged, for <b>${money(cost)}</b> at API prices.</p>`)
+  document.title = `${you ? `(${you}) ` : ''}Kunena factory`
 }
 
-const section = (title, count, sub, body) => `
-  <section>
-    <div class="sec-head"><h2>${esc(title)}</h2><span class="count">${count}</span><span class="sub">${sub}</span></div>
-    ${body}
-  </section>`
+// The finished jobs which match the search and the risk, in the chosen order.
+function finishedJobs() {
+  const q = filter.q.trim().toLowerCase().replace(/^#/, '')
+  const by = {
+    ended: (a, b) => String(b.ended || '').localeCompare(String(a.ended || '')) || b.id.localeCompare(a.id),
+    cost: (a, b) => b.cost_usd - a.cost_usd,
+    time: (a, b) => minutes(b) - minutes(a),
+    round: (a, b) => b.round - a.round || b.cost_usd - a.cost_usd,
+  }[filter.sort]
+  return jobs.filter((j) => FINISHED.includes(j.stage)
+    && (!q || `${j.id} ${j.issue} ${j.pr || ''} ${j.title}`.toLowerCase().includes(q))
+    && (!filter.risk || j.intake?.risk === filter.risk)).sort(by)
+}
+const shownJobs = () => finishedJobs().filter((j) => !filter.result || j.stage === filter.result)
 
-async function render() {
-  const problems = []
-  const attention = []
-  const work = []
-  const done = []
-  for (const job of jobs) {
-    if (!STAGES.has(job.stage)) { problems.push(`Job ${job.id} has unknown stage "${job.stage}"`); continue }
-    if (job.stage === 'merged' || job.stage === 'rejected') { done.push(job); continue }
-    const rounds = []
-    let last = null
-    for (let n = 1; n <= job.round; n++) {
-      last = await roundVerdicts(job, n)
-      rounds.push(roundRow(job, n, last))
+function drawFinished() {
+  const all = finishedJobs()
+  const rows = shownJobs()
+  put('pick', [['', 'All'], ['merged', 'Merged'], ['rejected', 'Rejected'], ['done', 'Done']].map(([value, label]) =>
+    `<button data-result="${value}" data-key="r${value}" aria-pressed="${filter.result === value}"${
+      value === 'done' ? ' title="Solved without a pull request of the factory"' : ''}>${label} <span class="nums">${
+      value ? all.filter((j) => j.stage === value).length : all.length}</span></button>`).join(''))
+  if (!rows.length) {
+    return put('list', `<p class="nothing">${jobs.some((j) => FINISHED.includes(j.stage))
+      ? 'No finished job matches. <button class="act" id="clear">Clear the search</button>' : 'No job is finished yet.'}</p>`)
+  }
+  const dayOf = (j) => j.ended ? new Date(j.ended).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : 'Without a date'
+  const days = new Map()
+  for (const j of rows) {
+    const d = days.get(dayOf(j)) || { n: 0, cost: 0 }
+    days.set(dayOf(j), { n: d.n + 1, cost: d.cost + Number(j.cost_usd || 0) })
+  }
+  const byDay = filter.sort === 'ended'
+  let day = null
+  const body = rows.slice(0, filter.shown).map((j) => {
+    let head = ''
+    if (byDay && dayOf(j) !== day) {
+      day = dayOf(j)
+      head = `<tr class="day"><th colspan="10" scope="rowgroup">${esc(day)}<span class="nums">${plural(days.get(day).n, 'job')}, ${money(days.get(day).cost)}</span></th></tr>`
     }
-    if (job.stage === 'needs-human') attention.push([job, attentionCard(job, rounds, await humanState(job, last))])
-    else if (job.stage === 'needs-info') attention.push([job, attentionCard(job, rounds, await infoState(job))])
-    else work.push(workRow(job, rounds))
-  }
-  // Your pull requests first, then the questions to authors; the newest job first in each.
-  attention.sort(([a], [b]) =>
-    (a.stage === 'needs-human' ? 0 : 1) - (b.stage === 'needs-human' ? 0 : 1) || b.id.localeCompare(a.id))
-  done.sort((a, b) => String(b.ended || '').localeCompare(String(a.ended || '')) || b.id.localeCompare(a.id))
-
-  const count = (stage) => jobs.filter((j) => j.stage === stage).length
-  const merged = count('merged')
-  const cost = jobs.reduce((sum, j) => sum + Number(j.cost_usd), 0)
-  const tiles = `
-    <section class="tiles" aria-label="Numbers">
-      ${tile('Running', work.length, work.length ? 'agents at work' : 'nothing runs now', 'active')}
-      ${tile('Waiting for you', count('needs-human'), 'pull requests to look at', 'human')}
-      ${tile('Asked the author', count('needs-info'), 'questions on the issue', 'changes')}
-      ${tile('Merged', merged, `of ${jobs.length} jobs`, 'merged')}
-      ${tile('Rejected', count('rejected'), 'not built', 'muted')}
-      ${tile('Cost', `$${cost.toFixed(2)}`, merged ? `API-equivalent · $${(cost / merged).toFixed(2)} per merge` : 'API-equivalent')}
-    </section>`
-
-  const pipe = `<ol class="pipe">${STEPS.map((s) => {
-    const here = count(s.stage)
-    return `<li class="${here ? 'busy' : ''}">
-      <div class="name">${esc(s.label)}${here ? `<span class="here">${here}</span>` : ''}</div>
-      <div class="who">${esc(s.who.replace(/\{(\w+)\}/g, (_, name) => model(name)))}</div></li>`
-  }).join('')}</ol>`
-
-  const html = tiles
-    + section('Waiting', attention.length, 'merge the pull request to approve it, or answer with <code>/factory &lt;feedback&gt;</code>',
-      attention.length ? `<div class="attention">${attention.map(([, c]) => c).join('')}</div>`
-        : '<div class="none">Nothing waits for you or for an author.</div>')
-    + section('In progress', work.length, 'the pipeline, and the jobs which are in it now',
-      `${pipe}<div class="work" style="margin-top: 10px">${work.reverse().join('')
-        || '<div class="none">Nothing is running. Start with <code>/factory run</code>.</div>'}</div>`)
-    + section('Finished', done.length, 'merged and rejected jobs, the newest first',
-      done.length ? `<div class="tablewrap"><table class="jobs">
-        <thead><tr><th>Job</th><th>Result</th><th>Links</th><th class="opt">Risk</th><th class="n opt">Rounds</th>
-          <th class="n">Cost</th><th class="n opt">Time</th><th class="n opt">Ended</th></tr></thead>
-        <tbody>${done.map(doneRow).join('')}</tbody></table></div>`
-        : '<div class="none">No job is finished yet.</div>')
-  const banner = problems.map((p) => `<div class="banner">${esc(p)}</div>`).join('')
-  if (html + banner !== lastRender) {
-    lastRender = html + banner
-    $('board').innerHTML = html
-    $('banner').innerHTML = banner
-  }
+    const ended = j.ended ? new Date(j.ended) : null
+    const when = !ended ? '' : byDay ? ended.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : ended.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
+    const risk = j.intake?.risk || ''
+    return `${head}<tr data-job="${esc(j.id)}">
+      <td>${esc(num(j))}</td>
+      <td class="t"><button data-job="${esc(j.id)}" data-key="h${esc(j.id)}">${esc(plain(j.title))}</button></td>
+      <td><span class="flag ${j.stage === 'rejected' ? '' : 'good'}">${capital(j.stage)}</span></td>
+      <td class="links">${link(j.issue_url, `#${j.issue}`)}</td>
+      <td class="links">${j.pr ? link(j.pr_url, `PR #${j.pr}`) : ''}</td>
+      <td class="opt ${esc(risk)}">${risk ? `${esc(capital(risk))} risk` : ''}</td>
+      <td class="n opt">${j.round ? plural(j.round, 'round') : ''}</td>
+      <td class="n opt">${elapsed(j)}</td>
+      <td class="n late">${money(j.cost_usd)}</td>
+      <td class="n late" title="${esc(ended ? `Ended ${ended.toLocaleString()}` : '')}">${esc(when)}</td></tr>`
+  }).join('')
+  const left = rows.length - filter.shown
+  put('list', `<table class="jobs">${body}</table>${left > 0 ? `<button class="act more" id="more" data-key="more">Show ${Math.min(PAGE, left)} more of ${left}</button>` : ''}`)
 }
 
-async function poll() {
-  const status = $('status')
+let stations = null
+async function render() {
+  const open = await Promise.all(jobs.filter((j) => !FINISHED.includes(j.stage)).map(async (job) => {
+    const verdicts = await Promise.all(Array.from({ length: job.round }, (_, n) => roundVerdicts(job, n + 1)))
+    const waits = job.stage === 'needs-human' || job.stage === 'needs-info'
+    const state = waits ? await waitState(job, verdicts.at(-1)) : null
+    return { job, state, at: state ? state.at : job.stage, rounds: verdicts.map((v, n) => roundRow(job, n + 1, v)) }
+  }))
+  // Yours first, then the work, then the questions to authors; the newest job first in each.
+  const rank = (o) => o.job.stage === 'needs-human' ? 0 : o.job.stage === 'needs-info' ? 2 : 1
+  open.sort((a, b) => rank(a) - rank(b) || b.job.id.localeCompare(a.job.id))
+  const issues = waitingIssues()
+  await lastDecision()
+  const last = mergedJobs()[0]
+  const done = spark(45)
+  const line = station('queue', 'Waiting', queue.failed ? 'no answer' : 'on GitHub', 0, { count: issues.length, cls: issues.length ? 'busy' : '', show: queueCards(issues) || PICTURES.queue() })
+    + STEPS.map((s, n) => {
+      const here = open.filter((o) => o.at === s.stage)
+      return station(s.stage, s.label, s.who.replace(/\{(\w+)\}/g, (_, name) => model(name)), n + 1, {
+        count: here.length > 1 ? here.length : '', show: here.map(card).join('') || PICTURES[s.stage](last) || '',
+        cls: here.some((o) => o.job.stage === 'needs-human') ? 'busy yours' : here.length ? 'busy' : '' })
+    }).join('')
+    + station('done', 'Done', branch ? `in ${branch}` : 'merged', 8, { show: last ? `<div class="pic" style="width: 100%">${done.svg}<span class="tick"><b>${mergedJobs().length}</b> merged, ${done.week} this week</span></div>` : '' })
+  const draw = () => {
+    put('line', line)
+    put('open', open.map(openJob).join('') + queueList(issues))
+    drawLoop(open)
+    headline(open, issues)
+    drawFinished()
+  }
+  // A card which goes to another station is seen going there.
+  const where = JSON.stringify(open.map((o) => [o.job.id, o.at]).sort())
+  const moved = stations !== null && stations !== where
+  stations = where
+  if (moved && document.startViewTransition && !document.hidden && !$('panel').open && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const transition = document.startViewTransition(draw)
+    transition.ready.catch(() => {}) // skipped: the page is drawn all the same
+    await transition.updateCallbackDone
+  } else draw()
+  tellNew(open)
+}
+
+// ---- Messages of the browser, and the theme --------------------------------
+
+let waiting = null
+let notify = localStorage.getItem('factory-notify') === '1'
+// The browser pane of an app refuses notifications without a question: then the server of the
+// dashboard shows one of Windows.
+let serverNotifies = false
+const browserNotifies = () => globalThis.Notification?.permission === 'granted'
+async function notifyByServer(job) {
   try {
-    jobs = await loadJobs()
-    await render()
-    if (openJobId) await refreshDrawer()
-    status.className = 'status'
-    status.innerHTML = `<span class="dot"></span>jobs/ · ${new Date().toLocaleTimeString()}`
-  } catch (err) {
-    status.className = 'status error'
-    status.innerHTML = `<span class="dot"></span>${esc(err.message)}`
+    const res = await fetch('notify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ job }) })
+    return (await res.json()).ok
+  } catch { return false }
+}
+function tellNew(open) {
+  const now = new Map(open.filter((o) => o.job.stage === 'needs-human').map((o) => [o.job.id, o]))
+  if (waiting && notify) {
+    for (const [id, { job, state }] of now) {
+      if (waiting.has(id)) continue
+      if (!browserNotifies()) {
+        if (serverNotifies) notifyByServer(id)
+        continue
+      }
+      const n = new Notification(`Job ${num(job)} needs you`, { body: `${plain(job.title)}\n${state.say}`, tag: id })
+      n.onclick = () => { window.focus(); openPanel(id, 'decision.md') }
+    }
   }
+  waiting = now
+}
+function showNotify() {
+  $('notify').setAttribute('aria-pressed', notify)
+  $('notify').textContent = notify ? 'Notifications on' : 'Notify me'
+}
+$('notify').onclick = async () => {
+  if (notify) notify = false
+  else {
+    notify = globalThis.Notification ? await Notification.requestPermission() === 'granted' : false
+    if (notify) new Notification('Kunena factory', { body: 'Notifications are on. You hear from me when a job needs you.', tag: 'on' })
+    else if (serverNotifies) notify = await notifyByServer('')
+    if (!notify) toast(serverNotifies ? 'Windows did not show the notification' : 'The browser does not allow notifications for this page')
+  }
+  localStorage.setItem('factory-notify', notify ? '1' : '0')
+  showNotify()
 }
 
-// factory/bin/job writes each jobs/<id>/job.json.
-async function loadJobs() {
-  let listing
-  try { listing = await fetchText('jobs/') } catch { return [] }
-  const doc = new DOMParser().parseFromString(listing, 'text/html')
-  const ids = [...doc.querySelectorAll('a')]
-    .map((a) => decodeURIComponent(a.getAttribute('href')))
-    .filter((h) => h.endsWith('/'))
-    .map((h) => h.slice(0, -1))
-    .sort()
-  return Promise.all(ids.map(async (id) => JSON.parse(await fetchText(`jobs/${id}/job.json`))))
+const THEMES = ['dark', 'light', 'system']
+function showTheme() { $('theme').textContent = `Theme: ${document.documentElement.dataset.theme}` }
+$('theme').onclick = () => {
+  const root = document.documentElement
+  root.dataset.theme = THEMES[(THEMES.indexOf(root.dataset.theme) + 1) % THEMES.length]
+  localStorage.setItem('factory-theme', root.dataset.theme)
+  showTheme()
 }
 
-// ---- Drawer --------------------------------------------------------------
+let toastTimer
+function toast(text) {
+  $('toast').textContent = text
+  $('toast').hidePopover() // shown again, so that it is above the panel too
+  $('toast').showPopover()
+  clearTimeout(toastTimer)
+  toastTimer = setTimeout(() => $('toast').hidePopover(), 2200)
+}
+
+// ---- One job ---------------------------------------------------------------
 
 // python -m http.server serves an HTML index for directories; read its links.
 async function listFiles(dir) {
   const doc = new DOMParser().parseFromString(await fetchText(dir), 'text/html')
   const hrefs = [...doc.querySelectorAll('a')].map((a) => decodeURIComponent(a.getAttribute('href')))
-  const out = []
-  for (const h of hrefs) {
-    if (h.endsWith('/')) out.push(...(await listFiles(dir + h)).map((f) => h + f))
-    else if (h.endsWith('.md')) out.push(h)
-  }
-  return out
+  const lists = await Promise.all(hrefs.map(async (h) =>
+    h.endsWith('/') ? (await listFiles(dir + h)).map((f) => h + f) : /\.(md|log)$/.test(h) ? [h] : []))
+  return lists.flat()
 }
 
 const ORDER = ['issue.md', 'intake.md', 'spec.md', 'build.md', 'decision.md', 'rejection.md']
 const ROUND_ORDER = ['checks', 'review-code', 'review-security', 'review-ux', 'review-ui', 'merge-checks']
-
 function fileRank(path) {
   if (ORDER.includes(path)) return [0, ORDER.indexOf(path), path]
   const round = path.match(/^round-(\d+)\/(.+)\.md$/)
   if (round) return [2, Number(round[1]) * 10 + ROUND_ORDER.indexOf(round[2]), path]
   return [1, 0, path] // intake-<k>.md, feedback-<k>.md
 }
-
 function sortFiles(files) {
   return files.sort((a, b) => {
     const [x, y] = [fileRank(a), fileRank(b)]
     return x[0] - y[0] || x[1] - y[1] || x[2].localeCompare(y[2])
   })
+}
+function fileName(path) {
+  const name = path.split('/').pop().replace(/^review-|\.md$/g, '')
+  return REVIEWERS[name] || capital(name.replace('-', ' '))
 }
 
 function tone(first) {
@@ -875,83 +1080,276 @@ function tone(first) {
   if (/^(ESCALATE|REJECTED|STATUS:\s*BLOCKED|GATE:\s*FAIL|DECISION:\s*REJECT)$/.test(first)) return 'stop'
   return null
 }
+const SIGNS = { good: '✓', warn: '!', stop: '!' }
 
+let openId = null
+let openPath = null
+let openText
+let opened = 0 // what is read for a job or file which is no longer open is dropped
 const firstLines = new Map()
 
-async function refreshDrawer() {
-  const job = jobs.find((j) => j.id === openJobId)
+const setHash = (hash) => {
+  if (location.hash !== hash) history.replaceState(null, '', hash || location.pathname + location.search)
+}
+
+async function refreshPanel() {
+  const job = jobs.find((j) => j.id === openId)
   if (!job) return
-  $('d-num').textContent = `${job.id} · ${job.stage}${job.round ? ` · round ${job.round}` : ''} · $${Number(job.cost_usd).toFixed(2)} · ${elapsed(job)}`
-  $('d-title').textContent = job.title
-  $('d-links').innerHTML = links(job)
+  const turn = opened
+  $('d-num').textContent = num(job)
+  $('d-title').textContent = plain(job.title)
+  put('d-facts', `<span>${esc(capital(job.stage).replace('-', ' '))}</span>${link(job.issue_url, `Issue #${job.issue}`)}${
+    job.pr ? link(job.pr_url, `Pull request #${job.pr}`) : ''}${job.round ? `<span>${plural(job.round, 'round')}</span>` : ''}<span>${money(job.cost_usd)}</span><span>${elapsed(job)}</span>`)
+  const order = shownJobs().map((j) => j.id)
+  const at = order.indexOf(job.id)
+  Object.assign($('d-prev'), { disabled: at < 1, value: order[at - 1] || '' })
+  Object.assign($('d-next'), { disabled: at === -1 || at === order.length - 1, value: order[at + 1] || '' })
 
   const base = `jobs/${job.id}/`
-  const files = sortFiles(await listFiles(base))
-  if (!openPath || !files.includes(openPath)) openPath = files[0] || null
-
-  let text = null
-  if (openPath) {
-    text = await fetchText(base + openPath)
-    firstLines.set(base + openPath, text.split('\n')[0].trim())
-  }
-  await Promise.all(files.filter((f) => !firstLines.has(base + f)).map(async (f) => {
-    firstLines.set(base + f, (await fetchText(base + f)).split('\n')[0].trim())
+  const all = await listFiles(base)
+  if (turn !== opened) return
+  const files = sortFiles(all.filter((f) => f.endsWith('.md')))
+  if (!files.includes(openPath)) openPath = files.includes('decision.md') ? 'decision.md' : files[0] || null
+  const path = openPath
+  const text = path ? await fetchText(base + path) : null
+  await Promise.all(files.filter((f) => !firstLines.has(base + f) || !FINISHED.includes(job.stage)).map(async (f) => {
+    firstLines.set(base + f, await firstLine(base + f) || '')
   }))
+  if (turn !== opened) return
 
   let group = null
-  $('d-files').innerHTML = files.map((f) => {
+  put('d-files', files.map((f) => {
     const g = f.includes('/') ? f.split('/')[0].replace('round-', 'Round ') : 'Job'
-    const head = g !== group ? `<div class="group">${esc(g)}</div>` : ''
+    const head = g !== group ? `<h3>${esc(g)}</h3>` : ''
     group = g
-    const round = f.match(/^round-(\d+)\//)
-    const name = round
-      ? `<span class="rn">R${round[1]} </span>${esc(f.split('/')[1].replace(/^review-|\.md$/g, ''))}`
-      : esc(f)
-    const t = tone(firstLines.get(base + f) || '')
-    return `${head}<button class="file ${f === openPath ? 'on' : ''}" data-file="${esc(f)}">
-      <span class="v ${t || ''}"></span>${name}</button>`
-  }).join('') || '<div class="empty">No files yet.</div>'
+    const t = tone(firstLines.get(base + f))
+    return `${head}<button class="file" data-file="${esc(f)}" data-key="f${esc(f)}"${f === path ? ' aria-current="true"' : ''}>${esc(fileName(f))}${
+      t ? `<i class="${t}" title="${esc(firstLines.get(base + f))}">${SIGNS[t]}</i>` : ''}</button>`
+  }).join('') || '<p class="soft">No files yet.</p>')
 
   if (text !== openText) {
     openText = text
-    $('d-doc').innerHTML = text === null ? '<p class="note">Intake hasn’t written anything yet.</p>' : markdown(text)
+    $('d-files').querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+    const log = path?.replace(/\.md$/, '.log')
+    $('d-doc').innerHTML = (text === null ? '<p>Intake has not written anything yet.</p>' : markdown(text))
+      + (all.includes(log) ? `<p><a href="${esc(base + log)}" target="_blank" rel="noopener">Open the full log</a></p>` : '')
   }
+  setHash(`#${num(job)}/${path || ''}`)
 }
 
-async function openDrawer(id) {
-  openJobId = id
-  openPath = null
+async function openPanel(id, path = null) {
+  opened++
+  openId = id
+  openPath = path
   openText = undefined
-  document.body.classList.add('open')
-  try {
-    await refreshDrawer()
-  } catch (err) {
-    $('d-doc').innerHTML = `<p class="note">${esc(err.message)}</p>`
-  }
+  if (!$('panel').open) $('panel').showModal()
+  $('d-scroll').scrollTop = 0
+  try { await refreshPanel() } catch (err) { $('d-doc').innerHTML = `<p>The files of this job cannot be read: ${esc(err.message)}</p>` }
 }
-
-function closeDrawer() {
-  openJobId = null
-  document.body.classList.remove('open')
-}
-
-document.addEventListener('click', (e) => {
-  if (e.target.closest('a')) return
-  const cardEl = e.target.closest('[data-job]')
-  if (cardEl) return openDrawer(cardEl.dataset.job)
-  const fileEl = e.target.closest('[data-file]')
-  if (fileEl) {
-    openPath = fileEl.dataset.file
-    openText = undefined
-    $('d-doc').parentElement.scrollTop = 0
-    return refreshDrawer()
-  }
-  if (e.target.closest('[data-close]')) closeDrawer()
+$('panel').addEventListener('close', () => {
+  const was = CSS.escape(openId || '')
+  openId = null
+  opened++
+  setHash('')
+  // Back to the job which was read last, also after "Next" or when the page was drawn again meanwhile.
+  ;(document.querySelector(`[data-key="b${was}"]`) || document.querySelector(`[data-key="h${was}"]`))?.focus()
 })
+// The address of a job: dashboard.html#195 or #195/spec.md.
+function openHash() {
+  const [, n, path] = location.hash.match(/^#(\d+)(?:\/(.*))?$/) || []
+  const job = n && jobs.find((j) => Number(num(j)) === Number(n))
+  if (job) openPanel(job.id, path ? decodeURIComponent(path) : null)
+}
+addEventListener('hashchange', openHash)
+
+// ---- Lessons ---------------------------------------------------------------
+
+const share = (part, all) => all ? `${Math.round(100 * part / all)}%` : ''
+const JUDGES = { checks: 'Checks', ...Object.fromEntries(Object.entries(REVIEWERS).map(([k, v]) => [k, `${v} review`])) }
+const CHECKS = { cypress: 'Browser tests (Cypress)', phpunit: 'PHP tests', 'php-cs-fixer': 'Code style', phpcs: 'Coding standard', psalm: 'Static analysis' }
+// The newest jobs of a row, to open.
+const refs = (ids) => [...new Set(ids)].sort().reverse().slice(0, 6).map((id) => `<button class="ref" data-job="${esc(id)}">${esc(id.split('-')[0])}</button>`).join(' ')
+
+function drawLessons() {
+  const { first, back, checks, risks, cost } = stats
+  $('l-title').textContent = first.built ? `${share(first.passed, first.built)} of the jobs pass in the first round` : 'No job is built yet'
+  const total = checks.reduce((n, c) => n + c.jobs.length, 0)
+  const rows = (list) => list.join('')
+  put('l-body', `<p>${first.passed} of ${first.built} built jobs passed the checks and every review at once. Of the last ${first.recent} it was ${share(first.recent_passed, first.recent)}.
+      Half of the merged jobs cost less than ${money(cost.merged.median)}, half of the rejected ones less than ${money(cost.rejected.median)}.</p>
+    <h3>Who sends work back</h3>
+    <p class="soft">Counted in rounds. The reviewers only look at a round which passed the checks.</p>
+    <table><thead><tr><th scope="col">Step</th><th class="n" scope="col">Looked at</th><th class="n" scope="col">Sent back</th><th class="n" scope="col">Share</th><th class="jobs-of" scope="col">Newest jobs</th></tr></thead><tbody>${rows(back.map((b) =>
+      `<tr><th scope="row">${esc(JUDGES[b.who] || b.who)}</th><td class="n">${b.rounds}</td><td class="n">${b.jobs.length}</td><td class="n">${share(b.jobs.length, b.rounds)}</td><td class="jobs-of">${refs(b.jobs)}</td></tr>`))}</tbody></table>
+    ${total ? `<h3>Where the checks stop</h3>
+    <p class="soft">The checks stop at the first error, so a step further down can hide behind one above it.</p>
+    <table><thead><tr><th scope="col">Check</th><th class="n" scope="col">Rounds stopped</th><th class="n" scope="col">Share</th><th class="jobs-of" scope="col">Newest jobs</th></tr></thead><tbody>${rows(checks.map((c) =>
+      `<tr><th scope="row">${esc(CHECKS[c.step] || capital(c.step))}</th><td class="n">${c.jobs.length}</td><td class="n">${share(c.jobs.length, total)}</td><td class="jobs-of">${refs(c.jobs)}</td></tr>`))}</tbody></table>` : ''}
+    <h3>Risk and cost</h3>
+    <table><thead><tr><th scope="col">Risk</th><th class="n" scope="col">Built jobs</th><th class="n" scope="col">First round passed</th><th class="n" scope="col">Average cost</th></tr></thead><tbody>${rows(['low', 'medium', 'high', 'unknown'].filter((r) => risks[r]).map((r) =>
+      `<tr><th scope="row">${capital(r)}</th><td class="n">${risks[r].jobs}</td><td class="n">${share(risks[r].first, risks[r].jobs)}</td><td class="n">${money(risks[r].cost / risks[r].jobs)}</td></tr>`))}</tbody></table>
+    <h3>Time at a station</h3>
+    <table><thead><tr><th scope="col">Station</th><th class="n" scope="col">Usually</th><th class="n" scope="col">Marked as slow after</th></tr></thead><tbody>${rows(STEPS.filter((s) => stats.usual[s.stage]).map((s) =>
+      `<tr><th scope="row">${s.label}</th><td class="n">${span(stats.usual[s.stage].median)}</td><td class="n">${span(stats.usual[s.stage].slow)}</td></tr>`))}</tbody></table>`)
+}
+$('lessons-open').onclick = async () => {
+  drawLessons()
+  $('lessons').showModal()
+  await loadStats() // with the jobs of the last minutes
+  drawLessons()
+}
+
+// ---- Changelog -------------------------------------------------------------
+
+const localDay = (date) => new Date(date - new Date(date).getTimezoneOffset() * 6e4).toISOString().slice(0, 10)
+function drawChangelog() {
+  const [from, to, kind] = ['c-from', 'c-to', 'c-kind'].map((id) => $(id).value)
+  // The title of the pull request says what changed; the one of the issue says what was wrong.
+  const title = (j) => plain(stats?.subjects[j.pr] || j.title).replace(/(\s*\(#\d+\))+$/, '')
+  const all = jobs.filter((j) => j.stage === 'merged' && j.pr && j.ended && (!from || localDay(new Date(j.ended)) >= from) && (!to || localDay(new Date(j.ended)) <= to))
+    .sort((a, b) => a.ended.localeCompare(b.ended))
+  const list = all.filter((j) => $('c-own').checked || !/^(software )?factory\b/i.test(title(j)))
+  const row = {
+    markdown: (j) => `- ${title(j).replace(/([\\`*_[\]<>])/g, '\\$1')} ([#${j.pr}](${j.pr_url}))`,
+    bbcode: (j) => `[li]${title(j)} ([url=${j.pr_url}]#${j.pr}[/url])[/li]`,
+    text: (j) => `- ${title(j)} (#${j.pr})`,
+  }[kind]
+  const lines = list.map(row)
+  $('c-text').value = kind === 'bbcode' && lines.length ? ['[ul]', ...lines, '[/ul]'].join('\n') : lines.join('\n')
+  $('c-text').placeholder = 'No job was merged in these days.'
+  $('c-title').textContent = list.length ? plural(list.length, 'change') : 'No changes'
+  $('c-copy').textContent = 'Copy the list'
+  $('c-copy').disabled = !list.length
+}
+$('changelog-open').onclick = () => {
+  if (!$('c-to').value) {
+    // From the start: the last two weeks.
+    $('c-to').value = localDay(new Date())
+    $('c-from').value = localDay(new Date(Date.now() - 14 * 864e5))
+  }
+  drawChangelog()
+  $('changelog').showModal()
+}
+for (const id of ['c-from', 'c-to', 'c-kind', 'c-own']) $(id).addEventListener('input', drawChangelog)
+$('c-copy').onclick = async () => {
+  try { await navigator.clipboard.writeText($('c-text').value); toast('The changelog is copied') } catch { $('c-text').select(); toast('Press Ctrl+C to copy the list') }
+}
+
+// ---- The buttons which act: factory/bin/serve runs factory/bin/job for them ----
+
+// Served by another server (python3 -m http.server) the page only reads: no such buttons.
+let canAct = false
+async function loadActs() {
+  try {
+    const can = JSON.parse(await fetchText('act'))
+    canAct = can.actions.includes('merge')
+    serverNotifies = can.notify === true
+  } catch { canAct = false }
+  notify &&= browserNotifies() || serverNotifies
+  showNotify()
+}
+const ASKS = {
+  merge: { title: (j) => `Merge pull request #${j.pr}?`, go: 'Merge', busy: 'Merging', done: (j) => `Merged pull request #${j.pr}`,
+    what: (j) => `The change goes into ${branch} as one commit, issue #${j.issue} is closed and the branch of the job is deleted. Only a new pull request can take it back.` },
+  feedback: { title: () => 'Give feedback', go: 'Save feedback', busy: 'Saving', label: 'What has to change?',
+    what: () => 'The job goes back to the builder for a new round, with your words. The builder starts with the next /factory run.' },
+  reject: { title: (j) => `Reject job ${num(j)}?`, go: 'Reject', busy: 'Rejecting', done: (j) => `Rejected job ${num(j)}`, label: 'Why?',
+    what: (j) => `Your reason is posted on issue #${j.issue}, where everybody can read it. The issue stays open without the label ${QUEUE_LABEL}${j.pr ? `, pull request #${j.pr} is closed and its branch is deleted` : ''}.` },
+}
+let asking = null // { job, action, busy, saved }
+function ask(job, action) {
+  const a = ASKS[action]
+  asking = { job, action }
+  $('a-title').textContent = a.title(job)
+  $('a-job').textContent = `${num(job)} ${plain(job.title)}`
+  $('a-what').textContent = a.what(job)
+  $('a-field').hidden = !a.label
+  $('a-label').textContent = a.label || ''
+  $('a-text').required = !!a.label
+  $('a-text').value = ''
+  $('a-wrong').textContent = ''
+  $('a-go').textContent = a.go
+  $('a-no').textContent = 'Cancel'
+  $('ask').showModal()
+  ;(a.label ? $('a-text') : $('a-no')).focus()
+}
+function setBusy(busy) {
+  asking.busy = busy
+  $('a-go').disabled = $('a-no').disabled = $('a-text').disabled = busy
+  $('a-go').textContent = busy ? ASKS[asking.action].busy : ASKS[asking.action].go
+}
+$('a-form').addEventListener('submit', async (e) => {
+  e.preventDefault()
+  if (asking.busy) return
+  if (asking.saved) return copy('/factory run')
+  const { job, action } = asking
+  $('a-wrong').textContent = ''
+  setBusy(true)
+  let answer
+  try {
+    const res = await fetch('act', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action, job: job.id, text: $('a-text').value }) })
+    answer = await res.json()
+  } catch {
+    answer = { ok: false, message: 'The server gave no answer. Look at the job before you try again: it can be done.' }
+  }
+  setBusy(false)
+  if (!answer.ok) {
+    $('a-wrong').textContent = answer.message
+    return
+  }
+  if (action === 'feedback') {
+    asking.saved = true
+    $('a-title').textContent = 'Your feedback is saved'
+    $('a-what').textContent = 'Type /factory run in Claude Code: the builder then starts the new round.'
+    $('a-field').hidden = true
+    $('a-go').textContent = 'Copy /factory run'
+    $('a-no').textContent = 'Close'
+  } else {
+    $('ask').close()
+    toast(ASKS[action].done(job))
+  }
+  poll()
+})
+$('a-no').onclick = () => $('ask').close()
+$('ask').addEventListener('cancel', (e) => { if (asking.busy) e.preventDefault() })
+
+// ---- What you do -----------------------------------------------------------
+
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); toast(`Copied: ${text.trim()}`) } catch { toast(`Type this in Claude Code: ${text.trim()}`) }
+}
+document.addEventListener('click', (e) => {
+  const on = (selector) => e.target.closest(selector)
+  if (on('a')) return
+  if (on('[data-shut]') || e.target.matches('.sheet')) on('dialog').close()
+  else if (on('[data-copy]')) copy(on('[data-copy]').dataset.copy)
+  else if (on('[data-act]')) {
+    const job = jobs.find((j) => j.id === on('[data-act]').dataset.for)
+    if (job) ask(job, on('[data-act]').dataset.act)
+  } else if (on('[data-job]')) openPanel(on('[data-job]').dataset.job, on('[data-job]').dataset.open)
+  else if (on('[data-file]')) openPanel(openId, on('[data-file]').dataset.file)
+  else if (on('#d-prev, #d-next')) openPanel(on('button').value)
+  else if (on('[data-close]') || e.target === $('panel')) $('panel').close()
+  else if (on('[data-result]')) { filter.result = on('[data-result]').dataset.result; filter.shown = PAGE; drawFinished() }
+  else if (on('#more')) { filter.shown += PAGE; drawFinished() }
+  else if (on('#clear')) {
+    Object.assign(filter, { q: '', result: '', risk: '', shown: PAGE })
+    $('q').value = $('risk').value = ''
+    drawFinished()
+    $('q').focus()
+  }
+})
+for (const id of ['q', 'risk', 'sort']) {
+  // A reload keeps what is in the fields: the list follows them.
+  filter[id] = $(id).value
+  $(id).addEventListener('input', () => { filter[id] = $(id).value; filter.shown = PAGE; drawFinished() })
+}
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') return closeDrawer()
-  const cardEl = e.target.closest?.('[data-job]')
-  if (cardEl && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openDrawer(cardEl.dataset.job) }
+  if ($('ask').open || (document.querySelector('.sheet[open]') && !$('panel').open) || e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return
+  if ($('panel').open) {
+    const to = { j: 'd-next', k: 'd-prev' }[e.key.toLowerCase()]
+    if (to) $(to).click()
+  } else if (e.key === '/') { e.preventDefault(); $('q').focus() }
 })
 
 // ---- Markdown (just enough for the factory's files) ---------------------
@@ -1052,11 +1450,42 @@ function markdown(src) {
   return html
 }
 
-poll()
-loadVersions()
-loadRepo()
+// ---- Look every two seconds, less often when nobody sees the page ----------
+
+let readAt = Date.now()
+function showStatus(state, text, title) {
+  $('status').className = `soft nums ${state}`
+  $('status').textContent = text
+  $('status').title = title
+}
+async function poll() {
+  try {
+    jobs = await loadJobs()
+    loadQueue() // not awaited: a slow GitHub does not stop the page
+    await render()
+    if (openId) await refreshPanel()
+    readAt = Date.now()
+    const time = new Date().toLocaleTimeString('en-GB')
+    if (problems.length) showStatus('part', `Updated ${time}, not complete`, 'The dashboard works, but it cannot read every job')
+    else showStatus('ok', `Updated ${time}`, 'The dashboard works')
+    put('trouble', problems.map((p) => `<div>${esc(p)}</div>`).join(''))
+  } catch (err) {
+    showStatus('off', 'Not updated', 'The dashboard gets no answer of its server')
+    put('trouble', `<div>The jobs cannot be read (${esc(err.message)}). Is the server still running? Start it with python3 factory/bin/serve</div>`)
+  }
+}
+async function loop() {
+  await poll()
+  setTimeout(loop, document.hidden ? 5 * POLL_MS : POLL_MS)
+}
+
+showTheme()
+showNotify()
+Promise.all([loadVersions(), loadRepo(), loadActs(), loadStats()]).then(loop).then(openHash)
 setInterval(loadRepo, 15000)
-setInterval(poll, POLL_MS)
+// A server which hangs gives no error either. A page in the background looks only once a minute.
+setInterval(() => { if (Date.now() - readAt > 75000) showStatus('off', 'Not updated', 'The dashboard gets no answer of its server') }, 5000)
+setInterval(() => { if (!document.hidden && stats) loadStats() }, 5 * 60000)
 </script>
 </body>
 </html>

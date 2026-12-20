@@ -122,7 +122,9 @@ class KunenaTopicFinder extends KunenaFinder
 
         $query->setLimit(200);
         $ids = ArrayHelper::toInteger((array) $this->db->setQuery($query)->loadColumn());
-        $or  = [$this->db->quoteName('a.first_post_guest_name') . ' LIKE ' . $like];
+        // The stored name only of a visitor: a topic of a member keeps the name of the day it was posted (his login when the forum
+        // showed the usernames then, a name he has changed since), so that name still found his topics.
+        $or  = ['(' . $this->db->quoteName('a.first_post_userid') . ' = 0 AND ' . $this->db->quoteName('a.first_post_guest_name') . ' LIKE ' . $like . ')'];
 
         if ($ids) {
             $or[] = $this->db->quoteName('a.first_post_userid') . ' IN (' . implode(',', $ids) . ')';

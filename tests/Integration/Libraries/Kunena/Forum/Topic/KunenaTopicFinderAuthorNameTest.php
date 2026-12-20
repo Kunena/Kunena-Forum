@@ -101,6 +101,19 @@ class KunenaTopicFinderAuthorNameTest extends IntegrationTestCase implements DBT
     }
 
     /**
+     * The name which a topic of a member keeps is the one of the day it was posted: the login of Anna when the forum showed the
+     * usernames then, or a name she has changed since. It found her topics, so the login was given away after all; only the
+     * name of a visitor (no account) is looked for in it.
+     */
+    public function testTheNameWhichATopicOfAMemberKeepsFindsNothing(): void
+    {
+        $this->getDBDriver()->setQuery("UPDATE #__kunena_topics SET first_post_guest_name = 'secretlogin' WHERE id = 20")->execute();
+
+        $this->assertSame([], $this->topics('secretlogin'), 'the stored login of Anna gives her topic away');
+        $this->assertSame([20], $this->topics('Anna Shown'));
+    }
+
+    /**
      * The ids of the topics which the author filter keeps.
      */
     private function topics(string $author): array

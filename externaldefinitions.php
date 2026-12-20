@@ -26,120 +26,6 @@ class Kunena {
 	static function isSvn() {}
 }
 
-// Community Builder dummies
-/**
- * @param $var
- *
- *
- * @since version
- */
-function cbimport($var) {}
-
-/**
- *
- * @return int
- *
- * @since version
- */
-function getCBprofileItemid() { return 0; }
-
-/**
- * @param $var
- *
- * @return string
- *
- * @since version
- */
-function cbSef($var) { return ''; }
-
-/**
- * @param $var
- *
- *
- * @since version
- */
-function outputCbTemplate($var) {}
-
-/**
- * @param $var
- *
- *
- * @since version
- */
-function getLangDefinition($var) {}
-
-/**
- * @package     ${NAMESPACE}
- *
- * @since       version
- */
-class CBUser {}
-
-/**
- * @package     ${NAMESPACE}
- *
- * @since       version
- */
-class CBAuthentication {}
-function selectTemplate() {}
-
-/**
- * @package     ${NAMESPACE}
- *
- * @since       version
- */
-class cbParamsBase {}
-
-// JomSocial dummies
-
-/**
- * @package     ${NAMESPACE}
- *
- * @since       version
- */
-class CFactory {}
-
-/**
- * @package     ${NAMESPACE}
- *
- * @since       version
- */
-class CRoute {
-	/**
-	 *
-	 * @return string
-	 *
-	 * @since version
-	 */
-	static function _($url, $xhtml = true) { return ''; }
-}
-
-/**
- * @package     ${NAMESPACE}
- *
- * @since       version
- */
-class CMessaging {}
-
-/**
- * @package     ${NAMESPACE}
- *
- * @since       version
- */
-class CActivityStream {}
-
-/**
- * @package     ${NAMESPACE}
- *
- * @since       version
- */
-class CUserPoints {}
-
-/**
- *
- */
-define('COMMUNITY_GROUP_ADMIN', 1);
-
 // AlphaUserPoints
 
 /**
@@ -148,15 +34,6 @@ define('COMMUNITY_GROUP_ADMIN', 1);
  * @since       version
  */
 class AlphaUserPointsHelper {}
-
-// UddeIM
-
-/**
- * @package     ${NAMESPACE}
- *
- * @since       version
- */
-class uddeIMAPI {}
 
 // JUpgrage
 

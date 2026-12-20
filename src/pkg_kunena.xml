@@ -38,27 +38,7 @@
         <file
             type="plugin"
             group="kunena"
-            id="community">plg_kunena_community_v@kunenaversion@.zip</file>
-        <file
-            type="plugin"
-            group="kunena"
-            id="comprofiler">plg_kunena_comprofiler_v@kunenaversion@.zip</file>
-        <file
-            type="plugin"
-            group="kunena"
-            id="easyblog">plg_kunena_easyblog_v@kunenaversion@.zip</file>
-        <file
-            type="plugin"
-            group="kunena"
-            id="easysocial">plg_kunena_easysocial_v@kunenaversion@.zip</file>
-        <file
-            type="plugin"
-            group="kunena"
             id="gravatar">plg_kunena_gravatar_v@kunenaversion@.zip</file>
-        <file
-            type="plugin"
-            group="kunena"
-            id="uddeim">plg_kunena_uddeim_v@kunenaversion@.zip</file>
         <file
             type="plugin"
             group="kunena"

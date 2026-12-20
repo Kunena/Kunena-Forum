@@ -26,10 +26,8 @@ use RecursiveIteratorIterator;
  */
 final class NoInlineScriptTest extends UnitTestCase
 {
-    /** The popup of JomSocial and the links of the two plugins without an address; the page of a fatal error, which has no scripts. */
+    /** The page of a fatal error, which has no scripts. */
     private const ALLOWED = [
-        'src/plugins/plg_kunena_community/src/Helper/KunenaPrivateCommunity.php',
-        'src/plugins/plg_kunena_easysocial/src/Helper/KunenaPrivateEasySocial.php',
         'src/libraries/kunena/src/Error/KunenaError.php',
     ];
 

@@ -122,6 +122,71 @@ class KunenaObsoleteFilesTest extends UnitTestCase
         $this->assertFileExists($this->root . '/media/kunena/ranks/rank1.svg');
     }
 
+    /** Writes a file in the temporary site. */
+    private function put(string $file): void
+    {
+        @mkdir(\dirname($this->root . '/' . $file), 0777, true);
+        file_put_contents($this->root . '/' . $file, 'x');
+    }
+
+    public function testAnAddonIsOldOnlyWithoutItsComponent(): void
+    {
+        foreach (['comprofiler', 'uddeim', 'easyblog', 'gravatar', 'someoneelse'] as $plugin) {
+            $this->put("plugins/kunena/$plugin/$plugin.xml");
+            $this->put("plugins/kunena/$plugin/language/en-GB/plg_kunena_$plugin.sys.ini");
+        }
+
+        // Community Builder on both sides, EasyBlog in the administrator; UddeIM is not there.
+        $this->put('components/com_comprofiler/comprofiler.php');
+        $this->put('administrator/components/com_easyblog/easyblog.php');
+
+        $files = O::addonFiles($this->root);
+
+        $this->assertSame(['plugins/kunena/uddeim/language/en-GB/plg_kunena_uddeim.sys.ini', 'plugins/kunena/uddeim/uddeim.xml'], $files);
+
+        $result = O::delete($this->root, array_merge($files, ['plugins/kunena/comprofiler/comprofiler.xml']), $files);
+
+        $this->assertSame($files, $result['deleted']);
+        $this->assertDirectoryDoesNotExist($this->root . '/plugins/kunena/uddeim');
+
+        foreach (['comprofiler', 'easyblog', 'gravatar', 'someoneelse'] as $plugin) {
+            $this->assertFileExists($this->root . "/plugins/kunena/$plugin/$plugin.xml");
+        }
+    }
+
+    public function testTheRulesOfThePointsOfJomsocialGoWithoutJomsocial(): void
+    {
+        $this->put(O::JOMSOCIAL_RULES);
+        $this->assertSame([O::JOMSOCIAL_RULES], O::addonFiles($this->root));
+
+        $this->put('administrator/components/com_community/community.php');
+        $this->assertSame([], O::addonFiles($this->root));
+    }
+
+    public function testAnAddonWhichIsALinkToARepositoryIsLeftOut(): void
+    {
+        $this->put('repository/uddeim/uddeim.xml');
+        @mkdir($this->root . '/plugins/kunena', 0777, true);
+        $link = $this->root . '/plugins/kunena/uddeim';
+
+        // A junction on Windows: it needs no right, and is_link() does not know it.
+        if (PHP_OS_FAMILY === 'Windows') {
+            exec('cmd /c mklink /J ' . escapeshellarg(str_replace('/', '\\', $link)) . ' ' . escapeshellarg(str_replace('/', '\\', $this->root . '/repository/uddeim')), $output, $code);
+            $this->assertSame(0, $code);
+        } else {
+            symlink($this->root . '/repository/uddeim', $link);
+        }
+
+        try {
+            $this->assertFileExists($link . '/uddeim.xml');
+            $this->assertSame([], O::addonFiles($this->root));
+        } finally {
+            PHP_OS_FAMILY === 'Windows' ? rmdir($link) : unlink($link);
+        }
+
+        $this->assertFileExists($this->root . '/repository/uddeim/uddeim.xml');
+    }
+
     public static function refused(): array
     {
         return [
@@ -207,6 +272,7 @@ class KunenaObsoleteFilesTest extends UnitTestCase
             'language'                => ['src/admin/language/en-GB/com_kunena.old.ini', null],
             'sql'                     => ['src/admin/sql/updates/mysql/6.0.0.sql', null],
             'emoticon'                => ['src/media/kunena/emoticons/old.gif', null],
+            'the plugin of JomSocial' => ['src/site/jomsocial_rule.xml', null],
             'not installed'           => ['tests/Unit/OldTest.php', null],
         ];
     }

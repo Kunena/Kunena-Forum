@@ -12,6 +12,7 @@
 
 use Joomla\CMS\Application\AdministratorApplication;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Installer\Installer;
 use Joomla\CMS\Installer\InstallerAdapter;
 use Joomla\CMS\Installer\InstallerScriptInterface;
 use Joomla\CMS\Language\Text;
@@ -140,6 +141,20 @@ return new class () implements ServiceProviderInterface {
                     JPATH_ADMINISTRATOR . '/components/com_kunena',
                     JPATH_LIBRARIES . '/kunena',
                     JPATH_SITE . '/media/kunena',
+                ];
+
+                /**
+                 * The plugins which came with Kunena up to 7.1 and are add-ons now, with the component which each of them connects to.
+                 *
+                 * @var string[]
+                 * @since Kunena 8.0
+                 */
+                protected array $addons = [
+                    'community'   => 'com_community',
+                    'comprofiler' => 'com_comprofiler',
+                    'easyblog'    => 'com_easyblog',
+                    'easysocial'  => 'com_easysocial',
+                    'uddeim'      => 'com_uddeim',
                 ];
 
                 /**
@@ -427,7 +442,67 @@ return new class () implements ServiceProviderInterface {
                         }
                     }
 
+                    $this->releaseAddons();
+
                     return true;
+                }
+
+                /**
+                 * The plugins which are add-ons now, on a site which got them with an earlier Kunena. Joomla keeps a plugin which is no
+                 * longer in a package as a part of that package, which nobody can uninstall. On a site with the component of the plugin it
+                 * stays, as an extension of its own (with its options, on or off), and the administrator reads where the new version is.
+                 * On a site without that component it did nothing: it is removed.
+                 *
+                 * Only the plugins which belong to the package: an add-on which was installed on its own is left alone.
+                 *
+                 * @return  void
+                 *
+                 * @since   Kunena 8.0
+                 */
+                protected function releaseAddons(): void
+                {
+                    $db      = $this->db;
+                    $package = $db->createQuery()
+                        ->select($db->quoteName('extension_id'))
+                        ->from($db->quoteName('#__extensions'))
+                        ->where($db->quoteName('type') . ' = ' . $db->quote('package'))
+                        ->where($db->quoteName('element') . ' = ' . $db->quote('pkg_kunena'));
+                    $query   = $db->createQuery()
+                        ->select($db->quoteName(['extension_id', 'element']))
+                        ->from($db->quoteName('#__extensions'))
+                        ->where($db->quoteName('type') . ' = ' . $db->quote('plugin'))
+                        ->where($db->quoteName('folder') . ' = ' . $db->quote('kunena'))
+                        ->whereIn($db->quoteName('element'), array_keys($this->addons), ParameterType::STRING)
+                        ->where($db->quoteName('package_id') . ' > 0')
+                        ->where($db->quoteName('package_id') . ' = (' . $package . ')');
+
+                    foreach ($db->setQuery($query)->loadObjectList() as $plugin) {
+                        $id = (int) $plugin->extension_id;
+
+                        $db->setQuery(
+                            $db->createQuery()
+                                ->update($db->quoteName('#__extensions'))
+                                ->set($db->quoteName('package_id') . ' = 0')
+                                ->where($db->quoteName('extension_id') . ' = ' . $id)
+                        )->execute();
+
+                        $component = '/components/' . $this->addons[$plugin->element];
+
+                        if (is_dir(JPATH_SITE . $component) || is_dir(JPATH_ADMINISTRATOR . $component)) {
+                            $this->app->getLanguage()->load('plg_kunena_' . $plugin->element . '.sys', JPATH_PLUGINS . '/kunena/' . $plugin->element);
+                            $name = Text::_('PLG_KUNENA_' . strtoupper($plugin->element));
+                            $this->app->enqueueMessage(Text::sprintf('PKG_KUNENA_ADDON', $name, 'https://www.kunena.org'), 'notice');
+
+                            continue;
+                        }
+
+                        // Joomla deletes the files behind a link too: the folder of a development site can be a link to a repository.
+                        if (!$this->isLinkedToRepository(JPATH_PLUGINS . '/kunena/' . $plugin->element)) {
+                            $installer = new Installer();
+                            $installer->setDatabase($db);
+                            $installer->uninstall('plugin', $id);
+                        }
+                    }
                 }
 
                 /**
@@ -583,21 +658,8 @@ return new class () implements ServiceProviderInterface {
                 protected function checkLinkedFolders(string $type, array $folders): bool
                 {
                     foreach ($folders as $folder) {
-                        $real   = realpath($folder);
-                        $parent = realpath(\dirname($folder));
-
-                        // Compared with the real parent: a site which is itself behind a link is no reason, and is_link() does not know
-                        // the junctions of Windows.
-                        if ($real === false || $parent === false || strcasecmp($real, $parent . DIRECTORY_SEPARATOR . basename($folder)) === 0) {
+                        if (!$this->isLinkedToRepository($folder)) {
                             continue;
-                        }
-
-                        // A folder which is a link for another reason (a disk for the media) is no repository: .git is a folder in a
-                        // checkout, a file in a worktree.
-                        for ($above = $real; !file_exists($above . '/.git'); $above = \dirname($above)) {
-                            if ($above === \dirname($above)) {
-                                continue 2;
-                            }
                         }
 
                         if ($type === 'uninstall') {
@@ -610,6 +672,37 @@ return new class () implements ServiceProviderInterface {
                         $this->app->enqueueMessage(Text::sprintf($key, $folder), 'error');
 
                         return false;
+                    }
+
+                    return true;
+                }
+
+                /**
+                 * Is a folder of the site a link to a Git repository?
+                 *
+                 * @param   string  $folder  The folder.
+                 *
+                 * @return  boolean
+                 *
+                 * @since   Kunena 8.0
+                 */
+                private function isLinkedToRepository(string $folder): bool
+                {
+                    $real   = realpath($folder);
+                    $parent = realpath(\dirname($folder));
+
+                    // Compared with the real parent: a site which is itself behind a link is no reason, and is_link() does not know
+                    // the junctions of Windows.
+                    if ($real === false || $parent === false || strcasecmp($real, $parent . DIRECTORY_SEPARATOR . basename($folder)) === 0) {
+                        return false;
+                    }
+
+                    // A folder which is a link for another reason (a disk for the media) is no repository: .git is a folder in a
+                    // checkout, a file in a worktree.
+                    for ($above = $real; !file_exists($above . '/.git'); $above = \dirname($above)) {
+                        if ($above === \dirname($above)) {
+                            return false;
+                        }
                     }
 
                     return true;

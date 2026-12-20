@@ -29,8 +29,7 @@ class UserLoginReturnTest extends UnitTestCase
         $this->assertStringContainsString('$loggedIn = $error === true || $error === null;', $controller);
         $this->assertStringContainsString('if ($loggedIn && $return && KunenaRoute::isInternal($return)) {', $controller);
 
-        // The two logins, as the controller reads them.
+        // The login of Joomla, as the controller reads it (the one of Community Builder is tested with its add-on).
         $this->assertStringContainsString('return $logged;', Files::read('src/plugins/plg_kunena_joomla/src/Helper/KunenaLoginJoomla.php'));
-        $this->assertStringContainsString('return $resultError ? $resultError : null;', Files::read('src/plugins/plg_kunena_comprofiler/src/Helper/KunenaLoginComprofiler.php'));
     }
 }

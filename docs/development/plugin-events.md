@@ -44,6 +44,10 @@ same for many events:
 These events ask the plugins for the integration objects of Kunena: the avatars, the profiles, the private messages, the
 activity, the login and the access control. Each is dispatched when the integration object is built, the first time it is needed.
 
+The listeners `plg_kunena_community` (JomSocial), `plg_kunena_comprofiler` (Community Builder), `plg_kunena_easyblog`,
+`plg_kunena_easysocial` and `plg_kunena_uddeim` are add-ons since Kunena 8.0: their code is in the repository
+[Kunena-Addons](https://github.com/Kunena/Kunena-Addons) (`plugins/kunena`).
+
 ### onKunenaGetAvatar
 
 - When: the first time Kunena needs the avatar integration (`KunenaAvatar::getInstance()`).

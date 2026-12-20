@@ -449,12 +449,6 @@
 			<fileset dir="${kunena.plugins}/plg_finder_kunena" />
 		</copy>
 		<copy
-			todir="${tmp_dir}/packages/plg_kunena_uddeim"
-			overwrite="true">
-			<filterchain refid="filter" />
-			<fileset dir="${kunena.plugins}/plg_kunena_uddeim" />
-		</copy>
-		<copy
 			todir="${tmp_dir}/packages/plg_kunena_inbox"
 			overwrite="true">
 			<filterchain refid="filter" />
@@ -471,30 +465,6 @@
 			overwrite="true">
 			<filterchain refid="filter" />
 			<fileset dir="${kunena.plugins}/plg_kunena_geoip" />
-		</copy>
-		<copy
-			todir="${tmp_dir}/packages/plg_kunena_community"
-			overwrite="true">
-			<filterchain refid="filter" />
-			<fileset dir="${kunena.plugins}/plg_kunena_community" />
-		</copy>
-		<copy
-			todir="${tmp_dir}/packages/plg_kunena_comprofiler"
-			overwrite="true">
-			<filterchain refid="filter" />
-			<fileset dir="${kunena.plugins}/plg_kunena_comprofiler" />
-		</copy>
-		<copy
-			todir="${tmp_dir}/packages/plg_kunena_easyblog"
-			overwrite="true">
-			<filterchain refid="filter" />
-			<fileset dir="${kunena.plugins}/plg_kunena_easyblog" />
-		</copy>
-		<copy
-			todir="${tmp_dir}/packages/plg_kunena_easysocial"
-			overwrite="true">
-			<filterchain refid="filter" />
-			<fileset dir="${kunena.plugins}/plg_kunena_easysocial" />
 		</copy>
 		<copy
 			todir="${tmp_dir}/packages/plg_kunena_finder"
@@ -571,14 +541,6 @@
 			</fileset>
 		</copy>
 		<copy
-			todir="${tmp_dir}/packages/plg_kunena_uddeim"
-			overwrite="true">
-			<filterchain refid="filter" />
-			<fileset dir="${project_dir}/plugins/plg_kunena_uddeim">
-				<include name="**/*.xml" />
-			</fileset>
-		</copy>
-		<copy
 			todir="${tmp_dir}/packages/plg_kunena_inbox"
 			overwrite="true">
 			<filterchain refid="filter" />
@@ -599,38 +561,6 @@
 			overwrite="true">
 			<filterchain refid="filter" />
 			<fileset dir="${project_dir}/plugins/plg_kunena_geoip">
-				<include name="**/*.xml" />
-			</fileset>
-		</copy>
-		<copy
-			todir="${tmp_dir}/packages/plg_kunena_community"
-			overwrite="true">
-			<filterchain refid="filter" />
-			<fileset dir="${project_dir}/plugins/plg_kunena_community">
-				<include name="**/*.xml" />
-			</fileset>
-		</copy>
-		<copy
-			todir="${tmp_dir}/packages/plg_kunena_comprofiler"
-			overwrite="true">
-			<filterchain refid="filter" />
-			<fileset dir="${project_dir}/plugins/plg_kunena_comprofiler">
-				<include name="**/*.xml" />
-			</fileset>
-		</copy>
-		<copy
-			todir="${tmp_dir}/packages/plg_kunena_easyblog"
-			overwrite="true">
-			<filterchain refid="filter" />
-			<fileset dir="${project_dir}/plugins/plg_kunena_easyblog">
-				<include name="**/*.xml" />
-			</fileset>
-		</copy>
-		<copy
-			todir="${tmp_dir}/packages/plg_kunena_easysocial"
-			overwrite="true">
-			<filterchain refid="filter" />
-			<fileset dir="${project_dir}/plugins/plg_kunena_easysocial">
 				<include name="**/*.xml" />
 			</fileset>
 		</copy>
@@ -829,46 +759,6 @@
 			<property
 				name="base.directory"
 				value="${tmp_dir}/packages/plg_finder_kunena" />
-		</phingcall>
-		<phingcall target="archive">
-			<property
-				name="destination.file"
-				value="dist/package/distribution/packages/plg_kunena_community_v${xml.version}" />
-			<property
-				name="base.directory"
-				value="${tmp_dir}/packages/plg_kunena_community" />
-		</phingcall>
-		<phingcall target="archive">
-			<property
-				name="destination.file"
-				value="dist/package/distribution/packages/plg_kunena_comprofiler_v${xml.version}" />
-			<property
-				name="base.directory"
-				value="${tmp_dir}/packages/plg_kunena_comprofiler" />
-		</phingcall>
-		<phingcall target="archive">
-			<property
-				name="destination.file"
-				value="dist/package/distribution/packages/plg_kunena_easyblog_v${xml.version}" />
-			<property
-				name="base.directory"
-				value="${tmp_dir}/packages/plg_kunena_easyblog" />
-		</phingcall>
-		<phingcall target="archive">
-			<property
-				name="destination.file"
-				value="dist/package/distribution/packages/plg_kunena_easysocial_v${xml.version}" />
-			<property
-				name="base.directory"
-				value="${tmp_dir}/packages/plg_kunena_easysocial" />
-		</phingcall>
-		<phingcall target="archive">
-			<property
-				name="destination.file"
-				value="dist/package/distribution/packages/plg_kunena_uddeim_v${xml.version}" />
-			<property
-				name="base.directory"
-				value="${tmp_dir}/packages/plg_kunena_uddeim" />
 		</phingcall>
 		<phingcall target="archive">
 			<property

@@ -36,7 +36,6 @@
         <folder>src</folder>
         <folder>template</folder>
         <folder>tmpl</folder>
-        <filename>jomsocial_rule.xml</filename>
     </files>
     <administration>
         <menu

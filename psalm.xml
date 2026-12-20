@@ -60,40 +60,8 @@
             </errorLevel>
         </UndefinedGlobalVariable>
 
-        <!-- The integrations with other extensions (JomSocial, Community Builder, EasyBlog, EasySocial, UddeIM) use their classes,
-             which are only there when that extension is installed. -->
-        <UndefinedClass>
-            <errorLevel type="suppress">
-                <directory name="src/plugins/plg_kunena_community" />
-                <directory name="src/plugins/plg_kunena_comprofiler" />
-                <directory name="src/plugins/plg_kunena_easyblog" />
-                <directory name="src/plugins/plg_kunena_easysocial" />
-                <directory name="src/plugins/plg_kunena_uddeim" />
-            </errorLevel>
-        </UndefinedClass>
-        <UndefinedDocblockClass>
-            <errorLevel type="suppress">
-                <directory name="src/plugins/plg_kunena_community" />
-                <directory name="src/plugins/plg_kunena_comprofiler" />
-                <directory name="src/plugins/plg_kunena_easyblog" />
-                <directory name="src/plugins/plg_kunena_easysocial" />
-                <directory name="src/plugins/plg_kunena_uddeim" />
-            </errorLevel>
-        </UndefinedDocblockClass>
-        <UndefinedFunction>
-            <errorLevel type="suppress">
-                <directory name="src/plugins/plg_kunena_comprofiler" />
-            </errorLevel>
-        </UndefinedFunction>
-        <MissingFile>
-            <errorLevel type="suppress">
-                <directory name="src/plugins/plg_kunena_comprofiler" />
-            </errorLevel>
-        </MissingFile>
         <UndefinedConstant>
             <errorLevel type="suppress">
-                <directory name="src/plugins/plg_kunena_community" />
-                <directory name="src/plugins/plg_kunena_easysocial" />
                 <!-- XC_TYPE_PHP: the constant of the XCache extension, which the cache helper checks for. -->
                 <file name="src/libraries/kunena/src/Cache/KunenaCacheHelper.php" />
             </errorLevel>

@@ -249,19 +249,6 @@ class SecurityScanFindingsTest extends UnitTestCase
         $this->assertStringNotContainsString("->where(\$db->quoteName('username') . ' = :name')", $source);
     }
 
-    /** F4, F34, F39: the social streams got the posts of a helpdesk category and kept deleted posts. */
-    public function testTheSocialStreamsLeaveOutWhatTheReaderMayNotRead(): void
-    {
-        $community = Files::read('src/plugins/plg_kunena_community/src/Helper/KunenaActivityCommunity.php');
-
-        $this->assertStringContainsString("if (self::hiddenFromStream(\$category)) {\n            return 40;", str_replace("\r\n", "\n", $community));
-        $this->assertStringContainsString('public function onAfterDelete($message): void', $community);
-        $this->assertStringContainsString("CActivityStream::remove('kunena.thread.reply', (int) \$message->thread);", $community);
-
-        $easysocial = Files::read('src/plugins/plg_kunena_easysocial/src/Helper/KunenaActivityEasySocial.php');
-        $this->assertStringContainsString("\$message->isAuthorised('read', KunenaUserHelper::get((int) \$subscriber->id))", $easysocial);
-    }
-
     /** F19: the title of an issue went into the output of the queue and the heading of issue.md without a quote. */
     public function testTheFactoryQuotesTheTitleOfAnIssue(): void
     {
@@ -270,16 +257,6 @@ class SecurityScanFindingsTest extends UnitTestCase
         $this->assertStringContainsString('quote(issue["title"] or ""),', $source);
         $this->assertStringContainsString('new_rows.append(("new", n, "-", "-", "new issue"))', $source);
         $this->assertStringNotContainsString("f\"# Issue #{issue['number']}: {issue['title']}\"", $source);
-    }
-
-    /** C11, C13: JomSocial thankyou deduplication, ignore-list check, and edit stream cleanup. */
-    public function testJomSocialThankyouDeduplicatesAndRespectsIgnoreList(): void
-    {
-        $community = Files::read('src/plugins/plg_kunena_community/src/Helper/KunenaActivityCommunity.php');
-
-        $this->assertStringContainsString('!KunenaUserIgnore::isIgnoring($targetId, $actorId)', $community);
-        $this->assertStringContainsString('!KunenaMessageThankyouHelper::claimReward($actor, (int) $message->id)', $community);
-        $this->assertStringContainsString('public function onAfterEdit($message): void', $community);
     }
 
     /** C5: the plugins of Kunena are extensions of Joomla: the right to open its plugin manager is asked too. */

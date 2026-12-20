@@ -44,10 +44,11 @@ class KunenaUpdateCheckTest extends UnitTestCase
     {
         $shipped = U::shippedPlugins(Files::read('src/pkg_kunena.xml'));
 
-        $this->assertArrayHasKey('kunena/easyblog', $shipped);
-        $this->assertArrayHasKey('kunena/easysocial', $shipped);
+        $this->assertArrayHasKey('kunena/gravatar', $shipped);
         $this->assertArrayHasKey('finder/kunena', $shipped);
         $this->assertArrayNotHasKey('kunena/someoneelse', $shipped);
+        // An add-on since 8.0: it gets its own updates.
+        $this->assertArrayNotHasKey('kunena/easysocial', $shipped);
         $this->assertNull(U::shippedPlugins(''));
     }
 

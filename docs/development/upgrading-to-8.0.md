@@ -103,6 +103,25 @@ websites of a profile are managed in the backend (*Components, Kunena Forum, Soc
   content plugins (see [content plugins](../8.0/features/content-plugins.md)).
 - [plugin-events.md](plugin-events.md) describes every event, with its arguments.
 
+## Plugins which are add-ons now
+
+These plugins came with Kunena 7.1 and are no longer in the package of Kunena 8.0. Their code is in the repository
+[Kunena-Addons](https://github.com/Kunena/Kunena-Addons) (`plugins/kunena`), and each is installed on its own:
+
+| Plugin | Connects the forum to |
+| --- | --- |
+| `plg_kunena_comprofiler` | Community Builder |
+| `plg_kunena_community` | JomSocial |
+| `plg_kunena_easyblog` | EasyBlog |
+| `plg_kunena_easysocial` | EasySocial |
+| `plg_kunena_uddeim` | UddeIM |
+
+The names, the namespaces (`Kunena\Forum\Plugin\Kunena\...`) and the options are the same, so an add-on is installed over the
+plugin of Kunena 7.1 and keeps its settings. An update to Kunena 8.0 leaves the plugin of 7.1 on a site which has the other
+extension, with a notice to install the add-on, and removes it from a site which does not. What is left of such a plugin is found
+by the tool "Prune old files" (Kunena > Tools), by the same rule. The rules of the points of JomSocial
+(`components/com_kunena/jomsocial_rule.xml`) come with its plugin too, which puts them there.
+
 ## Bundled libraries
 
 The libraries in `libraries/kunena/External` are for Kunena itself. Do not use them from an extension: they can change or go

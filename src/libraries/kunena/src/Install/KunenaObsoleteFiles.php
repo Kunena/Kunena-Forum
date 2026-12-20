@@ -17,12 +17,17 @@ namespace Kunena\Forum\Libraries\Install;
 
 use FilesystemIterator;
 use Joomla\CMS\Factory;
+use RecursiveDirectoryIterator;
+use RecursiveIteratorIterator;
 use Throwable;
 
 /**
  * The files which Kunena no longer ships: an update of Joomla does not delete the files which left the package, so they stay
  * on the sites (the nested folder media/kunena/kunena of Kunena 7.0, the rank images in GIF...). The list is written from the
  * history of git by scripts/obsoletefiles.php (administrator/components/com_kunena/install/obsolete-files.php).
+ *
+ * The plugins which are add-ons since Kunena 8.0 (ADDONS) are old files too on a site without the component they connect to. With
+ * that component they stay: the site uses them, or the add-on which replaced them.
  *
  * Only a file of the list is deleted, and not when:
  * - it is in use (a rank which has that image);
@@ -37,7 +42,27 @@ class KunenaObsoleteFiles
      *
      * @since   Kunena 8.0
      */
-    public const ROOTS = ['administrator/components/com_kunena/', 'components/com_kunena/', 'media/kunena/', 'libraries/kunena/'];
+    public const ROOTS = ['administrator/components/com_kunena/', 'components/com_kunena/', 'media/kunena/', 'libraries/kunena/', 'plugins/kunena/'];
+
+    /**
+     * The plugins (of the group kunena) which came with Kunena up to 7.1 and are add-ons now, with the component of each.
+     *
+     * @since   Kunena 8.0
+     */
+    public const array ADDONS = [
+        'community'   => 'com_community',
+        'comprofiler' => 'com_comprofiler',
+        'easyblog'    => 'com_easyblog',
+        'easysocial'  => 'com_easysocial',
+        'uddeim'      => 'com_uddeim',
+    ];
+
+    /**
+     * The rules of the points of JomSocial: a file of Kunena up to 7.1, which its plugin puts there since 8.0.
+     *
+     * @since   Kunena 8.0
+     */
+    public const string JOMSOCIAL_RULES = 'components/com_kunena/jomsocial_rule.xml';
 
     /**
      * Status of a file which can be deleted.
@@ -72,6 +97,69 @@ class KunenaObsoleteFiles
         $file = JPATH_ADMINISTRATOR . '/components/com_kunena/install/obsolete-files.php';
 
         return is_file($file) ? (array) require $file : [];
+    }
+
+    /**
+     * The files of the plugins which are add-ons now, on a site without the component they connect to. A plugin whose folder is a
+     * link is left out: its files are those of a repository. The rules of the points of JomSocial go with its plugin.
+     *
+     * @param   string  $root  The root of Joomla.
+     *
+     * @return  string[]  From the root of Joomla.
+     *
+     * @since   Kunena 8.0
+     */
+    public static function addonFiles(string $root): array
+    {
+        $root  = rtrim(str_replace('\\', '/', $root), '/');
+        $files = [];
+
+        if (is_file($root . '/' . self::JOMSOCIAL_RULES) && !self::hasComponent($root, self::ADDONS['community'])) {
+            $files[] = self::JOMSOCIAL_RULES;
+        }
+
+        foreach (self::ADDONS as $element => $component) {
+            $folder = 'plugins/kunena/' . $element;
+
+            if (!is_dir($root . '/' . $folder) || self::hasComponent($root, $component)) {
+                continue;
+            }
+
+            // Compared with the real parent: is_link() does not know the junctions of Windows.
+            $real = realpath($root . '/' . $folder);
+
+            if ($real === false || strcasecmp($real, realpath(\dirname($root . '/' . $folder)) . DIRECTORY_SEPARATOR . $element) !== 0) {
+                continue;
+            }
+
+            $found = [];
+
+            foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root . '/' . $folder, FilesystemIterator::SKIP_DOTS)) as $file) {
+                if ($file->isFile()) {
+                    $found[] = $folder . substr(str_replace('\\', '/', $file->getPathname()), \strlen($root . '/' . $folder));
+                }
+            }
+
+            sort($found, SORT_STRING);
+            array_push($files, ...$found);
+        }
+
+        return $files;
+    }
+
+    /**
+     * Is a component on the site?
+     *
+     * @param   string  $root       The root of Joomla.
+     * @param   string  $component  The component (com_community).
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    private static function hasComponent(string $root, string $component): bool
+    {
+        return is_dir($root . '/components/' . $component) || is_dir($root . '/administrator/components/' . $component);
     }
 
     /**
@@ -199,7 +287,7 @@ class KunenaObsoleteFiles
      */
     public static function findOnSite(): array
     {
-        return self::find(JPATH_ROOT, self::getList(), self::rankImageInUse());
+        return self::find(JPATH_ROOT, self::siteList(), self::rankImageInUse());
     }
 
     /**
@@ -213,7 +301,55 @@ class KunenaObsoleteFiles
      */
     public static function deleteOnSite(array $paths): array
     {
-        return self::delete(JPATH_ROOT, $paths, self::getList(), self::rankImageInUse());
+        $result = self::delete(JPATH_ROOT, $paths, self::siteList(), self::rankImageInUse());
+
+        foreach (self::ADDONS as $element => $component) {
+            $folder = 'plugins/kunena/' . $element . '/';
+
+            if (preg_grep('#^' . $folder . '#', $result['deleted']) && !is_file(JPATH_ROOT . '/' . $folder . $element . '.xml')) {
+                self::forgetPlugin($element);
+            }
+        }
+
+        return $result;
+    }
+
+    /**
+     * The files which this site does not need any more: the list, and the plugins without their component.
+     *
+     * @return  string[]
+     *
+     * @since   Kunena 8.0
+     */
+    private static function siteList(): array
+    {
+        return array_merge(self::getList(), self::addonFiles(JPATH_ROOT));
+    }
+
+    /**
+     * Takes a plugin without files out of the extensions of Joomla: the plugin manager kept it, and could not uninstall it.
+     *
+     * @param   string  $element  The element of a plugin of the group kunena.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    private static function forgetPlugin(string $element): void
+    {
+        $db    = Factory::getContainer()->get('DatabaseDriver');
+        $query = $db->createQuery()
+            ->select($db->quoteName('extension_id'))
+            ->from($db->quoteName('#__extensions'))
+            ->where($db->quoteName('type') . ' = ' . $db->quote('plugin'))
+            ->where($db->quoteName('folder') . ' = ' . $db->quote('kunena'))
+            ->where($db->quoteName('element') . ' = ' . $db->quote($element));
+
+        foreach ((array) $db->setQuery($query)->loadColumn() as $id) {
+            foreach (['#__update_sites_extensions', '#__extensions'] as $table) {
+                $db->setQuery($db->createQuery()->delete($db->quoteName($table))->where($db->quoteName('extension_id') . ' = ' . (int) $id))->execute();
+            }
+        }
     }
 
     /**

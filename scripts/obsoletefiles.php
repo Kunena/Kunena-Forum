@@ -13,7 +13,9 @@
  * - the language files (the language packs install and remove them);
  * - the SQL files of the updates (the database checker of Joomla reads them);
  * - the emoticons, the avatars and the topic icons (the posts and the profiles of a site can still use them);
- * - the files of a template which Kunena no longer ships (a site can still use that template).
+ * - the files of a template which Kunena no longer ships (a site can still use that template);
+ * - the plugins which are add-ons now: the tool finds their files itself, on a site without the component they connect to
+ *   (KunenaObsoleteFiles::ADDONS); nor the rules of the points of JomSocial, which its plugin puts in the folder of Kunena.
  *
  * Usage: php scripts/obsoletefiles.php   (run it before a release, in the git clone; it writes the list and says its size)
  *
@@ -55,6 +57,10 @@ function kunenaObsoletePath(string $path, array $templates): ?string
         }
 
         if (preg_match('#/language/|/sql/|^src/media/kunena/(emoticons|avatars|topic_?icons)/#i', $path)) {
+            return null;
+        }
+
+        if ($path === 'src/site/jomsocial_rule.xml') {
             return null;
         }
 

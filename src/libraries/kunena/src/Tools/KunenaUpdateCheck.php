@@ -318,7 +318,7 @@ class KunenaUpdateCheck
         foreach ((array) $db->setQuery($query)->loadAssocList() as $plugin) {
             $manifest = json_decode((string) $plugin['manifest_cache'], true) ?: [];
 
-            // A plugin of the package is updated with Kunena, whoever wrote it (EasyBlog, EasySocial...).
+            // A plugin of the package is updated with Kunena, whoever wrote it.
             $own = $shipped !== null
                 ? isset($shipped[$plugin['folder'] . '/' . $plugin['element']])
                 : stripos((string) ($manifest['author'] ?? ''), 'kunena') !== false;

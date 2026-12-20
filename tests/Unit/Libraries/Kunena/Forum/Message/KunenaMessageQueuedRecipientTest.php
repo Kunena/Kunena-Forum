@@ -26,33 +26,23 @@ class KunenaMessageQueuedRecipientTest extends UnitTestCase
     {
         $send = $this->method('src/libraries/kunena/src/Forum/Message/KunenaMessage.php', 'sendNotificationNow');
 
-        $this->assertSame(1, preg_match('/if \(!empty\(\$emailTo->id\) && !\$this->mayGetNotification\((.*?)\)\) \{(.*?)continue;/s', $send, $check));
-        $this->assertSame('KunenaUserHelper::get((int) $emailTo->id)', $check[1]);
+        $this->assertSame(1, preg_match('/if \(!empty\(\$emailTo->id\) && !\$this->mayGetNotification\((.*?)\)\) \{\n(.*?)continue;/s', $send, $check));
+        $this->assertSame('KunenaUserHelper::get((int) $emailTo->id), !empty($emailTo->moderator) || !empty($emailTo->admin)', $check[1]);
         // Taken off the list of the queue: not tried again.
         $this->assertStringContainsString('$onRecipientSent($recipientIndex);', $check[2]);
         // Before the mail is made.
         $this->assertLessThan(strpos($send, '->createMailer()'), strpos($send, $check[0]));
-
-        $may = $this->method('src/libraries/kunena/src/Forum/Message/KunenaMessage.php', 'mayGetNotification');
-
-        // An account without a profile of the forum gets his mail, a deleted or blocked one does not.
-        $this->assertStringContainsString("if ((!\$user->exists() && (string) \$user->username === '') || \$user->blocked) {", $may);
-        $this->assertStringContainsString("return \$this->isAuthorised('read', \$user);", $may);
     }
 
     /**
      * The scheduled task runs on the console: the rights were not known there, so nobody might read anything. The integrations of
-     * other components are not loaded there: the list of the queue counts for their categories.
+     * other components are not loaded there (KunenaMessageMayGetNotificationTest).
      */
     public function testTheRightsAreKnownOnTheConsole(): void
     {
         $events = $this->method('src/plugins/plg_kunena_joomla/src/Extension/Joomla.php', 'getSubscribedEvents');
 
         $this->assertMatchesRegularExpression("/if \(\\\$app->isClient\('cli'\)\) \{\s*\\\$mapping\['onKunenaGetAccessControl'\]/", $events);
-
-        $may = $this->method('src/libraries/kunena/src/Forum/Message/KunenaMessage.php', 'mayGetNotification');
-
-        $this->assertMatchesRegularExpression('/if \(!KunenaAccess::getInstance\(\)->hasAccessType\(.*?\)\) \{\s*return \$this->hold < 2 && \$this->getTopic\(\)->hold < 2;/', $may);
     }
 
     /**

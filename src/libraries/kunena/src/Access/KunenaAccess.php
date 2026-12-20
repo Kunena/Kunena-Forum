@@ -636,8 +636,8 @@ jQuery(document).ready(function ($) {
     }
 
     /**
-     * Is there an integration which knows who may read the categories of an access type? On the console the integrations of other
-     * components (Community Builder, JomSocial) are not loaded: nobody seems to have the right to read their categories there.
+     * Is there an integration which knows who may read the categories of an access type? On the console the integration of
+     * JomSocial gives no access type: nobody seems to have the right to read its categories there.
      *
      * @param   string  $type  The access type of a category (joomla.level, joomla.group, ...)
      *

@@ -695,7 +695,9 @@ trait ToolsRepairTrait
 
         if (!PluginHelper::isEnabled('system', 'modifysocials')) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_TOOLS_SOCIALS_PLUGIN_MODIFYSOCIALS_PLUGIN_NOT_ENABLED'), 'message');
-            $this->app->redirect(KunenaRoute::_($this->baseurl, false));
+            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+
+            return;
         }
 
         $name       = $this->input->getString('name');
@@ -718,11 +720,18 @@ trait ToolsRepairTrait
             )
         )->getArgument('result', []);
 
-        $this->app->enqueueMessage(Text::_('COM_KUNENA_TOOLS_SOCIALS_HAS_BEEN_CHANGED'), 'message');
-        if (!empty($result[0])) {
+        // The answer of the plugin is its own text (a change, or why it could not make it: a language file which is not
+        // writable...): it is the message. It came after "saved successfully" whatever it said, which was also shown when no
+        // plugin answered at all.
+        if (!$dispatcher->getListeners('onKunenaBeforeModifySocials')) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_TOOLS_SOCIALS_PLUGIN_MODIFYSOCIALS_PLUGIN_NOT_ENABLED'), 'error');
+        } elseif (!empty($result[0])) {
             $this->app->enqueueMessage($result[0], 'message');
+        } else {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_TOOLS_SOCIALS_HAS_BEEN_CHANGED'), 'message');
         }
-        $this->app->redirect(KunenaRoute::_($this->baseurl, false));
+
+        $this->setRedirect(KunenaRoute::_($this->baseurl, false));
     }
 
     /**
@@ -752,7 +761,9 @@ trait ToolsRepairTrait
 
         if (!PluginHelper::isEnabled('system', 'modifysocials')) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_TOOLS_SOCIALS_PLUGIN_MODIFYSOCIALS_PLUGIN_NOT_ENABLED'), 'message');
-            $this->app->redirect(KunenaRoute::_($this->baseurl, false));
+            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+
+            return;
         }
 
         $socialsToDelete = $this->input->get('socials', [], 'array');
@@ -772,11 +783,18 @@ trait ToolsRepairTrait
             )
         )->getArgument('result', []);
 
-        $this->app->enqueueMessage(Text::_('COM_KUNENA_TOOLS_SOCIALS_SELECTED_HAS_BEEN_DELETED'), 'message');
-        if (!empty($result[0])) {
+        // The answer of the plugin is its own text (a change, or why it could not make it: a language file which is not
+        // writable...): it is the message. It came after "saved successfully" whatever it said, which was also shown when no
+        // plugin answered at all.
+        if (!$dispatcher->getListeners('onKunenaBeforeDeleteSocials')) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_TOOLS_SOCIALS_PLUGIN_MODIFYSOCIALS_PLUGIN_NOT_ENABLED'), 'error');
+        } elseif (!empty($result[0])) {
             $this->app->enqueueMessage($result[0], 'message');
+        } else {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_TOOLS_SOCIALS_SELECTED_HAS_BEEN_DELETED'), 'message');
         }
-        $this->app->redirect(KunenaRoute::_($this->baseurl, false));
+
+        $this->setRedirect(KunenaRoute::_($this->baseurl, false));
     }
 
     /**

@@ -222,6 +222,42 @@ class ToolsControllerPostsToolsTest extends IntegrationTestCase implements DBTes
     }
 
     /**
+     * The answer of the plugin (here why it could not make the change) is the message: it came after "saved successfully".
+     */
+    public function testTheModifySocialsToolSaysWhatThePluginAnswered(): void
+    {
+        $this->socialsPlugin('onKunenaBeforeModifySocials', 'The file x.ini is not writable');
+
+        $messages = $this->runTool('modifysocials', ['name' => 'mastodon']);
+
+        $this->assertSame([['The file x.ini is not writable', 'message']], $messages);
+    }
+
+    /**
+     * No plugin answered: nothing was deleted, though the tool said the networks were.
+     */
+    public function testTheDeleteSocialsToolSaysSoWhenNoPluginAnswered(): void
+    {
+        $this->socialsPlugin('onKunenaBeforeDeleteSocials', null);
+
+        $messages = $this->runTool('deletesocials', ['socials' => ['mastodon']]);
+
+        $this->assertSame([['COM_KUNENA_TOOLS_SOCIALS_PLUGIN_MODIFYSOCIALS_PLUGIN_NOT_ENABLED', 'error']], $messages);
+    }
+
+    /**
+     * A plugin which answered without a text did the change: the message of the tool.
+     */
+    public function testTheDeleteSocialsToolSaysItWasDone(): void
+    {
+        $this->socialsPlugin('onKunenaBeforeDeleteSocials', '');
+
+        $messages = $this->runTool('deletesocials', ['socials' => ['mastodon']]);
+
+        $this->assertSame([['COM_KUNENA_TOOLS_SOCIALS_SELECTED_HAS_BEEN_DELETED', 'message']], $messages);
+    }
+
+    /**
      * Put a value in a static property of a class, and give back the value it had.
      */
     private function replace(string $class, string $name, mixed $value): mixed

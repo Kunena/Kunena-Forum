@@ -904,6 +904,8 @@ abstract class KunenaUserHelper
             ->select('SUM(' . $db->quoteName('posts') . ') AS ' . $db->quoteName('posts'))
             ->select(KunenaUser::getDefaultBirthdateChoice() . ' AS ' . $db->quoteName('displayAgeBirthdate'))
             ->from($db->quoteName('#__kunena_user_topics'))
+            // Only users of Joomla get a profile: a deleted user keeps his posts, and the recount made his profile again.
+            ->innerJoin($db->quoteName('#__users', 'u') . ' ON ' . $db->quoteName('u.id') . ' = ' . $db->quoteName('user_id'))
             ->group($db->quoteName('user_id'));
 
         if ($userids) {

@@ -43,6 +43,14 @@ class KunenaUserHelperRecountTest extends IntegrationTestCase implements DBTestI
      */
     private array $saved = [];
 
+    /**
+     * The tables of Kunena, and the users of Joomla (the recount makes a profile only for them).
+     */
+    public function getSchemasToLoad(): array
+    {
+        return ['kunena', 'joomla'];
+    }
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -86,6 +94,10 @@ class KunenaUserHelperRecountTest extends IntegrationTestCase implements DBTestI
             ['userid' => 102, 'posts' => 0],
             ['userid' => 103, 'posts' => 9],
         ]);
+
+        foreach ([101, 102, 103, 104] as $id) {
+            $this->insertRow('#__users', ['id' => $id, 'name' => "User $id", 'username' => "user$id", 'email' => "user$id@example.test", 'params' => '{}']);
+        }
 
         // 101 has posts in two topics, 102 in one, 103 none any more.
         $this->insertRows('#__kunena_user_topics', [
@@ -189,6 +201,19 @@ class KunenaUserHelperRecountTest extends IntegrationTestCase implements DBTestI
     /**
      * Put a value in a static property of a class, and give back the value it had.
      */
+    /**
+     * A deleted user keeps his posts and so his rows of the topics until they are recounted: the recount of the users made
+     * his profile again.
+     */
+    public function testTheRecountMakesNoProfileForADeletedUser(): void
+    {
+        $this->insertRow('#__kunena_user_topics', ['user_id' => 105, 'topic_id' => 1, 'category_id' => 2, 'posts' => 1]);
+
+        KunenaUserHelper::recount();
+
+        $this->assertSame([101 => 5, 102 => 4, 103 => 0], $this->posts());
+    }
+
     private function replace(string $class, string $name, mixed $value): mixed
     {
         $property = new ReflectionProperty($class, $name);

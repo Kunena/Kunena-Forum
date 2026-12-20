@@ -445,6 +445,8 @@ abstract class KunenaTopicUserHelper
                          'MAX(IF(' . $db->quoteName('m.id') . ' = ' . $db->quoteName('t.first_post_id') . ',1,0)) AS ' . $db->quoteName('owner'))
             ->from($db->quoteName('#__kunena_messages', 'm'))
             ->leftJoin($db->quoteName('#__kunena_topics', 't') . ' ON ' . $db->quoteName('t.id') . ' = ' . $db->quoteName('m.thread'))
+            // Only users of Joomla: a deleted user keeps his posts (with his id), and the recount made his rows again.
+            ->innerJoin($db->quoteName('#__users', 'u') . ' ON ' . $db->quoteName('u.id') . ' = ' . $db->quoteName('m.userid'))
             ->where(array_merge([$db->quoteName('m.userid') . ' > 0', $db->quoteName('m.moved') . ' = 0'], $where))
             ->group($db->quoteName('m.userid') . ', ' . $db->quoteName('m.thread'));
 

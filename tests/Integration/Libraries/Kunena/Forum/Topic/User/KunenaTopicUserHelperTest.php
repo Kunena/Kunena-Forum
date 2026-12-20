@@ -29,6 +29,14 @@ class KunenaTopicUserHelperTest extends IntegrationTestCase implements DBTestInt
 
     private const USER_B = 20;
 
+    /**
+     * The tables of Kunena, and the users of Joomla (the recount counts only them).
+     */
+    public function getSchemasToLoad(): array
+    {
+        return ['kunena', 'joomla'];
+    }
+
     private function topic(int $id, int $firstPostId): void
     {
         $this->insertRow('#__kunena_topics', ['id' => $id, 'category_id' => 2, 'subject' => "Topic $id", 'first_post_id' => $firstPostId]);
@@ -49,6 +57,7 @@ class KunenaTopicUserHelperTest extends IntegrationTestCase implements DBTestInt
         $this->topic(2, 2);
         $this->message(1, 1, 0, self::USER_A);
         $this->message(2, 2, 0, self::USER_B);
+        $this->users();
 
         $this->insertRow('#__kunena_user_topics', ['user_id' => self::USER_A, 'topic_id' => 1, 'category_id' => 2, 'posts' => 1, 'last_post_id' => 1, 'owner' => 1, 'params' => '']);
         $this->insertRow('#__kunena_user_topics', $staleRow + ['user_id' => self::USER_B, 'topic_id' => 1, 'category_id' => 2, 'posts' => 1, 'last_post_id' => 2, 'owner' => 0, 'params' => '']);
@@ -57,6 +66,17 @@ class KunenaTopicUserHelperTest extends IntegrationTestCase implements DBTestInt
     /**
      * @return  array  The rows of the user, by topic.
      */
+    /**
+     * The accounts of Joomla of the two authors.
+     */
+    private function users(): void
+    {
+        $this->insertRows('#__users', [
+            ['id' => self::USER_A, 'name' => 'A', 'username' => 'a', 'email' => 'a@example.test', 'params' => '{}'],
+            ['id' => self::USER_B, 'name' => 'B', 'username' => 'b', 'email' => 'b@example.test', 'params' => '{}'],
+        ]);
+    }
+
     private function rows(int $user): array
     {
         $rows = [];
@@ -144,5 +164,20 @@ class KunenaTopicUserHelperTest extends IntegrationTestCase implements DBTestInt
 
         $this->assertRepaired();
         $this->assertArrayNotHasKey(1, $this->rows(self::USER_B));
+    }
+
+    /**
+     * A deleted user keeps his posts (with his id), but the deletion removed his rows of the topics: a recount (Tools > Recount,
+     * the move or the delete of a post) made them again, for a user who is no more.
+     */
+    public function testARecountMakesNoRowsForADeletedUser(): void
+    {
+        $this->splitReply();
+        $this->message(3, 2, 2, 30);
+
+        KunenaTopicUserHelper::recountRows($this->getDBDriver(), false);
+
+        $this->assertSame([], $this->rows(30));
+        $this->assertRepaired();
     }
 }

@@ -17,10 +17,11 @@ namespace Kunena\Forum\Site;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Uri\Uri;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
+use Kunena\Forum\Libraries\Route\KunenaRoute;
 
 $config            = KunenaConfig::getInstance();
 $user              = $this->message->getAuthor();
-$this->messageLink = Uri::getInstance()->toString(array('scheme', 'host', 'port')) . $this->message->getUrl(null, false);
+$this->messageLink = KunenaRoute::siteHost() . $this->message->getUrl(null, false);
 
 // Report moderator email (HTML)
 if (!$config->plainEmail) :

@@ -2706,6 +2706,14 @@ class TopicController extends KunenaController
             return; // -- abort
         }
 
+        // Not his own post when "User can send own report" is off (moderators may), as the button: only the button followed it.
+        if (!$this->config->userReport && (int) $message->userid === (int) $this->me->userid && !$this->me->isModerator($topic->getCategory())) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_NO_ACCESS'), 'warning');
+            $this->setRedirectBack();
+
+            return;
+        }
+
         $reason = $this->app->input->getString('reason');
         $text   = $this->app->input->getString('text');
 
@@ -2738,7 +2746,7 @@ class TopicController extends KunenaController
                     $mailsubject .= $topic->subject;
                 }
 
-                $msglink = Uri::getInstance()->toString(['scheme', 'host', 'port']) . $target->getPermaUrl(null, false);
+                $msglink = KunenaRoute::siteHost() . $target->getPermaUrl(null, false);
 
                 $mail = Factory::getContainer()->get(MailerFactoryInterface::class)->createMailer();
                 $mail->setSender([$this->config->getEmail(), $mailnamesender]);

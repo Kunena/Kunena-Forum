@@ -18,11 +18,12 @@ namespace Kunena\Forum\Site;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Uri\Uri;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
+use Kunena\Forum\Libraries\Route\KunenaRoute;
 
 $author            = $this->message->getAuthor();
 $config            = KunenaConfig::getInstance();
 $subject           = $this->message->subject ? $this->message->subject : $this->message->getTopic()->subject;
-$this->messageLink = Uri::getInstance()->toString(array('scheme', 'host', 'port')) . $this->message->getUrl(null, false);
+$this->messageLink = KunenaRoute::siteHost() . $this->message->getUrl(null, false);
 
 if (empty($this->message->modified_time)) {
     $msg1 = Text::_('COM_KUNENA_POST_EMAIL_MOD1');
@@ -172,7 +173,7 @@ if (!$config->plainEmail) :
                             <div>
                                 <p><?php echo Text::_('COM_KUNENA_MESSAGE_SUBJECT') . " : " . $subject; ?></p>
                                 <p><?php echo Text::_('COM_KUNENA_CATEGORY') . " : " . $this->message->getCategory()->name; ?></p>
-                                <p><?php echo Text::_('COM_KUNENA_VIEW_POSTED') . " : " . $author->getName('???', false); ?></p>
+                                <p><?php echo Text::_('COM_KUNENA_VIEW_POSTED') . " : " . htmlspecialchars((string) $author->getName('???', false), ENT_QUOTES, 'UTF-8'); ?></p>
 
                                 <p><?php echo Text::_('COM_KUNENA_EMAIL_MESSAGE_LINK_URL');?> :
                                     <a href="<?php echo $this->messageLink; ?>"><b><?php echo $this->messageLink; ?></b></a>

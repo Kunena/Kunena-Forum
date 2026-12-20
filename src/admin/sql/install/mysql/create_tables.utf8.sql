@@ -205,7 +205,7 @@ CREATE TABLE IF NOT EXISTS `#__kunena_messages`
     `scheduled_review` tinyint(4)  NOT NULL default '0',
     `notified`        tinyint(4)   NOT NULL default '0',
     PRIMARY KEY (id),
-    KEY `thread_hold_time` (thread, hold, time, id),
+    KEY `thread_hold_time` (thread, hold, time, id, moved),
     KEY `ip_userid` (ip, userid),
     KEY `userid` (userid),
     KEY `locked` (locked),

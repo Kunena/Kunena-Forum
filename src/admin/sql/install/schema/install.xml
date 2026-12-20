@@ -530,7 +530,7 @@
              unique="1"
              columns="id"/>
         <key name="thread_hold_time"
-             columns="thread,hold,time,id"/>
+             columns="thread,hold,time,id,moved"/>
         <key name="ip_userid"
              columns="ip,userid"/>
         <key name="userid"

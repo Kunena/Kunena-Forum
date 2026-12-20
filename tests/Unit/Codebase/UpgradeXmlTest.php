@@ -97,11 +97,11 @@ class UpgradeXmlTest extends UnitTestCase
         $update  = Files::read(self::UPDATE);
         $install = Files::read(self::INSTALL);
 
-        $this->assertStringContainsString('KEY `thread_hold_time` (thread, hold, time, id),', $install);
+        $this->assertStringContainsString('KEY `thread_hold_time` (thread, hold, time, id, moved),', $install);
         $this->assertStringNotContainsString('KEY `thread` (thread),', $install);
 
         foreach ([$queries, $update] as $statements) {
-            $this->assertStringContainsString('ALTER TABLE `#__kunena_messages` ADD INDEX `thread_hold_time` (`thread`, `hold`, `time`, `id`)', $statements);
+            $this->assertStringContainsString('ALTER TABLE `#__kunena_messages` ADD INDEX `thread_hold_time` (`thread`, `hold`, `time`, `id`, `moved`)', $statements);
             $this->assertStringContainsString('ALTER TABLE `#__kunena_messages` DROP INDEX `thread`', $statements);
         }
     }

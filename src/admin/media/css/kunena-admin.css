@@ -1985,7 +1985,13 @@ body.com_kunena .subhead .btn:not([disabled]):focus-visible,
 html[data-color-scheme="dark"] body.com_kunena .subhead .btn:not([disabled]):hover,
 html[data-color-scheme="dark"] body.com_kunena .subhead .btn:not([disabled]):focus-visible {
   --subhead-btn-border: 1px solid var(--kd-subhead-accent);
-  color: var(--kd-subhead-text);
+}
+
+/* !important: theme.min.css makes the text of these states white with !important, on a light background. */
+body.com_kunena .subhead .btn:not([disabled]):hover,
+body.com_kunena .subhead .btn:not([disabled]):focus,
+body.com_kunena .subhead .btn:not([disabled]):active {
+  color: var(--kd-subhead-text) !important;
 }
 
 body.com_kunena .subhead .btn:focus-visible {

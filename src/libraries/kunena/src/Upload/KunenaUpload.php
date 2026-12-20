@@ -44,6 +44,14 @@ class KunenaUpload
     protected $validExtensions = [];
 
     /**
+     * The types of files which a server or a browser runs: never an upload type, whatever the configuration says.
+     *
+     * @var    string[]
+     * @since  Kunena 6.4
+     */
+    protected const FORBIDDEN = ['php', 'php3', 'php4', 'php5', 'php7', 'php8', 'phtml', 'phar', 'pht', 'inc', 'cgi', 'pl', 'py', 'sh', 'shtml', 'shtm', 'exe', 'bat', 'cmd', 'com', 'js', 'mjs', 'html', 'htm', 'xhtml', 'xht', 'svg', 'svgz', 'xml', 'xsl', 'htaccess', 'ini', 'asp', 'aspx', 'jsp', 'jspx', 'htc'];
+
+    /**
      * @var     string
      * @since   Kunena 6.0
      */
@@ -89,7 +97,9 @@ class KunenaUpload
         foreach ($extensions as $ext) {
             $ext = trim((string) $ext, ". \t\n\r\0\x0B");
 
-            if (!$ext) {
+            // A type of a script is never allowed, as any part of a type with several parts (tar.php, php.txt): a server which maps
+            // .php by an extension anywhere in the name runs such a file.
+            if (!$ext || array_intersect(explode('.', strtolower($ext)), self::FORBIDDEN)) {
                 continue;
             }
 

@@ -276,6 +276,20 @@ class UserModel extends KunenaModel
         $this->setState('list.start', $value);
 
         $value = $this->getUserStateFromRequest("com_kunena.users_{$active}_list_ordering", 'filter_order', 'id', 'cmd');
+
+        // Only a field of the list: another word gave an SQL error, which stayed in the session, so the list was broken until the end of
+        // it. The order by the e-mail address is for the moderators: it gave away the address of a member who hides it.
+        $fields = ['id', 'name', 'username', 'registerDate', 'lastvisitDate', 'posts', 'karma', 'uhits'];
+
+        if ($this->me->isModerator()) {
+            $fields[] = 'email';
+        }
+
+        if (!\in_array($value, $fields, true)) {
+            $value = 'id';
+            $this->app->setUserState("com_kunena.users_{$active}_list_ordering", $value);
+        }
+
         $this->setState('list.ordering', $value);
 
         $value = $this->getUserStateFromRequest("com_kunena.users_{$active}_list_direction", 'filter_order_Dir', 'asc', 'word');

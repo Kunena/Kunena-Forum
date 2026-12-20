@@ -131,17 +131,21 @@ class KunenaProfileEasyprofile extends KunenaProfile
      */
     public function getProfileName(KunenaUser $user, string $visitorname = '', bool $escape = true): string
     {
+        // The name goes into the links and attributes of the forum as it is given: it is escaped when it is asked (the
+        // default), as the profile of Kunena does.
+        $name = static fn ($value): string => $escape ? htmlspecialchars((string) $value, \ENT_COMPAT, 'UTF-8') : (string) $value;
+
         $config     = ComponentHelper::getParams('com_jsn');
         $formatName = $config->get('formatname', 'NAME');
 
         if ($formatName == 'NAME') {
-            return JsnHelper::getUser($user->id)->name;
+            return $name(JsnHelper::getUser($user->id)->name);
         } elseif ($formatName == 'USERNAME') {
-            return JsnHelper::getUser($user->id)->username;
+            return $name(JsnHelper::getUser($user->id)->username);
         } elseif ($formatName == 'NAMEUSERNAME') {
-            return JsnHelper::getUser($user->id)->name . ' (' . JsnHelper::getUser($user->id)->username . ')';
+            return $name(JsnHelper::getUser($user->id)->name . ' (' . JsnHelper::getUser($user->id)->username . ')');
         } else {
-            return JsnHelper::getUser($user->id)->username . ' (' . JsnHelper::getUser($user->id)->name . ')';
+            return $name(JsnHelper::getUser($user->id)->username . ' (' . JsnHelper::getUser($user->id)->name . ')');
         }
     }
 }

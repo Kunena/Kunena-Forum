@@ -44,6 +44,7 @@ use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Forum\Message\Thankyou\KunenaMessageThankyouHelper;
+use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Forum\Topic\Rate\KunenaRateHelper;
 use Kunena\Forum\Libraries\Html\KunenaParser;
@@ -432,7 +433,12 @@ class TopicController extends KunenaController
         }
 
         // The owner comes from the attachment, never from the request.
-        if ($this->canManageAttachment($instance->userid)) {
+        // The file of a message is a part of it: it is removed by who may still edit the message (not after the edit time, in a
+        // locked topic). An upload which waits for its message has no message to ask.
+        $message  = (int) $instance->mesid ? $instance->getMessage() : null;
+        $editable = !$message || !$message->exists() || $message->isAuthorised('edit');
+
+        if ($editable && $this->canManageAttachment($instance->userid)) {
             $editor_text = $this->app->input->get->get('editor_text', '', 'raw');
 
             $success['text_prepared'] = $instance->removeBBCodeInMessage($editor_text);
@@ -554,6 +560,12 @@ class TopicController extends KunenaController
         }
 
         $starid   = $this->app->input->get('starid', 0, 'int');
+
+        // One to five stars: the rating of the topic is the average of what is stored.
+        if ($starid < 1 || $starid > 5) {
+            throw new RuntimeException(Text::_('Bad Request'), 400);
+        }
+
         $topicid  = $this->app->input->get('topic_id', 0, 'int');
         $response = [];
         $user     = KunenaUserHelper::getMyself();
@@ -2566,6 +2578,21 @@ class TopicController extends KunenaController
             return; // -- abort
         }
 
+        // The moderator may write in the target, or moderates it: else the move puts posts where he may not write (a locked
+        // category, a topic which he may not answer in a category which he does not moderate).
+        if ($target instanceof KunenaTopic) {
+            $allowed = $target->isAuthorised('reply') || $target->getCategory()->isAuthorised('moderate');
+        } else {
+            $allowed = $target->isAuthorised('topic.create') || $target->isAuthorised('moderate');
+        }
+
+        if (!$allowed) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_NO_ACCESS'), 'error');
+            $this->setRedirect($redirect);
+
+            return; // -- abort
+        }
+
         $changesubject  = $this->app->input->getBool('changesubject', false);
         $subject        = $this->app->input->getString('subject', '');
         $shadow         = $this->app->input->getBool('shadow', false);
@@ -2634,7 +2661,8 @@ class TopicController extends KunenaController
             return;
         }
 
-        if (!$this->me->exists() || $this->config->reportMsg == 0) {
+        // A banned user may read, not write: a report is a topic or an e-mail for every moderator.
+        if (!$this->me->exists() || $this->me->isBanned() || $this->config->reportMsg == 0) {
             // Deny access if report feature has been disabled or user is guest
             $this->app->enqueueMessage(Text::_('COM_KUNENA_NO_ACCESS'), 'warning');
             $this->setRedirectBack();
@@ -2701,7 +2729,7 @@ class TopicController extends KunenaController
             $emailToList = $acl->getSubscribers($topic->category_id, $topic->id, false, true, false);
 
             if (!empty($emailToList)) {
-                $mailnamesender = !empty($this->config->email_sender_name) ? MailHelper::cleanAddress($this->config->email_sender_name) : MailHelper::cleanAddress($this->config->boardTitle . ': ' . $this->me->getName());
+                $mailnamesender = !empty($this->config->email_sender_name) ? MailHelper::cleanAddress($this->config->email_sender_name) : MailHelper::cleanAddress($this->config->boardTitle . ': ' . $this->me->getName('', false));
                 $mailsubject    = "[" . $this->config->boardTitle . " " . Text::_('COM_KUNENA_FORUM') . "] " . Text::_('COM_KUNENA_REPORT_MSG') . ": ";
 
                 if ($reason) {

@@ -227,8 +227,12 @@ class KunenaProfileComprofiler extends KunenaProfile
      */
     public function getProfileName(KunenaUser $user, string $visitorname = '', bool $escape = true): string
     {
+        // The name goes into the links and attributes of the forum as it is given: it is escaped when it is asked (the
+        // default), as the profile of Kunena does.
+        $name = static fn ($value): string => $escape ? htmlspecialchars((string) $value, \ENT_COMPAT, 'UTF-8') : (string) $value;
+
         if ($user->exists()) {
-            return \CBuser::getUserDataInstance($user->userid)->getFormattedName();
+            return $name(\CBuser::getUserDataInstance($user->userid)->getFormattedName());
         }
 
         if (! $visitorname) {
@@ -237,9 +241,9 @@ class KunenaProfileComprofiler extends KunenaProfile
             $guestUser->set( 'name', $user->name );
             $guestUser->set( 'username', $user->username );
 
-            return $guestUser->getFormattedName();
+            return $name($guestUser->getFormattedName());
         }
 
-        return $visitorname;
+        return $name($visitorname);
     }
 }

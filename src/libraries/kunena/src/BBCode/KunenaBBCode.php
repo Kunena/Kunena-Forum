@@ -366,8 +366,9 @@ class KunenaBBCode extends BBCode
             }
         }
 
-        // Auto-linking has been disabled.
-        return $text;
+        // Auto-linking has been disabled. The address is text of the message, not HTML (it may hold a quote): where the parser
+        // put it in an attribute after a cut of the text, it closed the attribute.
+        return htmlspecialchars((string) $text, ENT_QUOTES, 'UTF-8', false);
     }
 
     /**
@@ -414,7 +415,15 @@ class KunenaBBCode extends BBCode
      */
     public function get_title(string $url): string
     {
-        $str = @file_get_contents($url);
+        // Only a web address with a name or an address of the public internet: the server must not read its own network.
+        $parts = parse_url($url);
+
+        if (!\is_array($parts) || empty($parts['host']) || !\in_array(strtolower($parts['scheme'] ?? ''), ['http', 'https'], true)) {
+            return '';
+        }
+
+        $host = trim($parts['host'], '[]');
+        $ips  = filter_var($host, FILTER_VALIDATE_IP) ? [$host] : (gethostbynamel($host) ?: []);
 
         if (!$ips) {
             return '';
@@ -1574,7 +1583,8 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
 
         // Display only spoiler text in activity streams etc..
         if (!empty($bbcode->parent->forceMinimal)) {
-            return '[' . ($default ? $default : Text::_('COM_KUNENA_BBCODE_SPOILER')) . ']';
+            // The title is the text of the member as it was written: it is encoded here.
+            return '[' . ($default ? htmlspecialchars((string) $default, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') : Text::_('COM_KUNENA_BBCODE_SPOILER')) . ']';
         }
 
         $document = Factory::getApplication()->getDocument();
@@ -2625,7 +2635,12 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
 
         // Display tag in activity streams etc..
         if (!empty($bbcode->parent->forceMinimal)) {
-            return '[ ' . basename(!empty($params ["name"]) ? $params ["name"] : trim(strip_tags($content))) . ' ]';
+            // The name parameter is the text of the member as it was written (the content is encoded by the parser already).
+            $minimalName = !empty($params["name"])
+                ? htmlspecialchars(basename((string) $params["name"]), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')
+                : basename(trim(strip_tags($content)));
+
+            return '[ ' . $minimalName . ' ]';
         }
 
         // Make sure that filename does not contain path or URL.

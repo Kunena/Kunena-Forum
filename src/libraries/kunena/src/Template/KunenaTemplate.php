@@ -317,11 +317,14 @@ class KunenaTemplate
         if ($view == 'com_kunena' && Factory::getApplication()->isClient('site')) {
             // Set active class on menu item alias.
             if ($this->config->activeMenuItem) {
-                $id = htmlspecialchars($this->config->activeMenuItem, ENT_COMPAT, 'UTF-8');
+                // The selector as a JavaScript text (JSON, with the quotes and the tags as codes): a single quote in the setting
+                // ended the text and the rest ran as script on every page of the forum.
+                $id = json_encode((string) $this->config->activeMenuItem, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE);
                 $this->addScriptDeclaration(
                     "
 					document.addEventListener('DOMContentLoaded', () => {
-						let activeMenuItem = document.querySelector('" . $id . "');
+						let activeMenuItem = null;
+						try { activeMenuItem = document.querySelector(" . $id . "); } catch (e) { activeMenuItem = null; }
 						if (activeMenuItem) {
 							activeMenuItem.classList.add('active');
 						}
@@ -411,6 +414,11 @@ class KunenaTemplate
 
         if (!$name) {
             $name = $app->input->cookie->getString('kunena_template', KunenaFactory::getConfig()->template);
+        }
+
+        // The name comes from a cookie of the visitor and becomes a part of file paths: only a plain name is taken.
+        if (!KunenaTemplateHelper::isValidName($name)) {
+            $name = KunenaTemplateHelper::isValidName(KunenaFactory::getConfig()->template) ? KunenaFactory::getConfig()->template : 'aurelia';
         }
 
         $name = KunenaPath::clean($name);
@@ -1264,6 +1272,12 @@ HTML;
         $topicicontype   = $this->params->get('topicicontype');
         $categoryIconset = $topic->getCategory()->iconset;
 
+        // The name of one folder of media/kunena/topic_icons, nothing else: it is a part of paths and of the address of the
+        // images, and the save of a category took any text.
+        if (preg_match('/^[\w\-]+$/D', (string) $categoryIconset) !== 1) {
+            $categoryIconset = 'default';
+        }
+
         if ($this->config->topicIcons) {
             $xmlfile = JPATH_ROOT . '/media/kunena/topic_icons/' . $categoryIconset . '/topicicons.xml';
 
@@ -1313,11 +1327,11 @@ HTML;
             } elseif ($topicicontype == 'fa') {
                 return '<i class="fa fa-' . $icon->fa . ' fa-2x"></i>';
             } elseif ($topicicontype == 'image') {
-                return '<img loading=lazy src="' . Uri::root() . 'media/kunena/topic_icons/' . $categoryIconset . '/' . $icon->src . '" alt="' . $icon->fa . '" />';
+                return '<img loading=lazy src="' . htmlspecialchars(Uri::root() . 'media/kunena/topic_icons/' . $categoryIconset . '/' . $icon->src, ENT_QUOTES, 'UTF-8') . '" alt="' . htmlspecialchars((string) $icon->fa, ENT_QUOTES, 'UTF-8') . '" />';
             } else {
                 $iconurl = $this->getTopicIconPath("{$categoryIconset}/{$icon->src}", true);
 
-                return '<img loading=lazy src="' . $iconurl . '" alt="Topic-icon" />';
+                return '<img loading=lazy src="' . htmlspecialchars((string) $iconurl, ENT_QUOTES, 'UTF-8') . '" alt="Topic-icon" />';
             }
         } else {
             $xmlfile = JPATH_ROOT . '/media/kunena/topic_icons/' . $categoryIconset . '/systemicons.xml';

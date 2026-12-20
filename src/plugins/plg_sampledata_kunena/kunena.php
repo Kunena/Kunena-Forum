@@ -119,6 +119,12 @@ class PlgSampledataKunena extends CMSPlugin
             return;
         }
 
+        // The token is no right: every visitor has one, and com_ajax runs on the site too. The sample data is for the
+        // administrators of the forum in the backend.
+        if (!$this->app->isClient('administrator') || !$this->app->getIdentity()->authorise('core.manage', 'com_kunena')) {
+            return ['success' => false, 'message' => Text::_('JLIB_APPLICATION_ERROR_ACCESS_FORBIDDEN')];
+        }
+
         if (!$this->enablePlugin('plg_system_kunena')) {
             $response            = [];
             $response['success'] = false;

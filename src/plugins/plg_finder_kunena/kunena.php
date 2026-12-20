@@ -470,7 +470,8 @@ class PlgFinderKunena extends Adapter
         $item->catid = $message->catid;
 
         // Set title context.
-        $item->title = $message->subject;
+        // The title as text: the results of Smart Search print it as HTML, and a subject with a tag ran as script there.
+        $item->title = htmlspecialchars((string) $message->subject, ENT_QUOTES, 'UTF-8');
 
         // Build the necessary url, route, path and alias information.
         $itemid = KunenaRoute::fixMissingItemID();

@@ -806,7 +806,7 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
             'class'         => 'link',
             'allow_in'      => ['listitem', 'block', 'columns', 'inline'],
             'content'       => BBCode::BBCODE_REQUIRED,
-            'plain_start'   => "<a href=\"mailto:{\$link}\">",
+            'plain_start'   => "<a href=\"mailto:{\$link/h}\">",
             'plain_end'     => "</a>",
             'plain_content' => ['_content', '_default'],
             'plain_link'    => ['_default', '_content'],
@@ -1380,13 +1380,10 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
             }
         }
 
-        if (isset($params['target'])) {
-            $target = $bbcode->url_target;
-            $class  = $params['class'];
-        } else {
-            $target = '';
-            $class  = null;
-        }
+        // A member may choose where the link opens, not how it looks: the class parameter of the tag is ignored. A class
+        // name would be a way to restyle the link with the classes of the site (a full-page link, for example), and to
+        // reach the scripts which look for a class.
+        $target = isset($params['target']) ? $bbcode->url_target : '';
 
         $uri  = Uri::getInstance($url);
         $host = $uri->getHost();
@@ -1411,7 +1408,6 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
 
         if ($layout->getPath()) {
             return (string) $layout
-                ->set('class', $class)
                 ->set('content', $content)
                 ->set('url', $url)
                 ->set('target', $target)
@@ -1939,6 +1935,8 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
         $db->setQuery($query);
         $article = $db->loadObject();
 
+        $hidden = KunenaArticleVisibility::OK;
+
         if ($article) {
             // Get credentials to check if the user has right to see the article
             $params   = $site->getParams('com_content');
@@ -1953,12 +1951,32 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
             if (!\in_array($article->access, $viewlevels)) {
                 $denied = true;
             }
+
+            // A draft, a trashed, a not yet published or an expired article, and an article of a category the reader may not see, are
+            // not shown -- except to those who may edit the article.
+            $assetId = 'com_content.article.' . (int) $article->id;
+            $mayEdit = $user->authorise('core.edit', $assetId)
+                || $user->authorise('core.edit.state', $assetId)
+                || ($user->authorise('core.edit.own', $assetId) && (int) $article->created_by === (int) $user->id);
+            $hidden  = KunenaArticleVisibility::check(
+                (int) $article->state,
+                $article->publish_up,
+                $article->publish_down,
+                (int) $article->cat_access,
+                $viewlevels,
+                $mayEdit,
+                Factory::getDate()->toSql()
+            );
         }
 
         $html = $link = '';
 
         if (!$article || (!$article->cat_pub && $article->catid) || (!$article->sec_pub && $article->sectionid)) {
             $html = Text::_('COM_KUNENA_LIB_BBCODE_ARTICLE_ERROR_UNPUBLISHED');
+        } elseif ($hidden === KunenaArticleVisibility::UNPUBLISHED) {
+            $html = Text::_('COM_KUNENA_LIB_BBCODE_ARTICLE_ERROR_UNPUBLISHED');
+        } elseif ($hidden === KunenaArticleVisibility::CATEGORY) {
+            $html = Text::_('COM_KUNENA_LIB_BBCODE_ARTICLE_ERROR_NO_PERMISSIONS');
         } elseif (!empty($denied) && !$params->get('show_noauth')) {
             $html = Text::_('COM_KUNENA_LIB_BBCODE_ARTICLE_ERROR_NO_PERMISSIONS');
         } else {
@@ -3130,14 +3148,41 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
      * @since   Kunena 6.3
      * @throws  Exception
      */
-    public function DoMention($bbcode, $action, $name, $default, $params, $content) {
+    public function DoMention($bbcode, $action, $name, $default, $params, $content)
+    {
         if ($action == BBCode::BBCODE_CHECK) {
             return true;
         }
 
-        $user = KunenaUserHelper::get($params['userid']);
-        $urlUserProfile = $user->getURL();
+        $user = KunenaUserHelper::get((int) ($params['userid'] ?? 0));
 
-        return '<a href="' . $urlUserProfile . '" data-bs-toggle="tooltip" title="' . $content . '">@' . $content . '</a>';
+        return self::renderMention($user->getURL(), (string) $content);
+    }
+
+    /**
+     * The html of a mention. The content of the tag is html of the parser already: a tag inside it ([url] for example) is real
+     * markup with quotes, which closed the title attribute and made the rest attributes of the link (onmouseover...). Only the
+     * text of the content is used, encoded once, for the title and for the link.
+     *
+     * @param   mixed   $url      The address of the profile (xhtml), or false when there is none to show.
+     * @param   string  $content  The parsed content of the tag.
+     *
+     * @return  string
+     *
+     * @since   Kunena 6.4
+     */
+    public static function renderMention($url, string $content): string
+    {
+        $name = trim(html_entity_decode(strip_tags($content), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+        $name = htmlspecialchars($name, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+
+        if (!\is_string($url) || $url === '') {
+            return '@' . $name;
+        }
+
+        // The address comes from the router with &amp; already: it is not encoded twice.
+        $url = htmlspecialchars($url, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8', false);
+
+        return '<a href="' . $url . '" data-bs-toggle="tooltip" title="' . $name . '">@' . $name . '</a>';
     }
 }

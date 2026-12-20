@@ -51,6 +51,8 @@ use Kunena\Forum\Libraries\Upload\KunenaUpload;
 use Kunena\Forum\Libraries\User\KunenaAvatarPath;
 use Kunena\Forum\Libraries\User\KunenaBan;
 use Kunena\Forum\Libraries\User\KunenaUser;
+use Kunena\Forum\Libraries\User\KunenaMentionSearch;
+use Kunena\Forum\Libraries\User\KunenaProfileEditPolicy;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Forum\Plugin\Kunena\Kunena\KunenaProfileKunena;
 use RuntimeException;
@@ -325,7 +327,43 @@ class UserController extends KunenaController
             $this->user = Factory::getContainer()->get(UserFactoryInterface::class)->loadUserById($userid);
         }
 
-        $success = $this->saveUser();
+        // Who may change this profile: the user, a moderator (not for an administrator or a moderator, like banning), and for
+        // the login of the Joomla account (name, email, user name, password) only somebody who may edit users in Joomla.
+        // Without this a moderator of the forum could set a new password for a Super User and log in as that user.
+        $target        = KunenaUserHelper::get((int) $this->user->id);
+        $isSelf        = (int) $this->user->id === (int) $my->id;
+        $actorIsSuper  = (bool) $my->authorise('core.admin');
+        $targetIsSuper = (bool) $this->user->authorise('core.admin');
+
+        if (
+            !KunenaProfileEditPolicy::canEditProfile(
+                $isSelf,
+                $moderator,
+                $actorIsSuper || KunenaUserHelper::getMyself()->isAdmin(),
+                $targetIsSuper || $target->isAdmin(),
+                $target->isModerator()
+            )
+        ) {
+            throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_PROFILE_NOT_MODERATOR_RIGHT'), 403);
+        }
+
+        $mayEditAccount = KunenaProfileEditPolicy::canEditAccount(
+            $isSelf,
+            (bool) $my->authorise('core.edit', 'com_users'),
+            $actorIsSuper,
+            $targetIsSuper
+        );
+
+        if ($mayEditAccount) {
+            $success = $this->saveUser();
+        } else {
+            // The fields of the Joomla account are not changed, the Kunena profile below is.
+            $success = true;
+
+            if ($this->app->input->post->get('password', '', 'raw') !== '') {
+                $this->app->enqueueMessage(Text::_('COM_KUNENA_PROFILE_NOT_MODERATOR_RIGHT'), 'warning');
+            }
+        }
 
         if (!$success) {
             $errors++;
@@ -573,7 +611,8 @@ class UserController extends KunenaController
     {
         $input  = $this->app->input;
         $method = $input->getMethod();
-        $user   = KunenaFactory::getUser($input->$method->get('userid', 0, 'int'));
+        // The user which save() has checked, not the userid of the request once more.
+        $user   = KunenaFactory::getUser((int) $this->user->id);
 
         if ($this->config->signature) {
             $signature = $input->$method->get('signature', '', 'raw');
@@ -650,7 +689,8 @@ class UserController extends KunenaController
      */
     protected function saveSettings()
     {
-        $this->user = KunenaFactory::getUser($this->app->input->getInt('userid', 0));
+        // The user which save() has checked, not the userid of the request once more.
+        $this->user = KunenaFactory::getUser((int) $this->user->id);
 
         if ($this->app->input->get('hidemail', null) === null) {
             return;
@@ -1477,16 +1517,36 @@ class UserController extends KunenaController
      *
      * @since   Kunena 6.3
      */
-    public function getusersmentionssearch() {
-        $user = $this->input->getString('usersearch', null);
+    public function getusersmentionssearch()
+    {
+        $row    = [];
+        $status = 200;
+        $term   = KunenaMentionSearch::normaliseTerm($this->input->getString('usersearch', ''));
 
-        $db     = Factory::getContainer()->get('DatabaseDriver');
-        $query  = $db->createQuery();
-        $query->select($db->quoteName(array('name', 'username')))
-            ->from($db->quoteName('#__users'))
-            ->where($db->quoteName('username') . ' LIKE \'%' . $db->escape($user) . '%\'');
-        $db->setQuery($query);
-        $row = $db->loadObjectList();
+        if (!$this->me->exists()) {
+            // Only members search for members (the script of the form shows nothing on a 403).
+            $status = 403;
+        } elseif ($term !== null) {
+            $useUsername = (bool) $this->config->username;
+            $column      = $useUsername ? 'username' : 'name';
+
+            $db    = Factory::getContainer()->get('DatabaseDriver');
+            $query = $db->createQuery();
+            $query->select($db->quoteName(['name', 'username']))
+                ->from($db->quoteName('#__users'))
+                // The word the member typed is the start of the name that is shown; the account must be active.
+                ->where($db->quoteName($column) . ' LIKE ' . $db->quote($db->escape($term, true) . '%'))
+                ->where($db->quoteName('block') . ' = 0')
+                ->where('(' . $db->quoteName('activation') . ' = ' . $db->quote('') . ' OR ' . $db->quoteName('activation') . ' = ' . $db->quote('0') . ')')
+                ->order($db->quoteName($column) . ' ASC')
+                ->setLimit(KunenaMentionSearch::LIMIT);
+            $db->setQuery($query);
+
+            // Nothing but the name that the forum shows for a member.
+            $row = KunenaMentionSearch::formatResults((array) $db->loadObjectList(), $useUsername);
+        }
+
+        http_response_code($status);
 
         header('Content-type: application/json');
         header("Expires: Mon, 26 Jul 1997 05:00:00 GMT");

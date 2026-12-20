@@ -34,7 +34,9 @@ jQuery(document).ready(function ($) {
             remoteSearch(text, users => cb(users));
         },
         lookup: 'name',
-        fillAttr: 'name'
+        fillAttr: 'name',
+        // The default template writes the name into the page as html.
+        menuItemTemplate: item => $('<span>').text(item.original.name).html()
     });
 
     tribute.attach(document.getElementById("kusersearch"));

@@ -745,7 +745,7 @@ class KunenaAttachment extends KunenaDatabaseObject
 
         // TODO: Add support for PROTECTION_PUBLIC
         // Currently we only support ACL checks, not public KunenaAttachments.
-        if ($exception && $this->mesid && $this->protected && (self::PROTECTION_PUBLIC + self::PROTECTION_ACL)) {
+        if ($exception && $this->mesid && KunenaAttachmentProtection::usesMessageAccess((int) $this->protected)) {
             // Load message authorisation.
             $exception = $this->getMessage()->tryAuthorise('attachment.' . $action, $user, false);
         }
@@ -754,12 +754,12 @@ class KunenaAttachment extends KunenaDatabaseObject
         // TODO: Add support for PROTECTION_MODERATORS
         // TODO: Add support for PROTECTION_ADMINS
         // Check if KunenaAttachment is private.
-        if ($exception && $this->protected && self::PROTECTION_PRIVATE) {
+        if ($exception && KunenaAttachmentProtection::isPrivate((int) $this->protected)) {
             $exception = $this->authorisePrivate($user, $action);
         }
 
         // Check author access.
-        if ($exception && $this->protected && self::PROTECTION_AUTHOR) {
+        if ($exception && KunenaAttachmentProtection::authorMaySee((int) $this->protected)) {
             $exception = $user->exists() && $user->id == $this->userid
                 ? null : new KunenaExceptionAuthorise(Text::_('COM_KUNENA_ATTACHMENT_NO_ACCESS'), $user->userid ? 403 : 401);
         }
@@ -779,7 +779,9 @@ class KunenaAttachment extends KunenaDatabaseObject
                         break;
                     }
                 } catch (Exception $e) {
-                    new KunenaExceptionAuthorise(Text::_('COM_KUNENA_ATTACHMENT_NO_ACCESS'), $user->userid ? 403 : 401, $e);
+                    // A check which fails is a refusal: the exception used to be created and thrown away, so the user got in.
+                    $exception = new KunenaExceptionAuthorise(Text::_('COM_KUNENA_ATTACHMENT_NO_ACCESS'), $user->userid ? 403 : 401, $e);
+                    break;
                 }
             }
         }

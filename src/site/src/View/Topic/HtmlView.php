@@ -40,6 +40,7 @@ use Kunena\Forum\Libraries\Layout\KunenaLayout;
 use Kunena\Forum\Libraries\Pagination\KunenaPagination;
 use Kunena\Forum\Libraries\Request\KunenaRequest;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
+use Kunena\Forum\Libraries\User\KunenaIpAddress;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Forum\Libraries\View\KunenaView;
 use LogicException;
@@ -978,7 +979,7 @@ class HtmlView extends KunenaView
             if ($this->category->isAuthorised('admin') || ($this->category->isAuthorised('moderate') && !$this->config->hideIp)) {
                 if ($this->message->ip) {
                     if (!empty($this->message->ip)) {
-                        $this->ipLink = '<a href="https://dnslytics.com/ip/' . $this->message->ip . '" target="_blank" rel="nofollow noopener noreferrer"> IP: ' . $this->message->ip . '</a>';
+                        $this->ipLink = KunenaIpAddress::lookupLink($this->message->ip);
                     } else {
                         $this->ipLink = '&nbsp;';
                     }

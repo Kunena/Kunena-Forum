@@ -1467,7 +1467,8 @@ class KunenaTopic extends KunenaDatabaseObject
 
         if ($fields === true) {
             $user             = KunenaUserHelper::get($this->first_post_userid);
-            $text             = preg_replace('/\[confidential\](.*?)\[\/confidential\]/su', '', $this->first_post_message);
+            // The text which the page hides from the one who replies: the tags in any case, a block in a block, [hide] for a guest.
+            $text             = KunenaParser::removeBlocks((string) $this->first_post_message, KunenaUserHelper::getMyself()->exists() ? ['confidential', 'private'] : ['confidential', 'private', 'hide']);
             $message->message = "[quote=\"{$user->getName($this->first_post_guest_name)}\" post={$this->first_post_id}]" . $text . "[/quote]";
         } else {
             if ($safefields) {

@@ -297,7 +297,9 @@ class Display extends KunenaControllerDisplay
                     $layout = $this->input->getCmd('layout');
 
                     if ($layout == 'default') {
-                        $this->content = KunenaLayout::factory('Widget/Error')->set('header', $e->getResponseStatus());
+                        // The box says why, as the one of a logged-in user below: since it has no general list of reasons any more, a
+                        // guest saw only "403 Forbidden".
+                        $this->content = KunenaLayout::factory('Widget/Error')->set('header', $e->getResponseStatus())->set('message', $e->getMessage());
                     } else {
                         $this->content = KunenaLayout::factory('Widget/Login/Login')->setLayout('login');
                     }

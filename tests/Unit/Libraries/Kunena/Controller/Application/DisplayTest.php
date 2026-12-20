@@ -89,6 +89,23 @@ class DisplayTest extends UnitTestCase
         $this->assertStringNotContainsString('breadcrumb', $branch);
     }
 
+    /**
+     * A refused page of a visitor without an account (a guest, the profile of a member who no longer exists): the error box says
+     * why, as the one of the logged-in user does. Since the general list of reasons left the box, the guest saw only
+     * "403 Forbidden".
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    public function testTheRefusedPageOfAGuestSaysWhy(): void
+    {
+        $branch = $this->branch('} elseif (!KunenaUserHelper::get($userid)->exists()) {', '} else {');
+
+        $this->assertStringContainsString("KunenaLayout::factory('Widget/Error')", $branch);
+        $this->assertStringContainsString('->set(\'message\', $e->getMessage())', $branch);
+    }
+
     public function testTheOfflinePageHasNoLoginForm(): void
     {
         $branch = $this->branch('if ($this->config->boardOffline && !$this->me->isAdmin()) {', '} elseif (');

@@ -966,6 +966,8 @@ def cmd_merge(job):
         save(advance(sync(job), "merged"))
         print(f"{job['id']}: merged PR #{job['pr']}")
         return
+    if gate.returncode == 4:  # not the fault of the branch: the job stays in merging, to be run again
+        die(gate.stdout.strip())
     if gate.returncode != 0:
         return fail(f"The gate failed after syncing with {BASE}. "
                     f"See round-{job['round']}/merge-checks.md.\n\n{gate.stdout.strip()}")

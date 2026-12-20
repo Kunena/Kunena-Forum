@@ -6,7 +6,11 @@ command would get that far.
 
 import importlib.machinery
 import importlib.util
+import subprocess
+import tempfile
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from io import StringIO
 from pathlib import Path
 
 PATH = Path(__file__).resolve().parents[1] / "bin" / "site-cypress"
@@ -50,6 +54,71 @@ class InstallSpecsTest(unittest.TestCase):
 
     def test_an_install_spec_among_others_is_refused(self):
         self.assert_refused("tests/System/integration/site/**/*.cy.js,tests/System/**/uninstall.cy.js")
+
+
+SQL = """CREATE TABLE IF NOT EXISTS `#__kunena_messages`
+(
+    `id`    int(11) NOT NULL auto_increment,
+    `state` tinyint(4) NOT NULL default '0',
+    PRIMARY KEY (`id`),
+    KEY `by_state` (state)
+)
+    ENGINE = InnoDB;
+CREATE TABLE IF NOT EXISTS `#__kunena_rate` (
+    `topic_id` int(11) NOT NULL
+) ENGINE = InnoDB;
+"""
+
+
+class DatabaseTest(unittest.TestCase):
+    """The database of the site is compared with the tables of the base branch before a run."""
+
+    def check(self, site, own=SQL):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        checkout = Path(tmp.name)
+        (checkout / site_cypress.SCHEMA).parent.mkdir(parents=True)
+        (checkout / site_cypress.SCHEMA).write_text(own)
+        for name in ("site_columns", "subprocess"):
+            self.addCleanup(setattr, site_cypress, name, getattr(site_cypress, name))
+        site_cypress.site_columns = lambda folder: set(site)
+
+        class Git:
+            @staticmethod
+            def run(cmd, **kwargs):
+                return subprocess.CompletedProcess(cmd, 0, SQL, "")
+        site_cypress.subprocess = Git
+        out = StringIO()
+        with redirect_stdout(out), redirect_stderr(out):
+            try:
+                site_cypress.require_database(checkout, Path("site"))
+                code = 0
+            except SystemExit as stop:
+                code = stop.code
+        return code, out.getvalue()
+
+    ALL = ("kunena_messages.id", "kunena_messages.state", "kunena_rate.topic_id")
+
+    def test_the_columns_of_the_installer_without_its_keys(self):
+        self.assertEqual(site_cypress.columns(SQL), set(self.ALL))
+
+    def test_the_schema_of_this_checkout_is_read(self):
+        names = site_cypress.columns((site_cypress.REPO / site_cypress.SCHEMA).read_text(encoding="utf-8"))
+        self.assertIn("kunena_messages.scheduled_time", names)
+        self.assertGreater(len({n.split(".")[0] for n in names}), 20)
+
+    def test_a_site_with_everything_is_ready(self):
+        self.assertEqual(self.check((*self.ALL, "kunena_old.x")), (0, ""))
+
+    def test_a_site_which_misses_a_column_or_a_table_is_behind(self):
+        code, text = self.check(self.ALL[:1])
+        self.assertEqual(code, 2)
+        self.assertIn("misses kunena_messages.state, kunena_rate.topic_id of", text)
+
+    def test_a_column_which_only_the_branch_has_is_told_but_runs(self):
+        code, text = self.check(self.ALL, SQL.replace("`state` tiny", "`mood` int(1),\n    `state` tiny"))
+        self.assertEqual(code, 0)
+        self.assertIn("this branch adds kunena_messages.mood,", text)
 
 
 if __name__ == "__main__":

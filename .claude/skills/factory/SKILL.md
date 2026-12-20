@@ -139,11 +139,17 @@ site serves the job's worktree. A Cypress test which fails on the main
 checkout too is listed in the log and ignored, so keep the main checkout on
 the base branch. If a run was killed,
 `python3 factory/bin/site-cypress --restore` points the site back at the main
-checkout. Don't stop a gate while Cypress runs unless you must: the spec which
+checkout. Builders run the specs of their branch on the same site before they
+finish (one run at a time: the others wait), so a gate can wait for a builder.
+Don't stop a gate while Cypress runs unless you must: the spec which
 is running leaves its rows in the database of the site (a category, topics),
 and `tools-diagnostics.cy.js` then fails on every later run until they are
 removed.
 
+- `GATE: SITE NOT READY` (exit 4): the database of the test site is older than
+  the base branch. That is not the job's fault: the job keeps its round. Give the
+  user the message and the missing names, and run the gate again when they have
+  brought the site up to date. Never change that database yourself.
 - PASS: `factory/bin/job advance <id> review` and go to **review**.
 - FAIL: `factory/bin/job advance <id> build`. If it refuses because this was the
   last round, `factory/bin/job advance <id> needs-human` instead. Otherwise

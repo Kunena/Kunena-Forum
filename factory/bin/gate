@@ -11,6 +11,10 @@ so a branch can't change the checks it is judged by. It also fails when the
 branch modifies or deletes a file matching config.json `protected_paths`
 (fnmatch patterns, where `*` also matches `/`). Adding new files is fine.
 
+When the site of the Cypress tests can't run the specs of the branch (its database is older than
+the base branch), the gate exits 4 without a verdict: the job keeps its round, and a person
+brings the site up to date.
+
 When a person merges the PR while the gate runs, its verdict is of no use any more:
 the gate stops and exits 3 without a verdict, but never in the middle of the
 Integration suite or of Cypress, which share a database and a site.
@@ -167,6 +171,12 @@ def gate(job_id, merge):
     # leaves it out when this round's gate already passed on the very same commit (the sync
     # with the base branch brought nothing new).
     cypress = not (merge and passed_on(round_dir / "checks.md", commit))
+    if cypress:
+        ready = subprocess.run([sys.executable, str(FACTORY / "bin" / "site-cypress"), "--check"], cwd=worktree,
+                               capture_output=True, text=True)
+        if ready.returncode != 0:
+            print(f"GATE: SITE NOT READY ({job_id} round {job['round']}): {(ready.stderr or ready.stdout).strip()}")
+            sys.exit(4)
     merged, listeners = watch(script, job)
     try:
         code, log, seconds = run_checks(worktree, cypress=cypress, merged=merged)

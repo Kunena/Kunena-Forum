@@ -78,6 +78,9 @@ The approver escalates to a human when one of these is a product decision.
 - `factory/checks.sh` runs the repo's tests, lint and build on every round, so
   don't restate it as a criterion. Ask for new tests where the repo has a test
   runner and the behaviour can be tested.
+- When a criterion needs a Cypress spec, read "What the test site looks like" in
+  `tests/README.md` first, and say which template, language and colours it is
+  about when that matters. The test site shows Agora, not Aurelia.
 - Never require a change to a file matching `protected_paths` in
   `factory/config.json`: the gate fails any branch that modifies one.
 

@@ -66,6 +66,35 @@ site `localhost/tests`, database `tests`, the administrator `ci-admin`). Keep th
 KUNENA_CMS_PATH=E:/www/apache/htdocs/tests npx cypress run --config-file cypress.config.js --spec "tests/System/integration/**/com_kunena/**"
 ```
 
+### What the test site looks like
+
+Most new specs which fail, fail because they expect another site than this one:
+
+- **Template:** Agora, inside Cassiopeia. For a test of Aurelia give the visitor the cookie `kunena_template`
+  (`message-author-phone.cy.js`), or, when all visitors need it, `cy.kunena_setOption('template', 'aurelia')` and then
+  `cy.task('deleteRelativePath', 'cache/com_kunena_template')`; put both back in `after()` (`agora-app-new-topics-tile.cy.js`).
+- **Colours:** Agora follows the light or dark scheme of the device, and the browser of the tests is dark. A test of colours sets
+  the scheme itself: `cy.get('#kunena').invoke('attr', 'data-bs-theme', 'light')`.
+- **Compiled CSS:** Aurelia compiles its SCSS only when `media/kunena/cache/aurelia/css/kunena.css` is missing. A test of a new
+  rule of Aurelia removes that file first, and again in `after()`.
+- **Addresses:** search engine friendly addresses are on. `location.search` is empty, and a route has no `view=` or `task=` in its
+  query: match a word of the path instead (`cy.intercept({ method: 'POST', url: /removeattachments/ })`). An `href` already has
+  the folder of the site in it: `new URL(href, Cypress.config('baseUrl')).href` for a `cy.request()`, or the folder comes twice.
+- **Debug is on:** an error page also prints the exceptions behind the first one, and a warning or deprecation of PHP on a page
+  fails the test (the `afterEach` of `support/index.js`).
+- **Database:** rows must fit their columns (`class_sfx` is a `varchar(20)`: a time stamp with a prefix is too long). Look at
+  `src/admin/sql/install/mysql/create_tables.utf8.sql`. What `queryDB` inserts is removed after every test: insert it in
+  `beforeEach()`.
+
+And of Cypress itself:
+
+- A `.then()` which runs `cy` commands returns `cy.wrap(value)`, never the plain value.
+- Wait until a dialog or an editor is ready before using it: `shown.bs.modal` for a dialog of Bootstrap
+  (`ckeditor-dialog-focus.cy.js`), `cy.editor_ready()` for the editor. A click on something still hidden or moving is lost.
+- A form whose button is named `submit` has no `submit()`: click the button.
+- After a save wait for the message of success, not for a change of the address: that check passes when the save failed too.
+- A POST answered by `cy.intercept()` gets a redirect to a page of the site, not an empty page.
+
 ## The pictures of the documentation
 
 The pictures in `docs/8.0/images` are made by Cypress specs too (`tests/System/docs`, run with `cypress.docs.config.js`): see

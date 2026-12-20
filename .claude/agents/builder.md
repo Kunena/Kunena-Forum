@@ -73,11 +73,38 @@ command you ran and its result, or what the page showed.
   `--fix` over everything.
 - Kunena has no dev server: it runs inside a Joomla site, and the local Joomla
   sites are linked to the main checkout, not to your worktree. So you can't open
-  a page of your branch, and the port in your prompt goes unused. Never relink a
-  site, never change a site's database, and don't run Cypress. For criteria
-  about a page, verify what you can without a browser (a unit test of the class
-  behind it, the rendered layout file, the language string), and say in build.md
-  which criteria still need a look in the browser.
+  a page of your branch by hand, and the port in your prompt goes unused. Never
+  relink a site and never change a site's database yourself. For criteria about
+  a page which no spec covers, verify what you can without a browser (a unit test
+  of the class behind it, the rendered layout file, the language string), and say
+  in build.md which criteria still need a look in the browser.
+
+### Run your own Cypress specs
+
+A spec which never ran is the most common reason why the gate fails. So when
+your branch adds or changes a Cypress spec, run it before you finish:
+
+1. Read "What the test site looks like" in `tests/README.md` before you write
+   the spec: most mistakes come from expecting another site.
+2. Commit the spec, and let `checks.sh` pass first.
+3. From the worktree, with a timeout of 600000 ms, in the foreground:
+   `cd <worktree> && python3 <main checkout>/factory/bin/site-cypress`
+   It runs only the specs your branch adds or changes, serves your worktree on
+   the test site meanwhile, and puts the site back. Never run Cypress in another
+   way, never with `--all`, and never the install specs.
+4. Fix what fails and run it again. Read the error and the screenshot (in
+   `tests/System/output`) before each new run. Every run keeps the site from the other
+   jobs for minutes, so stop after 3 failed runs: say in build.md what still
+   fails and what you found, and finish the round as usual.
+
+- `another run uses the site`: another job has its turn, and yours follows by
+  itself. If your command ends by its timeout, run it again; a run that was cut
+  off is put right at the start of the next one.
+- `THE SITE IS BEHIND`: no change of yours can fix that. Don't touch the database.
+  Say so in build.md and finish the round.
+- Your spec needs a table or column which your own branch adds: the site doesn't
+  have it yet. Write `STATUS: BLOCKED` and give the SQL a person has to run.
+- Write in build.md which specs ran, with the number of tests passed and failed.
 
 ## Commit, push, PR
 

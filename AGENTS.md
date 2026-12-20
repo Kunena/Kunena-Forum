@@ -65,8 +65,10 @@ vendor/bin/phpcs path/to/changed/File.php
   `python3 factory/bin/site-cypress` (`--all` runs all specs except `install/`, by hand), which points the links of
   the site in `KUNENA_TEST_SITE` (`factory/checks.env`) at the job's worktree for the run and back afterwards. A test which also fails on the main checkout (the base branch) is listed and
   ignored: only a test the branch breaks fails the gate. The gate before the merge runs Cypress again only when the sync with
-  the base branch changed the branch. Outside the
-  gate, run Cypress only when asked, and never the install specs. Run the specs of the change and of its feature, not all of
+  the base branch changed the branch. A builder of the factory
+  runs the specs of its branch the same way before it finishes. The database of the site is compared with the base branch first
+  (`--check` does only that): a site which is behind is told to a person, and does not count as a failure. Outside the
+  factory, run Cypress only when asked, and never the install specs. Run the specs of the change and of its feature, not all of
   them (a full run takes about 40 minutes).
 - A Cypress spec's rows inserted with `cy.task('queryDB')` are deleted after every test (`cleanupDB` in the global `afterEach`
   of `tests/System/support/index.js`): insert them in `beforeEach`, not in `before()`, or the second test finds them gone. An

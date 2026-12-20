@@ -6,6 +6,7 @@ Usage:
                                the gate); no spec changed: nothing runs, and that is a pass
   site-cypress --all           all specs except install/ (about 40 minutes)
   site-cypress --spec <glob>   only these specs (a comma separated list of globs, as `cypress run --spec`)
+  site-cypress --check         can the changed specs run on the site? Nothing runs and no link moves
   site-cypress --restore       point the links of the site back at the main checkout, nothing else
 
 The site of the tests is linked to `src/` of the main checkout (tests/README.md, "Cypress against
@@ -22,6 +23,10 @@ base branch, or the comparison is with something else.
 Only one run at a time: the site and its database are shared. A second run waits until the
 first is done (factory/jobs/.site-cypress.lock holds the process id of the run which has it).
 
+The database of the site is checked first: when it misses a table or a column which the base branch
+has, every save fails there, whatever the branch does. Then nothing runs, and the missing names are
+listed: a person brings the site up to date (tests/README.md).
+
 The install specs never run here: uninstall.cy.js removes Kunena from the site, and through the
 links it would delete the files of the checkout.
 
@@ -33,6 +38,7 @@ Settings, in the environment or in factory/checks.env:
 import glob
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -53,6 +59,24 @@ BASE = json.loads((FACTORY / "config.json").read_text())["base_branch"]
 SPECS = "tests/System/integration/administrator/**/*.cy.js,tests/System/integration/site/**/*.cy.js"
 FORBIDDEN = "tests/System/integration/install"
 SCAN_DEPTH = 4
+SCHEMA = "src/admin/sql/install/mysql/create_tables.utf8.sql"
+# The tables of Kunena on the site and their columns, as JSON. It only reads.
+COLUMNS_PHP = """<?php
+require $argv[1] . '/configuration.php';
+mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+$config = new JConfig;
+[$host, $port] = explode(':', $config->host) + [1 => '3306'];
+$db = new mysqli($host, $config->user, $config->password, $config->db, (int) $port);
+$query = $db->prepare('SELECT TABLE_NAME, COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = ?');
+$query->execute([$config->db]);
+$tables = [];
+foreach ($query->get_result()->fetch_all() as [$table, $column]) {
+    if (str_starts_with($table, $config->dbprefix . 'kunena_')) {
+        $tables[substr($table, strlen($config->dbprefix))][] = $column;
+    }
+}
+echo json_encode($tables);
+"""
 FLUSH = "factory-flush.php"
 FLUSH_PHP = """<?php
 // Written and removed by factory/bin/site-cypress: forget the old targets of the links.
@@ -292,6 +316,45 @@ def changed_specs(checkout):
     return [name for name in out.stdout.splitlines() if name.endswith(".cy.js")]
 
 
+def columns(sql):
+    """The names "table.column" of the CREATE TABLE statements of the installer."""
+    names = set()
+    for table, body in re.findall(r"CREATE TABLE[^`]*`#__(\w+)`\s*\((.*?)^\)", sql, re.S | re.M | re.I):
+        names |= {f"{table}.{column}" for column in re.findall(r"^\s*`(\w+)`", body, re.M)}
+    return names
+
+
+def site_columns(site):
+    """The names "table.column" which the database of the site has."""
+    out = subprocess.run(["php", "-d", "display_errors=stderr", "--", str(site)], input=COLUMNS_PHP,
+                         capture_output=True, text=True)
+    try:
+        tables = json.loads(out.stdout)
+    except ValueError:
+        # Only the first line: a trace of PHP can have the password of the database in it.
+        why = (out.stderr.strip() or out.stdout.strip() or "no answer").splitlines()[0]
+        die(f"can't read the database of the site {site.as_posix()}: {why}")
+    return {f"{table}.{column}" for table, names in (tables or {}).items() for column in names}
+
+
+def require_database(checkout, site):
+    """Stop when the database of the site is older than the base branch."""
+    base = subprocess.run(["git", "show", f"origin/{BASE}:{SCHEMA}"], cwd=REPO, capture_output=True, text=True)
+    wanted = columns(base.stdout)
+    if base.returncode != 0 or not wanted:
+        die(f"can't read {SCHEMA} of origin/{BASE}: {base.stderr.strip() or 'no table in it'}")
+    there = site_columns(site)
+    missing = sorted(wanted - there)
+    if missing:
+        die(f"THE SITE IS BEHIND: its database misses {', '.join(missing)} of origin/{BASE}. This is not a fault of "
+            f"the branch. Bring the database of {site.as_posix()} up to date (tests/README.md, \"Upgrade the "
+            f"database of the site\"; the statements are in src/admin/sql/updates/mysql), then run this again.")
+    own = sorted(columns((checkout / SCHEMA).read_text()) - wanted - there)
+    if own:
+        say(f"this branch adds {', '.join(own)}, which the database of the site does not have: "
+            "a spec which needs it fails until a person adds it there")
+
+
 def install_specs(specs, checkout):
     """The patterns of `specs` (separated by commas) which name or match an install spec. Only the name of their folder was
     refused: a wider glob (all the specs of tests/System/integration) matched them, and they ran. A pattern with braces can't
@@ -311,16 +374,20 @@ def main(argv):
     specs = None
     if argv == ["--restore"]:
         site, url = settings()
-        if restore():
-            flush(site, url, "", "", wait=False)
-        else:
-            say("nothing to restore")
+        lock()  # the links of a run which is busy are not moved away under it
+        try:
+            if restore():
+                flush(site, url, "", "", wait=False)
+            else:
+                say("nothing to restore")
+        finally:
+            unlock()
         return 0
     if len(argv) == 2 and argv[0] == "--spec":
         specs = argv[1]
     elif argv == ["--all"]:
         specs = SPECS
-    elif argv:
+    elif argv and argv != ["--check"]:
         die(__doc__.strip())
     top = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True)
     if top.returncode != 0:
@@ -341,6 +408,10 @@ def main(argv):
             return 0
         say(f"the branch changes {len(changed)} Cypress spec(s): " + ", ".join(Path(c).name for c in changed))
         specs = ",".join(changed)
+
+    require_database(checkout, site)
+    if argv == ["--check"]:
+        return 0
 
     lock()
     try:

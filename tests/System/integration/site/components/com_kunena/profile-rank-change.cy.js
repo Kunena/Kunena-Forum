@@ -65,6 +65,61 @@ describe('Kunena profile: change the rank of a user', () => {
     cy.get('form select[name="rank"]').should('exist').closest('form').should('have.attr', 'action').and('match', /task[=-]changerank/);
   });
 
+  // Issue #10560: the list was always open in a narrow column and looked like an error message.
+  describe('in Aurelia', () => {
+    const list = '.krank-edit select[name="rank"]';
+    const submit = '.krank-edit button[type="submit"]';
+    const pencil = '.krank-edit > summary';
+
+    beforeEach(() => {
+      // The test site may use another template (Agora): the cookie shows this visitor the forum in Aurelia.
+      cy.setCookie('kunena_template', 'aurelia');
+      // No rank given: the longest usual text of the list is the chosen one.
+      cy.task('queryDB', `UPDATE #__kunena_users SET \`rank\` = 0 WHERE userid = ${target}`);
+    });
+
+    afterEach(() => {
+      cy.clearCookie('kunena_template');
+    });
+
+    [[375, 800], [800, 900], [1280, 900]].forEach((size) => {
+      it(`opens and closes the whole list with the pencil button, ${size[0]} wide`, () => {
+        cy.viewport(...size);
+        cy.visit(`${base}&view=user&userid=${target}`);
+        cy.get('#kunena.layout').should('not.have.class', 'agora');
+
+        cy.get(list).should('exist').and('not.be.visible');
+        cy.get(submit).should('not.be.visible');
+        cy.get(pencil).should('be.visible').and(($pencil) => {
+          const button = $pencil[0].getBoundingClientRect();
+          const icon = $pencil.find('svg, i')[0].getBoundingClientRect();
+
+          expect($pencil.attr('title'), 'the title of the pencil').to.not.equal('');
+          expect($pencil.attr('aria-label'), 'the label of the pencil').to.equal($pencil.attr('title'));
+          expect(Math.max(button.width, button.height), 'the size of the button').to.be.at.most(40);
+          expect(Math.max(icon.width, icon.height), 'the size of the icon').to.be.at.most(20);
+        });
+
+        cy.get(pencil).click();
+        cy.get(submit).should('be.visible');
+        cy.get(list).should('be.visible').and(($list) => {
+          const $copy = $list.clone().css({ width: 'max-content', maxWidth: 'none', position: 'absolute' }).insertAfter($list);
+          const needed = $copy[0].getBoundingClientRect().width;
+          const box = $list[0].getBoundingClientRect();
+
+          $copy.remove();
+          expect(box.width, 'the width of the list').to.be.at.least(needed - 0.5);
+          expect(box.left, 'the left edge of the list').to.be.at.least(0);
+          expect(box.right, 'the right edge of the list').to.be.at.most($list[0].ownerDocument.documentElement.clientWidth);
+        });
+
+        cy.get(pencil).click();
+        cy.get(list).should('not.be.visible');
+        cy.get(submit).should('not.be.visible');
+      });
+    });
+  });
+
   it('gives a special rank, and no rank', () => {
     tokenOf(target).then((token) => {
       send({ userid: target, rank: rankId }, token).its('status').should('be.lessThan', 500);
@@ -99,6 +154,7 @@ describe('Kunena profile: change the rank of a user', () => {
 
     cy.visit(`${base}&view=user&userid=${admin}`);
     cy.get('select[name="rank"]').should('not.exist');
+    cy.get('.krank-edit').should('not.exist');
 
     rankOf(admin).then((before) => {
       tokenOf(target).then((token) => {

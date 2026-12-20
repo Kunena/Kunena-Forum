@@ -126,16 +126,20 @@ class KunenaAvatar
         $ktemplate     = KunenaFactory::getTemplate();
         $topicicontype = $ktemplate->params->get('topicicontype');
 
+        // The address as an attribute: the address of an integration (Community Builder, JomSocial, EasySocial) went into
+        // src="" as it came.
+        $src = htmlspecialchars((string) $avatar, ENT_QUOTES, 'UTF-8');
+
         if ($topicicontype == 'svg') {
             if ($avatar == Uri::root() . 'media/kunena/core/svg/person.svg') {
                 $link = '<span ' . $class . ' data-bs-toggle="tooltip" title="' . Text::sprintf('COM_KUNENA_LIB_AVATAR_TITLE', $user->getName()) . '">'
                     . KunenaSvgIcons::loadsvg('person') . '</span>';
             } else {
                 $link = '<span' . $class . ' data-bs-toggle="tooltip" title="' . Text::sprintf('COM_KUNENA_LIB_AVATAR_TITLE', $user->getName()) . '">
-				<img alt="" loading=lazy src="' . $avatar . '" width="' . $size->x . '" height="' . $size->y . '"></span>';
+				<img alt="" loading=lazy src="' . $src . '" width="' . $size->x . '" height="' . $size->y . '"></span>';
             }
         } else {
-            $link = '<img loading=lazy' . $class . ' src="' . $avatar . '" width="' . $size->x . '" height="' . $size->y . '"
+            $link = '<img loading=lazy' . $class . ' src="' . $src . '" width="' . $size->x . '" height="' . $size->y . '"
 			  alt="' . Text::sprintf('COM_KUNENA_LIB_AVATAR_TITLE', $user->getName()) . '" />';
         }
 

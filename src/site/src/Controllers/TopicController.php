@@ -468,7 +468,12 @@ class TopicController extends KunenaController
         }
 
         // The owner comes from the attachment, never from the request.
-        if ($this->canManageAttachment($instance->userid)) {
+        // The file of a message is a part of it: it is removed by who may still edit the message (not after the edit time, in a
+        // locked topic). An upload which waits for its message has no message to ask.
+        $message  = (int) $instance->mesid ? $instance->getMessage() : null;
+        $editable = !$message || !$message->exists() || $message->isAuthorised('edit');
+
+        if ($editable && $this->canManageAttachment($instance->userid)) {
             $editor_text = $this->app->getInput()->get->get('editor_text', '', 'raw');
 
             $success['text_prepared'] = $instance->removeBBCodeInMessage($editor_text);
@@ -2684,6 +2689,21 @@ class TopicController extends KunenaController
             return; // -- abort
         }
 
+        // The moderator may write in the target, or moderates it: else the move puts posts where he may not write (a locked
+        // category, a topic which he may not answer in a category which he does not moderate).
+        if ($target instanceof KunenaTopic) {
+            $allowed = $target->isAuthorised('reply') || $target->getCategory()->isAuthorised('moderate');
+        } else {
+            $allowed = $target->isAuthorised('topic.create') || $target->isAuthorised('moderate');
+        }
+
+        if (!$allowed) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_NO_ACCESS'), 'error');
+            $this->setRedirect($redirect);
+
+            return; // -- abort
+        }
+
         $changesubject  = $this->app->getInput()->getBool('changesubject', false);
         $subject        = $this->app->getInput()->getString('subject', '');
         $shadow         = $this->app->getInput()->getBool('shadow', false);
@@ -2761,7 +2781,8 @@ class TopicController extends KunenaController
             return;
         }
 
-        if (!$this->me->exists() || $this->config->reportMsg == 0) {
+        // A banned user may read, not write: a report is a topic or an e-mail for every moderator.
+        if (!$this->me->exists() || $this->me->isBanned() || $this->config->reportMsg == 0) {
             // Deny access if report feature has been disabled or user is guest
             $this->app->enqueueMessage(Text::_('COM_KUNENA_NO_ACCESS'), 'warning');
             $this->setRedirectBack();
@@ -2805,6 +2826,14 @@ class TopicController extends KunenaController
             return; // -- abort
         }
 
+        // Not his own post when "User can send own report" is off (moderators may), as the button: only the button followed it.
+        if (!$this->config->userReport && (int) $message->userid === (int) $this->me->userid && !$this->me->isModerator($topic->getCategory())) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_NO_ACCESS'), 'warning');
+            $this->setRedirectBack();
+
+            return;
+        }
+
         $reason = $this->app->getInput()->getString('reason');
         $text   = $this->app->getInput()->getString('text');
 
@@ -2828,7 +2857,7 @@ class TopicController extends KunenaController
             $emailToList = $acl->getSubscribers($topic->category_id, $topic->id, false, true, false);
 
             if (!empty($emailToList)) {
-                $mailnamesender = !empty($this->config->emailSenderName) ? MailHelper::cleanAddress($this->config->emailSenderName) : MailHelper::cleanAddress($this->config->boardTitle . ': ' . $this->me->getName());
+                $mailnamesender = !empty($this->config->emailSenderName) ? MailHelper::cleanAddress($this->config->emailSenderName) : MailHelper::cleanAddress($this->config->boardTitle . ': ' . $this->me->getName('', false));
                 $mailsubject    = "[" . $this->config->boardTitle . " " . Text::_('COM_KUNENA_FORUM') . "] " . Text::_('COM_KUNENA_REPORT_MSG') . ": ";
 
                 if ($reason) {

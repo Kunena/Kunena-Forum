@@ -723,6 +723,15 @@ class ToolsController extends FormController
             return;
         }
 
+        // A tool which changes the whole forum: for the administrators of the forum. The token alone was asked, so a manager of the
+        // backend without that right ran it.
+        if (!$this->app->getIdentity()->authorise('core.admin', 'com_kunena')) {
+            $this->app->enqueueMessage(Text::_('JERROR_ALERTNOAUTHOR'), 'error');
+            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+
+            return;
+        }
+
         $installer = new KunenaModelInstall();
         $installer->deleteMenu();
         $installer->createMenu();
@@ -745,6 +754,15 @@ class ToolsController extends FormController
     {
         if (!Session::checkToken()) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_ERROR_TOKEN'), 'error');
+            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+
+            return;
+        }
+
+        // A tool which changes the whole forum: for the administrators of the forum. The token alone was asked, so a manager of the
+        // backend without that right ran it.
+        if (!$this->app->getIdentity()->authorise('core.admin', 'com_kunena')) {
+            $this->app->enqueueMessage(Text::_('JERROR_ALERTNOAUTHOR'), 'error');
             $this->setRedirect(KunenaRoute::_($this->baseurl, false));
 
             return;
@@ -776,6 +794,15 @@ class ToolsController extends FormController
     {
         if (!Session::checkToken()) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_ERROR_TOKEN'), 'error');
+            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+
+            return;
+        }
+
+        // A tool which changes the whole forum: for the administrators of the forum. The token alone was asked, so a manager of the
+        // backend without that right ran it.
+        if (!$this->app->getIdentity()->authorise('core.admin', 'com_kunena')) {
+            $this->app->enqueueMessage(Text::_('JERROR_ALERTNOAUTHOR'), 'error');
             $this->setRedirect(KunenaRoute::_($this->baseurl, false));
 
             return;
@@ -830,6 +857,15 @@ class ToolsController extends FormController
     {
         if (!Session::checkToken()) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_ERROR_TOKEN'), 'error');
+            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+
+            return;
+        }
+
+        // A tool which changes the whole forum: for the administrators of the forum. The token alone was asked, so a manager of the
+        // backend without that right ran it.
+        if (!$this->app->getIdentity()->authorise('core.admin', 'com_kunena')) {
+            $this->app->enqueueMessage(Text::_('JERROR_ALERTNOAUTHOR'), 'error');
             $this->setRedirect(KunenaRoute::_($this->baseurl, false));
 
             return;
@@ -1276,7 +1312,7 @@ class ToolsController extends FormController
                         try {
                             $db->execute();
                         } catch (Exception $e) {
-                            echo $e->getMessage();
+                            echo htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8');
                         }
                     }
                     

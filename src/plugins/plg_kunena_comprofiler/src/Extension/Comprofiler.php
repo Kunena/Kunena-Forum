@@ -77,6 +77,12 @@ class Comprofiler extends CMSPlugin implements SubscriberInterface, DatabaseAwar
         $app     = Factory::getApplication();
         $mapping = [];
 
+        // The rights of the users are also asked for on the console, by the scheduled task which sends the e-mails of the queue:
+        // without them a user who left the group since the message was posted still got its e-mail.
+        if ($app->isClient('cli')) {
+            $mapping['onKunenaGetAccessControl'] = 'onKunenaGetAccessControl';
+        }
+
         if ($app->isClient('site') || $app->isClient('administrator')) {
             $mapping['onKunenaDisplay']          = 'onKunenaDisplay';
             $mapping['onKunenaGetAccessControl'] = 'onKunenaGetAccessControl';

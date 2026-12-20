@@ -1147,7 +1147,7 @@
                type="text"
                null="0"/>
         <field name="emailListJson"
-               type="text"
+               type="mediumtext"
                null="0"/>
         <field name="categoryName"
                type="text"

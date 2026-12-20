@@ -664,6 +664,14 @@
             <query mode="silenterror">INSERT INTO `#__kunena_smileys` (`code`, `location`, `emoticonbar`) SELECT ':meh:', '17.png', 1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM `#__kunena_smileys` WHERE `code` = ':meh:') AND EXISTS (SELECT 1 FROM `#__kunena_smileys` WHERE `code` = ';)' AND `location` = '24.png')</query>
             <query mode="silenterror">INSERT INTO `#__kunena_smileys` (`code`, `location`, `emoticonbar`) SELECT ':rolleyes:', '20.png', 1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM `#__kunena_smileys` WHERE `code` = ':rolleyes:') AND EXISTS (SELECT 1 FROM `#__kunena_smileys` WHERE `code` = ';)' AND `location` = '24.png')</query>
         </version>
+        <version
+            version="7.1.3-DEV"
+            versiondate="2026-12-20"
+            versionname="Internal">
+            <!-- The recipients of a queued notification (a text holds 64 KB, about 530 recipients): the notification of a topic with more
+                 subscribers was not queued, nobody got it and the author got an error -->
+            <query mode="silenterror">ALTER TABLE `#__kunena_notifications_mailsqueue` MODIFY `emailListJson` mediumtext NOT NULL, MODIFY `sentusers` mediumtext NOT NULL</query>
+        </version>
         <version version="@kunenaversion@"
                  versiondate="@kunenaversiondate@"
                  versionname="@kunenaversionname@">

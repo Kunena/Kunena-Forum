@@ -26,21 +26,15 @@ class WidgetErrorTest extends UnitTestCase
     private const LAYOUT = 'src/site/template/aurelia/layouts/widget/error/default.php';
 
     /**
-     * The heading of the layout (the part before the list of reasons, which needs the language of Joomla).
+     * The html of the whole layout.
      */
-    private function heading(object $layout): string
+    private function html(object $layout): string
     {
         if (!\defined('_JEXEC')) {
             \define('_JEXEC', 1);
         }
 
-        $source = Files::read(self::LAYOUT);
-        $end    = strpos($source, '</h1>');
-
-        $this->assertIsInt($end, 'The layout has a heading.');
-
-        $file = tempnam(sys_get_temp_dir(), 'kerr');
-        file_put_contents($file, substr($source, 0, $end + 5));
+        $file = Files::path(self::LAYOUT);
 
         $render = function () use ($file): void {
             include $file;
@@ -52,7 +46,6 @@ class WidgetErrorTest extends UnitTestCase
             Closure::bind($render, $layout)();
         } finally {
             $output = (string) ob_get_clean();
-            unlink($file);
         }
 
         return $output;
@@ -70,7 +63,7 @@ class WidgetErrorTest extends UnitTestCase
     #[DataProvider('messages')]
     public function testMessageOfTheExceptionIsText(string $message): void
     {
-        $html = $this->heading((object) ['header' => '403 Forbidden', 'message' => $message]);
+        $html = $this->html((object) ['header' => '403 Forbidden', 'message' => $message]);
 
         $this->assertStringContainsString('403 Forbidden : ' . htmlspecialchars($message, ENT_QUOTES, 'UTF-8'), $html);
         $this->assertSame(1, substr_count($html, '<h1>'));
@@ -82,18 +75,37 @@ class WidgetErrorTest extends UnitTestCase
 
     public function testStatusIsTextToo(): void
     {
-        $html = $this->heading((object) ['header' => '404 <b>Not Found</b>', 'message' => 'The page does not exist.']);
+        $html = $this->html((object) ['header' => '404 <b>Not Found</b>', 'message' => 'The page does not exist.']);
 
         $this->assertStringContainsString('404 &lt;b&gt;Not Found&lt;/b&gt; : The page does not exist.', $html);
     }
 
     /**
-     * The page of a profile which does not exist sets the status only.
+     * The message says why: the general list of reasons of Joomla (an old bookmark, a mistyped address...) is not on the page.
      */
-    public function testNoMessageGivesNoWarning(): void
+    public function testOnlyTheStatusAndTheMessageAreShown(): void
     {
-        $html = $this->heading((object) ['header' => '404 Not Found']);
+        $html = $this->html((object) ['header' => '403 Forbidden', 'message' => 'You are not allowed to edit user Astrid.']);
 
-        $this->assertStringContainsString('<h1>404 Not Found : </h1>', $html);
+        $this->assertSame('<h1>403 Forbidden : You are not allowed to edit user Astrid.</h1>', trim($html));
+        $this->assertStringNotContainsString('<ol', $html);
+        $this->assertStringNotContainsString('<p', $html);
+    }
+
+    public static function withoutMessage(): array
+    {
+        return [
+            'no message'       => [['header' => '404 Not Found']],
+            'an empty message' => [['header' => '404 Not Found', 'message' => '']],
+        ];
+    }
+
+    /**
+     * The page of a profile which does not exist sets the status only: no loose colon behind it.
+     */
+    #[DataProvider('withoutMessage')]
+    public function testStatusAloneWithoutMessage(array $values): void
+    {
+        $this->assertSame('<h1>404 Not Found</h1>', trim($this->html((object) $values)));
     }
 }

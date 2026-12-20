@@ -1727,6 +1727,65 @@ class KunenaTopic extends KunenaDatabaseObject
     }
 
     /**
+     * The first or the last message of the topic in its state (by time, then by id), with its text.
+     *
+     * The time is found first (MIN() or MAX() in the key of the topic, its state and the time), then the message at that time: with
+     * ORDER BY time LIMIT 1, MySQL walked the key of the time of all the messages of the forum for a topic with many messages, and
+     * read every message which is older (or newer) than the topic (0.5 s for a topic of 20,000 messages in 500,000).
+     *
+     * @param   bool  $last  The last message, else the first.
+     *
+     * @return  object|null  The message, null when the topic has none in its state.
+     *
+     * @since   Kunena 8.0
+     */
+    protected function loadEdgePost(bool $last): ?object
+    {
+        $db    = Factory::getContainer()->get('DatabaseDriver');
+        $where = $db->quoteName('thread') . ' = ' . (int) $this->id . ' AND ' . $db->quoteName('hold') . ' = ' . (int) $this->hold;
+
+        $time = $db->createQuery()
+            ->select(($last ? 'MAX(' : 'MIN(') . $db->quoteName('time') . ')')
+            ->from($db->quoteName('#__kunena_messages'))
+            ->where($where);
+
+        $query = $db->createQuery()
+            ->select('*')
+            ->from($db->quoteName('#__kunena_messages', 'm'))
+            ->innerJoin($db->quoteName('#__kunena_messages_text', 't') . ' ON ' . $db->quoteName('t.mesid') . ' = ' . $db->quoteName('m.id'))
+            ->where($db->quoteName('m.thread') . ' = ' . (int) $this->id)
+            ->where($db->quoteName('m.hold') . ' = ' . (int) $this->hold)
+            ->where($db->quoteName('m.time') . ' = (' . $time . ')')
+            ->order($db->quoteName('m.id') . ($last ? ' DESC' : ' ASC'))
+            ->setLimit(1);
+
+        try {
+            $post = $db->setQuery($query)->loadObject();
+
+            if (!$post) {
+                // No message at that time has a text (a message whose text is missing): the first or last message which has one,
+                // as before.
+                $query = $db->createQuery()
+                    ->select('*')
+                    ->from($db->quoteName('#__kunena_messages', 'm'))
+                    ->innerJoin($db->quoteName('#__kunena_messages_text', 't') . ' ON ' . $db->quoteName('t.mesid') . ' = ' . $db->quoteName('m.id'))
+                    ->where($db->quoteName('m.thread') . ' = ' . (int) $this->id)
+                    ->where($db->quoteName('m.hold') . ' = ' . (int) $this->hold)
+                    ->order($db->quoteName('m.time') . ($last ? ' DESC' : ' ASC') . ', ' . $db->quoteName('m.id') . ($last ? ' DESC' : ' ASC'))
+                    ->setLimit(1);
+
+                $post = $db->setQuery($query)->loadObject();
+            }
+
+            return $post ?: null;
+        } catch (ExecutionFailureException $e) {
+            KunenaError::displayDatabaseError($e);
+        }
+
+        return null;
+    }
+
+    /**
      * @param   int     $value   value
      * @param   string  $reason  The reason of the lock, cleared when the topic is unlocked
      *
@@ -2713,23 +2772,7 @@ class KunenaTopic extends KunenaDatabaseObject
             // If message isn't visible anymore, check if we need to update cache
             if (!$exists || $this->first_post_id == $message->id) {
                 // If message got deleted and was cached, we need to find new first post
-                $db    = Factory::getContainer()->get('DatabaseDriver');
-                $query = $this->_db->createQuery();
-                $query->select('*')
-                    ->from($this->_db->quoteName('#__kunena_messages', 'm'))
-                    ->innerJoin($this->_db->quoteName('#__kunena_messages_text', 't') . ' ON ' . $this->_db->quoteName('t.mesid') . '=' . $this->_db->quoteName('m.id'))
-                    ->where($this->_db->quoteName('m.thread') . ' = ' . $db->quote($this->id) . ' AND ' . $this->_db->quoteName('m.hold') . ' = ' . $this->_db->quote($this->hold))
-                    ->order($this->_db->quoteName('m.time') . ' ASC, ' . $this->_db->quoteName('m.id') . ' ASC');
-                $query->setLimit(1);
-                $db->setQuery($query);
-
-                $first = null;
-
-                try {
-                    $first = $db->loadObject();
-                } catch (ExecutionFailureException $e) {
-                    KunenaError::displayDatabaseError($e);
-                }
+                $first = $this->loadEdgePost(false);
 
                 if ($first) {
                     $this->first_post_time = 0;
@@ -2741,23 +2784,7 @@ class KunenaTopic extends KunenaDatabaseObject
 
             if (!$exists || $this->last_post_id == $message->id) {
                 // If topic got deleted and was cached, we need to find new last post
-                $db    = Factory::getContainer()->get('DatabaseDriver');
-                $query = $this->_db->createQuery();
-                $query->select('*')
-                    ->from($this->_db->quoteName('#__kunena_messages', 'm'))
-                    ->innerJoin($this->_db->quoteName('#__kunena_messages_text', 't') . ' ON ' . $this->_db->quoteName('t.mesid') . ' = ' . $this->_db->quoteName('m.id'))
-                    ->where($this->_db->quoteName('m.thread') . ' = ' . $db->quote($this->id) . ' AND ' . $this->_db->quoteName('m.hold') . ' = ' . $this->_db->quote($this->hold))
-                    ->order($this->_db->quoteName('m.time') . ' DESC, ' . $this->_db->quoteName('m.id') . ' DESC');
-                $query->setLimit(1);
-                $db->setQuery($query);
-
-                $last = null;
-
-                try {
-                    $last = $db->loadObject();
-                } catch (ExecutionFailureException $e) {
-                    KunenaError::displayDatabaseError($e);
-                }
+                $last = $this->loadEdgePost(true);
 
                 if ($last) {
                     $this->last_post_time = 0;

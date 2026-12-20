@@ -742,7 +742,7 @@ abstract class KunenaMessageHelper
             // the first unread one, and the last): they stay in one query for the whole list.
             foreach ($byThread as $thread => $messages) {
                 if (\count($messages) < 3) {
-                    array_push($few, ...array_keys($messages));
+                    $few += $messages;
                 } else {
                     self::loadLocationOfTopic($db, $thread, $messages);
                 }
@@ -755,41 +755,93 @@ abstract class KunenaMessageHelper
     }
 
     /**
-     * The places of messages of topics which have only one or two of them in the lookup (a list of topics), in one query: each
-     * message is joined to the messages of its topic.
+     * The places of messages of topics which have only one or two of them in the lookup (a list of topics), in two queries: the number
+     * of the messages of each topic and state, then for each message the messages of its state on its nearer side (before or after
+     * it), counted in the key of the topic. The link of the last message of a topic counts the few after it, the first unread one of a
+     * long topic the few before it. (Each message was joined to every message of its topic: a list with a topic of 20,000 messages read
+     * 20,000 rows for each of its messages.)
      *
-     * @param   DatabaseInterface  $db   The database.
-     * @param   int[]              $ids  The messages.
+     * @param   DatabaseInterface  $db        The database.
+     * @param   object[]           $messages  The messages (id, thread, time, hold), by id.
      *
      * @return  void
      *
      * @since   Kunena 8.0
      */
-    protected static function loadLocationOfMessages(DatabaseInterface $db, array $ids): void
+    protected static function loadLocationOfMessages(DatabaseInterface $db, array $messages): void
     {
-        // The messages of the same second are in the order of their ids, as on the page of the topic: they counted as neither before
-        // nor after each other, so they had the same place, and the link of one of them opened the page of the other.
+        $threads = [];
+
+        foreach ($messages as $message) {
+            $threads[(int) $message->thread] = (int) $message->thread;
+        }
+
         $query = $db->createQuery()
-            ->select(
-                'm.id, mm.hold,
-				SUM(mm.time<m.time OR (mm.time=m.time AND mm.id<m.id)) AS before_count,
-				SUM(mm.time>m.time OR (mm.time=m.time AND mm.id>m.id)) AS after_count'
-            )
-            ->from($db->quoteName('#__kunena_messages', 'm'))
-            ->innerJoin($db->quoteName('#__kunena_messages', 'mm') . ' ON ' . $db->quoteName('m.thread') . ' = ' . $db->quoteName('mm.thread'))
-            ->where($db->quoteName('m.id') . ' IN (' . implode(',', $ids) . ')')
-            ->group([$db->quoteName('m.id'), $db->quoteName('mm.hold')]);
+            ->select([
+                $db->quoteName('thread'),
+                $db->quoteName('hold'),
+                'COUNT(*) AS ' . $db->quoteName('total'),
+                'MIN(' . $db->quoteName('time') . ') AS ' . $db->quoteName('first'),
+                'MAX(' . $db->quoteName('time') . ') AS ' . $db->quoteName('last'),
+            ])
+            ->from($db->quoteName('#__kunena_messages'))
+            ->where($db->quoteName('thread') . ' IN (' . implode(',', $threads) . ')')
+            ->group([$db->quoteName('thread'), $db->quoteName('hold')]);
 
         try {
-            $results = (array) $db->setQuery($query)->loadObjectList();
+            $states = (array) $db->setQuery($query)->loadObjectList();
         } catch (ExecutionFailureException $e) {
             KunenaError::displayDatabaseError($e);
 
             return;
         }
 
-        foreach ($results as $result) {
-            self::$_location[(int) $result->id]->hold[(int) $result->hold] = ['before' => (int) $result->before_count, 'after' => (int) $result->after_count];
+        $byThread = [];
+
+        foreach ($states as $state) {
+            $byThread[(int) $state->thread][(int) $state->hold] = $state;
+        }
+
+        // The messages of the same second are in the order of their ids, as on the page of the topic: they counted as neither before
+        // nor after each other, so they had the same place, and the link of one of them opened the page of the other.
+        $columns = [];
+        $sides   = [];
+
+        foreach ($messages as $id => $message) {
+            $id   = (int) $id;
+            $time = (int) $message->time;
+
+            foreach ($byThread[(int) $message->thread] ?? [] as $hold => $state) {
+                $before = $time - (int) $state->first <= (int) $state->last - $time;
+                $sign   = $before ? '<' : '>';
+
+                $sides[$id][$hold] = $before;
+                $columns[]         = '(SELECT COUNT(*) FROM ' . $db->quoteName('#__kunena_messages')
+                    . ' WHERE ' . $db->quoteName('thread') . ' = ' . (int) $message->thread . ' AND ' . $db->quoteName('hold') . ' = ' . $hold
+                    . ' AND (' . $db->quoteName('time') . ' ' . $sign . ' ' . $time . ' OR (' . $db->quoteName('time') . ' = ' . $time . ' AND '
+                    . $db->quoteName('id') . ' ' . $sign . ' ' . $id . '))) AS ' . $db->quoteName('side_' . $id . '_' . $hold);
+            }
+        }
+
+        if (!$columns) {
+            return;
+        }
+
+        try {
+            $counts = $db->setQuery($db->createQuery()->select($columns))->loadObject();
+        } catch (ExecutionFailureException $e) {
+            KunenaError::displayDatabaseError($e);
+
+            return;
+        }
+
+        foreach ($sides as $id => $holds) {
+            foreach ($holds as $hold => $before) {
+                $count = (int) $counts->{'side_' . $id . '_' . $hold};
+                $other = (int) $byThread[(int) $messages[$id]->thread][$hold]->total - $count - ((int) $messages[$id]->hold === $hold ? 1 : 0);
+
+                self::$_location[$id]->hold[$hold] = $before ? ['before' => $count, 'after' => $other] : ['before' => $other, 'after' => $count];
+            }
         }
     }
 

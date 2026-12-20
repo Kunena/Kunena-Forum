@@ -51,7 +51,10 @@ describe('Kunena CKEditor: the focus after a dialog', () => {
       });
     });
 
+    // Bootstrap ignores hide() while the modal is still opening: the emoticon is chosen when it is shown.
+    cy.document().then((doc) => doc.addEventListener('shown.bs.modal', cy.stub().as('shown')));
     cy.editor_button('emoticons').click();
+    cy.get('@shown').should('have.been.calledOnce');
     cy.get('.kunena-editor-dialog.show .kunena-emoticons button').first().then(($button) => {
       const code = $button.attr('title');
 

@@ -1132,7 +1132,41 @@ class KunenaAttachment extends KunenaDatabaseObject
             }
         }
 
+        // A file without protection ("Protect Attachments" off, the default) is for who may read its message, and a file which
+        // waits for its message for its uploader: the right of the file did not look at the message, so its address
+        // (view=attachment&id=N, the ids follow each other) gave the files of the closed categories and of the deleted messages.
+        if (!$this->protected) {
+            if ($this->mesid) {
+                $exception = $this->getMessage()->tryAuthorise('attachment.read', $user, false);
+
+                if ($exception) {
+                    return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_ATTACHMENT_NO_ACCESS'), $user->userid ? 403 : 401, $exception);
+                }
+            } elseif (!$this->isPendingOf($user)) {
+                return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_ATTACHMENT_NO_ACCESS'), $user->userid ? 403 : 401);
+            }
+        }
+
         return;
+    }
+
+    /**
+     * Is this upload, which waits for its message, of the user? Every guest has the user id 0: the session knows the uploads of a guest.
+     *
+     * @param   KunenaUser  $user  user
+     *
+     * @return  boolean
+     *
+     * @throws  Exception
+     * @since   Kunena 6.4
+     */
+    protected function isPendingOf(KunenaUser $user): bool
+    {
+        if ($user->exists()) {
+            return (int) $user->userid === (int) $this->userid;
+        }
+
+        return \in_array((int) $this->id, (array) Factory::getApplication()->getUserState('com_kunena.guest_uploads', []), true);
     }
 
     /**

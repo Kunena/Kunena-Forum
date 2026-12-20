@@ -16,24 +16,33 @@ use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 
 /**
- * The save of a user in the backend keeps his choice between his age and his birthdate: the form of the backend has no such field,
- * and the save read it as 0, so every save of an administrator (a signature, a rank) showed his age instead of his birthdate.
- * (The save needs a whole site: its code is read.)
+ * The form of a user in the backend has his choice "Display Age Or Birthdate", and the save keeps it when the form does not send
+ * one of the four choices: every save of an administrator (a signature, a rank) showed his age instead of his birthdate.
+ * (The form and the save need a whole site: their code is read.)
  */
 class UserSaveDisplayAgeTest extends UnitTestCase
 {
-    public function testTheChoiceStaysWhenTheFormHasNoField(): void
+    public function testTheFormHasTheFourChoicesWithTheStoredOneSelected(): void
     {
-        $form = Files::read('src/admin/tmpl/user/edit.php') . Files::read('src/admin/src/View/User/HtmlView.php');
+        $form = Files::read('src/admin/src/View/User/HtmlView.php');
 
-        // When the form gets the field one day, the default below is still right.
-        if (!str_contains($form, 'displayagebirthdate')) {
-            $controller = Files::read('src/admin/src/Controller/UserController.php');
-
-            $this->assertStringContainsString("getInt('displayagebirthdate', (int) \$user->displayAgeBirthdate)", $controller);
-            $this->assertStringNotContainsString("getInt('displayagebirthdate');", $controller);
-        } else {
-            $this->addToAssertionCount(1);
+        $this->assertSame(1, preg_match("/item->name\\s*= 'displayagebirthdate';.*?settings\\[\\] = /s", $form, $m));
+        foreach (['COM_KUNENA_AGE', 'COM_KUNENA_BIRTHDATE', 'COM_KUNENA_BIRTHDAY', 'COM_KUNENA_HIDDEN'] as $value => $key) {
+            $this->assertStringContainsString("HTMLHelper::_('select.option', $value, Text::_('$key'))", $m[0]);
         }
+
+        $this->assertSame(4, substr_count($m[0], "'select.option'"));
+        $this->assertStringContainsString('$this->escape($this->user->displayAgeBirthdate ?? 1)', $m[0]);
+    }
+
+    public function testTheSaveKeepsTheChoiceWithoutOneOfTheFour(): void
+    {
+        $controller = Files::read('src/admin/src/Controller/UserController.php');
+
+        $this->assertStringContainsString("getInt('displayagebirthdate', -1);", $controller);
+        $this->assertStringContainsString(
+            'in_array($displayAgeBirthdate, [0, 1, 2, 3], true) ? $displayAgeBirthdate : ($user->displayAgeBirthdate ?? 1);',
+            $controller
+        );
     }
 }

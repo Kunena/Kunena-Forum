@@ -184,6 +184,26 @@ class HtmlView extends BaseHtmlView
         $this->settings[] = $item;
 
         $item             = new StdClass();
+        $item->name       = 'displayagebirthdate';
+        $item->label      = Text::_('COM_KUNENA_USER_DISPLAY_AGE_BIRTHDATE');
+        $options          = [];
+        $options[]        = HTMLHelper::_('select.option', 0, Text::_('COM_KUNENA_AGE'));
+        $options[]        = HTMLHelper::_('select.option', 1, Text::_('COM_KUNENA_BIRTHDATE'));
+        $options[]        = HTMLHelper::_('select.option', 2, Text::_('COM_KUNENA_BIRTHDAY'));
+        $options[]        = HTMLHelper::_('select.option', 3, Text::_('COM_KUNENA_HIDDEN'));
+        $item->field      = HTMLHelper::_(
+            'select.genericlist',
+            $options,
+            'displayagebirthdate',
+            'class="form-select" size="1"',
+            'value',
+            'text',
+            $this->escape($this->user->displayAgeBirthdate ?? 1),
+            'kdisplayagebirthdate'
+        );
+        $this->settings[] = $item;
+
+        $item             = new StdClass();
         $item->name       = 'showonline';
         $item->label      = Text::_('COM_KUNENA_USER_AMDIN_SHOWONLINE');
         $options          = [];

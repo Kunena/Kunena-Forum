@@ -25,11 +25,12 @@ use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use ReflectionProperty;
 
 /**
- * The setting of a member "Display Age Or Birthdate" was read nowhere: a member who chose his age saw his whole birthdate on his
- * profile and next to each of his posts, for every visitor. With the age chosen the others see the age; he sees his birthdate.
+ * The setting of a member "Display Age Or Birthdate": 0 his age, 1 his birthdate, 2 his birthday (day and month), 3 hidden. The
+ * choices 2 and 3 of Kunena 7.1 showed the whole birthdate to every visitor. He sees his profile as the others do.
  */
 class KunenaUserBirthdateTest extends UnitTestCase
 {
@@ -45,10 +46,21 @@ class KunenaUserBirthdateTest extends UnitTestCase
         $this->saved = [
             'config'      => (new ReflectionProperty(KunenaConfig::class, 'instance'))->getValue(),
             'application' => Factory::$application,
+            'language'    => Factory::$language,
         ];
 
         (new ReflectionProperty(KunenaConfig::class, 'instance'))->setValue(null, self::bare(KunenaConfig::class, ['config' => []]));
         Factory::$application = $site;
+
+        $texts = [
+            'COM_KUNENA_LIB_DATE_FMT' => 'd M Y', 'COM_KUNENA_LIB_DATE_DAY_MONTH_FMT' => 'd M', 'JUNE_SHORT' => 'Jun',
+            'COM_KUNENA_LIB_TIME_AGO' => '%s ago', 'COM_KUNENA_LIB_DATETIME_UNKNOWN' => 'Unknown',
+            'COM_KUNENA_AGE'          => 'Age', 'COM_KUNENA_MYPROFILE_BIRTHDATE' => 'Birthdate',
+        ];
+        $language = $this->createStub(Language::class);
+        $language->method('_')->willReturnCallback(static fn ($key) => $texts[$key] ?? $key);
+        $language->method('getTag')->willReturn('en-GB');
+        Factory::$language = $language;
 
         // Loading the helper makes the current user: it needs a database and the avatars.
         if (!class_exists(KunenaUserHelper::class, false)) {
@@ -82,21 +94,110 @@ class KunenaUserBirthdateTest extends UnitTestCase
         (new ReflectionProperty(KunenaConfig::class, 'instance'))->setValue(null, $this->saved['config']);
         (new ReflectionProperty(KunenaUserHelper::class, '_me'))->setValue(null, $this->saved['me']);
         Factory::$application = $this->saved['application'];
+        Factory::$language    = $this->saved['language'];
     }
 
-    private function member(int $display): KunenaUser
+    private function member(?int $display, ?string $birthdate = '2000-06-15'): KunenaUser
     {
-        return self::bare(KunenaUser::class, ['userid' => 5, 'birthdate' => '2000-06-15', 'displayAgeBirthdate' => $display]);
+        return self::bare(KunenaUser::class, ['userid' => 5, 'birthdate' => $birthdate, 'displayAgeBirthdate' => $display]);
     }
 
-    public function testAMemberWhoChoseHisAgeShowsHisAgeToTheOthers(): void
+    /**
+     * The current user: a visitor (an other member), or the member himself.
+     */
+    private function viewAs(int $userid): void
     {
-        $this->assertFalse($this->member(0)->showsBirthdate());
-        $this->assertTrue($this->member(1)->showsBirthdate());
+        (new ReflectionProperty(KunenaUserHelper::class, '_me'))->setValue(null, self::bare(KunenaUser::class, ['userid' => $userid]));
+    }
 
-        // He sees his own birthdate.
-        (new ReflectionProperty(KunenaUserHelper::class, '_me'))->setValue(null, self::bare(KunenaUser::class, ['userid' => 5]));
-        $this->assertTrue($this->member(0)->showsBirthdate());
+    /**
+     * @return  array<string,array{int}>
+     */
+    public static function viewers(): array
+    {
+        return ['a visitor' => [9], 'the member himself' => [5]];
+    }
+
+    #[DataProvider('viewers')]
+    public function testTheChoiceAgeShowsTheYearsOnly(int $viewer): void
+    {
+        $this->viewAs($viewer);
+        $member = $this->member(0);
+
+        $this->assertTrue($member->hasBirthdate());
+        $this->assertSame((string) $member->getAge(), $member->getBirthdateDisplay());
+        $this->assertMatchesRegularExpression('/^\d+$/', $member->getBirthdateDisplay());
+        $this->assertSame('Age', $member->getBirthdateLabel());
+    }
+
+    #[DataProvider('viewers')]
+    public function testTheChoiceBirthdateShowsTheFullDate(int $viewer): void
+    {
+        $this->viewAs($viewer);
+
+        // A value which is not loaded is the default of the column.
+        foreach ([1, null] as $choice) {
+            $member = $this->member($choice);
+
+            $this->assertTrue($member->hasBirthdate());
+            $this->assertStringContainsString('>15 Jun 2000</span>', $member->getBirthdateDisplay());
+            $this->assertStringContainsString('title="', $member->getBirthdateDisplay());
+            $this->assertSame('Birthdate', $member->getBirthdateLabel());
+        }
+    }
+
+    #[DataProvider('viewers')]
+    public function testTheChoiceBirthdayShowsTheDayAndTheMonthOnly(int $viewer): void
+    {
+        $this->viewAs($viewer);
+
+        // The dates before 1902 are "Unknown" in toKunena().
+        foreach (['2000-06-15', '1900-06-15'] as $birthdate) {
+            $member = $this->member(2, $birthdate);
+
+            $this->assertTrue($member->hasBirthdate());
+            $this->assertSame('15 Jun', $member->getBirthdateDisplay());
+            $this->assertSame('Birthdate', $member->getBirthdateLabel());
+        }
+    }
+
+    #[DataProvider('viewers')]
+    public function testTheChoiceHiddenAndAnUnknownNumberShowNothing(int $viewer): void
+    {
+        $this->viewAs($viewer);
+
+        foreach ([3, 7, -1] as $choice) {
+            $this->assertFalse($this->member($choice)->hasBirthdate(), (string) $choice);
+            $this->assertSame('', $this->member($choice)->getBirthdateDisplay(), (string) $choice);
+            $this->assertSame('', $this->member($choice)->profileIcon('birthdate'), (string) $choice);
+        }
+    }
+
+    #[DataProvider('viewers')]
+    public function testNoBirthdateShowsNothing(int $viewer): void
+    {
+        $this->viewAs($viewer);
+
+        foreach ([0, 1, 2, 3, null, 7] as $choice) {
+            foreach ([null, '', '1000-01-01'] as $birthdate) {
+                $this->assertFalse($this->member($choice, $birthdate)->hasBirthdate());
+                $this->assertSame('', $this->member($choice, $birthdate)->getBirthdateDisplay());
+            }
+        }
+
+        // A birthdate in the future has no age (not "0").
+        $future = $this->member(0, gmdate('Y-m-d', strtotime('+2 years')));
+        $this->assertFalse($future->hasBirthdate());
+        $this->assertSame('', $future->getBirthdateDisplay());
+    }
+
+    public function testTheBirthdateDoesNotLookAtTheVisitor(): void
+    {
+        $source = Files::read('src/libraries/kunena/src/User/KunenaUser.php');
+
+        $this->assertStringNotContainsString('showsBirthdate', $source);
+        $this->assertSame(1, preg_match('/private function getBirthdateChoice\(.*?public function getAge\(/s', $source, $m));
+        $this->assertStringNotContainsString('isMyself', $m[0]);
     }
 
     public function testTheAgeIsCountedFromTheBirthdate(): void
@@ -122,29 +223,55 @@ class KunenaUserBirthdateTest extends UnitTestCase
     /**
      * The icon next to the posts (its tooltip had the birthdate): the icon needs the template of a site, its code is read.
      */
-    public function testTheIconNextToThePostsHasTheAgeOnly(): void
+    public function testTheIconNextToThePostsFollowsTheChoice(): void
     {
         $source = Files::read('src/libraries/kunena/src/User/KunenaUser.php');
 
-        $this->assertSame(1, preg_match("/case 'birthdate':\\s*if \\(!\\\$this->birthdate(.*?)break;/s", $source, $m));
-        $this->assertStringContainsString('$this->showsBirthdate()', $m[1]);
-        $this->assertStringContainsString("Text::sprintf('COM_KUNENA_MYPROFILE_AGE_AGE', (int) \$this->getAge())", $m[1]);
-        $this->assertStringContainsString('COM_KUNENA_MYPROFILE_AGE_AGE = ', Files::read('src/site/language/en-GB/com_kunena.ini'));
+        $this->assertSame(1, preg_match("/case 'birthdate':\\s*(if \\(!\\\$this->hasBirthdate\\(\\)\\) \\{\\s*return '';.*?)case 'location':/s", $source, $m));
+        $this->assertStringContainsString("0       => Text::sprintf('COM_KUNENA_MYPROFILE_AGE_AGE', \$this->getBirthdateDisplay())", $m[1]);
+        $this->assertStringContainsString("1       => Text::sprintf('COM_KUNENA_MYPROFILE_BIRTHDATE_BIRTHDATE', KunenaDate::", $m[1]);
+        $this->assertStringContainsString("default => Text::sprintf('COM_KUNENA_MYPROFILE_BIRTHDATE_BIRTHDATE', \$this->getBirthdateDisplay())", $m[1]);
+        $this->assertSame(1, substr_count($m[1], 'toKunena('), 'The full date is for the choice "birthdate" only.');
+        $this->assertStringContainsString('$this->escape($title)', $m[1]);
     }
 
-    public function testTheProfilesOfBothTemplatesShowTheAgeWhenItWasChosen(): void
+    public function testTheLayoutsShowWhatTheMemberChose(): void
     {
-        foreach (
-            [
-                'src/site/template/agora/layouts/user/item/summary/default.php'   => '$this->profile',
-                'src/site/template/aurelia/layouts/user/item/summary/default.php' => '$this->profile',
-                'src/site/template/aurelia/layouts/user/profile/horizontal.php'   => '$user',
-            ] as $file => $profile
-        ) {
+        $profiles = [
+            'src/site/template/agora/layouts/user/item/summary/default.php'   => '$this->profile',
+            'src/site/template/aurelia/layouts/user/item/summary/default.php' => '$this->profile',
+            'src/site/template/aurelia/layouts/user/profile/horizontal.php'   => '$user',
+            'src/site/template/aurelia/layouts/user/profile/default.php'      => '$user',
+        ];
+
+        foreach ($profiles as $file => $profile) {
             $source = Files::read($file);
 
-            $this->assertStringContainsString('<?php if (' . $profile . '->showsBirthdate()) : ?>', $source, $file);
-            $this->assertStringContainsString($profile . '->getAge()', $source, $file);
+            $this->assertStringContainsString('<?php if (' . $profile . '->hasBirthdate()) :', $source, $file);
+            $this->assertDoesNotMatchRegularExpression('/->birthdate\b/', $source, $file);
+
+            if (str_ends_with($file, 'profile/default.php')) {
+                $this->assertStringContainsString("\$user->profileIcon('birthdate')", $source, $file);
+            } else {
+                $this->assertStringContainsString($profile . '->getBirthdateLabel()', $source, $file);
+                $this->assertStringContainsString($profile . '->getBirthdateDisplay()', $source, $file);
+            }
         }
+    }
+
+    /**
+     * The backend loads com_kunena.ini of the site, not com_kunena.views.ini: the texts of the setting are for both forms.
+     */
+    public function testTheTextsOfTheSettingAreInTheFileOfBothForms(): void
+    {
+        $texts = Files::language('src/site/language/en-GB/com_kunena.ini');
+
+        $this->assertSame('Display Age Or Birthdate', $texts['COM_KUNENA_USER_DISPLAY_AGE_BIRTHDATE'] ?? null);
+        $this->assertSame('Age', $texts['COM_KUNENA_AGE'] ?? null);
+        $this->assertSame('Birthdate', $texts['COM_KUNENA_BIRTHDATE'] ?? null);
+        $this->assertSame('Day and month only (birthday)', $texts['COM_KUNENA_BIRTHDAY'] ?? null);
+        $this->assertSame('Hidden', $texts['COM_KUNENA_HIDDEN'] ?? null);
+        $this->assertArrayHasKey('COM_KUNENA_MYPROFILE_AGE_AGE', $texts);
+        $this->assertSame('d M', Files::language('src/admin/language/en-GB/com_kunena.libraries.ini')['COM_KUNENA_LIB_DATE_DAY_MONTH_FMT'] ?? null);
     }
 }

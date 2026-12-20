@@ -16,7 +16,6 @@ namespace Kunena\Forum\Site;
 \defined('_JEXEC') or die();
 
 use Joomla\CMS\Language\Text;
-use Kunena\Forum\Libraries\Date\KunenaDate;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 
 $user              = $this->user;
@@ -155,15 +154,12 @@ $personalText = $user->getPersonalText();
                 <strong> <?php echo Text::_('COM_KUNENA_MYPROFILE_GENDER'); ?>:</strong>
                 <span> <?php echo $user->getGender(); ?> </span>
             </li>
-            <li>
-                <?php if ($user->showsBirthdate()) : ?>
-                    <strong> <?php echo Text::_('COM_KUNENA_MYPROFILE_BIRTHDATE'); ?>:</strong>
-                    <span> <?php echo (!empty($user->birthdate) && $user->birthdate != '1000-01-01') ? KunenaDate::getInstance($user->birthdate)->toSpan('date', 'ago', 'utc') : ''; ?> </span>
-                <?php else : ?>
-                    <strong> <?php echo Text::_('COM_KUNENA_AGE'); ?>:</strong>
-                    <span> <?php echo $user->getAge() !== null ? (int) $user->getAge() : ''; ?> </span>
-                <?php endif; ?>
-            </li>
+            <?php if ($user->hasBirthdate()) : ?>
+                <li>
+                    <strong> <?php echo $user->getBirthdateLabel(); ?>:</strong>
+                    <span> <?php echo $user->getBirthdateDisplay(); ?> </span>
+                </li>
+            <?php endif; ?>
             <?php echo $this->subLayout('Widget/Module')->set('position', 'kunena_profile_horizontal'); ?>
             <?php echo $this->subLayout('Widget/Module')->set('position', 'kunena_profile_horizontal_' . $user->userid); ?>
             <?php echo $this->subLayout('Widget/Module')->set('position', 'kunena_profile_horizontal_' . $user->rank); ?>

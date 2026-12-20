@@ -157,7 +157,7 @@ if ($user->userid > 1) :
                     </li>
                 <?php endif; ?>
 
-                <?php if ($user->birthdate && $user->birthdate != '1000-01-01') :
+                <?php if ($user->hasBirthdate()) :
                     ?>
                     <li>
                         <?php echo $user->profileIcon('birthdate'); ?>

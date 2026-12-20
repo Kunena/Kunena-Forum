@@ -129,6 +129,35 @@ class KunenaUserSocialsTest extends UnitTestCase
      *
      * @return  KunenaUserSocials
      */
+    /**
+     * The value of a network keeps the length of the field of the form (100), also when a request comes without the form: the
+     * server took any length, so a value of thousands of characters was stored and shown as a link, and the socials of all the
+     * networks, one text of the database, could pass its size and were then not saved at all.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    public function testTheValueOfANetworkIsNotLongerThanTheFieldOfTheForm(): void
+    {
+        $this->requireJoomla();
+
+        $socials = $this->normalizeWithProviders(
+            [['key' => 'facebook', 'title' => 'Facebook', 'url' => 'https://www.facebook.com/##VALUE##', 'fa' => 'fa-brands fa-facebook', 'nourl' => 0, 'enabled' => 1]],
+            '{"facebook": {"value": "fbuser"}}'
+        );
+
+        $socials->facebook->value = str_repeat('é', 500);
+        $socials->check();
+
+        $this->assertSame(str_repeat('é', 100), $socials->facebook->value);
+
+        $socials->facebook->value = 'fbuser';
+        $socials->check();
+
+        $this->assertSame('fbuser', $socials->facebook->value);
+    }
+
     private function normalizeWithProviders(array $rows, string $json, ?object &$providers = null): KunenaUserSocials
     {
         $components = new ReflectionProperty(ComponentHelper::class, 'components');

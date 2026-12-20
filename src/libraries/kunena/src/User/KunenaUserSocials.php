@@ -296,7 +296,14 @@ class KunenaUserSocials
      */
     public function check(): void
     {
-        // Add anything that requires validation
+        // A value keeps the length of the field of the form (maxlength 100), also when the request comes without the form: any
+        // length was stored and shown as a link, and the values of all the networks are one text of the database, which a few
+        // very long values made too big to be saved.
+        foreach (get_object_vars($this) as $social) {
+            if (\is_object($social) && \is_string($social->value ?? null) && mb_strlen($social->value) > 100) {
+                $social->value = mb_substr($social->value, 0, 100);
+            }
+        }
     }
 
     /**

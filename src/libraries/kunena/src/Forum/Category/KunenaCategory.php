@@ -903,11 +903,9 @@ class KunenaCategory extends KunenaDatabaseObject
      */
     protected function authoriseRead(KunenaUser $user)
     {
-        static $catids = false;
-
-        if ($catids === false) {
-            $catids = KunenaAccess::getInstance()->getAllowedCategories($user);
-        }
+        // The categories are those of this user: the ones of the first user who was asked for counted for all the users after him
+        // (the subscribers of a notification).
+        $catids = KunenaAccess::getInstance()->getAllowedCategories($user);
 
         // Checks if user can read category
         if (!$this->exists()) {

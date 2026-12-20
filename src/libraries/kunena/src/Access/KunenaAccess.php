@@ -636,6 +636,21 @@ jQuery(document).ready(function ($) {
     }
 
     /**
+     * Is there an integration which knows who may read the categories of an access type? On the console the integrations of other
+     * components (Community Builder, JomSocial) are not loaded: nobody seems to have the right to read their categories there.
+     *
+     * @param   string  $type  The access type of a category (joomla.level, joomla.group, ...)
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 7.1.3
+     */
+    public function hasAccessType(string $type): bool
+    {
+        return !empty($this->accesstypes[$type]);
+    }
+
+    /**
      * Authorise user actions in a category.
      *
      * Function returns a list of authorised actions. Missing actions are threaded as inherit.

@@ -645,6 +645,32 @@ class KunenaMessage extends KunenaDatabaseObject
     }
     
     /**
+     * May the user still get the e-mail about this message? He was on the list when the message was posted.
+     *
+     * @param   KunenaUser  $user  The user of the list
+     *
+     * @return  boolean
+     *
+     * @throws  Exception
+     * @since   Kunena 7.1.3
+     */
+    protected function mayGetNotification(KunenaUser $user): bool
+    {
+        // An account without a profile of the forum (who never opened it) does not "exist" for Kunena, but it has a name.
+        if ((!$user->exists() && (string) $user->username === '') || $user->blocked) {
+            return false;
+        }
+
+        // Nobody knows the rights of this category here (the integration of another component, which the console does not load): the
+        // list, made when the message was posted, counts. Only a deleted message is not sent.
+        if (!KunenaAccess::getInstance()->hasAccessType((string) $this->getCategory()->accesstype)) {
+            return $this->hold < 2 && $this->getTopic()->hold < 2;
+        }
+
+        return $this->isAuthorised('read', $user);
+    }
+
+    /**
      * Gather necessary data to be able to send the notification mail
      *
      * @return  array
@@ -768,7 +794,18 @@ class KunenaMessage extends KunenaDatabaseObject
                 ) {
                     continue;
                 }
-                
+
+                // The queue is sent later than the message was posted: a message which was deleted or moved to a category which the
+                // user may not read in the meantime is not for him any more (the e-mail gives its text). Nor for an account which was
+                // deleted or blocked since: the lists of the queue leave out the blocked accounts the same way.
+                if (!empty($emailTo->id) && !$this->mayGetNotification(KunenaUserHelper::get((int) $emailTo->id))) {
+                    if ($onRecipientSent !== null) {
+                        $onRecipientSent($recipientIndex);
+                    }
+
+                    continue;
+                }
+
                 // Determine subscription type (1 = subscriber, 0 = moderator/admin).
                 $subscriptionType = $emailTo->subscription ? 1 : 0;
                 

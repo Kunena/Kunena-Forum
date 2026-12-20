@@ -17,7 +17,6 @@ namespace Kunena\Forum\Site;
 
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
-use Kunena\Forum\Libraries\Date\KunenaDate;
 use Kunena\Forum\Libraries\Html\KunenaMap;
 use Kunena\Forum\Libraries\Icons\KunenaIcons;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
@@ -195,16 +194,11 @@ use Kunena\Forum\Libraries\User\KunenaUserBadges;
                 </li>
             <?php endif; ?>
 
-            <?php if ($this->profile->birthdate && $this->profile->birthdate != '1000-01-01') :
+            <?php if ($this->profile->hasBirthdate()) :
                 ?>
                 <li class="list-group-item">
-                    <?php if ($this->profile->showsBirthdate()) : ?>
-                        <strong><?php echo Text::_('COM_KUNENA_MYPROFILE_BIRTHDATE'); ?>:</strong>
-                        <span><?php echo KunenaDate::getInstance($this->profile->birthdate)->toSpan('date', 'ago', 'utc'); ?></span>
-                    <?php else : ?>
-                        <strong><?php echo Text::_('COM_KUNENA_AGE'); ?>:</strong>
-                        <span><?php echo (int) $this->profile->getAge(); ?></span>
-                    <?php endif; ?>
+                    <strong><?php echo $this->profile->getBirthdateLabel(); ?>:</strong>
+                    <span><?php echo $this->profile->getBirthdateDisplay(); ?></span>
                 </li>
             <?php endif; ?>
 

@@ -161,9 +161,10 @@ class UserController extends FormController
             }
             $user->hideEmail             = $this->app->getInput()->getInt('hidemail');
             $user->showOnline            = $this->app->getInput()->getInt('showonline');
-            // The form of the backend has no such field: the choice of the user stays (every save of an administrator set it to 0,
-            // the age instead of the birthdate).
-            $user->displayAgeBirthdate   = $this->app->getInput()->getInt('displayagebirthdate', (int) $user->displayAgeBirthdate);
+            // One of the choices of the form. Without the field, or with another number, the choice of the user stays (a
+            // birthdate which he hides stays hidden).
+            $displayAgeBirthdate         = $this->app->getInput()->getInt('displayagebirthdate', -1);
+            $user->displayAgeBirthdate   = \in_array($displayAgeBirthdate, [0, 1, 2, 3], true) ? $displayAgeBirthdate : ($user->displayAgeBirthdate ?? 1);
             $user->canSubscribe          = $this->app->getInput()->getInt('cansubscribe');
             $user->userListtime          = $this->app->getInput()->getInt('userlisttime');
             $user->view                  = $newView;

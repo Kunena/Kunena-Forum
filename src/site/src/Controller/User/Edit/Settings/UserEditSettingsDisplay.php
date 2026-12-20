@@ -99,6 +99,8 @@ class UserEditSettingsDisplay extends UserEditDisplay
         $options          = [];
         $options[]        = HTMLHelper::_('select.option', 0, Text::_('COM_KUNENA_AGE'));
         $options[]        = HTMLHelper::_('select.option', 1, Text::_('COM_KUNENA_BIRTHDATE'));
+        $options[]        = HTMLHelper::_('select.option', 2, Text::_('COM_KUNENA_BIRTHDAY'));
+        $options[]        = HTMLHelper::_('select.option', 3, Text::_('COM_KUNENA_HIDDEN'));
         $item->field      = HTMLHelper::_(
             'select.genericlist',
             $options,
@@ -106,7 +108,7 @@ class UserEditSettingsDisplay extends UserEditDisplay
             'class="kinputbox form-select" size="1"',
             'value',
             'text',
-            $this->escape($this->profile->displayAgeBirthdate),
+            $this->escape($this->profile->displayAgeBirthdate ?? 1),
             'kdisplayagebirthdate'
         );
 

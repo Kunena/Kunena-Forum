@@ -1940,16 +1940,72 @@ class KunenaUser
     }
 
     /**
-     * Is the birthdate of the user shown, or his age only? His setting "Display Age Or Birthdate" (0: the age, 1: the
-     * birthdate); he sees his own birthdate. The setting was read nowhere: the whole birthdate was shown to every visitor.
+     * The choice of the user for "Display Age Or Birthdate": 0 the age, 1 the birthdate (also when it is not loaded), 2 the
+     * birthday (day and month), 3 hidden. Any other number is hidden too.
      *
-     * @return  boolean
+     * @return  integer
      *
      * @since   Kunena 8.0
      */
-    public function showsBirthdate(): bool
+    private function getBirthdateChoice(): int
     {
-        return $this->displayAgeBirthdate === null || (int) $this->displayAgeBirthdate !== 0 || $this->isMyself();
+        $choice = (int) ($this->displayAgeBirthdate ?? 1);
+
+        return \in_array($choice, [0, 1, 2], true) ? $choice : 3;
+    }
+
+    /**
+     * Is there a birthdate, birthday or age to show? The same for every visitor, the user himself included.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 7.1
+     */
+    public function hasBirthdate(): bool
+    {
+        if (!$this->birthdate || (string) $this->birthdate === '1000-01-01') {
+            return false;
+        }
+
+        return match ($this->getBirthdateChoice()) {
+            0       => $this->getAge() !== null,
+            3       => false,
+            default => true,
+        };
+    }
+
+    /**
+     * The age, the birthdate or the birthday as the user chose to show it (HTML, empty when there is nothing to show).
+     *
+     * @return  string
+     *
+     * @throws  Exception
+     * @since   Kunena 7.1
+     */
+    public function getBirthdateDisplay(): string
+    {
+        if (!$this->hasBirthdate()) {
+            return '';
+        }
+
+        // The birthday does not go through toKunena(), which shows "Unknown" for a year before 1902.
+        return match ($this->getBirthdateChoice()) {
+            0       => (string) $this->getAge(),
+            2       => KunenaDate::getInstance($this->birthdate)->format(Text::_('COM_KUNENA_LIB_DATE_DAY_MONTH_FMT')),
+            default => KunenaDate::getInstance($this->birthdate)->toSpan('date', 'ago', 'utc'),
+        };
+    }
+
+    /**
+     * The label of getBirthdateDisplay().
+     *
+     * @return  string
+     *
+     * @since   Kunena 7.1
+     */
+    public function getBirthdateLabel(): string
+    {
+        return Text::_($this->getBirthdateChoice() === 0 ? 'COM_KUNENA_AGE' : 'COM_KUNENA_MYPROFILE_BIRTHDATE');
     }
 
     /**
@@ -2041,14 +2097,16 @@ class KunenaUser
 
                 return '<span class="kicon-profile kicon-profile-gender-' . $gender . '" data-bs-toggle="tooltip" data-placement="right" title="' . $title . '">' . KunenaIcons::$gender() . '</span>';
             case 'birthdate':
-                if (!$this->birthdate || $this->birthdate == '1000-01-01') {
-                    return false;
+                if (!$this->hasBirthdate()) {
+                    return '';
                 }
 
-                // His age only, when he chose so (showsBirthdate()).
-                $title = $this->showsBirthdate()
-                    ? Text::sprintf('COM_KUNENA_MYPROFILE_BIRTHDATE_BIRTHDATE', KunenaDate::getInstance($this->birthdate)->toKunena('date', 'utc'))
-                    : Text::sprintf('COM_KUNENA_MYPROFILE_AGE_AGE', (int) $this->getAge());
+                // What he chose to show: the display of the full date is HTML, the title has its text only.
+                $title = match ($this->getBirthdateChoice()) {
+                    0       => Text::sprintf('COM_KUNENA_MYPROFILE_AGE_AGE', $this->getBirthdateDisplay()),
+                    1       => Text::sprintf('COM_KUNENA_MYPROFILE_BIRTHDATE_BIRTHDATE', KunenaDate::getInstance($this->birthdate)->toKunena('date', 'utc')),
+                    default => Text::sprintf('COM_KUNENA_MYPROFILE_BIRTHDATE_BIRTHDATE', $this->getBirthdateDisplay()),
+                };
 
                 return '<span data-bs-toggle="tooltip" data-placement="right" title="' . $this->escape($title) . '" >' . KunenaIcons::birthdate() . '</span>';
 

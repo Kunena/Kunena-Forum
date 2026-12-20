@@ -856,7 +856,7 @@ class UserController extends KunenaController
         $this->user->canSubscribe        = $choice('cansubscribe', [-1, 0, 1], -1);
         $this->user->userListtime        = $choice('userlisttime', [-2, -1, 0, 4, 8, 12, 24, 48, 168, 720, 8760], -2);
         // The name of the field of the form (the keys of the request are case-sensitive: displayAgeBirthdate was never sent).
-        $this->user->displayAgeBirthdate = $choice('displayagebirthdate', [0, 1], 1);
+        $this->user->displayAgeBirthdate = $choice('displayagebirthdate', [0, 1, 2, 3], 1);
 
         // The digest of the subscriptions: an e-mail for each post (the default) is stored as no value.
         if ($this->app->getInput()->get('digest', null) !== null) {

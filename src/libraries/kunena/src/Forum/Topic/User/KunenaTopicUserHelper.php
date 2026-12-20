@@ -483,8 +483,10 @@ abstract class KunenaTopicUserHelper
 
         $rows += $db->getAffectedRows();
 
-        // Delete entries that have default values
-        $deleted = implode(' AND ', array_merge(["ut.posts=0", "ut.owner=0", "ut.favorite=0", "ut.subscribed=0", "ut.params=''"], $where2));
+        // Delete entries that have default values. The values are compared as expressions (+0): MySQL intersected the keys of the
+        // four columns, which have two or three values each, and read every row of the table which has one of them (29 ms instead of
+        // 2 ms for one topic in 64,000 rows, growing with the table) instead of the rows of the topics in the key of the topic.
+        $deleted = implode(' AND ', array_merge(["ut.posts+0=0", "ut.owner+0=0", "ut.favorite+0=0", "ut.subscribed+0=0", "ut.params=''"], $where2));
         $query   = "DELETE ut FROM #__kunena_user_topics AS ut WHERE {$deleted}";
 
         $db->setQuery($query);

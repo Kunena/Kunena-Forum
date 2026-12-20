@@ -118,6 +118,23 @@ class KunenaTopicUserHelperTest extends IntegrationTestCase implements DBTestInt
         $this->assertSame([0, 0, 0, 0, 1], [(int) $row['posts'], (int) $row['last_post_id'], (int) $row['owner'], (int) $row['subscribed'], (int) $row['favorite']]);
     }
 
+    /**
+     * Only the empty rows of the recounted topics are deleted: a row of another topic, and a row with settings, stay.
+     */
+    public function testOnlyTheEmptyRowsOfTheRecountedTopicsAreDeleted(): void
+    {
+        $this->splitReply();
+        $this->topic(3, 0);
+        $this->insertRow('#__kunena_user_topics', ['user_id' => self::USER_B, 'topic_id' => 3, 'category_id' => 2, 'posts' => 0, 'last_post_id' => 0, 'owner' => 0, 'params' => '']);
+        $this->insertRow('#__kunena_user_topics', ['user_id' => self::USER_A, 'topic_id' => 2, 'category_id' => 2, 'posts' => 0, 'last_post_id' => 0, 'owner' => 0, 'params' => '{"x":1}']);
+
+        KunenaTopicUserHelper::recountRows($this->getDBDriver(), [1, 2]);
+
+        $this->assertRepaired();
+        $this->assertSame([2, 3], array_keys($this->rows(self::USER_B)));
+        $this->assertSame([1, 2], array_keys($this->rows(self::USER_A)));
+    }
+
     public function testTheFullRecountRepairsIt(): void
     {
         $this->splitReply();

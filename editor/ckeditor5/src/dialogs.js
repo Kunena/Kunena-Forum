@@ -294,7 +294,22 @@ export class KunenaDialogs extends Plugin {
 		const editor = this.editor;
 		const insert = (value) => {
 			editor.model.change((writer) => editor.model.insertContent(writer.createText(value)));
-			editor.editing.view.focus();
+
+			const focus = () => {
+				const position = editor.model.document.selection.getFirstPosition();
+
+				editor.editing.view.focus();
+				// With the focus CKEditor takes over the cursor of the browser, which is still before the inserted text.
+				editor.model.change((writer) => writer.setSelection(position));
+			};
+			const modal = document.querySelector('.kunena-editor-dialog');
+
+			// An open modal takes the focus back: the editor gets it when the modal is closed.
+			if (modal) {
+				modal.addEventListener('hidden.bs.modal', focus, { once: true });
+			} else {
+				focus();
+			}
 		};
 		const option = (key, fallback) => (window.Joomla && window.Joomla.getOptions ? window.Joomla.getOptions(key, fallback) : fallback);
 		const raw = option('com_kunena.ckeditor_emoticons', '{}');

@@ -10,14 +10,16 @@ import { Event } from '../support/dom.mjs';
 import { openPage } from '../support/page.mjs';
 import { ClassicEditor, usePage } from '../support/ckeditor.mjs';
 
-// The modal of Bootstrap: shown at once, and gone at once after hide().
+// The modal of Bootstrap: shown at once, and gone at once after hide(); with Modal.fade it is gone when the test calls hidden().
 const modals = new Map();
 const Modal = {
+	fade: false,
 	getOrCreateInstance(element) {
 		const modal = {
 			shown: false,
 			show() { modal.shown = true; },
-			hide() { element.dispatchEvent(new Event('hidden.bs.modal')); },
+			hide() { Modal.fade || modal.hidden(); },
+			hidden() { element.dispatchEvent(new Event('hidden.bs.modal')); },
 			dispose() { modals.delete(element); },
 		};
 
@@ -48,12 +50,32 @@ open();
 const { default: KunenaEditor, toolbar } = await import('../../../editor/ckeditor5/src/kunena-editor.js');
 const { bbcodeToHtml } = await import('../../../editor/ckeditor5/src/bbcode.js');
 
+// The cursor as in CKEditor: an insert moves the one of the model, the focus brings the one of the browser back (at the start here).
+const moveCursor = (editor) => {
+	const { model, editing: { view } } = editor;
+	const { insertContent } = model;
+	const { focus } = view;
+
+	editor.cursor = 0;
+	model.document.selection.getFirstPosition = () => editor.cursor;
+	model.change = (callback) => callback({ createText: (text) => text, setSelection: (position) => { editor.cursor = position; } });
+	model.insertContent = (...content) => {
+		insertContent(...content);
+		editor.cursor = editor.text.length;
+	};
+	view.focus = () => {
+		focus();
+		editor.cursor = 0;
+	};
+};
+
 const start = async (message = '', { html = '', editor = {}, ...more } = {}) => {
 	const page = open(html, more);
 
 	page.byId('message').value = message;
 	page.kunena = await KunenaEditor.create('message', editor);
 	page.editor = ClassicEditor.created.at(-1);
+	moveCursor(page.editor);
 
 	return page;
 };
@@ -294,5 +316,35 @@ test('emoticons: the chosen one is written and the dialog closes', async () => {
 		page.all('.kunena-emoticons button')[1].click();
 		assert.equal(page.editor.getData(), 'Hi B) ');
 		assert.equal(page.dialog.isOpen(), false);
+	}
+});
+
+test('the emoticons, the map and the video: the editor gets the focus when the dialog is hidden, not before', async (t) => {
+	const dialogs = {
+		emoticons: [(page) => page.find('.kunena-emoticons button').click(), ':) '],
+		map: [(page) => {
+			page.dialog.field('Address or place').value = 'Amsterdam';
+			page.dialog.ok();
+		}, '[map type=HYBRID zoom=10]Amsterdam[/map]'],
+		video: [(page) => {
+			page.dialog.field('Address of the video').value = 'https://example.org/v';
+			page.dialog.ok();
+		}, '[video]https://example.org/v[/video]'],
+	};
+
+	Modal.fade = true;
+	t.after(() => { Modal.fade = false; });
+
+	for (const [name, [insert, inserted]] of Object.entries(dialogs)) {
+		const page = await start('', { options: { 'com_kunena.ckeditor_emoticons': { ':)': 'smile.png' } } });
+
+		page.editor.button(name).fire('execute');
+		insert(page);
+		assert.equal(page.editor.getData(), inserted);
+		assert.equal(page.editor.focused, 0, `${name}: the dialog is still open`);
+		Modal.getInstance(page.find('.modal')).hidden();
+		assert.equal(page.dialog.isOpen(), false);
+		assert.equal(page.editor.focused, 1, `${name}: the dialog is hidden`);
+		assert.equal(page.editor.cursor, inserted.length, `${name}: the cursor is after the inserted text`);
 	}
 });

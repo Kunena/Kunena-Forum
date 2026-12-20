@@ -1046,7 +1046,13 @@ trait TopicModerationTrait
             return;
         }
 
-        $topic->resetvotes();
+        // Nothing is reset in a topic without a poll (an old link, a poll which was removed): it was told and logged as done.
+        if (!$topic->resetvotes()) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_LIB_TOPIC_AUTHORISE_FAILED_NO_POLL'), 'error');
+            $this->setRedirect($topic->getUrl($this->return, false));
+
+            return;
+        }
 
         if ($this->config->logModeration) {
             KunenaLog::log(

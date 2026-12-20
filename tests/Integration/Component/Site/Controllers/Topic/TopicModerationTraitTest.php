@@ -474,6 +474,22 @@ class TopicModerationTraitTest extends ControllerTestCase
     }
 
     /**
+     * A topic without a poll (an old link, a poll which was removed): the moderator is told so, and the moderation log gets no
+     * entry. The task said "Votes reset" and logged it, though resetvotes() had done nothing.
+     */
+    public function testTheVotesOfATopicWithoutAPollAreNotReset(): void
+    {
+        $this->topic(9, self::CATEGORY, [10 => self::MEMBER]);
+        $before = $this->state();
+
+        $this->task('resetvotes', self::MODERATOR, ['id' => 9]);
+
+        $this->assertOnlyMessage('COM_KUNENA_LIB_TOPIC_AUTHORISE_FAILED_NO_POLL', 'error');
+        $this->assertSame($before, $this->state());
+        $this->assertSame([], $this->logged());
+    }
+
+    /**
      * The author of the topic accepts an answer and takes it back; a moderator does it too, the author of the answer does not.
      */
     public function testTheAnswerOfTheTopicIsChosenByItsAuthor(): void

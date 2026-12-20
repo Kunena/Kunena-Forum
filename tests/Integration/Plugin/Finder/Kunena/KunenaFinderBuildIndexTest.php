@@ -109,7 +109,7 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
         $language->method('_')->willReturnArgument(0);
         (new ReflectionProperty(AdministratorApplication::class, 'language'))->setValue($application, $language);
         $config = (new ReflectionClass(KunenaConfig::class))->newInstanceWithoutConstructor();
-        (new ReflectionProperty(KunenaConfig::class, 'config'))->setValue($config, ['messagesPerPage' => 20, 'readOnly' => 0, 'ratingEnabled' => 0, 'template' => 'aurelia', 'fallbackEnglish' => 0, 'debug' => 0, 'boardTitle' => 'Board', 'cache' => 0, 'cacheTime' => 60]);
+        (new ReflectionProperty(KunenaConfig::class, 'config'))->setValue($config, ['messagesPerPage' => 20, 'readOnly' => 0, 'ratingEnabled' => 0, 'template' => 'aurelia', 'fallbackEnglish' => 0, 'debug' => 0, 'boardTitle' => 'Board', 'cache' => 0, 'cacheTime' => 60, 'teaser' => 0]);
 
         // The BBCode parser reads the parameters of the template.
         $template = (new ReflectionClass(KunenaTemplate::class))->newInstanceWithoutConstructor();
@@ -243,6 +243,43 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
      * A message without a row of its text (Diagnostics knows them) gives no item: its batch had one item less than its limit, which
      * ended the index, and the messages after that batch were never indexed. The batch counts the messages it read.
      */
+    /**
+     * A category which hides the replies from the guests (the teaser): its replies get a level without the guests, the first
+     * post keeps the level of the category. The replies were in Smart Search at the public level of the category, so a guest
+     * found and read them there, though the topic, the feeds, the API and the search of the forum hide them from him.
+     */
+    public function testTheRepliesWhichTheGuestsMayNotReadAreNotForThem(): void
+    {
+        $this->getDBDriver()->setQuery("UPDATE #__kunena_categories SET accesstype = 'joomla.level', access = 1, params = '{\"teaser\":\"1\"}' WHERE id = 2")->execute();
+
+        $plugin = (new ReflectionClass(Kunena::class))->newInstanceWithoutConstructor();
+        $plugin->setDatabase($this->getDBDriver());
+        (new ReflectionProperty(Kunena::class, 'db'))->setValue($plugin, $this->getDBDriver());
+        // Public (the group Public), Registered (the group Registered); the guests are in the group Guest, under Public.
+        (new ReflectionProperty(Kunena::class, 'viewLevels'))->setValue($plugin, [1 => [1], 2 => [2]]);
+        (new ReflectionProperty(Kunena::class, 'userGroups'))->setValue($plugin, ['parents' => [1 => 0, 2 => 1, 9 => 1], 'always' => []]);
+
+        $items   = [];
+        $indexer = $this->createStub(Indexer::class);
+        $indexer->method('index')->willReturnCallback(static function ($item) use (&$items) {
+            $items[(int) $item->id] = (int) $item->access;
+
+            return 1;
+        });
+        (new ReflectionProperty(Kunena::class, 'indexer'))->setValue($plugin, $indexer);
+
+        $state              = new \stdClass();
+        $state->batchSize   = 10;
+        $state->batchOffset = 0;
+        $state->totalItems  = 3;
+        $state->pluginState = ['Kunena' => ['offset' => 0, 'total' => 3]];
+        $this->replace(Indexer::class, 'state', $state);
+
+        $plugin->onBuildIndex();
+
+        $this->assertSame([1 => 1, 4 => 2, 9 => 2], $items);
+    }
+
     public function testAMessageWithoutTextDoesNotEndTheIndex(): void
     {
         $this->insertRow('#__kunena_messages', ['id' => 2, 'parent' => 0, 'thread' => 1, 'catid' => 2, 'name' => 'U',

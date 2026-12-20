@@ -728,7 +728,11 @@ final class Kunena extends Adapter implements SubscriberInterface
 
         // A forum for its registered users only: not with a level which the guests have (the level of a public category showed
         // the posts to the guests in Smart Search). After the setting is changed the index is built again.
-        if (self::forRegisteredOnly()) {
+        // The same for a reply in a category which hides the replies from the guests (the teaser): the topic, the feeds, the API
+        // and the search of the forum hide it, Smart Search showed it with its whole text at the level of the category.
+        $reply = (int) $message->id !== (int) $message->getTopic()->first_post_id;
+
+        if (self::forRegisteredOnly() || ($reply && $category->hidesRepliesForGuests())) {
             $item->access = KunenaFinderAccess::withoutGuests(
                 (int) $item->access,
                 (array) $this->viewLevels,
@@ -890,6 +894,7 @@ final class Kunena extends Adapter implements SubscriberInterface
 
         // Also what getAccessLevel() takes of a category of groups (the child groups, the second group), and the parent (createIndexerResult()
         // hides the messages of a category under an unpublished parent): a change of them left the old access or state in the index.
+        // The teaser too: the replies of a category which hides them from the guests have a level without the guests.
         return [
             'accesstype'    => (string) $table->accesstype,
             'access'        => (int) $table->access,
@@ -901,6 +906,7 @@ final class Kunena extends Adapter implements SubscriberInterface
             'parentid'      => (int) $table->parentid,
             'language'      => (string) $table->language,
             'ownTopicsOnly' => (int) $params->get('ownTopicsOnly', 0),
+            'teaser'        => (string) $params->get('teaser', ''),
         ];
     }
 
@@ -1020,7 +1026,7 @@ final class Kunena extends Adapter implements SubscriberInterface
 
         // The user groups of the site, for a category of a user group: their tree, and the groups of the administrators, who read
         // every category.
-        if (($category->accesstype === 'joomla.group' || self::forRegisteredOnly()) && $this->userGroups === \null) {
+        if (($category->accesstype === 'joomla.group' || self::forRegisteredOnly() || $category->hidesRepliesForGuests()) && $this->userGroups === \null) {
             $db   = $this->getDatabase();
             $rows = $db->setQuery($db->createQuery()->select($db->quoteName(['id', 'parent_id']))->from($db->quoteName('#__usergroups')))->loadObjectList();
 

@@ -217,7 +217,7 @@ class SecurityScanFindingsTest extends UnitTestCase
 
         $plugin = Files::read('src/plugins/plg_finder_kunena/src/Extension/Kunena.php');
         $this->assertStringContainsString("'adminAccess'  => (int) \$category->adminAccess === (int) \$category->pubAccess ? 0 : (int) \$category->adminAccess,", $plugin);
-        $this->assertStringContainsString("if (self::forRegisteredOnly()) {\n            \$item->access = KunenaFinderAccess::withoutGuests(", str_replace("\r\n", "\n", $plugin));
+        $this->assertStringContainsString("if (self::forRegisteredOnly() || (\$reply && \$category->hidesRepliesForGuests())) {\n            \$item->access = KunenaFinderAccess::withoutGuests(", str_replace("\r\n", "\n", $plugin));
     }
 
     /** F18: the results of Smart Search print the title as HTML; the subject of a post is what its author typed. */

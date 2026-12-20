@@ -54,6 +54,8 @@ class KunenaFinderCategoryStateTest extends UnitTestCase
             'the child groups of the second one' => [['adminRecurse' => 0]],
             'the parent'                        => [['parentid' => 5]],
             'the language'                      => [['language' => 'fr-FR']],
+            // The replies of a category which hides them from the guests get a level without the guests.
+            'the teaser'                        => [['params' => '{"teaser":"1"}']],
         ];
     }
 

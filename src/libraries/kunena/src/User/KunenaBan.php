@@ -654,6 +654,73 @@ class KunenaBan
     }
 
     /**
+     * The active bans of several users in one query, as getInstanceByUserid() loads the ban of one user: the page of a topic asks for
+     * the ban of the author of each message (the button "ban" of the moderators), one query for each author.
+     *
+     * @param   int[]  $userids  The users.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    public static function loadByUserids(array $userids): void
+    {
+        $ids = [];
+
+        foreach ($userids as $userid) {
+            $userid = (int) $userid;
+
+            if ($userid > 0 && !isset(self::$_instancesByUserid[$userid])) {
+                $ids[$userid] = $userid;
+            }
+        }
+
+        if (!$ids) {
+            return;
+        }
+
+        // The active bans, as KunenaUserBans::loadByUserid() selects them: no end, or an end after now; the latest of a user.
+        $db       = Factory::getContainer()->get('DatabaseDriver');
+        $now      = new Date();
+        $nullDate = $db->getNullDate() ? $db->quote($db->getNullDate()) : 'NULL';
+        $query    = $db->createQuery()
+            ->select('*')
+            ->from($db->quoteName('#__kunena_users_banned'))
+            ->where($db->quoteName('userid') . ' IN (' . implode(',', $ids) . ')')
+            ->where('(' . $db->quoteName('expiration') . ' = ' . $nullDate . ' OR ' . $db->quoteName('expiration') . ' > ' . $db->quote($now->toSql()) . ')')
+            ->order($db->quoteName('id') . ' DESC');
+
+        try {
+            $results = (array) $db->setQuery($query)->loadAssocList();
+        } catch (ExecutionFailureException $e) {
+            KunenaError::displayDatabaseError($e);
+
+            return;
+        }
+
+        $c = __CLASS__;
+
+        foreach ($results as $ban) {
+            if (!isset($ids[(int) $ban['userid']])) {
+                continue;
+            }
+
+            unset($ids[(int) $ban['userid']]);
+            $instance = new $c();
+            $instance->bind($ban);
+            $instance->_exists = true;
+            self::storeInstance($instance);
+        }
+
+        // A user without a ban: an empty ban of the user, as getInstanceByUserid() keeps it, so the user is not looked up again.
+        foreach ($ids as $userid) {
+            $instance         = new $c();
+            $instance->userid = $userid;
+            self::storeInstance($instance);
+        }
+    }
+
+    /**
      * @return  boolean
      *
      * @since   Kunena 6.0

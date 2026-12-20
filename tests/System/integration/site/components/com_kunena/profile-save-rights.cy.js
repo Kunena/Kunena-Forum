@@ -89,6 +89,19 @@ describe('Kunena profiles: who may save whose profile', () => {
     profileText(second).should('not.eq', 'A text of another user');
   });
 
+  // The page showed the key of the message (its text was in a file of the backend) and a general list of reasons of Joomla.
+  it('tells a user why he may not edit the profile of another user', () => {
+    cy.task('queryDB', `UPDATE #__kunena_users SET moderator = 0 WHERE userid = ${user.id}`);
+    cy.task('queryDB', `DELETE FROM #__kunena_user_categories WHERE user_id = ${user.id} AND category_id = 0`);
+    cy.doFrontendLogin(user.name, user.password, false);
+    cy.request({ url: `${base}&view=user&layout=edit&userid=${admin}`, failOnStatusCode: false }).then((response) => {
+      expect(response.status).to.eq(403);
+      expect(response.body, 'the status and the message').to.contain('403 Forbidden : ');
+      expect(response.body, 'the key of the message').not.to.contain('COM_KUNENA_VIEW_USER_EDIT_AUTH_FAILED');
+      expect(response.body, 'the general reasons').not.to.match(/<ol>[\s\S]*out-of-date bookmark/);
+    });
+  });
+
   it('does not let an administrator of the forum change the account of a user when he may not edit the users in Joomla', () => {
     // An administrator of the forum (the group Administrator manages the components) for whom the users of Joomla are closed
     // (core.edit of com_users denied): before, he changed the e-mail address and the password of another user in the profile.

@@ -132,6 +132,20 @@ class Dispatcher extends ComponentDispatcher
         $subview = $input->getWord('layout', 'default');
         $task    = $input->getCmd('task', 'display');
 
+        // A feed asked without layout=feed (older links, the addresses kept by feed readers) is made by the feed of its view: only
+        // that layout has a controller for a feed, the others ended in "View not found". layout=posts was the feed of the posts.
+        if (
+            $app->getDocument()->getType() === 'feed' && $subview !== 'feed'
+            && class_exists('Kunena\Forum\Site\Controller\Application\\' . ucfirst($view) . '\Feed\\' . ucfirst($view) . ucfirst($task))
+        ) {
+            if ($subview === 'posts' && !$input->getWord('mode')) {
+                $input->set('mode', 'posts');
+            }
+
+            $subview = 'feed';
+            $input->set('layout', 'feed');
+        }
+
         // Import plugins and event listeners.
         PluginHelper::importPlugin('kunena');
 

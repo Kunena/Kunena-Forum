@@ -274,4 +274,27 @@ class KunenaUserBirthdateTest extends UnitTestCase
         $this->assertArrayHasKey('COM_KUNENA_MYPROFILE_AGE_AGE', $texts);
         $this->assertSame('d M', Files::language('src/admin/language/en-GB/com_kunena.libraries.ini')['COM_KUNENA_LIB_DATE_DAY_MONTH_FMT'] ?? null);
     }
+
+    /**
+     * The birthday has no year in any language, and the translations of the setting moved to the file of both forms too.
+     */
+    public function testTheBirthdayHasNoYearInAnyLanguage(): void
+    {
+        $files = glob(Files::path('src/admin/language') . '/*/com_kunena.libraries.ini');
+        $this->assertGreaterThan(60, \count($files));
+
+        foreach ($files as $file) {
+            $tag    = basename(\dirname($file));
+            $format = Files::language("src/admin/language/$tag/com_kunena.libraries.ini")['COM_KUNENA_LIB_DATE_DAY_MONTH_FMT'] ?? '';
+
+            $this->assertMatchesRegularExpression('/[dj]/', $format, $tag);
+            $this->assertMatchesRegularExpression('/[mnMF]/', $format, $tag);
+            $this->assertDoesNotMatchRegularExpression('/[YyoxXcrU]/', $format, $tag);
+
+            $views = Files::language("src/site/language/$tag/com_kunena.views.ini");
+            $this->assertArrayNotHasKey('COM_KUNENA_USER_DISPLAY_AGE_BIRTHDATE', $views, $tag);
+            $this->assertArrayNotHasKey('COM_KUNENA_AGE', $views, $tag);
+            $this->assertArrayNotHasKey('COM_KUNENA_BIRTHDATE', $views, $tag);
+        }
+    }
 }

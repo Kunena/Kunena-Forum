@@ -31,8 +31,9 @@ class KunenaTopicHelperNewStatusTest extends UnitTestCase
 
         $this->assertStringContainsString("\$db->quoteName('#__kunena_user_categories', 'uc')", $m[0]);
         // The messages after the latest of the times of the session, of the topic and of the category (none: 0).
-        $this->assertStringContainsString("\$db->quoteName('m.time') . ' > GREATEST(' . (int) \$session->getAllReadTime()", $m[0]);
-        $this->assertStringContainsString("COALESCE(' . \$db->quoteName('uc.allreadtime') . ', 0))'", $m[0]);
+        $this->assertStringContainsString("'GREATEST(' . (int) \$session->getAllReadTime()", $m[0]);
+        $this->assertStringContainsString("\$db->quoteName('m.time') . ' > ' . (int) \$read->readtime", $m[0]);
+        $this->assertStringContainsString("\$db->quoteName('uc.allreadtime') . ', 0)) AS '", $m[0]);
         // The read rows of the user, named with their table now that two tables have a user.
         $this->assertStringContainsString("\$db->quoteName('ur.user_id') . ' = '", $m[0]);
     }

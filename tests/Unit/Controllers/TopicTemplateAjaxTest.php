@@ -4,7 +4,8 @@
  * Kunena Component
  *
  *  - view=ajax&display=Topic&format=json&catid=N returned the template text of a category (the text that new topics start with) without
- *    asking whether the visitor may read the category: the same gap as the task categorytemplate, which was closed before.
+ *    asking whether the visitor may start a topic there: the same gap as the task categorytemplate, which was closed before. A reader
+ *    who may not start a topic gets no template either, as in Kunena 8.0 and 6.4.
  *  - the answer of the ajax view for an unknown page named the class that it had looked for, a name made from the request.
  *
  * @package         Kunena.Tests
@@ -37,25 +38,33 @@ namespace Kunena\Forum\Libraries\Forum\Category {
                 return self::$categories[$id] ?? new class () {
                     public $topictemplate = 'SECRET TEMPLATE OF A CATEGORY THAT DOES NOT EXIST';
 
-                    public function tryAuthorise($action)
+                    public function exists()
                     {
-                        throw new \RuntimeException('Not found', 404);
+                        return false;
+                    }
+
+                    public function isAuthorised($action)
+                    {
+                        return true;
                     }
                 };
             }
 
-            public static function make(string $template, bool $readable): object
+            public static function make(string $template, bool $readable, bool $mayStartTopic): object
             {
-                return new class ($template, $readable) {
-                    public function __construct(public string $topictemplate, private bool $readable)
+                return new class ($template, $readable, $mayStartTopic) {
+                    public function __construct(public string $topictemplate, private bool $readable, private bool $mayStartTopic)
                     {
                     }
 
-                    public function tryAuthorise($action)
+                    public function exists()
                     {
-                        if ($action !== 'read' || !$this->readable) {
-                            throw new \RuntimeException('No access', 403);
-                        }
+                        return true;
+                    }
+
+                    public function isAuthorised($action)
+                    {
+                        return $action === 'read' ? $this->readable : ($action === 'topic.create' && $this->mayStartTopic);
                     }
                 };
             }
@@ -110,16 +119,23 @@ namespace Kunena\Tests\Unit\Controllers {
             return (string) $display->response;
         }
 
-        public function testReaderGetsTheTemplate(): void
+        public function testWhoMayStartATopicGetsTheTemplate(): void
         {
-            KunenaCategoryHelper::$categories[5] = KunenaCategoryHelper::make('Please describe the problem', true);
+            KunenaCategoryHelper::$categories[5] = KunenaCategoryHelper::make('Please describe the problem', true, true);
 
             $this->assertSame('Please describe the problem', $this->answer(5));
         }
 
+        public function testAReaderWhoMayNotStartATopicGetsNothing(): void
+        {
+            KunenaCategoryHelper::$categories[7] = KunenaCategoryHelper::make('Staff only: the answer which we give', true, false);
+
+            $this->assertSame('', $this->answer(7));
+        }
+
         public function testNobodyElseGetsTheTemplateOfAPrivateCategory(): void
         {
-            KunenaCategoryHelper::$categories[6] = KunenaCategoryHelper::make('Internal: the salary plans of the staff', false);
+            KunenaCategoryHelper::$categories[6] = KunenaCategoryHelper::make('Internal: the salary plans of the staff', false, false);
 
             $this->assertSame('', $this->answer(6));
         }
@@ -134,8 +150,8 @@ namespace Kunena\Tests\Unit\Controllers {
         {
             $source = file_get_contents(self::DISPLAY);
 
-            $this->assertIsInt(strpos($source, "tryAuthorise('read')"));
-            $this->assertLessThan(strpos($source, '->topictemplate'), strpos($source, "tryAuthorise('read')"), 'The template is read after the check.');
+            $this->assertIsInt(strpos($source, "isAuthorised('topic.create')"));
+            $this->assertLessThan(strpos($source, '->topictemplate'), strpos($source, "isAuthorised('topic.create')"), 'The template is read after the check.');
         }
 
         public static function requests(): array

@@ -610,7 +610,7 @@ class KunenaMessage extends KunenaDatabaseObject
         list($emailToList, $once, $sentusers) = $this->gatherNotificationData();        
         
         if (!$url) {
-            $url = Uri::getInstance()->toString(['scheme', 'host', 'port']) . $this->getPermaUrl();
+            $url = KunenaRoute::siteHost() . $this->getPermaUrl();
         }
         
         $topic = $this->getTopic();
@@ -947,7 +947,7 @@ class KunenaMessage extends KunenaDatabaseObject
         }
 
         if (!$url) {
-            $url = Uri::getInstance()->toString(['scheme', 'host', 'port']) . $this->getPermaUrl();
+            $url = KunenaRoute::siteHost() . $this->getPermaUrl();
         }
 
         // Get all subscribers, moderators and admins who should get the email.

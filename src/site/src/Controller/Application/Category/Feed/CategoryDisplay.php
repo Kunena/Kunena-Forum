@@ -87,7 +87,7 @@ class CategoryDisplay extends KunenaControllerDisplay
 
         foreach ($this->topics as $topic) {
             if ($this->config->rssType == 'topic') {
-                $description = Text::sprintf('COM_KUNENA_RSS_TOPICS_CONTAINS_MESSAGES', $topic->posts) . ' - ' . Text::sprintf('COM_KUNENA_RSS_LAST_AUTHOR', KunenaFactory::getUser($topic->last_post_userid)->getName($topic->last_post_guest_name));
+                $description = Text::sprintf('COM_KUNENA_RSS_TOPICS_CONTAINS_MESSAGES', $topic->posts) . ' - ' . Text::sprintf('COM_KUNENA_RSS_LAST_AUTHOR', KunenaFactory::getUser($topic->last_post_userid)->getName($topic->last_post_guest_name, false));
             } else {
                 $description = $topic->last_post_message;
             }
@@ -95,7 +95,7 @@ class CategoryDisplay extends KunenaControllerDisplay
             $date        = new Date($topic->last_post_time);
             $userid      = $topic->last_post_userid;
 
-            $username    = KunenaFactory::getUser($userid)->getName($topic->last_post_guest_name);
+            $username    = KunenaFactory::getUser($userid)->getName($topic->last_post_guest_name, false);
 
             $title    = $topic->subject;
             $category = $topic->getCategory();

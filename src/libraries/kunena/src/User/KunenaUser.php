@@ -688,7 +688,8 @@ class KunenaUser
             return $name;
         }
 
-        return $profile->getProfileName($this, $visitorname);
+        // The profile escapes the name only when asked: without $escape it escaped the name as text too (e-mails, feeds).
+        return $profile->getProfileName($this, $visitorname, $escape);
     }
 
     /**

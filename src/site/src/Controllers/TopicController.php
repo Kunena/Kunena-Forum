@@ -2866,7 +2866,7 @@ class TopicController extends KunenaController
                     $mailsubject .= $topic->subject;
                 }
 
-                $msglink = Uri::getInstance()->toString(['scheme', 'host', 'port']) . $target->getPermaUrl(null, false);
+                $msglink = KunenaRoute::siteHost() . $target->getPermaUrl(null, false);
 
                 $mail = Factory::getContainer()->get(MailerFactoryInterface::class)->createMailer();
                 $mail->setSender([$this->config->email, $mailnamesender]);

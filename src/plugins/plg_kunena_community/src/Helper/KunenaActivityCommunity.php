@@ -17,13 +17,13 @@ namespace Kunena\Forum\Plugin\Kunena\Community\Helper;
 \defined('_JEXEC') or die();
 
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\Uri\Uri;
 use Joomla\String\StringHelper;
 use Kunena\Forum\Libraries\Access\KunenaAccess;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Html\KunenaParser;
 use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Integration\KunenaActivity;
+use Kunena\Forum\Libraries\Route\KunenaRoute;
 
 /**
  * Class KunenaActivityCommunity
@@ -183,10 +183,13 @@ class KunenaActivityCommunity extends KunenaActivity
             $params = new \CParameter('');
             $params->set('actorName', $actor->getDisplayName());
             $params->set('recipientName', $target->getDisplayName());
-            $params->set('url', Uri::getInstance()->toString(['scheme', 'host', 'port']) . $message->getPermaUrl(null) . '#' . $message->id); // {url} tag for activity. Used when hovering over avatar in notification window, as well as in email notification
+            $params->set('url', KunenaRoute::siteHost() . $message->getPermaUrl(null) . '#' . $message->id); // {url} tag for activity. Used when hovering over avatar in notification window, as well as in email notification
             $params->set('title', $message->displayField('subject')); // (title) tag in language file
             $params->set('title_url', $message->getPermaUrl()); // Make the title in notification - linkable
-            $params->set('message', $message->displayField('message')); // (message) tag in language file
+            // (message) tag in language file. Parsed as for an e-mail (a context): the [confidential], [hide] and [private] parts
+            // are left out. Parsed for the page, they were shown as the poster (or the moderator who approved) sees them, and the
+            // notification and its e-mail gave them to every subscriber.
+            $params->set('message', $message->displayField('message', true, 'email'));
             $params->set('actor', $actor->getDisplayName()); // Actor in the stream
             $params->set('actor_url', 'index.php?option=com_community&view=profile&userid=' . $actor->id); // Actor Link
 
@@ -248,7 +251,7 @@ class KunenaActivityCommunity extends KunenaActivity
         $params->set('actorName', $actor->getDisplayName());
         $params->set('recipientName', $target->getDisplayName());
         $params->set('recipientUrl', 'index.php?option=com_community&view=profile&userid=' . $target->id); // Actor Link
-        $params->set('url', Uri::getInstance()->toString(['scheme', 'host', 'port']) . $message->getPermaUrl(null)); // {url} tag for activity. Used when hovering over avatar in notification window, as well as in email notification
+        $params->set('url', KunenaRoute::siteHost() . $message->getPermaUrl(null)); // {url} tag for activity. Used when hovering over avatar in notification window, as well as in email notification
         $params->set('title', $message->displayField('subject')); // (title) tag in language file
         $params->set('title_url', $message->getPermaUrl()); // Make the title in notification - linkable
         $params->set('message', $message->message); // (message) tag in language file

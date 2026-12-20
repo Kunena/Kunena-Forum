@@ -51,15 +51,8 @@ class TopicJsonDisplay extends KunenaControllerDisplay
 
         $category = KunenaCategoryHelper::get($catid);
 
-        // The template text of a category is only for those who may read the category (it can be a private one): for anybody else the
-        // answer is empty, like it is for a category that does not exist.
-        $this->response = '';
-
-        try {
-            $category->tryAuthorise('read');
-            $this->response = (string) $category->topictemplate;
-        } catch (\Exception $e) {
-            // No access.
-        }
+        // The template text of a category is only for those who may start a topic there (it can be a private category), as in
+        // the task categorytemplate of the topic controller. Anybody else, or no category, gets an empty template.
+        $this->response = $category->exists() && $category->isAuthorised('topic.create') ? (string) $category->topictemplate : '';
     }
 }

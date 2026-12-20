@@ -57,6 +57,12 @@ class EmailLayoutEscapingTest extends TestCase
             {
                 return $default;
             }
+
+            // KunenaRoute (the host of the links) is set up for the console, as for the task of the queue.
+            public function isClient($name): bool
+            {
+                return $name === 'cli';
+            }
         };
     }
 

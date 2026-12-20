@@ -1,0 +1,58 @@
+<?php
+
+/**
+ * Kunena Component
+ *
+ * @package         Kunena.Tests
+ *
+ * @copyright       Copyright (C) 2008 - @currentyear@ Kunena Team. All rights reserved.
+ * @license         https://www.gnu.org/copyleft/gpl.html GNU/GPL
+ * @link            https://www.kunena.org
+ **/
+
+namespace Kunena\Tests\Unit\Component\Site\Template;
+
+use Kunena\Tests\Unit\UnitTestCase;
+use KunenaScssPhp\ScssPhp\Compiler;
+use KunenaScssPhp\ScssPhp\OutputStyle;
+use PHPUnit\Framework\Attributes\DataProvider;
+
+/**
+ * The style sheets of the templates compile with the compiler of the forum. A source which does not compile keeps the style
+ * sheet of before (KunenaTemplateScssErrorTest), so a mistake in one is not seen on a site: its style just never changes.
+ */
+class TemplateStylesCompileTest extends UnitTestCase
+{
+    /**
+     * @return array<string, array{string, string}>
+     */
+    public static function templates(): array
+    {
+        return [
+            'agora'   => ['agora', '#kunena.layout.agora'],
+            'aurelia' => ['aurelia', '#kunena.layout'],
+        ];
+    }
+
+    #[DataProvider('templates')]
+    public function testTheStyleSheetCompiles(string $template, string $selector): void
+    {
+        $root = \dirname(__DIR__, 5);
+
+        // The compiler of the forum is in its own autoloader (its namespace is prefixed).
+        if (!class_exists(Compiler::class)) {
+            require_once $root . '/src/libraries/kunena/External/autoload.php';
+        }
+
+        $file = $root . '/src/site/template/' . $template . '/assets/scss/' . $template . '.scss';
+        $scss = new Compiler();
+        $scss->addImportPath(\dirname($file));
+        $scss->setOutputStyle(OutputStyle::COMPRESSED);
+
+        // As KunenaTemplate::compileScss() does; a mistake is an exception with the file and the line.
+        $css = $scss->compileString((string) file_get_contents($file), $file)->getCss();
+
+        $this->assertStringContainsString($selector . ' ', $css);
+        $this->assertStringNotContainsString('@import "', $css, 'An imported file was not found.');
+    }
+}

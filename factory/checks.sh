@@ -64,18 +64,25 @@ trap 'kill "$psalm" 2>/dev/null || true' EXIT
 echo "== JavaScript (syntax and the tests of the editor)"
 npm run --silent test:js
 
-# ESLint is in node_modules/ of the main checkout: a worktree has none, and Node also looks in the folders above
+# ESLint and Stylelint are in node_modules/ of the main checkout: a worktree has none, and Node also looks in the folders above
 # .worktrees/. The rules are the branch's own; a branch older than them uses those of the main checkout.
 echo "== ESLint (mistakes in the JavaScript)"
 main="$(dirname "$FACTORY")"
-if [ ! -f "$main/node_modules/eslint/bin/eslint.js" ]; then
-  echo "checks.sh: ESLint is missing. Run npm install in $main." >&2
+if [ ! -f "$main/node_modules/eslint/bin/eslint.js" ] || [ ! -f "$main/node_modules/stylelint/bin/stylelint.mjs" ]; then
+  echo "checks.sh: ESLint or Stylelint is missing. Run npm install in $main." >&2
   exit 1
 fi
 rules=.
 [ -f eslint.config.mjs ] || rules="$main"
 node "$main/node_modules/eslint/bin/eslint.js" . --max-warnings 0 --config "$rules/eslint.config.mjs" \
   --suppressions-location "$rules/eslint-suppressions.json" --pass-on-unpruned-suppressions
+
+# Whether the styles of the templates compile is a unit test (TemplateStylesCompileTest).
+echo "== Stylelint (mistakes in the SCSS and CSS)"
+rules=.
+[ -f stylelint.config.mjs ] || rules="$main"
+node "$main/node_modules/stylelint/bin/stylelint.mjs" "src/**/*.{css,scss}" --max-warnings 0 \
+  --config "$rules/stylelint.config.mjs"
 
 # The PHP files the branch changed.
 changed=()

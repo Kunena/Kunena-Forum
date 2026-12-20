@@ -57,7 +57,7 @@ vendor/bin/phpcs path/to/changed/File.php
 
 - The unit tests need the framework of a Joomla installation in `KUNENA_TEST_JOOMLA`; without it some tests fail.
 - `bash factory/checks.sh` runs these checks the way the software factory does (it reads `KUNENA_TEST_JOOMLA` from the
-  environment or from `factory/checks.env`), plus `php -l` and phpcs on the PHP files the branch changed, Psalm, ESLint, the JavaScript tests and the `Integration` suite
+  environment or from `factory/checks.env`), plus `php -l` and phpcs on the PHP files the branch changed, Psalm, ESLint, Stylelint, the JavaScript tests and the `Integration` suite
   on the database `<database of that Joomla>_phpunit` (a skipped integration test fails the checks). A mistake in
   the code style fails the checks, as in the CI.
 - The Cypress tests need a Joomla site. `bash factory/checks.sh` does not run them; the gate of the software factory does
@@ -80,6 +80,8 @@ vendor/bin/phpcs path/to/changed/File.php
   `eslint-suppressions.json`: do not add to it, repair the new one. `npx` of a tool which is not in `node_modules/.bin`
   downloads it: use only what is there. `npm run test:js` checks the syntax of all scripts and runs the tests of the editor (no
   package of npm needed).
+- `npm run lint:css` runs Stylelint on the SCSS and CSS (two seconds): mistakes only, no style (`stylelint.config.mjs`). It does
+  not know variables and mixins: `TemplateStylesCompileTest` compiles Agora and Aurelia with the compiler of the forum.
 - Never run `php-cs-fixer fix` without `--dry-run` on files you did not change.
 - `phpcs.xml` is the ruleset of PHP_CodeSniffer (PSR-12 without the rules Joomla's names and files break); PhpStorm uses it as
   its "Custom" coding standard. `vendor/bin/phpcs` without a path checks `src` and `tests`; run `phpcbf` only on files you changed.

@@ -17,6 +17,7 @@
     "cypress:run": "cypress run --config-file cypress.config.js",
     "build:editor": "node editor/ckeditor5/build.mjs",
     "build:sceditor": "node editor/sceditor/build.mjs",
+    "lint:css": "stylelint \"src/**/*.{css,scss}\" --max-warnings 0",
     "lint:js": "eslint . --max-warnings 0 --pass-on-unpruned-suppressions",
     "test:js": "node --test \"tests/Js/**/*.test.mjs\""
   },
@@ -35,6 +36,8 @@
     "mailparser": "^3.15.5",
     "mysql2": "3.27.0",
     "pg": "^8.23.1",
-    "smtp-server": "^3.22.0"
+    "smtp-server": "^3.22.0",
+    "stylelint": "^18.2.0",
+    "stylelint-config-recommended-scss": "^18.0.0"
   }
 }

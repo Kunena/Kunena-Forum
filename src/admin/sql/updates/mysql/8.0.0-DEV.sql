@@ -184,3 +184,5 @@ ALTER TABLE `#__kunena_messages` DROP INDEX `ip`;
 -- The messages of a topic in the order of its page (the key of the topic, the state, the time and the id), which replaces the key of the topic: the place of a message (its page) and a page of a big topic were counted from every row of the topic.
 ALTER TABLE `#__kunena_messages` ADD INDEX `thread_hold_time` (`thread`, `hold`, `time`, `id`);
 ALTER TABLE `#__kunena_messages` DROP INDEX `thread`;
+-- The recipients of a queued notification (a text holds 64 KB, about 530 recipients): the notification of a topic with more subscribers was not queued, nobody got it and the author got an error.
+ALTER TABLE `#__kunena_notifications_mailsqueue` MODIFY `emailListJson` mediumtext NOT NULL, MODIFY `sentusers` mediumtext NOT NULL;

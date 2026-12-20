@@ -128,6 +128,27 @@ class UpgradeXmlTest extends UnitTestCase
     }
 
     /**
+     * The recipients of a queued notification are kept in a mediumtext: a text holds 64 KB, about 530 recipients, so the notification
+     * of a topic with more subscribers was not queued (nobody got it, the author got an error). A new forum has the type, and an upgrade
+     * (the block of 8.0 and the update file) changes it.
+     */
+    public function testTheRecipientsOfAQueuedNotificationFitAMediumtext(): void
+    {
+        $xml     = new SimpleXMLElement(Files::read(self::UPGRADE));
+        $queries = implode("\n", array_map(static fn ($query) => self::normalise((string) $query), $xml->xpath("//upgrade/version[@version='8.0.0-DEV']/query")));
+        $install = Files::read(self::INSTALL);
+
+        $this->assertSame(1, preg_match('/CREATE TABLE IF NOT EXISTS `#__kunena_notifications_mailsqueue`(.*?);/s', $install, $table));
+        $this->assertMatchesRegularExpression('/`emailListJson`\s+mediumtext NOT NULL/', $table[1]);
+        $this->assertMatchesRegularExpression('/`sentusers`\s+mediumtext NOT NULL/', $table[1]);
+
+        $alter = 'ALTER TABLE `#__kunena_notifications_mailsqueue` MODIFY `emailListJson` mediumtext NOT NULL, MODIFY `sentusers` mediumtext NOT NULL';
+
+        $this->assertStringContainsString($alter, $queries);
+        $this->assertStringContainsString($alter . ';', Files::read(self::UPDATE));
+    }
+
+    /**
      * A new forum has the mail templates of the forum too, as the upgrade adds them: they were only in the update file and the block
      * of 8.0, so a new forum had none (Users > Mail Templates), and the option to use the mail templates did nothing.
      */

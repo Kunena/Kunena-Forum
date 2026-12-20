@@ -51,6 +51,13 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
     use TaskPluginTrait;
 
     /**
+     * The e-mails of a queued notification after which the recipients who are still to be sent are saved.
+     *
+     * @since  Kunena 7.1.3
+     */
+    private const PENDING_SAVE_INTERVAL = 50;
+
+    /**
      * @var string[]
      */
     private const TASKS_MAP = [
@@ -294,9 +301,12 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
                 $emailToList = json_decode($mail->emailListJson);
                 $sentusers = json_decode($mail->sentusers);
                 $pendingRecipients = $emailToList;
-                $persistRecipientSent = function ($recipientIndex) use (&$pendingRecipients, $db, $mail): void {
-                    unset($pendingRecipients[$recipientIndex]);
-
+                $unsaved = 0;
+                // The recipients who are still to be sent are saved, so a retry (after a failure, or a run which was stopped) does
+                // not send the e-mail twice. Saved after every 50 e-mails and at the end of the notification: saved after each
+                // e-mail, the list of a topic with many subscribers was written again for every recipient. A run which is stopped in
+                // between sends at most 49 e-mails again.
+                $savePending = function () use (&$pendingRecipients, &$unsaved, $db, $mail): void {
                     $updateQuery = $db->createQuery()
                         ->update($db->quoteName('#__kunena_notifications_mailsqueue'))
                         ->set(
@@ -307,6 +317,14 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
 
                     $db->setQuery($updateQuery);
                     $db->execute();
+                    $unsaved = 0;
+                };
+                $persistRecipientSent = function ($recipientIndex) use (&$pendingRecipients, &$unsaved, $savePending): void {
+                    unset($pendingRecipients[$recipientIndex]);
+
+                    if (++$unsaved >= self::PENDING_SAVE_INTERVAL) {
+                        $savePending();
+                    }
                 };
 
                 try {
@@ -321,6 +339,12 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
                 } catch (\Throwable $e) {
                     $sent = false;
                     $this->logTask(Text::sprintf('PLG_TASK_SENDNOTIFICATIONSKUNENA_SEND_EXCEPTION', (int) $mail->id, $e->getMessage()), 'error');
+                }
+
+                // The recipients who got the e-mail since the last save are not sent again: after a failure, and after a run which is
+                // stopped before the end of the batch, where the notifications are marked as sent. (A sent one keeps no addresses.)
+                if ($unsaved) {
+                    $savePending();
                 }
 
                 if (!$sent) {
@@ -348,12 +372,20 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
                 } catch (ExecutionFailureException $e) {
                     // If an error is throwed, teh error is logged and we continue
                     $this->logTask(Text::sprintf('PLG_TASK_SENDNOTIFICATIONSKUNENA_ERROR_UPDATING', $e->getMessage()));
+
+                    // Left out of the next batches of this run, as the failed ones: they stayed "not sent", and the loop read the same
+                    // rows again until the run was stopped (a batch which is not full does not end it).
+                    $failedIds    = array_merge($failedIds, array_map('intval', $processedIds));
+                    $processedIds = [];
                 }
             }
 
             // If the batch is full, there may be more notifications left to process.
             // Exit now and let the task be resumed on the next run instead of looping forever.
-            if (\count($mailsToSend) >= $batchSize) {
+            // A batch of which no mail could be sent (addresses which the server refuses) does not end the run: the next run began
+            // with the same rows again, so the queue never went past them and the later notifications were never sent. The loop
+            // goes on with the rows after them (this run leaves out the ones which failed).
+            if (\count($mailsToSend) >= $batchSize && !empty($processedIds)) {
                 if ($processedCount > 0) {
                     $this->logTask(Text::sprintf('PLG_TASK_SENDNOTIFICATIONSKUNENA_PROCESSED', $processedCount));
                 }

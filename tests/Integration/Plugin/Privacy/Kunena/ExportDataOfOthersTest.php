@@ -180,6 +180,19 @@ class ExportDataOfOthersTest extends IntegrationTestCase implements DBTestInterf
     /**
      * A post of his which 7 edited, and a post of 7 which he edited (as a moderator).
      */
+    /**
+     * His warnings without the moderator who gave each one: as for his bans, the export named the moderators.
+     */
+    public function testHisWarningsDoNotNameTheModerator(): void
+    {
+        $this->insertRow('#__kunena_warnings', ['user_id' => self::USER, 'moderator_id' => self::OTHER, 'points' => 2, 'reason' => 'Spam', 'created_time' => 1000]);
+
+        $warnings = $this->export()['items']['kunena_user_warnings'] ?? [];
+
+        $this->assertSame(['Spam'], array_column($warnings, 'reason'));
+        $this->assertArrayNotHasKey('moderator_id', $warnings[0]);
+    }
+
     private function edits(): void
     {
         $this->insertRows('#__kunena_messages', [

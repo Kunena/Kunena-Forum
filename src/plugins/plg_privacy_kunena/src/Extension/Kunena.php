@@ -159,7 +159,8 @@ class Kunena extends PrivacyPlugin implements SubscriberInterface, DatabaseAware
         $domains[] = $this->createKunenaEditsDomain($user->id);
         $domains[] = $this->createKunenaTableDomain('digest', '#__kunena_digest', 'user_id', $user->id);
         $domains[] = $this->createKunenaTableDomain('bookmarks', '#__kunena_bookmarks', 'user_id', $user->id);
-        $domains[] = $this->createKunenaTableDomain('warnings', '#__kunena_warnings', 'user_id', $user->id);
+        // Without the moderator who gave the warning, as his bans are exported without the moderators.
+        $domains[] = $this->createKunenaTableDomain('warnings', '#__kunena_warnings', 'user_id', $user->id, null, ['moderator_id']);
         // What the removal of the data deletes is exported too: the karma he gave, and his subscriptions and favourites (the
         // categories and the topics). They were left out of the export.
         $domains[] = $this->createKunenaTableDomain('karma', '#__kunena_karma', 'userid', $user->id);
@@ -528,12 +529,13 @@ class Kunena extends PrivacyPlugin implements SubscriberInterface, DatabaseAware
      * @param   string         $field   The column with the id of the user.
      * @param   int            $userid  The User ID
      * @param   callable|null  $keep    Which rows are exported (a row as an array gives true), all when null.
+     * @param   string[]       $excluded  The columns which are not exported.
      *
      * @return  Domain
      *
      * @since   7.2
      */
-    private function createKunenaTableDomain(string $name, string $table, string $field, int $userid, ?callable $keep = null): Domain
+    private function createKunenaTableDomain(string $name, string $table, string $field, int $userid, ?callable $keep = null, array $excluded = []): Domain
     {
         $domain = $this->createDomain('kunena_user_' . $name, 'kunena_user_' . $name . '_data');
 
@@ -542,7 +544,7 @@ class Kunena extends PrivacyPlugin implements SubscriberInterface, DatabaseAware
                 continue;
             }
 
-            $data = KunenaHelper::processUserData($item, [], []);
+            $data = KunenaHelper::processUserData($item, $excluded, []);
 
             // The follows and the ignore list have no id of their own.
             $domain->addItem($this->createItemFromArray($data, $data['id'] ?? null));

@@ -187,6 +187,7 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
         $access->method('getAllowedCategories')->willReturn([self::CATEGORY => self::CATEGORY]);
         $access->method('getAllowedHold')->willReturn([0]);
         $access->method('getSubscribers')->willReturn([]);
+        $access->method('hasAccessType')->willReturn(true);
 
         $this->saved = [
             'categories'  => $this->replace(KunenaCategoryHelper::class, '_instances', []),
@@ -344,6 +345,7 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
         $this->seed('A reply');
         $this->option('emailVisibleAddress', '');
         $this->insertRow('#__users', ['id' => 50, 'name' => 'Blocked', 'username' => 'blocked', 'email' => 'blocked@forum.example', 'params' => '', 'block' => 1, 'registerDate' => '2020-01-01 00:00:00']);
+        $this->insertRow('#__users', ['id' => 52, 'name' => 'No profile', 'username' => 'noprofile', 'email' => 'noprofile@forum.example', 'params' => '', 'registerDate' => '2020-01-01 00:00:00']);
 
         $to = static fn (int $id, string $email): object => (object) ['id' => $id, 'email' => $email, 'subscription' => 1, 'moderator' => 0];
 
@@ -360,16 +362,16 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
         };
         $message->load(self::REPLY);
 
-        // Anna, the blocked user 50, and the user 51 whose account is gone.
+        // Anna, the blocked user 50, the user 51 whose account is gone, and the user 52 who never opened the forum (no profile).
         $message->sendNotificationNow(
-            [$to(self::MENTIONED, 'anna@forum.example'), $to(50, 'blocked@forum.example'), $to(51, 'gone@forum.example')],
+            [$to(self::MENTIONED, 'anna@forum.example'), $to(50, 'blocked@forum.example'), $to(51, 'gone@forum.example'), $to(52, 'noprofile@forum.example')],
             'Topic',
             'http://forum.example/topic',
             0,
             []
         );
 
-        $this->assertSame(['anna@forum.example'], $message->mailed);
+        $this->assertSame(['anna@forum.example', 'noprofile@forum.example'], $message->mailed);
     }
 
     public function testAMentionedUserGetsAnEmail(): void

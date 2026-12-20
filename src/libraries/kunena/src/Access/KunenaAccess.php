@@ -588,6 +588,21 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     /**
+     * Is there an integration which knows who may read the categories of an access type? On the console the plugin of JomSocial
+     * gives none: nobody seems to have the right to read its categories there.
+     *
+     * @param   string  $type  The access type of a category (joomla.level, joomla.group, ...).
+     *
+     * @return  bool
+     *
+     * @since   Kunena 8.0
+     */
+    public function hasAccessType(string $type): bool
+    {
+        return !empty($this->accesstypes[$type]);
+    }
+
+    /**
      * @return  KunenaAccess|null
      *
      * @throws  Exception

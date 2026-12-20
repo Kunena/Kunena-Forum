@@ -40,6 +40,7 @@ use Kunena\Forum\Libraries\Html\KunenaParser;
 use Kunena\Forum\Libraries\Integration\KunenaPrivate;
 use Kunena\Forum\Libraries\Layout\KunenaLayout;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
+use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserFollow;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Forum\Libraries\User\KunenaUserIgnore;
@@ -1050,6 +1051,43 @@ trait MessageNotificationTrait
     }
 
     /**
+     * May a user of the list of a notification, which was made when the message was posted, still get its e-mail? A message which was
+     * deleted or moved to a category which the user may not read in the meantime is not for him any more (the e-mail gives its text).
+     * Nor for an account which was deleted or blocked since (the privacy tools of Joomla block it and replace its address): the
+     * address of the queue is the one he had, and he got the e-mail there.
+     *
+     * @param   KunenaUser  $user       The user of the list.
+     * @param   bool        $moderates  He is on the list as a moderator or an administrator.
+     *
+     * @return  bool
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    protected function mayGetNotification(KunenaUser $user, bool $moderates): bool
+    {
+        // An account without a profile of the forum (he never opened it) does not "exist" for Kunena, but it has a user name.
+        $hasProfile = $user->exists();
+
+        if ((!$hasProfile && (string) $user->username === '') || $user->blocked) {
+            return false;
+        }
+
+        // Without a profile nobody is a moderator for Kunena: a message which waits for approval is refused to him below.
+        if (($hasProfile || !$this->hold) && KunenaAccess::getInstance()->hasAccessType((string) $this->getCategory()->accesstype)) {
+            return $this->isAuthorised('read', $user);
+        }
+
+        // Nobody knows the rights of the category here (the plugin of JomSocial does not give them on the console): the
+        // list counts. Only a deleted message is not sent, and a message which waits for approval goes to the moderators only.
+        if ($this->hold > 1 || $this->getTopic()->hold > 1) {
+            return false;
+        }
+
+        return !$this->hold || ($hasProfile ? $user->isModerator($this->getCategory()) : $moderates);
+    }
+
+    /**
      * Send the notification mail
      *
      * @param   array    $emailToList  Contains a list of users to whom the notification will be sent
@@ -1096,14 +1134,10 @@ trait MessageNotificationTrait
                 continue;
             }
 
-            // The queue is sent later than the message was posted: a message which was deleted or moved to a category which the
-            // user may not read in the meantime is not for him any more (the e-mail gives its text). Nor for an account which was
-            // deleted or blocked since (the privacy tools of Joomla block it and replace its address): the address of the queue is
-            // the one he had, and he got the e-mail there. The lists of the queue leave out the blocked accounts the same way.
+            // The queue is sent later than the message was posted: who may not get it any more is taken off the list.
             if (
                 !empty($emailTo->id)
-                && (!KunenaUserHelper::get((int) $emailTo->id)->exists() || KunenaUserHelper::get((int) $emailTo->id)->blocked
-                    || !$this->isAuthorised('read', KunenaUserHelper::get((int) $emailTo->id)))
+                && !$this->mayGetNotification(KunenaUserHelper::get((int) $emailTo->id), !empty($emailTo->moderator) || !empty($emailTo->admin))
             ) {
                 if ($onRecipientSent !== null) {
                     $onRecipientSent($recipientIndex);

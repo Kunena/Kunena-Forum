@@ -116,7 +116,7 @@ class KunenaMessageQueuedRecipientTest extends UnitTestCase
     }
 
     /**
-     * On the console the plugin of JomSocial gives no access type, so nobody seems to have the right to read
+     * Without the integration which gives an access type (JomSocial here) nobody seems to have the right to read
      * its categories: all the subscribers were taken off the list without an e-mail.
      */
     public function testACategoryWhoseRightsNobodyKnowsIsMailedToTheList(): void
@@ -172,6 +172,20 @@ class KunenaMessageQueuedRecipientTest extends UnitTestCase
         $this->assertSame([self::NO_PROFILE, self::MODERATOR], $this->mailed(1, [self::NO_PROFILE]));
     }
 
+    /**
+     * The whole topic went back to wait for approval after the post: the posts of it are for the moderators only, also where nobody
+     * knows the rights of the category.
+     */
+    #[DataProvider('accessTypes')]
+    public function testAMessageOfATopicWhichWaitsForApprovalIsMailedToTheModerators(string $type): void
+    {
+        $this->category($type, [self::MEMBER, self::NO_PROFILE, self::MODERATOR]);
+
+        $this->assertSame([self::MODERATOR], $this->mailed(0, [], 1));
+        $this->assertSame([self::NO_PROFILE, self::MODERATOR], $this->mailed(0, [self::NO_PROFILE], 1));
+        $this->assertSame([], $this->mailed(0, [], 2));
+    }
+
     private function config(): KunenaConfig
     {
         return $this->bare(KunenaConfig::class, ['config' => [
@@ -215,7 +229,7 @@ class KunenaMessageQueuedRecipientTest extends UnitTestCase
     /**
      * Send the notification to all the accounts: the users who got the e-mail. Everybody is taken off the list of the queue.
      */
-    private function mailed(int $hold, array $moderators = []): array
+    private function mailed(int $hold, array $moderators = [], ?int $topicHold = null): array
     {
         // The message gives the users whom it would mail (the body of the e-mail needs the template of a site).
         $class = new class () extends KunenaMessage {
@@ -239,7 +253,7 @@ class KunenaMessageQueuedRecipientTest extends UnitTestCase
             'hold'    => $hold,
             '_exists' => true,
             '_config' => KunenaConfig::getInstance(),
-            '_topic'  => $this->bare(KunenaTopic::class, ['id' => 1, 'category_id' => self::CATEGORY, 'hold' => $hold, '_exists' => true]),
+            '_topic'  => $this->bare(KunenaTopic::class, ['id' => 1, 'category_id' => self::CATEGORY, 'hold' => $topicHold ?? $hold, '_exists' => true]),
         ]);
 
         $list = $taken = [];

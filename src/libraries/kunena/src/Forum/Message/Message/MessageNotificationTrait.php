@@ -1051,7 +1051,7 @@ trait MessageNotificationTrait
     }
 
     /**
-     * May a user of the list of a notification, which was made when the message was posted, still get its e-mail? A message which was
+     * May a user of the list of a notification or of a digest, which was made when the message was posted, still get its e-mail? A message which was
      * deleted or moved to a category which the user may not read in the meantime is not for him any more (the e-mail gives its text).
      * Nor for an account which was deleted or blocked since (the privacy tools of Joomla block it and replace its address): the
      * address of the queue is the one he had, and he got the e-mail there.
@@ -1064,7 +1064,7 @@ trait MessageNotificationTrait
      * @throws  Exception
      * @since   Kunena 8.0
      */
-    protected function mayGetNotification(KunenaUser $user, bool $moderates): bool
+    public function mayGetNotification(KunenaUser $user, bool $moderates): bool
     {
         // An account without a profile of the forum (he never opened it) does not "exist" for Kunena, but it has a user name.
         $hasProfile = $user->exists();
@@ -1073,18 +1073,21 @@ trait MessageNotificationTrait
             return false;
         }
 
+        // The whole topic may wait for approval again, or be deleted, after the message was posted.
+        $hold = max((int) $this->hold, (int) $this->getTopic()->hold);
+
         // Without a profile nobody is a moderator for Kunena: a message which waits for approval is refused to him below.
-        if (($hasProfile || !$this->hold) && KunenaAccess::getInstance()->hasAccessType((string) $this->getCategory()->accesstype)) {
+        if (($hasProfile || !$hold) && KunenaAccess::getInstance()->hasAccessType((string) $this->getCategory()->accesstype)) {
             return $this->isAuthorised('read', $user);
         }
 
-        // Nobody knows the rights of the category here (the plugin of JomSocial does not give them on the console): the
+        // Nobody knows the rights of the category here (the integration which gives them is not there, or not on the console): the
         // list counts. Only a deleted message is not sent, and a message which waits for approval goes to the moderators only.
-        if ($this->hold > 1 || $this->getTopic()->hold > 1) {
+        if ($hold > 1) {
             return false;
         }
 
-        return !$this->hold || ($hasProfile ? $user->isModerator($this->getCategory()) : $moderates);
+        return !$hold || ($hasProfile ? $user->isModerator($this->getCategory()) : $moderates);
     }
 
     /**

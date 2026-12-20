@@ -473,7 +473,9 @@ abstract class KunenaDigest
         foreach ($ids as $id) {
             $message = $messages[$id] ?? null;
 
-            if (!$message instanceof KunenaMessage || !$message->exists() || (int) $message->hold !== 0 || !$message->isAuthorised('read', $user)) {
+            // The rule of the e-mails of the mail queue, also for a category whose rights nobody knows on the console: its posts were
+            // left out, and removed from the collected posts all the same.
+            if (!$message instanceof KunenaMessage || !$message->exists() || (int) $message->hold !== 0 || !$message->mayGetNotification($user, false)) {
                 continue;
             }
 

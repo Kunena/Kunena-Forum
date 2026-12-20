@@ -127,7 +127,10 @@ class TopicPollDisplay extends KunenaControllerDisplay
 
             $ended = $this->poll->polltimetolive != '1000-01-01 00:00:00' && $this->poll->getTimeToLive() < Factory::getDate()->toUnix();
 
-            if (!$this->canChangeVote && !$this->topic->locked && !$ended) {
+            // A voter who has used all his votes waits for nothing.
+            $outOfVotes = KunenaPoll::isOutOfVotes((int) $this->poll->getMyVotes(), false, (int) $this->config->pollNbVotesByUser);
+
+            if (!$this->canChangeVote && !$this->topic->locked && !$ended && !$outOfVotes) {
                 // The time between two votes, "HH:MM:SS", compared in seconds as in KunenaTopic::authoriseVote().
                 $parts = array_reverse(array_map('intval', explode(':', (string) $this->config->pollTimeBtVotes)));
                 $wait  = ($parts[0] ?? 0) + 60 * ($parts[1] ?? 0) + 3600 * ($parts[2] ?? 0);

@@ -808,10 +808,11 @@ class KunenaPoll
         }
 
         if ($change && isset($lastVoteId)) {
-            // Change the vote: only when the last vote is still the one which was read.
+            // Change the vote: only when the last vote is still the one which was read. The number of votes counts the change too
+            // (the limit "Maximum Number of Votes Per User"); the options still have one vote of the user, the last one.
             $query = $this->_db->createQuery()
                 ->update($this->_db->quoteName('#__kunena_polls_users'))
-                ->set($this->_db->quoteName('votes') . ' = 1')
+                ->set($this->_db->quoteName('votes') . ' = ' . ($myvotes + 1))
                 ->set($this->_db->quoteName('lastvote') . ' = ' . $option)
                 ->set($this->_db->quoteName('lasttime') . ' = ' . $this->_db->quote($now))
                 ->where($this->_db->quoteName('pollid') . ' = ' . (int) $this->id)
@@ -851,6 +852,23 @@ class KunenaPoll
         $this->changeOptionVotes($option, 1);
 
         return true;
+    }
+
+    /**
+     * Has a user used all his votes of a poll? Only when more than one vote is allowed ("Single Vote Only" is off): the votes of the
+     * user, a changed vote included, reached "Maximum Number of Votes Per User" (no limit when it is not set).
+     *
+     * @param   integer  $votes    The votes of the user in the poll.
+     * @param   boolean  $voteOne  "Single Vote Only".
+     * @param   integer  $max      "Maximum Number of Votes Per User".
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    public static function isOutOfVotes(int $votes, bool $voteOne, int $max): bool
+    {
+        return !$voteOne && $max > 0 && $votes >= $max;
     }
 
     /**

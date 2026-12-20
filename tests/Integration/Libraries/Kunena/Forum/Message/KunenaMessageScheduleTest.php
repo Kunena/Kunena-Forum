@@ -45,8 +45,8 @@ use ReflectionProperty;
 /**
  * A scheduled reply (issue #9830) is published by the scheduler task when its time has come, as if its author posted it then: it is
  * counted once and becomes the last post of the topic. A reply held for review, in a category which now requires review (unless
- * its author is a moderator of it), in a locked topic or by a banned author is not published: its schedule is cleared, it waits
- * for a moderator.
+ * its author is a moderator of it), in a locked topic (unless its author is a moderator of it) or by a banned author is not
+ * published: its schedule is cleared, it waits for a moderator.
  */
 class KunenaMessageScheduleTest extends IntegrationTestCase implements DBTestInterface
 {
@@ -436,6 +436,28 @@ class KunenaMessageScheduleTest extends IntegrationTestCase implements DBTestInt
             'usertopic' => [['posts' => 2]],
             'user'      => [['posts' => 2]],
         ], $this->state());
+    }
+
+    /**
+     * A moderator may reply in a locked topic, and his form takes a scheduled reply there: the task publishes it. The lock was checked
+     * on its own, so it was never published and waited unapproved, and nobody was told.
+     */
+    public function testAReplyOfAModeratorInALockedTopicIsPublished(): void
+    {
+        $scheduled = self::NOW - 60;
+        $this->seed($scheduled, 0, 1);
+
+        // The author is a moderator of the category.
+        $access = $this->createStub(KunenaAccess::class);
+        $access->method('getAllowedCategories')->willReturn([self::CATEGORY => self::CATEGORY]);
+        $access->method('getAllowedHold')->willReturn([0]);
+        $access->method('getSubscribers')->willReturn([]);
+        $access->method('isModerator')->willReturn(true);
+        $this->replace(KunenaAccess::class, 'instance', $access);
+
+        $this->assertSame(['published' => 1, 'skipped' => 0], KunenaMessageSchedule::publishDue(self::NOW));
+
+        $this->assertSame(0, (int) $this->state()['reply'][0]['hold']);
     }
 
     public function testApprovingAScheduledReplyEarlyClearsItsSchedule(): void

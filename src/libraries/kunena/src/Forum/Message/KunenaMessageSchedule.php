@@ -178,9 +178,12 @@ abstract class KunenaMessageSchedule
         $topic  = $message->getTopic();
         $author = KunenaUserHelper::get((int) $message->userid);
 
+        // A locked topic refuses the reply through the right to reply (isAuthorised()), which lets the moderators of the category
+        // reply there, as the form did: the lock was checked on its own too, so the scheduled reply of a moderator in a locked topic
+        // was never published.
         if (
             $message->scheduled_review
-            || !$topic->exists() || $topic->hold != 0 || $topic->locked
+            || !$topic->exists() || $topic->hold != 0
             || !$author->exists() || $author->isBanned() || $author->isBlocked()
             || !$topic->isAuthorised('reply', $author)
             || ($topic->getCategory()->review && !$topic->getCategory()->isAuthorised('moderate', $author))

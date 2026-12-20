@@ -20,7 +20,7 @@ describe('Kunena backend: saving a form without a change', () => {
     const sql = "SELECT params FROM #__extensions WHERE element = 'com_kunena' AND type = 'component'";
 
     rowOf(sql).then((before) => {
-      cy.visit('/administrator/index.php?option=com_config&view=component&component=com_kunena');
+      cy.visit('/administrator/index.php?option=com_kunena&view=config');
       apply();
 
       rowOf(sql).then((after) => {

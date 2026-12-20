@@ -17,6 +17,7 @@ namespace Kunena\Forum\Plugin\System\Kunena\Extension;
 
 use Exception;
 use Joomla\CMS\Component\ComponentHelper;
+use Joomla\CMS\Event\Application\AfterRouteEvent;
 use Joomla\CMS\Event\Model\AfterSaveEvent as ModelAfterSaveEvent;
 use Joomla\CMS\Event\Model\BeforeSaveEvent as ModelBeforeSaveEvent;
 use Joomla\CMS\Event\User\AfterDeleteEvent;
@@ -87,6 +88,7 @@ class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
                 // Only allowed in the backend
                 $mapping['onExtensionBeforeSave'] = 'onExtensionBeforeSave';
                 $mapping['onExtensionAfterSave']  = 'onExtensionAfterSave';
+                $mapping['onAfterRoute']          = 'onAfterRoute';
                 $mapping['onAfterRender']         = 'onAfterRender';
             }
         }
@@ -383,6 +385,40 @@ class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
         }
 
         return $language;
+    }
+
+    /**
+     * The options page of Joomla for Kunena (Global Configuration > Kunena) opens the configuration of Kunena: the same options,
+     * with its sections and its search. The save of Joomla's page did not write the history of the settings either.
+     *
+     * @param   AfterRouteEvent  $event  The event.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    public function onAfterRoute(AfterRouteEvent $event): void
+    {
+        $app   = $event->getApplication();
+        $input = $app->getInput();
+
+        // Only the page itself: a task (the save of a form which was still open) goes to Joomla with its data.
+        if (
+            $input->getCmd('option') !== 'com_config'
+            || $input->getCmd('view') !== 'component'
+            || strtolower($input->getCmd('component', '')) !== 'com_kunena'
+            || $input->getCmd('task', '') !== ''
+            || $input->getMethod() !== 'GET'
+        ) {
+            return;
+        }
+
+        // Who may change the options but not open Kunena keeps the page of Joomla. A guest gets the login, then comes back here.
+        if (!$app->getIdentity()?->authorise('core.manage', 'com_kunena') || !ComponentHelper::isEnabled('com_kunena')) {
+            return;
+        }
+
+        $app->redirect('index.php?option=com_kunena&view=config');
     }
 
     /**

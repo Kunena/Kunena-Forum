@@ -18,8 +18,18 @@ describe('Kunena configuration', () => {
     cy.doAdministratorLogin();
   });
 
-  it('has the options of the new features with their start values', () => {
+  it('opens instead of the options page of Joomla for Kunena', () => {
     cy.visit('/administrator/index.php?option=com_config&view=component&component=com_kunena');
+    cy.location('search').should('eq', '?option=com_kunena&view=config');
+    cy.get('#kd-config').should('be.visible');
+
+    // The options of another component stay where they are.
+    cy.visit('/administrator/index.php?option=com_config&view=component&component=com_content');
+    cy.location('search').should('contain', 'option=com_config');
+  });
+
+  it('has the options of the new features with their start values', () => {
+    cy.visit('/administrator/index.php?option=com_kunena&view=config');
 
     Object.entries(options).forEach(([name, value]) => {
       cy.get(`[name="jform[${name}]"]`).should('exist').then(($fields) => {
@@ -31,14 +41,14 @@ describe('Kunena configuration', () => {
   });
 
   it('saves a changed option', () => {
-    cy.visit('/administrator/index.php?option=com_config&view=component&component=com_kunena');
+    cy.visit('/administrator/index.php?option=com_kunena&view=config');
 
     cy.get('label[for="jform_categoryAliasId1"]').click({ force: true });
     cy.get('#toolbar-apply button', { timeout: 15000 }).should('be.visible');
     // A new query for the click: the page of the configuration can draw its toolbar again after it is shown.
     cy.get('#toolbar-apply button').click();
 
-    cy.get('joomla-alert').should('contain.text', 'Configuration saved');
+    cy.get('joomla-alert').should('contain.text', 'The configuration has been saved');
     cy.get('#jform_categoryAliasId1').should('be.checked');
 
     // The start value is back for the other tests.
@@ -46,7 +56,7 @@ describe('Kunena configuration', () => {
     cy.get('#toolbar-apply button', { timeout: 15000 }).should('be.visible');
     // A new query for the click: the page of the configuration can draw its toolbar again after it is shown.
     cy.get('#toolbar-apply button').click();
-    cy.get('joomla-alert').should('contain.text', 'Configuration saved');
+    cy.get('joomla-alert').should('contain.text', 'The configuration has been saved');
   });
 
   it('adds the mail templates of the forum to the mail templates of Joomla', () => {

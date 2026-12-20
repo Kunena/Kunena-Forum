@@ -3,7 +3,7 @@
 import { hideToolbar, lightScheme } from './helpers.mjs';
 
 describe('Documentation: the options of the configuration', () => {
-  const config = '/administrator/index.php?option=com_config&view=component&component=com_kunena';
+  const config = '/administrator/index.php?option=com_kunena&view=config';
 
   const options = [
     'categoryAliasId',
@@ -48,16 +48,12 @@ describe('Documentation: the options of the configuration', () => {
 
       cy.get(`[name="jform[${name}]"], [id="jform_${name}"], [id^="jform_${name}"]`)
         .first()
-        .closest('.control-group')
+        .closest('.kd-row')
         .as('group');
 
-      // The option is on a tab of the form: the tab is opened first.
+      // The option is in a section of the configuration: the section is opened first.
       cy.get('@group').then(($group) => {
-        const pane = $group.closest('joomla-tab-element');
-
-        if (pane.length) {
-          cy.get(`joomla-tab button[aria-controls="${pane.attr('id')}"]`).filter(':visible').first().click();
-        }
+        cy.get(`.kd-config__link[data-section="${$group.closest('.kd-config__section').data('section')}"]`).click();
       });
 
       hideToolbar();

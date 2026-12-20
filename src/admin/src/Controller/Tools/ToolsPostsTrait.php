@@ -199,15 +199,22 @@ trait ToolsPostsTrait
         if ($reString != null) {
             $db = Factory::getContainer()->get('DatabaseDriver');
 
-            $query = $db->createQuery()
+            $starts = $db->quote($reString . '%');
+            $query  = $db->createQuery()
                 ->update($db->quoteName('#__kunena_messages'))
                 ->set("subject=TRIM(TRIM(LEADING {$db->quote($reString)} FROM subject))")
-                ->where("subject LIKE {$db->quote($reString . '%')}");
+                ->where("subject LIKE {$starts}");
 
-            $db->setQuery($query);
+            // The titles of the topics too: the lists and the page of a topic show the subject of the topic, which kept the text.
+            $topics = $db->createQuery()
+                ->update($db->quoteName('#__kunena_topics'))
+                ->set("subject=TRIM(TRIM(LEADING {$db->quote($reString)} FROM subject))")
+                ->where("subject LIKE {$starts}");
 
             try {
-                $db->execute();
+                $db->setQuery($query)->execute();
+                $count = $db->getAffectedRows();
+                $db->setQuery($topics)->execute();
             } catch (RuntimeException $e) {
                 $this->app->enqueueMessage($e->getMessage(), 'error');
 
@@ -215,8 +222,6 @@ trait ToolsPostsTrait
 
                 return;
             }
-
-            $count = $db->getAffectedRows();
 
             if ($count > 0) {
                 $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_MENU_RE_PURGED', $count, $reString), 'success');

@@ -1,0 +1,216 @@
+<?php
+
+/**
+ * Kunena Component
+ *
+ * @package         Kunena.Tests
+ *
+ * @copyright       Copyright (C) 2008 - @currentyear@ Kunena Team. All rights reserved.
+ * @license         https://www.gnu.org/copyleft/gpl.html GNU/GPL
+ * @link            https://www.kunena.org
+ **/
+
+namespace Kunena\Tests\Integration\Component\Administrator\Controller;
+
+use Joomla\CMS\Application\AdministratorApplication;
+use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Language;
+use Joomla\CMS\Plugin\PluginHelper;
+use Joomla\CMS\Router\Route;
+use Joomla\CMS\Router\Router;
+use Joomla\CMS\Session\Session;
+use Joomla\CMS\Uri\Uri;
+use Joomla\CMS\User\User;
+use Joomla\CMS\User\UserFactoryInterface;
+use Joomla\Database\DatabaseInterface;
+use Joomla\DI\Container;
+use Joomla\Event\Dispatcher;
+use Joomla\Input\Input;
+use Joomla\Registry\Registry;
+use Kunena\Forum\Administrator\Controller\ToolsController;
+use Kunena\Forum\Libraries\Access\KunenaAccess;
+use Kunena\Forum\Libraries\Config\KunenaConfig;
+use Kunena\Forum\Libraries\Route\KunenaRoute;
+use Kunena\Forum\Libraries\User\KunenaUserHelper;
+use Kunena\Tests\Integration\DBTestInterface;
+use Kunena\Tests\Integration\DBTestTrait;
+use Kunena\Tests\Integration\IntegrationTestCase;
+use ReflectionClass;
+use ReflectionProperty;
+
+/**
+ * The tools of the backend which change the posts and the data of the forum (Purge restatements, Clean up IP addresses) and the
+ * tools of the social networks: what they change, and what they say.
+ */
+class ToolsControllerPostsToolsTest extends IntegrationTestCase implements DBTestInterface
+{
+    use DBTestTrait;
+
+    private array $saved = [];
+
+    private mixed $savedServer = null;
+
+    private ?Dispatcher $dispatcher = null;
+
+    public function getSchemasToLoad(): array
+    {
+        return ['kunena', 'joomla'];
+    }
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        if (!\defined('JVERSION')) {
+            $this->markTestSkipped('The framework of Joomla is not loaded: set KUNENA_TEST_JOOMLA to a Joomla installation.');
+        }
+
+        $driver    = $this->getDBDriver();
+        $container = new Container();
+        $container->share('DatabaseDriver', static fn () => $driver);
+        $container->share(DatabaseInterface::class, static fn () => $driver);
+        $userFactory = $this->createStub(UserFactoryInterface::class);
+        $userFactory->method('loadUserById')->willReturnCallback(static function (int $id): User {
+            $user     = new User();
+            $user->id = $id;
+
+            return $user;
+        });
+        $container->share(UserFactoryInterface::class, static fn () => $userFactory);
+
+        $language = $this->createStub(Language::class);
+        $language->method('_')->willReturnArgument(0);
+        $language->method('getTag')->willReturn('en-GB');
+
+        // The administrator application (no constructor) with a session, an administrator of the forum and the secret which make
+        // the form token.
+        $session = $this->createStub(Session::class);
+        $session->method('getToken')->willReturn('token');
+        $this->dispatcher = new Dispatcher();
+        $application      = (new ReflectionClass(AdministratorApplication::class))->newInstanceWithoutConstructor();
+        $application->setDispatcher($this->dispatcher);
+        $application->setSession($session);
+        $application->setContainer($container);
+        $me = new class () extends User {
+            public function authorise($action, $assetname = null)
+            {
+                return $action === 'core.admin' && $assetname === 'com_kunena';
+            }
+        };
+        $me->id = 1;
+        $application->loadIdentity($me);
+        (new ReflectionProperty(AdministratorApplication::class, 'name'))->setValue($application, 'administrator');
+        (new ReflectionProperty(AdministratorApplication::class, 'config'))->setValue($application, new Registry(['secret' => 'secret']));
+        (new ReflectionProperty(AdministratorApplication::class, 'language'))->setValue($application, $language);
+        (new ReflectionProperty(AdministratorApplication::class, 'input'))->setValue($application, new Input([]));
+
+        // The redirect after the task: the router of the backend gives the address back.
+        $router = $this->createStub(Router::class);
+        $router->method('build')->willReturnCallback(static fn ($url) => new Uri($url));
+
+        $this->saved = [
+            'container'   => Factory::$container,
+            'application' => Factory::$application,
+            'language'    => Factory::$language,
+            'config'      => $this->replace(KunenaConfig::class, 'instance', (new ReflectionClass(KunenaConfig::class))->newInstanceWithoutConstructor()),
+            'access'      => $this->replace(KunenaAccess::class, 'instance', $this->createStub(KunenaAccess::class)),
+            'plugins'     => $this->replace(PluginHelper::class, 'plugins', []),
+        ];
+
+        Factory::$container   = $container;
+        Factory::$application = $application;
+        Factory::$language    = $language;
+
+        class_exists(KunenaRoute::class);
+        $this->saved['users']    = $this->replace(KunenaUserHelper::class, '_instances', []);
+        $this->saved['adminApp'] = $this->replace(KunenaRoute::class, 'adminApp', true);
+        $this->saved['routers']  = $this->replace(Route::class, '_router', ['administrator' => $router]);
+
+        // The token of the form in its header.
+        $this->savedServer            = $_SERVER['HTTP_X_CSRF_TOKEN'] ?? null;
+        $_SERVER['HTTP_X_CSRF_TOKEN'] = Session::getFormToken();
+    }
+
+    protected function tearDown(): void
+    {
+        if ($this->saved) {
+            if ($this->savedServer === null) {
+                unset($_SERVER['HTTP_X_CSRF_TOKEN']);
+            } else {
+                $_SERVER['HTTP_X_CSRF_TOKEN'] = $this->savedServer;
+            }
+
+            Factory::$container   = $this->saved['container'];
+            Factory::$application = $this->saved['application'];
+            Factory::$language    = $this->saved['language'];
+            $this->replace(KunenaConfig::class, 'instance', $this->saved['config']);
+            $this->replace(KunenaAccess::class, 'instance', $this->saved['access']);
+            $this->replace(KunenaUserHelper::class, '_instances', $this->saved['users']);
+            $this->replace(PluginHelper::class, 'plugins', $this->saved['plugins']);
+            $this->replace(KunenaRoute::class, 'adminApp', $this->saved['adminApp']);
+            $this->replace(Route::class, '_router', $this->saved['routers']);
+        }
+
+        parent::tearDown();
+    }
+
+    /**
+     * Run a task of the tools with the values of its form, and give back the messages it showed: [text, type].
+     */
+    private function runTool(string $task, array $input): array
+    {
+        (new ReflectionProperty(AdministratorApplication::class, 'input'))->setValue(Factory::$application, new Input($input));
+
+        $controller = (new ReflectionClass(ToolsController::class))->newInstanceWithoutConstructor();
+        (new ReflectionProperty(ToolsController::class, 'app'))->setValue($controller, Factory::$application);
+        (new ReflectionProperty(ToolsController::class, 'input'))->setValue($controller, Factory::$application->getInput());
+        (new ReflectionProperty(ToolsController::class, 'baseurl'))->setValue($controller, 'administrator/index.php?option=com_kunena&view=tools');
+
+        $controller->$task();
+
+        return array_map(static fn ($message) => [$message['message'], $message['type']], Factory::$application->getMessageQueue());
+    }
+
+    /**
+     * The plugin "System - Kunena Modify Socials" is on, and answers the event of the tool with $answer (null: no plugin of the
+     * group answers).
+     */
+    private function socialsPlugin(string $event, ?string $answer): void
+    {
+        $this->replace(PluginHelper::class, 'plugins', [(object) ['type' => 'system', 'name' => 'modifysocials', 'params' => '{}', 'id' => 1]]);
+
+        if ($answer !== null) {
+            $this->dispatcher->addListener($event, static function ($event) use ($answer) {
+                $event->addResult($answer);
+            });
+        }
+    }
+
+    /**
+     * The topics keep the subject of their first post: the tool changed the messages only, so the lists and the page of a topic
+     * still showed "Re: ..." after it said the subjects were purged.
+     */
+    public function testPurgeRestatementsChangesTheTitlesOfTheTopicsToo(): void
+    {
+        $this->insertRow('#__kunena_topics', ['id' => 1, 'category_id' => 2, 'subject' => 'Re: Hello']);
+        $this->insertRow('#__kunena_messages', ['id' => 1, 'thread' => 1, 'catid' => 2, 'subject' => 'Re: Hello']);
+
+        $messages = $this->runTool('purgeReStatements', ['reString' => 'Re:']);
+
+        $this->assertSame([['COM_KUNENA_MENU_RE_PURGED', 'success']], $messages);
+        $this->assertSame('Hello', $this->fetchAll('SELECT subject FROM #__kunena_messages WHERE id = 1')[0]['subject']);
+        $this->assertSame('Hello', $this->fetchAll('SELECT subject FROM #__kunena_topics WHERE id = 1')[0]['subject']);
+    }
+
+    /**
+     * Put a value in a static property of a class, and give back the value it had.
+     */
+    private function replace(string $class, string $name, mixed $value): mixed
+    {
+        $property = new ReflectionProperty($class, $name);
+        $old      = $property->getValue();
+        $property->setValue(null, $value);
+
+        return $old;
+    }
+}

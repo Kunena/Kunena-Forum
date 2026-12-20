@@ -30,6 +30,7 @@ use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Profiler\KunenaProfiler;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
+use Throwable;
 
 /**
  * Routing class of com_kunena
@@ -99,6 +100,29 @@ class Router extends RouterView
         }
 
         return $instance;
+    }
+
+    /**
+     * May the name of a category, a topic or a user be a part of an address which is given to the visitor? Only when they may
+     * read it, and never for a guest of a forum which is for its users only.
+     *
+     * @param   object  $object  The category, topic or user.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 7.1
+     */
+    private static function mayName(object $object): bool
+    {
+        try {
+            if (KunenaConfig::getInstance()->regOnly && !KunenaUserHelper::getMyself()->exists()) {
+                return false;
+            }
+
+            return !$object->tryAuthorise('read', null, false);
+        } catch (Throwable $e) {
+            return false;
+        }
     }
 
     /**
@@ -196,7 +220,10 @@ class Router extends RouterView
                 $numeric = true;
 
                 if (!array_key_exists($catid, $categoryAliasCache)) {
-                    $categoryAliasCache[$catid] = (string) KunenaCategoryHelper::get($catid)->alias;
+                    // The alias only for a visitor who may read the category, its id for the others: a redirect or the canonical link
+                    // gives the address before the page checks their rights, so any category id in a request told its name.
+                    $category                   = KunenaCategoryHelper::get($catid);
+                    $categoryAliasCache[$catid] = self::mayName($category) ? (string) $category->alias : '';
                 }
 
                 $alias = $categoryAliasCache[$catid];
@@ -226,7 +253,9 @@ class Router extends RouterView
 
             if ($id) {
                 if (!array_key_exists($id, $topicSubjectCache)) {
-                    $topicSubjectCache[$id] = KunenaRoute::stringURLSafe((string) KunenaTopicHelper::get($id)->subject);
+                    // As the alias of the category: no subject of a topic which the visitor may not read.
+                    $topic                  = KunenaTopicHelper::get($id);
+                    $topicSubjectCache[$id] = self::mayName($topic) ? KunenaRoute::stringURLSafe((string) $topic->subject) : '';
                 }
 
                 $subject = $topicSubjectCache[$id];
@@ -309,7 +338,9 @@ class Router extends RouterView
                 $userid = (int) $query['userid'];
 
                 if (!array_key_exists($userid, $userSlugCache)) {
-                    $userSlugCache[$userid] = KunenaRoute::stringURLSafe((string) KunenaUserHelper::get($userid)->getName());
+                    // The name only for a visitor who may open the profile.
+                    $profile                = KunenaUserHelper::get($userid);
+                    $userSlugCache[$userid] = self::mayName($profile) ? KunenaRoute::stringURLSafe((string) $profile->getName()) : '';
                 }
 
                 $segments[] = $userid . '-' . $userSlugCache[$userid];

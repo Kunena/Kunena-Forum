@@ -236,6 +236,245 @@ abstract class KunenaParser
     }
 
     /**
+     * Take the blocks of the tags (with their text) out of a BBCode text, like the parser hides them: the names of the tags in
+     * any case, a block in a block of the same tag. The innermost blocks go first, until there is none left (a regular
+     * expression which stops at the first closing tag left the text after an inner block, with the closing tag).
+     *
+     * @param   string    $txt   The text.
+     * @param   string[]  $tags  The names of the tags, for example confidential and hide.
+     *
+     * @return  string
+     *
+     * @since   Kunena 7.1
+     */
+    public static function removeBlocks(string $txt, array $tags): string
+    {
+        // [hidetext] is [hide] for the parser (the button "Hide text" of SCEditor wrote it): it goes with it.
+        if (\in_array('hide', $tags, true) && !\in_array('hidetext', $tags, true)) {
+            $tags[] = 'hidetext';
+        }
+
+        // PCRE cannot read a text which is not UTF-8: nothing of it is shown.
+        if (!preg_match('//u', $txt)) {
+            return '';
+        }
+
+        $names = implode('|', array_map(static fn ($tag) => preg_quote($tag, '/'), $tags));
+        $first = null;
+        $txt   = self::removeClosedBlocks($txt, '/^\[(?:(' . $names . ')[\s=\]]|\/(' . $names . ')\s*+\]|\/?(?:' . $names . ')\b)/iu', $first);
+
+        // A block which is still open (never closed, or crossed with another block: [hide][confidential]x[/hide][/confidential]) is
+        // hidden by the parser up to the end of the text: its text went into the API, the feeds and the excerpts as it was. The text
+        // goes from its opening tag to the end (a little more than the page hides, never less). Only the blocks for some readers:
+        // a tag of the media ([attachment] alone) is no block which hides the text after it.
+        $secret = array_intersect($tags, ['confidential', 'hide', 'hidetext', 'private']);
+
+        if (!$secret) {
+            return $txt;
+        }
+
+        $secret = implode('|', array_map(static fn ($tag) => preg_quote($tag, '/'), $secret));
+
+        // A closing tag which is left behind a block: the block was closed too early, by a closing tag which is text for the parser
+        // ([hide]Use [code][/hide][/code] and the password[/hide]), and the rest of its text was given. Only the parser knows which
+        // closing tags are text, so all between the first block and the last closing tag goes (in such a text also what is open).
+        if ($first !== null && preg_match_all('/\[\/(?:' . $secret . ')[\s\\\\]*+\]/iu', $txt, $closing, PREG_OFFSET_CAPTURE, $first)) {
+            [$tag, $place] = end($closing[0]);
+            $txt           = substr($txt, 0, $first) . substr($txt, $place + \strlen($tag));
+        }
+
+        // (*COMMIT) ends the search at an opening tag without a ] behind it: no whole tag comes after it, and each next opening tag
+        // would read the rest of the text again to find that out.
+        return (string) preg_replace('/\[(?:' . $secret . ')(?:[\s=][^\]]*+(*COMMIT))?\].*$/isu', '', $txt);
+    }
+
+    /**
+     * Take the closed blocks of some tags (with their text) out of a BBCode text: the innermost blocks first, then the blocks which
+     * are the innermost ones without them, until there is none left. The result is that of an expression which takes out one level
+     * each time, but the text is read once, however deep the blocks are nested: the expression read the whole text again for each
+     * level, and one post of thousands of nested tags kept the server busy.
+     *
+     * @param   string  $txt  The text.
+     * @param   string  $tag  The expression of a tag at the start of a text. Group 1 is the name of an opening tag (the match ends
+     *                        with the character behind the name), group 2 the name of a closing tag (the match ends with its ]).
+     *                        No block goes over a tag which matches without a name.
+     * @param   int|null  $first  Gives the place in the result where the first block was, null when there was none.
+     *
+     * @return  string
+     *
+     * @since   Kunena 7.1
+     */
+    public static function removeClosedBlocks(string $txt, string $tag, ?int &$first = null): string
+    {
+        // The blocks to take out: place => end.
+        $blocks = [];
+
+        // What is still open, see closeBlock(). A tag which nothing closes is a group without an opening tag.
+        $open   = [];
+        $groups = [];
+        $rounds = [];
+
+        // In the brackets of an opening tag: up to the ] only other opening tags count.
+        $inside = false;
+
+        // A tag which a block cuts off goes on behind the block: [hi[hide]x[/hide]de]. The part in front of the block and its place;
+        // the parts which are followed by a [ are kept for the block which may start there (place of the [ => place and part).
+        $part   = '';
+        $place  = 0;
+        $parts  = [];
+        $length = \strlen($txt);
+
+        for ($from = 0; $from < $length; $from = $to) {
+            // The text in pieces: up to the next [ or with the next ].
+            $end    = $from + ($txt[$from] === '[' ? 1 : 0);
+            $end    = $end + strcspn($txt, '[]', $end);
+            $closed = $end < $length && $txt[$end] === ']';
+            $to     = $closed ? $end + 1 : $end;
+            $piece  = substr($txt, $from, $to - $from);
+            $start  = $from;
+
+            if ($part !== '' && $piece[0] === '[') {
+                $parts[$from] = [$place, $part];
+            } elseif ($part !== '') {
+                $start = $place;
+                $piece = $part . $piece;
+
+                // The part alone ([hide) was a tag which nothing closes.
+                if ($groups && end($groups) === $start) {
+                    array_pop($groups);
+                }
+            }
+
+            $found  = $piece[0] === '[' && preg_match($tag, $piece, $names);
+            $opens  = $found ? mb_convert_case($names[1] ?? '', MB_CASE_FOLD, 'UTF-8') : '';
+            $closes = $found ? mb_convert_case($names[2] ?? '', MB_CASE_FOLD, 'UTF-8') : '';
+            $part   = $start < $from && !$closed && $opens === '' ? self::partOfTag($piece) : '';
+
+            if ($opens !== '') {
+                if (!$inside) {
+                    $groups[] = $start;
+                }
+
+                $open[$opens][] = $start;
+                $inside         = !$closed;
+            } elseif ($inside) {
+                $inside = !$closed;
+            } elseif ($found && $closes === '') {
+                $groups[] = $start;
+            } elseif ($found && $groups) {
+                // A closing tag (without an open block it is text).
+                $group = end($groups);
+                $start = self::closeBlock($closes, $group, $open, $rounds);
+
+                // The closing tag of another block: the blocks around it are never closed.
+                if ($start === null) {
+                    $open = $groups = [];
+
+                    continue;
+                }
+
+                // The blocks in this block go with it.
+                while ($blocks && array_key_last($blocks) > $start) {
+                    array_pop($blocks);
+                }
+
+                if (isset($parts[$start])) {
+                    [$place, $part] = $parts[$start];
+                    unset($parts[$start]);
+                } elseif ($start > 0) {
+                    // From the last [ in front of the block: with a ] behind it, also the one of another block, it is no part of a tag.
+                    $place = (int) strrpos($txt, '[', $start - $length - 1);
+                    $part  = substr($txt, $place, $start - $place);
+                    $part  = preg_match($tag, $part, $names) && ($names[1] ?? '') !== '' ? '' : self::partOfTag($part);
+                }
+
+                $blocks[$start] = $to;
+
+                // The opening tags of the group in front of the block go on to the next ].
+                $inside = $start > $group;
+
+                if (!$inside) {
+                    array_pop($groups);
+                }
+            }
+        }
+
+        $kept  = '';
+        $from  = 0;
+        $first = array_key_first($blocks);
+
+        foreach ($blocks as $start => $end) {
+            $kept .= substr($txt, $from, $start - $from);
+            $from  = $end;
+        }
+
+        return $kept . substr($txt, $from);
+    }
+
+    /**
+     * The opening tag of a closing tag in removeClosedBlocks(). Opening tags which end with the same ] ([hide=[private]) are a group:
+     * the closing tag is for the first one with its name in the last group. An opening tag which is cut off by a block is whole only
+     * after the round of that block: in [hide=[private]x[/private] [hide]y[/hide] the closing tag is for the second [hide].
+     *
+     * @param   string  $name    The name of the closing tag.
+     * @param   int     $group   The place of the last group.
+     * @param   array   $open    The opening tags which are not closed yet (name => places). The ones in the block are taken out.
+     * @param   array   $rounds  The round in which a block goes, one after the last block in it (place => round). Only the rounds
+     *                           which are higher than, or as high as, all the rounds behind them are kept: the others never count.
+     *
+     * @return  int|null  The place of the opening tag, null when the closing tag is for no tag of the group.
+     *
+     * @since   Kunena 7.1
+     */
+    private static function closeBlock(string $name, int $group, array &$open, array &$rounds): ?int
+    {
+        $last = empty($open[$name]) ? -1 : end($open[$name]);
+
+        if ($last < $group) {
+            return null;
+        }
+
+        $round = 1;
+
+        while ($rounds && (array_key_last($rounds) > $last || end($rounds) < $round)) {
+            $round = max($round, array_pop($rounds) + 1);
+        }
+
+        $first = max($group, array_key_last($rounds) ?? 0);
+
+        do {
+            $start = array_pop($open[$name]);
+        } while ($open[$name] && end($open[$name]) >= $first);
+
+        foreach ($open as &$places) {
+            while ($places && end($places) > $start) {
+                array_pop($places);
+            }
+        }
+
+        unset($places);
+
+        $rounds[$start] = $round;
+
+        return $start;
+    }
+
+    /**
+     * The part of a tag which a piece of a text is, when the text behind it can make a tag of it: [hi, [/hide. One space at its end is
+     * enough to know the tag: a closing tag may have any number of them, and each block in them would read them again.
+     *
+     * @param   string  $piece  The piece, without a ].
+     *
+     * @return  string  Empty when it is no part of a tag.
+     *
+     * @since   Kunena 7.1
+     */
+    private static function partOfTag(string $piece): string
+    {
+        return preg_match('/^(\[[^\s\[\]]{0,64}+\s?)\s*+$/Du', $piece, $part) ? $part[1] : '';
+    }
+
+    /**
      * @param   string  $txt     text
      * @param   int     $len     len
      * @param   bool    $html    html
@@ -252,9 +491,10 @@ abstract class KunenaParser
             return false;
         }
 
-        $txt = preg_replace('/\[confidential\](.*?)\[\/confidential\]/s', '', $txt);
+        // The hidden parts go like the parser hides them: the names of the tags in any case, a block in a block. The text of [private]
+        // is shown to nobody.
+        $txt = self::removeBlocks($txt, ['confidential', 'hide', 'private']);
         $txt = preg_replace('/\[color(.*?)\](.*?)\[\/color\]/s', '', $txt);
-        $txt = preg_replace('/\[hide\](.*?)\[\/hide\]/s', '', $txt);
         $txt = preg_replace('/\[spoiler\](.*?)\[\/spoiler\]/s', '', $txt);
         $txt = preg_replace('/\[code(.*?)\](.*?)\[\/code]/s', '', $txt);
         $txt = preg_replace('/\[attachment(.*?)\](.*?)\[\/attachment]/s', '', $txt);

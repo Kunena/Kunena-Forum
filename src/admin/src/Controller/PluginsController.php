@@ -23,6 +23,7 @@ use Joomla\CMS\MVC\Controller\AdminController;
 use Joomla\CMS\MVC\Model\BaseDatabaseModel;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Session\Session;
+use Joomla\CMS\User\User;
 use Joomla\Utilities\ArrayHelper;
 use Kunena\Forum\Libraries\BBCode\KunenaBBCodeEditor;
 
@@ -90,6 +91,43 @@ class PluginsController extends AdminController
         $this->registerTask('orderdown', 'reOrder');
 
         $this->app->getLanguage()->load('com_plugins', JPATH_ADMINISTRATOR);
+    }
+
+    /**
+     * Every task of the list asks for the right to open the plugin manager of Joomla: the plugins are extensions of the site, and
+     * the model asks only for the right to change the state, which a group can have without that one.
+     *
+     * @param   string  $task  The task.
+     *
+     * @return  mixed
+     *
+     * @throws  Exception
+     * @since   Kunena 7.1
+     */
+    public function execute($task)
+    {
+        if (!self::mayManagePlugins($this->app->getIdentity())) {
+            $this->app->enqueueMessage(Text::_('JLIB_APPLICATION_ERROR_ACCESS_FORBIDDEN'), 'error');
+            $this->setRedirect(Route::_('index.php?option=' . $this->option . '&view=' . $this->view_list, false));
+
+            return false;
+        }
+
+        return parent::execute($task);
+    }
+
+    /**
+     * May the user open the plugin manager of Joomla?
+     *
+     * @param   User|null  $user  The user.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 7.1
+     */
+    public static function mayManagePlugins(?User $user): bool
+    {
+        return $user !== null && (bool) $user->authorise('core.manage', 'com_plugins');
     }
 
     /**

@@ -604,7 +604,8 @@ final class Kunena extends Adapter implements SubscriberInterface
             $subject = $this->getThreadSubject($message->thread);
         }
 
-        $item->title = $subject;
+        // The title as text: the results of Smart Search print it as HTML, and a subject with a tag ran as script there.
+        $item->title = htmlspecialchars((string) $subject, ENT_QUOTES, 'UTF-8');
 
         // Build the necessary url, route, path and alias information.
         $itemid      = KunenaRoute::fixMissingItemID();

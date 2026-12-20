@@ -21,6 +21,7 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Controller\FormController;
 use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\CMS\Session\Session;
+use Joomla\CMS\User\UserFactoryInterface;
 use Joomla\Utilities\ArrayHelper;
 use Kunena\Forum\Libraries\Attachment\KunenaAttachmentHelper;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
@@ -235,6 +236,17 @@ class ToolsController extends FormController
             return;
         }
 
+        $my = $this->app->getIdentity();
+
+        // The sync changes and deletes accounts: for an administrator of the forum, and the delete of accounts also needs the right
+        // of Joomla to delete users.
+        if (!$my->authorise('core.admin', 'com_kunena') || ($userDelLife && !$my->authorise('core.delete', 'com_users'))) {
+            $this->app->enqueueMessage(Text::_('JERROR_ALERTNOAUTHOR'), 'error');
+            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+
+            return;
+        }
+
         if ($userAdd) {
             // Create a SELECT query to get the users that need to be added
             $selectQuery = $db->createQuery();
@@ -284,35 +296,43 @@ class ToolsController extends FormController
         }
 
         if ($userDelLife) {
-            $now = Factory::getDate();
-
-            // TODO: need to find a way to make this query working with DatabaseQuery
-            $db->createQuery();
-            $db->setQuery("DELETE a FROM #__kunena_users AS a LEFT JOIN #__users AS b ON a.userid=b.id WHERE banned > " . $db->quote($now->toSql()));
-
-            try {
-                $db->execute();
-            } catch (RuntimeException $e) {
-                $this->app->enqueueMessage($e->getMessage(), 'error');
-
-                return;
-            }
-
+            // Only the members who are banned for life and whose account is blocked. Every blocked account of the site was deleted
+            // with SQL, also a Super User and a new account which waits for its activation.
             $query = $db->createQuery()
-                ->delete($db->quoteName('#__users'))
-                ->where('block=\'1\'');
-
+                ->select($db->quoteName('ku.userid'))
+                ->from($db->quoteName('#__kunena_users', 'ku'))
+                ->innerJoin($db->quoteName('#__users', 'u') . ' ON ' . $db->quoteName('u.id') . ' = ' . $db->quoteName('ku.userid'))
+                ->where($db->quoteName('ku.banned') . ' = ' . $db->quote('9999-12-31 23:59:59'))
+                ->where($db->quoteName('u.block') . ' = 1');
             $db->setQuery($query);
 
+            $deleted = 0;
+
             try {
-                $db->execute();
+                foreach (array_map('intval', (array) $db->loadColumn()) as $id) {
+                    $user = Factory::getContainer()->get(UserFactoryInterface::class)->loadUserById($id);
+
+                    // Never the user himself, nor a Super User.
+                    if (!$user->id || (int) $user->id === (int) $my->id || $user->authorise('core.admin')) {
+                        continue;
+                    }
+
+                    if ($user->delete()) {
+                        $query = $db->createQuery()
+                            ->delete($db->quoteName('#__kunena_users'))
+                            ->where($db->quoteName('userid') . ' = ' . $id);
+                        $db->setQuery($query)->execute();
+                        $deleted++;
+                    }
+                }
             } catch (RuntimeException $e) {
                 $this->app->enqueueMessage($e->getMessage(), 'error');
+                $this->setRedirect(KunenaRoute::_($this->baseurl, false));
 
                 return;
             }
 
-            $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_SYNC_USERS_DELETE_DONE', $db->getAffectedRows()), 'success');
+            $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_SYNC_USERS_DELETE_DONE', $deleted), 'success');
         }
 
         if ($userRename) {

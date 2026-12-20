@@ -983,7 +983,7 @@ class UserController extends KunenaController
             } else {
                 // Report failed or refused
                 $reasons = [];
-                preg_match('/<p>.*<\/p>/', $result->body, $reasons);
+                preg_match('/<p>.*<\/p>/', (string) $result->getBody(), $reasons);
 
                 // Stopforumspam returns only one reason, which is reasons[0], but we need to strip out the html tags before using it
                 $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_STOPFORUMSPAM_REPORT_FAILED', strip_tags($reasons[0])), 'error');

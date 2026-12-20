@@ -1195,9 +1195,9 @@ class TopicController extends KunenaController
 
         $response = $http->post('https://api.stopforumspam.org/api', $data . '&json');
 
-        if ($response->code == '200') {
+        if ($response->getStatusCode() == '200') {
             // The query has worked
-            $result = json_decode($response->body);
+            $result = json_decode((string) $response->getBody());
 
             if ($result->success) {
                 if ($result->ip->appears) {

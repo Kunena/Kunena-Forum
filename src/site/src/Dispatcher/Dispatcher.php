@@ -87,6 +87,12 @@ class Dispatcher extends ComponentDispatcher
 
         $app   = Factory::getApplication();
         $input = $app->input;
+
+        // The titles of the feeds are in the language file of the views, as in 7.1.
+        if ($app->getDocument()->getType() === 'feed') {
+            KunenaFactory::loadLanguage('com_kunena.views');
+        }
+
         $input->set('limitstart', $input->getInt('limitstart', $input->getInt('start')));
         $view    = $input->getWord('func', $input->getWord('view', 'home'));
         $subview = $input->getWord('layout', 'default');

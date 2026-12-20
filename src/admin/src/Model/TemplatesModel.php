@@ -278,8 +278,9 @@ class TemplatesModel extends AdminModel
             return false;
         }
 
-        if ($response->code == '200') {
-            $xml = simplexml_load_string($response->body);
+        // The PSR-7 methods: Joomla 6 has no $code and $body any more.
+        if ($response->getStatusCode() == 200) {
+            $xml = simplexml_load_string((string) $response->getBody());
 
             if ($xml) {
                 foreach ($xml->templates as $template) {

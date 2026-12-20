@@ -1196,8 +1196,8 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
 
         $responseOauth = $http->post('https://api.ebay.com/identity/v1/oauth2/token', $data, $headersOauth);
 
-        if ($responseOauth->code == '200') {
-            $resp = json_decode($responseOauth->body);
+        if ($responseOauth->getStatusCode() == '200') {
+            $resp = json_decode((string) $responseOauth->getBody());
             $token = $resp->access_token;
 
             $headers = ['X-EBAY-API-IAF-TOKEN' => $token, 'X-EBAY-API-CALL-NAME' => 'GetSingleItem', 'X-EBAY-API-VERSION' => 1157];
@@ -1205,8 +1205,8 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
             $response = $http->get('https://open.api.ebay.com/shopping?callname=GetSingleItem&siteid=0&responseencoding=JSON&ItemID='
                 . $ItemID . '&trackingid=' . $config->ebayAffiliateId . '&trackingpartnercode=9', $headers, '10');
 
-            if ($response->code == '200') {
-                $responseItem = json_decode($response->body);
+            if ($response->getStatusCode() == '200') {
+                $responseItem = json_decode((string) $response->getBody());
 
                 if ($responseItem->Ack == 'Success') {
                     return $responseItem->Item;
@@ -1217,7 +1217,7 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
                 }
             }
         } else {
-            $respOauthError = json_decode($responseOauth->body);
+            $respOauthError = json_decode((string) $responseOauth->getBody());
 
             throw new Exception($respOauthError->error_description);
         }
@@ -2940,8 +2940,8 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
             $data     = "grant_type=client_credentials";
             $response = $http->post($url, $data, $headers, '10');
 
-            if ($response->code == 200) {
-                $this->token = json_decode($response->body)->access_token;
+            if ($response->getStatusCode() == 200) {
+                $this->token = json_decode((string) $response->getBody())->access_token;
             } else {
                 $tweet        = new stdClass();
                 $tweet->error = Text::_('COM_KUNENA_LIB_BBCODE_X_SOCIAL_COULD_NOT_GET_TOKEN');
@@ -2971,8 +2971,8 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
 
             $response = $http->get($url, $headers, '10');
 
-            if ($response->code == 200) {
-                $tweet_data = json_decode($response->body);
+            if ($response->getStatusCode() == 200) {
+                $tweet_data = json_decode((string) $response->getBody());
 
                 if ($uri->isSSL()) {
                     $tweet_data->user->profile_image_url = $tweet_data->user->profile_image_url_https;

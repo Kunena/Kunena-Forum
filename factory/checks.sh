@@ -64,6 +64,19 @@ trap 'kill "$psalm" 2>/dev/null || true' EXIT
 echo "== JavaScript (syntax and the tests of the editor)"
 npm run --silent test:js
 
+# ESLint is in node_modules/ of the main checkout: a worktree has none, and Node also looks in the folders above
+# .worktrees/. The rules are the branch's own; a branch older than them uses those of the main checkout.
+echo "== ESLint (mistakes in the JavaScript)"
+main="$(dirname "$FACTORY")"
+if [ ! -f "$main/node_modules/eslint/bin/eslint.js" ]; then
+  echo "checks.sh: ESLint is missing. Run npm install in $main." >&2
+  exit 1
+fi
+rules=.
+[ -f eslint.config.mjs ] || rules="$main"
+node "$main/node_modules/eslint/bin/eslint.js" . --max-warnings 0 --config "$rules/eslint.config.mjs" \
+  --suppressions-location "$rules/eslint-suppressions.json" --pass-on-unpruned-suppressions
+
 # The PHP files the branch changed.
 changed=()
 while IFS= read -r file; do

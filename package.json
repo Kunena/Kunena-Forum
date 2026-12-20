@@ -17,6 +17,7 @@
     "cypress:run": "cypress run --config-file cypress.config.js",
     "build:editor": "node editor/ckeditor5/build.mjs",
     "build:sceditor": "node editor/sceditor/build.mjs",
+    "lint:js": "eslint . --max-warnings 0 --pass-on-unpruned-suppressions",
     "test:js": "node --test \"tests/Js/**/*.test.mjs\""
   },
   "browserslist": [
@@ -24,9 +25,12 @@
     "not ie < 11"
   ],
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "ckeditor5": "49.3.1",
     "cypress": "^16.6.0",
     "esbuild": "0.28.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
     "joomla-cypress": "^2.0.0",
     "mailparser": "^3.15.5",
     "mysql2": "3.27.0",

@@ -1,0 +1,112 @@
+{
+  "src/media/kunena/core/js/upload.main.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "tests/System/integration/administrator/components/com_kunena/ban-joomla-block.cy.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "tests/System/integration/site/components/com_kunena/attachment-hidden-part.cy.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "tests/System/integration/site/components/com_kunena/attachment-lists.cy.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "tests/System/integration/site/components/com_kunena/ckeditor-code-verbatim.cy.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "tests/System/integration/site/components/com_kunena/debug-profiler-staff-only.cy.js": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "tests/System/integration/site/components/com_kunena/guest-private-part.cy.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "tests/System/integration/site/components/com_kunena/guest-same-text.cy.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "tests/System/integration/site/components/com_kunena/ignore-category-moderator.cy.js": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "tests/System/integration/site/components/com_kunena/index-pending-count.cy.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "tests/System/integration/site/components/com_kunena/message-attachments-card.cy.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "tests/System/integration/site/components/com_kunena/moderate-new-topic-subject.cy.js": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "tests/System/integration/site/components/com_kunena/posting-limits.cy.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "tests/System/integration/site/components/com_kunena/private-part-off-positions.cy.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "tests/System/integration/site/components/com_kunena/profile-signature-lines.cy.js": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "tests/System/integration/site/components/com_kunena/quickreply-bottom-subject.cy.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "tests/System/integration/site/components/com_kunena/search-clock-change.cy.js": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "tests/System/integration/site/components/com_kunena/search-teaser-merged.cy.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "tests/System/integration/site/components/com_kunena/topic-list-unread-badge.cy.js": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "tests/System/integration/site/components/com_kunena/topic-meta-hidden-attachment.cy.js": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "tests/System/integration/site/components/com_kunena/user-topics-no-redirect.cy.js": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "tests/System/integration/site/components/com_kunena/write-topics.cy.js": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  }
+}

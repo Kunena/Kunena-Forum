@@ -203,6 +203,25 @@ class ToolsControllerPostsToolsTest extends IntegrationTestCase implements DBTes
     }
 
     /**
+     * The log of the moderation keeps the address of each action: the clean-up left every one of them there.
+     */
+    public function testTheCleanUpOfTheAddressesCleansTheLogToo(): void
+    {
+        $old = time() - 40 * 86400;
+        $this->insertRow('#__kunena_messages', ['id' => 1, 'thread' => 1, 'catid' => 2, 'ip' => '192.0.2.1', 'time' => $old]);
+        $this->insertRows('#__kunena_logs', [
+            ['id' => 1, 'user_id' => 5, 'ip' => '192.0.2.1', 'time' => $old, 'operation' => 'x'],
+            ['id' => 2, 'user_id' => 5, 'ip' => '192.0.2.2', 'time' => time(), 'operation' => 'x'],
+        ]);
+
+        $messages = $this->runTool('cleanupIP', ['cleanup_ip_days' => '30']);
+
+        $this->assertSame([['COM_KUNENA_TOOLS_CLEANUP_IP_DONE', 'success'], ['COM_KUNENA_TOOLS_CLEANUP_IP_LOGS_DONE', 'success']], $messages);
+        // No address: NULL, or the empty text of the schema of the tests.
+        $this->assertSame([null, '192.0.2.2'], array_map(static fn ($ip) => $ip ?: null, array_column($this->fetchAll('SELECT ip FROM #__kunena_logs ORDER BY id'), 'ip')));
+    }
+
+    /**
      * Put a value in a static property of a class, and give back the value it had.
      */
     private function replace(string $class, string $name, mixed $value): mixed

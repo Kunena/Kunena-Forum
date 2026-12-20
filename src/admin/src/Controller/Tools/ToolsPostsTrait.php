@@ -306,6 +306,31 @@ trait ToolsPostsTrait
             $this->app->enqueueMessage(Text::_('COM_KUNENA_TOOLS_CLEANUP_IP_FAILED'), 'notice');
         }
 
+        // The log of the moderation keeps the address of each action (KunenaLog): the same range is cleaned there, it kept every
+        // address which the messages lost.
+        $query = $db->createQuery()
+            ->update($db->quoteName('#__kunena_logs'))
+            ->set('ip=NULL')
+            ->where($db->quoteName('ip') . ' IS NOT NULL');
+
+        if ($cleanupDays) {
+            $query->where($db->quoteName('time') . ' < ' . $cleanDate);
+        }
+
+        try {
+            $db->setQuery($query)->execute();
+        } catch (RuntimeException $e) {
+            $this->app->enqueueMessage($e->getMessage(), 'error');
+
+            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+
+            return;
+        }
+
+        if ($logsCount = $db->getAffectedRows()) {
+            $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_TOOLS_CLEANUP_IP_LOGS_DONE', $logsCount), 'success');
+        }
+
         $deleteIpUsers = $this->input->getBool('deleteIpUsers', 0);
 
         if ($deleteIpUsers) {

@@ -32,6 +32,7 @@ use Joomla\Event\DispatcherInterface;
 use Joomla\Input\Input;
 use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Access\KunenaAccess;
+use Kunena\Forum\Libraries\Cache\KunenaLayoutCache;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
@@ -356,5 +357,29 @@ class UserDeleteKarmaTest extends IntegrationTestCase implements DBTestInterface
             $this->fetchAll('SELECT postid, userid FROM #__kunena_thankyou ORDER BY postid')
         );
         $this->assertSame(1, (int) $this->fetchAll('SELECT thankyou FROM #__kunena_users WHERE userid = 7')[0]['thankyou']);
+    }
+
+    /**
+     * The copies of the widgets are emptied: the deleted user stayed the latest member of the statistics, and in who is online,
+     * until their time ended.
+     */
+    public function testTheCopiesOfTheWidgetsAreEmptied(): void
+    {
+        $cleared = new ReflectionProperty(KunenaLayoutCache::class, 'cleared');
+        $cleared->setValue(null, false);
+
+        $plugin = (new ReflectionClass(Kunena::class))->newInstanceWithoutConstructor();
+        $plugin->setDatabase($this->getDBDriver());
+
+        $event = $this->createStub(AfterDeleteEvent::class);
+        $event->method('getDeletingResult')->willReturn(true);
+        $event->method('getUser')->willReturn(['id' => self::USER]);
+
+        try {
+            $plugin->onUserAfterDelete($event);
+            $this->assertTrue($cleared->getValue());
+        } finally {
+            $cleared->setValue(null, false);
+        }
     }
 }

@@ -33,6 +33,7 @@ use Joomla\Event\SubscriberInterface;
 use Joomla\Http\Http;
 use Joomla\Registry\Registry;
 use Joomla\Utilities\IpHelper;
+use Kunena\Forum\Libraries\Cache\KunenaLayoutCache;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
@@ -365,6 +366,10 @@ class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
         foreach (glob(JPATH_ROOT . '/media/kunena/avatars/resized/size*/users/avatar' . $userid . '.*') ?: [] as $file) {
             @unlink($file);
         }
+
+        // The copies of the widgets: the deleted user stayed the latest member of the statistics, and in who is online, until
+        // their time ended (the rows are deleted here directly, not by the save or the delete of an object of the forum).
+        KunenaLayoutCache::clear();
     }
 
     /**

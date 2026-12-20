@@ -34,6 +34,7 @@ use Joomla\Database\DatabaseInterface;
 use Joomla\Database\Exception\ExecutionFailureException;
 use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Access\KunenaAccess;
+use Kunena\Forum\Libraries\Cache\KunenaLayoutCache;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Date\KunenaDate;
 use Kunena\Forum\Libraries\Error\KunenaError;
@@ -2337,6 +2338,12 @@ class KunenaUser
 
         $access = KunenaAccess::getInstance();
         $access->clearCache();
+
+        // The copies of the widgets show users (the latest member, who is online): emptied as by the save of the other objects of
+        // the forum (KunenaDatabaseObject), else a new name stayed in them until their time ended.
+        if ($result) {
+            KunenaLayoutCache::clear();
+        }
 
         // Set the id for the \Kunena\Forum\Libraries\User\KunenaUser object in case we created a new user.
         if ($result && $isnew) {

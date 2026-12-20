@@ -19,6 +19,7 @@ use Joomla\DI\Container;
 use Joomla\Event\Dispatcher;
 use Joomla\Event\DispatcherInterface;
 use Kunena\Forum\Libraries\Access\KunenaAccess;
+use Kunena\Forum\Libraries\Cache\KunenaLayoutCache;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Integration\KunenaAvatar;
 use Kunena\Forum\Libraries\User\KunenaUser;
@@ -167,6 +168,23 @@ class KunenaUserSaveBirthdateChoiceTest extends IntegrationTestCase implements D
     /**
      * Put a value in a static property of a class, and give back the value it had.
      */
+    /**
+     * The copies of the widgets (statistics: the latest member, who is online) are emptied by the save of a profile, as by the
+     * save of the other objects of the forum: a new name stayed in them until their time ended.
+     */
+    public function testTheSaveOfAProfileEmptiesTheCopiesOfTheWidgets(): void
+    {
+        $cleared = new ReflectionProperty(KunenaLayoutCache::class, 'cleared');
+        $cleared->setValue(null, false);
+
+        try {
+            $this->assertTrue((new KunenaUser(42))->save());
+            $this->assertTrue($cleared->getValue());
+        } finally {
+            $cleared->setValue(null, false);
+        }
+    }
+
     private function replace(string $class, string $name, mixed $value): mixed
     {
         $property = new ReflectionProperty($class, $name);

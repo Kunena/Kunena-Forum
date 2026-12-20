@@ -60,6 +60,7 @@ class ConfigDefinitionTest extends UnitTestCase
             'deezer player'              => ['autoEmbedDeezer', 'radio', '1'],
             'bluesky post'               => ['autoEmbedBluesky', 'radio', '1'],
             'user list from the start'   => ['userlistSearchFromStart', 'radio', '0'],
+            'birthdate of new users'     => ['defaultDisplayAgeBirthdate', 'list', '2'],
         ];
     }
 

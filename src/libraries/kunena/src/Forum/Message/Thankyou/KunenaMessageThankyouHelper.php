@@ -21,6 +21,7 @@ use Joomla\Database\Exception\ExecutionFailureException;
 use Kunena\Forum\Libraries\Error\KunenaError;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
+use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
 /**
@@ -392,12 +393,12 @@ abstract class KunenaMessageThankyouHelper
         $query    = $db->createQuery();
         $subquery = $db->createQuery();
 
-        $subquery->select($db->quoteName('t.targetuserid') . ' AS userid, COUNT(*) AS thankyou')
+        $subquery->select($db->quoteName('t.targetuserid') . ' AS userid, COUNT(*) AS thankyou, ' . KunenaUser::getDefaultBirthdateChoice() . ' AS displayAgeBirthdate')
             ->from($db->quoteName('#__kunena_thankyou', 't'))
             ->innerJoin($db->quoteName('#__users', 'u') . ' ON ' . $db->quoteName('u.id') . ' = ' . $db->quoteName('t.targetuserid'))
             ->group($db->quoteName('t.targetuserid'));
 
-        $query->insert($db->quoteName('#__kunena_users') . ' (userid, thankyou) ' . $subquery . ' ON DUPLICATE KEY UPDATE thankyou = VALUES(thankyou)');
+        $query->insert($db->quoteName('#__kunena_users') . ' (userid, thankyou, displayAgeBirthdate) ' . $subquery . ' ON DUPLICATE KEY UPDATE thankyou = VALUES(thankyou)');
         $db->setQuery($query);
 
         try {

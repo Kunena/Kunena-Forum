@@ -38,6 +38,7 @@ use Kunena\Forum\Libraries\Tools\KunenaUserExport;
 use Kunena\Forum\Libraries\Tools\KunenaUserMerge;
 use Kunena\Forum\Libraries\Tools\KunenaWarningsOverview;
 use Kunena\Forum\Libraries\User\KunenaAccountActionPolicy;
+use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Forum\Libraries\User\KunenaUserName;
 use RuntimeException;
@@ -89,6 +90,7 @@ trait ToolsUsersTrait
             $selectQuery = $db->createQuery();
             $selectQuery->select($db->quoteName('ju.id') . ' AS ' . $db->quoteName('userid'))
                 ->select('1 AS ' . $db->quoteName('showOnline'))
+                ->select(KunenaUser::getDefaultBirthdateChoice() . ' AS ' . $db->quoteName('displayAgeBirthdate'))
                 ->from($db->quoteName('#__users', 'ju'))
                 ->join('LEFT', $db->quoteName('#__kunena_users', 'ku') . ' ON ' . $db->quoteName('ku.userid') . '=' . $db->quoteName('ju.id'))
                 ->where($db->quoteName('ku.userid') . ' IS NULL');
@@ -96,7 +98,7 @@ trait ToolsUsersTrait
             // Create the INSERT query using the SELECT query
             $query = $db->createQuery();
             $query->insert($db->quoteName('#__kunena_users'))
-                ->columns([$db->quoteName('userid'), $db->quoteName('showOnline')])
+                ->columns([$db->quoteName('userid'), $db->quoteName('showOnline'), $db->quoteName('displayAgeBirthdate')])
                 ->values($selectQuery);
             $db->setQuery($query);
 

@@ -18,11 +18,13 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\User\User;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
+use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Plugin\Privacy\Kunena\Extension\Kunena;
 use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
 use ReflectionClass;
+use ReflectionProperty;
 
 /**
  * A request to remove the data of a user (the privacy tools of Joomla) removes the karma he gave and the karma he got, as it does
@@ -33,6 +35,8 @@ class RemoveDataKarmaTest extends IntegrationTestCase implements DBTestInterface
     use DBTestTrait;
 
     private ?Container $savedContainer = null;
+
+    private ?KunenaConfig $savedConfig = null;
 
     protected function setUp(): void
     {
@@ -52,12 +56,18 @@ class RemoveDataKarmaTest extends IntegrationTestCase implements DBTestInterface
 
         $this->savedContainer = Factory::$container;
         Factory::$container   = $container;
+
+        // The recount of the thank yous reads the choice for the birthdate of a new profile: a bare configuration.
+        $instance          = new ReflectionProperty(KunenaConfig::class, 'instance');
+        $this->savedConfig = $instance->getValue();
+        $instance->setValue(null, (new ReflectionClass(KunenaConfig::class))->newInstanceWithoutConstructor());
     }
 
     protected function tearDown(): void
     {
         if ($this->savedContainer !== null) {
             Factory::$container = $this->savedContainer;
+            (new ReflectionProperty(KunenaConfig::class, 'instance'))->setValue(null, $this->savedConfig);
         }
 
         parent::tearDown();

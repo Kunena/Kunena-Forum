@@ -902,6 +902,7 @@ abstract class KunenaUserHelper
         $selectQuery = $db->createQuery();
         $selectQuery->select($db->quoteName('user_id') . ' AS ' . $db->quoteName('userid'))
             ->select('SUM(' . $db->quoteName('posts') . ') AS ' . $db->quoteName('posts'))
+            ->select(KunenaUser::getDefaultBirthdateChoice() . ' AS ' . $db->quoteName('displayAgeBirthdate'))
             ->from($db->quoteName('#__kunena_user_topics'))
             ->group($db->quoteName('user_id'));
 
@@ -912,7 +913,7 @@ abstract class KunenaUserHelper
         // Create the INSERT query using the SELECT query
         $query = $db->createQuery();
         $query->insert($db->quoteName('#__kunena_users'))
-            ->columns([$db->quoteName('userid'), $db->quoteName('posts')])
+            ->columns([$db->quoteName('userid'), $db->quoteName('posts'), $db->quoteName('displayAgeBirthdate')])
             ->values($selectQuery);
 
         $query = (string) $query . ' ON DUPLICATE KEY UPDATE ' . $db->quoteName('posts') . '=VALUES(' . $db->quoteName('posts') . ')';

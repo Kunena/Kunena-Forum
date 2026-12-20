@@ -132,4 +132,25 @@ class KunenaSampleDataTest extends IntegrationTestCase implements DBTestInterfac
         $this->assertSame(0, (int) $this->fetchAll('SELECT COUNT(*) AS n FROM #__kunena_topics')[0]['n']);
         $this->assertSame(800, (int) $this->fetchAll('SELECT posts FROM #__kunena_users WHERE userid = 42')[0]['posts']);
     }
+
+    /**
+     * The profiles of the users who have none get the choice of the configuration for the birthdate, a profile keeps its own.
+     */
+    public function testTheAddedProfilesHaveTheBirthdateChoiceOfTheConfiguration(): void
+    {
+        (new ReflectionProperty(KunenaConfig::class, 'config'))->setValue(KunenaConfig::getInstance(), ['defaultDisplayAgeBirthdate' => '3']);
+
+        foreach ([42, 43] as $id) {
+            $this->insertRow('#__users', ['id' => $id, 'name' => "User $id", 'username' => "user$id", 'params' => '']);
+        }
+
+        $this->insertRow('#__kunena_users', ['userid' => 42, 'displayAgeBirthdate' => 1]);
+
+        KunenaSampleData::installSampleData();
+
+        $this->assertEquals(
+            [42 => 1, 43 => 3],
+            array_column($this->fetchAll('SELECT userid, displayAgeBirthdate FROM #__kunena_users WHERE userid IN (42, 43)'), 'displayAgeBirthdate', 'userid')
+        );
+    }
 }

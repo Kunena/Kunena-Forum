@@ -51,6 +51,7 @@ All the pages have the label `feature`. The number of the issue is the issue in 
 | [Follow User](features/follow-user.md) | Users |  | Follow another user: e-mail on new topics, a list of the latest topics and a marker in the lists. |
 | [Ignore User](features/ignore-user.md) | Users |  | Hide the messages, topics and e-mails of a user you do not want to read. |
 | [Three names for a user: username, real name and nickname](features/user-names.md) | Administrators, users |  | Show the username, the real name or a nickname, and let users choose. |
+| [The birthdate in the profile of new users](features/birthdate-display.md) | Administrators | [#10569](https://github.com/Kunena/Kunena-Forum/issues/10569) | Choose what the profile of a new user shows: the age, the birthdate, the birthday or nothing. |
 | [Badges for user groups and ranks](features/badges.md) | Administrators |  | Coloured labels next to the name of a user, for a Joomla user group or a Kunena rank. |
 | [Ranks linked to a Joomla user group](features/ranks-user-groups.md) | Administrators | [#8339](https://github.com/Kunena/Kunena-Forum/issues/8339) | A rank can be given to every member of a Joomla user group. |
 | [Change the rank of a user from his profile page](features/profile-rank-change.md) | Moderators, administrators | [#5380](https://github.com/Kunena/Kunena-Forum/issues/5380) | Give a special rank, or no rank, to a user from the rank entry of his profile. |

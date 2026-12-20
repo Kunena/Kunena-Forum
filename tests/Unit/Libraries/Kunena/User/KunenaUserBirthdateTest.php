@@ -21,6 +21,7 @@ use Joomla\DI\Container;
 use Joomla\Event\Dispatcher;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Integration\KunenaAvatar;
+use Kunena\Forum\Libraries\Tables\KunenaUsers;
 use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Tests\Unit\Support\Files;
@@ -189,6 +190,66 @@ class KunenaUserBirthdateTest extends UnitTestCase
         $future = $this->member(0, gmdate('Y-m-d', strtotime('+2 years')));
         $this->assertFalse($future->hasBirthdate());
         $this->assertSame('', $future->getBirthdateDisplay());
+    }
+
+    /**
+     * The option of the configuration for new users.
+     */
+    private function option(array $config): void
+    {
+        (new ReflectionProperty(KunenaConfig::class, 'instance'))->setValue(null, self::bare(KunenaConfig::class, ['config' => $config]));
+    }
+
+    /**
+     * @return  array<string,array{array,int}>
+     */
+    public static function options(): array
+    {
+        $cases = ['no option' => [[], 2]];
+
+        foreach ([0, 1, 2, 3] as $choice) {
+            $cases["number $choice"] = [['defaultDisplayAgeBirthdate' => $choice], $choice];
+            $cases["text $choice"]   = [['defaultDisplayAgeBirthdate' => (string) $choice], $choice];
+        }
+
+        foreach (['', 'abc', 7, -1, null] as $wrong) {
+            $cases['wrong ' . var_export($wrong, true)] = [['defaultDisplayAgeBirthdate' => $wrong], 2];
+        }
+
+        return $cases;
+    }
+
+    #[DataProvider('options')]
+    public function testANewProfileGetsTheChoiceOfTheConfiguration(array $config, int $expected): void
+    {
+        $this->option($config);
+
+        $this->assertSame($expected, KunenaUser::getDefaultBirthdateChoice());
+    }
+
+    /**
+     * A user who is loaded, with a profile (its stored choice) or without one.
+     */
+    private function load(bool $exists, ?int $stored): KunenaUser
+    {
+        $table = $this->createStub(KunenaUsers::class);
+        $table->method('load')->willReturn($exists);
+        $table->method('getProperties')->willReturn(['userid' => 5, 'displayAgeBirthdate' => $stored]);
+
+        $user = $this->getStubBuilder(KunenaUser::class)->disableOriginalConstructor()->onlyMethods(['getTable'])->getStub();
+        $user->method('getTable')->willReturn($table);
+
+        $this->assertSame($exists, $user->load(5));
+
+        return $user;
+    }
+
+    public function testALoadedUserWithoutAProfileHasTheChoiceOfTheConfiguration(): void
+    {
+        $this->option(['defaultDisplayAgeBirthdate' => '3']);
+
+        $this->assertSame(3, $this->load(false, null)->displayAgeBirthdate);
+        $this->assertSame(1, $this->load(true, 1)->displayAgeBirthdate, 'A profile keeps its stored choice.');
     }
 
     public function testTheBirthdateDoesNotLookAtTheVisitor(): void

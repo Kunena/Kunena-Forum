@@ -23,7 +23,7 @@ use Kunena\Tests\Integration\IntegrationTestCase;
 /**
  * The place of messages of several topics and states, looked up together (the search results, the tabs of a profile): a topic with
  * three messages or more in the lookup (the topic 1) is read once for all of them, the messages of the other topics (the topic 2) are
- * looked up in one query. Each message counts the messages of each state before and after it.
+ * looked up together, from the nearer side of each message. Each message counts the messages of each state before and after it.
  */
 class KunenaMessageHelperLocationTest extends IntegrationTestCase implements DBTestInterface
 {
@@ -107,12 +107,27 @@ class KunenaMessageHelperLocationTest extends IntegrationTestCase implements DBT
 
         KunenaMessageHelper::loadLocation([31, 32, 41, 42, 51, 52]);
 
-        // The messages, and their places: not one more query for each topic.
-        $this->assertSame(2, $db->getCount() - $before);
+        // The messages, the number of the messages of the topics, and the places: not one more query for each topic.
+        $this->assertSame(3, $db->getCount() - $before);
 
         foreach ([31 => 0, 32 => 1, 41 => 0, 42 => 1, 51 => 0, 52 => 1] as $id => $place) {
             $this->assertSame($place, KunenaMessageHelper::getLocation($id, 'asc', [0 => 0]));
         }
+    }
+
+    public function testTwoMessagesOfATopicCountTheNearerSideOfEachState(): void
+    {
+        // The topic 1 looked up with two messages (as a list of topics does): the message 2 is counted from the start of the topic, the
+        // message 4 from its end, and both have the places they have when the topic is read for three messages.
+        KunenaMessageHelper::cleanup();
+        KunenaMessageHelper::loadLocation([2, 4]);
+
+        $this->assertSame(2, KunenaMessageHelper::getLocation(2, 'asc', [0 => 0, 1 => 1, 2 => 2]));
+        $this->assertSame(2, KunenaMessageHelper::getLocation(2, 'desc', [0 => 0, 1 => 1, 2 => 2]));
+        $this->assertSame(1, KunenaMessageHelper::getLocation(2, 'asc', [0 => 0]));
+        $this->assertSame(2, KunenaMessageHelper::getLocation(4, 'asc', [0 => 0]));
+        $this->assertSame(4, KunenaMessageHelper::getLocation(4, 'asc', [0 => 0, 1 => 1, 2 => 2]));
+        $this->assertSame(0, KunenaMessageHelper::getLocation(4, 'desc', [0 => 0, 1 => 1, 2 => 2]));
     }
 
     public function testTheMessagesOfAnotherTopicAreNotCounted(): void

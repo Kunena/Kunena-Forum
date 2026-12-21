@@ -206,6 +206,22 @@ class KunenaTopicSplitPollTest extends IntegrationTestCase implements DBTestInte
         $this->assertSame(4, (int) $this->fetchAll('SELECT poll_id FROM #__kunena_topics WHERE id = ' . self::TARGET)[0]['poll_id']);
     }
 
+    /**
+     * A sticky topic moved with a shadow: the topic stays sticky in its new category, the shadow ("Moved: ...") is no sticky topic. It
+     * kept the ordering of the topic and stayed pinned at the top of the old category.
+     */
+    public function testTheShadowOfAStickyTopicIsNotSticky(): void
+    {
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_topics SET ordering = 1 WHERE id = ' . self::TARGET)->execute();
+
+        $new = KunenaTopicHelper::get(self::TARGET)->move(KunenaCategoryHelper::get(self::OTHER_CATEGORY), false, true);
+
+        $this->assertSame(
+            [self::TARGET => 0, (int) $new->id => 1],
+            array_map('intval', array_column($this->fetchAll('SELECT id, ordering FROM #__kunena_topics WHERE id IN (' . self::TARGET . ', ' . (int) $new->id . ')'), 'ordering', 'id'))
+        );
+    }
+
     public function testTheMessagesOfASplitAreIndexedAgainWithTheirNewCategory(): void
     {
         $saved = [];

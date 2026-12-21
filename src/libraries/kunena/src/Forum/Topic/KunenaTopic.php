@@ -2212,6 +2212,8 @@ class KunenaTopic extends KunenaDatabaseObject
         if (!$ids && $target != $this) {
             // Leave shadow from old topic
             $this->moved_id = $target->id;
+            // The topic (the target) stays sticky, its shadow not: it kept the ordering and stayed pinned at the top of the old category.
+            $this->ordering = 0;
 
             if (!$shadow) {
                 // Mark shadow topic as deleted

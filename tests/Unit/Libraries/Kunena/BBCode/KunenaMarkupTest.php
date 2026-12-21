@@ -43,6 +43,28 @@ class KunenaMarkupTest extends UnitTestCase
     }
 
     /**
+     * An address in bold or italic text took the marks which close the text: they were in the link, and the text was not bold.
+     */
+    public static function markedAddresses(): array
+    {
+        return [
+            'bold'                      => ['**https://e.com/a**', '[b]https://e.com/a[/b]'],
+            'bold, at the end'          => ['**see https://e.com/a**.', '[b]see https://e.com/a[/b].'],
+            'italic'                    => ['*https://e.com/a*', '[i]https://e.com/a[/i]'],
+            'italic with underscores'   => ['_https://e.com/a_b_', '[i]https://e.com/a_b[/i]'],
+            'struck'                    => ['~~https://e.com/a~~', '[s]https://e.com/a[/s]'],
+            'marks in the address stay' => ['https://e.com/a_b_*c*d ok', 'https://e.com/a_b_*c*d ok'],
+            'an underscore at the end'  => ['https://e.com/Foo_ ok', 'https://e.com/Foo_ ok'],
+        ];
+    }
+
+    #[DataProvider('markedAddresses')]
+    public function testTheMarksAroundAnAddressAreNotInIt(string $text, string $expected): void
+    {
+        $this->assertSame($expected, KunenaMarkup::toBBCode($text, true, false));
+    }
+
+    /**
      * The name of a user is no Markdown: a quote of "_john_" had a tag in its name.
      */
     public static function names(): array

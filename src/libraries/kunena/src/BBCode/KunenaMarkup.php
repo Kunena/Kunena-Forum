@@ -46,6 +46,25 @@ final class KunenaMarkup
     private array $store = [];
 
     /**
+     * The marks of Markdown at the end of an address (* and ~~), with the end of the sentence behind them. An underscore can be the
+     * end of an address and stays in it.
+     *
+     * @param   string  $url  The address as it is in the text.
+     *
+     * @return  string  The marks, or an empty text.
+     *
+     * @since   Kunena 8.0
+     */
+    private function closingMarks(string $url): string
+    {
+        $address = rtrim($url, '*~.,;:!?)');
+        $end     = substr($url, \strlen($address));
+
+        // What comes before the first mark (a full stop, a bracket) belongs to the address, as without marks.
+        return preg_match('/(?:\*|~~).*$/s', $end, $m) ? $m[0] : '';
+    }
+
+    /**
      * Code with the text of the code as a verbatim BBCode block.
      *
      * @param   string  $code      The code.
@@ -96,7 +115,16 @@ final class KunenaMarkup
         // such a word ([quote me](https://...)) is no tag.
         $text = (string) preg_replace_callback('~\[(?:quote|spoiler)[=\s][^\]\n]*\](?!\()~i', fn (array $m): string => $this->stash($m[0]), $text);
 
-        $text = (string) preg_replace_callback('~(?<![(<])\bhttps?://[^\s<>\[\]"]+~i', fn (array $m): string => $this->stash($m[0]), $text);
+        // The marks behind an address close the bold or struck text around it (**https://...**): they are no part of the address.
+        $text = (string) preg_replace_callback(
+            '~(?<![(<])\bhttps?://[^\s<>\[\]"]+~i',
+            function (array $m): string {
+                $marks = $this->closingMarks($m[0]);
+
+                return $this->stash(substr($m[0], 0, \strlen($m[0]) - \strlen($marks))) . $marks;
+            },
+            $text
+        );
 
         if ($markdown) {
             $text = $this->markdown($text);

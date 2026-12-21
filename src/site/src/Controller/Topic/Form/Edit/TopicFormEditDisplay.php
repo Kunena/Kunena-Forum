@@ -152,7 +152,8 @@ class TopicFormEditDisplay extends KunenaControllerDisplay
                 $arrayanynomousbox[$category->id] = $category->postAnonymous;
             }
 
-            if ($this->config->pollEnabled) {
+            // The button of the poll for the first post only: the poll of a reply is not saved (TopicController::edit()).
+            if ($this->config->pollEnabled && (int) $this->topic->first_post_id === (int) $this->message->id) {
                 if (!$category->isSection() && $category->allowPolls) {
                     $arraypollcatid[$category->id] = 1;
                 }

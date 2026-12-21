@@ -1107,7 +1107,10 @@ class TopicController extends KunenaController
             $usertopic->save();
         }
 
-        $poll_title = $fields['poll_title'];
+        // The poll of the topic is changed with its first post only. The edit form of a reply had the button of the poll too, with an
+        // empty dialog: its OK button sent an empty title, which removed the poll of the topic, and a filled dialog replaced the poll
+        // and its votes.
+        $poll_title = (int) $topic->first_post_id === (int) $message->id ? $fields['poll_title'] : null;
 
         if ($poll_title !== null) {
             // Save changes into poll. Without the options whose text is empty: a poll whose options were all emptied was kept with

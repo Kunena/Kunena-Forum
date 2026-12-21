@@ -133,6 +133,31 @@ describe('Kunena polls: who may change the poll of a topic', () => {
     });
   });
 
+  // The poll is changed with the first post only. The edit form of a reply had the button of the poll too, with an empty dialog: a
+  // moderator who pressed its OK button removed the poll of the topic (an empty title asks to remove it), and the owner of the topic
+  // who filled it replaced the poll and its votes.
+  it('keeps the poll when a moderator edits a reply with the empty dialog of the poll', () => {
+    cy.doFrontendLogin(Cypress.expose('username'), Cypress.expose('password'), false);
+    edit(ids.reply, { poll_title: '', poll_time_to_live: '' });
+    cy.task('queryDB', `SELECT message FROM #__kunena_messages_text WHERE mesid = ${ids.reply}`).then((rows) => {
+      expect(rows[0].message, 'the reply itself is saved').to.eq('The text of the reply, changed.');
+    });
+    pollOf().then((poll) => {
+      expect(poll, 'the poll of the topic').to.not.equal(undefined);
+      expect(poll.options, 'the options of the poll').to.eq('Yes,No');
+    });
+  });
+
+  it('keeps the poll when the owner of the topic edits his reply with the fields of a poll', () => {
+    ownTopic();
+    cy.doFrontendLogin(user.name, user.password, false);
+    edit(ids.reply);
+    pollOf().then((poll) => {
+      expect(poll.title, 'the title of the poll').to.eq('The poll of the owner');
+      expect(poll.options, 'the options of the poll').to.eq('Yes,No');
+    });
+  });
+
   it('lets the owner of the topic change his poll, also its title', () => {
     // The user is the owner of the topic now.
     ownTopic();

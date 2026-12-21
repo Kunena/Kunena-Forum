@@ -68,7 +68,10 @@ trait BBCodeFilesTrait
 
         if ($bbcode->parent instanceof KunenaMessage) {
             $attachments = $bbcode->parent->getAttachments();
-        } elseif (\is_object($bbcode->parent) && isset($bbcode->parent->attachments)) {
+        } elseif (\is_object($bbcode->parent) && isset($bbcode->parent->attachments) && \is_array($bbcode->parent->attachments)) {
+            // A list only: the private part of a message is shown with the private message as its parent, whose attachments are
+            // the number of its files (a column). An empty tag took the first file of that number, a TypeError, and the message
+            // was an error for its readers.
             $attachments = &$bbcode->parent->attachments;
         }
 

@@ -66,7 +66,7 @@ class KunenaBBCodeAttachmentGuestTest extends UnitTestCase
         }
     }
 
-    private function show(string $tag, string $content, bool $guest, int $images, int $files, array $attachments = []): string
+    private function show(string $tag, string $content, bool $guest, int $images, int $files, array|int $attachments = []): string
     {
         $config = self::bare(KunenaConfig::class, ['config' => ['showImgForGuest' => $images, 'showFileForGuest' => $files, 'template' => 'aurelia', 'debug' => 0]]);
         (new ReflectionProperty(KunenaConfig::class, 'instance'))->setValue(null, $config);
@@ -134,5 +134,16 @@ class KunenaBBCodeAttachmentGuestTest extends UnitTestCase
         $this->assertSame('name.pdf', $this->show('6', 'name.pdf', false, 0, 0));
         $this->assertSame('name.pdf', $this->show('6', 'name.pdf', true, 0, 1));
         $this->assertSame('name.png', $this->show('5', 'name.png', true, 1, 0));
+    }
+
+    /**
+     * The text of a private part is shown with the private message as its parent, whose attachments are a number (the column of the
+     * count), not a list: an empty tag took the first file of that number, a TypeError, and the message was an error for its readers.
+     * Without a list the tag gives nothing, as in a message without files.
+     */
+    public function testATagInAPrivatePartWithoutAList(): void
+    {
+        $this->assertSame('', $this->show('', '', false, 1, 1, 2));
+        $this->assertSame('', $this->show('', 'name.pdf', false, 1, 1, 2));
     }
 }

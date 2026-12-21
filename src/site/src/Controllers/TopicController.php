@@ -1026,7 +1026,8 @@ class TopicController extends KunenaController
         }
 
         // Make sure that message has visible content (text, images or objects) to be shown.
-        $text = KunenaParser::parseBBCode($message->message);
+        $html = KunenaParser::parseBBCode($message->message);
+        $text = $html;
 
         if (!preg_match('!(<img |<object |<iframe )!', $text)) {
             $text = trim(OutputFilter::cleanText($text));
@@ -1045,7 +1046,9 @@ class TopicController extends KunenaController
             }
         }
 
-        $maxlinks = $this->checkMaxLinks($text, $topic);
+        // In the HTML: the plain text leaves out the address of a link with formatted text ([url=...][b]...[/b][/url]), and any number
+        // of such links passed.
+        $maxlinks = $this->checkMaxLinks($html, $topic);
 
         if (!$maxlinks) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_TOPIC_SPAM_LINK_PROTECTION'), 'error');
@@ -1659,7 +1662,8 @@ class TopicController extends KunenaController
         }
 
         // If user removed all the text and message doesn't contain images or objects, delete the message instead.
-        $text = KunenaParser::parseBBCode($message->message);
+        $html = KunenaParser::parseBBCode($message->message);
+        $text = $html;
 
         if (!preg_match('!(<img |<object |<iframe )!', $text)) {
             $text = trim(OutputFilter::cleanText($text));
@@ -1693,7 +1697,9 @@ class TopicController extends KunenaController
             }
         }
 
-        $maxlinks = $this->checkMaxLinks($text, $topic);
+        // In the HTML: the plain text leaves out the address of a link with formatted text ([url=...][b]...[/b][/url]), and any number
+        // of such links passed.
+        $maxlinks = $this->checkMaxLinks($html, $topic);
 
         if (!$maxlinks) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_TOPIC_SPAM_LINK_PROTECTION'), 'error');

@@ -164,4 +164,33 @@ class ForumRulesTest extends TestCase
             $this->assertStringContainsString("authorise('core.admin', 'com_kunena')", substr($code, strpos($code, "public function {$method}("), 900), $method);
         }
     }
+
+    /**
+     * The links with formatted text count too: the plain text of the message leaves out their addresses.
+     */
+    public function testTheLinksAreCountedInTheHtml(): void
+    {
+        $source = $this->source('site/src/Controllers/TopicController.php');
+
+        $this->assertSame(2, substr_count($source, '$this->checkMaxLinks($html, $topic)'));
+        $this->assertSame(2, substr_count($source, '$html = KunenaParser::parseBBCode($message->message);'));
+        $this->assertStringNotContainsString('checkMaxLinks($text, $topic);', $source);
+    }
+
+    /**
+     * A message shows 10 articles, and none in a mail: before anything of an article is read.
+     */
+    public function testTheArticlesOfAMessage(): void
+    {
+        $source = $this->source('libraries/kunena/src/BBCode/KunenaBBCode.php');
+        $start  = (int) strpos($source, 'function DoArticle(');
+        $read   = strpos($source, '#__content', $start);
+        $mail   = strpos($source, '!empty($bbcode->context)', $start);
+        $cap    = strpos($source, '++$bbcode->articles > KunenaBBCode::MAX_ARTICLES', $start);
+
+        $this->assertIsInt($cap);
+        $this->assertLessThan($read, $cap);
+        $this->assertLessThan($cap, $mail);
+        $this->assertMatchesRegularExpression('/public function parse\(\$string\)\s*\{\s*\$this->articles = 0;/', $source);
+    }
 }

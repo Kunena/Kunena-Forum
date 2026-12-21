@@ -136,6 +136,21 @@ class KunenaMarkupTest extends UnitTestCase
         $this->assertSame($expected, KunenaMarkup::toBBCode($text, true, false));
     }
 
+    /**
+     * The parts of a table (thead, tbody, tfoot), which every editor writes, were shown as text in the table.
+     */
+    public function testThePartsOfAnHtmlTableAreNotShown(): void
+    {
+        $this->assertSame(
+            '[table][tr][th]a[/th][/tr][tr][td]b[/td][/tr][tr][td]c[/td][/tr][/table]',
+            KunenaMarkup::toBBCode(
+                '<table><thead class="x"><tr><th>a</th></tr></thead><tbody><tr><td>b</td></tr></tbody><tfoot><tr><td>c</td></tr></tfoot></table>',
+                false,
+                true
+            )
+        );
+    }
+
     public function testTheTextStaysWhenBothConversionsAreOff(): void
     {
         $this->assertSame('**not converted**', KunenaMarkup::toBBCode('**not converted**', false, false));

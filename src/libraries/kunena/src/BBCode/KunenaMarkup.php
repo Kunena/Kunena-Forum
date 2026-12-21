@@ -228,6 +228,9 @@ final class KunenaMarkup
             $text = (string) preg_replace('~</' . $tag . '\s*>~i', '[/' . $bbcode . ']', $text);
         }
 
+        // The parts of a table have no tag in BBCode: they were shown as text.
+        $text = (string) preg_replace('~</?(?:thead|tbody|tfoot)(?:\s[^<>]*)?>~i', '', $text);
+
         // Paragraphs and line breaks.
         $text = (string) preg_replace('~</p\s*>~i', "\n\n", $text);
         $text = (string) preg_replace('~<p(?:\s[^<>]*)?>~i', '', $text);

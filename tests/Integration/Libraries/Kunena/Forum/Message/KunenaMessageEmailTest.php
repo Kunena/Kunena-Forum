@@ -614,4 +614,34 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
         $this->assertSame([self::MENTIONED => true, 44 => false], $marks);
         $this->assertSame([44], array_map('intval', $sent), 'Only the topic subscription of the topic subscriber is marked as sent.');
     }
+
+    /**
+     * A topic subscriber who gets the first new post only is told once also when the e-mails go through the queue (as they do after
+     * a post): his subscription was marked as sent only when the task sent the e-mail, so each reply before the task ran was queued
+     * for him again, and he got one e-mail for each, every one saying that no more would follow.
+     */
+    public function testTheQueueMarksTheSubscriptionOfTheFirstPostAsSent(): void
+    {
+        $this->seed('A reply');
+        $this->option('allowSubscriptions', 1);
+        $this->option('sendEmails', 1);
+        $this->option('digestEmails', 0);
+        $this->option('categorySubscriptions', 'topic');
+        $this->option('topicSubscriptions', 'first');
+        $this->option('mailModerators', -1);
+        $this->option('mailAdministrators', -1);
+        $this->option('emailVisibleAddress', 'forum@forum.example');
+        DBTestHelper::markDirty('#__kunena_notifications_mailsqueue');
+        $this->insertRow('#__kunena_user_topics', ['user_id' => 44, 'topic_id' => self::TOPIC, 'category_id' => self::CATEGORY, 'subscribed' => 1]);
+
+        $access = $this->createStub(KunenaAccess::class);
+        $access->method('getSubscribers')->willReturn([(object) ['id' => 44, 'email' => 'user44@forum.example', 'subscription' => 1, 'moderator' => 0, 'admin' => 0]]);
+        $access->method('loadSubscribers')->willReturn([]);
+        $this->replace(KunenaAccess::class, 'instance', $access);
+
+        $this->assertTrue(KunenaMessageHelper::get(self::REPLY)->processNotification());
+
+        $this->assertSame(1, (int) $this->fetchAll('SELECT COUNT(*) AS n FROM #__kunena_notifications_mailsqueue')[0]['n']);
+        $this->assertSame([['subscribed' => 2]], $this->fetchAll('SELECT subscribed FROM #__kunena_user_topics WHERE user_id = 44'));
+    }
 }

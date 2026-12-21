@@ -874,6 +874,14 @@ trait MessageNotificationTrait
             $this->_db->execute();
         } catch (ExecutionFailureException $e) {
             KunenaError::displayDatabaseError($e);
+
+            return true;
+        }
+
+        // The topic subscribers of the first new post are told by this e-mail: marked now, not when the task sends it, or each reply
+        // before the task ran was queued for them again (one e-mail for each, every one saying that no more would follow).
+        if ($once && $sentusers) {
+            $this->markFirstPostSent($sentusers);
         }
 
         return true;
@@ -1206,23 +1214,38 @@ trait MessageNotificationTrait
 
         // Update subscriptions.
         if ($success && $once && $sentusers) {
-            $sentusers = implode(',', $sentusers);
-            $query     = $this->_db->createQuery()
-                ->update('#__kunena_user_topics')
-                ->set('subscribed=2')
-                ->where("topic_id={$this->thread}")
-                ->where("user_id IN ({$sentusers})")
-                ->where('subscribed=1');
-
-            $this->_db->setQuery($query);
-
-            try {
-                $this->_db->execute();
-            } catch (ExecutionFailureException $e) {
-                throw new Exception($e->getMessage());
-            }
+            $this->markFirstPostSent($sentusers);
         }
 
         return $success;
+    }
+
+    /**
+     * The topic subscribers who get the first new post only are marked as told: no e-mail until they read the topic again.
+     *
+     * @param   array  $sentusers  The ids of the users.
+     *
+     * @return  void
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    protected function markFirstPostSent(array $sentusers): void
+    {
+        $sentusers = implode(',', array_map('intval', $sentusers));
+        $query     = $this->_db->createQuery()
+            ->update('#__kunena_user_topics')
+            ->set('subscribed=2')
+            ->where('topic_id=' . (int) $this->thread)
+            ->where("user_id IN ({$sentusers})")
+            ->where('subscribed=1');
+
+        $this->_db->setQuery($query);
+
+        try {
+            $this->_db->execute();
+        } catch (ExecutionFailureException $e) {
+            throw new Exception($e->getMessage());
+        }
     }
 }

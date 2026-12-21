@@ -961,7 +961,9 @@ class KunenaTopic extends KunenaDatabaseObject
             // A topic which was shown (not one of the trash, which its category counts no more) leaves the counters of its
             // category: the topics, the posts and the last post. They kept the deleted topic: the category still counted it and
             // named it its last topic, a link to a page which is gone.
-            if ((int) $this->hold === KunenaForum::PUBLISHED) {
+            // The stored state counts too: the permanent delete of the last message of a topic marks it deleted first (update(), no
+            // visible post), and the category kept the topic, its post and its last post.
+            if ((int) $this->hold === KunenaForum::PUBLISHED || (int) $this->_hold === KunenaForum::PUBLISHED) {
                 KunenaCategoryHelper::recountBatch([(int) $this->category_id]);
             }
 

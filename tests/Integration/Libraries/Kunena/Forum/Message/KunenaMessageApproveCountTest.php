@@ -327,6 +327,27 @@ class KunenaMessageApproveCountTest extends IntegrationTestCase implements DBTes
     }
 
     /**
+     * The permanent delete of the only message of a published topic deletes the topic and takes it out of the counters of its
+     * category. The topic was marked deleted (no visible post) before it was deleted, so it was taken for one of the trash which the
+     * category counts no more: the category kept the topic, its post and its last post (a link to a page which is gone).
+     */
+    public function testThePermanentDeleteOfTheOnlyMessageTakesTheTopicOutOfItsCategory(): void
+    {
+        $this->seed(KunenaForum::PUBLISHED, 1, 1, 1, [[10, 0, KunenaForum::PUBLISHED, 1000]]);
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_categories SET last_topic_id = ' . self::TOPIC . ', last_post_id = 10, last_post_time = 1000 WHERE id = ' . self::CATEGORY)->execute();
+        $this->insertRow('#__kunena_user_topics', ['user_id' => self::AUTHOR, 'topic_id' => self::TOPIC, 'category_id' => self::CATEGORY, 'posts' => 1, 'last_post_id' => 10, 'owner' => 1]);
+        DBTestHelper::markDirty('#__kunena_messages_text');
+
+        $this->assertTrue(KunenaMessageHelper::get(10)->delete());
+
+        $this->assertSame([], $this->fetchAll('SELECT id FROM #__kunena_topics'), 'The topic is deleted.');
+        $this->assertEquals(
+            [['numTopics' => 0, 'numPosts' => 0, 'last_topic_id' => 0, 'last_post_id' => 0]],
+            $this->fetchAll('SELECT numTopics, numPosts, last_topic_id, last_post_id FROM #__kunena_categories WHERE id = ' . self::CATEGORY)
+        );
+    }
+
+    /**
      * The flood limit is for the posts of the users: a message which the forum writes for them, as the report of a post (the plugin
      * of the reports), skips it. A report which came after a post of the reporter was refused: he was not counted for the hold of
      * the reported post, and no topic of the report was made.

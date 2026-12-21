@@ -137,6 +137,38 @@ class KunenaImageOptimizerNameTest extends IntegrationTestCase implements DBTest
     }
 
     /**
+     * A photo taken upright (the camera stores it lying, with its orientation) is made as large as the limits allow: the size was
+     * worked out for the lying picture and the upright one put into it, so it was smaller than the limits (75 x 56 for 100 x 100).
+     */
+    public function testAnUprightPhotoIsAsLargeAsTheLimits(): void
+    {
+        if (!\function_exists('exif_read_data')) {
+            $this->markTestSkipped('PHP has no exif.');
+        }
+
+        $path  = JPATH_ROOT . '/' . $this->folder . '/upright.jpg';
+        $image = imagecreatetruecolor(400, 300);
+        imagefilledrectangle($image, 0, 0, 200, 150, imagecolorallocate($image, 200, 30, 30));
+        ob_start();
+        imagejpeg($image, null, 95);
+        $jpeg = (string) ob_get_clean();
+
+        // An EXIF block with one entry: Orientation (0x0112) = 6, turned a quarter.
+        $tiff = "II*\0" . pack('V', 8) . pack('v', 1) . pack('vvVV', 0x0112, 3, 1, 6) . pack('V', 0);
+        $exif = "Exif\0\0" . $tiff;
+        file_put_contents($path, substr($jpeg, 0, 2) . "\xFF\xE1" . pack('n', \strlen($exif) + 2) . $exif . substr($jpeg, 2));
+        $this->assertSame(6, exif_read_data($path)['Orientation'] ?? null);
+
+        $this->insertRow('#__kunena_attachments', [
+            'id' => 4, 'mesid' => 13, 'userid' => 42, 'folder' => $this->folder, 'filetype' => 'image/jpeg', 'filename' => 'upright.jpg',
+            'filename_real' => 'upright.jpg', 'size' => (int) filesize($path), 'hash' => '',
+        ]);
+
+        $this->assertSame(1, KunenaImageOptimizer::optimizeOnSite([4], false)['done']);
+        $this->assertSame([75, 100], \array_slice(getimagesize($path), 0, 2));
+    }
+
+    /**
      * The copies of an image which gets a new name (its WebP) go with the old file: the thumbnail and the raw copy kept the old name,
      * so the thumbnail was not found any more (the full image was shown instead) and the raw copy stayed at its address.
      */

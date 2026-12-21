@@ -220,8 +220,12 @@ class KunenaImageOptimizer
                     @$image->correctImageOrientation();
                 }
 
-                if ($row['newWidth'] < $row['width']) {
-                    $image->resize($row['newWidth'], $row['newHeight'], false, KunenaImage::SCALE_INSIDE);
+                // The size of the picture as it is now: a photo taken upright is stored lying, so the size of the list is the one of
+                // the lying picture, and the upright one put into it was smaller than the limits.
+                [$newWidth, $newHeight] = self::fit($image->getWidth(), $image->getHeight(), $found['maxWidth'], $found['maxHeight']);
+
+                if ($newWidth < $image->getWidth()) {
+                    $image->resize($newWidth, $newHeight, false, KunenaImage::SCALE_INSIDE);
                 }
 
                 $saved = $image->toFile($temp, $toType, ['quality' => $toType === IMAGETYPE_PNG ? 9 : self::QUALITY]);

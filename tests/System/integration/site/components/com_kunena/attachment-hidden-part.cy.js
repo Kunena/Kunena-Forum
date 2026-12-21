@@ -1,5 +1,6 @@
 // A file which is put into [hide] or [confidential] is shown only in that part of the post. Its address (view=attachment&id=N, the numbers
-// follow each other) gave it to everybody who may read the post. It is for who may see the part.
+// follow each other) gave it to everybody who may read the post. It is for who may see the part. [private] too, which the page shows to
+// nobody: its file was given to every reader.
 describe('Kunena attachments: a file in a hidden part of a post', () => {
   const base = '/index.php?option=com_kunena';
   const stamp = Date.now();
@@ -69,6 +70,7 @@ describe('Kunena attachments: a file in a hidden part of a post', () => {
     addFile('open', 'A text FILE');
     addFile('hide', 'A text [hide]FILE[/hide]');
     addFile('conf', 'A text [confidential]FILE[/confidential]');
+    addFile('priv', 'A text [private]FILE[/private]');
   });
 
   afterEach(() => {
@@ -81,11 +83,14 @@ describe('Kunena attachments: a file in a hidden part of a post', () => {
     given('open').should('eq', true);
     given('hide').should('eq', false);
     given('conf').should('eq', false);
+    given('priv').should('eq', false);
     cy.doFrontendLogin('ci-user', 'ci-user-17082005-x', false);
     given('hide').should('eq', true);
     given('conf').should('eq', false);
+    given('priv').should('eq', false);
     cy.clearCookies();
     cy.doFrontendLogin(Cypress.expose('username'), Cypress.expose('password'), false);
     given('conf').should('eq', true);
+    given('priv').should('eq', true);
   });
 });

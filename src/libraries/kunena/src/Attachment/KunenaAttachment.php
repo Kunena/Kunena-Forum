@@ -581,8 +581,8 @@ class KunenaAttachment extends KunenaDatabaseObject
     }
 
     /**
-     * Is the file only in a part of its message which the user may not see: [hide] for a guest, [confidential] for who is not the author or
-     * a moderator. The page hides it there, its address gave it to every reader of the message.
+     * Is the file only in a part of its message which the user may not see: [hide] for a guest, [confidential] and [private] for who is
+     * not the author or a moderator. The page hides it there, its address gave it to every reader of the message.
      *
      * @param   KunenaUser  $user  The user.
      *
@@ -602,8 +602,10 @@ class KunenaAttachment extends KunenaDatabaseObject
 
         $tags = $user->exists() ? [] : ['hide'];
 
+        // [private] as [confidential]: the page shows that part to nobody, and its file was given to every reader of the message.
         if (!$user->exists() || ((int) $message->userid !== (int) $user->userid && !$user->isModerator($message->getCategory()))) {
             $tags[] = 'confidential';
+            $tags[] = 'private';
         }
 
         return $tags && !\in_array((int) $this->id, KunenaMessage::getAttachmentIdsInText(KunenaParser::removeBlocks($text, $tags)), true);

@@ -56,14 +56,24 @@ class TopicsWidgetsOptionsTest extends UnitTestCase
         $this->assertNotFalse($whoIsOnline);
         $this->assertNotFalse($statistics);
         $this->assertLessThan($statistics, $whoIsOnline, 'Who is online comes before the statistics, as on the index');
+        // A block with the space above them: the list ends without a margin and the blocks have no top margin.
+        $this->assertStringContainsString('<div class="agora-topics-widgets">', $page);
     }
 
     public function testDenseShowsTheWidgetsUnderTheColumns(): void
     {
         $page = Files::read('src/site/template/agora/layoutsets/dense/pages/topics/default/default.php');
 
-        $this->assertGreaterThan(strrpos($page, '</div>'), strpos($page, "subRequest('Widget/WhoIsOnline')"));
+        // The closing of .agora-list-columns, the last </div> at the start of a line.
+        $this->assertGreaterThan(strrpos($page, "\n</div>\n"), strpos($page, "subRequest('Widget/WhoIsOnline')"));
         $this->assertGreaterThan(strpos($page, '</aside>'), strpos($page, "subRequest('Widget/WhoIsOnline')"));
+    }
+
+    public function testTheBlockOfTheWidgetsHasTheSpaceOfASection(): void
+    {
+        $scss = Files::read('src/site/template/agora/assets/scss/lists.scss');
+
+        $this->assertMatchesRegularExpression('/\.agora-topics-widgets \{\s*margin-top: var\(--agora-gap-section\);/', $scss);
     }
 
     public function testThePageNoLongerLeavesTheWidgetsOut(): void

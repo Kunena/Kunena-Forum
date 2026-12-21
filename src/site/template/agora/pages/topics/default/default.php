@@ -32,10 +32,18 @@ $template = KunenaFactory::getTemplate();
 
 echo $content;
 
+$widgets = '';
+
 if ($template->params->get('topicsWhoIsOnline', 1)) {
-    echo $this->subRequest('Widget/WhoIsOnline');
+    $widgets .= $this->subRequest('Widget/WhoIsOnline');
 }
 
 if ($template->params->get('topicsStatistics', 1)) {
-    echo $this->subRequest('Widget/Statistics');
+    $widgets .= $this->subRequest('Widget/Statistics');
+}
+
+// In a block of their own for the space above them (lists.scss): the list ends without a margin and the blocks have no top margin,
+// so they touched the list. Nothing when both are off or refused (the configuration, the access).
+if (trim($widgets) !== '') {
+    echo '<div class="agora-topics-widgets">' . $widgets . '</div>';
 }

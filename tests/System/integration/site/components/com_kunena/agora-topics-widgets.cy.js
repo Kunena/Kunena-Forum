@@ -56,6 +56,7 @@ describe('Kunena Agora: who is online and the statistics under the lists of topi
       expect(html, 'who is online').to.contain('id="kwho"');
       expect(html, 'the statistics').to.contain('agora-wstats');
       expect(html.indexOf('id="kwho"'), 'who is online before the statistics').to.be.lessThan(html.indexOf('agora-wstats'));
+      expect(html.indexOf('class="agora-topics-widgets"'), 'both in the block with the space above').to.be.lessThan(html.indexOf('id="kwho"'));
     });
   });
 
@@ -64,6 +65,7 @@ describe('Kunena Agora: who is online and the statistics under the lists of topi
     cy.request(url).its('body').then((body) => {
       expect(String(body), 'the statistics').to.contain('agora-wstats');
       expect(String(body), 'who is online').not.to.contain('id="kwho"');
+      expect(String(body), 'the space above the statistics alone').to.contain('class="agora-topics-widgets"');
     });
   });
 
@@ -80,6 +82,7 @@ describe('Kunena Agora: who is online and the statistics under the lists of topi
     cy.request(url).its('body').then((body) => {
       expect(String(body), 'who is online').not.to.contain('id="kwho"');
       expect(String(body), 'the statistics').not.to.contain('agora-wstats');
+      expect(String(body), 'no empty block').not.to.contain('agora-topics-widgets');
     });
   });
 

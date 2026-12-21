@@ -5,7 +5,7 @@
     method="upgrade">
     <name>pkg_kunena</name>
     <packagename>kunena</packagename>
-    <version>8.0.0-BETA2-DEV</version>
+    <version>8.0.0-RC2-DEV</version>
     <versionname>INTERNAL</versionname>
     <creationDate>@kunenaversiondate@</creationDate>
     <author>Kunena Team</author>

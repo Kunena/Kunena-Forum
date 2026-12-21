@@ -235,7 +235,7 @@ class TableKunenaTopics extends KunenaTable
             }
         }
 
-        if (!$this->subject) {
+        if ($this->subject === '') {
             throw new UnexpectedValueException(Text::sprintf('COM_KUNENA_LIB_TABLE_TOPICS_ERROR_NO_SUBJECT'));
         }
 

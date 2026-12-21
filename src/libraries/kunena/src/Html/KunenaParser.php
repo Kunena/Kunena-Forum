@@ -164,7 +164,8 @@ abstract class KunenaParser
      */
     public static function parseBBCode($txt, $parent = null, $len = 0, $context = '', $target = 'message')
     {
-        if (!$txt) {
+        // Not !$txt: "0" is a text too.
+        if ((string) $txt === '') {
             return false;
         }
 
@@ -201,7 +202,8 @@ abstract class KunenaParser
      */
     public static function parseText($txt, $len = 0, $target = 'title')
     {
-        if (!$txt) {
+        // Not !$txt: "0" is a text too.
+        if ((string) $txt === '') {
             return false;
         }
 
@@ -228,7 +230,8 @@ abstract class KunenaParser
      */
     public static function plainBBCode(string $txt, $len = 0, $target = 'message')
     {
-        if (!$txt) {
+        // Not !$txt: "0" is a text too.
+        if ((string) $txt === '') {
             return false;
         }
 
@@ -598,7 +601,8 @@ abstract class KunenaParser
      */
     public static function stripBBCode(string $txt, $len = 0, $html = true, $target = 'message')
     {
-        if (!$txt) {
+        // Not !$txt: "0" is a text too.
+        if ((string) $txt === '') {
             return false;
         }
 

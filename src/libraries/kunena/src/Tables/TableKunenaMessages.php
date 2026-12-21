@@ -212,13 +212,14 @@ class TableKunenaMessages extends KunenaTable
         $this->catid   = $category->id;
         $this->subject = trim((string) $this->subject);
 
-        if (!$this->subject) {
+        if ($this->subject === '') {
             throw new UnexpectedValueException(Text::_('COM_KUNENA_LIB_TABLE_MESSAGES_ERROR_NO_SUBJECT'));
         }
 
         $this->message = trim((string) $this->message);
 
-        if (!$this->message) {
+        // The text "0" is a text.
+        if ($this->message === '') {
             throw new UnexpectedValueException(Text::_('COM_KUNENA_LIB_TABLE_MESSAGES_ERROR_NO_MESSAGE'));
         }
 

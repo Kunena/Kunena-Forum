@@ -167,6 +167,25 @@ class KunenaParserStripBBCodeTest extends UnitTestCase
         $this->assertSame($expected, KunenaParser::stripBBCode($bbcode, 0, false));
     }
 
+    /**
+     * The text 0 is a text, which PHP takes for an empty one: the option 0 of a poll and a topic with the subject 0 had no text on the
+     * page, and an edit of a post to 0 deleted the post (its HTML was false).
+     */
+    public function testTheTextZeroIsShown(): void
+    {
+        $this->assertSame('0', KunenaParser::parseText('0'));
+        $this->assertSame('0', KunenaParser::parseBBCode('0'));
+        $this->assertSame('0', KunenaParser::stripBBCode('0'));
+        $this->assertSame('0', KunenaParser::plainBBCode('0'));
+
+        foreach (['parseText', 'parseBBCode', 'stripBBCode', 'plainBBCode'] as $method) {
+            $this->assertFalse(KunenaParser::$method(''), $method);
+        }
+
+        $this->assertFalse(KunenaParser::parseText(null));
+        $this->assertFalse(KunenaParser::parseBBCode(null));
+    }
+
     public function testAnExcerptOfAPostWhichStartsWithATagIsCut(): void
     {
         $excerpt = KunenaParser::stripBBCode('[b]Welcome[/b] ' . str_repeat('to the forum of the club ', 20), 50, false);

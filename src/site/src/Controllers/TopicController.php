@@ -482,7 +482,7 @@ class TopicController extends KunenaController
         if (!$this->me->checkUserAllowedLinksImages()) {
             $message->message = $this->removeLinksInMessage($message->message);
 
-            if (!$message->message) {
+            if ((string) $message->message === '') {
                 $this->app->enqueueMessage(Text::_('COM_KUNENA_TOPIC_MESSAGE_EMPTY_LINKS_IMAGES_REMOVED_NOT_ALLOWED'), 'error');
                 $this->setRedirectBack();
 
@@ -498,7 +498,8 @@ class TopicController extends KunenaController
             $text = trim(OutputFilter::cleanText($text));
         }
 
-        if (!$text) {
+        // Not !$text: "0" is an answer.
+        if ($text === '') {
             // Not for a visitor and not with the private messages off: postPrivate() saves no private part then.
             if (trim($fields['private']) && $this->me->exists() && $this->config->privateMessage) {
                 // Allow empty message if private message part has been filled up by setting a timestamp to avoid the identical message error.
@@ -947,7 +948,7 @@ class TopicController extends KunenaController
         if (!$this->me->checkUserAllowedLinksImages()) {
             $message->message = $this->removeLinksInMessage($message->message);
 
-            if (!$message->message) {
+            if ((string) $message->message === '') {
                 $this->app->enqueueMessage(Text::_('COM_KUNENA_TOPIC_MESSAGE_EMPTY_LINKS_IMAGES_REMOVED_NOT_ALLOWED'), 'error');
                 $this->setRedirectBack();
 
@@ -966,12 +967,13 @@ class TopicController extends KunenaController
         // Emptying the text deletes the message: only for a user who may delete it (userDeleteMessage, or a moderator). Only the
         // setting "when there are no replies" refused here, so with "never" or "all except the first message" a user deleted his
         // message, or the first message of his topic, by emptying its text.
-        if (!$text && !trim((string) $fields['private']) && !$message->isAuthorised('delete')) {
+        // Not !$text: the edit which left the text "0" deleted the message.
+        if ($text === '' && !trim((string) $fields['private']) && !$message->isAuthorised('delete')) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_LIB_TABLE_MESSAGES_ERROR_NO_MESSAGE'), 'error');
             $this->setRedirectBack();
 
             return;
-        } elseif (!$text) {
+        } elseif ($text === '') {
             if (trim($fields['private'])) {
                 // Allow empty message if private message part has been filled up.
                 $message->message = trim($message->message) ? $message->message : "[PRIVATE={$message->userid}]";

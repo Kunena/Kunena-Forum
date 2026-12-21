@@ -109,11 +109,11 @@ class TableKunenaPrivate extends KunenaTable
 
         $this->subject = trim((string) $this->subject);
 
-        if (!$this->subject) {
+        if ($this->subject === '') {
             throw new UnexpectedValueException(Text::sprintf('COM_KUNENA_LIB_TABLE_PRIVATE_ERROR_NO_SUBJECT'));
         }
 
-        if (!$this->body && !$this->attachments) {
+        if ((string) $this->body === '' && !$this->attachments) {
             throw new UnexpectedValueException(Text::sprintf('COM_KUNENA_LIB_TABLE_PRIVATE_ERROR_NO_BODY'));
         }
 

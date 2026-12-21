@@ -551,26 +551,30 @@ class TopicController extends KunenaController
         if (!Session::checkToken('request')) {
             throw new RuntimeException(Text::_('JINVALID_TOKEN'), 403);
         }
-        
-        $catid  = $this->app->input->get('cat_id', 0, 'int');
-        
-        // To use rating feature it should be enabled at same time in Kunena configuration and in the category
-        if (!$this->config->ratingEnabled || !KunenaCategoryHelper::get($catid)->allowRatings) {
+        $topicid = $this->app->input->get('topic_id', 0, 'int');
+        $topic   = KunenaTopicHelper::get($topicid);
+
+        // Only a topic that exists and that the member may read is rated (it can be in a private category).
+        if (!$topic->exists() || !$topic->isAuthorised('read')) {
+            throw new RuntimeException(Text::_('Forbidden'), 403);
+        }
+
+        // To use rating feature it should be enabled at same time in Kunena configuration and in the category. The category is
+        // the one of the topic, not one that the request names.
+        if (!$this->config->ratingEnabled || !$topic->getCategory()->allowRatings) {
             throw new RuntimeException(Text::_('Bad Request'), 400);
         }
 
-        $starid   = $this->app->input->get('starid', 0, 'int');
+        $starid = $this->app->input->get('starid', 0, 'int');
 
         // One to five stars: the rating of the topic is the average of what is stored.
         if ($starid < 1 || $starid > 5) {
             throw new RuntimeException(Text::_('Bad Request'), 400);
         }
 
-        $topicid  = $this->app->input->get('topic_id', 0, 'int');
         $response = [];
-        $user     = KunenaUserHelper::getMyself();
 
-        if ($user->exists()) {
+        if ($this->me->exists()) {
             $rate           = KunenaRateHelper::get($topicid);
             $rate->rate     = $starid;
             $rate->topic_id = $topicid;
@@ -579,7 +583,6 @@ class TopicController extends KunenaController
 
             $selected = KunenaRateHelper::getSelected($topicid);
 
-            $topic         = KunenaTopicHelper::get($topicid);
             $topic->rating = $selected;
             $topic->save();
         }
@@ -798,6 +801,16 @@ class TopicController extends KunenaController
         // Need to do to the replacement in case of VBA code is inserted without the bbcode tags [code][/code]
         $fields['message'] = preg_replace('~"",""~', '"", ""', $fields['message']);
 
+
+        // A text which is too long is refused here (the save refuses it too), before it is parsed: that takes many times its size.
+        try {
+            KunenaMessage::checkLength($fields['message']);
+        } catch (Exception $e) {
+            $this->app->enqueueMessage($e->getMessage(), 'error');
+            $this->setRedirectBack();
+
+            return;
+        }
 
         if (!$this->id) {
             // Create topic
@@ -1269,15 +1282,82 @@ class TopicController extends KunenaController
      */
     protected function removeLinksInMessage($text)
     {
-        $text = preg_replace('/\[url=(.*?)\](.*?)\[\/url\]/su', '', $text);
-        $text = preg_replace('/\[img=(.*?)\](.*?)\[\/img\]/su', '', $text);
+        // Every tag of a link, an image or an e-mail address, in any case and also without a value ([img]http://93.184.216.34/a[/img],
+        // [URL=...]): only [url=...] and [img=...] in lower case went, and the pattern below finds no address of an IP or of a
+        // domain in other letters, so those links and images were posted. Then every address with a scheme.
+        $text = self::removeLinkTags((string) $text);
+        $text = (string) preg_replace('#(?:https?|ftp)://\S+#iu', '', $text);
 
-        // When the bbcode urls and images are removed just remove the others links
-        $text = preg_replace('/(https?:\/\/)?([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w \.-]*)(#?[\w \.-]*)(\??[\w \.-]*)(\=?[\w \.-]*)/i', '', $text);
+        // Once more: what was around a tag can be a tag now.
+        $text = self::removeLinkTags($text);
+
+        // When the bbcode urls and images are removed just remove the others links. An address without a scheme is looked for at the
+        // start of a run of its characters only: it is found there, or nowhere in the run (a long run was read again from each letter).
+        $text = (string) preg_replace('/(https?:\/\/|(?<![\da-z\.-]))([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w \.-]*)(#?[\w \.-]*)(\??[\w \.-]*)(\=?[\w \.-]*)/i', '', $text);
 
         $this->app->enqueueMessage(Text::_('COM_KUNENA_POST_SAVED_WITHOUT_LINKS_AND_IMAGES'), 'success');
 
         return $text;
+    }
+
+    /**
+     * Take the tags [url], [img] and [email] out of a text, from the opening tag to the first closing tag of its name. The text is read
+     * once: an expression read the rest of it again for each tag which is never closed, and a post of such tags kept the server busy.
+     *
+     * @param   string  $text  The text.
+     *
+     * @return  string  Empty when the text is not UTF-8.
+     *
+     * @since   Kunena 6.4.22
+     */
+    private static function removeLinkTags(string $text): string
+    {
+        if (preg_match_all('/\[(url|img|email)\b|\[\/(url|img|email)\s*+\]/iu', $text, $tags, PREG_OFFSET_CAPTURE | PREG_SET_ORDER) === false) {
+            return '';
+        }
+
+        // The closing tags of each name (place, end), the last one first: the ones which are behind are taken off the end.
+        $closing = ['url' => [], 'img' => [], 'email' => []];
+
+        foreach (array_reverse($tags) as $tag) {
+            if (isset($tag[2])) {
+                $closing[strtolower($tag[2][0])][] = [$tag[0][1], $tag[0][1] + \strlen($tag[0][0])];
+            }
+        }
+
+        $kept    = '';
+        $from    = 0;
+        $bracket = -1;
+
+        foreach ($tags as $tag) {
+            $start = $tag[0][1];
+
+            if (isset($tag[2]) || $start < $from) {
+                continue;
+            }
+
+            // The end of the opening tag.
+            if ($bracket < $start) {
+                $bracket = strpos($text, ']', $start);
+
+                if ($bracket === false) {
+                    break;
+                }
+            }
+
+            $name = strtolower($tag[1][0]);
+
+            while ($closing[$name] && end($closing[$name])[0] <= $bracket) {
+                array_pop($closing[$name]);
+            }
+
+            if ($closing[$name]) {
+                $kept .= substr($text, $from, $start - $from);
+                $from  = end($closing[$name])[1];
+            }
+        }
+
+        return $kept . substr($text, $from);
     }
 
     /**
@@ -1299,47 +1379,46 @@ class TopicController extends KunenaController
             return true;
         }
 
-        preg_match_all('/<div class=\"kunena_ebay_widget\"(.*?)>(.*?)<\/div>/s', $text, $ebay_matches);
+        // The links of the eBay and X widgets are not counted: the widgets are left out of the text. One widget skipped the whole
+        // count, so a post with a widget could have any number of links.
+        $text = (string) preg_replace(['/<div class=\"kunena_ebay_widget\"(.*?)>(.*?)<\/div>/s', '/<div id=\"kunena_x_widget\"(.*?)>(.*?)<\/div>/s'], '', (string) $text);
+        $read = preg_last_error() === PREG_NO_ERROR;
 
-        $ignore = false;
+        // The text is the HTML of the message, or its plain text (without images) where a link is "text (url)". The links of the
+        // HTML are counted when it has some: a "(domain.tld)" in the text of a post with an image counted that one instead of
+        // all its links.
+        if (preg_match('/<a\s[^>]*href=/i', $text)) {
+            $found = preg_match_all("/<a\s[^>]*href=\"([^\"]*)\"[^>]*>(.*)<\/a>/siU", $text, $matches);
+        } else {
+            // No part can match in two ways: a text as (1.11//////// was tried in so many ways that a small post kept the server busy.
+            // The address goes to the bracket which ends it, or to one in it without its partner.
+            $found = preg_match_all(
+                '@\(((?:https?://)?[-\w]++(?:\.++[-\w]++)++(?::\d++)?(?:[/?\#][^\s()]*+(?:\([^\s()]*+\)[^\s()]*+)*+(?:(?=[()])|(?<=\)))|(?=\))))@',
+                $text,
+                $matches
+            );
+        }
 
-        foreach ($ebay_matches as $match) {
-            if (!empty($match)) {
-                $ignore = true;
+        // The links of a text which the expressions can not read are not counted: such a post is refused, not posted with any number.
+        if (!$read || $found === false) {
+            return (bool) $topic->isAuthorised('approve');
+        }
+
+        $countlink = \count($matches[0]);
+
+        // Ignore internal links
+        foreach ($matches[1] as $link) {
+            $uri  = Uri::getInstance($link);
+            $host = $uri->getHost();
+
+            // The cms will catch most of these well
+            if (empty($host) || Uri::isInternal($link)) {
+                $countlink--;
             }
         }
 
-        preg_match_all('/<div id=\"kunena_x_widget\"(.*?)>(.*?)<\/div>/s', $text, $x_social_matches);
-
-        foreach ($x_social_matches as $match) {
-            if (!empty($match)) {
-                $ignore = true;
-            }
-        }
-
-        if (!$ignore) {
-            preg_match_all('@\(((https?://)?([-\\w]+\\.[-\\w\\.]+)+\\w(:\\d+)?(/([-\\w/_\\.]*(\\?\\S+)?)?)*)\)@', $text, $matches);
-
-            if (empty($matches[0])) {
-                preg_match_all("/<a\s[^>]*href=\"([^\"]*)\"[^>]*>(.*)<\/a>/siU", $text, $matches);
-            }
-
-            $countlink = \count($matches[0]);
-
-            // Ignore internal links
-            foreach ($matches[1] as $link) {
-                $uri  = Uri::getInstance($link);
-                $host = $uri->getHost();
-
-                // The cms will catch most of these well
-                if (empty($host) || Uri::isInternal($link)) {
-                    $countlink--;
-                }
-            }
-
-            if (!$topic->isAuthorised('approve') && $countlink >= $this->config->maxLinks + 1) {
-                return false;
-            }
+        if (!$topic->isAuthorised('approve') && $countlink >= (int) $this->config->maxLinks + 1) {
+            return false;
         }
 
         return true;
@@ -1461,6 +1540,9 @@ class TopicController extends KunenaController
 
         try {
             $message->tryAuthorise('edit');
+
+            // As in post(): before the text is parsed.
+            KunenaMessage::checkLength($fields['message'], \strlen((string) $message->message));
         } catch (Exception $e) {
             $this->app->setUserState('com_kunena.postfields', $fields);
             $this->app->enqueueMessage($e->getMessage(), 'error');

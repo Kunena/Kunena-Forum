@@ -100,7 +100,7 @@ if ($me->canDoCaptcha() && KunenaConfig::getInstance()->quickReply) {
                 <label for="kanonymous<?php echo \intval($message->id); ?>">
                     <?php echo Text::_('COM_KUNENA_GEN_SUBJECT'); ?>:
                 </label>
-                <input type="text" id="subject" name="subject" class="form-control" maxlength="<?php echo $template->params->get('SubjectLengthMessage'); ?>" <?php
+                <input type="text" id="subject" name="subject" class="form-control" maxlength="<?php echo (int) $template->params->get('SubjectLengthMessage') ?: ''; ?>" <?php
                                                                                                                                                                 if (!$config->allowChangeSubject && !$me->isModerator()) :
                                                                                                                                                                 ?>disabled<?php
                                                                                                                                                                         endif; ?> value="<?php echo $message->displayField('subject'); ?>" />

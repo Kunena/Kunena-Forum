@@ -22,6 +22,7 @@ use Joomla\Database\DatabaseDriver;
 use Joomla\Database\Exception\ExecutionFailureException;
 use Kunena\Forum\Libraries\Error\KunenaError;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use RuntimeException;
 use UnexpectedValueException;
 
@@ -274,6 +275,12 @@ class TableKunenaMessages extends KunenaTable
             throw new UnexpectedValueException(Text::_('COM_KUNENA_LIB_TABLE_MESSAGES_ERROR_NO_MESSAGE'));
         }
 
+        // A few posts of several MB took all the memory of PHP on every page and in every list which loads them. The size of the
+        // saved text is only asked for when the text is too long.
+        if (\strlen($this->message) > KunenaMessage::MAX_LENGTH) {
+            KunenaMessage::checkLength($this->message, $this->_exists ? $this->getSavedLength() : 0);
+        }
+
         if (!$this->time) {
             $this->time = Factory::getDate()->toUnix();
         }
@@ -283,6 +290,24 @@ class TableKunenaMessages extends KunenaTable
         }
 
         return true;
+    }
+
+    /**
+     * The number of bytes of the text which the message has in the database.
+     *
+     * @return  integer
+     *
+     * @since   Kunena 6.4.22
+     */
+    protected function getSavedLength(): int
+    {
+        $db    = $this->_db;
+        $query = $db->createQuery()
+            ->select('LENGTH(' . $db->quoteName('message') . ')')
+            ->from($db->quoteName('#__kunena_messages_text'))
+            ->where($db->quoteName('mesid') . ' = ' . (int) $this->id);
+
+        return (int) $db->setQuery($query)->loadResult();
     }
 
     /**

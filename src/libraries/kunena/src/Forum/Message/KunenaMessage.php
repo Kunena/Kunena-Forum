@@ -52,6 +52,7 @@ use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use StdClass;
+use UnexpectedValueException;
 
 /**
  * Class \Kunena\Forum\Libraries\Forum\Message\Message
@@ -79,6 +80,14 @@ use StdClass;
  */
 class KunenaMessage extends KunenaDatabaseObject
 {
+    /**
+     * The most bytes of the text of a message. In bytes, not in characters: the lists, the pages of a topic and the API load the
+     * whole texts of many messages, and the memory of PHP is what they run out of.
+     *
+     * @since   Kunena 6.4.22
+     */
+    public const MAX_LENGTH = 65535;
+
     /**
      * @var     array
      * @since   Kunena 6.0
@@ -1530,6 +1539,27 @@ class KunenaMessage extends KunenaDatabaseObject
         $this->_thread = $this->thread;
 
         return $exists;
+    }
+
+    /**
+     * Refuses a text which is longer than a message may be. A message which was longer before there was a maximum can still be
+     * saved, when its text does not grow: a moderator approves it or moves it to the trash, and its author makes it shorter.
+     *
+     * @param   string  $text   The text of the message (BBCode).
+     * @param   int     $saved  The number of bytes of the text which the message has already (0: a new message).
+     *
+     * @return  void
+     *
+     * @throws  UnexpectedValueException  400, the text is too long.
+     * @since   Kunena 6.4.22
+     */
+    public static function checkLength(string $text, int $saved = 0): void
+    {
+        $length = \strlen(trim($text));
+
+        if ($length > max(self::MAX_LENGTH, $saved)) {
+            throw new UnexpectedValueException(Text::sprintf('COM_KUNENA_LIB_TABLE_MESSAGES_ERROR_TOO_LONG', $length, self::MAX_LENGTH), 400);
+        }
     }
 
     /**

@@ -160,7 +160,7 @@ class KunenaTemplateAurelia extends KunenaTemplate
         $styles    = <<<EOF
 		/* Kunena Custom CSS */
 EOF;
-        $iconcolor = $this->params->get('IconColor');
+        $iconcolor = self::cssColor($this->params->get('IconColor'));
 
         if ($iconcolor) {
             $styles .= <<<EOF
@@ -171,7 +171,7 @@ EOF;
 EOF;
         }
 
-        $iconcolornew = $this->params->get('IconColorNew');
+        $iconcolornew = self::cssColor($this->params->get('IconColorNew'));
 
         if ($iconcolornew) {
             $styles .= <<<EOF
@@ -189,6 +189,22 @@ EOF;
         $this->addScriptOptions('com_kunena.tooltips', $this->params->get('tooltips'));
 
         parent::initialize();
+    }
+
+    /**
+     * A colour of a template setting as it may stand in a style sheet, or an empty text when the value is no colour.
+     *
+     * @param   mixed  $value  The value of the setting.
+     *
+     * @return  string
+     *
+     * @since   Kunena 6.4.22
+     */
+    public static function cssColor(mixed $value): string
+    {
+        $value = \is_scalar($value) ? trim((string) $value) : '';
+
+        return preg_match('/^(?:#[0-9a-f]{3,8}|[a-z]{1,30}|(?:rgb|rgba|hsl|hsla)\\([0-9.,%\\/ a-z]{1,60}\\)|var\\(--[\\w\\-]{1,60}\\))$/Di', $value) === 1 ? $value : '';
     }
 
     /**

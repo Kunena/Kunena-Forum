@@ -108,7 +108,7 @@ if ($me->canDoCaptcha() && KunenaConfig::getInstance()->quickReply) {
                             <label for="subject<?php echo \intval($message->id); ?>" class="col-md-12 control-label" style="padding:0;">
                                 <?php echo Text::_('COM_KUNENA_GEN_SUBJECT'); ?>:
                             </label>
-                            <input type="text" id="subject<?php echo \intval($message->id); ?>" name="subject" class="form-control" maxlength="<?php echo $template->params->get('SubjectLengthMessage'); ?>" <?php
+                            <input type="text" id="subject<?php echo \intval($message->id); ?>" name="subject" class="form-control" maxlength="<?php echo (int) $template->params->get('SubjectLengthMessage') ?: ''; ?>" <?php
                                                                                                                                                                             if (!$config->allowChangeSubject && !$me->isModerator()) :
                                                                                                                                                                             ?>disabled<?php
                                                                                                                                                                                     endif; ?> value="<?php echo $message->displayField('subject'); ?>" />
@@ -225,7 +225,7 @@ if ($me->canDoCaptcha() && KunenaConfig::getInstance()->quickReply) {
                                 <label for="subject<?php echo \intval($message->id); ?>" class="col-md-12 control-label" style="padding:0;">
                                     <?php echo Text::_('COM_KUNENA_GEN_SUBJECT'); ?>:
                                 </label>
-                                <input type="text" id="subject<?php echo \intval($message->id); ?>" name="subject" class="form-control" maxlength="<?php echo $template->params->get('SubjectLengthMessage'); ?>" <?php
+                                <input type="text" id="subject<?php echo \intval($message->id); ?>" name="subject" class="form-control" maxlength="<?php echo (int) $template->params->get('SubjectLengthMessage') ?: ''; ?>" <?php
                                                                                                                                                                                 if (!$config->allowChangeSubject && !$me->isModerator()) :
                                                                                                                                                                                 ?>disabled<?php
                                                                                                                                                                                         endif; ?> value="<?php echo $message->displayField('subject'); ?>" />

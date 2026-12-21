@@ -26,6 +26,7 @@ use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\File\KunenaFile;
 use Kunena\Forum\Libraries\Image\KunenaImage;
+use Kunena\Forum\Libraries\Image\KunenaImageHelper;
 use Kunena\Forum\Libraries\Path\KunenaPath;
 use RuntimeException;
 use StdClass;
@@ -37,6 +38,22 @@ use StdClass;
  */
 class KunenaUpload
 {
+    /**
+     * The number of uploads which a user may have started and not finished.
+     *
+     * @var     integer
+     * @since   Kunena 6.4.22
+     */
+    public const MAX_UNFINISHED = 10;
+
+    /**
+     * The number of uploads which all the guests together may have started and not finished.
+     *
+     * @var     integer
+     * @since   Kunena 6.4.22
+     */
+    public const MAX_UNFINISHED_GUESTS = 40;
+
     /**
      * @var     array
      * @since   Kunena 6.0
@@ -164,7 +181,19 @@ class KunenaUpload
             }
 
             // Calculate temporary filename.
-            $outFile = $this->temporaryFile = $this->getProtectedFile();
+            $outFile = $this->getProtectedFile();
+
+            // A new upload: not when the user has too many which were never finished. A request which sends less than the size it
+            // names leaves its temporary file behind.
+            if (!$options['chunkStart'] && !is_file($outFile)) {
+                [$owner, $limit] = $this->temporaryOwner();
+
+                if (self::unfinished($folder, $owner, time()) >= $limit) {
+                    throw new RuntimeException(Text::sprintf('COM_KUNENA_UPLOAD_ERROR_UNFINISHED', $limit), 429);
+                }
+            }
+
+            $this->temporaryFile = $outFile;
 
             if ($options['chunkEnd'] > $options['size'] || $options['chunkStart'] > $options['chunkEnd']) {
                 throw new RuntimeException(Text::_('COM_KUNENA_UPLOAD_ERROR_EXTRA_CHUNK'), 400);
@@ -334,7 +363,62 @@ class KunenaUpload
         $token   = Factory::getApplication()->get('secret') . $user->id . $session->getToken();
         list($name, $ext) = $this->splitFilename($filename);
 
-        return md5("{$name}.{$token}.{$ext}");
+        // With the owner in front of it, so that the unfinished uploads of one user can be counted (see unfinished()).
+        return $this->temporaryOwner()[0] . '-' . md5("{$name}.{$token}.{$ext}");
+    }
+
+    /**
+     * The start of the names of the temporary files of the user who uploads, and how many unfinished uploads the user may have. A
+     * user has their own (by the id, whatever the session); the guests share one, with a higher limit: a guest gets a new session
+     * at any time, so a limit for each session would be no limit.
+     *
+     * @return  array{0: string, 1: int}
+     *
+     * @throws  Exception
+     * @since   Kunena 6.4.22
+     */
+    protected function temporaryOwner(): array
+    {
+        $userid = (int) Factory::getApplication()->getIdentity()->id;
+
+        if ($userid <= 0) {
+            return ['guest', self::MAX_UNFINISHED_GUESTS];
+        }
+
+        return ['u' . substr(hash_hmac('sha256', 'kunena-upload-owner|' . $userid, (string) Factory::getApplication()->get('secret')), 0, 16), self::MAX_UNFINISHED];
+    }
+
+    /**
+     * The number of unfinished uploads of an owner in the folder of the temporary files. Those which were not written to for an
+     * hour are removed first (an upload which goes on writes its file with every chunk).
+     *
+     * @param   string   $folder  The folder of the temporary files.
+     * @param   string   $owner   The start of the names of the files of the owner (see temporaryOwner()).
+     * @param   integer  $now     The time (a UNIX time stamp).
+     *
+     * @return  integer
+     *
+     * @since   Kunena 6.4.22
+     */
+    public static function unfinished(string $folder, string $owner, int $now): int
+    {
+        $count = 0;
+
+        foreach (is_dir($folder) ? (scandir($folder) ?: []) : [] as $name) {
+            $path = $folder . '/' . $name;
+
+            if (!str_starts_with($name, $owner . '-') || !is_file($path) || is_link($path)) {
+                continue;
+            }
+
+            if ($now - (int) filemtime($path) > 3600 && @unlink($path)) {
+                continue;
+            }
+
+            $count++;
+        }
+
+        return $count;
     }
 
     /**
@@ -643,7 +727,8 @@ class KunenaUpload
             }
         }
 
-        KunenaImage::correctImageOrientation($file->tmp_name);
+        // Turning a photo needs an image object (the method of the image is not static): calling it on the class was a fatal error.
+        $this->correctOrientation($file->tmp_name);
 
         if (!File::copy($file->tmp_name, $file->destination)) {
             throw new RuntimeException(Text::_('COM_KUNENA_UPLOAD_ERROR_FILE_RIGHT_MEDIA_DIR'), 500);
@@ -656,6 +741,33 @@ class KunenaUpload
         $file->success = true;
 
         return $file;
+    }
+
+    /**
+     * Turn a photo which is stored rotated (see KunenaImageHelper::needsOrientationFix()) the way it is meant to be seen.
+     *
+     * A photo which can not be turned is no reason to refuse the upload: the file stays as it was uploaded.
+     *
+     * @param   string  $file  The path of the uploaded file.
+     *
+     * @return  void
+     *
+     * @since   Kunena 6.4.22
+     */
+    protected function correctOrientation(string $file): void
+    {
+        if (!KunenaImageHelper::isSafeFile($file) || !KunenaImageHelper::needsOrientationFix($file)) {
+            return;
+        }
+
+        try {
+            $image = new KunenaImage($file);
+            $image->correctImageOrientation();
+            $image->toFile($file, IMAGETYPE_JPEG, ['quality' => 90]);
+            unset($image);
+        } catch (\Throwable $e) {
+            // Keep the file as it is.
+        }
     }
 
     /**

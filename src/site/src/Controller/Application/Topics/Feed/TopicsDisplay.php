@@ -22,6 +22,7 @@ use Joomla\CMS\User\UserFactoryInterface;
 use Kunena\Forum\Libraries\Controller\KunenaControllerDisplay;
 use Kunena\Forum\Site\Model\TopicsModel;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
+use Kunena\Forum\Libraries\Html\KunenaGuestMedia;
 use Kunena\Forum\Libraries\Html\KunenaParser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Joomla\CMS\Cache\CacheControllerFactoryInterface;
@@ -283,6 +284,11 @@ class TopicsDisplay extends KunenaControllerDisplay
             if ((bool) $this->config->rssAllowHtml) {
                 $description = KunenaParser::parseBBCode($description, null, (int) $this->config->rssWordCount);
             } else {
+                // The feed has the stored text: without the images and the files which are hidden from the guests.
+                if (!KunenaUserHelper::getMyself()->exists()) {
+                    $description = KunenaGuestMedia::remove((string) $description);
+                }
+
                 $description = KunenaParser::parseText($description, (int) $this->config->rssWordCount);
             }
         }

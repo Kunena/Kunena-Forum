@@ -34,6 +34,17 @@ use Kunena\Forum\Libraries\User\KunenaUserHelper;
 class CategoryController extends CategoriesController
 {
     /**
+     * The tasks which change the forum: refused in read-only mode (KunenaController::execute()).
+     *
+     * @var     string[]
+     * @since   Kunena 6.4.22
+     */
+    protected array $readOnlyRefusedTasks = [
+        'save', 'delete', 'subscribe', 'batchcategories', 'lock', 'unlock', 'review', 'unreview', 'allowanonymous', 'denyanonymous',
+        'allowpolls', 'denypolls', 'publish', 'unpublish', 'saveorder', 'saveorderajax', 'orderup', 'orderdown', 'archive', 'trash',
+    ];
+
+    /**
      * @param   array  $config  config
      *
      * @since   Kunena 6.0

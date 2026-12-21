@@ -38,6 +38,22 @@ use Kunena\Forum\Libraries\User\KunenaUserHelper;
 class SearchModel extends KunenaModel
 {
     /**
+     * The most words of a search: each word is a condition of the query.
+     *
+     * @var     integer
+     * @since   Kunena 6.4.22
+     */
+    public const MAX_SEARCH_WORDS = 20;
+
+    /**
+     * The number of characters of a search which are looked at.
+     *
+     * @var     integer
+     * @since   Kunena 6.4.22
+     */
+    public const MAX_SEARCH_LENGTH = 500;
+
+    /**
      * @var     null
      * @since   Kunena 6.0
      */
@@ -174,6 +190,26 @@ class SearchModel extends KunenaModel
         $querystrings = [];
         $me           = KunenaUserHelper::getMyself();
         $searchable   = KunenaSearchHiddenText::searchableCondition($me->exists(), $me->isModerator(), (int) $me->userid);
+        $text         = 't.message';
+
+        // The addresses and the names of the images and the files which are hidden from the guests are not searched by a guest.
+        $media = $me->exists() ? [] : array_filter([
+            $this->config->showImgForGuest ? '' : 'img',
+            $this->config->showFileForGuest ? '' : 'file',
+            $this->config->showImgForGuest && $this->config->showFileForGuest ? '' : 'attachment',
+        ]);
+
+        if ($media) {
+            $names   = implode('|', $media);
+            $blocks  = $db->quote('(?i)\[\s*+(' . $names . ')(?![\w-])[^\[]*+\[\s*+/\1\s*+\]');
+            $rest    = $db->quote('(?i)\[\s*+/(' . $names . ')(?![\w-])');
+            $closed  = implode(' OR ', array_map(static fn (string $tag): string => "t.message LIKE '%/{$tag}%'", $media));
+            $without = "REGEXP_REPLACE(t.message, {$blocks}, ' ')";
+
+            // Both patterns read a text once, whatever is in it: with a pattern which searches again from every tag the database gives up
+            // on a long text, and the search with it. A text which has a closing tag left (a tag in the tag) is not searched.
+            $text = "(CASE WHEN {$closed} THEN (CASE WHEN {$without} REGEXP {$rest} THEN '' ELSE {$without} END) ELSE t.message END)";
+        }
 
         foreach ($this->getSearchWords() as $searchword) {
             $searchword = StringHelper::trim($searchword);
@@ -196,7 +232,7 @@ class SearchModel extends KunenaModel
 
             if (!$this->getState('query.titleonly')) {
                 // The text of a message is searched only where the visitor may read it (see KunenaSearchHiddenText).
-                $querystrings [] = KunenaSearchHiddenText::wordCondition("'%{$escapedSearchword}%'", $not !== '', $searchable);
+                $querystrings [] = KunenaSearchHiddenText::wordCondition("'%{$escapedSearchword}%'", $not !== '', $searchable, $text);
             } else {
                 $querystrings [] = "(m.subject {$not} LIKE '%{$escapedSearchword}%')";
             }
@@ -273,18 +309,40 @@ class SearchModel extends KunenaModel
     {
         // Accept individual words and quoted strings
         $splitPattern = '/[\s,]*\'([^\']+)\'[\s,]*|[\s,]*"([^"]+)"[\s,]*|[\s,]+/u';
-        $searchwords  = preg_split($splitPattern, $this->getState('searchwords'), 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+        $text         = StringHelper::substr((string) $this->getState('searchwords'), 0, self::MAX_SEARCH_LENGTH);
+        $searchwords  = preg_split($splitPattern, $text, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
 
+        return self::limitWords($searchwords ?: []);
+    }
+
+    /**
+     * The words of a search: without the words of one letter, each word once, and not more than MAX_SEARCH_WORDS of them.
+     *
+     * @param   string[]  $words  The words and phrases of the search.
+     *
+     * @return  string[]
+     *
+     * @since   Kunena 6.4.22
+     */
+    public static function limitWords(array $words): array
+    {
         $result = [];
 
-        foreach ($searchwords as $word) {
+        foreach ($words as $word) {
+            $word = (string) $word;
+            $key  = StringHelper::strtolower($word);
+
             // Do not accept one letter strings
-            if (StringHelper::strlen($word) > 1) {
-                $result [] = $word;
+            if (StringHelper::strlen($word) > 1 && !isset($result[$key])) {
+                $result[$key] = $word;
+            }
+
+            if (\count($result) >= self::MAX_SEARCH_WORDS) {
+                break;
             }
         }
 
-        return $result;
+        return array_values($result);
     }
 
     /**

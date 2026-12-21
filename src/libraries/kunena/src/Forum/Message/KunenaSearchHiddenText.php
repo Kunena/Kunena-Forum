@@ -64,16 +64,17 @@ abstract class KunenaSearchHiddenText
      * @param   string   $like       The quoted operand of LIKE, e.g. '%word%' (already escaped for the database).
      * @param   boolean  $negated    The word is to be left out ("-word").
      * @param   string   $searchable The result of searchableCondition().
+     * @param   string   $text       The SQL expression of the text which is searched.
      *
      * @return  string
      *
      * @since   Kunena 6.4
      */
-    public static function wordCondition(string $like, bool $negated, string $searchable): string
+    public static function wordCondition(string $like, bool $negated, string $searchable, string $text = 't.message'): string
     {
         // A message is found by its text only when the text may be searched; the same rule decides what "-word" leaves out, because
         // the messages that are left out would tell as much as the ones that are found.
-        $inText = "(t.message LIKE {$like} AND {$searchable})";
+        $inText = "({$text} LIKE {$like} AND {$searchable})";
 
         return $negated
             ? "(NOT {$inText} AND m.subject NOT LIKE {$like})"

@@ -293,6 +293,15 @@ class CategoryModel extends CategoriesModel
                 $catid = array_keys(KunenaCategoryHelper::getChildren($catid, 100) + [$catid => 1]);
             }
 
+            // The list has the topics of the channels of the category too: the topics which wait for the approval or were deleted are
+            // listed only for the categories where the user may see them, not by the rights in this category.
+            if ($format != 'feed') {
+                $params['where'] = self::holdOfChannels(
+                    array_keys($this->getCategory()->getChannels()),
+                    fn (int $id): string => (string) $access->getAllowedHold($this->me, $id)
+                );
+            }
+
             list($this->total, $this->topics) = KunenaTopicHelper::getLatestTopics($catid, $limitstart, $limit, $params);
 
             if ($this->total > 0) {
@@ -322,6 +331,27 @@ class CategoryModel extends CategoriesModel
         }
 
         return $this->topics;
+    }
+
+    /**
+     * The condition (for the alias tt of the topics) that is true for the topics whose state the user may see in their own category.
+     *
+     * @param   int[]     $categories  The ids of the categories of the list.
+     * @param   callable  $allowed     The states the user may see in a category: function (int $id): string, a list for IN ().
+     *
+     * @return  string  Empty when there is no category.
+     *
+     * @since   Kunena 6.4.22
+     */
+    public static function holdOfChannels(array $categories, callable $allowed): string
+    {
+        $holds = [];
+
+        foreach ($categories as $id) {
+            $holds[] = '(tt.category_id = ' . (int) $id . ' AND tt.hold IN (' . $allowed((int) $id) . '))';
+        }
+
+        return $holds ? ' AND (' . implode(' OR ', $holds) . ')' : '';
     }
 
     /**

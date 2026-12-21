@@ -121,6 +121,16 @@ class KunenaAvatarKunena extends KunenaAvatar
             }
 
             if (!is_file("{$path}/{$resized}/{$file}")) {
+                // An image which is too large to be loaded into memory (a small file can describe billions of pixels) ends the
+                // request with a fatal error, again at every page that shows it. It is not resized: the default avatar is shown.
+                if (!KunenaImageHelper::isSafeFile($origPath)) {
+                    KunenaError::error('Avatar skipped, it is not an image or it is too large: ' . basename((string) $origPath));
+
+                    return $config->avatarType
+                        ? KURL_MEDIA . 'core/svg/person.svg'
+                        : KURL_MEDIA . 'avatars/' . $config->defaultAvatar;
+                }
+
                 try {
                     KunenaImageHelper::version(
                     	$origPath,

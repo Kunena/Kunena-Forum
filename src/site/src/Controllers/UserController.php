@@ -43,6 +43,7 @@ use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Forum\Message\Karma\KunenaKarmaHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Forum\Topic\User\KunenaTopicUserHelper;
+use Kunena\Forum\Libraries\Image\KunenaImageHelper;
 use Kunena\Forum\Libraries\Log\KunenaLog;
 use Kunena\Forum\Libraries\Login\KunenaLogin;
 use Kunena\Forum\Libraries\Path\KunenaPath;
@@ -68,6 +69,16 @@ use Kunena\Forum\Libraries\User\KunenaUserSocials;
  */
 class UserController extends KunenaController
 {
+    /**
+     * The tasks which change the forum: refused in read-only mode (KunenaController::execute()).
+     *
+     * @var     string[]
+     * @since   Kunena 6.4.22
+     */
+    protected array $readOnlyRefusedTasks = [
+        'karmaup', 'karmadown', 'save', 'ban', 'status', 'statustext', 'upload', 'removeavatar', 'delfile',
+    ];
+
     public $user;
 
     /**
@@ -1215,13 +1226,28 @@ class UserController extends KunenaController
             $response = (object) $upload->ajaxUpload($options);
 
             if (!empty($response->completed)) {
+                // The avatar has to be an image which can be loaded into memory: a few kilobytes of PNG can describe billions of
+                // pixels, and resizing that ends every page which shows the avatar with a fatal error. Checked before the old
+                // avatar is deleted, so a refused file changes nothing.
+                $uploadFile = $upload->getProtectedFile();
+
+                try {
+                    KunenaImageHelper::assertSafeFile($uploadFile);
+                } catch (Exception $refused) {
+                    @unlink($uploadFile);
+
+                    throw $refused;
+                }
+
                 $this->deleteOldAvatars($user);
 
                 // We have it all, lets update the avatar in user table
-                $uploadFile = $upload->getProtectedFile();
                 list($basename, $extension) = $upload->splitFilename();
 
                 File::copy($uploadFile, KPATH_MEDIA . '/avatars/users/avatar' . $user->userid . '.' . $extension);
+
+                // The upload is finished: its temporary file would count as an unfinished one.
+                @unlink($uploadFile);
 
                 KunenaPath::setPermissions(KPATH_MEDIA . '/avatars/users/avatar' . $user->userid . '.' . $extension);
 

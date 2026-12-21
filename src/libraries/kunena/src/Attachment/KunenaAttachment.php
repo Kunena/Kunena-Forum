@@ -34,6 +34,7 @@ use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Html\KunenaParser;
 use Kunena\Forum\Libraries\Image\KunenaImage;
+use Kunena\Forum\Libraries\Image\KunenaImageHelper;
 use Kunena\Forum\Libraries\Layout\KunenaLayout;
 use Kunena\Forum\Libraries\Path\KunenaPath;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
@@ -924,6 +925,14 @@ class KunenaAttachment extends KunenaDatabaseObject
             }
 
             if (stripos($type, 'image/') !== false) {
+                // The image is loaded into memory below (to resize it): one that is too large for that is refused and removed,
+                // a small file can describe billions of pixels and loading it ends the request with a fatal error.
+                if (!KunenaImageHelper::isSafeFile($uploadBasePath . $fileNameWithExt)) {
+                    File::delete($uploadBasePath . $fileNameWithExt);
+
+                    return false;
+                }
+
                 try {
                     $imageInfo = KunenaImage::getImageFileProperties($uploadBasePath . $fileNameWithExt);
                 } catch (Exception $e) {

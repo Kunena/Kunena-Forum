@@ -113,7 +113,56 @@ class PluginsController extends AdminController
             return false;
         }
 
+        // Only the plugins of Kunena, which the list shows; and the list has no delete (the model of Joomla has one).
+        $ids  = ArrayHelper::toInteger((array) $this->input->get('cid', [], 'array'));
+        $dot  = strrpos((string) $task, '.');
+        $name = strtolower($dot !== false ? substr((string) $task, $dot + 1) : (string) $task);
+
+        if ($name === 'delete' || !self::allKunenaPlugins($ids, $ids ? $this->kunenaPluginIds($ids) : [])) {
+            $this->app->enqueueMessage(Text::_('JLIB_APPLICATION_ERROR_ACCESS_FORBIDDEN'), 'error');
+            $this->setRedirect(Route::_('index.php?option=' . $this->option . '&view=' . $this->view_list, false));
+
+            return false;
+        }
+
         return parent::execute($task);
+    }
+
+    /**
+     * Are all the ids of the request plugins of Kunena?
+     *
+     * @param   int[]  $ids     The ids of the request.
+     * @param   int[]  $kunena  Those of them which are plugins of Kunena.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 6.4.22
+     */
+    public static function allKunenaPlugins(array $ids, array $kunena): bool
+    {
+        return !array_diff(array_map('intval', $ids), array_map('intval', $kunena));
+    }
+
+    /**
+     * Those of the ids which are plugins of Kunena (the condition of the list, see PluginsModel::getListQuery()).
+     *
+     * @param   int[]  $ids  The ids of extensions.
+     *
+     * @return  int[]
+     *
+     * @since   Kunena 6.4.22
+     */
+    protected function kunenaPluginIds(array $ids): array
+    {
+        $db    = Factory::getContainer()->get('DatabaseDriver');
+        $query = $db->getQuery(true)
+            ->select($db->quoteName('extension_id'))
+            ->from($db->quoteName('#__extensions'))
+            ->where($db->quoteName('type') . ' = ' . $db->quote('plugin'))
+            ->where('(' . $db->quoteName('folder') . ' = ' . $db->quote('kunena') . ' OR ' . $db->quoteName('element') . ' LIKE ' . $db->quote('%kunena%') . ')')
+            ->where($db->quoteName('extension_id') . ' IN (' . implode(',', array_map('intval', $ids)) . ')');
+
+        return array_map('intval', (array) $db->setQuery($query)->loadColumn());
     }
 
     /**

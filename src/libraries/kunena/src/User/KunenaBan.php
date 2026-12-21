@@ -294,7 +294,7 @@ class KunenaBan
         }
 
         $this->comments = !empty($data['comments']) ? json_decode((string) $data['comments']) : [];
-        $this->params   = !empty($data['params']) ? json_decode($data['params']) : [];
+        $this->params   = !empty($data['params']) ? (array) json_decode((string) $data['params'], true) : [];
     }
 
     /**
@@ -839,6 +839,25 @@ class KunenaBan
     }
 
     /**
+     * Did the ban itself block the account of Joomla? Not when the account was blocked already at that time (the note
+     * "blockedByForum" of the ban is 0 then). A ban without the note is of before it was kept: it counts as a block of the forum.
+     *
+     * @param   mixed  $params  The parameters of the ban (an array, or the JSON text of the table).
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 6.4.22
+     */
+    public static function forumBlocked($params): bool
+    {
+        if (\is_string($params)) {
+            $params = json_decode($params, true);
+        }
+
+        return !\is_array($params) || !isset($params['blockedByForum']) || (int) $params['blockedByForum'] === 1;
+    }
+
+    /**
      * Method to save the \Kunena\Forum\Libraries\User\Ban object to the database
      *
      * @access  public
@@ -934,10 +953,17 @@ class KunenaBan
             if ($blocks && !$user->block) {
                 $user->block = 1;
                 $user->save();
-            } elseif (!$blocks && $blockedBy && $user->block) {
+
+                $this->params['blockedByForum'] = 1;
+            } elseif ($blocks && !isset($this->params['blockedByForum'])) {
+                // The account was blocked already (by an administrator, or it waits for its activation).
+                $this->params['blockedByForum'] = 0;
+            } elseif (!$blocks && $blockedBy && $user->block && self::forumBlocked($this->params)) {
                 $user->block = 0;
                 $user->save();
             }
+
+            $table->params = json_encode($this->params);
 
             // Change user state also in #__kunena_users
             $profile         = KunenaFactory::getUser($this->userid);

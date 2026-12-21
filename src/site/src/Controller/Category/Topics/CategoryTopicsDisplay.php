@@ -167,6 +167,12 @@ class CategoryTopicsDisplay extends KunenaControllerDisplay
                 $params['orderby'] = 'tt.ordering DESC, tt.last_post_time ' . $direction;
         }
 
+        // The topics of the channels: by the rights in their own category.
+        $params['where'] = CategoryModel::holdOfChannels(
+            array_keys($this->category->getChannels()),
+            fn (int $id): string => (string) $access->getAllowedHold($this->me, $id)
+        );
+
         list($this->total, $this->topics) = KunenaTopicHelper::getLatestTopics($catid, $limitstart, $limit, $params);
 
         if ($this->total > 0) {

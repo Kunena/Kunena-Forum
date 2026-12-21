@@ -24,6 +24,7 @@ use Joomla\Component\Finder\Administrator\Indexer\Result;
 use Joomla\Component\Finder\Administrator\Indexer\Helper;
 use Joomla\Database\QueryInterface;
 use Kunena\Forum\Libraries\Error\KunenaError;
+use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
@@ -601,6 +602,11 @@ class PlgFinderKunena extends Adapter
      */
     protected function getAccessLevel($catid)
     {
+        // A forum for its registered users only: nothing of it is public. After the setting is changed the index is built again.
+        if (KunenaFactory::getConfig()->regOnly) {
+            return 0;
+        }
+
         $category = KunenaCategoryHelper::get($catid);
         $user = Factory::getContainer()->get(UserFactoryInterface::class)->loadUserById(0);
 

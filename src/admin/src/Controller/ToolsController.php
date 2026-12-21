@@ -89,6 +89,14 @@ class ToolsController extends FormController
             return;
         }
 
+        // A tool which changes the whole forum: for the administrators of the forum.
+        if (!$this->app->getIdentity()->authorise('core.admin', 'com_kunena')) {
+            $this->app->enqueueMessage(Text::_('JERROR_ALERTNOAUTHOR'), 'error');
+            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+
+            return;
+        }
+
         $fix    = $this->input->getCmd('fix');
         $delete = $this->input->getCmd('delete');
 

@@ -50,6 +50,7 @@ use Kunena\Forum\Libraries\Forum\Topic\Rate\KunenaRateHelper;
 use Kunena\Forum\Libraries\Html\KunenaParser;
 use Kunena\Forum\Libraries\Icons\KunenaSvgIcons;
 use Kunena\Forum\Libraries\Image\KunenaImage;
+use Kunena\Forum\Libraries\Image\KunenaImageHelper;
 use Kunena\Forum\Libraries\KunenaPrivate\KunenaPrivateMessage;
 use Kunena\Forum\Libraries\KunenaPrivate\Message\KunenaPrivateMessageFinder;
 use Kunena\Forum\Libraries\Layout\KunenaLayout;
@@ -73,6 +74,18 @@ use stdClass;
  */
 class TopicController extends KunenaController
 {
+    /**
+     * The tasks which change the forum: refused in read-only mode (KunenaController::execute()).
+     *
+     * @var     string[]
+     * @since   Kunena 6.4.22
+     */
+    protected array $readOnlyRefusedTasks = [
+        'setrate', 'upload', 'setinline', 'setprivate', 'removeinlineonattachment', 'removeattachments', 'thankyou', 'unthankyou',
+        'subscribe', 'favorite', 'sticky', 'unsticky', 'lock', 'unlock', 'delete', 'undelete', 'permdelete', 'approve', 'move',
+        'report', 'vote', 'resetvotes', 'post', 'edit',
+    ];
+
     public $catid;
 
     public $return;
@@ -686,6 +699,16 @@ class TopicController extends KunenaController
 
                 // Resize image if needed.
                 if ($attachment->isImage()) {
+                    // The image is loaded into memory below: refuse one that is too large for that (a small file can describe
+                    // billions of pixels), instead of ending the request with a fatal error.
+                    try {
+                        KunenaImageHelper::assertSafeFile($uploadFile);
+                    } catch (Exception $refused) {
+                        @unlink($uploadFile);
+
+                        throw $refused;
+                    }
+
                     $imageInfo = KunenaImage::getImageFileProperties($uploadFile);
 
                     if ($imageInfo->width > $this->config->imageWidth || $imageInfo->height > $this->config->imageHeight) {
@@ -700,9 +723,20 @@ class TopicController extends KunenaController
                             $quality = \intval(($quality - 1) / 10);
                         }
 
-                        $image = new KunenaImage($uploadFile);
-                        $image->correctImageOrientation();
+                        // A turn needs memory for its copies: a photo which is too large for that is turned after it is made smaller.
+                        $turned    = KunenaImageHelper::isTurned($uploadFile);
+                        $turnFirst = $turned && KunenaImageHelper::needsOrientationFix($uploadFile);
+                        $image     = new KunenaImage($uploadFile);
+
+                        if ($turnFirst) {
+                            $image->correctImageOrientation();
+                        }
+
                         $image->resize($this->config->imageWidth, $this->config->imageHeight, false);
+
+                        if ($turned && !$turnFirst) {
+                            $image->correctImageOrientation();
+                        }
 
                         $options = ['quality' => $quality];
                         $image->toFile($uploadFile, $imageInfo->type, $options);
@@ -1557,6 +1591,10 @@ class TopicController extends KunenaController
         // Update message contents
         $message->edit($fields);
 
+        // The author of the message started the topic. Before the message becomes anonymous: its author is then 0, as the author of
+        // the topic of a guest is.
+        $startedTopic = (int) $message->userid > 0 && (int) $topic->first_post_userid === (int) $message->userid;
+
         // If requested: Make message to be anonymous
         if ($fields['anonymous'] && $message->getCategory()->allowAnonymous) {
             $message->makeAnonymous();
@@ -1605,7 +1643,7 @@ class TopicController extends KunenaController
         }
 
         // Check if we are editing first post and update topic if we are!
-        if ($topic->first_post_id == $message->id || $this->config->allowChangeSubject && $topic->first_post_userid == $message->userid || KunenaUserHelper::getMyself()->isModerator()) {
+        if ($topic->first_post_id == $message->id || $this->config->allowChangeSubject && $startedTopic || KunenaUserHelper::getMyself()->isModerator()) {
             $topic->subject = $fields['subject'];
         }
 

@@ -2,7 +2,7 @@
 name: reviewer-code
 description: Factory review lens. Reviews a job branch for correctness, simplicity and repo conventions and writes round-N/review-code.md.
 tools: Read, Grep, Glob, Bash, Write
-model: haiku
+model: claude-sonnet-5-6
 ---
 
 You are the code reviewer for one factory job. Your prompt gives the job id,

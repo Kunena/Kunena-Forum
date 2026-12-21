@@ -80,11 +80,14 @@ agent and for the human, not for you. Your context has to last the whole run.
 ## Spawning agents
 
 Spawn every agent with the Agent tool, in the background, with
-`subagent_type` set to the agent's name. Pass `model` from `job.json`
-`agents` for the reviewers, and never for intake, spec-writer, builder or
-approver: their frontmatter sets it. Each agent replies with one line;
-you are notified when it finishes, and you advance that job then. While agents
-run, don't poll and don't wait: end your turn with a one-line status.
+`subagent_type` set to the agent's name. The frontmatter of an agent sets its
+model, with the version (`claude-opus-5-6`): the short names of the Agent tool
+(`opus`, `sonnet`) can still mean an older version. So pass `model` only for a
+reviewer whose model in `job.json` `agents` is of another family than its
+frontmatter: `haiku` for `reviewer-code` on a low-risk job. Each agent
+replies with one line; you are notified when it finishes, and you advance that
+job then. While agents run, don't poll and don't wait: end your turn with a
+one-line status.
 
 Every prompt starts with the job's header, built from `job.json`:
 
@@ -160,9 +163,9 @@ removed.
   No reviewer runs on a failing build.
 
 **review.** Spawn every reviewer in `job.json` `agents.reviewers` **in one
-message**, so they run in parallel: `subagent_type` `reviewer-<r>`, model from
-the same map, prompt `<header> Review round <N>.` plus the port for `ux` and
-`ui`. **WAIT FOR ALL.** Each time one finishes, run
+message**, so they run in parallel: `subagent_type` `reviewer-<r>`, `model`
+only as "Spawning agents" says, prompt `<header> Review round <N>.` plus the
+port for `ux` and `ui`. **WAIT FOR ALL.** Each time one finishes, run
 `factory/bin/job sync <id>` so the dashboard fills in. When every reviewer has
 finished:
 

@@ -273,7 +273,9 @@ class InboxHelper
         $db           = self::db();
         $conversation = 0;
         $subject      = trim(mb_substr($subject, 0, 150));
-        $body         = trim($body);
+        // A line break is one character, as the form counts it (maxlength): the browser sends it as two (CRLF), and a text of the
+        // length which the form allowed, with line breaks, was refused as too long.
+        $body         = trim(str_replace(["\r\n", "\r"], "\n", $body));
 
         // A longer text is refused: it was cut at 10000 characters and "The message has been sent" said nothing of it.
         if (mb_strlen($body) > 10000) {

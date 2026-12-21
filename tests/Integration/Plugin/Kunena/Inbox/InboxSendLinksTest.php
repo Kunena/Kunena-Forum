@@ -158,4 +158,17 @@ class InboxSendLinksTest extends IntegrationTestCase implements DBTestInterface
     {
         $this->assertGreaterThan(0, InboxHelper::send(11, 10, 'Hello', 'Look at https://www.kunena.org'));
     }
+
+    /**
+     * The form allows 10000 characters, a line break counted as one; the browser sends each line break as two (CRLF, as every form
+     * does). A text of the length which the form allows, with line breaks, was refused as too long.
+     */
+    public function testALineBreakCountsAsOneCharacter(): void
+    {
+        $body = str_repeat(str_repeat('a', 99) . "\r\n", 100);
+
+        $id = InboxHelper::send(10, 11, 'Hello', $body);
+
+        $this->assertGreaterThan(0, $id);
+    }
 }

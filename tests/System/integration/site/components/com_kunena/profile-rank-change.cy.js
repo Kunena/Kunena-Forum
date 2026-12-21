@@ -94,8 +94,15 @@ describe('Kunena profile: change the rank of a user', () => {
           const button = $pencil[0].getBoundingClientRect();
           const icon = $pencil.find('svg, i')[0].getBoundingClientRect();
 
-          expect($pencil.attr('title'), 'the title of the pencil').to.not.equal('');
-          expect($pencil.attr('aria-label'), 'the label of the pencil').to.equal($pencil.attr('title'));
+          // The script of the tooltips (tooltips.js) makes the title a tooltip of Bootstrap, or removes it when the tooltips are off:
+          // the label stays, and it is the text of the tooltip when there is one.
+          const tooltip = $pencil.attr('title') ?? $pencil.attr('data-bs-original-title');
+
+          expect($pencil.attr('aria-label'), 'the label of the pencil').to.be.a('string').and.not.equal('');
+
+          if (tooltip !== undefined) {
+            expect(tooltip, 'the tooltip of the pencil').to.equal($pencil.attr('aria-label'));
+          }
           expect(Math.max(button.width, button.height), 'the size of the button').to.be.at.most(40);
           expect(Math.max(icon.width, icon.height), 'the size of the icon').to.be.at.most(20);
         });

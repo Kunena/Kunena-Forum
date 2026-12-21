@@ -309,8 +309,23 @@ class KunenaMessageApproveCountTest extends IntegrationTestCase implements DBTes
     }
 
     /**
-     * A published topic with three published posts of the author, who has them in the row of the topic.
+     * Deleting the last visible post of a topic takes one post off its author. The topic without a visible post is counted again (its
+     * users too, from the database), and the delta of the message was taken off after that: the author lost two posts, and his row
+     * of the topic had -1.
      */
+    public function testDeletingTheOnlyPostOfATopicTakesOnePostOffItsAuthor(): void
+    {
+        $this->seed(KunenaForum::PUBLISHED, 1, 3, 7, [[10, 0, KunenaForum::PUBLISHED, 1000]]);
+        $this->insertRow('#__kunena_user_topics', ['user_id' => self::AUTHOR, 'topic_id' => self::TOPIC, 'category_id' => self::CATEGORY, 'posts' => 1, 'last_post_id' => 10, 'owner' => 1]);
+
+        $this->assertTrue(KunenaMessageHelper::get(10)->publish(KunenaForum::DELETED));
+
+        $counters = $this->counters();
+        $this->assertSame([['posts' => 0]], array_map(static fn ($row) => ['posts' => (int) $row['posts']], $counters['user']), 'The author.');
+        $this->assertSame([], array_filter($counters['usertopic'], static fn ($row) => (int) $row['posts'] !== 0), 'The row of the topic.');
+        $this->assertEquals([['numTopics' => 2, 'numPosts' => 6]], $counters['category']);
+    }
+
     /**
      * The flood limit is for the posts of the users: a message which the forum writes for them, as the report of a post (the plugin
      * of the reports), skips it. A report which came after a post of the reporter was refused: he was not counted for the hold of

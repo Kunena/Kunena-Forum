@@ -2797,7 +2797,14 @@ class KunenaTopic extends KunenaDatabaseObject
         if (!$this->first_post_id || !$this->last_post_id) {
             // If topic has no visible posts, mark it deleted and recount
             $this->hold = $exists ? $message->hold : KunenaForum::TOPIC_DELETED;
-            $this->recount();
+            $recounted  = $this->recount();
+
+            // The recount saved the topic and counted its users again from the database (update() without a message): the delta of
+            // the message was taken off after that once more, so the author of the last visible post of a topic lost two posts, and
+            // his row of the topic had -1. A message which is gone (permdelete) still needs the delete of the topic below.
+            if ($exists) {
+                return $recounted;
+            }
         }
 
         if (!($message && $message->exists()) && !$this->posts) {

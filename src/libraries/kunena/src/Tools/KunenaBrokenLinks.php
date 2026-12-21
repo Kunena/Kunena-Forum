@@ -103,7 +103,9 @@ abstract class KunenaBrokenLinks extends KunenaLinkPreview
      */
     public static function extract(string $text): array
     {
-        preg_match_all('#https?://[^\s\[\]<>"\'()]+#i', $text, $matches);
+        // A bracket with its partner is a part of the address (https://en.wikipedia.org/wiki/Joomla_(software)): the address was cut at
+        // it, and the page which the site then did not find was listed as a broken link. A bracket alone closes the text around the link.
+        preg_match_all('#https?://(?:[^\s\[\]<>"\'()]++|\([^\s\[\]<>"\'()]*+\))++#i', $text, $matches);
 
         $links = [];
 

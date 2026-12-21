@@ -30,6 +30,20 @@ class KunenaBrokenLinksTest extends UnitTestCase
         $this->assertSame([], B::extract('No link, only www.example.org and ftp://files.example'));
     }
 
+    /**
+     * The address of a page with a part in brackets (Wikipedia) was cut at the bracket, and the tool said that the link is broken.
+     */
+    public function testAnAddressWithAPartInBracketsIsWhole(): void
+    {
+        $page = 'https://en.example/wiki/Joomla_(software)';
+
+        $this->assertSame([$page], B::extract("[url]{$page}[/url]"));
+        $this->assertSame([$page, 'https://en.example/a_(b)_c'], B::extract("See ({$page}), [x]({$page}) or https://en.example/a_(b)_c."));
+        $this->assertSame(['https://en.example/a'], B::extract('(https://en.example/a) (see https://en.example/a).'));
+        // Thousands of brackets in one post do not lose its other links.
+        $this->assertSame([$page], B::extract('https://a.example/' . str_repeat('(a)', 20000) . ' ' . $page));
+    }
+
     public function testWhatAnAnswerSays(): void
     {
         $this->assertSame(B::OK, B::verdict(200));

@@ -171,4 +171,31 @@ class InboxSendLinksTest extends IntegrationTestCase implements DBTestInterface
 
         $this->assertGreaterThan(0, $id);
     }
+
+    /**
+     * A moderator of one category is staff too: a member blocked him and refused his private messages (and his mentions), the check
+     * asked only for a moderator of the whole forum. The ignore list asks for a moderator of any category.
+     */
+    public function testAModeratorOfOneCategoryIsNotBlocked(): void
+    {
+        $access = $this->createStub(KunenaAccess::class);
+        $access->method('isModerator')->willReturn(false);
+        $access->method('getModeratorStatus')->willReturnCallback(static fn ($user) => (int) $user->userid === 11 ? [5 => 1] : []);
+        $access->method('getAdminStatus')->willReturn([]);
+        $this->replace(KunenaAccess::class, 'instance', $access);
+
+        $refused = '';
+
+        try {
+            InboxHelper::block(10, 11);
+        } catch (RuntimeException $e) {
+            $refused = $e->getMessage();
+        }
+
+        $this->assertSame('PLG_KUNENA_INBOX_ERROR_BLOCK_STAFF', $refused, 'The moderator of a category is not blocked.');
+
+        // A block of before he was a moderator is not applied.
+        $this->getDBDriver()->setQuery('INSERT INTO #__kunena_inbox_blocks (user_id, blocked_id, created_time) VALUES (10, 11, 1)')->execute();
+        $this->assertFalse(InboxHelper::isBlocked(10, 11));
+    }
 }

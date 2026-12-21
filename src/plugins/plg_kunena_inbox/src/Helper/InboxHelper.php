@@ -384,7 +384,9 @@ class InboxHelper
      */
     public static function isBlocked(int $userid, int $blocked): bool
     {
-        if ($userid < 1 || $blocked < 1 || KunenaUserHelper::get($blocked)->isModerator()) {
+        // Staff is never blocked, also a moderator of one category (isModerator() without a category asks only for the whole forum),
+        // as in the ignore list: a block of before he was staff is not applied.
+        if ($userid < 1 || $blocked < 1 || KunenaUserHelper::get($blocked)->isModeratorAnywhere()) {
             return false;
         }
 
@@ -423,7 +425,7 @@ class InboxHelper
             throw new RuntimeException(Text::_('PLG_KUNENA_INBOX_ERROR_RECIPIENT'));
         }
 
-        if ($user->isModerator()) {
+        if ($user->isModeratorAnywhere()) {
             throw new RuntimeException(Text::_('PLG_KUNENA_INBOX_ERROR_BLOCK_STAFF'));
         }
 

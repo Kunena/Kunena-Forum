@@ -27,7 +27,6 @@ use Joomla\String\StringHelper;
 use Kunena\Forum\Libraries\BBCode\KunenaBBCode;
 use Kunena\Forum\Libraries\Error\KunenaError;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
-use Kunena\Forum\Libraries\Image\KunenaImage;
 use Kunena\Forum\Libraries\Profiler\KunenaProfiler;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use stdClass;
@@ -132,26 +131,8 @@ abstract class KunenaParser
         $template    = KunenaFactory::getTemplate();
 
         foreach ($smilies as $smiley) {
-            $newstring = substr($smiley->file, -4);
-
-            if ($newstring == '.svg') {
-                // Not used yet (kept with the branch below, whose reading of the size of the file may throw for a missing smiley).
-                /** @noinspection PhpObjectFieldsAreOnlyWrittenInspection */
-                $emoticon         = new stdClass();
-                $emoticon->path   = $template->getSmileyPath($smiley->file);
-                $emoticon->width  = 32;
-                $emoticon->height = 32;
-                $emoticon->type   = 'svg';
-            } else {
-                $smileyProperties = KunenaImage::getImageFileProperties($template->getSmileyPath($smiley->file));
-                /** @noinspection PhpObjectFieldsAreOnlyWrittenInspection */
-                $emoticon         = new stdClass();
-                $emoticon->path   = $template->getSmileyPath($smiley->file);
-                $emoticon->width  = $smileyProperties->width;
-                $emoticon->height = $smileyProperties->height;
-                $emoticon->type   = $smileyProperties->type;
-            }
-
+            // The size of each picture was read here for nothing (never used): a smiley whose picture is not there (deleted by FTP,
+            // a file of the folder which is no picture) threw, and every page with an editor was an error page.
             // We load all smileys in array, so we can sort them
             if ($addPath) {
                 $smileyArray[$smiley->code] = $template->getSmileyPath($smiley->file);

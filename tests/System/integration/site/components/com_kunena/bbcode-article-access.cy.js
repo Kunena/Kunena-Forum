@@ -29,6 +29,13 @@ describe('Kunena BBCode: the article tag shows only what the reader may read', (
     ).then((article) => {
       ids.title = article.insertId;
     });
+    // An article which starts with "Read more": no intro, all its text is behind it.
+    cy.task(
+      'queryDB',
+      `INSERT INTO #__content (title, alias, introtext, \`fulltext\`, state, catid, created, created_by, modified, publish_up, images, urls, attribs, metadesc, metadata, access, language) VALUES ('ARTNOINTRO${stamp}', 'cypress-article-nointro-${stamp}', '', '<p>ARTFULL${stamp}</p>', 1, 2, NOW(), 797, NOW(), NOW() - INTERVAL 1 DAY, '{}', '{}', '{}', '', '{}', 1, '*')`,
+    ).then((article) => {
+      ids.nointro = article.insertId;
+    });
     // A published article of level Public in a category for the managers only (Special): the last category of the tree.
     cy.task('queryDB', "SELECT rgt FROM #__categories WHERE id = 1").then((rows) => {
       ids.rootRgt = Number(rows[0].rgt);
@@ -43,7 +50,7 @@ describe('Kunena BBCode: the article tag shows only what the reader may read', (
       addArticle('special', 1, 'NOW() - INTERVAL 1 DAY');
     });
     cy.then(() => {
-      const text = `${['open', 'draft', 'later', 'trash', 'special'].map((name) => `[article]${ids[name]}[/article]`).join(' ')} [article=link]${ids.title}[/article]`;
+      const text = `${['open', 'draft', 'later', 'trash', 'special'].map((name) => `[article]${ids[name]}[/article]`).join(' ')} [article=link]${ids.title}[/article] [article=full]${ids.nointro}[/article] [article=intro]${ids.nointro}[/article]`;
 
       return cy.task(
         'queryDB',
@@ -86,6 +93,9 @@ describe('Kunena BBCode: the article tag shows only what the reader may read', (
       expect(body, 'the article of the category Special').not.to.contain(words.special);
       expect(body, 'the title of the article, as text').to.contain(`&lt;i&gt;ARTTITLE${stamp}&lt;/i&gt;`);
       expect(body, 'the title of the article, as text').not.to.contain(`<i>ARTTITLE${stamp}</i>`);
+      // [article=full] showed nothing of an article without an intro, and neither did [article=intro].
+      expect(body, 'the text of the article without an intro').to.contain(`ARTFULL${stamp}`);
+      expect(body, 'the link in place of the intro').to.contain(`>ARTNOINTRO${stamp}</a>`);
     });
   });
 });

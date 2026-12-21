@@ -151,16 +151,10 @@ trait BBCodeLinksTrait
 
             switch ($default) {
                 case 'full':
-                    if (!empty($article->fulltext) && !empty($article->introtext)) {
-                        $article->text = $article->introtext . '<br />' . $article->fulltext;
-                        break;
-                    } elseif (empty($article->fulltext) && !empty($article->introtext)) {
-                        $article->text = $article->introtext;
-                        break;
-                    }
+                    // Both parts, or the one which the article has ("Read more" at its start leaves the intro empty).
+                    $article->text = implode('<br />', array_filter([(string) $article->introtext, (string) $article->fulltext], 'strlen'));
                     break;
 
-                    // Continue to intro if fulltext is empty
                 case 'intro':
                     if (!empty($article->introtext)) {
                         $article->text = $article->introtext;
@@ -170,14 +164,13 @@ trait BBCodeLinksTrait
                         }
                     }
                     break;
+            }
 
-                    // Continue to link if introtext is empty
-                case 'link':
-                default:
-                    // The title is text (Joomla escapes it in its own pages): an article saved otherwise than with the form of
-                    // Joomla, which strips the tags, kept them, and any poster put its markup into the forum with the tag.
-                    $link = '<a href="' . $url . '" class="readon">' . htmlspecialchars((string) $article->title, ENT_QUOTES, 'UTF-8') . '</a>';
-                    break;
+            // The link alone, also for an article without the text which is asked for: the tag showed nothing at all.
+            if (empty($article->text)) {
+                // The title is text (Joomla escapes it in its own pages): an article saved otherwise than with the form of
+                // Joomla, which strips the tags, kept them, and any poster put its markup into the forum with the tag.
+                $link = '<a href="' . $url . '" class="readon">' . htmlspecialchars((string) $article->title, ENT_QUOTES, 'UTF-8') . '</a>';
             }
 
             if (!empty($article->text)) {

@@ -70,7 +70,6 @@ $userId    = $user->id;
                         $img_yes = '<span class="icon-color-featured icon-star" aria-hidden="true"></span>';
 
                         foreach ($this->templates as $id => $row) :
-                            $templatepublishTask = $row->published ? 'template.unpublish' : 'template.publish';
                             ?>
                             <tr>
                                 <td class="text-center">
@@ -84,9 +83,15 @@ $userId    = $user->id;
                                     </span>
                                 </th>
                                 <td class="text-center tbody-icon">
-                                    <a href="#" data-kunena-item="cb<?php echo $i; ?>" data-kunena-item-task="<?php echo $templatepublishTask; ?>">
-                                        <?php echo $row->published ? $img_yes : $img_no; ?>
-                                    </a>
+                                    <?php // The default is chosen by choosing another one: there is no task to unset it (its star sent a task which the
+                                    // controller does not have, and the click gave an error page). ?>
+                                    <?php if ($row->published) : ?>
+                                        <?php echo $img_yes; ?>
+                                    <?php else : ?>
+                                        <a href="#" data-kunena-item="cb<?php echo $i; ?>" data-kunena-item-task="template.publish">
+                                            <?php echo $img_no; ?>
+                                        </a>
+                                    <?php endif; ?>
                                 </td>
                                 <td class="d-none d-md-table-cell">
                                     <?php echo $row->authorEmail ? '<a href="mailto:' . $this->escape($row->authorEmail) . '">' . $this->escape($row->author) . '</a>' : $this->escape($row->author); ?>

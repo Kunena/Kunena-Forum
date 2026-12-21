@@ -57,8 +57,8 @@ final class KunenaMarkup
      */
     private function codeBlock(string $code, string $language = ''): string
     {
-        // The code must not be able to end the block.
-        $code     = str_ireplace('[/code]', '[ /code]', trim($code, "\n"));
+        // The code must not be able to end the block, neither with a block of BBCode in it, which is a protected piece by now.
+        $code     = str_ireplace('[/code]', '[ /code]', $this->restore(trim($code, "\n")));
         $language = preg_replace('/[^A-Za-z0-9+#_-]/', '', $language);
 
         return $this->stash('[code' . ($language !== '' ? '=' . $language : '') . ']' . $code . '[/code]');

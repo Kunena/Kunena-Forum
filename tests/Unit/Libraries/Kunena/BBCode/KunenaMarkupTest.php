@@ -42,6 +42,15 @@ class KunenaMarkupTest extends UnitTestCase
         $this->assertSame('[ul][li]a' . "\n" . '[/li][li]b' . "\n" . '[/li][/ul]', KunenaMarkup::toBBCode("- a\n- b", true, false));
     }
 
+    /**
+     * A code block which shows how to write a code block ended at the tag in it, and the rest of the code was read as BBCode.
+     */
+    public function testATagInACodeBlockDoesNotEndIt(): void
+    {
+        $this->assertSame("[code]Use [code]x[ /code] here[/code]", KunenaMarkup::toBBCode("```\nUse [code]x[/code] here\n```", true, false));
+        $this->assertSame('[code][code]x[ /code] y[/code]', KunenaMarkup::toBBCode('<pre><code>[code]x[/code] y</code></pre>', false, true));
+    }
+
     public function testTheTextStaysWhenBothConversionsAreOff(): void
     {
         $this->assertSame('**not converted**', KunenaMarkup::toBBCode('**not converted**', false, false));

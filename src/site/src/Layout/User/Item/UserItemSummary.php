@@ -72,7 +72,7 @@ class UserItemSummary extends KunenaLayout
 
         $choices = [0 => Text::_('COM_KUNENA_USER_RANK_NONE')];
 
-        foreach (KunenaUserRankPolicy::getAssignableRanks() as $rankId => $rankTitle) {
+        foreach (KunenaUserRankPolicy::getAssignableRanks((int) $this->profile->rank) as $rankId => $rankTitle) {
             $choices[$rankId] = Text::_($rankTitle);
         }
 

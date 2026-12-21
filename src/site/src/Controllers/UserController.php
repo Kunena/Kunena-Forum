@@ -902,7 +902,8 @@ class UserController extends KunenaController
         }
 
         $rank    = $this->app->getInput()->getInt('rank', 0);
-        $allowed = [0, ...array_keys(KunenaUserRankPolicy::getAssignableRanks())];
+        // The rank which the user has may stay (also when it is a special rank no more).
+        $allowed = [0, ...array_keys(KunenaUserRankPolicy::getAssignableRanks((int) $user->rank))];
         $refusal = KunenaUserRankPolicy::refusal(
             (int) $this->me->userid,
             (int) $user->userid,

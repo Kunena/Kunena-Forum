@@ -83,19 +83,23 @@ abstract class KunenaUserRankPolicy
     }
 
     /**
-     * The special ranks, which are given to a user by hand.
+     * The special ranks, which are given to a user by hand, and the rank which the user has: it stays a choice also when it is a
+     * special rank no more (unmarked in the backend since). The lists preselected "no rank given" then, and a save which changed
+     * nothing else (the pencil of the profile, the edit of the user in the backend) took the rank away.
+     *
+     * @param   int  $keep  The rank of the user (0: none).
      *
      * @return  array  rankId => rankTitle (not translated), in the order of the database. Without the entry "no rank given".
      *
      * @since   Kunena 8.0
      */
-    public static function getAssignableRanks(): array
+    public static function getAssignableRanks(int $keep = 0): array
     {
         $db    = Factory::getContainer()->get(DatabaseInterface::class);
         $query = $db->createQuery()
             ->select($db->quoteName(['rankId', 'rankTitle']))
             ->from($db->quoteName('#__kunena_ranks'))
-            ->where($db->quoteName('rankSpecial') . ' = 1');
+            ->where($db->quoteName('rankSpecial') . ' = 1' . ($keep > 0 ? ' OR ' . $db->quoteName('rankId') . ' = ' . $keep : ''));
         $db->setQuery($query);
 
         $ranks = [];

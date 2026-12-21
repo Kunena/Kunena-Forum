@@ -222,7 +222,7 @@ class UserModel extends KunenaModel
 
         // Grab all special ranks: the same list as on the profile page of the forum
         try {
-            $specialRanks = KunenaUserRankPolicy::getAssignableRanks();
+            $specialRanks = KunenaUserRankPolicy::getAssignableRanks((int) $user->rank);
         } catch (RuntimeException $e) {
             Factory::getApplication()->enqueueMessage($e->getMessage(), 'error');
 

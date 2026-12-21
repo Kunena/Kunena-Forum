@@ -13,6 +13,7 @@
 namespace Kunena\Tests\Unit\Libraries\Kunena\User;
 
 use Kunena\Forum\Libraries\User\KunenaUserRankPolicy as P;
+use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 
 /**
@@ -75,5 +76,17 @@ class KunenaUserRankPolicyTest extends UnitTestCase
     {
         $this->assertNull($this->refusal(admin: true, rank: 0));
         $this->assertNull($this->refusal(moderator: true, rank: 0, ranks: [0]));
+    }
+
+    /**
+     * The lists of the ranks (the pencil of the profile, the edit of the user in the backend) and the check of the change keep the rank
+     * of the user as a choice: a rank which is special no more was no choice, the lists preselected "no rank given", and a save which
+     * changed nothing else took the rank away.
+     */
+    public function testTheListsAndTheCheckKeepTheRankOfTheUser(): void
+    {
+        $this->assertStringContainsString('KunenaUserRankPolicy::getAssignableRanks((int) $this->profile->rank)', Files::read('src/site/src/Layout/User/Item/UserItemSummary.php'));
+        $this->assertStringContainsString('KunenaUserRankPolicy::getAssignableRanks((int) $user->rank)', Files::read('src/site/src/Controllers/UserController.php'));
+        $this->assertStringContainsString('KunenaUserRankPolicy::getAssignableRanks((int) $user->rank)', Files::read('src/admin/src/Model/UserModel.php'));
     }
 }

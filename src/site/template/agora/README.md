@@ -43,7 +43,7 @@ Each of them must replace a layout of Aurelia of the same name (tested by `Agora
 ## ./pages
 
 - `topics/default/default.php`: the lists of topics, with who is online and the statistics under the list, each one with its
-  option of the Features tab (`topicsWhoIsOnline`, `topicsStatistics`, both Yes by default; No leaves the block out).
+  option of the Features tab (`topicsWhoIsOnline`, `topicsStatistics`, both No by default; Yes shows the block).
 
 ## ./assets/scss
 

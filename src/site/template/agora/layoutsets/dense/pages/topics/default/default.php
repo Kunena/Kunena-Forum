@@ -91,11 +91,11 @@ if (!isset($modes[$current]) && $current === 'replies') {
 <?php
 $widgets = '';
 
-if ($template->params->get('topicsWhoIsOnline', 1)) {
+if ($template->params->get('topicsWhoIsOnline', 0)) {
     $widgets .= $this->subRequest('Widget/WhoIsOnline');
 }
 
-if ($template->params->get('topicsStatistics', 1)) {
+if ($template->params->get('topicsStatistics', 0)) {
     $widgets .= $this->subRequest('Widget/Statistics');
 }
 

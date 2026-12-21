@@ -18,11 +18,11 @@ use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * Agora shows who is online and the statistics under the lists of topics (Recent Topics and its modes), each one with an option of
- * the template which is Yes by default: the page and the one of the layout Dense left both blocks out, which the index has.
+ * the template which is No by default: the page and the one of the layout Dense left both blocks out, which the index has.
  */
 class TopicsWidgetsOptionsTest extends UnitTestCase
 {
-    public function testTheOptionsAreYesByDefault(): void
+    public function testTheOptionsAreNoByDefault(): void
     {
         $xml = simplexml_load_string(Files::read('src/site/template/agora/config/config.xml'));
 
@@ -30,7 +30,7 @@ class TopicsWidgetsOptionsTest extends UnitTestCase
             $fields = $xml->xpath('//fieldset[@name="COM_KUNENA_TEMPLATE_TAB_FEATURES"]/field[@name="' . $name . '"]');
 
             $this->assertCount(1, $fields, $name);
-            $this->assertSame('1', (string) $fields[0]['default'], $name);
+            $this->assertSame('0', (string) $fields[0]['default'], $name);
         }
     }
 
@@ -47,8 +47,8 @@ class TopicsWidgetsOptionsTest extends UnitTestCase
     {
         $page = Files::read($path);
 
-        $this->assertStringContainsString("->get('topicsWhoIsOnline', 1)", $page);
-        $this->assertStringContainsString("->get('topicsStatistics', 1)", $page);
+        $this->assertStringContainsString("->get('topicsWhoIsOnline', 0)", $page);
+        $this->assertStringContainsString("->get('topicsStatistics', 0)", $page);
 
         $whoIsOnline = strpos($page, "subRequest('Widget/WhoIsOnline')");
         $statistics  = strpos($page, "subRequest('Widget/Statistics')");

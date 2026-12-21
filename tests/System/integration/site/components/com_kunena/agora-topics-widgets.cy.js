@@ -1,5 +1,5 @@
 // Agora showed who is online and the statistics only on the index of the forum, not under Recent Topics and its lists. Two options
-// of the template (Features tab) show them there now, both Yes by default: "Who is online under the lists of topics"
+// of the template (Features tab) show them there now, both No by default: "Who is online under the lists of topics"
 // (topicsWhoIsOnline) and "Statistics under the lists of topics" (topicsStatistics). Each one hides only its own block, and the
 // layout Dense puts them under its columns, not in the side column of the filters.
 describe('Kunena Agora: who is online and the statistics under the lists of topics', () => {
@@ -48,8 +48,17 @@ describe('Kunena Agora: who is online and the statistics under the lists of topi
     cy.task('deleteRelativePath', 'cache/com_kunena_template');
   });
 
-  it('shows who is online and then the statistics by default', () => {
+  it('shows neither by default', () => {
     setParams({ layoutSet: 'default', topicsWhoIsOnline: null, topicsStatistics: null });
+    cy.request(url).its('body').then((body) => {
+      expect(String(body), 'who is online').not.to.contain('id="kwho"');
+      expect(String(body), 'the statistics').not.to.contain('agora-wstats');
+      expect(String(body), 'no empty block').not.to.contain('agora-topics-widgets');
+    });
+  });
+
+  it('shows who is online and then the statistics when both are on', () => {
+    setParams({ layoutSet: 'default', topicsWhoIsOnline: '1', topicsStatistics: '1' });
     cy.request(url).its('body').then((body) => {
       const html = String(body);
 
@@ -87,7 +96,7 @@ describe('Kunena Agora: who is online and the statistics under the lists of topi
   });
 
   it('puts both under the columns of the layout Dense', () => {
-    setParams({ layoutSet: 'dense', topicsWhoIsOnline: null, topicsStatistics: null });
+    setParams({ layoutSet: 'dense', topicsWhoIsOnline: '1', topicsStatistics: '1' });
     cy.request(url).its('body').then((body) => {
       const html = String(body);
       const side = html.indexOf('</aside>', html.indexOf('agora-list-filters-side'));

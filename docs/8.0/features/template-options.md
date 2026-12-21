@@ -18,15 +18,15 @@ An overview of the options which the Aurelia template has now.
 | Language of a new topic | pick, hide (page), hide (category) | pick | [Multilanguage](multilanguage.md) |
 | Suggest similar topics | No, Yes | No | [Similar topics](similar-topics.md) |
 | Number of similar topics | 1 - 10 | 5 | [Similar topics](similar-topics.md) |
-| Who is online under the lists of topics (`topicsWhoIsOnline`, Agora only) | No, Yes | Yes | Recent Topics and its lists |
-| Statistics under the lists of topics (`topicsStatistics`, Agora only) | No, Yes | Yes | Recent Topics and its lists |
+| Who is online under the lists of topics (`topicsWhoIsOnline`, Agora only) | No, Yes | No | Recent Topics and its lists |
+| Statistics under the lists of topics (`topicsStatistics`, Agora only) | No, Yes | No | Recent Topics and its lists |
 
 The options are kept in the file `config/params.ini` of the template. Kunena keeps them in a cache of its own, which is made again when the
 options are saved in the administration.
 
 The two options of Agora show who is online and the statistics under Recent Topics and its lists (new topics, no replies, sticky,
 locked...), as on the index of the forum. Each block still follows its own setting in the configuration of Kunena (`showWhoIsOnline`,
-`showStats`). Choose No for both to keep the lists of topics as they were before.
+`showStats`). Both are No by default, so the lists of topics look as before until you choose Yes.
 
 ---
 

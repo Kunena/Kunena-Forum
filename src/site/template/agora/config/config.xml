@@ -110,12 +110,12 @@
             <option value="avatar">COM_KUNENA_TEMPLATE_WHOISONLINE_NAME_AVATAR</option>
             <option value="both">COM_KUNENA_TEMPLATE_WHOISONLINE_NAME_BOTH</option>
         </field>
-        <field name="topicsWhoIsOnline" type="list" default="1" label="COM_KUNENA_TEMPLATE_AGORA_TOPICS_WHOISONLINE"
+        <field name="topicsWhoIsOnline" type="list" default="0" label="COM_KUNENA_TEMPLATE_AGORA_TOPICS_WHOISONLINE"
                description="COM_KUNENA_TEMPLATE_AGORA_TOPICS_WHOISONLINE_DESC">
             <option value="0">COM_KUNENA_NO</option>
             <option value="1">COM_KUNENA_YES</option>
         </field>
-        <field name="topicsStatistics" type="list" default="1" label="COM_KUNENA_TEMPLATE_AGORA_TOPICS_STATISTICS"
+        <field name="topicsStatistics" type="list" default="0" label="COM_KUNENA_TEMPLATE_AGORA_TOPICS_STATISTICS"
                description="COM_KUNENA_TEMPLATE_AGORA_TOPICS_STATISTICS_DESC">
             <option value="0">COM_KUNENA_NO</option>
             <option value="1">COM_KUNENA_YES</option>

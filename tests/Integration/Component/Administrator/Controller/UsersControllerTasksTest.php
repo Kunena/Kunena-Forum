@@ -442,6 +442,20 @@ class UsersControllerTasksTest extends ControllerTestCase
     }
 
     /**
+     * A user of the site who never opened the forum (no profile of the forum, the list shows him) is subscribed too: the save of the
+     * subscription refused a user without a profile, nobody was subscribed and the page showed the internal error. The other tasks
+     * of the list make the profile first.
+     */
+    public function testAUserWithoutAProfileOfTheForumIsSubscribed(): void
+    {
+        $this->user(40, null);
+
+        $this->task('subscribeuserstocategories', ['cid' => [40], 'subscribe_catid' => [self::CATEGORY]]);
+
+        $this->assertSame(['40:' . self::CATEGORY => 1], $this->categories('subscribed'));
+    }
+
+    /**
      * The check of the others: each request of TASKS does change something when it has its token and its user.
      */
     public function testEachRequestDoesChangeSomething(): void

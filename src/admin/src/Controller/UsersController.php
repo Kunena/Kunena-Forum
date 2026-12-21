@@ -1002,6 +1002,14 @@ class UsersController extends KunenaController
         }
 
         foreach ($userids as $userid) {
+            if ($userid <= 0) {
+                continue;
+            }
+
+            // A user of the site who never opened the forum has no profile of the forum (the list shows him): the save of the
+            // subscription refused him, as the other tasks of the list did before they made the profile.
+            $this->withProfile(KunenaUserHelper::get($userid));
+
             foreach ($categories as $category) {
                 $done = $category->subscribe(true, $userid) || $done;
             }

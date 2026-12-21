@@ -21,7 +21,10 @@
 		}
 	},
 	"config" : {
-		"allow-plugins" : true
+		"allow-plugins" : true,
+		"platform" : {
+			"php" : "8.3.0"
+		}
 	},
 	"scripts" : {
 		"install-codestandards" : "Dealerdirect\\Composer\\Plugin\\Installers\\PHPCodeSniffer\\Plugin::run"

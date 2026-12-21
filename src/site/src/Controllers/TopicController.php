@@ -864,9 +864,9 @@ class TopicController extends KunenaController
         // topic which a guest or an anonymous user started, so the author of a reply who made it anonymous in his edit was
         // "the starter" of such a topic and renamed it (0 == 0). A guest starts no topic he may rename (as in newReply()).
         $startedTopic = (int) $message->userid > 0 && (int) $topic->first_post_userid === (int) $message->userid;
-        $renames      = $topic->first_post_id == $message->id
-            || ($newSubject !== trim((string) $message->subject)
-            && (($this->config->allowChangeSubject && $startedTopic) || $this->me->isModerator($topic->getCategory())));
+        $renames      = $newSubject !== trim((string) $message->subject)
+            && ($topic->first_post_id == $message->id
+            || ($this->config->allowChangeSubject && $startedTopic) || $this->me->isModerator($topic->getCategory()));
 
         if ($this->config->uniqueTopicSubject && $renames && mb_strtolower($newSubject) !== mb_strtolower(trim((string) $topic->subject))) {
             $own = KunenaCategoryHelper::getOwnTopicsOnlyWhere($this->me, 'a.category_id', 'a.first_post_userid');
@@ -950,8 +950,10 @@ class TopicController extends KunenaController
             $topic->icon_id = $fields['icon_id'];
         }
 
-        // The edit of the first post sets the subject of the topic; the edit of a reply only when its subject was changed: a reply
-        // keeps the subject the topic had when it was written, and the fix of a typo in an old reply renamed the topic back.
+        // The edit sets the subject of the topic only when the subject of the message was changed, also for the first post: a reply
+        // keeps the subject the topic had when it was written, and the fix of a typo in an old reply renamed the topic back; a topic
+        // which a moderator renamed (the moderate form renames the topic, not its first post) got its old subject back when the
+        // author fixed a typo in the first post.
         $subjectChanged = trim((string) $message->subject) !== trim($oldSubject);
 
         // Not while the message waits for approval in a topic which stays public: the new title was in all the lists before a moderator
@@ -959,7 +961,7 @@ class TopicController extends KunenaController
         $waits = $message->hold && !$topic->hold && ($topic->first_post_id != $message->id || $topic->posts > 1);
 
         // A moderator of the category too (as the post of a reply takes it): only the global moderators were.
-        if (!$waits && ($topic->first_post_id == $message->id || ($subjectChanged && (($this->config->allowChangeSubject && $startedTopic) || $this->me->isModerator($topic->getCategory()))))) {
+        if (!$waits && $subjectChanged && ($topic->first_post_id == $message->id || ($this->config->allowChangeSubject && $startedTopic) || $this->me->isModerator($topic->getCategory()))) {
             $topic->subject = $fields['subject'];
         }
 

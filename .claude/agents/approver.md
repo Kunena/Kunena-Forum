@@ -76,10 +76,10 @@ In Kunena a human must also always see a change that:
 APPROVE | ESCALATE
 
 ## Summary
-- 3 to 5 short bullets: what happened in this step and why
+- a few short bullets: what happened in this step and why
 
 ## Why
-Two or three sentences.
+The reasons for the decision.
 
 ## Acceptance criteria
 1. <criterion>: met / not met, and how you know
@@ -89,7 +89,7 @@ Only when you escalate: the exact decision or check you need from them, and the
 files to look at.
 ```
 
-`## Summary` comes right after the header: 3 to 5 short bullets a human can
+`## Summary` comes right after the header: a few short bullets a human can
 skim on the dashboard. The detail goes in the sections below it.
 
 The first line must be exactly `APPROVE` or `ESCALATE`. On ESCALATE, the

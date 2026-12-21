@@ -61,7 +61,7 @@ rewrites files, such as `--fix`.
 VERDICT: PASS | CHANGES
 
 ## Summary
-- 3 to 5 short bullets: what happened in this step and why
+- a few short bullets: what happened in this step and why
 
 ## Findings
 1. <path:line> <the problem and the fix you want>
@@ -74,7 +74,7 @@ Non-blocking observations. Optional.
 - Use CHANGES only for bugs, spec gaps, weakened tests or clear convention
   breaks in the code. Put style preferences, process nitpicks and anything
   that doesn't change how the code behaves or reads under Notes.
-- `## Summary` comes right after the header: 3 to 5 short bullets a human can
+- `## Summary` comes right after the header: a few short bullets a human can
   skim on the dashboard. The detail goes in the sections below it.
 - Under Findings, write "None." when there are none.
 

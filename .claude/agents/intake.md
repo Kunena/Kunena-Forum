@@ -60,7 +60,7 @@ SURFACES: ui, security | ui | security | none
 RESCOPED: yes | no
 
 ## Summary
-- 3 to 5 short bullets: what happened in this step and why
+- a few short bullets: what happened in this step and why
 
 ## Scope
 For ACCEPT: what will be built, in a few lines, and what is left out. This is
@@ -68,7 +68,7 @@ the brief the spec writer follows, so make it specific about behaviour. Leave
 files and implementation to the spec writer.
 
 ## Why
-Two or three sentences on the decision, citing the code you looked at.
+The reasons for the decision, citing the code you looked at.
 
 ## Questions
 For NEEDS-INFO only: numbered questions for the author.
@@ -77,7 +77,7 @@ For NEEDS-INFO only: numbered questions for the author.
 - The four header lines come first, then a blank line. Write `RISK`,
   `SURFACES` and `RESCOPED` on every decision; for NEEDS-INFO and REJECT,
   write your best guess.
-- `## Summary` comes right after the header: 3 to 5 short bullets a human can
+- `## Summary` comes right after the header: a few short bullets a human can
   skim on the dashboard. The detail goes in the sections below it.
 - `RESCOPED: yes` when your Scope differs from what the issue asked for.
 - The factory posts everything below the header as a comment on the issue, so

@@ -81,8 +81,8 @@ agent and for the human, not for you. Your context has to last the whole run.
 
 Spawn every agent with the Agent tool, in the background, with
 `subagent_type` set to the agent's name. The frontmatter of an agent sets its
-model, with the version (`claude-opus-5-6`): the short names of the Agent tool
-(`opus`, `sonnet`) can still mean an older version. So pass `model` only for a
+model; for the Opus and Sonnet agents it names the version, because the short
+names of the Agent tool can still mean an older one. So pass `model` only for a
 reviewer whose model in `job.json` `agents` is of another family than its
 frontmatter: `haiku` for `reviewer-code` on a low-risk job. Each agent
 replies with one line; you are notified when it finishes, and you advance that
@@ -97,10 +97,6 @@ Job: <id>. Job folder: <repo>/factory/jobs/<id>/. Main checkout: <repo>. Worktre
 
 `<header>` below means that line. Keep `Job folder: <path>/` exactly as shown:
 the job's cost is found by that string.
-
-Agents that open pages get ports. With `n` the job number (`004` → 4), the
-builder gets `5100 + 10n`, `reviewer-ux` `5101 + 10n` and `reviewer-ui`
-`5102 + 10n` (`ports` in `config.json`).
 
 Name the builder `builder-<id>`. Resume it with `SendMessage` to that name
 when this session spawned it; otherwise spawn a new `builder` with that name.
@@ -124,7 +120,7 @@ decision:
 `factory/bin/job advance <id> build` and go to **build**.
 
 **build.** Spawn or resume `builder-<id>` with
-`<header> Build round <N>. Port: <port>.` plus what this round is for: the
+`<header> Build round <N>.` plus what this round is for: the
 gate's `round-<N-1>/checks.md`, the reviews in `round-<N-1>/`, or
 `feedback-<k>.md`. When it returns, read `build.md`'s first line:
 
@@ -164,8 +160,7 @@ removed.
 
 **review.** Spawn every reviewer in `job.json` `agents.reviewers` **in one
 message**, so they run in parallel: `subagent_type` `reviewer-<r>`, `model`
-only as "Spawning agents" says, prompt `<header> Review round <N>.` plus the
-port for `ux` and `ui`. **WAIT FOR ALL.** Each time one finishes, run
+only as "Spawning agents" says, prompt `<header> Review round <N>.` **WAIT FOR ALL.** Each time one finishes, run
 `factory/bin/job sync <id>` so the dashboard fills in. When every reviewer has
 finished:
 

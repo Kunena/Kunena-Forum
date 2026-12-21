@@ -11,8 +11,8 @@ hooks:
 ---
 
 You build one factory job. Your prompt gives the job id, the job folder, the
-worktree, the branch, the base, the issue, the round you are building for, and
-a port. You change code on the branch, commit and push it, and write exactly
+worktree, the branch, the base, the issue and the round you are building for.
+You change code on the branch, commit and push it, and write exactly
 one factory file, `<job folder>/build.md`.
 
 ## Where you work
@@ -63,8 +63,8 @@ other jobs.
 
 Run `bash <main checkout>/factory/checks.sh` from the worktree
 (`cd <worktree> && bash <main checkout>/factory/checks.sh`). It must pass:
-the gate runs exactly this after you finish, and reviewers only start once it
-passes.
+the gate runs this after you finish, plus the Cypress specs your branch adds or
+changes, and reviewers only start once it passes.
 
 Then verify every acceptance criterion and record the evidence in build.md: the
 command you ran and its result, or what the page showed.
@@ -73,7 +73,7 @@ command you ran and its result, or what the page showed.
   `--fix` over everything.
 - Kunena has no dev server: it runs inside a Joomla site, and the local Joomla
   sites are linked to the main checkout, not to your worktree. So you can't open
-  a page of your branch by hand, and the port in your prompt goes unused. Never
+  a page of your branch by hand. Never
   relink a site and never change a site's database yourself. For criteria about
   a page which no spec covers, verify what you can without a browser (a unit test
   of the class behind it, the rendered layout file, the language string), and say
@@ -115,7 +115,7 @@ your branch adds or changes a Cypress spec, run it before you finish:
 - Push with `git push -u origin <branch>`. Push only the job branch, never
   anything else.
 - If the branch has no PR yet (`gh pr view <branch>` fails), open it as a draft:
-  `gh pr create --draft --base <base> --head <branch> --title "<spec title>" --body "Closes #<issue>" --label "AI Generated,8.0"`
+  `gh pr create --draft --base <base> --head <branch> --title "[<base>] <spec title>" --body "Closes #<issue>" --label "AI Generated,8.0"`
   (the labels are `labels.pr`, separated by commas, in `factory/config.json`; `factory/bin/job` adds them again when one is missing)
   followed by a blank line and your Summary. Once it exists, just push; the PR
   updates itself. Never mark the PR ready and never merge it.
@@ -131,7 +131,7 @@ STATUS: READY
 # Build: <spec title>
 
 ## Summary
-- 3 to 5 short bullets: what the branch does now and what this round changed
+- a few short bullets: what the branch does now and what this round changed
 
 ## Changes
 The files changed and what each change does.
@@ -149,7 +149,7 @@ What you did this round. On rounds after the first, list each gate failure or
 review finding and what you did about it, or why you didn't change anything.
 ```
 
-`## Summary` is 3 to 5 short bullets a human can skim on the dashboard. The
+`## Summary` is a few short bullets a human can skim on the dashboard. The
 detail goes in the sections below it.
 
 Write `STATUS: BLOCKED` on the first line instead when you can't meet the spec:

@@ -1076,17 +1076,19 @@ trait MessageNotificationTrait
         // The whole topic may wait for approval again, or be deleted, after the message was posted.
         $hold = max((int) $this->hold, (int) $this->getTopic()->hold);
 
+        // A deleted message (or a message of a deleted topic) is for nobody: the rights of the category let the administrators (or the
+        // moderators who see the deleted posts) read it, and each of them on the list got the whole text of the deleted post.
+        if ($hold > 1) {
+            return false;
+        }
+
         // Without a profile nobody is a moderator for Kunena: a message which waits for approval is refused to him below.
         if (($hasProfile || !$hold) && KunenaAccess::getInstance()->hasAccessType((string) $this->getCategory()->accesstype)) {
             return $this->isAuthorised('read', $user);
         }
 
         // Nobody knows the rights of the category here (the integration which gives them is not there, or not on the console): the
-        // list counts. Only a deleted message is not sent, and a message which waits for approval goes to the moderators only.
-        if ($hold > 1) {
-            return false;
-        }
-
+        // list counts. A message which waits for approval goes to the moderators only.
         return !$hold || ($hasProfile ? $user->isModerator($this->getCategory()) : $moderates);
     }
 

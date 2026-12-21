@@ -1235,8 +1235,8 @@ class KunenaMessage extends KunenaDatabaseObject
                 (int) $this->id,
                 (int) $useridfromparent,
                 // The author of the message, as Multi-quote names him: the name of the user (userid) was empty for the message of
-                // a visitor, and the quote was "anonymous wrote:".
-                (string) $this->getAuthor()->getName(),
+                // a visitor, and the quote was "anonymous wrote:". As text, not HTML.
+                (string) $this->getAuthor()->getName('', false),
                 (string) $this->message,
                 !KunenaUserHelper::getMyself()->exists()
             );

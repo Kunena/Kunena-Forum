@@ -2374,7 +2374,7 @@ class KunenaTopic extends KunenaDatabaseObject
             $message->message = KunenaMessageQuotes::block(
                 (int) $this->first_post_id,
                 (int) $this->first_post_userid,
-                (string) $author->getName($this->first_post_guest_name),
+                (string) $author->getName($this->first_post_guest_name, false),
                 (string) $this->first_post_message,
                 !$message->userid
             );

@@ -146,7 +146,8 @@ abstract class KunenaMessageQuotes
             static fn (KunenaMessage $message): string => self::block(
                 (int) $message->id,
                 (int) $message->userid,
-                (string) $message->getAuthor()->getName(),
+                // As text: the quote is BBCode, not HTML (the editor had "Tom &amp; Jerry").
+                (string) $message->getAuthor()->getName('', false),
                 (string) $message->message,
                 $guest
             ),

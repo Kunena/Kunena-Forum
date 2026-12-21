@@ -56,6 +56,29 @@ class KunenaMessageQuotesTest extends UnitTestCase
         );
     }
 
+    /**
+     * The name in a quote is text: getName() gives HTML unless it is told not to, so the editor had [quote="Tom &amp; Jerry ..."].
+     * (The callers need the user and the configuration of a site: their code is read.)
+     */
+    public function testTheNameOfAQuoteIsText(): void
+    {
+        foreach (
+            [
+                'src/libraries/kunena/src/Forum/Message/KunenaMessageQuotes.php' => 1,
+                'src/libraries/kunena/src/Forum/Message/KunenaMessage.php'       => 1,
+                'src/libraries/kunena/src/Forum/Topic/KunenaTopic.php'           => 1,
+            ] as $file => $count
+        ) {
+            $found = preg_match_all('/\(string\) \$(?:this|message|author)(?:->getAuthor\(\))?->getName\(([^()]*)\)/', Files::read($file), $names);
+
+            $this->assertSame($count, $found, $file);
+
+            foreach ($names[1] as $arguments) {
+                $this->assertStringEndsWith(', false', $arguments, $file);
+            }
+        }
+    }
+
     public function testAMessageWithoutAuthorNameIsQuotedAsAnonymous(): void
     {
         $this->assertSame('[quote="anonymous post=12 userid=0"]Hi[/quote]', KunenaMessageQuotes::block(12, 0, '  ', 'Hi'));

@@ -255,7 +255,12 @@ class KunenaMessageThankyou
         try {
             $db->execute();
         } catch (ExecutionFailureException $e) {
-            KunenaError::displayDatabaseError($e);
+            // The thank you of another request of the user was stored in the meantime (a double click): the key of the table refuses
+            // the second one. It is not saved, which the caller passes over in silence; it was "Kunena internal error" and a fatal
+            // error in the log.
+            if (stripos($e->getMessage(), 'Duplicate') === false) {
+                KunenaError::displayDatabaseError($e);
+            }
 
             return false;
         }

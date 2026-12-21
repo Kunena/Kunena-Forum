@@ -12,6 +12,7 @@
 
 namespace Kunena\Tests\Integration\Libraries\Kunena\Forum\Message\Thankyou;
 
+use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Language;
@@ -19,6 +20,7 @@ use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Joomla\Event\Dispatcher;
 use Joomla\Event\DispatcherInterface;
+use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Exception\KunenaException;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
@@ -158,6 +160,47 @@ class KunenaMessageThankyouDeleteTest extends IntegrationTestCase implements DBT
         } finally {
             Factory::$language = $saved;
         }
+    }
+
+    /**
+     * A thank you which another request of the user stored in the meantime (a double click: both requests found none): the second one
+     * is not saved, without an error. The key of the table refused the second row, and the page showed "Kunena internal error" and
+     * wrote a fatal error into the log; the caller gives nothing (success, log, points) for a thank you which is not saved.
+     */
+    public function testAThankYouStoredByAnotherRequestIsNotSavedAgainWithoutAnError(): void
+    {
+        $thanker = self::bareUser(43);
+        $this->replace(KunenaUserHelper::class, '_instances', [43 => $thanker]);
+
+        // Loaded before the other request stored its row (the row of 43 of the set-up).
+        $thankyou = (new ReflectionClass(KunenaMessageThankyou::class))->newInstanceWithoutConstructor();
+        (new ReflectionProperty(KunenaMessageThankyou::class, 'id'))->setValue($thankyou, 61);
+        (new ReflectionProperty(KunenaMessageThankyou::class, 'users'))->setValue($thankyou, []);
+
+        $messages    = [];
+        // The application of the site (the date of the thank you reads its configuration).
+        $application = $this->createStub(CMSApplication::class);
+        $application->method('getDispatcher')->willReturn(new Dispatcher());
+        $application->method('getConfig')->willReturn(new Registry(['offset' => 'UTC']));
+        $application->method('enqueueMessage')->willReturnCallback(static function ($message) use (&$messages): void {
+            $messages[] = $message;
+        });
+        Factory::$application = $application;
+        $language             = $this->createStub(Language::class);
+        $language->method('_')->willReturnArgument(0);
+        $language->method('getTag')->willReturn('en-GB');
+        $savedLanguage     = Factory::$language;
+        Factory::$language = $language;
+        (new ReflectionProperty(KunenaConfig::class, 'config'))->setValue(KunenaConfig::getInstance(), ['debug' => 0, 'logModeration' => 0]);
+
+        try {
+            $this->assertFalse($thankyou->save($thanker));
+        } finally {
+            Factory::$language = $savedLanguage;
+        }
+
+        $this->assertSame([], $messages, 'No error is shown.');
+        $this->assertSame(1, $this->countRows('#__kunena_thankyou'));
     }
 
     private static function bareUser(int $id): KunenaUser

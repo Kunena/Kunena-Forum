@@ -90,7 +90,12 @@ final class KunenaMarkup
         }
 
         // Links and other tags with an address are protected, the address must stay as it is.
-        $text = (string) preg_replace_callback('~\[(url|img|video|file|attachment|email|map|ebay)\b[^\]]*\].*?\[/\1\]~is', fn (array $m): string => $this->stash($m[0]), $text);
+        $text = (string) preg_replace_callback('~\[(url|img|video|file|attachment|email|map|ebay|mention)\b[^\]]*\].*?\[/\1\]~is', fn (array $m): string => $this->stash($m[0]), $text);
+
+        // The name in a quote and the title of a box are no Markdown: a quote of the user "_john_" had a tag in its name. A link with
+        // such a word ([quote me](https://...)) is no tag.
+        $text = (string) preg_replace_callback('~\[(?:quote|spoiler)[=\s][^\]\n]*\](?!\()~i', fn (array $m): string => $this->stash($m[0]), $text);
+
         $text = (string) preg_replace_callback('~(?<![(<])\bhttps?://[^\s<>\[\]"]+~i', fn (array $m): string => $this->stash($m[0]), $text);
 
         if ($markdown) {

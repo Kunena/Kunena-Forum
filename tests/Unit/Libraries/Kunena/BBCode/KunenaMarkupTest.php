@@ -43,6 +43,30 @@ class KunenaMarkupTest extends UnitTestCase
     }
 
     /**
+     * The name of a user is no Markdown: a quote of "_john_" had a tag in its name.
+     */
+    public static function names(): array
+    {
+        return [
+            'a quote'            => ['[quote="_john_" post=12]hi[/quote]'],
+            'a mention'          => ['[mention=5]_john_[/mention]'],
+            'the title of a box' => ['[spoiler=a *b* c]x[/spoiler]'],
+        ];
+    }
+
+    #[DataProvider('names')]
+    public function testANameInATagStays(string $text): void
+    {
+        $this->assertSame($text, KunenaMarkup::toBBCode($text, true, false));
+    }
+
+    public function testTheTextOfAQuoteAndALinkWithTheWordAreStillMarkdown(): void
+    {
+        $this->assertSame('[quote="_john_"][b]hi[/b][/quote]', KunenaMarkup::toBBCode('[quote="_john_"]**hi**[/quote]', true, false));
+        $this->assertSame('[url=https://e.com]quote me[/url]', KunenaMarkup::toBBCode('[quote me](https://e.com)', true, false));
+    }
+
+    /**
      * A code block which shows how to write a code block ended at the tag in it, and the rest of the code was read as BBCode.
      */
     public function testATagInACodeBlockDoesNotEndIt(): void

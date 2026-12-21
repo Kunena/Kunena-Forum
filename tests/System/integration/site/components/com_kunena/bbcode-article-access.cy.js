@@ -22,6 +22,13 @@ describe('Kunena BBCode: the article tag shows only what the reader may read', (
     addArticle('draft', 0, 'NOW() - INTERVAL 1 DAY');
     addArticle('later', 1, 'NOW() + INTERVAL 1 DAY');
     addArticle('trash', -2, 'NOW() - INTERVAL 1 DAY');
+    // A title with markup (the form of Joomla strips it, an article saved otherwise keeps it): the link of [article=link] is text.
+    cy.task(
+      'queryDB',
+      `INSERT INTO #__content (title, alias, introtext, \`fulltext\`, state, catid, created, created_by, modified, publish_up, images, urls, attribs, metadesc, metadata, access, language) VALUES ('<i>ARTTITLE${stamp}</i>', 'cypress-article-title-${stamp}', '<p>Text</p>', '', 1, 2, NOW(), 797, NOW(), NOW() - INTERVAL 1 DAY, '{}', '{}', '{}', '', '{}', 1, '*')`,
+    ).then((article) => {
+      ids.title = article.insertId;
+    });
     // A published article of level Public in a category for the managers only (Special): the last category of the tree.
     cy.task('queryDB', "SELECT rgt FROM #__categories WHERE id = 1").then((rows) => {
       ids.rootRgt = Number(rows[0].rgt);
@@ -36,7 +43,7 @@ describe('Kunena BBCode: the article tag shows only what the reader may read', (
       addArticle('special', 1, 'NOW() - INTERVAL 1 DAY');
     });
     cy.then(() => {
-      const text = ['open', 'draft', 'later', 'trash', 'special'].map((name) => `[article]${ids[name]}[/article]`).join(' ');
+      const text = `${['open', 'draft', 'later', 'trash', 'special'].map((name) => `[article]${ids[name]}[/article]`).join(' ')} [article=link]${ids.title}[/article]`;
 
       return cy.task(
         'queryDB',
@@ -77,6 +84,8 @@ describe('Kunena BBCode: the article tag shows only what the reader may read', (
       expect(body, 'the article published later').not.to.contain(words.later);
       expect(body, 'the article in the trash').not.to.contain(words.trash);
       expect(body, 'the article of the category Special').not.to.contain(words.special);
+      expect(body, 'the title of the article, as text').to.contain(`&lt;i&gt;ARTTITLE${stamp}&lt;/i&gt;`);
+      expect(body, 'the title of the article, as text').not.to.contain(`<i>ARTTITLE${stamp}</i>`);
     });
   });
 });

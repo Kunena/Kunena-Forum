@@ -169,7 +169,9 @@ trait BBCodeLinksTrait
                     // Continue to link if introtext is empty
                 case 'link':
                 default:
-                    $link = '<a href="' . $url . '" class="readon">' . $article->title . '</a>';
+                    // The title is text (Joomla escapes it in its own pages): an article saved otherwise than with the form of
+                    // Joomla, which strips the tags, kept them, and any poster put its markup into the forum with the tag.
+                    $link = '<a href="' . $url . '" class="readon">' . htmlspecialchars((string) $article->title, ENT_QUOTES, 'UTF-8') . '</a>';
                     break;
             }
 

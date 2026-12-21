@@ -266,4 +266,21 @@ class RemoveExpiredBansTest extends IntegrationTestCase implements DBTestInterfa
         $this->assertSame([], $this->unblocked);
         $this->assertSame(['banned' => '2021-01-01 00:00:00', 'handled' => [1]], $this->state());
     }
+
+    /**
+     * An old ban of an address (no user) is marked as handled and the next ones are done: the user of no id was loaded (a TypeError,
+     * which the task did not catch), so every run stopped at it and no expired ban after it was lifted any more.
+     */
+    public function testABanWithoutAUserDoesNotStopTheTask(): void
+    {
+        $this->insertRow('#__kunena_users_banned', [
+            'id' => 1, 'userid' => null, 'ip' => '192.0.2.1', 'blocked' => 1, 'expiration' => '2020-06-01 00:00:00', 'created_by' => 1, 'created_time' => '2019-01-01 00:00:00',
+        ]);
+        $this->ban(2, '2021-01-01 00:00:00');
+
+        $this->run42();
+
+        $this->assertSame([42], $this->unblocked);
+        $this->assertSame([1, 2], $this->state()['handled']);
+    }
 }

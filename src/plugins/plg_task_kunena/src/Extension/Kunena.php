@@ -170,9 +170,11 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
                     ->where($db->quoteName('expiration') . ' > ' . $db->quote($now->toSql()));
                 $bannedAgain = (int) $ban->userid > 0 && (int) $db->setQuery($query)->loadResult() > 0;
 
-                if (!$bannedAgain) {
+                // An old ban of an address has no user: it is only marked as handled. The user of no id was loaded (a TypeError,
+                // which is no Exception), so every run stopped at it and no expired ban after it was lifted any more.
+                if (!$bannedAgain && (int) $ban->userid > 0) {
                     // Unblock user in Joomla
-                    $user = Factory::getContainer()->get(UserFactoryInterface::class)->loadUserById($ban->userid);
+                    $user = Factory::getContainer()->get(UserFactoryInterface::class)->loadUserById((int) $ban->userid);
                     // Only when the ban itself blocked the account: one which an administrator had blocked before the ban (or
                     // a registration which waits for its activation) stays blocked.
                     if ($user && $user->block && KunenaBan::forumBlocked($ban->params ?? null)) {
@@ -181,7 +183,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
                     }
 
                     // Update Kunena user profile
-                    $profile         = KunenaFactory::getUser($ban->userid);
+                    $profile         = KunenaFactory::getUser((int) $ban->userid);
                     $profile->banned = \null;
                     $profile->save(\true);
                 }

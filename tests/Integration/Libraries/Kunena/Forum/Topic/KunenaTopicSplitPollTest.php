@@ -222,6 +222,19 @@ class KunenaTopicSplitPollTest extends IntegrationTestCase implements DBTestInte
         );
     }
 
+    /**
+     * A topic which has a shadow moves on with a shadow (or is merged): the old shadow points to the topic where the messages are. It
+     * pointed to the topic which became a shadow itself, and when that one was deleted for good it pointed to nothing.
+     */
+    public function testAnOlderShadowPointsToTheTopicOfTheMessages(): void
+    {
+        $this->insertRow('#__kunena_topics', ['id' => 30, 'category_id' => self::OTHER_CATEGORY, 'subject' => 'Target', 'hold' => 0, 'moved_id' => self::TARGET]);
+
+        $new = KunenaTopicHelper::get(self::TARGET)->move(KunenaCategoryHelper::get(self::OTHER_CATEGORY), false, true);
+
+        $this->assertSame((int) $new->id, (int) $this->fetchAll('SELECT moved_id FROM #__kunena_topics WHERE id = 30')[0]['moved_id']);
+    }
+
     public function testTheMessagesOfASplitAreIndexedAgainWithTheirNewCategory(): void
     {
         $saved = [];

@@ -2226,6 +2226,24 @@ class KunenaTopic extends KunenaDatabaseObject
             return false;
         }
 
+        // The older shadows of this topic point to the topic of the messages: they pointed to this one, a shadow now, and to nothing
+        // when it was deleted for good (its delete takes the shadows of a topic, not those of a shadow).
+        if ($this->moved_id) {
+            $query = $this->_db->createQuery()
+                ->update($this->_db->quoteName('#__kunena_topics'))
+                ->set($this->_db->quoteName('moved_id') . ' = :target')
+                ->where($this->_db->quoteName('moved_id') . ' = :topic')
+                ->bind(':target', $this->moved_id, ParameterType::INTEGER)
+                ->bind(':topic', $this->id, ParameterType::INTEGER);
+            $this->_db->setQuery($query);
+
+            try {
+                $this->_db->execute();
+            } catch (RuntimeException $e) {
+                Factory::getApplication()->enqueueMessage($e->getMessage(), 'error');
+            }
+        }
+
         if (!$ids && !empty($categoryTarget)) {
             // Move topic into another category
 

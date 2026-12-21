@@ -24,6 +24,7 @@ use Kunena\Forum\Libraries\Access\KunenaAccess;
 use Kunena\Forum\Libraries\Error\KunenaError;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
+use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Language\KunenaMultilanguage;
 use Kunena\Forum\Libraries\User\KunenaUser;
@@ -658,6 +659,9 @@ abstract class KunenaMessageHelper
         $query->select($db->quoteName('thread'))
             ->from($db->quoteName('#__kunena_messages'))
             ->where($db->quoteName('userid') . ' IN (' . $userlist . ')')
+            // A published post only: a topic whose answer was deleted, or still waits for its approval, has no answer anybody saw,
+            // and it was left out of the topics which need the attention of the staff.
+            ->where($db->quoteName('hold') . ' = ' . KunenaForum::PUBLISHED)
             ->group($db->quoteName('thread'));
 
         $db->setQuery($query);

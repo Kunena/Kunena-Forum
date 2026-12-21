@@ -1,6 +1,8 @@
-// The edit of a message and the subject of its topic: the edit of the first post sets the subject of the topic only when the
-// subject of the post was changed. A moderator who renamed the topic (the moderate form changes the topic, not the first post) saw
-// the old subject come back when the author fixed a typo.
+// The edit of a message and the subject of its topic.
+// - The edit of the first post sets the subject of the topic only when the subject of the post was changed: a moderator who renamed
+//   the topic (the moderate form changes the topic, not the first post) saw the old subject come back when the author fixed a typo.
+// - An edit which empties the text deletes the message, and nothing else of the edit is kept: the new subject (and icon) of the
+//   topic were set before, and the delete saved them with the topic.
 describe('Kunena edit: the subject of the topic', () => {
   const base = '/index.php?option=com_kunena';
   const stamp = Date.now();
@@ -71,6 +73,13 @@ describe('Kunena edit: the subject of the topic', () => {
     cy.doFrontendLogin(user.name, user.password, false);
     edit(ids.first, postSubject, 'A text without a typo.');
     cy.task('queryDB', `SELECT message FROM #__kunena_messages_text WHERE mesid = ${ids.first}`).then((rows) => expect(rows[0].message, 'the edit is saved').to.eq('A text without a typo.'));
+    topic().then((subject) => expect(subject, 'the subject of the topic').to.eq(topicSubject));
+  });
+
+  it('keeps the subject of the topic when an edit which empties the text deletes the message', () => {
+    cy.doFrontendLogin(user.name, user.password, false);
+    edit(ids.reply, `Cypress new subject ${stamp}`, '[b][/b]');
+    cy.task('queryDB', `SELECT hold FROM #__kunena_messages WHERE id = ${ids.reply}`).then((rows) => expect(rows[0].hold, 'the reply is deleted').to.eq(2));
     topic().then((subject) => expect(subject, 'the subject of the topic').to.eq(topicSubject));
   });
 });

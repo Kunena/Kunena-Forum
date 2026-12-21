@@ -941,30 +941,6 @@ class TopicController extends KunenaController
             return;
         }
 
-        // Set topic icon if permitted
-        if (!$this->isTopicIconOfForm($topic->getCategory(), $fields['icon_id'])) {
-            $fields['icon_id'] = null;
-        }
-
-        if ($this->config->topicIcons && isset($fields['icon_id']) && $topic->isAuthorised('edit', null)) {
-            $topic->icon_id = $fields['icon_id'];
-        }
-
-        // The edit sets the subject of the topic only when the subject of the message was changed, also for the first post: a reply
-        // keeps the subject the topic had when it was written, and the fix of a typo in an old reply renamed the topic back; a topic
-        // which a moderator renamed (the moderate form renames the topic, not its first post) got its old subject back when the
-        // author fixed a typo in the first post.
-        $subjectChanged = trim((string) $message->subject) !== trim($oldSubject);
-
-        // Not while the message waits for approval in a topic which stays public: the new title was in all the lists before a moderator
-        // saw it. The topic gets the subject of its first message when that is approved (KunenaMessage::update()).
-        $waits = $message->hold && !$topic->hold && ($topic->first_post_id != $message->id || $topic->posts > 1);
-
-        // A moderator of the category too (as the post of a reply takes it): only the global moderators were.
-        if (!$waits && $subjectChanged && ($topic->first_post_id == $message->id || ($this->config->allowChangeSubject && $startedTopic) || $this->me->isModerator($topic->getCategory()))) {
-            $topic->subject = $fields['subject'];
-        }
-
         if (!$this->me->checkUserAllowedLinksImages()) {
             $message->message = $this->removeLinksInMessage($message->message);
 
@@ -1016,6 +992,31 @@ class TopicController extends KunenaController
 
                 return;
             }
+        }
+
+        // The icon and the subject of the topic after the empty text: an edit which deletes the message keeps nothing else of the
+        // edit, and the delete saved the topic (the same object) with the new subject and icon. The icon only if permitted.
+        if (!$this->isTopicIconOfForm($topic->getCategory(), $fields['icon_id'])) {
+            $fields['icon_id'] = null;
+        }
+
+        if ($this->config->topicIcons && isset($fields['icon_id']) && $topic->isAuthorised('edit', null)) {
+            $topic->icon_id = $fields['icon_id'];
+        }
+
+        // The edit sets the subject of the topic only when the subject of the message was changed, also for the first post: a reply
+        // keeps the subject the topic had when it was written, and the fix of a typo in an old reply renamed the topic back; a topic
+        // which a moderator renamed (the moderate form renames the topic, not its first post) got its old subject back when the
+        // author fixed a typo in the first post.
+        $subjectChanged = trim((string) $message->subject) !== trim($oldSubject);
+
+        // Not while the message waits for approval in a topic which stays public: the new title was in all the lists before a moderator
+        // saw it. The topic gets the subject of its first message when that is approved (KunenaMessage::update()).
+        $waits = $message->hold && !$topic->hold && ($topic->first_post_id != $message->id || $topic->posts > 1);
+
+        // A moderator of the category too (as the post of a reply takes it): only the global moderators were.
+        if (!$waits && $subjectChanged && ($topic->first_post_id == $message->id || ($this->config->allowChangeSubject && $startedTopic) || $this->me->isModerator($topic->getCategory()))) {
+            $topic->subject = $fields['subject'];
         }
 
         $maxlinks = $this->checkMaxLinks($text, $topic);

@@ -226,6 +226,11 @@ class KunenaFindReplace
                 continue;
             }
 
+            // One message whole or not at all: its version, its text and its subject. A subject which became too long for its column
+            // was refused after the text was changed and the version recorded: the message had the new text with the old subject,
+            // no editor, and its topic was not updated.
+            $db->transactionStart();
+
             try {
                 $message                  = KunenaMessageHelper::get($id);
                 $message->subject         = $subject;
@@ -256,10 +261,13 @@ class KunenaFindReplace
                     ->bind(':reason', $reason)
                     ->bind(':id', $id, ParameterType::INTEGER);
                 $db->setQuery($query)->execute();
+                $db->transactionCommit();
 
                 $changed++;
                 $topics[(int) $row['thread']] = (int) $row['thread'];
             } catch (Throwable) {
+                $db->transactionRollback();
+                KunenaMessageHelper::cleanup();
                 // The others are still changed.
             }
         }

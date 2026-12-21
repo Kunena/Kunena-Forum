@@ -12,10 +12,18 @@
 
 namespace Kunena\Tests\Integration\Libraries\Kunena\Tools;
 
+use Joomla\CMS\Application\CMSApplicationInterface;
+use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Factory;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
+use Joomla\Event\Dispatcher;
+use Joomla\Event\DispatcherInterface;
+use Kunena\Forum\Libraries\Config\KunenaConfig;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Tools\KunenaFindReplace;
+use Kunena\Forum\Libraries\User\KunenaUser;
+use Kunena\Tests\Integration\DBTestHelper;
 use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
@@ -49,6 +57,8 @@ class KunenaFindReplaceAfterTest extends IntegrationTestCase implements DBTestIn
         $container = new Container();
         $container->share('DatabaseDriver', static fn () => $driver);
         $container->share(DatabaseInterface::class, static fn () => $driver);
+        $container->share(DispatcherInterface::class, static fn () => new Dispatcher());
+        $container->share(CacheControllerFactoryInterface::class, fn () => $this->createStub(CacheControllerFactoryInterface::class));
         $this->container    = Factory::$container;
         Factory::$container = $container;
 
@@ -106,5 +116,49 @@ class KunenaFindReplaceAfterTest extends IntegrationTestCase implements DBTestIn
         $this->assertStringContainsString('SET t.last_post_message = x.message WHERE t.id IN (', $tool);
         $this->assertStringContainsString('SET t.subject = m.subject WHERE t.id IN (', $tool);
         $this->assertStringNotContainsString('WHERE t.subject <> m.subject', $tool);
+    }
+
+    /**
+     * A message is changed whole or not at all: the subject which became too long for its column was refused after the text was
+     * changed and its version recorded, so the message had the new text with the old subject, no editor, and its topic the old
+     * text.
+     */
+    public function testAMessageWhichCannotBeSavedWholeIsNotChanged(): void
+    {
+        // The strict mode which Joomla sets for the sites (the driver of the tests has none): a text too long is refused, not cut.
+        $db   = $this->getDBDriver();
+        $mode = (string) $db->setQuery('SELECT @@SESSION.sql_mode')->loadResult();
+        // The replacement writes the old text of message 9 to its history: the table is emptied after the test.
+        DBTestHelper::markDirty('#__kunena_messages_history');
+        $db->setQuery("SET SESSION sql_mode = 'STRICT_TRANS_TABLES'")->execute();
+        $long = str_repeat('a', 240) . ' Links';
+        $db->setQuery("UPDATE #__kunena_messages SET subject = '" . $long . "' WHERE id = 5")->execute();
+        $db->setQuery("UPDATE #__kunena_messages_text SET message = 'See the Links' WHERE mesid = 5")->execute();
+
+        $editor         = (new \ReflectionClass(KunenaUser::class))->newInstanceWithoutConstructor();
+        $editor->userid = 1;
+        $options        = KunenaFindReplace::options(['search' => 'Links', 'replace' => 'Links and more links', 'subjects' => 1]);
+
+        // A bare configuration of the forum (the message reads it).
+        $instance = new \ReflectionProperty(KunenaConfig::class, 'instance');
+        $config   = $instance->getValue();
+        $instance->setValue(null, (new \ReflectionClass(KunenaConfig::class))->newInstanceWithoutConstructor());
+        $application          = Factory::$application;
+        $stub                 = $this->createStub(CMSApplicationInterface::class);
+        $stub->method('getDispatcher')->willReturn(new Dispatcher());
+        Factory::$application = $stub;
+
+        try {
+            KunenaFindReplace::applyOnSite($options, $editor);
+        } finally {
+            Factory::$application = $application;
+            $instance->setValue(null, $config);
+            KunenaMessageHelper::cleanup();
+            $db->setQuery('SET SESSION sql_mode = ' . $db->quote($mode))->execute();
+        }
+
+        $this->assertSame('See the Links', $this->fetchAll('SELECT message FROM #__kunena_messages_text WHERE mesid = 5')[0]['message']);
+        $this->assertSame($long, $this->fetchAll('SELECT subject FROM #__kunena_messages WHERE id = 5')[0]['subject']);
+        $this->assertSame('Links and more links', $this->fetchAll('SELECT subject FROM #__kunena_messages WHERE id = 9')[0]['subject']);
     }
 }

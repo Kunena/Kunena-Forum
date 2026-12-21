@@ -2151,7 +2151,9 @@ class KunenaTopic extends KunenaDatabaseObject
             $app->enqueueMessage($e->getMessage(), 'error');
         }
 
-        if ($keep_poll) {
+        // Keep the poll with the old topic: for a split into a new topic only (the copy has the poll of the old topic). It emptied the
+        // poll of the target in any move: a topic moved alone lost its poll, a merge the poll of the target topic.
+        if ($keep_poll && $newTarget && $ids) {
             $target->poll_id = 0;
         } else {
             // If all messages were moved into another topic, we need to move poll as well

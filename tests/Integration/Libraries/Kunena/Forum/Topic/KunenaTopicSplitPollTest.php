@@ -191,6 +191,21 @@ class KunenaTopicSplitPollTest extends IntegrationTestCase implements DBTestInte
      * into the update of the index), with their new topic and category: the split moves them with SQL, and only the move of a whole
      * topic indexed its messages again, so a reply split into a closed category stayed in the results of the search of everybody.
      */
+    /**
+     * keep_poll (no form sends it, a request by hand) is for a split: the poll stays with the old topic. It emptied the poll of the
+     * target in any move: a topic moved alone lost its poll, and a merge the poll of the target topic, in a category which the
+     * moderator of the source may not moderate.
+     */
+    public function testKeepPollTakesNoPollAwayOutsideASplit(): void
+    {
+        $this->insertRow('#__kunena_polls', ['id' => 4, 'title' => 'Poll', 'threadid' => self::TARGET]);
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_topics SET poll_id = 4 WHERE id = ' . self::TARGET)->execute();
+
+        KunenaTopicHelper::get(self::TARGET)->move(KunenaCategoryHelper::get(self::OTHER_CATEGORY), false, false, '', false, null, 1);
+
+        $this->assertSame(4, (int) $this->fetchAll('SELECT poll_id FROM #__kunena_topics WHERE id = ' . self::TARGET)[0]['poll_id']);
+    }
+
     public function testTheMessagesOfASplitAreIndexedAgainWithTheirNewCategory(): void
     {
         $saved = [];

@@ -287,6 +287,49 @@ final class KunenaMarkup
     }
 
     /**
+     * Is an item behind empty lines one of the open lists: deeper than the last list, or of the same kind as the list it goes to.
+     *
+     * @param   array   $stack   The open lists (type, indent), the deepest one last.
+     * @param   int     $indent  The indent of the item.
+     * @param   string  $type    ol or ul.
+     *
+     * @return  bool
+     *
+     * @since   Kunena 8.0
+     */
+    private function continuesList(array $stack, int $indent, string $type): bool
+    {
+        if ($indent > end($stack)['indent']) {
+            return true;
+        }
+
+        // The same way to the list of the item as in markdown().
+        while (\count($stack) > 1 && $indent < end($stack)['indent']) {
+            array_pop($stack);
+        }
+
+        return end($stack)['type'] === $type;
+    }
+
+    /**
+     * An item of a Markdown list.
+     *
+     * @param   string  $line  The line.
+     *
+     * @return  array{int, string, string}|null  The indent, the kind of the list (ol or ul) and the text; null for another line.
+     *
+     * @since   Kunena 8.0
+     */
+    private function listItem(string $line): ?array
+    {
+        if (!preg_match('/^([ \t]*)([-*+]|\d{1,9}[.)])[ \t]+(.+)$/', $line, $m) || preg_match('/^[ \t]*([-*_])([ \t]*\1){2,}[ \t]*$/', $line)) {
+            return null;
+        }
+
+        return [\strlen(str_replace("\t", '    ', $m[1])), ctype_digit($m[2][0]) ? 'ol' : 'ul', $m[3]];
+    }
+
+    /**
      * Markdown, line by line: headings, quotes, lists and tables. The text of the lines is converted by inline().
      *
      * @param   string  $text   The message.
@@ -316,10 +359,9 @@ final class KunenaMarkup
             $line = $lines[$i];
 
             // List item.
-            if (preg_match('/^([ \t]*)([-*+]|\d{1,9}[.)])[ \t]+(.+)$/', $line, $m) && !preg_match('/^[ \t]*([-*_])([ \t]*\1){2,}[ \t]*$/', $line)) {
-                $indent = \strlen(str_replace("\t", '    ', $m[1]));
-                $type   = ctype_digit($m[2][0]) ? 'ol' : 'ul';
-                $item   = '[li]' . $this->inline($m[3]);
+            if ($found = $this->listItem($line)) {
+                [$indent, $type, $content] = $found;
+                $item                      = '[li]' . $this->inline($content);
 
                 if (!$stack || $indent > end($stack)['indent']) {
                     $stack[] = ['type' => $type, 'indent' => $indent];
@@ -334,6 +376,23 @@ final class KunenaMarkup
                 }
 
                 continue;
+            }
+
+            // Empty lines before the next item of the same list do not end it: each item was a list of its own, and every number was 1.
+            if ($stack && trim($line) === '') {
+                $next = $i + 1;
+
+                while ($next < $count && trim($lines[$next]) === '') {
+                    $next++;
+                }
+
+                $found = $next < $count ? $this->listItem($lines[$next]) : null;
+
+                if ($found && $this->continuesList($stack, $found[0], $found[1])) {
+                    $i = $next - 1;
+
+                    continue;
+                }
             }
 
             $closeLists();

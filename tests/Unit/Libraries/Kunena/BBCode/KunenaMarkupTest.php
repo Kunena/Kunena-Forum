@@ -89,6 +89,24 @@ class KunenaMarkupTest extends UnitTestCase
     }
 
     /**
+     * The items of a list with empty lines between them are one list: each item was a list of its own, so every number was 1.
+     */
+    public static function looseLists(): array
+    {
+        return [
+            'numbers'             => ["1. a\n\n2. b\n\n\n3. c\n\ntext", "[ol][li]a\n[/li][li]b\n[/li][li]c\n[/li][/ol]\n\ntext"],
+            'a list in a list'    => ["- a\n\n  - b\n\n- c", "[ul][li]a\n[ul][li]b\n[/li][/ul]\n[/li][li]c\n[/li][/ul]"],
+            'a list of the other kind' => ["- a\n\n1. b", "[ul][li]a\n[/li][/ul]\n\n[ol][li]b\n[/li][/ol]"],
+        ];
+    }
+
+    #[DataProvider('looseLists')]
+    public function testEmptyLinesDoNotEndAList(string $text, string $expected): void
+    {
+        $this->assertSame($expected, KunenaMarkup::toBBCode($text, true, false));
+    }
+
+    /**
      * A code block which shows how to write a code block ended at the tag in it, and the rest of the code was read as BBCode.
      */
     public function testATagInACodeBlockDoesNotEndIt(): void

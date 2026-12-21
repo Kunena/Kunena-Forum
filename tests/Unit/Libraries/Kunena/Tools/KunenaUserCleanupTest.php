@@ -68,4 +68,18 @@ class KunenaUserCleanupTest extends UnitTestCase
         $this->assertNotFalse($check);
         $this->assertLessThan($trash, $check);
     }
+
+    /**
+     * The file of a message goes through the message, as in the other removals of a file: the topic kept its number of files (the
+     * clip of the lists) and the text its tag, shown as the bare file name. (The messages need the database: the code is read.)
+     */
+    public function testTheFileOfAMessageIsRemovedThroughTheMessage(): void
+    {
+        $source = str_replace("\r\n", "\n", Files::read('src/libraries/kunena/src/Tools/KunenaUserCleanup.php'));
+
+        $this->assertStringContainsString('$message->removeAttachments([(int) $attachment->id]);', $source);
+        $this->assertStringContainsString('$attachment->removeBBCodeInMessage($message->message)', $source);
+        $this->assertStringContainsString("\$done['attachments'] += \$message->save() ? 1 : 0;", $source);
+        $this->assertStringNotContainsString('KunenaAttachment::getInstance((int) $id)->delete()', $source);
+    }
 }

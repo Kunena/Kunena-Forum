@@ -57,7 +57,7 @@ class DisplayController extends BaseController
         // script as on the forum.
         $document->getWebAssetManager()->registerAndUseScript(
             'kunena_actions',
-            Uri::root(true) . '/media/kunena/core/js/actions.js',
+            Uri::root() . 'media/kunena/core/js/actions.js',
             ['version' => 'auto'],
             ['defer' => true],
             ['core']

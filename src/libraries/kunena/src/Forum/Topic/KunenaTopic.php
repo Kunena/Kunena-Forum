@@ -131,7 +131,7 @@ class KunenaTopic extends KunenaDatabaseObject
         'sticky'                      => ['Read'],
         'lock'                        => ['Read'],
         'status'                      => ['Read', 'NotMoved'],
-        'rate'                        => ['Read', 'Unlocked'],
+        'rate'                        => ['Read', 'NotMoved', 'Unlocked'],
         'poll.read'                   => ['Read', 'NotMoved', 'Poll'],
         'poll.create'                 => ['Own'],
         'poll.edit'                   => ['Read', 'Own', 'NoVotes'],

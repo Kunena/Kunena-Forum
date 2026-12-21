@@ -33,6 +33,19 @@ class KunenaTopicPollShadowTest extends UnitTestCase
         $this->assertContains('NotMoved', $actions['poll.vote']);
     }
 
+    /**
+     * No rating through a shadow either: the rating was stored on the shadow (which no list shows), not on the topic, and a user
+     * rated a topic moved to a category which he cannot read, or locked since.
+     */
+    public function testNoRatingThroughAShadow(): void
+    {
+        $this->requireJoomla();
+
+        $actions = (new ReflectionProperty(KunenaTopic::class, 'actions'))->getValue();
+
+        $this->assertContains('NotMoved', $actions['rate']);
+    }
+
     public function testNoResetThroughAShadow(): void
     {
         $source = str_replace("\r\n", "\n", Files::read('src/site/src/Controllers/TopicController.php'));

@@ -132,6 +132,22 @@ class KunenaBBCode extends BBCode
     protected $linkCards = 0;
 
     /**
+     * The most articles which a message shows. Each one is read from the database and prepared by the content plugins, and a message
+     * of a few thousand tags [article=full]1[/article] kept the server busy at every view of its topic.
+     *
+     * @since   Kunena 8.0
+     */
+    public const int MAX_ARTICLES = 10;
+
+    /**
+     * The articles of the message which is parsed now.
+     *
+     * @var     integer
+     * @since   Kunena 8.0
+     */
+    public $articles = 0;
+
+    /**
      * The open [url] tags without a definition: their text is the address, so it is not auto-linked.
      *
      * @var     integer
@@ -597,6 +613,7 @@ class KunenaBBCode extends BBCode
     public function parse($string)
     {
         $this->linkCards            = 0;
+        $this->articles             = 0;
         $this->urlWithoutDefinition = 0;
 
         $markdown = isset($this->config->enableMarkdown) && $this->config->enableMarkdown;

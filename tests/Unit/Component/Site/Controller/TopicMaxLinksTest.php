@@ -21,6 +21,7 @@ use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Site\Controllers\TopicController;
+use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use ReflectionProperty;
@@ -190,5 +191,20 @@ class TopicMaxLinksTest extends UnitTestCase
             ini_set('pcre.backtrack_limit', $limit);
             ini_set('pcre.jit', $jit);
         }
+    }
+
+    /**
+     * The links with formatted text ([url=...][b]...[/b][/url]) count too: the plain text of the message leaves out their addresses, so
+     * the posts and the edits give the HTML to the count.
+     */
+    public function testTheLinksWithFormattedTextAreCounted(): void
+    {
+        $this->assertFalse($this->check('<a href="https://spam.example/1"><b>a</b></a> { <a href="https://spam.example/2"><b>b</b></a> }'));
+
+        $source = Files::read('src/site/src/Controllers/TopicController.php');
+
+        $this->assertSame(2, substr_count($source, '$this->checkMaxLinks($html, $topic)'));
+        $this->assertSame(2, substr_count($source, '$html = KunenaParser::parseBBCode($message->message);'));
+        $this->assertStringNotContainsString('$this->checkMaxLinks($text, $topic)', $source);
     }
 }

@@ -12,6 +12,7 @@
 
 namespace Kunena\Tests\Unit\Libraries\Kunena\BBCode;
 
+use Kunena\Forum\Libraries\BBCode\KunenaBBCode;
 use Kunena\Forum\Libraries\BBCode\KunenaBBCodeLibrary;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
@@ -60,5 +61,25 @@ class KunenaBBCodeArticleMailTest extends UnitTestCase
         $library = self::bare(KunenaBBCodeLibrary::class);
 
         $this->assertSame('', $library->DoArticle($bbcode, BBCode::BBCODE_OUTPUT, 'article', 'full', [], '42'));
+    }
+
+    /**
+     * A message shows 10 articles: a few thousand tags kept the server busy at every view of the topic. The next tag is its text, without
+     * a query. (Without a site an article which is read fails on the application.)
+     */
+    public function testTheTagAfterTheLastArticleIsText(): void
+    {
+        $library = self::bare(KunenaBBCodeLibrary::class);
+        $bbcode  = (object) ['context' => '', 'parent' => (object) [], 'articles' => KunenaBBCode::MAX_ARTICLES];
+        $params  = ['_tag' => '[article=full]', '_endtag' => '[/article]'];
+
+        $this->assertSame('[article=full]42[/article]', $library->DoArticle($bbcode, BBCode::BBCODE_OUTPUT, 'article', 'full', $params, '42'));
+    }
+
+    public function testEveryMessageHasItsOwnArticles(): void
+    {
+        $source = Files::read('src/libraries/kunena/src/BBCode/KunenaBBCode.php');
+
+        $this->assertMatchesRegularExpression('/public function parse\(\$string\)\s*\{[^}]*\$this->articles\s*= 0;/', $source);
     }
 }

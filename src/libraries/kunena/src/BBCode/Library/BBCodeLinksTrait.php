@@ -72,6 +72,11 @@ trait BBCodeLinksTrait
             return '';
         }
 
+        // No more articles than a message may show: the tag stays as text.
+        if (++$bbcode->articles > KunenaBBCode::MAX_ARTICLES) {
+            return htmlspecialchars($params['_tag'], ENT_COMPAT, 'UTF-8') . $content . htmlspecialchars($params['_endtag'], ENT_COMPAT, 'UTF-8');
+        }
+
         $lang = Factory::getApplication()->getLanguage();
         $lang->load('com_content');
 

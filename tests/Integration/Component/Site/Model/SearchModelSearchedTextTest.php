@@ -163,4 +163,59 @@ secret"],
     {
         $this->assertStringContainsString('name.pdf', $this->searched('open [attachment=12]name.pdf[/attachment] end', true, 0, 0));
     }
+
+    public static function heavyTexts(): array
+    {
+        return [
+            'images which are never closed'        => [str_repeat('[img]', 13000) . '[/img]'],
+            'images without a bracket'             => [str_repeat('[img ', 13000) . '[/img'],
+            'an image, then many never closed'     => ['[img]a[/img]' . str_repeat('[img]', 13000)],
+            'many images'                          => [str_repeat('[img]a[/img]', 5400)],
+            'hidden parts which are never closed'  => [str_repeat('[hide]', 10900)],
+            'hidden parts without a bracket'       => [str_repeat('[hide ', 10900)],
+            'a few of them in a long text'         => [str_repeat('[hide ' . str_repeat('a', 640), 100)],
+            'many hidden parts'                    => [str_repeat('[hide]a[/hide]', 4600)],
+            'a hundred, and a closing tag'         => [str_repeat('[hide]a[/hide]', 100) . '[/hide]' . str_repeat('a', 60000)],
+            'closing tags'                         => ['[hide]a' . str_repeat('[/hide]', 9000)],
+            'a long hidden part'                   => ['[hide]' . str_repeat('a', 65000) . '[/hide]'],
+            'brackets in a hidden part'            => ['[hide]' . str_repeat('[', 65000) . '[/hide]'],
+            'brackets in an image'                 => ['[img]' . str_repeat('[', 65000) . '[/img]'],
+            'the marks of the expressions'         => ['[hide]a[/hide]' . str_repeat("\x01", 60000)],
+            'words of four bytes in a hidden part' => ['[hide]' . str_repeat('😀', 16000) . '[/hide]'],
+        ];
+    }
+
+    /**
+     * The database gives up on an expression which takes too many steps (an error for the whole search): one message with a few thousand
+     * open tags was enough, and the guests found nothing any more.
+     */
+    #[DataProvider('heavyTexts')]
+    public function testNoMessageBreaksTheSearch(string $message): void
+    {
+        $start = microtime(true);
+        $this->searched($message, false, 0, 0);
+
+        $this->assertLessThan(3, microtime(true) - $start);
+    }
+
+    /**
+     * A message of the maximum length with some hidden parts is still searched.
+     */
+    public function testALongMessageWithHiddenPartsIsSearched(): void
+    {
+        $text = $this->searched(str_repeat('open [hide]secret[/hide] ' . str_repeat('lorem ', 200), 50) . 'end', false);
+
+        $this->assertStringNotContainsString('secret', $text);
+        $this->assertStringContainsString('open', $text);
+        $this->assertStringContainsString('end', $text);
+    }
+
+    public function testTheTextBetweenTwoImagesIsFound(): void
+    {
+        $text = $this->searched('[img]https://a.example/secret.png[/img] public [img=1]https://a.example/secret.png[/IMG ] end', false, 0, 0);
+
+        $this->assertStringNotContainsString('secret', $text);
+        $this->assertStringContainsString('public', $text);
+        $this->assertStringContainsString('end', $text);
+    }
 }

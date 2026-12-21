@@ -57,6 +57,20 @@ class SearchModel extends KunenaModel
     public const int MAX_SEARCH_LENGTH = 500;
 
     /**
+     * The most tags of the hidden parts ([hide], [confidential], [private]) in a message whose text is searched.
+     *
+     * @since   Kunena 8.0
+     */
+    protected const int MAX_HIDDEN_PARTS = 100;
+
+    /**
+     * The most brackets "[" in a message whose text is searched, when parts of it are hidden from the searcher.
+     *
+     * @since   Kunena 8.0
+     */
+    protected const int MAX_BRACKETS = 5000;
+
+    /**
      * @var     mixed
      * @since   Kunena 6.0
      */
@@ -221,7 +235,9 @@ class SearchModel extends KunenaModel
         // The innermost blocks (with no tag of these kinds in them) go first, several times: a block in a block of the same
         // tag is taken out completely, like the parser hides it (one pattern up to the first closing tag left the text after
         // an inner block, and the search found it).
-        $pattern = $db->quote('(?is)\[(' . $tags . ')(?:[\s=][^\]]*)?\]((?:(?!\[/?(?:' . $tags . ')\b).)*?)\[/\1\s*\]');
+        // The database gives up on an expression which takes too many steps, and the whole search with it: one message was enough. So
+        // the expressions read a run of characters in one step and never go back in it: MySQL does so in an atomic group, not with x*+.
+        $pattern = $db->quote('(?is)\[(' . $tags . ')(?:[\s=](?>[^\]]*))?\](?>(?:[^\[](?>[^\[]*)|\[(?!/?(?:' . $tags . ')\b))*)\[/\1(?>\s*)\]');
 
         // Each pass reads the whole text (a long post with such a part made the search three times slower): a text gets only the
         // passes which it can need. Every pass takes out all the innermost blocks, and there are not more blocks than opening tags,
@@ -236,7 +252,8 @@ class SearchModel extends KunenaModel
             }
         }
 
-        $passes = 'LEAST(GREATEST(' . implode(' + ', $counts) . ', 1), 8)';
+        $opened = implode(' + ', $counts);
+        $passes = 'LEAST(GREATEST(' . $opened . ', 1), 8)';
         $level  = 't.message';
         $cases  = [];
 
@@ -248,16 +265,25 @@ class SearchModel extends KunenaModel
         $stripped = 'CASE ' . $passes . ' ' . implode(' ', $cases) . ' END';
 
         // A closing tag which is left behind a block (the mark in its place): all between them goes, as in KunenaParser::removeBlocks().
-        $rest     = $db->quote('(?is)\x01.*\[/(?:' . $tags . ')\s*\]');
+        // The closing tags get a mark too, so that the last one is found without a way back from the end of the text for each block.
+        $close    = $db->quote('(?i)\[/(?:' . $tags . ')(?>\s*)\]');
+        $stripped = 'REGEXP_REPLACE(' . $stripped . ', ' . $close . ', ' . $db->quote("\x02") . ')';
+        $rest     = $db->quote('\x01(?>(?:(?>[^\x02]*)\x02)+)');
         $stripped = 'REGEXP_REPLACE(' . $stripped . ', ' . $rest . ", '')";
 
         // A block which is still open (never closed, or crossed with another block) is hidden on the page up to the end of the text.
-        $open     = $db->quote('(?is)\[(?:' . $tags . ')(?:[\s=][^\]]*)?\].*$');
+        $open     = $db->quote('(?is)\[(?:' . $tags . ')(?:[\s=](?>[^\]]*))?\](?>.*)');
         $stripped = 'REGEXP_REPLACE(' . $stripped . ', ' . $open . ", '')";
 
         // The regular expression runs for the messages with such a part only: with an opening tag, whether it is closed or not (the
         // messages with a closing tag only were looked at, and the search found the words of a block without one).
-        $text = "CASE WHEN t.message LIKE '%[hide%' OR t.message LIKE '%[confidential%' OR t.message LIKE '%[private%' THEN {$stripped} ELSE t.message END";
+        // A text with more tags or marks than anybody writes, or longer than a message may be, is not searched: the expressions look
+        // from each tag to the end of the text for its partner.
+        $marks  = '(LENGTH(t.message) - LENGTH(REPLACE(REPLACE(t.message, ' . $db->quote("\x01") . ", ''), " . $db->quote("\x02") . ", '')))";
+        $long   = 'LENGTH(t.message) > ' . KunenaMessage::MAX_LENGTH . " OR LENGTH(t.message) - LENGTH(REPLACE(t.message, '[', '')) > " . self::MAX_BRACKETS;
+        $tooFar = "{$opened} + {$marks} > " . self::MAX_HIDDEN_PARTS . " OR {$long}";
+        $text   = "CASE WHEN t.message LIKE '%[hide%' OR t.message LIKE '%[confidential%' OR t.message LIKE '%[private%'"
+            . " THEN CASE WHEN {$tooFar} THEN '' ELSE {$stripped} END ELSE t.message END";
 
         // The author sees his own confidential parts.
         if ($this->me->exists()) {
@@ -272,9 +298,16 @@ class SearchModel extends KunenaModel
         ]);
 
         if (!$this->me->exists() && $media) {
-            $pattern = $db->quote('(?is)\[(' . implode('|', $media) . ')\b.*?\[/\1\s*\]');
-            $like    = implode(' OR ', array_map(static fn (string $tag): string => "t.message LIKE '%[/{$tag}%'", $media));
-            $text    = "CASE WHEN {$like} THEN REGEXP_REPLACE({$text}, {$pattern}, ' ') ELSE {$text} END";
+            $like   = implode(' OR ', array_map(static fn (string $tag): string => "t.message LIKE '%[/{$tag}%'", $media));
+            $hidden = $text;
+
+            // Up to the closing tag, or to the end of the text without one: so no part of the text is read twice.
+            foreach ($media as $tag) {
+                $pattern = $db->quote("(?i)\\[{$tag}\\b(?>(?:[^\\[](?>[^\\[]*)|\\[(?!/{$tag}(?>\\s*)\\]))*)(?:\\[/{$tag}(?>\\s*)\\]|\\z)");
+                $hidden  = "REGEXP_REPLACE({$hidden}, {$pattern}, ' ')";
+            }
+
+            $text = "CASE WHEN {$like} THEN (CASE WHEN {$long} THEN '' ELSE {$hidden} END) ELSE {$text} END";
         }
 
         return $text;

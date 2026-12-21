@@ -1,5 +1,6 @@
 // The forum in read-only mode ("Read Only" of the settings, a maintenance) takes no post: the forms are hidden, but the tasks
 // checked the rights without the mode (tryAuthorise()), so a reply sent with a token was saved.
+// The notice of a refused task is translated: its key was in the language file of the pages (com_kunena.views.ini).
 describe('Kunena read-only mode: no post through the tasks', () => {
   const base = '/index.php?option=com_kunena';
   const stamp = Date.now();
@@ -71,6 +72,9 @@ describe('Kunena read-only mode: no post through the tasks', () => {
         const token = [...doc.querySelectorAll('input[type="hidden"][value="1"]')].map((input) => input.name).find((field) => /^[0-9a-f]{32}$/.test(field));
 
         return cy.request({ url: `${base}&view=topic&task=subscribe&catid=${topic.category_id}&id=${topic.id}&${token}=1`, failOnStatusCode: false });
+      }).then((page) => {
+        // The reason is a text, not the name of its key: the key was in the language file of the pages, which a task does not load.
+        expect(page.body, 'the notice of the refusal').to.not.contain('COM_KUNENA_WARNING_READONLY');
       });
       cy.task('queryDB', `SELECT subscribed FROM #__kunena_user_topics WHERE user_id = 798 AND topic_id = ${topic.id}`).then((after) => {
         const now = after.length ? Number(after[0].subscribed) : null;

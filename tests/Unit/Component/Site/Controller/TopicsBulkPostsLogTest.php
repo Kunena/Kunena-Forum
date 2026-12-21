@@ -71,4 +71,16 @@ class TopicsBulkPostsLogTest extends UnitTestCase
         $this->assertStringContainsString("['mesid' => \$message->id]", $body);
         $this->assertStringContainsString('$this->me->isModerator($category) ? KunenaLog::TYPE_MODERATION : KunenaLog::TYPE_ACTION', $body);
     }
+
+    /**
+     * The approval of the chosen messages leaves out a reply which waits for its date (scheduled, not held for review), as the
+     * approval of one message and the queue of the moderation do: it was published before the date which its author chose.
+     */
+    public function testTheBulkApprovalLeavesOutAReplyWhichWaitsForItsDate(): void
+    {
+        $body = self::method('    public function approve_posts()');
+
+        $this->assertStringContainsString('if (!$wasUnapproved || ((int) $message->scheduled_time && !(int) $message->scheduled_review)) {', $body);
+        $this->assertLessThan(strpos($body, '$message->publish(KunenaForum::PUBLISHED);'), strpos($body, '$message->scheduled_review'));
+    }
 }

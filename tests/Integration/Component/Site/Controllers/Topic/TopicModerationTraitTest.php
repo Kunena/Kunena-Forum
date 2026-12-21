@@ -389,6 +389,23 @@ class TopicModerationTraitTest extends ControllerTestCase
         $this->assertSame([KunenaLog::LOG_POST_APPROVE], $this->logged());
     }
 
+    /**
+     * A reply which waits for its date (scheduled by its author, not held for review) is for no moderator: the button of the
+     * approval published it at once, before the date which its author chose, and told the subscribers. The queue of the
+     * moderation already leaves it out.
+     */
+    public function testAReplyWhichWaitsForItsDateIsNotApproved(): void
+    {
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_messages SET scheduled_time = ' . (time() + 86400) . ', scheduled_review = 0 WHERE id = ' . self::WAITING)->execute();
+        $before = $this->state();
+
+        $this->task('approve', self::MODERATOR, ['id' => self::TOPIC, 'mesid' => self::WAITING]);
+
+        $this->assertOnlyMessage('COM_KUNENA_MODERATE_APPROVE_NOT_WAITING', 'notice');
+        $this->assertSame($before, $this->state());
+        $this->assertSame([], $this->logged());
+    }
+
     public function testATopicMovesWithAllItsMessagesAndNoOthers(): void
     {
         $this->task('move', self::MODERATOR, ['id' => self::TOPIC, 'targetcategory' => self::OTHER_CATEGORY]);

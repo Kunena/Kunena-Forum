@@ -471,8 +471,11 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
             );
         }
 
-        // Not for a message of a topic in the trash: the approval is refused there (the topic is restored first).
-        if ($this->message->hold == 1 && (int) $this->message->getTopic()->hold < 2) {
+        // Not for a message of a topic in the trash: the approval is refused there (the topic is restored first). Nor for a reply which
+        // waits for its date (scheduled, not held for review): it is published on that date, the approval refuses it.
+        $waitsForItsDate = (int) $this->message->scheduled_time && !(int) $this->message->scheduled_review;
+
+        if ($this->message->hold == 1 && (int) $this->message->getTopic()->hold < 2 && !$waitsForItsDate) {
             if ($this->message->isAuthorised('approve')) {
                 $this->messageButtons->set(
                     'publish',

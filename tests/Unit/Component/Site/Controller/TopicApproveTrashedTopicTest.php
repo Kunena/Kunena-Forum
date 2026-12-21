@@ -42,6 +42,6 @@ class TopicApproveTrashedTopicTest extends UnitTestCase
     {
         $source = Files::read('src/site/src/Controller/Message/Item/Actions/MessageItemActionsDisplay.php');
 
-        $this->assertStringContainsString('if ($this->message->hold == 1 && (int) $this->message->getTopic()->hold < 2) {', $source);
+        $this->assertStringContainsString('if ($this->message->hold == 1 && (int) $this->message->getTopic()->hold < 2 && !$waitsForItsDate) {', $source);
     }
 }

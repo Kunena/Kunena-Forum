@@ -711,8 +711,9 @@ class TopicsController extends KunenaController
                     $message->tryAuthorise('approve');
                     $wasUnapproved = $message->hold == 1;
 
-                    // Only a message which waits for approval (a deleted one came back, an approved one notified again).
-                    if (!$wasUnapproved) {
+                    // Only a message which waits for approval (a deleted one came back, an approved one notified again), and not a
+                    // reply which waits for its date: it was published before the date which its author chose.
+                    if (!$wasUnapproved || ((int) $message->scheduled_time && !(int) $message->scheduled_review)) {
                         continue;
                     }
 

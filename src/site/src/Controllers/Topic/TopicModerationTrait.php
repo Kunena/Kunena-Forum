@@ -798,8 +798,10 @@ trait TopicModerationTrait
         $wasUnapproved = $target->hold == 1;
 
         // Only a message which waits for approval is approved: a deleted message came back published (an old link, a stale page),
-        // and an approved one was approved again with its notifications.
-        if (!$wasUnapproved) {
+        // and an approved one was approved again with its notifications. A reply which waits for its date (scheduled, not held
+        // for review) does not wait for a moderator either: it was published at once, before the date which its author chose, and
+        // the subscribers were told (the queue of the moderation leaves it out, KunenaModerationQueue).
+        if (!$wasUnapproved || ((int) $message->scheduled_time && !(int) $message->scheduled_review)) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_MODERATE_APPROVE_NOT_WAITING'), 'notice');
             $this->setRedirect($target->getUrl($this->return, false));
 

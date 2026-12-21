@@ -549,6 +549,25 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
     }
 
     /**
+     * The link of an e-mail about a topic which was merged into another one since: the subscription went with the topic (the merge
+     * moves the rows of the users), the old topic is a shadow. The link said "done" and stored an unsubscription of the shadow, the
+     * subscription of the topic where the posts are kept sending e-mails.
+     */
+    public function testTheLinkOfAMergedTopicUnsubscribesFromTheTopicWhereItWent(): void
+    {
+        $this->seed('A reply');
+        $this->insertRow('#__kunena_topics', ['id' => 7, 'category_id' => self::CATEGORY, 'subject' => 'Merged', 'hold' => 0, 'moved_id' => self::TOPIC]);
+        $this->insertRow('#__kunena_user_topics', ['user_id' => self::MENTIONED, 'topic_id' => self::TOPIC, 'category_id' => self::CATEGORY, 'subscribed' => 1]);
+
+        $this->assertTrue(KunenaEmailUnsubscribe::unsubscribe(KunenaEmailUnsubscribe::TOPIC, 7, self::MENTIONED));
+
+        $this->assertSame(
+            [['topic_id' => self::TOPIC, 'subscribed' => 0]],
+            $this->fetchAll('SELECT topic_id, subscribed FROM #__kunena_user_topics WHERE user_id = ' . self::MENTIONED . ' ORDER BY topic_id')
+        );
+    }
+
+    /**
      * A header is text: the name of the author was escaped for HTML ("Tom &amp; Jerry").
      */
     public function testTheAuthorHeaderIsTheNameAsText(): void

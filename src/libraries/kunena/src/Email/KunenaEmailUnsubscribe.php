@@ -22,6 +22,7 @@ use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\User\KunenaUserFollow;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
+use RuntimeException;
 
 /**
  * Unsubscribe links for notification emails.
@@ -130,6 +131,19 @@ abstract class KunenaEmailUnsubscribe
 
         if ($type === self::TOPIC) {
             $topic = KunenaTopicHelper::get($id);
+
+            if (!$topic->exists()) {
+                return false;
+            }
+
+            // A topic which was merged into another one since the e-mail (a shadow now): the subscription went with it. The link
+            // unsubscribed the shadow and said so, and the topic where the posts are kept sending e-mails.
+            try {
+                $topic = $topic->getTopic();
+            } catch (RuntimeException) {
+                // Shadows which point at each other: nothing to unsubscribe.
+                return false;
+            }
 
             return $topic->exists() && $topic->subscribe(0, $user);
         }

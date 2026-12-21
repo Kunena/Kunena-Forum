@@ -38,6 +38,15 @@ final class KunenaMarkup
     private const int MAX_QUOTE_DEPTH = 10;
 
     /**
+     * The address of a Markdown link (a part of an expression with the delimiter /). A bracket with its partner is a part of it
+     * (https://en.wikipedia.org/wiki/Joomla_(CMS)): the address ended at the first closing bracket.
+     *
+     * @var     string
+     * @since   Kunena 8.0
+     */
+    private const string ADDRESS = '(?=[^\s)>])[^\s()>]*+(?:\([^\s()<>]*+\)[^\s()>]*+){0,20}[^\s)>]*';
+
+    /**
      * Pieces of text which are protected against the conversion, restored at the end.
      *
      * @var     array
@@ -249,7 +258,7 @@ final class KunenaMarkup
 
         // Images and links: the address must be allowed.
         $text = (string) preg_replace_callback(
-            '/!\[[^\]\n]*\]\(\s*<?([^\s)>]+)>?(?:\s+"[^"\n]*")?\s*\)/',
+            '/!\[[^\]\n]*\]\(\s*<?(' . self::ADDRESS . ')>?(?:\s+"[^"\n]*")?\s*\)/',
             function (array $m): string {
                 $url = self::safeUrl($m[1]);
 
@@ -258,7 +267,7 @@ final class KunenaMarkup
             $text
         );
         $text = (string) preg_replace_callback(
-            '/\[([^\]\n]+)\]\(\s*<?([^\s)>]+)>?(?:\s+"[^"\n]*")?\s*\)/',
+            '/\[([^\]\n]+)\]\(\s*<?(' . self::ADDRESS . ')>?(?:\s+"[^"\n]*")?\s*\)/',
             function (array $m): string {
                 $url = self::safeUrl($m[2]);
 

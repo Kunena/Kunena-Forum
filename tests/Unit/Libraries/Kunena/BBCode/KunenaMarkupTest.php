@@ -115,6 +115,27 @@ class KunenaMarkupTest extends UnitTestCase
         $this->assertSame('[code][code]x[ /code] y[/code]', KunenaMarkup::toBBCode('<pre><code>[code]x[/code] y</code></pre>', false, true));
     }
 
+    /**
+     * An address with a part in brackets (Wikipedia) ended at the first closing bracket: the link went nowhere, and the rest of the
+     * address was left behind it.
+     */
+    public static function linksWithBrackets(): array
+    {
+        return [
+            'a link'                 => ['[Joomla](https://e.com/Joomla_(CMS)) ok', '[url=https://e.com/Joomla_(CMS)]Joomla[/url] ok'],
+            'text behind the part'   => ['[a](https://e.com/a_(b)_c "t")', '[url=https://e.com/a_(b)_c]a[/url]'],
+            'an image'               => ['![a](https://e.com/a_(b).png)', '[img]https://e.com/a_(b).png[/img]'],
+            'a link in brackets'     => ['(see [a](https://e.com/a))', '(see [url=https://e.com/a]a[/url])'],
+            'a bracket never closed' => ['[a](https://e.com/a_(b)', '[url=https://e.com/a_(b]a[/url]'],
+        ];
+    }
+
+    #[DataProvider('linksWithBrackets')]
+    public function testAnAddressWithAPartInBracketsIsWhole(string $text, string $expected): void
+    {
+        $this->assertSame($expected, KunenaMarkup::toBBCode($text, true, false));
+    }
+
     public function testTheTextStaysWhenBothConversionsAreOff(): void
     {
         $this->assertSame('**not converted**', KunenaMarkup::toBBCode('**not converted**', false, false));

@@ -1,0 +1,75 @@
+<?php
+
+/**
+ * Kunena Component
+ *
+ * @package         Kunena.Tests
+ *
+ * @copyright       Copyright (C) 2008 - @currentyear@ Kunena Team. All rights reserved.
+ * @license         https://www.gnu.org/copyleft/gpl.html GNU/GPL
+ * @link            https://www.kunena.org
+ **/
+
+namespace Kunena\Tests\Unit\Component\Site\Template\Agora;
+
+use Kunena\Tests\Unit\Support\Files;
+use Kunena\Tests\Unit\UnitTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
+
+/**
+ * Agora shows who is online and the statistics under the lists of topics (Recent Topics and its modes), each one with an option of
+ * the template which is Yes by default: the page and the one of the layout Dense left both blocks out, which the index has.
+ */
+class TopicsWidgetsOptionsTest extends UnitTestCase
+{
+    public function testTheOptionsAreYesByDefault(): void
+    {
+        $xml = simplexml_load_string(Files::read('src/site/template/agora/config/config.xml'));
+
+        foreach (['topicsWhoIsOnline', 'topicsStatistics'] as $name) {
+            $fields = $xml->xpath('//fieldset[@name="COM_KUNENA_TEMPLATE_TAB_FEATURES"]/field[@name="' . $name . '"]');
+
+            $this->assertCount(1, $fields, $name);
+            $this->assertSame('1', (string) $fields[0]['default'], $name);
+        }
+    }
+
+    public static function pages(): array
+    {
+        return [
+            'Agora' => ['src/site/template/agora/pages/topics/default/default.php'],
+            'Dense' => ['src/site/template/agora/layoutsets/dense/pages/topics/default/default.php'],
+        ];
+    }
+
+    #[DataProvider('pages')]
+    public function testThePageShowsTheWidgetsByTheirOptions(string $path): void
+    {
+        $page = Files::read($path);
+
+        $this->assertStringContainsString("->get('topicsWhoIsOnline', 1)", $page);
+        $this->assertStringContainsString("->get('topicsStatistics', 1)", $page);
+
+        $whoIsOnline = strpos($page, "subRequest('Widget/WhoIsOnline')");
+        $statistics  = strpos($page, "subRequest('Widget/Statistics')");
+
+        $this->assertNotFalse($whoIsOnline);
+        $this->assertNotFalse($statistics);
+        $this->assertLessThan($statistics, $whoIsOnline, 'Who is online comes before the statistics, as on the index');
+    }
+
+    public function testDenseShowsTheWidgetsUnderTheColumns(): void
+    {
+        $page = Files::read('src/site/template/agora/layoutsets/dense/pages/topics/default/default.php');
+
+        $this->assertGreaterThan(strrpos($page, '</div>'), strpos($page, "subRequest('Widget/WhoIsOnline')"));
+        $this->assertGreaterThan(strpos($page, '</aside>'), strpos($page, "subRequest('Widget/WhoIsOnline')"));
+    }
+
+    public function testThePageNoLongerLeavesTheWidgetsOut(): void
+    {
+        $page = Files::read('src/site/template/agora/pages/topics/default/default.php');
+
+        $this->assertStringNotContainsString('shows who is online and the statistics only on the', $page);
+    }
+}

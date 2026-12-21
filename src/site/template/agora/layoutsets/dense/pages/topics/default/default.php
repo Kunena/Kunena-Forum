@@ -18,6 +18,7 @@ namespace Kunena\Forum\Site;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Kunena\Forum\Libraries\Access\KunenaAccess;
+use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
@@ -26,6 +27,7 @@ use Kunena\Forum\Libraries\User\KunenaUserHelper;
  * The layout Dense: the lists of topics with a side column of filters, as in a code forge. A button for a new topic and the modes of
  * the list (recent, new topics, no replies, sticky, locked; for a moderator the unapproved and the deleted ones), the current one
  * marked. On a small screen the filters are above the list as a row which scrolls sideways (assets/scss/layoutsets/_dense.scss).
+ * Who is online and the statistics come under the columns at full width, each one with its option of the template.
  */
 
 $content = $this->execute('Topic/Listing/Recent')
@@ -36,9 +38,10 @@ $this->addBreadcrumb(
     'index.php?option=com_kunena&view=topics&layout=default'
 );
 
-$me      = KunenaUserHelper::getMyself();
-$current = Factory::getApplication()->getInput()->getWord('mode', 'default');
-$modes   = [
+$me       = KunenaUserHelper::getMyself();
+$template = KunenaFactory::getTemplate();
+$current  = Factory::getApplication()->getInput()->getWord('mode', 'default');
+$modes    = [
     'default'   => 'COM_KUNENA_VIEW_TOPICS_DEFAULT_MODE_DEFAULT',
     'topics'    => 'COM_KUNENA_VIEW_TOPICS_DEFAULT_MODE_TOPICS',
     'noreplies' => 'COM_KUNENA_VIEW_TOPICS_DEFAULT_MODE_NOREPLIES',
@@ -85,3 +88,11 @@ if (!isset($modes[$current]) && $current === 'replies') {
         <?php echo $content; ?>
     </div>
 </div>
+<?php
+if ($template->params->get('topicsWhoIsOnline', 1)) {
+    echo $this->subRequest('Widget/WhoIsOnline');
+}
+
+if ($template->params->get('topicsStatistics', 1)) {
+    echo $this->subRequest('Widget/Statistics');
+}

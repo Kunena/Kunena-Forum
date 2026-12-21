@@ -93,6 +93,14 @@ abstract class KunenaDigest
     public const string TASK = 'send.digests';
 
     /**
+     * A digest may come this much earlier (seconds) than its day or its week: a task does not start at the same second each time, and
+     * a digest which was not due by some seconds waited for the next run (an hour later each day, or a day with a daily task).
+     *
+     * @since   Kunena 8.0
+     */
+    public const int TOLERANCE = 1800;
+
+    /**
      * Can the digests be sent on this site (null: not checked yet in this request)?
      *
      * @var     boolean|null
@@ -233,7 +241,7 @@ abstract class KunenaDigest
             return true;
         }
 
-        return $now - ($lastSent > 0 ? $lastSent : $firstPending) >= $interval;
+        return $now - ($lastSent > 0 ? $lastSent : $firstPending) >= $interval - self::TOLERANCE;
     }
 
     /**

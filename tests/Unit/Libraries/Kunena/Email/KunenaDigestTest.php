@@ -100,9 +100,12 @@ class KunenaDigestTest extends UnitTestCase
         // choice, last digest, oldest post, now, due
         return [
             'daily, a day after the last one'          => [KunenaDigest::DAILY, 1000, 5000, 1000 + $day, true],
-            'daily, before a day'                      => [KunenaDigest::DAILY, 1000, 5000, 1000 + $day - 1, false],
+            // The task starts a little earlier than the day before (its run then was late): the digest waited for the next run,
+            // an hour later each time, or a whole day with a task which runs once a day.
+            'daily, some minutes before a day'         => [KunenaDigest::DAILY, 1000, 5000, 1000 + $day - 600, true],
+            'daily, an hour before a day'              => [KunenaDigest::DAILY, 1000, 5000, 1000 + $day - 3600, false],
             'daily, never sent: from the oldest post'  => [KunenaDigest::DAILY, 0, 5000, 5000 + $day, true],
-            'daily, never sent, too early'             => [KunenaDigest::DAILY, 0, 5000, 5000 + $day - 1, false],
+            'daily, never sent, too early'             => [KunenaDigest::DAILY, 0, 5000, 5000 + $day - 3600, false],
             'weekly, six days after'                   => [KunenaDigest::WEEKLY, 1000, 2000, 1000 + 6 * $day, false],
             'weekly, a week after'                     => [KunenaDigest::WEEKLY, 1000, 2000, 1000 + 7 * $day, true],
             'back to each post: at once'               => [KunenaDigest::EACH, 1000, 2000, 1001, true],

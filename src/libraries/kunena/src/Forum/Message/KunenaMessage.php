@@ -47,6 +47,7 @@ use Kunena\Forum\Libraries\Forum\Message\Thankyou\KunenaMessageThankyouHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Forum\Topic\User\Read\KunenaTopicUserReadHelper;
+use Kunena\Forum\Libraries\Html\KunenaGuestMedia;
 use Kunena\Forum\Libraries\Html\KunenaParser;
 use Kunena\Forum\Libraries\Layout\KunenaLayout;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
@@ -574,6 +575,7 @@ class KunenaMessage extends KunenaDatabaseObject
 
             // The text which the page hides from the one who replies: the tags in any case, a block in a block, [hide] for a guest.
             $text             = KunenaParser::removeBlocks((string) $this->message, KunenaUserHelper::getMyself()->exists() ? ['confidential', 'private'] : ['confidential', 'private', 'hide']);
+            $text             = KunenaUserHelper::getMyself()->exists() ? $text : KunenaGuestMedia::remove($text);
             $message->message = "[quote=\"{$userfromparentname} post={$this->id} userid={$useridfromparent}\"]" . $text . "[/quote]";
         } else {
             if (\is_array($safefields)) {

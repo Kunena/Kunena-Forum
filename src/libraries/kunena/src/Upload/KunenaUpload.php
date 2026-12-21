@@ -39,6 +39,22 @@ use StdClass;
 class KunenaUpload
 {
     /**
+     * The number of uploads which a user may have started and not finished.
+     *
+     * @var     integer
+     * @since   Kunena 7.1.4
+     */
+    public const MAX_UNFINISHED = 10;
+
+    /**
+     * The number of uploads which all the guests together may have started and not finished.
+     *
+     * @var     integer
+     * @since   Kunena 7.1.4
+     */
+    public const MAX_UNFINISHED_GUESTS = 40;
+
+    /**
      * @var     array
      * @since   Kunena 6.0
      */
@@ -165,7 +181,19 @@ class KunenaUpload
             }
 
             // Calculate temporary filename.
-            $outFile = $this->temporaryFile = $this->getProtectedFile();
+            $outFile = $this->getProtectedFile();
+
+            // A new upload: not when the user has too many which were never finished. A request which sends less than the size it
+            // names leaves its temporary file behind.
+            if (!$options['chunkStart'] && !is_file($outFile)) {
+                [$owner, $limit] = $this->temporaryOwner();
+
+                if (self::unfinished($folder, $owner, time()) >= $limit) {
+                    throw new RuntimeException(Text::sprintf('COM_KUNENA_UPLOAD_ERROR_UNFINISHED', $limit), 429);
+                }
+            }
+
+            $this->temporaryFile = $outFile;
 
             if ($options['chunkEnd'] > $options['size'] || $options['chunkStart'] > $options['chunkEnd']) {
                 throw new RuntimeException(Text::_('COM_KUNENA_UPLOAD_ERROR_EXTRA_CHUNK'), 400);
@@ -344,7 +372,62 @@ class KunenaUpload
             $parts[] = \strlen($value) . ':' . $value;
         }
         
-        return hash_hmac('sha256', implode('|', $parts), (string) Factory::getApplication()->get('secret'));
+        // With the owner in front of it, so that the unfinished uploads of one user can be counted (see unfinished()).
+        return $this->temporaryOwner()[0] . '-' . hash_hmac('sha256', implode('|', $parts), (string) Factory::getApplication()->get('secret'));
+    }
+
+    /**
+     * The start of the names of the temporary files of the user who uploads, and how many unfinished uploads the user may have. A
+     * user has their own (by the id, whatever the session); the guests share one, with a higher limit: a guest gets a new session
+     * at any time, so a limit for each session would be no limit.
+     *
+     * @return  array{0: string, 1: int}
+     *
+     * @throws  Exception
+     * @since   Kunena 7.1.4
+     */
+    protected function temporaryOwner(): array
+    {
+        $userid = (int) Factory::getApplication()->getIdentity()->id;
+
+        if ($userid <= 0) {
+            return ['guest', self::MAX_UNFINISHED_GUESTS];
+        }
+
+        return ['u' . substr(hash_hmac('sha256', 'kunena-upload-owner|' . $userid, (string) Factory::getApplication()->get('secret')), 0, 16), self::MAX_UNFINISHED];
+    }
+
+    /**
+     * The number of unfinished uploads of an owner in the folder of the temporary files. Those which were not written to for an
+     * hour are removed first (an upload which goes on writes its file with every chunk).
+     *
+     * @param   string   $folder  The folder of the temporary files.
+     * @param   string   $owner   The start of the names of the files of the owner (see temporaryOwner()).
+     * @param   integer  $now     The time (a UNIX time stamp).
+     *
+     * @return  integer
+     *
+     * @since   Kunena 7.1.4
+     */
+    public static function unfinished(string $folder, string $owner, int $now): int
+    {
+        $count = 0;
+
+        foreach (is_dir($folder) ? (scandir($folder) ?: []) : [] as $name) {
+            $path = $folder . '/' . $name;
+
+            if (!str_starts_with($name, $owner . '-') || !is_file($path) || is_link($path)) {
+                continue;
+            }
+
+            if ($now - (int) filemtime($path) > 3600 && @unlink($path)) {
+                continue;
+            }
+
+            $count++;
+        }
+
+        return $count;
     }
 
     /**

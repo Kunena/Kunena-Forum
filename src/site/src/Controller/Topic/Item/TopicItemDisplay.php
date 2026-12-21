@@ -576,18 +576,33 @@ class TopicItemDisplay extends KunenaControllerDisplay
         $image = $this->docImage();
 
         // An image of a hidden part of the message is no image of the page: every visitor and the search engines read the head.
-        $message = KunenaParser::parseText(KunenaParser::removeBlocks((string) $this->topic->first_post_message, ['confidential', 'hide', 'private']));
-        $matches = preg_match("/\[img]http(s?):\/\/.*\/img]/iu", $message, $title);
+        $visible = KunenaParser::removeBlocks((string) $this->topic->first_post_message, ['confidential', 'hide', 'private']);
+        $message = KunenaParser::parseText($visible);
 
-        if ($matches) {
-            $image = substr($title[0], 5, -6);
+        // The address ends at its own [/img]. With "Show Images for Guests" off the message shows a guest a note in place of the image:
+        // the head gives no address of it.
+        if (
+            $this->config->showImgForGuest
+            && preg_match('#\[img(?:[\s=][^\]]*)?\]\s*(https?://[^\s\[\]"<>]+)\s*\[/img\]#iu', $message, $title)
+        ) {
+            $image = $title[1];
         }
 
         if ($this->topic->attachments > 0) {
             $attachments = KunenaAttachmentHelper::getByMessage($this->topic->first_post_id);
             $item        = [];
 
+            // The files which are only in a hidden part of the message.
+            $tag = '/\[attachment=(\d+)\]/i';
+            preg_match_all($tag, (string) $this->topic->first_post_message, $all);
+            preg_match_all($tag, $visible, $shown);
+            $hidden = array_map('intval', array_diff($all[1], $shown[1]));
+
             foreach ($attachments as $attach) {
+                if (\in_array((int) $attach->id, $hidden, true)) {
+                    continue;
+                }
+
                 $object           = new stdClass();
                 $object->path     = $attach->getUrl();
                 $object->image    = $attach->isImage();

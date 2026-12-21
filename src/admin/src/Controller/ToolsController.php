@@ -89,6 +89,14 @@ class ToolsController extends FormController
             return;
         }
 
+        // A tool which changes the whole forum: for the administrators of the forum.
+        if (!$this->app->getIdentity()->authorise('core.admin', 'com_kunena')) {
+            $this->app->enqueueMessage(Text::_('JERROR_ALERTNOAUTHOR'), 'error');
+            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+
+            return;
+        }
+
         $fix    = $this->input->getCmd('fix');
         $delete = $this->input->getCmd('delete');
 
@@ -946,6 +954,14 @@ class ToolsController extends FormController
             return;
         }
 
+        // A tool which changes the whole forum: for the administrators of the forum.
+        if (!$this->app->getIdentity()->authorise('core.admin', 'com_kunena')) {
+            $this->app->enqueueMessage(Text::_('JERROR_ALERTNOAUTHOR'), 'error');
+            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+
+            return;
+        }
+
         $db     = Factory::getContainer()->get('DatabaseDriver');
         
         $query = 'SHOW COLUMNS FROM ' . $db->quoteName('#__kunena_users') . " LIKE 'language';";
@@ -987,6 +1003,14 @@ class ToolsController extends FormController
     public function setupsocials(): void
     {
         if (!$this->hasValidToken()) {
+            return;
+        }
+
+        // A tool which changes the whole forum: for the administrators of the forum.
+        if (!$this->app->getIdentity()->authorise('core.admin', 'com_kunena')) {
+            $this->app->enqueueMessage(Text::_('JERROR_ALERTNOAUTHOR'), 'error');
+            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+
             return;
         }
 
@@ -1381,6 +1405,14 @@ class ToolsController extends FormController
             return;
         }
 
+        // A tool which changes the whole forum: for the administrators of the forum.
+        if (!$this->app->getIdentity()->authorise('core.admin', 'com_kunena')) {
+            $this->app->enqueueMessage(Text::_('JERROR_ALERTNOAUTHOR'), 'error');
+            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+
+            return;
+        }
+
         if (!PluginHelper::isEnabled('system', 'modifysocials')) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_TOOLS_SOCIALS_PLUGIN_MODIFYSOCIALS_PLUGIN_NOT_ENABLED'), 'message');
             $this->app->redirect(KunenaRoute::_($this->baseurl, false));
@@ -1423,6 +1455,14 @@ class ToolsController extends FormController
     public function deletesocials()
     {
         if (!$this->hasValidToken()) {
+            return;
+        }
+
+        // A tool which changes the whole forum: for the administrators of the forum.
+        if (!$this->app->getIdentity()->authorise('core.admin', 'com_kunena')) {
+            $this->app->enqueueMessage(Text::_('JERROR_ALERTNOAUTHOR'), 'error');
+            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+
             return;
         }
 

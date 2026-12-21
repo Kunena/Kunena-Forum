@@ -40,6 +40,7 @@ use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
+use Kunena\Forum\Libraries\Html\KunenaGuestMedia;
 use Kunena\Forum\Libraries\Html\KunenaLinkPreview;
 use Kunena\Forum\Libraries\Layout\KunenaLayout;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
@@ -2687,6 +2688,13 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
         }
 
         if (!$attachment) {
+            // Only the name is known: not for a guest when such a file is hidden from the guests.
+            $filename = $bbcode->UnHTMLEncode(strip_tags((string) $content));
+
+            if (Factory::getApplication()->getIdentity()->id == 0 && KunenaGuestMedia::hides(null, $filename)) {
+                return Text::_(KunenaGuestMedia::isImage(null, $filename) ? 'COM_KUNENA_SHOWIMGFORGUEST_HIDEIMG' : 'COM_KUNENA_SHOWIMGFORGUEST_HIDEFILE');
+            }
+
             return $bbcode->HTMLEncode($content);
         }
 

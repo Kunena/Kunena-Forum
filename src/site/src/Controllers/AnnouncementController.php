@@ -33,6 +33,16 @@ use Kunena\Forum\Libraries\Log\KunenaLog;
 class AnnouncementController extends KunenaController
 {
     /**
+     * The tasks which change the forum: refused in read-only mode (KunenaController::execute()).
+     *
+     * @var     string[]
+     * @since   Kunena 7.1.4
+     */
+    protected array $readOnlyRefusedTasks = [
+        'publish', 'unpublish', 'delete', 'save',
+    ];
+
+    /**
      * @return  void
      *
      * @since   Kunena 6.0

@@ -129,7 +129,7 @@ class PortedSecurityFixesTest extends TestCase
         $code = $this->method('libraries/kunena/src/User/KunenaBan.php', 'save');
 
         $this->assertStringNotContainsString('$user->block != ', $code);
-        $this->assertMatchesRegularExpression('/elseif \(!\$blocks && \$blockedBy && \$user->block\) \{\s+\$user->block = 0;/', $code);
+        $this->assertMatchesRegularExpression('/elseif \(!\$blocks && \$blockedBy && \$user->block && self::forumBlocked\(\$this->params\)\) \{\s+\$user->block = 0;/', $code);
         $this->assertSame(1, substr_count($code, '$user->block = 0;'));
     }
 

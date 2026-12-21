@@ -75,6 +75,18 @@ use stdClass;
  */
 class TopicController extends KunenaController
 {
+    /**
+     * The tasks which change the forum: refused in read-only mode (KunenaController::execute()).
+     *
+     * @var     string[]
+     * @since   Kunena 7.1.4
+     */
+    protected array $readOnlyRefusedTasks = [
+        'setrate', 'upload', 'setinline', 'setprivate', 'removeinlineonattachment', 'removeattachments', 'thankyou', 'unthankyou',
+        'subscribe', 'favorite', 'sticky', 'unsticky', 'lock', 'unlock', 'delete', 'undelete', 'permdelete', 'approve', 'move',
+        'report', 'vote', 'resetvotes', 'post', 'edit',
+    ];
+
     private const STOPFORUMSPAM_CACHE_TTL = 600;
 
     private const STOPFORUMSPAM_TIMEOUT = 3;
@@ -763,9 +775,20 @@ class TopicController extends KunenaController
                             $quality = \intval(($quality - 1) / 10);
                         }
 
-                        $image = new KunenaImage($uploadFile);
-                        $image->correctImageOrientation();
+                        // A turn needs memory for its copies: a photo which is too large for that is turned after it is made smaller.
+                        $turned    = KunenaImageHelper::isTurned($uploadFile);
+                        $turnFirst = $turned && KunenaImageHelper::needsOrientationFix($uploadFile);
+                        $image     = new KunenaImage($uploadFile);
+
+                        if ($turnFirst) {
+                            $image->correctImageOrientation();
+                        }
+
                         $image->resize($this->config->imageWidth, $this->config->imageHeight, false);
+
+                        if ($turned && !$turnFirst) {
+                            $image->correctImageOrientation();
+                        }
 
                         $options = ['quality' => $quality];
                         $image->toFile($uploadFile, $imageInfo->type, $options);
@@ -1645,6 +1668,10 @@ class TopicController extends KunenaController
         // Update message contents
         $message->edit($fields);
 
+        // The author of the message started the topic. Before the message becomes anonymous: its author is then 0, as the author of
+        // the topic of a guest is.
+        $startedTopic = (int) $message->userid > 0 && (int) $topic->first_post_userid === (int) $message->userid;
+
         // If requested: Make message to be anonymous
         if ($fields['anonymous'] && $message->getCategory()->allowAnonymous) {
             $message->makeAnonymous();
@@ -1707,7 +1734,7 @@ class TopicController extends KunenaController
         }
 
         // Check if we are editing first post and update topic if we are!
-        if ($topic->first_post_id == $message->id || $this->config->allowChangeSubject && $topic->first_post_userid == $message->userid || $this->me->isModerator()) {
+        if ($topic->first_post_id == $message->id || $this->config->allowChangeSubject && $startedTopic || $this->me->isModerator()) {
             $topic->subject = $fields['subject'];
         }
 

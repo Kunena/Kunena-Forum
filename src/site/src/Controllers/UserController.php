@@ -71,6 +71,16 @@ use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
  */
 class UserController extends KunenaController
 {
+    /**
+     * The tasks which change the forum: refused in read-only mode (KunenaController::execute()).
+     *
+     * @var     string[]
+     * @since   Kunena 7.1.4
+     */
+    protected array $readOnlyRefusedTasks = [
+        'karmaup', 'karmadown', 'save', 'ban', 'status', 'statustext', 'upload', 'removeavatar', 'delfile',
+    ];
+
     public $user;
 
     /**
@@ -1259,6 +1269,9 @@ class UserController extends KunenaController
                 list($basename, $extension) = $upload->splitFilename();
 
                 File::copy($uploadFile, KPATH_MEDIA . '/avatars/users/avatar' . $user->userid . '.' . $extension);
+
+                // The upload is finished: its temporary file would count as an unfinished one.
+                @unlink($uploadFile);
 
                 KunenaPath::setPermissions(KPATH_MEDIA . '/avatars/users/avatar' . $user->userid . '.' . $extension);
 

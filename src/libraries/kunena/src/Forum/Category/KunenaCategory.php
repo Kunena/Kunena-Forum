@@ -800,9 +800,10 @@ class KunenaCategory extends KunenaDatabaseObject
     public function isAuthorised($action = 'read', ?KunenaUser $user = null): bool
     {
         if (KunenaFactory::getConfig()->readOnly) {
-            // Special case to ignore authorisation.
-            if ($action != 'topic.read' && $action != 'read') {
-                return true;
+            // Nothing changes in read-only mode. The rights of a moderator and of an administrator of the category stay what they are:
+            // they also decide what somebody may see, and an administrator manages the categories in the backend.
+            if (!\in_array($action, ['topic.read', 'read', 'moderate', 'admin'], true)) {
+                return false;
             }
         }
 
@@ -1492,6 +1493,11 @@ class KunenaCategory extends KunenaDatabaseObject
     public function check(): bool
     {
         $this->alias = trim($this->alias);
+
+        // The iconset is the name of a folder of the topic icons.
+        if (empty($this->iconset) || preg_match('/^[\w\-]+$/D', (string) $this->iconset) !== 1) {
+            $this->iconset = 'default';
+        }
 
         if (empty($this->alias)) {
             $this->alias = $this->name;

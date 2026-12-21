@@ -38,6 +38,7 @@ use Kunena\Forum\Libraries\Error\KunenaError;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
+use Kunena\Forum\Libraries\User\KunenaBan;
 
 /**
  * A task plugin.
@@ -140,7 +141,8 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
             foreach ($expiredBans as $ban) {
                 // Unblock user in Joomla
                 $user = Factory::getContainer()->get(UserFactoryInterface::class)->loadUserById($ban->userid);
-                if ($user && $user->block) {
+                // Not an account which was blocked by an administrator before the ban.
+                if ($user && $user->block && KunenaBan::forumBlocked($ban->params ?? null)) {
                     $user->block = 0;
                     $user->save();
                 }

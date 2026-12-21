@@ -144,13 +144,15 @@ class MessageListingRecentDisplay extends ListDisplay
                     ->filterByHold([2, 3]);
                 break;
             case 'mythanks':
-                $finder
-                    ->filterByUser($user, 'thanker')
-                    ->filterByHold([0]);
-                break;
             case 'thankyou':
+                // Not when the thank-yous are off: their buttons and the tab of the profile are hidden then, and the lists still
+                // opened by their address, with the thank-yous stored before (who thanked whom), also for the guests.
+                if (!$this->config->showThankYou) {
+                    throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_NO_ACCESS'), 404);
+                }
+
                 $finder
-                    ->filterByUser($user, 'thankee')
+                    ->filterByUser($user, $this->state->get('list.mode') === 'mythanks' ? 'thanker' : 'thankee')
                     ->filterByHold([0]);
                 break;
             case 'bookmarks':

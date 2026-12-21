@@ -460,6 +460,10 @@ trait BBCodeMediaTrait
                 // An address of the provider without the code of a video: the address as a link.
                 return self::minimalLink($content);
             }
+        } elseif (!preg_match('/^[\w-]{1,64}$/D', $content)) {
+            // The id of the video, given with its provider ([video type=vimeo]...): another text went into the address of the
+            // player as it was, a path (../) or a query took the frame of the post to another page of the provider's site.
+            return self::minimalLink($content);
         }
 
         $vid_source = str_replace('%vcode%', htmlspecialchars($content, ENT_QUOTES, 'UTF-8'), $vid_source);

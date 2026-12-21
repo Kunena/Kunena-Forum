@@ -200,6 +200,8 @@ class Reports extends CMSPlugin implements SubscriberInterface, DatabaseAwareInt
                 // A report of the post exists already: this one is a reply in the topic.
                 $reply          = $reportTopic->newReply(['message' => '[b]' . Text::sprintf('PLG_KUNENA_REPORTS_SUBJECT_AGAIN', $name) . "[/b]\n" . $body], $reporter);
                 $reply->hold    = 0;
+                // A report is no post of the reporter: the flood limit refused it when he had just posted.
+                $reply->skipFloodCheck();
                 $reply->save();
 
                 $messageId = (int) $message->id;
@@ -219,6 +221,7 @@ class Reports extends CMSPlugin implements SubscriberInterface, DatabaseAwareInt
 
                 // A report is for the moderators to read: it is not held back for review.
                 $newMessage->hold = 0;
+                $newMessage->skipFloodCheck();
                 $newMessage->save();
 
                 $row = (object) ['message_id' => (int) $message->id, 'topic_id' => (int) $newTopic->id, 'reports' => 1, 'reporters' => json_encode(array_values($reporters)), 'created_time' => time()];

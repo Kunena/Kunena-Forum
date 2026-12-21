@@ -59,6 +59,8 @@ class ReportsTest extends IntegrationTestCase implements DBTestInterface
      */
     private array $fields = [];
 
+    private int $floodSkipped = 0;
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -92,7 +94,12 @@ class ReportsTest extends IntegrationTestCase implements DBTestInterface
             $topic        = $this->createStub(KunenaTopic::class);
             $topic->id    = 6;
 
-            return [$topic, $this->createStub(KunenaMessage::class)];
+            $message = $this->createStub(KunenaMessage::class);
+            $message->method('skipFloodCheck')->willReturnCallback(function (): void {
+                $this->floodSkipped++;
+            });
+
+            return [$topic, $message];
         });
 
         $reportTopic       = $this->createStub(KunenaTopic::class);
@@ -150,6 +157,17 @@ class ReportsTest extends IntegrationTestCase implements DBTestInterface
      * The names in the topic of a report are text in BBCode (the parser escapes them when the topic is shown): they were
      * HTML-escaped already, and "Tom & Jerry" read "Tom &amp; Jerry" in the subject and in the text of the report.
      */
+    /**
+     * The message of the report is not refused by the flood limit: it is no post of the reporter, and the report which came after
+     * a post of his was refused (he was not counted for the hold of the post, no topic of the report was made).
+     */
+    public function testTheReportSkipsTheFloodLimit(): void
+    {
+        $this->report(10, 'Author', 'Reporter');
+
+        $this->assertSame(1, $this->floodSkipped);
+    }
+
     public function testTheNamesInTheReportAreText(): void
     {
         $this->report(11, 'Ann & Bob', 'Tom & Jerry');

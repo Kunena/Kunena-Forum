@@ -372,6 +372,12 @@ class KunenaMessage extends KunenaDatabaseObject
     protected mixed $_approved = false;
 
     /**
+     * @var     boolean  Not refused by the flood limit (skipFloodCheck()).
+     * @since   Kunena 8.0
+     */
+    protected bool $_noFloodCheck = false;
+
+    /**
      * The subject and the text before an edit (edit()), kept in the edit history when the edit is saved; null when there is none.
      *
      * @var    array|null
@@ -438,6 +444,19 @@ class KunenaMessage extends KunenaDatabaseObject
     public function __destruct()
     {
         unset($this->_db, $this->_topic);
+    }
+
+    /**
+     * The message is not refused by the flood limit: a message which the forum writes for a user (the report of a post), not one
+     * which he writes. The report which came a few seconds after a post of the reporter was refused.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    public function skipFloodCheck(): void
+    {
+        $this->_noFloodCheck = true;
     }
 
     /**
@@ -563,7 +582,7 @@ class KunenaMessage extends KunenaDatabaseObject
         // refused because another member had posted in the last seconds.
         $floodUser = (int) $this->userid > 0;
 
-        if ($this->_config->floodProtection && !$this->getCategory()->isAuthorised('moderate') && !$this->exists() && ($floodUser || (string) $this->ip !== '')) {
+        if (!$this->_noFloodCheck && $this->_config->floodProtection && !$this->getCategory()->isAuthorised('moderate') && !$this->exists() && ($floodUser || (string) $this->ip !== '')) {
             $query = $this->_db->createQuery();
             $query->select('MAX(time)')
                 ->from($this->_db->quoteName('#__kunena_messages'))

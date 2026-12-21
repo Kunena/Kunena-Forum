@@ -27,6 +27,7 @@ use Kunena\Forum\Libraries\Access\KunenaAccess;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Forum\Topic\User\KunenaTopicUserHelper;
@@ -310,6 +311,37 @@ class KunenaMessageApproveCountTest extends IntegrationTestCase implements DBTes
     /**
      * A published topic with three published posts of the author, who has them in the row of the topic.
      */
+    /**
+     * The flood limit is for the posts of the users: a message which the forum writes for them, as the report of a post (the plugin
+     * of the reports), skips it. A report which came after a post of the reporter was refused: he was not counted for the hold of
+     * the reported post, and no topic of the report was made.
+     */
+    public function testAMessageWhichSkipsTheFloodLimitIsNotRefused(): void
+    {
+        $this->seed(KunenaForum::PUBLISHED, 1, 1, 1, [[10, 0, KunenaForum::PUBLISHED, time()]]);
+        $config = new ReflectionProperty(KunenaConfig::class, 'config');
+        $config->setValue(KunenaConfig::getInstance(), ['floodProtection' => 30] + $config->getValue(KunenaConfig::getInstance()));
+
+        $message          = new KunenaMessage();
+        $message->userid  = self::AUTHOR;
+        $message->catid   = self::CATEGORY;
+        $message->thread  = self::TOPIC;
+        $message->parent  = 10;
+        $message->subject = 'Report';
+        $message->message = 'A report of a post';
+
+        try {
+            $message->check();
+            $this->fail('The flood limit refuses the message of a user who has just posted.');
+        } catch (\Exception $e) {
+            $this->assertSame(429, $e->getCode());
+        }
+
+        $message->skipFloodCheck();
+
+        $this->assertTrue($message->check());
+    }
+
     private function seedThreeShownPosts(): void
     {
         $this->seed(KunenaForum::PUBLISHED, 3, 3, 7, [

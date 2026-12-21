@@ -89,6 +89,22 @@ class KunenaBBCode extends BBCode
     public $text_length = 0;
 
     /**
+     * The most articles which a message shows. Each one is read from the database and prepared by the content plugins, and a message
+     * of a few thousand tags [article=full]1[/article] kept the server busy at every view of its topic.
+     *
+     * @since   Kunena 7.1.4
+     */
+    public const MAX_ARTICLES = 10;
+
+    /**
+     * The articles of the message which is parsed now.
+     *
+     * @var     integer
+     * @since   Kunena 7.1.4
+     */
+    public $articles = 0;
+
+    /**
      * @var     string
      * @since   Kunena 6.0
      */
@@ -175,6 +191,20 @@ class KunenaBBCode extends BBCode
 
         // Load Kunena Library Language file as this method can also be used outside Kunena (e.g. EasySocial)
         Factory::getApplication()->getLanguage()->load('com_kunena.libraries', JPATH_ADMINISTRATOR . '/components/com_kunena');
+    }
+
+    /**
+     * @param   string  $string  The text of a message.
+     *
+     * @return  string
+     *
+     * @since   Kunena 7.1.4
+     */
+    public function parse($string)
+    {
+        $this->articles = 0;
+
+        return parent::parse($string);
     }
 
     /**
@@ -2016,6 +2046,17 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
             return true;
         }
 
+        // Nothing in the e-mails nor in the activity streams, as the other tags of restricted content: the access to the article was
+        // checked for who renders the post, so an article of a restricted level went into the mail of every subscriber.
+        if (!empty($bbcode->context) || !empty($bbcode->parent->forceSecure)) {
+            return '';
+        }
+
+        // No more articles than a message may show: the tag stays as text.
+        if (++$bbcode->articles > KunenaBBCode::MAX_ARTICLES) {
+            return htmlspecialchars($params['_tag'], ENT_COMPAT, 'UTF-8') . $content . htmlspecialchars($params['_endtag'], ENT_COMPAT, 'UTF-8');
+        }
+
         $lang = Factory::getApplication()->getLanguage();
         $lang->load('com_content');
 
@@ -2120,7 +2161,7 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
                 // Continue to link if introtext is empty
                 case 'link':
                 default:
-                    $link = '<a href="' . $url . '" class="readon">' . $article->title . '</a>';
+                    $link = '<a href="' . $url . '" class="readon">' . htmlspecialchars((string) $article->title, ENT_QUOTES, 'UTF-8') . '</a>';
                     break;
             }
 

@@ -634,19 +634,22 @@ JSON;
         $before = $host(substr($template, 0, $at));
         $after  = rtrim(substr($template, $at + 9), '/');
 
-        if (preg_match('#^https?://#i', $value)) {
-            $address = rtrim($host($value), '/');
+        // The website of the link, and what is before the value in its address: www.linkedin.com/in/ gives linkedin.com and in/.
+        [$site, $path] = array_pad(explode('/', $before, 2), 2, '');
 
-            if ($before !== '' && stripos($address, $before) === 0) {
-                // https://www.linkedin.com/in/joe for https://www.linkedin.com/in/##VALUE##.
-                $value = substr($address, \strlen($before));
-            } elseif ($before === '' && $after !== '' && str_ends_with(strtolower($address), strtolower($after))) {
-                // https://joe.blogspot.com/ for https://##VALUE##.blogspot.com/.
-                $value = substr($address, 0, -\strlen($after));
-            } else {
-                // Another address of the website (x.com for twitter.com): its path.
-                $value = (string) parse_url($value, PHP_URL_PATH);
-            }
+        // The address as the user copied or typed it, with or without https:// (x.com/joe was put behind the website as it is:
+        // https://x.com/x.com/joe), also the one of a country or of the mobile website (nl.linkedin.com, m.facebook.com).
+        $address = rtrim($host($value), '/');
+        $address = (string) preg_replace('#^www\.#i', '', $address);
+
+        if ($site !== '' && preg_match('#^(?:[a-z0-9-]+\.)*' . preg_quote($site, '#') . '/(.+)$#is', $address, $found)) {
+            $value = $path !== '' && stripos($found[1], $path) === 0 ? substr($found[1], \strlen($path)) : $found[1];
+        } elseif ($site === '' && $after !== '' && str_ends_with(strtolower($address), strtolower($after))) {
+            // https://joe.blogspot.com/ for https://##VALUE##.blogspot.com/.
+            $value = substr($address, 0, -\strlen($after));
+        } elseif (preg_match('#^https?://#i', $value)) {
+            // Another address of the website (x.com for twitter.com): its path.
+            $value = (string) parse_url($value, PHP_URL_PATH);
         }
 
         $value = trim($value, '/');

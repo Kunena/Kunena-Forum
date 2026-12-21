@@ -40,6 +40,14 @@ class KunenaUserSocialsHrefTest extends UnitTestCase
             'an address of another host'     => ['https://##VALUE##.blogspot.com/', 'https://evil.example/a.blogspot.com', 'https://evilexamplea.blogspot.com/'],
             'Threads with an @'              => ['https://www.threads.net/@##VALUE##', '@joe', 'https://www.threads.net/@joe'],
             'another address of the website' => ['https://x.com/##VALUE##', 'https://twitter.com/joe', 'https://x.com/joe'],
+            // The address as it is often typed, without https://, and the one of a country or of the mobile website.
+            'an address without https'       => ['https://x.com/##VALUE##', 'x.com/joe', 'https://x.com/joe'],
+            'with www, without https'        => ['https://www.linkedin.com/in/##VALUE##', 'www.linkedin.com/in/joe/', 'https://www.linkedin.com/in/joe'],
+            'the website of a country'       => ['https://www.linkedin.com/in/##VALUE##', 'https://nl.linkedin.com/in/joe', 'https://www.linkedin.com/in/joe'],
+            'the mobile website'             => ['https://www.facebook.com/##VALUE##', 'https://m.facebook.com/profile.php?id=12', 'https://www.facebook.com/profile.php?id=12'],
+            'a name in the host, no https'   => ['https://##VALUE##.blogspot.com/', 'joe.blogspot.com', 'https://joe.blogspot.com/'],
+            'a name with a dot'              => ['https://www.facebook.com/##VALUE##', 'joe.smith', 'https://www.facebook.com/joe.smith'],
+            'another website with this name' => ['https://x.com/##VALUE##', 'https://notx.com/joe', 'https://x.com/joe'],
             'a YouTube handle keeps its @'   => ['https://www.youtube.com/##VALUE##', 'https://www.youtube.com/@joe', 'https://www.youtube.com/@joe'],
         ];
     }

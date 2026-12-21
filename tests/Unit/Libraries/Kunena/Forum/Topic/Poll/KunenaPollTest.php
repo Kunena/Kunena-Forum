@@ -73,6 +73,14 @@ class KunenaPollTest extends UnitTestCase
         $this->assertSame($expected, self::invoke($poll, 'getOptionsToCreate', $newOptions, $existing));
     }
 
+    /**
+     * "How many children?": 0 is an option as the others. PHP takes the text for an empty one, and the poll was saved without it.
+     */
+    public function testTheOptionZeroIsKept(): void
+    {
+        $this->assertSame(['0', '1'], self::invoke(self::bare(KunenaPoll::class), 'getOptionsToCreate', ['new1' => '0', 'new2' => '1', 'new3' => ''], []));
+    }
+
     public function testNew2ComesBeforeNew10(): void
     {
         $created = self::invoke(self::bare(KunenaPoll::class), 'getOptionsToCreate', self::numbered('new', 12), []);

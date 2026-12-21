@@ -654,7 +654,7 @@ class KunenaPoll
 
         // Find deleted options
         foreach ($options as $key => $item) {
-            if (empty($this->newOptions[$key])) {
+            if (!isset($this->newOptions[$key]) || $this->newOptions[$key] === '') {
                 $query = $this->_db->createQuery();
                 $query->delete($this->_db->quoteName('#__kunena_polls_options'))
                     ->where($this->_db->quoteName('id') . ' = ' . $this->_db->quote($key));
@@ -686,7 +686,7 @@ class KunenaPoll
 
         // Go though changed options
         foreach ($this->newOptions as $key => $value) {
-            if (!$value) {
+            if ((string) $value === '') {
                 // Ignore empty options
                 continue;
             }
@@ -728,7 +728,7 @@ class KunenaPoll
         $create = [];
 
         foreach ($newOptions as $key => $value) {
-            if ($value && !isset($existing[$key])) {
+            if ((string) $value !== '' && !isset($existing[$key])) {
                 $create[] = $value;
             }
         }
@@ -888,7 +888,8 @@ class KunenaPoll
         foreach ($options as $key => $value) {
             $value = mb_substr(trim($filter->clean($value, 'html')), 0, 100);
 
-            if (!empty($value)) {
+            // Not empty(): the option "0" is a text too.
+            if ($value !== '') {
                 $newOptions[$key] = $value;
             }
         }

@@ -841,6 +841,14 @@ class KunenaTopic extends KunenaDatabaseObject
                 $attachment->delete();
             }
 
+            // The shadows of the topic (left in the categories it was moved from) go with it: they stayed in the lists of their
+            // category, as links to a page which is gone.
+            $query = $db->createQuery();
+            $query->delete($db->quoteName('#__kunena_topics'))
+                ->where($db->quoteName('moved_id') . ' = :moved_id');
+            $query->bind(':moved_id', $this->id, ParameterType::INTEGER);
+            $queries[] = $query;
+
             // Delete user topics
             $query = $db->createQuery();
             $query->delete($db->quoteName('#__kunena_user_topics'))

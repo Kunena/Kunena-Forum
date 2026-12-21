@@ -224,6 +224,35 @@ class KunenaTopicDeleteAttachmentsTest extends IntegrationTestCase implements DB
     }
 
     /**
+     * The shadows of a topic (left in the category it was moved from) go with it: they stayed in the lists of their category, as
+     * links to a page which is gone.
+     */
+    public function testDeletingATopicForGoodRemovesItsShadows(): void
+    {
+        $this->topic(20, 0, self::TARGET);
+        $this->topic(21, 0, 99);
+
+        $this->assertTrue(KunenaTopicHelper::get(self::TARGET)->delete());
+
+        $this->assertSame([21], array_map('intval', array_column($this->fetchAll('SELECT id FROM #__kunena_topics ORDER BY id'), 'id')));
+    }
+
+    public function testDeletingSeveralTopicsRemovesTheirShadows(): void
+    {
+        $this->topic(20, 0, self::TARGET);
+        $this->topic(21, 0, 99);
+        $this->getDBDriver()->setQuery("CREATE TABLE IF NOT EXISTS #__contentitem_tag_map (type_alias varchar(255) NOT NULL DEFAULT '', content_item_id int NOT NULL DEFAULT 0, tag_id int NOT NULL DEFAULT 0)")->execute();
+
+        try {
+            $this->assertNotFalse(KunenaTopicHelper::delete([self::TARGET]));
+        } finally {
+            $this->getDBDriver()->setQuery('DROP TABLE IF EXISTS #__contentitem_tag_map')->execute();
+        }
+
+        $this->assertSame([21], array_map('intval', array_column($this->fetchAll('SELECT id FROM #__kunena_topics ORDER BY id'), 'id')));
+    }
+
+    /**
      * A private message of each of the two posts, with its recipient and its attachment link.
      */
     private function privateMessages(int $first, int $second): void

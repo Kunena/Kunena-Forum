@@ -42,8 +42,8 @@ Each of them must replace a layout of Aurelia of the same name (tested by `Agora
 
 ## ./pages
 
-- `topics/default/default.php`: the lists of topics without who is online and the statistics, which Agora shows only on the
-  index of the forum.
+- `topics/default/default.php`: the lists of topics, with who is online and the statistics under the list, each one with its
+  option of the Features tab (`topicsWhoIsOnline`, `topicsStatistics`, both Yes by default; No leaves the block out).
 
 ## ./assets/scss
 
@@ -97,7 +97,8 @@ starts from the layout it replaces and keeps all of its features (moderation, pa
   numbers) and two columns, with a side column for the numbers of the topic, the search, the moderators and the forum jump (under
   the messages on a small screen).
 - `dense/layouts/topic/row` (the same three as Cards): a topic in one dense row: a dot for its state, the title, one line of meta,
-  the numbers. `dense/pages/topics/default`: the lists of topics with a side column of filters (the modes of the list, my topics).
+  the numbers. `dense/pages/topics/default`: the lists of topics with a side column of filters (the modes of the list, my topics);
+  who is online and the statistics come under the list at full width, with the same two options.
 - `chat/layouts/topic/item`: three panes, the latest topics of the category, the conversation, the people who wrote on the page.
   `chat/layouts/topic/item/message`: a message as a line of a chat, a small avatar beside a bubble with the name in it; the
   messages of the logged in user on the other side.

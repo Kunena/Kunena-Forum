@@ -81,6 +81,19 @@ class TablesCheckTest extends LibraryTestCase
         $this->assertNull($this->check(TableKunenaAnnouncements::class, ['created_by' => 99] + $row));
     }
 
+    /**
+     * An announcement which is there keeps its author when he is gone (his account deleted): it was refused at every save, so it
+     * could not be edited, published or unpublished any more, only deleted.
+     */
+    public function testAnAnnouncementOfAUserWhoIsGoneIsStillSaved(): void
+    {
+        $row   = ['id' => 7, 'created_by' => 99, 'title' => 'News', 'sdescription' => 'Short'];
+        $table = $this->check(TableKunenaAnnouncements::class, $row);
+
+        $this->assertNotNull($table);
+        $this->assertSame(99, (int) $table->created_by);
+    }
+
     public function testAPrivatePartNeedsASubjectAndATextOrAFile(): void
     {
         $row = ['subject' => ' Re ', 'body' => 'Text', 'params' => new Registry(['a' => 1])];

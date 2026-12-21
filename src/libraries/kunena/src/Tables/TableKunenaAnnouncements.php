@@ -119,7 +119,9 @@ class TableKunenaAnnouncements extends KunenaTable
         if ($this->created_by) {
             $user = KunenaUserHelper::get($this->created_by);
 
-            if (!$user->exists()) {
+            // A new announcement only: one which is there keeps its author when his account is gone. It was refused at every save,
+            // so it could not be edited, published or unpublished any more, only deleted.
+            if (!$this->id && !$user->exists()) {
                 throw new RuntimeException(Text::sprintf('COM_KUNENA_LIB_TABLE_ANNOUNCEMENTS_ERROR_USER_INVALID', (int) $user->userid));
             }
         } else {

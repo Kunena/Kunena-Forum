@@ -66,7 +66,7 @@ class KunenaBBCodeAttachmentGuestTest extends UnitTestCase
         }
     }
 
-    private function show(string $tag, string $content, bool $guest, int $images, int $files, array|int $attachments = []): string
+    private function show(string $tag, string $content, bool $guest, int $images, int $files, array|int $attachments = [], array $parent = []): string
     {
         $config = self::bare(KunenaConfig::class, ['config' => ['showImgForGuest' => $images, 'showFileForGuest' => $files, 'template' => 'aurelia', 'debug' => 0]]);
         (new ReflectionProperty(KunenaConfig::class, 'instance'))->setValue(null, $config);
@@ -92,6 +92,10 @@ class KunenaBBCodeAttachmentGuestTest extends UnitTestCase
         $parser->context             = null;
         $parser->parent              = new stdClass();
         $parser->parent->attachments = $attachments;
+
+        foreach ($parent as $key => $value) {
+            $parser->parent->{$key} = $value;
+        }
 
         return (string) self::bare(KunenaBBCodeLibrary::class, ['config' => $config])
             ->DoAttachment($parser, BBCode::BBCODE_OUTPUT, 'attachment', $tag, [], $content);
@@ -145,5 +149,18 @@ class KunenaBBCodeAttachmentGuestTest extends UnitTestCase
     {
         $this->assertSame('', $this->show('', '', false, 1, 1, 2));
         $this->assertSame('', $this->show('', 'name.pdf', false, 1, 1, 2));
+    }
+
+    /**
+     * In an activity stream (forceMinimal, the add-on of JomSocial) a tag with the name of a file which the message has not: the
+     * minimal output asked the missing attachment whether it is an image, an Error, and the stream did not show. Its text, as on the
+     * page of the topic.
+     */
+    public function testANameWhichIsNoFileOfTheMessageInAnActivityStream(): void
+    {
+        $other = $this->createStub(KunenaAttachment::class);
+        $other->method('getFilename')->willReturn('own.png');
+
+        $this->assertSame('missing.pdf', $this->show('', 'missing.pdf', false, 1, 1, [9 => $other], ['forceMinimal' => true]));
     }
 }

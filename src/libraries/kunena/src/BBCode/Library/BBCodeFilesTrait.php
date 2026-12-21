@@ -111,8 +111,9 @@ trait BBCodeFilesTrait
             return '';
         }
 
-        // Display tag in activity streams etc..
-        if (!isset($attachments) || !empty($bbcode->parent->forceMinimal)) {
+        // Display tag in activity streams etc.. A name which is no file of the message goes on as on the page (its text): the missing
+        // attachment was asked whether it is an image, an Error, and the activity stream did not show.
+        if ($attachment && (!isset($attachments) || !empty($bbcode->parent->forceMinimal))) {
             if ($attachment->isImage()) {
                 $hide = $this->config->showImgForGuest == 0 && Factory::getApplication()->getIdentity()->id == 0;
 

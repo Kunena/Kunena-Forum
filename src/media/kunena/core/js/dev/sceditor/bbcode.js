@@ -766,8 +766,17 @@
 			},
 			isInline: false,
 			allowedChildren: ['#', '#newline'],
-			format: '[code]{0}[/code]',
-			html: '<code>{0}</code>'
+			// Kunena: the language of the code ([code type=php], [code=php]) stays.
+			format: function (element, content) {
+				var type = attr(element, 'data-kunena-code');
+
+				return '[code' + (type ? ' type=' + type : '') + ']' + content + '[/code]';
+			},
+			html: function (token, attrs, content) {
+				var type = attrs.type || attrs.defaultattr || '';
+
+				return '<code' + (/^[\w-]{1,32}$/.test(type) ? ' data-kunena-code="' + type + '"' : '') + '>' + content + '</code>';
+			}
 		},
 		// END_COMMAND
 

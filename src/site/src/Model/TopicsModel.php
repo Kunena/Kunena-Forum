@@ -334,7 +334,7 @@ class TopicsModel extends KunenaModel
                 $time = Factory::getDate()->toUnix() - ((int) $time * 3600);
             }
         } else {
-            $time = new \DateTime($time . ' ago');
+            $time = new \DateTime(is_numeric($time) ? ((int) $time . ' hours ago') : ($time . ' ago'));
             $time = $time->getTimestamp();
         }
 

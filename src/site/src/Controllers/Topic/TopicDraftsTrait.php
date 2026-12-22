@@ -88,7 +88,7 @@ trait TopicDraftsTrait
             'email'             => $input->getString('email', null),
             'subject'           => $this->postedText('subject'),
             'message'           => $this->postedText('message'),
-            'modified_reason'   => $input->getString('modified_reason', ''),
+            'modified_reason'   => $this->postedText('modified_reason'),
             'icon_id'           => $input->getInt('topic_emoticon', null),
             'anonymous'         => $input->getInt('anonymous', 0),
             'poll_title'        => $this->postedText('poll_title'),

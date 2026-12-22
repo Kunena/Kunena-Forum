@@ -108,4 +108,15 @@ class UserControllerSaveAccountTest extends ControllerTestCase
             $this->assertSame($before, $this->accounts());
         }
     }
+
+    /**
+     * A "<" which a member types is text: the filter of a string took "<3 cats" for a tag, and the status was saved as "I cats". (The other
+     * fields of the profile, the bans, the warnings and the reports take their text the same way.)
+     */
+    public function testTheStatusKeepsATypedAngleBracket(): void
+    {
+        $this->runTask('statusText', self::MEMBER, ['status_text' => 'I <3 cats, a < b'], 'post', 'site');
+
+        $this->assertSame([['status_text' => 'I <3 cats, a < b']], $this->fetchAll('SELECT status_text FROM #__kunena_users WHERE userid = ' . self::MEMBER));
+    }
 }

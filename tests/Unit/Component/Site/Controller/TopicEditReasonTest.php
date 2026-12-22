@@ -26,7 +26,7 @@ class TopicEditReasonTest extends UnitTestCase
     {
         $source = Files::read('src/site/src/Controllers/TopicController.php');
 
-        $this->assertStringContainsString("'modified_reason'   => \$this->app->getInput()->getString('modified_reason', ''),", $source);
-        $this->assertStringNotContainsString("getString('modified_reason', \$message->modified_reason)", $source);
+        $this->assertStringContainsString("'modified_reason'   => \$this->postedText('modified_reason'),", $source);
+        $this->assertStringNotContainsString('$message->modified_reason)', $source);
     }
 }

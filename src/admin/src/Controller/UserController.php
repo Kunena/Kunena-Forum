@@ -137,7 +137,8 @@ class UserController extends FormController
                 $user->signature = $signature;
             }
 
-            $user->personalText = $this->app->getInput()->getString('personalText');
+            // The texts as they are typed (escaped where they are shown): the filter of a string took a "<" for a tag.
+            $user->personalText = (string) $this->app->getInput()->post->get('personalText', '', 'raw');
             $birthdate          = $this->app->getInput()->getString('birthdate');
 
             // The field writes the date in the format of the date picker (dd/mm/yyyy was an error of the date parser): a text which
@@ -150,9 +151,9 @@ class UserController extends FormController
             }
 
             $user->birthdate             = $birthdate;
-            $user->location              = trim($this->app->getInput()->getString('location'));
+            $user->location              = trim((string) $this->app->getInput()->post->get('location', '', 'raw'));
             $user->gender                = $this->app->getInput()->getInt('gender', '');
-            $user->websitename           = $this->app->getInput()->getString('websitename');
+            $user->websitename           = (string) $this->app->getInput()->post->get('websitename', '', 'raw');
             // The address has 50 characters in the database, as on the site: a longer one is not saved and the admin is told (the
             // save cleared the address of the user and said it was saved).
             $websiteurl = trim((string) $this->app->getInput()->getString('websiteurl'));

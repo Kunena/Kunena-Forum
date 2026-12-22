@@ -748,7 +748,7 @@ class UserController extends KunenaController
         // Only with the personal text on, as the form shows its field: each save of the profile with the option off emptied the text
         // for good (it was there again when the option came back), and a request could still set one.
         if ($this->config->personal) {
-            $user->personalText = $input->$method->get('personalText', '', 'string');
+            $user->personalText = $this->postedText('personalText');
 
             // The maximum length of the template (the form only stops typing, a request can send more).
             $maxPersonalText = (int) KunenaFactory::getTemplate()->params->get('maxPersonalText', 50);
@@ -781,12 +781,12 @@ class UserController extends KunenaController
         }
 
         $user->birthdate = $birthdate;
-        $user->location  = trim($input->$method->get('location', '', 'string'));
+        $user->location  = trim($this->postedText('location'));
         // A choice of the form (unknown, male, female): another number was a database error, and the profile was not saved.
         $gender       = (int) $input->$method->get('gender', 0, 'int');
         $user->gender = \in_array($gender, [0, 1, 2], true) ? $gender : 0;
 
-        $user->websitename = $input->$method->get('websitename', '', 'string');
+        $user->websitename = $this->postedText('websitename');
         $websiteurl        = trim((string) $input->$method->get('websiteurl', '', 'string'));
 
         // The address as the form shows it (getWebsiteURL() puts http:// before a stored address without one) is the stored one:
@@ -983,9 +983,9 @@ class UserController extends KunenaController
         if ($this->app->getInput()->getInt('quick', 0) && $banlevel && !$this->me->isAdmin()) {
             $banlevel = 0;
         }
-        $reason_private = $this->app->getInput()->getString('reason_private', '');
-        $reason_public  = $this->app->getInput()->getString('reason_public', '');
-        $comment        = $this->app->getInput()->getString('comment', '');
+        $reason_private = $this->postedText('reason_private');
+        $reason_public  = $this->postedText('reason_public');
+        $comment        = $this->postedText('comment');
 
         $banDelPosts     = $this->app->getInput()->getString('bandelposts', '');
         $banDelPostsPerm = $this->app->getInput()->getString('bandelpostsperm', '');
@@ -1249,7 +1249,7 @@ class UserController extends KunenaController
 
         $user   = KunenaUserHelper::get((int) $message->userid);
         $points = KunenaUserWarnings::cleanPoints($this->app->getInput()->getInt('points', 0));
-        $reason = trim($this->app->getInput()->getString('reason', ''));
+        $reason = trim($this->postedText('reason'));
 
         $mayWarn = KunenaUserWarnings::mayWarn(
             !isset($this->config->warnings) || (bool) $this->config->warnings,
@@ -1636,7 +1636,7 @@ class UserController extends KunenaController
         }
 
         // The column is varchar(191): cut longer texts instead of failing the save.
-        $status_text = mb_substr($this->app->getInput()->post->getString('status_text', ''), 0, 191);
+        $status_text = mb_substr($this->postedText('status_text'), 0, 191);
         $me          = KunenaUserHelper::getMyself();
 
         // The rule of the profile: a banned member may not edit his profile, and the text of his status is shown with his posts as

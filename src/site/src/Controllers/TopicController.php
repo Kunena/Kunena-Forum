@@ -813,7 +813,7 @@ class TopicController extends KunenaController
             'email'             => $this->app->getInput()->getString('email', $message->email),
             'subject'           => $this->postedText('subject'),
             'message'           => $this->postedText('message'),
-            'modified_reason'   => $this->app->getInput()->getString('modified_reason', ''),
+            'modified_reason'   => $this->postedText('modified_reason'),
             'icon_id'           => $this->app->getInput()->getInt('topic_emoticon', $topic->icon_id),
             'anonymous'         => $this->app->getInput()->getInt('anonymous', 0),
             'poll_title'        => $this->app->getInput()->get('poll_title', null, 'raw') === null ? null : $this->postedText('poll_title'),
@@ -1354,21 +1354,5 @@ class TopicController extends KunenaController
         }
 
         return false;
-    }
-
-    /**
-     * The text of a field of the form as it was posted (a list in the request, subject[]=x, is no text).
-     *
-     * @param   string  $name  Name of the field.
-     *
-     * @return  string
-     *
-     * @since   Kunena 8.0
-     */
-    protected function postedText(string $name): string
-    {
-        $value = $this->app->getInput()->post->get($name, '', 'raw');
-
-        return \is_array($value) ? '' : (string) $value;
     }
 }

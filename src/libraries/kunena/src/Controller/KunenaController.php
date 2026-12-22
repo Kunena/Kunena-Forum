@@ -579,4 +579,21 @@ class KunenaController extends BaseController
     {
         $this->setRedirect(KunenaRoute::getReferrer($default, $anchor));
     }
+
+    /**
+     * The text of a field of the form as it was posted (a list in the request, subject[]=x, is no text). Not with the filter of a string,
+     * which takes a "<" for a tag: "I <3 cats" was saved as "I cats". It is escaped where it is shown.
+     *
+     * @param   string  $name  Name of the field.
+     *
+     * @return  string
+     *
+     * @since   Kunena 8.0
+     */
+    protected function postedText(string $name): string
+    {
+        $value = $this->app->getInput()->post->get($name, '', 'raw');
+
+        return \is_array($value) ? '' : (string) $value;
+    }
 }

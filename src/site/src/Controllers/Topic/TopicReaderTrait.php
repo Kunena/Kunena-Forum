@@ -673,8 +673,8 @@ trait TopicReaderTrait
             return;
         }
 
-        $reason = $this->app->getInput()->getString('reason');
-        $text   = $this->app->getInput()->getString('text');
+        $reason = $this->postedText('reason');
+        $text   = $this->postedText('text');
 
         $template = KunenaTemplate::getInstance();
 

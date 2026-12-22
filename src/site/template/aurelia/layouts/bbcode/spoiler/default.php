@@ -30,7 +30,7 @@ Text::script('COM_KUNENA_LIB_BBCODE_SPOILER_EXPAND');
             <?php echo $this->title; ?>
         </div>
         <div class="kspoiler-expand" style="display:inline-block;">
-            <input class="btn btn-primary" type="button" id="kspoiler-show" value="<?php echo Text::_('COM_KUNENA_LIB_BBCODE_SPOILER_EXPAND'); ?>"/>
+            <input class="btn btn-primary" type="button" value="<?php echo Text::_('COM_KUNENA_LIB_BBCODE_SPOILER_EXPAND'); ?>"/>
         </div>
         <div class="kspoiler-wrapper" style="display:none;">
             <div class="kspoiler-content">

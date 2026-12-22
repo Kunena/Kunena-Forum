@@ -42,4 +42,13 @@ describe('Kunena lists: the filters on the other pages', () => {
       });
     });
   });
+
+  it('keeps the day of a search', () => {
+    cy.request(`${base}&view=search&query=zqtext${stamp}&limit=1&searchatdate=2026-10-19`).then((page) => {
+      const links = pageLinks(page.body);
+
+      expect(links, 'links to page 2').not.to.have.length(0);
+      links.forEach((link) => expect(link, 'the day').to.contain('searchatdate=2026-10-19'));
+    });
+  });
 });

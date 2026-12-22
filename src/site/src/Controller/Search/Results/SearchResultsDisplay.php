@@ -118,6 +118,11 @@ class SearchResultsDisplay extends KunenaControllerDisplay
             $this->state->get('list.limit')
         );
 
+        // The day of the search: the current address does not keep a value with a hyphen, and page 2 searched the last year.
+        if ((string) $this->state->get('query.searchatdate') !== '') {
+            $this->pagination->setAdditionalUrlParam('searchatdate', (string) $this->state->get('query.searchatdate'));
+        }
+
         $this->ktemplate    = KunenaFactory::getTemplate();
     }
 

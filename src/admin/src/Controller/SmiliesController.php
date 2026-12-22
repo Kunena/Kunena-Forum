@@ -132,7 +132,8 @@ class SmiliesController extends FormController
             return;
         }
 
-        $smileyCode        = $this->input->getString('smileyCode');
+        // As it is typed: the filter of a string took "<3" for a tag, and the smiley was saved as "3" (the lists escape the code).
+        $smileyCode        = trim((string) $this->input->post->get('smileyCode', '', 'raw'));
         $smileyLocation    = basename((string) $this->input->getString('smiley_url'));
         $smileyEmoticonBar = $this->input->getInt('smileyEmoticonBar', 0);
         $smileyId          = $this->input->getInt('smileyId', 0);

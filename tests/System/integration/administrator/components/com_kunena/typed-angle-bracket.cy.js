@@ -21,6 +21,16 @@ describe('Kunena backend: a typed "<"', () => {
 
   beforeEach(() => cy.doAdministratorLogin());
 
+  it('keeps it in the code of a smiley', () => {
+    cy.task('queryDB', 'SELECT location FROM #__kunena_smileys LIMIT 1').then((rows) => cy.request(`${base}&view=smiley&layout=add`).then((page) => cy.request({
+      method: 'POST', url: base, form: true, followRedirect: false,
+      body: { view: 'smilies', task: 'smilies.save', smileyCode: '<3zq', smiley_url: rows[0].location, [tokenOf(page.body)]: '1' },
+    })));
+    cy.task('queryDB', "SELECT code FROM #__kunena_smileys WHERE code LIKE '%3zq'").then((rows) => {
+      expect(rows.map((row) => row.code)).to.deep.eq(['<3zq']);
+    });
+  });
+
   it('keeps the signature of a user', () => {
     cy.request(`${base}&view=user&layout=edit&userid=${user}`).then((page) => {
       const form = new DOMParser().parseFromString(page.body, 'text/html').querySelector('#kunena-admin form, form[name="adminForm"], form#adminForm');

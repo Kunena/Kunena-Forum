@@ -75,7 +75,7 @@ class KunenaCategoryNewCountTest extends UnitTestCase
     {
         $source = Files::read('src/site/src/Controller/Topic/Listing/ListDisplay.php');
 
-        $this->assertStringContainsString("'kunenaforum.categorylist',", $source);
+        $this->assertStringContainsString("'kunenaforum.jumplist'", $source);
         $this->assertStringNotContainsString("HTMLHelper::_('select.genericlist', \$options, 'catid'", $source);
     }
 }

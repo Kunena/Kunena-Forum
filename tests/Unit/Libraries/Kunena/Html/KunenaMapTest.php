@@ -12,8 +12,12 @@
 
 namespace Kunena\Tests\Unit\Libraries\Kunena\Html;
 
+use Joomla\CMS\Log\Log;
+use Joomla\CMS\Log\LogEntry;
+use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Html\KunenaMap;
 use Kunena\Tests\Unit\UnitTestCase;
+use ReflectionProperty;
 
 /**
  * The addresses of OpenStreetMap for the maps of the forum (the provider setting needs Joomla and is not tested here).
@@ -90,18 +94,103 @@ class KunenaMapTest extends UnitTestCase
     }
 
     /**
-     * A service which did not answer is kept for an hour: a page with the map waited for it (up to the timeout) at every view.
+     * A service which did not answer is kept for a few minutes: a page with the map waited for it (up to the timeout) at every
+     * view, and with an hour one slow answer hid the map for too long.
      */
-    public function testAServiceWhichDidNotAnswerIsKeptForAnHour(): void
+    public function testAServiceWhichDidNotAnswerIsKeptForAFewMinutes(): void
     {
         $now = 2_000_000_000;
 
-        $this->assertTrue(KunenaMap::answersFromCache(['coords' => null, 'time' => $now - 1800, 'failed' => true], $now));
-        $this->assertFalse(KunenaMap::answersFromCache(['coords' => null, 'time' => $now - 7200, 'failed' => true], $now));
+        $this->assertTrue(KunenaMap::answersFromCache(['coords' => null, 'time' => $now - 240, 'failed' => true], $now));
+        $this->assertFalse(KunenaMap::answersFromCache(['coords' => null, 'time' => $now - 360, 'failed' => true], $now));
+    }
+
+    /**
+     * The reason was dropped: nobody could see why a message had a link instead of the map. The other maps of the page do not
+     * wait for the same service, and the address (the home of a member) is not in the log.
+     */
+    public function testAServiceWhichDoesNotAnswerIsLoggedAndAskedOnce(): void
+    {
+        $this->requireJoomla();
+
+        // A port of this computer where nothing listens.
+        $server = stream_socket_server('tcp://127.0.0.1:0');
+        $url    = 'http://' . stream_socket_get_name($server, false) . '/search';
+        fclose($server);
+
+        $entries = [];
+
+        Log::addLogger(
+            ['logger' => 'callback', 'callback' => static function (LogEntry $entry) use (&$entries): void {
+                $entries[] = $entry->message;
+            }],
+            Log::ERROR,
+            ['kunena']
+        );
+
+        $this->withService($url, function (): void {
+            $this->assertNull(KunenaMap::geocode('Secret Street 1 ' . uniqid()));
+            $this->assertNull(KunenaMap::geocode('Secret Street 2 ' . uniqid()));
+        });
+
+        $this->assertCount(1, $entries);
+        $this->assertStringContainsString('the search service for the addresses of the maps did not answer: ', $entries[0]);
+        $this->assertStringNotContainsString('Secret', $entries[0]);
+    }
+
+    /**
+     * The request had the e-mail address of the forum: the public service refused it because of the address (403).
+     */
+    public function testTheServiceGetsTheNameOfTheForumButNotItsEmailAddress(): void
+    {
+        $this->requireJoomla();
+
+        // A service for one request in another process: it answers with coordinates and prints the request it got.
+        $code = '$s = stream_socket_server("tcp://127.0.0.1:0"); echo stream_socket_get_name($s, false), "\n"; $c = stream_socket_accept($s, 10);'
+            . ' $r = ""; while (($l = fgets($c)) !== false && trim($l) !== "") { $r .= $l; } $b = json_encode([["lat" => "1.5", "lon" => "2.5"]]);'
+            . ' fwrite($c, "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: " . strlen($b) . "\r\nConnection: close\r\n\r\n" . $b);'
+            . ' fclose($c); echo $r;';
+
+        $process = proc_open([PHP_BINARY, '-r', $code], [1 => ['pipe', 'w']], $pipes);
+        $url     = 'http://' . trim((string) fgets($pipes[1])) . '/search';
+
+        $this->withService($url, function (): void {
+            $this->assertSame([1.5, 2.5], KunenaMap::geocode('Amsterdam ' . uniqid()));
+        });
+
+        $request = (string) stream_get_contents($pipes[1]);
+        fclose($pipes[1]);
+        proc_close($process);
+
+        $this->assertMatchesRegularExpression('/^User-Agent: Kunena Forum \(http/mi', $request);
+        $this->assertStringNotContainsString('forum@kunena.invalid', $request);
     }
 
     public function testARowWithoutCoordinatesIsNoAnswer(): void
     {
         $this->assertFalse(KunenaMap::answersFromCache(['time' => 2_000_000_000], 2_000_000_000));
+    }
+
+    /**
+     * Run a test with the address of a search service in the configuration, and put everything back.
+     */
+    private function withService(string $url, callable $test): void
+    {
+        $instance      = new ReflectionProperty(KunenaConfig::class, 'instance');
+        $lookups       = new ReflectionProperty(KunenaMap::class, 'lookups');
+        $savedInstance = $instance->getValue();
+        $savedLookups  = $lookups->getValue();
+        $savedServer   = $_SERVER;
+
+        try {
+            $_SERVER['HTTP_HOST'] = 'localhost';
+            $instance->setValue(null, self::bare(KunenaConfig::class, ['config' => ['geocoderUrl' => $url, 'email' => 'forum@kunena.invalid']]));
+            $lookups->setValue(null, 0);
+            $test();
+        } finally {
+            $instance->setValue(null, $savedInstance);
+            $lookups->setValue(null, $savedLookups);
+            $_SERVER = $savedServer;
+        }
     }
 }

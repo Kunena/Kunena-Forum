@@ -17,6 +17,7 @@
   --bs-navbar-active-color: var(--agora-text);
   --bs-navbar-toggler-border-color: var(--agora-border-strong);
   --bs-navbar-toggler-focus-width: 0.2rem;
+  --navbar-toggler-focus-width: 0.2rem;
   position: relative;
   z-index: 3;
   gap: 0.5rem;
@@ -212,7 +213,9 @@
 
 .breadcrumb {
   --bs-breadcrumb-divider-color: var(--agora-text-muted);
+  --breadcrumb-divider-color: var(--agora-text-muted);
   --bs-breadcrumb-item-active-color: var(--agora-text-muted);
+  --breadcrumb-item-active-color: var(--agora-text-muted);
   flex-wrap: wrap;
   gap: 0.25rem 0;
   padding: 0.25rem 0;

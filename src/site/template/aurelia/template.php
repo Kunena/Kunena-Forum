@@ -118,6 +118,45 @@ class KunenaTemplateAurelia extends KunenaTemplate // phpcs:ignore PSR1.Classes.
     }
 
     /**
+     * Does the site template have the style sheet of Bootstrap in its own? Cassiopeia compiles Bootstrap into its template.css, and a
+     * child template of Cassiopeia uses that sheet (its parent).
+     *
+     * @param   mixed  $template  The site template, as CMSApplication::getTemplate(true) gives it (template, parent).
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    public static function siteTemplateHasBootstrap(mixed $template): bool
+    {
+        if (!\is_object($template)) {
+            return false;
+        }
+
+        foreach (['template', 'parent'] as $name) {
+            if (strtolower((string) ($template->$name ?? '')) === 'cassiopeia') {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * May the style sheet of Bootstrap of Joomla be left out? Not for Aurelia: Cassiopeia's own build of Bootstrap has its variables
+     * without the prefix bs- (--primary, not --bs-primary) and no rules for the dark scheme, and Aurelia uses the --bs-* variables.
+     * A child template which sets them itself (Agora) says yes, when the site template has Bootstrap.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    protected function bootstrapOfSiteTemplateIsEnough(): bool
+    {
+        return false;
+    }
+
+    /**
      * Template initialization.
      *
      * @return  void
@@ -130,7 +169,12 @@ class KunenaTemplateAurelia extends KunenaTemplate // phpcs:ignore PSR1.Classes.
         $bootstrap = $this->params->get('bootstrap');
 
         if ($bootstrap) {
-            HTMLHelper::_('bootstrap.loadCss');
+            // A forum template which styles itself on the Bootstrap of the site template (Agora on Cassiopeia) does not need the
+            // one of Joomla: a second copy of 227 KB, which held up the page.
+            if (!$this->bootstrapOfSiteTemplateIsEnough()) {
+                HTMLHelper::_('bootstrap.loadCss');
+            }
+
             HTMLHelper::_('bootstrap.dropdown');
             HTMLHelper::_('bootstrap.tooltip');
             HTMLHelper::_('bootstrap.collapse');

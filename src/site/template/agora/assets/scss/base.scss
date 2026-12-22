@@ -219,7 +219,9 @@ hr {
   --bs-btn-padding-y: 0.5rem;
   --btn-padding-y: 0.5rem;
   --bs-btn-font-weight: 550;
+  --btn-font-weight: 550;
   --bs-btn-focus-box-shadow: 0 0 0 0.2rem var(--bs-focus-ring-color);
+  --btn-focus-box-shadow: 0 0 0 0.2rem var(--bs-focus-ring-color);
   display: inline-flex;
   gap: 0.5rem;
   align-items: center;
@@ -269,6 +271,7 @@ hr {
   --bs-btn-padding-x: 0.5rem;
   --btn-padding-x: 0.5rem;
   --bs-btn-font-size: 0.85rem;
+  --btn-font-size: 0.85rem;
   min-height: 32px;
 }
 
@@ -297,6 +300,7 @@ hr {
 .btn-outline-warning,
 .btn-outline-info,
 .btn-outline-dark,
+.btn-info,
 .btn-light,
 .btn-default,
 .btn-secondary {
@@ -327,6 +331,38 @@ hr {
 .btn-danger {
   --bs-btn-bg: var(--agora-danger);
   --bs-btn-border-color: var(--agora-danger);
+}
+
+/* The other filled buttons (a done upload, the warning of a user): one colour of Agora and its text, darker under the pointer. */
+.btn-success,
+.btn-warning,
+.btn-dark {
+  --agora-btn-fill: var(--agora-success-fill);
+  --agora-btn-text: var(--agora-on-success);
+  --agora-btn-strong: color-mix(in srgb, var(--agora-btn-fill) 82%, #000);
+  --bs-btn-color: var(--agora-btn-text);
+  --bs-btn-bg: var(--agora-btn-fill);
+  --bs-btn-border-color: var(--agora-btn-fill);
+  --bs-btn-hover-color: var(--agora-btn-text);
+  --bs-btn-hover-bg: var(--agora-btn-strong);
+  --bs-btn-hover-border-color: var(--agora-btn-strong);
+  --bs-btn-active-color: var(--agora-btn-text);
+  --bs-btn-active-bg: var(--agora-btn-strong);
+  --bs-btn-active-border-color: var(--agora-btn-strong);
+  --bs-btn-disabled-color: var(--agora-btn-text);
+  --bs-btn-disabled-bg: var(--agora-btn-fill);
+  --bs-btn-disabled-border-color: var(--agora-btn-fill);
+}
+
+/* White is not readable on this colour (3.2:1). */
+.btn-warning {
+  --agora-btn-fill: var(--agora-warning);
+  --agora-btn-text: #000;
+}
+
+.btn-dark {
+  --agora-btn-fill: var(--agora-neutral-strong);
+  --agora-btn-text: var(--agora-neutral-strong-text);
 }
 
 .btn-link {
@@ -494,6 +530,11 @@ input:focus {
   }
 }
 
+/* The build of Bootstrap of Cassiopeia has no light knob for a switch which is off in the dark scheme: the one of Bootstrap. */
+&[data-bs-theme="dark"] .form-switch .form-check-input:not(:checked):not(:focus) {
+  --form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='rgba%28255, 255, 255, 0.25%29'/%3e%3c/svg%3e");
+}
+
 /* The other checkboxes of the forum (the bulk actions of the lists, of a category, of the tabs of a profile): drawn like .form-check-input,
    in the colours of the scheme of the forum. The browser drew them in the scheme of the page or of the device: dark boxes in the
    light theme of a site whose page says "light dark" (meta color-scheme) on a computer in dark mode. A color-scheme: light on the
@@ -646,7 +687,8 @@ label {
 }
 
 /* The tooltips (made inside #kunena by tooltips.js): the colours of the forum turned around, like those of the editor, in its
-   corners and its raised shadow. Wide enough for the start of a message (the title of a topic), and aligned at the start. */
+   corners and its raised shadow. Wide enough for the start of a message (the title of a topic), and aligned at the start.
+   Cassiopeia reads the variables without bs-. */
 .tooltip {
   --bs-tooltip-bg: var(--agora-text);
   --bs-tooltip-color: var(--agora-surface);
@@ -658,6 +700,16 @@ label {
   --bs-tooltip-border-radius: var(--agora-radius);
   --bs-tooltip-arrow-width: 0.75rem;
   --bs-tooltip-arrow-height: 0.375rem;
+  --tooltip-bg: var(--bs-tooltip-bg);
+  --tooltip-color: var(--bs-tooltip-color);
+  --tooltip-opacity: var(--bs-tooltip-opacity);
+  --tooltip-max-width: var(--bs-tooltip-max-width);
+  --tooltip-padding-x: var(--bs-tooltip-padding-x);
+  --tooltip-padding-y: var(--bs-tooltip-padding-y);
+  --tooltip-font-size: var(--bs-tooltip-font-size);
+  --tooltip-border-radius: var(--bs-tooltip-border-radius);
+  --tooltip-arrow-width: var(--bs-tooltip-arrow-width);
+  --tooltip-arrow-height: var(--bs-tooltip-arrow-height);
   font-family: inherit;
   font-weight: 500;
   line-height: 1.45;
@@ -805,7 +857,9 @@ label {
 
 .progress {
   --bs-progress-bg: var(--agora-surface-hover);
+  --progress-bg: var(--agora-surface-hover);
   --bs-progress-bar-bg: var(--agora-text-muted);
+  --progress-bar-bg: var(--agora-text-muted);
   border-radius: var(--agora-radius);
 }
 

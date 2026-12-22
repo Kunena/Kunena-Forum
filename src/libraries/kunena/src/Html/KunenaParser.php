@@ -612,12 +612,13 @@ abstract class KunenaParser
         // mode drops it, not after the opening tag [PRIVATE] was taken out below).
         $txt = self::removeBlocks($txt, ['confidential', 'hide', 'private']);
 
-        // The blocks which an excerpt leaves out: quotes, code, spoilers and the media. The text in [color] and [url] is shown on
+        // The blocks which an excerpt leaves out: quotes, code, spoilers and the media. The codes of the emoticons go when the text
+        // is parsed (withoutEmoticons): only the parser knows where the page shows one. The text in [color] and [url] is shown on
         // the page, so it stays (the parser in the plain mode keeps the text, or the address of a link without text): taking the
         // whole block out left the tooltip and the description of a topic empty when the post was in colour or started with a
         // link. removeBlocks() takes the names in any case and a block in a block of the same tag (the regular expressions here
         // left the text of [QUOTE] and [SPOILER], and the text after a quote in a quote).
-        $txt = self::removeBlocks($txt, ['spoiler', 'code', 'attachment', 'article', 'video', 'img', 'quote', 'tweet', 'instagram', 'soundcloud']);
+        $txt = self::removeBlocks($txt, ['spoiler', 'code', 'attachment', 'article', 'video', 'img', 'quote', 'tweet', 'instagram', 'soundcloud', 'map', 'ebay']);
         $txt = preg_replace('/\[(?:attachment|image)\]/i', '', $txt);
         $txt = preg_replace('/\[PRIVATE(.*?)\]/s', '', $txt);
 
@@ -629,12 +630,16 @@ abstract class KunenaParser
 
         $bbcode                   = KunenaBBCode::getInstance(self::$relative);
         $bbcode->autoLink_disable = 1;
+        $bbcode->withoutEmoticons = true;
         $bbcode->SetLimit($len);
         $bbcode->SetPlainMode(true);
         $bbcode->SetAllowAmpersand($html);
         $txt = $bbcode->Parse($txt);
         $txt = self::prepareContent($txt, $target);
         $txt = strip_tags($txt);
+
+        // A tag which is empty without its emoticon ([b]:)[/b]) leaves the blanks around it.
+        $txt = trim(preg_replace('/ {2,}/', ' ', $txt));
 
         if (!$html) {
             $txt = $bbcode->UnHTMLEncode($txt);

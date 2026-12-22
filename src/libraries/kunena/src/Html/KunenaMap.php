@@ -19,6 +19,7 @@ use Exception;
 use Joomla\CMS\Cache\Cache;
 use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Log\Log;
 use Joomla\CMS\Uri\Uri;
 use Joomla\Http\HttpFactory;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
@@ -47,11 +48,20 @@ abstract class KunenaMap
 
     /**
      * How long it is kept that the service did not answer (seconds): a page with the map does not wait for the service at every
-     * view (it waited up to the timeout, at every view), and the address is looked up again after this time.
+     * view (it waited up to the timeout, at every view), and the address is looked up again after this time. It is short: with an
+     * hour one slow answer hid the map for too long.
      *
      * @since   Kunena 8.0
      */
-    protected const int FAILED_TTL = 3600;
+    protected const int FAILED_TTL = 300;
+
+    /**
+     * How long a request waits for the service (seconds). The public service sometimes needs almost 4 seconds, or more: 4
+     * seconds was too short for it.
+     *
+     * @since   Kunena 8.0
+     */
+    protected const int TIMEOUT = 10;
 
     /**
      * @var     int
@@ -135,6 +145,9 @@ abstract class KunenaMap
 
         // The service did not answer: kept for a short time (FAILED_TTL), then it is looked up again.
         if ($found === false) {
+            // The other maps of this page do not wait for it too.
+            self::$lookups = self::MAX_LOOKUPS;
+
             if ($cache) {
                 $cache->store(json_encode(['coords' => null, 'time' => time(), 'failed' => true]), $hash);
             }
@@ -177,6 +190,23 @@ abstract class KunenaMap
     }
 
     /**
+     * Write in the log of the forum why the service gave no coordinates: the page only shows a link instead of the map. The address
+     * is left out, it can be the home of a member.
+     *
+     * @param   string  $reason  The reason.
+     *
+     * @return  false
+     *
+     * @since   Kunena 8.0
+     */
+    protected static function failed(string $reason): false
+    {
+        Log::add('Kunena: the search service for the addresses of the maps did not answer: ' . $reason, Log::ERROR, 'kunena');
+
+        return false;
+    }
+
+    /**
      * The address of a page with the location on a map.
      *
      * @param   string  $address  The address or the place.
@@ -209,26 +239,26 @@ abstract class KunenaMap
         $url    = trim((string) ($config->geocoderUrl ?? ''));
         $url    = $url !== '' ? $url : 'https://nominatim.openstreetmap.org/search';
 
-        // The usage policy of the public service requires a user agent which names the site that sends the request.
-        $contact = filter_var((string) $config->email, FILTER_VALIDATE_EMAIL) ? ' ' . $config->email : '';
-        $agent   = 'Kunena Forum (' . Uri::root() . ')' . $contact;
+        // The usage policy of the public service requires a user agent which names the application. The e-mail address of the forum is
+        // not in it: it is not required, and the service refused requests (403) because of the address, then no map was shown.
+        $agent = 'Kunena Forum (' . Uri::root() . ')';
 
         try {
             $http     = (new HttpFactory())->getHttp([], ['curl', 'socket']);
             $response = $http->get(
                 $url . (str_contains($url, '?') ? '&' : '?') . http_build_query(['q' => $address, 'format' => 'jsonv2', 'limit' => 1]),
                 ['User-Agent' => $agent, 'Accept' => 'application/json'],
-                4
+                self::TIMEOUT
             );
 
             if ($response->getStatusCode() !== 200) {
-                return false;
+                return self::failed('the status of the answer is ' . $response->getStatusCode());
             }
 
             $list = json_decode((string) $response->getBody(), true);
 
             if (!\is_array($list)) {
-                return false;
+                return self::failed('the answer is no JSON');
             }
 
             if (isset($list[0]['lat'], $list[0]['lon']) && is_numeric($list[0]['lat']) && is_numeric($list[0]['lon'])) {
@@ -236,9 +266,9 @@ abstract class KunenaMap
             }
 
             return null;
-        } catch (Exception) {
+        } catch (Exception $e) {
             // The service does not answer: the map is not shown, the link is.
-            return false;
+            return self::failed($e->getMessage());
         }
     }
 

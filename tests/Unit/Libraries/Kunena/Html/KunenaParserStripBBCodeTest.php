@@ -17,18 +17,23 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Language;
 use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\CMS\Uri\Uri;
+use Joomla\Database\DatabaseInterface;
+use Joomla\DI\Container;
 use Joomla\Event\Dispatcher;
 use Joomla\Input\Input;
 use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\BBCode\KunenaBBCode;
+use Kunena\Forum\Libraries\BBCode\KunenaBBCodeLibrary;
 use Kunena\Forum\Libraries\Html\KunenaParser;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
+use Kunena\Tests\Unit\Support\EmptyDatabase;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use ReflectionProperty;
+use stdClass;
 
 /**
  * The plain text of a post (stripBBCode()), from which the tooltips of the links, the description of a topic, the feeds and the
@@ -41,7 +46,7 @@ class KunenaParserStripBBCodeTest extends UnitTestCase
     private const HOST = 'https://forum.test';
 
     /**
-     * The values of the static properties which the test replaces, to put back afterwards (in the reverse order).
+     * The values of the properties which the test replaces, to put back afterwards (in the reverse order).
      */
     private array $saved = [];
 
@@ -117,18 +122,51 @@ class KunenaParserStripBBCodeTest extends UnitTestCase
 
     protected function tearDown(): void
     {
-        foreach (array_reverse($this->saved) as [$property, $value]) {
-            $property->setValue(null, $value);
+        foreach (array_reverse($this->saved) as [$property, $object, $value]) {
+            $property->setValue($object, $value);
         }
 
         $this->saved = [];
     }
 
-    private function replace(string $class, string $name, mixed $value): void
+    private function replace(string|object $target, string $name, mixed $value): void
     {
-        $property      = new ReflectionProperty($class, $name);
-        $this->saved[] = [$property, $property->getValue()];
-        $property->setValue(null, $value);
+        $property      = new ReflectionProperty($target, $name);
+        $object        = \is_object($target) ? $target : null;
+        $this->saved[] = [$property, $object, $property->getValue($object)];
+        $property->setValue($object, $value);
+    }
+
+    /**
+     * Give the shared parser the emoticons of a forum, read from the database as for a page. tearDown() takes them away again.
+     */
+    private function loadEmoticons(): void
+    {
+        $parser = KunenaBBCode::getInstance((new ReflectionProperty(KunenaParser::class, 'relative'))->getValue());
+
+        $database = new class () extends EmptyDatabase {
+            public function loadObjectList($key = '', $class = stdClass::class)
+            {
+                return array_map(
+                    static fn ($code) => (object) ['code' => $code, 'location' => 'emoticon.png'],
+                    [':)', ':D', ':rolleyes:', ':neutral:']
+                );
+            }
+        };
+        $container = new Container();
+        $container->share(DatabaseInterface::class, $database);
+        $container->alias('DatabaseDriver', DatabaseInterface::class);
+        $this->replace(Factory::class, 'container', $container);
+
+        $template         = $this->createStub(KunenaTemplate::class);
+        $template->params = new Registry(['disableEmoticons' => 0]);
+        $template->method('getSmileyPath')->willReturn('media/kunena/emoticons/emoticon.png');
+        $this->replace(KunenaTemplate::class, '_instances', ['aurelia' => $template]);
+
+        $library = new KunenaBBCodeLibrary();
+        $this->replace($parser, 'defaults', $library);
+        $this->replace($parser, 'smileys', $library->default_smileys);
+        $this->replace($parser, 'smiley_regex', false);
     }
 
     /**
@@ -156,6 +194,12 @@ class KunenaParserStripBBCodeTest extends UnitTestCase
             'an image in a link'      => ['[url=https://x.test][img]https://x.test/a.png[/img][/url] caption', 'https://x.test caption'],
             'an attachment'           => ['Look [attachment=5]file.jpg[/attachment] here [ATTACHMENT] now', 'Look here now'],
             'a longer name of a tag'  => ['pre [codex] b [/code] post', 'pre [codex] b [/code] post'],
+            'a map'                   => ['Meet at [map]Eindhoven, Arcachonhof 8[/map] today', 'Meet at today'],
+            'a map in capitals'       => ['Meet at [MAP type=roadmap zoom=10]Eindhoven[/MAP] today', 'Meet at today'],
+            'an item of eBay'         => ['Buy [ebay]123456789[/ebay] now', 'Buy now'],
+            'eBay in capitals'        => ['Buy [EBAY]123456789[/EBAY] now', 'Buy now'],
+            // The template has the emoticons turned off: the page shows the codes too.
+            'emoticons turned off'    => ['Hello :) :rolleyes:', 'Hello :) :rolleyes:'],
             // The text for some readers only.
             'hidden text'             => ['open [hide]secret[/hide] [PRIVATE]secret[/PRIVATE] end', 'open end'],
         ];
@@ -165,6 +209,67 @@ class KunenaParserStripBBCodeTest extends UnitTestCase
     public function testThePlainTextOfAPost(string $bbcode, string $expected): void
     {
         $this->assertSame($expected, KunenaParser::stripBBCode($bbcode, 0, false));
+    }
+
+    /**
+     * The BBCode of a post with codes of emoticons, its plain text.
+     */
+    public static function emoticons(): array
+    {
+        $same = static fn (string $text): array => [$text, $text];
+
+        return [
+            // The page shows an emoticon.
+            'with media'                  => ['Nog een keer met spatie :rolleyes: :neutral: [video]https://x.test/v[/video] [map]Eindhoven, Arcachonhof 8[/map]', 'Nog een keer met spatie'],
+            'in a sentence'               => ['CK Editor en emoticons wat gaat er fout? :rolleyes: kweenie. Werkt gewoon.', 'CK Editor en emoticons wat gaat er fout? kweenie. Werkt gewoon.'],
+            'in a tag'                    => ['a [b]:)[/b] b', 'a b'],
+            'in a tag at the start'       => ['[b]:)[/b] b', 'b'],
+            'only emoticons'              => [':) :D', ''],
+            'next to encoded text'        => ['Tom & "Jerry" :) <3', 'Tom & "Jerry" <3'],
+            // The page shows the text.
+            'a time and addresses'        => $same('At 10:30 see http://x.test/a and https://x.test/:D now'),
+            'in a word'                   => $same('word:) and :Dx'),
+            'codes of the parser'         => $same('Drive D: is full :/ really'),
+            'in a link'                   => ['[url=https://x.test]manual :)[/url] :) end', 'manual :) end'],
+            'in a link in capitals'       => ['[URL=https://x.test]manual :)[/URL] :) end', 'manual :) end'],
+            'in a tag in a link'          => ['[url=https://x.test][b]manual :)[/b][/url] :) end', 'manual :) end'],
+            'in a link without a text'    => ['[url]https://x.test/:D[/url] :D', 'https://x.test/:D'],
+        ];
+    }
+
+    /**
+     * The codes of the emoticons of the forum are left out where the page shows an emoticon: the excerpt of an answer and the
+     * description of a topic had ":rolleyes:" in them.
+     */
+    #[DataProvider('emoticons')]
+    public function testTheEmoticonsAreLeftOut(string $bbcode, string $expected): void
+    {
+        $this->loadEmoticons();
+
+        $this->assertSame($expected, KunenaParser::stripBBCode($bbcode, 0, false));
+    }
+
+    /**
+     * The parser is shared with the posts of the page: they keep their emoticons after a plain text. getInstance() switches them on
+     * again for the next text, so also after a parse which threw.
+     */
+    public function testTheEmoticonsAreBackAfterThePlainText(): void
+    {
+        $this->loadEmoticons();
+
+        $this->assertSame('Hello', KunenaParser::stripBBCode('Hello :)', 0, false));
+        $this->assertSame('Hello :)', KunenaParser::plainBBCode('Hello :)'));
+
+        $relative = (new ReflectionProperty(KunenaParser::class, 'relative'))->getValue();
+
+        KunenaBBCode::getInstance($relative)->withoutEmoticons = true;
+        $this->assertFalse(KunenaBBCode::getInstance($relative)->withoutEmoticons);
+
+        KunenaParser::stripBBCode('Hello :)', 0, false);
+        $html = KunenaParser::parseBBCode('Hello :)');
+
+        $this->assertStringContainsString('<img', $html);
+        $this->assertStringContainsString('alt=":)"', $html);
     }
 
     /**

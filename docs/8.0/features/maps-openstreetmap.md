@@ -20,6 +20,8 @@ a provider too.
   third party.
 - OpenStreetMap needs the coordinates of an address. They come from a Nominatim search service, once for every address; the answer is kept
   in the cache of Joomla (at most 3 lookups for a page). The public service of OpenStreetMap is the default; for a busy forum use your own.
+- When the service does not answer within 10 seconds, or refuses the request, the message shows a link instead of the map. The address is
+  looked up again after 5 minutes. The reason is in the log of the forum (`kunena.php` in the log folder of Joomla).
 - The fallback link of the BBCode, and the location of a profile, follow the provider.
 
 ## Options

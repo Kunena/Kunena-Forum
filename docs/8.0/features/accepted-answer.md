@@ -17,7 +17,8 @@ The first post of a topic cannot be the answer, nor a reply which is waiting for
 
 - The accepted reply has the badge **Accepted answer** above its text.
 - At the top of the topic, on every page, a box **Accepted answer** shows the author of the answer, its date, the beginning of its
-  text and a link **Go to the answer**. A guest sees only the link when the category hides the replies for guests.
+  text and a link **Go to the answer**. The beginning of the text is shown without media and emoticons. A guest sees only the link
+  when the category hides the replies for guests.
 - With the topic icons on, accepting the answer gives the topic the icon *Solved* (see [Mark as solved](topic-status-solved.md));
   removing it gives the topic back the normal icon.
 

@@ -218,7 +218,8 @@ trait BBCodeTextTrait
         $msglink  = '';
 
         if ($userid > 0) {
-            $username = KunenaUserHelper::get($userid)->getName();
+            // The name of the tag for a user who is deleted (escaped above): the quote showed " wrote:" alone.
+            $username = KunenaUserHelper::get($userid)->getName() ?: (preg_match('/^(.*?)\s+(?:post|userid)=\d+/', $default, $gone) ? trim($gone[1]) : '');
         } elseif ($default && preg_match('/^(.*?)\s+post=\d+/', $default, $guest)) {
             // A message of a guest (userid=0): the name is the one in the tag (escaped above). The quote showed " wrote:" alone.
             $username = trim($guest[1]);
@@ -244,7 +245,7 @@ trait BBCodeTextTrait
                 // The name is the one of the linked message, not the user of the tag: a quote typed by hand put the name of any member
                 // on any text (with the link to a real message), and the quotes of a post made anonymous since still named its author.
                 $username = (int) $message->userid > 0
-                    ? KunenaUserHelper::get((int) $message->userid)->getName()
+                    ? KunenaUserHelper::get((int) $message->userid)->getName((string) $message->name)
                     : htmlspecialchars((string) $message->name, ENT_COMPAT, 'UTF-8');
             } elseif ($username !== '') {
                 $username .= ' ' . Text::_('COM_KUNENA_POST_WROTE') . ': ';

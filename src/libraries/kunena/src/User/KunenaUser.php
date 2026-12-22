@@ -1049,6 +1049,11 @@ class KunenaUser
             } else {
                 // The username, the real name or the display name: the configuration, or the choice of the user.
                 $name = KunenaUserName::get($this);
+
+                // A user who is deleted has no name: the one which is kept with his post (the feeds and the quotes had none).
+                if ($name === '') {
+                    $name = (string) $visitorname;
+                }
             }
 
             if ($escape) {

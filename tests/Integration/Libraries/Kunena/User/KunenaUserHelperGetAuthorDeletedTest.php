@@ -20,6 +20,7 @@ use Joomla\Event\Dispatcher;
 use Joomla\Event\DispatcherInterface;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Integration\KunenaAvatar;
+use Kunena\Forum\Libraries\Integration\KunenaProfile;
 use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Forum\Libraries\User\KunenaUserName;
@@ -74,10 +75,15 @@ class KunenaUserHelperGetAuthorDeletedTest extends IntegrationTestCase implement
         $config = (new ReflectionClass(KunenaConfig::class))->newInstanceWithoutConstructor();
         (new ReflectionProperty(KunenaConfig::class, 'config'))->setValue($config, ['displayNameField' => self::FIELD]);
 
+        // The names are the ones of the forum (no profile integration).
+        $profile          = new KunenaProfile();
+        $profile->enabled = false;
+
         $this->saved = [
             'container'   => Factory::$container,
             'application' => Factory::$application,
             'config'      => $this->replace(KunenaConfig::class, 'instance', $config),
+            'profile'     => $this->replace(KunenaProfile::class, 'instance', $profile),
             'avatars'     => $this->replace(KunenaAvatar::class, 'instance', new KunenaAvatar()),
         ];
 
@@ -100,6 +106,7 @@ class KunenaUserHelperGetAuthorDeletedTest extends IntegrationTestCase implement
             Factory::$application = $this->saved['application'];
             $this->replace(KunenaConfig::class, 'instance', $this->saved['config']);
             $this->replace(KunenaAvatar::class, 'instance', $this->saved['avatars']);
+            $this->replace(KunenaProfile::class, 'instance', $this->saved['profile']);
             $this->replace(KunenaUserHelper::class, '_me', $this->saved['me']);
             $this->replace(KunenaUserHelper::class, '_instances', $this->saved['instances']);
             $this->replace(KunenaUserHelper::class, '_instances_name', $this->saved['byname']);
@@ -115,6 +122,8 @@ class KunenaUserHelperGetAuthorDeletedTest extends IntegrationTestCase implement
         // The list loads its authors: the user 999999 is not there any more.
         KunenaUserHelper::loadUsers([999999]);
 
+        // Also without the author of the message (the quotes and the feeds): the name which is kept with the post.
+        $this->assertSame('Tom &amp; Carol', KunenaUserHelper::get(999999)->getName('Tom & Carol'));
         $this->assertSame('Carol', KunenaUserHelper::getAuthor(999999, 'Carol')->username);
     }
 

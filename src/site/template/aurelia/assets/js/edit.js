@@ -212,12 +212,13 @@
 				messageEditor()?.setCommandEnabled('polls', polls);
 			}
 
-			const anonymous = byId('kanynomous-check');
+			// With its title; an override of the form from before has the box alone.
+			const anonymous = byId('kanonymous-section') ?? byId('kanynomous-check');
 
 			if (anonymous && arrayanynomousbox) {
 				const shown = arrayanynomousbox[catid] !== undefined;
 
-				anonymous.style.display = shown ? '' : 'none';
+				anonymous.hidden = !shown;
 
 				// Checked where the category makes the messages anonymous by default (postAnonymous), as when the form is opened
 				// in it: a category which only allows them checked the box too.

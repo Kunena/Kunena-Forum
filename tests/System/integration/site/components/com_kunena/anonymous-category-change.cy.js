@@ -58,4 +58,19 @@ describe('Kunena anonymous: the box of a new topic when the category is changed'
     cy.get('#kanynomous-check').should('not.be.visible');
     cy.get('#kanonymous').should('not.be.checked');
   });
+
+  // The form had no box when it opened in a category without anonymous messages: no choice in the category which was chosen then.
+  it('shows the box when the form opens in a category without it and another one is chosen', () => {
+    cy.task('queryDB', `UPDATE #__kunena_categories SET allowAnonymous = 0 WHERE id = ${ids.first}`);
+    cy.doFrontendLogin(user.name, user.password, false);
+    cy.visit(`${base}&view=topic&layout=create&catid=${ids.first}`);
+    cy.get('#kanonymous-section').should('not.be.visible');
+    cy.get('#kanonymous').should('not.be.checked');
+    cy.get('#postcatid').then(($select) => {
+      $select.val(String(ids.default));
+      $select[0].dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    cy.get('#kanonymous-section h2').should('be.visible');
+    cy.get('#kanonymous').should('be.visible').and('be.checked');
+  });
 });

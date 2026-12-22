@@ -74,6 +74,16 @@ test('edit: a text which is typed while a file is on its way does not enable the
 	assert.equal(submit.disabled, false);
 });
 
+test('edit: the box to post as anonymous comes with its title when another category allows it', async () => {
+	const page = await edit({ html: EDIT.replace('<div id="kanynomous-check">', '<div id="kanonymous-section" hidden><h2>Anonymous</h2><div id="kanynomous-check">').replace('id="kanonymous"></div>', 'id="kanonymous"></div></div>') });
+	const section = page.byId('kanonymous-section');
+
+	await page.category('2');
+	assert.deepEqual([section.hidden, page.byId('kanonymous').checked], [false, true]);
+	await page.category('1');
+	assert.deepEqual([section.hidden, page.byId('kanonymous').checked], [true, false]);
+});
+
 test('edit: the text of the quick reply goes into the message, once', async () => {
 	const page = await edit({ stored: { copyKunenaeditor: 'From the quick reply' } });
 

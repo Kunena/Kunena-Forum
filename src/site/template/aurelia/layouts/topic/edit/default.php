@@ -574,7 +574,13 @@ if (!$this->message->name) {
 
     <?php // For the author only (the save makes a post anonymous for its author only): a moderator who edited the post of a member saw the
     // box, ticked it, and the post was saved with the name of the member. ?>
-    <?php if ($this->message->userid && (int) $this->message->userid === (int) $this->me->userid && $this->message->getCategory()->allowAnonymous) : ?>
+    <?php
+    // A new topic has the box also when only another category allows it: edit.js shows it when that category is chosen (it was not in the
+    // page, so the member had no choice there).
+    $allowAnonymous = (bool) $this->message->getCategory()->allowAnonymous;
+    ?>
+    <?php if ($this->message->userid && (int) $this->message->userid === (int) $this->me->userid && ($allowAnonymous || $this->anonymousCategories)) : ?>
+        <div id="kanonymous-section"<?php echo $allowAnonymous ? '' : ' hidden'; ?>>
         <h2>
             <?php echo Text::_('COM_KUNENA_POST_AS_ANONYMOUS'); ?>
         </h2>
@@ -582,11 +588,12 @@ if (!$this->message->name) {
             <div class="form-group row" id="kanynomous-check">
                 <div class="controls">
                     <div class="form-check">
-                        <input type="checkbox" class="form-check-input" id="kanonymous" name="anonymous" value="1" <?php echo $this->postAnonymous ? 'checked="checked"' : ''; ?> />
+                        <input type="checkbox" class="form-check-input" id="kanonymous" name="anonymous" value="1" <?php echo $allowAnonymous && $this->postAnonymous ? 'checked="checked"' : ''; ?> />
                         <label class="form-check-label" for="kanonymous"><?php echo Text::_('COM_KUNENA_POST_AS_ANONYMOUS_DESC'); ?></label>
                     </div>
                 </div>
             </div>
+        </div>
         </div>
     <?php endif; ?>
     <div class="form-group row">

@@ -38,6 +38,15 @@ use RuntimeException;
 class TopicFormCreateDisplay extends KunenaControllerDisplay
 {
     /**
+     * The categories of a new topic which allow anonymous posts (category id => anonymous by default): the box of the form is there, hidden,
+     * when another category than the chosen one allows it.
+     *
+     * @var     array
+     * @since   Kunena 8.0
+     */
+    public array $anonymousCategories = [];
+
+    /**
      * @var     string|null
      * @since   Kunena 6.0
      */
@@ -198,6 +207,7 @@ class TopicFormCreateDisplay extends KunenaControllerDisplay
         // The categories where a message is anonymous by default and those with polls, for edit.js: the arrays as they are (they
         // were JSON in a string, which the scripts had to parse again).
         $this->ktemplate->addScriptOptions('com_kunena.arrayanynomousbox', $arrayanynomousbox);
+        $this->anonymousCategories = $arrayanynomousbox;
         $this->ktemplate->addScriptOptions('com_kunena.pollcategoriesid', $arraypollcatid);
 
         $this->category                    = KunenaCategoryHelper::get($catid);

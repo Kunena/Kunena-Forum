@@ -89,4 +89,16 @@ class KunenaRouteKeepSearchTest extends UnitTestCase
 
         $this->assertSame(['option' => 'com_kunena', 'view' => 'search', 'Itemid' => 5] + $options, $params);
     }
+
+    /**
+     * The router writes the query decoded: the search of "R&D" was redirected to the one of "R", and "C#" or "C++" lost their signs.
+     */
+    public function testAValueWithASignOfTheAddressIsKeptWhole(): void
+    {
+        $application = $this->createStub(CMSApplication::class);
+        $application->method('getInput')->willReturn(new Input(['query' => 'R&D C# C++ 5%', 'searchuser' => 'Zoë: x']));
+        Factory::$application = $application;
+
+        $this->assertSame(['query' => 'R%26D C%23 C%2B%2B 5%25', 'searchuser' => 'Zoë: x'], KunenaRoute::keepQuery([]));
+    }
 }

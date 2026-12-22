@@ -961,7 +961,9 @@ abstract class KunenaRoute
 
         foreach ($names as $name) {
             if (!isset($params[$name]) && isset($get[$name]) && \is_scalar($get[$name]) && $get[$name] !== '') {
-                $params[$name] = $get[$name];
+                // The signs of an address stay encoded: the router writes the query decoded, and a search of "R&D" was redirected to
+                // the one of "R".
+                $params[$name] = \is_string($get[$name]) ? strtr($get[$name], ['%' => '%25', '&' => '%26', '#' => '%23', '+' => '%2B']) : $get[$name];
             }
         }
 

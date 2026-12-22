@@ -286,7 +286,10 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
     {
         $target = KunenaRoute::_('index.php?' . http_build_query(KunenaRoute::keepQuery($params)), false);
 
-        if (!$target || KunenaController::isSameAddress($target, Uri::getInstance()->toString(['path', 'query']))) {
+        // The query encoded again: Uri writes it decoded, and a value with "&" was two of them.
+        $uri = Uri::getInstance();
+
+        if (!$target || KunenaController::isSameAddress($target, $uri->getPath() . '?' . http_build_query($uri->getQuery(true)))) {
             return;
         }
 

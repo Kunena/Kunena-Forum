@@ -102,16 +102,16 @@ class KunenaBBCode extends Plugin {
 
 /**
  * The buttons which wrap the selected text in a tag of Kunena ([spoiler]...[/spoiler]); the tag is text in the editor, as in the
- * message.
+ * message. The content of the tags of a service (plain) is an address or a number, without formatting.
  */
 const WRAP_BUTTONS = [
 	{ name: 'spoiler', tag: 'spoiler', label: 'COM_KUNENA_EDITOR_SPOILER', fallback: 'Spoiler' },
 	{ name: 'hidetext', tag: 'hide', label: 'COM_KUNENA_EDITOR_HIDE', fallback: 'Hidden text' },
 	{ name: 'confidential', tag: 'confidential', label: 'COM_KUNENA_EDITOR_CONFIDENTIAL', fallback: 'Confidential' },
-	{ name: 'ebay', tag: 'ebay', label: 'COM_KUNENA_EDITOR_EBAY', fallback: 'eBay' },
-	{ name: 'instagram', tag: 'instagram', label: 'COM_KUNENA_EDITOR_INSTAGRAM', fallback: 'Instagram' },
-	{ name: 'x', tag: 'tweet', label: 'COM_KUNENA_EDITOR_TWEET', fallback: 'X' },
-	{ name: 'soundcloud', tag: 'soundcloud', label: 'COM_KUNENA_EDITOR_SOUNDCLOUD', fallback: 'SoundCloud' },
+	{ name: 'ebay', tag: 'ebay', label: 'COM_KUNENA_EDITOR_EBAY', fallback: 'eBay', plain: true },
+	{ name: 'instagram', tag: 'instagram', label: 'COM_KUNENA_EDITOR_INSTAGRAM', fallback: 'Instagram', plain: true },
+	{ name: 'x', tag: 'tweet', label: 'COM_KUNENA_EDITOR_TWEET', fallback: 'X', plain: true },
+	{ name: 'soundcloud', tag: 'soundcloud', label: 'COM_KUNENA_EDITOR_SOUNDCLOUD', fallback: 'SoundCloud', plain: true },
 ];
 
 class KunenaTags extends Plugin {
@@ -129,7 +129,7 @@ class KunenaTags extends Plugin {
 				view.set({ label: text(button.label, button.fallback), icon: ICONS[button.name], tooltip: true });
 				markButton(view, button.name);
 				view.on('execute', () => {
-					wrapSelection(editor, `[${button.tag}]`, `[/${button.tag}]`);
+					wrapSelection(editor, `[${button.tag}]`, `[/${button.tag}]`, button.plain);
 					editor.editing.view.focus();
 				});
 
@@ -206,10 +206,70 @@ function mentionConfig(feed) {
 	};
 }
 
-/** Put the selected text between an opening and a closing tag, as text. */
-export function wrapSelection(editor, open, close) {
+/**
+ * Put an opening and a closing tag (text) around the selected content, which stays as it is: the lines, the formatting, the links, the
+ * images and the lists. It was replaced by its bare text in one line.
+ */
+function wrapContent(model, writer, open, close) {
+	const { selection } = model.document;
+	const start = selection.getFirstPosition();
+	let end = selection.getLastPosition();
+	const takesText = (position) => model.schema.checkChild(position, '$text') && !position.parent.is('element', 'codeBlock');
+
+	// A selection of whole lines ends at the start of the next one.
+	if (start.parent !== end.parent && end.isAtStart && end.parent.previousSibling && model.schema.checkChild(end.parent.previousSibling, '$text')) {
+		end = writer.createPositionAt(end.parent.previousSibling, 'end');
+	}
+
+	// Inside the lines, when both tags are in the same line, or in plain lines of the same block: the tag of a list, of a quote or of an
+	// alignment which begins or ends between them would cross ours.
+	const isPlain = ({ parent }) => parent.is('element', 'paragraph') && !parent.hasAttribute('listItemId') && !parent.hasAttribute('alignment');
+	const sameBlock = start.parent === end.parent || (start.parent.parent === end.parent.parent && isPlain(start) && isPlain(end));
+
+	if (takesText(start) && takesText(end) && sameBlock) {
+		writer.insertText(close, end);
+		writer.insertText(open, start);
+
+		return;
+	}
+
+	// Else on lines of their own, around the whole blocks.
+	let container = start.getCommonAncestor(end);
+
+	while (container.parent && !model.schema.checkChild(container, 'paragraph')) {
+		container = container.parent;
+	}
+
+	const depth = container.getPath().length;
+	const first = start.path[depth];
+	const last = end.path[depth] + (end.path.length > depth + 1 ? 1 : 0);
+
+	for (const [tag, offset] of [[close, last], [open, first]]) {
+		const line = writer.createElement('paragraph');
+
+		writer.insertText(tag, line);
+		writer.insert(line, container, offset);
+	}
+}
+
+/**
+ * Put the selection between an opening and a closing tag, as text.
+ *
+ * @param {object} editor The editor.
+ * @param {string} open The opening tag.
+ * @param {string} close The closing tag.
+ * @param {boolean} plain Only the text of the selection, without its formatting (the address in a tag of a service).
+ */
+export function wrapSelection(editor, open, close, plain = false) {
 	editor.model.change((writer) => {
 		const selection = editor.model.document.selection;
+
+		if (!plain && !selection.isCollapsed) {
+			wrapContent(editor.model, writer, open, close);
+
+			return;
+		}
+
 		const selected = [...selection.getRanges()]
 			.map((range) => [...range.getItems()].map((item) => (item.is('$textProxy') ? item.data : '')).join(''))
 			.join('');

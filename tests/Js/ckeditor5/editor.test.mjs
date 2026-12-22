@@ -150,12 +150,20 @@ test('a text is inserted, and a script hears of a change', async () => {
 
 /* ---- kunena-editor.js: the buttons ---- */
 
-test('a button of a tag puts the selected text between its tags', async () => {
+// The content of a selection stays as it is between the tags: ckeditor-wrap-source.cy.js, with the real editor.
+test('a button of a tag writes both tags at the cursor, one of a service puts the bare text between them', async () => {
 	const page = await start();
 
-	page.editor.selected = 'secret';
+	page.editor.selected = 'https://example.org';
+	page.editor.button('ebay').fire('execute');
+	assert.equal(page.editor.getData(), '[ebay]https://example.org[/ebay]');
+
+	page.editor.text = '';
+	page.editor.focused = 0;
+	page.editor.model.document.selection.isCollapsed = true;
+	page.editor.selected = '';
 	page.editor.button('hidetext').fire('execute');
-	assert.equal(page.editor.getData(), '[hide]secret[/hide]');
+	assert.equal(page.editor.getData(), '[hide][/hide]');
 	assert.equal(page.editor.focused, 1);
 	assert.equal(page.editor.button('hidetext').template.attributes['data-kunena-button'], 'hidetext');
 });

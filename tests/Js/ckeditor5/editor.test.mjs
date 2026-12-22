@@ -120,6 +120,66 @@ test('the text of the source view is taken over before it is read', async () => 
 	assert.equal(source.updates, 1);
 });
 
+/** The source view is open, with its text and its selection. */
+const openSource = (page, text, start = text.length, end = start) => {
+	const view = page.document.createElement('div');
+
+	view.innerHTML = '<div class="ck-source-editing-area"><textarea></textarea></div>';
+
+	const area = view.querySelector('textarea');
+
+	Object.assign(area, {
+		value: text, selectionStart: start, selectionEnd: end, inputs: 0,
+		setSelectionRange(from, to) { Object.assign(this, { selectionStart: from, selectionEnd: to }); },
+	});
+	area.addEventListener('input', () => { area.inputs++; });
+	page.window.Event = Event;
+	page.editor.ui.view.element = view;
+	page.kunena.setSourceMode(true);
+
+	return area;
+};
+
+test('in the source view a text and a tag go into the text which is shown, at its cursor', async () => {
+	const page = await start('hidden');
+	let area = openSource(page, 'one two', 3);
+
+	page.kunena.insertText(' [attachment=5]a.png[/attachment]');
+	assert.equal(area.value, 'one [attachment=5]a.png[/attachment] two');
+	assert.equal(area.selectionStart, 3 + ' [attachment=5]a.png[/attachment]'.length);
+	assert.equal(area.inputs, 1, 'CKEditor hears of the change');
+	assert.equal(page.editor.text, 'hidden', 'the hidden model is not written');
+
+	area = openSource(page, 'one two', 4, 7);
+	page.editor.button('hidetext').fire('execute');
+	assert.equal(area.value, 'one [hide]two[/hide]');
+	assert.deepEqual([area.selectionStart, area.selectionEnd], [10, 13], 'the same text is still selected');
+
+	page.kunena.setData('new');
+	assert.equal(area.value, 'new');
+});
+
+test('in the source view a text is removed from the text which is shown', async () => {
+	const page = await start('hidden');
+	const area = openSource(page, 'a[x]b[x]c', 5);
+
+	assert.equal(page.kunena.removeText(/\[x]/), 2);
+	assert.equal(area.value, 'abc');
+	assert.equal(area.selectionStart, 2, 'the cursor stays behind the b');
+	assert.equal(page.kunena.removeText(/\[y]/), 0);
+	assert.equal(area.inputs, 1);
+});
+
+test('in the source view an emoticon goes into the text which is shown', async () => {
+	const page = await start('hidden', { options: { 'com_kunena.ckeditor_emoticons': { ':)': 'smile.png' }, 'com_kunena.ckeditor_smiley_path': '/e/' } });
+	const area = openSource(page, 'Hi ');
+
+	page.editor.button('emoticons').fire('execute');
+	page.find('.kunena-emoticons button').click();
+	assert.equal(area.value, 'Hi :) ');
+	assert.equal(page.editor.text, 'hidden');
+});
+
 test('a script gets the editor at once, or when it is ready', async () => {
 	const calls = [];
 	const ready = (id) => KunenaEditor.ready(id, (editor) => calls.push([id, editor.textarea.id]));

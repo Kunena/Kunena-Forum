@@ -12,6 +12,7 @@
 
 import { ButtonView, Plugin } from 'ckeditor5';
 import { ICONS } from './icons.js';
+import { insertIntoSource, sourceArea } from './source.js';
 
 const text = (key, fallback) => {
 	const value = window.Joomla && window.Joomla.Text ? window.Joomla.Text._(key, fallback) : fallback;
@@ -293,6 +294,13 @@ export class KunenaDialogs extends Plugin {
 	init() {
 		const editor = this.editor;
 		const insert = (value) => {
+			if (insertIntoSource(editor, value)) {
+				// The modal takes the focus back until it is closed.
+				document.querySelector('.kunena-editor-dialog')?.addEventListener('hidden.bs.modal', () => sourceArea(editor)?.focus(), { once: true });
+
+				return;
+			}
+
 			editor.model.change((writer) => editor.model.insertContent(writer.createText(value)));
 
 			const focus = () => {

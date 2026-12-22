@@ -40,7 +40,8 @@ sent. A message that is opened and sent without a change of its text is sent exa
 - The source of the editor is in `editor/ckeditor5/src`:
   - `bbcode.js` converts between BBCode and the HTML of the editor;
   - `kunena-editor.js` holds the plugins of Kunena and the `window.KunenaEditor` API;
-  - `dialogs.js` holds the map, video, emoticon and poll dialogs.
+  - `dialogs.js` holds the map, video, emoticon and poll dialogs;
+  - `source.js` writes into the text of the source view.
 - `npm run build:editor` builds it with esbuild into `media/kunena/core/js/ckeditor5`, with the translations of CKEditor 5.
 - `npm run test:js` runs the tests of the converter (`tests/Js`). With `KUNENA_BBCODE_CORPUS` pointing to a JSON list of messages, it
   also checks that each one comes back unchanged.

@@ -9,6 +9,7 @@ describe('Kunena CKEditor: the tag buttons keep the content, and the source view
   const iniFile = (template) => `${templates}/${template}/config/params.ini`;
   const clearCache = () => cy.task('deleteRelativePath', 'cache/com_kunena_template');
   const editor = () => cy.editor_instance();
+  const source = () => cy.get('.ck-source-editing-area textarea').first();
   // Clicks a button of our own: its name is in an attribute, the label is in the language of the site.
   const button = (name) => cy.get(`[data-kunena-button="${name}"]`).first().click();
   // Loads a text, selects from one place to another (paths of the model) and clicks the button.
@@ -80,5 +81,20 @@ describe('Kunena CKEditor: the tag buttons keep the content, and the source view
     cy.editor_data().should('eq', '[list]\n[*]a\n[/list]\n[hide]\n[list]\n[*]b\n[*]c\n[/list]\n[/hide]');
     wrap('one\ntwo', [0, 0], [1, 0]);
     cy.editor_data().should('eq', '[hide]one[/hide]\ntwo');
+  });
+
+  it('writes into the source view what is shown and sent', () => {
+    editor().invoke('setData', 'Hello world');
+    cy.editor_source(true);
+    source().should('have.value', 'Hello world').then(($area) => $area[0].setSelectionRange(6, 11));
+    button('hidetext');
+    source().should('have.value', 'Hello [hide]world[/hide]').then(($area) => $area[0].setSelectionRange(5, 5));
+    editor().invoke('insertText', ' [attachment=5]a.png[/attachment]');
+    source().should('have.value', 'Hello [attachment=5]a.png[/attachment] [hide]world[/hide]');
+    cy.editor_posted().should('eq', 'Hello [attachment=5]a.png[/attachment] [hide]world[/hide]');
+    editor().then((kunena) => expect(kunena.removeText(/ \[attachment=5]a\.png\[\/attachment]/)).to.eq(1));
+    source().should('have.value', 'Hello [hide]world[/hide]');
+    cy.editor_source(false);
+    cy.editor_data().should('eq', 'Hello [hide]world[/hide]');
   });
 });

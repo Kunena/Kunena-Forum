@@ -58,6 +58,7 @@ import {
 import { bbcodeToHtml, CODE_LANGUAGES, htmlToBbcode, SIZES } from './bbcode.js';
 import { DIALOG_BUTTONS, KunenaDialogs } from './dialogs.js';
 import { ICONS } from './icons.js';
+import { editSource, insertIntoSource, sourceArea } from './source.js';
 
 const text = (key, fallback) => (window.Joomla && window.Joomla.Text ? window.Joomla.Text._(key, fallback) : fallback);
 const option = (key, fallback) => (window.Joomla && window.Joomla.getOptions ? window.Joomla.getOptions(key, fallback) : fallback);
@@ -130,7 +131,10 @@ class KunenaTags extends Plugin {
 				markButton(view, button.name);
 				view.on('execute', () => {
 					wrapSelection(editor, `[${button.tag}]`, `[/${button.tag}]`, button.plain);
-					editor.editing.view.focus();
+
+					if (!sourceArea(editor)) {
+						editor.editing.view.focus();
+					}
 				});
 
 				return view;
@@ -261,6 +265,14 @@ function wrapContent(model, writer, open, close) {
  * @param {boolean} plain Only the text of the selection, without its formatting (the address in a tag of a service).
  */
 export function wrapSelection(editor, open, close, plain = false) {
+	const inSource = editSource(editor, (value, start, end) => ({
+		value: value.slice(0, start) + open + value.slice(start, end) + close + value.slice(end), start: start + open.length, end: end + open.length,
+	}));
+
+	if (inSource) {
+		return;
+	}
+
 	editor.model.change((writer) => {
 		const selection = editor.model.document.selection;
 
@@ -466,6 +478,11 @@ class KunenaEditorInstance {
 	 * Called on the submit of the form (and by the tests).
 	 */
 	updateElement() {
+		// A change in the source view is known to the editor, and marked, once it took the text over.
+		if (this.isSourceMode()) {
+			this.getData();
+		}
+
 		if (this.textarea.dataset.kunenaChanged === '1') {
 			this.textarea.value = this.getData();
 		}
@@ -487,11 +504,16 @@ class KunenaEditorInstance {
 
 	setData(bbcode) {
 		this.editor.setData(String(bbcode ?? ''));
+		editSource(this.editor, () => ({ value: String(bbcode ?? ''), start: 0, end: 0 }));
 		this.textarea.value = String(bbcode ?? '');
 		this.textarea.dataset.kunenaChanged = '';
 	}
 
 	insertText(value) {
+		if (insertIntoSource(this.editor, String(value))) {
+			return;
+		}
+
 		this.editor.model.change((writer) => {
 			this.editor.model.insertContent(writer.createText(String(value)));
 		});
@@ -510,6 +532,22 @@ class KunenaEditorInstance {
 	removeText(pattern) {
 		const model = this.editor.model;
 		const global = new RegExp(pattern.source, pattern.flags.includes('g') ? pattern.flags : pattern.flags + 'g');
+		const source = sourceArea(this.editor);
+
+		if (source) {
+			const count = [...source.value.matchAll(global)].length;
+
+			if (count) {
+				editSource(this.editor, (value, start) => {
+					const before = value.slice(0, start).replace(global, '').length;
+
+					return { value: value.replace(global, ''), start: before, end: before };
+				});
+			}
+
+			return count;
+		}
+
 		const ranges = [];
 
 		for (const { item } of model.createRangeIn(model.document.getRoot()).getWalker({ ignoreElementEnd: true })) {

@@ -105,6 +105,7 @@ class ReportsTest extends IntegrationTestCase implements DBTestInterface
         $reportTopic       = $this->createStub(KunenaTopic::class);
         $reportTopic->id   = self::REPORT_TOPIC;
         $reportTopic->hold = 2;
+        $reportTopic->moved_id = 0;
         $reportTopic->method('exists')->willReturn(true);
         $reportTopic->method('newReply')->willReturnCallback(function () {
             $this->done[] = 'reply';
@@ -250,5 +251,29 @@ class ReportsTest extends IntegrationTestCase implements DBTestInterface
         $property->setValue(null, $value);
 
         return $old;
+    }
+
+    /**
+     * The topic of the reports was moved with a shadow (to an archive), or merged: the next report is a reply in the topic which the
+     * shadow points to, not in the shadow, where nobody sees it.
+     */
+    public function testANewReportOfAMovedReportTopicIsInTheTopicItself(): void
+    {
+        $shadow = KunenaTopicHelper::get(self::REPORT_TOPIC);
+        $target = $this->createStub(KunenaTopic::class);
+        $target->id   = 50;
+        $target->hold = 0;
+        $target->method('exists')->willReturn(true);
+        $target->method('newReply')->willReturnCallback(function () {
+            $this->done[] = 'reply in the target';
+
+            return $this->createStub(KunenaMessage::class);
+        });
+        $shadow->hold = 0;
+        $shadow->method('getTopic')->willReturn($target);
+
+        $this->report(10, 'Author', 'Reporter');
+
+        $this->assertSame(['reply in the target'], $this->done);
     }
 }

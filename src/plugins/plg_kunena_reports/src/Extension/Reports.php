@@ -172,7 +172,9 @@ class Reports extends CMSPlugin implements SubscriberInterface, DatabaseAwareInt
 
             $db          = Factory::getContainer()->get(DatabaseInterface::class);
             $existing    = $this->getReportTopicId($db, (int) $message->id);
-            $reportTopic = $existing ? KunenaTopicHelper::get($existing) : null;
+            // The topic it points to when a moderator moved it with a shadow, or merged it: the reply was saved in the shadow, where nobody
+            // sees it.
+            $reportTopic = $existing ? KunenaTopicHelper::get($existing)->getTopic() : null;
 
             // The users who reported the post: a post which enough different users report is held for review.
             $reporters                          = $this->getReporters($db, (int) $message->id);

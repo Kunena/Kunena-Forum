@@ -211,6 +211,8 @@ class KunenaUserCleanup
             ->select('COUNT(*)')
             ->from($db->quoteName('#__kunena_topics'))
             ->where($db->quoteName('first_post_userid') . ' = :id')
+            // The shadow of a moved topic is no topic of its own: the topic was counted twice.
+            ->where($db->quoteName('moved_id') . ' = 0')
             ->bind(':id', $userid, ParameterType::INTEGER);
         $topics = (int) $db->setQuery($query)->loadResult();
 

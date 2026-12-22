@@ -273,11 +273,14 @@ abstract class KunenaTopicHelper
         $queries [] = $query;
 
         // Delete topics last, because the previous queries look up data in the topics table. Their shadows (left in the categories
-        // they were moved from) go with them: they stayed in the lists of their category, as links to a page which is gone.
-        $query = $db->createQuery();
-        $query->delete('#__kunena_topics')
-              ->where('(id IN (' . $idlist . ') OR moved_id IN (' . $idlist . '))');
-        $queries [] = $query;
+        // they were moved from) go with them: they stayed in the lists of their category, as links to a page which is gone. In a query of
+        // its own: the number of the last one is the number of the topics which were deleted (the prune tool counted the shadows too).
+        foreach (['moved_id', 'id'] as $column) {
+            $query = $db->createQuery();
+            $query->delete($db->quoteName('#__kunena_topics'))
+                  ->where($db->quoteName($column) . ' IN (' . $idlist . ')');
+            $queries [] = $query;
+        }
 
         // The files of the messages go with them, as in KunenaTopic::delete() (the row, and the file when no other row uses it):
         // they stayed as rows without a message, and as files which the site served without the protection of their message.

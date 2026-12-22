@@ -356,4 +356,23 @@ class KunenaCategoryDeleteAttachmentsTest extends IntegrationTestCase implements
 
         $this->assertSame([62, 63], array_map('intval', array_column($this->fetchAll('SELECT id FROM #__kunena_topics WHERE id >= 60 ORDER BY id'), 'id')));
     }
+
+    /**
+     * The prune tells the number of the topics, without the shadows which go with them.
+     */
+    public function testThePruneCountsNoShadows(): void
+    {
+        $this->topic(60, 0, 0, 1);
+        $this->topic(61, 0, 60, 1, self::OTHER_CATEGORY);
+        $this->topic(62, 0, 60, 1, self::OTHER_CATEGORY);
+        $this->getDBDriver()->setQuery("CREATE TABLE IF NOT EXISTS #__contentitem_tag_map (type_alias varchar(255) NOT NULL DEFAULT '', content_item_id int NOT NULL DEFAULT 0, tag_id int NOT NULL DEFAULT 0)")->execute();
+
+        try {
+            $this->assertSame(1, (int) KunenaTopicHelper::delete([60]));
+        } finally {
+            $this->getDBDriver()->setQuery('DROP TABLE IF EXISTS #__contentitem_tag_map')->execute();
+        }
+
+        $this->assertSame([], $this->fetchAll('SELECT id FROM #__kunena_topics WHERE id IN (60, 61, 62)'));
+    }
 }

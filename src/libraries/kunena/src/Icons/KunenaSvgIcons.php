@@ -62,7 +62,8 @@ class KunenaSvgIcons
      * of its 914 KB of HTML were copies of 15 icons), which the browser parsed and kept as elements.
      *
      * An icon is left as it is when it has ids, definitions, styles, a title or another SVG in it, or no viewBox: a copy of those
-     * could not be a plain reference.
+     * could not be a plain reference. Also when its viewBox does not start at 0 0 (female.svg starts at 1582.8676 -62.4635): the
+     * <use> draws the symbol from 0,0 of the copy, so such an icon moved, or fell outside the picture.
      *
      * @param   string  $html  The HTML of the page of the forum.
      *
@@ -87,6 +88,10 @@ class KunenaSvgIcons
 
         foreach ($matches as [$svg, $attributes, $inner]) {
             if (isset($uses[$svg]) || $copies[$svg] < 2 || !preg_match('/\sviewBox="([^"]*)"/', $attributes, $viewBox)) {
+                continue;
+            }
+
+            if (!preg_match('/^\s*[+-]?0*\.?0*[\s,]+[+-]?0*\.?0*[\s,]/', $viewBox[1] . ' ')) {
                 continue;
             }
 

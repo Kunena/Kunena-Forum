@@ -63,6 +63,37 @@ class KunenaSvgIconsSpriteTest extends UnitTestCase
         }
     }
 
+    /**
+     * A <use> draws its symbol from 0,0 of the copy: an icon whose viewBox starts elsewhere moved, or was not seen at all.
+     */
+    public function testAnIconWhoseViewBoxDoesNotStartAtZeroStaysAsItIs(): void
+    {
+        $female = trim((string) file_get_contents(\dirname(__DIR__, 5) . '/src/media/kunena/core/svg/female.svg'));
+        $icons  = [
+            $female,
+            '<svg viewBox="0 -121 512 512"><path d="M0 0"/></svg>',
+            '<svg viewBox="-40 0 427 427.00131"><path d="M0 0"/></svg>',
+            '<svg viewBox="0.5 0 2 2"><path d="M0 0"/></svg>',
+        ];
+
+        $this->assertStringContainsString('viewBox="1582.8676 -62.4635', $female);
+
+        foreach ($icons as $svg) {
+            $html = $svg . $svg;
+
+            $this->assertSame($html, KunenaSvgIcons::sprite($html), $svg);
+        }
+    }
+
+    public function testAnIconWhoseViewBoxStartsAtZeroInAnotherNotationIsDefinedOnce(): void
+    {
+        foreach (['0,0,20,20', '0.0 0 20 20', '  0 0 20 20'] as $box) {
+            $svg = '<svg viewBox="' . $box . '"><path d="M1 2h3"/></svg>';
+
+            $this->assertStringContainsString('<use href="#ksvg-', KunenaSvgIcons::sprite($svg . $svg), $box);
+        }
+    }
+
     public function testOnlyAPageWhichIsOpenedAsAPageHasTheSymbols(): void
     {
         $this->assertTrue(KunenaSvgIcons::spritesPage('html', ''));

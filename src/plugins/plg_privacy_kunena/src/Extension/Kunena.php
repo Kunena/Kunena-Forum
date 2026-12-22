@@ -174,6 +174,9 @@ class Kunena extends PrivacyPlugin implements SubscriberInterface, DatabaseAware
             // user who caused it as its sender: his export had the notifications of the subscribers of his topics, of his followers
             // and of the moderators, with their ids and when they read them.
             $domains[] = $this->createKunenaTableDomain('inbox_sent', '#__kunena_inbox', 'sender_id', $user->id, static fn (array $item): bool => ($item['type'] ?? '') === 'message');
+            // The files which he sent (not the name under which the server keeps a file), and the users whom he blocked.
+            $domains[] = $this->createKunenaTableDomain('inbox_attachments', '#__kunena_inbox_attachments', 'user_id', $user->id, null, ['stored']);
+            $domains[] = $this->createKunenaTableDomain('inbox_blocks', '#__kunena_inbox_blocks', 'user_id', $user->id);
         } catch (Exception) {
             // The inbox plugin is not installed.
         }

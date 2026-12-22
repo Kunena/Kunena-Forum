@@ -259,4 +259,25 @@ class ExportDataOfOthersTest extends IntegrationTestCase implements DBTestInterf
 
         $this->assertSame(array_unique($names), $names);
     }
+
+    /**
+     * The users whom he blocked in the inbox and the files of his private messages, without the name under which the server keeps a file:
+     * the removal of his data deletes the blocks, the export had neither.
+     */
+    public function testTheInboxHasHisBlocksAndFiles(): void
+    {
+        $block = (object) ['user_id' => self::USER, 'blocked_id' => self::OTHER, 'created_time' => 5];
+        $this->getDBDriver()->insertObject('#__kunena_inbox_blocks', $block);
+
+        foreach ([self::USER => 'mine.pdf', self::OTHER => 'his.pdf'] as $user => $name) {
+            $file = (object) ['inbox_id' => 1, 'user_id' => $user, 'filename' => $name, 'stored' => 'secretname'];
+            $this->getDBDriver()->insertObject('#__kunena_inbox_attachments', $file);
+        }
+
+        $items = $this->export()['items'];
+
+        $this->assertSame([self::OTHER], array_map('intval', array_column($items['kunena_user_inbox_blocks'] ?? [], 'blocked_id')));
+        $this->assertSame(['mine.pdf'], array_column($items['kunena_user_inbox_attachments'] ?? [], 'filename'));
+        $this->assertArrayNotHasKey('stored', $items['kunena_user_inbox_attachments'][0]);
+    }
 }

@@ -159,7 +159,6 @@
 		const submitButton = byId('form_submit_button');
 		const pollcategoriesid = jsonOption('com_kunena.pollcategoriesid');
 		const pollexist = byId('poll_exist_edit');
-		const pollcatid = byId('poll_catid')?.value;
 		// The poll of the edited topic may not be edited: the button only shows it, the save checks it again
 		const pollEditRefused = Joomla.getOptions('com_kunena.pollEditRefused');
 		// The categories in which a message is anonymous by default
@@ -314,8 +313,10 @@
 					button.setAttribute('title', pollEditRefused);
 					button.setAttribute('aria-describedby', 'poll-edit-refused');
 				});
-			} else if (pollcatid !== undefined && pollcategoriesid && !pollexist) {
-				instance.setCommandEnabled('polls', pollcategoriesid[byId('kcategory_poll')?.value] !== undefined);
+			} else if (pollcategoriesid && !pollexist) {
+				// The category which is chosen in the form: "New topic" of the index has none in its address, and the button stayed off
+				// for the category which the form had chosen.
+				instance.setCommandEnabled('polls', pollcategoriesid[byId('postcatid')?.value || byId('kcategory_poll')?.value] !== undefined);
 			} else {
 				instance.setCommandEnabled('polls', !!pollexist);
 			}

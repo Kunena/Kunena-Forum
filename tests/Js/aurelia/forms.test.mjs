@@ -151,6 +151,14 @@ test('edit: the users for a mention, searched by the server in a new topic', asy
 	assert.deepEqual([...await (await edit({ server: () => new Error('offline') })).editors.message.settings.mentions('a')], []);
 });
 
+test('edit: a new topic opened without a category has the poll button of the category which is chosen', async () => {
+	// The form of the index: no category in the address, the first category of the list is chosen (no poll_catid).
+	const html = EDIT.replace('<input id="poll_catid" value="1">', '').replace('id="kcategory_poll" value="1"', 'id="kcategory_poll" value="0"');
+
+	assert.equal((await edit({ html })).editors.message.commands.polls, true);
+	assert.equal((await edit({ html: html.replace('<option value="2">', '<option value="2" selected>') })).editors.message.commands.polls, false);
+});
+
 test('edit: the form opens with the poll button and the anonymous box of its category', async () => {
 	const html = (category) => EDIT.replace('<option value="2">', '<option value="2" selected>').replace('id="kcategory_poll" value="1"', `id="kcategory_poll" value="${category}"`);
 	const without = await edit({ html: html(2) });

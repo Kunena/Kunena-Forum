@@ -25,7 +25,9 @@ use Kunena\Forum\Libraries\Language\KunenaMultilanguage;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 
 HTMLHelper::_('behavior.multiselect');
-HTMLHelper::_('dropdown.init');
+
+// The tabs of the page: the component of Bootstrap which it uses, not all of them.
+HTMLHelper::_('bootstrap.tab');
 
 Text::script('COM_KUNENA_CATEGORIES_ERROR_CHOOSE_ANOTHER_ALIAS');
 

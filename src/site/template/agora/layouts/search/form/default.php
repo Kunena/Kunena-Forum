@@ -21,15 +21,7 @@ use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Icons\KunenaIcons;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 
-$this->ktemplate = KunenaFactory::getTemplate();
-$bootstrap       = $this->ktemplate->params->get('bootstrap');
-
 HTMLHelper::_('behavior.multiselect');
-
-if ($bootstrap) {
-    HTMLHelper::_('dropdown.init');
-}
-
 
 // The names of the users while a name is typed in the user field (search.js attaches it)
 $this->addScript('user-autocomplete.js');

@@ -24,15 +24,7 @@ use Kunena\Forum\Libraries\Route\KunenaRoute;
 // The form of the search is written here, not with Joomla Form: its fields (the categories as a tree, the users while a name is
 // typed, the dates of the browser) are the ones of Kunena, and a template overrides this layout to change it.
 
-$this->ktemplate = KunenaFactory::getTemplate();
-$bootstrap = $this->ktemplate->params->get('bootstrap');
-
 HTMLHelper::_('behavior.multiselect');
-
-if ($bootstrap) {
-    HTMLHelper::_('dropdown.init');
-}
-
 
 // The names of the users while a name is typed in the user field (search.js attaches it)
 $this->addScript('user-autocomplete.js');

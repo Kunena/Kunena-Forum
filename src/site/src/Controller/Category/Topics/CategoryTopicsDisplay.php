@@ -403,7 +403,8 @@ class CategoryTopicsDisplay extends KunenaControllerDisplay
         $short = static fn (string $text): string => mb_strlen($text) > 140 ? rtrim(mb_substr($text, 0, 140)) . '...' : $text;
 
         $menuDescription     = $clean($menuDescription);
-        $categoryDescription = $clean(strip_tags($categoryDescription));
+        // Only what is a tag: the description is plain text, and strip_tags() cut it at a "<" ("We <3 PHP" was "We").
+        $categoryDescription = $clean((string) preg_replace('#</?[a-z!][^<>]*>#i', '', $categoryDescription));
 
         $layout          = $menuQuery['layout'] ?? '';
         $menuForCategory = ($menuQuery['option'] ?? '') === 'com_kunena'

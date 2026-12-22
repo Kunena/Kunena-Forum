@@ -78,6 +78,14 @@ class CategoryTopicsDisplayTest extends UnitTestCase
         $this->assertSame('Test Description', $this->description(self::FORUM, 'Test Description', '<p> </p>'));
     }
 
+    /**
+     * The description is plain text already: a "<" of it is no tag, the description was cut at it.
+     */
+    public function testADescriptionWithALessThanSignIsWhole(): void
+    {
+        $this->assertSame('We <3 PHP and Joomla', $this->description([], '', 'We <3 PHP and Joomla'));
+    }
+
     public function testTheGeneratedTextWithoutAnyDescription(): void
     {
         $this->assertSame(self::GENERATED, $this->description([], '', ''));

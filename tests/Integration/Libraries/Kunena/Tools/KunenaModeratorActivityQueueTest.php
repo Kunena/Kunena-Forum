@@ -15,6 +15,7 @@ namespace Kunena\Tests\Integration\Libraries\Kunena\Tools;
 use Joomla\CMS\Factory;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
+use Kunena\Forum\Libraries\Access\KunenaAccess;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Tools\KunenaModeratorActivity;
 use Kunena\Tests\Integration\DBTestInterface;
@@ -51,10 +52,20 @@ class KunenaModeratorActivityQueueTest extends IntegrationTestCase implements DB
         (new ReflectionProperty(KunenaConfig::class, 'config'))->setValue($config, ['logModeration' => 1]);
         $instance = new ReflectionProperty(KunenaConfig::class, 'instance');
 
-        $this->saved = ['container' => Factory::$container, 'config' => $instance->getValue()];
+        $access   = new ReflectionProperty(KunenaAccess::class, 'instance');
+
+        $this->saved = ['container' => Factory::$container, 'config' => $instance->getValue(), 'access' => $access->getValue()];
+
+        // The user 7 moderates all the categories, the user 8 the categories 2 and 3 as a member of their moderator group (no row of his
+        // own in the table).
+        $stub = $this->createStub(KunenaAccess::class);
+        $stub->method('getModerators')->willReturnCallback(static fn ($id) => [0 => [7 => 1], 2 => [8 => 1], 3 => [8 => 1]][$id] ?? []);
+        $access->setValue(null, $stub);
 
         Factory::$container = $container;
         $instance->setValue(null, $config);
+
+        $this->insertRows('#__kunena_categories', [['id' => 2, 'name' => 'A', 'params' => '{}'], ['id' => 3, 'name' => 'B', 'params' => '{}']]);
 
         // A published topic and a topic in the trash.
         $this->insertRows('#__kunena_topics', [
@@ -78,6 +89,7 @@ class KunenaModeratorActivityQueueTest extends IntegrationTestCase implements DB
         if ($this->saved) {
             Factory::$container = $this->saved['container'];
             (new ReflectionProperty(KunenaConfig::class, 'instance'))->setValue(null, $this->saved['config']);
+            (new ReflectionProperty(KunenaAccess::class, 'instance'))->setValue(null, $this->saved['access']);
         }
 
         parent::tearDown();
@@ -86,5 +98,15 @@ class KunenaModeratorActivityQueueTest extends IntegrationTestCase implements DB
     public function testTheQueueIsCountedAsTheModerationQueue(): void
     {
         $this->assertSame(['count' => 2, 'oldest' => 1000], KunenaModeratorActivity::reportOnSite(30, 2000000000)['queue']);
+    }
+
+    public function testTheMembersOfAModeratorGroupAreModerators(): void
+    {
+        $report = KunenaModeratorActivity::reportOnSite(30, 2000000000);
+
+        $this->assertSame([7, 8], array_keys($report['idle']));
+        $this->assertSame(1, $report['moderators'][7]['global']);
+        $this->assertSame(2, $report['moderators'][8]['categories']);
+        $this->assertSame(0, $report['moderators'][8]['global']);
     }
 }

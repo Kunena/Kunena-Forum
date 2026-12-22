@@ -17,6 +17,7 @@ namespace Kunena\Forum\Libraries\Tools;
 
 use Joomla\CMS\Factory;
 use Joomla\Database\ParameterType;
+use Kunena\Forum\Libraries\Access\KunenaAccess;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Log\KunenaLog;
@@ -101,15 +102,21 @@ class KunenaModeratorActivity
         $users = self::summarize((array) $db->setQuery($query)->loadAssocList());
 
         // The moderators of categories and the global ones (category 0), with the number of their categories.
-        $query = $db->createQuery()
-            ->select($db->quoteName('user_id'))
-            ->select('SUM(' . $db->quoteName('category_id') . ' > 0) AS ' . $db->quoteName('categories'))
-            ->select('MAX(' . $db->quoteName('category_id') . ' = 0) AS ' . $db->quoteName('global'))
-            ->from($db->quoteName('#__kunena_user_categories'))
-            ->where($db->quoteName('role') . ' = 1')
-            ->group($db->quoteName('user_id'));
-        $moderators = (array) $db->setQuery($query)->loadAssocList('user_id');
-        $idle       = array_diff_key($moderators, $users);
+        // From the access of the forum, not from the table of the chosen users: the members of a moderator group of a category were "not
+        // a moderator" in the report, and missing from the moderators who did nothing.
+        $query      = $db->createQuery()->select($db->quoteName('id'))->from($db->quoteName('#__kunena_categories'));
+        $categories = array_map('intval', (array) $db->setQuery($query)->loadColumn());
+        $access     = KunenaAccess::getInstance();
+        $moderators = [];
+
+        foreach ([0, ...$categories] as $category) {
+            foreach (array_keys($access->getModerators($category)) as $userid) {
+                $moderators[$userid] ??= ['user_id' => $userid, 'categories' => 0, 'global' => 0];
+                $category ? $moderators[$userid]['categories']++ : $moderators[$userid]['global'] = 1;
+            }
+        }
+
+        $idle = array_diff_key($moderators, $users);
 
         // The names of all of them.
         $ids   = array_map('intval', array_unique(array_merge(array_keys($users), array_keys($moderators))));

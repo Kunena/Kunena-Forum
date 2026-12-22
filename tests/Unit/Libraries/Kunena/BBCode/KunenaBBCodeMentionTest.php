@@ -155,4 +155,14 @@ class KunenaBBCodeMentionTest extends UnitTestCase
         $this->assertStringContainsString('self::renderMention(', $m[1]);
         $this->assertStringNotContainsString('title="', $m[1], 'The content is never put into an attribute here.');
     }
+
+    /**
+     * A mention is a link in a sentence: as a block it ended the bold, the size or the colour around it, and the rest of the text was plain.
+     */
+    public function testMentionStaysInTheFormattingAroundIt(): void
+    {
+        $this->assertSame(1, preg_match("/'mention' => \[(.*?)\n        \],/s", Files::read(self::BBCODE), $rule));
+        $this->assertStringContainsString("'class'       => 'inline'", $rule[1]);
+        $this->assertStringContainsString("'columns', 'inline']", $rule[1]);
+    }
 }

@@ -1432,12 +1432,13 @@ class KunenaBBCodeLibrary extends BBCodeLibrary // phpcs:ignore PSR1.Classes.Cla
             'plain_content' => [],
         ],
         // The plain text (excerpts, tooltips, the description of the page, the digest, the search index) has the name, as the page
-        // shows it: "Thanks [mention]John[/mention] for" was "Thanks  for".
+        // shows it: "Thanks [mention]John[/mention] for" was "Thanks  for". It is a link in a sentence (inline): as a block it ended the
+        // bold, the size or the colour around it.
         'mention' => [
             'mode'        => BBCode::BBCODE_MODE_LIBRARY,
             'method'      => 'DoMention',
-            'class'       => 'block',
-            'allow_in'    => ['listitem', 'block', 'columns'],
+            'class'       => 'inline',
+            'allow_in'    => ['listitem', 'block', 'columns', 'inline'],
             'content'     => BBCode::BBCODE_REQUIRED,
             'plain_start' => '@',
             'plain_end'   => '',

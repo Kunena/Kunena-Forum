@@ -293,4 +293,21 @@ class KunenaMessageSpamCheckEventTest extends UnitTestCase
         $this->assertLessThan($hold, $dispatch, 'Before the activity integration reads the hold.');
         $this->assertLessThan($save, $dispatch, 'Before the message is saved.');
     }
+
+    /**
+     * The private part of a post is saved apart from the message: spam in it was seen by no plugin.
+     */
+    public function testListenerGetsThePrivatePart(): void
+    {
+        $texts = [];
+
+        $this->dispatcher->addListener(self::EVENT, function (KunenaCheckSpamEvent $event) use (&$texts) {
+            $texts[] = $event->getPrivateText();
+        });
+
+        $this->message->dispatchSpamCheck($this->topic, $this->category, $this->user, true, '203.0.113.5', 'Buy [url]https://spam.example[/url]');
+        $this->check();
+
+        $this->assertSame(['Buy [url]https://spam.example[/url]', ''], $texts);
+    }
 }

@@ -1557,16 +1557,17 @@ class KunenaMessage extends KunenaDatabaseObject
      * @param   KunenaUser      $user        The poster, a guest user object for a guest.
      * @param   bool            $isNewTopic  True for a new topic, false for a reply.
      * @param   string          $ip          The address of the visitor.
+     * @param   string          $private     The text of the private part of the post, which is saved apart from the message.
      *
      * @return  KunenaCheckSpamEvent  The event, with the verdict and the reason of the listeners.
      *
      * @since   Kunena 8.0
      */
-    public function dispatchSpamCheck(KunenaTopic $topic, KunenaCategory $category, KunenaUser $user, bool $isNewTopic, string $ip): KunenaCheckSpamEvent
+    public function dispatchSpamCheck(KunenaTopic $topic, KunenaCategory $category, KunenaUser $user, bool $isNewTopic, string $ip, string $private = ''): KunenaCheckSpamEvent
     {
         $event = new KunenaCheckSpamEvent(
             'onKunenaCheckSpam',
-            ['message' => $this, 'topic' => $topic, 'category' => $category, 'user' => $user, 'isNewTopic' => $isNewTopic, 'ip' => $ip]
+            ['message' => $this, 'topic' => $topic, 'category' => $category, 'user' => $user, 'isNewTopic' => $isNewTopic, 'ip' => $ip, 'private' => $private]
         );
 
         try {

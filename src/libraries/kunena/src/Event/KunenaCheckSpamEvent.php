@@ -27,7 +27,7 @@ use Kunena\Forum\Libraries\User\KunenaUser;
  * A listener rejects the post with reject() or sends it to moderation with hold(); the strictest answer wins.
  * Example:
  *  new KunenaCheckSpamEvent('onKunenaCheckSpam', ['message' => KunenaMessage, 'topic' => KunenaTopic,
- *      'category' => KunenaCategory, 'user' => KunenaUser, 'isNewTopic' => bool, 'ip' => string]);
+ *      'category' => KunenaCategory, 'user' => KunenaUser, 'isNewTopic' => bool, 'ip' => string, 'private' => string]);
  *
  * @since  Kunena 8.0
  */
@@ -217,5 +217,16 @@ class KunenaCheckSpamEvent extends AbstractImmutableEvent
     public function getIp(): string
     {
         return $this->arguments['ip'];
+    }
+
+    /**
+     * Getter for the optional private argument: the text of the private part of the post, which the message does not have.
+     *
+     * @return  string
+     * @since   Kunena 8.0
+     */
+    public function getPrivateText(): string
+    {
+        return (string) ($this->arguments['private'] ?? '');
     }
 }

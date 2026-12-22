@@ -35,16 +35,56 @@ use Kunena\Forum\Libraries\Log\KunenaLog;
 trait TopicPrivatePartTrait
 {
     /**
+     * The private part which is saved with a post: none for a visitor, and none with the private messages off in the configuration.
+     *
+     * @param   string  $text  The text of the form.
+     *
+     * @return  string
+     *
+     * @since   Kunena 8.0
+     */
+    protected function privatePart(string $text): string
+    {
+        return $this->me->userid && $this->config->privateMessage ? $text : '';
+    }
+
+    /**
+     * The private part which a message has.
+     *
+     * @param   KunenaMessage  $message  The message.
+     *
+     * @return  KunenaPrivateMessage  An empty one when there is none.
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    protected function savedPrivatePart(KunenaMessage $message): KunenaPrivateMessage
+    {
+        // The private part of the message, whoever is its author now: it was looked up by the user of the message, which an edit
+        // that makes the message anonymous sets to 0, so a second private part was made (the first one stayed, both were shown,
+        // and every later edit made another one). A message has one private part (postPrivate() makes it when there is none).
+        $finder = new KunenaPrivateMessageFinder();
+        $finder
+            ->filterByMessage($message)
+            ->where('parent_id', '=', 0)
+            ->order('id')
+            ->limit(1);
+
+        return $finder->firstOrNew();
+    }
+
+    /**
      * Save private data from message
      *
      * @param   KunenaMessage  $message  message
+     * @param   string         $body     The text of the private part, checked as the text of the message is.
      *
      * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function postPrivate(KunenaMessage $message)
+    protected function postPrivate(KunenaMessage $message, string $body)
     {
         // Not with the private messages off in the configuration: only the tab of the editor was hidden, and a post with the field
         // message_private (the hidden field of the editor, a request by hand) got its private part all the same.
@@ -52,7 +92,6 @@ trait TopicPrivatePartTrait
             return;
         }
 
-        $body      = (string) $this->input->getRaw('message_private');
         $attachIds = $this->input->get('attachment_private', [], 'array');
 
         if (!trim($body) && !$attachIds) {
@@ -140,20 +179,20 @@ trait TopicPrivatePartTrait
      * Save the private part of an edited message: create it, change it, or delete it when it is empty.
      *
      * @param   KunenaMessage  $message  The edited message.
+     * @param   string         $body     The text of the private part, checked as the text of the message is.
      *
      * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function editPrivate(KunenaMessage $message)
+    protected function editPrivate(KunenaMessage $message, string $body)
     {
         // Not with the private messages off (postPrivate()): the private part of the message stays as it is.
         if (!$this->me->userid || !$this->config->privateMessage) {
             return;
         }
 
-        $body      = (string) $this->input->getRaw('message_private');
         $attachIds = $this->input->get('attachment_private', [], 'array');
 
         if (!$message->message && !trim($body) && !$attachIds) {
@@ -163,19 +202,10 @@ trait TopicPrivatePartTrait
         $attachIds = isset($attachIds[0]) && $attachIds[0] !== '' ? explode(',', $attachIds[0]) : [];
         $attachIds = $this->ownPrivateAttachments($attachIds, $message);
 
-        // The private part of the message, whoever is its author now: it was looked up by the user of the message, which an edit
-        // that makes the message anonymous sets to 0, so a second private part was made (the first one stayed, both were shown,
-        // and every later edit made another one). A message has one private part (postPrivate() makes it when there is none).
-        $finder    = new KunenaPrivateMessageFinder();
-        $finder
-            ->filterByMessage($message)
-            ->where('parent_id', '=', 0)
-            ->order('id')
-            ->limit(1);
-        $private = $finder->firstOrNew();
+        $private = $this->savedPrivatePart($message);
 
         if (!$private->exists()) {
-            $this->postPrivate($message);
+            $this->postPrivate($message, $body);
 
             return;
         }

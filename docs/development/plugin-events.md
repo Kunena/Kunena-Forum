@@ -401,7 +401,8 @@ These events let a plugin see or change what Kunena shows.
   `KunenaCategory` (`$event->getCategory()`). `user`, the posting `KunenaUser` (`$event->getUser()`), a guest user object
   for a guest. `isNewTopic`, true for a new topic and false for a reply (`$event->isNewTopic()`). `ip`, the address of the
   visitor (`$event->getIp()`), also when the Kunena option `ipTracking` is off: the plugin decides whether it sends it to a
-  service.
+  service. `private`, the text of the private part of the post (`$event->getPrivateText()`), empty without one: only the
+  author of the post replied to and the moderators read it, it is not in `message`, so check it too.
 - Context: none.
 - Result: a listener answers with `$event->reject($reason)` (the post is not saved, `$reason` is an optional text for the
   user) or `$event->hold()` (the post waits for a moderator). Kunena reads `$event->getVerdict()`, one of
@@ -413,7 +414,7 @@ These events let a plugin see or change what Kunena shows.
   on, with the answers that the listeners before it gave.
 - Dispatched in: `src/libraries/kunena/src/Forum/Message/KunenaMessage.php` (`dispatchSpamCheck()`), called from
   `src/site/src/Controllers/TopicController.php`, on the dispatcher of the application, after `importPlugin('kunena')`.
-- Event class: `Kunena\Forum\Libraries\Event\KunenaCheckSpamEvent` (immutable, needs all six arguments).
+- Event class: `Kunena\Forum\Libraries\Event\KunenaCheckSpamEvent` (immutable, needs all arguments but `private`).
 - Listeners: none.
 
 An example plugin which holds the posts of guests that contain a link and rejects the posts which name a blocked word:
@@ -434,7 +435,7 @@ class Spamwords extends CMSPlugin implements SubscriberInterface
             return;
         }
 
-        if (stripos($message->subject . ' ' . $message->message, 'casino') !== false) {
+        if (stripos($message->subject . ' ' . $message->message . ' ' . $event->getPrivateText(), 'casino') !== false) {
             $event->reject('Your message names a word which is not allowed here.');
 
             return;

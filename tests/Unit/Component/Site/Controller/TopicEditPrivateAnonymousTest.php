@@ -33,7 +33,7 @@ class TopicEditPrivateAnonymousTest extends UnitTestCase
 
     public function testThePrivatePartIsFoundByItsMessage(): void
     {
-        $save = self::method('src/site/src/Controllers/TopicController.php', '    protected function editPrivate(KunenaMessage $message)');
+        $save = self::method('src/site/src/Controllers/TopicController.php', '    protected function savedPrivatePart(KunenaMessage $message): KunenaPrivateMessage');
         $form = self::method('src/site/src/Controller/Topic/Form/Edit/TopicFormEditDisplay.php', '    protected function before()');
 
         foreach (['save' => $save, 'form' => $form] as $what => $body) {

@@ -431,7 +431,8 @@ function config(textarea, options) {
 		alignment: { options: buttons.alignments.length ? buttons.alignments : ['left'] },
 		codeBlock: { languages: CODE_BLOCK_LANGUAGES },
 		list: { properties: { styles: true, startIndex: false, reversed: false } },
-		image: { insert: { type: 'inline' } },
+		// In pixels, as the size of [img size=200]: a size in percent has no BBCode and was lost.
+		image: { insert: { type: 'inline' }, resizeUnit: 'px' },
 		// No button to join cells: BBCode has no joined cells.
 		table: { contentToolbar: ['tableColumn', 'tableRow'] },
 		link: {

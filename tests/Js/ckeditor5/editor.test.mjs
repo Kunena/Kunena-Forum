@@ -180,6 +180,12 @@ test('in the source view an emoticon goes into the text which is shown', async (
 	assert.equal(page.editor.text, 'hidden');
 });
 
+test('an image is resized in pixels, the only unit which [img size] has', async () => {
+	const page = await start();
+
+	assert.equal(page.editor.config.image.resizeUnit, 'px');
+});
+
 test('a script gets the editor at once, or when it is ready', async () => {
 	const calls = [];
 	const ready = (id) => KunenaEditor.ready(id, (editor) => calls.push([id, editor.textarea.id]));

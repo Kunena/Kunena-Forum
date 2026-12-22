@@ -627,7 +627,9 @@ function linkBbcode(node) {
 
 function imageBbcode(node) {
 	let params = node.attrs['data-kunena-params'] ?? '';
-	const width = node.attrs.width ?? (styleOf(node, 'width').match(/^(\d+)px$/) ?? [])[1];
+	// The size which was dragged in the editor is in the style, the attribute has the one of the message.
+	const dragged = (styleOf(node, 'width').match(/^(\d+(?:\.\d+)?)px$/) ?? [])[1];
+	const width = dragged ? String(Math.round(Number(dragged))) : node.attrs.width;
 
 	// The size which the editor shows: written back into the parameters, when it changed.
 	if (width) {

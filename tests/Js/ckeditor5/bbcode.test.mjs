@@ -86,6 +86,14 @@ test('a bracket in the address of a link does not end the tag', () => {
 	assert.equal(htmlToBbcode('<p><a href="https://example.org/?f[]=1">https://example.org/?f[]=1</a></p>'), '[url]https://example.org/?f%5B%5D=1[/url]');
 });
 
+test('the size which was dragged in the editor takes the place of the one of the message', () => {
+	const image = (attributes) => htmlToBbcode(`<p><img src="https://example.org/a.png" ${attributes}></p>`);
+
+	assert.equal(image('width="200" style="width:120px;"'), '[img size=120]https://example.org/a.png[/img]');
+	assert.equal(image('style="width:120.4px;"'), '[img size=120]https://example.org/a.png[/img]');
+	assert.equal(image('width="200"'), '[img size=200]https://example.org/a.png[/img]');
+});
+
 test('the code block is shown as written, no tag or smiley inside is converted', () => {
 	const html = bbcodeToHtml('[code=php]\necho "[b]bold[/b]"; // <img src=x onerror="x()"> :D\n[/code]');
 

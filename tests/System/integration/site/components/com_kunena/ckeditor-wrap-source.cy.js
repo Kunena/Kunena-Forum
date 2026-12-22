@@ -98,6 +98,15 @@ describe('Kunena CKEditor: the tag buttons keep the content, and the source view
     cy.editor_data().should('eq', 'Hello [hide]world[/hide]');
   });
 
+  it('writes the size of a resized image', () => {
+    editor().invoke('setData', '[img size=200]https://example.org/a.png[/img]');
+    editor().then(({ editor: { model, commands } }) => {
+      model.change((writer) => writer.setSelection(model.document.getRoot().getChild(0).getChild(0), 'on'));
+      commands.get('resizeImage').execute({ width: '120px' });
+    });
+    cy.editor_data().should('eq', '[img size=120]https://example.org/a.png[/img]');
+  });
+
   it('writes an address with brackets', () => {
     editor().invoke('setData', 'text');
     cy.editor_selectAll();

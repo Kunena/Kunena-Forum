@@ -1162,6 +1162,9 @@ trait MessageNotificationTrait
             // Determine subscription type (1 = subscriber, 0 = moderator/admin).
             $subscriptionType = $emailTo->subscription ? 1 : 0;
 
+            // "No more e-mail until you read the topic" is for the topic subscribers: the moderators get every post.
+            $firstOnly = $once && $subscriptionType && empty($emailTo->categorySubscriber);
+
             // Load the recipient's language if it differs from the current one.
             $recipientLanguage = null;
 
@@ -1194,7 +1197,7 @@ trait MessageNotificationTrait
                 $mail->setSubject($mailSubject);
                 $mail->setSender([$this->_config->email, $mailnamesender]);
 
-                if (!$this->deliverNotification($mail, $subscriptionType, $mailSubject, $url, $once && empty($emailTo->categorySubscriber), (int) ($emailTo->id ?? 0), !empty($emailTo->follower), (string) $emailTo->email, (string) $recipientLanguage, !empty($emailTo->approvedAuthor))) {
+                if (!$this->deliverNotification($mail, $subscriptionType, $mailSubject, $url, $firstOnly, (int) ($emailTo->id ?? 0), !empty($emailTo->follower), (string) $emailTo->email, (string) $recipientLanguage, !empty($emailTo->approvedAuthor))) {
                     $success = false;
                 } elseif ($onRecipientSent !== null) {
                     $onRecipientSent($recipientIndex);

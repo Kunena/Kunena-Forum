@@ -374,6 +374,41 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
         $this->assertSame(['anna@forum.example', 'noprofile@forum.example'], $message->mailed);
     }
 
+    /**
+     * "You will not receive any further e-mail of this topic until you read it" is for the subscribers who get the first new post only: a
+     * moderator gets every post, and his e-mail said so too.
+     */
+    public function testOnlyTheSubscribersAreToldThatNoMoreEmailComes(): void
+    {
+        $this->seed('A reply');
+        $this->option('emailVisibleAddress', '');
+        $this->insertRow('#__users', ['id' => 52, 'name' => 'Moderator', 'username' => 'moderator', 'email' => 'moderator@forum.example', 'params' => '', 'registerDate' => '2020-01-01 00:00:00']);
+
+        $message = new class () extends KunenaMessage {
+            public array $told = [];
+
+            protected function deliverNotification(Mail $mail, int $subscription, string $subject, string $url, bool $once, int $recipientId, bool $follower, string $email, string $language, bool $approvedAuthor = false): bool
+            {
+                $this->told[$email] = $once;
+
+                return true;
+            }
+        };
+        $message->load(self::REPLY);
+        $message->sendNotificationNow(
+            [
+                (object) ['id' => self::MENTIONED, 'email' => 'anna@forum.example', 'subscription' => 1, 'moderator' => 0],
+                (object) ['id' => 52, 'email' => 'moderator@forum.example', 'subscription' => 0, 'moderator' => 1],
+            ],
+            'Topic',
+            'http://forum.example/topic',
+            true,
+            []
+        );
+
+        $this->assertSame(['anna@forum.example' => true, 'moderator@forum.example' => false], $message->told);
+    }
+
     public function testAMentionedUserGetsAnEmail(): void
     {
         $this->seed('Hello ' . $this->mention());

@@ -804,6 +804,9 @@ class KunenaBBCode extends BBCode
             $internal = false;
             $layout   = KunenaLayout::factory('BBCode/URL');
 
+            // The text of a link: "?a=1&section=2" was shown as "?a=1§ion=2" by the browser.
+            $text = htmlspecialchars((string) $text, ENT_QUOTES, 'UTF-8', false);
+
             if ($this->config->smartLinking) {
                 $title = $this->get_title($url);
 

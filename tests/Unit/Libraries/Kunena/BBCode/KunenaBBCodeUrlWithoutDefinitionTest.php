@@ -294,4 +294,12 @@ class KunenaBBCodeUrlWithoutDefinitionTest extends UnitTestCase
 
         $this->assertSame(0, $this->links($this->parse('[url=mailto:nobody]x[/url]'))->length);
     }
+
+    /**
+     * The text of a link which the forum makes itself is escaped: the browser showed "?a=1&section=2" as "?a=1§ion=2".
+     */
+    public function testTheTextOfAnAutomaticLinkIsEscaped(): void
+    {
+        $this->assertStringContainsString('a.org/?a&amp;sect=2</a>', $this->parse('https://a.org/?a&sect=2'));
+    }
 }

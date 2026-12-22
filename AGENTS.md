@@ -112,9 +112,9 @@ vendor/bin/phpcs path/to/changed/File.php
   Aurelia's. Every layout of Agora replaces one of Aurelia with the same path (`AgoraOptionsTest`), so a new piece of Agora
   goes into an existing layout (the tab bar of phones is in `layouts/widget/menubar/default.php`).
 - Agora's SCSS (`assets/scss/agora.scss`) is compiled on the first request after a source of Agora or of Aurelia changed, into
-  `media/kunena/cache/agora/css/kunena.css` of the site. There is no build step, and no version in the URL of the CSS and of
-  `agora.js`: a browser can keep an old copy. It stays so (a version in the URL was declined): when a page shows an old style,
-  check the compiled file of the site, then reload without the cache (Ctrl+F5).
+  `media/kunena/cache/agora/css/kunena.css` of the site. There is no build step. `KunenaTemplate` adds the time of the file to
+  the address of the CSS and the scripts (`?<mtime>`), so a changed file is fetched again: when a page shows an old style, check
+  the compiled file of the site.
 - Most of Agora's SCSS is nested in `#kunena.layout.agora`. The phone rules are in `mobile.scss` (below 768px), the bars and
   menus of small screens in `navigation.scss` (below 992px, the Bootstrap breakpoint `lg`).
 - On phones the tables of the lists become blocks (`mobile.scss`): Bootstrap classes on a `<tr>` (`alert` of a highlighted
@@ -142,6 +142,7 @@ vendor/bin/phpcs path/to/changed/File.php
 
 ## Software factory
 
+`/factory pr <n>` takes over an open pull request instead: it is checked, reviewed and merged like a built one.
 `/factory run` builds every open GitHub issue labeled `factory` through
 intake → spec → build → gate → review → approve, one PR per issue. State is in
 `factory/jobs/` (gitignored); `factory/bin/job` is its only writer. Checks:

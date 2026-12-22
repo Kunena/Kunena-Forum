@@ -106,16 +106,14 @@ vendor/bin/phpunit --testsuite Unit --no-progress --colors=never
 #
 # The jobs share that one database, so one run of this suite at a time: a
 # second run waits for the lock (a folder; one left by a run which died is
-# taken over after four minutes, the suite takes seconds).
+# taken over when it is fifteen minutes old: the suite takes two minutes, and
+# with four jobs a run waits for three others).
 echo "== phpunit (Integration)"
 mkdir -p "$FACTORY/jobs"
 lock="$FACTORY/jobs/.integration.lock"
-tries=0
 until mkdir "$lock" 2>/dev/null; do
-  tries=$((tries + 1))
-  if [ "$tries" -gt 120 ]; then
+  if [ -n "$(find "$lock" -maxdepth 0 -mmin +15 2>/dev/null)" ]; then
     rmdir "$lock" 2>/dev/null || true
-    tries=0
   fi
   sleep 2
 done

@@ -489,6 +489,76 @@ class AcceptTest(TestCase):
         self.assertEqual(self.accept(stage="review"), ([], "review"))
 
 
+class AdoptTest(TestCase):
+    """`job adopt`: a job for a pull request which was made outside the factory."""
+
+    PR = {"number": 10582, "title": "[K8.0] Assets", "body": "Body\nSTATUS", "url": "https://github.com/o/r/pull/10582",
+          "state": "OPEN", "isDraft": False, "isCrossRepository": False, "baseRefName": job.BASE,
+          "headRefName": "topic", "files": [{"path": "src/site/template/aurelia/a.php"}, {"path": "tests/Unit/a.php"}]}
+    MERGED = (["gh", "pr", "view", "10582", "--json", "state"], {"state": "MERGED"})
+    OPEN = (["gh", "pr", "view", "10582", "--json", "state"], {"state": "OPEN"})
+
+    def adopt(self, *extra, **changes):
+        stub = self.stub(*extra, (["gh", "pr", "view", "10582", "--json", "number,"], ""), (["git"], ""))
+        view = {**self.PR, **changes}
+        saved = job.gh_json
+        job.gh_json = lambda *args: view if "number,title" in args[-1] else saved(*args)
+        try:
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                job.cmd_adopt("10582")
+        finally:
+            job.gh_json = saved
+        return job.resolve("10582"), stub
+
+    def test_starts_in_build_with_the_files_of_the_agents_before(self):
+        j, stub = self.adopt()
+        self.assertEqual((j["stage"], j["round"], j["pr"], j["branch"], j["adopted"]), ("build", 1, 10582, "topic", True))
+        self.assertEqual(set(j["agents"]["reviewers"]), {"code", "ux", "ui", "security"})
+        self.assertEqual((j["intake"]["decision"], j["intake"]["risk"]), ("ACCEPT", "medium"))
+        d = job.job_dir(j["id"])
+        self.assertEqual(job.first_line(d / "build.md"), "STATUS: READY")
+        self.assertIn("> Body\n> STATUS", (d / "spec.md").read_text())
+        self.assertIn(["git", "worktree", "add", "-B", "topic", j["worktree"], "origin/topic"], stub.calls)
+
+    def test_refuses_what_is_not_ready_or_not_ours(self):
+        for changes in ({"state": "MERGED"}, {"isDraft": True}, {"isCrossRepository": True}, {"baseRefName": "K7.1"}):
+            with self.subTest(changes), self.assertRaises(job.Refused):
+                self.adopt(**changes)
+        self.assertEqual(list(job.JOBS.iterdir()), [])
+
+    def test_refuses_a_second_job(self):
+        self.adopt()
+        with self.assertRaises(SystemExit):
+            self.adopt()
+
+    def test_surfaces(self):
+        self.assertEqual(job.adopted_surfaces(["tests/a.php", "docs/a.md", "src/admin/language/en-GB/a.ini"]), [])
+        self.assertEqual(job.adopted_surfaces(["src/libraries/kunena/src/A.php"]), ["security"])
+        self.assertEqual(job.adopted_surfaces(["src/site/template/agora/assets/scss/a.scss"]), ["ui"])
+
+    def test_queue_lists_it_without_a_label_until_it_is_merged(self):
+        self.adopt()
+        for answer, row in ((self.OPEN, "resume\t10582"), (self.MERGED, "")):
+            stub = self.stub(answer, (["gh", "issue", "list"], []), (["git"], ""))
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                job.cmd_queue()
+            self.assertEqual(out.getvalue()[:len("resume\t10582")], row)
+        self.assertEqual(job.resolve("10582")["stage"], "merged")
+        # No issue is closed, no status set: there is none.
+        self.assertEqual([c for c in stub.calls if c[:2] == ["gh", "issue"]],
+                         [["gh", "issue", "list", "--label", job.LABELS["queue"], "--state", "open", "--limit", "200",
+                           "--json", "number,title,blockedBy"]])
+
+    def test_reject_keeps_the_pull_request_open(self):
+        j, _ = self.adopt()
+        j["stage"] = "needs-human"
+        (job.job_dir(j["id"]) / "rejection.md").write_text("REJECTED\n\nno\n")
+        stub = self.stub((["gh", "pr", "comment", "10582"], ""), (["gh", "pr", "edit", "10582"], ""), (["git"], ""))
+        self.assertEqual(job.advance(j, "rejected")["stage"], "rejected")
+        self.assertFalse([c for c in stub.calls if "close" in c or "--delete" in c])
+
+
 class MovesTest(TestCase):
     def test_a_move_is_written_down_with_its_time(self):
         j = new_job("review")

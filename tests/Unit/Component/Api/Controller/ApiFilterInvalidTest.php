@@ -42,4 +42,14 @@ class ApiFilterInvalidTest extends UnitTestCase
         // The model gives nothing for -1, as for a topic or a category which the user may not read.
         $this->assertStringContainsString('if (' . $condition . ') {', Files::read('src/api/src/Model/' . $model . '.php'));
     }
+
+    /**
+     * The categories below another one: 0 is a value there (the sections), a text or a list is none and gives nothing.
+     */
+    public function testAParentWhichIsNoIdGivesNoCategories(): void
+    {
+        $source = Files::read('src/api/src/Controller/CategoriesController.php');
+
+        $this->assertStringContainsString("\$this->modelState->set('filter.parent', \is_scalar(\$value) && ctype_digit((string) \$value) ? (int) \$value : -1);", $source);
+    }
 }

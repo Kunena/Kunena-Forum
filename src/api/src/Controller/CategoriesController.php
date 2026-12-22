@@ -52,7 +52,10 @@ class CategoriesController extends ApiController
         $filter = (array) $this->input->get('filter', [], 'array');
 
         if (\array_key_exists('parent', $filter)) {
-            $this->modelState->set('filter.parent', (int) $filter['parent']);
+            // An id of a category, or 0 for the sections: another value ("abc", a list) gave the sections, or the children of the category 1, as
+            // the answer to the filter. Such a value gives nothing (-1), as in the lists of topics and posts.
+            $value = $filter['parent'];
+            $this->modelState->set('filter.parent', \is_scalar($value) && ctype_digit((string) $value) ? (int) $value : -1);
         }
 
         return parent::displayList();

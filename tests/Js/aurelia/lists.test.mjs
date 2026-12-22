@@ -129,6 +129,17 @@ test('topiclist: Reset, a page of the list, and Back', async () => {
 	assert.equal(page.history.length, 2, 'Back adds no page to the history');
 });
 
+test('topiclist: a link to a place of the page keeps the list and the topics which are ticked', async () => {
+	const page = topicList([row(1, 10)], () => [row(5, 50)]);
+
+	page.find('.kcheck').checked = true;
+	page.location.href = page.location.href.split('#')[0] + '#forumbottom';
+	page.fire(page.window, 'popstate');
+	await settle();
+	assert.equal(page.requests.length, 0);
+	assert.equal(page.find('.kcheck').checked, true);
+});
+
 test('topiclist: a filter which the server refuses opens its address', async () => {
 	const page = topicList([row(1, 10)], () => [], { server: () => 500 });
 

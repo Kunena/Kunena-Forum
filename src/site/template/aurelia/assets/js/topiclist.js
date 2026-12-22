@@ -64,6 +64,9 @@
 		};
 
 		let loadNumber = 0;
+		// The address of the list which is shown, without its #part.
+		const addressOf = (url) => new URL(url, window.location.href).href.split('#')[0];
+		let shownAddress = addressOf(window.location.href);
 
 		const refresh = async () => {
 			if (busy || document.hidden || inUse()) {
@@ -214,6 +217,7 @@
 
 				if (push) {
 					window.history.pushState({}, '', url);
+					shownAddress = addressOf(url);
 				}
 			} catch (e) {
 				// An older filter which fails does not matter: the newer one is on its way.
@@ -294,6 +298,14 @@
 
 			// Back and forward: show the list of that address and the filters in the bar.
 			window.addEventListener('popstate', () => {
+				// A link to a place of the page (the arrow to the bottom) is no other list: it was loaded again, and the topics which
+				// a moderator had ticked were not any more.
+				if (addressOf(window.location.href) === shownAddress) {
+					return;
+				}
+
+				shownAddress = addressOf(window.location.href);
+
 				const params = new URL(window.location.href).searchParams;
 
 				filterForm.querySelectorAll('[name]').forEach((field) => {

@@ -63,4 +63,13 @@ class ForumJumpListTest extends UnitTestCase
         $this->assertStringContainsString("(!\$config->boardOffline || \$me->isAdmin()) && (!\$config->regOnly || \$me->exists())", $m[1]);
         $this->assertStringContainsString('Kunenaforum::jumpOptions()', $m[1]);
     }
+
+    public function testTheWidthOfTheListDoesNotDependOnItsOptions(): void
+    {
+        // The list of .fbs is as wide as its longest option: "Go" moved when the options were loaded. (Agora imports this file.)
+        $this->assertMatchesRegularExpression(
+            '/#jumpto \.selector > select \{\s*flex: 1 1 auto;\s*min-width: 0;\s*\}/',
+            Files::read('src/site/template/aurelia/assets/scss/general.scss')
+        );
+    }
 }

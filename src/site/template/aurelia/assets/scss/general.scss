@@ -1390,6 +1390,13 @@ span[role="img"] > svg {
     width: auto;
 }
 
+// The forum jump: its list fills the row next to "Go", whatever its longest option is, so the button does not move when
+// forumjump.js adds the options.
+#jumpto .selector > select {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
 blockquote {
     margin: 1em 0 1em 40px;
 }

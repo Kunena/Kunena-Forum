@@ -18,6 +18,7 @@ use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use ReflectionClass;
+use ReflectionMethod;
 use ReflectionProperty;
 
 /**
@@ -56,6 +57,24 @@ class SearchModelWordsTest extends UnitTestCase
         (new ReflectionProperty($model, '__state_set'))->setValue($model, true);
 
         $this->assertSame($words, $model->getSearchWords());
+    }
+
+    /**
+     * The views are counted on the topics: the results were sorted by the views of the messages, which are always 0.
+     */
+    public function testTheViewsAreTheOnesOfTheTopic(): void
+    {
+        $model = (new ReflectionClass(SearchModel::class))->newInstanceWithoutConstructor();
+        $state = new State();
+        $state->set('query.sortby', 'views');
+        $state->set('query.order', 'dec');
+        (new ReflectionProperty($model, 'state'))->setValue($model, $state);
+        (new ReflectionProperty($model, '__state_set'))->setValue($model, true);
+
+        $order = (new ReflectionMethod($model, 'buildOrderBy'))->invoke($model);
+
+        $this->assertStringNotContainsString('m.hits', $order);
+        $this->assertStringContainsString('FROM #__kunena_topics WHERE id = m.thread) DESC', $order);
     }
 
     /**

@@ -513,7 +513,8 @@ class SearchModel extends KunenaModel
                 $orderby = "m.subject {$order1}, m.time {$order1}";
                 break;
             case 'views':
-                $orderby = "m.hits {$order1}, m.time {$order1}";
+                // The views are counted on the topic: the ones of a message are always 0, and the choice did nothing.
+                $orderby = "(SELECT hits FROM #__kunena_topics WHERE id = m.thread) {$order1}, m.time {$order1}";
                 break;
             case 'forum':
                 $orderby = "m.catid {$order1}, m.time {$order1}";

@@ -596,6 +596,12 @@ class InboxHelper
 
         $rows = $db->setQuery($query)->loadObjectList();
 
+        // A message which the user deleted, while the other one still has it: no ids mean all of them below, so the whole inbox was
+        // marked as read.
+        if (!$rows) {
+            throw new RuntimeException(Text::_('PLG_KUNENA_INBOX_ERROR'));
+        }
+
         self::markRead($userid, array_map(static fn ($item) => (int) $item->id, $rows));
 
         return self::withFiles(array_map(static fn ($item) => self::toArray($item, $userid, false, true), $rows));

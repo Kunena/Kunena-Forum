@@ -230,4 +230,25 @@ class InboxHelperNamesTest extends IntegrationTestCase implements DBTestInterfac
 
         return $old;
     }
+
+    /**
+     * A message which the user deleted and the sender still has: opened by its number (the link of a live notice, a second tab) it marked
+     * the whole inbox as read.
+     */
+    public function testADeletedMessageDoesNotMarkTheInboxAsRead(): void
+    {
+        foreach ([[1, 'message', 1], [2, 'message', 0], [3, 'reply', 0]] as [$id, $type, $deleted]) {
+            $row = (object) ['id' => $id, 'user_id' => 10, 'sender_id' => 12, 'type' => $type, 'subject' => 'Hello', 'body' => '', 'read_time' => 0, 'deleted_recipient' => $deleted];
+            $this->getDBDriver()->insertObject('#__kunena_inbox', $row);
+        }
+
+        try {
+            InboxHelper::getThread(10, 1);
+            $this->fail('A deleted message is not shown.');
+        } catch (\RuntimeException $e) {
+            $this->assertSame('PLG_KUNENA_INBOX_ERROR', $e->getMessage());
+        }
+
+        $this->assertSame([['id' => 2], ['id' => 3]], $this->fetchAll('SELECT id FROM #__kunena_inbox WHERE read_time = 0 AND id > 1 ORDER BY id'));
+    }
 }

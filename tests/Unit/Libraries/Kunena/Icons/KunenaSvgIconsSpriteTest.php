@@ -74,6 +74,8 @@ class KunenaSvgIconsSpriteTest extends UnitTestCase
             '<svg viewBox="0 -121 512 512"><path d="M0 0"/></svg>',
             '<svg viewBox="-40 0 427 427.00131"><path d="M0 0"/></svg>',
             '<svg viewBox="0.5 0 2 2"><path d="M0 0"/></svg>',
+            '<svg viewBox="0   -121 512 512"><path d="M0 0"/></svg>',
+            '<svg viewBox="   5 5 20 20"><path d="M0 0"/></svg>',
         ];
 
         $this->assertStringContainsString('viewBox="1582.8676 -62.4635', $female);

@@ -91,7 +91,7 @@ class KunenaSvgIcons
                 continue;
             }
 
-            if (!preg_match('/^\s*[+-]?0*\.?0*[\s,]+[+-]?0*\.?0*[\s,]/', $viewBox[1] . ' ')) {
+            if (!preg_match('/^\s*[+-]?(?:0+\.?0*|\.0+)[\s,]+[+-]?(?:0+\.?0*|\.0+)[\s,]/', $viewBox[1] . ' ')) {
                 continue;
             }
 

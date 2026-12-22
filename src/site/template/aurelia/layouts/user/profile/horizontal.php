@@ -112,7 +112,7 @@ $personalText = $user->getPersonalText();
             <?php endif; ?>
 
             <?php if ($canseekarma && $this->config->showKarma) :
-                if ($user->karma > 0) :
+                if ((int) $user->karma !== 0) :
                     $karmanumber = $user->karma;
                 else :
                     $karmanumber = '';

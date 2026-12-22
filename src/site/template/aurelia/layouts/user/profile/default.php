@@ -119,7 +119,7 @@ if ($user->userid > 1) :
                 <?php if ($canseekarma && $this->config->showKarma) :
                     ?>
                     <li>
-                        <?php if ($user->karma > 0) :
+                        <?php if ((int) $user->karma !== 0) :
                             $karmanumber = $user->karma;
                         else :
                             $karmanumber = '';

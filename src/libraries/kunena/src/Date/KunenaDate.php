@@ -69,7 +69,13 @@ class KunenaDate extends Date
             $errors = DateTime::getLastErrors();
 
             if ($date && (!$errors || (!$errors['warning_count'] && !$errors['error_count']))) {
-                return $date->format('Y-m-d');
+                // A year of two digits which was typed (1/2/85): PHP reads it as the year 85, also where the format has four.
+                if ((int) $date->format('Y') < 100) {
+                    $date = DateTime::createFromFormat('!' . str_replace('Y', 'y', $php), $value) ?: $date;
+                }
+
+                // No date of the forum is before the year 1000 (the database has 1000-01-01 for "no date").
+                return (int) $date->format('Y') >= 1000 ? $date->format('Y-m-d') : null;
             }
         }
 

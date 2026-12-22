@@ -58,6 +58,10 @@ class KunenaDatePickerTest extends UnitTestCase
             // the other way round.
             'the date field of the browser'      => ['2026-03-05', 'yyyy-dd-mm', '2026-03-05'],
             'a day of the browser which is none' => ['2026-02-31', 'dd/mm/yyyy', null],
+            // A year of two digits, typed: it was the year 85 (0085-02-01).
+            'a year of two digits'               => ['1/2/85', 'dd/mm/yyyy', '1985-02-01'],
+            'a year of two digits, this century' => ['01/02/26', 'dd/mm/yyyy', '2026-02-01'],
+            'a year of three digits'             => ['01/02/985', 'dd/mm/yyyy', null],
             'not a date'                         => ['someday', 'dd/mm/yyyy', null],
             'empty'                              => ['', 'dd/mm/yyyy', null],
         ];

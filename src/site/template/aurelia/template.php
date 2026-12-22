@@ -118,6 +118,31 @@ class KunenaTemplateAurelia extends KunenaTemplate // phpcs:ignore PSR1.Classes.
     }
 
     /**
+     * Does the site template have the style sheet of Bootstrap in its own? Cassiopeia compiles Bootstrap into its template.css, and a
+     * child template of Cassiopeia uses that sheet (its parent).
+     *
+     * @param   mixed  $template  The site template, as CMSApplication::getTemplate(true) gives it (template, parent).
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    public static function siteTemplateHasBootstrap(mixed $template): bool
+    {
+        if (!\is_object($template)) {
+            return false;
+        }
+
+        foreach (['template', 'parent'] as $name) {
+            if (strtolower((string) ($template->$name ?? '')) === 'cassiopeia') {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
      * Template initialization.
      *
      * @return  void
@@ -130,7 +155,12 @@ class KunenaTemplateAurelia extends KunenaTemplate // phpcs:ignore PSR1.Classes.
         $bootstrap = $this->params->get('bootstrap');
 
         if ($bootstrap) {
-            HTMLHelper::_('bootstrap.loadCss');
+            // Cassiopeia (and a child of it) has Bootstrap in its own style sheet: the one of Joomla was a second copy of 227 KB,
+            // which held up the page, and its rules came after the template and took the colours of the template from the buttons.
+            if (!self::siteTemplateHasBootstrap(Factory::getApplication()->getTemplate(true))) {
+                HTMLHelper::_('bootstrap.loadCss');
+            }
+
             HTMLHelper::_('bootstrap.dropdown');
             HTMLHelper::_('bootstrap.tooltip');
             HTMLHelper::_('bootstrap.collapse');

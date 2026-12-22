@@ -247,7 +247,7 @@ final class Kunena extends Adapter implements SubscriberInterface
         if (($row instanceof TableKunenaTopics) && !$isNew && $row->id) {
             $old_table = clone $row;
             $old_table->load();
-            $this->oldTopics[(int) $row->id] = [(int) $old_table->category_id, (int) $old_table->hold, (int) $old_table->moved_id];
+            $this->oldTopics[(int) $row->id] = [(int) $old_table->category_id, (int) $old_table->hold, (int) $old_table->moved_id, (int) $old_table->first_post_id];
         }
     }
 
@@ -290,7 +290,7 @@ final class Kunena extends Adapter implements SubscriberInterface
         // new category (its access level) and state. They kept the old ones: the posts of a topic moved into a closed category or
         // deleted stayed in the results of the search of the site.
         if (($row instanceof TableKunenaTopics) && isset($this->oldTopics[(int) $row->id])) {
-            [$oldCategory, $oldHold, $oldMoved] = $this->oldTopics[(int) $row->id];
+            [$oldCategory, $oldHold, $oldMoved, $oldFirst] = $this->oldTopics[(int) $row->id];
             unset($this->oldTopics[(int) $row->id]);
 
             $topicIds = [];
@@ -303,6 +303,16 @@ final class Kunena extends Adapter implements SubscriberInterface
             // in the topic it points to now, maybe in another category.
             if ((int) $row->moved_id > 0 && $oldMoved !== (int) $row->moved_id) {
                 $topicIds[] = (int) $row->moved_id;
+            }
+
+            // The first post is known after the messages were saved (a new topic, a merge): where the guests see only the first post of a
+            // topic, the new one was in the index as a reply, which they do not find, and the former one as a first post.
+            if (!$topicIds && $oldFirst !== (int) $row->first_post_id && KunenaCategoryHelper::get((int) $row->category_id)->hidesRepliesForGuests()) {
+                foreach (array_filter([$oldFirst, (int) $row->first_post_id]) as $id) {
+                    if (KunenaMessageHelper::get($id, true)->exists()) {
+                        $this->reindex($id);
+                    }
+                }
             }
 
             foreach ($topicIds as $topicId) {

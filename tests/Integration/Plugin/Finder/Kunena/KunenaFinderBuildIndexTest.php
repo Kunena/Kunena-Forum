@@ -377,6 +377,17 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
             });
             $this->assertSame([], $items);
 
+            // A new topic gets its first post after the message was saved (and indexed as a reply): where the guests see only the first
+            // post, it is indexed again, else they do not find it. Not in the other categories.
+            $first = static fn (int $id) => static fn () => $db->setQuery('UPDATE #__kunena_topics SET first_post_id = ' . $id . ' WHERE id = 1')->execute();
+            $this->saveTopic($plugin, $first(4));
+            $this->assertSame([], $items);
+            KunenaCategoryHelper::get(3)->params = new Registry(['teaser' => '1']);
+            (new ReflectionProperty(Kunena::class, 'userGroups'))->setValue($plugin, ['parents' => [], 'always' => []]);
+            $this->saveTopic($plugin, $first(1));
+            $this->assertSame([4, 1], array_column($items, 0));
+            KunenaCategoryHelper::get(3)->params = new Registry();
+
             // The topic is restored, and moved into the category 2 again with a shadow: the messages go to a new topic (2), the
             // topic 1 stays as the shadow which points to it (as KunenaTopic::move() does it).
             $db->setQuery('UPDATE #__kunena_messages SET hold = 0 WHERE thread = 1')->execute();

@@ -2905,7 +2905,9 @@ abstract class KunenaDiagnostics
         $query->from('#__kunena_topics AS a')
             ->innerJoin('#__users AS u ON u.id=a.first_post_userid')
             ->leftJoin('(SELECT topic_id, MAX(owner) AS owner FROM #__kunena_user_topics GROUP BY topic_id) AS j ON j.topic_id=a.id')
-            ->where('a.moved_id=0 AND COALESCE(j.owner, 0)=0');
+            // The published ones: the recount takes the owner off a topic which waits or is in the trash, and gives it back when the topic
+            // is published. Each of them was listed as a problem, again after every repair.
+            ->where('a.hold=0 AND a.moved_id=0 AND COALESCE(j.owner, 0)=0');
 
         return $query;
     }

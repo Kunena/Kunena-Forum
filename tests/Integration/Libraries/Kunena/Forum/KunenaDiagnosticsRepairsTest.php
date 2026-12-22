@@ -85,6 +85,21 @@ class KunenaDiagnosticsRepairsTest extends IntegrationTestCase implements DBTest
         $this->assertSame([['id' => 1]], $this->fetchAll('SELECT id FROM #__kunena_attachments ORDER BY id'));
     }
 
+    /**
+     * The recount takes the owner off a topic which waits for approval or is in the trash (its author has no published post there): those
+     * topics were listed as a problem, again after each repair.
+     */
+    public function testOnlyAPublishedTopicWithoutAnOwnerIsAProblem(): void
+    {
+        $this->insertRow('#__users', ['id' => 4242, 'name' => 'Author', 'username' => 'author4242', 'params' => '']);
+
+        foreach ([0, 1, 2, 3] as $hold) {
+            $this->insertRow('#__kunena_topics', ['id' => 50 + $hold, 'category_id' => 2, 'subject' => "Hold $hold", 'hold' => $hold, 'first_post_userid' => 4242]);
+        }
+
+        $this->assertSame([50], array_map('intval', array_column(KunenaDiagnostics::getItems('topicsOwnersOrphaned'), 'id')));
+    }
+
     public function testATopicWhosePollIsMissingForgetsThePollAndStays(): void
     {
         $this->insertRow('#__kunena_topics', ['id' => 10, 'category_id' => 2, 'subject' => 'Poll gone', 'poll_id' => 3]);

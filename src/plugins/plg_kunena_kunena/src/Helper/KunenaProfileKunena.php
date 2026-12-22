@@ -193,7 +193,7 @@ class KunenaProfileKunena extends KunenaProfile
         if (!$user->userid && !$user->name) {
             $name = $visitorname;
         } else {
-            $name = $config->username ? $user->username : $user->name;
+            $name = (string) ($config->username ? $user->username : $user->name);
         }
 
         if ($escape) {

@@ -155,6 +155,9 @@ class AttachmentDisplay extends KunenaControllerDisplay
         // Set file headers.
         header('ETag: ' . $attachment->hash);
         header('Pragma: public');
+        // A file opened by itself runs no script and reaches no other address (a picture with a script, an SVG).
+        header('X-Content-Type-Options: nosniff');
+        header("Content-Security-Policy: default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; sandbox");
         header('Last-Modified: ' . gmdate('D, d M Y H:i:s', filemtime($path)) . ' GMT');
 
         if (!$download && $attachment->isImage()) {

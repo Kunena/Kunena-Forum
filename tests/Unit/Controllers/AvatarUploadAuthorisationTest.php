@@ -17,7 +17,7 @@ class AvatarUploadAuthorisationTest extends TestCase
 {
     protected function setUp(): void
     {
-        \define('_JEXEC', 1);
+        \defined('_JEXEC') || \define('_JEXEC', 1);
         require_once __DIR__ . '/../Upload/fixtures/ajax_upload_stubs.php';
         require_once __DIR__ . '/../../../src/libraries/kunena/src/Upload/KunenaUpload.php';
         require_once __DIR__ . '/../../../src/site/src/Controllers/UserController.php';

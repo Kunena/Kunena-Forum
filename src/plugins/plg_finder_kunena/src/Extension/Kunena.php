@@ -33,6 +33,7 @@ use Joomla\Event\SubscriberInterface;
 use Kunena\Forum\Libraries\Access\KunenaFinderAccess;
 use Kunena\Forum\Libraries\Error\KunenaError;
 use Kunena\Forum\Libraries\Event\KunenaBeforeDeleteEvent;
+use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
@@ -119,6 +120,14 @@ final class Kunena extends Adapter implements SubscriberInterface
      * @since  7.1.0
      */
     protected $viewLevels = \null;
+
+    /**
+     * The user groups of the site: 'parents' (id => id of the parent) and 'always' (the groups of the administrators).
+     *
+     * @var    ?array
+     * @since  7.1.4
+     */
+    protected $userGroups = \null;
 
     /**
      * The table name.
@@ -604,7 +613,8 @@ final class Kunena extends Adapter implements SubscriberInterface
             $subject = $this->getThreadSubject($message->thread);
         }
 
-        $item->title = $subject;
+        // The title as text: the results of Smart Search print it as HTML, and a subject with a tag ran as script there.
+        $item->title = htmlspecialchars((string) $subject, ENT_QUOTES, 'UTF-8');
 
         // Build the necessary url, route, path and alias information.
         $itemid      = KunenaRoute::fixMissingItemID();
@@ -623,6 +633,17 @@ final class Kunena extends Adapter implements SubscriberInterface
 
         // TODO: add access control
         $item->access = $this->getAccessLevel($item->catid);
+
+        // A forum for its registered users only: not with a level which the guests have. After the setting is changed the index is
+        // built again.
+        if (self::forRegisteredOnly()) {
+            $item->access = KunenaFinderAccess::withoutGuests(
+                (int) $item->access,
+                (array) $this->viewLevels,
+                (array) ($this->userGroups['parents'] ?? []),
+                (int) ComponentHelper::getParams('com_users')->get('guest_usergroup', 1)
+            );
+        }
 
         // Set the item type.
         $item->type_id = $this->type_id;
@@ -787,6 +808,45 @@ final class Kunena extends Adapter implements SubscriberInterface
             }
         }
 
-        return KunenaFinderAccess::viewLevel((string) $category->accesstype, (int) $category->access, (int) $category->pubAccess, $this->viewLevels);
+        // The user groups of the site, for a category of a user group: their tree, and the groups of the administrators, who read
+        // every category.
+        if (($category->accesstype === 'joomla.group' || self::forRegisteredOnly()) && $this->userGroups === \null) {
+            $db   = $this->getDatabase();
+            $rows = $db->setQuery($db->getQuery(true)->select($db->quoteName(['id', 'parent_id']))->from($db->quoteName('#__usergroups')))->loadObjectList();
+
+            $this->userGroups = ['parents' => [], 'always' => []];
+
+            foreach ($rows as $row) {
+                $this->userGroups['parents'][(int) $row->id] = (int) $row->parent_id;
+
+                if (Access::checkGroup((int) $row->id, 'core.admin')) {
+                    $this->userGroups['always'][] = (int) $row->id;
+                }
+            }
+        }
+
+        return KunenaFinderAccess::viewLevel(
+            (string) $category->accesstype,
+            (int) $category->access,
+            (int) $category->pubAccess,
+            $this->viewLevels,
+            ($this->userGroups ?? []) + [
+                'pubRecurse'   => (bool) $category->pubRecurse,
+                'adminAccess'  => (int) $category->adminAccess === (int) $category->pubAccess ? 0 : (int) $category->adminAccess,
+                'adminRecurse' => (bool) $category->adminRecurse,
+            ]
+        );
+    }
+
+    /**
+     * Is the forum for its registered users only (the setting "Registered Users Only")?
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 7.1.4
+     */
+    private static function forRegisteredOnly(): bool
+    {
+        return (bool) KunenaFactory::getConfig()->regOnly;
     }
 }

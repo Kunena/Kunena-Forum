@@ -32,6 +32,7 @@ use Kunena\Forum\Libraries\Exception\KunenaExceptionAuthorise;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
+use Kunena\Forum\Libraries\Html\KunenaParser;
 use Kunena\Forum\Libraries\Image\KunenaImage;
 use Kunena\Forum\Libraries\Image\KunenaImageHelper;
 use Kunena\Forum\Libraries\Layout\KunenaLayout;
@@ -598,8 +599,9 @@ class KunenaAttachment extends KunenaDatabaseObject
     {
         $protect = (bool) KunenaConfig::getInstance()->attachmentProtection;
 
-        // Use direct URLs to the KunenaAttachments if protection is turned off and file wasn't protected.
-        if (!$protect) {
+        // Use direct URLs to the KunenaAttachments if protection is turned off and file wasn't protected (a private file always
+        // goes through the forum, which checks who may read it).
+        if (!$protect && !((int) $this->protected & self::PROTECTION_PRIVATE)) {
             $file      = $this->folder . '/' . $this->filename;
             $fileThumb = $this->folder . '/thumb/' . $this->filename;
 
@@ -865,6 +867,65 @@ class KunenaAttachment extends KunenaDatabaseObject
     }
 
     /**
+     * Save the attachment. The file of a private attachment gets a name which nobody can guess: without the protection of the
+     * attachments the site serves their folder, and the name of the upload gave the private file to anybody who tried it.
+     *
+     * @return  boolean
+     *
+     * @throws  Exception
+     * @since   Kunena 7.1
+     */
+    public function save()
+    {
+        $old    = null;
+        $folder = JPATH_ROOT . '/' . $this->folder;
+
+        if (((int) $this->protected & self::PROTECTION_PRIVATE) && $this->filename && !preg_match('/^[0-9a-f]{32}$/', (string) $this->filename) && is_file($folder . '/' . $this->filename)) {
+            $new = KunenaAttachmentHelper::getAvailableFilename((string) $this->folder, '', '', true);
+
+            if (rename($folder . '/' . $this->filename, $folder . '/' . $new)) {
+                if (is_file($folder . '/thumb/' . $this->filename)) {
+                    rename($folder . '/thumb/' . $this->filename, $folder . '/thumb/' . $new);
+                }
+
+                $old = (string) $this->filename;
+
+                if (!$this->filename_real) {
+                    $this->filename_real = $old;
+                }
+
+                $this->filename = $new;
+            }
+        }
+
+        $error = null;
+
+        try {
+            $saved = parent::save();
+        } catch (Exception $e) {
+            $saved = false;
+            $error = $e;
+        }
+
+        // The file keeps the name of the row when the row was not saved.
+        if (!$saved && $old !== null) {
+            rename($folder . '/' . $this->filename, $folder . '/' . $old);
+
+            if (is_file($folder . '/thumb/' . $this->filename)) {
+                rename($folder . '/thumb/' . $this->filename, $folder . '/thumb/' . $old);
+            }
+
+            $this->filename = $old;
+        }
+
+        if ($error) {
+            throw $error;
+        }
+
+        return $saved;
+    }
+
+    /**
      * Set KunenaAttachment file.
      *
      * Copies the KunenaAttachment into proper location and makes sure that all the unset fields get properly assigned.
@@ -887,7 +948,7 @@ class KunenaAttachment extends KunenaDatabaseObject
         }
 
         // Hash, size and MIME are set during saving, so let's deal with all other variables.
-        $this->userid = \is_null($this->userid) ? KunenaUserHelper::getMyself() : $this->userid;
+        $this->userid = \is_null($this->userid) ? (int) KunenaUserHelper::getMyself()->userid : (int) $this->userid;
         $this->folder = \is_null($this->folder) ? "media/kunena/attachments/{$this->userid}" : $this->folder;
         $this->protected = KunenaConfig::getInstance()->attachmentProtection ? 1 : 0;
         $this->status = \is_null($this->status) ? 0 : $this->status;
@@ -1035,6 +1096,12 @@ class KunenaAttachment extends KunenaDatabaseObject
         // Check if KunenaAttachment is private.
         if ($exception && KunenaAttachmentProtection::isPrivate((int) $this->protected)) {
             $exception = $this->authorisePrivate($user, $action);
+
+            // A user of the private part who may read its message: the recipient got the file of a reply which waited for
+            // approval, was deleted, or was moved into a category which he may not read.
+            if (!$exception && $this->mesid && !$this->getMessage()->isAuthorised('read', $user)) {
+                $exception = new KunenaExceptionAuthorise(Text::_('COM_KUNENA_ATTACHMENT_NO_ACCESS'), $user->userid ? 403 : 401);
+            }
         }
         
         // Check author access.
@@ -1167,7 +1234,75 @@ class KunenaAttachment extends KunenaDatabaseObject
             }
         }
 
+        // A file without protection ("Protect Attachments" off, the default) is for who may read its message, and a file which
+        // waits for its message for its uploader: the right of the file did not look at the message, so its address
+        // (view=attachment&id=N, the ids follow each other) gave the files of the closed categories and of the deleted messages.
+        if (!$this->protected) {
+            if ($this->mesid) {
+                $exception = $this->getMessage()->tryAuthorise('attachment.read', $user, false);
+
+                if ($exception) {
+                    return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_ATTACHMENT_NO_ACCESS'), $user->userid ? 403 : 401, $exception);
+                }
+            } elseif (!$this->isPendingOf($user)) {
+                return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_ATTACHMENT_NO_ACCESS'), $user->userid ? 403 : 401);
+            }
+        }
+
+        if ($this->mesid && $this->isInHiddenPart($user)) {
+            return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_ATTACHMENT_NO_ACCESS'), $user->userid ? 403 : 401);
+        }
+
         return;
+    }
+
+    /**
+     * Is the file only in a part of its message which the user may not see: [hide] for a guest, [confidential] for who is not
+     * the author or a moderator. The page hides it there, its address gave it to every reader of the message.
+     *
+     * @param   KunenaUser  $user  The user.
+     *
+     * @return  boolean
+     *
+     * @throws  Exception
+     * @since   Kunena 7.1
+     */
+    protected function isInHiddenPart(KunenaUser $user): bool
+    {
+        $message = $this->getMessage();
+        $text    = (string) ($message->message ?? '');
+        $tag     = '/\[attachment=' . (int) $this->id . '\]/i';
+
+        if (!preg_match($tag, $text)) {
+            return false;
+        }
+
+        $tags = $user->exists() ? [] : ['hide'];
+
+        if (!$user->exists() || (int) $message->userid !== (int) $user->userid && !$user->isModerator($message->getCategory())) {
+            $tags[] = 'confidential';
+        }
+
+        return $tags && !preg_match($tag, KunenaParser::removeBlocks($text, $tags));
+    }
+
+    /**
+     * Is this upload, which waits for its message, of the user? Every guest has the user id 0: the session knows the uploads of a guest.
+     *
+     * @param   KunenaUser  $user  user
+     *
+     * @return  boolean
+     *
+     * @throws  Exception
+     * @since   Kunena 7.1
+     */
+    protected function isPendingOf(KunenaUser $user): bool
+    {
+        if ($user->exists()) {
+            return (int) $user->userid === (int) $this->userid;
+        }
+
+        return \in_array((int) $this->id, (array) Factory::getApplication()->getUserState('com_kunena.guest_uploads', []), true);
     }
 
     /**

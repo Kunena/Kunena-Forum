@@ -298,7 +298,7 @@ class KunenaBan
         }
 
         $this->comments = !empty($data['comments']) ? json_decode((string) $data['comments']) : [];
-        $this->params   = !empty($data['params']) ? json_decode($data['params']) : [];
+        $this->params   = !empty($data['params']) ? (array) json_decode((string) $data['params'], true) : [];
     }
 
     /**
@@ -811,6 +811,57 @@ class KunenaBan
     }
 
     /**
+     * Was the ban, as it is stored now (before the save of the changes), a block which is in force? Then the forum blocked the
+     * account of Joomla, and the end of the block unblocks it.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 7.1
+     */
+    protected function wasBlocking(): bool
+    {
+        if (!$this->id) {
+            return false;
+        }
+
+        $db    = Factory::getContainer()->get(DatabaseInterface::class);
+        $query = $db->createQuery()
+            ->select($db->quoteName(['blocked', 'expiration']))
+            ->from($db->quoteName('#__kunena_users_banned'))
+            ->where($db->quoteName('id') . ' = ' . (int) $this->id);
+        $db->setQuery($query);
+        $stored = $db->loadObject();
+
+        if (!$stored || (int) $stored->blocked !== 1) {
+            return false;
+        }
+
+        $before             = clone $this;
+        $before->expiration = $stored->expiration;
+
+        return $before->isEnabled();
+    }
+
+    /**
+     * Did the ban itself block the account of Joomla? Not when the account was blocked already at that time (the note
+     * "blockedByForum" of the ban is 0 then). A ban without the note is of before it was kept: it counts as a block of the forum.
+     *
+     * @param   mixed  $params  The parameters of the ban (an array, or the JSON text of the table).
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 7.1.4
+     */
+    public static function forumBlocked($params): bool
+    {
+        if (\is_string($params)) {
+            $params = json_decode($params, true);
+        }
+
+        return !\is_array($params) || !isset($params['blockedByForum']) || (int) $params['blockedByForum'] === 1;
+    }
+
+    /**
      * Method to save the \Kunena\Forum\Libraries\User\Ban object to the database
      *
      * @access  public
@@ -893,19 +944,30 @@ class KunenaBan
                 return false;
             }
 
-            $banlevel = 0;
-
             if ($this->isEnabled()) {
-                $banlevel = $this->blocked;
-
                 $app = Factory::getApplication();
                 $app->logout((int) $this->userid);
             }
 
-            if ($user->block != $banlevel) {
-                $user->block = $banlevel;
+            // Only a block of the forum blocks the account of Joomla, and only the end of such a block unblocks it: a ban leaves the
+            // account as it is (it unblocked an account which an administrator had blocked in Joomla).
+            $blocks    = $this->isEnabled() && (int) $this->blocked === 1;
+            $blockedBy = !$isnew && $this->wasBlocking();
+
+            if ($blocks && !$user->block) {
+                $user->block = 1;
+                $user->save();
+
+                $this->params['blockedByForum'] = 1;
+            } elseif ($blocks && !isset($this->params['blockedByForum'])) {
+                // The account was blocked already (by an administrator, or it waits for its activation).
+                $this->params['blockedByForum'] = 0;
+            } elseif (!$blocks && $blockedBy && $user->block && self::forumBlocked($this->params)) {
+                $user->block = 0;
                 $user->save();
             }
+
+            $table->params = json_encode($this->params);
 
             // Change user state also in #__kunena_users
             $profile         = KunenaFactory::getUser($this->userid);

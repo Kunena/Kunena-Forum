@@ -138,15 +138,19 @@ class KunenaProfileCommunity extends KunenaProfile
      */
     public function getProfileName(KunenaUser $user, string $visitorname = '', bool $escape = true): string
     {
+        // The name goes into the links and attributes of the forum as it is given: it is escaped when it is asked (the
+        // default), as the profile of Kunena does.
+        $name = static fn ($value): string => $escape ? htmlspecialchars((string) $value, \ENT_COMPAT, 'UTF-8') : (string) $value;
+
         $cconfig         = \CFactory::getConfig();
         $displayusername = $cconfig->get('displayname');
 
         if ($user->id == 0) {
-            return $user->name;
+            return $name($user->name);
         } elseif ($displayusername == 'name') {
-            return \CFactory::getUser($user->userid)->name;
+            return $name(\CFactory::getUser($user->userid)->name);
         } else {
-            return \CFactory::getUser($user->userid)->username;
+            return $name(\CFactory::getUser($user->userid)->username);
         }
     }
 }

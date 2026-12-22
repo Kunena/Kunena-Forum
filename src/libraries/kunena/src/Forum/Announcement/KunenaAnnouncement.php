@@ -429,11 +429,31 @@ class KunenaAnnouncement extends KunenaDatabaseObject
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_NO_ACCESS'), 404);
         }
 
-        if ($this->published != 1 && !$user->isModerator()) {
+        // An announcement which is not published, which starts later or which has ended is for the moderators only.
+        if (!$user->isModerator() && ($this->published != 1 || !$this->isPublishedNow())) {
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_NO_ACCESS'), 403);
         }
 
         return;
+    }
+
+    /**
+     * Is the announcement inside its dates (the date to start and the date to end, which can be empty)?
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 7.1
+     */
+    public function isPublishedNow(): bool
+    {
+        $now = Factory::getDate()->toSql();
+
+        // The empty date is the year 1000 (or 0000 in an old row).
+        if ((int) substr((string) $this->publish_up, 0, 4) > 1000 && $this->publish_up > $now) {
+            return false;
+        }
+
+        return (int) substr((string) $this->publish_down, 0, 4) <= 1000 || $this->publish_down >= $now;
     }
 
     /**

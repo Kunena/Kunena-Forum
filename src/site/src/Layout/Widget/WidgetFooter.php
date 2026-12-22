@@ -65,7 +65,7 @@ class WidgetFooter extends KunenaLayout
             $itemid = KunenaRoute::fixMissingItemID();
 
             if (Factory::getContainer()->get(SiteApplication::class)->get('sef_suffix')) {
-                $url = KunenaRoute::_("index.php?option=com_kunena&view=topics&layout=default&{$rssType}") . '?format=feed&type=rss';
+                $url = KunenaRoute::_("index.php?option=com_kunena&view=topics&layout=feed&{$rssType}") . '?format=feed&type=rss';
             } else {
                 $url = KunenaRoute::_("index.php?option=com_kunena&view=topics&format=feed&type=rss&layout=feed&{$rssType}&Itemid={$itemid}", true);
             }

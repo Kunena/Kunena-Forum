@@ -40,6 +40,7 @@ use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
+use Kunena\Forum\Libraries\Html\KunenaGuestMedia;
 use Kunena\Forum\Libraries\Html\KunenaLinkPreview;
 use Kunena\Forum\Libraries\Layout\KunenaLayout;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
@@ -86,6 +87,22 @@ class KunenaBBCode extends BBCode
      * @since   Kunena 6.0
      */
     public $text_length = 0;
+
+    /**
+     * The most articles which a message shows. Each one is read from the database and prepared by the content plugins, and a message
+     * of a few thousand tags [article=full]1[/article] kept the server busy at every view of its topic.
+     *
+     * @since   Kunena 7.1.4
+     */
+    public const MAX_ARTICLES = 10;
+
+    /**
+     * The articles of the message which is parsed now.
+     *
+     * @var     integer
+     * @since   Kunena 7.1.4
+     */
+    public $articles = 0;
 
     /**
      * @var     string
@@ -177,6 +194,20 @@ class KunenaBBCode extends BBCode
     }
 
     /**
+     * @param   string  $string  The text of a message.
+     *
+     * @return  string
+     *
+     * @since   Kunena 7.1.4
+     */
+    public function parse($string)
+    {
+        $this->articles = 0;
+
+        return parent::parse($string);
+    }
+
+    /**
      * @param   string  $string  string
      *
      * @return  array
@@ -190,6 +221,11 @@ class KunenaBBCode extends BBCode
             return ['', htmlspecialchars((string) $string, ENT_QUOTES, 'UTF-8')];
         }
 
+        // After its start an address is one character or (group) and then, as often as possible, a run of characters up to a (group),
+        // or else up to the last character which may end an address. So a text matches in one way only: with a repeated [^\s()<>]+ the
+        // punctuation of "www.;;;;;;" was tried in every possible split, twice the work for each character, at every view of the post.
+        // The name before an @ is matched whole from its first character, and from a later one only its last word: a long "a.a.a.a" was
+        // read to its end again from each of its letters. (An address with a name and an @ stays text, whatever part is matched.)
         $search = preg_split('/(?xi)
 		\b
 		(
@@ -200,18 +236,20 @@ class KunenaBBCode extends BBCode
 				|
 				mailto:
 				|
-				(?:[a-zA-Z0-9._-]{2,}@)
+				(?<![a-zA-Z0-9._-])[a-zA-Z0-9._-]{2,}+@
+				|
+				(?:[a-zA-Z0-9_]{2,}+[.-]?|[.-]{2,}+[a-zA-Z0-9_]?|[a-zA-Z0-9._-]{2})@
 			)
 			(?:
-				[^\s()<>]+
+				[^\s()<>]
 				|
-				\((?:[^\s()<>]+|(?:\([^\s()<>]+\)))*\)
-			)+
-			(?:
-				\((?:[^\s()<>]+|(?:\([^\s()<>]+\)))*\)
-				|
-				[^\s`!()\[\]{};:\'"\.,<>?«»“”‘’™]
+				\((?:[^\s()<>]++|\([^\s()<>]++\))*+\)
 			)
+			(?:
+				[^\s()<>]*+\((?:[^\s()<>]++|\([^\s()<>]++\))*+\)
+				|
+				[^\s()<>]*[^\s`!()\[\]{};:\'"\.,<>?«»“”‘’™]
+			)++
 		)/u', $string, -1, PREG_SPLIT_DELIM_CAPTURE);
 
         $output = [];
@@ -595,8 +633,9 @@ class KunenaBBCode extends BBCode
             }
         }
 
-        // Auto-linking has been disabled.
-        return $text;
+        // Auto-linking has been disabled. The address is text of the message, not HTML (it may hold a quote): where the parser
+        // put it in an attribute after a cut of the text, it closed the attribute.
+        return htmlspecialchars((string) $text, ENT_QUOTES, 'UTF-8', false);
     }
 
     /**
@@ -625,7 +664,11 @@ class KunenaBBCode extends BBCode
      */
     public function IsValidURL($string, $email_too = true, $local_too = false)
     {
-        static $re = '_^(?:(?:https?|ftp)://)(?:\S+(?::\S*)?@)?(?:(?!10(?:\.\d{1,3}){3})(?!127(?:\.\d{1,3}){3})(?!169\.254(?:\.\d{1,3}){2})(?!192\.168(?:\.\d{1,3}){2})(?!172\.(?:1[6-9]|2\d|3[0-1])(?:\.\d{1,3}){2})(?:[1-9]\d?|1\d\d|2[01]\d|22[0-3])(?:\.(?:1?\d{1,2}|2[0-4]\d|25[0-5])){2}(?:\.(?:[1-9]\d?|1\d\d|2[0-4]\d|25[0-4]))|(?:(?:[a-z\x{00a1}-\x{ffff}0-9]+-?)*[a-z\x{00a1}-\x{ffff}0-9]+)(?:\.(?:[a-z\x{00a1}-\x{ffff}0-9]+-?)*[a-z\x{00a1}-\x{ffff}0-9]+)*(?:\.(?:[a-z\x{00a1}-\x{ffff}]{2,})))(?::\d{2,5})?(?:/[^\s]*)?$_iuS';
+        // Every part is read once, also of a text which is no address. A host name is letters and digits with single hyphens between
+        // them: with ([a-z0-9]+-?)* a wrong name took twice the work for each letter. The \S+ before an @ is the user, with or without
+        // a password: with \S+(:\S*)?@ the rest was read again from each colon. (*COMMIT): what follows the slash after a host is the
+        // same for every @ before it, and is not read again for each of them.
+        static $re = '_^(?:(?:https?|ftp)://)(?:\S+@)?(?:(?!10(?:\.\d{1,3}){3})(?!127(?:\.\d{1,3}){3})(?!169\.254(?:\.\d{1,3}){2})(?!192\.168(?:\.\d{1,3}){2})(?!172\.(?:1[6-9]|2\d|3[0-1])(?:\.\d{1,3}){2})(?:[1-9]\d?|1\d\d|2[01]\d|22[0-3])(?:\.(?:1?\d{1,2}|2[0-4]\d|25[0-5])){2}(?:\.(?:[1-9]\d?|1\d\d|2[0-4]\d|25[0-4]))|(?:[a-z\x{00a1}-\x{ffff}0-9]++(?:-[a-z\x{00a1}-\x{ffff}0-9]++)*+)(?:\.[a-z\x{00a1}-\x{ffff}0-9]++(?:-[a-z\x{00a1}-\x{ffff}0-9]++)*+)*(?:\.(?:[a-z\x{00a1}-\x{ffff}]{2,})))(?::\d{2,5})?(?:/(*COMMIT)[^\s]*+)?$_iuS';
 
         if (empty($string)) {
             return false;
@@ -888,7 +931,7 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
             'class'         => 'link',
             'allow_in'      => ['listitem', 'block', 'columns', 'inline'],
             'content'       => BBCode::BBCODE_REQUIRED,
-            'plain_start'   => "<a href=\"mailto:{\$link}\">",
+            'plain_start'   => "<a href=\"mailto:{\$link/h}\">",
             'plain_end'     => "</a>",
             'plain_content' => ['_content', '_default'],
             'plain_link'    => ['_default', '_content'],
@@ -1271,8 +1314,8 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
 
         $responseOauth = $http->post('https://api.ebay.com/identity/v1/oauth2/token', $data, $headersOauth);
 
-        if ($responseOauth->code == '200') {
-            $resp = json_decode($responseOauth->body);
+        if ($responseOauth->getStatusCode() == '200') {
+            $resp = json_decode((string) $responseOauth->getBody());
             $token = $resp->access_token;
 
             $headers = ['X-EBAY-API-IAF-TOKEN' => $token, 'X-EBAY-API-CALL-NAME' => 'GetSingleItem', 'X-EBAY-API-VERSION' => 1157];
@@ -1280,8 +1323,8 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
             $response = $http->get('https://open.api.ebay.com/shopping?callname=GetSingleItem&siteid=0&responseencoding=JSON&ItemID='
                 . $ItemID . '&trackingid=' . $config->ebayAffiliateId . '&trackingpartnercode=9', $headers, '10');
 
-            if ($response->code == '200') {
-                $responseItem = json_decode($response->body);
+            if ($response->getStatusCode() == '200') {
+                $responseItem = json_decode((string) $response->getBody());
 
                 if ($responseItem->Ack == 'Success') {
                     return $responseItem->Item;
@@ -1292,7 +1335,7 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
                 }
             }
         } else {
-            $respOauthError = json_decode($responseOauth->body);
+            $respOauthError = json_decode((string) $responseOauth->getBody());
 
             throw new Exception($respOauthError->error_description);
         }
@@ -2003,6 +2046,17 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
             return true;
         }
 
+        // Nothing in the e-mails nor in the activity streams, as the other tags of restricted content: the access to the article was
+        // checked for who renders the post, so an article of a restricted level went into the mail of every subscriber.
+        if (!empty($bbcode->context) || !empty($bbcode->parent->forceSecure)) {
+            return '';
+        }
+
+        // No more articles than a message may show: the tag stays as text.
+        if (++$bbcode->articles > KunenaBBCode::MAX_ARTICLES) {
+            return htmlspecialchars($params['_tag'], ENT_COMPAT, 'UTF-8') . $content . htmlspecialchars($params['_endtag'], ENT_COMPAT, 'UTF-8');
+        }
+
         $lang = Factory::getApplication()->getLanguage();
         $lang->load('com_content');
 
@@ -2107,7 +2161,7 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
                 // Continue to link if introtext is empty
                 case 'link':
                 default:
-                    $link = '<a href="' . $url . '" class="readon">' . $article->title . '</a>';
+                    $link = '<a href="' . $url . '" class="readon">' . htmlspecialchars((string) $article->title, ENT_QUOTES, 'UTF-8') . '</a>';
                     break;
             }
 
@@ -2675,6 +2729,13 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
         }
 
         if (!$attachment) {
+            // Only the name is known: not for a guest when such a file is hidden from the guests.
+            $filename = $bbcode->UnHTMLEncode(strip_tags((string) $content));
+
+            if (Factory::getApplication()->getIdentity()->id == 0 && KunenaGuestMedia::hides(null, $filename)) {
+                return Text::_(KunenaGuestMedia::isImage(null, $filename) ? 'COM_KUNENA_SHOWIMGFORGUEST_HIDEIMG' : 'COM_KUNENA_SHOWIMGFORGUEST_HIDEFILE');
+            }
+
             return $bbcode->HTMLEncode($content);
         }
 
@@ -3074,8 +3135,8 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
             $data     = "grant_type=client_credentials";
             $response = $http->post($url, $data, $headers, '10');
 
-            if ($response->code == 200) {
-                $this->token = json_decode($response->body)->access_token;
+            if ($response->getStatusCode() == 200) {
+                $this->token = json_decode((string) $response->getBody())->access_token;
             } else {
                 $tweet        = new stdClass();
                 $tweet->error = Text::_('COM_KUNENA_LIB_BBCODE_X_SOCIAL_COULD_NOT_GET_TOKEN');
@@ -3105,8 +3166,8 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
 
             $response = $http->get($url, $headers, '10');
 
-            if ($response->code == 200) {
-                $tweet_data = json_decode($response->body);
+            if ($response->getStatusCode() == 200) {
+                $tweet_data = json_decode((string) $response->getBody());
 
                 if ($uri->isSSL()) {
                     $tweet_data->user->profile_image_url = $tweet_data->user->profile_image_url_https;

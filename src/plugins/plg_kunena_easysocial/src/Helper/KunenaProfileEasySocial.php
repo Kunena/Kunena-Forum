@@ -211,17 +211,21 @@ class KunenaProfileEasySocial extends KunenaProfile
      */
     public function getProfileName(KunenaUser $user, string $visitorname = '', bool $escape = true): string
     {
+        // The name goes into the links and attributes of the forum as it is given: it is escaped when it is asked (the
+        // default), as the profile of Kunena does.
+        $name = static fn ($value): string => $escape ? htmlspecialchars((string) $value, \ENT_COMPAT, 'UTF-8') : (string) $value;
+
         $config          = \ES::config();
         $displayusername = $config->get('users.displayName');
 
         if ($user->userid > 0) {
             if ($displayusername == 'username') {
-                return \FD::user($user->userid)->username;
+                return $name(\FD::user($user->userid)->username);
             } else {
-                return \FD::user($user->userid)->name;
+                return $name(\FD::user($user->userid)->name);
             }
         } else {
-            return $visitorname;
+            return $name($visitorname);
         }
     }
 }

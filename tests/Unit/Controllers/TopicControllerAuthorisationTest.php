@@ -103,4 +103,23 @@ class TopicControllerAuthorisationTest extends TestCase
         $this->assertStringContainsString('isModerator($topic->getCategory())', $body);
         $this->assertLessThan(strpos($body, '$topic->resetvotes()'), strpos($body, 'isModerator('), 'Authorise before resetting.');
     }
+
+    public function testAGuestKeepsTheUploadsOfTheOwnSession(): void
+    {
+        $message = file_get_contents(__DIR__ . '/../../../src/libraries/kunena/src/Forum/Message/KunenaMessage.php');
+
+        // All guests have the user id 0: the session knows which uploads belong to this guest.
+        $this->assertStringContainsString("setUserState('com_kunena.guest_uploads', \$guestUploads)", $this->method('upload'));
+        $this->assertStringContainsString("getUserState('com_kunena.guest_uploads', [])", $message);
+        $this->assertStringContainsString('!$attachment->mesid && \in_array((int) $attachment->id, $guestUploads, true)', $message);
+    }
+
+    public function testAGuestOnlyCleansUpTheUploadsOfTheOwnSession(): void
+    {
+        $body = $this->method('removeOrphanedAttachments');
+
+        // The post of one guest deleted the waiting uploads of all others.
+        $this->assertStringContainsString("getUserState('com_kunena.guest_uploads', [])", $body);
+        $this->assertStringContainsString('\in_array((int) $attachment->id, $guestUploads, true)', $body);
+    }
 }

@@ -22,12 +22,16 @@ use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use ReflectionProperty;
 
 /**
  * A picture in the attachment list of a message is shown from its inline address, never from the download address, which
  * the forum sends as a forced download when the attachments are protected (issue #10013).
+ *
+ * In a process of its own: other tests put a stand-in in the place of KunenaConfig, and this one needs the real class.
  */
+#[RunTestsInSeparateProcesses]
 class AttachmentItemThumbnailTest extends UnitTestCase
 {
     private const string TEMPLATE = 'attachmentitemthumbnailtest';

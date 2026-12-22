@@ -32,7 +32,7 @@ $showAll = isset($this->showAll) ? $this->showAll : false;
             }
 
             echo '<a href="' . htmlspecialchars($href, ENT_QUOTES, 'UTF-8') . '" ';
-            echo 'target="_blank" rel="nofollow noopener noreferrer" title="' . Text::_($social->title) . '">';
+            echo 'target="_blank" rel="nofollow noopener noreferrer" title="' . htmlspecialchars(Text::_($social->title), ENT_QUOTES, 'UTF-8') . '">';
             echo '<i class="' . htmlspecialchars($social->fa, ENT_QUOTES, 'UTF-8') . '"></i>';
             echo '</a> ';
         }

@@ -21,7 +21,7 @@ class PdfUrlEscapingTest extends TestCase
     #[PreserveGlobalState(false)]
     public function testProtectedInlinePdfUrlHonoursEscapeArgument(): void
     {
-        \define('_JEXEC', 1);
+        \defined('_JEXEC') || \define('_JEXEC', 1);
         require_once __DIR__ . '/fixtures/url_stubs.php';
         require_once __DIR__ . '/../BBCode/fixtures/generic_config.php';
         class_alias(GenericConfig::class, 'Kunena\Forum\Libraries\Config\KunenaConfig');

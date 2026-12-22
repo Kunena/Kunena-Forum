@@ -46,6 +46,7 @@ use Kunena\Forum\Libraries\Forum\Topic\Rate\KunenaRateHelper;
 use Kunena\Forum\Libraries\Forum\Topic\User\KunenaTopicUser;
 use Kunena\Forum\Libraries\Forum\Topic\User\KunenaTopicUserHelper;
 use Kunena\Forum\Libraries\Forum\Topic\User\Read\KunenaTopicUserReadHelper;
+use Kunena\Forum\Libraries\Html\KunenaGuestMedia;
 use Kunena\Forum\Libraries\Html\KunenaParser;
 use Kunena\Forum\Libraries\Pagination\KunenaPagination;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
@@ -105,11 +106,11 @@ class KunenaTopic extends KunenaDatabaseObject
         'sticky'                      => ['Read'],
         'lock'                        => ['Read'],
         'rate'                        => ['Read', 'Unlocked'],
-        'poll.read'                   => ['Read', 'Poll'],
+        'poll.read'                   => ['Read', 'NotMoved', 'Poll'],
         'poll.create'                 => ['Own'],
-        'poll.edit'                   => ['Read', 'NoVotes'],
+        'poll.edit'                   => ['Read', 'Own', 'NoVotes'],
         'poll.delete'                 => ['Read', 'Own', 'Poll'],
-        'poll.vote'                   => ['Read', 'Poll', 'Vote'],
+        'poll.vote'                   => ['Read', 'NotHold', 'NotMoved', 'Poll', 'Vote'],
         'post.read'                   => ['Read'],
         'post.thankyou'               => ['Read', 'NotMoved', 'Unlocked'],
         'post.unthankyou'             => ['Read', 'Unlocked'],
@@ -1521,7 +1522,9 @@ class KunenaTopic extends KunenaDatabaseObject
 
         if ($fields === true) {
             $user             = KunenaUserHelper::get($this->first_post_userid);
-            $text             = preg_replace('/\[confidential\](.*?)\[\/confidential\]/su', '', $this->first_post_message);
+            // The text which the page hides from the one who replies: the tags in any case, a block in a block, [hide] for a guest.
+            $text             = KunenaParser::removeBlocks((string) $this->first_post_message, KunenaUserHelper::getMyself()->exists() ? ['confidential', 'private'] : ['confidential', 'private', 'hide']);
+            $text             = KunenaUserHelper::getMyself()->exists() ? $text : KunenaGuestMedia::remove($text);
             $message->message = "[quote=\"{$user->getName($this->first_post_guest_name)}\" post={$this->first_post_id}]" . $text . "[/quote]";
         } else {
             if ($safefields) {

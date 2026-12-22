@@ -45,6 +45,14 @@ class KunenaImageHelper
     public const BYTES_PER_PIXEL = 5;
 
     /**
+     * What GD needs for one pixel of a photo which is turned or mirrored after it is loaded: also the copies of the turn.
+     *
+     * @var    integer
+     * @since  Kunena 7.1.4
+     */
+    public const BYTES_PER_PIXEL_TURNED = 12;
+
+    /**
      * Memory which is kept free for everything else in the request.
      *
      * @var    integer
@@ -95,12 +103,13 @@ class KunenaImageHelper
      * @param   integer       $height       Height in pixels.
      * @param   integer|null  $memoryLimit  The memory limit of PHP in bytes, null when there is none.
      * @param   integer       $memoryInUse  The memory which is used already.
+     * @param   integer       $perPixel     What GD needs for one pixel.
      *
      * @return  boolean
      *
      * @since   Kunena 7.1
      */
-    public static function isSafeSize(int $width, int $height, ?int $memoryLimit = null, int $memoryInUse = 0): bool
+    public static function isSafeSize(int $width, int $height, ?int $memoryLimit = null, int $memoryInUse = 0, int $perPixel = self::BYTES_PER_PIXEL): bool
     {
         if ($width < 1 || $height < 1) {
             return false;
@@ -113,7 +122,7 @@ class KunenaImageHelper
         }
 
         if ($memoryLimit !== null) {
-            return $pixels * self::BYTES_PER_PIXEL + self::MEMORY_RESERVE <= $memoryLimit - $memoryInUse;
+            return $pixels * $perPixel + self::MEMORY_RESERVE <= $memoryLimit - $memoryInUse;
         }
 
         return true;
@@ -144,7 +153,7 @@ class KunenaImageHelper
     }
 
     /**
-     * Does the photo have to be turned? True for a JPEG of which the EXIF data says that it is stored rotated or mirrored.
+     * Does the photo have to be turned, and does that fit in the memory which PHP has left? True for a JPEG of which the EXIF data says that it is stored rotated or mirrored.
      *
      * Nothing else needs it: the orientation is a property of the EXIF data of a JPEG, and a PNG, a GIF (which may be an animation
      * that loading would flatten) or a document must stay as it was uploaded.
@@ -158,6 +167,27 @@ class KunenaImageHelper
     public static function needsOrientationFix(string $file): bool
     {
         if (!\function_exists('exif_read_data') || !self::isSafeFile($file)) {
+            return false;
+        }
+
+        $info = @getimagesize($file);
+
+        return self::isTurned($file)
+            && self::isSafeSize((int) $info[0], (int) $info[1], self::parseBytes(ini_get('memory_limit')), memory_get_usage(true), self::BYTES_PER_PIXEL_TURNED);
+    }
+
+    /**
+     * Is the file a JPEG of which the EXIF data says that it is stored rotated or mirrored?
+     *
+     * @param   string  $file  The path of the file.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 7.1.4
+     */
+    public static function isTurned(string $file): bool
+    {
+        if (!\function_exists('exif_read_data') || !is_file($file)) {
             return false;
         }
 

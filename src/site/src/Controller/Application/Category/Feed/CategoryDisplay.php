@@ -24,10 +24,12 @@ use Kunena\Forum\Libraries\Controller\KunenaControllerDisplay;
 use Kunena\Forum\Libraries\Exception\KunenaException;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
+use Kunena\Forum\Libraries\Html\KunenaGuestMedia;
 use Kunena\Forum\Libraries\Html\KunenaParser;
 use Joomla\CMS\Date\Date;
 use Joomla\CMS\Document\Feed\FeedImage;
 use Joomla\CMS\Document\Feed\FeedItem;
+use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Forum\Site\Model\CategoryModel;
 
 /**
@@ -37,6 +39,18 @@ use Kunena\Forum\Site\Model\CategoryModel;
  */
 class CategoryDisplay extends KunenaControllerDisplay
 {
+    /**
+     * @var     mixed
+     * @since   Kunena 6.0
+     */
+    public $category = null;
+
+    /**
+     * @var     mixed
+     * @since   Kunena 6.0
+     */
+    public $topics = null;
+
     /**
      * Return true if layout exists.
      *
@@ -87,7 +101,7 @@ class CategoryDisplay extends KunenaControllerDisplay
 
         foreach ($this->topics as $topic) {
             if ($this->config->rssType == 'topic') {
-                $description = Text::sprintf('COM_KUNENA_RSS_TOPICS_CONTAINS_MESSAGES', $topic->posts) . ' - ' . Text::sprintf('COM_KUNENA_RSS_LAST_AUTHOR', KunenaFactory::getUser($topic->last_post_userid)->getName($topic->last_post_guest_name));
+                $description = Text::sprintf('COM_KUNENA_RSS_TOPICS_CONTAINS_MESSAGES', $topic->posts) . ' - ' . Text::sprintf('COM_KUNENA_RSS_LAST_AUTHOR', KunenaFactory::getUser($topic->last_post_userid)->getName($topic->last_post_guest_name, false));
             } else {
                 $description = $topic->last_post_message;
             }
@@ -95,7 +109,7 @@ class CategoryDisplay extends KunenaControllerDisplay
             $date        = new Date($topic->last_post_time);
             $userid      = $topic->last_post_userid;
 
-            $username    = KunenaFactory::getUser($userid)->getName($topic->last_post_guest_name);
+            $username    = KunenaFactory::getUser($userid)->getName($topic->last_post_guest_name, false);
 
             $title    = $topic->subject;
             $category = $topic->getCategory();
@@ -155,14 +169,18 @@ class CategoryDisplay extends KunenaControllerDisplay
         if ((int) $this->config->rssWordCount === -1) {
             $description = '';
         } else {
-            $description = preg_replace('/\[confidential\](.*?)\[\/confidential\]/s', '', $description);
-            $description = preg_replace('/\[hide\](.*?)\[\/hide\]/s', '', $description);
+            $description = KunenaParser::removeBlocks((string) $description, ['confidential', 'hide', 'private']);
             $description = preg_replace('/\[spoiler\](.*?)\[\/spoiler\]/s', '', $description);
             $description = preg_replace('/\[code\](.*?)\[\/code]/s', '', $description);
 
             if ((bool) $this->config->rssAllowHtml) {
                 $description = KunenaParser::parseBBCode($description, null, (int) $this->config->rssWordCount);
             } else {
+                // The feed has the stored text: without the images and the files which are hidden from the guests.
+                if (!KunenaUserHelper::getMyself()->exists()) {
+                    $description = KunenaGuestMedia::remove((string) $description);
+                }
+
                 $description = KunenaParser::parseText($description, (int) $this->config->rssWordCount);
             }
         }

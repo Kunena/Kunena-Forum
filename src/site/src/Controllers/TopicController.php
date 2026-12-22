@@ -75,6 +75,18 @@ use stdClass;
  */
 class TopicController extends KunenaController
 {
+    /**
+     * The tasks which change the forum: refused in read-only mode (KunenaController::execute()).
+     *
+     * @var     string[]
+     * @since   Kunena 7.1.4
+     */
+    protected array $readOnlyRefusedTasks = [
+        'setrate', 'upload', 'setinline', 'setprivate', 'removeinlineonattachment', 'removeattachments', 'thankyou', 'unthankyou',
+        'subscribe', 'favorite', 'sticky', 'unsticky', 'lock', 'unlock', 'delete', 'undelete', 'permdelete', 'approve', 'move',
+        'report', 'vote', 'resetvotes', 'post', 'edit',
+    ];
+
     private const STOPFORUMSPAM_CACHE_TTL = 600;
 
     private const STOPFORUMSPAM_TIMEOUT = 3;
@@ -468,7 +480,12 @@ class TopicController extends KunenaController
         }
 
         // The owner comes from the attachment, never from the request.
-        if ($this->canManageAttachment($instance->userid)) {
+        // The file of a message is a part of it: it is removed by who may still edit the message (not after the edit time, in a
+        // locked topic). An upload which waits for its message has no message to ask.
+        $message  = (int) $instance->mesid ? $instance->getMessage() : null;
+        $editable = !$message || !$message->exists() || $message->isAuthorised('edit');
+
+        if ($editable && $this->canManageAttachment($instance->userid)) {
             $editor_text = $this->app->getInput()->get->get('editor_text', '', 'raw');
 
             $success['text_prepared'] = $instance->removeBBCodeInMessage($editor_text);
@@ -758,9 +775,20 @@ class TopicController extends KunenaController
                             $quality = \intval(($quality - 1) / 10);
                         }
 
-                        $image = new KunenaImage($uploadFile);
-                        $image->correctImageOrientation();
+                        // A turn needs memory for its copies: a photo which is too large for that is turned after it is made smaller.
+                        $turned    = KunenaImageHelper::isTurned($uploadFile);
+                        $turnFirst = $turned && KunenaImageHelper::needsOrientationFix($uploadFile);
+                        $image     = new KunenaImage($uploadFile);
+
+                        if ($turnFirst) {
+                            $image->correctImageOrientation();
+                        }
+
                         $image->resize($this->config->imageWidth, $this->config->imageHeight, false);
+
+                        if ($turned && !$turnFirst) {
+                            $image->correctImageOrientation();
+                        }
 
                         $options = ['quality' => $quality];
                         $image->toFile($uploadFile, $imageInfo->type, $options);
@@ -773,6 +801,13 @@ class TopicController extends KunenaController
                 }
 
                 $attachment->saveFile($uploadFile, $basename, $extension, true);
+
+                if (!$this->me->exists()) {
+                    // Every guest has the user id 0: the session remembers the uploads of this guest (KunenaMessage::addAttachments()).
+                    $guestUploads   = (array) $this->app->getUserState('com_kunena.guest_uploads', []);
+                    $guestUploads[] = (int) $attachment->id;
+                    $this->app->setUserState('com_kunena.guest_uploads', $guestUploads);
+                }
 
                 // Set id and override response variables just in case if attachment was modified.
                 $response->id       = $attachment->id;
@@ -853,6 +888,16 @@ class TopicController extends KunenaController
             $fields['message'] = str_replace('"",""', '"", ""', $fields['message']);
         }
 
+
+        // A text which is too long is refused here (the save refuses it too), before it is parsed: that takes many times its size.
+        try {
+            KunenaMessage::checkLength($fields['message']);
+        } catch (Exception $e) {
+            $this->app->enqueueMessage($e->getMessage(), 'error');
+            $this->setRedirectBack();
+
+            return;
+        }
 
         if (!$this->id) {
             // Create topic
@@ -1038,7 +1083,8 @@ class TopicController extends KunenaController
         }
 
         // Make sure that message has visible content (text, images or objects) to be shown.
-        $text = KunenaParser::parseBBCode($message->message);
+        $html = KunenaParser::parseBBCode($message->message);
+        $text = $html;
 
         if (!preg_match('!(<img |<object |<iframe )!', $text)) {
             $text = trim(OutputFilter::cleanText($text));
@@ -1057,7 +1103,9 @@ class TopicController extends KunenaController
             }
         }
 
-        $maxlinks = $this->checkMaxLinks($text, $topic);
+        // In the HTML: the plain text leaves out the address of a link with formatted text ([url=...][b]...[/b][/url]), and any number
+        // of such links passed.
+        $maxlinks = $this->checkMaxLinks($html, $topic);
 
         if (!$maxlinks) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_TOPIC_SPAM_LINK_PROTECTION'), 'error');
@@ -1211,8 +1259,14 @@ class TopicController extends KunenaController
         $attachments = KunenaAttachmentHelper::getByUserid($this->me, $params);
 
         if (!empty($attachments)) {
-            foreach ($attachments as $attachment) {                
-                $attachment->delete();               
+            // Every guest has the user id 0: only the uploads of this session are deleted, the others belong to guests who may
+            // still be writing their post.
+            $guestUploads = $this->me->exists() ? null : (array) $this->app->getUserState('com_kunena.guest_uploads', []);
+
+            foreach ($attachments as $attachment) {
+                if ($guestUploads === null || \in_array((int) $attachment->id, $guestUploads, true)) {
+                    $attachment->delete();
+                }
             }
         }
     }
@@ -1342,15 +1396,82 @@ class TopicController extends KunenaController
      */
     protected function removeLinksInMessage($text)
     {
-        $text = preg_replace('/\[url=(.*?)\](.*?)\[\/url\]/su', '', $text);
-        $text = preg_replace('/\[img=(.*?)\](.*?)\[\/img\]/su', '', $text);
+        // Every tag of a link, an image or an e-mail address, in any case and also without a value ([img]http://93.184.216.34/a[/img],
+        // [URL=...]): only [url=...] and [img=...] in lower case went, and the pattern below finds no address of an IP or of a
+        // domain in other letters, so those links and images were posted. Then every address with a scheme.
+        $text = self::removeLinkTags((string) $text);
+        $text = (string) preg_replace('#(?:https?|ftp)://\S+#iu', '', $text);
 
-        // When the bbcode urls and images are removed just remove the others links
-        $text = preg_replace('/(https?:\/\/)?([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w \.-]*)(#?[\w \.-]*)(\??[\w \.-]*)(\=?[\w \.-]*)/i', '', $text);
+        // Once more: what was around a tag can be a tag now.
+        $text = self::removeLinkTags($text);
+
+        // When the bbcode urls and images are removed just remove the others links. An address without a scheme is looked for at the
+        // start of a run of its characters only: it is found there, or nowhere in the run (a long run was read again from each letter).
+        $text = (string) preg_replace('/(https?:\/\/|(?<![\da-z\.-]))([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w \.-]*)(#?[\w \.-]*)(\??[\w \.-]*)(\=?[\w \.-]*)/i', '', $text);
 
         $this->app->enqueueMessage(Text::_('COM_KUNENA_POST_SAVED_WITHOUT_LINKS_AND_IMAGES'), 'success');
 
         return $text;
+    }
+
+    /**
+     * Take the tags [url], [img] and [email] out of a text, from the opening tag to the first closing tag of its name. The text is read
+     * once: an expression read the rest of it again for each tag which is never closed, and a post of such tags kept the server busy.
+     *
+     * @param   string  $text  The text.
+     *
+     * @return  string  Empty when the text is not UTF-8.
+     *
+     * @since   Kunena 7.1.4
+     */
+    private static function removeLinkTags(string $text): string
+    {
+        if (preg_match_all('/\[(url|img|email)\b|\[\/(url|img|email)\s*+\]/iu', $text, $tags, PREG_OFFSET_CAPTURE | PREG_SET_ORDER) === false) {
+            return '';
+        }
+
+        // The closing tags of each name (place, end), the last one first: the ones which are behind are taken off the end.
+        $closing = ['url' => [], 'img' => [], 'email' => []];
+
+        foreach (array_reverse($tags) as $tag) {
+            if (isset($tag[2])) {
+                $closing[strtolower($tag[2][0])][] = [$tag[0][1], $tag[0][1] + \strlen($tag[0][0])];
+            }
+        }
+
+        $kept    = '';
+        $from    = 0;
+        $bracket = -1;
+
+        foreach ($tags as $tag) {
+            $start = $tag[0][1];
+
+            if (isset($tag[2]) || $start < $from) {
+                continue;
+            }
+
+            // The end of the opening tag.
+            if ($bracket < $start) {
+                $bracket = strpos($text, ']', $start);
+
+                if ($bracket === false) {
+                    break;
+                }
+            }
+
+            $name = strtolower($tag[1][0]);
+
+            while ($closing[$name] && end($closing[$name])[0] <= $bracket) {
+                array_pop($closing[$name]);
+            }
+
+            if ($closing[$name]) {
+                $kept .= substr($text, $from, $start - $from);
+                $from  = end($closing[$name])[1];
+            }
+        }
+
+        return $kept . substr($text, $from);
     }
 
     /**
@@ -1372,47 +1493,46 @@ class TopicController extends KunenaController
             return true;
         }
 
-        preg_match_all('/<div class=\"kunena_ebay_widget\"(.*?)>(.*?)<\/div>/s', $text, $ebay_matches);
+        // The links of the eBay and X widgets are not counted: the widgets are left out of the text. One widget skipped the whole
+        // count, so a post with a widget could have any number of links.
+        $text = (string) preg_replace(['/<div class=\"kunena_ebay_widget\"(.*?)>(.*?)<\/div>/s', '/<div id=\"kunena_x_widget\"(.*?)>(.*?)<\/div>/s'], '', (string) $text);
+        $read = preg_last_error() === PREG_NO_ERROR;
 
-        $ignore = false;
+        // The text is the HTML of the message, or its plain text (without images) where a link is "text (url)". The links of the
+        // HTML are counted when it has some: a "(domain.tld)" in the text of a post with an image counted that one instead of
+        // all its links.
+        if (preg_match('/<a\s[^>]*href=/i', $text)) {
+            $found = preg_match_all("/<a\s[^>]*href=\"([^\"]*)\"[^>]*>(.*)<\/a>/siU", $text, $matches);
+        } else {
+            // No part can match in two ways: a text as (1.11//////// was tried in so many ways that a small post kept the server busy.
+            // The address goes to the bracket which ends it, or to one in it without its partner.
+            $found = preg_match_all(
+                '@\(((?:https?://)?[-\w]++(?:\.++[-\w]++)++(?::\d++)?(?:[/?\#][^\s()]*+(?:\([^\s()]*+\)[^\s()]*+)*+(?:(?=[()])|(?<=\)))|(?=\))))@',
+                $text,
+                $matches
+            );
+        }
 
-        foreach ($ebay_matches as $match) {
-            if (!empty($match)) {
-                $ignore = true;
+        // The links of a text which the expressions can not read are not counted: such a post is refused, not posted with any number.
+        if (!$read || $found === false) {
+            return (bool) $topic->isAuthorised('approve');
+        }
+
+        $countlink = \count($matches[0]);
+
+        // Ignore internal links
+        foreach ($matches[1] as $link) {
+            $uri  = Uri::getInstance($link);
+            $host = $uri->getHost();
+
+            // The cms will catch most of these well
+            if (empty($host) || Uri::isInternal($link)) {
+                $countlink--;
             }
         }
 
-        preg_match_all('/<div id=\"kunena_x_widget\"(.*?)>(.*?)<\/div>/s', $text, $x_social_matches);
-
-        foreach ($x_social_matches as $match) {
-            if (!empty($match)) {
-                $ignore = true;
-            }
-        }
-
-        if (!$ignore) {
-            preg_match_all('@\(((https?://)?([-\\w]+\\.[-\\w\\.]+)+\\w(:\\d+)?(/([-\\w/_\\.]*(\\?\\S+)?)?)*)\)@', $text, $matches);
-
-            if (empty($matches[0])) {
-                preg_match_all("/<a\s[^>]*href=\"([^\"]*)\"[^>]*>(.*)<\/a>/siU", $text, $matches);
-            }
-
-            $countlink = \count($matches[0]);
-
-            // Ignore internal links
-            foreach ($matches[1] as $link) {
-                $uri  = Uri::getInstance($link);
-                $host = $uri->getHost();
-
-                // The cms will catch most of these well
-                if (empty($host) || Uri::isInternal($link)) {
-                    $countlink--;
-                }
-            }
-
-            if (!$topic->isAuthorised('approve') && $countlink >= $this->config->maxLinks + 1) {
-                return false;
-            }
+        if (!$topic->isAuthorised('approve') && $countlink >= (int) $this->config->maxLinks + 1) {
+            return false;
         }
 
         return true;
@@ -1534,6 +1654,9 @@ class TopicController extends KunenaController
 
         try {
             $message->tryAuthorise('edit');
+
+            // As in post(): before the text is parsed.
+            KunenaMessage::checkLength($fields['message'], \strlen((string) $message->message));
         } catch (Exception $e) {
             $this->app->setUserState('com_kunena.postfields', $fields);
             $this->app->enqueueMessage($e->getMessage(), 'error');
@@ -1547,6 +1670,10 @@ class TopicController extends KunenaController
 
         // Update message contents
         $message->edit($fields);
+
+        // The author of the message started the topic. Before the message becomes anonymous: its author is then 0, as the author of
+        // the topic of a guest is.
+        $startedTopic = (int) $message->userid > 0 && (int) $topic->first_post_userid === (int) $message->userid;
 
         // If requested: Make message to be anonymous
         if ($fields['anonymous'] && $message->getCategory()->allowAnonymous) {
@@ -1610,7 +1737,7 @@ class TopicController extends KunenaController
         }
 
         // Check if we are editing first post and update topic if we are!
-        if ($topic->first_post_id == $message->id || $this->config->allowChangeSubject && $topic->first_post_userid == $message->userid || $this->me->isModerator()) {
+        if ($topic->first_post_id == $message->id || $this->config->allowChangeSubject && $startedTopic || $this->me->isModerator()) {
             $topic->subject = $fields['subject'];
         }
 
@@ -1626,7 +1753,8 @@ class TopicController extends KunenaController
         }
 
         // If user removed all the text and message doesn't contain images or objects, delete the message instead.
-        $text = KunenaParser::parseBBCode($message->message);
+        $html = KunenaParser::parseBBCode($message->message);
+        $text = $html;
 
         if (!preg_match('!(<img |<object |<iframe )!', $text)) {
             $text = trim(OutputFilter::cleanText($text));
@@ -1660,7 +1788,9 @@ class TopicController extends KunenaController
             }
         }
 
-        $maxlinks = $this->checkMaxLinks($text, $topic);
+        // In the HTML: the plain text leaves out the address of a link with formatted text ([url=...][b]...[/b][/url]), and any number
+        // of such links passed.
+        $maxlinks = $this->checkMaxLinks($html, $topic);
 
         if (!$maxlinks) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_TOPIC_SPAM_LINK_PROTECTION'), 'error');
@@ -2671,6 +2801,21 @@ class TopicController extends KunenaController
             return; // -- abort
         }
 
+        // The moderator may write in the target, or moderates it: else the move puts posts where he may not write (a locked
+        // category, a topic which he may not answer in a category which he does not moderate).
+        if ($target instanceof KunenaTopic) {
+            $allowed = $target->isAuthorised('reply') || $target->getCategory()->isAuthorised('moderate');
+        } else {
+            $allowed = $target->isAuthorised('topic.create') || $target->isAuthorised('moderate');
+        }
+
+        if (!$allowed) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_NO_ACCESS'), 'error');
+            $this->setRedirect($redirect);
+
+            return; // -- abort
+        }
+
         $changesubject  = $this->app->getInput()->getBool('changesubject', false);
         $subject        = $this->app->getInput()->getString('subject', '');
         $shadow         = $this->app->getInput()->getBool('shadow', false);
@@ -2748,7 +2893,8 @@ class TopicController extends KunenaController
             return;
         }
 
-        if (!$this->me->exists() || $this->config->reportMsg == 0) {
+        // A banned user may read, not write: a report is a topic or an e-mail for every moderator.
+        if (!$this->me->exists() || $this->me->isBanned() || $this->config->reportMsg == 0) {
             // Deny access if report feature has been disabled or user is guest
             $this->app->enqueueMessage(Text::_('COM_KUNENA_NO_ACCESS'), 'warning');
             $this->setRedirectBack();
@@ -2792,6 +2938,14 @@ class TopicController extends KunenaController
             return; // -- abort
         }
 
+        // Not his own post when "User can send own report" is off (moderators may), as the button: only the button followed it.
+        if (!$this->config->userReport && (int) $message->userid === (int) $this->me->userid && !$this->me->isModerator($topic->getCategory())) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_NO_ACCESS'), 'warning');
+            $this->setRedirectBack();
+
+            return;
+        }
+
         $reason = $this->app->getInput()->getString('reason');
         $text   = $this->app->getInput()->getString('text');
 
@@ -2815,7 +2969,7 @@ class TopicController extends KunenaController
             $emailToList = $acl->getSubscribers($topic->category_id, $topic->id, false, true, false);
 
             if (!empty($emailToList)) {
-                $mailnamesender = !empty($this->config->emailSenderName) ? MailHelper::cleanAddress($this->config->emailSenderName) : MailHelper::cleanAddress($this->config->boardTitle . ': ' . $this->me->getName());
+                $mailnamesender = !empty($this->config->emailSenderName) ? MailHelper::cleanAddress($this->config->emailSenderName) : MailHelper::cleanAddress($this->config->boardTitle . ': ' . $this->me->getName('', false));
                 $mailsubject    = "[" . $this->config->boardTitle . " " . Text::_('COM_KUNENA_FORUM') . "] " . Text::_('COM_KUNENA_REPORT_MSG') . ": ";
 
                 if ($reason) {
@@ -2824,7 +2978,7 @@ class TopicController extends KunenaController
                     $mailsubject .= $topic->subject;
                 }
 
-                $msglink = Uri::getInstance()->toString(['scheme', 'host', 'port']) . $target->getPermaUrl(null, false);
+                $msglink = KunenaRoute::siteHost() . $target->getPermaUrl(null, false);
 
                 $mail = Factory::getContainer()->get(MailerFactoryInterface::class)->createMailer();
                 $mail->setSender([$this->config->email, $mailnamesender]);

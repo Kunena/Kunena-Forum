@@ -346,6 +346,10 @@ class KunenaUserSocials
             if (!\is_object($this->$key ?? null)) {
                 $default->value = \is_string($this->$key ?? null) ? $this->$key : '';
                 $this->$key     = $default;
+            } elseif (!empty($this->$key->nourl) && ($this->$key->url ?? '') === '##VALUE##' && !$default->nourl) {
+                // Stored before this network had a link to the profile (Weibo, Qzone). An address which was changed stays.
+                $this->$key->url   = $default->url;
+                $this->$key->nourl = $default->nourl;
             }
         }
     }
@@ -758,7 +762,16 @@ JSON;
         $value  = trim($value);
         $parsed = parse_url($value);
         $path   = ltrim(\is_array($parsed) && isset($parsed['path']) ? $parsed['path'] : $value, '/');
-        $href   = str_replace('##VALUE##', $path, $template);
+
+        // A value in the host of the address (https://##VALUE##.blogspot.com/) is a name of the host only: letters, digits and -.
+        // Else the profile chose the website of the link (evil.example/x?.blogspot.com is a link to evil.example).
+        $at = strpos($template, '##VALUE##');
+
+        if ($at !== false && preg_match('#^(?:[a-z][a-z0-9+.-]*:)?//[^/?\#]*$#i', substr($template, 0, $at))) {
+            $path = (string) preg_replace('/[^a-z0-9-]/i', '', $path);
+        }
+
+        $href = str_replace('##VALUE##', $path, $template);
 
         return $href !== '' && self::isSafeUrl($href) ? $href : null;
     }

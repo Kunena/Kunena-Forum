@@ -18,6 +18,7 @@ namespace Kunena\Forum\Site\Controller\User\Edit\Settings;
 use Exception;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
+use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Site\Controller\User\Edit\UserEditDisplay;
 use StdClass;
 
@@ -91,6 +92,9 @@ class UserEditSettingsDisplay extends UserEditDisplay
         
         $this->settings[] = $item;
         
+        // The texts of the choices are in the language file of the views, which is not loaded yet on this page.
+        KunenaFactory::loadLanguage('com_kunena.views');
+
         $item             = new StdClass();
         $item->name       = 'displayagebirthdate';
         $item->label      = Text::_('COM_KUNENA_USER_DISPLAY_AGE_BIRTHDATE');
@@ -190,7 +194,7 @@ class UserEditSettingsDisplay extends UserEditDisplay
      */
     protected function escape($string)
     {
-        return htmlentities($string, ENT_COMPAT, 'UTF-8');
+        return htmlentities((string) $string, ENT_COMPAT, 'UTF-8');
     }
 
     /**

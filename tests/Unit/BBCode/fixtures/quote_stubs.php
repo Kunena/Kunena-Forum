@@ -13,6 +13,15 @@
 namespace Joomla\CMS\Uri {
     class Uri
     {
+        public function __construct($uri = null)
+        {
+        }
+
+        public static function root($pathonly = false)
+        {
+            return 'https://forum.example/';
+        }
+
         public static function getInstance($uri = null)
         {
             return new self();

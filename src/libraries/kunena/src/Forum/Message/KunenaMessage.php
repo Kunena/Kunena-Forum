@@ -47,6 +47,7 @@ use Kunena\Forum\Libraries\Forum\Message\Thankyou\KunenaMessageThankyouHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Forum\Topic\User\Read\KunenaTopicUserReadHelper;
+use Kunena\Forum\Libraries\Html\KunenaGuestMedia;
 use Kunena\Forum\Libraries\Html\KunenaParser;
 use Kunena\Forum\Libraries\Layout\KunenaLayout;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
@@ -54,6 +55,7 @@ use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaGuestName;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use StdClass;
+use UnexpectedValueException;
 
 /**
  * Class \Kunena\Forum\Libraries\Forum\Message\Message
@@ -82,6 +84,14 @@ use StdClass;
  */
 class KunenaMessage extends KunenaDatabaseObject
 {
+    /**
+     * The most bytes of the text of a message. In bytes, not in characters: the lists, the pages of a topic and the API load the
+     * whole texts of many messages, and the memory of PHP is what they run out of.
+     *
+     * @since   Kunena 7.1.4
+     */
+    public const MAX_LENGTH = 65535;
+
     /**
      * @var     array
      * @since   Kunena 6.0
@@ -563,9 +573,9 @@ class KunenaMessage extends KunenaDatabaseObject
                 $userfromparentname = 'anonymous';
             }
 
-            $find             = ['/\[confidential\](.*?)\[\/confidential\]/su'];
-            $replace          = '';
-            $text             = preg_replace($find, $replace, $this->message);
+            // The text which the page hides from the one who replies: the tags in any case, a block in a block, [hide] for a guest.
+            $text             = KunenaParser::removeBlocks((string) $this->message, KunenaUserHelper::getMyself()->exists() ? ['confidential', 'private'] : ['confidential', 'private', 'hide']);
+            $text             = KunenaUserHelper::getMyself()->exists() ? $text : KunenaGuestMedia::remove($text);
             $message->message = "[quote=\"{$userfromparentname} post={$this->id} userid={$useridfromparent}\"]" . $text . "[/quote]";
         } else {
             if (\is_array($safefields)) {
@@ -611,7 +621,7 @@ class KunenaMessage extends KunenaDatabaseObject
         list($emailToList, $once, $sentusers) = $this->gatherNotificationData();        
         
         if (!$url) {
-            $url = Uri::getInstance()->toString(['scheme', 'host', 'port']) . $this->getPermaUrl();
+            $url = KunenaRoute::siteHost() . $this->getPermaUrl();
         }
         
         $topic = $this->getTopic();
@@ -644,6 +654,43 @@ class KunenaMessage extends KunenaDatabaseObject
         return true;
     }
     
+    /**
+     * May the user still get the e-mail about this message? He was on the list when the message was posted.
+     *
+     * @param   KunenaUser  $user       The user of the list
+     * @param   bool        $moderates  He is on the list as a moderator or an administrator
+     *
+     * @return  boolean
+     *
+     * @throws  Exception
+     * @since   Kunena 7.1.3
+     */
+    protected function mayGetNotification(KunenaUser $user, bool $moderates): bool
+    {
+        // An account without a profile of the forum (who never opened it) does not "exist" for Kunena, but it has a name.
+        $hasProfile = $user->exists();
+
+        if ((!$hasProfile && (string) $user->username === '') || $user->blocked) {
+            return false;
+        }
+
+        $hold = max((int) $this->hold, (int) $this->getTopic()->hold);
+
+        // Without a profile nobody is a moderator for Kunena: a message which waits for approval is refused to him here.
+        if (($hasProfile || !$hold) && KunenaAccess::getInstance()->hasAccessType((string) $this->getCategory()->accesstype)) {
+            return $this->isAuthorised('read', $user);
+        }
+
+        // Nobody knows the rights of this category here (the integration of another component, which the console does not load): the
+        // list, made when the message was posted, counts. Only a deleted message is not sent, and a message which waits for approval
+        // goes to the moderators only.
+        if ($hold > 1) {
+            return false;
+        }
+
+        return !$hold || ($hasProfile ? $user->isModerator($this->getCategory()) : $moderates);
+    }
+
     /**
      * Gather necessary data to be able to send the notification mail
      *
@@ -768,7 +815,18 @@ class KunenaMessage extends KunenaDatabaseObject
                 ) {
                     continue;
                 }
-                
+
+                // The queue is sent later than the message was posted: a message which was deleted or moved to a category which the
+                // user may not read in the meantime is not for him any more (the e-mail gives its text). Nor for an account which was
+                // deleted or blocked since: the lists of the queue leave out the blocked accounts the same way.
+                if (!empty($emailTo->id) && !$this->mayGetNotification(KunenaUserHelper::get((int) $emailTo->id), !empty($emailTo->moderator) || !empty($emailTo->admin))) {
+                    if ($onRecipientSent !== null) {
+                        $onRecipientSent($recipientIndex);
+                    }
+
+                    continue;
+                }
+
                 // Determine subscription type (1 = subscriber, 0 = moderator/admin).
                 $subscriptionType = $emailTo->subscription ? 1 : 0;
                 
@@ -900,7 +958,7 @@ class KunenaMessage extends KunenaDatabaseObject
         }
 
         if (!$url) {
-            $url = Uri::getInstance()->toString(['scheme', 'host', 'port']) . $this->getPermaUrl();
+            $url = KunenaRoute::siteHost() . $this->getPermaUrl();
         }
 
         // Get all subscribers, moderators and admins who should get the email.
@@ -1714,12 +1772,17 @@ class KunenaMessage extends KunenaDatabaseObject
     {
         $me = KunenaUserHelper::getMyself();
 
+        // Every guest has the user id 0, so the uploads of a guest are known by the session.
+        $guestUploads = $me->exists() ? [] : (array) Factory::getApplication()->getUserState('com_kunena.guest_uploads', []);
+
         // 'none' skips the authorisation of the attachments, so the ids from the request are checked here: an attachment
         // may be added when it already belongs to this message, or when it is the user's own (or the user is a moderator).
         // Without this, the pending upload of somebody else could be taken over by guessing its id.
         foreach ($this->getAttachments($ids, 'none') as $id => $attachment) {
             $ofThisMessage = $this->id && $attachment->mesid == $this->id;
-            $mayAdd        = $me->exists() && ($attachment->userid == $me->userid || $me->isModerator($this->getCategory()));
+            $mayAdd        = $me->exists()
+                ? $attachment->userid == $me->userid || $me->isModerator($this->getCategory())
+                : !$attachment->mesid && \in_array((int) $attachment->id, $guestUploads, true);
 
             if ($ofThisMessage || $mayAdd) {
                 $this->_attachments_add[$id] = $attachment;
@@ -1840,6 +1903,27 @@ class KunenaMessage extends KunenaDatabaseObject
         $this->_db->setQuery($query, 0, 1);
 
         return (bool) $this->_db->loadResult();
+    }
+
+    /**
+     * Refuses a text which is longer than a message may be. A message which was longer before there was a maximum can still be
+     * saved, when its text does not grow: a moderator approves it or moves it to the trash, and its author makes it shorter.
+     *
+     * @param   string  $text   The text of the message (BBCode).
+     * @param   int     $saved  The number of bytes of the text which the message has already (0: a new message).
+     *
+     * @return  void
+     *
+     * @throws  UnexpectedValueException  400, the text is too long.
+     * @since   Kunena 7.1.4
+     */
+    public static function checkLength(string $text, int $saved = 0): void
+    {
+        $length = \strlen(trim($text));
+
+        if ($length > max(self::MAX_LENGTH, $saved)) {
+            throw new UnexpectedValueException(Text::sprintf('COM_KUNENA_LIB_TABLE_MESSAGES_ERROR_TOO_LONG', $length, self::MAX_LENGTH), 400);
+        }
     }
 
     /**

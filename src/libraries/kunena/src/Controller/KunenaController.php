@@ -170,6 +170,15 @@ class KunenaController extends BaseController
     }
 
     /**
+     * Tasks which change the forum, refused in read-only mode: their buttons are hidden then, the task itself has to refuse too.
+     * In lower case; the opt-outs (unsubscribe, unfavorite) stay.
+     *
+     * @var     string[]
+     * @since   Kunena 7.1.4
+     */
+    protected array $readOnlyRefusedTasks = [];
+
+    /**
      * Calls a task and creates HTML or JSON response from it.
      *
      * If response is in HTML, we just redirect and enqueue message if there's an exception.
@@ -205,6 +214,10 @@ class KunenaController extends BaseController
             $task = 'display';
         }
 
+        // The name of the task which is run: "topic.post" runs post (see executeTask()).
+        $dot  = strpos((string) $task, '.');
+        $name = strtolower($dot ? substr((string) $task, $dot + 1) : (string) $task);
+
         $app          = Factory::getApplication();
         $this->format = $this->input->getWord('format', 'html');
 
@@ -220,6 +233,12 @@ class KunenaController extends BaseController
                 // If forum is for registered users only, prevent guests from accessing tasks.
                 if ($this->config->regOnly && !$this->me->exists()) {
                     throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_LOGIN_NOTIFICATION'), 403);
+                }
+
+                if ($this->config->readOnly && \in_array($name, $this->readOnlyRefusedTasks, true)) {
+                    KunenaFactory::loadLanguage('com_kunena.views');
+
+                    throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_WARNING_READONLY'), 403);
                 }
             }
 

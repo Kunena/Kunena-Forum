@@ -617,9 +617,16 @@ jQuery(document).ready(function ($) {
             return false;
         }
 
-        // In backend every logged in user has global admin rights (for now)
+        // In the backend, the user who may manage Kunena (the right "Access Administration Interface" of the component) administers
+        // the whole forum. It was every user of the backend: Joomla asks that right to open the pages of Kunena, but the library
+        // also runs on other pages of the backend (the quick icons of the dashboard, a module, another extension), for users who
+        // have not that right.
         if (Factory::getApplication()->isClient('administrator') && $user->userid == KunenaUserHelper::getMyself()->userid) {
-            return true;
+            $identity = Factory::getApplication()->getIdentity();
+
+            if ($identity && $identity->authorise('core.manage', 'com_kunena')) {
+                return true;
+            }
         }
 
         // Is user a global administrator?
@@ -633,6 +640,21 @@ jQuery(document).ready(function ($) {
         }
 
         return false;
+    }
+
+    /**
+     * Is there an integration which knows who may read the categories of an access type? On the console the integration of
+     * JomSocial gives no access type: nobody seems to have the right to read its categories there.
+     *
+     * @param   string  $type  The access type of a category (joomla.level, joomla.group, ...)
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 7.1.3
+     */
+    public function hasAccessType(string $type): bool
+    {
+        return !empty($this->accesstypes[$type]);
     }
 
     /**
@@ -780,6 +802,17 @@ jQuery(document).ready(function ($) {
             }
 
             $subsList = array_diff($allow, $deny);
+
+            // An unpublished category, or a category in an unpublished section or category, is hidden from the members (see
+            // getAllowedCategories()): the access of the category does not say it, and its subscribers got the notifications.
+            // Its moderators and administrators are added below.
+            for ($parent = $category, $depth = 0; $subsList && $parent && $parent->exists() && $depth < 100; $depth++) {
+                if ((int) $parent->published !== 1) {
+                    $subsList = [];
+                }
+
+                $parent = $parent->parentid ? KunenaCategoryHelper::get($parent->parentid) : null;
+            }
 
             // Category administrators and moderators override ACL
             $subsList += array_intersect_key($adminlist, array_flip($subscribers));

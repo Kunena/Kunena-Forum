@@ -123,7 +123,7 @@ class CategoryIndexDisplay extends KunenaControllerDisplay
                         $getid = $menu->getItem(KunenaRoute::getItemID("index.php?option=com_kunena&view=category&layout=list"));
                     }
 
-                    $itemid = $getid->id;
+                    $itemid = $getid?->id;
                 }
 
                 if(!$itemid) {

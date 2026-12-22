@@ -688,7 +688,8 @@ class KunenaUser
             return $name;
         }
 
-        return $profile->getProfileName($this, $visitorname);
+        // The profile escapes the name only when asked: without $escape it escaped the name as text too (e-mails, feeds).
+        return $profile->getProfileName($this, $visitorname, $escape);
     }
 
     /**
@@ -882,11 +883,12 @@ class KunenaUser
             return false;
         }
 
+        // The username or the real name as HTML, as getName() gives it to getLink(): it went into the link as it was stored.
         if (!$name) {
             if ($optional_username == 1) {
-                $name = $this->username;
+                $name = $this->escape((string) $this->username);
             } elseif ($optional_username == 2) {
-                $name = $this->name;
+                $name = $this->escape((string) $this->name);
             }
         }
 
@@ -1632,7 +1634,7 @@ class KunenaUser
                 $location        = JPATH_SITE . '/media/kunena/ranks/' . $rank->rankImage;
                 $imageProperties = Image::getImageFileProperties($location);
 
-                return '<img loading=lazy src="' . $url . '" height="' . $imageProperties->height . '" width="' . $imageProperties->width . '" alt="' . Text::_($rank->rankTitle) . '" />';
+                return '<img loading=lazy src="' . htmlspecialchars((string) $url, ENT_QUOTES, 'UTF-8') . '" height="' . $imageProperties->height . '" width="' . $imageProperties->width . '" alt="' . htmlspecialchars(Text::_($rank->rankTitle), ENT_QUOTES, 'UTF-8') . '" />';
             }
 
             if ($this->_config->rankImages == 2) {
@@ -1644,7 +1646,7 @@ class KunenaUser
                 $location        = JPATH_SITE . '/media/kunena/ranks/' . $rank->rankImage;
                 $imageProperties = Image::getImageFileProperties($location);
 
-                return '<img loading=lazy src="' . $url . '" height="' . $imageProperties->height . '" width="' . $imageProperties->width . '" alt="' . Text::_($rank->rankTitle) . '" /><br>
+                return '<img loading=lazy src="' . htmlspecialchars((string) $url, ENT_QUOTES, 'UTF-8') . '" height="' . $imageProperties->height . '" width="' . $imageProperties->width . '" alt="' . htmlspecialchars(Text::_($rank->rankTitle), ENT_QUOTES, 'UTF-8') . '" /><br>
 				<span class="ranksusergroups">' . self::getUserGroup($this->userid) . '</span>';
             }
 
@@ -2002,7 +2004,7 @@ class KunenaUser
 				 if (empty($this->email)) {
         			return '';
     		}
-                return '<a href="mailto:' . $this->email . '" data-bs-toggle="tooltip" data-placement="right" title="' . $this->escape($this->email) . '">' . KunenaIcons::email() . '</a>';
+                return '<a href="mailto:' . $this->escape($this->email) . '" data-bs-toggle="tooltip" data-placement="right" title="' . $this->escape($this->email) . '">' . KunenaIcons::email() . '</a>';
                 break;
             case 'profile':
                 if (!$this->userid) {

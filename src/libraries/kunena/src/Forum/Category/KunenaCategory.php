@@ -800,9 +800,10 @@ class KunenaCategory extends KunenaDatabaseObject
     public function isAuthorised($action = 'read', ?KunenaUser $user = null): bool
     {
         if (KunenaFactory::getConfig()->readOnly) {
-            // Special case to ignore authorisation.
-            if ($action != 'topic.read' && $action != 'read') {
-                return true;
+            // Nothing changes in read-only mode. The rights of a moderator and of an administrator of the category stay what they are:
+            // they also decide what somebody may see, and an administrator manages the categories in the backend.
+            if (!\in_array($action, ['topic.read', 'read', 'moderate', 'admin'], true)) {
+                return false;
             }
         }
 
@@ -903,11 +904,9 @@ class KunenaCategory extends KunenaDatabaseObject
      */
     protected function authoriseRead(KunenaUser $user)
     {
-        static $catids = false;
-
-        if ($catids === false) {
-            $catids = KunenaAccess::getInstance()->getAllowedCategories($user);
-        }
+        // The categories are those of this user: the ones of the first user who was asked for counted for all the users after him
+        // (the subscribers of a notification).
+        $catids = KunenaAccess::getInstance()->getAllowedCategories($user);
 
         // Checks if user can read category
         if (!$this->exists()) {
@@ -962,9 +961,9 @@ class KunenaCategory extends KunenaDatabaseObject
             $params = '&catid=' . (int) $this->id;
 
             if (Factory::getContainer()->get(SiteApplication::class)->get('sef_suffix')) {
-                return KunenaRoute::_("/index.php?option=com_kunena&view=rss{$params}") . '?format=feed&type=rss';
+                return KunenaRoute::_("index.php?option=com_kunena&view=category&format=feed&layout=feed{$params}") . '?format=feed&type=rss';
             } else {
-                return KunenaRoute::_("index.php?option=com_kunena&view=rss{$params}?format=feed&type=rss", $xhtml);
+                return KunenaRoute::_("index.php?option=com_kunena&view=category&format=feed&type=rss&layout=feed{$params}", $xhtml);
             }
         }
 
@@ -1494,6 +1493,11 @@ class KunenaCategory extends KunenaDatabaseObject
     public function check(): bool
     {
         $this->alias = trim($this->alias);
+
+        // The iconset is the name of a folder of the topic icons.
+        if (empty($this->iconset) || preg_match('/^[\w\-]+$/D', (string) $this->iconset) !== 1) {
+            $this->iconset = 'default';
+        }
 
         if (empty($this->alias)) {
             $this->alias = $this->name;

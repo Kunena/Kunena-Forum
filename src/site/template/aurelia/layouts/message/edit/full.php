@@ -100,7 +100,7 @@ if ($me->canDoCaptcha() && KunenaConfig::getInstance()->quickReply) {
                 <label for="kanonymous<?php echo \intval($message->id); ?>">
                     <?php echo Text::_('COM_KUNENA_GEN_SUBJECT'); ?>:
                 </label>
-                <input type="text" id="subject" name="subject" class="form-control" maxlength="<?php echo $template->params->get('SubjectLengthMessage'); ?>" <?php
+                <input type="text" id="subject" name="subject" class="form-control" maxlength="<?php echo (int) $template->params->get('SubjectLengthMessage') ?: ''; ?>" <?php
                                                                                                                                                                 if (!$config->allowChangeSubject && !$me->isModerator()) :
                                                                                                                                                                 ?>disabled<?php
                                                                                                                                                                         endif; ?> value="<?php echo $message->displayField('subject'); ?>" />
@@ -160,6 +160,6 @@ if ($me->canDoCaptcha() && KunenaConfig::getInstance()->quickReply) {
             <input type="reset" name="reset" class="btn btn-outline-primary border" value="<?php echo ' ' . Text::_('COM_KUNENA_CANCEL') . ' '; ?>" data-bs-toggle="tooltip" title="<?php echo Text::_('COM_KUNENA_EDITOR_HELPLINE_CANCEL'); ?>" data-bs-dismiss="modal" aria-hidden="true" />
         </div>
         <input type="hidden" id="kurl_emojis" name="kurl_emojis" value="<?php echo KunenaRoute::_('index.php?option=com_kunena&view=topic&layout=listemoji&format=raw') ?>" />
-        <input type="hidden" id="kemojis_allowed" name="kemojis_allowed" value="<?php echo $template->params->get('disableEmoticons', '0'); ?>" />
+        <input type="hidden" id="kemojis_allowed" name="kemojis_allowed" value="<?php echo (int) $template->params->get('disableEmoticons', '0'); ?>" />
     </form>
 </div>

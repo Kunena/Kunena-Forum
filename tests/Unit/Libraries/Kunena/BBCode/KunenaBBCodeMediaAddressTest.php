@@ -128,4 +128,34 @@ class KunenaBBCodeMediaAddressTest extends UnitTestCase
             $this->assertStringContainsString('href="' . $url . '"', $html);
         }
     }
+
+    public static function tweets(): array
+    {
+        return [
+            'an address of X'          => ['https://x.com/joe/status/1850000000000000000', '1850000000000000000'],
+            'an address of Twitter'    => ['https://twitter.com/joe/status/585000000000000000?s=20', '585000000000000000'],
+            'the address on a phone'   => ['https://mobile.twitter.com/joe/status/585000000000000000', '585000000000000000'],
+            'the number'               => ['585000000000000000', '585000000000000000'],
+        ];
+    }
+
+    /**
+     * The tag [tweet] with the address of the tweet, as it is copied from the browser, showed nothing.
+     */
+    #[DataProvider('tweets')]
+    public function testTheAddressOfATweet(string $content, string $id): void
+    {
+        $parser                      = $this->parser();
+        $parser->parent->forceMinimal = true;
+
+        $this->assertStringContainsString('/status/' . $id . '"', (string) $this->library()->DoTweet($parser, BBCode::BBCODE_OUTPUT, 'tweet', null, [], $content));
+    }
+
+    public function testAnotherTextInATweetIsNotLost(): void
+    {
+        $show = fn (string $content): string => (string) $this->library()->DoTweet($this->parser(), BBCode::BBCODE_OUTPUT, 'tweet', null, [], $content);
+
+        $this->assertStringContainsString('href="https://example.org/status/12"', $show('https://example.org/status/12'));
+        $this->assertSame('not a tweet', $show('not a tweet'));
+    }
 }

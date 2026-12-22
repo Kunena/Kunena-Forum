@@ -257,12 +257,18 @@ trait BBCodeMediaTrait
             return false;
         }
 
-        $tweetid = trim($content);
+        $tweetid = trim(strip_tags((string) $content));
+
+        // The address of the tweet, as it is copied from the browser: the tag took the number only and showed nothing.
+        if (preg_match('#^https?://(?:www\.|mobile\.)?(?:x|twitter)\.com/(?:\w+|i/web)/status/(\d+)(?:[/?\#]|$)#iD', $tweetid, $match)) {
+            $tweetid = $match[1];
+        }
 
         // A tweet id only contains digits; is_numeric() would also accept "1e5", "1.5" or " 12". The ids of X have 19 digits since
         // 2022 (a limit of 18 refused every new tweet): any id which is an integer of PHP, as the cache and the task take it.
         if (!ctype_digit($tweetid) || (string) (int) $tweetid !== $tweetid) {
-            return false;
+            // Another text: as a link or as it is, the post lost it.
+            return self::minimalLink((string) $content);
         }
 
         // Display tag in activity streams etc..

@@ -186,3 +186,5 @@ ALTER TABLE `#__kunena_messages` ADD INDEX `thread_hold_time` (`thread`, `hold`,
 ALTER TABLE `#__kunena_messages` DROP INDEX `thread`;
 -- The recipients of a queued notification (a text holds 64 KB, about 530 recipients): the notification of a topic with more subscribers was not queued, nobody got it and the author got an error.
 ALTER TABLE `#__kunena_notifications_mailsqueue` MODIFY `emailListJson` mediumtext NOT NULL, MODIFY `sentusers` mediumtext NOT NULL;
+-- The rank of a user holds the id of every rank: it ended at 127, a rank with a higher id was an error or another rank.
+ALTER TABLE `#__kunena_users` MODIFY `rank` mediumint NOT NULL default '0';

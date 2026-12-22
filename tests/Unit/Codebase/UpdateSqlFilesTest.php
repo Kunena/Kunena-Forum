@@ -124,6 +124,18 @@ class UpdateSqlFilesTest extends UnitTestCase
     }
 
     /**
+     * The rank of a user holds the id of every rank (mediumint): it was a tinyint, so a rank with an id above 127 could not be given.
+     */
+    public function testTheRankOfAUserHoldsEveryIdOfARank(): void
+    {
+        $statement = "ALTER TABLE `#__kunena_users` MODIFY `rank` mediumint NOT NULL default '0'";
+
+        $this->assertMatchesRegularExpression("/`rank`\s+mediumint\s+NOT NULL default '0'/", Files::read('src/admin/sql/install/mysql/create_tables.utf8.sql'));
+        $this->assertStringContainsString($statement . ';', Files::read(self::UPDATES . '8.0.0-DEV.sql'));
+        $this->assertStringContainsString($statement . '</query>', Files::read(self::UPGRADE));
+    }
+
+    /**
      * The icon set of a new category is "default": so says the schema, and 7.0.10 and 7.0.11 made the table so. The install of 8.0
      * had no default, so a new forum and an upgraded one had another table.
      */

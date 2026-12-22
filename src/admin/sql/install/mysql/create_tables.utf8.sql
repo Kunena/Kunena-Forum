@@ -592,7 +592,7 @@ CREATE TABLE IF NOT EXISTS `#__kunena_users`
     `location`         varchar(50)  NULL,
     `websitename`      varchar(50)  NULL,
     `websiteurl`       varchar(50)  NULL,
-    `rank`             tinyint(4)   NOT NULL default '0',
+    `rank`             mediumint    NOT NULL default '0',
     `hideEmail`        tinyint(1)   NOT NULL default '1',
     `showOnline`       tinyint(1)   NOT NULL default '1',
     `displayAgeBirthdate` tinyint(1) NOT NULL default '1',

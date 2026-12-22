@@ -176,8 +176,8 @@ test('edit: the form opens with the poll button and the anonymous box of its cat
 	const without = await edit({ html: html(2) });
 
 	assert.equal(without.editors.message.commands.polls, false);
-	assert.equal(without.byId('kanonymous').checked, true);
-	assert.equal((await edit()).byId('kanonymous').checked, false);
+	// The box is as the server gave it: a draft or a refused post in which the member had taken it off had it on again.
+	assert.equal(without.byId('kanonymous').checked, false);
 	assert.equal((await edit({ html: html(2) + '<input id="poll_exist_edit">' })).editors.message.commands.polls, true, 'a topic with a poll');
 	assert.equal((await edit({ options: { 'com_kunena.pollEditRefused': 'Has votes' } })).editors.message.commands.polls, false);
 });

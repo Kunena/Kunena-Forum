@@ -169,10 +169,6 @@
 		// The number of the last choice of a category: a late answer for an older one is not used
 		let lastChoice = 0;
 
-		if (arrayanynomousbox && Number(arrayanynomousbox[byId('postcatid')?.value]) === 1 && byId('kanonymous')) {
-			byId('kanonymous').checked = true;
-		}
-
 		/* "Recover the form" of the template: what is written in the form is kept in the browser until it is sent (form-recover.js) */
 		if (window.KunenaFormRecover !== undefined) {
 			window.KunenaFormRecover.protect(byId('postform'), { timeout: 5 });

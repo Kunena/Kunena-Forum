@@ -16,6 +16,7 @@ namespace Kunena\Forum\Libraries\Tools;
 \defined('_JEXEC') or die();
 
 use Joomla\CMS\Factory;
+use Kunena\Forum\Libraries\User\KunenaRankGroups;
 
 /**
  * The ranks (tool "Rank ladder check"): the ranks of posts which share their number of posts (only one of them is ever
@@ -153,8 +154,19 @@ class KunenaRankLadder
             return false;
         };
 
-        return self::check($ranks, $given, $exists)
-            + ['ranks' => array_column($ranks, null, 'rankId'), 'given' => $given];
+        $result = self::check($ranks, $given, $exists);
+        // The members of a group of Joomla have the rank which is linked to it: such a rank was "given to nobody".
+        $linked           = KunenaRankGroups::getLinks();
+        $result['unused'] = array_values(array_filter($result['unused'], static fn (int $id): bool => !isset($linked[$id])));
+        $groups           = [];
+
+        if ($linked) {
+            $query  = $db->createQuery()->select($db->quoteName(['id', 'title']))->from($db->quoteName('#__usergroups'))->whereIn($db->quoteName('id'), array_values($linked));
+            $titles = (array) $db->setQuery($query)->loadAssocList('id', 'title');
+            $groups = array_map(static fn (int $group): string => (string) ($titles[$group] ?? '#' . $group), $linked);
+        }
+
+        return $result + ['ranks' => array_column($ranks, null, 'rankId'), 'given' => $given, 'groups' => $groups];
     }
 
     /**

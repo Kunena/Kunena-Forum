@@ -13,6 +13,7 @@
 namespace Kunena\Tests\Unit\Libraries\Kunena\Tools;
 
 use Kunena\Forum\Libraries\Tools\KunenaRankLadder as T;
+use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 
 /**
@@ -60,5 +61,17 @@ class KunenaRankLadderTest extends UnitTestCase
         $this->assertFalse($report['noStart']);
         $this->assertSame([], $report['same']);
         $this->assertSame([], $report['images']);
+    }
+
+    /**
+     * A rank which is linked to a group of Joomla is the rank of its members, not "given to nobody". (The list needs the database: its code is
+     * read.)
+     */
+    public function testARankOfAGroupIsNotUnused(): void
+    {
+        $source = Files::read('src/libraries/kunena/src/Tools/KunenaRankLadder.php');
+
+        $this->assertStringContainsString('KunenaRankGroups::getLinks()', $source);
+        $this->assertStringContainsString("array_filter(\$result['unused'], static fn (int \$id): bool => !isset(\$linked[\$id]))", $source);
     }
 }

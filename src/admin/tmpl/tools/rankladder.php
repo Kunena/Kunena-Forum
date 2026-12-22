@@ -106,6 +106,9 @@ $same     = array_merge(...array_values($report['same']));
                     <?php else : ?>
                         <span class="kd-pill"><?php echo Text::plural('COM_KUNENA_TOOLS_RANKS_N_USERS', (int) ($report['given'][$id] ?? 0)) ?></span>
                     <?php endif ?>
+                    <?php if (isset($report['groups'][$id])) : ?>
+                        <span class="kd-pill"><span class="fa-solid fa-users" aria-hidden="true"></span> <?php echo $this->escape($report['groups'][$id]) ?></span>
+                    <?php endif ?>
                     <?php if (\in_array((int) $id, $report['images'], true)) : ?>
                         <span class="kd-pill kd-pill--warn"><?php echo Text::_('COM_KUNENA_TOOLS_RANKS_IMAGE') ?></span>
                     <?php endif ?>

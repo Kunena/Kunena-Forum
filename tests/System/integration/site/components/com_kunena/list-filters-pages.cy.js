@@ -60,4 +60,15 @@ describe('Kunena lists: the filters on the other pages', () => {
       expect(reset[0]).not.to.contain('flang');
     });
   });
+
+  it('gives the feed of the topics a description and an image', () => {
+    ['topics', 'posts'].forEach((mode) => {
+      cy.request(`${base}&view=topics&mode=${mode}&format=feed&type=rss`).then((feed) => {
+        const channel = String(feed.body).split('<item>')[0];
+
+        expect(channel, `the description (${mode})`).to.match(/<description>(?:<!\[CDATA\[)?\s*[^\s<\]]/);
+        expect(channel, `the image (${mode})`).to.match(/<image>[\s\S]*<url>https?:\/\/[^<]+media\/kunena\/core\/images\/icons\/rss\.png<\/url>/);
+      });
+    });
+  });
 });

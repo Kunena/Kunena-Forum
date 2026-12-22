@@ -112,6 +112,9 @@ class TopicsDisplay extends KunenaControllerDisplay
             $this->topics = $this->topicsModel->getTopics();
             $this->cachedItems('replies', $this->displayRecentReplies(...));
         }
+
+        // The description and the image: this runs for the controller of a page only, which the feed is not (as in the feed of a category).
+        $this->prepareDocument();
     }
 
     /**
@@ -168,7 +171,9 @@ class TopicsDisplay extends KunenaControllerDisplay
         // Create image for feed
         $image                 = new FeedImage();
         $image->title          = $this->document->getTitle();
-        $image->url            = KunenaFactory::getTemplate()->getImagePath('icons/rss.png');
+        // Addresses with the host, and the image of Kunena, as in the feed of a category (the templates have no icons/rss.png).
+        $image->url            = Uri::root() . 'media/kunena/core/images/icons/rss.png';
+        $image->link           = Uri::getInstance()->toString(['scheme', 'host', 'port']) . $this->document->link;
         $image->description    = $this->document->getDescription();
         $this->document->image = $image;
     }

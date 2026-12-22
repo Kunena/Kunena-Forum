@@ -457,13 +457,15 @@ class SearchModel extends KunenaModel
         // Accept individual words and quoted strings
         // A phrase in single quotes begins and ends at the border of a word: an apostrophe in a word (l'été, don't) opened a phrase,
         // and the words "don", "t won" and "t" were searched for instead of the two words don't and won't.
-        $splitPattern = '/[\s,]*(?<![^\s,])\'([^\']+)\'(?![^\s,])[\s,]*|[\s,]*"([^"]+)"[\s,]*|[\s,]+/u';
+        // A phrase with a minus before it (-"two words") is left out of the results as a word with one: the minus was dropped, and the phrase
+        // was looked for.
+        $splitPattern = '/[\s,]*(?<![^\s,])(-"[^"]+)"[\s,]*|[\s,]*(?<![^\s,])\'([^\']+)\'(?![^\s,])[\s,]*|[\s,]*"([^"]+)"[\s,]*|[\s,]+/u';
         // Not more text than a search needs: every word is a condition of the query (several scans of the text of every post),
         // and a request with thousands of words kept the database busy for all the visitors, without an account.
         $text        = StringHelper::substr((string) $this->getState('searchwords'), 0, self::MAX_SEARCH_LENGTH);
         $searchwords = preg_split($splitPattern, $text, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
 
-        return self::limitWords($searchwords ?: []);
+        return self::limitWords(array_map(static fn (string $word): string => str_starts_with($word, '-"') ? '-' . substr($word, 2) : $word, $searchwords ?: []));
     }
 
     /**

@@ -13,6 +13,7 @@
 namespace Kunena\Tests\Unit\Component\Site\Template\Aurelia;
 
 use Kunena\Tests\Unit\UnitTestCase;
+use KunenaTemplateAurelia;
 
 /**
  * The style sheet of Bootstrap is not loaded a second time on Cassiopeia (or a child of it), which has Bootstrap in its own: the
@@ -31,14 +32,14 @@ class AureliaBootstrapCssTest extends UnitTestCase
 
     public function testCassiopeiaAndItsChildrenHaveBootstrap(): void
     {
-        $this->assertTrue(\KunenaTemplateAurelia::siteTemplateHasBootstrap((object) ['template' => 'cassiopeia', 'parent' => '']));
-        $this->assertTrue(\KunenaTemplateAurelia::siteTemplateHasBootstrap((object) ['template' => 'cassiopeia_mine', 'parent' => 'cassiopeia']));
+        $this->assertTrue(KunenaTemplateAurelia::siteTemplateHasBootstrap((object) ['template' => 'cassiopeia', 'parent' => '']));
+        $this->assertTrue(KunenaTemplateAurelia::siteTemplateHasBootstrap((object) ['template' => 'cassiopeia_mine', 'parent' => 'cassiopeia']));
     }
 
     public function testAnotherTemplateGetsTheStyleSheetOfJoomla(): void
     {
-        $this->assertFalse(\KunenaTemplateAurelia::siteTemplateHasBootstrap((object) ['template' => 'helix', 'parent' => '']));
-        $this->assertFalse(\KunenaTemplateAurelia::siteTemplateHasBootstrap((object) ['template' => 'mine']));
-        $this->assertFalse(\KunenaTemplateAurelia::siteTemplateHasBootstrap(null));
+        $this->assertFalse(KunenaTemplateAurelia::siteTemplateHasBootstrap((object) ['template' => 'helix', 'parent' => '']));
+        $this->assertFalse(KunenaTemplateAurelia::siteTemplateHasBootstrap((object) ['template' => 'mine']));
+        $this->assertFalse(KunenaTemplateAurelia::siteTemplateHasBootstrap(null));
     }
 }

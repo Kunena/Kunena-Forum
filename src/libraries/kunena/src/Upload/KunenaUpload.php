@@ -801,7 +801,8 @@ class KunenaUpload
                 $name      = StringHelper::substr($filename, 0, -StringHelper::strlen($ext));
                 $extension = StringHelper::substr($extension, 1);
 
-                if (!$name) {
+                // Not !$name: a picture may have the name 0.
+                if ($name === '') {
                     break;
                 }
 
@@ -926,7 +927,8 @@ class KunenaUpload
                 // File must contain one letter before extension
                 $name      = StringHelper::substr($file->tmp_name, 0, -StringHelper::strlen($ext));
 
-                if (!$name) {
+                // Not !$name: a picture may have the name 0.
+                if ($name === '') {
                     throw new RuntimeException(
                         Text::sprintf('COM_KUNENA_UPLOAD_ERROR_EXTENSION_FILE', implode(', ', $this->validExtensions)),
                         400

@@ -44,6 +44,20 @@ class KunenaUploadTest extends UnitTestCase
         }
     }
 
+    /**
+     * A numbered picture may be the picture 0: PHP takes the name "0" for an empty one, and "0.jpg" was refused as a wrong type of file.
+     */
+    public function testAFileWithTheNameZeroHasAName(): void
+    {
+        $this->requireJoomla();
+
+        $upload = new KunenaUpload();
+        $upload->addExtensions(['jpg', 'png']);
+
+        $this->assertSame(['0', 'jpg'], $upload->splitFilename('0.jpg'));
+        $this->assertSame(['10', 'PNG'], $upload->splitFilename('10.PNG'));
+    }
+
     private static function validExtensions(KunenaUpload $upload): array
     {
         return (new ReflectionProperty(KunenaUpload::class, 'validExtensions'))->getValue($upload);

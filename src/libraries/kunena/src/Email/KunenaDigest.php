@@ -539,8 +539,8 @@ abstract class KunenaDigest
                     $time   = (string) $message->getTime()->toKunena('datetime', $timezone);
                     $url    = KunenaEmail::utm($base . $message->getPermaUrl(null, false));
                     // The text of the post only with "Include post contents" (mailFull), as the e-mails of the subscriptions: the
-                    // digest had a part of it with the option off.
-                    $excerpt = $config->mailFull ? (string) mb_substr(trim(preg_replace('/\s+/', ' ', strip_tags(KunenaParser::stripBBCode((string) $message->message, 0, false)))), 0, 200, 'UTF-8') : '';
+                    // digest had a part of it with the option off. It is plain text: strip_tags() cut it at a "<" of the member.
+                    $excerpt = $config->mailFull ? (string) mb_substr(trim(preg_replace('/\s+/', ' ', (string) KunenaParser::stripBBCode((string) $message->message, 0, false))), 0, 200, 'UTF-8') : '';
 
                     $body .= '<li><strong>' . self::escape($author) . '</strong> &middot; ' . self::escape($time) . '<br>' . self::escape($excerpt)
                         . ' <a href="' . self::escape($url) . '">' . Text::_('COM_KUNENA_DIGEST_READ') . '</a></li>';

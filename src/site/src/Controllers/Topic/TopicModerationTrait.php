@@ -98,7 +98,7 @@ trait TopicModerationTrait
 
         // The evidence: where the message is, and the start of it.
         $url      = Uri::getInstance()->toString(['scheme', 'host', 'port']) . $message->getPermaUrl(null, false);
-        $text     = trim(preg_replace('/\s+/', ' ', strip_tags(KunenaParser::stripBBCode((string) $message->message, 0, false))));
+        $text     = trim(preg_replace('/\s+/', ' ', (string) KunenaParser::stripBBCode((string) $message->message, 0, false)));
         $evidence = $url . ' - ' . (\function_exists('mb_substr') ? mb_substr($text, 0, 800) : substr($text, 0, 800));
 
         $data = [

@@ -168,6 +168,21 @@ class KunenaParserStripBBCodeTest extends UnitTestCase
     }
 
     /**
+     * The plain text has no tags any more, and a "<" in it is one which the member typed: strip_tags() on it ended the text there ("I <3
+     * this forum" became "I" in the digest, the popups and the report of a spammer).
+     */
+    public function testNoTagsAreTakenOutOfThePlainTextAgain(): void
+    {
+        $this->assertSame('I <3 this forum', KunenaParser::stripBBCode('I [b]<3[/b] this forum', 0, false));
+
+        foreach (['src/libraries/kunena/src/Email/KunenaDigest.php', 'src/libraries/kunena/src/Notification/KunenaPopupNotification.php', 'src/site/src/Controllers/TopicController.php'] as $file) {
+            $source = Files::read($file);
+            $this->assertStringContainsString('stripBBCode(', $source, $file);
+            $this->assertDoesNotMatchRegularExpression('/strip_tags\((?:html_entity_decode|KunenaParser::stripBBCode)\(/', $source, $file);
+        }
+    }
+
+    /**
      * The text 0 is a text, which PHP takes for an empty one: the option 0 of a poll and a topic with the subject 0 had no text on the
      * page, and an edit of a post to 0 deleted the post (its HTML was false).
      */

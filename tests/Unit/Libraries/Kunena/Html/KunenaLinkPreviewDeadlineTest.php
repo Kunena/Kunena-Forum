@@ -15,6 +15,7 @@ namespace Kunena\Tests\Unit\Libraries\Kunena\Html;
 use Joomla\CMS\Uri\Uri;
 use Kunena\Forum\Libraries\Html\KunenaLinkPreview;
 use Kunena\Tests\Unit\UnitTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use ReflectionProperty;
 
 /**
@@ -53,6 +54,9 @@ class KunenaLinkPreviewDeadlineTest extends UnitTestCase
         mkdir($this->folder);
         file_put_contents($this->folder . '/drip.php', '<?php header("Content-Type: text/html"); while (ob_get_level()) { ob_end_flush(); } '
             . 'for ($i = 0; $i < 20; $i++) { echo "x"; flush(); usleep(300000); }');
+        // The answers which are no page: their title ("301 Moved Permanently") is not the one of the page.
+        file_put_contents($this->folder . '/status.php', '<?php http_response_code((int) $_GET["code"]); header("Content-Type: text/html"); '
+            . 'echo "<html><head><title>The title</title></head></html>";');
         file_put_contents($this->folder . '/page.html', '<html><head><title>A page</title></head><body>' . str_repeat('y', 100000) . '</body></html>');
 
         $this->server = proc_open([PHP_BINARY, '-S', '127.0.0.1:8080', '-t', $this->folder], [['pipe', 'r'], ['file', $this->folder . '/log', 'w'], ['file', $this->folder . '/log2', 'w']], $pipes);
@@ -93,6 +97,27 @@ class KunenaLinkPreviewDeadlineTest extends UnitTestCase
     public function testAPageIsReadWhole(): void
     {
         $this->assertSame(file_get_contents($this->folder . '/page.html'), LocalLinkPreview::fetchPage('http://127.0.0.1:8080/page.html', 2));
+    }
+
+    public static function statuses(): array
+    {
+        return [
+            'a page'                 => [200, true],
+            'moved for ever'         => [301, false],
+            'moved'                  => [302, false],
+            'no access'              => [403, false],
+            'not found'              => [404, false],
+            'an error of the server' => [500, false],
+            'a site under repair'    => [503, false],
+        ];
+    }
+
+    #[DataProvider('statuses')]
+    public function testARedirectAndAnErrorAreNoPage(int $status, bool $page): void
+    {
+        $html = LocalLinkPreview::fetchPage('http://127.0.0.1:8080/status.php?code=' . $status, 2);
+
+        $this->assertSame($page ? '<html><head><title>The title</title></head></html>' : null, $html);
     }
 
     public function testASlowPageIsReadForAtMostTheTimeOfTheFetch(): void

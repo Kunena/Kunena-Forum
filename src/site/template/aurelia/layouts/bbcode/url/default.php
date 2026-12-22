@@ -18,18 +18,16 @@ namespace Kunena\Forum\Site;
 // [url="www.kunena.org" target="_blank"]Kunena.org[/url]
 
 // Display URL.
-$rel = '';
-$target = '';
+$attributes = '';
+
 if (!$this->internal) {
     // The own domains of the site (configuration) get no rel.
     if (empty($this->ownDomain)) {
-        $rel = 'rel="nofollow noopener noreferrer"';
+        $attributes = ' rel="nofollow noopener noreferrer"';
     }
 
-    $target = ' target="' . $this->escape($this->target) . '"';
+    $attributes .= ' target="' . $this->escape($this->target) . '"';
 }
-?>
-<a href="<?php echo $this->escape($this->url); ?>"
-   class="bbcode_url" <?php echo $rel . $target; ?>>
-    <?php echo $this->content; ?>
-</a>
+
+// In one piece: a new line around the link or its text is a blank on the page, "( www.example.com )".
+echo '<a href="' . $this->escape($this->url) . '" class="bbcode_url"' . $attributes . '>' . $this->content . '</a>';

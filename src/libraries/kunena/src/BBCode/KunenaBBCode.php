@@ -290,7 +290,9 @@ class KunenaBBCode extends BBCode
                         $params['url']  = $url;
                         $params['link'] = $url;
                         $params['text'] = $token;
-                        $output[$index] = $this->FillTemplate($this->getURLPattern(), $params);
+                        // Only an address on a line of its own can be a card: a card cuts a sentence in two.
+                        $params['alone'] = trim((string) $string) === $token && $this->isAloneOnLine();
+                        $output[$index]  = $this->FillTemplate($this->getURLPattern(), $params);
                     }
                 } else {
                     $output[$index] = $token;
@@ -299,6 +301,49 @@ class KunenaBBCode extends BBCode
         }
 
         return $output;
+    }
+
+    /**
+     * Does the text which is parsed now stand on a line of its own: only blanks and tags in the line ([b], [size]...) between it
+     * and the end of the line, the end of the message or a tag which makes a block ([quote], [*]...), on both sides?
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    protected function isAloneOnLine(): bool
+    {
+        // The tokens of the message: text, and the tags, blanks and new lines between it. The lexer points after the text.
+        $tokens  = $this->lexer->input ?? [];
+        $current = ($this->lexer->ptr ?? 0) - 1;
+
+        foreach ([-1, 1] as $step) {
+            for ($index = $current + $step; isset($tokens[$index]); $index += $step) {
+                $token = (string) $tokens[$index];
+
+                if (strpbrk($token, "\r\n") !== false || str_starts_with($token, '-----')) {
+                    break;
+                }
+
+                if (trim($token) === '') {
+                    continue;
+                }
+
+                $name = preg_match('#^\[\s*/?\s*([^\s=\]]+)#', $token, $match) ? strtolower($match[1]) : '';
+
+                // Text, also in square brackets which are no tag.
+                if (!isset($this->tag_rules[$name])) {
+                    return false;
+                }
+
+                // A tag without a class ([quote], [center]...) is a block, as for the parser.
+                if ($name === 'br' || !\in_array($this->tag_rules[$name]['class'] ?? $this->root_class, ['inline', 'link'], true)) {
+                    break;
+                }
+            }
+        }
+
+        return true;
     }
 
     /**
@@ -779,9 +824,9 @@ class KunenaBBCode extends BBCode
             }
         }
 
-        // A pasted link (not the url tag) gets a card with the title, the description and the picture of the page.
+        // A pasted link (not the url tag) on a line of its own gets a card with the title, the description and the picture of the page.
         if (
-            $this->config->autoLink && $this->config->linkPreview && empty($this->parent->forceMinimal) && $this->linkCards < (int) $this->config->linkPreviewMax
+            !empty($params['alone']) && $this->config->autoLink && $this->config->linkPreview && empty($this->parent->forceMinimal) && $this->linkCards < (int) $this->config->linkPreviewMax
             && preg_match('#^https?://#i', $url) && !preg_match('#^mailto:#i', $url)
         ) {
             $card   = KunenaLinkPreview::get($url);

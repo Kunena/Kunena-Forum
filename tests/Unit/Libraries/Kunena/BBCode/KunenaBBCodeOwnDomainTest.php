@@ -162,6 +162,17 @@ class KunenaBBCodeOwnDomainTest extends UnitTestCase
         $this->assertSame('_blank', $link->getAttribute('target'));
     }
 
+    /**
+     * "(www.example.com)" was shown as "( www.example.com )": the lines of the layout around the text and the link are blanks.
+     */
+    public function testNoBlankAroundTheLinkAndItsText(): void
+    {
+        $html = $this->layout(['internal' => false, 'content' => 'www.example.com']);
+
+        $this->assertStringStartsWith('<a ', $html);
+        $this->assertStringEndsWith('>www.example.com</a>', $html);
+    }
+
     public function testInternalLinkHasNeitherRelNorTarget(): void
     {
         $link = $this->link($this->layout(['internal' => true, 'url' => '/index.php?option=com_kunena']));

@@ -127,7 +127,7 @@ class KunenaMissingAttachments
             }
 
             try {
-                $ok = KunenaAttachmentHelper::get($id)->delete();
+                $ok = KunenaAttachmentHelper::deleteWithTag(KunenaAttachmentHelper::get($id));
             } catch (Throwable) {
                 $ok = false;
             }

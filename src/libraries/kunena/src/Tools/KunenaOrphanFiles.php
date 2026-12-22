@@ -17,7 +17,7 @@ namespace Kunena\Forum\Libraries\Tools;
 
 use FilesystemIterator;
 use Joomla\CMS\Factory;
-use Kunena\Forum\Libraries\Attachment\KunenaAttachment;
+use Kunena\Forum\Libraries\Attachment\KunenaAttachmentHelper;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 use Throwable;
@@ -294,7 +294,7 @@ class KunenaOrphanFiles
             }
 
             try {
-                if (KunenaAttachment::getInstance($id)->delete()) {
+                if (KunenaAttachmentHelper::deleteWithTag(KunenaAttachmentHelper::get($id))) {
                     $deleted++;
                 }
             } catch (Throwable) {

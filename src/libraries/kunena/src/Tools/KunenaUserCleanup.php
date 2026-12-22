@@ -17,7 +17,7 @@ namespace Kunena\Forum\Libraries\Tools;
 
 use Joomla\CMS\Factory;
 use Joomla\Database\ParameterType;
-use Kunena\Forum\Libraries\Attachment\KunenaAttachment;
+use Kunena\Forum\Libraries\Attachment\KunenaAttachmentHelper;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\User\KunenaBan;
@@ -321,27 +321,7 @@ class KunenaUserCleanup
 
             foreach ((array) $db->setQuery($query)->loadColumn() as $id) {
                 try {
-                    $attachment = KunenaAttachment::getInstance((int) $id);
-                    $message    = $attachment->getMessage();
-
-                    // An upload of no message: only the file goes.
-                    if (!$message->exists()) {
-                        $done['attachments'] += $attachment->delete() ? 1 : 0;
-
-                        continue;
-                    }
-
-                    // The file of a message goes through the message, as in the other removals (the backend list of the files, the
-                    // files of the profile): it counts the file off the topic when it is saved, and its tag leaves the text. The
-                    // topic kept its number of files (the clip of the lists) and the text the tag, shown as the bare file name.
-                    $message->removeAttachments([(int) $attachment->id]);
-                    $text = $attachment->removeBBCodeInMessage($message->message);
-
-                    if (!empty($text) && $attachment->inline) {
-                        $message->message = $text;
-                    }
-
-                    $done['attachments'] += $message->save() ? 1 : 0;
+                    $done['attachments'] += KunenaAttachmentHelper::deleteWithTag(KunenaAttachmentHelper::get((int) $id)) ? 1 : 0;
                 } catch (Throwable) {
                     // The others are still deleted.
                 }

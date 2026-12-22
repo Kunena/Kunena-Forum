@@ -24,6 +24,7 @@ use Joomla\DI\Container;
 use Joomla\Event\Dispatcher;
 use Joomla\Event\DispatcherInterface;
 use Kunena\Forum\Libraries\Access\KunenaAccess;
+use Kunena\Forum\Libraries\Attachment\KunenaAttachmentHelper;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
@@ -750,5 +751,30 @@ class KunenaMessageApproveCountTest extends IntegrationTestCase implements DBTes
         KunenaMessageHelper::get(11)->publish(KunenaForum::DELETED);
 
         $this->assertSame([['name' => 'Bob']], $this->fetchAll('SELECT name FROM #__kunena_messages WHERE id = 11'));
+    }
+
+    /**
+     * A tool which deletes a file of a post takes it off the topic and its tag out of the text; a post which is nothing but the file stays.
+     */
+    public function testAToolDeletesAFileWithItsTag(): void
+    {
+        $this->seed(KunenaForum::PUBLISHED, 2, 3, 7, [[10, 0, KunenaForum::PUBLISHED, 1000], [11, 10, KunenaForum::PUBLISHED, 1100]]);
+        $this->insertRows('#__kunena_attachments', [
+            ['id' => 5, 'mesid' => 10, 'userid' => self::AUTHOR, 'filename' => 'a.txt', 'folder' => '', 'inline' => 1],
+            ['id' => 6, 'mesid' => 11, 'userid' => self::AUTHOR, 'filename' => 'b.txt', 'folder' => '', 'inline' => 1],
+        ]);
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_topics SET attachments = 2')->execute();
+        $this->getDBDriver()->setQuery("UPDATE #__kunena_messages_text SET message = 'See [attachment=5]a.txt[/attachment] here' WHERE mesid = 10")->execute();
+        $this->getDBDriver()->setQuery("UPDATE #__kunena_messages_text SET message = '[attachment=6]b.txt[/attachment]' WHERE mesid = 11")->execute();
+
+        $this->replace(KunenaUserHelper::class, '_me', KunenaUserHelper::get(self::AUTHOR));
+
+        $this->assertTrue(KunenaAttachmentHelper::deleteWithTag(KunenaAttachmentHelper::get(5)));
+        $this->assertSame(1, $this->files());
+        $this->assertStringNotContainsString('attachment', $this->fetchAll('SELECT message FROM #__kunena_messages_text WHERE mesid = 10')[0]['message']);
+
+        KunenaAttachmentHelper::deleteWithTag(KunenaAttachmentHelper::get(6));
+        $this->assertSame([], $this->fetchAll('SELECT id FROM #__kunena_attachments'));
+        $this->assertCount(2, $this->fetchAll('SELECT id FROM #__kunena_messages'));
     }
 }

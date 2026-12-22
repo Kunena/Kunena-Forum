@@ -208,7 +208,7 @@ class KunenaContentLimits
             try {
                 $attachment = KunenaAttachmentHelper::get($id);
 
-                if ($attachment->exists() && $attachment->delete()) {
+                if (KunenaAttachmentHelper::deleteWithTag($attachment)) {
                     $deleted++;
                 }
             } catch (Throwable) {

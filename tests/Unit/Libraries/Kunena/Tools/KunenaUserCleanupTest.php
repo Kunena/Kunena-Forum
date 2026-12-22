@@ -75,11 +75,18 @@ class KunenaUserCleanupTest extends UnitTestCase
      */
     public function testTheFileOfAMessageIsRemovedThroughTheMessage(): void
     {
-        $source = str_replace("\r\n", "\n", Files::read('src/libraries/kunena/src/Tools/KunenaUserCleanup.php'));
+        $helper = str_replace("\r\n", "\n", Files::read('src/libraries/kunena/src/Attachment/KunenaAttachmentHelper.php'));
 
-        $this->assertStringContainsString('$message->removeAttachments([(int) $attachment->id]);', $source);
-        $this->assertStringContainsString('$attachment->removeBBCodeInMessage($message->message)', $source);
-        $this->assertStringContainsString("\$done['attachments'] += \$message->save() ? 1 : 0;", $source);
-        $this->assertStringNotContainsString('KunenaAttachment::getInstance((int) $id)->delete()', $source);
+        $this->assertStringContainsString('$message->removeAttachments([(int) $attachment->id]);', $helper);
+        $this->assertStringContainsString('$attachment->removeBBCodeInMessage($message->message)', $helper);
+        $this->assertStringContainsString('return $message->save();', $helper);
+
+        // Also the tools which delete the files over the limits and the ones whose file is missing.
+        foreach (['KunenaUserCleanup', 'KunenaContentLimits', 'KunenaMissingAttachments', 'KunenaOrphanFiles'] as $tool) {
+            $source = Files::read('src/libraries/kunena/src/Tools/' . $tool . '.php');
+
+            $this->assertStringContainsString('KunenaAttachmentHelper::deleteWithTag(', $source, $tool);
+            $this->assertDoesNotMatchRegularExpression('/(?:\$attachment|\(\$id\))->delete\(\)/', $source, $tool);
+        }
     }
 }

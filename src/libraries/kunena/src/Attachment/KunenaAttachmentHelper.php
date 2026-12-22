@@ -874,4 +874,47 @@ abstract class KunenaAttachmentHelper
 
         return strtolower($direction) === 'desc' ? array_reverse($attachments, true) : $attachments;
     }
+
+    /**
+     * Delete a file, for the tools of the backend. The file of a message goes through the message, as in the other removals: it is counted off
+     * its topic (the paperclip of the lists stayed), and its tag leaves the text (it showed the bare name of the file).
+     *
+     * @param   KunenaAttachment  $attachment  The file.
+     *
+     * @return  boolean
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    public static function deleteWithTag(KunenaAttachment $attachment): bool
+    {
+        if (!$attachment->exists()) {
+            return false;
+        }
+
+        $message = $attachment->getMessage();
+
+        // An upload of no message: only the file goes.
+        if (!$message->exists()) {
+            return $attachment->delete();
+        }
+
+        $before = $message->message;
+
+        try {
+            $message->removeAttachments([(int) $attachment->id]);
+            $text = $attachment->removeBBCodeInMessage($message->message);
+
+            if (!empty($text) && $attachment->inline) {
+                $message->message = $text;
+            }
+
+            return $message->save();
+        } catch (Exception $e) {
+            // A message which has nothing but the file cannot be saved without it: the file goes, the message stays as it is.
+            $message->message = $before;
+
+            return $attachment->exists() ? $attachment->delete() : throw $e;
+        }
+    }
 }

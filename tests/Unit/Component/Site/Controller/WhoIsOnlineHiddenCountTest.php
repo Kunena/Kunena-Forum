@@ -56,6 +56,8 @@ class WhoIsOnlineHiddenCountTest extends UnitTestCase
             $source = Files::read($file);
 
             $this->assertStringNotContainsString('List[$user->getName()] = $user;', $source, $file);
+            // Small and capital letters together: "anna" came after "Zoe".
+            $this->assertSame(2, substr_count($source, 'List, SORT_STRING | SORT_FLAG_CASE);'), $file);
             $this->assertSame(2, substr_count($source, "List[\$user->getName() . '|' . (int) \$userid] = \$user;"), $file);
         }
     }

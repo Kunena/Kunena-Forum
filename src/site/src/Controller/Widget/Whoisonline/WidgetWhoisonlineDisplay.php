@@ -117,8 +117,9 @@ class WidgetWhoisonlineDisplay extends KunenaControllerDisplay
         $who .= Text::_('COM_KUNENA_WHO_ONLINE_NOW');
         $this->membersOnline = $who;
 
-        ksort($this->onlineList);
-        ksort($this->hiddenList);
+        // Small and capital letters together: "anna" came after "Zoe".
+        ksort($this->onlineList, SORT_STRING | SORT_FLAG_CASE);
+        ksort($this->hiddenList, SORT_STRING | SORT_FLAG_CASE);
 
         $profile        = KunenaFactory::getProfile();
         $this->usersUrl = $profile->getUserListURL();

@@ -370,8 +370,8 @@ class HtmlView extends KunenaView
 
         $who .= Text::_('COM_KUNENA_WHO_ONLINE_NOW');
 
-        ksort($onlineList);
-        ksort($hiddenList);
+        ksort($onlineList, SORT_STRING | SORT_FLAG_CASE);
+        ksort($hiddenList, SORT_STRING | SORT_FLAG_CASE);
 
         // Fall back to old template file.
         $result = $this->loadTemplateFile($tpl);

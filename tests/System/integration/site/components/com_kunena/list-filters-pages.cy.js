@@ -51,4 +51,13 @@ describe('Kunena lists: the filters on the other pages', () => {
       links.forEach((link) => expect(link, 'the day').to.contain('searchatdate=2026-10-19'));
     });
   });
+
+  it('takes the language out of the address with "Reset"', () => {
+    cy.request(`${base}&view=topics&layout=default&mode=default&flang=en-GB`).then((page) => {
+      const reset = /<a[^>]*data-ktopics-reset[^>]*>/.exec(page.body);
+
+      expect(reset, 'the link').not.to.eq(null);
+      expect(reset[0]).not.to.contain('flang');
+    });
+  });
 });

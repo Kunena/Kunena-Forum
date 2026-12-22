@@ -246,4 +246,13 @@ class KunenaDiagnosticsRepairsTest extends IntegrationTestCase implements DBTest
 
         $this->assertSame([6], array_map('intval', array_column($this->fetchAll('SELECT id FROM #__kunena_polls ORDER BY id'), 'id')));
     }
+
+    /**
+     * A user who removed his avatar has an empty avatar, one who never had one NULL: both are fine, and the diagnostics listed the first as
+     * a problem after each removal.
+     */
+    public function testAnEmptyAvatarIsNoProblem(): void
+    {
+        $this->assertNotContains('userAvatarOrphaned', KunenaDiagnostics::getList());
+    }
 }

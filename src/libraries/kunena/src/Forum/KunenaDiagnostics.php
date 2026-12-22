@@ -930,22 +930,6 @@ abstract class KunenaDiagnostics
      *
      * @return  array
      *
-     * @since   Kunena 6.0
-     */
-    protected static function fields_userAvatarOrphaned(?QueryInterface $query = null): array
-    {
-        if ($query) {
-            $query->select('*');
-        }
-
-        return ['channels' => 'invalid'];
-    }
-
-    /**
-     * @param   QueryInterface|null  $query  query
-     *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     protected static function fields_userTopicUserOrphaned(?QueryInterface $query = null): array
@@ -1204,11 +1188,6 @@ abstract class KunenaDiagnostics
             ->set('p.threadid=IF(t.id IS NULL OR t.poll_id!=p.id, a.id, p.threadid)')
             ->set('a.poll_id=IF(t.id IS NOT NULL AND t.poll_id=p.id, 0, a.poll_id)')
             ->where('a.moved_id=0 AND a.poll_id>0 AND p.threadid!=a.id');
-    }
-
-    protected static function fix_userAvatarOrphaned(): QueryInterface
-    {
-        return self::query_useravatarOrphaned()->update('#__kunena_users')->set("avatar=NULL")->where("avatar=''");
     }
 
     /**
@@ -2160,7 +2139,7 @@ abstract class KunenaDiagnostics
             ],
             'COM_KUNENA_DIAGNOSTICS_GROUP_USERS' => [
                 'userCategoryOrphaned', 'userReadOrphaned', 'userReadWrongCategory', 'userTopicOrphaned', 'userTopicWrongCategory',
-                'userAvatarOrphaned', 'userTopicUserOrphaned', 'userCategoryUserOrphaned', 'followOrphaned', 'ignoreOrphaned', 'profileOrphaned',
+                'userTopicUserOrphaned', 'userCategoryUserOrphaned', 'followOrphaned', 'ignoreOrphaned', 'profileOrphaned',
                 'userWrongPosts', 'warningOrphaned', 'banOrphaned', 'karmaOrphaned', 'sessionOrphaned',
             ],
         ];
@@ -2221,7 +2200,6 @@ abstract class KunenaDiagnostics
             'userTopicWrongCategory',
             'ratingOrphaned',
             'channelOrphaned',
-            'userAvatarOrphaned',
             'topicsOwnersOrphaned',
             'userTopicUserOrphaned',
             'userCategoryUserOrphaned',
@@ -2717,21 +2695,6 @@ abstract class KunenaDiagnostics
         $db    = Factory::getContainer()->get('DatabaseDriver');
         $query = $db->createQuery();
         $query->from("#__kunena_topics AS a")->innerJoin("#__kunena_polls AS p ON p.id=a.poll_id")->leftJoin("#__kunena_topics AS t ON p.threadid=t.id")->where("a.moved_id=0 AND a.poll_id>0 AND p.threadid!=a.id");
-
-        return $query;
-    }
-
-    /**
-     * @return  QueryInterface
-     *
-     * @since   Kunena 6.0
-     */
-    protected static function query_userAvatarOrphaned(): QueryInterface
-    {
-        // Query to find user read which do not belong in any existing topic
-        $db    = Factory::getContainer()->get('DatabaseDriver');
-        $query = $db->createQuery();
-        $query->from("#__kunena_users")->where("avatar=''");
 
         return $query;
     }

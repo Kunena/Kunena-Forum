@@ -21,7 +21,7 @@ use Kunena\Forum\Libraries\View\KunenaView;
 use Kunena\Tests\Unit\UnitTestCase;
 
 /**
- * The title of a page of a view: with the name of the site after the title (the option of Joomla) and a board
+ * The title of a page of a view: a "<" in it is text, and with the name of the site after the title (the option of Joomla) and a board
  * which has the name of the site, the text of Joomla for the two got one value: an error of PHP.
  */
 class KunenaViewTitleTest extends UnitTestCase
@@ -64,5 +64,10 @@ class KunenaViewTitleTest extends UnitTestCase
     public function testTheNameOfTheSiteIsAddedOnceWhenTheBoardHasIt(): void
     {
         $this->assertSame('Access denied - My site', $this->title('Access denied', 2));
+    }
+
+    public function testATitleWithALessThanSignIsWhole(): void
+    {
+        $this->assertSame('My site - I <3 this forum - My site', $this->title('I <3 this forum', 1));
     }
 }

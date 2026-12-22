@@ -767,9 +767,7 @@ class KunenaView extends HtmlView
         }
 
         if (!$this->state->get('embedded')) {
-            // Check for empty title and add site name if param is set
-            $title = strip_tags($title);
-
+            // Add the name of the site if the option is set. The title is plain text, which Joomla escapes: strip_tags() cut it at a "<".
             if ($this->app->get('sitename_pagetitles', 0) == 1) {
                 $title = Text::sprintf('JPAGETITLE', $this->app->get('sitename'), $title . ' - ' . $this->config->boardTitle);
             } elseif ($this->app->get('sitename_pagetitles', 0) == 2) {

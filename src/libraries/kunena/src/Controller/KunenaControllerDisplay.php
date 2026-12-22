@@ -745,7 +745,8 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
             }
         }
 
-        $title = strip_tags($title);
-        $this->document->setTitle($title);
+        // Plain text, which Joomla escapes: strip_tags() cut the title at a "<" (the subject "I <3 this forum"), with the name of the
+        // board behind it.
+        $this->document->setTitle((string) $title);
     }
 }

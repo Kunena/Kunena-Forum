@@ -202,8 +202,8 @@ class Dispatcher extends ComponentDispatcher
                 'content'  => &$contents]
             )
         );
-        // The icons which are on the page more than once are defined once (the HTML pages only: JSON, raw and feeds stay as they are).
-        if ($app->getDocument()->getType() === 'html') {
+        // The icons which are on the page more than once are defined once (see KunenaSvgIcons::spritesPage()).
+        if (KunenaSvgIcons::spritesPage($app->getDocument()->getType(), $app->getInput()->server->getString('HTTP_X_REQUESTED_WITH', ''))) {
             $contents = KunenaSvgIcons::sprite($contents);
         }
 

@@ -108,6 +108,24 @@ class KunenaSvgIcons
     }
 
     /**
+     * Are the icons of this page defined once (sprite())? Only on an HTML page which is opened as a page: JSON, raw and feeds stay as
+     * they are, and so does a page which a script fetches (X-Requested-With) to take a part of it into the open page (the refresh,
+     * the filters and the pages of the lists of topics and of the index, the filters of the moderation log). That part would refer to
+     * symbols which are at the end of the fetched page, not in the open one, and its icons would be empty.
+     *
+     * @param   string  $documentType   The type of the document of the request.
+     * @param   string  $requestedWith  The header X-Requested-With of the request.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    public static function spritesPage(string $documentType, string $requestedWith): bool
+    {
+        return $documentType === 'html' && $requestedWith === '';
+    }
+
+    /**
      * Read the markup of an icon from its file.
      *
      * @param   string  $svgname  Name of SVG file to load

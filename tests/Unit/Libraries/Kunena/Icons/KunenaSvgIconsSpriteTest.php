@@ -13,6 +13,7 @@
 namespace Kunena\Tests\Unit\Libraries\Kunena\Icons;
 
 use Kunena\Forum\Libraries\Icons\KunenaSvgIcons;
+use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 
 /**
@@ -59,6 +60,32 @@ class KunenaSvgIconsSpriteTest extends UnitTestCase
             $html = $svg . $svg;
 
             $this->assertSame($html, KunenaSvgIcons::sprite($html), $svg);
+        }
+    }
+
+    public function testOnlyAPageWhichIsOpenedAsAPageHasTheSymbols(): void
+    {
+        $this->assertTrue(KunenaSvgIcons::spritesPage('html', ''));
+
+        // A part of a fetched page goes into the open page without the symbols at its end (topiclist.js, categorylist.js, modlog.js).
+        $this->assertFalse(KunenaSvgIcons::spritesPage('html', 'XMLHttpRequest'));
+        $this->assertFalse(KunenaSvgIcons::spritesPage('json', ''));
+        $this->assertFalse(KunenaSvgIcons::spritesPage('feed', ''));
+    }
+
+    public function testTheDispatcherAsksBeforeItDefinesTheIcons(): void
+    {
+        $source = Files::read('src/site/src/Dispatcher/Dispatcher.php');
+
+        $this->assertStringContainsString("KunenaSvgIcons::spritesPage(\$app->getDocument()->getType(), \$app->getInput()->server->getString('HTTP_X_REQUESTED_WITH', ''))", $source);
+    }
+
+    public function testTheScriptsWhichTakeAPartOfAFetchedPageSayItInTheirRequest(): void
+    {
+        foreach (['topiclist', 'categorylist', 'modlog'] as $script) {
+            $source = Files::read("src/site/template/aurelia/assets/js/{$script}.js");
+
+            $this->assertSame(substr_count($source, 'fetch('), substr_count($source, "'X-Requested-With': 'XMLHttpRequest'"), $script);
         }
     }
 }

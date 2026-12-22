@@ -607,7 +607,9 @@ class KunenaTopic extends KunenaDatabaseObject
         // Check that topic owned by the user or user is a moderator
         $usertopic = $this->getUserTopic($user);
 
-        if (!$usertopic->owner && !$user->isModerator($this->getCategory())) {
+        // The row of a topic which waits for its approval has no owner (it counts the published posts only): the poll of a new topic in a
+        // category with review was refused, and lost.
+        if (!$usertopic->owner && !$this->isUnapprovedOf($user) && !$user->isModerator($this->getCategory())) {
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_POST_NOT_MODERATOR'), 403);
         }
 

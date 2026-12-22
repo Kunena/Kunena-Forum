@@ -22,6 +22,7 @@ use Kunena\Forum\Libraries\Exception\KunenaExceptionAuthorise;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
+use Kunena\Forum\Libraries\Forum\Topic\User\KunenaTopicUser;
 use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Tests\Unit\UnitTestCase;
 use ReflectionProperty;
@@ -126,6 +127,22 @@ class KunenaTopicReadUnapprovedTest extends UnitTestCase
 
         $this->assertTrue($topic->isUnapprovedOf($author));
         $this->assertNull($this->read($topic, $author));
+    }
+
+    /**
+     * The row of the topic has no owner while the topic waits (it counts the published posts): the author was refused the poll which he sent
+     * with the topic, and the poll was lost.
+     */
+    public function testTheAuthorOfAnUnapprovedTopicOwnsIt(): void
+    {
+        $topic = $this->getStubBuilder(KunenaTopic::class)->disableOriginalConstructor()->onlyMethods(['getUserTopic'])->getStub();
+        $topic->method('getUserTopic')->willReturn(self::bare(KunenaTopicUser::class, ['owner' => 0]));
+        $topic->hold              = 1;
+        $topic->category_id       = self::CATEGORY;
+        $topic->first_post_userid = self::AUTHOR;
+
+        $this->assertNull($this->invoke($topic, 'authoriseOwn', self::user(self::AUTHOR)));
+        $this->assertSame(403, $this->invoke($topic, 'authoriseOwn', self::user(99))?->getCode());
     }
 
     public function testAnotherUserCannotReadIt(): void

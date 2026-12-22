@@ -27,6 +27,7 @@ use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\Category\User\KunenaCategoryUserHelper;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
+use Kunena\Forum\Site\Service\Html\Kunenaforum;
 use RuntimeException;
 
 /**
@@ -216,6 +217,37 @@ class CategoryController extends CategoriesController
         } else {
             $this->setRedirect(KunenaRoute::_("index.php?option=com_kunena&view=category&catid={$catid}", false));
         }
+    }
+
+    /**
+     * The options of the forum jump, as JSON (forumjump.js loads them: the page has only "Forum top" and the chosen category).
+     *
+     * @return  void
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    public function jumpoptions(): void
+    {
+        $me      = KunenaUserHelper::getMyself();
+        $config  = KunenaFactory::getConfig();
+        $options = [];
+
+        // None where the forum shows no page: offline for all but the administrators, or for the registered users only.
+        if ((!$config->boardOffline || $me->isAdmin()) && (!$config->regOnly || $me->exists())) {
+            $options = Kunenaforum::jumpOptions();
+        }
+
+        header('Content-type: application/json');
+        header('Cache-Control: no-store, no-cache, must-revalidate');
+
+        if (ob_get_length()) {
+            ob_end_clean();
+        }
+
+        echo json_encode($options);
+
+        jexit();
     }
 
     /**

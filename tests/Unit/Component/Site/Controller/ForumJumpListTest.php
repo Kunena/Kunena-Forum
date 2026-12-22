@@ -20,30 +20,47 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The forum jump offers the whole forum and chooses no first category: the page of a category gave its category as the parent of the
  * list, so its jump offered that category and its subcategories only; and every jump chose the first category of the forum (the
  * list chooses the first one when nothing is chosen), so "Go" without a choice jumped there. The page of a category chooses itself.
- * (The pages need a whole site: their code is read.)
+ * The page has only "Forum top" and the chosen category: the other options are loaded by forumjump.js (the whole forum was in
+ * every page). (The pages need a whole site: their code is read.)
  */
 class ForumJumpListTest extends UnitTestCase
 {
+    private const HELPER = 'src/site/src/Service/Html/Kunenaforum.php';
+
     public static function jumps(): array
     {
         return [
-            'the page of a topic'    => ['src/site/src/Controller/Topic/Item/TopicItemDisplay.php'],
-            'the lists of topics'    => ['src/site/src/Controller/Topic/Listing/ListDisplay.php'],
-            'the page of a category' => ['src/site/src/Controller/Category/Index/CategoryIndexDisplay.php'],
+            'the page of a topic'    => ['src/site/src/Controller/Topic/Item/TopicItemDisplay.php', '0'],
+            'the lists of topics'    => ['src/site/src/Controller/Topic/Listing/ListDisplay.php', '0'],
+            'the page of a category' => ['src/site/src/Controller/Category/Index/CategoryIndexDisplay.php', '(int) $catid'],
         ];
     }
 
     #[DataProvider('jumps')]
-    public function testTheJumpChoosesNoFirstCategory(string $file): void
+    public function testEachPageHasTheJumpWithItsChoice(string $file, string $selected): void
     {
-        $this->assertMatchesRegularExpression("/\\['sections' => 1, 'catid' => 0, 'preselect' => false\\]/", Files::read($file));
+        $source = Files::read($file);
+
+        $this->assertMatchesRegularExpression("/HTMLHelper::_\\(\\s*'kunenaforum\\.jumplist',\\s*" . preg_quote($selected, '/') . ',/', $source);
+        $this->assertStringNotContainsString("'kunenaforum.categorylist', 'catid'", $source);
     }
 
-    public function testTheJumpOfACategoryHasTheWholeForumWithTheCategoryChosen(): void
+    public function testTheOptionsAreTheWholeForumWithNoFirstCategoryChosen(): void
     {
-        $source = Files::read('src/site/src/Controller/Category/Index/CategoryIndexDisplay.php');
+        $source = Files::read(self::HELPER);
 
-        $this->assertStringContainsString("HTMLHelper::_('kunenaforum.categorylist', 'catid', 0, \$options, \$catParams,", $source);
-        $this->assertStringContainsString("'value', 'text', \$catid);", $source);
+        $this->assertStringContainsString("self::categorylist('catid', 0, [], ['sections' => 1, 'catid' => 0, 'preselect' => false, 'return_options' => 1])", $source);
+        // The list of the page: "Forum top", the chosen category when the user may read it, and the address of the options.
+        $this->assertStringContainsString("\$category && \$category->exists() && \$category->isAuthorised('read')", $source);
+        $this->assertStringContainsString("task=jumpoptions&format=json", $source);
+    }
+
+    public function testTheOptionsAreGivenOnlyWhereTheForumShowsAPage(): void
+    {
+        $source = Files::read('src/site/src/Controllers/CategoryController.php');
+
+        $this->assertSame(1, preg_match('/public function jumpoptions\(\): void\s*\{(.*?)\n    \}/s', $source, $m));
+        $this->assertStringContainsString("(!\$config->boardOffline || \$me->isAdmin()) && (!\$config->regOnly || \$me->exists())", $m[1]);
+        $this->assertStringContainsString('Kunenaforum::jumpOptions()', $m[1]);
     }
 }

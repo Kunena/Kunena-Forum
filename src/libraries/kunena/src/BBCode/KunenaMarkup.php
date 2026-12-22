@@ -47,6 +47,87 @@ final class KunenaMarkup
     private const string ADDRESS = '(?=[^\s)>])[^\s()>]*+(?:\([^\s()<>]*+\)[^\s()>]*+){0,20}[^\s)>]*';
 
     /**
+     * The value of an attribute of an HTML tag.
+     *
+     * @param   string  $tag   The tag.
+     * @param   string  $name  The attribute.
+     *
+     * @return  string|null  Null without the attribute, or without quotes around its value.
+     *
+     * @since   Kunena 8.0
+     */
+    private static function attribute(string $tag, string $name): ?string
+    {
+        return preg_match('~' . $name . '\s*+=\s*+(["\'])(.*?)\1~is', $tag, $m) ? $m[2] : null;
+    }
+
+    /**
+     * Replace each tag with its content, up to the first closing tag of its name. The text is read once: an expression with an opening tag,
+     * any text and a closing tag reads the rest of the text again for each tag which is never closed, so a long post of such tags kept
+     * the server busy.
+     *
+     * @param   string         $text     The text.
+     * @param   string         $start    The expression for the start of the opening tag, with its name as the first group.
+     * @param   string         $end      The character which ends the opening tag.
+     * @param   string         $close    The closing tag, with %s for the name; empty for a tag without content.
+     * @param   callable       $replace  Gives the new text of the block, its opening tag and its content.
+     * @param   callable|null  $accept   Tells for an opening tag whether it is replaced, null: each one is.
+     *
+     * @return  string
+     *
+     * @since   Kunena 8.0
+     */
+    private static function blocks(string $text, string $start, string $end, string $close, callable $replace, ?callable $accept = null): string
+    {
+        $lower = strtolower($text);
+        $never = [];
+        $out   = '';
+        $from  = 0;
+        $at    = 0;
+
+        while (preg_match($start, $text, $m, PREG_OFFSET_CAPTURE, $at)) {
+            $begin = $m[0][1];
+            $name  = strtolower($m[1][0]);
+            $at    = $begin + \strlen($m[0][0]);
+
+            // No closing tag of this name was behind an earlier one: there is none here either.
+            if (isset($never[$name])) {
+                continue;
+            }
+
+            $inner = strpos($text, $end, $at);
+
+            if ($inner === false) {
+                break;
+            }
+
+            $inner++;
+            $tag = substr($text, $begin, $inner - $begin);
+
+            if ($accept && !$accept($tag)) {
+                $at = $inner;
+
+                continue;
+            }
+
+            $closing = \sprintf($close, $name);
+            $stop    = $close === '' ? $inner : strpos($lower, $closing, $inner);
+
+            if ($stop === false) {
+                $never[$name] = true;
+
+                continue;
+            }
+
+            $at   = $stop + \strlen($closing);
+            $out .= substr($text, $from, $begin - $from) . $replace(substr($text, $begin, $at - $begin), $tag, substr($text, $inner, $stop - $inner));
+            $from = $at;
+        }
+
+        return $out . substr($text, $from);
+    }
+
+    /**
      * Pieces of text which are protected against the conversion, restored at the end.
      *
      * @var     array
@@ -93,6 +174,28 @@ final class KunenaMarkup
     }
 
     /**
+     * The language of the code of a tag as <code class="language-php">.
+     *
+     * @param   string  $tag  The tag.
+     *
+     * @return  string  Empty without a language.
+     *
+     * @since   Kunena 8.0
+     */
+    private static function codeLanguage(string $tag): string
+    {
+        preg_match_all('~class\s*+=\s*+["\']([^"\']*+)["\']~i', $tag, $classes);
+
+        foreach ($classes[1] as $class) {
+            if (preg_match('~language-([A-Za-z0-9+#_-]+)~i', $class, $m)) {
+                return $m[1];
+            }
+        }
+
+        return '';
+    }
+
+    /**
      * @param   string  $text      The message.
      * @param   bool    $markdown  Understand Markdown.
      * @param   bool    $html      Understand a safe subset of HTML.
@@ -107,7 +210,7 @@ final class KunenaMarkup
         $text = str_replace(["\x1A", "\x1B", "\r\n", "\r"], ['', '', "\n", "\n"], $text);
 
         // Code is never converted: existing BBCode code, and the code of Markdown and HTML.
-        $text = (string) preg_replace_callback('~\[(code|noparse)\b[^\]]*\].*?\[/\1\]~is', fn (array $m): string => $this->stash($m[0]), $text);
+        $text = self::blocks($text, '~\[(code|noparse)\b~i', ']', '[/%s]', fn (string $block): string => $this->stash($block));
 
         if ($markdown) {
             $text = $this->fencedCode($text);
@@ -118,14 +221,20 @@ final class KunenaMarkup
         }
 
         // Links and other tags with an address are protected, the address must stay as it is.
-        $text = (string) preg_replace_callback('~\[(url|img|video|file|attachment|email|map|ebay|mention)\b[^\]]*\].*?\[/\1\]~is', fn (array $m): string => $this->stash($m[0]), $text);
+        $text = self::blocks(
+            $text,
+            '~\[(url|img|video|file|attachment|email|map|ebay|mention)\b~i',
+            ']',
+            '[/%s]',
+            fn (string $block): string => $this->stash($block)
+        );
 
         // The name in a quote and the title of a box are no Markdown: a quote of the user "_john_" had a tag in its name. A link with
         // such a word ([quote me](https://...)) is no tag.
-        $text = (string) preg_replace_callback('~\[(?:quote|spoiler)[=\s][^\]\n]*\](?!\()~i', fn (array $m): string => $this->stash($m[0]), $text);
+        $text = self::replace('~\[(?:quote|spoiler)[=\s][^\]\n]*+(*SKIP)\](?!\()~i', fn (array $m): string => $this->stash($m[0]), $text);
 
         // The marks behind an address close the bold or struck text around it (**https://...**): they are no part of the address.
-        $text = (string) preg_replace_callback(
+        $text = self::replace(
             '~(?<![(<])\bhttps?://[^\s<>\[\]"]+~i',
             function (array $m): string {
                 $marks = $this->closingMarks($m[0]);
@@ -153,11 +262,63 @@ final class KunenaMarkup
      */
     private function fencedCode(string $text): string
     {
-        return (string) preg_replace_callback(
-            '#^[ \t]{0,3}(`{3,}|~{3,})[ \t]*([^\n`]*)\n(.*?)\n?^[ \t]{0,3}\1[`~]*[ \t]*$#ms',
-            fn (array $m): string => $this->codeBlock($m[3], trim($m[2])),
-            $text
-        );
+        $lines = explode("\n", $text);
+        $count = \count($lines);
+
+        // The lines which can end a block: the number of the line, by the character of the marks, with the number of marks.
+        $closing = ['`' => [], '~' => []];
+
+        foreach ($lines as $number => $line) {
+            if (preg_match('/^[ \t]{0,3}((`|~)\2{2,})[`~]*[ \t]*$/', $line, $m)) {
+                $closing[$m[2]][] = [$number, \strlen($m[1])];
+            }
+        }
+
+        // The text was read to its end again for each line which starts a block without an end. No end for a number of marks is no end for
+        // more marks either, and none for the lines which follow.
+        $none = ['`' => PHP_INT_MAX, '~' => PHP_INT_MAX];
+        $next = ['`' => 0, '~' => 0];
+        $out  = [];
+
+        for ($i = 0; $i < $count; $i++) {
+            $end = null;
+
+            // The last line starts no block.
+            if ($i < $count - 1 && preg_match('/^[ \t]{0,3}((`|~)\2{2,})[ \t]*([^`]*)$/', $lines[$i], $m)) {
+                $mark  = $m[2];
+                $marks = \strlen($m[1]);
+
+                while (isset($closing[$mark][$next[$mark]]) && $closing[$mark][$next[$mark]][0] <= $i) {
+                    $next[$mark]++;
+                }
+
+                // Tildes which are more than the ones of the end belong to the name of the language.
+                for ($least = $mark === '~' ? 3 : $marks; $marks >= $least && $end === null; $marks--) {
+                    for ($k = $next[$mark]; $marks < $none[$mark] && isset($closing[$mark][$k]); $k++) {
+                        if ($closing[$mark][$k][1] >= $marks) {
+                            $end = $closing[$mark][$k][0];
+
+                            break;
+                        }
+                    }
+
+                    if ($end === null) {
+                        $none[$mark] = min($none[$mark], $marks);
+                    }
+                }
+            }
+
+            if ($end === null) {
+                $out[] = $lines[$i];
+
+                continue;
+            }
+
+            $out[] = $this->codeBlock(implode("\n", \array_slice($lines, $i + 1, $end - $i - 1)), trim($m[3]));
+            $i     = $end;
+        }
+
+        return implode("\n", $out);
     }
 
     /**
@@ -172,48 +333,74 @@ final class KunenaMarkup
     private function html(string $text): string
     {
         // Code blocks.
-        $text = (string) preg_replace_callback(
-            '~<pre\b[^>]*>\s*(?:<code\b(?:[^>]*?class\s*=\s*["\'][^"\']*?language-([A-Za-z0-9+#_-]+)[^"\']*["\'])?[^>]*>)?(.*?)(?:</code>)?\s*</pre>~is',
-            fn (array $m): string => $this->codeBlock(htmlspecialchars_decode(strip_tags($m[2]), ENT_QUOTES), $m[1] ?? ''),
-            $text
+        $text = self::blocks(
+            $text,
+            '~<(pre)\b~i',
+            '>',
+            '</%s>',
+            function (string $block, string $tag, string $code): string {
+                $code     = trim($code, " \t\n\r\v\f");
+                $language = '';
+
+                if (preg_match('~^<code\b[^>]*+>~i', $code, $m)) {
+                    $code     = substr($code, \strlen($m[0]));
+                    $language = self::codeLanguage($m[0]);
+                }
+
+                if (strcasecmp(substr($code, -7), '</code>') === 0) {
+                    $code = substr($code, 0, -7);
+                }
+
+                return $this->codeBlock(htmlspecialchars_decode(strip_tags($code), ENT_QUOTES), $language);
+            }
         );
 
         // Code in a line.
-        $text = (string) preg_replace_callback(
-            '~<code\b[^>]*>(.*?)</code>~is',
-            fn (array $m): string => $this->stash('[font=monospace]' . htmlspecialchars_decode(strip_tags($m[1]), ENT_QUOTES) . '[/font]'),
-            $text
+        $text = self::blocks(
+            $text,
+            '~<(code)\b~i',
+            '>',
+            '</%s>',
+            fn (string $block, string $tag, string $code): string => $this->stash('[font=monospace]' . htmlspecialchars_decode(strip_tags($code), ENT_QUOTES) . '[/font]')
         );
 
         // An editor can store the characters of a tag as entities: they are the tag again before it is converted.
         $text = str_ireplace(['&lt;', '&gt;', '&quot;', '&#039;', '&#39;', '&nbsp;'], ['<', '>', '"', "'", "'", ' '], $text);
 
         // Links and images, with an address which is checked.
-        $text = (string) preg_replace_callback(
-            '~<a\s[^>]*?href\s*=\s*(["\'])(.*?)\1[^>]*>(.*?)</a>~is',
-            function (array $m): string {
-                $url = self::safeUrl($m[2]);
+        $text = self::blocks(
+            $text,
+            '~<(a)(?=\s)~i',
+            '>',
+            '</%s>',
+            static function (string $block, string $tag, string $label): string {
+                $url = self::safeUrl((string) self::attribute($tag, 'href'));
 
-                return $url === null ? $m[3] : '[url=' . $url . ']' . $m[3] . '[/url]';
+                return $url === null ? $label : '[url=' . $url . ']' . $label . '[/url]';
             },
-            $text
+            static fn (string $tag): bool => self::attribute($tag, 'href') !== null
         );
-        $text = (string) preg_replace_callback(
-            '~<img\s[^>]*?src\s*=\s*(["\'])(.*?)\1[^>]*>~is',
-            function (array $m): string {
-                $url = self::safeUrl($m[2]);
+        $text = self::blocks(
+            $text,
+            '~<(img)(?=\s)~i',
+            '>',
+            '',
+            static function (string $tag): string {
+                $url = self::safeUrl((string) self::attribute($tag, 'src'));
 
                 return $url === null ? '' : '[img]' . $url . '[/img]';
             },
-            $text
+            static fn (string $tag): bool => self::attribute($tag, 'src') !== null
         );
 
         // Headings.
-        $sizes = [1 => 6, 2 => 5, 3 => 4, 4 => 3, 5 => 3, 6 => 2];
-        $text  = (string) preg_replace_callback(
-            '~<h([1-6])\b[^>]*>(.*?)</h\1>~is',
-            fn (array $m): string => "\n[size=" . $sizes[(int) $m[1]] . '][b]' . $m[2] . "[/b][/size]\n",
-            $text
+        $sizes = ['h1' => 6, 'h2' => 5, 'h3' => 4, 'h4' => 3, 'h5' => 3, 'h6' => 2];
+        $text  = self::blocks(
+            $text,
+            '~<(h[1-6])\b~i',
+            '>',
+            '</%s>',
+            static fn (string $block, string $tag, string $title): string => "\n[size=" . $sizes[strtolower(substr($tag, 1, 2))] . '][b]' . $title . "[/b][/size]\n"
         );
 
         // Tags with the same meaning in BBCode. The attributes of these tags are dropped.
@@ -224,19 +411,19 @@ final class KunenaMarkup
         ];
 
         foreach ($pairs as $tag => $bbcode) {
-            $text = (string) preg_replace('~<' . $tag . '(?:\s[^<>]*)?>~i', '[' . $bbcode . ']', $text);
-            $text = (string) preg_replace('~</' . $tag . '\s*>~i', '[/' . $bbcode . ']', $text);
+            $text = self::replace('~<' . $tag . '(?:\s[^<>]*)?>~i', '[' . $bbcode . ']', $text);
+            $text = self::replace('~</' . $tag . '\s*>~i', '[/' . $bbcode . ']', $text);
         }
 
         // The parts of a table have no tag in BBCode: they were shown as text.
-        $text = (string) preg_replace('~</?(?:thead|tbody|tfoot)(?:\s[^<>]*)?>~i', '', $text);
+        $text = self::replace('~</?(?:thead|tbody|tfoot)(?:\s[^<>]*)?>~i', '', $text);
 
         // Paragraphs and line breaks.
-        $text = (string) preg_replace('~</p\s*>~i', "\n\n", $text);
-        $text = (string) preg_replace('~<p(?:\s[^<>]*)?>~i', '', $text);
-        $text = (string) preg_replace('~<br\s*/?>~i', "\n", $text);
-        $text = (string) preg_replace('~</?div(?:\s[^<>]*)?>~i', "\n", $text);
-        $text = (string) preg_replace('~<hr\s*/?>~i', "\n", $text);
+        $text = self::replace('~</p\s*>~i', "\n\n", $text);
+        $text = self::replace('~<p(?:\s[^<>]*)?>~i', '', $text);
+        $text = self::replace('~<br\s*/?>~i', "\n", $text);
+        $text = self::replace('~</?div(?:\s[^<>]*)?>~i', "\n", $text);
+        $text = self::replace('~<hr\s*/?>~i', "\n", $text);
 
         // The ampersand of an address or a text, the parser escapes the result again.
         return str_ireplace('&amp;', '&', $text);
@@ -254,14 +441,15 @@ final class KunenaMarkup
     private function inline(string $text): string
     {
         // A backslash makes the next character plain text.
-        $text = (string) preg_replace_callback('/\\\\([\\\\`*_{}\[\]()#+\-.!>|~])/', fn (array $m): string => $this->stash($m[1]), $text);
+        $text = self::replace('/\\\\([\\\\`*_{}\[\]()#+\-.!>|~])/', fn (array $m): string => $this->stash($m[1]), $text);
 
         // Code in a line.
-        $text = (string) preg_replace_callback('/`([^`\n]+)`/', fn (array $m): string => $this->stash('[font=monospace]' . $m[1] . '[/font]'), $text);
+        $text = self::replace('/`([^`\n]+)`/', fn (array $m): string => $this->stash('[font=monospace]' . $m[1] . '[/font]'), $text);
 
-        // Images and links: the address must be allowed.
-        $text = (string) preg_replace_callback(
-            '/!\[[^\]\n]*\]\(\s*<?(' . self::ADDRESS . ')>?(?:\s+"[^"\n]*")?\s*\)/',
+        // Images and links: the address must be allowed. After a try which fails the search goes on behind its text (SKIP): the brackets in it
+        // have the same end, and a long row of them was read again from each one.
+        $text = self::replace(
+            '/!\[[^\]\n]*+(*SKIP)\]\(\s*<?(' . self::ADDRESS . ')>?(?:\s+"[^"\n]*")?\s*\)/',
             function (array $m): string {
                 $url = self::safeUrl($m[1]);
 
@@ -269,8 +457,8 @@ final class KunenaMarkup
             },
             $text
         );
-        $text = (string) preg_replace_callback(
-            '/\[([^\]\n]+)\]\(\s*<?(' . self::ADDRESS . ')>?(?:\s+"[^"\n]*")?\s*\)/',
+        $text = self::replace(
+            '/\[([^\]\n]++)(*SKIP)\]\(\s*<?(' . self::ADDRESS . ')>?(?:\s+"[^"\n]*")?\s*\)/',
             function (array $m): string {
                 $url = self::safeUrl($m[2]);
 
@@ -278,7 +466,7 @@ final class KunenaMarkup
             },
             $text
         );
-        $text = (string) preg_replace_callback(
+        $text = self::replace(
             '/<((?:https?:\/\/|mailto:)[^\s<>]+)>/i',
             function (array $m): string {
                 $url = self::safeUrl($m[1]);
@@ -289,11 +477,11 @@ final class KunenaMarkup
         );
 
         // Bold, italic and strikethrough. An underscore inside a word is not a mark.
-        $text = (string) preg_replace('/\*\*(?=\S)(.+?)(?<=\S)\*\*/', '[b]$1[/b]', $text);
-        $text = (string) preg_replace('/(?<![\w])__(?=\S)(.+?)(?<=\S)__(?![\w])/', '[b]$1[/b]', $text);
-        $text = (string) preg_replace('/(?<![\w*])\*(?=[^\s*])(.+?)(?<=[^\s*])\*(?![\w*])/', '[i]$1[/i]', $text);
-        $text = (string) preg_replace('/(?<![\w])_(?=[^\s_])(.+?)(?<=[^\s_])_(?![\w])/', '[i]$1[/i]', $text);
-        $text = (string) preg_replace('/~~(?=\S)(.+?)(?<=\S)~~/', '[s]$1[/s]', $text);
+        $text = self::marks($text, '/\*\*(?=\S)/', '/(?<=\S)\*\*/', 2, 'b');
+        $text = self::marks($text, '/(?<![\w])__(?=\S)/', '/(?<=\S)__(?![\w])/', 2, 'b');
+        $text = self::marks($text, '/(?<![\w*])\*(?=[^\s*])/', '/(?<=[^\s*])\*(?![\w*])/', 1, 'i');
+        $text = self::marks($text, '/(?<![\w])_(?=[^\s_])/', '/(?<=[^\s_])_(?![\w])/', 1, 'i');
+        $text = self::marks($text, '/~~(?=\S)/', '/(?<=\S)~~/', 2, 's');
 
         return $text;
     }
@@ -460,6 +648,55 @@ final class KunenaMarkup
     }
 
     /**
+     * Replace the text between two marks of Markdown by a tag. The text is read once: an
+     * expression reads the rest of the line again for each mark which is never closed.
+     *
+     * @param   string  $text   A line of text.
+     * @param   string  $open   The expression for the opening mark.
+     * @param   string  $close  The expression for the closing mark.
+     * @param   int     $size   The number of characters of a mark.
+     * @param   string  $tag    The tag of BBCode.
+     *
+     * @return  string
+     *
+     * @since   Kunena 8.0
+     */
+    private static function marks(string $text, string $open, string $close, int $size, string $tag): string
+    {
+        $out  = '';
+        $from = 0;
+
+        // At least one character is between the marks. No closing mark behind this one: neither behind the next ones.
+        while (
+            preg_match($open, $text, $begin, PREG_OFFSET_CAPTURE, $from)
+            && $begin[0][1] + $size < \strlen($text)
+            && preg_match($close, $text, $end, PREG_OFFSET_CAPTURE, $begin[0][1] + $size + 1)
+        ) {
+            $start = $begin[0][1] + $size;
+            $out .= substr($text, $from, $begin[0][1] - $from) . "[$tag]" . substr($text, $start, $end[0][1] - $start) . "[/$tag]";
+            $from = $end[0][1] + $size;
+        }
+
+        return $out . substr($text, $from);
+    }
+
+    /**
+     * Replace in a text. A text which the expression can not read (PHP gives null then) stays as it is: the whole message was empty.
+     *
+     * @param   string           $pattern      The expression.
+     * @param   string|callable  $replacement  The new text, or the function which gives it.
+     * @param   string           $text         The text.
+     *
+     * @return  string
+     *
+     * @since   Kunena 8.0
+     */
+    private static function replace(string $pattern, string|callable $replacement, string $text): string
+    {
+        return (\is_string($replacement) ? preg_replace($pattern, $replacement, $text) : preg_replace_callback($pattern, $replacement, $text)) ?? $text;
+    }
+
+    /**
      * @param   string  $text  Text with markers.
      *
      * @return  string  The text with the protected pieces back in place.
@@ -470,7 +707,7 @@ final class KunenaMarkup
     {
         // A protected piece can contain markers of another piece.
         for ($i = 0; $i < 10 && strpos($text, "\x1A") !== false; $i++) {
-            $text = (string) preg_replace_callback('/\x1A(\d+)\x1B/', fn (array $m): string => $this->store[(int) $m[1]] ?? '', $text);
+            $text = self::replace('/\x1A(\d+)\x1B/', fn (array $m): string => $this->store[(int) $m[1]] ?? '', $text);
         }
 
         return $text;

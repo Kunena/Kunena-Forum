@@ -205,4 +205,71 @@ class KunenaMarkupTest extends UnitTestCase
         $this->assertStringContainsString("\n2. b", KunenaMarkup::toBBCode("1. a\n   more of a\n2. b", true, false));
         $this->assertStringContainsString('[li]b', KunenaMarkup::toBBCode("1. a\n2. b", true, false));
     }
+
+    public static function slowTexts(): array
+    {
+        return [
+            'blocks of code which are not closed' => ["```a\n~~~~b\n"],
+            'tags of BBCode'                      => ['[code]'],
+            'bold'                                => ['**a '],
+            'italic'                              => ['*a '],
+            'underscores'                         => ['_a '],
+            'struck'                              => ['~~a '],
+            'code of HTML'                        => ['<pre><code '],
+            'headings of HTML'                    => ['<h1>'],
+        ];
+    }
+
+    /**
+     * Each mark or tag which is never closed read the rest of the text again: a page of such posts kept the server busy for half a minute.
+     * The time of four times the text tells it, whatever the speed of the computer (it was sixteen times the time).
+     */
+    #[DataProvider('slowTexts')]
+    public function testALongTextTakesNoLongTime(string $piece): void
+    {
+        $time = static function (int $length) use ($piece): float {
+            $text = str_repeat($piece, intdiv($length, \strlen($piece)));
+            $best = INF;
+
+            for ($i = 0; $i < 3; $i++) {
+                $start = hrtime(true);
+                KunenaMarkup::toBBCode($text, true, true);
+                $best = min($best, (hrtime(true) - $start) / 1e9);
+            }
+
+            return $best;
+        };
+
+        $this->assertLessThan(max(0.1, 9 * $time(15000)), $time(60000));
+    }
+
+    /**
+     * PHP gives up on a text which is too much for an expression: the whole message was empty then.
+     */
+    public function testATextWithTagsWhichAreNotClosedIsNotEmpty(): void
+    {
+        foreach (['<pre>' . str_repeat(' ', 16000) . 'x', str_repeat('<a href="x">', 1400)] as $text) {
+            $this->assertStringStartsWith(substr($text, 0, 5), KunenaMarkup::toBBCode($text, false, true));
+        }
+    }
+
+    public static function pairs(): array
+    {
+        return [
+            'the first end which fits'        => ["````php\na\n```\nb\n`````\nc", "[code=php]a\n```\nb[/code]\nc"],
+            'other marks do not end it'       => ["~~~\na\n```\nb", "~~~\na\n```\nb"],
+            'a tag in a tag without its end'  => ['[url=[img]/a.png[/img]', '[url=[img]/a.png[/img]'],
+            'a link behind an anchor'         => ['<a name="top"><a href="/x">y</a>', '<a name="top">[url=/x]y[/url]'],
+            'an address which is not allowed' => ['<a href="javascript:x">y</a>', 'y'],
+            'code with its language'          => ['<pre><code class="language-php">a &lt; b</code></pre>', '[code=php]a < b[/code]'],
+            'headings of two sizes'           => ['<h1>a<h2>b</h2>', "<h1>a\n[size=5][b]b[/b][/size]\n"],
+            'marks next to each other'        => ['**a** b** _c_d_', '[b]a[/b] b** [i]c_d[/i]'],
+        ];
+    }
+
+    #[DataProvider('pairs')]
+    public function testAMarkEndsAtTheFirstOneWhichFits(string $text, string $expected): void
+    {
+        $this->assertSame($expected, KunenaMarkup::toBBCode($text, true, true));
+    }
 }

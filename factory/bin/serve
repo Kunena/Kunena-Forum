@@ -53,7 +53,9 @@ UNATTENDED = (
     "The dashboard of the factory started this session by itself, for a new issue. Nobody reads along or answers: ask "
     "nothing, and leave what needs a person in needs-human or needs-info. Do not run `factory/bin/job watch`, which would "
     "keep this session open; `factory/bin/job queue` sees a merged pull request too. Resume no job which was already in a "
-    "running stage at your first `job queue`: another session can be working on it. End when no job of yours is running.")
+    "running stage at your first `job queue`: another session can be working on it. Start `factory/bin/gate` and "
+    "`factory/bin/job merge` in the background with a `timeout` of 7200000: without one they are stopped after 10 minutes. "
+    "End when no job of yours is running.")
 # One action at a time: a second click never runs next to the first.
 _acting = threading.Lock()
 _stats = {"at": 0.0, "text": None}
@@ -116,7 +118,9 @@ def claude_command(number):
 
 def claude_env():
     """The environment without what a session of Claude Code left in it, when the server was started from one."""
-    return {k: v for k, v in os.environ.items() if not k.startswith("CLAUDE") or k == "CLAUDE_CONFIG_DIR"}
+    env = {k: v for k, v in os.environ.items() if not k.startswith("CLAUDE") or k == "CLAUDE_CONFIG_DIR"}
+    # With -p, Claude Code stops the agents in the background after 10 minutes of waiting; 0 is no limit.
+    return {**env, "CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS": "0"}
 
 
 def issues_with_label():
@@ -213,7 +217,13 @@ class Autostart:
                     return ""
                 # Before the start: an issue which fails is not started again and again.
                 self.write({"on": True, "tried": sorted({*data["tried"], *fresh})})
-            self.process = start_claude(fresh[0])
+            try:
+                self.process = start_claude(fresh[0])
+            except Exception:
+                with self.lock:  # nothing ran: the next look tries these issues again
+                    data = self.read()
+                    self.write({**data, "tried": [n for n in data["tried"] if n not in fresh]})
+                raise
             print(f"autostart: /factory run for issue {', '.join(f'#{n}' for n in fresh)}", flush=True)
             return f"Started the factory for issue #{fresh[0]}"
         failed = [n for n in new if n in tried]

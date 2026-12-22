@@ -11,6 +11,7 @@ import json
 import tempfile
 import threading
 import unittest
+import unittest.mock
 import xml.etree.ElementTree as xml_tree
 from pathlib import Path
 
@@ -274,6 +275,27 @@ class AutostartTest(unittest.TestCase):
         serve.issues_with_label = works
         self.auto.look()
         self.assertEqual(self.started, [12])
+
+    def test_a_start_which_fails_is_tried_again(self):
+        self.auto.switch(True)
+
+        def fail(number):
+            raise OSError("the command claude is not found")
+        works, serve.start_claude = serve.start_claude, fail
+        self.auto.look()
+        self.assertIn("tries again", self.auto.state()["say"])
+        self.assertEqual(self.auto.read(), {"on": True, "tried": []})
+        serve.start_claude = works
+        self.auto.look()
+        self.assertEqual(self.started, [12])
+
+    def test_the_session_waits_for_its_agents_and_its_gate(self):
+        left = {"CLAUDECODE": "1", "CLAUDE_CONFIG_DIR": "x", "CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS": "5"}
+        with unittest.mock.patch.dict(serve.os.environ, left):
+            env = serve.claude_env()
+        self.assertEqual({k: v for k, v in env.items() if k.startswith("CLAUDE")},
+                         {"CLAUDE_CONFIG_DIR": "x", "CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS": "0"})
+        self.assertIn("`timeout` of 7200000", serve.UNATTENDED)
 
     def test_the_session_never_skips_the_permissions(self):
         self.addCleanup(setattr, serve.shutil, "which", serve.shutil.which)

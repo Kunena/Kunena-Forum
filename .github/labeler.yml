@@ -1,12 +1,25 @@
-# Add '7.1' label to any changes within the entire repository
+# This file on the default branch labels the pull requests of all branches: the workflow runs on
+# `pull_request_target`, and GitHub then ignores the files of the other branches.
+
+# Add the label of the version by the branch the pull request goes into
+6.4:
+- base-branch: '^K6\.4$'
+
 7.1:
-- changed-files:
-  - any-glob-to-any-file: '**'
+- base-branch: '^K7\.1$'
+
+8.0:
+- base-branch: '^K8\.0$'
 
 # Add 'Aurelia' label to any changes within the directory template
 Aurelia:
   - changed-files:
-    - any-glob-to-any-file: 'src/site/template/**'
+    - any-glob-to-any-file: 'src/site/template/aurelia/**'
+
+# Add 'Agora' label to any changes within the directory template
+Agora:
+  - changed-files:
+    - any-glob-to-any-file: 'src/site/template/agora/**'
 
 
 # Add 'Feature' label to any PR where the head branch name starts with `feature` or has a `feature` section in the name

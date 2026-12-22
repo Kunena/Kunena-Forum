@@ -119,7 +119,7 @@ abstract class KunenaLinkPreview
 
     /**
      * The page as UTF-8 text. Only web pages are read, never an address of the own network, there are no redirects (they
-     * could lead to an internal address), and only the start of the page is taken.
+     * could lead to an internal address), an error is no page, and only the start of the page is taken.
      *
      * @param   string   $url      The address.
      * @param   integer  $timeout  Seconds to wait for the other site.
@@ -182,6 +182,14 @@ abstract class KunenaLinkPreview
         // for one part, and a server which sent a byte now and then held the request (and its PHP process) for minutes, for any
         // visitor of a topic with a new link.
         $headers  = (array) (stream_get_meta_data($stream)['wrapper_data'] ?? []);
+
+        // A redirect or an error is no page: its title ("301 Moved Permanently", "Just a moment...") became the one of the card.
+        if (!preg_match('#^HTTP/\S+\s+2\d\d\b#i', (string) ($headers[0] ?? ''))) {
+            fclose($stream);
+
+            return null;
+        }
+
         $deadline = microtime(true) + $timeout;
         $body     = '';
 

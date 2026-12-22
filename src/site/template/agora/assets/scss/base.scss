@@ -300,6 +300,7 @@ hr {
 .btn-outline-warning,
 .btn-outline-info,
 .btn-outline-dark,
+.btn-info,
 .btn-light,
 .btn-default,
 .btn-secondary {
@@ -330,6 +331,38 @@ hr {
 .btn-danger {
   --bs-btn-bg: var(--agora-danger);
   --bs-btn-border-color: var(--agora-danger);
+}
+
+/* The other filled buttons (a done upload, the warning of a user): one colour of Agora and its text, darker under the pointer. */
+.btn-success,
+.btn-warning,
+.btn-dark {
+  --agora-btn-fill: var(--agora-success-fill);
+  --agora-btn-text: var(--agora-on-success);
+  --agora-btn-strong: color-mix(in srgb, var(--agora-btn-fill) 82%, #000);
+  --bs-btn-color: var(--agora-btn-text);
+  --bs-btn-bg: var(--agora-btn-fill);
+  --bs-btn-border-color: var(--agora-btn-fill);
+  --bs-btn-hover-color: var(--agora-btn-text);
+  --bs-btn-hover-bg: var(--agora-btn-strong);
+  --bs-btn-hover-border-color: var(--agora-btn-strong);
+  --bs-btn-active-color: var(--agora-btn-text);
+  --bs-btn-active-bg: var(--agora-btn-strong);
+  --bs-btn-active-border-color: var(--agora-btn-strong);
+  --bs-btn-disabled-color: var(--agora-btn-text);
+  --bs-btn-disabled-bg: var(--agora-btn-fill);
+  --bs-btn-disabled-border-color: var(--agora-btn-fill);
+}
+
+/* White is not readable on this colour (3.2:1). */
+.btn-warning {
+  --agora-btn-fill: var(--agora-warning);
+  --agora-btn-text: #000;
+}
+
+.btn-dark {
+  --agora-btn-fill: var(--agora-neutral-strong);
+  --agora-btn-text: var(--agora-neutral-strong-text);
 }
 
 .btn-link {

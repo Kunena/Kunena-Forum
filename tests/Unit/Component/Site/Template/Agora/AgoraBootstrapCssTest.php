@@ -157,7 +157,8 @@ class AgoraBootstrapCssTest extends UnitTestCase
     }
 
     /**
-     * The variables which the build of Bootstrap of Cassiopeia reads: a selector and the declarations it has.
+     * The variables which the build of Bootstrap of Cassiopeia reads, and the filled buttons in the colours of Agora (the one which
+     * warns a user was the yellow of Bootstrap): a selector and the declarations it has.
      *
      * @return array<string,array{string,string[]}>
      */
@@ -172,6 +173,8 @@ class AgoraBootstrapCssTest extends UnitTestCase
             'the bars of a poll'         => [$agora . ' .progress', ['--progress-bg:var(--agora-surface-hover)', '--progress-bar-bg:var(--agora-text-muted)']],
             'the breadcrumbs'            => [$agora . ' .breadcrumb', ['--breadcrumb-item-active-color:var(--agora-text-muted)']],
             'the button of the menu'     => [$agora . ' .agora-navbar', ['--navbar-toggler-focus-width:0.2rem']],
+            'the button of a warning'    => [$agora . ' .btn-warning', ['--agora-btn-fill:var(--agora-warning)', '--bs-btn-bg:var(--agora-btn-fill)', '--bs-btn-hover-bg:var(--agora-btn-strong)']],
+            'the button of a done file'  => [$agora . ' .btn-success', ['--agora-btn-fill:var(--agora-success-fill)', '--agora-btn-text:var(--agora-on-success)', '--bs-btn-disabled-bg:var(--agora-btn-fill)']],
             'a dark switch which is off' => [$agora . '[data-bs-theme=dark] .form-switch .form-check-input:not(:checked):not(:focus)', ['--form-switch-bg:url(']],
         ];
     }
@@ -180,7 +183,7 @@ class AgoraBootstrapCssTest extends UnitTestCase
      * @param   string[]  $declarations  the declarations
      */
     #[DataProvider('variables')]
-    public function testCassiopeiaReadsTheVariablesOfAgora(string $selector, array $declarations): void
+    public function testAgoraSetsTheVariables(string $selector, array $declarations): void
     {
         $rules = '';
 

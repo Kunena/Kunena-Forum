@@ -20,7 +20,7 @@ the previews of a chat program.
 - A link written with the `[url]` tag stays a normal link, and so do the links after the first ones: at most the set number of cards is
   shown in a message.
 - The forum itself and the sites in the list *Sites without a card* never get a card. The server only reads web pages and never
-  addresses of its own network, and it does not follow redirects.
+  addresses of its own network, and it does not follow redirects. A page which answers with a redirect or an error gets no card.
 
 ## Options
 

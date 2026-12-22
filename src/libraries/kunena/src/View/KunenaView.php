@@ -774,7 +774,7 @@ class KunenaView extends HtmlView
                 $title = Text::sprintf('JPAGETITLE', $this->app->get('sitename'), $title . ' - ' . $this->config->boardTitle);
             } elseif ($this->app->get('sitename_pagetitles', 0) == 2) {
                 if ($this->config->boardTitle == $this->app->get('sitename')) {
-                    $title = Text::sprintf('JPAGETITLE', $title . ' - ' . $this->config->boardTitle);
+                    $title = Text::sprintf('JPAGETITLE', $title, $this->app->get('sitename'));
                 } else {
                     $title = Text::sprintf('JPAGETITLE', $title . ' - ' . $this->config->boardTitle, $this->app->get('sitename'));
                 }

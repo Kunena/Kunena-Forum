@@ -1,86 +1,47 @@
-# Detecting Kunena Version
+# Detecting the version of Kunena
 
-This document is directed to extension developers who want to integrate their Joomla component, module or plugin with
-Kunena. This document describes how to detect different versions of Kunena and how to make sure that you're safe to use
-our API.
+For developers of an extension (component, module, plugin) which uses the API of Kunena: how to check that Kunena is there, that it
+is recent enough, and that the forum is online.
 
-This document will only consider Kunena 2.0 or later versions. 
+Use the methods below. Do not read the version from the manifest file or from the database: Kunena can be half installed or offline
+at that moment, and using its API then ends in an error page or damages data.
 
-## Use Standard Methods
+## The check
 
-It is very important to use our standard methods to detect *Kunena*. Other methods may or may not work depending on the
-installation.
+The plugin *System - Kunena Forum* loads the library of Kunena on every request. A site without Kunena, or with this plugin disabled,
+does not have the class `KunenaForum`.
 
-Failing to detect Kunena version can lead to *various bugs*, *fatal errors* or in the worst case *data corruption*.
-While the current version may work as expected, a simple upgrade may render your customers site totally unusable
-because of a backwards incompatible change.
+```php
+use Kunena\Forum\Libraries\Forum\KunenaForum;
 
-All the Kunena versions the same manifest file, which can be found from:
+if (
+    !class_exists(KunenaForum::class)
+    || !KunenaForum::isCompatible('7.1')
+    || !KunenaForum::installed()
+    || !KunenaForum::enabled()
+) {
+    return;
+}
 
-    administrator/components/com_kunena/kunena.xml
+// The API of Kunena can be used here.
+```
 
-While the manifest file can be used to detect Kunena version, it's not the recommended to do so. Kunena uses
-a system plugin to bootstrap our framework and we provide standard way to detect Kunena.
+Do the check at the moment you need Kunena (in the event of your plugin, in the dispatcher of your module), not in the constructor of a
+system plugin: the library may not be loaded yet.
 
-## Get Major Version
+## The methods
 
-Usually it's enough to detect only major versions of Kunena. While there may be some new features introduced in
-bugfix releases, its generally safe to assume that your existing code will also work on any bugfix release
-(+0.0.1) that follows the version you have tested with.
+| Method | Returns |
+| --- | --- |
+| `KunenaForum::isCompatible('7.1')` | `true` when the installed version is this version or a later one. Ask for the oldest version your extension works with, with two numbers: `'8.0'` also accepts the release candidates of 8.0.0, `'8.0.0'` does not. A version below 6.0 always gives `false`. |
+| `KunenaForum::installed()` | `true` when Kunena is completely installed. It is `false` while an installation or an update runs. |
+| `KunenaForum::enabled()` | `true` when the component is enabled and the forum is online. In an offline forum, the administrators still get `true`; use `enabled(false)` to leave them out. |
+| `KunenaForum::version()` | The full version, for example `8.0.0`. |
+| `KunenaForum::versionMajor()` | The version without its last number, for example `8.0`. |
 
-If you only need to know major version of Kunena, here is the fastest way to detect all versions of Kunena.
+Check both `installed()` and `enabled()`: an online forum can be in the middle of an update. Leave out `enabled()` only when your extension
+must go on working while the forum is offline.
 
-## Check if Kunena is Online
-
-*Kunena* integration should only be used if Kunena is online. This allows administrators to have one switch to
-disable all Kunena integration, modules and plugins.
-
-**WARNING:** When forum is offline, using Kunena API can be dangerous. For example administrator might be installing
-a new version of Kunena, causing our API and database to be in undefined state. In most cases the effects of using
-Kunena API can be seen as a white error pages, but any database update may also cause data corruptions.
-
-If you want to keep the integration working even when ''Kunena Forum'' is offline, there's a way to check if Kunena
-installer is running:
-
-    // Kunena 2.0+
-    $isInstalled = KunenaForum::installed();
-
-**Note** that Kunena forum is automatically put also offline during the installation process.
-
-### Kunena 2.0 / Kunena 3.0
-
-In Kunena 2.0 or Kunena 3.0 the task of finding out if *Kunena* is set to be online is very easy.
-
-    // Kunena 2.0+
-    $isEnabled = KunenaForum::enabled();
-
-## Minor Version Detection
-
-Kunena 2.0 / Kunena 3.0 has *System - Kunena* plugin which automatically loads *KunenaForum* class, autoloader and
-some defines. Kunena requires this plugin to be enabled at all times, so it is our official way to detect all newer
-versions of Kunena.
-
-    // Detects Kunena 2.0 or later version.
-    if (class_exists('KunenaForum')) {
-
-        // Get major version (x.y)
-        $major = (string) KunenaForum::versionMajor();
-
-        // Get current version (x.y.z)
-        $version = (string) KunenaForum::version();
-
-        // Make sure that your extension works with installed version of Kunena (use minimal required version),
-        // if you want detect Kunena 3.0, just replace 2.0 by 3.0, You can also use version number like 2.0.4
-        $compatible = (bool) KunenaForum::isCompatible('2.0');
-
-        // Never try to use Kunena when its not fully installed!
-        $isInstalled = (bool) KunenaForum::installed();
-
-        // It's also a good idea to avoid using Kunena integration if Kunena is offline.
-        // Function returns false also during installation.
-        $enabled = (bool) KunenaForum::enabled();
-    }
-
-You can compare different Kunena versions by using PHP function version_compare().
-
-**WARNING:** Do not use this code inside a system plugin contructor.
+To compare two versions yourself, use `version_compare()` of PHP. A later release of the same series (8.0.1, 8.0.2...) does not break an
+extension which works with the first one. What changed between 7.1 and 8.0 is in
+[Upgrading code to Kunena 8.0](../upgrading-to-8.0.md).

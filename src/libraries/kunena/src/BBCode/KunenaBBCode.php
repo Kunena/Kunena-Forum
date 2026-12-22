@@ -748,8 +748,7 @@ class KunenaBBCode extends BBCode
                         // Convert ebay item to embedded widget
                         return KunenaBBCodeLibrary::renderEbayLayout((int) $itemid);
                     }
-
-                    return;
+                    // Without the number of an item the address stays a link: it disappeared from the post.
                 }
 
                 // Search and seller (myworld) links have no item number, so they cannot be shown as a widget:

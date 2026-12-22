@@ -158,4 +158,17 @@ class KunenaBBCodeMediaAddressTest extends UnitTestCase
         $this->assertStringContainsString('href="https://example.org/status/12"', $show('https://example.org/status/12'));
         $this->assertSame('not a tweet', $show('not a tweet'));
     }
+
+    /**
+     * A link to eBay with /itm/ but without the number of an item disappeared from the post.
+     */
+    public function testALinkToEbayWithoutANumberStays(): void
+    {
+        $url = 'https://www.ebay.com/itm/some-title';
+
+        $this->assertStringContainsString(
+            'www.ebay.com/itm/some-title',
+            (string) $this->parser()->parseUrl(['url' => $url, 'text' => $url, 'host' => 'www.ebay.com', 'path' => '/itm/some-title'])
+        );
+    }
 }

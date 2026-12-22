@@ -13,6 +13,7 @@
 namespace Kunena\Tests\Integration\Plugin\Task\Kunena;
 
 use Joomla\CMS\Application\AdministratorApplication;
+use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Extension\ComponentInterface;
@@ -36,6 +37,7 @@ use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Forum\Topic\User\KunenaTopicUserHelper;
+use Kunena\Forum\Libraries\User\KunenaBan;
 use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Forum\Plugin\Task\Kunena\Extension\Kunena;
@@ -282,5 +284,47 @@ class RemoveExpiredBansTest extends IntegrationTestCase implements DBTestInterfa
 
         $this->assertSame([42], $this->unblocked);
         $this->assertSame([1, 2], $this->state()['handled']);
+    }
+
+    /**
+     * A user who is banned again after his ban ended and before the task lifted its block: the new ban found the account blocked, took it for
+     * a block of an administrator, and the account stayed blocked for good after the end of the new ban.
+     */
+    public function testABanAfterAnEndedOneKnowsThatTheForumBlockedTheAccount(): void
+    {
+        $this->ban(1, '2021-01-01 00:00:00');
+        $this->assertSame(1, $this->banAgain());
+
+        // The task marked the ended ban: the account which is still blocked was blocked by somebody else.
+        $this->getDBDriver()->setQuery('DELETE FROM #__kunena_users_banned WHERE id <> 1')->execute();
+        $this->getDBDriver()->setQuery("UPDATE #__kunena_users_banned SET modified_time = '2021-01-02 00:00:00'")->execute();
+        $this->assertSame(0, $this->banAgain());
+    }
+
+    /**
+     * Block the user 42, whose account is blocked already: the note of the new ban.
+     */
+    private function banAgain(): int
+    {
+        $user        = new User();
+        $user->id    = 42;
+        $user->block = 1;
+        $factory     = $this->createStub(UserFactoryInterface::class);
+        $factory->method('loadUserById')->willReturn($user);
+        Factory::$container->share(UserFactoryInterface::class, static fn () => $factory);
+        Factory::$application = $this->createStub(CMSApplication::class);
+        Factory::$application->method('getDispatcher')->willReturn(new Dispatcher());
+        Factory::$application->method('getIdentity')->willReturn(new User());
+
+        $ban = new class () extends KunenaBan {
+            public function canBan(bool $byRule = false): bool
+            {
+                return true;
+            }
+        };
+        $ban->ban(42, null, 1, '2099-01-01 00:00:00');
+        $ban->save();
+
+        return (int) (json_decode((string) $this->fetchAll('SELECT params FROM #__kunena_users_banned WHERE id <> 1')[0]['params'], true)['blockedByForum'] ?? -1);
     }
 }

@@ -765,6 +765,29 @@ class KunenaBan
     }
 
     /**
+     * Did a ban of the user which ended block the account, and is it not lifted yet (the task marks an ended ban with a change at or
+     * after its end)?
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    protected function isBlockedByEndedBan(): bool
+    {
+        $db    = Factory::getContainer()->get(DatabaseInterface::class);
+        $query = $db->createQuery()
+            ->select($db->quoteName('params'))
+            ->from($db->quoteName('#__kunena_users_banned'))
+            ->where($db->quoteName('userid') . ' = ' . (int) $this->userid)
+            ->where($db->quoteName('id') . ' <> ' . (int) $this->id)
+            ->where($db->quoteName('blocked') . ' = 1')
+            ->where($db->quoteName('expiration') . ' <= ' . $db->quote((new Date())->toSql()))
+            ->where('(' . $db->quoteName('modified_time') . ' IS NULL OR ' . $db->quoteName('modified_time') . ' < ' . $db->quoteName('expiration') . ')');
+
+        return array_any((array) $db->setQuery($query)->loadColumn(), static fn ($params) => self::forumBlocked($params));
+    }
+
+    /**
      * Was the ban, as it is stored now (before the save of the changes), a block which is in force? Then the forum blocked the
      * account of Joomla, and the end of the block unblocks it.
      *
@@ -998,7 +1021,9 @@ class KunenaBan
 
                 $this->params['blockedByForum'] = 1;
             } elseif ($blocks && !isset($this->params['blockedByForum'])) {
-                $this->params['blockedByForum'] = 0;
+                // Not by an administrator when a ban which ended blocked it, and the task has not lifted the block yet: the account stayed
+                // blocked for good after the end of this ban.
+                $this->params['blockedByForum'] = $this->isBlockedByEndedBan() ? 1 : 0;
             } elseif (!$blocks && $blockedBy && $user->block && self::forumBlocked($this->params)) {
                 $user->block = 0;
 

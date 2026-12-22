@@ -83,7 +83,7 @@ class SecurityScanFindingsTest extends UnitTestCase
 
         $ban = Files::read('src/libraries/kunena/src/User/KunenaBan.php');
         $this->assertStringContainsString('} elseif (!$blocks && $blockedBy && $user->block && self::forumBlocked($this->params)) {', $ban);
-        $this->assertStringContainsString("\$this->params['blockedByForum'] = 0;", $ban);
+        $this->assertStringContainsString("\$this->params['blockedByForum'] = \$this->isBlockedByEndedBan() ? 1 : 0;", $ban);
         $this->assertStringContainsString('KunenaBan::forumBlocked($ban->params ?? null)', Files::read('src/plugins/plg_task_kunena/src/Extension/Kunena.php'));
     }
 

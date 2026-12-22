@@ -13,6 +13,11 @@ script; this one only decides who may ask:
   Claude app) refuses those of a page. The page only names the job; the text is made here.
 - An action must come from the page of this server (the Origin header of the browser).
 - Only the script of dashboard.html itself runs: a job file or a title with a script in it does nothing.
+
+With "Start by itself" on (off until somebody turns it on), it also looks every two minutes for open issues with
+the label `factory` which have no job, and starts Claude Code with `/factory run` for them, without a window. Only
+people with triage access can give that label. It starts nothing while a job is at work: the session which runs that
+job takes the new issue itself. An issue is tried once; the output is in factory/jobs/autostart.log.
 """
 
 import base64
@@ -21,6 +26,7 @@ import http.server
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import threading
@@ -40,6 +46,14 @@ STATS = Path(__file__).resolve().parent / "stats"
 ACTIONS = {"merge": ("accept", False), "feedback": ("feedback", True), "reject": ("reject", True)}
 MAX_BODY = 50_000
 CAN_NOTIFY = os.name == "nt"
+LOOK_EVERY = 120  # seconds between two looks for a new issue
+# The stages in which nothing works on a job: finished, or waiting for a person.
+RESTING = {"merged", "rejected", "done", "needs-info", "needs-human"}
+UNATTENDED = (
+    "The dashboard of the factory started this session by itself, for a new issue. Nobody reads along or answers: ask "
+    "nothing, and leave what needs a person in needs-human or needs-info. Do not run `factory/bin/job watch`, which would "
+    "keep this session open; `factory/bin/job queue` sees a merged pull request too. Resume no job which was already in a "
+    "running stage at your first `job queue`: another session can be working on it. End when no job of yours is running.")
 # One action at a time: a second click never runs next to the first.
 _acting = threading.Lock()
 _stats = {"at": 0.0, "text": None}
@@ -91,6 +105,135 @@ def stats():
         return _stats["text"]
 
 
+def claude_command(number):
+    """The command which runs the factory for the open issues. Auto mode still checks what the session does."""
+    claude = shutil.which("claude")
+    if not claude:
+        raise OSError("the command claude is not found")
+    return [claude, "-p", "/factory run", "--permission-mode", "auto", "--name", f"Factory, issue {number}",
+            "--append-system-prompt", UNATTENDED]
+
+
+def claude_env():
+    """The environment without what a session of Claude Code left in it, when the server was started from one."""
+    return {k: v for k, v in os.environ.items() if not k.startswith("CLAUDE") or k == "CLAUDE_CONFIG_DIR"}
+
+
+def issues_with_label():
+    """The numbers of the open issues with the label of the factory."""
+    label = json.loads((FACTORY / "config.json").read_text(encoding="utf-8"))["labels"]["queue"]
+    res = subprocess.run(["gh", "issue", "list", "--label", label, "--state", "open", "--limit", "200", "--json", "number"],
+                         cwd=FACTORY.parent, capture_output=True, text=True, encoding="utf-8", check=True, timeout=60)
+    return sorted(issue["number"] for issue in json.loads(res.stdout))
+
+
+def startable_issues():
+    """The numbers of the `new` rows of `job queue`: not blocked by another issue, and with a free slot."""
+    res = subprocess.run([sys.executable, "-X", "utf8", str(JOB), "queue"], cwd=FACTORY.parent, capture_output=True,
+                         text=True, encoding="utf-8", check=True, timeout=300)
+    rows = [line.split("\t") for line in res.stdout.splitlines()]
+    return {int(row[1]) for row in rows if row[0] == "new"}
+
+
+def start_claude(number):
+    """Start the factory in the main checkout; it goes on when this server stops."""
+    with open(JOBS / "autostart.log", "a", encoding="utf-8") as log:
+        log.write(f"\n== {time.strftime('%Y-%m-%d %H:%M:%S')} issue #{number}\n")
+        log.flush()
+        return subprocess.Popen(claude_command(number), cwd=FACTORY.parent, env=claude_env(), stdin=subprocess.DEVNULL,
+                                stdout=log, stderr=subprocess.STDOUT,
+                                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+
+
+class Autostart:
+    """Starts the factory for a new issue. The switch and the issues which were tried are in jobs/autostart.json."""
+
+    def __init__(self):
+        self.lock = threading.Lock()  # for the file and the fields
+        self.looking = threading.Lock()  # one look at a time
+        self.wake = threading.Event()
+        self.process = None
+        self.say = ""
+
+    def read(self):
+        try:
+            data = json.loads((JOBS / "autostart.json").read_text(encoding="utf-8"))
+            return {"on": data["on"] is True, "tried": [int(n) for n in data["tried"]]}
+        except (OSError, ValueError, KeyError, TypeError):
+            return {"on": False, "tried": []}
+
+    def write(self, data):
+        JOBS.mkdir(parents=True, exist_ok=True)
+        tmp = JOBS / "autostart.tmp"
+        tmp.write_text(json.dumps(data), encoding="utf-8")
+        tmp.replace(JOBS / "autostart.json")
+
+    def switch(self, on):
+        """Turning it on again also gives the issues which were tried another chance."""
+        with self.lock:
+            self.write({"on": on, "tried": []})
+            self.say = "Looking for new issues" if on else ""
+        self.wake.set()
+
+    def state(self):
+        with self.lock:
+            return {"on": self.read()["on"], "say": self.say}
+
+    def look(self):
+        with self.looking:
+            if not self.read()["on"]:
+                return
+            try:
+                say = self.start_new()
+            except (OSError, ValueError, KeyError, subprocess.SubprocessError) as e:
+                print(f"autostart: {getattr(e, 'stderr', None) or e}", flush=True)
+                say = "The last look for new issues failed; it tries again"
+            with self.lock:
+                self.say = say if self.read()["on"] else ""
+
+    def start_new(self):
+        """Start the factory when there is a new issue and nobody works; what the dashboard says about it."""
+        jobs = [json.loads(p.read_text(encoding="utf-8")) for p in JOBS.glob("*/job.json")]
+        busy = [j["id"] for j in jobs if j["stage"] not in RESTING and not (j["stage"] == "spec" and j.get("blocked_by"))]
+        if self.process and self.process.poll() is None:
+            return "The factory is running, started by itself"
+        if busy:
+            return f"A new issue waits until job {busy[0].split('-')[0]} is done"
+        known = {j["issue"] for j in jobs}
+        tried = set(self.read()["tried"])
+        new = [n for n in issues_with_label() if n not in known]
+        fresh = [n for n in new if n not in tried]
+        if fresh:
+            can = startable_issues()
+            fresh = [n for n in fresh if n in can]
+        if fresh:
+            with self.lock:
+                data = self.read()
+                if not data["on"]:  # switched off during this look
+                    return ""
+                # Before the start: an issue which fails is not started again and again.
+                self.write({"on": True, "tried": sorted({*data["tried"], *fresh})})
+            self.process = start_claude(fresh[0])
+            print(f"autostart: /factory run for issue {', '.join(f'#{n}' for n in fresh)}", flush=True)
+            return f"Started the factory for issue #{fresh[0]}"
+        failed = [n for n in new if n in tried]
+        if failed:
+            return f"Issue #{failed[0]} was started but got no job; see factory/jobs/autostart.log, then turn this off and on"
+        return "Looks every two minutes for a new issue with the label factory"
+
+    def run(self):
+        while True:
+            self.wake.clear()
+            try:
+                self.look()
+            except Exception as e:  # noqa: BLE001 - the next look can work
+                print(f"autostart: {e}", flush=True)
+            self.wake.wait(LOOK_EVERY)
+
+
+autostart = Autostart()
+
+
 def page_policy(html):
     """The Content-Security-Policy of the dashboard: its own scripts, by their hash, and nothing else."""
     scripts = re.findall(r"<script>(.*?)</script>", html, re.S)
@@ -137,6 +280,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if path == "/act":  # the page asks whether this server has the buttons
             self.answer(200, {"actions": sorted(ACTIONS), "notify": CAN_NOTIFY})
             return None
+        if path == "/autostart":
+            self.answer(200, autostart.state())
+            return None
         if path == "/stats":
             try:
                 self.answer(200, stats())
@@ -160,7 +306,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         origins = {f"http://{host}" for host in self.hosts()}
         if not self.from_here() or self.headers.get("Origin") not in origins:
             return self.answer(403, {"ok": False, "message": "Only the dashboard of this server can do this"})
-        if self.path not in {"/act", "/notify"} or self.headers.get_content_type() != "application/json":
+        if self.path not in {"/act", "/notify", "/autostart"} or self.headers.get_content_type() != "application/json":
             return self.answer(404, {"ok": False, "message": "Unknown request"})
         try:
             length = int(self.headers.get("Content-Length", ""))
@@ -169,6 +315,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             asked = json.loads(self.rfile.read(length))
             if self.path == "/notify":
                 return self.notify(asked["job"])
+            if self.path == "/autostart":
+                if not isinstance(asked["on"], bool):
+                    raise ValueError
+                autostart.switch(asked["on"])
+                return self.answer(200, {"ok": True, **autostart.state()})
             action, job_id, text = asked["action"], asked["job"], asked.get("text", "")
             command, needs_text = ACTIONS[action]
             if not (isinstance(text, str) and re.fullmatch(r"\d+-[A-Za-z0-9_-]+", job_id)):
@@ -228,6 +379,7 @@ def main(argv):
     port = int(argv[0]) if argv else 8000
     with Server(("127.0.0.1", port), Handler) as server:
         print(f"http://localhost:{port}/dashboard.html", flush=True)
+        threading.Thread(target=autostart.run, daemon=True).start()
         try:
             server.serve_forever()
         except KeyboardInterrupt:

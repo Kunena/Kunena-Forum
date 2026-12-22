@@ -163,11 +163,124 @@ class ServeTest(unittest.TestCase):
         serve.run_job = lambda *args: (False, "job: the checks did not pass")
         self.assertEqual(self.act({"action": "merge", "job": "12-title"}), (409, {"ok": False, "message": "the checks did not pass"}))
 
+    def test_the_switch_of_the_autostart(self):
+        self.assertEqual(json.loads(self.ask("GET", "/autostart")[1])["on"], False)
+        headers = {"Origin": f"http://localhost:{self.port}", "Content_Type": "application/json"}
+        self.assertEqual(self.ask("POST", "/autostart", '{"on": true}', **{**headers, "Origin": "https://evil.example"})[0], 403)
+        self.assertEqual(self.ask("POST", "/autostart", '{"on": "yes"}', **headers)[0], 400)
+        self.assertEqual(json.loads(self.ask("GET", "/autostart")[1])["on"], False)
+        self.assertEqual(self.ask("POST", "/autostart", '{"on": true}', **headers)[0], 200)
+        self.assertEqual(json.loads(self.ask("GET", "/autostart")[1])["on"], True)
+
     def test_one_action_at_a_time(self):
         with serve._acting:
             self.assertEqual(self.act({"action": "merge", "job": "12-title"})[0], 409)
         self.assertEqual(self.ran, [])
         self.assertEqual(self.act({"action": "merge", "job": "12-title"})[0], 200)
+
+
+class AutostartTest(unittest.TestCase):
+    """No test asks GitHub or starts Claude Code: those functions are stubs."""
+
+    def setUp(self):
+        names = ("FACTORY", "JOBS", "issues_with_label", "startable_issues", "start_claude")
+        for name in names:
+            self.addCleanup(setattr, serve, name, getattr(serve, name))
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        serve.FACTORY = Path(tmp.name).resolve()
+        serve.JOBS = serve.FACTORY / "jobs"
+        serve.JOBS.mkdir()
+        serve.print = lambda *args, **kwargs: None
+        self.addCleanup(delattr, serve, "print")
+        self.issues, self.blocked, self.started, self.alive = [12], set(), [], False
+        serve.issues_with_label = lambda: self.issues
+        serve.startable_issues = lambda: set(self.issues) - self.blocked
+        test = self
+
+        class Process:
+            def poll(self):
+                return None if test.alive else 0
+        serve.start_claude = lambda number: (self.started.append(number), Process())[1]
+        self.auto = serve.Autostart()
+
+    def job(self, issue, stage, **more):
+        folder = serve.JOBS / f"{issue}-title"
+        folder.mkdir(exist_ok=True)
+        (folder / "job.json").write_text(json.dumps({"id": folder.name, "issue": issue, "stage": stage, **more}))
+
+    def test_it_is_off_until_somebody_turns_it_on(self):
+        self.auto.look()
+        self.assertEqual((self.started, self.auto.state()["on"]), ([], False))
+        self.auto.switch(True)
+        self.auto.look()
+        self.assertEqual(self.started, [12])
+        self.auto.switch(False)
+        self.issues = [12, 13]
+        self.auto.look()
+        self.assertEqual(self.started, [12])
+
+    def test_it_stays_on_after_a_restart_of_the_server(self):
+        self.auto.switch(True)
+        self.assertTrue(serve.Autostart().state()["on"])
+
+    def test_an_issue_is_started_once(self):
+        self.auto.switch(True)
+        self.auto.look()
+        self.auto.look()
+        serve.Autostart().look()
+        self.assertEqual(self.started, [12])
+        self.assertIn("got no job", self.auto.state()["say"])
+        self.issues = [12, 14]
+        self.auto.look()
+        self.assertEqual(self.started, [12, 14])
+
+    def test_nothing_starts_next_to_a_job_at_work(self):
+        self.auto.switch(True)
+        for stage in ("intake", "spec", "build", "gate", "review", "approve", "merging"):
+            self.job(9, stage)
+            self.auto.look()
+            self.assertEqual(self.started, [], stage)
+        self.job(9, "needs-human")
+        self.job(8, "spec", blocked_by="#7")
+        self.auto.look()
+        self.assertEqual(self.started, [12])
+
+    def test_nothing_starts_next_to_its_own_session(self):
+        self.auto.switch(True)
+        self.auto.look()
+        self.alive, self.issues = True, [12, 13]
+        self.auto.look()
+        self.assertEqual(self.started, [12])
+
+    def test_an_issue_with_a_job_or_a_blocker_is_not_new(self):
+        self.auto.switch(True)
+        self.job(12, "rejected")
+        self.issues, self.blocked = [12, 13], {13}
+        self.auto.look()
+        self.assertEqual(self.started, [])
+        self.blocked = set()
+        self.auto.look()
+        self.assertEqual(self.started, [13])
+
+    def test_a_failed_look_is_tried_again(self):
+        self.auto.switch(True)
+
+        def fail():
+            raise OSError("no network")
+        works, serve.issues_with_label = serve.issues_with_label, fail
+        self.auto.look()
+        self.assertIn("failed", self.auto.state()["say"])
+        serve.issues_with_label = works
+        self.auto.look()
+        self.assertEqual(self.started, [12])
+
+    def test_the_session_never_skips_the_permissions(self):
+        self.addCleanup(setattr, serve.shutil, "which", serve.shutil.which)
+        serve.shutil.which = lambda name: name
+        command = serve.claude_command(12)
+        self.assertEqual(command[command.index("--permission-mode") + 1], "auto")
+        self.assertFalse([part for part in command if "skip-permissions" in part or "bypass" in part])
 
 
 if __name__ == "__main__":

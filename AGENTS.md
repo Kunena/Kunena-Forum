@@ -150,7 +150,8 @@ intake → spec → build → gate → review → approve, one PR per issue. Sta
 open http://localhost:8000/dashboard.html. Its buttons merge, reject and give
 feedback through `factory/bin/job`; the server only answers this computer. "Notify me" uses
 the browser, or a notification of Windows by the server where the browser refuses (the pane of the Claude app). Its
-Lessons and usual times per station come from `factory/bin/stats`.
+Lessons and usual times per station come from `factory/bin/stats`. "Start by itself" (off by default) lets the server
+run `/factory run` in the background when an open issue has the label `factory` and no job; its output is in `factory/jobs/autostart.log`.
 
 Each job works in its own git worktree, a full checkout of the repo at
 `.worktrees/<job-id>` (gitignored). A tool run from the repo root that doesn't

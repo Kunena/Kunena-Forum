@@ -372,6 +372,7 @@
     <span class="soft nums" id="status">Connecting</span>
     <button class="tool" id="lessons-open" hidden>Lessons</button>
     <button class="tool" id="changelog-open">Changelog</button>
+    <button class="tool" id="autostart" hidden></button>
     <button class="tool" id="notify" title="A message of the browser when a job starts to wait for you"></button>
     <button class="tool" id="theme"></button>
   </div>
@@ -1029,6 +1030,28 @@ $('notify').onclick = async () => {
   showNotify()
 }
 
+// ---- Start by itself: factory/bin/serve starts /factory run for a new issue ----
+
+async function loadAutostart() {
+  try { showAutostart(JSON.parse(await fetchText('autostart'))) } catch { $('autostart').hidden = true }
+}
+function showAutostart({ on, say }) {
+  $('autostart').hidden = false
+  $('autostart').setAttribute('aria-pressed', on)
+  $('autostart').textContent = on ? 'Starts by itself' : 'Start by itself'
+  $('autostart').title = on ? say : `Start the factory when an issue gets the label ${QUEUE_LABEL}, also for the issues which wait now`
+}
+$('autostart').onclick = async () => {
+  const on = $('autostart').getAttribute('aria-pressed') !== 'true'
+  try {
+    const res = await fetch('autostart', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ on }) })
+    const answer = await res.json()
+    if (!answer.ok) throw new Error(answer.message)
+    showAutostart(answer)
+    toast(on ? `The factory starts when an issue gets the label ${QUEUE_LABEL}, while this server runs` : 'The factory waits for /factory run')
+  } catch { toast('The server did not change it') }
+}
+
 const THEMES = ['dark', 'light', 'system']
 function showTheme() { $('theme').textContent = `Theme: ${document.documentElement.dataset.theme}` }
 $('theme').onclick = () => {
@@ -1485,8 +1508,9 @@ async function loop() {
 
 showTheme()
 showNotify()
-Promise.all([loadVersions(), loadRepo(), loadActs(), loadStats()]).then(loop).then(openHash)
+Promise.all([loadVersions(), loadRepo(), loadActs(), loadStats(), loadAutostart()]).then(loop).then(openHash)
 setInterval(loadRepo, 15000)
+setInterval(loadAutostart, 15000)
 // A server which hangs gives no error either. A page in the background looks only once a minute.
 setInterval(() => { if (Date.now() - readAt > 75000) showStatus('off', 'Not updated', 'The dashboard gets no answer of its server') }, 5000)
 setInterval(() => { if (!document.hidden && stats) loadStats() }, 5 * 60000)

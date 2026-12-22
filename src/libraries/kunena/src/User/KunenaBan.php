@@ -24,6 +24,7 @@ use Joomla\CMS\User\UserFactoryInterface;
 use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\Exception\ExecutionFailureException;
+use Joomla\Database\QueryInterface;
 use Kunena\Forum\Libraries\Date\KunenaDate;
 use Kunena\Forum\Libraries\Error\KunenaError;
 use Kunena\Forum\Libraries\Exception\KunenaException;
@@ -376,6 +377,47 @@ class KunenaBan
     }
 
     /**
+     * The number of the active bans of getBannedUsers().
+     *
+     * @return  integer
+     *
+     * @since   Kunena 8.0
+     */
+    public static function countBannedUsers(): int
+    {
+        $db = Factory::getContainer()->get('DatabaseDriver');
+
+        try {
+            return (int) $db->setQuery(self::bannedUsersQuery()->clear('order')->clear('select')->select('COUNT(*)'))->loadResult();
+        } catch (ExecutionFailureException $e) {
+            KunenaError::displayDatabaseError($e);
+
+            return 0;
+        }
+    }
+
+    /**
+     * The active bans of the users who exist, the newest first.
+     *
+     * @return  QueryInterface
+     *
+     * @since   Kunena 8.0
+     */
+    private static function bannedUsersQuery(): QueryInterface
+    {
+        $db  = Factory::getContainer()->get('DatabaseDriver');
+        $now = new Date();
+
+        return $db->createQuery()
+            ->select('b.*')
+            ->from($db->quoteName('#__kunena_users_banned', 'b'))
+            ->innerJoin($db->quoteName('#__users', 'u') . ' ON ' . $db->quoteName('u.id') . ' = ' . $db->quoteName('b.userid'))
+            ->where($db->quoteName('b.expiration') . ' = ' . $db->quote('9999-12-31 23:59:59'))
+            ->orWhere($db->quoteName('b.expiration') . ' > ' . $db->quote($now->toSql()))
+            ->order($db->quoteName('b.created_time') . ' DESC, ' . $db->quoteName('b.id') . ' DESC');
+    }
+
+    /**
      * @param   int  $start  start
      * @param   int  $limit  limit
      *
@@ -386,17 +428,9 @@ class KunenaBan
      */
     public static function getBannedUsers($start = 0, $limit = 50): array
     {
-        $c   = __CLASS__;
-        $db  = Factory::getContainer()->get('DatabaseDriver');
-        $now = new Date();
-
-        $query = $db->createQuery();
-        $query->select(['b.*'])
-            ->from($db->quoteName('#__kunena_users_banned', 'b'))
-            ->innerJoin($db->quoteName('#__users', 'u') . ' ON ' . $db->quoteName('u.id') . ' = ' . $db->quoteName('b.userid'))
-            ->where($db->quoteName('b.expiration') . ' = ' . $db->quote('9999-12-31 23:59:59'))
-            ->orWhere($db->quoteName('b.expiration') . ' > ' . $db->quote($now->toSql()))
-            ->order($db->quoteName('b.created_time') . ' DESC');
+        $c     = __CLASS__;
+        $db    = Factory::getContainer()->get('DatabaseDriver');
+        $query = self::bannedUsersQuery();
         $query->setLimit($limit, $start);
         $db->setQuery($query);
 

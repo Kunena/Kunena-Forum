@@ -1305,6 +1305,8 @@ class KunenaUser
         }
 
         if (!$this->_config->rankImages) {
+            // On a copy: the rank is the one of the list, which all the users share, and the special ranks are found by their image.
+            $rank            = clone $rank;
             $rank->rankImage = null;
         }
 

@@ -2437,6 +2437,12 @@ class KunenaTopic extends KunenaDatabaseObject
             ->set($this->_db->quoteName('deleted_time') . ' = ' . $this->_db->quote($deletedTime))
             ->where($this->_db->quoteName('thread') . ' = ' . (int) $this->id . ' AND ' . $this->_db->quoteName('hold') . ' = ' . $this->_db->quote($this->_hold));
 
+        // Not the replies which wait for their date (as in the approval of one reply): they were published with the topic at once, and
+        // nobody was told.
+        if ((int) $this->_hold === KunenaForum::UNAPPROVED && $this->hold === KunenaForum::PUBLISHED) {
+            $query->where('(' . $this->_db->quoteName('scheduled_time') . ' = 0 OR ' . $this->_db->quoteName('scheduled_review') . ' <> 0)');
+        }
+
         $this->_db->setQuery($query);
 
         try {

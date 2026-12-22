@@ -691,6 +691,19 @@ class KunenaMessageApproveCountTest extends IntegrationTestCase implements DBTes
     }
 
     /**
+     * The replies which wait for their date do not go out with the approval of their topic: they were published at once, and nobody was told.
+     */
+    public function testTheApprovalOfATopicKeepsItsScheduledReplies(): void
+    {
+        $this->seed(KunenaForum::UNAPPROVED, 3, 3, 7, [[10, 0, KunenaForum::UNAPPROVED, 1000], [11, 10, KunenaForum::UNAPPROVED, 1100], [12, 10, KunenaForum::UNAPPROVED, 1200]]);
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_messages SET scheduled_time = 4000000000 WHERE id = 11')->execute();
+
+        KunenaTopicHelper::get(self::TOPIC)->publish(KunenaForum::PUBLISHED);
+
+        $this->assertEquals([['id' => 10, 'hold' => 0], ['id' => 11, 'hold' => 1], ['id' => 12, 'hold' => 0]], $this->fetchAll('SELECT id, hold FROM #__kunena_messages ORDER BY id'));
+    }
+
+    /**
      * The post of a deleted user keeps the name of its author when a moderator deletes or restores it: the name was gone for good.
      */
     public function testThePostOfADeletedUserKeepsItsName(): void

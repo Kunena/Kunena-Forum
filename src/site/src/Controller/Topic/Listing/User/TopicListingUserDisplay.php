@@ -77,6 +77,8 @@ class TopicListingUserDisplay extends ListDisplay
             $this->moreUri = new Uri(
                 'index.php?option=com_kunena&view=topics&layout=user&mode=' .
                     $this->state->get('list.mode') . '&userid=' . $this->state->get('user') . '&limit=' . $this->state->get('list.limit')
+                    // The time of the list (all of it on a profile): the page behind "More" had the default one, the last month.
+                    . '&sel=' . $this->state->get('list.time')
             );
 
             $this->moreUri->setVar('Itemid', KunenaRoute::getItemID($this->moreUri));

@@ -22,6 +22,17 @@ use Kunena\Tests\Unit\UnitTestCase;
 class ListPageLinksTest extends UnitTestCase
 {
     /**
+     * "More" under the topics of a profile (all of them) opened the list with the default time, the last month.
+     */
+    public function testMoreOfAProfileHasTheTimeOfTheList(): void
+    {
+        $source = Files::read('src/site/src/Controller/Topic/Listing/User/TopicListingUserDisplay.php');
+
+        $this->assertSame(1, preg_match('/\$this->moreUri = new Uri\((.*?)\n\s*\);/s', $source, $address));
+        $this->assertStringContainsString("'&sel=' . \$this->state->get('list.time')", $address[1]);
+    }
+
+    /**
      * The name in the filter of the moderation log (ci-admin, j.doe) was not in the links to the other pages.
      */
     public function testTheLogKeepsTheNameOfItsFilter(): void

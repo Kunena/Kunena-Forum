@@ -41,7 +41,11 @@ function kunenatableOrdering(order, dir, task, form) {
 
 	// The avatars of a gallery (the profile edit): the names come from the server, so they are set as attributes, never written
 	// into the markup.
+	// The number of the gallery which was chosen last: a late answer of the one before it was added to the list.
+	let galleryNumber = 0;
+
 	const showGallery = async (select) => {
+		const number = ++galleryNumber;
 		const list = document.getElementById('gallery_list');
 
 		if (!list) {
@@ -57,7 +61,7 @@ function kunenatableOrdering(order, dir, task, form) {
 			const response = await fetch(url, { headers: { Accept: 'application/json' }, credentials: 'same-origin' });
 			const images = await response.json();
 
-			if (!Array.isArray(images)) {
+			if (number !== galleryNumber || !Array.isArray(images)) {
 				return;
 			}
 

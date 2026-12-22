@@ -425,6 +425,20 @@ test('main: the avatars of a gallery, with their names as attributes', async () 
 	assert.equal(page.all('#gallery_list img').length, 1);
 });
 
+test('main: a late answer of the gallery before is not added to the list', async () => {
+	const late = lateAnswer();
+	const page = openPage('<select id="avatar_gallery_select"><option value="a">A</option><option value="b">B</option></select><ul id="gallery_list"></ul>', {
+		server: (request) => (request.query.gallery_name === 'a' ? late.answer : [{ value: 'b/1.png', url: '/b.png' }]), options: { 'com_kunena.avatar_gallery_url': '/gallery' },
+	}).run(js('main'));
+
+	page.choose(page.byId('avatar_gallery_select'), 'a');
+	page.choose(page.byId('avatar_gallery_select'), 'b');
+	await settle();
+	late.send([{ value: 'a/1.png', url: '/a.png' }]);
+	await settle();
+	assert.deepEqual(page.all('#gallery_list input').map((input) => input.value), ['b/1.png']);
+});
+
 /* ---- whoisonline.js ---- */
 
 test('whoisonline: a role shows its users with a comma between them, the same role again shows all', () => {

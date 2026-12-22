@@ -593,7 +593,8 @@ class KunenaBBCode extends BBCode
         }
 
         if ($email_too && substr($string, 0, 7) == "mailto:") {
-            return $this->IsValidEmail(substr($string, 7));
+            // With a subject or a text behind it (mailto:joe@example.com?subject=Hello).
+            return $this->IsValidEmail(explode('?', substr($string, 7))[0]);
         }
 
         if (preg_match($re, $string)) {

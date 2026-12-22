@@ -279,4 +279,19 @@ class KunenaBBCodeUrlWithoutDefinitionTest extends UnitTestCase
         $this->assertSame('https://other.example/page', $links->item(0)->getAttribute('href'), $html);
         $this->assertStringNotContainsString('<a', $links->item(0)->ownerDocument->saveHTML($links->item(0)->firstChild), $html);
     }
+
+    /**
+     * An e-mail address is a link to it: it became http://mailto:joe@example.org, a link to the website.
+     */
+    public function testAnEmailAddressIsAMailtoLink(): void
+    {
+        foreach (['mailto:joe@example.org', 'mailto:joe@example.org?subject=Hello'] as $address) {
+            $links = $this->links($this->parse('[url=' . $address . ']mail me[/url]'));
+
+            $this->assertSame(1, $links->length);
+            $this->assertSame($address, $links->item(0)->getAttribute('href'));
+        }
+
+        $this->assertSame(0, $this->links($this->parse('[url=mailto:nobody]x[/url]'))->length);
+    }
 }

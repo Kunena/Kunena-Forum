@@ -364,11 +364,14 @@ trait BBCodeLinksTrait
             $url = Route::_($url, false);
         }
 
-        if (!preg_match('#^(/|https?:|ftp:)#uim', $url)) {
+        // An e-mail address (mailto:joe@example.com) became http://mailto:joe@example.com, a link to the website.
+        $isMail = str_starts_with($url, 'mailto:');
+
+        if (!$isMail && !preg_match('#^(/|https?:|ftp:)#uim', $url)) {
             $url = "http://{$url}";
         }
 
-        if (!$bbcode->IsValidURL($url, false, true)) {
+        if (!$bbcode->IsValidURL($url, $isMail, true)) {
             if (KunenaFactory::getConfig()->autoEmbedYoutube) {
                 return $content;
             }
@@ -395,7 +398,7 @@ trait BBCodeLinksTrait
         // The links to the own domains of the site (configuration) get no rel="nofollow noopener noreferrer".
         $own = !$internal && KunenaBBCode::isOwnDomain($url, (string) $this->config->ownDomains);
 
-        $smart = $this->config->smartLinking;
+        $smart = $this->config->smartLinking && !$isMail;
 
         if ($smart) {
             $title = $bbcode->get_title($url);

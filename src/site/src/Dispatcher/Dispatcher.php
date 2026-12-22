@@ -28,6 +28,7 @@ use Kunena\Forum\Libraries\Event\KunenaAfterRenderEvent;
 use Kunena\Forum\Libraries\Event\KunenaBeforeRenderEvent;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
+use Kunena\Forum\Libraries\Icons\KunenaSvgIcons;
 use Kunena\Forum\Libraries\Profiler\KunenaProfiler;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
@@ -201,6 +202,11 @@ class Dispatcher extends ComponentDispatcher
                 'content'  => &$contents]
             )
         );
+        // The icons which are on the page more than once are defined once (see KunenaSvgIcons::spritesPage()).
+        if (KunenaSvgIcons::spritesPage($app->getDocument()->getType(), $app->getInput()->server->getString('HTTP_X_REQUESTED_WITH', ''))) {
+            $contents = KunenaSvgIcons::sprite($contents);
+        }
+
         echo $contents;
 
         // Remove custom error handlers.

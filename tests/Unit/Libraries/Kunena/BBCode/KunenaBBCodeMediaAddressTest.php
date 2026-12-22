@@ -171,4 +171,31 @@ class KunenaBBCodeMediaAddressTest extends UnitTestCase
             (string) $this->parser()->parseUrl(['url' => $url, 'text' => $url, 'host' => 'www.ebay.com', 'path' => '/itm/some-title'])
         );
     }
+
+    public static function images(): array
+    {
+        return [
+            'JPEG' => ['https://e.com/a.jpg', true],
+            'WebP' => ['https://e.com/a.webp', true],
+            'AVIF' => ['https://e.com/a.AVIF', true],
+            'SVG'  => ['https://e.com/a.svg', false],
+            'PHP'  => ['https://e.com/a.php', false],
+        ];
+    }
+
+    /**
+     * An image from another site in the formats which the forum takes as uploads (WebP, AVIF) was shown as its address with the default of
+     * "Display Images With Non-standard File Extensions".
+     */
+    #[DataProvider('images')]
+    public function testTheFormatsOfAnImage(string $url, bool $shown): void
+    {
+        $parser                   = $this->parser();
+        $parser->autoLink_disable = 0;
+        $parser->SetSmileyURL('');
+        $parser->SetSmileyDir('');
+        $html                     = (string) $this->library()->DoImage($parser, BBCode::BBCODE_OUTPUT, 'img', null, ['_tag' => '[img]', '_endtag' => '[/img]'], $url);
+
+        $this->assertSame($shown, $html !== $url, $html);
+    }
 }

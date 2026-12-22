@@ -331,7 +331,8 @@ trait BBCodeFilesTrait
 
         // Obey image security settings.
         if ($this->config->bbcodeImgSecure != 'image') {
-            if ($bbcode->autoLink_disable == 0 && !preg_match("/\\.(?:gif|jpeg|jpg|jpe|png)$/ui", $fileurl)) {
+            // WebP and AVIF as the uploads and the media manager of Joomla take them: they were shown as their address.
+            if ($bbcode->autoLink_disable == 0 && !preg_match("/\\.(?:gif|jpeg|jpg|jpe|png|webp|avif)$/ui", $fileurl)) {
                 // If the image has not legal extension, return it as link or text.
                 if ($this->config->bbcodeImgSecure == 'link') {
                     if (!preg_match('`^(/|https?://)`', $fileurl)) {

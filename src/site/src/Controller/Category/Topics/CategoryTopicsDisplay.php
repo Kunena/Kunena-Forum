@@ -215,6 +215,11 @@ class CategoryTopicsDisplay extends KunenaControllerDisplay
         // another on two, and the page of the links was not the one of the topics.
         $this->pagination = new KunenaPagination($this->total, $limitstart, $limit);
 
+        // The language which was chosen (en-GB has a character which the current address does not keep).
+        if ((string) $params['language'] !== '') {
+            $this->pagination->setAdditionalUrlParam('flang', (string) $params['language']);
+        }
+
         if ((int) $this->pagination->limitstart !== $limitstart) {
             list($this->total, $this->topics) = KunenaTopicHelper::getLatestTopics($catid, (int) $this->pagination->limitstart, $limit, $params);
         }

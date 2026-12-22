@@ -177,6 +177,29 @@ abstract class ListDisplay extends KunenaControllerDisplay
     }
 
     /**
+     * The links to the other pages keep the filters of the list: the current address keeps only the values made of letters and digits,
+     * so a language (en-GB), a subject or a name with another character was lost, and page 2 was a page of the whole list.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    protected function keepFilters(): void
+    {
+        if ($this->getOptions()->get('embedded', false)) {
+            return;
+        }
+
+        foreach ($this->filterBar ? ['fq', 'fauthor', 'flang'] : ['flang'] as $name) {
+            $value = trim($this->input->getString($name, ''));
+
+            if ($value !== '') {
+                $this->pagination->setAdditionalUrlParam($name, $value);
+            }
+        }
+    }
+
+    /**
      * Prepare topics by preloading needed information.
      *
      * @param   array  $userIds  List of additional user Ids to be loaded.

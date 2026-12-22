@@ -146,6 +146,7 @@ class TopicListingUnreadDisplay extends ListDisplay
             // The page which the pagination keeps: a start past the end (an old link) gave an empty page.
             $this->mesIds     = [];
             $this->pagination = new KunenaPagination($finder->count(), $start, $limit);
+            $this->keepFilters();
             $this->topics     = $finder
                 ->start($this->pagination->limitstart)
                 ->limit($this->pagination->limit)

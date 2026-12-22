@@ -201,6 +201,7 @@ class TopicListingRecentDisplay extends ListDisplay
         $finder->filterByCategories($categories);
 
         $this->pagination = new KunenaPagination($finder->count(), $start, $limit);
+        $this->keepFilters();
 
         $doc = $this->app->getDocument();
 

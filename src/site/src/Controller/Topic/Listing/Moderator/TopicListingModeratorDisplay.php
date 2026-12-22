@@ -150,6 +150,7 @@ class TopicListingModeratorDisplay extends ListDisplay
 
         // The topics of the page: they were read without the start and the length of the page, every page showed the first one.
         $this->pagination = new KunenaPagination($finder->count(), $start, $limit);
+        $this->keepFilters();
 
         $this->topics = $finder
             ->order('last_post_time', -1)

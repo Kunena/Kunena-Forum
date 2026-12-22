@@ -249,6 +249,7 @@ class TopicListingUserDisplay extends ListDisplay
         $finder->filterByUserAccess($this->me);
 
         $this->pagination = new KunenaPagination($finder->count(), $start, $limit);
+        $this->keepFilters();
 
         if ($this->moreUri) {
             $this->pagination->setUri($this->moreUri);

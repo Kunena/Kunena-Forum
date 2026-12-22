@@ -208,6 +208,11 @@ class TopicModlogDisplay extends KunenaControllerDisplay
         $start            = max(0, $this->input->getInt('limitstart', $this->input->getInt('start', 0)));
         $this->pagination = new KunenaPagination($total, $start, self::LIMIT);
 
+        // The name in the filter: the current address does not keep one with another character than a letter or a digit.
+        if ($this->logFilters['user'] !== '') {
+            $this->pagination->setAdditionalUrlParam('fuser', $this->logFilters['user']);
+        }
+
         $query = $db->createQuery()
             ->select([
                 $db->quoteName('l.id'), $db->quoteName('l.user_id'), $db->quoteName('l.category_id'), $db->quoteName('l.topic_id'),

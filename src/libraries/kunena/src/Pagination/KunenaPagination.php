@@ -213,7 +213,9 @@ class KunenaPagination
 
         // Build the additional URL parameters string.
         foreach ($this->additionalUrlParams as $key => $value) {
-            $this->uri->setVar($key, $value);
+            // Encoded twice: Uri writes the query decoded, here and once more in the router (Route::_()), and a value with "&", "#" or
+            // "+" ended there.
+            $this->uri->setVar($key, \is_string($value) ? rawurlencode(rawurlencode($value)) : $value);
         }
 
         $limitstartKey = $this->prefix . 'limitstart';

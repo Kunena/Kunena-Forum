@@ -30,6 +30,26 @@
 	var getEditorCommand = sceditor.command.get;
 
 	/**
+	 * Kunena: the kinds of a list ([list=A]) with their names in CSS, as BBCodeTextTrait::DoList() shows them. The first three are
+	 * bullets.
+	 */
+	var LIST_STYLES = {
+		disc: 'disc', circle: 'circle', square: 'square', '1': 'decimal', '01': 'decimal-leading-zero',
+		a: 'lower-alpha', A: 'upper-alpha', i: 'lower-roman', I: 'upper-roman'
+	};
+	var LIST_BULLETS = /^(disc|circle|square)$/;
+
+	/**
+	 * Kunena: the BBCode of a list, with its kind when it has one.
+	 */
+	var formatList = function (element, content) {
+		var type = attr(element, 'data-kunena-list');
+		var tag = LIST_STYLES[type] ? 'list' : element.nodeName.toLowerCase();
+
+		return '[' + tag + (tag === 'list' ? '=' + type : '') + ']' + content + '[/' + tag + ']';
+	};
+
+	/**
 	 * Encodes the square brackets of a URL, so they cannot end the
 	 * [url=...] tag or open another tag.
 	 *
@@ -452,14 +472,21 @@
 			breakStart: true,
 			isInline: false,
 			skipLastLineBreak: true,
-			format: '[ul]{0}[/ul]',
+			format: formatList,
 			html: '<ul>{0}</ul>'
 		},
+		// Kunena: the kind of the list ([list=1], [list=A], [list=circle]) stays; every one became a list of bullets.
 		list: {
 			breakStart: true,
 			isInline: false,
 			skipLastLineBreak: true,
-			html: '<ul>{0}</ul>'
+			html: function (token, attrs, content) {
+				var type = LIST_STYLES[attrs.defaultattr] ? attrs.defaultattr : '';
+				var tag = !type || LIST_BULLETS.test(type) ? 'ul' : 'ol';
+
+				return '<' + tag + (type && type !== '1' ? ' data-kunena-list="' + type +
+					'" style="list-style-type:' + LIST_STYLES[type] + '"' : '') + '>' + content + '</' + tag + '>';
+			}
 		},
 		ol: {
 			tags: {
@@ -468,7 +495,7 @@
 			breakStart: true,
 			isInline: false,
 			skipLastLineBreak: true,
-			format: '[ol]{0}[/ol]',
+			format: formatList,
 			html: '<ol>{0}</ol>'
 		},
 		li: {

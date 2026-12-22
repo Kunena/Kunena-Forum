@@ -74,4 +74,12 @@ describe('Kunena SCEditor: quotes, code and lists keep their parameters', () => 
     edited('[code=php]$a;[/code]').should('equal', '[code type=php]$a;[/code]');
     edited('[code]$a;[/code]').should('equal', '[code]$a;[/code]');
   });
+
+  it('keeps the kind of a list', () => {
+    edited('[list=1]\n[*]a\n[/list]').should('equal', '[ol]\n[li]a[/li]\n[/ol]');
+    ['A', 'a', 'i', 'circle'].forEach((type) => {
+      edited(`[list=${type}]\n[*]a\n[/list]`).should('equal', `[list=${type}]\n[li]a[/li]\n[/list]`);
+    });
+    edited('[list]\n[*]a\n[/list]').should('equal', '[ul]\n[li]a[/li]\n[/ul]');
+  });
 });

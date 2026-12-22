@@ -268,4 +268,20 @@ class ToolsControllerPostsToolsTest extends IntegrationTestCase implements DBTes
 
         return $old;
     }
+
+    /**
+     * A recount starts with what is ticked: one which was not finished (the page was closed) went on with its own choices.
+     */
+    public function testANewRecountTakesItsOwnChoices(): void
+    {
+        $state  = (object) ['topics' => true, 'usertopics' => true, 'categories' => true, 'users' => true, 'polls' => false, 'step' => 2, 'start' => 50, 'reload' => 3, 'maxId' => 90];
+        $states = new Registry();
+        $states->set('com_kunena.admin.recount', $state);
+        Factory::$application->getSession()->method('get')->willReturnCallback(static fn ($name, $default = null) => $name === 'registry' ? $states : $default);
+
+        $this->runTool('recount', ['users' => '1']);
+
+        $new = $states->get('com_kunena.admin.recount');
+        $this->assertSame([false, false, false, true, 0], [$new->topics, $new->usertopics, $new->categories, $new->users, $new->step]);
+    }
 }

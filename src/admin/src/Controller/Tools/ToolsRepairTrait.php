@@ -76,35 +76,30 @@ trait ToolsRepairTrait
             return;
         }
 
-        $state = $this->app->getUserState('com_kunena.admin.recount');
+        // What is ticked in the form: a recount which was not finished (the page was closed, or a step ended in an error) went on with its own
+        // choices instead. The next steps of this one are asked for by doRecount().
+        $state         = new StdClass();
+        $state->step   = 0;
+        $state->start  = 0;
+        $state->reload = 0;
 
-        if ($state === null) {
-            // First run: get last message id (if topics were created with <K2.0)
-            $state          = new StdClass();
-            $state->step    = 0;
-            $state->start   = 0;
-            $state->reload  = 0;
+        $db    = Factory::getContainer()->get('DatabaseDriver');
+        $query = $db->createQuery();
+        $query->select('MAX(thread)')->from('#__kunena_messages');
+        $db->setQuery($query);
 
-            $db    = Factory::getContainer()->get('DatabaseDriver');
-            $query = $db->createQuery();
-            $query->select('MAX(thread)')->from('#__kunena_messages');
-            $db->setQuery($query);
+        // The highest id of a topic: the batches of the topics go up to it.
+        $state->maxId = (int) $db->loadResult();
 
-            // The highest id of a topic: the batches of the topics go up to it.
-            $state->maxId = (int) $db->loadResult();
+        $state->topics     = $this->input->getBool('topics', false);
+        $state->usertopics = $this->input->getBool('usertopics', false);
+        $state->categories = $this->input->getBool('categories', false);
+        $state->users      = $this->input->getBool('users', false);
+        $state->polls      = $this->input->getBool('polls', false);
 
-            $state->topics     = $this->input->getBool('topics', false);
-            $state->usertopics = $this->input->getBool('usertopics', false);
-            $state->categories = $this->input->getBool('categories', false);
-            $state->users      = $this->input->getBool('users', false);
-            $state->polls      = $this->input->getBool('polls', false);
+        $this->app->setUserState('com_kunena.admin.recount', $state);
 
-            $this->app->setUserState('com_kunena.admin.recount', $state);
-
-            $msg = Text::_('COM_KUNENA_AJAX_INIT');
-        } else {
-            $msg = Text::_('COM_KUNENA_AJAX_RECOUNT_CONTINUE');
-        }
+        $msg = Text::_('COM_KUNENA_AJAX_INIT');
 
         $token    = Session::getFormToken() . '=1';
         $redirect = KunenaRoute::_("{$this->baseurl}&task=tools.doRecount&i={$state->reload}&{$token}", false);
@@ -287,6 +282,8 @@ trait ToolsRepairTrait
             $state->reload++;
             $this->app->setUserState('com_kunena.admin.recount', $state);
         } catch (Exception $e) {
+            $this->app->setUserState('com_kunena.admin.recount', null);
+
             if (!$ajax) {
                 throw $e;
             }

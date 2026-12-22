@@ -21,8 +21,8 @@ export const CODE_LANGUAGES = ['php', 'javascript', 'css', 'html', 'xml', 'sql',
 
 const EDITOR_LANGUAGES = new Set(['plaintext', ...CODE_LANGUAGES]);
 
-/** The sizes of Kunena ([size=1] to [size=6], layouts/bbcode/size of the templates). */
-export const SIZES = { 1: '0.6em', 2: '0.8em', 3: '1em', 4: '1.2em', 5: '1.4em', 6: '1.8em' };
+/** The sizes of Kunena ([size=1] to [size=7], layouts/bbcode/size of the templates): the editor drops the size of a text which it does not know. */
+export const SIZES = { 1: '0.6em', 2: '0.8em', 3: '1em', 4: '1.2em', 5: '1.4em', 6: '1.8em', 7: '2.2em' };
 
 /**
  * The styles of the lists of Kunena (BBCodeTextTrait::DoList()) with the names of CKEditor, which calls the letters lower-latin and

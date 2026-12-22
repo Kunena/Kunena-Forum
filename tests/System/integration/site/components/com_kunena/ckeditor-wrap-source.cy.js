@@ -107,6 +107,11 @@ describe('Kunena CKEditor: the tag buttons keep the content, and the source view
     });
   });
 
+  it('keeps the largest size', () => {
+    editor().invoke('setData', '[size=7]large[/size]');
+    cy.editor_data().should('eq', '[size=7]large[/size]');
+  });
+
   it('writes the size of a resized image', () => {
     editor().invoke('setData', '[img size=200]https://example.org/a.png[/img]');
     editor().then(({ editor: { model, commands } }) => {

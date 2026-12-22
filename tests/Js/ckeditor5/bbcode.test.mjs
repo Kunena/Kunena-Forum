@@ -28,6 +28,7 @@ const same = [
 	['subscript and superscript', 'H[sub]2[/sub]O and x[sup]2[/sup]'],
 	['color', '[color=#ff0000]red[/color] and [color=blue]blue[/color]'],
 	['the sizes of Kunena', '[size=1]a[/size] [size=3]b[/size] [size=6]c[/size]'],
+	['the largest size of Kunena', '[size=7]d[/size]'],
 	['a size of CSS', '[size=14px]d[/size]'],
 	['a link with a text', '[url=https://example.org]the site[/url]'],
 	['a link without a text', '[url]https://example.org/a?b=1&c=2[/url]'],

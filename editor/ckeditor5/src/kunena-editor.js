@@ -343,7 +343,8 @@ class KunenaPasteHeadings extends Plugin {
 }
 
 const FONT_SIZES = Object.entries(SIZES).map(([size, css]) => ({
-	title: text(`COM_KUNENA_EDITOR_SIZE_${size}`, css),
+	// The largest one has no name of its own: the name of the one before it, with a "+".
+	title: size === '7' ? `${text('COM_KUNENA_EDITOR_SIZE_6', SIZES[6])} +` : text(`COM_KUNENA_EDITOR_SIZE_${size}`, css),
 	model: size,
 	view: { name: 'span', styles: { 'font-size': css }, attributes: { 'data-kunena-size': size } },
 }));

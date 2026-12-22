@@ -524,7 +524,7 @@ class KunenaTemplate
                 $filename = $filemin;
             }
 
-            $filename = Uri::root(false) . $filename;
+            $filename = Uri::root(false) . $filename . $this->fileVersion($filename);
         }
 
         return HTMLHelper::_('script', $filename, $options, self::scriptAttributes((array) $attribs));
@@ -680,7 +680,7 @@ class KunenaTemplate
                 $filename = $filemin;
             }
 
-            $filename = Uri::root(false) . $filename;
+            $filename = Uri::root(false) . $filename . $this->fileVersion($filename);
         }
 
         return HTMLHelper::_('stylesheet', $filename);
@@ -821,6 +821,24 @@ class KunenaTemplate
         }
 
         return "url('{$file}')";
+    }
+
+    /**
+     * The version of a file of the forum in its address (the time it was changed): a browser may keep the file as long as the server
+     * lets it, and an update of Kunena or a new compiled style sheet has a new address. The addresses had no version, so a site
+     * could not let the browsers keep them long (they would keep the files of the version before an update).
+     *
+     * @param   string  $filename  The file, from the root of the site.
+     *
+     * @return  string  "?" and the time, or nothing when the file is not there.
+     *
+     * @since   Kunena 8.0
+     */
+    protected function fileVersion(string $filename): string
+    {
+        $stat = $this->getPathStatCached(JPATH_ROOT . '/' . $filename);
+
+        return $stat['exists'] && $stat['mtime'] ? '?' . $stat['mtime'] : '';
     }
 
     /**

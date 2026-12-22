@@ -123,7 +123,13 @@ class KunenaBBCodeAutoDetectUrlsTest extends UnitTestCase
             'a user with a password'            => ['http://me:word@192.0.2.1/a', 'http://me:word@192.0.2.1/a'],
             'an @ in the path'                  => ['http://192.0.2.1/@me/a', '{http://192.0.2.1/@me/a}'],
             'a part which ends with a hyphen'   => ['http://example-.org/', 'http://example-.org/'],
-            'two hyphens in a row'              => ['http://exa--mple.org/', 'http://exa--mple.org/'],
+            'two hyphens in a row'              => ['http://exa--mple.org/', '{http://exa--mple.org/}'],
+            // These were refused: the address stayed text, and [url=...] lost it.
+            'a name with other letters'         => ['https://xn--mller-kva.de/a', '{https://xn--mller-kva.de/a}'],
+            'a country with other letters'      => ['https://a.xn--p1ai/', '{https://a.xn--p1ai/}'],
+            'an underscore in the name'         => ['https://my_shop.example.org/', '{https://my_shop.example.org/}'],
+            'a query behind the name'           => ['https://example.org?ref=1', '{https://example.org?ref=1}'],
+            'a place behind the name'           => ['https://example.org#top', '{https://example.org#top}'],
             'a name without a domain'           => ['http://example/', 'http://example/'],
             'only one character after the www.' => ['www.a', 'www.a'],
             // An e-mail address stays text, with everything which is written after it without a space.

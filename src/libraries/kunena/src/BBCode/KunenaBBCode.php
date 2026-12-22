@@ -570,12 +570,14 @@ class KunenaBBCode extends BBCode
      */
     public function IsValidURL($string, $email_too = true, $local_too = false)
     {
-        // Every part is read once, also of a text which is no address. A host name is letters and digits with single hyphens between
+        // The path, the query (example.com?ref=1) or the place of the page (example.com#top) may follow the host, and a host may have several
+        // hyphens in a row (xn--mller-kva.de, a name with other letters) and an underscore: these addresses were refused, and [url=...] lost them.
+        // Every part is read once, also of a text which is no address. A host name is letters and digits with hyphens between
         // them: with ([a-z0-9]+-?)* a wrong name took twice the work for each letter. The \S+ before an @ is the user, with or without
         // a password: with \S+(:\S*)?@ the rest was read again from each colon. (*COMMIT): what follows the slash after a host is the
         // same for every @ before it, and is not read again for each of them. (The regular expressions of PhpStorm do not know (*COMMIT).)
         // language=TEXT
-        static $re = '_^(?:(?:https?|ftp)://)(?:\S+@)?(?:(?!10(?:\.\d{1,3}){3})(?!127(?:\.\d{1,3}){3})(?!169\.254(?:\.\d{1,3}){2})(?!192\.168(?:\.\d{1,3}){2})(?!172\.(?:1[6-9]|2\d|3[0-1])(?:\.\d{1,3}){2})(?:[1-9]\d?|1\d\d|2[01]\d|22[0-3])(?:\.(?:1?\d{1,2}|2[0-4]\d|25[0-5])){2}(?:\.(?:[1-9]\d?|1\d\d|2[0-4]\d|25[0-4]))|(?:[a-z\x{00a1}-\x{ffff}0-9]++(?:-[a-z\x{00a1}-\x{ffff}0-9]++)*+)(?:\.[a-z\x{00a1}-\x{ffff}0-9]++(?:-[a-z\x{00a1}-\x{ffff}0-9]++)*+)*(?:\.(?:[a-z\x{00a1}-\x{ffff}]{2,})))(?::\d{2,5})?(?:/(*COMMIT)[^\s]*+)?$_iuS';
+        static $re = '_^(?:(?:https?|ftp)://)(?:\S+@)?(?:(?!10(?:\.\d{1,3}){3})(?!127(?:\.\d{1,3}){3})(?!169\.254(?:\.\d{1,3}){2})(?!192\.168(?:\.\d{1,3}){2})(?!172\.(?:1[6-9]|2\d|3[0-1])(?:\.\d{1,3}){2})(?:[1-9]\d?|1\d\d|2[01]\d|22[0-3])(?:\.(?:1?\d{1,2}|2[0-4]\d|25[0-5])){2}(?:\.(?:[1-9]\d?|1\d\d|2[0-4]\d|25[0-4]))|(?:[a-z\x{00a1}-\x{ffff}0-9\_]++(?:-++[a-z\x{00a1}-\x{ffff}0-9\_]++)*+)(?:\.[a-z\x{00a1}-\x{ffff}0-9\_]++(?:-++[a-z\x{00a1}-\x{ffff}0-9\_]++)*+)*(?:\.(?:[a-z\x{00a1}-\x{ffff}]{2,}|xn--[a-z0-9-]+)))(?::\d{2,5})?(?:[/?\#](*COMMIT)[^\s]*+)?$_iuS';
 
         if (empty($string)) {
             return false;

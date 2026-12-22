@@ -690,7 +690,8 @@ class KunenaPoll
                 continue;
             }
 
-            if (isset($options[$key]) && $options[$key]->text != $value) {
+            // As texts: "1.0" and "1", or "08" and "8", are the same number, and the change of the option was not saved.
+            if (isset($options[$key]) && (string) $options[$key]->text !== (string) $value) {
                 // Option exists and has changed: update text
                 $query = $this->_db->createQuery();
                 $query->update($this->_db->quoteName('#__kunena_polls_options'))

@@ -12,6 +12,11 @@
 
 namespace Kunena\Tests\Integration\Libraries\Kunena\Forum\Topic\Poll;
 
+use Joomla\CMS\Application\CMSApplicationInterface;
+use Joomla\CMS\Factory;
+use Joomla\Database\DatabaseInterface;
+use Joomla\DI\Container;
+use Joomla\Event\Dispatcher;
 use Kunena\Forum\Libraries\Forum\Topic\Poll\KunenaPoll;
 use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
@@ -64,5 +69,40 @@ class KunenaPollRemovedOptionTest extends IntegrationTestCase implements DBTestI
                 $this->fetchAll('SELECT pollid, userid, votes, lastvote FROM #__kunena_polls_users ORDER BY pollid, userid')
             )
         );
+    }
+
+    /**
+     * The options are compared as texts: "1.0" and "1" are the same number for PHP, and the change was not saved.
+     */
+    public function testAChangeOfANumberIsSaved(): void
+    {
+        $driver               = $this->getDBDriver();
+        $container            = new Container();
+        $saved                = Factory::$container;
+        $application          = Factory::$application;
+        Factory::$container   = $container;
+        Factory::$application = $this->createStub(CMSApplicationInterface::class);
+        Factory::$application->method('getDispatcher')->willReturn(new Dispatcher());
+        $container->share('DatabaseDriver', static fn () => $driver);
+        $container->share(DatabaseInterface::class, static fn () => $driver);
+
+        try {
+            $this->insertRow('#__kunena_polls', ['id' => self::POLL, 'title' => 'Poll', 'threadid' => 1]);
+            $this->insertRow('#__kunena_polls_options', ['id' => self::KEPT, 'pollid' => self::POLL, 'text' => '1.0', 'votes' => 1]);
+
+            $poll = (new ReflectionClass(KunenaPoll::class))->newInstanceWithoutConstructor();
+            (new ReflectionProperty(KunenaPoll::class, '_db'))->setValue($poll, $driver);
+            (new ReflectionProperty(KunenaPoll::class, '_exists'))->setValue($poll, true);
+            (new ReflectionProperty(KunenaPoll::class, 'newOptions'))->setValue($poll, [self::KEPT => '1']);
+            $poll->id       = self::POLL;
+            $poll->title    = 'Poll';
+            $poll->threadid = 1;
+            $poll->save();
+
+            $this->assertSame([['text' => '1']], $this->fetchAll('SELECT text FROM #__kunena_polls_options'));
+        } finally {
+            Factory::$container   = $saved;
+            Factory::$application = $application;
+        }
     }
 }

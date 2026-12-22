@@ -140,6 +140,27 @@ test('topiclist: a link to a place of the page keeps the list and the topics whi
 	assert.equal(page.find('.kcheck').checked, true);
 });
 
+test('topiclist, categorylist: the tooltip of a row which is replaced goes with it', async () => {
+	const tip = '<a data-bs-toggle="tooltip" href="/t">t</a>';
+
+	for (const script of ['topiclist', 'categorylist']) {
+		const shown = new Map();
+		const Tooltip = class {
+			constructor(element) { shown.set(element, this); }
+
+			dispose() { shown.forEach((one, element) => one === this && shown.delete(element)); }
+
+			static getInstance(element) { return shown.get(element) ?? null; }
+		};
+		const html = (time) => (script === 'topiclist' ? topics([row(1, 10, time, tip)]) : index(category(1, 1, 'a', time + tip)));
+		const page = openPage(html('now'), { server: () => html('1 minute ago'), options: { ['com_kunena.' + script]: { interval: 30 } }, globals: { bootstrap: { Tooltip } } }).run(js(script));
+
+		new Tooltip(page.find('[data-bs-toggle]'));
+		await page.wait(30000);
+		assert.deepEqual([...shown.keys()], page.all('[data-bs-toggle]'), script);
+	}
+});
+
 test('topiclist: a filter which the server refuses opens its address', async () => {
 	const page = topicList([row(1, 10)], () => [], { server: () => 500 });
 
@@ -220,7 +241,7 @@ test('topiclist: a refresh does not start while another load is on its way, and 
 test('topiclist: the list stays while a filter has the focus, and a new list has its tooltips and pages', async () => {
 	const tips = [];
 	const tip = '<a data-bs-toggle="tooltip" href="/t">t</a>';
-	const page = topicList([row(1, 10)], () => [row(1, 11, 'Topic', tip)], { globals: { bootstrap: { Tooltip: class { constructor(element) { tips.push(element); } } } } });
+	const page = topicList([row(1, 10)], () => [row(1, 11, 'Topic', tip)], { globals: { bootstrap: { Tooltip: class { constructor(element) { tips.push(element); } static getInstance() { return null; } } } } });
 
 	page.byId('catid').focus();
 	await page.wait(30000);

@@ -13,6 +13,19 @@
 (function () {
 	'use strict';
 
+	// Bootstrap never hears that the mouse left an element which is gone: its tooltip stayed on the page for good.
+	const removeTooltips = (root) => {
+		if (window.bootstrap && bootstrap.Tooltip) {
+			root.querySelectorAll('[data-bs-toggle="tooltip"], [data-bs-original-title]').forEach((el) => bootstrap.Tooltip.getInstance(el)?.dispose());
+		}
+	};
+
+	const addTooltips = (root) => {
+		if (window.bootstrap && bootstrap.Tooltip) {
+			root.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => new bootstrap.Tooltip(el));
+		}
+	};
+
 	const start = () => {
 		const options = (window.Joomla && Joomla.getOptions) ? Joomla.getOptions('com_kunena.topiclist') : null;
 		const list = document.querySelector('tbody.topic-list');
@@ -125,18 +138,20 @@
 						const old = before.get(id);
 
 						if (text(old) !== text(row)) {
-							old.replaceWith(document.importNode(row, true));
+							const replacement = document.importNode(row, true);
+
+							removeTooltips(old);
+							old.replaceWith(replacement);
+							addTooltips(replacement);
 						}
 					});
 
 					return;
 				}
 
+				removeTooltips(list);
 				list.replaceChildren(...[...fresh.childNodes].map((node) => document.importNode(node, true)));
-
-				if (window.bootstrap && bootstrap.Tooltip) {
-					list.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => new bootstrap.Tooltip(el));
-				}
+				addTooltips(list);
 
 				changed.forEach((id) => {
 					const row = list.querySelector('tr[data-topic-id="' + id + '"]');
@@ -163,11 +178,9 @@
 				return false;
 			}
 
+			removeTooltips(list);
 			list.replaceChildren(...[...fresh.childNodes].map((node) => document.importNode(node, true)));
-
-			if (window.bootstrap && bootstrap.Tooltip) {
-				list.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => new bootstrap.Tooltip(el));
-			}
+			addTooltips(list);
 
 			// The pagination (above and under the list) and the number of topics.
 			const pagination = document.querySelectorAll('[data-ktopics-pagination]');

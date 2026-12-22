@@ -13,6 +13,19 @@
 (function () {
 	'use strict';
 
+	// Bootstrap never hears that the mouse left an element which is gone: its tooltip stayed on the page for good.
+	const removeTooltips = (root) => {
+		if (window.bootstrap && bootstrap.Tooltip) {
+			root.querySelectorAll('[data-bs-toggle="tooltip"], [data-bs-original-title]').forEach((el) => bootstrap.Tooltip.getInstance(el)?.dispose());
+		}
+	};
+
+	const addTooltips = (root) => {
+		if (window.bootstrap && bootstrap.Tooltip) {
+			root.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => new bootstrap.Tooltip(el));
+		}
+	};
+
 	const start = () => {
 		const options = (window.Joomla && Joomla.getOptions) ? Joomla.getOptions('com_kunena.categorylist') : null;
 
@@ -76,7 +89,11 @@
 					// Same messages, but the relative times (like "2 minutes ago") move on: refresh the row without blinking.
 					if (old.dataset.sig === row.dataset.sig) {
 						if (text(old) !== text(row)) {
-							old.replaceWith(document.importNode(row, true));
+							const fresh = document.importNode(row, true);
+
+							removeTooltips(old);
+							old.replaceWith(fresh);
+							addTooltips(fresh);
 						}
 
 						return;
@@ -85,11 +102,9 @@
 					const blink = old.dataset.lastPost !== row.dataset.lastPost;
 					const replacement = document.importNode(row, true);
 
+					removeTooltips(old);
 					old.replaceWith(replacement);
-
-					if (window.bootstrap && bootstrap.Tooltip) {
-						replacement.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => new bootstrap.Tooltip(el));
-					}
+					addTooltips(replacement);
 
 					if (blink) {
 						replacement.classList.add('kunena-topic-blink');

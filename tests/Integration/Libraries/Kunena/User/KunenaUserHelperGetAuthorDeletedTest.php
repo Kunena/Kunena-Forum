@@ -128,6 +128,24 @@ class KunenaUserHelperGetAuthorDeletedTest extends IntegrationTestCase implement
     }
 
     /**
+     * A member and a visitor who wrote with the same name: the member was kept by his name, and the visitor had his profile (or the other
+     * way round, whoever came first).
+     */
+    public function testAVisitorWithTheNameOfAMemberIsNotTheMember(): void
+    {
+        $this->insertRow('#__users', ['id' => 50, 'name' => 'Carol', 'username' => 'Carol', 'params' => '{}']);
+        $this->insertRow('#__kunena_users', ['userid' => 50, 'posts' => 1]);
+
+        foreach ([[50, 0], [0, 50]] as $ids) {
+            KunenaUserHelper::cleanup();
+
+            foreach ($ids as $id) {
+                $this->assertSame($id, (int) KunenaUserHelper::getAuthor($id, 'Carol')->userid);
+            }
+        }
+    }
+
+    /**
      * Set a static property of a class and give back the value it had.
      */
     private function replace(string $class, string $name, mixed $value): mixed

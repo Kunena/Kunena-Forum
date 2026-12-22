@@ -191,16 +191,19 @@ abstract class KunenaUserHelper
             return self::$_instances[$id];
         }
 
+        // Only a visitor (or a deleted user) is known by his name: a member was kept so too, and the visitor who wrote with the same name
+        // got the profile of the member, or the member the name without a profile.
+        $user = self::get($id);
+
+        if ($user->exists()) {
+            return $user;
+        }
+
         if (!empty(self::$_instances_name[$name])) {
             return self::$_instances_name[$name];
         }
 
-        $user = self::get($id);
-
-        if (!$user->exists()) {
-            $user->username = $user->name = $name;
-        }
-
+        $user->username               = $user->name = $name;
         self::$_instances_name[$name] = $user;
 
         return $user;

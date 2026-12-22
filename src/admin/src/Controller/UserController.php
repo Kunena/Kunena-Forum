@@ -107,7 +107,10 @@ class UserController extends FormController
     {
         $newView      = $this->app->getInput()->getString('newView');
         $newRank      = $this->app->getInput()->getString('newRank');
-        $signature    = $this->app->getInput()->getString('signature');
+        // As on the site: raw (the filter of a string cut the text at a "<"), and a line break of the browser is one character, as
+        // the field counts it. Without the field (null) the signature stays.
+        $signature    = $this->app->getInput()->post->get('signature', null, 'raw');
+        $signature    = $signature === null ? null : str_replace("\r\n", "\n", (string) $signature);
         $deleteSig    = $this->app->getInput()->getInt('deleteSig');
         $moderator    = $this->app->getInput()->getInt('moderator');
         $uid          = $this->app->getInput()->getInt('uid');

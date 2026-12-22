@@ -17,7 +17,6 @@ namespace Kunena\Forum\Libraries\Forum\Topic\Poll;
 
 use Exception;
 use Joomla\CMS\Factory;
-use Joomla\CMS\Filter\InputFilter;
 use Joomla\CMS\Language\Text;
 use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
@@ -882,11 +881,12 @@ class KunenaPoll
      */
     public function setOptions(array $options): void
     {
-        $filter     = InputFilter::getInstance();
         $newOptions = [];
 
         foreach ($options as $key => $value) {
-            $value = mb_substr(trim($filter->clean($value, 'html')), 0, 100);
+            // As it is typed, as the title (both are escaped where they are shown): the filter of HTML took a "<" for a tag, and the option
+            // "<18" was saved as "18".
+            $value = \is_scalar($value) ? mb_substr(trim((string) $value), 0, 100) : '';
 
             // Not empty(): the option "0" is a text too.
             if ($value !== '') {

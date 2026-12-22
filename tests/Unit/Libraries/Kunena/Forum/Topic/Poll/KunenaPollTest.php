@@ -14,9 +14,11 @@ namespace Kunena\Tests\Unit\Libraries\Kunena\Forum\Topic\Poll;
 
 use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseQuery;
+use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Forum\Topic\Poll\KunenaPoll;
 use Kunena\Tests\Unit\UnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
+use ReflectionClass;
 use ReflectionProperty;
 
 /**
@@ -113,5 +115,29 @@ class KunenaPollTest extends UnitTestCase
 
         // getMyVotes() loads the number of votes of a user who is not in its cache (KunenaUserHelper needs a running site).
         $this->assertSame([], (new ReflectionProperty(KunenaPoll::class, 'myvotes'))->getValue($poll));
+    }
+
+    /**
+     * "How old are you?": the options "<18" and "5 < 10" were saved as "18" and "5 0", because the filter of HTML takes a "<" for a tag.
+     */
+    public function testAnOptionKeepsItsAngleBracket(): void
+    {
+        $this->requireJoomla();
+
+        $config = (new ReflectionClass(KunenaConfig::class))->newInstanceWithoutConstructor();
+        (new ReflectionProperty(KunenaConfig::class, 'config'))->setValue($config, ['pollNbOptions' => 4]);
+        $instance = new ReflectionProperty(KunenaConfig::class, 'instance');
+        $saved    = $instance->getValue();
+        $instance->setValue(null, $config);
+
+        try {
+            $poll = self::bare(KunenaPoll::class);
+            (new ReflectionProperty(KunenaPoll::class, 'options'))->setValue($poll, []);
+            $poll->setOptions(['new1' => '<18', 'new2' => ' 5 < 10 ', 'new3' => '', 'new4' => ['a list']]);
+
+            $this->assertSame(['new1' => '<18', 'new2' => '5 < 10'], (new ReflectionProperty(KunenaPoll::class, 'newOptions'))->getValue($poll));
+        } finally {
+            $instance->setValue(null, $saved);
+        }
     }
 }

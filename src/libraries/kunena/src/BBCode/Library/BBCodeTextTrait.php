@@ -150,7 +150,7 @@ trait BBCodeTextTrait
 
         if (!\is_string($default) || \strlen($default) === 0) {
             $elem = 'ul';
-        } elseif ($default == '1') {
+        } elseif ($default === '1') {
             $elem = 'ol';
         } elseif (isset($list_styles[$default])) {
             $elem = 'ol';

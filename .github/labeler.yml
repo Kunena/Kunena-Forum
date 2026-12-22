@@ -2,13 +2,13 @@
 # `pull_request_target`, and GitHub then ignores the files of the other branches.
 
 # Add the label of the version by the branch the pull request goes into
-6.4:
+'6.4':
 - base-branch: '^K6\.4$'
 
-7.1:
+'7.1':
 - base-branch: '^K7\.1$'
 
-8.0:
+'8.0':
 - base-branch: '^K8\.0$'
 
 # Add 'Aurelia' label to any changes within the directory template

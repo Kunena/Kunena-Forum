@@ -52,8 +52,8 @@ $topics   = $topicIds ? KunenaTopicHelper::getTopics(array_values(array_unique($
             $topic    = $topics[(int) $draft->topic_id] ?? null;
 
             if ($title === '') {
-                // A reply has no subject of its own: show the start of the text.
-                $title = mb_substr(trim(preg_replace('/\s+/', ' ', strip_tags((string) $draft->message))), 0, 80);
+                // A reply has no subject of its own: show the start of the text (BBCode, escaped below: a "<" is a part of it).
+                $title = mb_substr(trim(preg_replace('/\s+/', ' ', (string) $draft->message)), 0, 80);
             }
             ?>
             <tr>

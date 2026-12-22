@@ -98,6 +98,32 @@ class MoveUsersSocialsTest extends IntegrationTestCase implements DBTestInterfac
         parent::tearDown();
     }
 
+    /**
+     * A user with a website which is shut down (Skype has no provider any more) stopped the move with an error: the installer went on, and
+     * the next step removed the columns with the social websites of all the users after him.
+     */
+    public function testAWebsiteWhichIsShutDownDoesNotStopTheMove(): void
+    {
+        $this->getDBDriver()->setQuery('ALTER TABLE #__kunena_users ADD skype varchar(75) NULL')->execute();
+
+        try {
+            $this->insertRows('#__kunena_users', [
+                ['userid' => 1, 'facebook' => 'fb1', 'skype' => 'joe.skype'],
+                ['userid' => 2, 'facebook' => 'fb2', 'skype' => null],
+            ]);
+
+            kunena_640_2024_11_02_move_users_socials(null);
+
+            foreach ([1, 2] as $id) {
+                $socials = json_decode((string) $this->fetchAll('SELECT socials FROM #__kunena_users WHERE userid = ' . $id)[0]['socials'], true);
+
+                $this->assertSame("fb$id", $socials['facebook']['value'] ?? null, "the user $id");
+            }
+        } finally {
+            $this->getDBDriver()->setQuery('ALTER TABLE #__kunena_users DROP skype')->execute();
+        }
+    }
+
     public function testTheSocialsOfEveryUserAreMoved(): void
     {
         $rows = [];

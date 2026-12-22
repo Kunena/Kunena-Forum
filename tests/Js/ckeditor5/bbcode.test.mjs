@@ -81,6 +81,11 @@ for (const [name, bbcode] of same) {
 	});
 }
 
+test('a bracket in the address of a link does not end the tag', () => {
+	assert.equal(htmlToBbcode('<p><a href="https://example.org/?f[]=1&amp;b=2">text</a></p>'), '[url=https://example.org/?f%5B%5D=1&b=2]text[/url]');
+	assert.equal(htmlToBbcode('<p><a href="https://example.org/?f[]=1">https://example.org/?f[]=1</a></p>'), '[url]https://example.org/?f%5B%5D=1[/url]');
+});
+
 test('the code block is shown as written, no tag or smiley inside is converted', () => {
 	const html = bbcodeToHtml('[code=php]\necho "[b]bold[/b]"; // <img src=x onerror="x()"> :D\n[/code]');
 

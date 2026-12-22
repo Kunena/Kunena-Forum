@@ -615,12 +615,14 @@ function linkBbcode(node) {
 
 	const blank = node.attrs.target === '_blank';
 	const target = blank ? ` target=${node.attrs['data-kunena-target'] || '_blank'}` : '';
+	// A bracket in the address ends the tag ([url=https://example.org/?f[]=1]): the post showed the tag as text.
+	const address = href.replace(/\[/g, '%5B').replace(/]/g, '%5D');
 
 	if (text === href && !target) {
-		return `[url]${href}[/url]`;
+		return `[url]${address}[/url]`;
 	}
 
-	return `[url=${href}${target}]${text}[/url]`;
+	return `[url=${address}${target}]${text}[/url]`;
 }
 
 function imageBbcode(node) {

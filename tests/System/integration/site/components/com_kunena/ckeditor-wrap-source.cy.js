@@ -97,4 +97,11 @@ describe('Kunena CKEditor: the tag buttons keep the content, and the source view
     cy.editor_source(false);
     cy.editor_data().should('eq', 'Hello [hide]world[/hide]');
   });
+
+  it('writes an address with brackets', () => {
+    editor().invoke('setData', 'text');
+    cy.editor_selectAll();
+    editor().then((kunena) => kunena.editor.execute('link', 'https://example.org/?f[]=1&b=2'));
+    cy.editor_data().should('eq', '[url=https://example.org/?f%5B%5D=1&b=2]text[/url]');
+  });
 });

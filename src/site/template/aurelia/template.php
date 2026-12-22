@@ -143,6 +143,20 @@ class KunenaTemplateAurelia extends KunenaTemplate // phpcs:ignore PSR1.Classes.
     }
 
     /**
+     * May the style sheet of Bootstrap of Joomla be left out? Not for Aurelia: Cassiopeia's own build of Bootstrap has its variables
+     * without the prefix bs- (--primary, not --bs-primary) and no rules for the dark scheme, and Aurelia uses the --bs-* variables.
+     * A child template which sets them itself (Agora) says yes, when the site template has Bootstrap.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    protected function bootstrapOfSiteTemplateIsEnough(): bool
+    {
+        return false;
+    }
+
+    /**
      * Template initialization.
      *
      * @return  void
@@ -155,9 +169,9 @@ class KunenaTemplateAurelia extends KunenaTemplate // phpcs:ignore PSR1.Classes.
         $bootstrap = $this->params->get('bootstrap');
 
         if ($bootstrap) {
-            // Cassiopeia (and a child of it) has Bootstrap in its own style sheet: the one of Joomla was a second copy of 227 KB,
-            // which held up the page, and its rules came after the template and took the colours of the template from the buttons.
-            if (!self::siteTemplateHasBootstrap(Factory::getApplication()->getTemplate(true))) {
+            // A forum template which styles itself on the Bootstrap of the site template (Agora on Cassiopeia) does not need the
+            // one of Joomla: a second copy of 227 KB, which held up the page.
+            if (!$this->bootstrapOfSiteTemplateIsEnough()) {
                 HTMLHelper::_('bootstrap.loadCss');
             }
 

@@ -13,6 +13,7 @@
 
 defined('_JEXEC') or die();
 
+use Joomla\CMS\Factory;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Html\KunenaNonce;
 use Kunena\Forum\Libraries\Path\KunenaPath;
@@ -261,6 +262,19 @@ class KunenaTemplateAgora extends KunenaTemplateAurelia // phpcs:ignore PSR1.Cla
             . ' return lum < 0.5 ? "dark" : "light"; }'
             . ' return "light"; };'
             . ' el.setAttribute("data-bs-theme", window.kunenaAgoraTheme(el)); } catch (e) {} })(document.currentScript.parentElement);</script>';
+    }
+
+    /**
+     * Agora sets the variables of Bootstrap which it uses, with and without the prefix bs-, and its own rules for the dark scheme: on
+     * Cassiopeia (or a child of it) the style sheet of Bootstrap of the site template is enough.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    protected function bootstrapOfSiteTemplateIsEnough(): bool
+    {
+        return self::siteTemplateHasBootstrap(Factory::getApplication()->getTemplate(true));
     }
 
     /**

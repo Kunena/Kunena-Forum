@@ -301,7 +301,8 @@
 			}, 0);
 
 			if (submitButton) {
-				submitButton.disabled = length === 0;
+				// Not while a file is on its way (upload.main.js enables it then).
+				submitButton.disabled = length === 0 || submitButton.dataset.kunenaUploading === '1';
 			}
 		};
 

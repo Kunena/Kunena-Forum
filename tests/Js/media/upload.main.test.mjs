@@ -76,8 +76,10 @@ test('the form waits for every upload', async () => {
 	assert.equal(submit.disabled, true);
 	page.done(first, 1, 'a.png');
 	assert.equal(submit.disabled, true, 'the second file is still on its way');
+	assert.equal(submit.dataset.kunenaUploading, '1', 'the editors do not enable the form meanwhile');
 	page.uploader.fail('Network error', second);
 	assert.equal(submit.disabled, false);
+	assert.equal(submit.dataset.kunenaUploading, '');
 	assert.match(second.textContent, /Network error/);
 	assert.deepEqual(page.names(), ['attachments[1]', 'attachment[1]'], 'only the file which is on the server is sent with the form');
 });

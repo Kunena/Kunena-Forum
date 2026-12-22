@@ -35,7 +35,8 @@
 		var button = document.getElementById('form_submit_button');
 
 		if (button) {
-			button.disabled = !enabled;
+			// Not while a file is on its way (upload.main.js enables it then).
+			button.disabled = !enabled || button.dataset.kunenaUploading === '1';
 		}
 	};
 

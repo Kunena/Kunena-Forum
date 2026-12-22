@@ -62,6 +62,18 @@ test('edit: the form can be sent when one of its editors has a text', async () =
 	assert.equal(submit.disabled, true);
 });
 
+test('edit: a text which is typed while a file is on its way does not enable the form', async () => {
+	const page = await edit({ text: 'Old' });
+	const submit = page.byId('form_submit_button');
+
+	submit.dataset.kunenaUploading = '1';
+	page.editors.message.setData('Old and new');
+	assert.equal(submit.disabled, true);
+	submit.dataset.kunenaUploading = '';
+	page.editors.message.setData('More');
+	assert.equal(submit.disabled, false);
+});
+
 test('edit: the text of the quick reply goes into the message, once', async () => {
 	const page = await edit({ stored: { copyKunenaeditor: 'From the quick reply' } });
 

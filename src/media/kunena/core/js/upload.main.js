@@ -405,6 +405,9 @@
 
 		if (submit) {
 			submit.disabled = !enabled;
+			// For the editors, which enable the button when the text changes: a key during an upload enabled it, and the message was
+			// sent without the file.
+			submit.dataset.kunenaUploading = enabled ? '' : '1';
 		}
 	};
 

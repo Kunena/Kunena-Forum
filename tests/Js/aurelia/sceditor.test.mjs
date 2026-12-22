@@ -131,6 +131,10 @@ test('the form can be sent when one of the two editors has a text', () => {
 	assert.equal(submit.disabled, false);
 	page.editors.get('message_private').write('');
 	assert.equal(submit.disabled, true);
+	// A file is on its way (upload.main.js): the form was enabled by the next key, and the message was sent without the file.
+	submit.dataset.kunenaUploading = '1';
+	page.editors.get('message').write('Text');
+	assert.equal(submit.disabled, true);
 	assert.equal(open({ text: 'Old text' }).byId('form_submit_button').disabled, false);
 });
 

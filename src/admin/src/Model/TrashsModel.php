@@ -188,7 +188,7 @@ class TrashsModel extends ListModel
             $query->select(
                 $this->getState(
                     'list.select',
-                    'km.id AS id, km.subject AS title, kt.subject AS topic, kc.name AS category, u.name AS author, km.ip AS ip, km.time AS time,
+                    'km.id AS id, km.subject AS title, kt.subject AS topic, kc.name AS category, COALESCE(u.name, km.name) AS author, km.ip AS ip, km.time AS time,
                     km.catid AS category_id, km.thread AS topic_id, km.deleted_time as deleted_time'
                 )
             );
@@ -210,7 +210,7 @@ class TrashsModel extends ListModel
             $query->select(
                 $this->getState(
                     'list.select',
-                    'kt.id AS id, kt.subject AS title, kc.name AS category, u.name AS author, km.ip AS ip, kt.first_post_time AS time,
+                    'kt.id AS id, kt.subject AS title, kc.name AS category, COALESCE(u.name, km.name) AS author, km.ip AS ip, kt.first_post_time AS time,
                     kt.category_id AS category_id, kt.id AS topic_id'
                 )
             );
@@ -234,7 +234,7 @@ class TrashsModel extends ListModel
 
         if (!empty($search)) {
             $search = $db->quote('%' . $db->escape($search, true) . '%');
-            $query->where('(km.subject LIKE ' . $search . ' OR kt.subject LIKE ' . $search . ' OR kc.name LIKE ' . $search . ' OR u.name LIKE ' . $search . ' OR km.ip LIKE ' . $search . ')');
+            $query->where('(km.subject LIKE ' . $search . ' OR kt.subject LIKE ' . $search . ' OR kc.name LIKE ' . $search . ' OR COALESCE(u.name, km.name) LIKE ' . $search . ' OR km.ip LIKE ' . $search . ')');
         }
 
         // Add the list ordering clause.

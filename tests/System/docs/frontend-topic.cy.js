@@ -41,7 +41,7 @@ describe('Documentation: topics and messages', () => {
   });
 
   it('a link in a message becomes a card', () => {
-    addMessage(7, 797, 'ci-admin', 'Have a look at this page: https://en.wikipedia.org/wiki/Joomla', 'Re: Next community meetup');
+    addMessage(7, 797, 'ci-admin', 'Have a look at this page:\n\nhttps://en.wikipedia.org/wiki/Joomla', 'Re: Next community meetup');
     open(`${base}&id=7`);
     cy.wait(4000);
     forum('link-card', '.topic-item-messages');

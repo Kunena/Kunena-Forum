@@ -13,6 +13,9 @@
 namespace Kunena\Tests\Unit\Libraries\Kunena\BBCode;
 
 use Joomla\CMS\Application\CMSApplication;
+use Joomla\CMS\Cache\Cache;
+use Joomla\CMS\Cache\CacheController;
+use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Document\Document;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Language;
@@ -69,6 +72,7 @@ class KunenaBBCodeLinksTest extends UnitTestCase
         'showImgForGuest'     => 1,
         'lightbox'            => 0,
         'ownDomains'          => '',
+        'linkPreviewBlock'    => '',
         'template'            => 'aurelia',
         'debug'               => 0,
     ];
@@ -244,6 +248,64 @@ class KunenaBBCodeLinksTest extends UnitTestCase
     {
         $this->assertSame($links, self::page($message, $options, $html), $html);
         $this->assertSame(['links' => $links, 'images' => [], 'emails' => []], self::find($message, $options));
+    }
+
+    /**
+     * The message, the addresses which are shown as a card, the options. The other links stay links in their sentence.
+     */
+    public static function cards(): array
+    {
+        $ip = 'https://203.0.113.5';
+
+        return [
+            'the whole message'         => [$ip, [$ip]],
+            'a line of its own'         => ["Have a look:\n{$ip}/a\nWhat do you think?", [$ip . '/a']],
+            'a line with spaces'        => ["Look:\r\n  {$ip}/a  \r\nNice", [$ip . '/a']],
+            'two lines'                 => ["{$ip}/a\n{$ip}/b", [$ip . '/a', $ip . '/b']],
+            'bold on a line of its own' => ["Look:\n[b]{$ip}[/b]\nNice", [$ip]],
+            'a quote around it'         => ["Hello [quote]{$ip}[/quote] world", [$ip]],
+            'in the centre'             => ["Hello[center]{$ip}[/center]", [$ip]],
+            'after a quote'             => ["[quote]Hello[/quote]\n{$ip}", [$ip]],
+            'an item of a list'         => ["[list][*]{$ip}[*]See {$ip}/a[/list]", [$ip]],
+            'an address without http'   => ["www.example.net", ['http://www.example.net']],
+            'Markdown'                  => ["Look:\n\n{$ip}\n\nNice", [$ip], ['enableMarkdown' => 1]],
+
+            'in brackets in a sentence'  => ["if this website ({$ip}) [b]works[/b]", []],
+            'at the end of a sentence'   => ["Have a look at {$ip}/a", []],
+            'at the start of a sentence' => ["{$ip}/a is nice", []],
+            'with a full stop'           => ["Look:\n{$ip}/a.", []],
+            'bold in a sentence'         => ["See [b]{$ip}[/b] now", []],
+            'after bold text'            => ["[b]See[/b] {$ip}", []],
+            'before bold text'           => ["{$ip} [b]works[/b]", []],
+            'two addresses on a line'    => ["{$ip}/a {$ip}/b", []],
+            'in a sentence of a list'    => ["[list][*]if ([i]{$ip}[/i]) works[/list]", []],
+            'the option is off'          => [$ip, [], ['linkPreview' => 0]],
+        ];
+    }
+
+    /**
+     * A link in the middle of a sentence became a card too, which cut the sentence in two.
+     */
+    #[DataProvider('cards')]
+    public function testOnlyALinkOnALineOfItsOwnIsACard(string $message, array $cards, array $options = []): void
+    {
+        $cache = $this->createStub(Cache::class);
+        $cache->method('get')->willReturn(json_encode([
+            'card' => ['title' => 'A page', 'description' => '', 'image' => '', 'site' => 'example.net'],
+            'time' => time(),
+        ]));
+
+        $controller        = $this->createStub(CacheController::class);
+        $controller->cache = $cache;
+
+        $factory = $this->createStub(CacheControllerFactoryInterface::class);
+        $factory->method('createCacheController')->willReturn($controller);
+        Factory::$container->set(CacheControllerFactoryInterface::class, $factory);
+
+        self::page($message, $options + ['linkPreview' => 1, 'linkPreviewMax' => 5], $html);
+
+        preg_match_all('/kbbcode-linkcard"[^>]*>\s*<a\s[^>]*href="([^"]*)"/', (string) $html, $matches);
+        $this->assertSame($cards, $matches[1], (string) $html);
     }
 
     /**

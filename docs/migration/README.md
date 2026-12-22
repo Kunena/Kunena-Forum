@@ -1,86 +1,166 @@
-# Migrating from Joomla! 1.5
+# Migration
 
-Migrating Kunena (or FireBoard) from the old site contains the following six steps:
+Use the **Kunena Importer** to move another forum, or a very old Kunena, into Kunena 8.0. It copies the forum, its users and its
+files. The links of most forums go to the same page in Kunena afterwards.
 
-* Migrating users (SQL tables)
-* Migrating forums (SQL tables)
-* Migrating media files (attachments, avatars etc)
-* Installing Kunena 3.0
-* Changing category permissions
-* Cleanup
+> [!NOTE]
+> You do not need the importer for Kunena 6 or 7: these are upgraded in place, see
+> [Upgrade](https://github.com/Kunena/Documentations/blob/master/basics/upgrade/README.md).
 
-As Joomla users cannot be just copied from Joomla! 1.5 into Joomla! 2.5 or 3.x, you always need to start by using
-one of the Joomla migration tools in
-[Joomla! Extensions Directory](https://extensions.joomla.org/extensions/migration-a-conversion/joomla-migration).
+## What can be imported
 
-From the listed extensions, only latest versions of JUpgrade are able to migrate Kunena 2.0 automatically to your new
-site. The tool also has newer PRO version available. If you choose to use JUpgrade and the migration succeeds without
-any issues, you do not need to read any further. Just install Kunena 3.0 into your new site and you're done!
+| Where the forum is | Forums |
+| --- | --- |
+| Next to Joomla, on the same server | phpBB 2 (2.0.19 or later), phpBB 3.0 to 4.0, SMF 2.0 and 2.1, MyBB 1.8, vBulletin 3.8 and 4, FluxBB 1.4 and 1.5, PunBB 1.4, Flarum 1 and 2, PNphpBB2 |
+| In a WordPress site on the same server | bbPress 2, wpForo 2 and 3, Simple:Press 6 |
+| In a Joomla 3 site on the same server | Kunena 4 and 5, Meela |
+| In the database of this Joomla site | FireBoard, Kunena 1.0 to 1.5, JoomlaBoard, SimpleBoard, Agora, ccBoard, ChronoForums 2, Discussions, Joo!BB, Modern Forum, Ninjaboard, TF Forum |
 
-## Manual migration
+It also copies the profiles of Community Builder and JomSocial into Kunena.
 
-If you had issues with JUpgrade or choose to make a new site instead of importing all the data, you will need to
-migrate Kunena manually.
+The importer copies the categories, topics, messages, polls, attachments, users with their profiles and avatars, ranks,
+subscriptions, moderators, emoticons, announcements, thank-yous and bans, as far as the old forum has them. HTML in the messages
+becomes BBCode.
 
-I recommend you to try out the migration and make some notes before putting the site offline and doing the real
-upgrade. In that way you can create a test site for users to play and to report all potential issues to you.
+### From an old Kunena
 
-When you're confident that everything will work out, make sure that you have enough time to complete the migration and
-do the same for your live site. It's very important to use the latest user and forum data, so please put your site
-offline and do yet another user data migration before you continue migrating the forum data.
+| You have | What to do |
+| --- | --- |
+| FireBoard, Kunena 1.0 to 1.5 | Import it. The tables `#__fb_...` must be in the database of the new site, with its table prefix, and the users must have kept their ids when Joomla was migrated. |
+| Kunena 1.6 to 3.0 | The importer does not read these versions. Upgrade the old site to [Kunena 4.0.12](https://github.com/Kunena/Kunena-Forum/releases/tag/4.0.12) first, then import that. |
+| Kunena 4 or 5 on Joomla 3 | Import it from the folder of the Joomla 3 site. |
+| Kunena 6 or 7 | Do not import it: upgrade it. |
 
-### Step 1: Migrate Joomla! 1.5 content and users
+## Before you start
 
-Migrating Joomla and its users is out of scope of this document. Please refer to the documentation of migration tools
-on how to do it.
+- The new site needs **Joomla 6, PHP 8.4 and Kunena 8.0**, installed and working (Kunena 8.0 itself needs Joomla 6.2.2 or later).
+- The files of the old forum must be on the same server, in a folder which Joomla can read, and its database must still work:
+  the importer reads the database settings from the configuration of the old forum. It must be MySQL or MariaDB.
+- Try the import on a copy of your site first. For the real import, turn both sites offline, so that no new posts are missed.
 
-### Step 2: Copy Kunena tables
+> [!WARNING]
+> Make a backup of the files and the database of the new site. An import **replaces** the forum which is in Kunena now: its
+> categories, topics and messages are deleted first.
 
-Once you have your new Joomla! 2.5 / 3.x site with all the content and template up and running, manually copy in all
-the Kunena tables and rename jos to the new prefix of your choice. All the tables have the following naming:
+## Step 1: Install the importer
 
-    jos_kunena_* (Kunena 1.6, 1.7 and 2.0)
-    jos_fb_* (FireBoard and Kunena 1.0, 1.5)
+Download the package `pkg_kunenaimporter` from the [download page](https://www.kunena.org/download) of kunena.org and install it with
+**System > Install > Extensions**.
 
-### Step 3: Copy Kunena media files
+If it is not there yet, build it from the branch `v8` of
+[Kunena/com_kunenaimporter](https://github.com/Kunena/com_kunenaimporter/tree/v8). The package is written to the folder `dist`:
 
-Next task is to copy all the media files to the new installation. These files include avatars and attachments.
+```bash
+git clone --branch v8 https://github.com/Kunena/com_kunenaimporter.git
+cd com_kunenaimporter
+php build/build.php
+```
 
-    media/kunena
-    images/fbfiles (FireBoard and Kunena < 1.6 only)
-    components/com_fireboard (FireBoard < 1.0.5 only)
+The package has the component and two plugins, which are enabled for you: one lets the users sign in with their old password, the
+other redirects the old links.
 
-Easiest way is to find and copy all existing directories listed above. During the installation Kunena will copy all the
-files to a new location, so directories belonging to FireBoard can be removed later during the cleanup phase.
+## Step 2: Choose the forum
 
-Please make sure that all the copied files and directories have the correct permissions. If Joomla doesn't have read
-and write permissions to all the files, Kunena installer will fail to copy the files.
+Go to **Components > Kunena Importer** and click the forum you import from. Only a Super User can do this.
 
-### Step 4: Install Kunena 3.0
+![The forums which can be imported](images/choose-forum.webp)
 
-With the tables and directories copied make another backup of the files and the database so you can go back in case
-something goes wrong.
+The box **Detection** shows whether the forum, its database and its version were found.
 
-Now simply install Kunena 3.0 on the new site. Kunena will do a nice upgrade and will find all the files, posts and
-categories.
+## Step 3: Settings
 
-### Step 5: Changing category permissions
+These settings are there for every forum with users of its own, so not for a forum in the database of this Joomla site.
 
-After previous step you might have noticed that most of your categories are not visible in the forum. That's what we
-expect to have as Joomla has changed how the permissions work somewhere between J!1.5 and J!2.5.
+![The settings of an import](images/import-settings.webp)
 
-To fix the issue, you need to visit every category and change it's permissions to match the ones you have in your
-new site.
+- **Path to the forum**: the folder of the old forum, relative to the folder of Joomla, for example `forum` or `../phpbb`. For
+  Kunena 4 or 5 it is the folder of the Joomla 3 site, for a WordPress forum the folder of WordPress. Leave it empty to let the
+  importer look for it.
+- **Users**: keep *The users are already in Joomla (a bridge)*.
+- **Create missing users**: choose *Yes*, unless every user of the old forum already has an account in Joomla. With *No*, the
+  messages of the others are shown as written by a guest.
 
-### Step 6: Cleanup
+Click **Save Settings**.
 
-If you copied the following directories, just remove them as they aren't needed anymore:
+> [!CAUTION]
+> The other choice of **Users**, *Import the users of the forum*, **deletes all users of Joomla except the Super Users** when the
+> users are imported. The importer asks before it does so. Use it only on a new site without users of its own, together with **Create missing users** = *Yes*.
 
-    images/fbfiles
-    components/com_fireboard
+## Step 4: Check
 
-If you upgraded from older version of Kunena or FireBoard, go to your database and remove all the matching tables:
+Click **Check**. It imports nothing, and tells you:
 
-    xxx_fb_* (where xxx is your prefix)
+- what is in Kunena now and will be replaced;
+- how many users of Joomla the import deletes, if you chose that in the settings;
+- which users of the old forum are also users of Joomla, and which ones need your choice;
+- which categories have an access level or user group which this site does not have: nobody sees them until you change it;
+- which attachments have no file;
+- which HTML and BBCode in the messages Kunena does not know.
 
-That's it!
+Of a large forum, only the first 5,000 users, attachments and messages are checked.
+
+## Step 5: Import
+
+1. Leave everything selected, and click **Import**.
+2. Keep the page open until it is done: a large forum is imported in batches.
+3. Read the **Report of the import** under the list. It compares the old forum with Kunena and shows the first errors. All errors
+   are in the file `kunenaimport-YYYYMMDD.php` in the log folder of Joomla.
+
+You can import a part again: select it and click **Import**. What was imported for that part is deleted first.
+
+### A large forum: use the console
+
+The console has no time limit, needs no open page, and continues where it stopped. Run it in the folder of Joomla. It uses the
+forum and the settings which you chose above.
+
+```bash
+php cli/joomla.php kunenaimporter:import --check
+php cli/joomla.php kunenaimporter:import
+php cli/joomla.php kunenaimporter:import --report
+```
+
+An import which deletes the users of Joomla (see Step 3) asks first. In a script it stops, unless you add `--delete-users`.
+
+`php cli/joomla.php help kunenaimporter:import` shows all options.
+
+## Step 6: Users who need your choice
+
+A user of the old forum goes to the Joomla user with the same email address. When only the username is the same, it may be another
+person: the importer creates no account and leaves the choice to you.
+
+Click **Users** in the toolbar, show the **Conflicts**, and open each user. Choose the Joomla user, or create a new one. The messages
+move to that user at once.
+
+Users whose account was made by the importer sign in with the password of the old forum. Two groups cannot:
+
+- a user who already had an account in Joomla keeps the password of Joomla;
+- a user who can sign in to the administrator needs a new password.
+
+## Step 7: Finish
+
+1. Click **Recount Statistics** in the importer.
+2. Go to **Components > Kunena Forum > Categories** and check the permissions of every category.
+3. Open the forum as a guest and as a normal user. Look at some old topics with quotes, images and attachments.
+4. Turn the site online again.
+
+### The old links
+
+For a standalone forum and a WordPress forum, the importer sends the links of the old topics, posts, forums and profiles to the same
+page in Kunena (301), so search engines and other websites keep finding them. This works when:
+
+- the old forum is no longer at its old address: its folder is renamed or removed, or its domain points to the new site;
+- unknown addresses go to Joomla: **Use URL Rewriting** is on, with the `.htaccess` of Joomla;
+- the plugin *System - Kunena Importer: old forum links* stays enabled.
+
+The links of a forum which ran in Joomla (such as FireBoard or Kunena 4 and 5) are not redirected.
+
+> [!IMPORTANT]
+> Do not uninstall the importer after the import. The old links, and the old passwords of the users who did not sign in yet, need
+> its plugins and its table.
+
+Keep a backup of the old forum until you are sure that everything is in Kunena.
+
+## Help
+
+Report a problem with the importer in its [issues on GitHub](https://github.com/Kunena/com_kunenaimporter/issues), with the name and the
+version of the old forum and the errors of the report.

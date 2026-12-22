@@ -156,6 +156,14 @@ class KunenaBBCode extends BBCode
     public $urlWithoutDefinition = 0;
 
     /**
+     * Leave the codes of the emoticons of the forum out of the text: for the plain text of a post (KunenaParser::stripBBCode()).
+     *
+     * @var     boolean
+     * @since   Kunena 8.0
+     */
+    public bool $withoutEmoticons = false;
+
+    /**
      * Use KunenaBbcode::getInstance() instead.
      *
      * @internal
@@ -219,9 +227,68 @@ class KunenaBBCode extends BBCode
         // text of every other link ([url=...] counts in autoLink_disable): an address in it was made a link inside the link
         // ([url=https://a.example]https://a.example[/url] gave <a><a>...</a></a>, or a frame of an embed in a link).
         if ($this->urlWithoutDefinition > 0 || $this->autoLink_disable > 0) {
-            return ['', htmlspecialchars((string) $string, ENT_QUOTES, 'UTF-8')];
+            $text = $this->withoutEmoticons ? $this->removeEmoticons((string) $string) : (string) $string;
+
+            return ['', htmlspecialchars($text, ENT_QUOTES, 'UTF-8')];
         }
 
+        return $this->splitAddresses($string);
+    }
+
+    /**
+     * Take the codes of the emoticons of the forum out of a text, where the page shows an emoticon for them: not in an address, and
+     * not in the text of a link.
+     *
+     * @param   string  $text  The text, not encoded.
+     *
+     * @return  string
+     *
+     * @since   Kunena 8.0
+     */
+    private function removeEmoticons(string $text): string
+    {
+        // The open tags tell whether the text is in a link: autoLink_disable is never lowered in the plain mode.
+        if (!$this->enable_smileys || !$this->defaults->emoticons || !empty($this->start_tags['url'])) {
+            return $text;
+        }
+
+        if ($this->smiley_regex === false) {
+            $this->rebuildSmileys();
+        }
+
+        $chunks = $this->splitAddresses($text, false);
+
+        // The text could not be split.
+        if (!$chunks) {
+            return $text;
+        }
+
+        foreach ($chunks as $index => $chunk) {
+            // Text, address, text, address. The parser also knows codes which are not of the forum (D: and :/): those are text.
+            if (!($index & 1)) {
+                $chunks[$index] = preg_replace_callback(
+                    $this->smiley_regex,
+                    fn ($match) => isset($this->defaults->emoticons[$match[0]]) ? '' : $match[0],
+                    $chunk
+                );
+            }
+        }
+
+        return implode('', $chunks);
+    }
+
+    /**
+     * Split a text in its addresses and the text between them: text, address, text, address...
+     *
+     * @param   string  $string  The text.
+     * @param   bool    $links   Make the links (or the embeds, the cards) of the addresses. False: the addresses as written.
+     *
+     * @return  array
+     *
+     * @since   Kunena 8.0
+     */
+    private function splitAddresses($string, bool $links = true): array
+    {
         // After its start an address is one character or (group) and then, as often as possible, a run of characters up to a (group),
         // or else up to the last character which may end an address. So a text matches in one way only: with a repeated [^\s()<>]+ the
         // punctuation of "www.;;;;;;" was tried in every possible split, twice the work for each character, at every view of the post.
@@ -275,7 +342,14 @@ class KunenaBBCode extends BBCode
                     // Now we need to apply the $this->getURLPattern() template to turn it into HTML.
                     $params = UriHelper::parse_url($url);
 
-                    if (!$invalid && substr($url, 0, 7) == 'mailto:') {
+                    $isMail = str_starts_with($url, 'mailto:');
+
+                    if ($invalid || (!$isMail && (empty($params['host']) || !empty($params['pass'])))) {
+                        $output[$index - 1] .= $token;
+                        $output[$index]     = '';
+                    } elseif (!$links) {
+                        $output[$index] = $token;
+                    } elseif ($isMail) {
                         $email = StringHelper::substr($url, 7);
 
                         if ($this->canCloakEmail($params)) {
@@ -283,9 +357,6 @@ class KunenaBBCode extends BBCode
                         } else {
                             $output[$index] = $email;
                         }
-                    } elseif ($invalid || empty($params['host']) || !empty($params['pass'])) {
-                        $output[$index - 1] .= $token;
-                        $output[$index]     = '';
                     } else {
                         $params['url']  = $url;
                         $params['link'] = $url;
@@ -575,6 +646,7 @@ class KunenaBBCode extends BBCode
         }
 
         $instance[\intval($relative)]->autoLink_disable = 0;
+        $instance[\intval($relative)]->withoutEmoticons = false;
 
         // "&" is escaped again, as the parser does by default. The plain text of a post (KunenaParser::stripBBCode(), for a
         // tooltip or the description of the page) switches that off on this shared parser and left it off: every post shown
@@ -924,6 +996,15 @@ class KunenaBBCodeLibrary extends BBCodeLibrary // phpcs:ignore PSR1.Classes.Cla
      * @since   Kunena 6.0
      */
     public $mapid = 0;
+
+    /**
+     * The codes of the emoticons of the forum (code => true), without the built-in ones of the parser. Empty when the template has
+     * the emoticons turned off.
+     *
+     * @var     array
+     * @since   Kunena 8.0
+     */
+    public array $emoticons = [];
 
     /**
      * @var     array
@@ -1518,6 +1599,7 @@ class KunenaBBCodeLibrary extends BBCodeLibrary // phpcs:ignore PSR1.Classes.Cla
 
             foreach ($smileys as $smiley) {
                 $this->default_smileys[$smiley->code] = $template->getSmileyPath($smiley->location);
+                $this->emoticons[$smiley->code]       = true;
             }
         }
 

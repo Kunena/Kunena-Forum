@@ -120,7 +120,7 @@ class KunenaParserRemoveBlocksTest extends UnitTestCase
     #[DataProvider('mediaTexts')]
     public function testTheMediaOfAnExcerptAreTakenOut(string $text, string $expected): void
     {
-        $tags = ['spoiler', 'code', 'attachment', 'article', 'video', 'img', 'quote', 'tweet', 'instagram', 'soundcloud'];
+        $tags = ['spoiler', 'code', 'attachment', 'article', 'video', 'img', 'quote', 'tweet', 'instagram', 'soundcloud', 'map', 'ebay'];
 
         $this->assertSame($expected, KunenaParser::removeBlocks($text, $tags));
     }

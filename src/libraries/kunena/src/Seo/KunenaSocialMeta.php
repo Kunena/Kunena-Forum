@@ -217,7 +217,8 @@ abstract class KunenaSocialMeta
     }
 
     /**
-     * A text on one line, without HTML, cut at a word.
+     * A text on one line, cut at a word. It is plain text, which Joomla escapes: a "<" is part of it (strip_tags() cut the title "PHP 8
+     * <Joomla 6: which one?" of a shared link).
      *
      * @param   string  $text    The text.
      * @param   int     $length  The most characters (0: all).
@@ -228,7 +229,6 @@ abstract class KunenaSocialMeta
      */
     public static function clean(string $text, int $length = 0): string
     {
-        $text = html_entity_decode(strip_tags($text), ENT_QUOTES | ENT_HTML5, 'UTF-8');
         $text = trim((string) preg_replace('/\s+/u', ' ', $text));
 
         if ($length > 0 && mb_strlen($text) > $length) {

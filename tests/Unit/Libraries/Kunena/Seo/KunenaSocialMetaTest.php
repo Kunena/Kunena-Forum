@@ -88,7 +88,8 @@ class KunenaSocialMetaTest extends UnitTestCase
         $tags = self::byName(KunenaSocialMeta::tags([
             'type'          => 'article',
             'url'           => self::HOST . '/site/forum/1-topic',
-            'title'         => 'Q&A <b>here</b>',
+            // A "<" is text (Joomla escapes the tags of the page): the title of a shared link was cut there.
+            'title'         => 'Q&A if a<b here',
             'description'   => "Some\n text",
             'image'         => self::HOST . '/site/media/kunena/attachments/large%20image.png',
             'imageWidth'    => 640,
@@ -102,7 +103,7 @@ class KunenaSocialMetaTest extends UnitTestCase
 
         $this->assertSame(['The Site', 'property'], $tags['og:site_name']);
         $this->assertSame(['article', 'property'], $tags['og:type']);
-        $this->assertSame(['Q&A here', 'property'], $tags['og:title']);
+        $this->assertSame(['Q&A if a<b here', 'property'], $tags['og:title']);
         $this->assertSame(['Some text', 'property'], $tags['og:description']);
         $this->assertSame(['640', 'property'], $tags['og:image:width']);
         $this->assertSame(['360', 'property'], $tags['og:image:height']);
@@ -110,7 +111,7 @@ class KunenaSocialMetaTest extends UnitTestCase
         $this->assertSame(['News', 'property'], $tags['article:section']);
         $this->assertSame([self::HOST . '/site/forum/user/5', 'property'], $tags['article:author']);
         $this->assertSame(['summary_large_image', 'name'], $tags['twitter:card']);
-        $this->assertSame(['Q&A here', 'name'], $tags['twitter:title']);
+        $this->assertSame(['Q&A if a<b here', 'name'], $tags['twitter:title']);
         $this->assertSame(['Some text', 'name'], $tags['twitter:description']);
         $this->assertSame($tags['og:image'][0], $tags['twitter:image'][0]);
         $this->assertArrayNotHasKey('article:modified_time', $tags);

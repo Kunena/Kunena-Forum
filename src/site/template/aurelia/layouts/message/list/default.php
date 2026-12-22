@@ -70,6 +70,8 @@ $ids = [
             <?php echo '</' . $heading . '>'; ?>
         </div>
 
+<?php // Not in the tabs of a profile, as the lists of topics: these show all the posts, the choice did nothing there. ?>
+<?php if ($heading === 'h1') : ?>
 <div class="float-end" id="<?php echo $ids['time']; ?>">
     <form action="<?php echo $this->escape(Uri::getInstance()->toString()); ?>"
         id="<?php echo $ids['timeselect']; ?>" name="timeselect"
@@ -90,6 +92,7 @@ $ids = [
         <?php echo HTMLHelper::_('form.token'); ?>
     </form>
 </div>
+<?php endif; ?>
     </div>
 </div>
 

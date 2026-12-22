@@ -835,6 +835,9 @@ function cardActs(job, state) {
       : `<button class="act" data-copy="/factory feedback on #${job.issue}: " data-key="c${esc(job.id)}">Copy the feedback command</button>`) + reject
 }
 
+// A job which adopted a pull request has no issue: its `issue` is the number of the pull request.
+const issueLink = (job) => job.adopted ? '' : link(job.issue_url, `Issue #${job.issue}`)
+
 function openJob({ job, state, rounds }) {
   const you = job.stage === 'needs-human'
   const here = stay(job)
@@ -846,7 +849,7 @@ function openJob({ job, state, rounds }) {
   return `<article class="job ${you ? 'you' : ''}">
     <div>
       <h2><button data-job="${esc(job.id)}" data-key="o${esc(job.id)}">${esc(num(job))} ${esc(plain(job.title))}</button></h2>
-      <div class="facts nums">${link(job.issue_url, `Issue #${job.issue}`)}${job.pr ? link(job.pr_url, `Pull request #${job.pr}`) : ''}${
+      <div class="facts nums">${issueLink(job)}${job.pr ? link(job.pr_url, `Pull request #${job.pr}`) : ''}${
         risk ? `<span class="${esc(risk)}">${esc(capital(risk))} risk</span>` : ''}<span>${money(job.cost_usd)}</span><span>${elapsed(job)}</span></div>
       <div class="acts">${cardActs(job, state)}</div>
     </div>
@@ -927,7 +930,7 @@ function drawFinished() {
       <td>${esc(num(j))}</td>
       <td class="t"><button data-job="${esc(j.id)}" data-key="h${esc(j.id)}">${esc(plain(j.title))}</button></td>
       <td><span class="flag ${j.stage === 'rejected' ? '' : 'good'}">${capital(j.stage)}</span></td>
-      <td class="links">${link(j.issue_url, `#${j.issue}`)}</td>
+      <td class="links">${j.adopted ? '' : link(j.issue_url, `#${j.issue}`)}</td>
       <td class="links">${j.pr ? link(j.pr_url, `PR #${j.pr}`) : ''}</td>
       <td class="opt ${esc(risk)}">${risk ? `${esc(capital(risk))} risk` : ''}</td>
       <td class="n opt">${j.round ? plural(j.round, 'round') : ''}</td>
@@ -1098,7 +1101,7 @@ async function refreshPanel() {
   const turn = opened
   $('d-num').textContent = num(job)
   $('d-title').textContent = plain(job.title)
-  put('d-facts', `<span>${esc(capital(job.stage).replace('-', ' '))}</span>${link(job.issue_url, `Issue #${job.issue}`)}${
+  put('d-facts', `<span>${esc(capital(job.stage).replace('-', ' '))}</span>${issueLink(job)}${
     job.pr ? link(job.pr_url, `Pull request #${job.pr}`) : ''}${job.round ? `<span>${plural(job.round, 'round')}</span>` : ''}<span>${money(job.cost_usd)}</span><span>${elapsed(job)}</span>`)
   const order = shownJobs().map((j) => j.id)
   const at = order.indexOf(job.id)
@@ -1250,11 +1253,12 @@ async function loadActs() {
 }
 const ASKS = {
   merge: { title: (j) => `Merge pull request #${j.pr}?`, go: 'Merge', busy: 'Merging', done: (j) => `Merged pull request #${j.pr}`,
-    what: (j) => `The change goes into ${branch} as one commit, issue #${j.issue} is closed and the branch of the job is deleted. Only a new pull request can take it back.` },
+    what: (j) => `The change goes into ${branch} as one commit${j.adopted ? '' : `, issue #${j.issue} is closed`} and the branch of the job is deleted. Only a new pull request can take it back.` },
   feedback: { title: () => 'Give feedback', go: 'Save feedback', busy: 'Saving', label: 'What has to change?',
     what: () => 'The job goes back to the builder for a new round, with your words. The builder starts with the next /factory run.' },
   reject: { title: (j) => `Reject job ${num(j)}?`, go: 'Reject', busy: 'Rejecting', done: (j) => `Rejected job ${num(j)}`, label: 'Why?',
-    what: (j) => `Your reason is posted on issue #${j.issue}, where everybody can read it. The issue stays open without the label ${QUEUE_LABEL}${j.pr ? `, pull request #${j.pr} is closed and its branch is deleted` : ''}.` },
+    what: (j) => j.adopted ? `Your reason is posted on pull request #${j.pr}, where everybody can read it. The pull request and its branch stay as they are.`
+      : `Your reason is posted on issue #${j.issue}, where everybody can read it. The issue stays open without the label ${QUEUE_LABEL}${j.pr ? `, pull request #${j.pr} is closed and its branch is deleted` : ''}.` },
 }
 let asking = null // { job, action, busy, saved }
 function ask(job, action) {

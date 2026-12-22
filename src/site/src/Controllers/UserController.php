@@ -474,8 +474,8 @@ class UserController extends KunenaController
             // Some of these may be empty for legacy reasons.
             $params = ComponentHelper::getParams('com_users');
 
-            // Do a password safety check.
-            if ($post_password != $post_password2) {
+            // Do a password safety check. As texts: "1000" and "1e3" are the same number, and the password was saved with a typing error.
+            if ($post_password !== $post_password2) {
                 $this->app->enqueueMessage(Text::_('COM_KUNENA_PROFILE_PASSWORD_MISMATCH'), 'error');
 
                 return false;

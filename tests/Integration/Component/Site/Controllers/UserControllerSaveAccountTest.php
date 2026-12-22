@@ -121,6 +121,24 @@ class UserControllerSaveAccountTest extends ControllerTestCase
     }
 
     /**
+     * The passwords are compared as texts: for PHP "1000000000000" and "1e12" are the same number, and a password was saved whose repeat had
+     * another text.
+     */
+    public function testTwoPasswordsWhichAreTheSameNumberAreRefused(): void
+    {
+        $before = $this->accounts();
+
+        try {
+            $this->runTask('save', self::MEMBER, ['userid' => self::MEMBER, 'password' => '1000000000000', 'password2' => '1e12'], 'post', 'site');
+        } catch (KunenaExceptionAuthorise) {
+            // The profile says that it was not saved.
+        }
+
+        $this->assertContains(['COM_KUNENA_PROFILE_PASSWORD_MISMATCH', 'error'], $this->messages);
+        $this->assertSame($before, $this->accounts());
+    }
+
+    /**
      * "Only one person's karma every six hours": the second one was possible after four hours.
      */
     public function testKarmaWaitsSixHours(): void

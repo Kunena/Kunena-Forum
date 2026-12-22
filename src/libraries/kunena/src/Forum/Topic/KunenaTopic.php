@@ -2851,6 +2851,12 @@ class KunenaTopic extends KunenaDatabaseObject
             return $this->delete();
         }
 
+        // The files of the visible posts: a post which went into the trash, came back or was approved left the old number (the paperclip
+        // of the lists), and its delete for good took its files off twice.
+        if (($postdelta || !$exists) && !$this->moved_id) {
+            $this->attachments = $this->countAttachments();
+        }
+
         if (!$this->save()) {
             return false;
         }
@@ -2888,6 +2894,25 @@ class KunenaTopic extends KunenaDatabaseObject
         }
 
         return true;
+    }
+
+    /**
+     * The number of the files of the posts which have the state of the topic, as recount() counts them.
+     *
+     * @return  integer
+     *
+     * @since   Kunena 8.0
+     */
+    private function countAttachments(): int
+    {
+        $query = $this->_db->createQuery()
+            ->select('COUNT(*)')
+            ->from($this->_db->quoteName('#__kunena_attachments', 'a'))
+            ->innerJoin($this->_db->quoteName('#__kunena_messages', 'm') . ' ON ' . $this->_db->quoteName('m.id') . ' = ' . $this->_db->quoteName('a.mesid'))
+            ->where($this->_db->quoteName('m.thread') . ' = ' . (int) $this->id)
+            ->where($this->_db->quoteName('m.hold') . ' = ' . (int) $this->hold);
+
+        return (int) $this->_db->setQuery($query)->loadResult();
     }
 
     /**

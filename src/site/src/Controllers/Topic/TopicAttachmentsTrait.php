@@ -315,7 +315,7 @@ trait TopicAttachmentsTrait
 
             // The file of a saved message is in the count of its topic (the paperclip of the lists): the count went down only when the
             // message was saved with the removal, and the save after this one finds the file no more.
-            if ($success['result'] && $message && $message->exists()) {
+            if ($success['result'] && $message && $message->exists() && (int) $message->hold === (int) $message->getTopic()->hold) {
                 $topic              = $message->getTopic();
                 $topic->attachments = max(0, (int) $topic->attachments - 1);
                 $topic->save(false);

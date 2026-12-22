@@ -336,8 +336,9 @@ trait MessageAttachmentsTrait
                 continue;
             }
 
-            // Update attachments count and fix attachment name inside message
-            if ($new) {
+            // Update attachments count (of the posts which are visible: one which waits is counted when it is approved) and fix attachment
+            // name inside message
+            if ($new && (int) $this->hold === (int) $this->getTopic()->hold) {
                 $this->getTopic()->attachments++;
             }
             // The tag is written by a callback: the name of the file is text, and as a replacement a $0 or \1 in it (the upload
@@ -390,7 +391,7 @@ trait MessageAttachmentsTrait
                 throw new Exception($e->getMessage());
             }
 
-            if ($counted) {
+            if ($counted && (int) $this->hold === (int) $this->getTopic()->hold) {
                 $this->getTopic()->attachments--;
             }
 

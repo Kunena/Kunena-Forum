@@ -16,23 +16,17 @@ use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 
 /**
- * The delete for good of the selected messages of a list takes their files off the number of files of the topic, as the delete for
- * good of one message does: the files went with the messages, the topic kept counting them (the paperclip of the lists stayed).
- * (The task needs a whole site: its code is read.)
+ * The delete for good of messages does not take their files off the topic itself: the topic counts the files of its visible posts again
+ * (KunenaTopic::update()), and a post of the trash was taken off twice. (The tasks need a whole site: their code is read.)
  */
 class TopicsPermdelPostsAttachmentsTest extends UnitTestCase
 {
-    public function testTheFilesOfTheMessagesAreTakenOffTheTopic(): void
+    public function testTheTopicCountsItsFilesItself(): void
     {
-        $source = str_replace("\r\n", "\n", Files::read('src/site/src/Controllers/TopicsController.php'));
-        $start  = strpos($source, '    public function permdel_posts()');
-        $body   = substr($source, $start, (int) strpos($source, "\n    }\n", $start) - $start);
+        foreach (['TopicsController.php', 'Topic/TopicModerationTrait.php'] as $file) {
+            $this->assertStringNotContainsString('->attachments = max(0, (int) $topic->attachments - $files)', Files::read('src/site/src/Controllers/' . $file), $file);
+        }
 
-        $count = strpos($body, "\$files = \\count(\$message->getAttachments(false, 'none'));");
-
-        $this->assertNotFalse($count);
-        $this->assertLessThan(strpos($body, '$message->delete();'), $count);
-        $this->assertStringContainsString('$topic->attachments = max(0, (int) $topic->attachments - $files);', $body);
-        $this->assertStringContainsString('$topic->save(false);', $body);
+        $this->assertStringContainsString('$this->attachments = $this->countAttachments();', Files::read('src/libraries/kunena/src/Forum/Topic/KunenaTopic.php'));
     }
 }

@@ -712,17 +712,6 @@ trait TopicModerationTrait
             return; // -- abort
         }
 
-        // The files of the message go with it: the topic counts them no more. One file was taken off the topic before the check
-        // of the rights (also when the delete was refused), and whether the message had a file or not.
-        if (isset($message)) {
-            $files = \count($message->getAttachments(false, 'none'));
-
-            if ($files) {
-                $topic->attachments = max(0, (int) $topic->attachments - $files);
-                $topic->save(false);
-            }
-        }
-
         try {
             $target->delete();
 

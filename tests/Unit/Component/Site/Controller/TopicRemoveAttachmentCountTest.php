@@ -33,6 +33,6 @@ class TopicRemoveAttachmentCountTest extends UnitTestCase
 
         $this->assertNotFalse($count);
         $this->assertLessThan($count, $delete);
-        $this->assertStringContainsString('if ($success[\'result\'] && $message && $message->exists()) {', $method[0]);
+        $this->assertStringContainsString('if ($success[\'result\'] && $message && $message->exists() && (int) $message->hold === (int) $message->getTopic()->hold) {', $method[0]);
     }
 }

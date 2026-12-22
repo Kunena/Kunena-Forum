@@ -690,6 +690,42 @@ class KunenaMessageApproveCountTest extends IntegrationTestCase implements DBTes
         $this->assertSame(['onAfterDelete', 'onAfterUndelete'], $activity->calls);
     }
 
+    private function files(): int
+    {
+        return (int) $this->fetchAll('SELECT attachments FROM #__kunena_topics WHERE id = ' . self::TOPIC)[0]['attachments'];
+    }
+
+    /**
+     * The number of the files of a topic (the paperclip of the lists) follows its visible posts: it stayed when a post went into the trash
+     * and when one was approved, and the delete for good of a post of the trash took its files off once more.
+     */
+    public function testTheNumberOfFilesFollowsTheVisiblePosts(): void
+    {
+        $this->seed(KunenaForum::PUBLISHED, 2, 3, 7, [[10, 0, KunenaForum::PUBLISHED, 1000], [11, 10, KunenaForum::PUBLISHED, 1100]]);
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_topics SET attachments = 3')->execute();
+        DBTestHelper::markDirty('#__kunena_messages_text');
+
+        foreach ([10, 11, 11] as $message) {
+            $this->insertRow('#__kunena_attachments', ['mesid' => $message, 'userid' => self::AUTHOR, 'filename' => 'a.txt', 'folder' => '']);
+        }
+
+        // Each step is a request of its own.
+        $message = function (): KunenaMessage {
+            $this->replace(KunenaTopicHelper::class, '_instances', []);
+            $this->replace(KunenaMessageHelper::class, '_instances', []);
+
+            return KunenaMessageHelper::get(11);
+        };
+
+        $message()->publish(KunenaForum::DELETED);
+        $this->assertSame(1, $this->files(), 'in the trash');
+        $message()->publish(KunenaForum::PUBLISHED);
+        $this->assertSame(3, $this->files(), 'restored');
+        $message()->publish(KunenaForum::DELETED);
+        $message()->delete();
+        $this->assertSame(1, $this->files(), 'deleted for good');
+    }
+
     /**
      * The replies which wait for their date do not go out with the approval of their topic: they were published at once, and nobody was told.
      */

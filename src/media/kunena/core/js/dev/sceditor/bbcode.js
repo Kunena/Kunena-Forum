@@ -703,7 +703,9 @@
 				blockquote: null
 			},
 			isInline: false,
-			quoteType: QuoteType.never,
+			// Kunena: a value with a space or a "=" has quotation marks ([quote="Jane post=12 userid=5"]): without them the post and the
+			// user are parameters of their own, and the link to the quoted message was lost.
+			quoteType: QuoteType.auto,
 			format: function (element, content) {
 				var authorAttr = 'data-author';
 				var	author = '';
@@ -727,7 +729,8 @@
 					}
 
 					content	= this.elementToBbcode(element);
-					author  = '=' + author.replace(/(^\s+|\s+$)/g, '');
+					author  = author.replace(/(^\s+|\s+$)/g, '');
+					author  = '="' + author.replace(/"/g, '') + '"';
 
 					if (cite) {
 						element.insertBefore(cite, element.firstChild);
@@ -738,7 +741,16 @@
 			},
 			html: function (token, attrs, content) {
 				if (attrs.defaultattr) {
-					content = '<cite>' + escapeEntities(attrs.defaultattr) +
+					var name = attrs.defaultattr;
+
+					// Kunena: a quote which was written without the quotation marks.
+					['post', 'userid'].forEach(function (key) {
+						if (/^\d+$/.test(attrs[key] || '')) {
+							name += ' ' + key + '=' + attrs[key];
+						}
+					});
+
+					content = '<cite>' + escapeEntities(name) +
 						'</cite>' + content;
 				}
 

@@ -237,6 +237,15 @@ class KunenaSampleData
 
         $queries[] = ['kunena_topics', $query];
 
+        // The topic is of the user who installs, with his post: without this row the diagnostics of a new forum listed two problems, and
+        // their repair took the post off him.
+        $query = $db->createQuery();
+        $query->insert($db->quoteName('#__kunena_user_topics'))
+            ->columns($db->quoteName(['user_id', 'topic_id', 'category_id', 'posts', 'last_post_id', 'owner', 'favorite', 'subscribed', 'params']))
+            ->values((int) $my->id . ', 1, 2, 1, 1, 1, 0, 0, ' . $db->quote(''));
+
+        $queries[] = ['kunena_user_topics', $query];
+
         // Only insert sample/default data if table is empty: before the first insert into it. The check ran for each insert, so of the
         // three categories only the section went in (the table was not empty any more), and the welcome topic had no category.
         $empty    = [];
@@ -253,7 +262,7 @@ class KunenaSampleData
 
             // The welcome topic only with the categories of the sample data: on a forum which has its own categories it went into
             // the category 2, whatever that was, without its counters.
-            $welcome = \in_array($query[0], ['kunena_messages', 'kunena_messages_text', 'kunena_topics'], true);
+            $welcome = \in_array($query[0], ['kunena_messages', 'kunena_messages_text', 'kunena_topics', 'kunena_user_topics'], true);
 
             if ($empty[$query[0]] && (!$welcome || !empty($empty['kunena_categories']))) {
                 $inserted[$query[0]] = true;

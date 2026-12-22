@@ -116,6 +116,20 @@ class KunenaSampleDataTest extends IntegrationTestCase implements DBTestInterfac
     }
 
     /**
+     * The welcome topic has its owner: without his row of the topic the diagnostics of a new forum listed a topic without an owner and a
+     * wrong count of posts, and the repair of the count took the post off the user.
+     */
+    public function testTheWelcomeTopicHasItsOwner(): void
+    {
+        KunenaSampleData::installSampleData();
+
+        $this->assertEquals(
+            [['user_id' => 42, 'topic_id' => 1, 'category_id' => 2, 'posts' => 1, 'owner' => 1]],
+            $this->fetchAll('SELECT user_id, topic_id, category_id, posts, owner FROM #__kunena_user_topics')
+        );
+    }
+
+    /**
      * On a forum which has its categories but no post yet: the welcome topic goes in only with the categories of the sample data (it
      * went into the category 2 of the forum, whatever that category was, without its counters), and the count of the posts of the
      * user who installs is his own (it was set to 1: an administrator of 800 posts had 1).
@@ -130,6 +144,7 @@ class KunenaSampleDataTest extends IntegrationTestCase implements DBTestInterfac
         $this->assertSame([5], array_map('intval', array_column($this->fetchAll('SELECT id FROM #__kunena_categories ORDER BY id'), 'id')));
         $this->assertSame(0, (int) $this->fetchAll('SELECT COUNT(*) AS n FROM #__kunena_messages')[0]['n']);
         $this->assertSame(0, (int) $this->fetchAll('SELECT COUNT(*) AS n FROM #__kunena_topics')[0]['n']);
+        $this->assertSame(0, (int) $this->fetchAll('SELECT COUNT(*) AS n FROM #__kunena_user_topics')[0]['n']);
         $this->assertSame(800, (int) $this->fetchAll('SELECT posts FROM #__kunena_users WHERE userid = 42')[0]['posts']);
     }
 

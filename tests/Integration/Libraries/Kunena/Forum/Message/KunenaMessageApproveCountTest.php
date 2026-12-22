@@ -689,4 +689,17 @@ class KunenaMessageApproveCountTest extends IntegrationTestCase implements DBTes
 
         $this->assertSame(['onAfterDelete', 'onAfterUndelete'], $activity->calls);
     }
+
+    /**
+     * The post of a deleted user keeps the name of its author when a moderator deletes or restores it: the name was gone for good.
+     */
+    public function testThePostOfADeletedUserKeepsItsName(): void
+    {
+        $this->seed(KunenaForum::PUBLISHED, 2, 3, 7, [[10, 0, KunenaForum::PUBLISHED, 1000], [11, 10, KunenaForum::PUBLISHED, 1100]]);
+        $this->getDBDriver()->setQuery("UPDATE #__kunena_messages SET userid = 999999, name = 'Bob' WHERE id = 11")->execute();
+
+        KunenaMessageHelper::get(11)->publish(KunenaForum::DELETED);
+
+        $this->assertSame([['name' => 'Bob']], $this->fetchAll('SELECT name FROM #__kunena_messages WHERE id = 11'));
+    }
 }

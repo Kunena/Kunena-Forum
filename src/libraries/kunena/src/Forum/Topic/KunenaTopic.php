@@ -2849,7 +2849,8 @@ class KunenaTopic extends KunenaDatabaseObject
             return false;
         }
 
-        if ($exists && $message->userid && abs($postdelta) <= 1) {
+        // A user who is deleted has no row of the topic: the change of his post ended in an error ("invalid user"), after it was made.
+        if ($exists && $message->userid && abs($postdelta) <= 1 && KunenaUserHelper::get($message->userid)->exists()) {
             // Update user topic
             $usertopic = $this->getUserTopic($message->userid);
 

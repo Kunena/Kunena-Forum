@@ -507,7 +507,9 @@ class KunenaMessage extends KunenaDatabaseObject
         } else {
             // The name as it is, not escaped for HTML: it is text of the database, escaped where it is shown. It was stored escaped
             // ("Tom &amp; Jerry"), and shown escaped again where the stored name is used (the post of a deleted user, the API, a feed).
-            $this->name = $author->getName('', false);
+            // A user who is deleted has no name any more: the one of the message stays (a moderator who approved, deleted or restored the
+            // post took it away for good).
+            $this->name = $author->getName((string) $this->name, false);
         }
 
         if (!empty($this->email)) {

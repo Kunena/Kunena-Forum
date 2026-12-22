@@ -26,12 +26,14 @@ use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Plugin\Kunena\Inbox\Helper\InboxHelper;
 use Kunena\Forum\Plugin\Kunena\Inbox\Helper\KunenaPrivateInbox;
 use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
 use ReflectionClass;
+use ReflectionMethod;
 use ReflectionProperty;
 
 /**
@@ -64,6 +66,7 @@ class InboxHelperNamesTest extends IntegrationTestCase implements DBTestInterfac
 
         $language = $this->createStub(Language::class);
         $language->method('_')->willReturnArgument(0);
+        $language->method('getTag')->willReturn('en-GB');
 
         // The forum shows the usernames, a user can not choose; no profile integration.
         $config = (new ReflectionClass(KunenaConfig::class))->newInstanceWithoutConstructor();
@@ -148,6 +151,31 @@ class InboxHelperNamesTest extends IntegrationTestCase implements DBTestInterfac
         $inbox = new KunenaPrivateInbox(new Registry(['notifications' => 1, 'emailDefault' => 1]));
 
         $this->assertSame([10], $inbox->notify($message, 'mention', [10, 12]));
+    }
+
+    /**
+     * The notification of a post of a visitor (or of an anonymous post) names him as the topic does: the sender has no account, so the
+     * list read " wrote in the topic ...".
+     */
+    public function testANotificationNamesTheVisitorWhoWrote(): void
+    {
+        $visitor = $this->createStub(KunenaUser::class);
+        $visitor->method('getName')->willReturn('Tom & Visitor');
+        $message = $this->createStub(KunenaMessage::class);
+        $message->method('exists')->willReturn(true);
+        $message->method('isAuthorised')->willReturn(true);
+        $message->method('getAuthor')->willReturn($visitor);
+        $message->method('getPermaUrl')->willReturn('/topic');
+        $message->userid = 0;
+        $message->name   = 'Tom & Visitor';
+        $old             = $this->replace(KunenaMessageHelper::class, '_instances', [61 => $message]);
+
+        try {
+            $row = (object) ['id' => 1, 'type' => 'reply', 'sender_id' => 0, 'user_id' => 11, 'message_id' => 61, 'subject' => 'Hello', 'body' => '', 'created_time' => 1000, 'read_time' => 0];
+            $this->assertSame('Tom & Visitor', (new ReflectionMethod(InboxHelper::class, 'toArray'))->invoke(null, $row, 11, false)['from']);
+        } finally {
+            $this->replace(KunenaMessageHelper::class, '_instances', $old);
+        }
     }
 
     /**

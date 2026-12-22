@@ -737,6 +737,12 @@ class InboxHelper
                 // The address as text (the JSON of the list; the script escapes it): as HTML it had &amp; for each &, and without
                 // the SEF addresses the link opened the wrong page.
                 $url  = (string) $message->getPermaUrl(null, false);
+
+                // A visitor, an anonymous post or a deleted account has no name of its own: the one which the topic shows.
+                if ($name === '' && (int) $row->sender_id === (int) $message->userid) {
+                    $name = (string) $message->getAuthor()->getName((string) $message->name, false);
+                }
+
                 $text = Text::sprintf('PLG_KUNENA_INBOX_NOTIFY_' . strtoupper($row->type), $name, $row->subject);
             } else {
                 $row          = clone $row;

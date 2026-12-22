@@ -222,6 +222,24 @@ test('Private for all the files leaves out the files which are in the text', asy
 	assert.deepEqual(page.buttons('private').map((button) => button.disabled), [false, true]);
 });
 
+test('a file which is added after the buttons for all the files were used can be made private and put in too', async () => {
+	const page = await form({ options: { 'com_kunena.privateMessage': 1 } });
+	const [secure, insert] = [page.byId('set-secure-all'), page.byId('insert-all')];
+
+	page.upload(1, 'a.png');
+	secure.click();
+	await settle();
+	assert.equal(secure.disabled, true);
+	page.upload(2, 'b.png');
+	assert.equal(secure.disabled, false);
+	assert.equal(secure.classList.contains('btn-success'), false);
+	insert.click();
+	await settle();
+	assert.equal(page.text, tag(2, 'b.png'));
+	page.upload(3, 'c.png');
+	assert.equal(insert.classList.contains('btn-success'), false);
+});
+
 test('an edited message opens with its files: a protected one by its hash, a private one without Insert', async () => {
 	const page = await form({
 		messageId: '12',

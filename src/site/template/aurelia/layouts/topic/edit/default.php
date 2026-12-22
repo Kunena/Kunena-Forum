@@ -118,6 +118,7 @@ $this->doc->addScriptOptions('com_kunena.icons.secure', KunenaIcons::secure());
 
 // Load scripts to handle fileupload process
 Text::script('COM_KUNENA_UPLOADED_LABEL_INSERT_ALL_BUTTON');
+Text::script('COM_KUNENA_UPLOADED_LABEL_SET_SECURE_ALL_BUTTON');
 Text::script('COM_KUNENA_EDITOR_INSERT');
 Text::script('COM_KUNENA_EDITOR_INSERT_PRIVATE_ATTACHMENT');
 Text::script('COM_KUNENA_EDITOR_IN_MESSAGE');

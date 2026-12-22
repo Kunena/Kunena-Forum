@@ -201,6 +201,25 @@
 		}
 	};
 
+	// The buttons for all the files as they are in a new form: a file which is added after "Insert all" or "Private for all" is not
+	// done yet, and the button for the private ones stayed disabled.
+	const resetAllButtons = () => {
+		[
+			['insert-all', 'com_kunena.icons.upload', 'COM_KUNENA_UPLOADED_LABEL_INSERT_ALL_BUTTON'],
+			['set-secure-all', 'com_kunena.icons.secure', 'COM_KUNENA_UPLOADED_LABEL_SET_SECURE_ALL_BUTTON']
+		].forEach(([id, icon, key]) => {
+			const button = byId(id);
+
+			// Only one which was done: the others have the label of the page.
+			if (button?.classList.contains('btn-success')) {
+				button.classList.remove('btn-success');
+				button.classList.add('btn-outline-primary');
+				button.disabled = false;
+				setLabel(button, icon, key);
+			}
+		});
+	};
+
 	const removeAttachmentFromList = (fileId) => {
 		byId('kattachs-' + fileId)?.remove();
 		byId('kattach-' + fileId)?.remove();
@@ -429,14 +448,7 @@
 
 		show(byId('progress'), false);
 
-		const insertAll = byId('insert-all');
-
-		if (insertAll) {
-			insertAll.classList.remove('btn-success');
-			insertAll.classList.add('btn-outline-primary');
-			setLabel(insertAll, 'com_kunena.icons.upload', 'COM_KUNENA_UPLOADED_LABEL_INSERT_ALL_BUTTON');
-		}
-
+		resetAllButtons();
 		['remove-all', 'insert-all', 'set-secure-all'].forEach((id) => show(byId(id), false));
 
 		// The files of the list of this form (in the order of the text, then the others): the text also has the files of the posts
@@ -723,6 +735,7 @@
 			previewHeight: 100,
 			accept: (files) => {
 				setSubmit(false);
+				resetAllButtons();
 				show(byId('remove-all'));
 				show(byId('insert-all'));
 

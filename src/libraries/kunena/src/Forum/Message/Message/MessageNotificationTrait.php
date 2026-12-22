@@ -76,9 +76,9 @@ trait MessageNotificationTrait
         $category = $this->getCategory();
 
         // A header is one line, and a value with other characters than ASCII is encoded. It is text: the name of the author is not
-        // escaped for HTML ("Tom &amp; Jerry").
+        // escaped for HTML ("Tom &amp; Jerry"), and a "<" is a part of it (strip_tags() cut the subject "I <3 this forum").
         $clean = static function ($value) use ($mail): string {
-            $value = trim(preg_replace('/\s+/', ' ', strip_tags((string) $value)));
+            $value = trim(preg_replace('/\s+/', ' ', (string) $value));
 
             return $mail->encodeHeader(MailHelper::cleanLine($value));
         };

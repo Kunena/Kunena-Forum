@@ -616,6 +616,18 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
     }
 
     /**
+     * And the subject is whole: it was cut at a "<".
+     */
+    public function testTheTopicHeaderIsTheWholeSubject(): void
+    {
+        $this->seed('A reply');
+        $this->getDBDriver()->setQuery("UPDATE #__kunena_topics SET subject = 'I <3 this forum' WHERE id = " . self::TOPIC)->execute();
+        $this->option('emailForumHeaders', 1);
+
+        $this->assertSame('I <3 this forum', $this->notificationHeaders()['X-Forum-Topic'] ?? null);
+    }
+
+    /**
      * Category subscribers get every post, topic subscribers the first new post only (a note: "category subscription can override
      * topic"): the e-mail of a subscriber of the category said that it was the last one until he read the topic, and his topic
      * subscription was marked as sent. Only the topic subscribers get that now.

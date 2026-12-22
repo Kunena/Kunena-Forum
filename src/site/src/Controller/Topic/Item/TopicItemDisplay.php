@@ -191,21 +191,13 @@ class TopicItemDisplay extends KunenaControllerDisplay
          return;
          }*/
 
-        $options    = [];
-        $options[]  = HTMLHelper::_('select.option', '0', Text::_('COM_KUNENA_FORUM_TOP'));
-
-        // The forum jump: the sections and the categories which the user may read. Nothing is chosen ("Forum top" shows): the first
-        // category of the forum was chosen, so "Go" jumped there.
+        // The forum jump: the sections and the categories which the user may read, loaded when it is used (Kunenaforum::jumplist()).
+        // Nothing is chosen ("Forum top" shows): the first category of the forum was chosen, so "Go" jumped there.
         $this->catParams    = ['sections' => 1, 'catid' => 0, 'preselect' => false];
         $this->categorylist = HTMLHelper::_(
-            'kunenaforum.categorylist',
-            'catid',
+            'kunenaforum.jumplist',
             0,
-            $options,
-            $this->catParams,
-            'class="form-select" data-bs-toggle="tooltip" title="' . Text::_('COM_KUNENA_FORUM_TOP') . '" size="1" aria-label="' . Text::_('COM_KUNENA_CATEGORY') . '"',
-            'value',
-            'text'
+            'class="form-select" data-bs-toggle="tooltip" title="' . Text::_('COM_KUNENA_FORUM_TOP') . '" size="1" aria-label="' . Text::_('COM_KUNENA_CATEGORY') . '"'
         );
 
         // Load topic and message.

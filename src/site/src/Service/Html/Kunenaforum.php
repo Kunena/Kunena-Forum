@@ -194,6 +194,54 @@ class Kunenaforum
     }
 
     /**
+     * The forum jump: a list which has only "Forum top" and the chosen category, and the address of all its options, which
+     * forumjump.js loads when the list comes near the screen or is used. The whole forum was in the list of every page (504 options
+     * on a forum of 500 categories, twice on some pages); without JavaScript "Go" opens the index, which lists every category.
+     *
+     * @param   int     $selected  The chosen category (0: none).
+     * @param   string  $attribs   The attributes of the list.
+     *
+     * @return  string
+     *
+     * @since   Kunena 8.0
+     *
+     * @throws  Exception
+     */
+    public static function jumplist(int $selected = 0, string $attribs = ''): string
+    {
+        $options  = [HTMLHelper::_('select.option', '0', Text::_('COM_KUNENA_FORUM_TOP'))];
+        $category = $selected ? KunenaCategoryHelper::get($selected) : null;
+
+        if ($category && $category->exists() && $category->isAuthorised('read')) {
+            $options[] = HTMLHelper::_('select.option', $category->id, $category->name);
+        } else {
+            $selected = 0;
+        }
+
+        $url = KunenaRoute::_('index.php?option=com_kunena&view=category&task=jumpoptions&format=json', false);
+
+        return '<select name="catid" id="catid" ' . $attribs . ' data-kunena-jump="' . htmlspecialchars($url, ENT_QUOTES, 'UTF-8') . '">'
+            . HTMLHelper::_('select.options', $options, 'value', 'text', [(string) $selected])
+            . '</select>';
+    }
+
+    /**
+     * The options of the forum jump after "Forum top" (see jumplist()): the sections and the categories which the user may read.
+     *
+     * @return  array  [value, text, disabled] of each option.
+     *
+     * @since   Kunena 8.0
+     *
+     * @throws  Exception
+     */
+    public static function jumpOptions(): array
+    {
+        $options = (array) self::categorylist('catid', 0, [], ['sections' => 1, 'catid' => 0, 'preselect' => false, 'return_options' => 1]);
+
+        return array_map(static fn ($option) => [(string) $option->value, html_entity_decode((string) $option->text, ENT_QUOTES, 'UTF-8'), !empty($option->disable)], $options);
+    }
+
+    /**
      * Creates link pointing to a Kunena page
      *
      * @param   mixed   $uri         Kunena URI, either as string, Joomla\CMS\Uri\Uri or array

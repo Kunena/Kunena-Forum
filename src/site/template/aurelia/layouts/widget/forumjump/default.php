@@ -18,6 +18,9 @@ namespace Kunena\Forum\Site;
 use Joomla\CMS\Language\Text;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 
+// The options of the list are loaded when it comes near the screen or is used (Kunenaforum::jumplist()).
+$this->addScript('forumjump.js');
+
 ?>
 
 <form action="<?php echo KunenaRoute::_('index.php?option=com_kunena'); ?>" id="jumpto" name="jumpto" method="post"

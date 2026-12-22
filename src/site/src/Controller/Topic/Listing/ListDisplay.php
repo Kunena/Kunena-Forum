@@ -285,22 +285,10 @@ abstract class ListDisplay extends KunenaControllerDisplay
             return;
         }*/
 
-        $options    = [];
-        $options[]  = HTMLHelper::_('select.option', '0', Text::_('COM_KUNENA_FORUM_TOP'));
-        // The forum jump: the sections and the categories which the user may read (it had "Forum top" only, as the list was made of
-        // that one option).
+        // The forum jump: the sections and the categories which the user may read, loaded when it is used (Kunenaforum::jumplist()).
         // Nothing is chosen ("Forum top" shows): the first category of the forum was chosen, so "Go" jumped there.
         $this->catParams    = ['sections' => 1, 'catid' => 0, 'preselect' => false];
-        $this->categorylist = HTMLHelper::_(
-            'kunenaforum.categorylist',
-            'catid',
-            0,
-            $options,
-            $this->catParams,
-            'class="form-select fbs" size="1" aria-label="' . Text::_('COM_KUNENA_CATEGORY') . '"',
-            'value',
-            'text'
-        );
+        $this->categorylist = HTMLHelper::_('kunenaforum.jumplist', 0, 'class="form-select fbs" size="1" aria-label="' . Text::_('COM_KUNENA_CATEGORY') . '"');
 
         $this->input = $this->app->getInput();
 

@@ -45,9 +45,10 @@ describe('Kunena anonymous: the files of anonymous messages in the list of the u
   });
 
   it('does not show the others the file of an anonymous message', () => {
-    list().then((body) => {
-      expect(body, 'the file of the message with his name').to.include(`ownfile${stamp}`);
-      expect(body, 'the file of the anonymous message').to.not.include(`anonfile${stamp}`);
+    // The list is for the user himself and the moderators only, as its tab.
+    cy.request({ url: `${base}&view=user&layout=attachments&userid=${user.id}`, failOnStatusCode: false }).then((response) => {
+      expect(response.status, 'the status').to.eq(403);
+      expect(String(response.body), 'the file of the anonymous message').to.not.include(`anonfile${stamp}`);
     });
   });
 

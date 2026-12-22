@@ -45,7 +45,8 @@ class KunenaObsoleteFiles
     public const ROOTS = ['administrator/components/com_kunena/', 'components/com_kunena/', 'media/kunena/', 'libraries/kunena/', 'plugins/kunena/'];
 
     /**
-     * The plugins (of the group kunena) which came with Kunena up to 7.1 and are add-ons now, with the component of each.
+     * The plugins (of the group kunena) which came with Kunena up to 7.1 and are add-ons now, with the component of each. The one for
+     * UddeIM is no add-on (it is no longer developed), but a site which was updated can have it.
      *
      * @since   Kunena 8.0
      */

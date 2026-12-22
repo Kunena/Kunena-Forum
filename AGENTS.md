@@ -11,7 +11,7 @@ Kunena is a forum component for Joomla, written in PHP. This branch (`K8.0`) is 
 - `src/admin`: the backend component, the database schema (`sql/`, `install/`), the forms and the language files.
 - `src/libraries/kunena/src`: the library, namespace `Kunena\Forum\Libraries` (forum objects, access, BBCode, uploads, email...).
 - `src/plugins`: the plugins (`plg_kunena_*`, `plg_system_kunena`, ...). The integrations with Community Builder, JomSocial,
-  EasyBlog, EasySocial and UddeIM are add-ons: `plugins/kunena` of the repository Kunena-Addons, with their tests.
+  EasyBlog and EasySocial are add-ons: `plugins/kunena` of the repository Kunena-Addons, with their tests.
 - `tests`: `Unit` and `Integration` (PHPUnit), `System` (Cypress). Read `tests/README.md` before adding a test.
 - `docs`: the documentation of the users and of the developers (`docs/templates`: the order in which overrides are searched,
   the module positions; `docs/development`: the plugin events, the upgrade to 8.0).

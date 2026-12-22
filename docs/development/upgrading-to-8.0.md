@@ -114,13 +114,15 @@ These plugins came with Kunena 7.1 and are no longer in the package of Kunena 8.
 | `plg_kunena_community` | JomSocial |
 | `plg_kunena_easyblog` | EasyBlog |
 | `plg_kunena_easysocial` | EasySocial |
-| `plg_kunena_uddeim` | UddeIM |
 
 The names, the namespaces (`Kunena\Forum\Plugin\Kunena\...`) and the options are the same, so an add-on is installed over the
 plugin of Kunena 7.1 and keeps its settings. An update to Kunena 8.0 leaves the plugin of 7.1 on a site which has the other
 extension, with a notice to install the add-on, and removes it from a site which does not. What is left of such a plugin is found
 by the tool "Prune old files" (Kunena > Tools), by the same rule. The rules of the points of JomSocial
 (`components/com_kunena/jomsocial_rule.xml`) come with its plugin too, which puts them there.
+
+The plugin for UddeIM (`plg_kunena_uddeim`) is no longer developed, and there is no add-on for it. An update to Kunena 8.0 leaves
+the plugin of 7.1 on a site which has UddeIM, and removes it from a site which does not.
 
 ## Bundled libraries
 

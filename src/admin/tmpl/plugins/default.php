@@ -33,7 +33,6 @@ $requiredFiles = [
     'community'   => [JPATH_ROOT . '/components/com_community/libraries/core.php'],
     'comprofiler' => [JPATH_SITE . '/libraries/CBLib/CBLib/Core/CBLib.php', JPATH_ADMINISTRATOR . '/components/com_comprofiler/plugin.foundation.php'],
     'easysocial'  => [JPATH_ADMINISTRATOR . '/components/com_easysocial/includes/plugins.php'],
-    'uddeim'      => [JPATH_SITE . '/components/com_uddeim/uddeim.api.php'],
 ];
 ?>
 <form action="<?php echo KunenaRoute::_('administrator/index.php?option=com_kunena&view=plugins'); ?>" method="post" name="adminForm" id="adminForm">

@@ -104,21 +104,23 @@ class ReleaseAddonsTest extends IntegrationTestCase implements DBTestInterface
     public function testThePluginOfTheOldPackageIsAnExtensionOfItsOwnAfterTheUpdate(): void
     {
         $this->extension(1, 'package', 'pkg_kunena');
-        $this->extension(2, 'plugin', 'uddeim', 1, 1);
+        $this->extension(2, 'plugin', 'comprofiler', 1, 1);
         $this->extension(3, 'plugin', 'gravatar', 1, 1);
         // Installed on its own, and one of the package of somebody else.
         $this->extension(4, 'plugin', 'easyblog');
         $this->extension(5, 'plugin', 'easysocial', 9);
+        // It stays too, but there is no new version of it: no notice.
+        $this->extension(6, 'plugin', 'uddeim', 1, 1);
 
         // A component which every Joomla has, as the one of the plugin.
         new ReflectionProperty($this->script, 'addons')->setValue(
             $this->script,
-            ['uddeim' => 'com_content', 'easyblog' => 'com_content', 'easysocial' => 'com_content']
+            ['comprofiler' => 'com_content', 'uddeim' => 'com_content', 'easyblog' => 'com_content', 'easysocial' => 'com_content']
         );
         new ReflectionMethod($this->script, 'releaseAddons')->invoke($this->script);
 
         $this->assertSame(
-            ['1' => ['0', '0'], '2' => ['0', '1'], '3' => ['1', '1'], '4' => ['0', '0'], '5' => ['9', '0']],
+            ['1' => ['0', '0'], '2' => ['0', '1'], '3' => ['1', '1'], '4' => ['0', '0'], '5' => ['9', '0'], '6' => ['0', '1']],
             array_map(
                 static fn (array $row): array => [(string) $row['package_id'], (string) $row['enabled']],
                 array_column($this->fetchAll('SELECT * FROM #__extensions ORDER BY extension_id'), null, 'extension_id')

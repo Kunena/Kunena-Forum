@@ -144,7 +144,8 @@ return new class () implements ServiceProviderInterface {
                 ];
 
                 /**
-                 * The plugins which came with Kunena up to 7.1 and are add-ons now, with the component which each of them connects to.
+                 * The plugins which came with Kunena up to 7.1 and are add-ons now, with the component which each of them connects to. The
+                 * one for UddeIM is no add-on (it is no longer developed), but a site can have it from an earlier Kunena.
                  *
                  * @var string[]
                  * @since Kunena 8.0
@@ -489,6 +490,11 @@ return new class () implements ServiceProviderInterface {
                         $component = '/components/' . $this->addons[$plugin->element];
 
                         if (is_dir(JPATH_SITE . $component) || is_dir(JPATH_ADMINISTRATOR . $component)) {
+                            // There is no new version of this one to install.
+                            if ($plugin->element === 'uddeim') {
+                                continue;
+                            }
+
                             $this->app->getLanguage()->load('plg_kunena_' . $plugin->element . '.sys', JPATH_PLUGINS . '/kunena/' . $plugin->element);
                             $name = Text::_('PLG_KUNENA_' . strtoupper($plugin->element));
                             $this->app->enqueueMessage(Text::sprintf('PKG_KUNENA_ADDON', $name, 'https://www.kunena.org'), 'notice');

@@ -44,8 +44,8 @@ same for many events:
 These events ask the plugins for the integration objects of Kunena: the avatars, the profiles, the private messages, the
 activity, the login and the access control. Each is dispatched when the integration object is built, the first time it is needed.
 
-The listeners `plg_kunena_community` (JomSocial), `plg_kunena_comprofiler` (Community Builder), `plg_kunena_easyblog`,
-`plg_kunena_easysocial` and `plg_kunena_uddeim` are add-ons since Kunena 8.0: their code is in the repository
+The listeners `plg_kunena_community` (JomSocial), `plg_kunena_comprofiler` (Community Builder), `plg_kunena_easyblog` and
+`plg_kunena_easysocial` are add-ons since Kunena 8.0: their code is in the repository
 [Kunena-Addons](https://github.com/Kunena/Kunena-Addons) (`plugins/kunena`).
 
 ### onKunenaGetAvatar
@@ -84,8 +84,7 @@ The listeners `plg_kunena_community` (JomSocial), `plg_kunena_comprofiler` (Comm
   which has no inbox.
 - Dispatched in: `src/libraries/kunena/src/Integration/KunenaPrivate.php`, on the dispatcher of the application.
 - Event class: `Kunena\Forum\Libraries\Event\KunenaGetPrivateEvent` (immutable, result aware, results are objects).
-- Listeners: `plg_kunena_inbox`, `plg_kunena_uddeim`, `plg_kunena_community`, `plg_kunena_comprofiler`,
-  `plg_kunena_easysocial`.
+- Listeners: `plg_kunena_inbox`, `plg_kunena_community`, `plg_kunena_comprofiler`, `plg_kunena_easysocial`.
 
 ### onKunenaGetActivity
 

@@ -328,7 +328,7 @@ final class KunenaMarkup
      *
      * @param   string  $line  The line.
      *
-     * @return  array{int, string, string}|null  The indent, the kind of the list (ol or ul) and the text; null for another line.
+     * @return  array{int, string, string, int}|null  The indent, the kind of the list (ol or ul), the text and the number; null for another line.
      *
      * @since   Kunena 8.0
      */
@@ -338,7 +338,7 @@ final class KunenaMarkup
             return null;
         }
 
-        return [\strlen(str_replace("\t", '    ', $m[1])), ctype_digit($m[2][0]) ? 'ol' : 'ul', $m[3]];
+        return [\strlen(str_replace("\t", '    ', $m[1])), ctype_digit($m[2][0]) ? 'ol' : 'ul', $m[3], (int) $m[2]];
     }
 
     /**
@@ -371,7 +371,11 @@ final class KunenaMarkup
             $line = $lines[$i];
 
             // List item.
-            if ($found = $this->listItem($line)) {
+            // A list starts with 1: "2. No, that is wrong" (an answer to the second question) was shown as "1. No, that is wrong". Such a line
+            // stays text, with its number.
+            $found = $this->listItem($line);
+
+            if ($found && ($found[1] === 'ul' || $found[3] <= 1 || ($stack && $this->continuesList($stack, $found[0], $found[1])))) {
                 [$indent, $type, $content] = $found;
                 $item                      = '[li]' . $this->inline($content);
 

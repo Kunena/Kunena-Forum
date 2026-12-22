@@ -194,4 +194,15 @@ class KunenaMarkupTest extends UnitTestCase
     {
         $this->assertSame($expected, KunenaMarkup::safeUrl($url));
     }
+
+    /**
+     * A list starts with 1: "2. No" (the answer to the second question) was shown as "1. No", and a second line of an item made the next one
+     * the number 1 again.
+     */
+    public function testANumberWhichIsNotTheFirstStays(): void
+    {
+        $this->assertSame('2. No, that is wrong', KunenaMarkup::toBBCode('2. No, that is wrong', true, false));
+        $this->assertStringContainsString("\n2. b", KunenaMarkup::toBBCode("1. a\n   more of a\n2. b", true, false));
+        $this->assertStringContainsString('[li]b', KunenaMarkup::toBBCode("1. a\n2. b", true, false));
+    }
 }

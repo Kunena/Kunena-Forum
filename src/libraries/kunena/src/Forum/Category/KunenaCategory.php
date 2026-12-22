@@ -1495,6 +1495,17 @@ class KunenaCategory extends KunenaDatabaseObject
             ->where($db->quoteName('catid') . ' = ' . $catid);
         $queries[] = $query;
 
+        // Delete the shadows which the topics left in other categories: links to a page which is gone. (The list of the topics is made in a
+        // query around it: MySQL does not read the table from which it deletes.)
+        $topicIds = $db->createQuery()
+            ->select($db->quoteName('id'))
+            ->from($db->quoteName('#__kunena_topics'))
+            ->where($db->quoteName('category_id') . ' = ' . $catid);
+        $query = $db->createQuery();
+        $query->delete($db->quoteName('#__kunena_topics'))
+            ->where($db->quoteName('moved_id') . ' IN (SELECT ' . $db->quoteName('id') . ' FROM (' . $topicIds . ') AS ' . $db->quoteName('gone') . ')');
+        $queries[] = $query;
+
         // Delete topics
         $query = $db->createQuery();
         $query->delete($db->quoteName('#__kunena_topics'))

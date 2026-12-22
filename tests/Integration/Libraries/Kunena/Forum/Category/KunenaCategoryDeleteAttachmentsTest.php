@@ -340,4 +340,20 @@ class KunenaCategoryDeleteAttachmentsTest extends IntegrationTestCase implements
 
         $this->assertSame(0, (int) $this->fetchAll('SELECT moderator FROM #__kunena_users WHERE userid = 42')[0]['moderator']);
     }
+
+    /**
+     * The shadows which the topics of the category left in other categories go with them: they stayed in the lists, as links to a page which
+     * is gone.
+     */
+    public function testTheShadowsOfTheTopicsOfADeletedCategoryGo(): void
+    {
+        $this->topic(60, 0, 0, 1);
+        $this->topic(61, 0, 60, 1, self::OTHER_CATEGORY);
+        $this->topic(62, 0, 63, 1, self::OTHER_CATEGORY);
+        $this->topic(63, 0, 0, 1, self::OTHER_CATEGORY);
+
+        $this->deleteCategory();
+
+        $this->assertSame([62, 63], array_map('intval', array_column($this->fetchAll('SELECT id FROM #__kunena_topics WHERE id >= 60 ORDER BY id'), 'id')));
+    }
 }

@@ -119,7 +119,7 @@ $user = static fn (int $id) => (string) ($names['users'][$id] ?? '#' . $id);
                                     <td>
                                         <?php foreach ($change['fields'] as $field => $values) : ?>
                                             <div>
-                                                <span class="kd-form__hint"><?php echo Text::_('COM_KUNENA_TOOLS_COPYPERMS_FIELD_' . strtoupper($field)) ?>:</span>
+                                                <span class="kd-form__hint"><?php echo $this->escape(KunenaCategoryPermissions::title($field)) ?>:</span>
                                                 <?php echo $this->escape(KunenaCategoryPermissions::label($field, $values['from'], $names)) ?> →
                                                 <strong><?php echo $this->escape(KunenaCategoryPermissions::label($field, $values['to'], $names)) ?></strong>
                                             </div>

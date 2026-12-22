@@ -16,6 +16,7 @@ namespace Kunena\Forum\Libraries\Tools;
 \defined('_JEXEC') or die();
 
 use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Text;
 use Kunena\Forum\Libraries\Access\KunenaAccess;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Throwable;
@@ -35,6 +36,17 @@ class KunenaCategoryPermissions
      * @since   Kunena 8.0
      */
     public const FIELDS = ['accesstype', 'access', 'pubAccess', 'pubRecurse', 'adminAccess', 'adminRecurse'];
+
+    /**
+     * The rights which are kept in the parameters of a category, by the start of the type of its access (the plugins Joomla and ACL): the
+     * groups which may post and reply; the ranks. A category without a value has the default of the plugin.
+     *
+     * @since   Kunena 8.0
+     */
+    public const PARAMS = [
+        'joomla.'     => ['access_post' => [2, 6, 8], 'access_reply' => [2, 6, 8]],
+        'kunena.rank' => ['special_ranks' => [], 'post_rank' => 0, 'reply_rank' => 0],
+    ];
 
     /**
      * The fields of a category which another one would get: field => [from, to].
@@ -59,7 +71,86 @@ class KunenaCategoryPermissions
             }
         }
 
+        // A section has no posts. (The groups which may post and the ranks were not copied, and the page said "the same access already".)
+        if (isset($source['parentid'], $target['parentid']) && (int) $source['parentid'] > 0 && (int) $target['parentid'] > 0) {
+            foreach (self::PARAMS as $type => $params) {
+                if (str_starts_with((string) ($source['accesstype'] ?? ''), $type)) {
+                    foreach ($params as $name => $default) {
+                        $changes += self::paramChange($name, $source, $target, $default);
+                    }
+                }
+            }
+        }
+
         return $changes;
+    }
+
+    /**
+     * The change of a parameter: ['params.<name>' => from and to, a list of ids or a number as JSON], or nothing.
+     *
+     * @param   string     $name     The parameter.
+     * @param   array      $source   The row of the category to copy from.
+     * @param   array      $target   The row of the category to copy to.
+     * @param   int[]|int  $default  The value of a category without one.
+     *
+     * @return  array
+     *
+     * @since   Kunena 8.0
+     */
+    private static function paramChange(string $name, array $source, array $target, array|int $default): array
+    {
+        $value = static function (array $row) use ($name, $default): string {
+            $params = json_decode((string) ($row['params'] ?? ''), true);
+            $value  = \is_array($params) ? ($params[$name] ?? $default) : $default;
+
+            if (!\is_array($default)) {
+                return (string) (int) (\is_scalar($value) ? $value : 0);
+            }
+
+            $ids = array_values(array_unique(array_filter(array_map('intval', (array) $value))));
+            sort($ids);
+
+            return (string) json_encode($ids);
+        };
+
+        [$from, $to] = [$value($target), $value($source)];
+
+        return $from === $to ? [] : ['params.' . $name => ['from' => $from, 'to' => $to]];
+    }
+
+    /**
+     * The title of a field on the page.
+     *
+     * @param   string  $field  A field of FIELDS, or params.<name>.
+     *
+     * @return  string
+     *
+     * @since   Kunena 8.0
+     */
+    public static function title(string $field): string
+    {
+        $key = match ($field) {
+            'params.access_post'     => 'PLG_KUNENA_JOOMLA_ACCESS_GROUPS_POST_TITLE',
+            'params.access_reply'    => 'PLG_KUNENA_JOOMLA_ACCESS_GROUPS_REPLY_TITLE',
+            'params.special_ranks'   => 'PLG_KUNENA_ACL_SPECIAL_TITLE',
+            'params.post_rank'       => 'PLG_KUNENA_ACL_POST_TITLE',
+            'params.reply_rank'      => 'PLG_KUNENA_ACL_REPLY_TITLE',
+            'params.moderatorGroups' => 'COM_KUNENA_CATEGORY_MODERATOR_GROUPS',
+            default                  => 'COM_KUNENA_TOOLS_COPYPERMS_FIELD_' . strtoupper($field),
+        };
+
+        // The texts of the form of the category, which are of the plugins.
+        if (str_starts_with($key, 'PLG_')) {
+            $plugin   = str_starts_with($key, 'PLG_KUNENA_ACL_') ? 'acl' : 'joomla';
+            $language = Factory::getApplication()->getLanguage();
+
+            foreach (['', '.sys'] as $file) {
+                $language->load('plg_kunena_' . $plugin . $file, JPATH_ADMINISTRATOR)
+                    || $language->load('plg_kunena_' . $plugin . $file, JPATH_PLUGINS . '/kunena/' . $plugin);
+            }
+        }
+
+        return rtrim(Text::_($key), ':');
     }
 
     /**
@@ -102,7 +193,12 @@ class KunenaCategoryPermissions
             $names = (array) $db->setQuery($query)->loadAssocList('id', 'username');
         }
 
-        return ['levels' => $levels, 'groups' => $groups, 'users' => $names];
+        $ranks = array_map(
+            static fn ($title) => Text::_((string) $title),
+            (array) $db->setQuery($db->createQuery()->select($db->quoteName(['rankId', 'rankTitle']))->from($db->quoteName('#__kunena_ranks')))->loadAssocList('rankId', 'rankTitle')
+        );
+
+        return ['levels' => $levels, 'groups' => $groups, 'users' => $names, 'ranks' => $ranks];
     }
 
     /**
@@ -118,11 +214,15 @@ class KunenaCategoryPermissions
      */
     public static function label(string $field, string $value, array $names): string
     {
+        $list = static fn (array $titles): string => implode(', ', array_map(static fn ($id) => (string) ($titles[(int) $id] ?? '#' . $id), (array) json_decode($value, true))) ?: '—';
+
         return match ($field) {
-            'access'                     => (string) ($names['levels'][(int) $value] ?? '#' . $value),
-            'pubAccess', 'adminAccess'   => (int) $value > 0 ? (string) ($names['groups'][(int) $value] ?? '#' . $value) : '—',
-            'pubRecurse', 'adminRecurse' => (int) $value ? '✓' : '✗',
-            default                      => $value,
+            'params.access_post', 'params.access_reply', 'params.moderatorGroups' => $list((array) ($names['groups'] ?? [])),
+            'params.special_ranks', 'params.post_rank', 'params.reply_rank'       => (int) $value === 0 && $value === '0' ? '—' : $list((array) ($names['ranks'] ?? [])),
+            'access'                                                              => (string) ($names['levels'][(int) $value] ?? '#' . $value),
+            'pubAccess', 'adminAccess'                                            => (int) $value > 0 ? (string) ($names['groups'][(int) $value] ?? '#' . $value) : '—',
+            'pubRecurse', 'adminRecurse'                                          => (int) $value ? '✓' : '✗',
+            default                                                               => $value,
         };
     }
 
@@ -182,6 +282,12 @@ class KunenaCategoryPermissions
 
         foreach ($targets as $id) {
             $fields  = self::differences($rows[$source], $rows[$id]);
+
+            // The members of these groups moderate the category, as the chosen users.
+            if ($moderators) {
+                $fields += self::paramChange('moderatorGroups', $rows[$source], $rows[$id], []);
+            }
+
             $changes = $moderators ? self::moderatorChanges($mods[$source] ?? [], $mods[$id] ?? []) : ['add' => [], 'remove' => []];
 
             if ($fields || $changes['add'] || $changes['remove']) {
@@ -215,6 +321,14 @@ class KunenaCategoryPermissions
                 $category = KunenaCategoryHelper::get($id);
 
                 foreach ($change['fields'] as $field => $values) {
+                    if (str_starts_with($field, 'params.')) {
+                        // Nobody is a list with an empty value, as the form of the category stores it.
+                        $value = json_decode($values['to'], true);
+                        $category->params->set(substr($field, 7), $value === [] ? [''] : $value);
+
+                        continue;
+                    }
+
                     $category->$field = $values['to'];
                 }
 

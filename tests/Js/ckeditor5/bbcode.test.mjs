@@ -50,6 +50,7 @@ const same = [
 	['a list', '[list]\n[*]one\n[*]two\n[/list]'],
 	['a numbered list', '[list=1]\n[*]one\n[*]two\n[/list]'],
 	['a list with letters', '[list=a]\n[*]one\n[/list]'],
+	...['A', 'i', 'I', '01', 'circle', 'disc', 'square'].map((type) => [`a list of the kind ${type}`, `[list=${type}]\n[*]one\n[/list]`]),
 	['a table', '[table]\n[tr][td]a[/td][td][b]b[/b][/td][/tr]\n[tr][td]c[/td][td][/td][/tr]\n[/table]'],
 	['a table with a heading row', '[table]\n[tr][th]a[/th][th]b[/th][/tr]\n[tr][td]c[/td][td]d[/td][/tr]\n[/table]'],
 	['a table with a heading column', '[table]\n[tr][th]a[/th][td]b[/td][/tr]\n[tr][th]c[/th][td]d[/td][/tr]\n[/table]'],
@@ -80,6 +81,19 @@ for (const [name, bbcode] of same) {
 		assert.equal(roundTrip(bbcode), bbcode);
 	});
 }
+
+test('the editor gets a style of a list which it knows, and gives one back as BBCode', () => {
+	// CKEditor calls the letters lower-latin; a list with lower-alpha lost its style when it was loaded.
+	assert.match(bbcodeToHtml('[list=a]\n[*]one\n[/list]'), /<ol style="list-style-type:lower-latin">/);
+	assert.match(bbcodeToHtml('[list=circle]\n[*]one\n[/list]'), /<ul style="list-style-type:circle">/);
+
+	for (const [style, type] of [['lower-latin', 'a'], ['upper-latin', 'A'], ['lower-alpha', 'a'], ['upper-alpha', 'A'], ['unknown', '1']]) {
+		assert.equal(htmlToBbcode(`<ol style="list-style-type:${style};"><li>one</li></ol>`), `[list=${type}]\n[*]one\n[/list]`);
+	}
+
+	assert.equal(htmlToBbcode('<ul style="list-style-type:square;"><li>one</li></ul>'), '[list=square]\n[*]one\n[/list]');
+	assert.equal(htmlToBbcode('<ul style="list-style-type:decimal;"><li>one</li></ul>'), '[list]\n[*]one\n[/list]');
+});
 
 test('a bracket in the address of a link does not end the tag', () => {
 	assert.equal(htmlToBbcode('<p><a href="https://example.org/?f[]=1&amp;b=2">text</a></p>'), '[url=https://example.org/?f%5B%5D=1&b=2]text[/url]');

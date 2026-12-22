@@ -98,6 +98,15 @@ describe('Kunena CKEditor: the tag buttons keep the content, and the source view
     cy.editor_data().should('eq', 'Hello [hide]world[/hide]');
   });
 
+  it('keeps the kinds of the lists', () => {
+    ['1', 'a', 'A', 'i', 'I', 'circle', 'disc', 'square'].forEach((type) => {
+      const text = `[list=${type}]\n[*]one\n[*]two\n[/list]`;
+
+      editor().invoke('setData', text);
+      cy.editor_data().should('eq', text);
+    });
+  });
+
   it('writes the size of a resized image', () => {
     editor().invoke('setData', '[img size=200]https://example.org/a.png[/img]');
     editor().then(({ editor: { model, commands } }) => {

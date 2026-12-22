@@ -24,6 +24,16 @@ const EDITOR_LANGUAGES = new Set(['plaintext', ...CODE_LANGUAGES]);
 /** The sizes of Kunena ([size=1] to [size=6], layouts/bbcode/size of the templates). */
 export const SIZES = { 1: '0.6em', 2: '0.8em', 3: '1em', 4: '1.2em', 5: '1.4em', 6: '1.8em' };
 
+/**
+ * The styles of the lists of Kunena (BBCodeTextTrait::DoList()) with the names of CKEditor, which calls the letters lower-latin and
+ * upper-latin. The first three are bullets ([list=circle]), not numbers.
+ */
+const LIST_STYLES = {
+	disc: 'disc', circle: 'circle', square: 'square',
+	1: 'decimal', '01': 'decimal-leading-zero', a: 'lower-latin', A: 'upper-latin', i: 'lower-roman', I: 'upper-roman',
+};
+const BULLETS = new Set(['disc', 'circle', 'square']);
+
 const INLINE = { b: 'strong', i: 'i', u: 'u', s: 's', sub: 'sub', sup: 'sup' };
 const ALIGN = { left: 'left', center: 'center', right: 'right', justify: 'justify' };
 const KNOWN = new Set(['b', 'i', 'u', 's', 'sub', 'sup', 'color', 'size', 'left', 'center', 'right', 'justify', 'quote', 'code', 'url', 'email', 'img', 'list', '*', 'table', 'tr', 'th', 'td']);
@@ -380,9 +390,8 @@ function blockHtml(node, options, align) {
 
 	if (node.tag === 'list') {
 		const type = mainParam(node.param);
-		const tag = type ? 'ol' : 'ul';
-		const styles = { 1: 'decimal', a: 'lower-alpha', A: 'upper-alpha', i: 'lower-roman', I: 'upper-roman' };
-		const style = type && styles[type] ? ` style="list-style-type:${styles[type]}"` : '';
+		const tag = type && !BULLETS.has(type) ? 'ol' : 'ul';
+		const style = LIST_STYLES[type] ? ` style="list-style-type:${LIST_STYLES[type]}"` : '';
 		const items = node.children.filter((child) => child.tag === '*');
 		// The text before the first [*] ([list]Intro[*]a[/list]) is kept, as a paragraph before the list: only the items were
 		// written, and the text was lost at the first save of the message.
@@ -682,9 +691,10 @@ function blockBbcode(node) {
 		}
 		case 'ul':
 		case 'ol': {
-			const types = { decimal: '1', 'lower-alpha': 'a', 'upper-alpha': 'A', 'lower-roman': 'i', 'upper-roman': 'I' };
-			const style = styleOf(node, 'list-style-type');
-			const type = node.name === 'ol' ? (types[style] ?? '1') : '';
+			// The names of CSS for the letters (a pasted list) and those of CKEditor.
+			const style = styleOf(node, 'list-style-type').replace(/-alpha$/, '-latin');
+			const known = Object.keys(LIST_STYLES).find((name) => LIST_STYLES[name] === style && BULLETS.has(name) === (node.name === 'ul'));
+			const type = known ?? (node.name === 'ol' ? '1' : '');
 			const items = node.children.filter((child) => child.name === 'li').map((li) => `[*]${blocksBbcode(li.children)}`);
 
 			return { text: `[list${type ? '=' + type : ''}]\n${items.join('\n')}\n[/list]` };

@@ -79,6 +79,26 @@ class KunenaUserMerge
     ];
 
     /**
+     * The same for the tables of the plugin "Kunena - Inbox", which are there only when it is installed.
+     *
+     * @since   Kunena 8.0
+     */
+    public const PLUGIN_COLUMNS = [
+        '#__kunena_inbox'             => ['user_id', 'sender_id'],
+        '#__kunena_inbox_attachments' => ['user_id'],
+    ];
+
+    /**
+     * The keyed columns of the tables of that plugin (as KEYED).
+     *
+     * @since   Kunena 8.0
+     */
+    public const PLUGIN_KEYED = [
+        ['#__kunena_inbox_blocks', 'user_id', 'blocked_id'],
+        ['#__kunena_inbox_blocks', 'blocked_id', 'user_id'],
+    ];
+
+    /**
      * The rows which name the same user twice after the merge, and make no sense: table => [column, column].
      *
      * @since   Kunena 8.0
@@ -186,6 +206,14 @@ class KunenaUserMerge
             ->bind(':id', $from, ParameterType::INTEGER);
         $karma = (int) $db->setQuery($query)->loadResult();
 
+        // The private messages, the notifications, the files and the blocks of the plugin Inbox: they stayed with the merged account,
+        // where nobody can read them once it is blocked. Without the plugin there are no such tables.
+        $tables   = array_flip(array_map('strtolower', (array) $db->getTableList()));
+        $exists   = static fn (string $table): bool => isset($tables[strtolower($db->replacePrefix($table))]);
+        $keyed    = array_merge(self::KEYED, array_filter(self::PLUGIN_KEYED, static fn (array $row): bool => $exists($row[0])));
+        $columns  = self::COLUMNS + array_filter(self::PLUGIN_COLUMNS, $exists, ARRAY_FILTER_USE_KEY);
+        $selfRows = $exists('#__kunena_inbox_blocks') ? array_merge(self::SELF_ROWS, [['#__kunena_inbox_blocks', 'user_id', 'blocked_id']]) : self::SELF_ROWS;
+
         $db->transactionStart();
 
         try {
@@ -210,17 +238,17 @@ class KunenaUserMerge
                 }
             }
 
-            foreach (self::KEYED as [$table, $column, $other]) {
+            foreach ($keyed as [$table, $column, $other]) {
                 $moved[$table] = ($moved[$table] ?? 0) + self::moveKeyed($db, $table, $column, $other, $from, $into);
             }
 
-            foreach (self::COLUMNS as $table => $columns) {
-                foreach ($columns as $column) {
+            foreach ($columns as $table => $names) {
+                foreach ($names as $column) {
                     $moved[$table] = ($moved[$table] ?? 0) + self::update($db, $table, $column, $from, $into);
                 }
             }
 
-            foreach (self::SELF_ROWS as [$table, $first, $second]) {
+            foreach ($selfRows as [$table, $first, $second]) {
                 $query = $db->createQuery()
                     ->delete($db->quoteName($table))
                     ->where($db->quoteName($first) . ' = ' . $db->quoteName($second));
@@ -286,13 +314,13 @@ class KunenaUserMerge
     {
         $columns = [];
 
-        foreach (self::COLUMNS as $table => $names) {
+        foreach (self::COLUMNS + self::PLUGIN_COLUMNS as $table => $names) {
             foreach ($names as $name) {
                 $columns[] = [$table, $name];
             }
         }
 
-        foreach (self::KEYED as [$table, $column]) {
+        foreach (array_merge(self::KEYED, self::PLUGIN_KEYED) as [$table, $column]) {
             $columns[] = [$table, $column];
         }
 

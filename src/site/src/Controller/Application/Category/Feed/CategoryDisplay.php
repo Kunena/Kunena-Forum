@@ -216,8 +216,8 @@ class CategoryDisplay extends KunenaControllerDisplay
         } else {
             // The text of [private] is shown to nobody: without HTML the feed gives the stored text.
             $description = KunenaParser::removeBlocks((string) $description, ['confidential', 'hide', 'private']);
-            $description = preg_replace('/\[spoiler\](.*?)\[\/spoiler\]/s', '', $description);
-            $description = preg_replace('/\[code\](.*?)\[\/code]/s', '', $description);
+            // Also with a title or a language, and in capitals: [spoiler=The end]...[/spoiler] was given away.
+            $description = KunenaParser::removeBlocks((string) $description, ['spoiler', 'code']);
 
             if ((bool) $this->config->rssAllowHtml) {
                 $description = KunenaParser::parseBBCode($description, null, (int) $this->config->rssWordCount);

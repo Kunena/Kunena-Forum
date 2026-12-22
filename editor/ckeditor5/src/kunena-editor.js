@@ -607,6 +607,8 @@ const KunenaEditor = {
 			element.value = editor.getData();
 		});
 		element.form?.addEventListener('submit', () => instance.updateElement(), true);
+		// CKEditor writes its text into the textarea on the submit too, after ours: a message without a change was rewritten after all.
+		editor.updateSourceElement = () => instance.updateElement();
 		// The Cancel of a form is a reset: the textarea gets the message as the page gave it, the editor shows it again. The editor kept
 		// the text which was typed, and the next submit sent it (it was marked as changed).
 		element.form?.addEventListener('reset', () => {

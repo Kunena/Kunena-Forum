@@ -98,6 +98,24 @@ describe('Kunena CKEditor: the tag buttons keep the content, and the source view
     cy.editor_data().should('eq', 'Hello [hide]world[/hide]');
   });
 
+  it('sends a message which was not changed as it was written, with the submit of the form', () => {
+    const submitted = () => cy.get('#postform').then(($form) => {
+      const form = $form[0];
+
+      // All listeners of the submit run, but the form is not sent.
+      form.addEventListener('submit', (event) => event.preventDefault(), { once: true });
+      form.dispatchEvent(new (form.ownerDocument.defaultView.Event)('submit', { cancelable: true }));
+
+      return form.querySelector('#message').value;
+    });
+
+    // The editor writes these two tags the other way round.
+    editor().invoke('setData', '[sub][b]a[/b][/sub]');
+    submitted().should('eq', '[sub][b]a[/b][/sub]');
+    editor().invoke('insertText', 'x');
+    submitted().should('eq', 'x[b][sub]a[/sub][/b]');
+  });
+
   it('keeps the kinds of the lists', () => {
     ['1', 'a', 'A', 'i', 'I', 'circle', 'disc', 'square'].forEach((type) => {
       const text = `[list=${type}]\n[*]one\n[*]two\n[/list]`;

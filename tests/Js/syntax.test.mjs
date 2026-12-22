@@ -26,7 +26,9 @@ const files = [
 	...readdirSync(root).filter((name) => /\.[cm]?js$/.test(name)),
 	...['src', 'editor', 'tests', 'factory'].flatMap((folder) => readdirSync(join(root, folder), { recursive: true })
 		.map((name) => join(folder, name))
-		.filter((name) => /\.[cm]?js$/.test(name) && !/[\\/]node_modules[\\/]/.test(name))),
+		.filter((name) => /\.[cm]?js$/.test(name) && !/[\\/]node_modules[\\/]/.test(name)
+			// The folder with the screenshots of a failed spec has the name of the spec.
+			&& !/^tests[\\/]System[\\/]output[\\/]/.test(name))),
 ];
 
 // A module is checked by Node itself (one process for a file), a script here: that takes a second for all of them.

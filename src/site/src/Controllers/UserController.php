@@ -243,8 +243,8 @@ class UserController extends KunenaController
             return;
         }
 
-        // 14400 seconds = 6 hours
-        $karma_delay = '14400';
+        // Six hours, as the message says (it was 14400 seconds, four hours).
+        $karma_delay = 21600;
 
         $userid = $this->app->getInput()->getInt('userid', 0);
 

@@ -119,4 +119,18 @@ class UserControllerSaveAccountTest extends ControllerTestCase
 
         $this->assertSame([['status_text' => 'I <3 cats, a < b']], $this->fetchAll('SELECT status_text FROM #__kunena_users WHERE userid = ' . self::MEMBER));
     }
+
+    /**
+     * "Only one person's karma every six hours": the second one was possible after four hours.
+     */
+    public function testKarmaWaitsSixHours(): void
+    {
+        foreach ([5 => 'COM_KUNENA_KARMA_WAIT', 7 => 'COM_KUNENA_KARMA_INCREASED'] as $hours => $message) {
+            $this->getDBDriver()->setQuery('DELETE FROM #__kunena_karma')->execute();
+            $this->insertRow('#__kunena_karma', ['userid' => self::MEMBER, 'target_userid' => self::OTHER, 'time' => time() - $hours * 3600]);
+            $this->runTask('karmaup', self::MEMBER, ['userid' => self::OTHER], 'get', 'site');
+
+            $this->assertSame($message, $this->messages[0][0] ?? null, "after $hours hours");
+        }
+    }
 }

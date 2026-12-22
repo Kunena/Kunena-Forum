@@ -82,6 +82,19 @@ class KunenaLinkPreviewTest extends UnitTestCase
         $this->assertStringContainsString('Bold', $card['title']);
     }
 
+    /**
+     * Only a tag is markup: a "<" in the title of the other site is text, and the title was cut at it.
+     */
+    public function testALessThanSignInTheTextIsKept(): void
+    {
+        $html = '<head><meta property="og:title" content="I &lt;3 &lt;b&gt;PHP&lt;/b&gt;"><meta property="og:description" content="if a &lt;b then stop"></head>';
+
+        $card = $this->call('parse', $html, 'https://example.com/');
+
+        $this->assertSame('I <3 PHP', $card['title']);
+        $this->assertSame('if a <b then stop', $card['description']);
+    }
+
     public function testALongDescriptionIsShortened(): void
     {
         $html = '<head><meta property="og:title" content="T"><meta property="og:description" content="' . str_repeat('word ', 200) . '"></head>';

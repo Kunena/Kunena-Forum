@@ -112,7 +112,9 @@ abstract class KunenaLinkPreview
      */
     protected static function clean(string $text, int $length): string
     {
-        $text = trim(preg_replace('/\s+/u', ' ', strip_tags($text)) ?? '');
+        // Only what is a tag: strip_tags() cut the text at every "<" ("I <3 PHP" was "I").
+        $text = preg_replace('#</?[a-z!][^<>]*>#i', '', $text) ?? '';
+        $text = trim(preg_replace('/\s+/u', ' ', $text) ?? '');
 
         return mb_strimwidth($text, 0, $length, '…', 'UTF-8');
     }

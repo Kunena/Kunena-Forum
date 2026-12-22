@@ -194,6 +194,14 @@ trait BBCodeTextTrait
             return true;
         }
 
+        // SCEditor writes the tag without the quotation marks ([quote=Jane post=12 userid=5]): the parser gives the post and the user as
+        // parameters of their own then, and every quoted reply of that editor lost the link to the quoted post.
+        foreach (['post', 'userid'] as $name) {
+            if (isset($default, $params[$name]) && ctype_digit((string) $params[$name]) && !preg_match('/\b' . $name . '=\d/', $default)) {
+                $default .= ' ' . $name . '=' . $params[$name];
+            }
+        }
+
         $default  = isset($default) ? htmlspecialchars($default, ENT_COMPAT, 'UTF-8') : false;
 
         $matches = [];

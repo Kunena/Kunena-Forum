@@ -33,4 +33,19 @@ describe('Kunena BBCode: the author of a quote', () => {
       expect(quote, 'the name of the tag').not.to.include('ci-admin');
     });
   });
+
+  // SCEditor writes the tag without the quotation marks: the post and the user were not read, and the quote had no link to its message.
+  it('links to the quoted message when the tag has no quotation marks', () => {
+    cy.then(() => message(798, 'ci-user', `[quote=x post=${ids.quoted} userid=797]Written in SCEditor ${stamp}[/quote]`)).then((quoting) => {
+      cy.request(`/index.php?option=com_kunena&view=topic&catid=3&id=9&mesid=${quoting}`).then((page) => {
+        const body = String(page.body);
+        const quote = body.slice(body.lastIndexOf('<blockquote', body.indexOf(`Written in SCEditor ${stamp}`)), body.indexOf(`Written in SCEditor ${stamp}`));
+
+        cy.task('queryDB', `DELETE FROM #__kunena_messages_text WHERE mesid = ${quoting}`);
+        cy.task('queryDB', `DELETE FROM #__kunena_messages WHERE id = ${quoting}`);
+        expect(quote, 'the head of the quote').to.include(`Guest ${stamp}`);
+        expect(quote, 'the link').to.match(new RegExp(`<a href="[^"]*#${ids.quoted}"`));
+      });
+    });
+  });
 });

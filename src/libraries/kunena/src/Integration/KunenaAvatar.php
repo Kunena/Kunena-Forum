@@ -355,7 +355,8 @@ class KunenaAvatar
             $classes .= ' status-' . $online;
         }
 
-        $title = htmlspecialchars(Text::sprintf('COM_KUNENA_LIB_AVATAR_TITLE', (string) $user->getName()), ENT_QUOTES, 'UTF-8');
+        // The name as text, which is escaped here: getName() escapes it already, and "Tom & Jerry" was "Tom &amp; Jerry".
+        $title = htmlspecialchars(Text::sprintf('COM_KUNENA_LIB_AVATAR_TITLE', (string) $user->getName('', false)), ENT_QUOTES, 'UTF-8');
         $style = '--kavatar-hue:' . ($hue ?? 0) . ';width:' . $size->x . 'px;height:' . $size->y . 'px';
 
         return '<span class="' . htmlspecialchars($classes, ENT_QUOTES, 'UTF-8') . '" style="' . $style . '" data-bs-toggle="tooltip" title="' . $title

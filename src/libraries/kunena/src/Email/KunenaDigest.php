@@ -523,51 +523,73 @@ abstract class KunenaDigest
             $config = KunenaFactory::getConfig();
             $base   = rtrim(KunenaRoute::siteHost(), '/');
             $count  = array_sum(array_map('count', $topics));
-            $body   = '<p>' . Text::plural('COM_KUNENA_DIGEST_INTRO', $count, self::escape((string) $config->boardTitle)) . '</p>';
-            // The same as plain text, next to the HTML.
-            $text = Text::plural('COM_KUNENA_DIGEST_INTRO', $count, (string) $config->boardTitle) . "\n";
+            $intro  = Text::plural('COM_KUNENA_DIGEST_INTRO', $count, (string) $config->boardTitle);
+            // The posts as HTML, and the same as plain text.
+            $posts = ['html' => '', 'text' => ''];
 
             foreach ($topics as $list) {
-                $topic = $list[0]->getTopic();
-                $body .= '<h2 style="font-size:1.1em;margin:1.2em 0 .4em">'
-                    . '<a href="' . self::escape(KunenaEmail::utm($base . $list[0]->getPermaUrl(null, false))) . '">' . self::escape((string) $topic->subject) . '</a></h2><ul>';
-
-                $text .= "\n" . $topic->subject . "\n";
+                $items = [];
 
                 foreach ($list as $message) {
-                    $author = (string) $message->getAuthor()->getName('', false);
-                    $time   = (string) $message->getTime()->toKunena('datetime', $timezone);
-                    $url    = KunenaEmail::utm($base . $message->getPermaUrl(null, false));
                     // The text of the post only with "Include post contents" (mailFull), as the e-mails of the subscriptions: the
                     // digest had a part of it with the option off. It is plain text: strip_tags() cut it at a "<" of the member.
                     $excerpt = $config->mailFull ? (string) mb_substr(trim(preg_replace('/\s+/', ' ', (string) KunenaParser::stripBBCode((string) $message->message, 0, false))), 0, 200, 'UTF-8') : '';
 
-                    $body .= '<li><strong>' . self::escape($author) . '</strong> &middot; ' . self::escape($time) . '<br>' . self::escape($excerpt)
-                        . ' <a href="' . self::escape($url) . '">' . Text::_('COM_KUNENA_DIGEST_READ') . '</a></li>';
-                    $text .= '- ' . $author . ', ' . $time . "\n" . ($excerpt !== '' ? '  ' . $excerpt . "\n" : '') . '  ' . $url . "\n";
+                    $items[] = self::postItem(
+                        (string) $message->getAuthor()->getName('', false),
+                        (string) $message->getTime()->toKunena('datetime', $timezone),
+                        KunenaEmail::utm($base . $message->getPermaUrl(null, false)),
+                        $excerpt,
+                        Text::_('COM_KUNENA_DIGEST_READ')
+                    );
                 }
 
-                $body .= '</ul>';
+                $part = self::topicList(
+                    (string) $list[0]->getTopic()->subject,
+                    KunenaEmail::utm($base . $list[0]->getPermaUrl(null, false)),
+                    $items
+                );
+                $posts['html'] .= $part['html'];
+                $posts['text'] .= $part['text'];
             }
 
-            if ($more) {
-                $body .= '<p>' . Text::plural('COM_KUNENA_DIGEST_MORE', $more) . '</p>';
-                $text .= "\n" . Text::plural('COM_KUNENA_DIGEST_MORE', $more) . "\n";
-            }
-
-            $settings = $base . KunenaRoute::_('index.php?option=com_kunena&view=user&layout=edit', false);
-
-            $body .= '<p style="font-size:.9em;color:#666">' . Text::sprintf(
+            $moreText   = $more ? Text::plural('COM_KUNENA_DIGEST_MORE', $more) : '';
+            $moreHtml   = $more ? '<p>' . $moreText . '</p>' : '';
+            $settings   = $base . KunenaRoute::_('index.php?option=com_kunena&view=user&layout=edit', false);
+            $footerHtml = Text::sprintf(
                 'COM_KUNENA_DIGEST_FOOTER',
                 '<a href="' . self::escape($settings) . '">' . Text::_('COM_KUNENA_DIGEST_SETTINGS') . '</a>'
-            ) . '</p>';
-            $text .= "\n" . Text::sprintf('COM_KUNENA_DIGEST_FOOTER', Text::_('COM_KUNENA_DIGEST_SETTINGS')) . "\n" . $settings;
+            );
+            $footerText = Text::sprintf('COM_KUNENA_DIGEST_FOOTER', Text::_('COM_KUNENA_DIGEST_SETTINGS')) . "\n" . $settings;
+            $subject    = MailHelper::cleanSubject(Text::plural('COM_KUNENA_DIGEST_SUBJECT', $count, (string) $config->boardTitle));
 
             try {
                 $mail = Factory::getContainer()->get(MailerFactoryInterface::class)->createMailer();
-                $mail->setSubject(MailHelper::cleanSubject(Text::plural('COM_KUNENA_DIGEST_SUBJECT', $count, (string) $config->boardTitle)));
+                $mail->setSubject($subject);
                 // The name of the sender of the e-mails of the forum (emailSenderName), as the e-mails of the subscriptions.
                 $mail->setSender([$config->email, !empty($config->emailSenderName) ? MailHelper::cleanAddress((string) $config->emailSenderName) : (string) $config->boardTitle]);
+
+                if (KunenaMailTemplate::isUsed('com_kunena.digest')) {
+                    // The mail template of Joomla (System, Mail Templates).
+                    $values = [
+                        'sitename'   => (string) Factory::getApplication()->get('sitename'),
+                        'boardtitle' => (string) $config->boardTitle,
+                        'count'      => (string) $count,
+                        'subject'    => $subject,
+                        'intro'      => $intro,
+                        'posts'      => $posts['text'],
+                        'more'       => $moreText,
+                        'footer'     => $footerText,
+                        'url'        => $base . KunenaRoute::_('index.php?option=com_kunena&view=home', false),
+                    ];
+                    $html = ['posts' => $posts['html'], 'more' => $moreHtml, 'footer' => $footerHtml] + $values;
+
+                    return KunenaMailTemplate::send('com_kunena.digest', $mailLanguage, $mail, $html, $values, ['sitename', 'boardtitle', 'count', 'subject', 'intro', 'url'], (string) $user->email);
+                }
+
+                $body = '<p>' . self::escape($intro) . '</p>' . $posts['html'] . $moreHtml . '<p style="font-size:.9em;color:#666">' . $footerHtml . '</p>';
+                $text = $intro . "\n" . $posts['text'] . ($more ? "\n" . $moreText . "\n" : '') . "\n" . $footerText;
+
                 KunenaEmail::setBody($mail, $body, $text);
 
                 return (bool) KunenaEmail::send($mail, [$user->email]);
@@ -580,6 +602,52 @@ abstract class KunenaDigest
                 KunenaFactory::loadLanguageMail('com_kunena.libraries', 'admin', $currentLanguage);
             }
         }
+    }
+
+    /**
+     * A post in the digest, as HTML and as plain text.
+     *
+     * @param   string  $author   The name of the author.
+     * @param   string  $time     The time of the post.
+     * @param   string  $url      The address of the post.
+     * @param   string  $excerpt  The start of its text (empty when the e-mails have no text of the posts).
+     * @param   string  $read     The text of the link to the post.
+     *
+     * @return  array{html: string, text: string}
+     *
+     * @psalm-taint-specialize
+     *
+     * @since   Kunena 8.0
+     */
+    public static function postItem(string $author, string $time, string $url, string $excerpt, string $read): array
+    {
+        return [
+            'html' => '<li><strong>' . self::escape($author) . '</strong> &middot; ' . self::escape($time) . '<br>' . self::escape($excerpt)
+                . ' <a href="' . self::escape($url) . '">' . $read . '</a></li>',
+            'text' => '- ' . $author . ', ' . $time . "\n" . ($excerpt !== '' ? '  ' . $excerpt . "\n" : '') . '  ' . $url . "\n",
+        ];
+    }
+
+    /**
+     * The posts of a topic in the digest, as HTML and as plain text.
+     *
+     * @param   string  $subject  The subject of the topic.
+     * @param   string  $url      The address of the topic.
+     * @param   array   $items    The posts (postItem()).
+     *
+     * @return  array{html: string, text: string}
+     *
+     * @psalm-taint-specialize
+     *
+     * @since   Kunena 8.0
+     */
+    public static function topicList(string $subject, string $url, array $items): array
+    {
+        return [
+            'html' => '<h2 style="font-size:1.1em;margin:1.2em 0 .4em"><a href="' . self::escape($url) . '">' . self::escape($subject) . '</a></h2><ul>'
+                . implode('', array_column($items, 'html')) . '</ul>',
+            'text' => "\n" . $subject . "\n" . implode('', array_column($items, 'text')),
+        ];
     }
 
     /**

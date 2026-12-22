@@ -50,7 +50,10 @@ class UpgradeXmlTest extends UnitTestCase
         $queries = array_map(static fn ($query) => self::normalise((string) $query), $blocks[0]->xpath('query'));
         $missing = [];
 
-        foreach (explode(';', (string) preg_replace('/--[^\n]*/', '', Files::read(self::UPDATE))) as $statement) {
+        // A semicolon in a text (the styles of the HTML of a mail) does not end the statement.
+        preg_match_all("/(?:[^;']|'[^']*')+/", (string) preg_replace('/^--[^\n]*/m', '', Files::read(self::UPDATE)), $statements);
+
+        foreach ($statements[0] as $statement) {
             $statement = self::normalise($statement);
 
             if (preg_match('/^(CREATE TABLE|INSERT)/i', $statement) && !\in_array($statement, $queries, true)) {
@@ -155,12 +158,12 @@ class UpgradeXmlTest extends UnitTestCase
     public function testTheInstallHasTheMailTemplatesOfTheUpdate(): void
     {
         $rows = static function (string $file): array {
-            preg_match_all('/INSERT IGNORE INTO `#__mail_templates`[^;]*;/s', Files::read($file), $matches);
+            preg_match_all('/INSERT IGNORE INTO `#__mail_templates`.*?\}\'\);/s', Files::read($file), $matches);
 
             return array_map([self::class, 'normalise'], $matches[0]);
         };
 
-        $this->assertCount(4, $rows(self::UPDATE));
+        $this->assertCount(7, $rows(self::UPDATE));
         $this->assertSame($rows(self::UPDATE), $rows(self::INSTALL));
     }
 

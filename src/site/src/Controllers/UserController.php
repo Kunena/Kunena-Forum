@@ -39,6 +39,7 @@ use Kunena\Forum\Libraries\Controller\KunenaController;
 use Kunena\Forum\Libraries\Date\KunenaDate;
 use Kunena\Forum\Libraries\Email\KunenaDigest;
 use Kunena\Forum\Libraries\Email\KunenaEmail;
+use Kunena\Forum\Libraries\Email\KunenaMailTemplate;
 use Kunena\Forum\Libraries\Event\KunenaAfterProfileUpdateEvent;
 use Kunena\Forum\Libraries\Exception\KunenaExceptionAuthorise;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
@@ -1395,6 +1396,22 @@ class UserController extends KunenaController
         $mail            = Factory::getContainer()->get(MailerFactoryInterface::class)->createMailer();
         $mail->setSubject($mailTitle);
         $mail->setSender([$this->config->email, $mailnamesender]);
+
+        $templateId = $ban->isEnabled() ? 'com_kunena.ban' : 'com_kunena.unban';
+
+        if (KunenaMailTemplate::isUsed($templateId)) {
+            // The mail template of Joomla (System, Mail Templates), in the language of the user.
+            $values = KunenaMailTemplate::banValues(
+                (string) $this->app->get('sitename'),
+                (string) $this->config->boardTitle,
+                (string) $user->getName('', false),
+                (string) $mailBody,
+                rtrim(KunenaRoute::siteHost(), '/') . KunenaRoute::_('index.php?option=com_kunena&view=home', false)
+            );
+
+            return KunenaMailTemplate::send($templateId, (string) ($user->language ?? ''), $mail, $values['html'], $values['plain'], $values['unsafe'], (string) $user->email);
+        }
+
         $mail->setBody($mailBody);
 
         return KunenaEmail::send($mail, [$user->email]);

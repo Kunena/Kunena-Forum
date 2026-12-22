@@ -35,8 +35,14 @@ class KunenaMailPreviewTest extends UnitTestCase
      */
     public function testTheTemplatesAreThoseOfKunena(): void
     {
-        $code = Files::read('src/libraries/kunena/src/Forum/Message/KunenaMessage.php') . Files::read('src/site/src/Controllers/TopicController.php');
+        $code = Files::read('src/libraries/kunena/src/Forum/Message/KunenaMessage.php') . Files::read('src/site/src/Controllers/TopicController.php')
+            . Files::read('src/libraries/kunena/src/Email/KunenaDigest.php') . Files::read('src/site/src/Controllers/UserController.php');
         $sql  = Files::read('src/admin/sql/updates/mysql/8.0.0-DEV.sql') . Files::read('src/admin/sql/install/mysql/create_tables.utf8.sql');
+
+        $this->assertSame(
+            ['com_kunena.subscription', 'com_kunena.moderator', 'com_kunena.mention', 'com_kunena.reportmessage', 'com_kunena.digest', 'com_kunena.ban', 'com_kunena.unban'],
+            array_keys(P::TEMPLATES)
+        );
 
         foreach (array_keys(P::TEMPLATES) as $id) {
             $name = substr($id, \strlen('com_kunena.'));
@@ -67,6 +73,17 @@ class KunenaMailPreviewTest extends UnitTestCase
         $this->assertStringContainsString('Thank you for the welcome!<br>', $values['html']['message']);
         $this->assertContains('subject', $values['unsafe']);
         $this->assertNotContains('unsubscribe', $values['unsafe']);
+    }
+
+    /**
+     * The HTML of a template without a HTML body is the text with its lines, as Joomla sends it, every value escaped.
+     */
+    public function testTheHtmlOfATemplateWithoutAHtmlBodyIsMadeFromTheText(): void
+    {
+        $values = ['html' => ['subject' => 'A & B', 'message' => '<b>Hi</b>'], 'plain' => ['subject' => 'A & B', 'message' => '<i>Hi'], 'unsafe' => ['subject']];
+
+        $this->assertSame("A &amp; B<br>\n&lt;i&gt;Hi", P::fillHtml('', "{SUBJECT}\n{MESSAGE}", $values, []));
+        $this->assertSame('<p>A &amp; B</p><b>Hi</b>', P::fillHtml('<p>{SUBJECT}</p>{MESSAGE}', '{SUBJECT}', $values, []));
     }
 
     public function testNoLinkToUnsubscribeWithoutAnAddress(): void

@@ -18,7 +18,6 @@ namespace Kunena\Forum\Libraries\Tools;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Language;
-use Joomla\CMS\Language\LanguageFactoryInterface;
 use Joomla\CMS\Language\LanguageHelper;
 use Joomla\CMS\Mail\MailerFactoryInterface;
 use Joomla\CMS\Mail\MailHelper;
@@ -26,6 +25,7 @@ use Joomla\CMS\Uri\Uri;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
+use Kunena\Forum\Libraries\Email\KunenaDigest;
 use Kunena\Forum\Libraries\Email\KunenaEmailUnsubscribe;
 use Kunena\Forum\Libraries\Email\KunenaMailTemplate;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
@@ -50,6 +50,9 @@ class KunenaMailPreview
         'com_kunena.moderator'     => 'COM_KUNENA_TOOLS_MAILS_MODERATOR',
         'com_kunena.mention'       => 'COM_KUNENA_TOOLS_MAILS_MENTION',
         'com_kunena.reportmessage' => 'COM_KUNENA_TOOLS_MAILS_REPORT',
+        'com_kunena.digest'        => 'COM_KUNENA_TOOLS_MAILS_DIGEST',
+        'com_kunena.ban'           => 'COM_KUNENA_TOOLS_MAILS_BAN',
+        'com_kunena.unban'         => 'COM_KUNENA_TOOLS_MAILS_UNBAN',
     ];
 
     /**
@@ -123,6 +126,47 @@ class KunenaMailPreview
         $html['unsubscribe'] = KunenaMessage::unsubscribeHtml($url, $description, $label);
 
         return ['html' => $html, 'plain' => $plain, 'unsafe' => array_values(array_diff(array_keys($samples), self::HTML_TAGS))];
+    }
+
+    /**
+     * The values of a digest with one topic and two posts, as KunenaDigest::send() has them.
+     *
+     * @param   array     $samples   The samples (samples()).
+     * @param   Language  $lang      The language of the mail.
+     * @param   string    $settings  The address of the settings of the profile.
+     *
+     * @return  array{html: array, plain: array, unsafe: string[]}
+     *
+     * @since   Kunena 8.0
+     */
+    public static function digestValues(array $samples, Language $lang, string $settings): array
+    {
+        $esc   = static fn (string $text): string => htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
+        $board = (string) $samples['boardtitle'];
+        $url   = (string) $samples['url'];
+        $read  = $lang->_('COM_KUNENA_DIGEST_READ');
+        $list  = KunenaDigest::topicList((string) $samples['topic'], $url, [
+            KunenaDigest::postItem((string) $samples['author'], '2026-01-02 10:30', $url, 'I am new here and glad to join.', $read),
+            KunenaDigest::postItem((string) $samples['sender'], '2026-01-02 09:15', $url, 'Thank you for the welcome!', $read),
+        ]);
+        $link  = $lang->_('COM_KUNENA_DIGEST_SETTINGS');
+        $plain = [
+            'sitename'   => (string) $samples['sitename'],
+            'boardtitle' => $board,
+            'count'      => '2',
+            'subject'    => \sprintf($lang->_('COM_KUNENA_DIGEST_SUBJECT'), 2, $board),
+            'intro'      => \sprintf($lang->_('COM_KUNENA_DIGEST_INTRO'), 2, $board),
+            'posts'      => $list['text'],
+            'more'       => '',
+            'footer'     => \sprintf($lang->_('COM_KUNENA_DIGEST_FOOTER'), $link) . "\n" . $settings,
+            'url'        => (string) preg_replace('/&.*$/', '', $url),
+        ];
+        $html = [
+            'posts'  => $list['html'],
+            'footer' => \sprintf($lang->_('COM_KUNENA_DIGEST_FOOTER'), '<a href="' . $esc($settings) . '">' . $link . '</a>'),
+        ] + $plain;
+
+        return ['html' => $html, 'plain' => $plain, 'unsafe' => ['sitename', 'boardtitle', 'count', 'subject', 'intro', 'url']];
     }
 
     /**
@@ -201,26 +245,50 @@ class KunenaMailPreview
             return null;
         }
 
-        $lang   = self::language($language);
+        $lang   = KunenaMailTemplate::language($language);
         $params = json_decode((string) ($template->params ?? ''), true);
         $tags   = \is_array($params) && \is_array($params['tags'] ?? null) ? array_map('strval', $params['tags']) : [];
-        $values = self::valuesOnSite($lang);
-
-        // In the HTML, the text values escaped as Joomla does when it sends the mail.
-        $html = $values['html'];
-
-        foreach ($values['unsafe'] as $key) {
-            $html[$key] = htmlspecialchars((string) $html[$key], ENT_QUOTES, 'UTF-8');
-        }
+        $values = self::valuesOnSite($id, $lang);
+        $labels = KunenaMailTemplate::labels($id, $lang, $values['plain']);
+        $values = [
+            'html'   => $values['html'] + $labels,
+            'plain'  => $values['plain'] + $labels,
+            'unsafe' => array_merge($values['unsafe'], array_keys($labels)),
+        ];
 
         return [
             'subject' => self::fill($lang->_((string) $template->subject), $values['plain'], $tags),
             'body'    => self::fill($lang->_((string) $template->body), $values['plain'], $tags),
-            'html'    => self::fill($lang->_((string) ($template->htmlbody ?? '')), $html, $tags),
+            'html'    => self::fillHtml($lang->_((string) ($template->htmlbody ?? '')), $lang->_((string) $template->body), $values, $tags),
             'tags'    => $tags,
             // A template changed in Joomla (System, Mail Templates) has its own row for the language.
             'customized' => (string) ($template->language ?? '') !== '',
         ];
+    }
+
+    /**
+     * The HTML of a mail as Joomla makes it: from the HTML body of the template, or, when it has none, from the text (its lines
+     * and its values escaped). The layout of Joomla around it is not shown.
+     *
+     * @param   string  $htmlbody  The HTML body, empty when the template has none.
+     * @param   string  $body      The text.
+     * @param   array   $values    mailValues().
+     * @param   array   $tags      The tags of the template.
+     *
+     * @return  string
+     *
+     * @since   Kunena 8.0
+     */
+    public static function fillHtml(string $htmlbody, string $body, array $values, array $tags): string
+    {
+        $fromText = $htmlbody === '';
+        $html     = $fromText ? $values['plain'] : $values['html'];
+
+        foreach ($fromText ? array_keys($html) : $values['unsafe'] as $key) {
+            $html[$key] = htmlspecialchars((string) $html[$key], ENT_QUOTES, 'UTF-8');
+        }
+
+        return $fromText ? nl2br(self::fill($body, $html, $tags), false) : self::fill($htmlbody, $html, $tags);
     }
 
     /**
@@ -290,7 +358,7 @@ class KunenaMailPreview
             return ['subject' => (string) $row['subject'], 'body' => (string) $row['body'], 'htmlbody' => (string) $row['htmlbody'], 'tags' => $tags, 'customized' => true];
         }
 
-        $lang = self::language($language);
+        $lang = KunenaMailTemplate::language($language);
 
         return [
             'subject'    => $lang->_((string) $master['subject']),
@@ -396,16 +464,29 @@ class KunenaMailPreview
      * The values of the samples of this site, as a notification has them (mailValues()), in a language: the link to
      * unsubscribe is a real one, for the current user and the first topic, which opens the page that asks to confirm.
      *
+     * @param   string    $id    The template.
      * @param   Language  $lang  The language of the mail.
      *
      * @return  array{html: array, plain: array, unsafe: string[]}
      *
      * @since   Kunena 8.0
      */
-    private static function valuesOnSite(Language $lang): array
+    private static function valuesOnSite(string $id, Language $lang): array
     {
         $app     = Factory::getApplication();
-        $samples = self::samples((string) $app->get('sitename'), (string) KunenaConfig::getInstance()->boardTitle, Uri::root());
+        $config  = KunenaConfig::getInstance();
+        $samples = self::samples((string) $app->get('sitename'), (string) $config->boardTitle, Uri::root());
+
+        if ($id === 'com_kunena.digest') {
+            return self::digestValues($samples, $lang, Uri::root() . 'index.php?option=com_kunena&view=user&layout=edit');
+        }
+
+        if ($id === 'com_kunena.ban' || $id === 'com_kunena.unban') {
+            // The text of the configuration, as the mail has it.
+            $message = (string) ($id === 'com_kunena.ban' ? $config->mailBodyUserBanned : $config->mailBodyUserUnBanned);
+
+            return KunenaMailTemplate::banValues($samples['sitename'], $samples['boardtitle'], $samples['author'], $message, Uri::root() . 'index.php?option=com_kunena');
+        }
 
         $samples['unsubscribe'] = KunenaEmailUnsubscribe::getUrl(KunenaEmailUnsubscribe::TOPIC, 1, (int) $app->getIdentity()?->id);
 
@@ -437,30 +518,6 @@ class KunenaMailPreview
     }
 
     /**
-     * The language with the texts of the mails of Kunena: English first, the language over it (a text which is not
-     * translated yet shows in English, not as its key). The texts are in the language file of the site of Kunena, in the
-     * language folder of the site or in the folder of the component.
-     *
-     * @param   string  $language  The language tag.
-     *
-     * @return  Language
-     *
-     * @since   Kunena 8.0
-     */
-    private static function language(string $language): Language
-    {
-        $lang = Factory::getContainer()->get(LanguageFactoryInterface::class)->createLanguage($language);
-
-        foreach (array_unique(['en-GB', $language]) as $tag) {
-            foreach ([JPATH_SITE . '/components/com_kunena', JPATH_SITE] as $base) {
-                $lang->load('com_kunena', $base, $tag, true, false);
-            }
-        }
-
-        return $lang;
-    }
-
-    /**
      * Sends a template with the samples to an address, as Kunena sends it.
      *
      * @param   string  $id        The template.
@@ -478,7 +535,7 @@ class KunenaMailPreview
         }
 
         $config = KunenaConfig::getInstance();
-        $values = self::valuesOnSite(self::language($language));
+        $values = self::valuesOnSite($id, KunenaMailTemplate::language($language));
 
         try {
             $mail = Factory::getContainer()->get(MailerFactoryInterface::class)->createMailer();

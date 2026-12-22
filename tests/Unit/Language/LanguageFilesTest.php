@@ -96,7 +96,7 @@ class LanguageFilesTest extends UnitTestCase
             'popup user setting'       => [$site, 'COM_KUNENA_USER_POPUP_NOTIFICATIONS'],
             'mail subject'             => [$site, 'COM_KUNENA_MAILTPL_NOTIFICATION_SUBJECT'],
             'mail mention body'        => [$site, 'COM_KUNENA_MAILTPL_MENTION_BODY'],
-            'mail report html'         => [$site, 'COM_KUNENA_MAILTPL_REPORT_HTMLBODY'],
+            'mail report body'         => [$site, 'COM_KUNENA_MAILTPL_REPORT_BODY'],
             'mail templates option'    => [$admin, 'COM_KUNENA_A_USE_MAIL_TEMPLATES'],
             'popup option'             => [$admin, 'COM_KUNENA_A_POPUP_NOTIFICATIONS'],
             'alias option'             => [$admin, 'COM_KUNENA_SEF_CATEGORY_ALIAS_ID'],

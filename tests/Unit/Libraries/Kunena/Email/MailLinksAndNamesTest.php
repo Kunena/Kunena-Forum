@@ -49,7 +49,7 @@ class MailLinksAndNamesTest extends UnitTestCase
     {
         // The digest has the name in its plain text too: there as it is, in the HTML escaped.
         $digest = Files::read('src/libraries/kunena/src/Email/KunenaDigest.php');
-        $this->assertStringContainsString("\$author = (string) \$message->getAuthor()->getName('', false);", $digest);
+        $this->assertStringContainsString("(string) \$message->getAuthor()->getName('', false),", $digest);
         $this->assertStringContainsString("'<li><strong>' . self::escape(\$author) . '</strong>", $digest);
 
         foreach (['src/admin/src/Controller/CategoryController.php', 'src/admin/tmpl/attachments/default.php'] as $file) {

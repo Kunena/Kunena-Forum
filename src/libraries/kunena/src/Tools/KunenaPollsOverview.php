@@ -121,11 +121,16 @@ class KunenaPollsOverview
 
         $list = [];
 
-        foreach ((array) $db->setQuery($query, 0, self::LIST_LIMIT)->loadAssocList() as $row) {
+        // The limit is for the polls which match: taken by the query, an older poll was in no filter of a forum with more polls.
+        foreach ((array) $db->setQuery($query)->loadAssocList() as $row) {
             $ends = self::endsAt((string) $row['polltimetolive']);
 
             if (self::matches($state, $ends, (int) $row['votes'], $now)) {
                 $list[] = $row + ['ends' => $ends, 'ended' => $ends > 0 && $ends <= $now];
+            }
+
+            if (\count($list) >= self::LIST_LIMIT) {
+                break;
             }
         }
 

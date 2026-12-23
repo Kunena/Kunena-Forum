@@ -1,0 +1,92 @@
+name: Thank the reporter
+
+# Thanks the author of an issue when it is closed as completed and its fix is merged. GitHub runs the workflows of an issue from the
+# default branch only, so this file does its work there, for the fixes of all branches.
+on:
+  issues:
+    types: [closed]
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: Number of a closed issue whose reporter was not thanked yet
+        required: true
+        type: number
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+
+concurrency:
+  group: thank-reporter-${{ github.event.issue.number || inputs.issue }}
+
+jobs:
+  thank:
+    if: github.event_name == 'workflow_dispatch' || github.event.issue.state_reason == 'completed'
+    runs-on: ubuntu-latest
+    steps:
+    - name: Thank the reporter
+      env:
+        GH_TOKEN: ${{ github.token }}
+        GH_REPO: ${{ github.repository }}
+        ISSUE: ${{ github.event.issue.number || inputs.issue }}
+      run: |
+        # The fix is the merged pull request which closed the issue, or the last merged one which names it as its issue: GitHub
+        # links only the pull requests to the default branch, the others are closed by hand.
+        # shellcheck disable=SC2016
+        found=$(gh api graphql -F owner="${GH_REPO%/*}" -F name="${GH_REPO#*/}" -F number="$ISSUE" -f query='
+          query($owner: String!, $name: String!, $number: Int!) {
+            repository(owner: $owner, name: $name) {
+              issue(number: $number) {
+                number
+                state
+                stateReason
+                author { __typename login }
+                comments(last: 100) { nodes { author { login } body } }
+                closed: timelineItems(last: 1, itemTypes: [CLOSED_EVENT]) {
+                  nodes { ... on ClosedEvent { closer { ... on PullRequest { ...fix } } } }
+                }
+                named: timelineItems(last: 100, itemTypes: [CROSS_REFERENCED_EVENT]) {
+                  nodes { ... on CrossReferencedEvent { source { ... on PullRequest { ...fix } } } }
+                }
+              }
+            }
+          }
+          fragment fix on PullRequest {
+            number
+            merged
+            baseRefName
+            body
+            author { login }
+            repository { nameWithOwner }
+          }' --jq '
+          .data.repository.issue
+          | .number as $number
+          | (.author.login // "") as $reporter
+          | ("(?i)(^|[^a-z])(close[sd]?|fix(es|ed)?|resolve[sd]?|pull request for issue):? +#\($number)([^0-9]|$)") as $names
+          | ([.closed.nodes[].closer | select(.merged)]
+             + ([.named.nodes[].source | select(.merged) | select((.body // "") | test($names))] | reverse)
+             | map(select(.repository.nameWithOwner == env.GH_REPO)) | first) as $fix
+          | if .state != "CLOSED" or .stateReason != "COMPLETED" then "skip The issue is not closed as completed."
+            elif $reporter == "" or .author.__typename == "Bot" then "skip The reporter is a bot or has no account any more."
+            elif any(.comments.nodes[]; .body | contains("<!-- thank-reporter -->")) then "skip The reporter was thanked before."
+            elif $fix == null then "skip No merged pull request fixes the issue."
+            elif $fix.author.login == $reporter then "skip The reporter fixed it."
+            else "thank \($reporter) \($fix.number) \($fix.baseRefName)" end')
+
+        read -r result reporter fix branch <<< "$found"
+
+        if [ "$result" != thank ]; then
+          echo "${found#skip }"
+          exit 0
+        fi
+
+        # The branch of a version: K7.1.
+        if [[ "$branch" =~ ^K([0-9]+\.[0-9]+)$ ]]; then
+          release="the next release of Kunena ${BASH_REMATCH[1]}"
+        else
+          release="a next release of Kunena"
+        fi
+
+        gh issue comment "$ISSUE" --body "<!-- thank-reporter -->
+        Thank you for reporting this, @$reporter! The fix (#$fix) is merged and will be in $release."

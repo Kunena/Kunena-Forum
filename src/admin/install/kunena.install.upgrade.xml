@@ -878,6 +878,11 @@
             <!-- The recipients of a queued notification (a text holds 64 KB, about 530 recipients): the notification of a topic with more
                  subscribers was not queued, nobody got it and the author got an error -->
             <query mode="silenterror">ALTER TABLE `#__kunena_notifications_mailsqueue` MODIFY `emailListJson` mediumtext NOT NULL, MODIFY `sentusers` mediumtext NOT NULL</query>
+        </version>        
+        <version
+            version="8.0.0-RC2-DEV"
+            versiondate="2026-12-22"
+            versionname="Internal">    
             <!-- The rank of a user holds the id of every rank: it ended at 127, a rank with a higher id was an error or another rank -->
             <query mode="silenterror">ALTER TABLE `#__kunena_users` MODIFY `rank` mediumint NOT NULL default '0'</query>
         </version>

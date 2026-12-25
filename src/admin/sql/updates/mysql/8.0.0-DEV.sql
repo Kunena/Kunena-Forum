@@ -200,3 +200,6 @@ ALTER TABLE `#__kunena_messages` DROP INDEX `thread`;
 ALTER TABLE `#__kunena_notifications_mailsqueue` MODIFY `emailListJson` mediumtext NOT NULL, MODIFY `sentusers` mediumtext NOT NULL;
 -- The rank of a user holds the id of every rank: it ended at 127, a rank with a higher id was an error or another rank.
 ALTER TABLE `#__kunena_users` MODIFY `rank` mediumint NOT NULL default '0';
+-- The end of a poll is never NULL: the step of 6.4.7 never ran in 6.4 and 7.x, and a forum which comes from 7.x is past it.
+UPDATE `#__kunena_polls` SET `polltimetolive` = '1000-01-01 00:00:00' WHERE `polltimetolive` IS NULL;
+ALTER TABLE `#__kunena_polls` CHANGE `polltimetolive` `polltimetolive` DATETIME NOT NULL DEFAULT '1000-01-01 00:00:00';

@@ -10,10 +10,10 @@ import { lateAnswer, openPage, settle } from '../support/page.mjs';
 const js = (name) => `src/site/template/aurelia/assets/js/${name}.js`;
 
 /** An editor as window.KunenaEditor gives it. */
-const createEditor = (data = '') => ({
+const createEditor = (data = '', buttons = []) => ({
 	commands: {},
 	changed: [],
-	editor: { ui: { view: { element: { querySelectorAll: () => [] } } } },
+	editor: { ui: { view: { element: { querySelectorAll: () => [] }, toolbar: { items: buttons } } } },
 	getData() { return data; },
 	setData(text) {
 		data = text;
@@ -32,8 +32,8 @@ const EDIT = `<form id="postform"><input id="subject"><select id="postcatid"><op
 	<dialog id="modal_confirm_template_category"><button id="modal_confirm_erase"></button><button id="modal_confirm_erase_keep_old"></button></dialog>`;
 const ICONS = { 1: { id: 1, name: 'a', path: '/a.png', label: 'A' }, 5: { id: 5, name: '<b>', path: '/b.png', label: '<b>' } };
 
-const edit = async ({ text = '', server = () => ({}), options = {}, html = EDIT, ...more } = {}) => {
-	const editors = { message: createEditor(text), message_private: createEditor() };
+const edit = async ({ text = '', buttons = [], server = () => ({}), options = {}, html = EDIT, ...more } = {}) => {
+	const editors = { message: createEditor(text, buttons), message_private: createEditor() };
 	const page = openPage(html, {
 		server,
 		options: { 'com_kunena.ckeditor_config': {}, 'com_kunena.pollcategoriesid': '{"1":1}', 'com_kunena.arrayanynomousbox': '{"2":1,"3":0}', ...options },
@@ -107,6 +107,19 @@ test('edit: the poll button follows the category', async () => {
 
 	await refused.category('1');
 	assert.equal(refused.editors.message.commands.polls, false);
+});
+
+test('edit: a refused poll button says why, also in the "more" menu of the toolbar', async () => {
+	const element = openPage('<button id="polls"></button>').byId('polls');
+	const options = { 'com_kunena.pollEditRefused': 'Has votes' };
+
+	// The search in the HTML of the toolbar finds nothing: the menu was not opened yet.
+	await edit({ options, buttons: [{ element: null }, { kunenaName: 'polls', element }] });
+	assert.deepEqual([element.getAttribute('title'), element.getAttribute('aria-describedby')], ['Has votes', 'poll-edit-refused']);
+
+	const hidden = await edit({ options, text: 'x', buttons: [{ kunenaName: 'spoiler', element: null }] });
+
+	assert.equal(hidden.byId('form_submit_button').disabled, false, 'without a poll button the form goes on');
 });
 
 test('edit: a message is anonymous by default only where the category says so', async () => {

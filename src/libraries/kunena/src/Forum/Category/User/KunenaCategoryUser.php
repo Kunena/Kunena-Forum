@@ -52,37 +52,31 @@ class KunenaCategoryUser
     protected $_db = null;
 
     /**
-     * @var     int
      * @since   Kunena 6.0
      */
     public int $user_id = 0;
 
     /**
-     * @var     int
      * @since   Kunena 6.0
      */
     public int $category_id = 0;
 
     /**
-     * @var     int
      * @since   Kunena 6.0
      */
     public int $role = 0;
 
     /**
-     * @var     int
      * @since   Kunena 6.0
      */
     public int $allreadtime = 0;
 
     /**
-     * @var     int
      * @since   Kunena 6.0
      */
     public int $subscribed = 0;
 
     /**
-     * @var     string
      * @since   Kunena 6.0
      */
     public string $params = '';

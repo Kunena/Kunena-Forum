@@ -28,7 +28,6 @@ use Kunena\Forum\Libraries\Event\KunenaGetActivityEvent;
 class KunenaActivity
 {
     /**
-     * @var     ?Registry
      * @since   Kunena 7.0
      */
     protected ?Registry $params = \null;

@@ -32,13 +32,11 @@ use Kunena\Forum\Libraries\Icons\KunenaIcons;
 class KunenaPrivate
 {
     /**
-     * @var     ?Registry
      * @since   Kunena 7.0
      */
     protected ?Registry $params = \null;
 
     /**
-     * @var     ?KunenaPrivate
      * @since   Kunena 6.0
      */
     protected static ?KunenaPrivate $instance = \null;

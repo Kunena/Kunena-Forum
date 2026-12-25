@@ -25,7 +25,6 @@ use Joomla\Registry\Registry;
 abstract class KunenaAccessAbstract
 {
     /**
-     * @var     ?Registry
      * @since   Kunena 7.0
      */
     protected ?Registry $params = \null;

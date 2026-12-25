@@ -258,14 +258,8 @@ class KunenaConfig
      */
     private const COMPONENT = 'com_kunena';
 
-    /**
-     * @var KunenaConfig|null
-     */
     private static ?KunenaConfig $instance = \null;
 
-    /**
-     * @var array
-     */
     private array $config = [];
 
     /**

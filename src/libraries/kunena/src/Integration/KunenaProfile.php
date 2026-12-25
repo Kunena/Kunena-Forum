@@ -32,13 +32,11 @@ use Kunena\Forum\Libraries\User\KunenaUser;
 class KunenaProfile
 {
     /**
-     * @var     ?Registry
      * @since   Kunena 7.0
      */
     protected ?Registry $params = \null;
 
     /**
-     * @var     ?KunenaProfile
      * @since   Kunena 6.0
      */
     protected static ?KunenaProfile $instance = \null;

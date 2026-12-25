@@ -126,7 +126,6 @@ return new class() implements ServiceProviderInterface {
                 /**
                  * Version of the currently installed Kunena component
                  *
-                 * @var string
                  * @since Kunena 7.0.0
                  */
                 protected string $installedVersion;

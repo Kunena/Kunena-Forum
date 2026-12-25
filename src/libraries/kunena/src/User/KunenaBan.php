@@ -52,79 +52,66 @@ use stdClass;
 class KunenaBan
 {
     /**
-     * @var int
      * @since   Kunena 6.0
      */
     public int $id = 0;
 
     /**
-     * @var int
      * @since   Kunena 6.0
      */
     public int $userid = 0;
 
     /**
-     * @var string
      * @since   Kunena 6.0
      */
     public string $ip = '';
 
     /**
-     * @var int
      * @since   Kunena 6.0
      */
     public int $blocked = 0;
 
     /**
-     * @var string
      * @since   Kunena 6.0
      */
     public string $expiration = '';
 
     /**
-     * @var int
      * @since   Kunena 6.0
      */
     public int $created_by = 0;
 
     /**
-     * @var string
      * @since   Kunena 6.0
      */
     public string $created_time = '';
 
     /**
-     * @var string
      * @since   Kunena 6.0
      */
     public string $reason_private = '';
 
     /**
-     * @var string
      * @since   Kunena 6.0
      */
     public string $reason_public = '';
 
     /**
-     * @var int
      * @since   Kunena 6.0
      */
     public int $modified_by = 0;
 
     /**
-     * @var string
      * @since   Kunena 6.0
      */
     public string $modified_time = '';
 
     /**
-     * @var array
      * @since   Kunena 6.0
      */
     public array $comments = [];
 
     /**
-     * @var array
      * @since   Kunena 6.0
      */
     public array $params = [];

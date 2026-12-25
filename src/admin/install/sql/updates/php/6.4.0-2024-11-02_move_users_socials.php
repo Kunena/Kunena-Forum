@@ -32,8 +32,6 @@ function chunk($array, $numRows, $size) {
 }
 
 /**
- * @param $parent
- *
  * @return array
  * @throws Exception
  * @since Kunena 6.4.0

@@ -21,8 +21,6 @@ class ContentListCest
 {
     /**
      * Runs before every test
-     *
-     * @param AcceptanceTester $I
      */
     public function _before(AcceptanceTester $I)
     {
@@ -47,8 +45,6 @@ class ContentListCest
     /**
      * Test create a new arcticle
      *
-     * @param   Content $I
-     *
      * @since   4.0.0
      */
     public function createNewArticleUsingToolbarButton(Content $I)
@@ -65,8 +61,6 @@ class ContentListCest
      *
      * @skip    Fix: [PDOException] SQLSTATE[22007]: Invalid datetime format: 1292 Incorrect datetime value: '0000-00-00 00:00:00' for column 'created' at row 1
      *          on drone
-     *
-     * @param   Content $I
      *
      * @since   4.0.0
      */
@@ -119,7 +113,6 @@ class ContentListCest
      * $I->see($testArticle['title']);
      * $I->see('Alias: ' . $testArticle['alias']);
      * }
-     * @param   Content  $I
      */
     /*
      * TODO Feature article using inline button

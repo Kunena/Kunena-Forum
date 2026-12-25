@@ -933,7 +933,6 @@ class UserController extends KunenaController
     /**
      * Send a mail to the user when he is banned or unbanned
      *
-     * @param   KunenaUser   $user
      * @param   KunenaBan    $ban
      *
      * @return  boolean

@@ -43,8 +43,6 @@ class KunenaActivityCommunity extends KunenaActivity
     }
 
     /**
-     * @param $message
-     *
      * @since   Kunena 6.0
      *
      * @throws  \Exception
@@ -92,8 +90,6 @@ class KunenaActivityCommunity extends KunenaActivity
     }
 
     /**
-     * @param $message
-     *
      * @since   Kunena 6.0
      *
      * @throws \Exception
@@ -113,8 +109,6 @@ class KunenaActivityCommunity extends KunenaActivity
     }
 
     /**
-     * @param $category
-     *
      * @since   Kunena 6.0
      */
     protected function getAccess($category): int
@@ -149,8 +143,6 @@ class KunenaActivityCommunity extends KunenaActivity
     }
 
     /**
-     * @param $message
-     *
      * @since   Kunena 6.0
      *
      * @throws  \Exception
@@ -305,8 +297,6 @@ class KunenaActivityCommunity extends KunenaActivity
     }
 
     /**
-     * @param $target
-     *
      * @since   Kunena 6.0
      */
     public function onAfterDeleteTopic($target): void

@@ -53,7 +53,6 @@ foreach ($languages as $language) {
 }
 
 /**
- * @param           $dir
  * @param   string  $filter
  *
  * @return array
@@ -83,8 +82,6 @@ function checkdir($dir, $filter = '/(\.php|\.xml|\.js)$/')
 }
 
 /**
- * @param $file
- *
  * @return array
  *
  * @since version
@@ -107,10 +104,6 @@ function loadTranslations($file)
 }
 
 /**
- * @param $infile
- * @param $outfile
- *
- *
  * @since version
  */
 function saveLang($infile, $outfile)
@@ -134,8 +127,6 @@ function saveLang($infile, $outfile)
 }
 
 /**
- * @param $matches
- *
  * @return string
  *
  * @since version

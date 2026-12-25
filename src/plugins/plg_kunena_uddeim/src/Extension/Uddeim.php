@@ -69,8 +69,6 @@ class Uddeim extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
 
     /**
      * plgKunenaUddeim constructor.
-     *
-     * @param  array $config
      */
     public function __construct(array $config = [])
     {

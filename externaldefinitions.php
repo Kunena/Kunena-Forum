@@ -28,9 +28,6 @@ class Kunena {
 
 // Community Builder dummies
 /**
- * @param $var
- *
- *
  * @since version
  */
 function cbimport($var) {}
@@ -44,8 +41,6 @@ function cbimport($var) {}
 function getCBprofileItemid() { return 0; }
 
 /**
- * @param $var
- *
  * @return string
  *
  * @since version
@@ -53,17 +48,11 @@ function getCBprofileItemid() { return 0; }
 function cbSef($var) { return ''; }
 
 /**
- * @param $var
- *
- *
  * @since version
  */
 function outputCbTemplate($var) {}
 
 /**
- * @param $var
- *
- *
  * @since version
  */
 function getLangDefinition($var) {}

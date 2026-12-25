@@ -685,8 +685,6 @@ abstract class KunenaMessageHelper
     /**
      * Get the messages from users given
      *
-     * @param   array  $users
-     *
      * @return object
      *
      * @since   Kunena 6.0

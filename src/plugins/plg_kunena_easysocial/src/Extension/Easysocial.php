@@ -87,8 +87,6 @@ class Easysocial extends CMSPlugin implements SubscriberInterface, DatabaseAware
 
     /**
      * plgKunenaEasysocial constructor.
-     *
-     * @param  array $config
      */
     public function __construct(array $config = [])
     {

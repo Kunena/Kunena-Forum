@@ -15,8 +15,6 @@ use Kunena\Forum\Libraries\Factory\KunenaFactory;
 
 /**
  * Clean in the configuration the leftovers of previous parameters which has been deleted since
- * 
- * @param $parent
  *
  * @return array
  * @throws Exception

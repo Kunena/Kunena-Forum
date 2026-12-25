@@ -14,8 +14,6 @@ class InstallKunenaCest
     /**
      * Install Kunena
      *
-     * @param   AcceptanceTester  $I
-     *
      * @return void
      */
     public function installKunena(AcceptanceTester $I)

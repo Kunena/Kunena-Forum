@@ -1386,8 +1386,6 @@ class TopicController extends KunenaController
     /**
      * Remove links in message content
      *
-     * @param $text
-     *
      * @return array|string|string[]|null
      * @since Kunena 5.2.0
      */

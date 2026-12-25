@@ -95,7 +95,6 @@ foreach ($files as $filename => $fkeys) {
 }
 
 /**
- * @param           $dir
  * @param   string  $filter
  *
  * @return array
@@ -125,9 +124,6 @@ function checkdir($dir, $filter = '/(\.php|\.xml|\.js)$/')
 }
 
 /**
- * @param $s1
- * @param $s2
- *
  * @return false|string
  *
  * @since version
@@ -140,8 +136,6 @@ function strprefix($s1, $s2)
 }
 
 /**
- * @param $filename
- *
  * @return mixed
  *
  * @since version
@@ -155,14 +149,6 @@ function findStrings($filename)
 }
 
 /**
- * @param $keys
- * @param $fkeys
- * @param $translations
- * @param $filestrings
- * @param $outfile
- * @param $header
- *
- *
  * @since version
  */
 function saveLang(&$keys, &$fkeys, &$translations, &$filestrings, $outfile, $header)
@@ -234,8 +220,6 @@ function saveLang(&$keys, &$fkeys, &$translations, &$filestrings, $outfile, $hea
 }
 
 /**
- * @param $files
- *
  * @return array
  *
  * @since version

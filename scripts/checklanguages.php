@@ -1,8 +1,6 @@
 <?php
 
 /**
- * @param $path
- *
  * @return array
  *
  * @since version

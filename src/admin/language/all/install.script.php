@@ -134,9 +134,6 @@ class pkg_kunena_languagesInstallerScript
     }
 
     /**
-     * @param $tag
-     * @param $name
-     *
      * @since   Kunena 6.0
      */
     public function uninstallLanguage($tag, $name)

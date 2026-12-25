@@ -17,8 +17,6 @@ use Kunena\Forum\Libraries\Error\KunenaError;
 
 // Kunena 5.2.0: Convert all configuration options to the news ones in K6.0
 /**
- * @param $parent
- *
  * @return array
  * @throws Exception
  * @since Kunena 5.2.4

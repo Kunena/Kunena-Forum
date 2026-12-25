@@ -53,8 +53,6 @@ class KunenaPrivateUddeim extends KunenaPrivate
     }
 
     /**
-     * @param $userid
-     *
      * @since Kunena
      */
     public function getUnreadCount($userid): int
@@ -63,8 +61,6 @@ class KunenaPrivateUddeim extends KunenaPrivate
     }
 
     /**
-     * @param $text
-     *
      * @return string
      * @since Kunena
      */
@@ -87,8 +83,6 @@ class KunenaPrivateUddeim extends KunenaPrivate
     }
 
     /**
-     * @param $userid
-     *
      * @since Kunena
      */
     protected function getURL($userid): string

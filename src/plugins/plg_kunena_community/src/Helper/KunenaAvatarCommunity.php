@@ -40,8 +40,6 @@ class KunenaAvatarCommunity extends KunenaAvatar
     }
 
     /**
-     * @param   array  $userlist
-     *
      * @since   Kunena 6.0
      */
     public function load(array $userlist): void

@@ -45,8 +45,6 @@ class KunenaPrivateCommunity extends KunenaPrivate
     }
 
     /**
-     * @param   string  $text
-     *
      * @since   Kunena 6.0
      */
     public function getInboxLink(string $text): string
@@ -67,8 +65,6 @@ class KunenaPrivateCommunity extends KunenaPrivate
     }
 
     /**
-     * @param   int  $userid
-     *
      * @since   Kunena 6.0
      */
     protected function getOnClick(int $userid): string
@@ -86,8 +82,6 @@ class KunenaPrivateCommunity extends KunenaPrivate
     }
 
     /**
-     * @param   int  $userid
-     *
      * @since   Kunena 6.0
      */
     protected function getURL(int $userid): string

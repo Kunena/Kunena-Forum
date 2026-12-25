@@ -12,6 +12,8 @@ sent. A message that is opened and sent without a change of its text is sent exa
 - The toolbar has the formatting of CKEditor 5: bold, italic, underline, strikethrough, subscript, superscript, the colour and the size
   of the text, the alignment, lists, quotes, code blocks, links and images. The buttons of Kunena are in the same toolbar: the spoiler,
   hidden text, confidential text, the map, the video, the emoticons, the poll, and the embeds of eBay, Instagram, X and SoundCloud.
+- On a phone (a screen narrower than 768px) the toolbar is one row, so that there is room for the text. The buttons which do not fit are
+  behind the ⋮ button at the end of the row.
 - **Source** shows the message as BBCode text, and it can be edited there.
 - Typing `@` and some letters lists the users who can be [mentioned](mentions.md).
 - **New window** in the form of a link writes `target=_blank` ([links in a new window](link-target.md)).

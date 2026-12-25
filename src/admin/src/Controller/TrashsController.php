@@ -52,7 +52,9 @@ class TrashsController extends AdminController
     /**
      * Construct
      *
-     * @param   array  $config  config
+     * @param   array                                        $config  config
+     * @param   \Joomla\CMS\Application\CMSApplication|null  $app     application
+     * @param   \Joomla\Input\Input|null                     $input   input
      *
      * @throws  Exception
      * @since   Kunena 2.0

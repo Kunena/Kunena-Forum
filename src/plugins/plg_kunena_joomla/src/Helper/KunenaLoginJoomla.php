@@ -62,6 +62,8 @@ class KunenaLoginJoomla extends KunenaLoginAbstract
     }
 
     /**
+     * @param   string|null  $return  return url
+     *
      * @return  boolean|string
      *
      * @since   Kunena

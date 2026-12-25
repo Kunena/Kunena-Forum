@@ -237,6 +237,9 @@ class KunenaUserSocials
     protected $userid = 0;
 
     /**
+     * @param   integer  $userid    userid
+     * @param   boolean  $useCache  use the cache
+     *
      * @return  KunenaUserSocials|mixed
      *
      * @throws  Exception

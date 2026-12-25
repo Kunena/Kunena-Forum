@@ -1439,7 +1439,9 @@ HTML;
     /**
      * Return the icon attributes from the XML file given
      *
-     * @param   mixed  $src  src
+     * @param   mixed    $src    src
+     * @param   integer  $id     id
+     * @param   string   $style  style
      *
      * @return  stdClass
      *
@@ -1462,6 +1464,8 @@ HTML;
 
     /**
      * Retrieve icons attributes
+     *
+     * @param   \SimpleXMLElement[]  $icon  icon found in the XML file
      *
      * @return stdClass
      * @since Kunena 5.2
@@ -1504,6 +1508,8 @@ HTML;
 
     /**
      * Retrieve icons attributes
+     *
+     * @param   \SimpleXMLElement[]  $icon  icon found in the XML file
      *
      * @return stdClass
      * @since Kunena 6.0

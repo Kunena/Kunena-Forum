@@ -1012,11 +1012,11 @@ abstract class KunenaRoute
     }
 
     /**
-     * @param   KunenaTopic           $topic     topic
-     * @param   bool                  $xhtml     xhtml
-     * @param   ?KunenaMessage|string $action    actions
-     * @param   ?KunenaCategory       $category  category
-     * @param   int                   $Itemid    itemid
+     * @param   KunenaTopic                $topic     topic
+     * @param   bool                       $xhtml     xhtml
+     * @param   KunenaMessage|string|null  $action    actions
+     * @param   ?KunenaCategory            $category  category
+     * @param   int                        $Itemid    itemid
      *
      * @return  boolean
      *

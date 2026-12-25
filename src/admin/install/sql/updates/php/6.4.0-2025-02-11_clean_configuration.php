@@ -16,6 +16,8 @@ use Kunena\Forum\Libraries\Factory\KunenaFactory;
 /**
  * Clean in the configuration the leftovers of previous parameters which has been deleted since
  *
+ * @param   \Kunena\Forum\Libraries\Install\KunenaModelInstall  $parent  install model
+ *
  * @return array
  * @throws Exception
  * @since Kunena 6.4.0

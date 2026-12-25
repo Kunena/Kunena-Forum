@@ -664,6 +664,8 @@ class KunenaIcons
     /**
      * Return the minus icon
      *
+     * @param   string|null  $text  title of the icon
+     *
      * @throws  Exception
      * @since   Kunena 5.0
      */
@@ -685,6 +687,8 @@ class KunenaIcons
 
     /**
      * Return the plus icon
+     *
+     * @param   string|null  $text  title of the icon
      *
      * @throws  Exception
      * @since   Kunena 5.0

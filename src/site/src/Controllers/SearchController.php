@@ -59,6 +59,10 @@ class SearchController extends KunenaController
     /**
      * Custom getModel() else it want to load from LegacyModelLoaderTrait
      *
+     * @param   string  $name    model name
+     * @param   string  $prefix  namespace prefix
+     * @param   array   $config  config
+     *
      * @see     \Joomla\CMS\MVC\Controller\BaseController::getModel()
      *
      * @since   Kunena 6.0

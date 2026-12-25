@@ -264,6 +264,9 @@ class TopicController extends KunenaController
     /**
      * Set inline to 0 or 1 on the attachment object.
      *
+     * @param   KunenaAttachment|KunenaAttachment[]  $attachments  attachments
+     * @param   string                               $inline       0 or 1
+     *
      * @return void
      * @throws Exception
      * @since Kunena 5.1
@@ -332,6 +335,8 @@ class TopicController extends KunenaController
 
     /**
      * Check permissions.
+     *
+     * @param   integer  $attachment_userid  owner of the attachment
      *
      * @return void
      * @throws Exception
@@ -1385,6 +1390,8 @@ class TopicController extends KunenaController
 
     /**
      * Remove links in message content
+     *
+     * @param   string  $text  message content
      *
      * @return array|string|string[]|null
      * @since Kunena 5.2.0

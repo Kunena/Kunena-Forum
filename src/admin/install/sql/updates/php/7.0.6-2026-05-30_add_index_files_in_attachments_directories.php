@@ -15,6 +15,8 @@ use Joomla\Filesystem\Folder;
 use Joomla\Filesystem\File;
 
 /**
+ * @param   \Kunena\Forum\Libraries\Install\KunenaModelInstall  $parent  install model
+ *
  * @return array
  * @throws Exception
  * @since Kunena 7.0.6

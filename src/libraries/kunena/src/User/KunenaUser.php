@@ -2138,6 +2138,8 @@ class KunenaUser
     /**
      * Method to check if the email symbol can be displayed depending on configuration and on user type
      *
+     * @param   KunenaUser  $profile  user who owns the email
+     *
      * @return boolean
      * @throws Exception
      * @since Kunena 5.1.18

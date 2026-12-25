@@ -95,6 +95,8 @@ class plgQuickiconKunenaInstallerScript extends InstallerScript
     }
 
     /**
+     * @param   string  $pluginName  plugin name
+     *
      * @return false
      * @since version
      */

@@ -21,6 +21,8 @@ use Kunena\Forum\Libraries\User\KunenaUserSocials;
  * @param array $array
  * @param integer $numRows
  * @param integer $size
+ *
+ * @return array
  */
 function chunk($array, $numRows, $size) {
     $result = array();
@@ -32,6 +34,8 @@ function chunk($array, $numRows, $size) {
 }
 
 /**
+ * @param   \Kunena\Forum\Libraries\Install\KunenaModelInstall  $parent  install model
+ *
  * @return array
  * @throws Exception
  * @since Kunena 6.4.0

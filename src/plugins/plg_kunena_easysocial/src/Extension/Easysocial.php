@@ -105,6 +105,10 @@ class Easysocial extends CMSPlugin implements SubscriberInterface, DatabaseAware
         return true;
     }
 
+    /**
+     * @param   \Joomla\Event\DispatcherInterface  $subject  dispatcher
+     * @param   array                              $config   config
+     */
     public function initEasySocial(&$subject, $config)
     {        
         // Do not load if Easyblog is not installed

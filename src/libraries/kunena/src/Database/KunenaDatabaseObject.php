@@ -125,6 +125,9 @@ abstract class KunenaDatabaseObject
         return true;
     }
 
+    /**
+     * @param   array|object  $properties  properties
+     */
     public function setProperties($properties)
     {
         if (\is_array($properties) || \is_object($properties)) {

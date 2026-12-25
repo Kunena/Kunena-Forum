@@ -568,6 +568,8 @@ return new class() implements ServiceProviderInterface {
                 /**
                  * Check MariaDB and MySQL versions
                  *
+                 * @param   string  $version  database version
+                 *
                  * @since Kunena 6.2
                  */
                 protected function checkDbVersion($version)

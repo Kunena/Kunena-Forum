@@ -912,7 +912,8 @@ abstract class KunenaCategoryHelper
     /**
      * Recount categories in batches to avoid SQL errors with large numbers of categories
      *
-     * @param   string  $categories  categories
+     * @param   string   $categories  categories
+     * @param   integer  $batchSize   number of categories in one batch
      *
      * @return  boolean|integer
      *

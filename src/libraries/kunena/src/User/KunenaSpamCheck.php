@@ -39,8 +39,6 @@ abstract class KunenaSpamCheck
      * @param   array        $data  The data of the new user.
      * @param   string|null  $ip    The IP address of the visitor.
      *
-     * @return  array
-     *
      * @since   Kunena 7.1
      */
     public static function query(array $data, ?string $ip): array
@@ -114,8 +112,6 @@ abstract class KunenaSpamCheck
     /**
      * @param   callable|null  $log      The log.
      * @param   string         $message  Why.
-     *
-     * @return  void
      *
      * @since   Kunena 7.1
      */

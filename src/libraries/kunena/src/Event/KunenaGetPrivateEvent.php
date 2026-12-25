@@ -38,7 +38,6 @@ class KunenaGetPrivateEvent extends AbstractImmutableEvent implements ResultAwar
      *
      * @param   KunenaPrivate  $private  The value to set
      *
-     * @return  KunenaPrivate
      * @since   7.0.0
      * @throws  \BadMethodCallException
      */
@@ -50,7 +49,6 @@ class KunenaGetPrivateEvent extends AbstractImmutableEvent implements ResultAwar
     /**
      * Getter for the data argument.
      *
-     * @return  KunenaPrivate|array
      * @since   7.0.0
      */
     public function getPrivate(): KunenaPrivate|array

@@ -53,8 +53,6 @@ abstract class KunenaParser
      * @param   bool  $emoticonbar  emoticonbar
      * @param   bool  $addPath      addPath
      *
-     * @return  array
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -145,8 +143,6 @@ abstract class KunenaParser
 
     /**
      * @param   string  $string  string
-     *
-     * @return  string
      *
      * @since   Kunena 6.0
      */
@@ -243,8 +239,6 @@ abstract class KunenaParser
      * @param   string    $txt   The text.
      * @param   string[]  $tags  The names of the tags, for example confidential and hide.
      *
-     * @return  string
-     *
      * @since   Kunena 7.1
      */
     public static function removeBlocks(string $txt, array $tags): string
@@ -299,8 +293,6 @@ abstract class KunenaParser
      *                        with the character behind the name), group 2 the name of a closing tag (the match ends with its ]).
      *                        No block goes over a tag which matches without a name.
      * @param   int|null  $first  Gives the place in the result where the first block was, null when there was none.
-     *
-     * @return  string
      *
      * @since   Kunena 7.1
      */

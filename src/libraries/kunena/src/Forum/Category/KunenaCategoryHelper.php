@@ -60,8 +60,6 @@ abstract class KunenaCategoryHelper
     /**
      * Initialize class.
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -185,8 +183,6 @@ abstract class KunenaCategoryHelper
     /**
      * @param   array  $instances  instances
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected static function buildTree(array $instances): void
@@ -209,8 +205,6 @@ abstract class KunenaCategoryHelper
      * @internal
      *
      * @param   KunenaCategory  $instance  instance
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
@@ -274,8 +268,6 @@ abstract class KunenaCategoryHelper
      * @param   bool        $reverse    reverse
      * @param   string      $authorise  authorise
      *
-     * @return array
-     *
      * @since   Kunena 6.0
      *
      * @throws \Exception
@@ -331,8 +323,6 @@ abstract class KunenaCategoryHelper
      * @param   array  $ids    ids
      * @param   bool   $value  value
      * @param   mixed  $user   user
-     *
-     * @return  integer
      *
      * @since   Kunena 2.0
      *
@@ -455,8 +445,6 @@ abstract class KunenaCategoryHelper
 
     /**
      * @param   int|array  $catids  catids
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      *
@@ -636,8 +624,6 @@ abstract class KunenaCategoryHelper
     /**
      * @param   int  $parent  parent
      *
-     * @return  array
-     *
      * @since   Kunena 6.0
      */
     public static function getCategoryTree($parent = 0): array
@@ -653,8 +639,6 @@ abstract class KunenaCategoryHelper
      * @param   int    $parents  parents
      * @param   int    $levels   levels
      * @param   array  $params   params
-     *
-     * @return array
      *
      * @throws \Exception
      * @since   Kunena 6.0
@@ -697,8 +681,6 @@ abstract class KunenaCategoryHelper
      * @param   int    $levels    levels
      * @param   array  $params    params
      * @param   bool   $optimize  optimize
-     *
-     * @return array
      *
      * @throws \Exception
      * @since   Kunena 6.0
@@ -806,8 +788,6 @@ abstract class KunenaCategoryHelper
 
     /**
      * @param   string|array  $categories  categories
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      */
@@ -1109,8 +1089,6 @@ abstract class KunenaCategoryHelper
      * @param   mixed  $categoryId  category
      * @param   mixed  $alias       alias
      *
-     * @return bool
-     *
      * @throws \Exception
      * @since   Kunena 6.0
      */
@@ -1143,8 +1121,6 @@ abstract class KunenaCategoryHelper
      * @param   mixed  $a  a
      * @param   mixed  $b  b
      *
-     * @return  integer
-     *
      * @since   Kunena 6.0
      */
     public static function compareByNameAsc($a, $b): int
@@ -1159,8 +1135,6 @@ abstract class KunenaCategoryHelper
     /**
      * @param   mixed  $a  a
      * @param   mixed  $b  b
-     *
-     * @return  integer
      *
      * @since   Kunena 6.0
      */

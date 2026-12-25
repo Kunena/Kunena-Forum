@@ -105,8 +105,6 @@ class KunenaImageHelper
      * @param   integer       $memoryInUse  The memory which is used already.
      * @param   integer       $perPixel     What GD needs for one pixel.
      *
-     * @return  boolean
-     *
      * @since   Kunena 7.1
      */
     public static function isSafeSize(int $width, int $height, ?int $memoryLimit = null, int $memoryInUse = 0, int $perPixel = self::BYTES_PER_PIXEL): bool
@@ -133,8 +131,6 @@ class KunenaImageHelper
      *
      * @param   string  $file  The path of the file.
      *
-     * @return  boolean
-     *
      * @since   Kunena 7.1
      */
     public static function isSafeFile(string $file): bool
@@ -160,8 +156,6 @@ class KunenaImageHelper
      *
      * @param   string  $file  The path of the file.
      *
-     * @return  boolean
-     *
      * @since   Kunena 7.1
      */
     public static function needsOrientationFix(string $file): bool
@@ -180,8 +174,6 @@ class KunenaImageHelper
      * Is the file a JPEG of which the EXIF data says that it is stored rotated or mirrored?
      *
      * @param   string  $file  The path of the file.
-     *
-     * @return  boolean
      *
      * @since   Kunena 7.1.4
      */
@@ -206,8 +198,6 @@ class KunenaImageHelper
      * Throws when the file is not an image, or when it is too large to be loaded into memory.
      *
      * @param   string  $file  The path of the file.
-     *
-     * @return  void
      *
      * @throws  \RuntimeException
      * @since   Kunena 7.1

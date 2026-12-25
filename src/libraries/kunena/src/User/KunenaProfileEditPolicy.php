@@ -41,8 +41,6 @@ abstract class KunenaProfileEditPolicy
      * @param   boolean  $targetIsAdmin     The target is an administrator (of the forum or Super User).
      * @param   boolean  $targetIsModerator The target is a moderator.
      *
-     * @return  boolean
-     *
      * @since   Kunena 7.1
      */
     public static function canEditProfile(bool $isSelf, bool $actorIsModerator, bool $actorIsAdmin, bool $targetIsAdmin, bool $targetIsModerator): bool
@@ -70,8 +68,6 @@ abstract class KunenaProfileEditPolicy
      * @param   boolean  $actorMayEditUsers  The actor has the permission of Joomla to edit users (core.edit in com_users).
      * @param   boolean  $actorIsSuperUser   The actor is a Super User (core.admin).
      * @param   boolean  $targetIsSuperUser  The target is a Super User.
-     *
-     * @return  boolean
      *
      * @since   Kunena 7.1
      */

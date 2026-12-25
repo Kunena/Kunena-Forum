@@ -47,11 +47,10 @@ class KunenaProfileEasySocial extends KunenaProfile
 
     /**
      * Function to get User List URL
-     * 
+     *
      * @param   string  $action  action
      * @param   bool    $xhtml   xhtml
      *
-     * @return  string|false
      * @since   Kunena 5.0
      */
     public function getUserListURL(string $action = '', bool $xhtml = \true): string|false
@@ -68,13 +67,12 @@ class KunenaProfileEasySocial extends KunenaProfile
 
     /**
      * Function to get User Profile URL
-     * 
+     *
      * @param   int     $userid     userid
      * @param   string  $task       task
      * @param   bool    $xhtml      xhtml
      * @param   string  $avatarTab  avatarTab
      *
-     * @return  string|false
      * @since   Kunena 5.0
      * @throws  \Exception
      */
@@ -111,8 +109,6 @@ class KunenaProfileEasySocial extends KunenaProfile
     /**
      * @param   int  $limit  limit
      *
-     * @return array
-     *
      * @since   Kunena 5.0
      */
     public function getTopHits(int $limit = 0): array
@@ -122,11 +118,10 @@ class KunenaProfileEasySocial extends KunenaProfile
 
     /**
      * Function to get the User Profile
-     * 
+     *
      * @param   KunenaLayout  $view    view
      * @param   Registry      $params  params
      *
-     * @return  string
      * @since   Kunena 5.0
      */
     public function showProfile(KunenaLayout $view, Registry $params): string
@@ -184,11 +179,10 @@ class KunenaProfileEasySocial extends KunenaProfile
 
     /**
      * Function to get User Profile Edit URL
-     * 
+     *
      * @param   int   $userid  userid
      * @param   bool  $xhtml   xhtml
      *
-     * @return  string|false
      * @since   Kunena 5.0
      * @throws  \Exception
      */
@@ -206,7 +200,6 @@ class KunenaProfileEasySocial extends KunenaProfile
      * @param   string      $visitorname  name
      * @param   bool        $escape       escape
      *
-     * @return  string
      * @since   Kunena 5.2
      */
     public function getProfileName(KunenaUser $user, string $visitorname = '', bool $escape = true): string

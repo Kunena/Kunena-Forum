@@ -148,8 +148,6 @@ class KunenaAccessJoomla extends KunenaAccessAbstract
      * @param   string|null     $accesstype  Access type.
      * @param   KunenaCategory  $category    Group id.
      *
-     * @return  array
-     *
      * @throws  \Exception
      * @since   Kunena 6.0
      */
@@ -287,7 +285,6 @@ class KunenaAccessJoomla extends KunenaAccessAbstract
      * @param   string  $action  action
      * @param   null    $asset   asset
      *
-     * @return  array
      * @since   Kunena 6.0
      */
     protected function getAuthorisedUsers(string $action, $asset = null): array
@@ -345,8 +342,6 @@ class KunenaAccessJoomla extends KunenaAccessAbstract
      * @param   boolean    $recursive  Recursively include all child groups (optional)
      * @param   array      $inUsers    Only list selected users.
      *
-     * @return  array
-     *
      * @since   Kunena 6.0
      */
     protected function getUsersByGroup($groupId, $recursive = false, $inUsers = []): array
@@ -395,8 +390,6 @@ class KunenaAccessJoomla extends KunenaAccessAbstract
      *
      * @param   KunenaCategory  $category  category
      * @param   int             $userid    userid
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      */
@@ -463,8 +456,6 @@ class KunenaAccessJoomla extends KunenaAccessAbstract
      *
      * @param   mixed  $topic    Category or topic.
      * @param   array  $userids  list(allow, deny).
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      */

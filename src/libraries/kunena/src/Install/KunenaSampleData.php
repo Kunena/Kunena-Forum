@@ -30,8 +30,6 @@ use Kunena\Forum\Libraries\Route\KunenaRoute;
 class KunenaSampleData
 {
     /**
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */

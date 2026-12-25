@@ -57,8 +57,6 @@ class SmiliesController extends FormController
     /**
      * Add
      *
-     * @return  void
-     *
      * @throws  Exception
      * @throws  null
      * @since   Kunena 2.0
@@ -80,8 +78,6 @@ class SmiliesController extends FormController
      *
      * @param   null  $key     key
      * @param   null  $urlVar  url var
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -115,8 +111,6 @@ class SmiliesController extends FormController
      *
      * @param   null  $key     key
      * @param   null  $urlVar  url var
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 2.0
@@ -184,8 +178,6 @@ class SmiliesController extends FormController
     /**
      * Smiley upload
      *
-     * @return  void
-     *
      * @throws  Exception
      * @throws  null
      * @since   Kunena 2.0
@@ -229,8 +221,6 @@ class SmiliesController extends FormController
 
     /**
      * Remove
-     *
-     * @return  void
      *
      * @throws  Exception
      * @throws  null
@@ -276,8 +266,6 @@ class SmiliesController extends FormController
      * Method to just redirect to main manager in case of use of cancel button
      *
      * @param   null  $key  key
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 4.0

@@ -58,7 +58,6 @@ class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
      *  - The method name to call (priority defaults to 0)
      *  - An array composed of the method name to call and the priority
      *
-     * @return  array
      * @since   Kunena 7.0.0
      */
     public static function getSubscribedEvents(): array
@@ -86,8 +85,6 @@ class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
      * Method is called before user data is stored in the database
      *
      * @param   BeforeSaveEvent  $event  The event, carrying the old user data, the new user data and whether the user is new.
-     *
-     * @return  boolean
      *
      * @since   7.0.0
      * @throws  \Exception when listed on stopforumspam
@@ -132,7 +129,6 @@ class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
      *
      * @param   AfterSaveEvent  $event  The event instance
      *
-     * @return  void
      * @since   2.2.0
      */
     public function onUserAfterSave(AfterSaveEvent $event): void
@@ -164,7 +160,6 @@ class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
      * Save the language of the user in the table users of Kunena
      *
      * @param   AfterLoginEvent  $event  The event instance
-     * @return string
      * @since   Kunena 7.0.0
      */
     public function onUserAfterLogin(AfterLoginEvent $event): void
@@ -213,8 +208,6 @@ class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
      * Method is called when an extension is being saved
      *
      * @param   ModelAfterSaveEvent $event  The event instance.
-     *
-     * @return  void
      *
      * @since   3.9.0
      */

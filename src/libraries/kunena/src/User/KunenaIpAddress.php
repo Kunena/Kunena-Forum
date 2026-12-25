@@ -34,8 +34,6 @@ abstract class KunenaIpAddress
      * @param   mixed   $detected    What the framework found (it may be text of the visitor).
      * @param   mixed   $connection  The address of the connection (REMOTE_ADDR).
      *
-     * @return  string
-     *
      * @since   Kunena 7.1
      */
     public static function clean($detected, $connection = ''): string
@@ -63,8 +61,6 @@ abstract class KunenaIpAddress
      * can hold the text of a header: the value is always encoded, and only a real address becomes a link to the lookup site.
      *
      * @param   mixed  $ip  The stored value.
-     *
-     * @return  string
      *
      * @since   Kunena 7.1
      */

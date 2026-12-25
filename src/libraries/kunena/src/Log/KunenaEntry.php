@@ -74,8 +74,6 @@ class KunenaEntry
     /**
      * Get all the data.
      *
-     * @return  array
-     *
      * @since   Kunena 5.0
      */
     public function getData(): array

@@ -188,8 +188,6 @@ class KunenaLayout extends KunenaBase
      *
      * @param   string  $content  content
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function appendAfter(string $content): void
@@ -199,8 +197,6 @@ class KunenaLayout extends KunenaBase
 
     /**
      * @param   mixed  $key  key
-     *
-     * @return  string
      *
      * @since   Kunena 6.0
      */
@@ -246,8 +242,6 @@ class KunenaLayout extends KunenaBase
      * @param   string  $type   type
      * @param   null    $id     id
      *
-     * @return  string
-     *
      * @throws null
      * @throws Exception
      * @since   Kunena 6.0
@@ -260,8 +254,6 @@ class KunenaLayout extends KunenaBase
     /**
      * @param   string  $name   name
      * @param   string  $title  title
-     *
-     * @return  string
      *
      * @throws Exception
      * @since   Kunena 6.0

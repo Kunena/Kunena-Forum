@@ -46,8 +46,6 @@ class KunenaProfileEasyblog extends KunenaProfile
      * @param   string  $action  action
      * @param   bool    $xhtml   xhtml
      *
-     * @return string
-     *
      * @since   Kunena 5.0
      * @throws \Exception
      */
@@ -71,7 +69,6 @@ class KunenaProfileEasyblog extends KunenaProfile
      * @param   bool    $xhtml      xhtml
      * @param   string  $avatarTab  avatarTab
      *
-     * @return  string|false
      * @since   Kunena 5.0
      * @throws  \Exception
      */
@@ -89,8 +86,6 @@ class KunenaProfileEasyblog extends KunenaProfile
      * @param   KunenaLayout  $view    view
      * @param   Registry      $params  params
      *
-     * @return  string
-     *
      * @since   Kunena 5.0
      */
     public function showProfile(KunenaLayout $view, Registry $params): string
@@ -101,8 +96,6 @@ class KunenaProfileEasyblog extends KunenaProfile
     /**
      * @param   int   $userid  userid
      * @param   bool  $xhtml   xhtml
-     *
-     * @return  boolean
      *
      * @since   Kunena 5.0
      */

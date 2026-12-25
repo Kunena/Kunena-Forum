@@ -269,8 +269,6 @@ class CategoryController extends KunenaController
     /**
      * Apply
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 2.0.0-BETA2
      */
@@ -307,8 +305,6 @@ class CategoryController extends KunenaController
 
     /**
      * Method to save a category like a copy of existing one.
-     *
-     * @return  void
      *
      * @throws  null
      * @throws  Exception
@@ -355,8 +351,6 @@ class CategoryController extends KunenaController
     /**
      * Save2new
      *
-     * @return  void
-     *
      * @throws  null
      * @throws  Exception
      * @since   Kunena 2.0.0-BETA2
@@ -386,8 +380,6 @@ class CategoryController extends KunenaController
     /**
      * Publish category item
      *
-     * @return  void
-     *
      * @throws  null
      * @throws  Exception
      * @since   Kunena 2.0.0-BETA2
@@ -403,8 +395,6 @@ class CategoryController extends KunenaController
 
     /**
      * Unpublish category item
-     *
-     * @return  void
      *
      * @throws  null
      * @throws  Exception
@@ -425,8 +415,6 @@ class CategoryController extends KunenaController
      * @param   array   $cid       id
      * @param   string  $variable  variable
      * @param   string  $value     value
-     *
-     * @return  void
      *
      * @throws null
      * @throws Exception
@@ -496,8 +484,6 @@ class CategoryController extends KunenaController
 
     /**
      * Check if the alias given is already in use in the categories
-     * 
-     * @return  void
      *
      * @since   Kunena 6.0
      */

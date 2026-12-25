@@ -71,8 +71,6 @@ final class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwa
     /**
      * Returns an array of events this subscriber will listen to.
      *
-     * @return  array
-     *
      * @since   7.0.0
      */
     public static function getSubscribedEvents(): array
@@ -87,8 +85,6 @@ final class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwa
      * Get an overview of the proposed sampleData.
      *
      * @param   GetOverviewEvent  $event  Event instance
-     * 
-     * @return  void
      *
      * @since   4.0.0
      */
@@ -118,8 +114,6 @@ final class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwa
      * First step to enable the Language filter plugin.
      *
      * @param   AjaxEvent $event  Event instance
-     *
-     * @return  void
      *
      * @since  4.0.0
      */
@@ -162,8 +156,6 @@ final class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwa
      * Enable a Joomla plugin.
      *
      * @param   string  $pluginName  The name of plugin.
-     *
-     * @return  boolean
      *
      * @since   4.0.0
      */

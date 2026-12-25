@@ -51,8 +51,6 @@ class KunenaCollection implements ArrayAccess, Countable, IteratorAggregate
     /**
      * Get all items in the collection.
      *
-     * @return  array
-     *
      * @since   Kunena 6.0
      */
     public function all(): array
@@ -89,8 +87,6 @@ class KunenaCollection implements ArrayAccess, Countable, IteratorAggregate
      *
      * @param   Closure  $callback  callback
      *
-     * @return  KunenaCollection
-     *
      * @since   Kunena 6.0
      */
     public function filter(Closure $callback): KunenaCollection
@@ -102,8 +98,6 @@ class KunenaCollection implements ArrayAccess, Countable, IteratorAggregate
      * Execute a callback over each item.
      *
      * @param   Closure  $callback  callback
-     *
-     * @return  KunenaCollection
      *
      * @since   Kunena 6.0
      */
@@ -119,8 +113,6 @@ class KunenaCollection implements ArrayAccess, Countable, IteratorAggregate
      *
      * @param   Closure  $callback  callback
      *
-     * @return  KunenaCollection
-     *
      * @since   Kunena 6.0
      */
     public function map(Closure $callback): KunenaCollection
@@ -131,8 +123,6 @@ class KunenaCollection implements ArrayAccess, Countable, IteratorAggregate
     /**
      * Get an iterator for the items.
      *
-     * @return  arrayIterator
-     *
      * @since   Kunena 6.0
      */
     public function getIterator(): ArrayIterator
@@ -142,8 +132,6 @@ class KunenaCollection implements ArrayAccess, Countable, IteratorAggregate
 
     /**
      * Count the number of items in the collection.
-     *
-     * @return  integer
      *
      * @since   Kunena 6.0
      */
@@ -156,8 +144,6 @@ class KunenaCollection implements ArrayAccess, Countable, IteratorAggregate
      * Determine if an item exists at an offset.
      *
      * @param   mixed  $key  key
-     *
-     * @return  boolean
      *
      * @since   Kunena 6.0
      */

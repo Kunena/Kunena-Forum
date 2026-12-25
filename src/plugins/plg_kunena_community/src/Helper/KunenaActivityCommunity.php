@@ -94,7 +94,6 @@ class KunenaActivityCommunity extends KunenaActivity
     /**
      * @param $message
      *
-     * @return string
      * @since   Kunena 6.0
      *
      * @throws \Exception
@@ -115,8 +114,6 @@ class KunenaActivityCommunity extends KunenaActivity
 
     /**
      * @param $category
-     *
-     * @return  integer
      *
      * @since   Kunena 6.0
      */

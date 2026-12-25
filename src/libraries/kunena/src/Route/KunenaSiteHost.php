@@ -29,8 +29,6 @@ abstract class KunenaSiteHost
      * @param   string  $liveSite  The address of the site of the configuration of Joomla (live_site).
      * @param   string  $request   The scheme, host and port of the request.
      *
-     * @return  string
-     *
      * @since   Kunena 7.1
      */
     public static function of(string $liveSite, string $request): string

@@ -51,8 +51,6 @@ class HtmlView extends BaseHtmlView
     /**
      * Set the toolbar on log manager
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function addToolbar(): void

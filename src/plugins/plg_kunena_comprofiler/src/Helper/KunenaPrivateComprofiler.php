@@ -49,8 +49,6 @@ class KunenaPrivateComprofiler extends KunenaPrivate
     /**
      * @param   integer  $userid  userid
      *
-     * @return  integer
-     *
      * @since   Kunena 6.0
      */
     public function getUnreadCount(int $userid): int
@@ -110,8 +108,6 @@ class KunenaPrivateComprofiler extends KunenaPrivate
 
     /**
      * @param   int  $userid  userid
-     *
-     * @return string
      *
      * @since   Kunena 6.0
      */

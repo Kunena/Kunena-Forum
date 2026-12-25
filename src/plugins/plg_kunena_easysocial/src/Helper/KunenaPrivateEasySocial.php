@@ -53,8 +53,6 @@ class KunenaPrivateEasySocial extends KunenaPrivate
     /**
      * @param   string  $text  text
      *
-     * @return  string
-     *
      * @since   Kunena 5.0
      */
     public function getInboxLink(string $text): string
@@ -69,8 +67,6 @@ class KunenaPrivateEasySocial extends KunenaPrivate
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 5.0
      */
     public function getInboxURL(): string
@@ -80,8 +76,6 @@ class KunenaPrivateEasySocial extends KunenaPrivate
 
     /**
      * @param   int  $userid  userid
-     *
-     * @return  string
      *
      * @since   Kunena 5.0
      */
@@ -94,8 +88,6 @@ class KunenaPrivateEasySocial extends KunenaPrivate
 
     /**
      * @param   int  $userid  userid
-     *
-     * @return  string
      *
      * @since   Kunena 5.0
      */

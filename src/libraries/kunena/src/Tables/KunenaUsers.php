@@ -304,8 +304,6 @@ class KunenaUsers extends KunenaTable
      * @param   null  $userid  userid
      * @param   bool  $reset   reset
      *
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -402,8 +400,6 @@ class KunenaUsers extends KunenaTable
     }
 
     /**
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     public function check(): bool

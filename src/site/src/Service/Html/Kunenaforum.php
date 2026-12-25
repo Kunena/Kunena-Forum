@@ -205,8 +205,6 @@ class Kunenaforum
      * @param   mixed   $attributes  Tag attributes as: 'accesskey="a" lang="en"' or array('accesskey'=>'a',
      *                               'lang'=>'en')
      *
-     * @return  string
-     *
      * @since   Kunena 6.0
      *
      * @throws Exception
@@ -262,8 +260,6 @@ class Kunenaforum
      * @param   array   $selected     selected
      * @param   null    $class_input  input
      *
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public static function checklist(string $name, $options, $selected = [], $class_input = null): string
@@ -308,8 +304,6 @@ class Kunenaforum
      * @param   string   $saveOrderingUrl         Save ordering url, ajax-load after an item dropped
      * @param   boolean  $proceedSaveOrderButton  Set whether a save order button is displayed
      * @param   boolean  $nestedList              Set whether the list is a nested list
-     *
-     * @return  string
      *
      * @since   Kunena 6.1
      */

@@ -71,8 +71,6 @@ class UserController extends FormController
      * @param   null  $key     key
      * @param   null  $urlVar  url var
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 2.0
      */
@@ -185,8 +183,6 @@ class UserController extends FormController
      * @param   KunenaUser  $user       KunenaUser object
      * @param   array       $modCatids  modCatids
      *
-     * @return  boolean
-     *
      * @throws Exception
      * @since   Kunena 5.1
      */
@@ -210,8 +206,6 @@ class UserController extends FormController
     /**
      * Apply
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 2.0
      */
@@ -228,8 +222,6 @@ class UserController extends FormController
 
     /**
      * Move Messages
-     *
-     * @return  void
      *
      * @throws  Exception
      * @throws  null

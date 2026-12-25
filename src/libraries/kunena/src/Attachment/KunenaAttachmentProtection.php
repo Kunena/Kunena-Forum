@@ -42,8 +42,6 @@ abstract class KunenaAttachmentProtection
      *
      * @param   integer  $protected  The protection level.
      *
-     * @return  boolean
-     *
      * @since   Kunena 7.1
      */
     public static function usesMessageAccess(int $protected): bool
@@ -56,8 +54,6 @@ abstract class KunenaAttachmentProtection
      *
      * @param   integer  $protected  The protection level.
      *
-     * @return  boolean
-     *
      * @since   Kunena 7.1
      */
     public static function isPrivate(int $protected): bool
@@ -69,8 +65,6 @@ abstract class KunenaAttachmentProtection
      * The author may see the attachment, as long as it is not unpublished (level < AUTHOR * 2).
      *
      * @param   integer  $protected  The protection level.
-     *
-     * @return  boolean
      *
      * @since   Kunena 7.1
      */

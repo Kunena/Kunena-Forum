@@ -48,7 +48,6 @@ class Kunena extends PrivacyPlugin implements SubscriberInterface, DatabaseAware
      *  - The method name to call (priority defaults to 0)
      *  - An array composed of the method name to call and the priority
      *
-     * @return  array
      * @since   Kunena 7.0.0
      */
     public static function getSubscribedEvents(): array
@@ -197,10 +196,8 @@ class Kunena extends PrivacyPlugin implements SubscriberInterface, DatabaseAware
 
     /**
      * Adds the Kunena Privacy Information to Joomla Privacy plugin.
-     * 
-     * @param   CollectCapabilitiesEvent  $event  Event instance
      *
-     * @return  void
+     * @param   CollectCapabilitiesEvent  $event  Event instance
      *
      * @since   6.1.0
      */

@@ -74,8 +74,6 @@ abstract class KunenaFinderAccess
      *                               'pubRecurse' (default true), 'adminAccess' (0: none), 'adminRecurse' (default true) and 'always'
      *                               (the groups which read every category: the administrators of the site).
      *
-     * @return  integer
-     *
      * @since   Kunena 7.1.4
      */
     public static function groupLevel(int $pubAccess, array $levels, array $groups = []): int

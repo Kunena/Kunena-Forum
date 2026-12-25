@@ -148,8 +148,6 @@ class KunenaCategoryUser
      * @param   mixed     $user    user
      * @param   bool      $reload  reload
      *
-     * @return  KunenaCategoryUser
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -159,8 +157,6 @@ class KunenaCategoryUser
     }
 
     /**
-     * @return  KunenaCategory
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -172,8 +168,6 @@ class KunenaCategoryUser
     /**
      * @param   array  $data    data
      * @param   array  $ignore  ignore
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
@@ -252,8 +246,6 @@ class KunenaCategoryUser
      * @param   null|int  $categoryId  The category id to be loaded.
      * @param   mixed     $user        The user to be loaded.
      *
-     * @return  boolean
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -311,8 +303,6 @@ class KunenaCategoryUser
 
     /**
      * @param   null|bool  $exists  True/false will change the state of the object.
-     *
-     * @return  boolean
      *
      * @since   Kunena 6.0
      */

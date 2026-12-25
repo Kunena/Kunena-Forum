@@ -87,8 +87,6 @@ class UserController extends KunenaController
      * @param   bool  $cachable   catchable
      * @param   bool  $urlparams  urlparams
      *
-     * @return \Joomla\CMS\MVC\Controller\BaseController
-     *
      * @since   Kunena 6.0
      * @throws \Exception
      */

@@ -161,8 +161,6 @@ class KunenaUserFinder extends KunenaFinder
     /**
      * Get users.
      *
-     * @return array
-     *
      * @since   Kunena 6.0
      *
      * @throws \Exception

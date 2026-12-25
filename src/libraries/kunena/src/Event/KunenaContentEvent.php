@@ -54,8 +54,6 @@ abstract class KunenaContentEvent extends AbstractImmutableEvent
      *
      * @param   string  $value  The value to set
      *
-     * @return  string
-     *
      * @since  7.1.0
      */
     protected function onSetContext(string $value): string
@@ -65,8 +63,6 @@ abstract class KunenaContentEvent extends AbstractImmutableEvent
 
     /**
      * Getter for the context argument.
-     *
-     * @return  string
      *
      * @since  7.1.0
      */

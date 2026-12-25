@@ -63,8 +63,6 @@ class TemplatesController extends KunenaController
     /**
      * Install the new template
      *
-     * @return bool
-     *
      * @since   Kunena 2.0
      * @throws \Exception
      */

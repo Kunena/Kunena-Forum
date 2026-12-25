@@ -89,8 +89,6 @@ class KunenaBBCodeEditor
      * @param   null   $pos      pos
      * @param   mixed  $where    where
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function insertElement($element, $pos = null, $where = null): void
@@ -109,8 +107,6 @@ class KunenaBBCodeEditor
      * @param   mixed  $elements  elements
      * @param   null   $pos       pos
      * @param   mixed  $where     where
-     *
-     * @return bool
      *
      * @since   Kunena 6.0
      */
@@ -162,8 +158,6 @@ class KunenaBBCodeEditor
      * Initialize editor by calling HMVC version
      *
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -173,8 +167,6 @@ class KunenaBBCodeEditor
 
     /**
      * Initialize HMVC editor
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -215,8 +207,6 @@ class KunenaBBCodeEditor
      *
      * @param   SimpleXMLElement  $xml          The XML object to parse
      * @param   string            $parseMethod  The parse method name to call
-     *
-     * @return  array
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -431,8 +421,6 @@ class KunenaBBCodeEditorButton extends KunenaBBCodeEditorElement
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function generateHMVCJs(): string
@@ -441,8 +429,6 @@ class KunenaBBCodeEditorButton extends KunenaBBCodeEditorElement
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     protected function editorActionHMVCJs(): string
@@ -708,8 +694,6 @@ class KunenaBBCodeEditorButton extends KunenaBBCodeEditorElement
      * @param   string  $class      class
      * @param   null    $tag        tag
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function addDisplayAction($selection, string $class, $tag = null): void
@@ -766,8 +750,6 @@ class KunenaBBCodeEditorButton extends KunenaBBCodeEditorElement
      *
      * @param   string  $url  url
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function addUrlAction(string $url): void
@@ -801,8 +783,6 @@ class KunenaBBCodeEditorSeparator extends KunenaBBCodeEditorElement
 
     /**
      * Generate JS part for element
-     *
-     * @return  string
      *
      * @since   Kunena 6.0
      */

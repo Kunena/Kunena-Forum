@@ -34,8 +34,6 @@ class HtmlView extends BaseHtmlView
     private $app;
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function displayChkAliases(): void
@@ -60,8 +58,6 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function displayDeleteAlias(): void

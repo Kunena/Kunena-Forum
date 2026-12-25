@@ -101,8 +101,6 @@ abstract class KunenaLinkPreview
      *
      * @param   string  $url  The address.
      *
-     * @return  boolean
-     *
      * @since   Kunena 7.2
      */
     public static function isBlocked(string $url): bool
@@ -136,8 +134,6 @@ abstract class KunenaLinkPreview
      * benchmarking, documentation, multicast and reserved ranges are not. IPv6 is never used (see planRequest()).
      *
      * @param   string  $ip  An IPv4 address.
-     *
-     * @return  boolean
      *
      * @since   Kunena 7.2
      */
@@ -284,8 +280,6 @@ abstract class KunenaLinkPreview
      * @param   string  $html  The page as UTF-8 text.
      * @param   string  $url   The address of the page.
      *
-     * @return  array|null
-     *
      * @since   Kunena 7.2
      */
     protected static function parse(string $html, string $url): ?array
@@ -336,8 +330,6 @@ abstract class KunenaLinkPreview
      * @param   string   $text    The text.
      * @param   integer  $length  The most characters.
      *
-     * @return  string
-     *
      * @since   Kunena 7.2
      */
     protected static function clean(string $text, int $length): string
@@ -352,8 +344,6 @@ abstract class KunenaLinkPreview
      *
      * @param   string  $image  The address in the page.
      * @param   string  $page   The address of the page.
-     *
-     * @return  string
      *
      * @since   Kunena 7.2
      */

@@ -32,8 +32,6 @@ class CommonModel extends ListModel
      * @param   null  $ordering
      * @param   null  $direction
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function populateState($ordering = null, $direction = null): void

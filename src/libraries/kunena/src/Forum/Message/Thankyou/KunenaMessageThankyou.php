@@ -65,8 +65,6 @@ class KunenaMessageThankyou
      * @param   null  $identifier  identifier
      * @param   bool  $reload      reload
      *
-     * @return  KunenaMessage
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -80,8 +78,6 @@ class KunenaMessageThankyou
      * @param   int     $userid  userid
      * @param   string  $time    time
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function _add(int $userid, string $time): void
@@ -93,8 +89,6 @@ class KunenaMessageThankyou
      * Save thank you.
      *
      * @param   mixed  $user  user
-     *
-     * @return  boolean
      *
      * @since   Kunena 6.0
      *
@@ -146,8 +140,6 @@ class KunenaMessageThankyou
      *
      * @param   int  $userid  userid
      *
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     public function exists(int $userid): bool
@@ -157,8 +149,6 @@ class KunenaMessageThankyou
 
     /**
      * @param   KunenaMessage  $message  message
-     *
-     * @return  boolean
      *
      * @since   Kunena 6.0
      *
@@ -200,8 +190,6 @@ class KunenaMessageThankyou
      * Delete thank you from the database.
      *
      * @param   mixed  $user  user
-     *
-     * @return  boolean
      *
      * @since   Kunena 6.0
      *

@@ -37,8 +37,6 @@ class HtmlView extends BaseHtmlView
     protected $group;
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -50,8 +48,6 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function setToolbarClean(): void
@@ -91,10 +87,8 @@ class HtmlView extends BaseHtmlView
     
     /**
      * Get the log type
-     * 
-     * @param   integer  $id  id
      *
-     * @return string
+     * @param   integer  $id  id
      *
      * @since   Kunena 6.0
      *
@@ -109,8 +103,6 @@ class HtmlView extends BaseHtmlView
 
     /**
      * Set the toolbar on log manager
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */

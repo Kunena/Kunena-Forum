@@ -498,8 +498,6 @@ class CategoryModel extends CategoriesModel
      * @param   null  $ordering
      * @param   null  $direction
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      *
      * @throws Exception

@@ -126,8 +126,6 @@ class KunenaModelSchema extends BaseDatabaseModel
     /**
      * @param   integer  $version  version
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function setVersion(int $version): void
@@ -136,8 +134,6 @@ class KunenaModelSchema extends BaseDatabaseModel
     }
 
     /**
-     * @return  array|null
-     *
      * @since   Kunena
      * @throws \Kunena\Forum\Libraries\Install\KunenaSchemaException
      * @throws \DOMException
@@ -154,8 +150,6 @@ class KunenaModelSchema extends BaseDatabaseModel
     }
 
     /**
-     * @return  DOMDocument
-     *
      * @since   Kunena 6.0
      */
     public function createSchema(): DOMDocument
@@ -172,8 +166,6 @@ class KunenaModelSchema extends BaseDatabaseModel
      * @param   null  $from   from
      * @param   null  $to     to
      * @param   null  $using  using
-     *
-     * @return  DOMDocument|null
      *
      * @since   Kunena 6.0
      * @throws \Kunena\Forum\Libraries\Install\KunenaSchemaException
@@ -326,8 +318,6 @@ class KunenaModelSchema extends BaseDatabaseModel
      * @param   string  $prefix  prefix
      * @param   bool    $reload  reload
      *
-     * @return  mixed
-     *
      * @throws KunenaSchemaException
      * @since   Kunena 6.0
      */
@@ -358,8 +348,6 @@ class KunenaModelSchema extends BaseDatabaseModel
     /**
      * @param   string  $input  input
      *
-     * @return  object
-     *
      * @since   Kunena 6.0
      */
     public function getXmlSchema(string $input): object
@@ -374,8 +362,6 @@ class KunenaModelSchema extends BaseDatabaseModel
     /**
      * @param   string  $filename  filename
      * @param   bool    $reload    reload
-     *
-     * @return  mixed
      *
      * @since   Kunena 6.0
      */
@@ -399,8 +385,6 @@ class KunenaModelSchema extends BaseDatabaseModel
     /**
      * @param   string  $input  input
      *
-     * @return  DOMDocument|null
-     *
      * @since   Kunena 6.0
      */
     public function getUpgradeSchema($input = KUNENA_UPGRADE_SCHEMA_FILE): ?DOMDocument
@@ -416,8 +400,6 @@ class KunenaModelSchema extends BaseDatabaseModel
     /**
      * @param   object  $dbschema  dbschema
      * @param   object  $upgrade   upgrade
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      * @throws \Kunena\Forum\Libraries\Install\KunenaSchemaException
@@ -480,8 +462,6 @@ class KunenaModelSchema extends BaseDatabaseModel
      * @param   object  $dbschema  dbschema
      * @param   object  $node      node
      * @param   string  $table     table
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
@@ -576,8 +556,6 @@ class KunenaModelSchema extends BaseDatabaseModel
      * @param   object  $node      node
      * @param   string  $table     table
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function upgradeAction(object $dbschema, object $node, $table = ''): void
@@ -638,8 +616,6 @@ class KunenaModelSchema extends BaseDatabaseModel
      * @param   DOMDocument  $old  old
      * @param   DOMDocument  $new  new
      *
-     * @return  DOMDocument|null
-     *
      * @since   Kunena 6.0
      * @throws \Kunena\Forum\Libraries\Install\KunenaSchemaException
      * @throws \DOMException
@@ -676,8 +652,6 @@ class KunenaModelSchema extends BaseDatabaseModel
 
     /**
      * @param   array  $nodeLists  node list
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      */
@@ -837,8 +811,6 @@ class KunenaModelSchema extends BaseDatabaseModel
      * @param   object  $schema  schema
      * @param   bool    $drop    drop
      *
-     * @return  array
-     *
      * @since   Kunena 6.0
      */
     public function getSchemaSQL(object $schema, $drop = false): array
@@ -957,8 +929,6 @@ class KunenaModelSchema extends BaseDatabaseModel
      * @param   string  $field  field
      * @param   string  $after  after
      *
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     protected function getSchemaSQLField(string $field, $after = ''): string
@@ -1003,8 +973,6 @@ class KunenaModelSchema extends BaseDatabaseModel
 
     /**
      * @param   string  $prefix  prefix
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      */
@@ -1057,8 +1025,6 @@ class KunenaModelSchema extends BaseDatabaseModel
     }
 
     /**
-     * @return  array|null
-     *
      * @since   Kunena 6.0
      * @throws \Kunena\Forum\Libraries\Install\KunenaSchemaException
      * @throws \DOMException
@@ -1074,8 +1040,6 @@ class KunenaModelSchema extends BaseDatabaseModel
     }
 
     /**
-     * @return  array
-     *
      * @since   Kunena
      * @throws \Kunena\Forum\Libraries\Install\KunenaSchemaException
      * @throws \DOMException

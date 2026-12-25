@@ -242,8 +242,6 @@ abstract class KunenaForum
      *    }
      * </code>
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 2.0.0-BETA2
      *
@@ -337,8 +335,6 @@ abstract class KunenaForum
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected static function buildVersion(): void
@@ -476,8 +472,6 @@ abstract class KunenaForum
      * @param   string          $layout    Name of the layout.
      * @param   null|string     $template  Name of the template file.
      * @param   array|Registry  $params    Extra parameters to control the model.
-     *
-     * @return  void
      *
      * @throws Exception
      * @since   Kunena 6.0

@@ -35,7 +35,6 @@ class Dispatcher extends ComponentDispatcher
     /**
      * Load the language
      *
-     * @return  void
      * @since   6.0.0
      */
     protected function loadLanguage(): void

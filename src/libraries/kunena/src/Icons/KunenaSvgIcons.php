@@ -31,8 +31,6 @@ class KunenaSvgIcons
      * @param   string  $group    Load the svg location
      * @param   string  $iconset  Load iconset when topicIcons
      *
-     * @return string
-     *
      * @since   Kunena 6.0
      */
     public static function loadsvg(string $svgname, string $group = 'default', string $iconset = 'default'): string

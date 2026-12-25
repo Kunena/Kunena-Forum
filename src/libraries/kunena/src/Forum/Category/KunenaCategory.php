@@ -514,8 +514,6 @@ class KunenaCategory extends KunenaDatabaseObject
      * @param   null  $identifier  The category id to load.
      * @param   bool  $reload      Force reload from the database.
      *
-     * @return  KunenaCategory
-     *
      * @since   Kunena 6.0
      * @throws  Exception
      */
@@ -544,8 +542,6 @@ class KunenaCategory extends KunenaDatabaseObject
      *
      * @param   mixed  $user  user
      *
-     * @return  KunenaCategoryUser
-     *
      * @since   Kunena 6.0
      * @throws  Exception
      */
@@ -559,8 +555,6 @@ class KunenaCategory extends KunenaDatabaseObject
      *
      * @param   boolean  $value  True for subscribe, false for unsubscribe.
      * @param   mixed    $user   user
-     *
-     * @return  boolean
      *
      * @since   Kunena 6.0
      * @throws  Exception
@@ -604,8 +598,6 @@ class KunenaCategory extends KunenaDatabaseObject
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      * @throws  Exception
      */
@@ -652,8 +644,6 @@ class KunenaCategory extends KunenaDatabaseObject
 
     /**
      * @param   mixed  $user  user
-     *
-     * @return  KunenaCategory
      *
      * @since   Kunena 6.0
      * @throws  null
@@ -792,8 +782,6 @@ class KunenaCategory extends KunenaDatabaseObject
      * @param   string           $action  action
      * @param   KunenaUser|null  $user    user
      *
-     * @return  boolean
-     *
      * @throws Exception
      *@since   Kunena 4.0
      */
@@ -926,8 +914,6 @@ class KunenaCategory extends KunenaDatabaseObject
      * @param   bool  $children  children
      * @param   bool  $xhtml     xhtml
      *
-     * @return string
-     *
      * @since   Kunena 6.0
      * @throws \Exception
      */
@@ -973,8 +959,6 @@ class KunenaCategory extends KunenaDatabaseObject
     /**
      * @param   mixed     $category  Fake category (or null).
      * @param   int|null  $action    Limitstart.
-     *
-     * @return  Uri
      *
      * @since   Kunena 6.0
      * @throws  Exception
@@ -1058,8 +1042,6 @@ class KunenaCategory extends KunenaDatabaseObject
     /**
      * @param   string  $alias  alias
      *
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      * @throws Exception
      */
@@ -1091,8 +1073,6 @@ class KunenaCategory extends KunenaDatabaseObject
     /**
      * Get published state in text.
      *
-     * @return  string
-     *
      * @since   Kunena 4.0
      */
     public function getState(): string
@@ -1111,8 +1091,6 @@ class KunenaCategory extends KunenaDatabaseObject
     }
 
     /**
-     * @return  integer
-     *
      * @since   Kunena 6.0
      * @throws  Exception
      */
@@ -1124,8 +1102,6 @@ class KunenaCategory extends KunenaDatabaseObject
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      * @throws  Exception
      */
@@ -1170,8 +1146,6 @@ class KunenaCategory extends KunenaDatabaseObject
     }
 
     /**
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      * @throws  Exception
      */
@@ -1183,8 +1157,6 @@ class KunenaCategory extends KunenaDatabaseObject
     }
 
     /**
-     * @return  integer
-     *
      * @since   Kunena 6.0
      * @throws  Exception
      */
@@ -1196,8 +1168,6 @@ class KunenaCategory extends KunenaDatabaseObject
     }
 
     /**
-     * @return  KunenaTopic
-     *
      * @since   Kunena 6.0
      * @throws  Exception
      */
@@ -1210,8 +1180,6 @@ class KunenaCategory extends KunenaDatabaseObject
      * @param   array|null  $fields      fields
      * @param   mixed       $user        user
      * @param   array|null  $safefields  safefields
-     *
-     * @return  array
      *
      * @throws Exception
      *@since   Kunena 6.0
@@ -1262,8 +1230,6 @@ class KunenaCategory extends KunenaDatabaseObject
     }
 
     /**
-     * @return  KunenaCategory
-     *
      * @since   Kunena 6.0
      * @throws  Exception
      */
@@ -1276,8 +1242,6 @@ class KunenaCategory extends KunenaDatabaseObject
      * Get users, who can administrate this category.
      *
      * @param   bool  $includeGlobal  include global
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      * @throws  Exception
@@ -1303,8 +1267,6 @@ class KunenaCategory extends KunenaDatabaseObject
      *
      * @param   bool  $includeGlobal  include global
      * @param   bool  $objects        objects
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      * @throws  Exception
@@ -1338,8 +1300,6 @@ class KunenaCategory extends KunenaDatabaseObject
      *
      * @param   mixed  $user  user
      *
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -1358,8 +1318,6 @@ class KunenaCategory extends KunenaDatabaseObject
      *
      * @param   mixed  $user   KunenaUser object
      *
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -1375,8 +1333,6 @@ class KunenaCategory extends KunenaDatabaseObject
      * @example if ($category->isAuthorised('admin')) $category->addModerators(array($user1, $user2, $user3));
      *
      * @param   array  $users  users
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      *
@@ -1400,8 +1356,6 @@ class KunenaCategory extends KunenaDatabaseObject
      * @example if ($category->isAuthorised('admin')) $category->removeModerator($user);
      *
      * @param   mixed  $user  user
-     *
-     * @return  boolean
      *
      * @since   Kunena 6.0
      *
@@ -1452,8 +1406,6 @@ class KunenaCategory extends KunenaDatabaseObject
      *
      * @param   null  $id  id
      *
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -1484,7 +1436,6 @@ class KunenaCategory extends KunenaDatabaseObject
 
     /**
      * @see     KunenaDatabaseObject::check()
-     * @return  mixed
      *
      * @since   Kunena 6.0
      *
@@ -1786,8 +1737,6 @@ class KunenaCategory extends KunenaDatabaseObject
      *
      * @param   int  $userid  userid
      *
-     * @return  boolean
-     *
      * @since   Kunena 1.6
      */
     public function isCheckedOut(int $userid): bool
@@ -1808,8 +1757,6 @@ class KunenaCategory extends KunenaDatabaseObject
      * @param   KunenaTopic  $topic       topic
      * @param   int          $topicdelta  topicdelta
      * @param   int          $postdelta   postdelta
-     *
-     * @return  boolean
      *
      * @since   Kunena 6.0
      * @throws Exception
@@ -1886,8 +1833,6 @@ class KunenaCategory extends KunenaDatabaseObject
      * Get if the user has subscribed on this category.
      *
      * @param   mixed  $userid  userid
-     *
-     * @return  boolean
      *
      * @since   Kunena 2.0
      * @throws  Exception
@@ -2208,8 +2153,6 @@ class KunenaCategory extends KunenaDatabaseObject
     }
 
     /**
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      * @throws  Exception
      */

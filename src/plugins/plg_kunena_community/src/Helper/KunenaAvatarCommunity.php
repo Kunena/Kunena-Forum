@@ -42,7 +42,6 @@ class KunenaAvatarCommunity extends KunenaAvatar
     /**
      * @param   array  $userlist
      *
-     * @return  void
      * @since   Kunena 6.0
      */
     public function load(array $userlist): void
@@ -57,8 +56,6 @@ class KunenaAvatarCommunity extends KunenaAvatar
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function getEditURL(): string
@@ -70,8 +67,6 @@ class KunenaAvatarCommunity extends KunenaAvatar
      * @param   KunenaUser  $user   user
      * @param   int         $sizex  sizex
      * @param   int         $sizey  sizey
-     *
-     * @return  string
      *
      * @since   Kunena 6.0
      *

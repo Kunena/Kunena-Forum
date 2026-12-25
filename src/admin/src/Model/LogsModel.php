@@ -207,8 +207,6 @@ class LogsModel extends ListModel
     /**
      * Build an SQL query to load the list data.
      *
-     * @return  QueryInterface
-     *
      * @since   Kunena 6.3.0-BETA3
      */
     protected function getListQuery(): QueryInterface

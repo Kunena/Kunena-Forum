@@ -206,8 +206,6 @@ class KunenaAccess
     }
 
     /**
-     * @return  KunenaAccess|null
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -226,8 +224,6 @@ class KunenaAccess
 
     /**
      * @param   KunenaCategory  $category  category
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      */
@@ -259,8 +255,6 @@ class KunenaAccess
 
     /**
      * @param   KunenaCategory  $category  category
-     *
-     * @return  string
      *
      * @throws Exception
      * @since   Kunena 6.0
@@ -330,8 +324,6 @@ jQuery(document).ready(function ($) {
      *
      * @param   KunenaCategory  $category  Category
      *
-     * @return  array|null
-     *
      * @since   Kunena 6.0
      */
     public function getCategoryAccess(KunenaCategory $category): ?array
@@ -359,8 +351,6 @@ jQuery(document).ready(function ($) {
      * @param   int   $catid  Category Id
      * @param   bool  $all    all
      *
-     * @return  array
-     *
      * @since   Kunena 6.0
      */
     public function getAdmins($catid = 0, $all = false): array
@@ -380,8 +370,6 @@ jQuery(document).ready(function ($) {
      * @param   int   $catid  Category Id
      * @param   bool  $all    all
      *
-     * @return  array
-     *
      * @since   Kunena 6.0
      */
     public function getModerators($catid = 0, $all = false): array
@@ -397,8 +385,6 @@ jQuery(document).ready(function ($) {
 
     /**
      * @param   mixed  $user  user
-     *
-     * @return  array
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -419,8 +405,6 @@ jQuery(document).ready(function ($) {
      *
      * @param   mixed               $user      KunenaUser object
      * @param   bool                $status    status
-     *
-     * @return  boolean
      *
      * @throws Exception
      * @since   Kunena 6.0
@@ -471,8 +455,6 @@ jQuery(document).ready(function ($) {
 
     /**
      * @param   mixed  $user  user
-     *
-     * @return  array
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -557,8 +539,6 @@ jQuery(document).ready(function ($) {
      * @param   mixed  $user   user
      * @param   int    $catid  catid
      *
-     * @return  boolean
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -598,8 +578,6 @@ jQuery(document).ready(function ($) {
     /**
      * @param   mixed  $user   user
      * @param   int    $catid  catid
-     *
-     * @return  boolean
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -648,8 +626,6 @@ jQuery(document).ready(function ($) {
      *
      * @param   string  $type  The access type of a category (joomla.level, joomla.group, ...)
      *
-     * @return  boolean
-     *
      * @since   Kunena 7.1.3
      */
     public function hasAccessType(string $type): bool
@@ -664,8 +640,6 @@ jQuery(document).ready(function ($) {
      *
      * @param   KunenaCategory  $category  category
      * @param   int             $userid    user id
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      */
@@ -744,8 +718,6 @@ jQuery(document).ready(function ($) {
      * @param   bool   $moderators   moderators
      * @param   bool   $admins       admins
      * @param   mixed  $excludeList  exclude list
-     *
-     * @return  array
      *
      * @throws Exception
      * @since   Kunena 6.0

@@ -38,7 +38,6 @@ class KunenaGetAvatarEvent extends AbstractImmutableEvent implements ResultAware
      *
      * @param   KunenaAvatar  $avatar  The value to set
      *
-     * @return  KunenaAvatar
      * @since   7.0.0
      * @throws  \BadMethodCallException
      */
@@ -50,7 +49,6 @@ class KunenaGetAvatarEvent extends AbstractImmutableEvent implements ResultAware
     /**
      * Getter for the data argument.
      *
-     * @return  KunenaAvatar|array
      * @since   7.0.0
      */
     public function getAvatar(): KunenaAvatar|array

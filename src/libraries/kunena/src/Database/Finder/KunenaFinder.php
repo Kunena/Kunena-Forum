@@ -244,8 +244,6 @@ abstract class KunenaFinder
      *
      * @param   QueryInterface|null  $query  query
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function build(?QueryInterface $query = null): void
@@ -254,8 +252,6 @@ abstract class KunenaFinder
 
     /**
      * Count items.
-     *
-     * @return  integer
      *
      * @since   Kunena 6.0
      *

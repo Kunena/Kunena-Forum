@@ -46,8 +46,6 @@ class HtmlView extends BaseHtmlView
     protected $state;
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      * @throws Exception
      */
@@ -140,8 +138,6 @@ class HtmlView extends BaseHtmlView
 
     /**
      * Add the page title and toolbar.
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */

@@ -35,8 +35,6 @@ class KunenaDate extends Date
      * @param   string  $date  String in a format accepted by strtotime(), defaults to "now".
      * @param   mixed   $tz    Time zone to be used for the date. Might be a string or a DateTimeZone object.
      *
-     * @return  KunenaDate
-     *
      * @since   Kunena 6.0
      */
     public static function getInstance($date = 'now', $tz = null): KunenaDate
@@ -45,8 +43,6 @@ class KunenaDate extends Date
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function toTimezone(): string
@@ -62,8 +58,6 @@ class KunenaDate extends Date
      * @param   bool    $offset  offset
      * @param   string  $class   class
      *
-     * @return  string
-     *
      * @since   Kunena 6.0
      * @throws  Exception
      */
@@ -75,8 +69,6 @@ class KunenaDate extends Date
     /**
      * @param   string  $mode    mode
      * @param   bool    $offset  offset
-     *
-     * @return  string
      *
      * @since   Kunena 6.0
      * @throws  Exception
@@ -166,8 +158,6 @@ class KunenaDate extends Date
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function toTimeAgo(): string

@@ -23,8 +23,6 @@ abstract class UnitTestCase extends TestCase
 {
     /**
      * Skip the test when the framework of Joomla is not loaded (see the bootstrap: KUNENA_TEST_JOOMLA).
-     *
-     * @return  void
      */
     protected function requireJoomla(): void
     {
@@ -39,8 +37,6 @@ abstract class UnitTestCase extends TestCase
      * @param   object|string  $target     The object, or the name of the class for a static method.
      * @param   string         $method     The name of the method.
      * @param   mixed          ...$arguments  The arguments.
-     *
-     * @return  mixed
      */
     protected static function invoke(object|string $target, string $method, mixed ...$arguments): mixed
     {
@@ -54,8 +50,6 @@ abstract class UnitTestCase extends TestCase
      *
      * @param   string  $class       The class.
      * @param   array   $properties  Values of properties (public or not) to set.
-     *
-     * @return  object
      */
     protected static function bare(string $class, array $properties = []): object
     {

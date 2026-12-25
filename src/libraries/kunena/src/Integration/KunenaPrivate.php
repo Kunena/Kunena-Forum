@@ -45,8 +45,7 @@ class KunenaPrivate
 
     /**
      * Function to get the active KunenaPrivate instance from the integration
-     * 
-     * @return  KunenaPrivate
+     *
      * @throws  \Exception
      * @since   Kunena 6.0
      */
@@ -74,10 +73,8 @@ class KunenaPrivate
 
     /**
      * Show the icon of the link for private
-     * 
-     * @param   integer  $userid  userid
      *
-     * @return  string
+     * @param   integer  $userid  userid
      *
      * @throws Exception
      * @since   Kunena 6.0
@@ -118,8 +115,6 @@ class KunenaPrivate
     /**
      * @param   integer  $userid  userid
      *
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     protected function getURL(int $userid): string
@@ -130,8 +125,6 @@ class KunenaPrivate
     /**
      * @param   integer  $userid  userid
      *
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     protected function getOnClick(int $userid): string
@@ -141,12 +134,10 @@ class KunenaPrivate
 
     /**
      * Show a new icon when there are new items in inbox
-     * 
+     *
      * @param   integer  $userid  userid
      * @param   string   $class   class
      * @param   string   $icon    icon
-     *
-     * @return  string
      *
      * @throws Exception
      * @since    Kunena 6.0
@@ -192,10 +183,8 @@ class KunenaPrivate
 
     /**
      * Get the number of unread items
-     * 
-     * @param   integer  $userid  userid
      *
-     * @return  integer
+     * @param   integer  $userid  userid
      *
      * @since   Kunena 6.0
      */

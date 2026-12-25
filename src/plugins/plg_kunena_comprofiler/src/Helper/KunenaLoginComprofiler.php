@@ -98,8 +98,6 @@ class KunenaLoginComprofiler extends KunenaLoginAbstract
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function getLoginURL(): string
@@ -110,8 +108,6 @@ class KunenaLoginComprofiler extends KunenaLoginAbstract
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function getLogoutURL(): string
@@ -143,8 +139,6 @@ class KunenaLoginComprofiler extends KunenaLoginAbstract
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function getResetURL(): string
@@ -155,8 +149,6 @@ class KunenaLoginComprofiler extends KunenaLoginAbstract
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function getRemindURL(): string

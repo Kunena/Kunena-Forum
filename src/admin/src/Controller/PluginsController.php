@@ -134,8 +134,6 @@ class PluginsController extends AdminController
      * @param   int[]  $ids     The ids of the request.
      * @param   int[]  $kunena  Those of them which are plugins of Kunena.
      *
-     * @return  boolean
-     *
      * @since   Kunena 7.1.4
      */
     public static function allKunenaPlugins(array $ids, array $kunena): bool
@@ -169,8 +167,6 @@ class PluginsController extends AdminController
      * May the user open the plugin manager of Joomla?
      *
      * @param   User|null  $user  The user.
-     *
-     * @return  boolean
      *
      * @since   Kunena 7.1
      */
@@ -420,8 +416,6 @@ class PluginsController extends AdminController
 
     /**
      * Regenerate editor file
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 5.0.2

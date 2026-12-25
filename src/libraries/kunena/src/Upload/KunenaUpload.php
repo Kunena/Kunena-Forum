@@ -85,8 +85,6 @@ class KunenaUpload
      *
      * @param   array  $extensions  List of allowed file extensions.
      *
-     * @return  KunenaUpload
-     *
      * @since   Kunena 6.0
      */
     public static function getInstance(array $extensions = []): KunenaUpload
@@ -405,8 +403,6 @@ class KunenaUpload
      * @param   string   $owner   The start of the names of the files of the owner (see temporaryOwner()).
      * @param   integer  $now     The time (a UNIX time stamp).
      *
-     * @return  integer
-     *
      * @since   Kunena 7.1.4
      */
     public static function unfinished(string $folder, string $owner, int $now): int
@@ -477,8 +473,6 @@ class KunenaUpload
      * Check for upload errors.
      *
      * @param   array  $file  Entry from $_FILES array.
-     *
-     * @return \RuntimeException|null
      *
      * @since   Kunena 6.0
      */
@@ -628,8 +622,6 @@ class KunenaUpload
     /**
      * Clean up temporary file if it exists.
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function cleanup(): void
@@ -759,8 +751,6 @@ class KunenaUpload
      *
      * @param   string  $file  The path of the uploaded file.
      *
-     * @return  void
-     *
      * @since   Kunena 7.1
      */
     protected function correctOrientation(string $file): void
@@ -822,8 +812,6 @@ class KunenaUpload
      * @param   null     $force_unit  a definitive unit
      * @param   null     $format      the return string format
      * @param   boolean  $si          whether to use SI prefixes or IEC
-     *
-     * @return  string
      *
      * @since   Kunena 6.0
      */

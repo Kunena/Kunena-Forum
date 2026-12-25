@@ -134,8 +134,6 @@ class KunenaUserBans extends KunenaTable
      * @param   integer  $userid  userid
      * @param   int      $mode    mode
      *
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      *
      * @throws Exception
@@ -215,8 +213,6 @@ class KunenaUserBans extends KunenaTable
      * @param   string  $ip    ip
      * @param   int     $mode  mode
      *
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      *
      * @throws Exception
@@ -272,8 +268,6 @@ class KunenaUserBans extends KunenaTable
     }
 
     /**
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception

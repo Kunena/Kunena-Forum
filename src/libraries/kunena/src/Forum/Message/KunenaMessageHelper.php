@@ -99,8 +99,6 @@ abstract class KunenaMessageHelper
     /**
      * @param   array  $ids  ids
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -201,8 +199,6 @@ abstract class KunenaMessageHelper
      * @param   int     $hold       hold
      * @param   bool    $orderbyid  orderbyid
      *
-     * @return  array
-     *
      * @since   Kunena 6.0
      *
      * @throws Exception
@@ -250,8 +246,6 @@ abstract class KunenaMessageHelper
      * @param   int             $limitstart  limitstart
      * @param   int             $limit       limit
      * @param   array           $params      params
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      *
@@ -420,8 +414,6 @@ abstract class KunenaMessageHelper
      * @param   null|string  $direction  direction
      * @param   null|array   $hold       hold
      *
-     * @return  integer
-     *
      * @since   Kunena 6.0
      *
      * @throws Exception
@@ -502,8 +494,6 @@ abstract class KunenaMessageHelper
     /**
      * @param   array|string  $mesids  mesid
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -573,8 +563,6 @@ abstract class KunenaMessageHelper
 
     /**
      * Free up memory by cleaning up all cached items.
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
@@ -663,8 +651,6 @@ abstract class KunenaMessageHelper
      * Get last IP address used by the user
      *
      * @param   int  $userid  userid
-     *
-     * @return bool
      *
      * @since   Kunena 6.0
      *

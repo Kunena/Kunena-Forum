@@ -58,8 +58,6 @@ class KunenaActivityComprofiler extends KunenaActivity
     /**
      * @param   KunenaMessage  $message  message
      *
-     * @return  void
-     *
      * @throws  \Exception
      * @since   Kunena 6.0
      */
@@ -71,8 +69,6 @@ class KunenaActivityComprofiler extends KunenaActivity
 
     /**
      * @param   KunenaMessage  $message  message
-     *
-     * @return  void
      *
      * @throws  \Exception
      * @since   Kunena 6.0
@@ -86,8 +82,6 @@ class KunenaActivityComprofiler extends KunenaActivity
     /**
      * @param   KunenaMessage  $message  message
      *
-     * @return  void
-     *
      * @throws  \Exception
      * @since   Kunena 6.0
      */
@@ -99,8 +93,6 @@ class KunenaActivityComprofiler extends KunenaActivity
 
     /**
      * @param   KunenaMessage  $message  message
-     *
-     * @return  void
      *
      * @throws  \Exception
      * @since   Kunena 6.0
@@ -114,8 +106,6 @@ class KunenaActivityComprofiler extends KunenaActivity
     /**
      * @param   KunenaMessage  $message  message
      *
-     * @return  void
-     *
      * @throws  \Exception
      * @since   Kunena 6.0
      */
@@ -127,8 +117,6 @@ class KunenaActivityComprofiler extends KunenaActivity
 
     /**
      * @param   KunenaMessage  $message  message
-     *
-     * @return  void
      *
      * @throws  \Exception
      * @since   Kunena 6.0
@@ -142,8 +130,6 @@ class KunenaActivityComprofiler extends KunenaActivity
     /**
      * @param   KunenaMessage  $message  message
      *
-     * @return  void
-     *
      * @throws  \Exception
      * @since   Kunena 6.0
      */
@@ -156,8 +142,6 @@ class KunenaActivityComprofiler extends KunenaActivity
 
     /**
      * @param   KunenaMessage  $message  message
-     *
-     * @return  void
      *
      * @throws  \Exception
      * @since   Kunena 6.0
@@ -174,8 +158,6 @@ class KunenaActivityComprofiler extends KunenaActivity
      * @param   int  $target   target
      * @param   KunenaMessage  $message  message
      *
-     * @return  void
-     *
      * @throws  \Exception
      * @since   Kunena 6.0
      */
@@ -188,8 +170,6 @@ class KunenaActivityComprofiler extends KunenaActivity
     /**
      * @param   KunenaTopic  $topic   topic
      * @param   string       $action  action
-     *
-     * @return  void
      *
      * @throws  \Exception
      * @since   Kunena 6.0
@@ -205,8 +185,6 @@ class KunenaActivityComprofiler extends KunenaActivity
      * @param   KunenaTopic  $topic   topic
      * @param   int          $action  action
      *
-     * @return  void
-     *
      * @throws  \Exception
      * @since   Kunena 6.0
      */
@@ -220,8 +198,6 @@ class KunenaActivityComprofiler extends KunenaActivity
     /**
      * @param   KunenaTopic  $topic   topic
      * @param   int          $action  action
-     *
-     * @return  void
      *
      * @throws  \Exception
      * @since   Kunena 6.0
@@ -237,8 +213,6 @@ class KunenaActivityComprofiler extends KunenaActivity
      * @param   KunenaTopic  $topic   topic
      * @param   int          $action  action
      *
-     * @return  void
-     *
      * @throws  \Exception
      * @since   Kunena 6.0
      */
@@ -253,8 +227,6 @@ class KunenaActivityComprofiler extends KunenaActivity
      * @param   int  $target  target
      * @param   int  $actor   actor
      * @param   int  $delta   delta
-     *
-     * @return  void
      *
      * @throws  \Exception
      * @since   Kunena 6.0

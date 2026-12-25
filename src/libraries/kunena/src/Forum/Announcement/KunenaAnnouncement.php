@@ -139,8 +139,6 @@ class KunenaAnnouncement extends KunenaDatabaseObject
      * @param   null  $identifier  Announcement id to load.
      * @param   bool  $reload      reload
      *
-     * @return  KunenaAnnouncement
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -173,8 +171,6 @@ class KunenaAnnouncement extends KunenaDatabaseObject
      *
      * @param   string  $layout  layout
      *
-     * @return  Uri
-     *
      * @since   Kunena 6.0
      */
     public function getUri($layout = 'default'): Uri
@@ -198,8 +194,6 @@ class KunenaAnnouncement extends KunenaDatabaseObject
      * @param   string  $task   task
      * @param   bool    $xhtml  xhtml
      *
-     * @return  boolean
-     *
      * @throws  null
      * @throws  Exception
      * @since   Kunena 6.0
@@ -215,8 +209,6 @@ class KunenaAnnouncement extends KunenaDatabaseObject
      * return Joomla\CMS\Uri\Uri object pointing to the Announcement task.
      *
      * @param   string  $task  task
-     *
-     * @return  Uri
      *
      * @since   Kunena 6.0
      */
@@ -275,8 +267,6 @@ class KunenaAnnouncement extends KunenaDatabaseObject
     }
 
     /**
-     * @return \Kunena\Forum\Libraries\User\KunenaUser|null
-     *
      * @since   Kunena 6.0
      * @throws \Exception
      */
@@ -290,8 +280,6 @@ class KunenaAnnouncement extends KunenaDatabaseObject
     }
 
     /**
-     * @return \Kunena\Forum\Libraries\Date\KunenaDate|null
-     *
      * @since   Kunena 6.0
      */
     public function getCreationDate(): ?KunenaDate
@@ -308,8 +296,6 @@ class KunenaAnnouncement extends KunenaDatabaseObject
      *
      * @param   string           $action  action
      * @param   KunenaUser|null  $user    user
-     *
-     * @return  boolean
      *
      * @since   Kunena 4.0
      */
@@ -377,8 +363,6 @@ class KunenaAnnouncement extends KunenaDatabaseObject
     }
 
     /**
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     public function check(): bool
@@ -439,8 +423,6 @@ class KunenaAnnouncement extends KunenaDatabaseObject
 
     /**
      * Is the announcement inside its dates (the date to start and the date to end, which can be empty)?
-     *
-     * @return  boolean
      *
      * @since   Kunena 7.1
      */

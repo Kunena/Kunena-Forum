@@ -39,8 +39,6 @@ class KunenaExceptionAuthorise extends RuntimeException
     ];
 
     /**
-     * @return  mixed
-     *
      * @since   Kunena 6.0
      */
     public function getResponseStatus(): string
@@ -49,8 +47,6 @@ class KunenaExceptionAuthorise extends RuntimeException
     }
 
     /**
-     * @return  integer
-     *
      * @since   Kunena 6.0
      */
     public function getResponseCode(): int

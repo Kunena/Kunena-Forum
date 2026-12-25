@@ -135,8 +135,6 @@ abstract class KunenaTable extends Table
     /**
      * @param   bool  $updateNulls  update
      *
-     * @return  boolean
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -183,8 +181,6 @@ abstract class KunenaTable extends Table
 
     /**
      * @param   null  $exists  exists
-     *
-     * @return  boolean
      *
      * @since   Kunena 6.0
      */
@@ -355,8 +351,6 @@ abstract class KunenaTable extends Table
 
     /**
      * @param   null  $pk  pk
-     *
-     * @return  boolean
      *
      * @throws  Exception
      * @since   Kunena 6.0

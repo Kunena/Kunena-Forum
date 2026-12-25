@@ -58,7 +58,6 @@ class Community extends CMSPlugin implements SubscriberInterface, DatabaseAwareI
      *  - The method name to call (priority defaults to 0)
      *  - An array composed of the method name to call and the priority
      *
-     * @return  array
      * @since   Kunena 7.0.0
      */
     public static function getSubscribedEvents(): array
@@ -117,8 +116,7 @@ class Community extends CMSPlugin implements SubscriberInterface, DatabaseAwareI
      * Get Kunena access control object.
      *
      * @param   KunenaGetAccessControlEvent  $event  The event instance
-     * 
-     * @return  void
+     *
      * @todo    Should we remove category ACL integration?
      * @since   Kunena
      */
@@ -139,8 +137,7 @@ class Community extends CMSPlugin implements SubscriberInterface, DatabaseAwareI
      * Get Kunena login integration object.
      *
      * @param   KunenaGetLoginEvent  $event  The event instance
-     * 
-     * @return  void
+     *
      * @since   Kunena 6.0
      */
     public function onKunenaGetLogin(KunenaGetLoginEvent $event): void
@@ -180,10 +177,9 @@ class Community extends CMSPlugin implements SubscriberInterface, DatabaseAwareI
 
     /**
      * Get Kunena profile integration object.
-     * 
+     *
      * @param   KunenaGetProfileEvent  $event  The event instance
      *
-     * @return  void
      * @since   Kunena 6.0
      */
     public function onKunenaGetProfile(KunenaGetProfileEvent $event): void
@@ -202,10 +198,9 @@ class Community extends CMSPlugin implements SubscriberInterface, DatabaseAwareI
 
     /**
      * Get Kunena private message integration object.
-     * 
+     *
      * @param   KunenaGetPrivateEvent  $event The event  instance
      *
-     * @return  void
      * @since   Kunena 6.0
      */
     public function onKunenaGetPrivate(KunenaGetPrivateEvent $event): void
@@ -226,8 +221,7 @@ class Community extends CMSPlugin implements SubscriberInterface, DatabaseAwareI
      * Get Kunena activity stream integration object.
      *
      * @param   KunenaGetActivityEvent  $event  The event instance
-     * 
-     * @return  void
+     *
      * @since   Kunena 6.0
      */
     public function onKunenaGetActivity(KunenaGetActivityEvent $event): void

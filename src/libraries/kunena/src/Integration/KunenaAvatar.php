@@ -59,8 +59,7 @@ class KunenaAvatar
 
     /**
      * Function to get the active KunenaAvatar instance from the integration
-     * 
-     * @return  KunenaAvatar
+     *
      * @throws  \Exception
      * @since   Kunena 6.0
      */
@@ -88,23 +87,21 @@ class KunenaAvatar
 
     /**
      * function to (pre) load the Avatars
-     * 
+     *
      * @param   array  $userlist  userlist
      *
-     * @return  void
      * @since   Kunena 6.0
      */
     public function load(array $userlist): void {}
 
     /**
      * Function to get the Avatar image with link for the user
-     * 
+     *
      * @param   KunenaUser  $user   user
      * @param   string      $class  class
      * @param   int         $sizex  sizex
      * @param   int         $sizey  sizey
      *
-     * @return  string|false
      * @throws  \Exception
      * @since   Kunena 6.0
      */
@@ -148,11 +145,10 @@ class KunenaAvatar
 
     /**
      * Function to get the Avatar image sizes
-     * 
+     *
      * @param   int  $sizex  sizex
      * @param   int  $sizey  sizey
      *
-     * @return  \StdClass
      * @throws  \Exception
      * @since   Kunena 6.0
      */
@@ -174,12 +170,11 @@ class KunenaAvatar
 
     /**
      * Function to get the Avatar image for the user
-     * 
+     *
      * @param   KunenaUser  $user   user
      * @param   int         $sizex  sizex
      * @param   int         $sizey  sizey
      *
-     * @return  string
      * @since   Kunena 6.0
      * @throws  \Exception
      */
@@ -200,12 +195,10 @@ class KunenaAvatar
 
     /**
      * Function to get the Avatar image for the user
-     * 
+     *
      * @param   KunenaUser  $user   user
      * @param   integer     $sizex  sizex
      * @param   integer     $sizey  sizey
-     *
-     * @return  string
      *
      * @since   Kunena 6.0
      */

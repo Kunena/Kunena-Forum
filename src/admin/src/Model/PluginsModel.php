@@ -64,8 +64,6 @@ class PluginsModel extends JoomlaPluginsModel
     /**
      * Build an SQL query to load the list data.
      *
-     * @return  QueryInterface
-     *
      * @since   Kunena 6.0
      */
     protected function getListQuery(): QueryInterface

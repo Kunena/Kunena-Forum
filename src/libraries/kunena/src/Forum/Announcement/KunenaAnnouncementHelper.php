@@ -74,8 +74,6 @@ abstract class KunenaAnnouncementHelper
      * @param   null  $layout  layout
      * @param   bool  $xhtml   xhtml
      *
-     * @return string
-     *
      * @throws Exception
      * @since   Kunena 6.0
      */
@@ -90,8 +88,6 @@ abstract class KunenaAnnouncementHelper
      * Get uri
      *
      * @param   string  $layout  layout
-     *
-     * @return  Uri
      *
      * @since   Kunena 6.0
      */
@@ -171,8 +167,6 @@ abstract class KunenaAnnouncementHelper
      *
      * @param   bool  $filter  filter
      *
-     * @return  integer
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -210,8 +204,6 @@ abstract class KunenaAnnouncementHelper
 
     /**
      * Free up memory by cleaning up all cached items.
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */

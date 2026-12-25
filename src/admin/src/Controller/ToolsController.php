@@ -73,8 +73,6 @@ class ToolsController extends FormController
     /**
      * Diagnostics
      *
-     * @return  void
-     *
      * @since   Kunena 2.0
      *
      * @throws  null
@@ -119,8 +117,6 @@ class ToolsController extends FormController
 
     /**
      * Prune
-     *
-     * @return  void
      *
      * @since   Kunena 2.0
      *
@@ -220,8 +216,6 @@ class ToolsController extends FormController
 
     /**
      * Sync Users
-     *
-     * @return  void
      *
      * @since   Kunena 2.0
      *
@@ -411,8 +405,6 @@ class ToolsController extends FormController
     /**
      * Begin category recount.
      *
-     * @return  void
-     *
      * @since   Kunena 2.0
      *
      * @throws  null
@@ -489,8 +481,6 @@ class ToolsController extends FormController
      * @param   array  $response  response
      * @param   bool   $ajax      ajax
      *
-     * @return  void
-     *
      * @since   Kunena 2.0
      */
     protected function setResponse(array $response, bool $ajax): void
@@ -516,8 +506,6 @@ class ToolsController extends FormController
 
     /**
      * Perform recount on statistics in smaller chunks.
-     *
-     * @return  void
      *
      * @since   Kunena 2.0
      *
@@ -669,8 +657,6 @@ class ToolsController extends FormController
      *
      * @param   bool  $stop  stop
      *
-     * @return  boolean
-     *
      * @since   Kunena 2.0
      */
     protected function checkTimeout($stop = false): bool
@@ -720,8 +706,6 @@ class ToolsController extends FormController
     /**
      * Trash the menu items of Kunena and create them again.
      *
-     * @return  void
-     *
      * @throws  null
      * @throws  Exception
      */
@@ -750,8 +734,6 @@ class ToolsController extends FormController
 
     /**
      * Fix Legacy
-     *
-     * @return  void
      *
      * @since   Kunena 2.0
      *
@@ -790,8 +772,6 @@ class ToolsController extends FormController
 
     /**
      * Purge restatements
-     *
-     * @return  void
      *
      * @since   Kunena 2.0
      *
@@ -853,8 +833,6 @@ class ToolsController extends FormController
 
     /**
      * Clean ip
-     *
-     * @return  void
      *
      * @since   Kunena 2.0
      *
@@ -941,8 +919,6 @@ class ToolsController extends FormController
     /**
      * Set up column language in case the updates has failed
      *
-     * @return  void
-     *
      * @since   Kunena 7.0.2
      *
      * @throws  null
@@ -992,8 +968,6 @@ class ToolsController extends FormController
     
     /**
      * Set up socials in case the updates has failed
-     *
-     * @return  void
      *
      * @since   Kunena 7.0.2
      *
@@ -1508,8 +1482,6 @@ class ToolsController extends FormController
 
     /**
      * System Report
-     *
-     * @return  void
      *
      * @since   Kunena 2.0
      *

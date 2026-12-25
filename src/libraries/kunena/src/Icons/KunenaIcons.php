@@ -32,8 +32,6 @@ class KunenaIcons
     /**
      * Return the arrow down icon
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 5.0
      */
@@ -52,8 +50,6 @@ class KunenaIcons
     /**
      * Return the arrow up icon
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 5.0
      */
@@ -71,8 +67,6 @@ class KunenaIcons
 
     /**
      * Return the arrow down icon
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 5.0
@@ -96,8 +90,6 @@ class KunenaIcons
     /**
      * Return the arrow up icon
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 5.0
      */
@@ -120,8 +112,6 @@ class KunenaIcons
     /**
      * Return the chevron right icon
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 5.0
      */
@@ -139,8 +129,6 @@ class KunenaIcons
 
     /**
      * Return the chevron right icon
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 5.0
@@ -160,8 +148,6 @@ class KunenaIcons
     /**
      * Return the members icon
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 5.0
      */
@@ -179,8 +165,6 @@ class KunenaIcons
 
     /**
      * Return the user icon
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 5.0
@@ -200,8 +184,6 @@ class KunenaIcons
     /**
      * Return the lock icon
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 5.0
      */
@@ -219,8 +201,6 @@ class KunenaIcons
 
     /**
      * Return the star icon (secret key)
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 5.0
@@ -244,8 +224,6 @@ class KunenaIcons
     /**
      * Return the star icon (secret key)
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -268,8 +246,6 @@ class KunenaIcons
     /**
      * Return the shield icon (reviewed)
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 5.0
      */
@@ -287,8 +263,6 @@ class KunenaIcons
 
     /**
      * Return the flag icon
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 5.0
@@ -312,8 +286,6 @@ class KunenaIcons
     /**
      * Return the poll icon
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 5.0
      */
@@ -331,8 +303,6 @@ class KunenaIcons
 
     /**
      * Return the stats icon
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 5.0
@@ -352,8 +322,6 @@ class KunenaIcons
     /**
      * Return the search icon
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 5.0
      */
@@ -371,8 +339,6 @@ class KunenaIcons
 
     /**
      * Return the collapse icon
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 5.0
@@ -392,8 +358,6 @@ class KunenaIcons
     /**
      * Return the clock icon
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 5.0
      */
@@ -411,8 +375,6 @@ class KunenaIcons
 
     /**
      * Return the thumbs-up icon
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 5.0
@@ -432,8 +394,6 @@ class KunenaIcons
     /**
      * Return the thumbs-down icon
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 5.0
      */
@@ -452,8 +412,6 @@ class KunenaIcons
     /**
      * Return the secure icon
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -471,8 +429,6 @@ class KunenaIcons
 
     /**
      * Return the cancel icon
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 5.0
@@ -516,8 +472,6 @@ class KunenaIcons
     /**
      * Return the email icon
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 5.0
      */
@@ -539,8 +493,6 @@ class KunenaIcons
 
     /**
      * Return the email icon
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 5.0
@@ -564,8 +516,6 @@ class KunenaIcons
     /**
      * Return the bookmark icon
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 5.0
      */
@@ -583,8 +533,6 @@ class KunenaIcons
 
     /**
      * Return the back icon
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 5.0
@@ -604,8 +552,6 @@ class KunenaIcons
     /**
      * Return the save icon
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 5.0
      */
@@ -623,8 +569,6 @@ class KunenaIcons
 
     /**
      * Return the edit icon
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 5.0
@@ -644,8 +588,6 @@ class KunenaIcons
     /**
      * Return the pencil icon
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 5.0
      */
@@ -663,8 +605,6 @@ class KunenaIcons
 
     /**
      * Return the female icon
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 6.1
@@ -684,8 +624,6 @@ class KunenaIcons
     /**
      * Return the male icon
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 6.1
      */
@@ -703,8 +641,6 @@ class KunenaIcons
 
     /**
      * Return the attach icon
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 5.0
@@ -728,8 +664,6 @@ class KunenaIcons
     /**
      * Return the minus icon
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 5.0
      */
@@ -751,8 +685,6 @@ class KunenaIcons
 
     /**
      * Return the plus icon
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 5.0
@@ -778,8 +710,6 @@ class KunenaIcons
      *
      * @param   null  $text  text
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 5.0
      */
@@ -798,8 +728,6 @@ class KunenaIcons
 
     /**
      * Return the upload icon
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 5.0
@@ -820,8 +748,6 @@ class KunenaIcons
      * Return the picture icon
      *
      * @param   bool  $big  big
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 5.0
@@ -847,8 +773,6 @@ class KunenaIcons
      *
      * @param   bool  $big  big
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 5.0
      */
@@ -871,8 +795,6 @@ class KunenaIcons
     /**
      * Return the delete icon
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 5.0
      */
@@ -890,8 +812,6 @@ class KunenaIcons
 
     /**
      * Return the check icon
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 5.0
@@ -911,8 +831,6 @@ class KunenaIcons
     /**
      * Return the quote icon
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 5.0
      */
@@ -930,8 +848,6 @@ class KunenaIcons
 
     /**
      * Return the poll add icon
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 5.0
@@ -952,8 +868,6 @@ class KunenaIcons
     /**
      * Return the poll rem icon
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 5.0
      */
@@ -972,8 +886,6 @@ class KunenaIcons
 
     /**
      * Return the undo icon
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 5.0
@@ -997,8 +909,6 @@ class KunenaIcons
     /**
      * Return the shuffle icon
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 5.0
      */
@@ -1020,8 +930,6 @@ class KunenaIcons
      * @param   string  $categoryicon  icon
      * @param   null    $new           new
      * @param   bool    $big           big
-     *
-     * @return  string
      *
      * @throws Exception
      * @since   Kunena 5.0
@@ -1115,8 +1023,6 @@ class KunenaIcons
     /**
      * Return the home icon
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 5.0
      */
@@ -1134,8 +1040,6 @@ class KunenaIcons
 
     /**
      * Return the calendar icon
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 5.0
@@ -1155,8 +1059,6 @@ class KunenaIcons
     /**
      * Return the hamburger icon
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 5.0
      */
@@ -1174,8 +1076,6 @@ class KunenaIcons
 
     /**
      * Return the info icon
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 5.0
@@ -1195,8 +1095,6 @@ class KunenaIcons
     /**
      * Return the online icon
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 5.0
      */
@@ -1214,8 +1112,6 @@ class KunenaIcons
 
     /**
      * Return the away icon
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 5.0
@@ -1235,8 +1131,6 @@ class KunenaIcons
     /**
      * Return the busy icon
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 5.0
      */
@@ -1254,8 +1148,6 @@ class KunenaIcons
 
     /**
      * Return the invisible icon
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 5.0
@@ -1275,8 +1167,6 @@ class KunenaIcons
     /**
      * Return the cog icon
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 5.0
      */
@@ -1294,8 +1184,6 @@ class KunenaIcons
 
     /**
      * Return the drawer icon
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 5.0
@@ -1315,8 +1203,6 @@ class KunenaIcons
     /**
      * Return the out icon
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 5.0
      */
@@ -1335,8 +1221,6 @@ class KunenaIcons
     /**
      * Return the grid icon
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 5.0
      */
@@ -1354,8 +1238,6 @@ class KunenaIcons
 
     /**
      * Return the globe icon
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 5.0
@@ -1379,8 +1261,6 @@ class KunenaIcons
     /**
      * Return the location icon
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 5.0
      */
@@ -1402,8 +1282,6 @@ class KunenaIcons
 
     /**
      * Return the pm icon
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 5.0
@@ -1427,8 +1305,6 @@ class KunenaIcons
     /**
      * Return the report icon
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 5.0
      */
@@ -1451,8 +1327,6 @@ class KunenaIcons
     /**
      * Return the stick icon
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -1474,8 +1348,6 @@ class KunenaIcons
 
     /**
      * Return the report icon
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 5.0

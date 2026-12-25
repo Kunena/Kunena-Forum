@@ -40,7 +40,6 @@ class KunenaAvatarEasyblog extends KunenaAvatar
     }
 
     /**
-     * @return boolean
      * @since Kunena
      * @throws Exception
      * @throws null
@@ -54,8 +53,6 @@ class KunenaAvatarEasyblog extends KunenaAvatar
      * @param   KunenaUser  $user   user
      * @param   int         $sizex  sizex
      * @param   int         $sizey  sizey
-     *
-     * @return  string
      *
      * @since   Kunena 6.0
      *

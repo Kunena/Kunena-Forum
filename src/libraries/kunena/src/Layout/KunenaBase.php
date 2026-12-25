@@ -149,8 +149,6 @@ class KunenaBase extends KunenaLayoutBase
     /**
      * Magic toString method that is a proxy for the render method.
      *
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function __toString(): string
@@ -220,8 +218,6 @@ class KunenaBase extends KunenaLayoutBase
 
     /**
      * Dirty function to debug layout/path errors
-     *
-     * @return  string
      *
      * @since   Kunena 6.0
      */
@@ -330,8 +326,6 @@ class KunenaBase extends KunenaLayoutBase
      * Render the exception as string
      *
      * @param   Throwable|Exception  $e  exception
-     *
-     * @return  string
      *
      * @since   Kunena 6.0
      */
@@ -599,8 +593,6 @@ class KunenaBase extends KunenaLayoutBase
      *
      * @param   mixed  $property  properties
      *
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     public function __isset($property): bool
@@ -639,8 +631,6 @@ class KunenaBase extends KunenaLayoutBase
 
     /**
      * Returns an associative array of public object properties.
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      */

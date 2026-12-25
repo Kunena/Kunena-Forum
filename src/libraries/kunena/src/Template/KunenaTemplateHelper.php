@@ -40,8 +40,6 @@ abstract class KunenaTemplateHelper
      *
      * @param   string  $template  template
      *
-     * @return  integer
-     *
      * @since   Kunena 6.0
      *
      * @throws Exception
@@ -97,8 +95,6 @@ abstract class KunenaTemplateHelper
      *
      * @param   object|null  $user  The user, with authorise($action, $asset).
      *
-     * @return  boolean
-     *
      * @since   Kunena 7.1
      */
     public static function mayChangeTemplates($user): bool
@@ -116,8 +112,6 @@ abstract class KunenaTemplateHelper
      *
      * @param   mixed  $name    The name of the folder.
      * @param   array  $locked  The names of the templates of the system.
-     *
-     * @return  boolean
      *
      * @since   Kunena 7.1
      */
@@ -171,8 +165,6 @@ abstract class KunenaTemplateHelper
      *
      * @param   mixed  $name  The name from the request.
      *
-     * @return  boolean
-     *
      * @since   Kunena 7.1
      */
     public static function isValidName($name): bool
@@ -184,8 +176,6 @@ abstract class KunenaTemplateHelper
      * Is this the name of an installed Kunena template.
      *
      * @param   mixed  $name  The name from the request.
-     *
-     * @return  boolean
      *
      * @since   Kunena 7.1
      */
@@ -202,8 +192,6 @@ abstract class KunenaTemplateHelper
      * @param   string  $baseDir    The folder with the editable files.
      * @param   mixed   $filename   The name of the file from the request.
      * @param   string  $extension  The only extension which is allowed, without the dot.
-     *
-     * @return  string|null
      *
      * @since   Kunena 7.1
      */
@@ -251,8 +239,6 @@ abstract class KunenaTemplateHelper
      * parseXmlFiles
      *
      * @param   null  $templateBaseDir  template
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      */
@@ -388,7 +374,6 @@ abstract class KunenaTemplateHelper
      *
      * @param   string $targetversion The versions of Kunena compatible with the template
      *
-     * @return boolean
      * @since Kunena 5.2
      */
     public static function templateIsKunenaCompatible($targetversion = null): bool

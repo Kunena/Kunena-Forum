@@ -438,8 +438,6 @@ class KunenaTopic extends KunenaDatabaseObject
      * @param   int   $identifier  The topic to load - Can be only an integer.
      * @param   bool  $reset       reset
      *
-     * @return  KunenaTopic
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -453,8 +451,6 @@ class KunenaTopic extends KunenaDatabaseObject
      *
      * @param   int    $value  True for subscribe, false for unsubscribe.
      * @param   mixed  $user   user
-     *
-     * @return  boolean
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -476,8 +472,6 @@ class KunenaTopic extends KunenaDatabaseObject
     /**
      * @param   mixed  $user  user
      *
-     * @return  KunenaTopicUser
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -491,8 +485,6 @@ class KunenaTopic extends KunenaDatabaseObject
      *
      * @param   bool   $value  True for favorite, false for unfavorite.
      * @param   mixed  $user   user
-     *
-     * @return  boolean
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -513,8 +505,6 @@ class KunenaTopic extends KunenaDatabaseObject
 
     /**
      * @param   int  $value  values
-     *
-     * @return  boolean
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -569,8 +559,6 @@ class KunenaTopic extends KunenaDatabaseObject
     }
 
     /**
-     * @return  integer
-     *
      * @since   Kunena 6.0
      */
     protected function delta(): int
@@ -591,8 +579,6 @@ class KunenaTopic extends KunenaDatabaseObject
     /**
      * @param   null|bool  $exists  exists
      *
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     public function exists($exists = null): bool
@@ -606,8 +592,6 @@ class KunenaTopic extends KunenaDatabaseObject
     }
 
     /**
-     * @return  KunenaCategory
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -617,8 +601,6 @@ class KunenaTopic extends KunenaDatabaseObject
     }
 
     /**
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -652,8 +634,6 @@ class KunenaTopic extends KunenaDatabaseObject
     /**
      * @param   int  $value  value
      *
-     * @return  boolean
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -668,16 +648,12 @@ class KunenaTopic extends KunenaDatabaseObject
      * @param   mixed        $user  user
      * @param   bool|string  $glue  glue
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function getKeywords($user = null, $glue = false): void {}
 
     /**
      * @param   int  $value  value
-     *
-     * @return  boolean
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -718,8 +694,6 @@ class KunenaTopic extends KunenaDatabaseObject
     }
 
     /**
-     * @return  boolean
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -780,8 +754,6 @@ class KunenaTopic extends KunenaDatabaseObject
     /**
      * @param   KunenaMessage  $message    message
      * @param   int            $postdelta  postdelta
-     *
-     * @return  boolean
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -911,8 +883,6 @@ class KunenaTopic extends KunenaDatabaseObject
      * @param   int     $userid   userid
      * @param   string  $message  message
      * @param   string  $name     name
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
@@ -1076,8 +1046,6 @@ class KunenaTopic extends KunenaDatabaseObject
      * @param   bool         $approved
      * @param   boolean      $type  Default on false mean to store the notification in queue (in database)
      *
-     * @return  void
-     *
      * @throws Exception
      * @since   Kunena 6.0
      */
@@ -1088,8 +1056,6 @@ class KunenaTopic extends KunenaDatabaseObject
     }
 
     /**
-     * @return  KunenaUser
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -1099,8 +1065,6 @@ class KunenaTopic extends KunenaDatabaseObject
     }
 
     /**
-     * @return  integer
-     *
      * @since   Kunena 6.0
      */
     public function getHits(): int
@@ -1110,8 +1074,6 @@ class KunenaTopic extends KunenaDatabaseObject
 
     /**
      * Increase hit counter for this topic.
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -1141,8 +1103,6 @@ class KunenaTopic extends KunenaDatabaseObject
      * @param   int     $display     display
      * @param   string  $prefix      prefix
      *
-     * @return \Kunena\Forum\Libraries\Pagination\KunenaPagination|null
-     *
      * @since   Kunena 6.0
      * @throws \Exception
      */
@@ -1166,8 +1126,6 @@ class KunenaTopic extends KunenaDatabaseObject
      * @param   mixed                       $category  category
      * @param   KunenaMessage|string|null   $action    action
      * @param   int                         $Itemid    itemid
-     *
-     * @return \Joomla\CMS\Uri\Uri
      *
      * @throws \Exception
      * @since   Kunena 6.0
@@ -1232,8 +1190,6 @@ class KunenaTopic extends KunenaDatabaseObject
      * @param   string|null     $direction  direction
      * @param   mixed           $hold       hold
      *
-     * @return  integer
-     *
      * @throws Exception
      * @since   Kunena 6.0
      */
@@ -1280,8 +1236,6 @@ class KunenaTopic extends KunenaDatabaseObject
     /**
      * @param   mixed  $user  user
      *
-     * @return  KunenaTopicUser
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -1291,8 +1245,6 @@ class KunenaTopic extends KunenaDatabaseObject
     }
 
     /**
-     * @return  KunenaUser
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -1302,8 +1254,6 @@ class KunenaTopic extends KunenaDatabaseObject
     }
 
     /**
-     * @return  KunenaUser
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -1313,8 +1263,6 @@ class KunenaTopic extends KunenaDatabaseObject
     }
 
     /**
-     * @return  KunenaDate
-     *
      * @since   Kunena 6.0
      */
     public function getFirstPostTime(): KunenaDate
@@ -1323,8 +1271,6 @@ class KunenaTopic extends KunenaDatabaseObject
     }
 
     /**
-     * @return  KunenaDate
-     *
      * @since   Kunena 6.0
      */
     public function getLastPostTime(): KunenaDate
@@ -1381,8 +1327,6 @@ class KunenaTopic extends KunenaDatabaseObject
     /**
      * @param   string  $category_icon  icon
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -1394,8 +1338,6 @@ class KunenaTopic extends KunenaDatabaseObject
     /**
      * @param   mixed  $hold  hold
      *
-     * @return  integer
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -1406,8 +1348,6 @@ class KunenaTopic extends KunenaDatabaseObject
 
     /**
      * @param   mixed  $hold  hold
-     *
-     * @return  integer
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -1468,8 +1408,6 @@ class KunenaTopic extends KunenaDatabaseObject
     /**
      * Get published state in text.
      *
-     * @return  string
-     *
      * @since   Kunena 4.0
      */
     public function getState(): string
@@ -1491,8 +1429,6 @@ class KunenaTopic extends KunenaDatabaseObject
      * @param   array|bool  $fields      fields
      * @param   mixed       $user        user
      * @param   array|void  $safefields  safefields
-     *
-     * @return  KunenaMessage
      *
      * @throws  null
      * @since   Kunena 6.0
@@ -1542,8 +1478,6 @@ class KunenaTopic extends KunenaDatabaseObject
     /**
      * @param   mixed  $user  user
      *
-     * @return  boolean
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -1579,8 +1513,6 @@ class KunenaTopic extends KunenaDatabaseObject
     /**
      * @param   mixed  $user  user
      *
-     * @return  boolean
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -1605,8 +1537,6 @@ class KunenaTopic extends KunenaDatabaseObject
      *
      * @param   string           $action  action
      * @param   KunenaUser|null  $user    user
-     *
-     * @return  boolean
      *
      * @throws Exception
      * @since   Kunena 4.0
@@ -2093,8 +2023,6 @@ class KunenaTopic extends KunenaDatabaseObject
     }
 
     /**
-     * @return  boolean
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -2136,8 +2064,6 @@ class KunenaTopic extends KunenaDatabaseObject
 
     /**
      * Return the number of rating given to the topic
-     *
-     * @return  integer
      *
      * @since   Kunena 5.1.3
      */

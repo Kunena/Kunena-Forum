@@ -210,8 +210,6 @@ class KunenaMessageFinder extends KunenaFinder
      *
      * @param   string  $access  Kunena action access control check.
      *
-     * @return array
-     *
      * @since   Kunena 6.0
      * @throws \Exception
      */
@@ -224,8 +222,6 @@ class KunenaMessageFinder extends KunenaFinder
 
     /**
      * @param   QueryInterface|null  $query  query
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */

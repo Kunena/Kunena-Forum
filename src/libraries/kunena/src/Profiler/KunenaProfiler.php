@@ -38,8 +38,6 @@ class KunenaProfiler extends Profiler
     /**
      * @param   string  $prefix  string
      *
-     * @return  KunenaProfiler
-     *
      * @fixme   override getInstance() and fix the function into Joomla
      * @since   Kunena 6.0
      */
@@ -56,8 +54,6 @@ class KunenaProfiler extends Profiler
     /**
      * @param   string  $name  name
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function start(string $name): void
@@ -69,8 +65,6 @@ class KunenaProfiler extends Profiler
 
     /**
      * @param   string  $name  name
-     *
-     * @return  float
      *
      * @since   Kunena 6.0
      */
@@ -108,8 +102,6 @@ class KunenaProfiler extends Profiler
     }
 
     /**
-     * @return array
-     *
      * @since   Kunena 6.0
      */
     public function getAll(): array
@@ -123,8 +115,6 @@ class KunenaProfiler extends Profiler
     /**
      * @param   array   $array     array
      * @param   string  $property  property
-     *
-     * @return  boolean
      *
      * @since   Kunena 6.0
      */
@@ -196,8 +186,6 @@ class KunenaProfilerItem
     /**
      * @param   string  $name  name
      *
-     * @return  KunenaProfilerItem
-     *
      * @since   Kunena 6.0
      */
     public static function getInstance(string $name): KunenaProfilerItem
@@ -210,8 +198,6 @@ class KunenaProfilerItem
     }
 
     /**
-     * @return array
-     *
      * @since   Kunena 6.0
      */
     public static function getAll(): array
@@ -230,8 +216,6 @@ class KunenaProfilerItem
     }
 
     /**
-     * @return  float
-     *
      * @since   Kunena 6.0
      */
     public function getTotalTime(): float
@@ -240,8 +224,6 @@ class KunenaProfilerItem
     }
 
     /**
-     * @return  float
-     *
      * @since   Kunena 6.0
      */
     public function getInternalTime(): float
@@ -251,8 +233,6 @@ class KunenaProfilerItem
 
     /**
      * @param   float  $starttime  start time
-     *
-     * @return  float
      *
      * @since   Kunena 6.0
      */
@@ -266,8 +246,6 @@ class KunenaProfilerItem
 
     /**
      * @param   float  $stoptime  stop time
-     *
-     * @return float
      *
      * @since   Kunena 6.0
      */
@@ -287,8 +265,6 @@ class KunenaProfilerItem
 
     /**
      * @param   float  $delta  delta
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */

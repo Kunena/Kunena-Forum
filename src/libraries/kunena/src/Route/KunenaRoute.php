@@ -278,8 +278,6 @@ abstract class KunenaRoute
     /**
      * @param   Uri  $uri  uri
      *
-     * @return  integer
-     *
      * @since   Kunena 6.0
      * @throws  null
      * @throws  Exception
@@ -362,8 +360,6 @@ abstract class KunenaRoute
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      * @throws  Exception
      */
@@ -422,8 +418,6 @@ abstract class KunenaRoute
     }
 
     /**
-     * @return  CacheController
-     *
      * @since   Kunena 6.0
      */
     protected static function getCache(): CacheController
@@ -468,8 +462,6 @@ abstract class KunenaRoute
     /**
      * @param   mixed    $item   item
      * @param   integer  $catid  catid
-     *
-     * @return  integer
      *
      * @since   Kunena 6.0
      */
@@ -573,8 +565,6 @@ abstract class KunenaRoute
      * @param   mixed  $item  item
      * @param   Uri    $uri   uri
      *
-     * @return  integer
-     *
      * @since   Kunena 6.0
      */
     protected static function check($item, Uri $uri): int
@@ -598,8 +588,6 @@ abstract class KunenaRoute
      * message must still open that page after it.
      *
      * @param   array  $params  The parameters of the new address.
-     *
-     * @return  array
      *
      * @since   Kunena 7.2
      * @throws  Exception
@@ -629,8 +617,6 @@ abstract class KunenaRoute
      *
      * @param   string  $default  Default page to return into.
      * @param   string  $anchor   Anchor (location in the page).
-     *
-     * @return  string
      *
      * @since   Kunena 6.0
      * @throws  Exception
@@ -813,8 +799,6 @@ abstract class KunenaRoute
     /**
      * @param   string  $alias  alias
      *
-     * @return  array
-     *
      * @since   Kunena 6.0
      * @throws Exception
      */
@@ -858,8 +842,6 @@ abstract class KunenaRoute
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      * @throws  Exception
      */
@@ -940,8 +922,6 @@ abstract class KunenaRoute
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public static function cleanup(): void
@@ -1013,8 +993,6 @@ abstract class KunenaRoute
 
     /**
      * Fix itemid when there is no item id.
-     *
-     * @return  integer
      *
      * @since   Kunena 5.1
      * @throws  null
@@ -1099,8 +1077,6 @@ abstract class KunenaRoute
      * Joomla (live_site) when it is set, the host of the request otherwise (as Joomla does for its own e-mails). The host of
      * the request is what the visitor sent: on a server which gives every host name to the site, the link in the e-mails to the
      * subscribers pointed where the author of a post chose. A site on such a server sets its address in the configuration.
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 7.1

@@ -90,8 +90,6 @@ class RanksController extends AdminController
     /**
      * Remove
      *
-     * @return  void
-     *
      * @throws  Exception
      * @throws  null
      * @since   Kunena 6.0

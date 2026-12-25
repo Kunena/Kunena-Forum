@@ -121,8 +121,6 @@ abstract class KunenaCategoryUserHelper
      * @param   array       $ids   The category ids to load.
      * @param   KunenaUser  $user  user
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -173,8 +171,6 @@ abstract class KunenaCategoryUserHelper
     /**
      * @param   array             $ids   ids
      * @param   int|string|null   $user  users
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      *

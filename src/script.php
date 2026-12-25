@@ -126,7 +126,6 @@ return new class() implements ServiceProviderInterface {
                 /**
                  * Version of the currently installed Kunena component
                  *
-                 * @var string
                  * @since Kunena 7.0.0
                  */
                 protected string $installedVersion;
@@ -568,6 +567,8 @@ return new class() implements ServiceProviderInterface {
 
                 /**
                  * Check MariaDB and MySQL versions
+                 *
+                 * @param   string  $version  database version
                  *
                  * @since Kunena 6.2
                  */

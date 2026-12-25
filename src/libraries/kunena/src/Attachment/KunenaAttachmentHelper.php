@@ -112,8 +112,6 @@ abstract class KunenaAttachmentHelper
     /**
      * @param   array  $ids  ids
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -167,8 +165,6 @@ abstract class KunenaAttachmentHelper
      *
      * @param   int   $identifier  The attachment to load - Can be only an integer.
      * @param   bool  $reload      reloaded
-     *
-     * @return  KunenaAttachment
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -228,8 +224,6 @@ abstract class KunenaAttachmentHelper
 
     /**
      * @param   array  $ids  ids
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -374,8 +368,6 @@ abstract class KunenaAttachmentHelper
      * @param   string  $basename   Filename without extension.
      * @param   string  $extension  File extension.
      * @param   null    $protected  True to randomize the filename. If not given, uses Kunena configuration setting.
-     *
-     * @return  string
      *
      * @throws Exception
      * @since   Kunena 4.0
@@ -569,8 +561,6 @@ abstract class KunenaAttachmentHelper
     }
 
     /**
-     * @return bool
-     *
      * @since   Kunena 6.0
      * @throws \Exception
      */

@@ -251,8 +251,6 @@ class KunenaModelInstall extends BaseDatabaseModel
     /**
      * Initialise Kunena, run from Joomla installer.
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -267,8 +265,6 @@ class KunenaModelInstall extends BaseDatabaseModel
     /**
      * @param   string  $tag   tag
      * @param   string  $name  name
-     *
-     * @return  boolean
      *
      * @throws Exception
      * @since   Kunena 6.0
@@ -322,8 +318,6 @@ class KunenaModelInstall extends BaseDatabaseModel
      * @param   bool    $result  result
      * @param   string  $msg     message
      * @param   null    $id      id
-     *
-     * @return  void
      *
      * @throws Exception
      * @since   Kunena 6.0
@@ -381,8 +375,6 @@ class KunenaModelInstall extends BaseDatabaseModel
     }
 
     /**
-     * @return  object
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -393,8 +385,6 @@ class KunenaModelInstall extends BaseDatabaseModel
 
     /**
      * @param   string  $step  step
-     *
-     * @return  void
      *
      * @throws Exception
      * @since   Kunena 6.0
@@ -410,8 +400,6 @@ class KunenaModelInstall extends BaseDatabaseModel
     /**
      * @param   string  $task  task
      *
-     * @return  void
-     *
      * @throws Exception
      * @since   Kunena 6.0
      */
@@ -424,8 +412,6 @@ class KunenaModelInstall extends BaseDatabaseModel
 
     /**
      * Uninstall Kunena, run from Joomla installer.
-     *
-     * @return  boolean
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -480,8 +466,6 @@ class KunenaModelInstall extends BaseDatabaseModel
      * @param   string  $folder  folder
      * @param   string  $name    name
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function uninstallPlugin(string $folder, string $name): void
@@ -505,8 +489,6 @@ class KunenaModelInstall extends BaseDatabaseModel
     /**
      * @param   string  $name  name
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function uninstallModule(string $name): void
@@ -527,8 +509,6 @@ class KunenaModelInstall extends BaseDatabaseModel
     }
 
     /**
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -554,8 +534,6 @@ class KunenaModelInstall extends BaseDatabaseModel
     /**
      * Method to uninstall the Kunena library during uninstall process
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function uninstallLibrary(): void
@@ -574,8 +552,6 @@ class KunenaModelInstall extends BaseDatabaseModel
      * @param   string  $type     type
      * @param   string  $element  Name of the package or of the component
      *
-     * @return  integer
-     *
      * @since   Kunena 6.0
      */
     private function uninstallMediaLibraryQuery(string $type, string $element): int
@@ -592,8 +568,6 @@ class KunenaModelInstall extends BaseDatabaseModel
 
     /**
      * Method to uninstall the Kunena media during uninstall process
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
@@ -621,8 +595,6 @@ class KunenaModelInstall extends BaseDatabaseModel
     /**
      * Get Status
      *
-     * @return  object
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -632,8 +604,6 @@ class KunenaModelInstall extends BaseDatabaseModel
     }
 
     /**
-     * @return  array|null
-     *
      * @since   Kunena 6.0
      */
     public function getSteps(): ?array
@@ -646,8 +616,6 @@ class KunenaModelInstall extends BaseDatabaseModel
     /**
      * @param   string  $path  path
      * @param   string  $name  name
-     *
-     * @return bool|null
      *
      * @since   Kunena 6.0
      * @throws \Exception
@@ -702,8 +670,6 @@ class KunenaModelInstall extends BaseDatabaseModel
      * @param   null    $dest      dest
      * @param   bool    $silent    silent
      *
-     * @return bool|null
-     *
      * @throws \Exception
      * @since   Kunena 6.0
      */
@@ -752,8 +718,6 @@ class KunenaModelInstall extends BaseDatabaseModel
      * @param   string   $name      name
      * @param   boolean  $publish   publish
      * @param   integer  $ordering  ordering
-     *
-     * @return  boolean|null
      *
      * @throws Exception
      * @since   Kunena 6.0
@@ -836,8 +800,6 @@ class KunenaModelInstall extends BaseDatabaseModel
     }
 
     /**
-     * @return  void
-     *
      * @throws  KunenaInstallerException
      * @throws  KunenaSchemaException
      * @throws  Exception
@@ -909,8 +871,6 @@ class KunenaModelInstall extends BaseDatabaseModel
     /**
      * @param   integer  $version  version
      *
-     * @return  void
-     *
      * @throws Exception
      * @since   Kunena 6.0
      */
@@ -923,8 +883,6 @@ class KunenaModelInstall extends BaseDatabaseModel
 
     /**
      * @param   null  $stats  stats
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -943,8 +901,6 @@ class KunenaModelInstall extends BaseDatabaseModel
     /**
      * @param   null  $stats  stats
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -962,8 +918,6 @@ class KunenaModelInstall extends BaseDatabaseModel
     /**
      * Get Action
      *
-     * @return  object
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -976,8 +930,6 @@ class KunenaModelInstall extends BaseDatabaseModel
      * Set Action
      *
      * @param   string  $action  action
-     *
-     * @return  void
      *
      * @throws Exception
      * @since   Kunena 6.0
@@ -992,7 +944,6 @@ class KunenaModelInstall extends BaseDatabaseModel
     /**
      * @param   string  $prefix  prefix
      *
-     * @return void
      * @throws KunenaInstallerException
      * @since   Kunena 6.0
      */
@@ -1076,8 +1027,6 @@ class KunenaModelInstall extends BaseDatabaseModel
      * @param   string  $prefix  prefix
      * @param   bool    $reload  reload
      *
-     * @return  mixed
-     *
      * @throws KunenaInstallerException
      * @since   Kunena 6.0
      */
@@ -1106,8 +1055,6 @@ class KunenaModelInstall extends BaseDatabaseModel
     }
 
     /**
-     * @return  array
-     *
      * @throws  KunenaInstallerException
      * @since   Kunena 6.0
      */
@@ -1175,8 +1122,6 @@ class KunenaModelInstall extends BaseDatabaseModel
      * @param   string   $prefix       prefix
      * @param   array    $versionlist  versionlist
      * @param   boolean  $state        state
-     *
-     * @return \stdClass|null
      *
      * @throws \Kunena\Forum\Libraries\Install\KunenaInstallerException
      * @since   Kunena 6.0
@@ -1388,8 +1333,6 @@ class KunenaModelInstall extends BaseDatabaseModel
      * @param   object  $new  new
      * @param   object  $old  new
      *
-     * @return  boolean
-     *
      * @throws KunenaInstallerException
      * @since   Kunena 6.0
      */
@@ -1432,8 +1375,6 @@ class KunenaModelInstall extends BaseDatabaseModel
      * @param   object  $version  version
      * @param   string  $type     type
      * @param   null    $action   action
-     *
-     * @return  string
      *
      * @since   Kunena 6.0
      */
@@ -1486,8 +1427,6 @@ class KunenaModelInstall extends BaseDatabaseModel
      * @param   string  $oldprefix  old prefix
      * @param   string  $oldtable   old table
      * @param   string  $newtable   newtable
-     *
-     * @return array
      *
      * @throws \Kunena\Forum\Libraries\Install\KunenaInstallerException
      * @since   Kunena 6.0
@@ -1561,8 +1500,6 @@ class KunenaModelInstall extends BaseDatabaseModel
     /**
      * @param   string  $table  table
      *
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function selectWithStripslashes(string $table): string
@@ -1585,8 +1522,6 @@ class KunenaModelInstall extends BaseDatabaseModel
      * @param   integer  $versiondate  version date
      * @param   integer  $versionname  version name
      * @param   string   $state        state
-     *
-     * @return  void
      *
      * @throws KunenaInstallerException
      * @since   Kunena 6.0
@@ -1619,8 +1554,6 @@ class KunenaModelInstall extends BaseDatabaseModel
 
     /**
      * @param   string  $state  state
-     *
-     * @return  void
      *
      * @throws  KunenaInstallerException
      * @since   Kunena 6.0
@@ -1658,8 +1591,6 @@ class KunenaModelInstall extends BaseDatabaseModel
      * @param   bool  $stop     stop
      * @param   int   $timeout  timeout
      *
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     public function checkTimeout($stop = false, $timeout = 1): bool
@@ -1688,8 +1619,6 @@ class KunenaModelInstall extends BaseDatabaseModel
     // TODO: move to migration
 
     /**
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -1761,8 +1690,6 @@ class KunenaModelInstall extends BaseDatabaseModel
     // TODO: move to migration
 
     /**
-     * @return  object
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -1777,8 +1704,6 @@ class KunenaModelInstall extends BaseDatabaseModel
      * @param   string  $path    path
      * @param   array   $ignore  ignore
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function deleteFolder(string $path, $ignore = []): void
@@ -1792,8 +1717,6 @@ class KunenaModelInstall extends BaseDatabaseModel
     /**
      * @param   string  $path    path
      * @param   array   $ignore  ignore
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
@@ -1816,8 +1739,6 @@ class KunenaModelInstall extends BaseDatabaseModel
      * @param   string  $path    path
      * @param   array   $ignore  ignore
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function deleteFolders(string $path, $ignore = []): void
@@ -1836,8 +1757,6 @@ class KunenaModelInstall extends BaseDatabaseModel
     // TODO: move to migration
 
     /**
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -1865,8 +1784,6 @@ class KunenaModelInstall extends BaseDatabaseModel
      * @param   string  $group    group
      * @param   string  $element  element
      *
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     public function enablePlugin(string $group, string $element): bool
@@ -1884,8 +1801,6 @@ class KunenaModelInstall extends BaseDatabaseModel
     }
 
     /**
-     * @return  void
-     *
      * @throws  KunenaInstallerException
      * @throws  KunenaSchemaException
      * @throws  Exception
@@ -1944,8 +1859,6 @@ class KunenaModelInstall extends BaseDatabaseModel
     }
 
     /**
-     * @return  boolean
-     *
      * @throws  KunenaInstallerException
      * @throws  Exception
      * @since   Kunena 6.0
@@ -1997,8 +1910,6 @@ class KunenaModelInstall extends BaseDatabaseModel
     /**
      * Get version
      *
-     * @return  object
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -2009,8 +1920,6 @@ class KunenaModelInstall extends BaseDatabaseModel
 
     /**
      * @param   string  $state  state
-     *
-     * @return  void
      *
      * @throws KunenaInstallerException
      * @since   Kunena 6.0
@@ -2030,8 +1939,6 @@ class KunenaModelInstall extends BaseDatabaseModel
     // TODO: move to migration
 
     /**
-     * @return  boolean
-     *
      * @throws  KunenaInstallerException
      * @throws  KunenaSchemaException
      * @throws  Exception
@@ -2086,8 +1993,6 @@ class KunenaModelInstall extends BaseDatabaseModel
     }
 
     /**
-     * @return  boolean
-     *
      * @throws  KunenaInstallerException
      * @throws  Exception
      * @since   Kunena 6.0
@@ -2170,8 +2075,6 @@ class KunenaModelInstall extends BaseDatabaseModel
     }
 
     /**
-     * @return  void
-     *
      * @throws  KunenaInstallerException
      * @throws  Exception
      * @since   Kunena 6.0
@@ -2215,8 +2118,6 @@ class KunenaModelInstall extends BaseDatabaseModel
 
     /**
      * @param   object  $action  action
-     *
-     * @return array|null
      *
      * @since   Kunena 6.0
      */
@@ -2278,8 +2179,6 @@ class KunenaModelInstall extends BaseDatabaseModel
     }
 
     /**
-     * @return  boolean
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -2295,8 +2194,6 @@ class KunenaModelInstall extends BaseDatabaseModel
     }
 
     /**
-     * @return  boolean
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -2326,8 +2223,6 @@ class KunenaModelInstall extends BaseDatabaseModel
     // TODO: move to migration
 
     /**
-     * @return  boolean
-     *
      * @throws  KunenaInstallerException
      * @throws  Exception
      * @since   Kunena 6.0
@@ -2460,8 +2355,6 @@ class KunenaModelInstall extends BaseDatabaseModel
     // TODO: move to migration
 
     /**
-     * @return \stdClass
-     *
      * @throws \Exception
      * @since   Kunena 6.0
      */
@@ -2476,8 +2369,6 @@ class KunenaModelInstall extends BaseDatabaseModel
     }
 
     /**
-     * @return  boolean
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -2506,8 +2397,6 @@ class KunenaModelInstall extends BaseDatabaseModel
     // Also insert old version if not in the table
 
     /**
-     * @return  boolean
-     *
      * @throws  KunenaInstallerException
      * @throws  Exception
      * @since   Kunena 6.0
@@ -2678,8 +2567,6 @@ class KunenaModelInstall extends BaseDatabaseModel
     }
 
     /**
-     * @return \stdClass
-     *
      * @throws \Exception
      * @since   Kunena 6.0
      */
@@ -2694,8 +2581,6 @@ class KunenaModelInstall extends BaseDatabaseModel
     }
 
     /**
-     * @return  void
-     *
      * @throws  KunenaInstallerException
      * @throws  Exception
      * @since   Kunena 6.0
@@ -2761,8 +2646,6 @@ class KunenaModelInstall extends BaseDatabaseModel
      * navigation tab and publish it in the Kunena module position kunena_menu.
      * In addition it checks if there is a link to Kunena in any of the menus
      * and if not, adds a forum link in the mainmenu.
-     *
-     * @return  void
      *
      * @throws  Exception
      * @throws KunenaInstallerException
@@ -3058,8 +2941,6 @@ class KunenaModelInstall extends BaseDatabaseModel
     }
 
     /**
-     * @return  boolean
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -3137,8 +3018,6 @@ class KunenaModelInstall extends BaseDatabaseModel
     }
 
     /**
-     * @return array|null
-     *
      * @throws \Kunena\Forum\Libraries\Install\KunenaInstallerException
      * @since   Kunena 6.0
      */
@@ -3187,8 +3066,6 @@ class KunenaModelInstall extends BaseDatabaseModel
     }
 
     /**
-     * @return  boolean
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */

@@ -461,8 +461,6 @@ class KunenaController extends BaseController
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function getRedirect(): string
@@ -471,8 +469,6 @@ class KunenaController extends BaseController
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function getMessage(): string
@@ -481,8 +477,6 @@ class KunenaController extends BaseController
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function getMessageType(): string
@@ -498,8 +492,6 @@ class KunenaController extends BaseController
      *
      * @param   string  $default  default
      * @param   string  $anchor   anchor
-     *
-     * @return  void
      *
      * @throws  null
      * @throws  Exception

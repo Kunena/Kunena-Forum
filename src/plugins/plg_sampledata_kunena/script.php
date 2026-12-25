@@ -100,7 +100,7 @@ class plgSampledataKunenaInstallerScript extends InstallerScript
 
 
     /**
-     * @param $pluginName
+     * @param   string  $pluginName  plugin name
      *
      * @return boolean|false
      * @since version

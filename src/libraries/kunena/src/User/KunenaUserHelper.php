@@ -90,8 +90,6 @@ abstract class KunenaUserHelper
     protected static $_me = null;
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public static function cleanup(): void
@@ -101,8 +99,6 @@ abstract class KunenaUserHelper
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -122,8 +118,6 @@ abstract class KunenaUserHelper
      * @param   mixed   $id         The user to load - Can be an integer or string - If string, it is converted to ID
      *                              automatically.
      * @param   string  $name       Optionnal name of user if it doesn't exist
-     *
-     * @return \Kunena\Forum\Libraries\User\KunenaUser|null
      *
      * @since   Kunena 6.0
      *
@@ -158,8 +152,6 @@ abstract class KunenaUserHelper
      * @param   mixed  $identifier  The user to load - Can be an integer or string - If string, it is converted to ID
      *                              automatically.
      * @param   bool   $reload      Reload user from database.
-     *
-     * @return \Kunena\Forum\Libraries\User\KunenaUser|null
      *
      * @throws \Exception
      * @since   Kunena 6.0
@@ -214,8 +206,6 @@ abstract class KunenaUserHelper
 
     /**
      * @param   array  $userids  userids
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      *
@@ -279,8 +269,6 @@ abstract class KunenaUserHelper
     }
 
     /**
-     * @return  integer
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -295,8 +283,6 @@ abstract class KunenaUserHelper
     }
 
     /**
-     * @return  integer
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -334,8 +320,6 @@ abstract class KunenaUserHelper
     }
 
     /**
-     * @return  integer
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -360,8 +344,6 @@ abstract class KunenaUserHelper
 
     /**
      * @param   int  $limit  limit
-     *
-     * @return array|null
      *
      * @throws \Exception
      * @since   Kunena 6.0
@@ -403,8 +385,6 @@ abstract class KunenaUserHelper
      * @param   array|null  $groupIds   List of Group Ids (null for all).
      * @param   array|null  $userIds    List of User Ids (null for all).
      * @param   boolean     $recursive  Recursively include all child groups (optional)
-     *
-     * @return  array
      *
      * @since   Kunena 5.0
      */
@@ -464,8 +444,6 @@ abstract class KunenaUserHelper
     /**
      * Get the number of users online
      *
-     * @return  array
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -512,8 +490,6 @@ abstract class KunenaUserHelper
 
     /**
      * Get the list of users online by giving list of userid
-     *
-     * @return array|null
      *
      * @throws \Exception
      * @since   Kunena 6.0
@@ -598,8 +574,6 @@ abstract class KunenaUserHelper
     }
 
     /**
-     * @return \Kunena\Forum\Libraries\User\KunenaUser|null
-     *
      * @since   Kunena 6.0
      */
     public static function getMyself(): ?KunenaUser
@@ -714,8 +688,6 @@ abstract class KunenaUserHelper
     /**
      * Return the IP used by the user
      *
-     * @return  string
-     *
      * @since   Kunena 6
      */
     public static function getUserIp(): string
@@ -729,8 +701,6 @@ abstract class KunenaUserHelper
      * Return is the user IP is ipv6 or not
      *
      * @param   string  $ip  ip
-     *
-     * @return  boolean
      *
      * @since   Kunena 6
      */

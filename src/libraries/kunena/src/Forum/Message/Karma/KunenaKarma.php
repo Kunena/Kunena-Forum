@@ -83,7 +83,6 @@ class KunenaKarma
 
     /**
      * Bind the data
-     * @param array $properties
      * @return bool
      */
     public function bind(array $properties)
@@ -99,8 +98,6 @@ class KunenaKarma
      * Method to load a \Kunena\Forum\Libraries\Forum\Topic\TopicPoll object by id.
      *
      * @param   int  $id  The karma id to be loaded.
-     *
-     * @return  boolean
      *
      * @throws Exception
      * @since   Kunena 6.2

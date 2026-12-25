@@ -275,8 +275,6 @@ class KunenaAttachment extends KunenaDatabaseObject
      * @param   mixed  $identifier  identifier
      * @param   bool   $reload      reload
      *
-     * @return  KunenaAttachment
-     *
      * @throws  Exception
      * @since   Kunena 4.0
      */
@@ -298,8 +296,6 @@ class KunenaAttachment extends KunenaDatabaseObject
     }
 
     /**
-     * @return  void
-     *
      * @internal
      *
      * @since   Kunena 4.0
@@ -416,8 +412,6 @@ class KunenaAttachment extends KunenaDatabaseObject
     }
 
     /**
-     * @return  void
-     *
      * @internal
      *
      * @since   Kunena 4.0
@@ -514,8 +508,6 @@ class KunenaAttachment extends KunenaDatabaseObject
      *
      * @param   int  $inline  inline
      *
-     * @return  boolean
-     *
      * @throws Exception
      * @since   Kunena 6.0
      */
@@ -530,8 +522,6 @@ class KunenaAttachment extends KunenaDatabaseObject
      * Get extension of file for output.
      *
      * @param   bool  $escape  escape
-     *
-     * @return  string
      *
      * @since   Kunena 4.0
      */
@@ -571,8 +561,6 @@ class KunenaAttachment extends KunenaDatabaseObject
      *
      * @param   bool  $escape  escape
      *
-     * @return  string
-     *
      * @since   Kunena 4.0
      */
     public function getFilename($escape = true): string
@@ -588,8 +576,6 @@ class KunenaAttachment extends KunenaDatabaseObject
      * @param   bool  $thumb   thumb
      * @param   bool  $inline  inline
      * @param   bool  $escape  escape
-     *
-     * @return  string
      *
      * @throws  Exception
      * @throws  null
@@ -652,8 +638,6 @@ class KunenaAttachment extends KunenaDatabaseObject
     /**
      * Get KunenaAttachment layout.
      *
-     * @return  KunenaLayout
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -663,8 +647,6 @@ class KunenaAttachment extends KunenaDatabaseObject
     }
 
     /**
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 4.0
      */
@@ -674,8 +656,6 @@ class KunenaAttachment extends KunenaDatabaseObject
     }
 
     /**
-     * @return string|null
-     *
      * @since   Kunena 4.0
      * @throws \Exception
      */
@@ -686,8 +666,6 @@ class KunenaAttachment extends KunenaDatabaseObject
     }
 
     /**
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 4.0
      */
@@ -698,8 +676,6 @@ class KunenaAttachment extends KunenaDatabaseObject
 
     /**
      * Get author of the KunenaAttachment.
-     *
-     * @return  KunenaUser
      *
      * @throws  Exception
      * @since   Kunena 4.0
@@ -714,8 +690,6 @@ class KunenaAttachment extends KunenaDatabaseObject
      *
      * NOTE: Returns message object even if there isn't one. Please call $message->exists() to check if it exists.
      *
-     * @return  KunenaMessage
-     *
      * @throws  Exception
      * @since   Kunena 4.0
      */
@@ -727,8 +701,6 @@ class KunenaAttachment extends KunenaDatabaseObject
     /**
      * @param   string    $key    key
      * @param   int|null  $catid  catid
-     *
-     * @return bool
      *
      * @throws \Exception
      * @since   Kunena 4.0
@@ -936,8 +908,6 @@ class KunenaAttachment extends KunenaDatabaseObject
      * @param   bool            $unlink     Whether to delete the original file or not.
      * @param   bool            $overwrite  If not allowed, throw exception if the file exists.
      *
-     * @return  boolean
-     *
      * @throws Exception
      * @since   Kunena 4.0
      */
@@ -1013,8 +983,6 @@ class KunenaAttachment extends KunenaDatabaseObject
      * Remove the BBCode [attachment=attachmentID][/attachment] from text message
      *
      * @param   string|null  $editor_text  editor text
-     *
-     * @return string
      *
      * @since   Kunena 6.0
      */
@@ -1262,8 +1230,6 @@ class KunenaAttachment extends KunenaDatabaseObject
      *
      * @param   KunenaUser  $user  The user.
      *
-     * @return  boolean
-     *
      * @throws  Exception
      * @since   Kunena 7.1
      */
@@ -1290,8 +1256,6 @@ class KunenaAttachment extends KunenaDatabaseObject
      * Is this upload, which waits for its message, of the user? Every guest has the user id 0: the session knows the uploads of a guest.
      *
      * @param   KunenaUser  $user  user
-     *
-     * @return  boolean
      *
      * @throws  Exception
      * @since   Kunena 7.1

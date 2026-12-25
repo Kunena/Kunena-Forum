@@ -38,8 +38,6 @@ class KunenaBeforeModifySocialsEvent extends GenericEvent implements ResultAware
      *
      * @param   array  $value  The value to set
      *
-     * @return  array
-     *
      * @since  7.1.0
      */
     protected function onSetSocials(array $value): array
@@ -49,8 +47,6 @@ class KunenaBeforeModifySocialsEvent extends GenericEvent implements ResultAware
     
     /**
      * Getter for the socials argument.
-     *
-     * @return  array
      *
      * @since  7.1.0
      */

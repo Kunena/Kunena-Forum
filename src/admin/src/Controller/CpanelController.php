@@ -141,8 +141,6 @@ class CpanelController extends FormController
      * @param   bool  $cachable   cachable
      * @param   bool  $urlparams  url params
      *
-     * @return void
-     *
      * @since   Kunena 2.0.0-BETA2
      * @throws \Exception
      */

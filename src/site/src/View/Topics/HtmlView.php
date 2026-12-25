@@ -446,8 +446,6 @@ class HtmlView extends KunenaView
 
     /**
      * @param   int  $categoryId  Category id
-     *
-     * @return  string
      */
     protected function getCurrentUserTypeByCategory(int $categoryId): string
     {
@@ -460,8 +458,6 @@ class HtmlView extends KunenaView
 
     /**
      * @param   int  $userId  User id
-     *
-     * @return  string
      *
      * @throws  Exception
      */
@@ -476,8 +472,6 @@ class HtmlView extends KunenaView
 
     /**
      * @param   KunenaCategory  $category  Category object
-     *
-     * @return  string
      */
     protected function getCategoryBreadcrumb(KunenaCategory $category): string
     {

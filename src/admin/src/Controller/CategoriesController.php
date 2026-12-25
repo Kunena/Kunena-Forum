@@ -66,7 +66,6 @@ class CategoriesController extends KunenaController
     /**
      * Lock
      *
-     * @return  void
      * @throws  Exception
      * @throws  null
      * @since   Kunena 2.0.0-BETA2
@@ -86,8 +85,6 @@ class CategoriesController extends KunenaController
      * @param   array   $cid       id
      * @param   string  $variable  variable
      * @param   string  $value     value
-     *
-     * @return  void
      *
      * @throws null
      * @throws Exception
@@ -166,8 +163,6 @@ class CategoriesController extends KunenaController
     /**
      * Unlock
      *
-     * @return  void
-     *
      * @throws  null
      * @throws  Exception
      * @since   Kunena 2.0.0-BETA2
@@ -183,8 +178,6 @@ class CategoriesController extends KunenaController
 
     /**
      * Review
-     *
-     * @return  void
      *
      * @throws  null
      * @throws  Exception
@@ -202,8 +195,6 @@ class CategoriesController extends KunenaController
     /**
      * Unreview
      *
-     * @return  void
-     *
      * @throws  null
      * @throws  Exception
      * @since   Kunena 2.0.0-BETA2
@@ -219,8 +210,6 @@ class CategoriesController extends KunenaController
 
     /**
      * Allow Anonymous
-     *
-     * @return  void
      *
      * @throws  null
      * @throws  Exception
@@ -239,8 +228,6 @@ class CategoriesController extends KunenaController
     /**
      * Deny Anonymous
      *
-     * @return  void
-     *
      * @throws  null
      * @throws  Exception
      * @since   Kunena 2.0.0-BETA2
@@ -257,8 +244,6 @@ class CategoriesController extends KunenaController
 
     /**
      * Allow Polls
-     *
-     * @return  void
      *
      * @throws  null
      * @throws  Exception
@@ -277,8 +262,6 @@ class CategoriesController extends KunenaController
     /**
      * Deny Polls
      *
-     * @return  void
-     *
      * @throws  null
      * @throws  Exception
      * @since   Kunena 2.0.0-BETA2
@@ -296,8 +279,6 @@ class CategoriesController extends KunenaController
     /**
      * Publish
      *
-     * @return  void
-     *
      * @throws  null
      * @throws  Exception
      * @since   Kunena 2.0.0-BETA2
@@ -313,8 +294,6 @@ class CategoriesController extends KunenaController
 
     /**
      * Unpublish
-     *
-     * @return  void
      *
      * @throws  null
      * @throws  Exception
@@ -572,8 +551,6 @@ class CategoriesController extends KunenaController
     /**
      * Method to save the submitted ordering values for records via AJAX.
      *
-     * @return  void
-     *
      * @throws  null
      * @throws  Exception
      * @since   Kunena 3.0
@@ -633,8 +610,6 @@ class CategoriesController extends KunenaController
     /**
      * Order Up
      *
-     * @return  void
-     *
      * @throws  Exception
      * @throws  null
      * @since   Kunena 3.0
@@ -653,8 +628,6 @@ class CategoriesController extends KunenaController
      *
      * @param   integer  $id         id
      * @param   integer  $direction  direction
-     *
-     * @return  void
      *
      * @throws null
      * @since   Kunena 3.0
@@ -699,8 +672,6 @@ class CategoriesController extends KunenaController
     /**
      * Order Down
      *
-     * @return  void
-     *
      * @throws  Exception
      * @throws  null
      * @since   Kunena 3.0
@@ -716,8 +687,6 @@ class CategoriesController extends KunenaController
 
     /**
      * Method to archive one or multiples categories
-     *
-     * @return  void
      *
      * @throws  Exception
      * @throws  null
@@ -736,8 +705,6 @@ class CategoriesController extends KunenaController
     /**
      * Method to put in trash one or multiple categories
      *
-     * @return  void
-     *
      * @throws  null
      * @throws  Exception
      * @since   Kunena 4.0
@@ -754,8 +721,6 @@ class CategoriesController extends KunenaController
 
     /**
      * Method to do batch process on selected categories, to move or copy them.
-     *
-     * @return bool
      *
      * @since   Kunena 5.1.0
      * @throws \Exception

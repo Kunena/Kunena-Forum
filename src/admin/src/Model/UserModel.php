@@ -49,8 +49,6 @@ class UserModel extends KunenaModel
     }
 
     /**
-     * @return array
-     *
      * @since   Kunena 6.0
      * @throws \Exception
      */
@@ -100,8 +98,6 @@ class UserModel extends KunenaModel
     }
 
     /**
-     * @return array
-     *
      * @throws \Exception
      * @since   Kunena 6.0
      */
@@ -190,8 +186,6 @@ class UserModel extends KunenaModel
     }
 
     /**
-     * @return  KunenaUser
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -203,8 +197,6 @@ class UserModel extends KunenaModel
     }
 
     /**
-     * @return string
-     *
      * @throws \Exception
      * @since   Kunena 6.0
      */
@@ -289,8 +281,6 @@ class UserModel extends KunenaModel
      *
      * @param   null  $ordering   ordering
      * @param   null  $direction  direction
-     *
-     * @return  void
      *
      * @throws Exception
      * @since   Kunena 6.0

@@ -46,11 +46,10 @@ class KunenaProfileKunena extends KunenaProfile
 
     /**
      * Function to get User List URL
-     * 
+     *
      * @param   string  $action  action
      * @param   bool    $xhtml   xhtml
      *
-     * @return  string|false
      * @since   Kunena 5.0
      */
     public function getUserListURL(string $action = '', bool $xhtml = \true): string|false
@@ -67,10 +66,9 @@ class KunenaProfileKunena extends KunenaProfile
 
     /**
      * Function to get Top Hits
-     * 
+     *
      * @param   int  $limit  limit
      *
-     * @return  array
      * @since   Kunena 6.0
      * @throws  \Exception
      */
@@ -104,11 +102,9 @@ class KunenaProfileKunena extends KunenaProfile
 
     /**
      * Function to get the User Profile
-     * 
+     *
      * @param   KunenaLayout  $view    view
      * @param   Registry      $params  params
-     *
-     * @return  string
      *
      * @since   Kunena 5.0
      */
@@ -119,11 +115,10 @@ class KunenaProfileKunena extends KunenaProfile
 
     /**
      * Function to get User Profile Edit URL
-     * 
+     *
      * @param   int   $userid  userid
      * @param   bool  $xhtml   xhtml
      *
-     * @return  string|false
      * @since   Kunena 5.0
      */
     public function getEditProfileURL(int $userid, bool $xhtml = true): string|false
@@ -135,13 +130,12 @@ class KunenaProfileKunena extends KunenaProfile
 
     /**
      * Function to get User Profile URL
-     * 
+     *
      * @param   int     $userid     userid
      * @param   string  $task       task
      * @param   bool    $xhtml      xhtml
      * @param   string  $avatarTab  avatarTab
      *
-     * @return  string|false
      * @since   Kunena 5.0
      * @throws  \Exception
      */
@@ -181,7 +175,6 @@ class KunenaProfileKunena extends KunenaProfile
      * @param   string      $visitorname  name
      * @param   bool        $escape       escape
      *
-     * @return  string
      * @since   Kunena 5.2
      * @throws  \Exception
      * @see     KunenaProfile::getProfileName()

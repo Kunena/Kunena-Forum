@@ -61,7 +61,6 @@ class Easysocial extends CMSPlugin implements SubscriberInterface, DatabaseAware
      *  - The method name to call (priority defaults to 0)
      *  - An array composed of the method name to call and the priority
      *
-     * @return  array
      * @since   Kunena 7.0.0
      */
     public static function getSubscribedEvents(): array
@@ -88,8 +87,6 @@ class Easysocial extends CMSPlugin implements SubscriberInterface, DatabaseAware
 
     /**
      * plgKunenaEasysocial constructor.
-     *
-     * @param  array $config
      */
     public function __construct(array $config = [])
     {
@@ -108,6 +105,10 @@ class Easysocial extends CMSPlugin implements SubscriberInterface, DatabaseAware
         return true;
     }
 
+    /**
+     * @param   \Joomla\Event\DispatcherInterface  $subject  dispatcher
+     * @param   array                              $config   config
+     */
     public function initEasySocial(&$subject, $config)
     {        
         // Do not load if Easyblog is not installed
@@ -122,10 +123,9 @@ class Easysocial extends CMSPlugin implements SubscriberInterface, DatabaseAware
 
     /**
      * Get Kunena login integration object.
-     * 
+     *
      * @param   KunenaGetLoginEvent  $event  The event instance
-     * 
-     * @return  void
+     *
      * @since   Kunena 5.0
      */
     public function onKunenaGetLogin(KunenaGetLoginEvent $event): void
@@ -143,10 +143,9 @@ class Easysocial extends CMSPlugin implements SubscriberInterface, DatabaseAware
 
     /**
      * Get Kunena avatar integration object.
-     * 
+     *
      * @param   KunenaGetAvatarEvent  $event  The event instance
      *
-     * @return  void
      * @since   Kunena 5.0
      */
     public function onKunenaGetAvatar(KunenaGetAvatarEvent $event): void
@@ -213,8 +212,6 @@ class Easysocial extends CMSPlugin implements SubscriberInterface, DatabaseAware
      * Get Kunena activity stream integration object.
      *
      * @param   KunenaGetActivityEvent  $event  The event instance
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */

@@ -36,8 +36,6 @@ abstract class KunenaSearchHiddenText
      * @param   boolean  $isGlobalModerator  The visitor is an administrator or a global moderator (they may read [confidential]).
      * @param   integer  $userId             The id of the visitor; the author may read [confidential] of their own messages.
      *
-     * @return  string
-     *
      * @since   Kunena 7.1
      */
     public static function searchableCondition(bool $isMember, bool $isGlobalModerator, int $userId): string
@@ -65,8 +63,6 @@ abstract class KunenaSearchHiddenText
      * @param   boolean  $negated    The word is to be left out ("-word").
      * @param   string   $searchable The result of searchableCondition().
      * @param   string   $text       The SQL expression of the text which is searched.
-     *
-     * @return  string
      *
      * @since   Kunena 7.1
      */

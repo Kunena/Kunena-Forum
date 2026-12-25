@@ -77,8 +77,6 @@ class plgKunenaKunenaInstallerScript extends InstallerScript
     }
 
     /**
-     * @param $pluginName
-     *
      * @return boolean|false
      * @since  version
      */

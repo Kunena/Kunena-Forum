@@ -139,7 +139,6 @@ class CategoriesModel extends KunenaModel
     }
 
     /**
-     * @return  Pagination
      * @since   Kunena 6.0
      */
     public function getAdminNavigation(): Pagination
@@ -327,12 +326,9 @@ class CategoriesModel extends KunenaModel
 
     /**
      * Save the new order of categories choosed by user in the table TableKunenaCategories
-     * 
-     * @param   TableKunenaCategories $tableObject
+     *
      * @param   null                  $pks    pks
      * @param   null                  $order  order
-     *
-     * @return  boolean
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -390,8 +386,6 @@ class CategoriesModel extends KunenaModel
 
     /**
      * @param   \Joomla\CMS\Table\Table  $table  table
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      */

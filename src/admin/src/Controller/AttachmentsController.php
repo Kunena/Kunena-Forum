@@ -53,8 +53,6 @@ class AttachmentsController extends FormController
     /**
      * Delete
      *
-     * @return  void
-     *
      * @throws  Exception
      * @throws  null
      * @since   Kunena 2.0

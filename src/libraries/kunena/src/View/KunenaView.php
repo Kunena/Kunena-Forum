@@ -318,8 +318,6 @@ class KunenaView extends HtmlView
      *
      * @param   integer  $status  503 when the board is offline, 403 when it is for registered users only.
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 7.1
      */
@@ -339,8 +337,6 @@ class KunenaView extends HtmlView
     /**
      * @param   array  $messages  messages
      * @param   int    $code      code
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -387,8 +383,6 @@ class KunenaView extends HtmlView
      *
      * @param   string  $title  Show the title on the browser
      *
-     * @return  void
-     *
      * @throws Exception
      * @since   Kunena 6.0
      */
@@ -421,8 +415,6 @@ class KunenaView extends HtmlView
     /**
      * @param   array  $errors  errors
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -439,8 +431,6 @@ class KunenaView extends HtmlView
     /**
      * @param   mixed  $position  position
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -451,8 +441,6 @@ class KunenaView extends HtmlView
 
     /**
      * @param   mixed  $position  position
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -475,8 +463,6 @@ class KunenaView extends HtmlView
 
     /**
      * @param   mixed  $position  position
-     *
-     * @return  integer
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -515,8 +501,6 @@ class KunenaView extends HtmlView
      * @param   string  $layout      layout
      * @param   string  $tpl         tmpl
      * @param   array   $hmvcParams  params
-     *
-     * @return  void
      *
      * @throws LogicException
      * @throws Exception
@@ -721,8 +705,6 @@ class KunenaView extends HtmlView
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function getTemplateMD5(): string

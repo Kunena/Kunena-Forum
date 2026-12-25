@@ -87,8 +87,6 @@ class KunenaSessions extends KunenaTable
      * @param   null  $oid    oid
      * @param   bool  $reset  reset
      *
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -103,8 +101,6 @@ class KunenaSessions extends KunenaTable
     }
 
     /**
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception

@@ -72,8 +72,6 @@ abstract class KunenaRateHelper
      *
      * @param   integer  $id  id
      *
-     * @return  float
-     *
      * @since   Kunena 6.0
      */
     public static function getSelected(int $id): float
@@ -97,8 +95,6 @@ abstract class KunenaRateHelper
      *
      * @param   integer  $id  id
      *
-     * @return  float
-     *
      * @since   Kunena 6.0
      */
     public static function getCount(int $id): float
@@ -118,8 +114,6 @@ abstract class KunenaRateHelper
      *
      * @param   integer  $id      id
      * @param   integer  $userid  userid
-     *
-     * @return  int
      *
      * @since   Kunena 6.0
      */

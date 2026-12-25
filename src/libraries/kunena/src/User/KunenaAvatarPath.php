@@ -46,8 +46,6 @@ abstract class KunenaAvatarPath
      *
      * @param   mixed  $avatar  The value of the avatar.
      *
-     * @return  boolean
-     *
      * @since   Kunena 7.1
      */
     public static function isValid($avatar): bool
@@ -59,8 +57,6 @@ abstract class KunenaAvatarPath
      * Is this the picture which a user has uploaded (users/avatar<userid>.<ext>).
      *
      * @param   mixed  $avatar  The value of the avatar.
-     *
-     * @return  boolean
      *
      * @since   Kunena 7.1
      */
@@ -74,8 +70,6 @@ abstract class KunenaAvatarPath
      * Is this the picture of the avatar gallery.
      *
      * @param   mixed  $avatar  The value of the avatar.
-     *
-     * @return  boolean
      *
      * @since   Kunena 7.1
      */
@@ -92,8 +86,6 @@ abstract class KunenaAvatarPath
      * @param   mixed    $avatar  The value of the avatar.
      * @param   integer  $userid  The id of the user.
      *
-     * @return  boolean
-     *
      * @since   Kunena 7.1
      */
     public static function isUploadOf($avatar, int $userid): bool
@@ -107,8 +99,6 @@ abstract class KunenaAvatarPath
      *
      * @param   string  $baseDir  The folder with the avatars.
      * @param   mixed   $avatar   The value of the avatar.
-     *
-     * @return  string|null
      *
      * @since   Kunena 7.1
      */
@@ -141,8 +131,6 @@ abstract class KunenaAvatarPath
      * A plain string without characters that have no place in a path.
      *
      * @param   mixed  $value  The value.
-     *
-     * @return  boolean
      *
      * @since   Kunena 7.1
      */

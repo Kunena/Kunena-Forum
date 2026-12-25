@@ -26,8 +26,6 @@ use Kunena\Forum\Libraries\Login\KunenaLoginAbstract;
 class KunenaLoginCommunity extends KunenaLoginAbstract
 {
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function getLoginURL(): string
@@ -36,8 +34,6 @@ class KunenaLoginCommunity extends KunenaLoginAbstract
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function getLogoutURL(): string

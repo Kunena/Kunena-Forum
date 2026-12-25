@@ -205,8 +205,6 @@ abstract class KunenaTableObject
      *
      * @param   bool  $sqlFetch  True only if properties were assigned before constructor was called.
      *
-     * @return  void
-     *
      * @since   Kunena 4.0
      */
     protected function initialise($sqlFetch = false): void
@@ -281,8 +279,6 @@ abstract class KunenaTableObject
      * @param   array|string  $fields  fields
      * @param   bool          $throw   throw
      *
-     * @return  array
-     *
      * @since   Kunena 4.0
      */
     protected function getKeyValues($fields = null, $throw = true): array
@@ -349,8 +345,6 @@ abstract class KunenaTableObject
      *
      * If you want to reset other properties, you need to override the function.
      *
-     * @return  KunenaTableObject
-     *
      * @since   Kunena 4.0
      */
     public function reset(): KunenaTableObject
@@ -373,8 +367,6 @@ abstract class KunenaTableObject
      *
      * @param   mixed  $src     An associative array or object to bind to the Joomla\CMS\Table\Table instance.
      * @param   mixed  $ignore  An optional array or space separated list of properties to ignore while binding.
-     *
-     * @return  KunenaTableObject
      *
      * @since   Kunena 4.0
      *
@@ -467,8 +459,6 @@ abstract class KunenaTableObject
      *
      * @param   int|array  $keys  An optional primary key value to load the object by, or an array of fields to match.
      *
-     * @return  KunenaDatabaseObject
-     *
      * @since   Kunena 4.0
      *
      * @throw   RuntimeException
@@ -511,8 +501,6 @@ abstract class KunenaTableObject
      * Returns all keys and their values as an array.
      *
      * @param   array|string  $fields  fields
-     *
-     * @return  array
      *
      * @since   Kunena 4.0
      *
@@ -561,8 +549,6 @@ abstract class KunenaTableObject
     /**
      * For internal use only.
      *
-     * @return array|null
-     *
      * @since   Kunena 6.0
      */
     public static function &getInstances(): ?array
@@ -574,8 +560,6 @@ abstract class KunenaTableObject
      * Removes all or selected instances from the object cache.
      *
      * @param   null|int|array  $ids  ids
-     *
-     * @return  void
      *
      * @since   Kunena 4.0
      */
@@ -617,8 +601,6 @@ abstract class KunenaTableObject
      *
      * @param   QueryInterface  $query  query
      *
-     * @return  array
-     *
      * @since   Kunena 6.0
      */
     public static function &loadInstances(QueryInterface $query): array
@@ -635,8 +617,6 @@ abstract class KunenaTableObject
     }
 
     /**
-     * @return string
-     *
      * @since   Kunena 6.0
      */
     public function getId(): string
@@ -738,8 +718,6 @@ abstract class KunenaTableObject
 
     /**
      * @param   bool  $updateNulls  update
-     *
-     * @return  boolean
      *
      * @since   Kunena 6.0
      */

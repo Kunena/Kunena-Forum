@@ -258,14 +258,8 @@ class KunenaConfig
      */
     private const COMPONENT = 'com_kunena';
 
-    /**
-     * @var KunenaConfig|null
-     */
     private static ?KunenaConfig $instance = \null;
 
-    /**
-     * @var array
-     */
     private array $config = [];
 
     /**
@@ -358,7 +352,6 @@ class KunenaConfig
      *
      * @param   string $key The key requested (e.g., 'name' for $class->name)
      * @param   mixed $value The value to set
-     * @return  void
      * @since   7.0.0
      */
     public function __set(string $key, mixed $value): void
@@ -375,8 +368,7 @@ class KunenaConfig
 
     /**
      * Get an instance of KunenaConfig
-     * 
-     * @return  ?KunenaConfig
+     *
      * @since   7.0.0
      */
     public static function getInstance(): ?KunenaConfig
@@ -393,8 +385,7 @@ class KunenaConfig
 
     /**
      * Function to build the configuration values with default values from config.xml
-     * 
-     * @return  array
+     *
      * @since   7.0.0
      */
     private static function buildConfig(): array
@@ -411,9 +402,8 @@ class KunenaConfig
     }
 
     /**
-     * Function to build the configuration values with default values from config.xml and fill it with values 
+     * Function to build the configuration values with default values from config.xml and fill it with values
      *
-     * @return  array
      * @since   7.0.2
      */
     public function getConfigReport(): array
@@ -423,8 +413,7 @@ class KunenaConfig
 
     /**
      * Function to get the cached (or create when not existing) configuration settings
-     * 
-     * @return  array
+     *
      * @since   7.0.0
      */
     private static function getCachedConfig(): array
@@ -442,10 +431,9 @@ class KunenaConfig
 
     /**
      * Function to store the configuration settings in to Joomla configured cache
-     * 
+     *
      * @param   array  $config  The config object to store.
      *
-     * @return  void
      * @since   7.0.0
      */
     private static function storeCachedConfig(array $config): void
@@ -457,8 +445,7 @@ class KunenaConfig
 
     /**
      * Function to get the Configuration cache Controller
-     * 
-     * @return  CacheController
+     *
      * @since   7.0.0
      */
     private static function getConfigCacheController(): CacheController
@@ -536,7 +523,6 @@ class KunenaConfig
     /**
      * Print all properties on screen to create a docblock property list we can use in this class
      *
-     * @return  never
      * @since   7.0.0
      */
     public static function getIdeProperties(): never
@@ -597,7 +583,6 @@ class KunenaConfig
     /**
      * Function to save a key value in the component configuration
      *
-     * @return  boolean
      * @since   7.0.0
      */
     public function save(): bool
@@ -632,8 +617,7 @@ class KunenaConfig
 
     /**
      * Function to clear the local cached $config variable
-     * 
-     * @return  void
+     *
      * @since   7.0.0
      */
     public function reset(): void

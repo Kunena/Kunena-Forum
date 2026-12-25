@@ -102,8 +102,6 @@ class KunenaModel extends BaseDatabaseModel
      * @param   array  $params    params
      * @param   bool   $embedded  embedded
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function initialize($params = [], $embedded = true): void
@@ -122,8 +120,6 @@ class KunenaModel extends BaseDatabaseModel
     }
 
     /**
-     * @return  integer
-     *
      * @since   Kunena 6.0
      */
     public function getItemid(): int

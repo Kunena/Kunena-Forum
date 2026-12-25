@@ -78,8 +78,6 @@ class HtmlView extends BaseHtmlView
     private $dir;
 
     /**
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -90,8 +88,6 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function setToolBarAdd(): void
@@ -131,8 +127,6 @@ class HtmlView extends BaseHtmlView
     /**
      * Add the page title and toolbar.
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function addToolbar(): void
@@ -161,8 +155,6 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -192,8 +184,6 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function setToolBarEdit(): void
@@ -214,8 +204,6 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -232,8 +220,6 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function setToolBarEditCss(): void

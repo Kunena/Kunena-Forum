@@ -492,8 +492,6 @@ class KunenaUser
      *                                 automatically.
      * @param   bool      $reload      Reload user from database.
      *
-     * @return  KunenaUser
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -507,8 +505,6 @@ class KunenaUser
      *
      * @param   string           $action  action
      * @param   KunenaUser|null  $user    user
-     *
-     * @return  boolean
      *
      * @throws Exception
      * @since   Kunena 4.0
@@ -599,8 +595,6 @@ class KunenaUser
     /**
      * @param   null|bool  $exists  exists
      *
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     public function exists($exists = null): bool
@@ -617,8 +611,6 @@ class KunenaUser
     /**
      * Is the user me?
      *
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     public function isMyself(): bool
@@ -632,8 +624,6 @@ class KunenaUser
      * If no category is given or it doesn't exist, check will be done against global administrator permissions.
      *
      * @param   KunenaCategory|null  $category  category
-     *
-     * @return  boolean
      *
      * @throws Exception
      * @since   Kunena 6.0
@@ -650,8 +640,6 @@ class KunenaUser
      *
      * @param   KunenaCategory|null  $category  category
      *
-     * @return  boolean
-     *
      * @throws Exception
      * @since   Kunena 6.0
      */
@@ -666,7 +654,6 @@ class KunenaUser
      * @param   string  $visitorname  visitor name
      * @param   bool    $escape       escape
      *
-     * @return string
      * @throws Exception
      * @since Kunena 1.6
      */
@@ -695,8 +682,6 @@ class KunenaUser
     /**
      * @param   mixed  $data    data
      * @param   array  $ignore  ignore
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
@@ -735,8 +720,6 @@ class KunenaUser
     }
 
     /**
-     * @return  integer
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -746,8 +729,6 @@ class KunenaUser
     }
 
     /**
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -757,8 +738,6 @@ class KunenaUser
     }
 
     /**
-     * @return array|null
-     *
      * @since   Kunena 6.0
      * @throws \Exception
      */
@@ -772,8 +751,6 @@ class KunenaUser
     }
 
     /**
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -797,8 +774,6 @@ class KunenaUser
      * @param   string|int  $sizex   sizex
      * @param   int         $sizey   sizey
      * @param   string      $online  online
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -845,8 +820,6 @@ class KunenaUser
     /**
      * @param   string|int  $sizex  sizex
      * @param   int         $sizey  sizey
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -970,8 +943,6 @@ class KunenaUser
     /**
      * Return registration date.
      *
-     * @return  KunenaDate
-     *
      * @since   Kunena 6.0
      */
     public function getRegisterDate(): KunenaDate
@@ -981,8 +952,6 @@ class KunenaUser
 
     /**
      * Return last visit date.
-     *
-     * @return  KunenaDate
      *
      * @since   Kunena 6.0
      */
@@ -999,8 +968,6 @@ class KunenaUser
 
     /**
      * @param   string  $layout  layout
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -1140,8 +1107,6 @@ class KunenaUser
     /**
      * Get the URL to private messages
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -1154,8 +1119,6 @@ class KunenaUser
 
     /**
      * Get the label for URL to private messages
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -1320,8 +1283,6 @@ class KunenaUser
     /**
      * @param   string  $var  var
      *
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function escape(string $var): string
@@ -1377,8 +1338,6 @@ class KunenaUser
 
     /**
      * Check if user can see karma.
-     *
-     * @return  boolean
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -1664,8 +1623,6 @@ class KunenaUser
      * @param   int   $catid  Category id or 0 for global.
      * @param   bool  $code   True if we want to return the code, otherwise return translation key.
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -1715,8 +1672,6 @@ class KunenaUser
     }
 
     /**
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     public function isBlocked(): bool
@@ -1757,8 +1712,6 @@ class KunenaUser
     /**
      * @param   integer  $userid  userid
      *
-     * @return string
-     *
      * @since   Kunena 6.0
      */
     public function GetUserGroup(int $userid): string
@@ -1785,8 +1738,6 @@ class KunenaUser
      *
      * @param   object   $rank   Rank
      * @param   integer  $catid  Catid
-     *
-     * @return string
      *
      * @throws \Exception
      * @since   Kunena 6.0
@@ -1851,8 +1802,6 @@ class KunenaUser
     }
 
     /**
-     * @return  mixed
-     *
      * @since   Kunena 6.0
      */
     public function bannedDate(): bool
@@ -1866,8 +1815,6 @@ class KunenaUser
     /**
      * Whether this user has a birthdate which is visible in the profile.
      *
-     * @return bool
-     *
      * @since Kunena 7.1
      */
     public function hasBirthdate(): bool
@@ -1879,8 +1826,6 @@ class KunenaUser
 
     /**
      * Get the configured birthdate or age for display.
-     *
-     * @return string
      *
      * @throws Exception
      * @since Kunena 7.1
@@ -1918,8 +1863,6 @@ class KunenaUser
     /**
      * Get the label for the configured birthdate display.
      *
-     * @return string
-     *
      * @since Kunena 7.1
      */
     public function getBirthdateLabel(): string
@@ -1929,8 +1872,6 @@ class KunenaUser
 
     /**
      * @param   string  $name  name
-     *
-     * @return string
      *
      * @throws \Exception
      * @since   Kunena 6.0
@@ -2024,8 +1965,6 @@ class KunenaUser
      * @param   string       $class       class
      * @param   int          $catid       catid
      * @param   int          $avatarLink  avatar link
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -2199,7 +2138,7 @@ class KunenaUser
     /**
      * Method to check if the email symbol can be displayed depending on configuration and on user type
      *
-     * @param $profile
+     * @param   KunenaUser  $profile  user who owns the email
      *
      * @return boolean
      * @throws Exception

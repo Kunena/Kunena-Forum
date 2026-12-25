@@ -73,8 +73,6 @@ class UsersModel extends ListModel
      * @param   array    $data      data
      * @param   boolean  $loadData  load data
      *
-     * @return void
-     *
      * @since  Kunena 6.0
      */
     public function getForm($data = [], $loadData = true): void
@@ -143,8 +141,6 @@ class UsersModel extends ListModel
     /**
      * Method to get html list of Kunena categories
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 3.0
      */
@@ -209,8 +205,6 @@ class UsersModel extends ListModel
 
     /**
      * Build an SQL query to load the list data.
-     *
-     * @return  QueryInterface
      *
      * @since   Kunena 6.0
      */

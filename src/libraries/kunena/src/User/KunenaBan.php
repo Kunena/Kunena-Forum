@@ -52,79 +52,66 @@ use stdClass;
 class KunenaBan
 {
     /**
-     * @var int
      * @since   Kunena 6.0
      */
     public int $id = 0;
 
     /**
-     * @var int
      * @since   Kunena 6.0
      */
     public int $userid = 0;
 
     /**
-     * @var string
      * @since   Kunena 6.0
      */
     public string $ip = '';
 
     /**
-     * @var int
      * @since   Kunena 6.0
      */
     public int $blocked = 0;
 
     /**
-     * @var string
      * @since   Kunena 6.0
      */
     public string $expiration = '';
 
     /**
-     * @var int
      * @since   Kunena 6.0
      */
     public int $created_by = 0;
 
     /**
-     * @var string
      * @since   Kunena 6.0
      */
     public string $created_time = '';
 
     /**
-     * @var string
      * @since   Kunena 6.0
      */
     public string $reason_private = '';
 
     /**
-     * @var string
      * @since   Kunena 6.0
      */
     public string $reason_public = '';
 
     /**
-     * @var int
      * @since   Kunena 6.0
      */
     public int $modified_by = 0;
 
     /**
-     * @var string
      * @since   Kunena 6.0
      */
     public string $modified_time = '';
 
     /**
-     * @var array
      * @since   Kunena 6.0
      */
     public array $comments = [];
 
     /**
-     * @var array
      * @since   Kunena 6.0
      */
     public array $params = [];
@@ -286,8 +273,6 @@ class KunenaBan
     /**
      * @param   mixed  $data  data
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function bind($data): void
@@ -331,8 +316,6 @@ class KunenaBan
     /**
      * @param   KunenaBan  $instance  instance
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     private static function storeInstance(KunenaBan $instance): void
@@ -362,8 +345,6 @@ class KunenaBan
     /**
      * @param   int  $userid  userid
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     private static function cacheUserid($userid): void
@@ -374,8 +355,6 @@ class KunenaBan
     }
 
     /**
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     public function isEnabled(): bool
@@ -398,8 +377,6 @@ class KunenaBan
     }
 
     /**
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     public function isLifetime(): bool
@@ -469,8 +446,6 @@ class KunenaBan
      * @param   int  $start  start
      * @param   int  $limit  limit
      *
-     * @return  array
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -512,8 +487,6 @@ class KunenaBan
     /**
      * @param   int  $userid  userid
      *
-     * @return  array
-     *
      * @throws Exception
      * @since   Kunena 6.0
      */
@@ -553,8 +526,6 @@ class KunenaBan
     }
 
     /**
-     * @return  KunenaUser
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -564,8 +535,6 @@ class KunenaBan
     }
 
     /**
-     * @return  KunenaUser
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -575,8 +544,6 @@ class KunenaBan
     }
 
     /**
-     * @return  KunenaUser
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -588,8 +555,6 @@ class KunenaBan
     /**
      * Return ban creation date.
      *
-     * @return  KunenaDate
-     *
      * @since   Kunena 6.0
      */
     public function getCreationDate(): KunenaDate
@@ -599,8 +564,6 @@ class KunenaBan
 
     /**
      * Return ban expiration date.
-     *
-     * @return  KunenaDate
      *
      * @since   Kunena 6.0
      */
@@ -612,8 +575,6 @@ class KunenaBan
     /**
      * Return ban modification date.
      *
-     * @return  KunenaDate
-     *
      * @since   Kunena 6.0
      */
     public function getModificationDate(): KunenaDate
@@ -622,8 +583,6 @@ class KunenaBan
     }
 
     /**
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     public function exists(): bool
@@ -685,8 +644,6 @@ class KunenaBan
      * @param   null  $public   public
      * @param   null  $private  private
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function setReason($public = null, $private = null): void
@@ -720,7 +677,6 @@ class KunenaBan
      * @param   string  $reason_public   The public reason
      * @param   string  $comment         Set a comment for others moderators
      *
-     * @return void
      * @since Kunena 1.6
      */
     public function ban($userid = null, $ip = null, $banlevel = 0, $expiration = null, $reason_private = '', $reason_public = '', $comment = ''): void
@@ -740,8 +696,6 @@ class KunenaBan
     /**
      * @param   mixed   $expiration  expiration
      * @param   string  $comment     comment
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
@@ -772,8 +726,6 @@ class KunenaBan
     /**
      * @param   string  $comment  comment
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function addComment(string $comment): void
@@ -789,8 +741,6 @@ class KunenaBan
 
     /**
      * @param   string  $comment  comment
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
@@ -813,8 +763,6 @@ class KunenaBan
     /**
      * Was the ban, as it is stored now (before the save of the changes), a block which is in force? Then the forum blocked the
      * account of Joomla, and the end of the block unblocks it.
-     *
-     * @return  boolean
      *
      * @since   Kunena 7.1
      */
@@ -847,8 +795,6 @@ class KunenaBan
      * "blockedByForum" of the ban is 0 then). A ban without the note is of before it was kept: it counts as a block of the forum.
      *
      * @param   mixed  $params  The parameters of the ban (an array, or the JSON text of the table).
-     *
-     * @return  boolean
      *
      * @since   Kunena 7.1.4
      */
@@ -992,8 +938,6 @@ class KunenaBan
     }
 
     /**
-     * @return  boolean
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */

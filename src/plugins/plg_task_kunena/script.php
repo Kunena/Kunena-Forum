@@ -79,10 +79,7 @@ class plgTaskKunenaInstallerScript extends InstallerScript
 
     /**
      * Function to enable the plugin after installation
-     * 
-     * @param   string  $pluginName
      *
-     * @return  boolean
      * @since   7.0.0
      */
     public function enablePlugin(string $pluginName): bool
@@ -110,7 +107,6 @@ class plgTaskKunenaInstallerScript extends InstallerScript
     /**
      * Function to enable the purge trash task
      *
-     * @return  void
      * @since   7.1.0
      */
     private function addPurgeTrashTask(): void
@@ -150,8 +146,7 @@ class plgTaskKunenaInstallerScript extends InstallerScript
 
     /**
      * Function to enable the Remove Expired bans task
-     * 
-     * @return  void
+     *
      * @since   7.0.0
      */
     private function addRemoveExpiredBansTask(): void
@@ -192,7 +187,6 @@ class plgTaskKunenaInstallerScript extends InstallerScript
     /**
      * Function to enable the mails queue task
      *
-     * @return  void
      * @since   7.1.0
      */
     private function addMailsQueueTask(): void
@@ -233,7 +227,6 @@ class plgTaskKunenaInstallerScript extends InstallerScript
     /**
      * Function to enable the clean pending attachments task
      *
-     * @return  void
      * @since   7.1.0
      */
     private function addCleanPendingAttachmentsTask(): void
@@ -274,7 +267,6 @@ class plgTaskKunenaInstallerScript extends InstallerScript
     /**
      * Function to enable the unsubscribe inactive users task
      *
-     * @return  void
      * @since   7.1.0
      */
     private function addUnsubscribeInactiveUsersTask(): void

@@ -53,8 +53,6 @@ abstract class KunenaMentionSearch
      *
      * @param   mixed  $term  What the visitor has typed.
      *
-     * @return  string|null
-     *
      * @since   Kunena 7.1
      */
     public static function normaliseTerm($term): ?string

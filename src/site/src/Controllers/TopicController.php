@@ -264,6 +264,9 @@ class TopicController extends KunenaController
     /**
      * Set inline to 0 or 1 on the attachment object.
      *
+     * @param   KunenaAttachment|KunenaAttachment[]  $attachments  attachments
+     * @param   string                               $inline       0 or 1
+     *
      * @return void
      * @throws Exception
      * @since Kunena 5.1
@@ -333,6 +336,8 @@ class TopicController extends KunenaController
     /**
      * Check permissions.
      *
+     * @param   integer  $attachment_userid  owner of the attachment
+     *
      * @return void
      * @throws Exception
      * @since Kunena 5.1
@@ -382,8 +387,6 @@ class TopicController extends KunenaController
      *
      * @param   object  $topic   The topic of the poll.
      * @param   string  $action  poll.create, poll.edit or poll.delete.
-     *
-     * @return  boolean
      *
      * @throws  Exception
      * @since   Kunena 7.1
@@ -441,8 +444,6 @@ class TopicController extends KunenaController
      * must not match anything), everybody else needs to own it, or to be a moderator or an administrator.
      *
      * @param   mixed  $attachment_userid  The owner of the attachment, taken from the attachment itself.
-     *
-     * @return  boolean
      *
      * @throws  Exception
      * @since   Kunena 7.1
@@ -1390,7 +1391,7 @@ class TopicController extends KunenaController
     /**
      * Remove links in message content
      *
-     * @param $text
+     * @param   string  $text  message content
      *
      * @return array|string|string[]|null
      * @since Kunena 5.2.0

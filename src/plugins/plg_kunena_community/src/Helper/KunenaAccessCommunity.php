@@ -103,8 +103,6 @@ class KunenaAccessCommunity extends KunenaAccessAbstract
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -136,8 +134,6 @@ class KunenaAccessCommunity extends KunenaAccessAbstract
      *
      * @param   string|null       $accesstype  Access type.
      * @param   KunenaCategory    $category    Group id.
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      *
@@ -172,8 +168,6 @@ class KunenaAccessCommunity extends KunenaAccessAbstract
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      *
      * @throws  \Exception
@@ -288,8 +282,6 @@ class KunenaAccessCommunity extends KunenaAccessAbstract
      *
      * @param   mixed  $topic    Category or topic.
      * @param   array  $userids  list(allow, deny).
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      *

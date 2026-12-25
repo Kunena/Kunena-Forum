@@ -32,13 +32,11 @@ use Kunena\Forum\Libraries\User\KunenaUser;
 class KunenaProfile
 {
     /**
-     * @var     ?Registry
      * @since   Kunena 7.0
      */
     protected ?Registry $params = \null;
 
     /**
-     * @var     ?KunenaProfile
      * @since   Kunena 6.0
      */
     protected static ?KunenaProfile $instance = \null;
@@ -51,8 +49,7 @@ class KunenaProfile
 
     /**
      * Function to get the active KunenaProfle instance from the integration
-     * 
-     * @return  KunenaProfile
+     *
      * @throws  \Exception
      * @since   Kunena 6.0
      */
@@ -80,10 +77,9 @@ class KunenaProfile
 
     /**
      * Function to get Top Hits
-     * 
+     *
      * @param   int  $limit  limit
      *
-     * @return  array
      * @since   Kunena 6.0
      * @throws  \Exception
      */
@@ -98,10 +94,9 @@ class KunenaProfile
 
     /**
      * Function to get Top Hits
-     * 
+     *
      * @param   int  $limit  limit
      *
-     * @return  array
      * @since   Kunena 6.0
      */
     protected function getTopHitsArray(int $limit = 0): array
@@ -111,11 +106,10 @@ class KunenaProfile
 
     /**
      * Function to get Statistics URL
-     * 
+     *
      * @param   string  $action  action
      * @param   bool    $xhtml   xhtml
      *
-     * @return  string
      * @since   Kunena 5.0
      * @throws  \Exception
      */
@@ -133,11 +127,10 @@ class KunenaProfile
 
     /**
      * Function to get User List URL
-     * 
+     *
      * @param   string  $action  action
      * @param   bool    $xhtml   xhtml
      *
-     * @return  string|false
      * @since   Kunena 5.0
      */
     public function getUserListURL(string $action = '', bool $xhtml = \true): string|false
@@ -147,13 +140,12 @@ class KunenaProfile
 
     /**
      * Function to get User Profile URL
-     * 
+     *
      * @param   int     $userid     userid
      * @param   string  $task       task
      * @param   bool    $xhtml      xhtml
      * @param   string  $avatarTab  avatarTab
      *
-     * @return  string|false
      * @since   Kunena 5.0
      * @throws  \Exception
      */
@@ -164,11 +156,10 @@ class KunenaProfile
 
     /**
      * Function to get the User Profile
-     * 
+     *
      * @param   KunenaLayout  $view    view
      * @param   Registry      $params  params
      *
-     * @return  string
      * @since   Kunena 5.0
      */
     public function showProfile(KunenaLayout $view, Registry $params): string
@@ -183,7 +174,6 @@ class KunenaProfile
      * @param   string      $visitorname  Name of the visitor
      * @param   bool        $escape       In case of the escapement is done in the method
      *
-     * @return  string
      * @since   Kunena 7.0
      */
     public function getProfileName(KunenaUser $user, string $visitorname = '', bool $escape = true): string
@@ -193,11 +183,10 @@ class KunenaProfile
 
     /**
      * Function to get User Profile Edit URL
-     * 
+     *
      * @param   int   $userid  userid
      * @param   bool  $xhtml   xhtml
      *
-     * @return  string|false
      * @since   Kunena 5.0
      * @throws  \Exception
      */

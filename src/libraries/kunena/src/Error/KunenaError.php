@@ -61,8 +61,6 @@ abstract class KunenaError
     public static $format;
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -89,8 +87,6 @@ abstract class KunenaError
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public static function cleanup(): void
@@ -106,8 +102,6 @@ abstract class KunenaError
     /**
      * @param   string  $msg    msg
      * @param   string  $where  where
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      *
@@ -125,8 +119,6 @@ abstract class KunenaError
      * @param   string  $msg    msg
      * @param   string  $where  where
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -143,8 +135,6 @@ abstract class KunenaError
      * Return different error if it's an admin or a simple user
      *
      * @param   Exception| ExecutionFailureException  $exception  exception
-     *
-     * @return  void
      *
      * @since   Kunena 5.0
      *
@@ -175,8 +165,6 @@ abstract class KunenaError
      * @param   string  $errstr   error str
      * @param   string  $errfile  error file
      * @param   string  $errline  error line
-     *
-     * @return  boolean
      *
      * @since   Kunena 6.0
      */
@@ -234,8 +222,6 @@ abstract class KunenaError
 
     /**
      * @param   mixed  $debug  debug
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      *

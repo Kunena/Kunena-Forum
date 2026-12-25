@@ -87,8 +87,6 @@ class UserController extends KunenaController
      * @param   bool  $cachable   catchable
      * @param   bool  $urlparams  urlparams
      *
-     * @return \Joomla\CMS\MVC\Controller\BaseController
-     *
      * @since   Kunena 6.0
      * @throws \Exception
      */
@@ -935,7 +933,6 @@ class UserController extends KunenaController
     /**
      * Send a mail to the user when he is banned or unbanned
      *
-     * @param   KunenaUser   $user
      * @param   KunenaBan    $ban
      *
      * @return  boolean

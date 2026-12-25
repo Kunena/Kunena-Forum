@@ -64,8 +64,6 @@ class KunenaForumCategoryUserCest extends PHPUnit_Framework_TestCase
     /**
      * Test load()
      *
-     * @param   KunenaForumCategoryUser  $categoryuser
-     *
      * @return void
      * @throws Exception
      * @depends testCreate
@@ -82,8 +80,6 @@ class KunenaForumCategoryUserCest extends PHPUnit_Framework_TestCase
 
     /**
      * Test getInstance()
-     *
-     * @param   KunenaForumCategoryUser  $categoryuser
      *
      * @return KunenaForumCategoryUser
      * @throws Exception
@@ -102,8 +98,6 @@ class KunenaForumCategoryUserCest extends PHPUnit_Framework_TestCase
     /**
      * Test getCategory()
      *
-     * @param   KunenaForumCategoryUser  $categoryuser
-     *
      * @throws Exception
      * @depends testGetInstance
      */
@@ -116,8 +110,6 @@ class KunenaForumCategoryUserCest extends PHPUnit_Framework_TestCase
 
     /**
      * Test save()
-     *
-     * @param   KunenaForumCategoryUser  $categoryuser
      *
      * @throws Exception
      * @depends testGetInstance
@@ -136,8 +128,6 @@ class KunenaForumCategoryUserCest extends PHPUnit_Framework_TestCase
 
     /**
      * Test delete()
-     *
-     * @param   KunenaForumCategoryUser  $categoryuser
      *
      * @throws Exception
      * @depends testGetInstance

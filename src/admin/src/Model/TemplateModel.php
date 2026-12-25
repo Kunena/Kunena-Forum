@@ -37,8 +37,6 @@ class TemplateModel extends AdminModel
      *
      * @param   array  $data      data
      *
-     * @return object
-     *
      * @since   Kunena 6.0
      *
      * @throws \Exception

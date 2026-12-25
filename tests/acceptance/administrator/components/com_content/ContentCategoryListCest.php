@@ -22,9 +22,6 @@ class ContentCategoryListCest
     }
 
     /**
-     * @param   AcceptanceTester  $I
-     *
-     *
      * @since version
      */
     public function _before(AcceptanceTester $I)
@@ -33,10 +30,6 @@ class ContentCategoryListCest
     }
 
     /**
-     * @param   AcceptanceTester  $I
-     * @param                     $scenario
-     *
-     *
      * @since version
      * @throws Exception
      */

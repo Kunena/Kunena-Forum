@@ -52,37 +52,31 @@ class KunenaCategoryUser
     protected $_db = null;
 
     /**
-     * @var     int
      * @since   Kunena 6.0
      */
     public int $user_id = 0;
 
     /**
-     * @var     int
      * @since   Kunena 6.0
      */
     public int $category_id = 0;
 
     /**
-     * @var     int
      * @since   Kunena 6.0
      */
     public int $role = 0;
 
     /**
-     * @var     int
      * @since   Kunena 6.0
      */
     public int $allreadtime = 0;
 
     /**
-     * @var     int
      * @since   Kunena 6.0
      */
     public int $subscribed = 0;
 
     /**
-     * @var     string
      * @since   Kunena 6.0
      */
     public string $params = '';
@@ -148,8 +142,6 @@ class KunenaCategoryUser
      * @param   mixed     $user    user
      * @param   bool      $reload  reload
      *
-     * @return  KunenaCategoryUser
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -159,8 +151,6 @@ class KunenaCategoryUser
     }
 
     /**
-     * @return  KunenaCategory
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -172,8 +162,6 @@ class KunenaCategoryUser
     /**
      * @param   array  $data    data
      * @param   array  $ignore  ignore
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
@@ -252,8 +240,6 @@ class KunenaCategoryUser
      * @param   null|int  $categoryId  The category id to be loaded.
      * @param   mixed     $user        The user to be loaded.
      *
-     * @return  boolean
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -311,8 +297,6 @@ class KunenaCategoryUser
 
     /**
      * @param   null|bool  $exists  True/false will change the state of the object.
-     *
-     * @return  boolean
      *
      * @since   Kunena 6.0
      */

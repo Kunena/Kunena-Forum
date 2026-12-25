@@ -55,8 +55,6 @@ class KunenaIntegrationComprofiler
      * @param   string  $event   event
      * @param   array   $params  params
      *
-     * @return  void
-     *
      * @throws  \Exception
      * @since   Kunena 6.0
      */
@@ -70,8 +68,6 @@ class KunenaIntegrationComprofiler
     }
 
     /**
-     * @return  void
-     *
      * @throws  \Exception
      * @since   Kunena 6.0
      */

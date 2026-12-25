@@ -92,8 +92,6 @@ class KunenaPrivateMessageFinder extends KunenaFinder
     }
 
     /**
-     * @return \Kunena\Forum\Libraries\KunenaPrivate\KunenaPrivateMessage
-     *
      * @since   Kunena 6.0
      *
      * @throws \Exception
@@ -109,8 +107,6 @@ class KunenaPrivateMessageFinder extends KunenaFinder
     /**
      * Get private messages.
      *
-     * @return array
-     *
      * @throws \Exception
      * @since   Kunena 6.0
      */
@@ -121,8 +117,6 @@ class KunenaPrivateMessageFinder extends KunenaFinder
 
     /**
      * @param   array  $ids  ids
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      *

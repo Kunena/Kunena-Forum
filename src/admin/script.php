@@ -40,7 +40,6 @@ class Com_KunenaInstallerScript extends InstallerScript
     /**
      * The installed version when upgrading
      *
-     * @var    string
      * @since  7.0.0
      */
     protected string $installedVersion = '';
@@ -180,8 +179,7 @@ class Com_KunenaInstallerScript extends InstallerScript
 
     /**
      * Function to get the Component ID in the #__etensions table
-     * 
-     * @return integer
+     *
      * @since  7.0.0
      */
     private function getComponentId(): int

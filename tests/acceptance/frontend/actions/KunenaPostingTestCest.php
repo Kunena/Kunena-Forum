@@ -124,9 +124,6 @@ class KunenaPostingTestCest extends PHPUnit_Framework_TestCase
      * @dataProvider providerMovingTopicsToCategory
      * @depends      testPosting
      *
-     * @param $topic_id
-     * @param $target_id
-     *
      * @throws Exception
      */
     public function testMovingTopicsToCategory($topic_id, $target_id)
@@ -161,8 +158,6 @@ class KunenaPostingTestCest extends PHPUnit_Framework_TestCase
      * Move topics to another category
      * @dataProvider providerMovingTopicsToTopic
      * @depends      testMovingTopicsToCategory
-     * @param $topic_id
-     * @param $target_id
      * @throws Exception
      */
     public function testMovingTopicsToTopic($topic_id, $target_id)
@@ -200,9 +195,6 @@ class KunenaPostingTestCest extends PHPUnit_Framework_TestCase
     }
 
     /**
-     * @param $category
-     *
-     *
      * @since version
      */
     protected function checkCategory($category)
@@ -222,10 +214,6 @@ class KunenaPostingTestCest extends PHPUnit_Framework_TestCase
     }
 
     /**
-     * @param $topic
-     * @param $user
-     *
-     *
      * @since version
      * @throws Exception
      */
@@ -257,9 +245,6 @@ class KunenaPostingTestCest extends PHPUnit_Framework_TestCase
     }
 
     /**
-     * @param $user
-     *
-     *
      * @since version
      * @throws Exception
      */

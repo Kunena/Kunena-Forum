@@ -74,8 +74,6 @@ abstract class KunenaArticleVisibility
      *
      * @param   string|null  $date  The date.
      *
-     * @return  boolean
-     *
      * @since   Kunena 7.1
      */
     private static function hasDate(?string $date): bool

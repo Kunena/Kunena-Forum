@@ -35,8 +35,6 @@ abstract class KunenaHelper
      * @param   int     $userid  The User ID
      * @param   bool    $single  Get single item or multiple / all items
      *
-     * @return array
-     *
      * @since   6.1.0
      */
     public static function getUserItems(string $table, string $field, int $userid, bool $single = false): array
@@ -63,8 +61,6 @@ abstract class KunenaHelper
      * @param   array  $item      The item to process
      * @param   array  $excluded  The fields to exclude / remove
      * @param   array  $redacted  The fields to redact / replace values
-     *
-     * @return array
      *
      * @since   6.1.0
      */

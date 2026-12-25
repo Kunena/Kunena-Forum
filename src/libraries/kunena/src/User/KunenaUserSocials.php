@@ -237,6 +237,9 @@ class KunenaUserSocials
     protected $userid = 0;
 
     /**
+     * @param   integer  $userid    userid
+     * @param   boolean  $useCache  use the cache
+     *
      * @return  KunenaUserSocials|mixed
      *
      * @throws  Exception
@@ -289,8 +292,6 @@ class KunenaUserSocials
     /**
      * Load the socials values from database table.
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 6.4
      */
@@ -328,8 +329,6 @@ class KunenaUserSocials
      * Make sure every social entry is an object, even if the stored JSON is empty, lacks newer
      * networks, holds legacy plain string values or contains leftover keys.
      *
-     * @return  void
-     *
      * @since   Kunena 7.1
      */
     protected function normalize(): void
@@ -357,8 +356,6 @@ class KunenaUserSocials
     /**
      * @param   mixed  $properties  properties
      *
-     * @return  void
-     *
      * @since   Kunena 6.4
      */
     public function bind($properties): void
@@ -369,8 +366,6 @@ class KunenaUserSocials
     /**
      * Messages per page
      *
-     * @return  void
-     *
      * @since   Kunena 6.4
      */
     public function check(): void
@@ -379,8 +374,6 @@ class KunenaUserSocials
     }
 
     /**
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 6.4
      */
@@ -419,8 +412,6 @@ class KunenaUserSocials
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.4
      */
     public function reset(): void
@@ -431,8 +422,6 @@ class KunenaUserSocials
 
     /**
      * @param   string  $name  Name of the plugin
-     *
-     * @return  Registry
      *
      * @internal
      *
@@ -445,8 +434,6 @@ class KunenaUserSocials
 
     /**
      * Email set for the configuration
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 6.4
@@ -500,8 +487,6 @@ class KunenaUserSocials
     
     /**
      * Default JSON structure of the socials column
-     *
-     * @return  string
      *
      * @since   Kunena 7.1
      */
@@ -731,8 +716,6 @@ JSON;
      *
      * @param   string  $url  The address.
      *
-     * @return  boolean
-     *
      * @since   Kunena 7.1
      */
     public static function isSafeUrl(string $url): bool
@@ -752,8 +735,6 @@ JSON;
      *
      * @param   string  $template  The address of the network, like https://example.com/##VALUE##
      * @param   string  $value     What the user has entered (a name or an address).
-     *
-     * @return  string|null
      *
      * @since   Kunena 7.1
      */

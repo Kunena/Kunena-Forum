@@ -159,8 +159,6 @@ class KunenaPrivateMessage extends KunenaDatabaseObject
     }
 
     /**
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     public function check(): bool
@@ -189,8 +187,6 @@ class KunenaPrivateMessage extends KunenaDatabaseObject
      *
      * @see     KunenaDatabaseObject::delete()
      *
-     * @return  mixed
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -201,8 +197,6 @@ class KunenaPrivateMessage extends KunenaDatabaseObject
     }
 
     /**
-     * @return \Kunena\Forum\Libraries\Table\KunenaTableMap|null
-     *
      * @since   Kunena 6.0
      */
     public function attachments(): ?KunenaTableMap
@@ -216,8 +210,6 @@ class KunenaPrivateMessage extends KunenaDatabaseObject
     }
 
     /**
-     * @return \Kunena\Forum\Libraries\Table\KunenaTableMap|null
-     *
      * @since   Kunena 6.0
      */
     public function posts(): ?KunenaTableMap
@@ -231,8 +223,6 @@ class KunenaPrivateMessage extends KunenaDatabaseObject
     }
 
     /**
-     * @return \Kunena\Forum\Libraries\Table\KunenaTableMap|null
-     *
      * @since   Kunena 6.0
      */
     public function users(): ?KunenaTableMap

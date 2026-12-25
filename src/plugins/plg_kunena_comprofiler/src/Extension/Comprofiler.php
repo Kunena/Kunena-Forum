@@ -69,7 +69,6 @@ class Comprofiler extends CMSPlugin implements SubscriberInterface, DatabaseAwar
      *  - The method name to call (priority defaults to 0)
      *  - An array composed of the method name to call and the priority
      *
-     * @return  array
      * @since   Kunena 7.0.0
      */
     public static function getSubscribedEvents(): array
@@ -105,8 +104,6 @@ class Comprofiler extends CMSPlugin implements SubscriberInterface, DatabaseAwar
 
     /**
      * plgKunenaCommunity constructor.
-     *
-     * @param  array $config
      */
     public function __construct(array $config = [])
     {
@@ -154,8 +151,6 @@ class Comprofiler extends CMSPlugin implements SubscriberInterface, DatabaseAwar
     /**
      * @param   KunenaDisplayEvent  $event  The event instance
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -180,8 +175,6 @@ class Comprofiler extends CMSPlugin implements SubscriberInterface, DatabaseAwar
     /**
      * @param   KunenaPrepareEvent  $event  The event instance
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -204,10 +197,9 @@ class Comprofiler extends CMSPlugin implements SubscriberInterface, DatabaseAwar
 
     /**
      * Function to get the KunenaAccessControl for this integration
-     * 
+     *
      * @param   KunenaGetAccessControlEvent  $event  The event instance
      *
-     * @return  void
      * @since   Kunena 6.0
      */
     public function onKunenaGetAccessControl(KunenaGetAccessControlEvent $event): void
@@ -226,10 +218,9 @@ class Comprofiler extends CMSPlugin implements SubscriberInterface, DatabaseAwar
 
     /**
      * Function to get the KunenaLogin for this integration
-     * 
+     *
      * @param   KunenaGetLoginEvent  $event  The event instance
      *
-     * @return  void
      * @since   Kunena 6.0
      */
     public function onKunenaGetLogin(KunenaGetLoginEvent $event): void
@@ -247,10 +238,8 @@ class Comprofiler extends CMSPlugin implements SubscriberInterface, DatabaseAwar
 
     /**
      * Get Kunena avatar integration object.
-     * 
-     * @param   KunenaGetAvatarEvent  $event  The event instance
      *
-     * @return  void
+     * @param   KunenaGetAvatarEvent  $event  The event instance
      *
      * @since   Kunena 6.0
      */
@@ -270,10 +259,8 @@ class Comprofiler extends CMSPlugin implements SubscriberInterface, DatabaseAwar
 
     /**
      * Get Kunena profile integration object.
-     * 
-     * @param   KunenaGetProfileEvent  $event  The event instance
      *
-     * @return  void
+     * @param   KunenaGetProfileEvent  $event  The event instance
      *
      * @since   Kunena 6.0
      */
@@ -293,10 +280,9 @@ class Comprofiler extends CMSPlugin implements SubscriberInterface, DatabaseAwar
 
     /**
      * Get Kunena private message integration object.
-     * 
+     *
      * @param   KunenaGetPrivateEvent  $event The event  instance
      *
-     * @return  void
      * @since   Kunena 6.0
      */
     public function onKunenaGetPrivate(KunenaGetPrivateEvent $event): void
@@ -323,8 +309,6 @@ class Comprofiler extends CMSPlugin implements SubscriberInterface, DatabaseAwar
      * Get Kunena activity stream integration object.
      *
      * @param   KunenaGetActivityEvent  $event  The event instance
-     *
-     * @return void
      *
      * @since   Kunena 6.0
      */

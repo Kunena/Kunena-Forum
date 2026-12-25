@@ -70,6 +70,8 @@ class CpanelModel extends AdminModel
     /**
      * Set value of sample data flag
      *
+     * @param   integer  $value  value
+     *
      * @since   Kunena 7.1
      */
     function setSampleDataFlag($value = 1)

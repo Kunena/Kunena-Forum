@@ -39,8 +39,6 @@ final class KunenaGuestMedia
      *
      * @param   string  $text  The text (BBCode).
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 7.1.4
      */
@@ -82,8 +80,6 @@ final class KunenaGuestMedia
      * @param   KunenaAttachment|null  $attachment  The attachment, null when only its name is known.
      * @param   string                 $name        The name in the text: for a tag without a (known) attachment its extension counts.
      *
-     * @return  boolean
-     *
      * @since   Kunena 7.1.4
      */
     public static function hides(?KunenaAttachment $attachment, string $name = ''): bool
@@ -99,8 +95,6 @@ final class KunenaGuestMedia
      * @param   KunenaAttachment|null  $attachment  The attachment, null when only its name is known.
      * @param   string                 $name        The name in the text.
      *
-     * @return  boolean
-     *
      * @since   Kunena 7.1.4
      */
     public static function isImage(?KunenaAttachment $attachment, string $name = ''): bool
@@ -115,8 +109,6 @@ final class KunenaGuestMedia
      * @param   string  $text    The text.
      * @param   bool    $images  The images are hidden.
      * @param   bool    $files   The files are hidden.
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 7.1.4
@@ -191,8 +183,6 @@ final class KunenaGuestMedia
      * @param   string  $block  The block, from its opening tag with its closing tag.
      * @param   int     $value  The place behind the name in the opening tag.
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 7.1.4
      */
@@ -224,8 +214,6 @@ final class KunenaGuestMedia
      *
      * @param   string  $text   The text.
      * @param   int     $start  The place of the tag.
-     *
-     * @return  integer
      *
      * @since   Kunena 7.1.4
      */

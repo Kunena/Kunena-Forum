@@ -45,8 +45,6 @@ class KunenaProfileComprofiler extends KunenaProfile
      * @param   string  $event   event
      * @param   array  $params  params
      *
-     * @return  void
-     *
      * @throws  \Exception
      *
      * @since   Kunena 5.0
@@ -57,8 +55,6 @@ class KunenaProfileComprofiler extends KunenaProfile
     }
 
     /**
-     * @return  void
-     *
      * @throws  \Exception
      *
      * @since   Kunena 5.0
@@ -69,8 +65,6 @@ class KunenaProfileComprofiler extends KunenaProfile
     }
 
     /**
-     * @return  void
-     *
      * @throws  \Exception
      *
      * @since   Kunena 5.0
@@ -85,8 +79,6 @@ class KunenaProfileComprofiler extends KunenaProfile
      *
      * @param   string  $action  action
      * @param   bool    $xhtml   xhtml
-     *
-     * @return string
      *
      * @since   Kunena 5.0
      * @throws \Exception
@@ -113,7 +105,6 @@ class KunenaProfileComprofiler extends KunenaProfile
      * @param   bool    $xhtml      xhtml
      * @param   string  $avatarTab  avatarTab
      *
-     * @return  string|false
      * @since   Kunena 5.0
      * @throws  \Exception
      */
@@ -137,8 +128,6 @@ class KunenaProfileComprofiler extends KunenaProfile
     /**
      * @param   KunenaLayout  $view    view
      * @param   Registry      $params  params
-     *
-     * @return  string
      *
      * @since   Kunena 5.0
      */
@@ -164,8 +153,6 @@ class KunenaProfileComprofiler extends KunenaProfile
 
     /**
      * @param   int  $limit  limit
-     *
-     * @return  array
      *
      * @throws  \Exception
      *
@@ -196,8 +183,6 @@ class KunenaProfileComprofiler extends KunenaProfile
      * @param   int   $userid  userid
      * @param   bool  $xhtml   xhtml
      *
-     * @return  boolean
-     *
      * @since   Kunena 5.0
      */
     public function getEditProfileURL(int $userid, bool $xhtml = true): string
@@ -213,8 +198,6 @@ class KunenaProfileComprofiler extends KunenaProfile
      * @param   KunenaUser  $user         user
      * @param   string      $visitorname  name
      * @param   bool        $escape       escape
-     *
-     * @return string
      *
      * @since Kunena 5.2
      */

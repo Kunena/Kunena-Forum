@@ -75,8 +75,6 @@ abstract class KunenaModule
     /**
      * Display module contents.
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -123,8 +121,6 @@ abstract class KunenaModule
 
     /**
      * Internal module function to display module contents.
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */

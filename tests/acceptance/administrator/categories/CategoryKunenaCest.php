@@ -14,8 +14,6 @@ class CategoryKunenaCest
     /**
      * Install Kunena
      *
-     * @param   AcceptanceTester  $I
-     *
      * @return void
      */
     public function addKunenaCategorySection(AcceptanceTester $I)
@@ -46,8 +44,6 @@ class CategoryKunenaCest
 
     /**
      * Install Kunena
-     *
-     * @param   AcceptanceTester  $I
      *
      * @return void
      */
@@ -80,8 +76,6 @@ class CategoryKunenaCest
     /**
      * Install Kunena
      *
-     * @param   AcceptanceTester  $I
-     *
      * @return void
      */
     public function addKunenaCategorySubCategory(AcceptanceTester $I)
@@ -112,8 +106,6 @@ class CategoryKunenaCest
 
     /**
      * Install Kunena
-     *
-     * @param   AcceptanceTester  $I
      *
      * @return void
      */

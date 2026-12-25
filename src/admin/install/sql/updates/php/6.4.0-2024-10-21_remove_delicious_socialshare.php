@@ -14,7 +14,7 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 
 /**
- * @param $parent
+ * @param   \Kunena\Forum\Libraries\Install\KunenaModelInstall  $parent  install model
  *
  * @return array
  * @throws Exception

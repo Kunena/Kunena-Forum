@@ -106,8 +106,6 @@ class MediaListCest
     /**
      * Test that it shows then joomla default media files and folders
      *
-     * @param   Media  $I
-     *
      * @since   4.0.0
      * @throws Exception
      */
@@ -122,8 +120,6 @@ class MediaListCest
 
     /**
      * Test that it shows then joomla default media files and folders
-     *
-     * @param   Media  $I
      *
      * @since   4.0.0
      * @throws Exception
@@ -192,8 +188,6 @@ class MediaListCest
     /**
      * Test that its possible to navigate to a subfolder using double click
      *
-     * @param   Media  $I
-     *
      * @throws Exception
      * @since   4.0.0
      */
@@ -211,8 +205,6 @@ class MediaListCest
     /**
      * Test that its possible to navigate to a subfolder using tree
      *
-     * @param   Media  $I
-     *
      * @throws Exception
      * @since   4.0.0
      */
@@ -229,8 +221,6 @@ class MediaListCest
 
     /**
      * Test that its possible to navigate to a subfolder using breadcrumb
-     *
-     * @param   Media  $I
      *
      * @throws Exception
      * @since   4.0.0

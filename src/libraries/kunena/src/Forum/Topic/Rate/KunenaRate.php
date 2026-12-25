@@ -105,7 +105,6 @@ class KunenaRate
 
     /**
      * Bind the data
-     * @param array $properties
      * @return bool
      */
     public function bind(array $properties)
@@ -121,8 +120,6 @@ class KunenaRate
      * Method to load a \Kunena\Forum\Libraries\Forum\Topic\TopicPoll object by id.
      *
      * @param   int  $id  The poll id to be loaded.
-     *
-     * @return  boolean
      *
      * @throws Exception
      * @since   Kunena 6.0
@@ -271,8 +268,6 @@ class KunenaRate
      * @param   int  $start  start
      * @param   int  $limit  limit
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -300,8 +295,6 @@ class KunenaRate
      * @param   integer  $userid  userid
      * @param   integer  $time    time
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function _add(int $userid, string $time): void
@@ -325,8 +318,6 @@ class KunenaRate
 
     /**
      * Get rate for the specified topic and user
-     *
-     * @return  mixed
      *
      * @throws  Exception
      * @since   Kunena 6.0

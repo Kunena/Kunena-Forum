@@ -413,8 +413,6 @@ class KunenaTemplate
     /**
      * Get the name of the Joomla site template; console applications (cron tasks) have no getTemplate().
      *
-     * @return  string
-     *
      * @since   Kunena 7.1
      */
     protected function getSiteTemplateName(): string
@@ -581,8 +579,6 @@ class KunenaTemplate
     }
 
     /**
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -624,8 +620,6 @@ class KunenaTemplate
     }
 
     /**
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -643,8 +637,6 @@ class KunenaTemplate
     }
 
     /**
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -654,8 +646,6 @@ class KunenaTemplate
     }
 
     /**
-     * @return  array
-     *
      * @since   Kunena 6.0
      */
     public function getUserClasses(): array
@@ -669,8 +659,6 @@ class KunenaTemplate
      * @param   string  $scope  scope
      * @param   string  $type   type
      * @param   null    $id     id
-     *
-     * @return  string
      *
      * @since   Kunena 6.0
      */
@@ -722,8 +710,6 @@ HTML;
      * @param   string  $name   name
      * @param   string  $title  title
      *
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function getIcon(string $name, $title = ''): string
@@ -735,8 +721,6 @@ HTML;
      * @param   string  $image  image
      * @param   string  $alt    alt
      *
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function getImage(string $image, $alt = ''): string
@@ -747,8 +731,6 @@ HTML;
     /**
      * @param   string  $filename  filename
      * @param   bool    $url       url
-     *
-     * @return  string
      *
      * @since   Kunena 6.0
      */
@@ -763,8 +745,6 @@ HTML;
      * @param   string  $basepath  basepath
      * @param   null    $default   default
      * @param   null    $ignore    ignore
-     *
-     * @return  string
      *
      * @since   Kunena 6.0
      */
@@ -799,8 +779,6 @@ HTML;
     /**
      * @param   mixed  $list  list
      *
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function getPaginationListFooter($list): string
@@ -817,8 +795,6 @@ HTML;
 
     /**
      * @param   mixed  $list  list
-     *
-     * @return  string
      *
      * @since   Kunena 6.0
      */
@@ -845,8 +821,6 @@ HTML;
     /**
      * @param   object  $item  item
      *
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function getPaginationItemActive(object $item): string
@@ -856,8 +830,6 @@ HTML;
 
     /**
      * @param   object  $item  item
-     *
-     * @return  string
      *
      * @since   Kunena 6.0
      */
@@ -870,8 +842,6 @@ HTML;
      * @param   string  $class      class
      * @param   string  $class_sfx  class_sfx
      *
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function getClass(string $class, $class_sfx = ''): string
@@ -880,8 +850,6 @@ HTML;
     }
 
     /**
-     * @return  array
-     *
      * @since   Kunena 6.0
      */
     public function getStyleVariables(): array
@@ -893,8 +861,6 @@ HTML;
      * @param   string  $name     name
      * @param   string  $default  default
      *
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function getStyleVariable(string $name, $default = ''): string
@@ -905,8 +871,6 @@ HTML;
     /**
      * @param   string   $name   name
      * @param   integer  $value  value
-     *
-     * @return  mixed
      *
      * @since   Kunena 6.0
      */
@@ -1030,8 +994,6 @@ HTML;
      * @param   string  $filename   filename
      * @param   string  $condition  condition
      *
-     * @return  void
-     *
      * @throws Exception
      * @since   Kunena 6.0
      */
@@ -1046,8 +1008,6 @@ HTML;
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function clearCache(): void
@@ -1061,8 +1021,6 @@ HTML;
 
     /**
      * @param   string  $filename  filename
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -1084,8 +1042,6 @@ HTML;
 
     /**
      * @param   mixed  $matches  matches
-     *
-     * @return  string
      *
      * @since   Kunena 6.0
      */
@@ -1126,8 +1082,6 @@ HTML;
     /**
      * @param   string  $path  path
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function addPath(string $path): void
@@ -1138,8 +1092,6 @@ HTML;
     /**
      * @param   string  $path      path
      * @param   bool    $fullpath  fullpath
-     *
-     * @return  array
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -1168,8 +1120,6 @@ HTML;
      * @param   string  $filename  filename
      * @param   bool    $url       url
      *
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function getAvatarPath($filename = '', $url = false): string
@@ -1180,8 +1130,6 @@ HTML;
     /**
      * @param   string  $filename  filename
      * @param   bool    $url       url
-     *
-     * @return  string
      *
      * @since   Kunena 6.0
      */
@@ -1194,8 +1142,6 @@ HTML;
      * @param   string  $filename  filename
      * @param   bool    $url       url
      *
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function getRankPath($filename = '', $url = false): string
@@ -1206,8 +1152,6 @@ HTML;
     /**
      * @param   mixed  $index  index
      * @param   bool   $url    url
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -1327,8 +1271,6 @@ HTML;
      * @param   string  $filename  filename
      * @param   bool    $url       url
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -1352,8 +1294,6 @@ HTML;
 
     /**
      * @param   KunenaTopic  $topic  topic
-     *
-     * @return  string
      *
      * @throws Exception
      * @since    Kunena 6.0
@@ -1499,7 +1439,9 @@ HTML;
     /**
      * Return the icon attributes from the XML file given
      *
-     * @param   mixed  $src  src
+     * @param   mixed    $src    src
+     * @param   integer  $id     id
+     * @param   string   $style  style
      *
      * @return  stdClass
      *
@@ -1523,6 +1465,8 @@ HTML;
     /**
      * Retrieve icons attributes
      *
+     * @param   \SimpleXMLElement[]  $icon  icon found in the XML file
+     *
      * @return stdClass
      * @since Kunena 5.2
      */
@@ -1545,8 +1489,6 @@ HTML;
      * @param   int     $id     id
      * @param   string  $style  style
      *
-     * @return \StdClass
-     *
      * @since      Kunena 5.0.0-Beta4
      */
     public function get_xml_systemicon($src, $id = 0, $style = 'src'): StdClass
@@ -1566,6 +1508,8 @@ HTML;
 
     /**
      * Retrieve icons attributes
+     *
+     * @param   \SimpleXMLElement[]  $icon  icon found in the XML file
      *
      * @return stdClass
      * @since Kunena 6.0
@@ -1587,8 +1531,6 @@ HTML;
     /**
      * @param   KunenaCategory  $category  category
      *
-     * @return  string
-     *
      * @throws Exception
      * @since   Kunena 6.0
      */
@@ -1608,8 +1550,6 @@ HTML;
     /**
      * @param   mixed  $index  index
      * @param   bool   $url    url
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -1725,8 +1665,6 @@ HTML;
      * @param   bool    $url              url
      * @param   mixed   $categoryIconset  category
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -1741,8 +1679,6 @@ HTML;
     }
 
     /**
-     * @return  SimpleXMLElement
-     *
      * @since   Kunena 6.0
      */
     public function getTemplateDetails(): SimpleXMLElement
@@ -1753,8 +1689,6 @@ HTML;
     /**
      * @param   string  $inputFile   input
      * @param   string  $outputFile  output
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      * @throws \ScssPhp\ScssPhp\Exception\SassException
@@ -1799,8 +1733,6 @@ HTML;
      *
      * @param   string  $iconset  iconset
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function setCategoryIconset($iconset = '/default'): void
@@ -1810,8 +1742,6 @@ HTML;
 
     /**
      * @param   mixed  $topic  topic
-     *
-     * @return \StdClass
      *
      * @since   Kunena 6.0
      */
@@ -1885,8 +1815,6 @@ HTML;
      * @param   string  $prefix   Cache domain prefix.
      * @param   string  $xmlfile  XML source file.
      *
-     * @return  string
-     *
      * @since   Kunena 7.1
      */
     protected function getTemplateCacheId(string $prefix, string $xmlfile): string
@@ -1926,8 +1854,6 @@ HTML;
      * Load XML files once per request and invalidate when file mtime changes.
      *
      * @param   string  $xmlfile  XML file path.
-     *
-     * @return  null|SimpleXMLElement
      *
      * @since   Kunena 7.1
      */
@@ -1969,8 +1895,6 @@ HTML;
      *
      * @param   string  $inputFile   SCSS entry file.
      * @param   string  $outputPath  Compiled CSS output path.
-     *
-     * @return  bool
      *
      * @since   Kunena 7.1
      */
@@ -2033,8 +1957,6 @@ HTML;
      *
      * @param   string  $path  Absolute file path.
      *
-     * @return  bool
-     *
      * @since   Kunena 7.1
      */
     protected function isFileCached(string $path): bool
@@ -2050,8 +1972,6 @@ HTML;
      * Compute and cache latest SCSS source mtime for a directory.
      *
      * @param   string  $inputDir  SCSS source directory.
-     *
-     * @return  int
      *
      * @since   Kunena 7.1
      */
@@ -2080,8 +2000,6 @@ HTML;
      * @param   int     $id     id
      * @param   string  $style  style
      *
-     * @return \StdClass
-     *
      * @since   Kunena 6.0
      */
     public function get_xml_label($src, $id = 0, $style = 'src'): StdClass
@@ -2108,8 +2026,6 @@ HTML;
     }
 
     /**
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -2126,8 +2042,6 @@ HTML;
 
     /**
      * @param   bool  $class  class
-     *
-     * @return string
      *
      * @since   Kunena 6.0
      */
@@ -2148,8 +2062,6 @@ HTML;
 
     /**
      * Function to get the Global Configured Captcha
-     * 
-     * @return string
      *
      * @throws \Exception
      * @since   Kunena 6.3

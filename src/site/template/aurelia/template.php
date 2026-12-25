@@ -79,8 +79,6 @@ class KunenaTemplateAurelia extends KunenaTemplate
      *
      * By default language files are also loaded from the parent templates.
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -97,8 +95,6 @@ class KunenaTemplateAurelia extends KunenaTemplate
 
     /**
      * Template initialization.
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      * @throws \ScssPhp\ScssPhp\Exception\SassException
@@ -200,8 +196,6 @@ EOF;
      *
      * @param   mixed  $value  The value of the setting.
      *
-     * @return  string
-     *
      * @since   Kunena 7.1.4
      */
     public static function cssColor(mixed $value): string
@@ -212,13 +206,7 @@ EOF;
     }
 
     /**
-     * @param         $link
-     * @param         $name
-     * @param         $scope
-     * @param         $type
      * @param   null  $id  id
-     *
-     * @return  string
      *
      * @since   Kunena 6.0
      */
@@ -255,10 +243,7 @@ HTML;
     }
 
     /**
-     * @param           $name
      * @param   string  $title  title
-     *
-     * @return  string
      *
      * @since   Kunena 6.0
      */
@@ -268,10 +253,7 @@ HTML;
     }
 
     /**
-     * @param           $image
      * @param   string  $alt  alt
-     *
-     * @return  string
      *
      * @since   Kunena 6.0
      */

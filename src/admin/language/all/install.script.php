@@ -118,6 +118,9 @@ class pkg_kunena_languagesInstallerScript
     /**
      * Method to run after an install/update/uninstall method
      * 
+     * @param   string                                  $type    type of change
+     * @param   \Joomla\CMS\Installer\InstallerAdapter  $parent  installer adapter
+     *
      * @return void
      * 
      * @since   Kunena 6.2
@@ -134,8 +137,8 @@ class pkg_kunena_languagesInstallerScript
     }
 
     /**
-     * @param $tag
-     * @param $name
+     * @param   string  $tag   language tag
+     * @param   string  $name  language name
      *
      * @since   Kunena 6.0
      */

@@ -191,8 +191,6 @@ class HtmlView extends BaseHtmlView
     /**
      * Add the page title and toolbar.
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function setToolBar(): void
@@ -210,8 +208,6 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function setToolBarCleanupIP(): void
@@ -227,8 +223,6 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function setToolBarDiagnostics(): void
@@ -242,8 +236,6 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function setToolBarMenu(): void
@@ -277,8 +269,6 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function setToolBarPrune(): void
@@ -294,8 +284,6 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function setToolBarPurgeReStatements(): void
@@ -311,8 +299,6 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function setToolBarRecount(): void
@@ -328,8 +314,6 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function setToolBarReport(): void
@@ -343,8 +327,6 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function setToolBarSubscriptions(): void
@@ -358,8 +340,6 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function setToolBarSyncUsers(): void
@@ -375,8 +355,6 @@ class HtmlView extends BaseHtmlView
     }
     
     /**
-     * @return  void
-     *
      * @since   Kunena 7.0.2
      */
     protected function setToolBarSetupsocials(): void
@@ -392,8 +370,6 @@ class HtmlView extends BaseHtmlView
     }
     
     /**
-     * @return  void
-     *
      * @since   Kunena 7.1.0
      */
     protected function setToolBarModifysocials(): Void
@@ -409,8 +385,6 @@ class HtmlView extends BaseHtmlView
     }
     
     /**
-     * @return  void
-     *
      * @since   Kunena 7.1.0
      */
     protected function setToolBarDeletesocials(): Void

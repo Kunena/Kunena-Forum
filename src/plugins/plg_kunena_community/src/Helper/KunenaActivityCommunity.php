@@ -43,7 +43,7 @@ class KunenaActivityCommunity extends KunenaActivity
     }
 
     /**
-     * @param $message
+     * @param   KunenaMessage  $message  message
      *
      * @since   Kunena 6.0
      *
@@ -92,9 +92,8 @@ class KunenaActivityCommunity extends KunenaActivity
     }
 
     /**
-     * @param $message
+     * @param   KunenaMessage  $message  message
      *
-     * @return string
      * @since   Kunena 6.0
      *
      * @throws \Exception
@@ -114,9 +113,7 @@ class KunenaActivityCommunity extends KunenaActivity
     }
 
     /**
-     * @param $category
-     *
-     * @return  integer
+     * @param   \Kunena\Forum\Libraries\Forum\Category\KunenaCategory  $category  category
      *
      * @since   Kunena 6.0
      */
@@ -152,7 +149,7 @@ class KunenaActivityCommunity extends KunenaActivity
     }
 
     /**
-     * @param $message
+     * @param   KunenaMessage  $message  message
      *
      * @since   Kunena 6.0
      *
@@ -308,7 +305,7 @@ class KunenaActivityCommunity extends KunenaActivity
     }
 
     /**
-     * @param $target
+     * @param   \Kunena\Forum\Libraries\Forum\Topic\KunenaTopic  $target  topic
      *
      * @since   Kunena 6.0
      */

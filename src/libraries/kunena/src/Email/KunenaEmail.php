@@ -105,8 +105,6 @@ abstract class KunenaEmail
      * @param   string   $errfile  error file
      * @param   string   $errline  error line
      *
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     public static function on_mail_error(int $errno, string $errstr, string $errfile, string $errline): bool
@@ -133,8 +131,6 @@ abstract class KunenaEmail
 class MailerBrokenException extends ErrorException
 {
     /**
-     * @return  string
-     *
      * @since   Kunena 5.1.15
      */
     public function errorMessage(): string

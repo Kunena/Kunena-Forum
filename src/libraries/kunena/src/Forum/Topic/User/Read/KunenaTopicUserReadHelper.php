@@ -49,8 +49,6 @@ abstract class KunenaTopicUserReadHelper
      * @param   mixed  $user    user
      * @param   bool   $reload  reload
      *
-     * @return  KunenaRead
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -127,8 +125,6 @@ abstract class KunenaTopicUserReadHelper
      * @param   array       $ids   ids
      * @param   KunenaUser  $user  user
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -180,8 +176,6 @@ abstract class KunenaTopicUserReadHelper
      * @param   KunenaTopic  $old  old
      * @param   KunenaTopic  $new  new
      *
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      *
      * @throws Exception
@@ -224,8 +218,6 @@ abstract class KunenaTopicUserReadHelper
     /**
      * @param   KunenaTopic  $old  old
      * @param   KunenaTopic  $new  new
-     *
-     * @return  boolean
      *
      * @since   Kunena 6.0
      *
@@ -283,8 +275,6 @@ abstract class KunenaTopicUserReadHelper
     /**
      * @param   int  $id  id
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      *
      * @throws Exception
@@ -324,8 +314,6 @@ abstract class KunenaTopicUserReadHelper
     }
 
     /**
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -352,8 +340,6 @@ abstract class KunenaTopicUserReadHelper
 
     /**
      * @param   int  $days  days
-     *
-     * @return  boolean
      *
      * @since   Kunena 6.0
      *

@@ -52,9 +52,6 @@ class KunenaForumCategoryCest extends PHPUnit_Framework_TestCase
      * @dataProvider providerLoad
      * @depends      PostingTest::testCreateCategories
      *
-     * @param $catid
-     * @param $exists
-     *
      * @throws Exception
      */
     public function testLoad($catid, $exists)
@@ -87,8 +84,6 @@ class KunenaForumCategoryCest extends PHPUnit_Framework_TestCase
     /**
      * Test category creation
      *
-     * @param   KunenaForumCategory  $category
-     *
      * @return KunenaForumCategory
      * @throws Exception
      * @depends testNew
@@ -114,7 +109,6 @@ class KunenaForumCategoryCest extends PHPUnit_Framework_TestCase
      *
      * @depends testCreate
      * @depends PostingTest::testCreateCategories
-     * @param   KunenaForumCategory  $category
      * @throws Exception
 */
     public function testGetUserInfo(KunenaForumCategory $category)
@@ -127,8 +121,6 @@ class KunenaForumCategoryCest extends PHPUnit_Framework_TestCase
 
     /**
      * Test getInstance()
-     *
-     * @param   KunenaForumCategory  $category
      *
      * @return KunenaForumCategory
      * @throws Exception
@@ -147,9 +139,6 @@ class KunenaForumCategoryCest extends PHPUnit_Framework_TestCase
      *
      * @dataProvider providerGetChildren
      * @depends      PostingTest::testCreateCategories
-     * @param $id
-     * @param $level
-     * @param $expected
      * @throws Exception
 */
     public function testGetChildren($id, $level, $expected)
@@ -177,8 +166,6 @@ class KunenaForumCategoryCest extends PHPUnit_Framework_TestCase
     /**
      * Test addModerator()
      *
-     * @param   KunenaForumCategory  $category
-     *
      * @return KunenaForumCategory
      * @throws Exception
      * @depends testCreate
@@ -203,8 +190,6 @@ class KunenaForumCategoryCest extends PHPUnit_Framework_TestCase
 
     /**
      * Test removeModerator()
-     *
-     * @param   KunenaForumCategory  $category
      *
      * @return KunenaForumCategory
      * @throws Exception
@@ -275,8 +260,6 @@ class KunenaForumCategoryCest extends PHPUnit_Framework_TestCase
 
     /**
      * Test delete()
-     *
-     * @param   KunenaForumCategory  $category
      *
      * @throws Exception
      * @depends testRemoveModerator

@@ -19,7 +19,7 @@ use Kunena\Forum\Libraries\KunenaPrivate\KunenaPrivateMessage;
 /**
  * Populate the private tables for atachments because since 6.4.3 it's populate when post new attachments
  *
- * @param $parent
+ * @param   \Kunena\Forum\Libraries\Install\KunenaModelInstall  $parent  install model
  *
  * @return array
  * @throws Exception

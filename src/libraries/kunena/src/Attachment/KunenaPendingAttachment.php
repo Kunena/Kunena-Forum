@@ -36,8 +36,6 @@ abstract class KunenaPendingAttachment
      * @param   integer       $now       The current time.
      * @param   integer       $grace     Seconds to leave the upload alone.
      *
-     * @return  boolean
-     *
      * @since   Kunena 7.1
      */
     public static function mayRemove(?int $fileTime, int $now, int $grace = self::GRACE): bool

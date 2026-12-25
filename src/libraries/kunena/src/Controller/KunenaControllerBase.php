@@ -82,8 +82,6 @@ abstract class KunenaControllerBase implements Serializable
     /**
      * Load the application object.
      *
-     * @return  CMSApplicationInterface
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -237,8 +235,6 @@ abstract class KunenaControllerBase implements Serializable
      * Unserialize the controller.
      *
      * @param   string  $input  The serialized controller.
-     *
-     * @return  KunenaControllerBase
      *
      * @since   Kunena 6.0
      *

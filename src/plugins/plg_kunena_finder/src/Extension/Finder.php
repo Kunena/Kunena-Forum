@@ -38,8 +38,6 @@ final class Finder extends CMSPlugin implements SubscriberInterface, DispatcherA
     /**
      * Returns an array of events this subscriber will listen to.
      *
-     * @return array
-     *
      * @since   5.3.0
      */
     public static function getSubscribedEvents(): array
@@ -58,8 +56,6 @@ final class Finder extends CMSPlugin implements SubscriberInterface, DispatcherA
      * Method is called right after the Message is saved
      *
      * @param   ModelAfterSaveEvent  $event  The event instance
-     *
-     * @return  void
      *
      * @since   2.5
      *
@@ -94,8 +90,6 @@ final class Finder extends CMSPlugin implements SubscriberInterface, DispatcherA
      *
      * @param   ModelBeforeSaveEvent  $event  The event instance
      *
-     * @return  void
-     *
      * @since   2.5
      *
      * @throws  \Exception
@@ -128,8 +122,6 @@ final class Finder extends CMSPlugin implements SubscriberInterface, DispatcherA
      *
      * @param   ModelAfterDeleteEvent  $event  The event instance
      *
-     * @return  void
-     *
      * @since   2.5
      *
      * @throws  \Exception
@@ -158,8 +150,6 @@ final class Finder extends CMSPlugin implements SubscriberInterface, DispatcherA
      * Finder before delete message method
      *
      * @param   ModelBeforeDeleteEvent  $event  The event instance
-     *
-     * @return  void
      *
      * @since   2.5
      *

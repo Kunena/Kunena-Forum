@@ -209,8 +209,6 @@ class KunenaStatistics
     }
 
     /**
-     * @return \Kunena\Forum\Libraries\Forum\KunenaStatistics|null
-     *
      * @since   Kunena 6.0
      */
     public static function getInstance(): ?KunenaStatistics
@@ -223,8 +221,6 @@ class KunenaStatistics
     }
 
     /**
-     * @return int|null
-     *
      * @since   Kunena 6.0
      *
      * @throws \Exception
@@ -252,8 +248,6 @@ class KunenaStatistics
     /**
      * @param   bool  $force  force
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      *
      * @throws  null
@@ -269,8 +263,6 @@ class KunenaStatistics
 
     /**
      * @param   bool  $force  force
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      *
@@ -289,8 +281,6 @@ class KunenaStatistics
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -303,8 +293,6 @@ class KunenaStatistics
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -317,8 +305,6 @@ class KunenaStatistics
     }
 
     /**
-     * @return  array
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -353,8 +339,6 @@ class KunenaStatistics
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -406,8 +390,6 @@ class KunenaStatistics
     /**
      * @param   bool  $override  override
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -434,8 +416,6 @@ class KunenaStatistics
 
     /**
      * @param   int  $limit  limit
-     *
-     * @return array
      *
      * @throws \Exception
      * @since   Kunena 6.0
@@ -471,8 +451,6 @@ class KunenaStatistics
 
     /**
      * @param   int  $limit  limit
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      *
@@ -550,8 +528,6 @@ class KunenaStatistics
     /**
      * @param   bool  $override  override
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -583,8 +559,6 @@ class KunenaStatistics
 
     /**
      * @param   int  $limit  limit
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      *
@@ -621,8 +595,6 @@ class KunenaStatistics
     /**
      * @param   int  $limit  limit
      *
-     * @return  array
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -657,8 +629,6 @@ class KunenaStatistics
 
     /**
      * @param   int  $limit  limit
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      *

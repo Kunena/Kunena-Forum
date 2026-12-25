@@ -38,8 +38,6 @@ class KunenaForumTopicCest extends PHPUnit_Framework_TestCase
     /**
      * Test topic creation
      *
-     * @param   KunenaForumTopic  $topic
-     *
      * @return void
      * @throws Exception
      * @depends testNew

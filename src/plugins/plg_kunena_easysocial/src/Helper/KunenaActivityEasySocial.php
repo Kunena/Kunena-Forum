@@ -117,8 +117,6 @@ class KunenaActivityEasySocial  extends KunenaActivity
      *
      * @param   KunenaMessage  $message  message
      *
-     * @return  void
-     *
      * @since   1.3
      *
      * @access  public
@@ -242,8 +240,6 @@ class KunenaActivityEasySocial  extends KunenaActivity
      * @param   int            $target   target
      * @param   KunenaMessage  $message  message
      *
-     * @return  void
-     *
      * @since   Kunena 5.0
      */
     public function onAfterThankyou(int $actor, int $target, KunenaMessage $message): void
@@ -268,8 +264,6 @@ class KunenaActivityEasySocial  extends KunenaActivity
     /**
      * @param   object  $target  target
      *
-     * @return  void
-     *
      * @since   Kunena 5.0
      */
     public function onBeforeDeleteTopic(object $target): void
@@ -279,8 +273,6 @@ class KunenaActivityEasySocial  extends KunenaActivity
 
     /**
      * @param   object  $topic  topic
-     *
-     * @return  void
      *
      * @since  Kunena 5.0
      */

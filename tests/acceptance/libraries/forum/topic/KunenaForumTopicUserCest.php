@@ -72,8 +72,6 @@ class KunenaForumTopicUserCest extends PHPUnit_Framework_TestCase
     /**
      * Test load()
      *
-     * @param   KunenaForumTopicUser  $topicuser
-     *
      * @return void
      * @throws Exception
      * @depends testCreate
@@ -90,8 +88,6 @@ class KunenaForumTopicUserCest extends PHPUnit_Framework_TestCase
 
     /**
      * Test getInstance()
-     *
-     * @param   KunenaForumTopicUser  $topicuser
      *
      * @return KunenaForumTopicUser
      * @throws Exception
@@ -110,8 +106,6 @@ class KunenaForumTopicUserCest extends PHPUnit_Framework_TestCase
     /**
      * Test getTopic()
      *
-     * @param   KunenaForumTopicUser  $topicuser
-     *
      * @throws Exception
      * @depends testGetInstance
      */
@@ -124,8 +118,6 @@ class KunenaForumTopicUserCest extends PHPUnit_Framework_TestCase
 
     /**
      * Test save()
-     *
-     * @param   KunenaForumTopicUser  $topicuser
      *
      * @throws Exception
      * @depends testGetInstance
@@ -143,8 +135,6 @@ class KunenaForumTopicUserCest extends PHPUnit_Framework_TestCase
 
     /**
      * Test delete()
-     *
-     * @param   KunenaForumTopicUser  $topicuser
      *
      * @throws Exception
      * @depends testGetInstance

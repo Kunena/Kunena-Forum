@@ -81,8 +81,6 @@ abstract class KunenaTopicHelper
      * @param   bool   $value  value
      * @param   mixed  $user   user
      *
-     * @return  integer
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -112,8 +110,6 @@ abstract class KunenaTopicHelper
      * @param   mixed  $ids    ids
      * @param   bool   $value  value
      * @param   mixed  $user   user
-     *
-     * @return  integer
      *
      * @since   Kunena 6.0
      *
@@ -181,8 +177,6 @@ abstract class KunenaTopicHelper
 
     /**
      * @param   array  $ids  ids
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      *
@@ -253,8 +247,6 @@ abstract class KunenaTopicHelper
      * @param   int    $limitstart  limitstart
      * @param   int    $limit       limit
      * @param   array  $params      params
-     *
-     * @return array
      *
      * @since   Kunena
      *
@@ -610,8 +602,6 @@ abstract class KunenaTopicHelper
 
     /**
      * Free up memory by cleaning up all cached items.
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */

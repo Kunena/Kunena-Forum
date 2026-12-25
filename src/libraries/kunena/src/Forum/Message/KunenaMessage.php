@@ -367,8 +367,6 @@ class KunenaMessage extends KunenaDatabaseObject
      * @param   int   $identifier  The message to load - Can be only an integer.
      * @param   bool  $reload      reload
      *
-     * @return  KunenaMessage
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -390,8 +388,6 @@ class KunenaMessage extends KunenaDatabaseObject
 
     /**
      * @param   mixed  $user  user
-     *
-     * @return  boolean
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -426,8 +422,6 @@ class KunenaMessage extends KunenaDatabaseObject
     }
 
     /**
-     * @return  KunenaCategory
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -437,8 +431,6 @@ class KunenaMessage extends KunenaDatabaseObject
     }
 
     /**
-     * @return \Kunena\Forum\Libraries\Forum\Topic\KunenaTopic|null
-     *
      * @since   Kunena 6.0
      * @throws \Exception
      */
@@ -454,8 +446,6 @@ class KunenaMessage extends KunenaDatabaseObject
     /**
      * @param   KunenaTopic  $topic  topic
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function setTopic(KunenaTopic $topic): void
@@ -469,8 +459,6 @@ class KunenaMessage extends KunenaDatabaseObject
 
     /**
      * Get published state in text.
-     *
-     * @return  string
      *
      * @since   Kunena 4.0
      */
@@ -493,8 +481,6 @@ class KunenaMessage extends KunenaDatabaseObject
      * @param   null|KunenaCategory  $category  Fake category if needed. Used for aliases.
      * @param   bool                 $xhtml     xhtml
      * @param   int                  $itemid    itemid
-     *
-     * @return string
      *
      * @throws Exception
      * @since   Kunena 6.0
@@ -522,8 +508,6 @@ class KunenaMessage extends KunenaDatabaseObject
      * @param   array       $fields      fields
      * @param   int         $useridfromparent
      * @param   null|array  $safefields  safefields
-     *
-     * @return  array
      *
      * @throws Exception
      * @since   Kunena 6.0
@@ -660,8 +644,6 @@ class KunenaMessage extends KunenaDatabaseObject
      * @param   KunenaUser  $user       The user of the list
      * @param   bool        $moderates  He is on the list as a moderator or an administrator
      *
-     * @return  boolean
-     *
      * @throws  Exception
      * @since   Kunena 7.1.3
      */
@@ -774,16 +756,14 @@ class KunenaMessage extends KunenaDatabaseObject
     
     /**
      * Send the notification mail
-     * 
-     * @param   array    $emailToList  Contains a list of users to whom the notification will be sent  
+     *
+     * @param   array    $emailToList  Contains a list of users to whom the notification will be sent 
      * @param   string   $subject  The subject of the notification mail
      * @param   string   $url  The url of the message of the notification mail
      * @param   boolean  $once
      * @param   array    $sentusers
      * @param   callable|null  $onRecipientSent  Callback for each successfully sent recipient
-     * 
-     * @return  boolean
-     * 
+     *
      * @throws  Exception
      * @since   Kunena 7.1
      */
@@ -1072,8 +1052,6 @@ class KunenaMessage extends KunenaDatabaseObject
      * @param   null|KunenaCategory  $category  Fake category if needed. Used for aliases.
      * @param   bool                 $xhtml     xhtml
      *
-     * @return  string
-     *
      * @throws  null
      * @throws  Exception
      * @since   Kunena 6.0
@@ -1105,8 +1083,6 @@ class KunenaMessage extends KunenaDatabaseObject
     }
 
     /**
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -1138,8 +1114,6 @@ class KunenaMessage extends KunenaDatabaseObject
 
     /**
      * Method to save the \Kunena\Forum\Libraries\Forum\Message\Message object to the database.
-     *
-     * @return bool
      *
      * @throws \Exception
      * @since   Kunena 6.0
@@ -1233,8 +1207,6 @@ class KunenaMessage extends KunenaDatabaseObject
     }
 
     /**
-     * @return  boolean
-     *
      * @throws  null
      * @since   Kunena 6.0
      */
@@ -1418,8 +1390,6 @@ class KunenaMessage extends KunenaDatabaseObject
     /**
      * @param   bool  $newTopic  new topic
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -1484,8 +1454,6 @@ class KunenaMessage extends KunenaDatabaseObject
     }
 
     /**
-     * @return  integer
-     *
      * @since   Kunena 6.0
      */
     protected function delta(): int
@@ -1517,8 +1485,6 @@ class KunenaMessage extends KunenaDatabaseObject
     }
 
     /**
-     * @return  KunenaMessage
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -1528,8 +1494,6 @@ class KunenaMessage extends KunenaDatabaseObject
     }
 
     /**
-     * @return  KunenaUser
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -1539,8 +1503,6 @@ class KunenaMessage extends KunenaDatabaseObject
     }
 
     /**
-     * @return  KunenaDate
-     *
      * @since   Kunena 6.0
      */
     public function getTime(): KunenaDate
@@ -1549,8 +1511,6 @@ class KunenaMessage extends KunenaDatabaseObject
     }
 
     /**
-     * @return  KunenaUser
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -1560,8 +1520,6 @@ class KunenaMessage extends KunenaDatabaseObject
     }
 
     /**
-     * @return  KunenaDate
-     *
      * @since   Kunena 6.0
      */
     public function getModifiedTime(): KunenaDate
@@ -1686,8 +1644,6 @@ class KunenaMessage extends KunenaDatabaseObject
      * @param   array  $fields  fields
      * @param   mixed  $user    user
      *
-     * @return  void
-     *
      * @throws  null
      * @since   Kunena 6.0
      */
@@ -1706,8 +1662,6 @@ class KunenaMessage extends KunenaDatabaseObject
 
     /**
      * @param   mixed  $user  user
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -1739,8 +1693,6 @@ class KunenaMessage extends KunenaDatabaseObject
      * @param   string      $postvar  postvar
      * @param   int|null    $catid    catid
      *
-     * @return  boolean
-     *
      * @throws Exception
      * @since   Kunena 6.0
      */
@@ -1761,8 +1713,6 @@ class KunenaMessage extends KunenaDatabaseObject
      * Currently only orphan attachments can be added.
      *
      * @param   array  $ids  ids
-     *
-     * @return  void
      *
      * @throws  Exception
      * @throws  null
@@ -1794,8 +1744,6 @@ class KunenaMessage extends KunenaDatabaseObject
      * Remove listed attachments from the message.
      *
      * @param   array  $ids  ids
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 4.0
@@ -1883,8 +1831,6 @@ class KunenaMessage extends KunenaDatabaseObject
      *
      * @param   string  $name  The name, cleaned.
      *
-     * @return  boolean
-     *
      * @since   Kunena 7.1
      */
     protected function isAccountName(string $name): bool
@@ -1912,8 +1858,6 @@ class KunenaMessage extends KunenaDatabaseObject
      * @param   string  $text   The text of the message (BBCode).
      * @param   int     $saved  The number of bytes of the text which the message has already (0: a new message).
      *
-     * @return  void
-     *
      * @throws  UnexpectedValueException  400, the text is too long.
      * @since   Kunena 7.1.4
      */
@@ -1927,8 +1871,6 @@ class KunenaMessage extends KunenaDatabaseObject
     }
 
     /**
-     * @return  boolean
-     *
      * @throws  Exception
      * @throws  null
      * @since   Kunena 6.0
@@ -2062,8 +2004,6 @@ class KunenaMessage extends KunenaDatabaseObject
      * @param   integer  $start   start
      * @param   integer  $length  length
      *
-     * @return  string
-     *
      * @since   Kunena 5.0.2
      */
     public function getsubstr(string $string, int $start, int $length): string
@@ -2094,8 +2034,6 @@ class KunenaMessage extends KunenaDatabaseObject
      * @param   string  $subject       subject
      * @param   string  $url           url
      * @param   bool    $once          once
-     *
-     * @return  void
      *
      * @throws Exception
      * @since   Kunena 6.0

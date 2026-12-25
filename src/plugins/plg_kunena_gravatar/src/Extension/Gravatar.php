@@ -48,7 +48,6 @@ class Gravatar extends CMSPlugin implements SubscriberInterface, DatabaseAwareIn
      *  - The method name to call (priority defaults to 0)
      *  - An array composed of the method name to call and the priority
      *
-     * @return  array
      * @since   Kunena 7.0.0
      */
     public static function getSubscribedEvents(): array
@@ -71,8 +70,6 @@ class Gravatar extends CMSPlugin implements SubscriberInterface, DatabaseAwareIn
 
     /**
      * plgKunenaEasyblog constructor.
-     *
-     * @param  array $config
      */
     public function __construct(array $config = [])
     {
@@ -89,10 +86,9 @@ class Gravatar extends CMSPlugin implements SubscriberInterface, DatabaseAwareIn
 
     /**
      * Get Kunena avatar integration object.
-     * 
+     *
      * @param   KunenaGetAvatarEvent  $event  The event instance
      *
-     * @return void
      * @since Kunena
      */
     public function onKunenaGetAvatar(KunenaGetAvatarEvent $event): void

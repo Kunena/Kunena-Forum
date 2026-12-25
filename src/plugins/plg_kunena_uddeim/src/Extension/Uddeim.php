@@ -47,7 +47,6 @@ class Uddeim extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
      *  - The method name to call (priority defaults to 0)
      *  - An array composed of the method name to call and the priority
      *
-     * @return  array
      * @since   Kunena 7.0.0
      */
     public static function getSubscribedEvents(): array
@@ -70,8 +69,6 @@ class Uddeim extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
 
     /**
      * plgKunenaUddeim constructor.
-     *
-     * @param  array $config
      */
     public function __construct(array $config = [])
     {
@@ -104,10 +101,9 @@ class Uddeim extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
 
     /**
      * Get Kunena private message integration object.
-     * 
+     *
      * @param   KunenaGetPrivateEvent  $event The event  instance
-     * 
-     * @return void
+     *
      * @since Kunena
      */
     public function onKunenaGetPrivate(KunenaGetPrivateEvent $event): void

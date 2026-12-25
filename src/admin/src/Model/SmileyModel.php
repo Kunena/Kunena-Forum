@@ -126,8 +126,6 @@ class SmileyModel extends AdminModel
      * @param   null  $ordering   ordering
      * @param   null  $direction  direction
      *
-     * @return  void
-     *
      * @throws Exception
      * @since   Kunena 6.0
      */

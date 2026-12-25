@@ -35,8 +35,6 @@ abstract class KunenaGuestName
      *
      * @param   string  $name  What the guest typed.
      *
-     * @return  string
-     *
      * @since   Kunena 7.1
      */
     public static function clean(string $name): string
@@ -64,8 +62,6 @@ abstract class KunenaGuestName
      * @param   string    $name       What the guest typed.
      * @param   callable  $isTaken    Is the (cleaned) name the login name or the name of an account? (string): bool
      * @param   string    $anonymous  The name used when the typed one is not allowed.
-     *
-     * @return  string
      *
      * @since   Kunena 7.1
      */

@@ -128,8 +128,6 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function setToolBarChooseCss(): void
@@ -144,8 +142,6 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function setToolBarChooseScss(): void
@@ -160,8 +156,6 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function setToolBarEditScss(): void
@@ -178,8 +172,6 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function setToolBarEditCss(): void
@@ -196,8 +188,6 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function setToolBarAddnew(): void
@@ -209,8 +199,6 @@ class HtmlView extends BaseHtmlView
 
     /**
      * Add the page title and toolbar.
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */

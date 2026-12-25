@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<ruleset name="Kunena Forum">
+	<description>The Kunena coding standard. A type is required once, native or in the docblock, and PHPStan checks it.</description>
+
+	<rule ref="./vendor/kunena/codestyle/Kunena/ruleset.xml">
+		<exclude name="Kunena.Commenting.FunctionComment.MissingParamTag"/>
+		<exclude name="Kunena.Commenting.FunctionComment.MissingReturn"/>
+		<exclude name="Kunena.Commenting.FunctionComment.ParamNameNoMatch"/>
+		<exclude name="Squiz.Commenting.VariableComment.Missing"/>
+		<exclude name="Squiz.Commenting.VariableComment.MissingVar"/>
+	</rule>
+</ruleset>

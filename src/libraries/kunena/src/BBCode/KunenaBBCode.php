@@ -210,8 +210,6 @@ class KunenaBBCode extends BBCode
     /**
      * @param   string  $string  string
      *
-     * @return  array
-     *
      * @since   Kunena 6.0
      */
     protected function autoDetectURLs($string): array
@@ -303,8 +301,6 @@ class KunenaBBCode extends BBCode
     /**
      * @param   mixed  $params  params
      *
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     public function canCloakEmail(&$params): bool
@@ -326,8 +322,6 @@ class KunenaBBCode extends BBCode
      *
      * @param   string  $url  url
      *
-     * @return string
-     *
      * @since   Kunena 6.0
      */
     public function get_title(string $url): string
@@ -345,8 +339,6 @@ class KunenaBBCode extends BBCode
      *
      * @param   string  $url   The address of the link.
      * @param   string  $list  The domains, one on each line (blanks, commas and semicolons also separate them).
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -441,8 +433,6 @@ class KunenaBBCode extends BBCode
      * Get global instance from BBCode parser.
      *
      * @param   bool  $relative  relative
-     *
-     * @return  mixed
      *
      * @since   Kunena 6.0
      * @throws  Exception
@@ -3057,8 +3047,6 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
      *
      * @param   int  $tweetid  The tweet id to render in layout
      *
-     * @return string
-     *
      * @since   Kunena 6.0
      * @throws \Exception
      */
@@ -3376,8 +3364,6 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
      *
      * @param   mixed   $url      The address of the profile (xhtml), or false when there is none to show.
      * @param   string  $content  The parsed content of the tag.
-     *
-     * @return  string
      *
      * @since   Kunena 7.1
      */

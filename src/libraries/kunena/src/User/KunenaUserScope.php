@@ -33,8 +33,6 @@ abstract class KunenaUserScope
      * @param   boolean  $isModerator  Is the member a moderator?
      * @param   mixed    $targetId     The user of the request; nothing or 0 is the member.
      *
-     * @return  boolean
-     *
      * @since   Kunena 7.1
      */
     public static function mayActFor(int $actorId, bool $isModerator, $targetId): bool
@@ -56,8 +54,6 @@ abstract class KunenaUserScope
      * @param   integer  $viewerId     The member who asks (0 for a guest).
      * @param   boolean  $isModerator  Is the member a moderator?
      * @param   mixed    $targetId     The user of the list.
-     *
-     * @return  boolean
      *
      * @since   Kunena 7.1
      */

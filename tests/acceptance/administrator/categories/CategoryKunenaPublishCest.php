@@ -14,8 +14,6 @@ class CategoryKunenaPublishCest
     /**
      * Install Kunena
      *
-     * @param   AcceptanceTester  $I
-     *
      * @return void
      */
     public function unpublishCategoryKunena(AcceptanceTester $I)
@@ -32,8 +30,6 @@ class CategoryKunenaPublishCest
 
     /**
      * Install Kunena
-     *
-     * @param   AcceptanceTester  $I
      *
      * @return void
      */
@@ -53,8 +49,6 @@ class CategoryKunenaPublishCest
     /**
      * Install Kunena
      *
-     * @param   AcceptanceTester  $I
-     *
      * @return void
      */
     public function unpublishCategoryKunenaBybButton(AcceptanceTester $I)
@@ -71,8 +65,6 @@ class CategoryKunenaPublishCest
 
     /**
      * Install Kunena
-     *
-     * @param   AcceptanceTester  $I
      *
      * @return void
      */

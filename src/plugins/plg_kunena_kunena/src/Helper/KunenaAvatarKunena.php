@@ -52,10 +52,7 @@ class KunenaAvatarKunena extends KunenaAvatar
 
     /**
      * Function to get the link to the User edit page
-     * 
-     * @return  string
      *
-     * @return  string
      * @since   Kunena 6.0
      * @throws  \Exception
      */
@@ -66,12 +63,11 @@ class KunenaAvatarKunena extends KunenaAvatar
 
     /**
      * Function to get the Avatar image for the user
-     * 
+     *
      * @param   KunenaUser  $user   user
      * @param   int         $sizex  sizex
      * @param   int         $sizey  sizey
      *
-     * @return  string
      * @since   Kunena 6.0
      * @throws  \Exception
      */

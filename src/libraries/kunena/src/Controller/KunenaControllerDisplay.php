@@ -92,8 +92,6 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
     /**
      * Return view as a string.
      *
-     * @return  string
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -196,8 +194,6 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
     /**
      * @param   int  $code  code
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -249,8 +245,6 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
 
     /**
      * Returns an associative array of public object properties.
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      */
@@ -387,8 +381,6 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
      * @param   mixed  $title    title
      * @param   bool   $replace  replace
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -417,8 +409,6 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
     /**
      * @param   string  $description  description
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function setDescription(string $description): void
@@ -430,8 +420,6 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
      * @param   string  $name       name
      * @param   string  $content    content
      * @param   string  $attribute  attribute
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */

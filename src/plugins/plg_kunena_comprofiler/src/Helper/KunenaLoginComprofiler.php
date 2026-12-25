@@ -29,9 +29,10 @@ use Kunena\Forum\Libraries\Login\KunenaLoginAbstract;
 class KunenaLoginComprofiler extends KunenaLoginAbstract
 {
     /**
-     * @param   string  $username    username
-     * @param   string  $password    password
-     * @param   string  $rememberme  remember me
+     * @param   string       $username    username
+     * @param   string       $password    password
+     * @param   string       $rememberme  remember me
+     * @param   string|null  $secretkey   secret key of the TFA
      *
      * @return  null|string
      *
@@ -58,6 +59,8 @@ class KunenaLoginComprofiler extends KunenaLoginAbstract
     }
 
     /**
+     * @param   string|null  $return  return url
+     *
      * @return  null|string
      *
      * @since   Kunena 6.0
@@ -98,8 +101,6 @@ class KunenaLoginComprofiler extends KunenaLoginAbstract
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function getLoginURL(): string
@@ -110,8 +111,6 @@ class KunenaLoginComprofiler extends KunenaLoginAbstract
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function getLogoutURL(): string
@@ -143,8 +142,6 @@ class KunenaLoginComprofiler extends KunenaLoginAbstract
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function getResetURL(): string
@@ -155,8 +152,6 @@ class KunenaLoginComprofiler extends KunenaLoginAbstract
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function getRemindURL(): string

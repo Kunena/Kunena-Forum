@@ -108,8 +108,6 @@ class Router extends RouterView
      *
      * @param   object  $object  The category, topic or user.
      *
-     * @return  boolean
-     *
      * @since   Kunena 7.1
      */
     private static function mayName(object $object): bool

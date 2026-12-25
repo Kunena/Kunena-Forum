@@ -362,8 +362,6 @@ class KunenaLog
      *
      * Should only be called as a shutdown function in order to make sure all items are logged.
      *
-     * @return  void
-     *
      * @since   Kunena 5.0
      */
     public static function flush(): void
@@ -395,8 +393,6 @@ class KunenaLog
     /**
      * Clear out the log entries.
      *
-     * @return  void
-     *
      * @since   Kunena 5.0
      */
     public static function clear(): void
@@ -413,8 +409,6 @@ class KunenaLog
      * @param   KunenaCategory|null  $category   Target category.
      * @param   KunenaTopic|null     $topic      Target topic.
      * @param   KunenaUser|null      $user       Target user.
-     *
-     * @return  void
      *
      * @since   Kunena 5.0
      *
@@ -435,8 +429,6 @@ class KunenaLog
      * Add a KunenaLogEntry entry to the Kunena log.
      *
      * @param   KunenaEntry  $entry  An instance of an entry to be logged.
-     *
-     * @return  void
      *
      * @since   Kunena 5.0
      */

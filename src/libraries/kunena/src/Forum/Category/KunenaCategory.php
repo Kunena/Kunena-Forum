@@ -2685,47 +2685,50 @@ class KunenaCategory extends KunenaDatabaseObject
             return $exception;
         }
 
+        // A user without an id (null) is a guest in the caches.
+        $userid = $user->userid ?? 0;
+
         // Use local authentication cache to speed up the authentication calls.
-        if (empty($this->_authcache[$user->userid][$action])) {
+        if (empty($this->_authcache[$userid][$action])) {
             // Unknown action - throw invalid argument exception.
             if (!isset(self::$actions[$action])) {
                 throw new InvalidArgumentException(Text::sprintf('COM_KUNENA_LIB_AUTHORISE_INVALID_ACTION', $action), 500);
             }
 
             // Load custom authorisation from the plugins (except for admins and moderators).
-            if (!$user->isModerator($this) && !isset($this->authorised[$user->userid])) {
-                $this->authorised[$user->userid] = KunenaAccess::getInstance()->authoriseActions($this, $user->userid);
+            if (!$user->isModerator($this) && !isset($this->authorised[$userid])) {
+                $this->authorised[$userid] = KunenaAccess::getInstance()->authoriseActions($this, $userid);
             }
 
-            $forced = $this->authorised[$user->userid][$action] ?? null;
+            $forced = $this->authorised[$userid][$action] ?? null;
 
             if ($forced instanceof KunenaExceptionAuthorise) {
                 // A plugin refuses the action with its own reason.
-                $this->_authcache[$user->userid][$action] = $forced;
+                $this->_authcache[$userid][$action] = $forced;
             } elseif ($forced === false) {
                 // Plugin forces authorisation to fail.
-                $this->_authcache[$user->userid][$action] = new KunenaExceptionAuthorise(Text::_('COM_KUNENA_NO_ACCESS'), $user->userid ? 403 : 401);
+                $this->_authcache[$userid][$action] = new KunenaExceptionAuthorise(Text::_('COM_KUNENA_NO_ACCESS'), $user->userid ? 403 : 401);
             } else {
                 // Do the authorisation.
-                $this->_authcache[$user->userid][$action] = null;
+                $this->_authcache[$userid][$action] = null;
 
                 foreach (self::$actions[$action] as $function) {
-                    if (!isset($this->_authfcache[$user->userid][$function])) {
-                        $authFunction                                = 'authorise' . $function;
-                        $this->_authfcache[$user->userid][$function] = $this->$authFunction($user);
+                    if (!isset($this->_authfcache[$userid][$function])) {
+                        $authFunction                          = 'authorise' . $function;
+                        $this->_authfcache[$userid][$function] = $this->$authFunction($user);
                     }
 
-                    $error = $this->_authfcache[$user->userid][$function];
+                    $error = $this->_authfcache[$userid][$function];
 
                     if ($error) {
-                        $this->_authcache[$user->userid][$action] = $error;
+                        $this->_authcache[$userid][$action] = $error;
                         break;
                     }
                 }
             }
         }
 
-        $exception = $this->_authcache[$user->userid][$action];
+        $exception = $this->_authcache[$userid][$action];
 
         // Throw or return the exception.
         if ($throw && $exception) {

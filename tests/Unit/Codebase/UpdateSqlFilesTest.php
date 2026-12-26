@@ -17,7 +17,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 
 /**
  * The update file of the version in development is named after the newest version block of the upgrade of the installer, so
- * that its name follows the version of the branch (8.0.0-DEV.sql on Kunena 8.0, not the name of 7.2 which it had before).
+ * that its name follows the version of the branch (8.0.0-RC2-DEV.sql on Kunena 8.0 RC2, not the name of 7.2 which it had before).
  */
 class UpdateSqlFilesTest extends UnitTestCase
 {
@@ -129,10 +129,11 @@ class UpdateSqlFilesTest extends UnitTestCase
     public function testTheRankOfAUserHoldsEveryIdOfARank(): void
     {
         $statement = "ALTER TABLE `#__kunena_users` MODIFY `rank` mediumint NOT NULL default '0'";
+        $block     = simplexml_load_string(Files::read(self::UPGRADE))->xpath('//version[@version="8.0.0-RC2-DEV"]/query');
 
         $this->assertMatchesRegularExpression("/`rank`\s+mediumint\s+NOT NULL default '0'/", Files::read('src/admin/sql/install/mysql/create_tables.utf8.sql'));
-        $this->assertStringContainsString($statement . ';', Files::read(self::UPDATES . '8.0.0-DEV.sql'));
-        $this->assertStringContainsString($statement . '</query>', Files::read(self::UPGRADE));
+        $this->assertStringContainsString($statement . ';', Files::read(self::UPDATES . '8.0.0-RC2-DEV.sql'));
+        $this->assertContains($statement, array_map(static fn ($query): string => trim((string) $query), $block));
     }
 
     /**

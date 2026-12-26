@@ -878,6 +878,10 @@
             <!-- The recipients of a queued notification (a text holds 64 KB, about 530 recipients): the notification of a topic with more
                  subscribers was not queued, nobody got it and the author got an error -->
             <query mode="silenterror">ALTER TABLE `#__kunena_notifications_mailsqueue` MODIFY `emailListJson` mediumtext NOT NULL, MODIFY `sentusers` mediumtext NOT NULL</query>
+            <!-- The end of a poll is never NULL: the step of 6.4.7 is repeated here, as it never ran in 6.4 and 7.x (it was inside the
+                 step of 6.4.5) and a forum which comes from 7.x is past 6.4.7. First the values, then the column -->
+            <query mode="silenterror">UPDATE `#__kunena_polls` SET `polltimetolive` = '1000-01-01 00:00:00' WHERE `polltimetolive` IS NULL</query>
+            <query mode="silenterror">ALTER TABLE `#__kunena_polls` CHANGE `polltimetolive` `polltimetolive` DATETIME NOT NULL DEFAULT '1000-01-01 00:00:00'</query>
         </version>
         <version
             version="8.0.0-RC2-DEV"

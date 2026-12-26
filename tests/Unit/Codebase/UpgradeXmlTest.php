@@ -152,6 +152,25 @@ class UpgradeXmlTest extends UnitTestCase
     }
 
     /**
+     * The end of a poll is never NULL. The block of 6.4.7 which repairs the column never ran in 6.4 and 7.x, and a forum which comes
+     * from 7.x is past it: the page Database of Joomla reported the column after the upgrade to 8.0. So the block of 8.0 and the update
+     * file repeat it: first the values, then the column (which does not accept NULL any more).
+     */
+    public function testTheEndOfAPollIsNeverNullAfterTheUpgrade(): void
+    {
+        $xml     = new SimpleXMLElement(Files::read(self::UPGRADE));
+        $queries = implode("\n", array_map(static fn ($query) => self::normalise((string) $query) . ';', $xml->xpath("//upgrade/version[@version='8.0.0-DEV']/query")));
+
+        // Both statements in one text: directly after each other, the UPDATE first.
+        $statements = "UPDATE `#__kunena_polls` SET `polltimetolive` = '1000-01-01 00:00:00' WHERE `polltimetolive` IS NULL;\n"
+            . "ALTER TABLE `#__kunena_polls` CHANGE `polltimetolive` `polltimetolive` DATETIME NOT NULL DEFAULT '1000-01-01 00:00:00';";
+
+        $this->assertStringContainsString($statements, $queries, 'The block of 8.0');
+        $this->assertStringContainsString($statements, Files::read(self::UPDATE), 'The update file');
+        $this->assertMatchesRegularExpression("/`polltimetolive`\s+datetime NOT NULL DEFAULT '1000-01-01 00:00:00',/", Files::read(self::INSTALL));
+    }
+
+    /**
      * A new forum has the mail templates of the forum too, as the upgrade adds them: they were only in the update file and the block
      * of 8.0, so a new forum had none (Users > Mail Templates), and the option to use the mail templates did nothing.
      */

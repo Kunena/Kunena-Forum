@@ -35,6 +35,7 @@ Settings, in the environment or in factory/checks.env:
   KUNENA_TEST_SITE_URL   its address (default: http://localhost/tests/, as in cypress.config.js)
 """
 
+import contextlib
 import glob
 import json
 import os
@@ -370,6 +371,21 @@ def install_specs(specs, checkout):
     return hits
 
 
+@contextlib.contextmanager
+def testing(checkout):
+    """While the specs run or wait for the site, the dashboard says that the job is being tested (as checks.sh does)."""
+    job = FACTORY / "jobs" / checkout.name
+    if not (job / "job.json").is_file():
+        yield
+        return
+    mark = job / ".testing"
+    mark.write_text(str(int(time.time())))
+    try:
+        yield
+    finally:
+        mark.unlink(missing_ok=True)
+
+
 def main(argv):
     specs = None
     if argv == ["--restore"]:
@@ -413,11 +429,12 @@ def main(argv):
     if argv == ["--check"]:
         return 0
 
-    lock()
-    try:
-        return run(checkout, site, url, specs)
-    finally:
-        unlock()
+    with testing(checkout):
+        lock()
+        try:
+            return run(checkout, site, url, specs)
+        finally:
+            unlock()
 
 
 def run(checkout, site, url, specs):

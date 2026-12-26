@@ -712,6 +712,14 @@ function stay(job) {
   return { min, usual, slow: !!usual && !isHeld(job) && min > usual.slow }
 }
 
+// Since when a builder tests its own work, or null: checks.sh and site-cypress keep the file .testing while they run. One
+// which a stopped run left behind is of an earlier stay at the station, or too old.
+async function testingSince(job) {
+  if (job.stage !== 'build') return null
+  const at = 1000 * Number(await firstLine(`jobs/${job.id}/.testing`))
+  return at && at >= new Date(job.moves?.at(-1)?.at || 0) && Date.now() - at < 60 * 6e4 ? at : null
+}
+
 const isHeld = (job) => job.stage === 'spec' && !!job.blocked_by
 
 // Bug, feature or task: the type of the issue on GitHub, or else its label. Only open issues are known here.
@@ -723,17 +731,17 @@ const station = (icon, label, who, index, { count = '', cls = '', show = '' }) =
   count ? `<span class="count nums">${count}</span>` : ''}</div>${show ? `<div class="show">${show}</div>` : ''}</li>`
 
 const DOING = { intake: 'Sorting', spec: 'Planning', build: 'Building', gate: 'Checking', review: 'Reviewing', approve: 'Deciding', merging: 'Merging' }
-function card({ job, state }) {
+function card({ job, state, testing }) {
   const you = job.stage === 'needs-human'
   const held = isHeld(job)
   const here = stay(job)
-  const word = you ? 'Needs you' : job.stage === 'needs-info' ? 'Asked the author' : held ? `Waits for ${job.blocked_by}` : DOING[job.stage]
+  const word = you ? 'Needs you' : job.stage === 'needs-info' ? 'Asked the author' : held ? `Waits for ${job.blocked_by}` : testing ? 'Testing' : DOING[job.stage]
   const risk = job.intake?.risk
   const kind = queue.issues.find((i) => i.number === job.issue)?.kind
   // One button on the card, the next step; the others are in the list below the board.
   const act = !you ? '' : canAct && state?.ready ? actButton(job, 'merge', 'Merge', 'main')
     : `<button class="act" data-job="${esc(job.id)}" data-open="decision.md" data-key="d${esc(job.id)}">Read the decision</button>`
-  return `<div class="card ${you ? 'you' : held || state ? 'held' : here?.slow ? 'slow' : ''}" style="view-transition-name: job-${esc(num(job))}">
+  return `<div class="card ${you ? 'you' : held || state ? 'held' : here?.slow && !testing ? 'slow' : ''}" style="view-transition-name: job-${esc(num(job))}">
     <div class="top-line nums"><span>${esc(num(job))}</span><span>${here ? span(here.min) : elapsed(job)}</span></div>
     <button class="t" data-job="${esc(job.id)}" data-key="b${esc(job.id)}">${esc(plain(job.title))}</button>
     <div class="tags">${tag(word, `state ${state || held ? '' : 'run'}`)}${job.round > 1 ? tag(`Round ${job.round}`, 'state') : ''}${kind ? tag(kind, kind.toLowerCase()) : ''}${risk ? tag(`${capital(risk)} risk`, risk) : ''}</div>${act}</div>`
@@ -839,12 +847,13 @@ function cardActs(job, state) {
 // A job which adopted a pull request has no issue: its `issue` is the number of the pull request.
 const issueLink = (job) => job.adopted ? '' : link(job.issue_url, `Issue #${job.issue}`)
 
-function openJob({ job, state, rounds }) {
+function openJob({ job, state, rounds, testing }) {
   const you = job.stage === 'needs-human'
   const here = stay(job)
   const time = !here || isHeld(job) ? '' : here.slow ? ` for ${span(here.min)}. Usually this takes ${span(here.usual.median)}: is Claude still running?`
     : `, for ${span(here.min)}${here.usual ? ` now (usually ${span(here.usual.median)})` : ''}`
-  const say = state ? (here ? `${state.say.replace(/\.$/, '')}. Waiting for ${span(here.min)}.` : state.say) : isHeld(job) ? `Waits until ${job.blocked_by} is closed` : DOES[job.stage] + time
+  const say = state ? (here ? `${state.say.replace(/\.$/, '')}. Waiting for ${span(here.min)}.` : state.say) : isHeld(job) ? `Waits until ${job.blocked_by} is closed`
+    : testing ? `The builder tests its own work, for ${span((Date.now() - testing) / 6e4)} now${here ? ` (at this station for ${span(here.min)})` : ''}` : DOES[job.stage] + time
   const todo = state?.todo || []
   const risk = job.intake?.risk
   return `<article class="job ${you ? 'you' : ''}">
@@ -855,7 +864,7 @@ function openJob({ job, state, rounds }) {
       <div class="acts">${cardActs(job, state)}</div>
     </div>
     <div>
-      <p class="say ${!state && here?.slow ? 'slow' : ''}">${esc(say)}</p>
+      <p class="say ${!state && !testing && here?.slow ? 'slow' : ''}">${esc(say)}</p>
       ${todo.length ? `<ul>${todo.slice(0, 5).map((t) => `<li>${esc(t)}</li>`).join('')}${todo.length > 5 ? `<li class="soft">and ${todo.length - 5} more in the file</li>` : ''}</ul>` : ''}
       ${rounds.length ? `<div class="rounds">${rounds.join('')}</div>` : ''}
     </div>
@@ -949,7 +958,7 @@ async function render() {
     const verdicts = await Promise.all(Array.from({ length: job.round }, (_, n) => roundVerdicts(job, n + 1)))
     const waits = job.stage === 'needs-human' || job.stage === 'needs-info'
     const state = waits ? await waitState(job, verdicts.at(-1)) : null
-    return { job, state, at: state ? state.at : job.stage, rounds: verdicts.map((v, n) => roundRow(job, n + 1, v)) }
+    return { job, state, at: state ? state.at : job.stage, testing: await testingSince(job), rounds: verdicts.map((v, n) => roundRow(job, n + 1, v)) }
   }))
   // Yours first, then the work, then the questions to authors; the newest job first in each.
   const rank = (o) => o.job.stage === 'needs-human' ? 0 : o.job.stage === 'needs-info' ? 2 : 1

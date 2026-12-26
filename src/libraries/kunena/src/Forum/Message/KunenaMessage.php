@@ -1429,37 +1429,40 @@ class KunenaMessage extends KunenaDatabaseObject
             $user = KunenaUserHelper::getMyself();
         }
 
-        if (empty($this->_authcache[$user->userid][$action])) {
+        // A user without an id (null) is a guest in the caches.
+        $userid = $user->userid ?? 0;
+
+        if (empty($this->_authcache[$userid][$action])) {
             // Unknown action - throw invalid argument exception.
             if (!isset(self::$actions[$action])) {
                 throw new InvalidArgumentException(Text::sprintf('COM_KUNENA_LIB_AUTHORISE_INVALID_ACTION', $action), 500);
             }
 
             // Load category authorisation.
-            if (!isset($this->_authtcache[$user->userid][$action])) {
-                $this->_authtcache[$user->userid][$action] = $this->getTopic()->tryAuthorise('post.' . $action, $user, false);
+            if (!isset($this->_authtcache[$userid][$action])) {
+                $this->_authtcache[$userid][$action] = $this->getTopic()->tryAuthorise('post.' . $action, $user, false);
             }
 
-            $this->_authcache[$user->userid][$action] = $this->_authtcache[$user->userid][$action];
+            $this->_authcache[$userid][$action] = $this->_authtcache[$userid][$action];
 
-            if (empty($this->_authcache[$user->userid][$action])) {
+            if (empty($this->_authcache[$userid][$action])) {
                 foreach (self::$actions[$action] as $function) {
-                    if (!isset($this->_authfcache[$user->userid][$function])) {
-                        $authFunction                                = 'authorise' . $function;
-                        $this->_authfcache[$user->userid][$function] = $this->$authFunction($user);
+                    if (!isset($this->_authfcache[$userid][$function])) {
+                        $authFunction                          = 'authorise' . $function;
+                        $this->_authfcache[$userid][$function] = $this->$authFunction($user);
                     }
 
-                    $error = $this->_authfcache[$user->userid][$function];
+                    $error = $this->_authfcache[$userid][$function];
 
                     if ($error) {
-                        $this->_authcache[$user->userid][$action] = $error;
+                        $this->_authcache[$userid][$action] = $error;
                         break;
                     }
                 }
             }
         }
 
-        $exception = $this->_authcache[$user->userid][$action];
+        $exception = $this->_authcache[$userid][$action];
 
         // Throw or return the exception.
         if ($throw && $exception) {

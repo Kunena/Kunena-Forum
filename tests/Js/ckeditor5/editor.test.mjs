@@ -273,6 +273,66 @@ test('the configuration of the site reaches the editor', async () => {
 	assert.equal(page.editor.data.processor.toView('[b]x[/b]'), bbcodeToHtml('[b]x[/b]', {}));
 });
 
+/** The toolbar of an editor which is created in a page of a phone, or of a wider screen. */
+const toolbarOf = async (phone, options = {}) => {
+	const asked = [];
+	const matchMedia = (query) => {
+		asked.push(query);
+
+		return { matches: phone };
+	};
+	const page = await start('', { options, globals: { bootstrap: { Modal }, matchMedia } });
+
+	assert.deepEqual(asked, ['(max-width: 767.98px)'], 'the width is read once for each editor');
+
+	return page.editor.config.toolbar;
+};
+const isGap = (name) => name === '|' || name === '-';
+
+test('on a wide screen all the buttons are shown, those of Kunena on a row of their own', async () => {
+	const { items, shouldNotGroupWhenFull } = await toolbarOf(false);
+
+	assert.equal(shouldNotGroupWhenFull, true);
+	assert.equal(items.filter((name) => name === '-').length, 1);
+	assert.equal(items[items.indexOf('-') + 1], 'spoiler');
+	assert.equal(items[items.indexOf('-') - 1], 'insertImageViaUrl');
+});
+
+test('on a phone the toolbar is one row, with the same buttons in the same order', async () => {
+	const wide = await toolbarOf(false);
+	const { items, shouldNotGroupWhenFull } = await toolbarOf(true);
+
+	assert.equal(shouldNotGroupWhenFull, false);
+	assert.ok(!items.includes('-'));
+	assert.deepEqual(items, wide.items.map((name) => (name === '-' ? '|' : name)));
+});
+
+test('each editor gets the toolbar of the width at which it is created', async () => {
+	let phone = true;
+	const page = await start('', { html: '<textarea id="second"></textarea>', globals: { bootstrap: { Modal }, matchMedia: () => ({ matches: phone }) } });
+
+	phone = false;
+	await KunenaEditor.create('second');
+
+	const [first, second] = [page.editor, ClassicEditor.created.at(-1)].map((editor) => editor.config.toolbar);
+
+	assert.deepEqual([first.shouldNotGroupWhenFull, first.items.includes('-')], [false, false]);
+	assert.deepEqual([second.shouldNotGroupWhenFull, second.items.includes('-')], [true, true]);
+});
+
+test('the hidden buttons are hidden at both widths, without a loose separator', async () => {
+	const hidden = { 'com_kunena.ckeditor_buttons_configuration': 'undo,redo,link,image,confidential,source' };
+
+	for (const phone of [false, true]) {
+		const { items } = await toolbarOf(phone, hidden);
+
+		assert.deepEqual(items.filter((name) => ['undo', 'redo', 'link', 'insertImageViaUrl', 'confidential', 'sourceEditing'].includes(name)), []);
+		assert.ok(items.includes('bold') && items.includes('polls'));
+		assert.ok(!isGap(items[0]) && !isGap(items.at(-1)));
+		assert.ok(!items.some((name, index) => isGap(name) && isGap(items[index + 1])));
+	}
+});
+
 /* ---- kunena-editor.js: the mentions ---- */
 
 test('a chosen user is written as a mention with the id', async () => {

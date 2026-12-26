@@ -131,6 +131,19 @@ describe('Kunena polls: the poll button of a poll which may not be edited', () =
     cy.get('#poll-edit-refused').should('be.visible').and('have.text', notice);
   });
 
+  it('disables the poll button of the CKEditor in the "more" menu of a phone', () => {
+    cy.viewport(375, 800);
+    vote();
+    useEditor('ckeditor');
+    openEdit();
+    ckeditorReady();
+    cy.get('#postform .ck-toolbar__grouped-dropdown > .ck-dropdown__button').first().click();
+    cy.get('#postform .ck-toolbar__grouped-dropdown [data-kunena-button="polls"]').should('be.visible')
+      .and('have.class', 'ck-disabled').and('have.attr', 'aria-disabled', 'true')
+      .and('have.attr', 'title', notice).and('have.attr', 'aria-describedby', 'poll-edit-refused');
+    cy.get('#poll-edit-refused').should('be.visible').and('have.text', notice);
+  });
+
   it('disables the poll button of the SCEditor, also after the source mode, and opens no dialog', () => {
     vote();
     useEditor('sceditor');

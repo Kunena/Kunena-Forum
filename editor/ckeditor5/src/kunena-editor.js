@@ -369,8 +369,14 @@ const REMOVED_BUTTONS = {
 };
 const ALIGN_BUTTONS = { justifyleft: 'left', left: 'left', justifycenter: 'center', center: 'center', justifyright: 'right', right: 'right', justifyblock: 'justify', justify: 'justify' };
 
-/** The buttons of the toolbar, and the alignments, from the configuration of the template (the buttons which are taken out). */
-export function toolbar(removed, available = []) {
+/** The width of a phone, as in the style sheets of the templates (mobile.scss). */
+const PHONE = '(max-width: 767.98px)';
+
+/**
+ * The buttons of the toolbar, and the alignments, from the configuration of the template (the buttons which are taken out). With oneRow
+ * there is no line break: CKEditor ignores it, with a warning, in a toolbar which groups its buttons.
+ */
+export function toolbar(removed, available = [], oneRow = false) {
 	const names = String(removed || '').split(',').map((name) => name.trim().toLowerCase()).filter(Boolean);
 	const off = new Set(names.flatMap((name) => REMOVED_BUTTONS[name] ?? []));
 	const alignments = ['left', 'center', 'right', 'justify'].filter((align) => !names.some((name) => ALIGN_BUTTONS[name] === align));
@@ -382,7 +388,7 @@ export function toolbar(removed, available = []) {
 	const all = [
 		'undo', 'redo', '|', 'bold', 'italic', 'underline', 'strikethrough', 'subscript', 'superscript', '|', 'fontColor', 'fontSize', '|',
 		'alignment', 'bulletedList', 'numberedList', 'blockQuote', 'codeBlock', '|', 'link', 'insertImageViaUrl',
-		// The buttons of Kunena on the second row ('-' is a line break of the toolbar).
+		// The buttons of Kunena on the second row ('-' is a line break of the toolbar); in one row they come after a separator.
 		'-', ...WRAP_BUTTONS.map((button) => button.name), ...available, '|', 'sourceEditing',
 	];
 	const gap = (name) => name === '|' || name === '-';
@@ -405,12 +411,13 @@ export function toolbar(removed, available = []) {
 		items.pop();
 	}
 
-	return { items, alignments };
+	return { items: oneRow ? items.map((name) => (name === '-' ? '|' : name)) : items, alignments };
 }
 
 function config(textarea, options) {
 	const noLinks = option('com_kunena.ckeditor_remove_buttons_url_image', false);
-	const buttons = toolbar([option('com_kunena.ckeditor_buttons_configuration', ''), noLinks ? 'link,image' : ''].join(','), options.buttons ?? DIALOG_BUTTONS);
+	const phone = window.matchMedia(PHONE).matches;
+	const buttons = toolbar([option('com_kunena.ckeditor_buttons_configuration', ''), noLinks ? 'link,image' : ''].join(','), options.buttons ?? DIALOG_BUTTONS, phone);
 
 	const mentions = typeof options.mentions === 'function';
 
@@ -425,8 +432,9 @@ function config(textarea, options) {
 			...(mentions ? [Mention, KunenaMention] : []),
 		],
 		...(mentions ? { mention: mentionConfig(options.mentions) } : {}),
-		// All the buttons are shown: those which do not fit go on a next row of the toolbar, not into its "more" menu.
-		toolbar: { items: buttons.items, shouldNotGroupWhenFull: true },
+		// All the buttons are shown: those which do not fit go on a next row of the toolbar. On a phone the toolbar is one row, and they
+		// go into its "more" menu: the rows left no room for the text above the keyboard of the screen.
+		toolbar: { items: buttons.items, shouldNotGroupWhenFull: !phone },
 		language: options.language || option('com_kunena.ckeditor_language', 'en'),
 		fontSize: { options: FONT_SIZES, supportAllValues: false },
 		alignment: { options: buttons.alignments.length ? buttons.alignments : ['left'] },

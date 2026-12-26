@@ -307,10 +307,12 @@
 		const updatePollButton = (instance) => {
 			if (pollEditRefused !== undefined) {
 				instance.setCommandEnabled('polls', false);
-				instance.editor.ui.view.element.querySelectorAll('[data-kunena-button="polls"]').forEach((button) => {
-					button.setAttribute('title', pollEditRefused);
-					button.setAttribute('aria-describedby', 'poll-edit-refused');
-				});
+
+				// From the toolbar, not from the page: a button in the "more" menu of a phone is not in the page until the menu is opened.
+				const button = [...instance.editor.ui.view.toolbar.items].find((view) => view.kunenaName === 'polls')?.element;
+
+				button?.setAttribute('title', pollEditRefused);
+				button?.setAttribute('aria-describedby', 'poll-edit-refused');
 			} else if (pollcategoriesid && !pollexist) {
 				// The category which is chosen in the form: "New topic" of the index has none in its address, and the button stayed off
 				// for the category which the form had chosen.

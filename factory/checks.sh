@@ -45,6 +45,23 @@ export KUNENA_TEST_JOOMLA
 
 base="$(sed -n 's/.*"base_branch": *"\([^"]*\)".*/\1/p' "$FACTORY/config.json")"
 
+# While this file is there the dashboard says that the job is being tested: a builder runs these checks itself too. It holds
+# the time of the start.
+testing=""
+psalm=""
+held=""
+if [ -f "$FACTORY/jobs/$(basename "$PWD")/job.json" ]; then
+  testing="$FACTORY/jobs/$(basename "$PWD")/.testing"
+  date +%s > "$testing"
+fi
+
+finish() {
+  [ -z "$testing" ] || rm -f "$testing" || true
+  [ -z "$held" ] || rmdir "$held" 2>/dev/null || true
+  [ -z "$psalm" ] || kill "$psalm" 2>/dev/null || true
+}
+trap finish EXIT
+
 echo "== composer validate"
 composer validate --no-check-all --strict
 
@@ -59,7 +76,6 @@ fi
 psalm_log="$(mktemp)"
 vendor/bin/psalm --no-progress > "$psalm_log" 2>&1 &
 psalm=$!
-trap 'kill "$psalm" 2>/dev/null || true' EXIT
 
 echo "== JavaScript (syntax and the tests of the editor)"
 npm run --silent test:js
@@ -117,10 +133,10 @@ until mkdir "$lock" 2>/dev/null; do
   fi
   sleep 2
 done
-trap 'rmdir "$lock" 2>/dev/null || true; kill "$psalm" 2>/dev/null || true' EXIT
+held="$lock"
 vendor/bin/phpunit --testsuite Integration --no-progress --colors=never --fail-on-skipped
+held=""
 rmdir "$lock" 2>/dev/null || true
-trap 'kill "$psalm" 2>/dev/null || true' EXIT
 
 # A mistake in the code style fails the checks, as in the CI.
 if [ "${#changed[@]}" -gt 0 ]; then
@@ -148,7 +164,7 @@ if ! wait "$psalm"; then
   cat "$psalm_log"
   exit 1
 fi
-trap - EXIT
+psalm=""
 rm -f "$psalm_log"
 
 # Last, as it takes the longest: nothing above may fail first.

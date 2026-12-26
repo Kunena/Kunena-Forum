@@ -121,5 +121,29 @@ class DatabaseTest(unittest.TestCase):
         self.assertIn("this branch adds kunena_messages.mood,", text)
 
 
+class TestingTest(unittest.TestCase):
+    """While the specs of a job run, the file .testing in the folder of the job says so, for the dashboard."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.addCleanup(setattr, site_cypress, "FACTORY", site_cypress.FACTORY)
+        site_cypress.FACTORY = Path(tmp.name)
+        self.job = Path(tmp.name) / "jobs" / "007-x"
+        self.job.mkdir(parents=True)
+
+    def test_the_file_is_there_during_the_run_only(self):
+        (self.job / "job.json").write_text("{}")
+        with self.assertRaises(SystemExit), site_cypress.testing(Path("007-x")):
+            self.assertGreater(int((self.job / ".testing").read_text()), 0)
+            raise SystemExit(1)
+        self.assertFalse((self.job / ".testing").exists())
+
+    def test_a_checkout_without_a_job_has_no_file(self):
+        for name in ("007-x", "kunena"):
+            with site_cypress.testing(Path(name)):
+                self.assertEqual(list(self.job.iterdir()), [])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -176,7 +176,7 @@ $ids = [
                                         <?php
                                         if (isset($this->actions['move'])) :
                                             $options = [HTMLHelper::_('select.option', '0', Text::_('COM_KUNENA_BULK_CHOOSE_DESTINATION'))];
-                                            echo HTMLHelper::_('kunenaforum.categorylist', 'target', 0, $options, [], 'class="form-select fbs" disabled="disabled"', 'value', 'text', 0, $ids['target']);
+                                            echo HTMLHelper::_('kunenaforum.categorylist', 'target', 0, $options, [], 'class="form-select fbs" disabled="disabled" aria-label="' . Text::_('COM_KUNENA_BULK_CHOOSE_DESTINATION') . '"', 'value', 'text', 0, $ids['target']);
                                         endif; ?>
                                         <input type="submit" name="kcheckgo" class="btn btn-outline-primary border"
                                             value="<?php echo Text::_('COM_KUNENA_GO') ?>" />

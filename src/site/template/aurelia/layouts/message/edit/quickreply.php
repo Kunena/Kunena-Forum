@@ -109,7 +109,7 @@ if ($me->canDoCaptcha() && KunenaConfig::getInstance()->quickReply) {
                         <label class="col-md-12 control-label p-0">
                             <?php echo Text::_('COM_KUNENA_MESSAGE'); ?>:
                         </label>
-                        <?php echo '<textarea class="qreply form-control qrlocalstorage' . $message->displayField("id") . '" id="editor' . (int) $message->id . '" name="message" rows="6" cols="60" placeholder="' . Text::_('COM_KUNENA_ENTER_MESSAGE') . '"></textarea>'; ?>
+                        <?php echo '<textarea class="qreply form-control qrlocalstorage' . $message->displayField("id") . '" id="editor' . (int) $message->id . '" name="message" rows="6" cols="60" aria-label="' . Text::_('COM_KUNENA_MESSAGE') . '" placeholder="' . Text::_('COM_KUNENA_ENTER_MESSAGE') . '"></textarea>'; ?>
                     </div>
 
                     <?php // Not for a member who follows the topic already (as the form of a reply): an empty box did not end his subscription. ?>
@@ -206,7 +206,7 @@ if ($me->canDoCaptcha() && KunenaConfig::getInstance()->quickReply) {
                             <div class="col-md-12 control-label p-0">
                                 <?php echo Text::_('COM_KUNENA_MESSAGE'); ?>:
                             </div>
-                            <?php echo '<textarea class="qreply form-control qrlocalstorage' . $message->displayField("id") . '" id="editor' . (int) $message->id . '" name="message" rows="6" cols="60" placeholder="' . Text::_('COM_KUNENA_ENTER_MESSAGE') . '"></textarea>'; ?>
+                            <?php echo '<textarea class="qreply form-control qrlocalstorage' . $message->displayField("id") . '" id="editor' . (int) $message->id . '" name="message" rows="6" cols="60" aria-label="' . Text::_('COM_KUNENA_MESSAGE') . '" placeholder="' . Text::_('COM_KUNENA_ENTER_MESSAGE') . '"></textarea>'; ?>
                         </div>
 
                         <?php // Not for a member who follows the topic already (as the form of a reply): an empty box did not end his subscription. ?>

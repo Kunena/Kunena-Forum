@@ -251,7 +251,7 @@ if ($this->config->enableForumJump && !$this->embedded && $this->topics) {
                                     <?php echo HTMLHelper::_('select.genericlist', $this->actions, 'task', 'class="form-select kchecktask" aria-label="' . Text::_('COM_KUNENA_BULK_ACTIONS_LABEL') . '"', 'value', 'text', 0, $ids['task']); ?>
                                     <?php if (isset($this->actions['move'])) :
                                         $options = [HTMLHelper::_('select.option', '0', Text::_('COM_KUNENA_BULK_CHOOSE_DESTINATION'))];
-                                        echo HTMLHelper::_('kunenaforum.categorylist', 'target', 0, $options, [], 'class="form-select fbs" disabled="disabled"', 'value', 'text', 0, $ids['target']);
+                                        echo HTMLHelper::_('kunenaforum.categorylist', 'target', 0, $options, [], 'class="form-select fbs" disabled="disabled" aria-label="' . Text::_('COM_KUNENA_BULK_CHOOSE_DESTINATION') . '"', 'value', 'text', 0, $ids['target']);
                                     endif; ?>
                                     <?php if (isset($this->actions['status'])) :
                                         $statusOptions = [HTMLHelper::_('select.option', '-1', Text::_('COM_KUNENA_BULK_CHOOSE_STATUS'))];
@@ -260,7 +260,7 @@ if ($this->config->enableForumJump && !$this->embedded && $this->topics) {
                                             $statusOptions[] = HTMLHelper::_('select.option', (string) $statusIcon->id, Text::_($statusIcon->title));
                                         }
 
-                                        echo HTMLHelper::_('select.genericlist', $statusOptions, 'status_icon', 'class="form-select" disabled="disabled"', 'value', 'text', '-1', $ids['status']);
+                                        echo HTMLHelper::_('select.genericlist', $statusOptions, 'status_icon', 'class="form-select" disabled="disabled" aria-label="' . Text::_('COM_KUNENA_BULK_SET_STATUS') . '"', 'value', 'text', '-1', $ids['status']);
                                     endif; ?>
                                     <button type="submit" name="kcheckgo"
                                             class="btn btn-outline-primary border"><?php echo Text::_('COM_KUNENA_GO') ?>

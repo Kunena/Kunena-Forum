@@ -159,7 +159,7 @@ $this->addStyleSheet('rating.css');
                                                     $statusOptions[] = HTMLHelper::_('select.option', (string) $statusIcon->id, Text::_($statusIcon->title));
                                                 }
 
-                                                echo HTMLHelper::_('select.genericlist', $statusOptions, 'status_icon', 'class="form-select" disabled="disabled"', 'value', 'text', '-1', 'kcheckstatus');
+                                                echo HTMLHelper::_('select.genericlist', $statusOptions, 'status_icon', 'class="form-select" disabled="disabled" aria-label="' . Text::_('COM_KUNENA_BULK_SET_STATUS') . '"', 'value', 'text', '-1', 'kcheckstatus');
                                             }
                                             ?>
                                             <?php if ($this->actionMove) : ?>
@@ -171,7 +171,7 @@ $this->addStyleSheet('rating.css');
                                                     0,
                                                     $options,
                                                     [],
-                                                    'class="form-select fbs" disabled="disabled"',
+                                                    'class="form-select fbs" disabled="disabled" aria-label="' . Text::_('COM_KUNENA_BULK_CHOOSE_DESTINATION') . '"',
                                                     'value',
                                                     'text',
                                                     0,

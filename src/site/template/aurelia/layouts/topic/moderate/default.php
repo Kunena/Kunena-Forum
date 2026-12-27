@@ -210,13 +210,13 @@ if (isset($this->message) && (int) $this->message->userid > 0) {
 
                         <div class="control-group">
                             <label class="control-label"
-                                for="modcategorieslist"> <?php echo Text::_('COM_KUNENA_MODERATION_DEST_CATEGORY'); ?> </label>
+                                for="kmod_categories"> <?php echo Text::_('COM_KUNENA_MODERATION_DEST_CATEGORY'); ?> </label>
 
                             <div class="controls" id="modcategorieslist"> <?php echo $this->getCategoryList(); ?> </div>
                         </div>
                         <div class="control-group">
                             <label class="control-label"
-                                for="modtopicslist"> <?php echo Text::_('COM_KUNENA_MODERATION_DEST_TOPIC'); ?> </label>
+                                for="kmod_topics"> <?php echo Text::_('COM_KUNENA_MODERATION_DEST_TOPIC'); ?> </label>
 
                             <div class="controls" id="modtopicslist"> <?php echo HTMLHelper::_(
                                 'select.genericlist',
@@ -231,25 +231,21 @@ if (isset($this->message) && (int) $this->message->userid > 0) {
                         </div>
                         <div class="control-group" id="kmod_targetid" hidden>
                             <label class="control-label"
-                                for="modtopicslist"> <?php echo Text::_('COM_KUNENA_MODERATION_TARGET_TOPIC_ID'); ?> </label>
+                                for="kmod_targetid_field"> <?php echo Text::_('COM_KUNENA_MODERATION_TARGET_TOPIC_ID'); ?> </label>
 
                             <div class="controls">
-                                <label>
-                                    <input type="text" size="7" class="form-control" name="targetid" value="" />
-                                </label>
+                                <input type="text" size="7" class="form-control" id="kmod_targetid_field" name="targetid" value="" />
                             </div>
                         </div>
                         <?php // Subject and move options only apply when the message is moved: hidden while "- Do not move -" (the default for a message) is selected. ?>
                         <div class="control-group kmod-moveoption" id="kmod_subject"<?php echo isset($this->message) ? ' hidden' : ''; ?>>
                             <label class="control-label"
-                                for="kmod_subject"> <?php echo Text::_('COM_KUNENA_MODERATION_TITLE_DEST_SUBJECT'); ?> </label>
+                                for="ktitle_moderate_subject"> <?php echo Text::_('COM_KUNENA_MODERATION_TITLE_DEST_SUBJECT'); ?> </label>
 
                             <div class="controls">
-                                <label for="ktitle_moderate_subject"></label><input type="text" class="form-control" name="subject" id="ktitle_moderate_subject"
-                                                                                    value="<?php echo !isset($this->message)
-                                                                                    ? $this->topic->displayField('subject')
-                                                                                    : $this->message->displayField('subject'); ?>"
-                                                                                    maxlength="<?php echo $this->escape($this->ktemplate->params->get('SubjectLengthMessage')); ?>" />
+                                <input type="text" class="form-control" name="subject" id="ktitle_moderate_subject"
+                                       value="<?php echo !isset($this->message) ? $this->topic->displayField('subject') : $this->message->displayField('subject'); ?>"
+                                       maxlength="<?php echo $this->escape($this->ktemplate->params->get('SubjectLengthMessage')); ?>" />
                             </div>
                         </div>
                         <?php if (!empty($this->replies)) :

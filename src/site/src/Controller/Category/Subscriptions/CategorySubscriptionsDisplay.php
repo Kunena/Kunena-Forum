@@ -148,9 +148,9 @@ class CategorySubscriptionsDisplay extends KunenaControllerDisplay
         $this->pagination = new KunenaPagination($total, $limitstart, $limit);
 
         // In the tab of a profile the pages are the ones of the list of the subscriptions of that user: the links had the address
-        // of the profile, which shows the first page of the tab again.
+        // of the profile, which shows the first page of the tab again. With the length of the pages of the tab, the one of the list is another.
         if ($this->getOptions()->get('embedded', false)) {
-            $this->pagination->setUri(new Uri('index.php?option=com_kunena&view=category&layout=user&userid=' . (int) $this->user->userid));
+            $this->pagination->setUri(new Uri('index.php?option=com_kunena&view=category&layout=user&userid=' . (int) $this->user->userid . '&limit=' . $limit));
         }
 
         $this->headerText = Text::_('COM_KUNENA_CATEGORY_SUBSCRIPTIONS');

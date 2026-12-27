@@ -269,6 +269,19 @@ test('a file which is added after the buttons for all the files were used can be
 	assert.equal(insert.classList.contains('btn-success'), false);
 });
 
+test('a file which arrives after "Private for all" can be made private too', async () => {
+	const page = await form({ options: { 'com_kunena.privateMessage': true } });
+	const secure = page.byId('set-secure-all');
+	const [small, large] = page.choose('small.png', 'large.png');
+
+	page.done(small, 1, 'small.png');
+	await secure.click();
+	assert.equal(secure.disabled, true);
+	page.done(large, 2, 'large.png');
+	assert.equal(secure.disabled, false, 'the second file is not private');
+	assert.equal(secure.classList.contains('btn-success'), false);
+});
+
 test('an edited message opens with its files: a protected one by its hash, a private one without Insert', async () => {
 	const page = await form({
 		messageId: '12',

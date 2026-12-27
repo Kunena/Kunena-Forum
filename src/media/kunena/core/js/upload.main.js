@@ -829,6 +829,9 @@
 				if (result.success === true) {
 					setSubmit(last);
 
+					// "Private for all" while this file was on its way did not take it: the button said that the files are secured.
+					resetAllButtons();
+
 					// The name links to the file which was sent (an answer without its address: no link to "null").
 					if (span && result.location) {
 						const link = document.createElement('a');

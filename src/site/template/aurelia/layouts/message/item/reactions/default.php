@@ -29,7 +29,7 @@ if (!$counts && !$list) {
 }
 
 $link = function (string $reaction): string {
-    return KunenaRoute::_($this->url . '&reaction=' . rawurlencode($reaction));
+    return KunenaRoute::_($this->url . '&reaction=' . rawurlencode($reaction) . '&on=' . (int) ($reaction !== $this->mine));
 };
 ?>
 <div class="kreactions" role="group" aria-label="<?php echo Text::_('COM_KUNENA_REACTIONS'); ?>">

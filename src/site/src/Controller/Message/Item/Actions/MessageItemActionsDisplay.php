@@ -364,11 +364,11 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
 
             $this->messageButtons->set(
                 'bookmark',
-                $this->getButton(\sprintf($task, 'bookmark'), $bookmarkName, 'message', 'user', $bookmarkName, false, KunenaIcons::bookmark())
+                $this->getButton(\sprintf($task, 'bookmark') . '&on=' . (int) ($bookmarkName === 'bookmark'), $bookmarkName, 'message', 'user', $bookmarkName, false, KunenaIcons::bookmark())
             );
             $this->messageButtons->set(
                 'bookmark_dropdown',
-                $this->getButton(\sprintf($task, 'bookmark'), $bookmarkName, 'message', 'user', $bookmarkName, true, KunenaIcons::bookmark())
+                $this->getButton(\sprintf($task, 'bookmark') . '&on=' . (int) ($bookmarkName === 'bookmark'), $bookmarkName, 'message', 'user', $bookmarkName, true, KunenaIcons::bookmark())
             );
         }
 

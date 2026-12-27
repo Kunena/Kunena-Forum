@@ -551,6 +551,16 @@ trait TopicReaderTrait
             return;
         }
 
+        // The button names what it does (on), as in solved(): the same reaction chosen in two tabs was taken away by the second one.
+        $isMine = KunenaMessageReactions::getMine((int) $message->id, (int) $this->me->userid) === $reaction;
+
+        if ($this->app->getInput()->getInt('on', $isMine ? 0 : 1) === (int) $isMine) {
+            $this->app->enqueueMessage(Text::_($isMine ? 'COM_KUNENA_REACTION_SAVED' : 'COM_KUNENA_REACTION_REMOVED'), 'success');
+            $this->setRedirect($message->getUrl($topic->getCategory(), false));
+
+            return;
+        }
+
         try {
             $saved = KunenaMessageReactions::toggle((int) $message->id, (int) $this->me->userid, $reaction);
         } catch (Exception $e) {
@@ -603,6 +613,16 @@ trait TopicReaderTrait
             $this->setRedirectBack();
 
             return; // -- abort
+        }
+
+        // As in react().
+        $isBookmarked = KunenaMessageBookmarks::isBookmarked((int) $message->id, (int) $this->me->userid);
+
+        if ($this->app->getInput()->getInt('on', $isBookmarked ? 0 : 1) === (int) $isBookmarked) {
+            $this->app->enqueueMessage(Text::_($isBookmarked ? 'COM_KUNENA_BOOKMARK_SAVED' : 'COM_KUNENA_BOOKMARK_REMOVED'), 'success');
+            $this->setRedirect($message->getUrl($message->getTopic()->getCategory(), false));
+
+            return;
         }
 
         try {

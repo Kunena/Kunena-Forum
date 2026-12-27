@@ -207,4 +207,27 @@ class TopicReaderTraitTest extends ControllerTestCase
         $this->assertNotContains(self::TOPIC, $this->subscribed(self::READER));
         $this->assertContains(self::TOPIC, $this->subscribed(self::OTHER));
     }
+
+    /**
+     * The same button in two tabs: the second click took the bookmark and the reaction away again. A link without the state (an older layout of
+     * a site) still changes it.
+     */
+    public function testABookmarkAndAReactionOfTwoTabsStay(): void
+    {
+        $this->setting(['bookmarks' => 1, 'reactions' => 'A B']);
+        $this->getDBDriver()->setQuery('DELETE FROM #__kunena_bookmarks')->execute();
+        $this->getDBDriver()->setQuery('DELETE FROM #__kunena_reactions')->execute();
+        $this->insertRow('#__kunena_messages', ['id' => 1, 'parent' => 0, 'thread' => self::TOPIC, 'catid' => self::CATEGORY, 'userid' => self::OTHER, 'name' => 'Other', 'subject' => 'Topic', 'time' => 1000, 'ip' => '']);
+        $this->insertRow('#__kunena_messages_text', ['mesid' => 1, 'message' => 'Text']);
+
+        foreach (['bookmark' => ['mesid' => 1], 'react' => ['mesid' => 1, 'reaction' => 'A']] as $task => $request) {
+            $table = '#__kunena_' . ($task === 'react' ? 'reactions' : 'bookmarks');
+
+            foreach ([[1, 1], [1, 1], [0, 0], [0, 0], [null, 1], [null, 0]] as $step => [$wanted, $rows]) {
+                $this->runTask($task, self::READER, $request + ($wanted === null ? [] : ['on' => $wanted]), 'get', 'site');
+                $this->assertSame(['success'], array_column($this->messages, 1), "$task, step $step");
+                $this->assertCount($rows, $this->fetchAll("SELECT * FROM $table WHERE user_id = " . self::READER), "$task, step $step");
+            }
+        }
+    }
 }

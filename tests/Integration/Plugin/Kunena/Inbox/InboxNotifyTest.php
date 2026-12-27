@@ -13,9 +13,11 @@
 namespace Kunena\Tests\Integration\Plugin\Kunena\Inbox;
 
 use Joomla\Registry\Registry;
+use Kunena\Forum\Libraries\Access\KunenaAccess;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Plugin\Kunena\Inbox\Helper\InboxHelper;
+use Kunena\Forum\Plugin\Kunena\Inbox\Helper\KunenaPrivateInbox;
 use Kunena\Tests\Integration\LibraryTestCase;
 
 /**
@@ -29,6 +31,7 @@ class InboxNotifyTest extends LibraryTestCase
 
         $plugin = \dirname(__DIR__, 5) . '/src/plugins/plg_kunena_inbox';
         require_once $plugin . '/src/Helper/InboxHelper.php';
+        require_once $plugin . '/src/Helper/KunenaPrivateInbox.php';
 
         foreach (array_filter(array_map('trim', explode(';', (string) file_get_contents($plugin . '/sql/install.mysql.utf8.sql')))) as $sql) {
             $this->getDBDriver()->setQuery($sql)->execute();
@@ -99,5 +102,23 @@ class InboxNotifyTest extends LibraryTestCase
         $this->read();
         $this->notify('report', 0, 12);
         $this->assertSame(['report', 'report'], $this->types());
+    }
+
+    /**
+     * The inbox for private messages only: a user who blocked another one still got the e-mails of his mentions.
+     */
+    public function testABlockCountsWithoutTheNotificationsOfTheInbox(): void
+    {
+        $this->user(10);
+        $this->user(11);
+        $this->user(12);
+        $this->replace(KunenaAccess::class, 'instance', $this->createStub(KunenaAccess::class));
+        $this->insertRow('#__kunena_inbox_blocks', ['user_id' => 10, 'blocked_id' => 11]);
+
+        $inbox = new KunenaPrivateInbox(new Registry(['notifications' => 0, 'emailDefault' => 0]));
+
+        $this->assertSame([10], $inbox->notify($this->message(0), 'mention', [10, 12]));
+        $this->assertSame([], $inbox->notify($this->message(0), 'report', [10, 12]));
+        $this->assertSame([], $this->types());
     }
 }

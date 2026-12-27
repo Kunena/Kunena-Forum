@@ -111,11 +111,13 @@ class KunenaPrivateInbox extends KunenaPrivate
      */
     public function notify(KunenaMessage $message, string $type, array $userids, int $senderId = 0): array
     {
-        if (!$this->params->get('notifications', 1)) {
-            return [];
-        }
+        // Without the notifications of the inbox the e-mails are for everybody, but a block still counts: its list is shown all the same, and the
+        // blocked user's mentions were sent.
+        $keeps = $this->keepsNotifications();
 
-        InboxHelper::addNotification($message, $type, $userids, $this->params, $senderId);
+        if ($keeps) {
+            InboxHelper::addNotification($message, $type, $userids, $this->params, $senderId);
+        }
 
         // No e-mail either of a mention or a thank you of a user whom he blocked: the inbox left it out, the e-mail was sent all the
         // same (the block "gives no notifications of mentions").
@@ -123,7 +125,7 @@ class KunenaPrivateInbox extends KunenaPrivate
 
         return array_values(array_filter(
             array_map('intval', $userids),
-            fn (int $userid) => !InboxHelper::wantsEmail($userid, $this->params)
+            fn (int $userid) => ($keeps && !InboxHelper::wantsEmail($userid, $this->params))
                 || (\in_array($type, ['mention', 'thanks'], true) && InboxHelper::isBlocked($userid, $author))
         ));
     }

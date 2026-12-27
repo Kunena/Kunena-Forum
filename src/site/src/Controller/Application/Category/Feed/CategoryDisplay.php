@@ -78,6 +78,10 @@ class CategoryDisplay extends KunenaControllerDisplay
         $model          = new CategoryModel();
         $this->document = $this->app->getDocument();
 
+        // The feed is not rendered through a view, which would load the language file of the title and of the message below (it was
+        // loaded after that message, so a feed which is turned off answered "COM_KUNENA_RSS_DISABLED").
+        KunenaFactory::loadLanguage('com_kunena.views');
+
         if (!$this->config->enableRss) {
             throw new Exception(Text::_('COM_KUNENA_RSS_DISABLED'), 404);
         }
@@ -111,9 +115,7 @@ class CategoryDisplay extends KunenaControllerDisplay
         }
 
         // The title, the description, the image and the link of the feed: prepareDocument() runs for the controller of a page only,
-        // which the feed is not, so the feed had the title of the menu item ("Home"), no description and the host as its link. The
-        // feed is not rendered through a view, which would load the language file of the title.
-        KunenaFactory::loadLanguage('com_kunena.views');
+        // which the feed is not, so the feed had the title of the menu item ("Home"), no description and the host as its link.
         $this->prepareDocument();
     }
 

@@ -79,6 +79,10 @@ class TopicsDisplay extends KunenaControllerDisplay
         $mode              = $this->getInput()->getWord('mode', 'topics');
         $this->me          = KunenaUserHelper::getMyself();
 
+        // The feed is not rendered through a view, which would load the language file of the title and of the message below (it was
+        // loaded after that message, so a feed which is turned off answered "COM_KUNENA_RSS_DISABLED").
+        KunenaFactory::loadLanguage('com_kunena.views');
+
         if (!$this->config->enableRss) {
             throw new Exception(Text::_('COM_KUNENA_RSS_DISABLED'), 404);
         }
@@ -86,9 +90,6 @@ class TopicsDisplay extends KunenaControllerDisplay
         KunenaParser::$relative = false;
 
         $this->document->setGenerator($this->config->boardTitle);
-
-        // The feed is not rendered through a view, which would load the language file of the title.
-        KunenaFactory::loadLanguage('com_kunena.views');
 
         // A feed which does not start with the first item says from which one (prepareDocument() adds the name of the forum).
         $start = (int) $this->topicsModel->getState('list.start');

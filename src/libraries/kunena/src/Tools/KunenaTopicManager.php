@@ -264,6 +264,16 @@ class KunenaTopicManager
         foreach (array_unique(array_filter(array_map('intval', $ids))) as $id) {
             try {
                 $topic = KunenaTopicHelper::get($id);
+                // A topic which is so already is not a failure, and not one which was changed: the tool said "5 topics approved" of one which
+                // waited and four which were published.
+                $changed = match ($action) {
+                    'lock', 'unlock'     => (bool) $topic->locked !== ($action === 'lock'),
+                    'stick', 'unstick'   => (bool) $topic->ordering !== ($action === 'stick'),
+                    'move'               => (int) $topic->category_id !== (int) $category?->id,
+                    'trash'              => (int) $topic->hold < KunenaForum::DELETED,
+                    'approve', 'restore' => (int) $topic->hold !== KunenaForum::PUBLISHED,
+                    default              => true,
+                };
 
                 // The list has no shadow: a topic which moved with one after the list was opened is another topic now.
                 if (!$topic->exists() || (int) $topic->moved_id) {
@@ -308,7 +318,11 @@ class KunenaTopicManager
                 $ok = false;
             }
 
-            $result[$ok ? 'done' : 'failed']++;
+            if (!$ok) {
+                $result['failed']++;
+            } elseif ($changed) {
+                $result['done']++;
+            }
         }
 
         // The counters of the categories without the deleted topics.

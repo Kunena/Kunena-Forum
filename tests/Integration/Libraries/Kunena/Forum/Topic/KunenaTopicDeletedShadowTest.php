@@ -289,4 +289,24 @@ class KunenaTopicDeletedShadowTest extends IntegrationTestCase implements DBTest
         $this->assertSame(['done' => 1, 'failed' => 0], KunenaTopicManager::apply([self::TARGET], 'restore'));
         $this->assertEquals([1 => 0, 2 => 2], array_column($this->fetchAll('SELECT id, hold FROM #__kunena_messages ORDER BY id'), 'hold', 'id'));
     }
+
+    /**
+     * The tool says how many topics it changed: those which were so already were counted too ("5 topics approved" of one which waited).
+     */
+    public function testTheTopicManagerCountsTheTopicsWhichItChanged(): void
+    {
+        $this->topic(20, 2);
+        $this->topic(21, 0);
+
+        $this->assertSame(['done' => 1, 'failed' => 0], KunenaTopicManager::apply([20, 21], 'trash'));
+
+        foreach (['lock', 'stick'] as $action) {
+            $this->assertSame(['done' => 1, 'failed' => 0], KunenaTopicManager::apply([self::TARGET], $action), $action);
+            $this->assertSame(['done' => 0, 'failed' => 0], KunenaTopicManager::apply([self::TARGET], $action), "$action again");
+        }
+
+        foreach (['approve', 'restore'] as $action) {
+            $this->assertSame(['done' => 0, 'failed' => 0], KunenaTopicManager::apply([self::TARGET], $action), $action);
+        }
+    }
 }

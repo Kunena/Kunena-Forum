@@ -501,6 +501,13 @@ class CategoriesModel extends KunenaModel
             ];
 
             $catid      = $this->getState('filter.category', '') === '' ? $this->getState('item.id', 0) : $this->getState('filter.category', '');
+
+            // The filter is kept in the session: after its category was deleted the list showed one empty row, without a word.
+            if ($catid && !KunenaCategoryHelper::get($catid)->exists()) {
+                $catid = 0;
+                $this->setState('filter.category', '');
+            }
+
             $categories = [];
             $orphans    = [];
             // A number: the filter is kept in the session, and a text in it ("string - int") ended every visit of the list in an

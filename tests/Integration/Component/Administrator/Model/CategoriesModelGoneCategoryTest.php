@@ -1,0 +1,65 @@
+<?php
+
+/**
+ * Kunena Component
+ *
+ * @package         Kunena.Tests
+ *
+ * @copyright       Copyright (C) 2008 - @currentyear@ Kunena Team. All rights reserved.
+ * @license         https://www.gnu.org/copyleft/gpl.html GNU/GPL
+ * @link            https://www.kunena.org
+ **/
+
+namespace Kunena\Tests\Integration\Component\Administrator\Model;
+
+use Joomla\CMS\Factory;
+use Kunena\Forum\Administrator\Controller\CategoriesController;
+use Kunena\Forum\Administrator\Model\CategoriesModel;
+use Kunena\Forum\Libraries\User\KunenaUserHelper;
+use Kunena\Tests\Integration\Component\ControllerTestCase;
+use ReflectionClass;
+use ReflectionProperty;
+
+/**
+ * The list of the categories of the backend with the filter of a category which was deleted (the session keeps it): it had one empty row.
+ */
+class CategoriesModelGoneCategoryTest extends ControllerTestCase
+{
+    protected array $superUsers = [10];
+
+    protected function controller(): string
+    {
+        return CategoriesController::class;
+    }
+
+    /**
+     * The ids of the list, and the filter afterwards.
+     */
+    private function listOf(int $category): array
+    {
+        $this->user(10);
+        $this->runTask('publish', 10, [], 'wrong', 'administrator');
+
+        $model = (new ReflectionClass(CategoriesModel::class))->newInstanceWithoutConstructor();
+        (new ReflectionProperty($model, 'app'))->setValue($model, Factory::$application);
+        (new ReflectionProperty($model, 'me'))->setValue($model, KunenaUserHelper::getMyself());
+        (new ReflectionProperty($model, '__state_set'))->setValue($model, true);
+        $model->setState('list.ordering', 'ordering');
+        $model->setState('list.direction', 'asc');
+        $model->setState('filter.category', (string) $category);
+
+        $ids = array_map(static fn ($row): int => (int) $row->id, array_values($model->getAdminCategories()));
+
+        return [$ids, $model->getState('filter.category')];
+    }
+
+    public function testTheFilterOfAGoneCategoryIsNone(): void
+    {
+        $this->assertSame([[self::SECTION, self::CATEGORY, self::OTHER_CATEGORY, self::CLOSED_CATEGORY], ''], $this->listOf(99999999));
+    }
+
+    public function testTheFilterOfACategoryStays(): void
+    {
+        $this->assertSame([[self::SECTION, self::OTHER_CATEGORY], '3'], $this->listOf(self::OTHER_CATEGORY));
+    }
+}

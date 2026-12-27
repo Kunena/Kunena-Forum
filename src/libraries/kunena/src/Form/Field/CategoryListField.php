@@ -18,6 +18,7 @@ namespace Kunena\Forum\Libraries\Form\Field;
 use Joomla\CMS\Form\Field\ListField;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
+use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 
 /**
  * CategoryListField
@@ -57,6 +58,18 @@ class CategoryListField extends ListField
         }
 
         $options = HTMLHelper::_('kunenaforum.categorylist', 'cfg_latestCategory[]', 0, $selectOption, $params);
+
+        // A chosen category which is not published (or its section is not) is not in the list: without an option it was lost at the next save of
+        // the form, although nobody had changed it ("RSS Excluded Categories" of the configuration).
+        $listed = array_map(static fn ($option): int => (int) $option->value, $options);
+
+        foreach (array_diff(array_filter(array_map('intval', (array) $this->value)), $listed) as $id) {
+            $category = KunenaCategoryHelper::get($id);
+
+            if ($category->exists()) {
+                $options[] = HTMLHelper::_('select.option', $id, $category->name . ' (' . Text::_('JUNPUBLISHED') . ')');
+            }
+        }
 
         return $options;
     }

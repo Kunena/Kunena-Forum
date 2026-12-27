@@ -485,17 +485,29 @@ abstract class KunenaDigest
             return false;
         }
 
-        $more     = max(0, \count($ids) - self::MAX_MESSAGES);
-        $messages = KunenaMessageHelper::getMessages(\array_slice($ids, 0, self::MAX_MESSAGES), 'none');
-        $topics   = [];
+        $more       = \count($ids);
+        $topics     = [];
+        $messages   = [];
+        $subscribed = [];
+        $accepted   = 0;
 
-        $subscribed = self::subscriptions(
-            (int) $user->userid,
-            array_map(static fn ($message): int => (int) $message->thread, $messages),
-            array_map(static fn ($message): int => (int) $message->catid, $messages)
-        );
+        // The newest posts which he may get, however many of the newer ones he may not: only the newest 50 were looked at, so when these were
+        // of a topic which he left, no e-mail was sent and the older posts were gone.
+        foreach (array_values($ids) as $index => $id) {
+            if ($accepted === self::MAX_MESSAGES) {
+                break;
+            }
 
-        foreach ($ids as $id) {
+            if ($index % self::MAX_MESSAGES === 0) {
+                $messages   = KunenaMessageHelper::getMessages(\array_slice($ids, $index, self::MAX_MESSAGES), 'none');
+                $subscribed = self::subscriptions(
+                    (int) $user->userid,
+                    array_map(static fn ($message): int => (int) $message->thread, $messages),
+                    array_map(static fn ($message): int => (int) $message->catid, $messages)
+                );
+            }
+
+            $more--;
             $message = $messages[$id] ?? null;
 
             // The rule of the e-mails of the mail queue, also for a category whose rights nobody knows on the console: its posts were
@@ -517,6 +529,7 @@ abstract class KunenaDigest
             }
 
             $topics[(int) $message->thread][] = $message;
+            $accepted++;
         }
 
         if (!$topics) {

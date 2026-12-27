@@ -22,6 +22,8 @@ use Joomla\Event\Dispatcher;
 use Joomla\Event\DispatcherInterface;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Email\KunenaDigest;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Tests\Integration\DBTestHelper;
@@ -30,6 +32,7 @@ use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
 use ReflectionClass;
 use ReflectionProperty;
+use RuntimeException;
 
 /**
  * The digest sends the collected posts of the topics and the categories which the user still subscribes to: a user who unsubscribed
@@ -156,5 +159,49 @@ class KunenaDigestSubscriptionsTest extends IntegrationTestCase implements DBTes
         $this->config(['allowSubscriptions' => 1, 'topicSubscriptions' => 'disabled', 'categorySubscriptions' => 'disabled']);
 
         $this->assertSame(['topics' => [], 'categories' => []], KunenaDigest::subscriptions(42, [1, 3], [2, 4]));
+    }
+
+    /**
+     * Only the newest 50 posts were looked at: with those of a topic which the member left, he got no e-mail, and the older ones were gone.
+     */
+    public function testOlderPostsAreSentWhenTheNewestMayNotBe(): void
+    {
+        $messages = [];
+
+        foreach (range(1, 52) as $id) {
+            // The post 1 is of the topic 1 (subscribed), the others are of the topic 3.
+            $message = $this->createStub(KunenaMessage::class);
+            $message->method('exists')->willReturn(true);
+            $message->method('isAuthorised')->willReturn(true);
+            $message->method('mayGetNotification')->willReturn(true);
+            [$message->id, $message->thread, $message->catid, $message->hold, $message->userid] = [$id, $id === 1 ? 1 : 3, $id === 1 ? 2 : 4, 0, 0];
+            $messages[$id] = $message;
+        }
+
+        $user = $this->createStub(KunenaUser::class);
+        $user->method('exists')->willReturn(true);
+        [$user->userid, $user->email] = [42, 'daily@forum.example'];
+
+        $this->config(['allowSubscriptions' => 1, 'topicSubscriptions' => 'every', 'categorySubscriptions' => 'post', 'ratingEnabled' => 0]);
+
+        // The language is asked for when there is something to send: the test ends there.
+        $application = Factory::$application;
+        $app         = $this->createStub(CMSApplication::class);
+        $app->method('getLanguage')->willThrowException(new RuntimeException('There is an e-mail.'));
+        Factory::$application = $app;
+        $known                = new ReflectionProperty(KunenaMessageHelper::class, '_instances');
+        $before               = $known->getValue();
+        $known->setValue(null, $messages);
+
+        try {
+            $sent = KunenaDigest::send($user, range(52, 1));
+        } catch (RuntimeException $e) {
+            $sent = $e->getMessage();
+        } finally {
+            Factory::$application = $application;
+            $known->setValue(null, $before);
+        }
+
+        $this->assertSame('There is an e-mail.', $sent);
     }
 }

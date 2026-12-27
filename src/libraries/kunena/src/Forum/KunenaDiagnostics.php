@@ -1517,7 +1517,8 @@ abstract class KunenaDiagnostics
     {
         $query = Factory::getContainer()->get('DatabaseDriver')->createQuery();
         $query->from('#__kunena_drafts AS a')->leftJoin('#__users AS u ON u.id=a.user_id')->leftJoin('#__kunena_topics AS t ON t.id=a.topic_id')
-            ->where('u.id IS NULL OR (a.topic_id>0 AND t.id IS NULL)');
+            ->leftJoin('#__kunena_messages AS m ON m.id=IF(a.message_id>0, a.message_id, a.parent_id)')
+            ->where('u.id IS NULL OR (a.topic_id>0 AND t.id IS NULL AND m.id IS NULL)');
 
         return $query;
     }
@@ -1539,7 +1540,8 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * Delete the drafts of users who no longer exist, or of a reply to a topic which no longer exists.
+     * Delete the drafts of users who no longer exist, or of a reply to a topic which no longer exists (the topic of a merge is gone, but
+     * the post replied to is in the other topic: that draft stays).
      *
      * @return  string
      *
@@ -1548,7 +1550,8 @@ abstract class KunenaDiagnostics
     protected static function delete_draftOrphaned(): string
     {
         return 'DELETE a FROM #__kunena_drafts AS a LEFT JOIN #__users AS u ON u.id=a.user_id LEFT JOIN #__kunena_topics AS t ON t.id=a.topic_id'
-            . ' WHERE u.id IS NULL OR (a.topic_id>0 AND t.id IS NULL)';
+            . ' LEFT JOIN #__kunena_messages AS m ON m.id=IF(a.message_id>0, a.message_id, a.parent_id)'
+            . ' WHERE u.id IS NULL OR (a.topic_id>0 AND t.id IS NULL AND m.id IS NULL)';
     }
 
     /**

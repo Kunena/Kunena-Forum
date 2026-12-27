@@ -18,6 +18,7 @@ namespace Kunena\Forum\Libraries\Forum\Draft;
 use Joomla\CMS\Factory;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 
 /**
  * Drafts: messages a user has saved to finish and post later.
@@ -144,7 +145,15 @@ abstract class KunenaDraftHelper
             return null;
         }
 
-        return $messageId ? ['mesid' => $messageId] + (array) $draft->fields : (array) $draft->fields + ['_topic' => $draft->parent_id ? (int) $draft->topic_id : 0];
+        if ($messageId) {
+            return ['mesid' => $messageId] + (array) $draft->fields;
+        }
+
+        // The topic where the post replied to is now: after a merge or a split it is another one than the topic of the draft, and the form of
+        // the reply, which takes only the fields of its own topic, was empty (and saving it overwrote the draft).
+        $topicId = $draft->parent_id ? ((int) KunenaMessageHelper::get((int) $draft->parent_id)->thread ?: (int) $draft->topic_id) : 0;
+
+        return (array) $draft->fields + ['_topic' => $topicId];
     }
 
     /**

@@ -396,10 +396,14 @@ trait ToolsRepairTrait
         }
 
         $installer = new KunenaModelInstall();
-        $installer->deleteMenu();
-        $installer->createMenu();
 
-        $this->app->enqueueMessage(Text::_('COM_KUNENA_MENU_CREATED'), 'success');
+        // The old menu is still there: nothing was made new, and the page said that the menu was created.
+        if ($installer->deleteMenu()) {
+            $installer->createMenu();
+
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_MENU_CREATED'), 'success');
+        }
+
         $this->setRedirect(KunenaRoute::_($this->baseurl, false));
     }
 

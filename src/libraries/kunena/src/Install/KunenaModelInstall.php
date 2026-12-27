@@ -532,27 +532,38 @@ class KunenaModelInstall extends BaseDatabaseModel
      * Deletes the menu of the forum (the menu type kunenamenu with its items): for Tools, which makes the menu again, and for the
      * uninstall of the package. It is no step of an upgrade.
      *
-     * @return  void
+     * @return  boolean  False when Joomla refuses it (the reason is shown).
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    public function deleteMenu(): void
+    public function deleteMenu(): bool
     {
         $db    = Factory::getContainer()->get(DatabaseInterface::class);
         $table = new MenuType($db);
         $table->load(['menutype' => 'kunenamenu']);
 
+        $deleted = true;
+
         if ($table->id) {
             try {
-                $table->delete();
+                // Joomla keeps a menu with the home page of the site or with an item which somebody edits, and tells it by false.
+                $deleted = $table->delete();
+                $error   = $deleted ? '' : (string) $table->getError();
             } catch (Exception $e) {
-                Factory::getApplication()->enqueueMessage($e->getMessage(), 'error');
+                $deleted = false;
+                $error   = $e->getMessage();
+            }
+
+            if (!$deleted) {
+                Factory::getApplication()->enqueueMessage($error, 'error');
             }
         }
 
         /** @var Cache|CacheController $cache */
         $cache = Factory::getContainer()->get(CacheControllerFactoryInterface::class)->createCacheController();
         $cache->clean('mod_menu');
+
+        return $deleted;
     }
 }

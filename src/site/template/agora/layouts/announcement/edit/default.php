@@ -25,6 +25,9 @@ $dates = [
     ['publish_up', 'COM_KUNENA_ANN_DATE_UP', 'publish_up'],
     ['publish_down', 'COM_KUNENA_ANN_DATE_DOWN', 'publish_down'],
 ];
+
+// The session stays while the form is open, as in the form of a topic.
+HTMLHelper::_('behavior.keepalive');
 ?>
 <h1 class="agora-ann-edit-title">
     <?php echo Text::_('COM_KUNENA_ANN_ANNOUNCEMENTS'); ?>:

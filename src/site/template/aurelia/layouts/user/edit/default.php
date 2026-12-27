@@ -25,6 +25,9 @@ use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Forum\Plugin\Kunena\Kunena\Helper\KunenaAvatarKunena;
 
+// The session stays while the form is open, as in the form of a topic.
+HTMLHelper::_('behavior.keepalive');
+
 $this->ktemplate = KunenaFactory::getTemplate();
 $bootstrap = $this->ktemplate->params->get('bootstrap');
 

@@ -19,6 +19,8 @@ use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 
+// The session stays while the form is open, as in the form of a topic.
+HTMLHelper::_('behavior.keepalive');
 ?>
 <h1 class="h2">
     <?php echo Text::_('COM_KUNENA_ANN_ANNOUNCEMENTS'); ?>:

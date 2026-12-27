@@ -42,6 +42,9 @@ $category = isset($this->category) ? $this->category : $message->getCategory();
 $config   = isset($this->config) ? $this->config : KunenaFactory::getConfig();
 $me       = isset($this->me) ? $this->me : KunenaUserHelper::getMyself();
 
+// The session stays while a reply is written: without it the reply was refused after a pause, and its text was gone.
+HTMLHelper::_('behavior.keepalive');
+
 $this->addScriptOptions('com_kunena.kunena_topicicontype', '');
 $this->addScriptOptions('com_kunena.kunena_quickreplymesid', $message->displayField('id'));
 

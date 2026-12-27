@@ -107,6 +107,9 @@ class CategorySubscriptionsDisplay extends KunenaControllerDisplay
             $limitstart = 0;
         }
 
+        // From the start of a page, as the pagination counts: with another start the list left out categories of the page which it named.
+        $limitstart -= $limitstart % $limit;
+
         // The page of the list: without the start and the limit every page showed the first categories again.
         list($total, $this->categories) = KunenaCategoryHelper::getLatestSubscriptions($this->state->get('user'), $limitstart, $limit);
 

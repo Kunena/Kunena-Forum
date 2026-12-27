@@ -677,7 +677,7 @@ abstract class KunenaCategoryHelper
         }
 
         $userids = \is_array($user) ? implode(",", $user) : KunenaUserHelper::get($user)->userid;
-        $orderby = isset($params['orderby']) ? (string) $params['orderby'] : 'c.last_post_time DESC';
+        $orderby = isset($params['orderby']) ? (string) $params['orderby'] : 'c.last_post_time DESC, c.id DESC';
         // The conditions of the caller start with AND: a condition of their own (where() joins them with AND). Glued after another
         // condition ('... = 1 ' . $where), it was no SQL to PhpStorm.
         $where   = isset($params['where']) ? trim((string) preg_replace('/^\s*AND\b/i', '', (string) $params['where'])) : '';

@@ -36,4 +36,18 @@ class CategorySubscriptionsScopeTest extends UnitTestCase
         $this->assertLessThan(strpos($body, 'KunenaCategoryHelper::getLatestSubscriptions('), $check, 'Nothing is read before the check.');
         $this->assertMatchesRegularExpression('/!\$me->isModerator\(\)\) \{\s*throw new KunenaExceptionAuthorise\(/', $body);
     }
+
+    /**
+     * The list begins at the start of the page which the pagination names, and categories with the same time (without posts) have a fixed
+     * order: one was on two pages and another on none.
+     */
+    public function testThePagesHaveEveryCategoryOnce(): void
+    {
+        $body  = $this->before('src/site/src/Controller/Category/Subscriptions/CategorySubscriptionsDisplay.php');
+        $round = strpos($body, '$limitstart -= $limitstart % $limit;');
+
+        $this->assertIsInt($round);
+        $this->assertLessThan(strpos($body, 'KunenaCategoryHelper::getLatestSubscriptions('), $round);
+        $this->assertStringContainsString("'c.last_post_time DESC, c.id DESC'", Files::read('src/libraries/kunena/src/Forum/Category/KunenaCategoryHelper.php'));
+    }
 }

@@ -21,7 +21,8 @@ use Kunena\Forum\Libraries\Icons\KunenaIcons;
 
 ?>
 <div class="float-end">
-    <div class="btn btn-outline-primary border btn-small" data-bs-toggle="collapse" data-bs-target="#history">X</div>
+    <button type="button" class="btn btn-outline-primary border btn-small" data-bs-toggle="collapse" data-bs-target="#history"
+            aria-controls="history" aria-expanded="true" aria-label="<?php echo Text::_('COM_KUNENA_POST_TOPIC_HISTORY'); ?>">X</button>
 </div>
 <h3>
     <?php echo Text::_('COM_KUNENA_POST_TOPIC_HISTORY') ?>:

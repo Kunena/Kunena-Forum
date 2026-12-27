@@ -193,9 +193,11 @@ class CategoriesModel extends KunenaModel
         $catParams['catid']       = $category->id;
         $catParams['action']      = 'admin';
 
-        $channelsParams           = [];
-        $channelsParams['catid']  = $category->id;
-        $channelsParams['action'] = 'admin';
+        // With the unpublished ones, as the list of the parents: such a channel had no option, so the next save of the category lost it.
+        $channelsParams                = [];
+        $channelsParams['catid']       = $category->id;
+        $channelsParams['action']      = 'admin';
+        $channelsParams['unpublished'] = 1;
 
         $channelsOptions    = [];
         $channelsOptions[]  = HTMLHelper::_('select.option', 'THIS', Text::_('COM_KUNENA_CATEGORY_CHANNELS_OPTION_THIS'));

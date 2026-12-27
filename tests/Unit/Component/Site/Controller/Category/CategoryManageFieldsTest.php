@@ -29,7 +29,8 @@ class CategoryManageFieldsTest extends UnitTestCase
     {
         $source = Files::read('src/site/src/Controller/Category/Manage/CategoryManageDisplay.php');
 
-        $this->assertStringContainsString("HTMLHelper::_('kunenaforum.categorylist', 'channels[]', 0, \$channelsOptions, ['catid' => \$category->id, 'action' => 'admin'],", $source);
+        $this->assertStringContainsString("HTMLHelper::_('kunenaforum.categorylist', 'channels[]', 0, \$channelsOptions, ['catid' => \$category->id, 'action' => 'admin', 'unpublished' => 1],", $source);
+        $this->assertStringContainsString("\$channelsParams['unpublished'] = 1;", Files::read('src/admin/src/Model/CategoriesModel.php'));
         $this->assertStringNotContainsString("HTMLHelper::_('select.genericlist', \$channelsOptions, 'channels',", $source);
         $this->assertStringContainsString("\$catParams = ['sections' => 1, 'catid' => (int) \$category->id, 'unpublished' => 1, 'action' => 'none'];", $source);
     }

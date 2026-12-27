@@ -614,6 +614,15 @@ const KunenaEditor = {
 		editor.model.document.on('change:data', () => {
 			element.value = editor.getData();
 		});
+		// What is typed in the source view is a change too: the editor takes it over only when the view is left. The submit button of a new
+		// post stayed off, and the text was not kept for a page which is closed.
+		let typed = 0;
+		element.form?.addEventListener('input', (event) => {
+			if (event.target === sourceArea(editor)) {
+				clearTimeout(typed);
+				typed = setTimeout(() => instance.getData(), 300);
+			}
+		});
 		element.form?.addEventListener('submit', () => instance.updateElement(), true);
 		// CKEditor writes its text into the textarea on the submit too, after ours: a message without a change was rewritten after all.
 		editor.updateSourceElement = () => instance.updateElement();

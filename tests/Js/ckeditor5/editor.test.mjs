@@ -159,6 +159,25 @@ test('in the source view a text and a tag go into the text which is shown, at it
 	assert.equal(area.value, 'new');
 });
 
+test('typing in the source view is a change of the message', async () => {
+	const page = await start('');
+	const area = openSource(page, '');
+	let changes = 0;
+
+	page.find('form').append(page.editor.ui.view.element);
+	page.editor.plugins.get('SourceEditing').updateEditorData = () => {
+		if (page.editor.text !== area.value) {
+			page.editor.write(area.value);
+		}
+	};
+	page.kunena.on('change', () => { changes++; });
+	area.value = '[b]Hi[/b]';
+	page.fire(area, 'input');
+	await page.wait(1000);
+	assert.equal(changes, 1);
+	assert.equal(page.byId('message').value, '[b]Hi[/b]');
+});
+
 test('in the source view a text is removed from the text which is shown', async () => {
 	const page = await start('hidden');
 	const area = openSource(page, 'a[x]b[x]c', 5);

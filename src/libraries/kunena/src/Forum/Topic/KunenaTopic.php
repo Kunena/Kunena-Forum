@@ -2944,6 +2944,7 @@ class KunenaTopic extends KunenaDatabaseObject
         // Update post count
         $this->posts += $postdelta;
         $exists      = $message && $message->exists();
+        $firstPostId = (int) $this->first_post_id;
 
         if (!$this->exists()) {
             if (!$exists) {
@@ -3023,6 +3024,12 @@ class KunenaTopic extends KunenaDatabaseObject
                 $usertopic->update($message, $postdelta);
             } catch (Exception $e) {
                 throw new Exception($e->getMessage());
+            }
+
+            // Another post is the first one now (the old one went into the trash, waits for approval or came back): its author is the
+            // owner. Only the row of the author of this message changed, so the topic stayed with the ones "started" by the old author.
+            if ($firstPostId && (int) $this->first_post_id !== $firstPostId) {
+                KunenaTopicUserHelper::recount($this->id);
             }
 
             // Update post count from user

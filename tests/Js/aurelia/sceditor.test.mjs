@@ -77,6 +77,26 @@ test('the videos: the player of each provider, and the same bbcode back', () => 
 	});
 });
 
+test('a pasted YouTube address becomes the [video] of the forum', () => {
+	const page = open();
+
+	page.sceditor.dom = { closest: () => null, removeAttr: (node, name) => node.removeAttribute(name), is: () => false };
+	page.window.sceditor = page.sceditor;
+	page.run('src/media/kunena/core/js/sceditor/autoyoutube.js');
+
+	const data = { text: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' };
+
+	new page.sceditor.plugins.autoyoutube().signalPasteRaw.call({ currentNode: () => null }, data);
+
+	const frame = element(page, data.html);
+
+	assert.equal(frame.getAttribute('src'), 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ');
+	// Which tag the editor writes: the one whose attribute the frame has ([youtube] of SCEditor or [video] of Kunena).
+	assert.equal(frame.hasAttribute('data-youtube-id'), false);
+	assert.ok(Object.keys(page.tags.video.tags.iframe).every((name) => frame.hasAttribute(name)));
+	assert.equal(page.tags.video.format(frame), '[video=youtube]https://www.youtube.com/watch?v=dQw4w9WgXcQ[/video]');
+});
+
 test('a video: an address with the signs of a replacement keeps them', () => {
 	const page = open();
 	const address = 'https://youtu.be/dQw4w9WgXcQ?a=$&b=$$c$`';

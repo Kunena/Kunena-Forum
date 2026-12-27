@@ -29,11 +29,14 @@
 	*/
 	var ytUrlRegex = /(^|\s)(?:https?:\/\/)?(?:www\.)?(?:youtu\.be\/|youtube\.com\/watch\?v=)([^"&?\/ ]{11})(?:\&[\&_\?0-9a-z\#]+)?(\s|$)/i;
 
+	// Change made by Kunena: the attributes of its [video] (template sceditor.js). With data-youtube-id the editor wrote
+	// [youtube]id[/youtube], a tag which the forum does not know: the post showed it as text, without the address.
 	function youtubeEmbedCode(id) {
 		return '<iframe width="560" height="315" frameborder="0" ' +
 			'src="https://www.youtube-nocookie.com/embed/' + id + '" ' +
-			'data-youtube-id="' + id + '" allowfullscreen></iframe>';
+			'data-kunena-vt="youtube" data-kunena-vsrc="https://www.youtube.com/watch?v=' + id + '" allowfullscreen></iframe>';
 	}
+	// End of change made by Kunena
 
 	function convertYoutubeLinks(parent, isRoot) {
 		var node = parent.firstChild;

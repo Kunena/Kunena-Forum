@@ -691,6 +691,51 @@ class KunenaMessageApproveCountTest extends IntegrationTestCase implements DBTes
         $this->assertSame(['onAfterDelete', 'onAfterUndelete'], $activity->calls);
     }
 
+    /**
+     * A reply which waited for its approval again (an edit in a category with review) and is approved is no new reply either.
+     */
+    public function testAReplyWhichIsApprovedAgainIsNoNewReplyForTheIntegrations(): void
+    {
+        $this->seedThreeShownPosts();
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_messages SET notified = 1')->execute();
+
+        $this->assertSame(['onAfterDelete', 'onAfterUndelete'], $this->activitiesOf(function (): void {
+            KunenaMessageHelper::get(11)->publish(KunenaForum::UNAPPROVED);
+            $this->replace(KunenaMessageHelper::class, '_instances', []);
+            KunenaMessageHelper::get(11)->publish(KunenaForum::PUBLISHED);
+        }));
+    }
+
+    /**
+     * What the integrations are told while something is done.
+     */
+    private function activitiesOf(callable $do): array
+    {
+        $activity = new class () extends KunenaActivity {
+            public array $calls = [];
+
+            public function __construct()
+            {
+            }
+
+            public function __call(string $method, array $arguments)
+            {
+                $this->calls[] = $method;
+
+                return null;
+            }
+        };
+        $saved = $this->replace(KunenaActivity::class, 'instance', $activity);
+
+        try {
+            $do();
+        } finally {
+            $this->replace(KunenaActivity::class, 'instance', $saved);
+        }
+
+        return $activity->calls;
+    }
+
     private function files(): int
     {
         return (int) $this->fetchAll('SELECT attachments FROM #__kunena_topics WHERE id = ' . self::TOPIC)[0]['attachments'];

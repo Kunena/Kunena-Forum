@@ -1546,8 +1546,10 @@ class KunenaMessage extends KunenaDatabaseObject
             }
 
             // A message which comes back from the trash was posted already: the integrations gave its points, its entry of the
-            // activity stream and its notifications then, and gave them again at every restore. They are told about a restore.
-            if ((int) $this->_hold >= KunenaForum::DELETED) {
+            // activity stream and its notifications then, and gave them again at every restore. They are told about a restore. So does a
+            // post which waited for approval again (an edit in a category with review, the limit of the reports): "notified" is set when
+            // a post was published once.
+            if ((int) $this->_hold >= KunenaForum::DELETED || !empty($this->notified)) {
                 $activity->onAfterUndelete($this);
             } elseif ($this->parent == 0) {
                 $activity->onAfterPost($this);

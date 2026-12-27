@@ -56,6 +56,14 @@ use ValueError;
 trait MessageNotificationTrait
 {
     /**
+     * The users who were told about a message in this request, by the id of the message (an approval loads the message again).
+     *
+     * @var     array<int, int[]>
+     * @since   Kunena 8.0
+     */
+    private static array $toldUsers = [];
+
+    /**
      * Add the headers which describe the message (X-Forum-*) and the ones which let the mail program thread the e-mails
      * of a topic (Message-ID, In-Reply-To and References), so filters and threads can be made.
      *
@@ -790,6 +798,8 @@ trait MessageNotificationTrait
         // Gather data to be able to the handle to send the notification
         list($emailToList, $once, $sentusers) = $this->gatherNotificationData();
 
+        self::$toldUsers[(int) $this->id] = array_map('intval', array_column((array) $emailToList, 'id'));
+
         // An inbox stores the notification for the users, and tells which of them do not want the e-mail as well.
         if (!empty($emailToList)) {
             $inboxUsers = [];
@@ -957,6 +967,11 @@ trait MessageNotificationTrait
                     $skip[(int) $emailTo->id] = true;
                 }
             }
+
+            // Those who were told a moment ago: a subscriber who gets the first new post only is no longer on the list, and got a second
+            // e-mail about the same post when it mentioned him.
+            $skip += array_fill_keys(self::$toldUsers[(int) $this->id] ?? [], true);
+            unset(self::$toldUsers[(int) $this->id]);
         }
 
         // The users who are mentioned and may read the message.

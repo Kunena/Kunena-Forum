@@ -731,4 +731,49 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
 
         $this->assertSame([['subject' => str_repeat('Ж', 127)]], $this->fetchAll('SELECT subject FROM #__kunena_notifications_mailsqueue'));
     }
+
+    /**
+     * The settings of the subscriptions, with these subscribers (a list for each call).
+     */
+    private function subscribers(array ...$ids): void
+    {
+        $this->option('allowSubscriptions', 1);
+        $this->option('sendEmails', 1);
+        $this->option('digestEmails', 0);
+        $this->option('categorySubscriptions', 'topic');
+        $this->option('topicSubscriptions', 'first');
+        $this->option('mailModerators', -1);
+        $this->option('mailAdministrators', -1);
+        $this->option('emailVisibleAddress', 'forum@forum.example');
+        DBTestHelper::markDirty('#__kunena_notifications_mailsqueue');
+
+        $lists = array_map(static fn (array $list) => array_map(static fn (int $id) => (object) [
+            'id' => $id, 'email' => $id === self::MENTIONED ? 'anna@forum.example' : "user$id@forum.example", 'subscription' => 1, 'moderator' => 0, 'admin' => 0,
+        ], $list), $ids);
+        $access = $this->createStub(KunenaAccess::class);
+        $access->method('getAllowedCategories')->willReturn([self::CATEGORY => self::CATEGORY]);
+        $access->method('getAllowedHold')->willReturn([0]);
+        $access->method('hasAccessType')->willReturn(true);
+        $access->method('getSubscribers')->willReturnCallback(static function () use (&$lists) {
+            return \count($lists) > 1 ? array_shift($lists) : $lists[0];
+        });
+        $access->method('loadSubscribers')->willReturn([]);
+        $this->replace(KunenaAccess::class, 'instance', $access);
+    }
+
+    /**
+     * A subscriber who gets the first new post only, and who is mentioned in it: he is off the list of the subscribers once he was told,
+     * and got a second e-mail about the same post, for the mention.
+     */
+    public function testASubscriberOfTheFirstPostGetsOneEmailWhenItMentionsHim(): void
+    {
+        $this->seed('Hello ' . $this->mention());
+        $this->subscribers([self::MENTIONED], []);
+
+        $this->assertTrue(KunenaMessageHelper::get(self::REPLY)->processNotification());
+        KunenaMessageHelper::get(self::REPLY, true)->sendMentionNotifications();
+
+        $this->assertSame(1, (int) $this->fetchAll('SELECT COUNT(*) AS n FROM #__kunena_notifications_mailsqueue')[0]['n']);
+        $this->assertSame([], $this->mails);
+    }
 }

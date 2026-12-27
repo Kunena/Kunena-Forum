@@ -80,4 +80,17 @@ class KunenaAttachmentPlainUploadTest extends UnitTestCase
         $this->assertStringContainsString('$this->size          = (int) (filesize($stored) ?: $file->size);', $body);
         $this->assertStringNotContainsString('$this->size          = $file->size;', $body);
     }
+
+    /**
+     * The columns of the names have 190 characters: a longer name is cut before the file is stored, or the post ended in an error.
+     */
+    public function testALongNameIsCut(): void
+    {
+        $body = $this->upload();
+        $cut  = strpos($body, '$fileNameWithoutExt = substr($fileNameWithoutExt, 0, 100);');
+
+        $this->assertIsInt($cut);
+        $this->assertGreaterThan(strpos($body, 'File::makeSafe($fileNameWithoutExt)'), $cut);
+        $this->assertLessThan(strpos($body, '$fileNameWithExt    = $fileNameWithoutExt'), $cut);
+    }
 }

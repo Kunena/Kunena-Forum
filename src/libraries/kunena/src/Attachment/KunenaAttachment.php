@@ -1439,6 +1439,8 @@ class KunenaAttachment extends KunenaDatabaseObject
         // A name which an address can have, as in the upload of the editor (File::makeSafe()): "#" and "%" stayed in it, and the
         // direct link of the file asked for another file ("photo#1.jpg" is "photo") or got an error 400 ("100%.jpg").
         $fileNameWithoutExt = File::makeSafe($fileNameWithoutExt) ?: 'file_' . bin2hex(random_bytes(4));
+        // As long as in the upload of the editor: a longer name does not fit in the table (190), and the post ended in an error.
+        $fileNameWithoutExt = substr($fileNameWithoutExt, 0, 100);
         $fileNameWithExt    = $fileNameWithoutExt . '.' . $fileExt;
 
         if ($protected) {

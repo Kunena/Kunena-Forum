@@ -202,6 +202,11 @@ class RemoveExpiredBansTest extends IntegrationTestCase implements DBTestInterfa
     private array $refused = [];
 
     /**
+     * The accounts whose save ends in an error.
+     */
+    private array $failing = [];
+
+    /**
      * A ban of the user 42 which blocks the account.
      */
     private function ban(int $id, string $expiration): void
@@ -230,6 +235,10 @@ class RemoveExpiredBansTest extends IntegrationTestCase implements DBTestInterfa
             $user->id    = $id;
             $user->block = 1;
             $user->saved = static function (User $user) use ($test): bool {
+                if (\in_array((int) $user->id, $test->failing, true)) {
+                    throw new \RuntimeException('A user plugin failed.');
+                }
+
                 if (\in_array((int) $user->id, $test->refused, true)) {
                     return false;
                 }
@@ -318,6 +327,24 @@ class RemoveExpiredBansTest extends IntegrationTestCase implements DBTestInterfa
 
         $this->assertSame([43, 42], $this->unblocked);
         $this->assertSame([1, 2], $this->state()['handled']);
+    }
+
+    /**
+     * A user plugin which throws at the save of one account: the task ended there at every run, the bans after it were never lifted.
+     */
+    public function testAnErrorAtOneAccountDoesNotStopTheTask(): void
+    {
+        $this->insertRow('#__users', ['id' => 43, 'name' => 'Other', 'username' => 'other', 'params' => '', 'block' => 1, 'registerDate' => '2020-01-01 00:00:00']);
+        $this->ban(1, '2021-01-01 00:00:00');
+        $this->insertRow('#__kunena_users_banned', [
+            'id' => 2, 'userid' => 43, 'blocked' => 1, 'expiration' => '2021-01-01 00:00:00', 'created_by' => 1, 'created_time' => '2020-01-01 00:00:00',
+        ]);
+        $this->failing = [42];
+
+        $this->run42();
+
+        $this->assertSame([43], $this->unblocked);
+        $this->assertSame([2], $this->state()['handled']);
     }
 
     /**

@@ -213,12 +213,22 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
 
                         // Joomla tells a refused save by false (the check of its table, a user plugin). The ban is not marked as
                         // handled then, so the next run tries again: it was marked, and the account stayed blocked for good.
-                        if (!$user->save()) {
+                        // An error of a user plugin is one refused save too: it ended every run at this ban, the bans after it
+                        // were never lifted.
+                        try {
+                            $saved  = $user->save();
+                            $reason = '';
+                        } catch (Throwable $e) {
+                            $saved  = false;
+                            $reason = ': ' . $e->getMessage();
+                        }
+
+                        if (!$saved) {
                             KunenaFactory::loadLanguage('com_kunena.libraries', 'admin');
                             $this->logTask(
                                 Text::sprintf(
                                     'PLG_TASK_KUNENA_REMOVE_EXPIRED_BANS_ERROR',
-                                    Text::_('COM_KUNENA_LIB_USER_BAN_ERROR_UNBLOCK_ACCOUNT') . ' (ID ' . (int) $ban->userid . ')'
+                                    Text::_('COM_KUNENA_LIB_USER_BAN_ERROR_UNBLOCK_ACCOUNT') . ' (ID ' . (int) $ban->userid . ')' . $reason
                                 ),
                                 'warning'
                             );

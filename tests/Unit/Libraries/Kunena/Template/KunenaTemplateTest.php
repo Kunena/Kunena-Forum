@@ -13,9 +13,12 @@
 namespace Kunena\Tests\Unit\Libraries\Kunena\Template;
 
 use Joomla\CMS\Application\CMSApplication;
+use Joomla\CMS\Factory;
+use Joomla\DI\Container;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Libraries\Path\KunenaPath;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
+use Kunena\Tests\Unit\Support\EmptyDatabase;
 use Kunena\Tests\Unit\UnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -199,6 +202,33 @@ class KunenaTemplateTest extends UnitTestCase
 
         $template = self::bare(KunenaTemplate::class, ['app' => $application, 'default' => ['agora', 'aurelia', 'system'], 'paths' => []]);
 
-        $this->assertStringNotContainsString('/atum/', implode("\n", $template->getTemplatePaths('layouts/email', true)));
+        // The site template is in the database; a unit test has none (the CI).
+        $db = new class () extends EmptyDatabase {
+            public string $asked = '';
+
+            public function setQuery($query, $offset = 0, $limit = 0)
+            {
+                $this->asked = (string) $query;
+
+                return $this;
+            }
+
+            public function loadResult()
+            {
+                return 'cassiopeia';
+            }
+        };
+        $saved              = Factory::$container;
+        Factory::$container = (new Container())->share('DatabaseDriver', static fn () => $db);
+
+        try {
+            $paths = implode("\n", $template->getTemplatePaths('layouts/email', true));
+        } finally {
+            Factory::$container = $saved;
+        }
+
+        $this->assertStringContainsString('client_id` = 0', $db->asked);
+        $this->assertStringContainsString('/templates/cassiopeia/html/com_kunena/', $paths);
+        $this->assertStringNotContainsString('/atum/', $paths);
     }
 }

@@ -40,6 +40,7 @@ use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageSchedule;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Forum\Topic\User\KunenaTopicUserHelper;
+use Kunena\Forum\Libraries\Integration\KunenaPrivate;
 use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Tests\Integration\DBTestHelper;
@@ -835,6 +836,31 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
             }
         } finally {
             $this->replace(KunenaDigest::class, 'available', $available);
+        }
+    }
+
+    /**
+     * The same subscriber wants no e-mail of the messages of his inbox (or blocked the author): the inbox was not asked about him, and he
+     * got the e-mail of the mention.
+     */
+    public function testAMentionedSubscriberWithADigestWhoWantsNoEmailGetsNone(): void
+    {
+        $this->seed('Hello ' . $this->mention());
+        $this->subscribers([self::MENTIONED]);
+        $this->option('digestEmails', 1);
+        $this->getDBDriver()->setQuery('UPDATE #__users SET params = ' . $this->getDBDriver()->quote(json_encode([KunenaDigest::PARAM => KunenaDigest::WEEKLY])) . ' WHERE id = ' . self::MENTIONED)->execute();
+        $available = $this->replace(KunenaDigest::class, 'available', true);
+        $inbox     = $this->createStub(KunenaPrivate::class);
+        $inbox->method('notify')->willReturnCallback(static fn ($message, $type, array $userids) => array_values(array_intersect($userids, [self::MENTIONED])));
+        $private = $this->replace(KunenaPrivate::class, 'instance', $inbox);
+
+        try {
+            KunenaMessageHelper::get(self::REPLY, true)->sendMentionNotifications();
+
+            $this->assertSame([], array_column($this->mails, 0));
+        } finally {
+            $this->replace(KunenaDigest::class, 'available', $available);
+            $this->replace(KunenaPrivate::class, 'instance', $private);
         }
     }
 

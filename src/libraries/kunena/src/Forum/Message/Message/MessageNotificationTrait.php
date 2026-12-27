@@ -1007,7 +1007,9 @@ trait MessageNotificationTrait
         }
 
         // An inbox stores the notification for them, and tells which of them do not want the e-mail as well.
-        $noMail = $recipients ? KunenaPrivate::getInstance()->notify($this, 'mention', $recipients) : [];
+        // The subscribers with a digest are asked too: one who wants no e-mail, or blocked the author, got the e-mail of the mention.
+        $told   = array_values(array_unique([...$recipients, ...array_intersect(array_map('intval', $userids), $digest)]));
+        $noMail = $told ? KunenaPrivate::getInstance()->notify($this, 'mention', $told) : [];
 
         if (empty($this->_config->mentionEmail) || !$this->_config->sendEmails || !Factory::getApplication()->getConfig()->get('mailonline')) {
             return 0;

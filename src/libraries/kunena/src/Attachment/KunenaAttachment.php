@@ -1011,8 +1011,16 @@ class KunenaAttachment extends KunenaDatabaseObject
 
         $text = (string) $this->getMessage()->message;
 
-        return \in_array((int) $this->id, KunenaMessage::getAttachmentIdsInText($text), true)
-            || str_contains($text, (string) ($this->filename_real ?: $this->filename));
+        if (\in_array((int) $this->id, KunenaMessage::getAttachmentIdsInText($text), true)) {
+            return true;
+        }
+
+        // The old ways: a tag with only the name, and the address of the file. Not the name anywhere in the text: with a second file of the
+        // same name (image.png of the clipboard), or a sentence which names the file, it was shown nowhere.
+        $names = array_map(static fn ($name) => preg_quote((string) $name, '~'), array_filter([$this->filename_real, $this->filename]));
+
+        return ($names && preg_match('~\[attachment\]\s*(?:' . implode('|', $names) . ')\s*\[/attachment\]~i', $text))
+            || ($this->folder && $this->filename && str_contains($text, $this->folder . '/' . $this->filename));
     }
 
     /**

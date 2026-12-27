@@ -184,7 +184,10 @@ abstract class KunenaEmailUnsubscribe
 
         if ($type === self::FOLLOW) {
             // The id is the user whom the subscriber follows.
-            return KunenaUserFollow::unfollow($userid, $id);
+            // Not followed any more (the link was used before) is what the link is for, as for a topic: it said that the link is not valid.
+            KunenaUserFollow::unfollow($userid, $id);
+
+            return true;
         }
 
         $category = KunenaCategoryHelper::get($id);

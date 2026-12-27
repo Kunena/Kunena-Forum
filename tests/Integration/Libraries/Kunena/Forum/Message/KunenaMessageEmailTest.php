@@ -655,6 +655,20 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
     }
 
     /**
+     * The link used twice (the mail program and the reader): the second time said that the link is not valid.
+     */
+    public function testTheLinkToUnfollowCanBeUsedTwice(): void
+    {
+        $this->seed('A reply');
+        $this->insertRow('#__kunena_user_follow', ['user_id' => self::MENTIONED, 'followed_id' => 99]);
+
+        for ($i = 0; $i < 2; $i++) {
+            $this->assertTrue(KunenaEmailUnsubscribe::unsubscribe(KunenaEmailUnsubscribe::FOLLOW, 99, self::MENTIONED));
+            $this->assertSame(0, $this->countRows('#__kunena_user_follow'));
+        }
+    }
+
+    /**
      * A header is text: the name of the author was escaped for HTML ("Tom &amp; Jerry").
      */
     public function testTheAuthorHeaderIsTheNameAsText(): void

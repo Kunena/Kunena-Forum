@@ -17,6 +17,7 @@ namespace Kunena\Forum\Libraries\Tools;
 
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\CMS\Uri\Uri;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Template\KunenaTemplateChecksums;
@@ -83,13 +84,14 @@ class KunenaSecurityAudit
             $checks[] = ['folders', !empty($env['apache']) ? KunenaUpdateCheck::PROBLEM : KunenaUpdateCheck::INFO, implode(', ', $missing), $missing, ''];
         }
 
-        // Guests who post: without a captcha for them, a spam robot posts too.
+        // Guests who post: without a captcha for them, a spam robot posts too. The setting of Kunena shows the captcha of Joomla: with
+        // none there, or its plugin off, the form has none, and guests posted without one while the audit said "with a captcha".
         $guests = !empty($config['pubWrite']);
 
         if (!$guests) {
             $checks[] = ['guests', KunenaUpdateCheck::OK, '', [], 'kunena'];
         } else {
-            $checks[] = ['guests', (int) ($config['captcha'] ?? 0) === 1 ? KunenaUpdateCheck::INFO : KunenaUpdateCheck::PROBLEM, '', [], 'kunena'];
+            $checks[] = ['guests', (int) ($config['captcha'] ?? 0) === 1 && ($env['captcha'] ?? true) ? KunenaUpdateCheck::INFO : KunenaUpdateCheck::PROBLEM, '', [], 'kunena'];
         }
 
         // Uploads for everybody: with guest posting, anybody stores files on the site.
@@ -224,7 +226,10 @@ class KunenaSecurityAudit
             $settings[$key] = $config->$key ?? null;
         }
 
+        $captcha = (string) $app->get('captcha', '0');
+
         return self::checks($settings, [
+            'captcha'   => $captcha !== '' && $captcha !== '0' && PluginHelper::isEnabled('captcha', $captcha),
             'forbidden' => $forbidden,
             'protected' => $protected,
             'apache'    => stripos((string) ($_SERVER['SERVER_SOFTWARE'] ?? ''), 'apache') !== false

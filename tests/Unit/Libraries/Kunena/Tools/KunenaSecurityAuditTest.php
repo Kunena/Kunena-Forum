@@ -104,4 +104,13 @@ class KunenaSecurityAuditTest extends UnitTestCase
         $this->assertSame(U::INFO, self::statuses([], ['integrity' => ['lists' => 0, 'modified' => [], 'missing' => []]])['integrity']);
         $this->assertSame(U::INFO, self::statuses([], ['integrity' => null])['integrity']);
     }
+
+    /**
+     * Kunena shows the captcha to guests, but Joomla has none (or its plugin is off): the form has no captcha.
+     */
+    public function testTheCaptchaOfKunenaNeedsTheOneOfJoomla(): void
+    {
+        $this->assertSame(U::PROBLEM, self::statuses(['pubWrite' => 1, 'captcha' => 1], ['captcha' => false])['guests']);
+        $this->assertSame(U::INFO, self::statuses(['pubWrite' => 1, 'captcha' => 1], ['captcha' => true])['guests']);
+    }
 }

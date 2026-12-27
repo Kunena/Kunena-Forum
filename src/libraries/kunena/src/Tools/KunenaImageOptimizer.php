@@ -75,8 +75,8 @@ class KunenaImageOptimizer
      *
      * @param   int  $width      The width.
      * @param   int  $height     The height.
-     * @param   int  $maxWidth   The width of the box.
-     * @param   int  $maxHeight  The height of the box.
+     * @param   int  $maxWidth   The width of the box, 0 for no limit.
+     * @param   int  $maxHeight  The height of the box, 0 for no limit.
      *
      * @return  array{0: int, 1: int}
      *
@@ -84,11 +84,11 @@ class KunenaImageOptimizer
      */
     public static function fit(int $width, int $height, int $maxWidth, int $maxHeight): array
     {
-        if ($width <= 0 || $height <= 0 || $maxWidth <= 0 || $maxHeight <= 0) {
+        if ($width <= 0 || $height <= 0) {
             return [max(0, $width), max(0, $height)];
         }
 
-        $ratio = min(1, $maxWidth / $width, $maxHeight / $height);
+        $ratio = min(1, $maxWidth > 0 ? $maxWidth / $width : 1, $maxHeight > 0 ? $maxHeight / $height : 1);
 
         return [max(1, (int) round($width * $ratio)), max(1, (int) round($height * $ratio))];
     }
@@ -156,8 +156,9 @@ class KunenaImageOptimizer
     public static function findOnSite(): array
     {
         $config    = KunenaConfig::getInstance();
-        $maxWidth  = max(100, (int) $config->imageWidth);
-        $maxHeight = max(100, (int) $config->imageHeight);
+        // 0 is no limit, as in the upload: it was 100 here, and every image of the forum was overwritten by one of 100 pixels.
+        $maxWidth  = (int) $config->imageWidth > 0 ? max(100, (int) $config->imageWidth) : 0;
+        $maxHeight = (int) $config->imageHeight > 0 ? max(100, (int) $config->imageHeight) : 0;
         $items     = [];
 
         foreach (self::rows() as $row) {

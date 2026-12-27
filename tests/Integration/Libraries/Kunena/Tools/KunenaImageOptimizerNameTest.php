@@ -232,4 +232,18 @@ class KunenaImageOptimizerNameTest extends IntegrationTestCase implements DBTest
         $this->assertFileExists(JPATH_ROOT . '/' . $this->folder . '/' . $name);
         $this->assertFileDoesNotExist(JPATH_ROOT . '/' . $this->folder . '/' . str_repeat('a', 186) . '.webp');
     }
+
+    /**
+     * A limit of 0 is no limit, as in the upload: every image was made 100 pixels wide, over its original.
+     */
+    public function testWithoutALimitTheImageKeepsItsSize(): void
+    {
+        foreach ([[0, 0, [400, 300]], [200, 0, [200, 150]], [0, 150, [200, 150]]] as [$width, $height, $expected]) {
+            (new ReflectionProperty(KunenaConfig::class, 'config'))->setValue(KunenaConfig::getInstance(), ['imageWidth' => $width, 'imageHeight' => $height]);
+            $this->image(JPATH_ROOT . '/' . $this->folder . '/holiday.png', 400, 300, [200, 30, 30], 'png');
+            KunenaImageOptimizer::optimizeOnSite([1], false);
+
+            $this->assertSame($expected, \array_slice(getimagesize(JPATH_ROOT . '/' . $this->folder . '/holiday.png'), 0, 2));
+        }
+    }
 }

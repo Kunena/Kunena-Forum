@@ -171,6 +171,12 @@ class SearchModel extends KunenaModel
             'starttime'   => -1,
             'seeDeleted'  => true,
         ];
+
+        // The search box of a topic: a topic of another language is open to read, but its posts were not found.
+        if ($this->getState('query.ids') || $this->getState('query.topic_id')) {
+            $params['language'] = 'all';
+        }
+
         $limitstart                         = $this->getState('list.start');
         $limit                              = $this->getState('list.limit');
         list($this->total, $this->messages) = KunenaMessageHelper::getLatestMessages($this->getState('query.catids'), $limitstart, $limit, $params);

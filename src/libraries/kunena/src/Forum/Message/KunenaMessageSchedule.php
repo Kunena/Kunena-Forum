@@ -138,7 +138,7 @@ abstract class KunenaMessageSchedule
             $scheduled = (int) $message->scheduled_time;
 
             try {
-                $published = self::publishOne($message);
+                $published = self::publishOne($message, $now);
             } catch (Throwable $e) {
                 self::again((int) $id, $scheduled, $now);
                 Log::add('Kunena: the scheduled reply ' . (int) $id . ' could not be published: ' . $e->getMessage(), Log::ERROR, 'kunena');
@@ -155,13 +155,14 @@ abstract class KunenaMessageSchedule
      * Publish one scheduled reply, or clear its schedule when it may not be published.
      *
      * @param   KunenaMessage  $message  The reply.
+     * @param   integer        $now      The current time.
      *
      * @return  boolean  The reply was published.
      *
      * @throws  Exception
      * @since   Kunena 8.0
      */
-    protected static function publishOne(KunenaMessage $message): bool
+    protected static function publishOne(KunenaMessage $message, int $now): bool
     {
         // The reply is taken for this run, at once and in the database: only while it still waits (held, with a schedule). The list
         // of the run was read before: a reply which its author deleted in the meantime was published again, one which a moderator
@@ -198,7 +199,9 @@ abstract class KunenaMessageSchedule
             return false;
         }
 
-        $message->time = max((int) $message->scheduled_time, (int) $topic->last_post_time + 1);
+        // The time at which it appears, not the one it was planned for: a run is always a little later (hours, when the task did not run),
+        // and who read the topic in between never saw the reply as new.
+        $message->time = max($now, (int) $topic->last_post_time + 1);
 
         // The reply is published as if its author posted it now: the user who runs the task (a visitor, an administrator or
         // nobody on the command line) still gets the e-mail of a subscriber, and the topic is not marked read for him.

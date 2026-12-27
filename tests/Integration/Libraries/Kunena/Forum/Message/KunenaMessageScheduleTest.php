@@ -315,7 +315,10 @@ class KunenaMessageScheduleTest extends IntegrationTestCase implements DBTestInt
         ];
     }
 
-    public function testADueReplyIsPublishedAtItsTimeAndCountedOnce(): void
+    /**
+     * It gets the time of the run: with the time it was planned for it was never new for who read the topic in between.
+     */
+    public function testADueReplyIsPublishedNowAndCountedOnce(): void
     {
         $scheduled = self::NOW - 60;
         $this->seed($scheduled);
@@ -324,8 +327,8 @@ class KunenaMessageScheduleTest extends IntegrationTestCase implements DBTestInt
         $this->assertSame(['published' => 1, 'skipped' => 0], KunenaMessageSchedule::publishDue(self::NOW));
 
         $this->assertEquals([
-            'reply'     => [['hold' => 0, 'time' => $scheduled, 'scheduled_time' => 0, 'scheduled_review' => 0]],
-            'topic'     => [['posts' => 2, 'last_post_id' => self::REPLY, 'last_post_time' => $scheduled]],
+            'reply'     => [['hold' => 0, 'time' => self::NOW, 'scheduled_time' => 0, 'scheduled_review' => 0]],
+            'topic'     => [['posts' => 2, 'last_post_id' => self::REPLY, 'last_post_time' => self::NOW]],
             'category'  => [['numPosts' => 2]],
             'usertopic' => [['posts' => 2]],
             'user'      => [['posts' => 2]],
@@ -357,7 +360,7 @@ class KunenaMessageScheduleTest extends IntegrationTestCase implements DBTestInt
     public function testHisOwnReplyDoesNotMakeTheTopicNew(): void
     {
         // The last post before the reply is of 1000.
-        foreach ([1500 => ['time' => self::NOW - 60, 'message_id' => self::REPLY], 900 => ['time' => 900, 'message_id' => self::FIRST]] as $read => $expected) {
+        foreach ([1500 => ['time' => self::NOW, 'message_id' => self::REPLY], 900 => ['time' => 900, 'message_id' => self::FIRST]] as $read => $expected) {
             if ($read === 900) {
                 foreach (['messages', 'messages_text', 'topics', 'user_topics', 'user_read', 'users', 'categories', 'aliases'] as $table) {
                     $this->getDBDriver()->setQuery('DELETE FROM #__kunena_' . $table)->execute();
@@ -392,7 +395,7 @@ class KunenaMessageScheduleTest extends IntegrationTestCase implements DBTestInt
 
         $publishOne = new \ReflectionMethod(KunenaMessageSchedule::class, 'publishOne');
 
-        $this->assertFalse($publishOne->invoke(null, $message));
+        $this->assertFalse($publishOne->invoke(null, $message, self::NOW));
         $this->assertSame(2, (int) $this->fetchAll('SELECT hold FROM #__kunena_messages WHERE id = ' . self::REPLY)[0]['hold']);
     }
 
@@ -476,8 +479,8 @@ class KunenaMessageScheduleTest extends IntegrationTestCase implements DBTestInt
         $this->assertSame(['published' => 1, 'skipped' => 0], KunenaMessageSchedule::publishDue(self::NOW));
 
         $this->assertEquals([
-            'reply'     => [['hold' => 0, 'time' => $scheduled, 'scheduled_time' => 0, 'scheduled_review' => 0]],
-            'topic'     => [['posts' => 2, 'last_post_id' => self::REPLY, 'last_post_time' => $scheduled]],
+            'reply'     => [['hold' => 0, 'time' => self::NOW, 'scheduled_time' => 0, 'scheduled_review' => 0]],
+            'topic'     => [['posts' => 2, 'last_post_id' => self::REPLY, 'last_post_time' => self::NOW]],
             'category'  => [['numPosts' => 2]],
             'usertopic' => [['posts' => 2]],
             'user'      => [['posts' => 2]],

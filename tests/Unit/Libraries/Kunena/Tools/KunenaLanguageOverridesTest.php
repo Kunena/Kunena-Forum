@@ -13,6 +13,7 @@
 namespace Kunena\Tests\Unit\Libraries\Kunena\Tools;
 
 use Kunena\Forum\Libraries\Tools\KunenaLanguageOverrides as T;
+use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 
 /**
@@ -59,5 +60,15 @@ class KunenaLanguageOverridesTest extends UnitTestCase
         } finally {
             @unlink($file);
         }
+    }
+
+    /**
+     * The texts of a template of others are in its own folder: its overrides were called texts which no longer exist.
+     */
+    public function testTheTextsOfTheTemplatesAreRead(): void
+    {
+        $code = Files::read('src/libraries/kunena/src/Tools/KunenaLanguageOverrides.php');
+
+        $this->assertStringContainsString("glob(JPATH_SITE . '/components/com_kunena/template/*/language', GLOB_ONLYDIR)", $code);
     }
 }

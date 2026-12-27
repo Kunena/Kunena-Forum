@@ -117,7 +117,11 @@ class KunenaLanguageOverrides
     {
         $files = [];
 
-        foreach (KunenaTranslationCheck::foldersOnSite() as $folder) {
+        // A template of others has its texts in its own folder (KunenaTemplate reads them there): an override of one was "no longer there", with
+        // the offer to remove it.
+        $folders = array_merge(KunenaTranslationCheck::foldersOnSite(), glob(JPATH_SITE . '/components/com_kunena/template/*/language', GLOB_ONLYDIR) ?: []);
+
+        foreach ($folders as $folder) {
             $files = array_merge($files, glob($folder . '/en-GB/*.ini') ?: []);
         }
 

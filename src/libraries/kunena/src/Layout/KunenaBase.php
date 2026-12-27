@@ -568,8 +568,9 @@ class KunenaBase extends KunenaLayoutBase
 
             // And get the contents.
             $output = ob_get_clean();
-        } catch (Exception $e) {
-            // Flush the contents and re-throw the exception.
+        } catch (Throwable $e) {
+            // Flush the contents and re-throw the exception. An error of PHP too (a TypeError): __toString() shows it as the text of
+            // this layout, and with the buffer left open the layout around it lost its beginning.
             ob_end_clean();
             throw $e;
         }

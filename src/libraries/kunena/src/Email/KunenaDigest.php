@@ -510,7 +510,7 @@ abstract class KunenaDigest
         // those of whoever runs the task (the visitor whose page ran the scheduler, an administrator, the command line).
         $language        = Factory::getApplication()->getLanguage();
         $currentLanguage = $language->getTag();
-        $mailLanguage    = (string) ($user->language ?? '');
+        $mailLanguage    = KunenaUserHelper::getMailLanguage($user);
         $switch          = $mailLanguage !== '' && $mailLanguage !== $currentLanguage;
         $timezone        = (string) KunenaUserHelper::getJoomlaParam((int) $user->userid, 'timezone', '') ?: (string) Factory::getApplication()->get('offset', 'UTC');
 

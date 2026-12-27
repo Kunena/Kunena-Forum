@@ -14,6 +14,8 @@ namespace Kunena\Tests\Integration\Libraries\Kunena\Forum\Message;
 
 use Joomla\CMS\Application\ConsoleApplication;
 use Joomla\CMS\Cache\CacheControllerFactoryInterface;
+use Joomla\CMS\Component\ComponentHelper;
+use Joomla\CMS\Component\ComponentRecord;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Language;
 use Joomla\CMS\Mail\Mail;
@@ -815,6 +817,31 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
             }
         } finally {
             $this->replace(KunenaDigest::class, 'available', $available);
+        }
+    }
+
+    /**
+     * A user without a language of the forum (he did not log in since the update) gets the e-mail in the language of his Joomla account, or
+     * in the default language of the site: it was in the language of the member who posted.
+     */
+    public function testAUserWithoutAStoredLanguageGetsTheLanguageOfHisAccountOrOfTheSite(): void
+    {
+        $this->seed('Hello ' . $this->mention());
+        $component = new ComponentRecord(['id' => 1, 'option' => 'com_languages', 'enabled' => 1, 'params' => '{"site":"de-DE"}']);
+        $old       = $this->replace(ComponentHelper::class, 'components', ['com_languages' => $component]);
+
+        try {
+            foreach (['{}' => 'de-DE', '{"language":"fr-FR"}' => 'fr-FR'] as $params => $expected) {
+                $this->loaded = [];
+                $this->replace(KunenaUserHelper::class, 'joomlaParams', []);
+                $this->getDBDriver()->setQuery('UPDATE #__users SET params = ' . $this->getDBDriver()->quote($params) . ' WHERE id = ' . self::MENTIONED)->execute();
+
+                KunenaMessageHelper::get(self::REPLY)->sendMentionNotifications('', false);
+
+                $this->assertContains(['com_kunena', $expected], $this->loaded);
+            }
+        } finally {
+            $this->replace(ComponentHelper::class, 'components', $old);
         }
     }
 }

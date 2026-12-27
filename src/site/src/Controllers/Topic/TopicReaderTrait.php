@@ -796,7 +796,7 @@ trait TopicReaderTrait
                         continue;
                     }
 
-                    $language = !empty($emailTo->id) ? (string) KunenaUserHelper::get((int) $emailTo->id)->language : '';
+                    $language = !empty($emailTo->id) ? KunenaUserHelper::getMailLanguage(KunenaUserHelper::get((int) $emailTo->id)) : '';
 
                     if (KunenaMailTemplate::send('com_kunena.reportmessage', $language, $mail, $html, $plain, ['sitename', 'boardtitle', 'title', 'sender', 'reason', 'report', 'poster', 'subject', 'url'], (string) $emailTo->email)) {
                         $mailSent = true;
@@ -812,7 +812,7 @@ trait TopicReaderTrait
                         continue;
                     }
 
-                    $language            = !empty($emailTo->id) ? (string) KunenaUserHelper::get((int) $emailTo->id)->language : '';
+                    $language            = !empty($emailTo->id) ? KunenaUserHelper::getMailLanguage(KunenaUserHelper::get((int) $emailTo->id)) : '';
                     $groups[$language][] = $emailTo->email;
                 }
 

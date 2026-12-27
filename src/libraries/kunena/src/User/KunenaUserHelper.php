@@ -20,6 +20,7 @@ KunenaUserHelper::initialize();
 use BadMethodCallException;
 use Exception;
 use Joomla\CMS\Access\Access;
+use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\User\User;
@@ -36,6 +37,7 @@ use Kunena\Forum\Libraries\Error\KunenaError;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Log\KunenaLog;
 use Kunena\Forum\Libraries\Profiler\KunenaProfiler;
+use Throwable;
 
 /**
  * Class \Kunena\Forum\Libraries\User\KunenaUserHelper
@@ -765,6 +767,36 @@ abstract class KunenaUserHelper
         $params = json_decode((string) self::$joomlaParams[$id], true);
 
         return \is_array($params) && isset($params[$key]) ? $params[$key] : $default;
+    }
+
+    /**
+     * The language of the e-mails to a user: the one stored by the forum (at his login), else the one of his Joomla account, else the default
+     * language of the site. Without a stored language (he did not log in since the update to 8.0) he got his e-mails in the language of
+     * whoever sent them: the member who posted, or the administrator whose page ran the scheduled tasks.
+     *
+     * @param   KunenaUser  $user  The user.
+     *
+     * @return  string  The tag, empty when it is not known.
+     *
+     * @since   Kunena 8.0
+     */
+    public static function getMailLanguage(KunenaUser $user): string
+    {
+        $language = (string) ($user->language ?? '');
+
+        if ($language === '' && (int) $user->userid > 0) {
+            $language = (string) self::getJoomlaParam((int) $user->userid, 'language', '');
+        }
+
+        if ($language === '') {
+            try {
+                $language = (string) ComponentHelper::getParams('com_languages')->get('site', '');
+            } catch (Throwable) {
+                // The language of the request.
+            }
+        }
+
+        return $language;
     }
 
     /**

@@ -1038,7 +1038,7 @@ trait MessageNotificationTrait
             // The e-mail is in the language of the user who gets it (as the e-mails of the subscriptions), not in that of the poster.
             $language        = Factory::getApplication()->getLanguage();
             $currentLanguage = $language->getTag();
-            $mailLanguage    = (string) ($recipient->language ?? '');
+            $mailLanguage    = KunenaUserHelper::getMailLanguage($recipient);
 
             if ($mailLanguage !== '' && $mailLanguage !== $currentLanguage) {
                 KunenaFactory::loadLanguageMail('com_kunena', 'site', $mailLanguage);
@@ -1063,7 +1063,7 @@ trait MessageNotificationTrait
                         'url'      => $url,
                     ];
 
-                    if (KunenaMailTemplate::send('com_kunena.mention', (string) ($recipient->language ?? ''), $mail, $values, [], ['sitename', 'author', 'topic', 'url'], (string) $recipient->email)) {
+                    if (KunenaMailTemplate::send('com_kunena.mention', $mailLanguage, $mail, $values, [], ['sitename', 'author', 'topic', 'url'], (string) $recipient->email)) {
                         $sent++;
                     }
 
@@ -1198,11 +1198,7 @@ trait MessageNotificationTrait
             $recipientLanguage = null;
 
             if (!empty($emailTo->id)) {
-                $kunenaUser = KunenaUserHelper::get((int) $emailTo->id);
-
-                if (!empty($kunenaUser->language)) {
-                    $recipientLanguage = $kunenaUser->language;
-                }
+                $recipientLanguage = KunenaUserHelper::getMailLanguage(KunenaUserHelper::get((int) $emailTo->id)) ?: null;
             }
 
             $languageChanged = $recipientLanguage && $recipientLanguage !== $currentLanguage;

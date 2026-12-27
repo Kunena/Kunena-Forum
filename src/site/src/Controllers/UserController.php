@@ -1423,7 +1423,7 @@ class UserController extends KunenaController
                 rtrim(KunenaRoute::siteHost(), '/') . KunenaRoute::_('index.php?option=com_kunena&view=home', false)
             );
 
-            return KunenaMailTemplate::send($templateId, (string) ($user->language ?? ''), $mail, $values['html'], $values['plain'], $values['unsafe'], (string) $user->email);
+            return KunenaMailTemplate::send($templateId, KunenaUserHelper::getMailLanguage($user), $mail, $values['html'], $values['plain'], $values['unsafe'], (string) $user->email);
         }
 
         $mail->setBody($mailBody);

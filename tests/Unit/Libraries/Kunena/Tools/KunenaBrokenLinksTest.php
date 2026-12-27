@@ -70,4 +70,18 @@ class KunenaBrokenLinksTest extends UnitTestCase
         $this->assertSame(B::NOT_READ, B::status('file:///etc/passwd'));
         $this->assertSame(B::NOT_READ, B::status('http://user:pass@8.8.8.8/'));
     }
+
+    /**
+     * The marks of Markdown and the full stop of Japanese came along with the address, which the site then did not know.
+     */
+    public function testTheMarksAroundAnAddressAreNoPartOfIt(): void
+    {
+        $page = 'https://a.example/page';
+
+        foreach (["**{$page}**", "~~{$page}~~", "`{$page}`", "***{$page}***.", "{$page}。", "（{$page}）", "「{$page}」"] as $text) {
+            $this->assertSame([$page], B::extract($text), $text);
+        }
+
+        $this->assertSame(['https://a.example/ü*b'], B::extract('https://a.example/ü*b'));
+    }
 }

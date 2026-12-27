@@ -62,5 +62,17 @@ namespace Kunena\Tests\Unit\Libraries\Kunena\Tools {
             $this->assertSame(B::NOT_READ, B::status('https://münchen.de/stadt'));
             $this->assertSame(['xn--mnchen-3ya.de'], self::$asked);
         }
+
+        /**
+         * A DNS server which does not answer says nothing about the site: only an unknown name is gone.
+         */
+        public function testADnsWhichDoesNotAnswerIsNoMissingSite(): void
+        {
+            $this->assertSame(B::BROKEN, B::verdict(B::status('https://gone.example/')));
+
+            self::$records = false;
+
+            $this->assertSame(B::UNSURE, B::verdict(B::status('https://slow.example/')));
+        }
     }
 }

@@ -110,8 +110,9 @@ abstract class KunenaBrokenLinks extends KunenaLinkPreview
         $links = [];
 
         foreach ($matches[0] as $url) {
-            // The end of a sentence is no part of the address.
-            $url = rtrim($url, '.,;:!?');
+            // The end of a sentence is no part of the address, and neither is the Markdown around it (**https://...**, `https://...`): the
+            // sites did not know the address with it, and a link which works was listed as gone. Also the marks of Chinese and Japanese.
+            $url = preg_replace('/[.,;:!?*`~。，、；：！？）」』】》]+$/u', '', $url) ?? rtrim($url, '.,;:!?*`~');
 
             if (\strlen($url) <= 2000) {
                 $links[$url] = $url;
@@ -167,9 +168,16 @@ abstract class KunenaBrokenLinks extends KunenaLinkPreview
         if (filter_var($host, FILTER_VALIDATE_IP)) {
             $ips = [$host];
         } else {
-            $ips = gethostbynamel($host) ?: [];
+            $ips     = gethostbynamel($host) ?: [];
+            $records = @dns_get_record($host, DNS_AAAA);
 
-            foreach (@dns_get_record($host, DNS_AAAA) ?: [] as $record) {
+            // The DNS did not answer (an unknown name is an empty list): the name may exist. One bad moment of the DNS listed the
+            // links of the whole run as gone.
+            if (!$ips && $records === false) {
+                return 0;
+            }
+
+            foreach ($records ?: [] as $record) {
                 if (!empty($record['ipv6'])) {
                     $ips[] = $record['ipv6'];
                 }

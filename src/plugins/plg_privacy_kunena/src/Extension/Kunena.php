@@ -30,6 +30,7 @@ use Joomla\Database\DatabaseAwareInterface;
 use Joomla\Database\DatabaseAwareTrait;
 use Joomla\Database\ParameterType;
 use Joomla\Event\SubscriberInterface;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessageReporters;
 use Kunena\Forum\Libraries\Forum\Message\Thankyou\KunenaMessageThankyouHelper;
 use Kunena\Forum\Libraries\Forum\Topic\Poll\KunenaPollHelper;
 use Kunena\Forum\Libraries\Forum\Topic\Rate\KunenaRateHelper;
@@ -168,6 +169,15 @@ class Kunena extends PrivacyPlugin implements SubscriberInterface, DatabaseAware
         // A name of its own: "kunena_user_topics" is the domain of the topics he started, an export had it twice.
         $domains[] = $this->createKunenaTableDomain('topic_subscriptions', '#__kunena_user_topics', 'user_id', $user->id);
 
+        // The messages which he reported (plugin Kunena - Reports), without the other reporters.
+        $reports = $this->createDomain('kunena_user_reports', 'kunena_user_reports_data');
+
+        foreach (array_keys(KunenaMessageReporters::reportedBy((int) $user->id)) as $messageId) {
+            $reports->addItem($this->createItemFromArray(['message_id' => $messageId], $messageId));
+        }
+
+        $domains[] = $reports;
+
         try {
             $domains[] = $this->createKunenaTableDomain('inbox_received', '#__kunena_inbox', 'user_id', $user->id);
             // Only the private messages which he sent. A notification (a subscription, a follow, a thank you, a report) has the
@@ -278,6 +288,9 @@ class Kunena extends PrivacyPlugin implements SubscriberInterface, DatabaseAware
         KunenaPollHelper::takeOffVotesOf((int) $user->id);
         KunenaHelper::deleteUserData('#__kunena_polls_users', 'userid', $user->id);
         KunenaHelper::deleteUserData('#__kunena_private_user_map', 'user_id', $user->id);
+
+        // His id in the lists of who reported a message (plugin Kunena - Reports) stayed.
+        KunenaMessageReporters::forget((int) $user->id);
 
         // The inbox (plugin Kunena - Inbox): his side of every message and notification is deleted as if he deleted it himself, so a
         // message stays for the other user until he deletes it too, and the blocks of and against him go.

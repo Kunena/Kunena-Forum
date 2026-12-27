@@ -280,4 +280,33 @@ class ExportDataOfOthersTest extends IntegrationTestCase implements DBTestInterf
         $this->assertSame(['mine.pdf'], array_column($items['kunena_user_inbox_attachments'] ?? [], 'filename'));
         $this->assertArrayNotHasKey('stored', $items['kunena_user_inbox_attachments'][0]);
     }
+
+    /**
+     * The messages which he reported (the plugin of the reports): the export names them, without the other reporters, and the removal
+     * takes his id out of the lists, which keep their number.
+     */
+    public function testTheReportsAreExportedAndNameHimNoMoreAfterTheRemoval(): void
+    {
+        $root = \dirname(__DIR__, 5);
+        $this->getDBDriver()->setQuery(str_replace(';', '', (string) file_get_contents($root . '/src/plugins/plg_kunena_reports/sql/install.mysql.utf8.sql')))->execute();
+
+        try {
+            foreach ([[1, [7, 42]], [2, [421, 7]], [3, [-1, 42, 8]]] as [$id, $reporters]) {
+                $row = (object) ['message_id' => $id, 'topic_id' => 5, 'reports' => 2, 'reporters' => json_encode($reporters), 'created_time' => 1];
+                $this->getDBDriver()->insertObject('#__kunena_reports', $row);
+            }
+
+            $reports = $this->export()['items']['kunena_user_reports'] ?? [];
+            $event   = $this->createStub(RemoveDataEvent::class);
+            $event->method('getUser')->willReturn($this->user());
+            (new ReflectionClass(Kunena::class))->newInstanceWithoutConstructor()->onPrivacyRemoveData($event);
+
+            $lists = array_column($this->fetchAll('SELECT message_id, reporters FROM #__kunena_reports ORDER BY message_id'), 'reporters', 'message_id');
+        } finally {
+            $this->getDBDriver()->setQuery('DROP TABLE IF EXISTS `#__kunena_reports`')->execute();
+        }
+
+        $this->assertEquals([['message_id' => 1], ['message_id' => 3]], $reports);
+        $this->assertSame([1 => '[7,-1]', 2 => '[421,7]', 3 => '[-1,-2,8]'], $lists);
+    }
 }

@@ -37,6 +37,7 @@ use Kunena\Forum\Libraries\Cache\KunenaLayoutCache;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessageReporters;
 use Kunena\Forum\Libraries\Forum\Message\Thankyou\KunenaMessageThankyouHelper;
 use Kunena\Forum\Libraries\Forum\Topic\Poll\KunenaPollHelper;
 use Kunena\Forum\Libraries\Forum\Topic\Rate\KunenaRateHelper;
@@ -337,6 +338,9 @@ class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
         }
 
         KunenaRateHelper::recountTopics($rated);
+
+        // His id in the lists of who reported a message (plugin Kunena - Reports) stayed.
+        KunenaMessageReporters::forget($userid);
 
         // The thanks he gave are deleted above: the posts counted them without naming him, and the users he thanked kept them in
         // their count. The thanks to his posts, which stay, are kept.

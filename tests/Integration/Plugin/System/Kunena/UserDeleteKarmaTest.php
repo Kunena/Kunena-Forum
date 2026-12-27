@@ -382,4 +382,33 @@ class UserDeleteKarmaTest extends IntegrationTestCase implements DBTestInterface
             $cleared->setValue(null, false);
         }
     }
+
+    /**
+     * His id in the lists of who reported a message (the plugin of the reports) goes, the lists keep their number.
+     */
+    public function testTheReportsNameHimNoMore(): void
+    {
+        $root = \dirname(__DIR__, 5);
+        $this->getDBDriver()->setQuery(str_replace(';', '', (string) file_get_contents($root . '/src/plugins/plg_kunena_reports/sql/install.mysql.utf8.sql')))->execute();
+
+        try {
+            foreach ([[1, [7, 999001]], [2, [9990011, 7]], [3, [-1, 999001, 8]]] as [$id, $reporters]) {
+                $row = (object) ['message_id' => $id, 'topic_id' => 5, 'reports' => 2, 'reporters' => json_encode($reporters), 'created_time' => 1];
+                $this->getDBDriver()->insertObject('#__kunena_reports', $row);
+            }
+
+            $plugin = (new ReflectionClass(Kunena::class))->newInstanceWithoutConstructor();
+            $plugin->setDatabase($this->getDBDriver());
+            $event = $this->createStub(AfterDeleteEvent::class);
+            $event->method('getDeletingResult')->willReturn(true);
+            $event->method('getUser')->willReturn(['id' => self::USER]);
+            $plugin->onUserAfterDelete($event);
+
+            $lists = array_column($this->fetchAll('SELECT message_id, reporters FROM #__kunena_reports ORDER BY message_id'), 'reporters', 'message_id');
+        } finally {
+            $this->getDBDriver()->setQuery('DROP TABLE IF EXISTS `#__kunena_reports`')->execute();
+        }
+
+        $this->assertSame([1 => '[7,-1]', 2 => '[9990011,7]', 3 => '[-1,-2,8]'], $lists);
+    }
 }

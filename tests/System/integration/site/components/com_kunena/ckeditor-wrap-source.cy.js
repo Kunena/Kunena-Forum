@@ -67,6 +67,17 @@ describe('Kunena CKEditor: the tag buttons keep the content, and the source view
     cy.editor_data().should('eq', 'one [hide]two[/hide] three');
   });
 
+  it('puts the cursor between the tags when nothing is selected', () => {
+    ['hidetext', 'confidential', 'spoiler', 'ebay'].forEach((name) => {
+      const tag = { hidetext: 'hide' }[name] ?? name;
+
+      editor().invoke('setData', '');
+      button(name);
+      editor().then((kunena) => kunena.editor.execute('input', { text: '123' }));
+      cy.editor_data().should('eq', `[${tag}]123[/${tag}]`);
+    });
+  });
+
   it('puts the tags on lines of their own around a list, a quote and a part of a list', () => {
     const list = '[list]\n[*]a\n[*]b\n[/list]';
     const quote = '[quote="Jane" post=1]a[/quote]\nb';

@@ -130,10 +130,16 @@ class KunenaTags extends Plugin {
 				view.set({ label: text(button.label, button.fallback), icon: ICONS[button.name], tooltip: true });
 				markButton(view, button.name);
 				view.on('execute', () => {
-					wrapSelection(editor, `[${button.tag}]`, `[/${button.tag}]`, button.plain);
+					const between = wrapSelection(editor, `[${button.tag}]`, `[/${button.tag}]`, button.plain);
 
 					if (!sourceArea(editor)) {
 						editor.editing.view.focus();
+					}
+
+					// Behind the tags, the text which was typed next was not hidden: everybody read it. After the focus, which brings the
+					// cursor of the browser back.
+					if (between) {
+						editor.model.change((writer) => writer.setSelection(between));
 					}
 				});
 
@@ -263,6 +269,8 @@ function wrapContent(model, writer, open, close) {
  * @param {string} open The opening tag.
  * @param {string} close The closing tag.
  * @param {boolean} plain Only the text of the selection, without its formatting (the address in a tag of a service).
+ *
+ * @returns {object|undefined} The place between the tags, when nothing was selected: the cursor goes there.
  */
 export function wrapSelection(editor, open, close, plain = false) {
 	const inSource = editSource(editor, (value, start, end) => ({
@@ -270,16 +278,16 @@ export function wrapSelection(editor, open, close, plain = false) {
 	}));
 
 	if (inSource) {
-		return;
+		return undefined;
 	}
 
-	editor.model.change((writer) => {
+	return editor.model.change((writer) => {
 		const selection = editor.model.document.selection;
 
 		if (!plain && !selection.isCollapsed) {
 			wrapContent(editor.model, writer, open, close);
 
-			return;
+			return undefined;
 		}
 
 		const selected = [...selection.getRanges()]
@@ -287,6 +295,8 @@ export function wrapSelection(editor, open, close, plain = false) {
 			.join('');
 
 		editor.model.insertContent(writer.createText(open + selected + close), selection);
+
+		return selected ? undefined : selection.getFirstPosition().getShiftedBy(-close.length);
 	});
 }
 

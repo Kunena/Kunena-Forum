@@ -260,8 +260,10 @@ test('a button of a tag writes both tags at the cursor, one of a service puts th
 	page.editor.focused = 0;
 	page.editor.model.document.selection.isCollapsed = true;
 	page.editor.selected = '';
+	page.editor.model.document.selection.getFirstPosition = () => ({ getShiftedBy: (by) => page.editor.cursor + by });
 	page.editor.button('hidetext').fire('execute');
 	assert.equal(page.editor.getData(), '[hide][/hide]');
+	assert.equal(page.editor.cursor, '[hide]'.length, 'the text which is typed next is hidden');
 	assert.equal(page.editor.focused, 1);
 	assert.equal(page.editor.button('hidetext').template.attributes['data-kunena-button'], 'hidetext');
 });

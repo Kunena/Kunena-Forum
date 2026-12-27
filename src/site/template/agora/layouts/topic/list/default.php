@@ -29,7 +29,8 @@ use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
 $cols            = !empty($this->actions) ? 6 : 7;
 $colspan         = !empty($this->actions) ? 4 : 3;
-$view            = $this->input->getWord('view');
+// Of the page: the list in a tab of a profile has an input without a view, and a tab without topics showed the choice of the time.
+$view            = Factory::getApplication()->getInput()->getWord('view');
 $layout          = $this->input->getWord('layout');
 // In the tabs of a profile the list is a part of the page, whose h1 is the name of the user: one h1 per page (the input of
 // a tab has no view, the request of the page has).

@@ -1411,6 +1411,15 @@
 
 				switch (token.type) {
 					case TOKEN_OPEN:
+						// Kunena: [*] outside a list is text, as on the page (the output of a program begins its lines with it):
+						// it became an item without a list, which was saved as [li] and took the text behind it along.
+						if (token.name === '*' && !['list', 'ul', 'ol'].some((name) => hasTag(name, TOKEN_OPEN, openTags))) {
+							token.name = '#';
+							token.type = TOKEN_CONTENT;
+							addTag(token);
+							break;
+						}
+
 						// Check it this closes a parent,
 						// e.g. for lists [*]one [*]two
 						if (closesCurrentTag(token.name)) {

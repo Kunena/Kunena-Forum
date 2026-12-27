@@ -28,3 +28,23 @@ test('a tab is four spaces, but not in code', () => {
 	assert.equal(convert([{ ...text }], true), '<div>    - b</div>\n');
 	assert.match(convert([{ type: 'open', name: 'code', attrs: {}, children: [{ ...text }] }], true), /<code>\t- b/);
 });
+
+test('[*] is an item in a list only', () => {
+	const escape = (text) => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+	const editor = {
+		escapeEntities: escape, escapeUriScheme: (url) => url, dom: { css() {}, attr() {}, is() {} }, command: { get: () => ({}), set() {} }, formats: {},
+		utils: {
+			extend: (...objects) => Object.assign(...objects.filter((object) => typeof object !== 'boolean')),
+			each: (object, use) => Object.entries(object).forEach(([key, value]) => use(key, value)),
+			isEmptyObject: (object) => !Object.keys(object).length,
+		},
+	};
+	new Function('sceditor', code)(editor);
+	const html = (text) => new editor.BBCodeParser({}).toHTML(text);
+
+	assert.doesNotMatch(html('Press [*] to talk'), /<li/);
+	assert.match(html('Press [*] to talk'), /Press \[\*\] to talk/);
+	assert.doesNotMatch(html('[terminal]\n[*] Started\n[*] Sent\n[/terminal]'), /<li/);
+	assert.equal(html('[list][*]a[*]b[/list]').match(/<li/g).length, 2);
+	assert.equal(html('[list][*]a [b][*]b[/b][/list]').match(/<li/g).length, 2);
+});

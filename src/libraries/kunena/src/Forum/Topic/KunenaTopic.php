@@ -2489,6 +2489,20 @@ class KunenaTopic extends KunenaDatabaseObject
             $deletedTime = 0;
         }
 
+        // The posts which are published for the first time with the topic, for the integrations below.
+        $approved = (int) $this->_hold === KunenaForum::UNAPPROVED && $this->hold === KunenaForum::PUBLISHED
+            ? $this->_db->setQuery(
+                $this->_db->createQuery()
+                    ->select($this->_db->quoteName('id'))
+                    ->from($this->_db->quoteName('#__kunena_messages'))
+                    ->where($this->_db->quoteName('thread') . ' = ' . (int) $this->id)
+                    ->where($this->_db->quoteName('hold') . ' = ' . KunenaForum::UNAPPROVED)
+                    ->where($this->_db->quoteName('notified') . ' = 0')
+                    ->where('(' . $this->_db->quoteName('scheduled_time') . ' = 0 OR ' . $this->_db->quoteName('scheduled_review') . ' <> 0)')
+                    ->order($this->_db->quoteName('id'))
+            )->loadColumn()
+            : [];
+
         $query      = $this->_db->createQuery();
         $query->update($this->_db->quoteName('#__kunena_messages'))
             ->set($this->_db->quoteName('hold') . ' = ' . $this->_db->quote($this->hold))
@@ -2511,7 +2525,17 @@ class KunenaTopic extends KunenaDatabaseObject
             return false;
         }
 
-        return $this->_db->getAffectedRows() ? $this->recount() : $this->save();
+        $saved = $this->_db->getAffectedRows() ? $this->recount() : $this->save();
+
+        // The points and the entries of the activity stream of the posts, as with the approval of one post: the approval of the whole topic
+        // changes the rows of its posts, and told the integrations nothing.
+        foreach ($saved ? $approved : [] as $id) {
+            $message  = KunenaMessageHelper::get((int) $id, true);
+            $activity = KunenaFactory::getActivityIntegration();
+            $message->parent == 0 ? $activity->onAfterPost($message) : $activity->onAfterReply($message);
+        }
+
+        return $saved;
     }
 
     /**

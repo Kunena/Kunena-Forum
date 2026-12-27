@@ -707,6 +707,17 @@ class KunenaMessageApproveCountTest extends IntegrationTestCase implements DBTes
     }
 
     /**
+     * The approval of a whole topic gives the points and the entries of its posts, as the approval of one post does.
+     */
+    public function testTheApprovalOfATopicTellsTheIntegrationsItsNewPosts(): void
+    {
+        $this->seed(KunenaForum::UNAPPROVED, 2, 3, 7, [[10, 0, KunenaForum::UNAPPROVED, 1000], [11, 10, KunenaForum::UNAPPROVED, 1100], [12, 10, KunenaForum::UNAPPROVED, 1200]]);
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_messages SET notified = 1 WHERE id = 12')->execute();
+
+        $this->assertSame(['onAfterPost', 'onAfterReply'], $this->activitiesOf(fn () => $this->assertTrue(KunenaTopicHelper::get(self::TOPIC)->publish(KunenaForum::PUBLISHED))));
+    }
+
+    /**
      * What the integrations are told while something is done.
      */
     private function activitiesOf(callable $do): array

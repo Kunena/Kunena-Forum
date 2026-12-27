@@ -78,7 +78,7 @@ $listDirn  = $this->escape($this->state->get('list.direction'));
                         <tbody>
                             <?php foreach ($this->items as $i => $item) : ?>
                                 <?php
-                                $canEdit = $user->authorise('core.edit', 'com_kunena');
+                                $canEdit = $user->authorise('core.manage', 'com_kunena');
                                 ?>
                                 <tr>
                                     <td class="text-center">

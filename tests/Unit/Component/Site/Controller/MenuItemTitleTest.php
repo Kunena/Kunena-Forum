@@ -95,7 +95,14 @@ class MenuItemTitleTest extends UnitTestCase
 
     public static function pages(): array
     {
-        return [['Category/Topics/CategoryTopicsDisplay'], ['User/Item/UserItemDisplay'], ['User/Listing/UserListingDisplay']];
+        return [
+            ['Category/Topics/CategoryTopicsDisplay'], ['User/Item/UserItemDisplay'], ['User/Listing/UserListingDisplay'],
+            ['Announcement/Listing/AnnouncementListingDisplay'],
+            ['Statistics/General/StatisticsGeneralDisplay'],
+            ['Credits/Display/CreditsDisplay'],
+            ['Search/Form/SearchFormDisplay'],
+            ['Search/Results/SearchResultsDisplay'],
+        ];
     }
 
     /**

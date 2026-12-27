@@ -160,12 +160,12 @@ class StatisticsGeneralDisplay extends KunenaControllerDisplay
 
         if ($menu_item) {
             $params             = $menu_item->getParams();
-            $params_title       = $params->get('page_title');
+            $params_title       = static::getMenuItemTitle($menu_item, ['view' => 'statistics', 'layout' => ['', 'default']]);
             $params_description = $params->get('menu-meta_description');
             $params_robots      = $params->get('robots');
 
             if (!empty($params_title)) {
-                $title = $params->get('page_title');
+                $title = $params_title;
                 $this->setTitle($title);
             } else {
                 $this->setTitle(Text::_('COM_KUNENA_STAT_FORUMSTATS'));

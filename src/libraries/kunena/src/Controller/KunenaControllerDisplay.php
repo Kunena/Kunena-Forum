@@ -519,7 +519,8 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
         }
 
         foreach (['option' => 'com_kunena'] + $query as $name => $values) {
-            if (!\in_array((string) ($item->query[$name] ?? ''), array_map('strval', (array) $values), true)) {
+            // Not case-sensitive: the menu item of the credits has the name of its folder (view=Credits).
+            if (!\in_array(strtolower((string) ($item->query[$name] ?? '')), array_map('strval', (array) $values), true)) {
                 return '';
             }
         }

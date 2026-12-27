@@ -20,6 +20,26 @@
 		}
 	};
 
+	// The link or button of a row which has the focus of the keyboard, and the same one of the new row: the focus went back to the start of the page.
+	const focusables = (row) => [...row.querySelectorAll('a[href], button')];
+
+	const focusOf = (row) => {
+		const at = row ? focusables(row).indexOf(document.activeElement) : -1;
+
+		return at < 0 ? null : { at, href: document.activeElement.getAttribute('href') };
+	};
+
+	const focusAgain = (row, focus) => {
+		if (!row || !focus) {
+			return;
+		}
+
+		const items = focusables(row);
+		const same = items[focus.at]?.getAttribute('href') === focus.href ? null : items.find((item) => focus.href && item.getAttribute('href') === focus.href);
+
+		(same ?? items[focus.at])?.focus({ preventScroll: true });
+	};
+
 	const addTooltips = (root) => {
 		// Tooltips off (the option of the template): no title either, as tooltips.js does with the titles of the first page.
 		if (Number(Joomla.getOptions('com_kunena.tooltips', '1')) === 0) {
@@ -154,8 +174,11 @@
 						if (text(old) !== text(row)) {
 							const replacement = document.importNode(row, true);
 
+							const focus = focusOf(old);
+
 							removeTooltips(old);
 							old.replaceWith(replacement);
+							focusAgain(replacement, focus);
 							addTooltips(replacement);
 						}
 					});
@@ -163,8 +186,15 @@
 					return;
 				}
 
+				const focused = [...before].map(([id, row]) => [id, focusOf(row)]).find(([, focus]) => focus);
+
 				removeTooltips(list);
 				list.replaceChildren(...[...fresh.childNodes].map((node) => document.importNode(node, true)));
+
+				if (focused) {
+					focusAgain(topicRows(list).get(focused[0]), focused[1]);
+				}
+
 				addTooltips(list);
 
 				changed.forEach((id) => {

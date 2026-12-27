@@ -188,6 +188,23 @@ test('topiclist, categorylist: the tooltip of a row which is replaced goes with 
 	}
 });
 
+test('topiclist, categorylist: the focus of the keyboard stays on the link of a row which is loaded again', async () => {
+	const links = (id) => `<a id="a${id}" href="/a${id}">a</a><a id="b${id}" href="/b${id}">b</a>`;
+
+	for (const script of ['topiclist', 'categorylist']) {
+		for (const post of [10, 11]) {
+			const html = (last, time) => (script === 'topiclist' ? topics([row(1, 10, 'x', links(1)), row(2, last, time, links(2))]) : index(category(1, 1, 'a', links(1)) + category(2, last, 'b' + last, time + links(2))));
+			const page = openPage(html(10, 'now'), { server: () => html(post, '1 minute ago'), options: { ['com_kunena.' + script]: { interval: 30 } } }).run(js(script));
+
+			page.byId('b2').focus();
+			await page.wait(30000);
+			assert.equal(page.requests.length, 1, script);
+			assert.match(page.byId('b2').parentElement.textContent, /1 minute ago/, script);
+			assert.equal(page.document.activeElement, page.byId('b2'), script + ' ' + post);
+		}
+	}
+});
+
 test('topiclist, categorylist: a new row has no tooltip and no title when the tooltips are off', async () => {
 	const tip = '<a data-bs-toggle="tooltip" title="Text" href="/t">t</a>';
 

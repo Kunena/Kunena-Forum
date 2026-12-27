@@ -309,7 +309,10 @@ abstract class KunenaMessageHelper
             $categories = false;
         }
 
-        $categories = KunenaCategoryHelper::getCategories($categories, $reverse, 'topic.' . $authorise);
+        // With the subcategories: the chosen section only has to be readable. Its moderator of one subcategory may approve nothing in the section
+        // itself, and the posts which wait in his subcategory were not found. The right is checked for each category below.
+        $right      = $childforums && !$reverse && $authorise !== 'read' ? 'read' : 'topic.' . $authorise;
+        $categories = KunenaCategoryHelper::getCategories($categories, $reverse, $right);
 
         if ($childforums) {
             $categories += KunenaCategoryHelper::getChildren($categories, -1, ['action' => 'topic.' . $authorise]);

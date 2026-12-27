@@ -489,9 +489,10 @@ final class KunenaMarkup
 
         // Bold, italic and strikethrough. An underscore inside a word is not a mark.
         $text = self::marks($text, '/\*\*(?=\S)/', '/(?<=\S)\*\*/', 2, 'b');
-        $text = self::marks($text, '/(?<![\w])__(?=\S)/', '/(?<=\S)__(?![\w])/', 2, 'b');
+        // (Of every alphabet: in a Cyrillic name of a file they were marks.)
+        $text = self::marks($text, '/(?<![\w])__(?=\S)/u', '/(?<=\S)__(?![\w])/u', 2, 'b');
         $text = self::marks($text, '/(?<![\w*])\*(?=[^\s*])/', '/(?<=[^\s*])\*(?![\w*])/', 1, 'i');
-        $text = self::marks($text, '/(?<![\w])_(?=[^\s_])/', '/(?<=[^\s_])_(?![\w])/', 1, 'i');
+        $text = self::marks($text, '/(?<![\w])_(?=[^\s_])/u', '/(?<=[^\s_])_(?![\w])/u', 1, 'i');
         $text = self::marks($text, '/~~(?=\S)/', '/(?<=\S)~~/', 2, 's');
 
         return $text;
@@ -677,11 +678,12 @@ final class KunenaMarkup
         $out  = '';
         $from = 0;
 
-        // At least one character is between the marks. No closing mark behind this one: neither behind the next ones.
+        // At least one character is between the marks (a whole one: PCRE refuses a start inside a letter of more bytes). No closing mark behind
+        // this one: neither behind the next ones.
         while (
             preg_match($open, $text, $begin, PREG_OFFSET_CAPTURE, $from)
             && $begin[0][1] + $size < \strlen($text)
-            && preg_match($close, $text, $end, PREG_OFFSET_CAPTURE, $begin[0][1] + $size + 1)
+            && preg_match($close, $text, $end, PREG_OFFSET_CAPTURE, $begin[0][1] + $size + \strlen(mb_substr(substr($text, $begin[0][1] + $size, 4), 0, 1, 'UTF-8')))
         ) {
             $start = $begin[0][1] + $size;
             $out .= substr($text, $from, $begin[0][1] - $from) . "[$tag]" . substr($text, $start, $end[0][1] - $start) . "[/$tag]";

@@ -321,4 +321,16 @@ class KunenaMarkupTest extends UnitTestCase
 
         $this->assertSame('`no code` \*', KunenaMarkup::toBBCode('\\`no code\\` \\\\\\*', true, false));
     }
+
+    /**
+     * An underscore inside a word is no mark, in every alphabet: the names of files with other letters than a to z lost theirs.
+     */
+    public function testAnUnderscoreInAWordOfAnotherAlphabetStays(): void
+    {
+        foreach (['мой_новый_файл', 'café_été_écrit', 'я__мы__они', 'my_new_file'] as $text) {
+            $this->assertSame($text, KunenaMarkup::toBBCode($text, true, false));
+        }
+
+        $this->assertSame('[i]новый файл[/i], [b]да[/b] “[i]x[/i]”', KunenaMarkup::toBBCode('_новый файл_, __да__ “_x_”', true, false));
+    }
 }

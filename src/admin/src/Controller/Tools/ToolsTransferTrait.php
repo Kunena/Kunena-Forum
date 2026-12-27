@@ -56,7 +56,7 @@ trait ToolsTransferTrait
 
         $root   = $this->input->post->getInt('root', 0);
         $config = $this->input->post->getInt('with_config', 0) ? KunenaConfig::getInstance()->toArray() : null;
-        $data   = KunenaCategoryTransfer::export(KunenaCategoryTransfer::rowsOnSite(), $root, $config);
+        $data   = KunenaCategoryTransfer::export(KunenaCategoryTransfer::rowsOnSite(true), $root, $config);
         $name   = 'kunena-export-' . Factory::getDate()->format('Y-m-d') . '.json';
 
         $this->app->setHeader('Content-Type', 'application/json; charset=utf-8', true);

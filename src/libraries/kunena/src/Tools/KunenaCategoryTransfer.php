@@ -20,6 +20,7 @@ use Kunena\Forum\Libraries\Cache\KunenaCacheHelper;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Exception\KunenaException;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
+use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryTranslation;
 use Throwable;
 
 /**
@@ -173,7 +174,7 @@ class KunenaCategoryTransfer
 
         foreach ($rows as $row) {
             if (isset($ids[(int) $row['id']])) {
-                $categories[] = array_intersect_key($row, array_flip(self::FIELDS));
+                $categories[] = array_intersect_key($row, array_flip(self::FIELDS)) + (!empty($row['translations']) ? ['translations' => $row['translations']] : []);
             }
         }
 
@@ -309,11 +310,13 @@ class KunenaCategoryTransfer
     /**
      * The categories of this site, all their columns.
      *
+     * @param   bool  $translations  With their translations (for an export).
+     *
      * @return  array
      *
      * @since   Kunena 8.0
      */
-    public static function rowsOnSite(): array
+    public static function rowsOnSite(bool $translations = false): array
     {
         $db    = Factory::getContainer()->get('DatabaseDriver');
         $query = $db->createQuery()
@@ -321,7 +324,17 @@ class KunenaCategoryTransfer
             ->from($db->quoteName('#__kunena_categories'))
             ->order($db->quoteName('ordering'));
 
-        return (array) $db->setQuery($query)->loadAssocList();
+        $rows = (array) $db->setQuery($query)->loadAssocList();
+
+        if ($translations) {
+            foreach ($rows as &$row) {
+                $row['translations'] = array_map(static fn ($texts): array => array_diff_key((array) $texts, ['language' => '']), KunenaCategoryTranslation::getAll((int) $row['id']));
+            }
+
+            unset($row);
+        }
+
+        return $rows;
     }
 
     /**
@@ -369,6 +382,21 @@ class KunenaCategoryTransfer
                 $result['failed']++;
 
                 continue;
+            }
+
+            // The translations of a multilingual site: they were left out of the file, without a word.
+            $translations = array_filter(
+                (array) ($row['translations'] ?? []),
+                static fn ($texts, $language): bool => \is_array($texts) && !array_filter($texts, 'is_array') && preg_match('/^[a-z]{2,3}-[A-Z]{2}$/D', (string) $language),
+                ARRAY_FILTER_USE_BOTH
+            );
+
+            if ($translations) {
+                try {
+                    KunenaCategoryTranslation::save((int) $category->id, $translations, array_keys($translations));
+                } catch (Throwable) {
+                    // The category is imported, with its own texts.
+                }
             }
 
             $map[$old]                  = (int) $category->id;

@@ -29,6 +29,7 @@ use Joomla\CMS\Session\Session;
 use Joomla\CMS\Uri\Uri;
 use Joomla\CMS\User\UserFactoryInterface;
 use Joomla\CMS\User\UserHelper;
+use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
 use Joomla\Event\DispatcherInterface;
 use Joomla\Filesystem\File;
@@ -47,6 +48,7 @@ use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\Message\Karma\KunenaKarmaHelper;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessageLock;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Forum\Topic\User\KunenaTopicUserHelper;
 use Kunena\Forum\Libraries\Image\KunenaImage;
@@ -1294,7 +1296,28 @@ class UserController extends KunenaController
 
         $now = time();
 
-        KunenaUserWarnings::add((int) $user->userid, (int) $this->me->userid, (int) $message->id, $points, $reason, $now, (int) ($this->config->warningExpireDays ?? 30));
+        // A second click on the button is the same warning: it counted twice, and could ban the user at once.
+        $given = KunenaMessageLock::run(Factory::getContainer()->get(DatabaseInterface::class), 'warning.' . (int) $user->userid, function () use ($user, $message, $points, $reason, $now): bool {
+            foreach (KunenaUserWarnings::getWarnings((int) $user->userid) as $warning) {
+                if (
+                    (int) $warning->created_time > $now - 30 && (int) $warning->moderator_id === (int) $this->me->userid
+                    && (int) $warning->message_id === (int) $message->id && (int) $warning->points === $points
+                    && $warning->reason === mb_substr($reason, 0, 255, 'UTF-8')
+                ) {
+                    return false;
+                }
+            }
+
+            KunenaUserWarnings::add((int) $user->userid, (int) $this->me->userid, (int) $message->id, $points, $reason, $now, (int) ($this->config->warningExpireDays ?? 30));
+
+            return true;
+        }, false);
+
+        if (!$given) {
+            $this->setRedirect($message->getUrl($message->getCategory(), false));
+
+            return;
+        }
 
         $active = KunenaUserWarnings::activePoints(KunenaUserWarnings::getWarnings((int) $user->userid), $now);
 

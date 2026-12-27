@@ -111,7 +111,7 @@ test('topiclist: another period keeps the filters', async () => {
 });
 
 test('topiclist: another page is not ticked, nor the box for all its topics', async () => {
-	const page = topicList([row(1, 10)], () => [row(5, 50)]);
+	const page = topicList([row(1, 10)], () => [row(5, 50)], { server: () => topics([row(5, 50)]).replace('<table>', '<input type="checkbox" class="kcheckall"><table>') });
 	const all = Object.assign(page.document.createElement('input'), { type: 'checkbox', className: 'kcheckall', checked: true });
 
 	page.byId('ktopicsform').append(all);
@@ -305,7 +305,7 @@ test('topiclist: a refresh does not start while another load is on its way, and 
 test('topiclist: the list stays while a filter has the focus, and a new list has its tooltips and pages', async () => {
 	const tips = [];
 	const tip = '<a data-bs-toggle="tooltip" href="/t">t</a>';
-	const page = topicList([row(1, 10)], () => [row(1, 11, 'Topic', tip)], { globals: { bootstrap: { Tooltip: class { constructor(element) { tips.push(element); } static getInstance() { return null; } } } } });
+	const page = topicList([row(1, 10)], () => [], { server: () => topics([row(1, 11, 'Topic', tip)]).replace('<table>', '<input type="checkbox" class="kcheckall"><table>'), globals: { bootstrap: { Tooltip: class { constructor(element) { tips.push(element); } static getInstance() { return null; } } } } });
 
 	page.byId('catid').focus();
 	await page.wait(30000);
@@ -313,7 +313,7 @@ test('topiclist: the list stays while a filter has the focus, and a new list has
 	assert.equal(page.requests.length, 0);
 
 	// A box which checks all is no choice of a topic, and the focus on a link of the list is no typing.
-	page.byId('ktopicsform').querySelector('td').append(Object.assign(page.document.createElement('input'), { type: 'checkbox', className: 'kcheckall', checked: true }));
+	page.byId('ktopicsform').append(Object.assign(page.document.createElement('input'), { type: 'checkbox', className: 'kcheckall', checked: true }));
 	await page.wait(30000);
 	assert.equal(page.requests.length, 1);
 	assert.deepEqual(tips, page.all('[data-bs-toggle]'));
@@ -345,6 +345,17 @@ test('topiclist: an answer without a list, and Back without filters', async () =
 	await settle();
 	assert.deepEqual([page.byId('subject').value, page.byId('catid').value, page.byId('lang').value], ['', '0', 'nl']);
 	assert.deepEqual(page.location.visited, ['http://localhost/forum/recent']);
+});
+
+test('topiclist: a list with boxes for a moderator comes with its actions, so with its page', async () => {
+	const boxes = topics([row(5, 50)]).replace('<table>', '<input type="checkbox" class="kcheckall"><table>');
+	const page = topicList([row(1, 10)], () => [], { server: () => boxes });
+
+	await page.wait(30000);
+	assert.equal(page.find('tr').dataset.topicId, '1');
+	page.choose(page.byId('catid'), '3');
+	await settle();
+	assert.deepEqual(page.location.visited, ['http://localhost/forum/recent?catid=3']);
 });
 
 test('topiclist, categorylist: a page without a list or without the option does nothing', async () => {
@@ -499,6 +510,20 @@ test('main: a late answer of the gallery before is not added to the list', async
 	page.choose(page.byId('avatar_gallery_select'), 'b');
 	await settle();
 	late.send([{ value: 'a/1.png', url: '/a.png' }]);
+	await settle();
+	assert.deepEqual(page.all('#gallery_list input').map((input) => input.value), ['b/1.png']);
+});
+
+test('main: a gallery which fails late does not empty the one chosen after it', async () => {
+	const late = lateAnswer();
+	const page = openPage('<select id="avatar_gallery_select"><option value="a">A</option><option value="b">B</option></select><ul id="gallery_list"></ul>', {
+		server: (request) => (request.query.gallery_name === 'a' ? late.answer : [{ value: 'b/1.png', url: '/b.png' }]), options: { 'com_kunena.avatar_gallery_url': '/gallery' },
+	}).run(js('main'));
+
+	page.choose(page.byId('avatar_gallery_select'), 'a');
+	page.choose(page.byId('avatar_gallery_select'), 'b');
+	await settle();
+	late.send(new Error('offline'));
 	await settle();
 	assert.deepEqual(page.all('#gallery_list input').map((input) => input.value), ['b/1.png']);
 });

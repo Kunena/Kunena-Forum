@@ -110,6 +110,10 @@
 			}
 		};
 
+		// The boxes and the actions of a moderator are made with the page, for the topics which it has: a list with them does not fit into a
+		// page without them (boxes, and nothing to do with them), nor the other way round.
+		const sameActions = (doc) => !doc.querySelector('#ktopicsform input.kcheckall') === !document.querySelector('#ktopicsform input.kcheckall');
+
 		let loadNumber = 0;
 		// The address of the list which is shown, without its #part.
 		const addressOf = (url) => new URL(url, window.location.href).href.split('#')[0];
@@ -140,7 +144,7 @@
 				const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
 				const fresh = doc.querySelector('tbody.topic-list');
 
-				if (!fresh || inUse() || asked !== loadNumber) {
+				if (!fresh || !sameActions(doc) || inUse() || asked !== loadNumber) {
 					return;
 				}
 
@@ -218,7 +222,7 @@
 		const replaceList = (doc) => {
 			const fresh = doc.querySelector('tbody.topic-list');
 
-			if (!fresh) {
+			if (!fresh || !sameActions(doc)) {
 				return false;
 			}
 

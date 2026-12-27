@@ -88,7 +88,10 @@ function kunenatableOrdering(order, dir, task, form) {
 				list.append(li);
 			});
 		} catch {
-			list.replaceChildren();
+			// Not the avatars of the gallery which was chosen after this one.
+			if (number === galleryNumber) {
+				list.replaceChildren();
+			}
 		}
 	};
 

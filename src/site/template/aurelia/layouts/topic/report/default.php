@@ -62,7 +62,7 @@ $uid = $this->message ? (int) $this->message->id : 0;
                        value="<?php echo Text::_('COM_KUNENA_REPORT_SEND'); ?>"/>
                 <?php if (Factory::getApplication()->getInput()->getCmd('layout') === 'report') : ?>
                     <?php // The page of the report has no dialog to close (the button did nothing): back to the post. ?>
-                    <a class="btn btn-secondary border" href="<?php echo $this->escape($this->message ? $this->message->getUrl() : $this->topic->getUrl()); ?>">
+                    <a class="btn btn-secondary border" href="<?php echo $this->escape($this->message ? $this->message->getUrl(null, false) : $this->topic->getUrl(null, false)); ?>">
                         <?php echo Text::_('COM_KUNENA_REPORT_CLOSEMODAL_LABEL'); ?></a>
                 <?php else : ?>
                     <?php // In the dialog of a message: the form closes its dialog and is not sent. ?>

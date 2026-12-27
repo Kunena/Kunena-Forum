@@ -29,5 +29,7 @@ class ReportPageCloseTest extends UnitTestCase
             '/if \(Factory::getApplication\(\)->getInput\(\)->getCmd\(\'layout\'\) === \'report\'\) : \?>.*<a [^>]*href=.*else : \?>.*formmethod="dialog"/s',
             $code
         );
+        // The layout escapes the address: getUrl() gives it not escaped (it was escaped twice, "&amp;amp;").
+        $this->assertStringContainsString('$this->escape($this->message ? $this->message->getUrl(null, false) : $this->topic->getUrl(null, false))', $code);
     }
 }

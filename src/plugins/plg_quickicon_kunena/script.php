@@ -64,7 +64,10 @@ class plgQuickiconKunenaInstallerScript extends InstallerScript // phpcs:ignore 
      */
     public function postflight($type, $parent)
     {
-        $this->enablePlugin('plg_quickicon_kunena');
+        // Not after an update: an administrator who had switched the icon off found it back after each update of the forum.
+        if ($type !== 'update') {
+            $this->enablePlugin('plg_quickicon_kunena');
+        }
     }
 
     /**

@@ -34,31 +34,23 @@ use Kunena\Forum\Libraries\Version\KunenaVersion;
                         <legend><?php echo Text::_('COM_KUNENA_A_RECOUNT'); ?></legend>
                         <table class="table table-bordered table-striped">
                             <tr>
-                                <td><?php echo Text::_('COM_KUNENA_A_RECOUNT_TOPICS'); ?></td>
-                                <td><label>
-                                        <input type="checkbox" checked="checked" name="topics" value="1"/>
-                                    </label></td>
+                                <td><label for="recount-topics"><?php echo Text::_('COM_KUNENA_A_RECOUNT_TOPICS'); ?></label></td>
+                                <td><input type="checkbox" checked="checked" id="recount-topics" name="topics" value="1"/></td>
                                 <td><?php echo Text::_('COM_KUNENA_A_RECOUNT_TOPICS_DESC'); ?></td>
                             </tr>
                             <tr>
-                                <td><?php echo Text::_('COM_KUNENA_A_RECOUNT_USERTOPICS'); ?></td>
-                                <td><label>
-                                        <input type="checkbox" checked="checked" name="usertopics" value="1"/>
-                                    </label></td>
+                                <td><label for="recount-usertopics"><?php echo Text::_('COM_KUNENA_A_RECOUNT_USERTOPICS'); ?></label></td>
+                                <td><input type="checkbox" checked="checked" id="recount-usertopics" name="usertopics" value="1"/></td>
                                 <td><?php echo Text::_('COM_KUNENA_A_RECOUNT_USERTOPICS_DESC'); ?></td>
                             </tr>
                             <tr>
-                                <td><?php echo Text::_('COM_KUNENA_A_RECOUNT_CATEGORIES'); ?></td>
-                                <td><label>
-                                        <input type="checkbox" checked="checked" name="categories" value="1"/>
-                                    </label></td>
+                                <td><label for="recount-categories"><?php echo Text::_('COM_KUNENA_A_RECOUNT_CATEGORIES'); ?></label></td>
+                                <td><input type="checkbox" checked="checked" id="recount-categories" name="categories" value="1"/></td>
                                 <td><?php echo Text::_('COM_KUNENA_A_RECOUNT_CATEGORIES_DESC'); ?></td>
                             </tr>
                             <tr>
-                                <td><?php echo Text::_('COM_KUNENA_A_RECOUNT_USERS'); ?></td>
-                                <td><label>
-                                        <input type="checkbox" checked="checked" name="users" value="1"/>
-                                    </label></td>
+                                <td><label for="recount-users"><?php echo Text::_('COM_KUNENA_A_RECOUNT_USERS'); ?></label></td>
+                                <td><input type="checkbox" checked="checked" id="recount-users" name="users" value="1"/></td>
                                 <td><?php echo Text::_('COM_KUNENA_A_RECOUNT_USERS_DESC'); ?></td>
                             </tr>
                         </table>

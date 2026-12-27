@@ -34,7 +34,7 @@ use Kunena\Forum\Libraries\Version\KunenaVersion;
                     <div>
                         <label for="install_package"><?php echo Text::_('COM_KUNENA_A_TEMPLATE_MANAGER_UPLOAD'); ?>
                             :</label>
-                        <input class="input_box" name="install_package" type="file"/>
+                        <input class="input_box" id="install_package" name="install_package" type="file"/>
                         <input class="btn btn-primary" type="submit" name="submit"
                                value="<?php echo Text::_('COM_KUNENA_A_TEMPLATE_MANAGER_UPLOAD_FILE'); ?> &amp; <?php echo Text::_('COM_KUNENA_A_TEMPLATE_MANAGER_INSTALL'); ?>"/>
                     </div>

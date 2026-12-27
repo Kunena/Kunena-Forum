@@ -49,12 +49,12 @@ use Kunena\Forum\Libraries\Version\KunenaVersion;
                                 ?>
                                 <tr>
                                     <td>
-                                        <label for="cb<?php echo $id; ?>"></label><input type="radio" id="cb<?php echo $id; ?>" name="filename"
+                                        <input type="radio" id="cb<?php echo $id; ?>" name="filename"
                                                                                          value="<?php echo $this->escape($file); ?>"
                                                                                          data-kunena-checked/>
                                     </td>
                                     <td>
-                                        <?php echo $this->escape($file); ?>
+                                        <label for="cb<?php echo $id; ?>"><?php echo $this->escape($file); ?></label>
                                     </td>
                                     <td>
                                         <?php echo is_writable(is_file($this->dir . '/' . $file) ? $this->dir . '/' . $file : $this->dir) ? '<span style="color:green;"> ' . Text::sprintf('COM_KUNENA_A_TEMPLATE_MANAGER_PARAMSWRITABLE', $this->escape($file)) . '</span>' : '<span style="color:red;"> ' . Text::sprintf('COM_KUNENA_A_TEMPLATE_MANAGER_PARAMSUNWRITABLE', $this->escape($file)) . '</span>' ?>

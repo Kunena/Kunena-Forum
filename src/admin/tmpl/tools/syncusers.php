@@ -34,31 +34,23 @@ use Kunena\Forum\Libraries\Version\KunenaVersion;
                         <legend><?php echo Text::_('COM_KUNENA_SYNC_USERS'); ?></legend>
                         <table class="table table-bordered table-striped">
                             <tr>
-                                <td><?php echo Text::_('COM_KUNENA_SYNC_USERS_ADD'); ?></td>
-                                <td><label>
-                                        <input type="checkbox" checked="checked" name="userAdd" value="1"/>
-                                    </label></td>
+                                <td><label for="syncusers-userAdd"><?php echo Text::_('COM_KUNENA_SYNC_USERS_ADD'); ?></label></td>
+                                <td><input type="checkbox" checked="checked" id="syncusers-userAdd" name="userAdd" value="1"/></td>
                                 <td><?php echo Text::_('COM_KUNENA_SYNC_USERS_ADD_DESC'); ?></td>
                             </tr>
                             <tr>
-                                <td><?php echo Text::_('COM_KUNENA_SYNC_USERS_DEL'); ?></td>
-                                <td><label>
-                                        <input type="checkbox" name="userDel" value="1"/>
-                                    </label></td>
+                                <td><label for="syncusers-userDel"><?php echo Text::_('COM_KUNENA_SYNC_USERS_DEL'); ?></label></td>
+                                <td><input type="checkbox" id="syncusers-userDel" name="userDel" value="1"/></td>
                                 <td><?php echo Text::_('COM_KUNENA_SYNC_USERS_DEL_DESC'); ?></td>
                             </tr>
                             <tr>
-                                <td><?php echo Text::_('COM_KUNENA_SYNC_USERS_RENAME'); ?></td>
-                                <td><label>
-                                        <input type="checkbox" name="userRename" value="1"/>
-                                    </label></td>
+                                <td><label for="syncusers-userRename"><?php echo Text::_('COM_KUNENA_SYNC_USERS_RENAME'); ?></label></td>
+                                <td><input type="checkbox" id="syncusers-userRename" name="userRename" value="1"/></td>
                                 <td><?php echo Text::_('COM_KUNENA_SYNC_USERS_RENAME_DESC'); ?></td>
                             </tr>
                             <tr>
-                                <td><?php echo Text::_('COM_KUNENA_SYNC_USERS_DELLIFE'); ?></td>
-                                <td><label>
-                                        <input type="checkbox" name="userDelLife" value="1"/>
-                                    </label></td>
+                                <td><label for="syncusers-userDelLife"><?php echo Text::_('COM_KUNENA_SYNC_USERS_DELLIFE'); ?></label></td>
+                                <td><input type="checkbox" id="syncusers-userDelLife" name="userDelLife" value="1"/></td>
                                 <td><?php echo Text::_('COM_KUNENA_SYNC_USERS_DELLIFE_DESC'); ?></td>
                             </tr>
                         </table>

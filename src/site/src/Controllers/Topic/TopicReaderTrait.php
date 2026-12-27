@@ -310,7 +310,8 @@ trait TopicReaderTrait
                 );
             }
 
-            $activityIntegration->onAfterUnThankyou($this->me->userid, $message->userid, $message);
+            // The user whose thank you it was, as onAfterThankyou() names him: the moderator who removes the one of a member never gave one.
+            $activityIntegration->onAfterUnThankyou((int) $whose->userid, $message->userid, $message);
         }
 
         $this->setRedirect($message->getUrl($category->exists() ? $category->id : $message->catid, false));

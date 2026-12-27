@@ -13,6 +13,7 @@
 namespace Kunena\Tests\Integration\Component\Site\Controllers;
 
 use Kunena\Forum\Libraries\Forum\Message\Thankyou\KunenaMessageThankyouHelper;
+use Kunena\Forum\Libraries\Integration\KunenaActivity;
 use Kunena\Forum\Libraries\Log\KunenaLog;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Site\Controllers\TopicController;
@@ -76,6 +77,31 @@ class TopicControllerUnthankyouLogTest extends ControllerTestCase
     public function testAMemberWhoTakesHisOwnThankYouBackIsNoModerator(): void
     {
         $this->assertSame([[KunenaLog::LOG_POST_UNTHANKYOU, KunenaLog::TYPE_ACTION]], $this->entries(self::MEMBER, []));
+    }
+
+    /**
+     * A plugin which takes the points of the thank you back takes them from the user who gave it.
+     */
+    public function testTheIntegrationsGetTheUserWhoseThankYouItWas(): void
+    {
+        $activity = new class () extends KunenaActivity {
+            public array $users = [];
+
+            public function __construct()
+            {
+            }
+
+            public function __call(string $method, array $arguments)
+            {
+                $method === 'onAfterUnThankyou' && $this->users = [(int) $arguments[0], (int) $arguments[1]];
+
+                return null;
+            }
+        };
+        $this->replace(KunenaActivity::class, 'instance', $activity);
+        $this->entries(self::MODERATOR, ['userid' => self::MEMBER]);
+
+        $this->assertSame([self::MEMBER, self::AUTHOR], $activity->users);
     }
 
     public function testTheThankYouOfSomeoneElseIsTakenAwayByAModerator(): void

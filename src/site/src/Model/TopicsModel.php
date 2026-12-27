@@ -615,9 +615,9 @@ class TopicsModel extends KunenaModel
                 && \is_array($this->config->rssExcludedCategories) && $this->config->rssExcludedCategories[0] != 0
             ) {
                 if (\in_array($catid, $this->config->rssExcludedCategories)) {
-                    $latestCategory   = $this->config->rssExcludedCategories;
-                    $latestCategoryIn = 0;
-                    $this->setState('list.categories.exclude', 1);
+                    // No topic, as the feed of the category itself (-1 is no category, an empty list is every category): the feed of
+                    // this category had the topics of all the other ones.
+                    $latestCategory = [-1];
                 }
             }
         } else {
@@ -692,22 +692,20 @@ class TopicsModel extends KunenaModel
                     }
                 }
             } else {
-                // Use RSS configuration.
-                if (\is_array($this->config->rssExcludedCategories) && $this->config->rssExcludedCategories[0] != 0) {
-                    $latestCategory   = $this->config->rssExcludedCategories;
-                    $latestCategoryIn = 0;
-                } else {
-                    // The category 0 of the setting means "all categories" (the empty selection of the field).
-                    $included = array_values(array_filter((array) $this->config->rssIncludedCategories, static fn ($id) => (int) $id > 0));
+                // Use RSS configuration. The category 0 of the settings means "all categories" and "none" (the empty selection of the field).
+                $positive = static fn (mixed $ids): array => array_values(array_filter(array_map('intval', (array) $ids), static fn (int $id): bool => $id > 0));
+                $excluded = $positive($this->config->rssExcludedCategories);
+                $included = $positive($this->config->rssIncludedCategories);
 
-                    if ($included) {
-                        $latestCategory   = $included;
-                        $latestCategoryIn = 1;
-                    } else {
-                        // All the categories which the user may read: an empty list which is not "included".
-                        $latestCategory   = [];
-                        $latestCategoryIn = 0;
-                    }
+                if ($included) {
+                    // Only these, without the excluded ones: with an excluded category the included ones were not looked at, and the
+                    // feeds had the topics of all the other categories. None left: no topic (-1 is no category).
+                    $latestCategory   = array_values(array_diff($included, $excluded)) ?: [-1];
+                    $latestCategoryIn = 1;
+                } else {
+                    // All the categories which the user may read, without the excluded ones.
+                    $latestCategory   = $excluded;
+                    $latestCategoryIn = 0;
                 }
             }
         }

@@ -292,6 +292,12 @@ class KunenaBBCodeMediaAddressTest extends UnitTestCase
 
         $this->assertStringContainsString('src="https://player.vimeo.com/video/76979871?color=ff0179&amp;h=0a1b2c3d4e"', $video('https://vimeo.com/76979871/0a1b2c3d4e?share=copy'));
         $this->assertStringContainsString('ff0179&amp;h=0a1b2c3d4e"', $video('https://player.vimeo.com/video/76979871?badge=0&amp;h=0a1b2c3d4e'));
+        $this->assertStringContainsString('/video/76979871?color=ff0179&amp;h=1234567890"', $video('https://vimeo.com/76979871/1234567890'), 'A key of digits only.');
+
+        foreach (['channels/staff/76979871', 'groups/shorts/videos/76979871', '76979871#t=10'] as $path) {
+            $this->assertStringContainsString('/video/76979871?', $video('https://vimeo.com/' . $path));
+        }
+
         $this->assertStringNotContainsString(';h=', strstr($video('https://vimeo.com/76979871'), 'ff0179'), 'A public video.');
         $this->assertStringContainsString('https://www.dailymotion.com/embed/video/x8abcd', $video('https://dai.ly/x8abcd'));
     }

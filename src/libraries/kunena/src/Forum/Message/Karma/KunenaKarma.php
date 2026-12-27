@@ -229,12 +229,7 @@ class KunenaKarma
                 ]
             )
             ->values(implode(', ', $values));
-        $this->_db->setQuery($query);
-
-        try {
-            $this->_db->execute();
-        } catch (Exception $e) {
-            KunenaError::displayDatabaseError($e);
-        }
+        // An error is for the caller: the karma was given then, without a waiting time.
+        $this->_db->setQuery($query)->execute();
     }
 }

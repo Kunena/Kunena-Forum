@@ -264,56 +264,50 @@ class UserController extends KunenaController
             return;
         }
 
-        $now = Factory::getDate()->toUnix();
+        $self = $this->me->userid == $target->userid;
 
-        // Check the time of the last karma given by this user to the target
-        $lastKarmaTime = $karma->getLastTimeKarma();
+        if ($self && $karmaDelta > 0) {
+            $karmaDelta = -10;
+            $told       = 'COM_KUNENA_KARMA_SELF_INCREASE';
+        } elseif ($self) {
+            $told = 'COM_KUNENA_KARMA_SELF_DECREASE';
+        } else {
+            $told = $karmaDelta > 0 ? 'COM_KUNENA_KARMA_INCREASED' : 'COM_KUNENA_KARMA_DECREASED';
+        }
 
-        if (!$this->me->isModerator() && $lastKarmaTime && $now - $lastKarmaTime < $karma_delay) {
+        // The time of the last karma given by this user to the target, and the new karma, one request at a time: a double click gave it twice.
+        try {
+            $given = KunenaMessageLock::run(
+                Factory::getContainer()->get(DatabaseInterface::class),
+                'karma.' . (int) $this->me->userid . '.' . (int) $target->userid,
+                function () use ($karma, $target, $karmaDelta, $karma_delay): bool {
+                    $lastKarmaTime = $karma->getLastTimeKarma();
+
+                    if (!$this->me->isModerator() && $lastKarmaTime && Factory::getDate()->toUnix() - $lastKarmaTime < $karma_delay) {
+                        return false;
+                    }
+
+                    // The time first: without it there is no waiting time.
+                    $karma->save();
+
+                    return $target->addTo('karma', (int) $karmaDelta);
+                }
+            );
+        } catch (Exception $e) {
+            $this->app->enqueueMessage($e->getMessage(), 'error');
+            $this->setRedirectBack();
+
+            return;
+        }
+
+        if (!$given) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_KARMA_WAIT'), 'warning');
             $this->setRedirectBack();
 
             return;
         }
 
-        if ($karmaDelta > 0) {
-            if ($this->me->userid == $target->userid) {
-                $this->app->enqueueMessage(Text::_('COM_KUNENA_KARMA_SELF_INCREASE'), 'warning');
-                $karmaDelta = -10;
-            } else {
-                $this->app->enqueueMessage(Text::_('COM_KUNENA_KARMA_INCREASED'), 'success');
-            }
-        } else {
-            if ($this->me->userid == $target->userid) {
-                $this->app->enqueueMessage(Text::_('COM_KUNENA_KARMA_SELF_DECREASE'), 'warning');
-            } else {
-                $this->app->enqueueMessage(Text::_('COM_KUNENA_KARMA_DECREASED'), 'success');
-            }
-        }
-
-        $target->karma += $karmaDelta;
-
-        // Save the user with the plus or minus karma given, in #__kunena_user remove karma_time
-        try {
-            $target->save();
-        } catch (Exception $e) {
-            $this->app->enqueueMessage($e->getMessage(), 'error');
-            $this->setRedirectBack();
-
-            return;
-        }
-
-        $karma->userid        = KunenaUserHelper::getMyself()->userid;
-        $karma->target_userid = $userid;
-
-        try {
-            $karma->save();
-        } catch (Exception $e) {
-            $this->app->enqueueMessage($e->getMessage(), 'error');
-            $this->setRedirectBack();
-
-            return;
-        }
+        $this->app->enqueueMessage(Text::_($told), $self ? 'warning' : 'success');
 
         // Activity integration
         $activity = KunenaFactory::getActivityIntegration();

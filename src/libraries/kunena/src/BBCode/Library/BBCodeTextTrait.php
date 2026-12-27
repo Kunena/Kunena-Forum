@@ -24,6 +24,7 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Uri\Uri;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Layout\KunenaLayout;
+use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Nbbc\BBCode;
 use Nbbc\BBCodeLibrary;
@@ -240,7 +241,10 @@ trait BBCodeTextTrait
 
             // Only a link to a message which the reader may read: its address names the category and the subject of the topic.
             if ($message->exists() && $message->isAuthorised('read')) {
-                $msglink = Uri::getInstance()->toString(['scheme', 'host', 'port']) . $message->getUrl(null, false);
+                // In an e-mail the address of the site in the configuration, as its other links: the host of the request is the one which the
+                // author of the post used.
+                $host    = !empty($bbcode->context) ? KunenaRoute::siteHost() : Uri::getInstance()->toString(['scheme', 'host', 'port']);
+                $msglink = $host . $message->getUrl(null, false);
 
                 // The name is the one of the linked message, not the user of the tag: a quote typed by hand put the name of any member
                 // on any text (with the link to a real message), and the quotes of a post made anonymous since still named its author.

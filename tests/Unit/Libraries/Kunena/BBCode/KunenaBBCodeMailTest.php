@@ -104,4 +104,13 @@ class KunenaBBCodeMailTest extends UnitTestCase
     {
         $this->assertSame('a [The end &lt;b&gt;] b', preg_replace('/\s+/', ' ', $this->mail('a [spoiler="The end <b>"]He dies[/spoiler] b')));
     }
+
+    /**
+     * The link of a quote goes to the address of the site in the configuration of Joomla (live_site), as the other links of the e-mail: it
+     * went to the host which the author of the post used. (The link needs a whole site: the code is read.)
+     */
+    public function testTheLinkOfAQuoteHasTheAddressOfTheSite(): void
+    {
+        $this->assertStringContainsString('!empty($bbcode->context) ? KunenaRoute::siteHost() :', Files::read('src/libraries/kunena/src/BBCode/Library/BBCodeTextTrait.php'));
+    }
 }

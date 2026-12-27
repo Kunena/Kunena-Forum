@@ -80,7 +80,8 @@ class KunenaPage extends KunenaLayout
         $view   = $active->query['view'] ?? '';
         $layout = $active->query['layout'] ?? 'default';
         $target = $uri instanceof Uri ? $uri : new Uri((string) $uri);
-        $catid  = $target->getVar('view') === 'category' ? (int) $target->getVar('catid') : 0;
+        // The page of the category itself, not its form (layout=manage).
+        $catid  = $target->getVar('view') === 'category' && \in_array((string) $target->getVar('layout'), ['', 'default'], true) ? (int) $target->getVar('catid') : 0;
         $item   = $view === 'category' ? (int) ($active->query['catid'] ?? 0) : 0;
 
         // Below the menu item of a category: that category and the ones above it are there, its subcategories are not. Only the view and the

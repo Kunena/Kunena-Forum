@@ -20,6 +20,7 @@ use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Layout\KunenaPage;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Tests\Unit\Support\EmptyDatabase;
+use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\Support\LoadsRoute;
 use Kunena\Tests\Unit\UnitTestCase;
 
@@ -105,5 +106,27 @@ class KunenaPageBreadcrumbTest extends UnitTestCase
     {
         $this->assertSame(['Category 1', 'Category 2', 'Category 3'], $this->entries('Category/Default', ['view' => 'home']));
         $this->assertSame(['Category 1', 'Category 2', 'Category 3', 'Topic'], $this->entries('Topic/Default', ['view' => 'category', 'layout' => 'list', 'catid' => '0']));
+    }
+
+    /**
+     * The form of a category has its own entry below the menu item of that category: with the address of the category it was left out.
+     */
+    public function testTheFormOfTheCategoryKeepsItsEntry(): void
+    {
+        $source = Files::read('src/site/template/aurelia/pages/category/manage/default.php');
+        $this->assertSame(1, preg_match("/Text::_\\('COM_KUNENA_EDIT'\\),\\s*'([^']+)'/", $source, $match));
+
+        KunenaRoute::$active = (object) ['component' => 'com_kunena', 'query' => ['view' => 'category', 'catid' => '3']];
+        $breadcrumb          = new class () {
+            public array $names = [];
+
+            public function addItem($name, $link): void
+            {
+                $this->names[] = $name;
+            }
+        };
+        $this->bare(KunenaPage::class, ['_name' => 'Category/Manage', 'breadcrumb' => $breadcrumb])->addBreadcrumb('Edit', new Uri($match[1] . '3'));
+
+        $this->assertSame(['Edit'], $breadcrumb->names);
     }
 }

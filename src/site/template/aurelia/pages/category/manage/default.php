@@ -34,7 +34,7 @@ foreach ($parents as $parent) {
 
 $this->addBreadcrumb(
     Text::_('COM_KUNENA_EDIT'),
-    $parent->getUri()
+    'index.php?option=com_kunena&view=category&layout=manage&catid=' . (int) $content->category->id
 );
 
 echo $content;

@@ -212,7 +212,7 @@ $this->addStyleSheet('rating.css');
     ?>
 
     <?php if ($this->ktemplate->params->get('writeaccess')) : ?>
-        <div><?php echo $this->subLayout('Widget/Writeaccess')->set('id', $this->category->id); ?></div>
+        <div><?php echo $this->subLayout('Widget/Writeaccess')->set('category', $this->category); ?></div>
     <?php endif; ?>
 
 <?php endif; ?>

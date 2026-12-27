@@ -63,7 +63,9 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
      */
     public function onBeforeApiRoute(BeforeApiRouteEvent $event): void
     {
-        $defaults = ['component' => 'com_kunena', 'public' => (bool) $this->params->get('public', 1)];
+        // Joomla logs in only on a route which is not public: with the token of a user it is not, or the token was ignored and the
+        // user read as a guest.
+        $defaults = ['component' => 'com_kunena', 'public' => (bool) $this->params->get('public', 1) && !$this->hasToken()];
         $routes   = [];
 
         foreach (self::RESOURCES as $path => $controller) {
@@ -75,5 +77,26 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
         $routes[] = new Route(['POST'], 'v1/kunena/posts', 'posts.add', [], ['component' => 'com_kunena', 'public' => false]);
 
         $event->getRouter()->addRoutes($routes);
+    }
+
+    /**
+     * Has the request an API token? In the headers which the plugin "API Authentication - Web Services Joomla Token" reads.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    private function hasToken(): bool
+    {
+        $server = $this->getApplication()->getInput()->server;
+        $header = $server->getString('HTTP_AUTHORIZATION', '') ?: $server->getString('REDIRECT_HTTP_AUTHORIZATION', '');
+
+        // Apache does not always give the header to PHP.
+        if ($header === '' && \PHP_SAPI === 'apache2handler') {
+            $header = (string) (array_change_key_case(apache_request_headers(), CASE_LOWER)['authorization'] ?? '');
+        }
+
+        // Another kind of login (Basic: the password of a closed test site) is no token.
+        return str_starts_with($header, 'Bearer ') || $server->getString('HTTP_X_JOOMLA_TOKEN', '') !== '';
     }
 }

@@ -1141,6 +1141,8 @@ class UserController extends KunenaController
 
         if (!empty($DelProfileInfo)) {
             $user->personalText = '';
+            // Shown with his posts and in the user list too, and nobody else can change it.
+            $user->status_text  = '';
             // '1000-01-01' is the value for "no birthdate"
             $user->birthdate    = '1000-01-01';
             $user->location     = '';

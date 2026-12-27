@@ -105,4 +105,15 @@ class UserControllerBanPostsTest extends ControllerTestCase
         $this->assertCount(1, $this->fetchAll('SELECT id FROM #__kunena_users_banned'), json_encode($this->messages));
         $this->assertStringNotContainsString('spamlink', json_encode($this->fetchAll('SELECT socials FROM #__kunena_users')));
     }
+
+    /**
+     * The status message stayed, shown with his posts and in the user list: a banned user cannot change it, and nobody else can.
+     */
+    public function testTheProfileInformationIsDeletedWithTheStatusMessage(): void
+    {
+        $this->getDBDriver()->setQuery("UPDATE #__kunena_users SET status_text = 'Buy it', personalText = 'Buy it' WHERE userid = " . self::SPAMMER)->execute();
+        $this->runTask('ban', self::ADMIN, ['userid' => self::SPAMMER, 'delprofileinfo' => '1'], 'post', 'site');
+
+        $this->assertSame([['personalText' => '', 'status_text' => '']], $this->fetchAll('SELECT personalText, status_text FROM #__kunena_users WHERE userid = ' . self::SPAMMER), json_encode($this->messages));
+    }
 }

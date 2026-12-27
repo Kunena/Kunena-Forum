@@ -148,6 +148,13 @@ class CategoryController extends KunenaController
         if (empty($post['name'])) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_CATEGORY_MANAGER_PLEASE_SET_A_TITLE'), 'error');
 
+            // Checked in as after every other save, with the check of cancel(): the category stayed locked for the other administrators.
+            $edited = KunenaCategoryHelper::get($this->input->post->getInt('catid', 0));
+
+            if ($edited->isAuthorised('admin') && !$edited->isCheckedOut($me->userid)) {
+                $edited->checkIn();
+            }
+
             $this->setRedirect(KunenaRoute::_($this->baseurl, false));
 
             return false;
@@ -370,9 +377,11 @@ class CategoryController extends KunenaController
     {
         $category = $this->internalSave();
 
-        // Nothing was saved (the token is not right, for example): back to the form.
+        // Nothing was saved (the token is not right, for example): back to the form, of the same category. It was the form of a new one after
+        // an empty title, and the next save made a second category.
         if (!$category instanceof KunenaCategory) {
-            $this->setRedirect(KunenaRoute::_($this->basecategoryurl . "&layout=create", false));
+            $catid = $this->input->post->getInt('catid', 0);
+            $this->setRedirect(KunenaRoute::_($this->basecategoryurl . ($catid > 0 ? "&layout=edit&catid={$catid}" : '&layout=create'), false));
 
             return;
         }

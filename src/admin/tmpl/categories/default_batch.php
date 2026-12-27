@@ -23,7 +23,7 @@ use Joomla\CMS\Layout\LayoutHelper;
         <p><?php echo Text::_('COM_KUNENA_BATCH_TIP'); ?></p>
         <div class="mb-3">
             <div>
-                <label id="batch-choose-action-lbl" for="batch-category-id">
+                <label id="batch-choose-action-lbl" for="batch_catid_target">
                     <?php echo Text::_('COM_KUNENA_BATCH_CATEGORY_LABEL'); ?>
                 </label>
                 <fieldset id="batch-choose-action" class="combo">
@@ -32,8 +32,6 @@ use Joomla\CMS\Layout\LayoutHelper;
                         <div>
                             <label>
                                 <input type="radio" name="move_copy" value="move" checked />
-                            </label>
-                            <label>
                                 <?php echo Text::_('COM_KUNENA_BATCH_CATEGORY_MOVE') ?>
                             </label>
                         </div>

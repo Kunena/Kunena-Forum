@@ -252,16 +252,24 @@ class KunenaCategoryTransfer
      *
      * @param   array  $current   The configuration of the site.
      * @param   array  $incoming  The imported one.
+     * @param   array  $ranges    name => [min, max] of the number fields (KunenaSettingsSnapshot::rangesOf()): a value which does
+     *                            not fit is left out.
      *
      * @return  array  key => new value.
      *
      * @since   Kunena 8.0
      */
-    public static function configChanges(array $current, array $incoming): array
+    public static function configChanges(array $current, array $incoming, array $ranges = []): array
     {
         $changes = [];
 
         foreach (self::filterConfig($incoming) as $key => $value) {
+            // As the settings snapshot: the file is not checked by the form, so a text for a number ("thankYouMax": "abc") was saved
+            // and every page of a topic was an error.
+            if (!KunenaSettingsSnapshot::inRange($value, $ranges[$key] ?? null)) {
+                continue;
+            }
+
             // A list of this site (the categories of latestCategory or of the feed, once the settings were saved) is not a plain
             // value: made a text it gave "Array to string conversion", and the "0" of the file replaced the chosen categories.
             if (\array_key_exists($key, $current) && (\is_scalar($current[$key]) || $current[$key] === null) && (string) $current[$key] !== (string) $value) {
@@ -385,7 +393,8 @@ class KunenaCategoryTransfer
 
         if ($withConfig && isset($data['config']) && \is_array($data['config'])) {
             $config  = KunenaConfig::getInstance();
-            $changes = self::configChanges($config->toArray(), $data['config']);
+            $changes = self::configChanges($config->toArray(), $data['config'], KunenaSettingsSnapshot::rangesOf());
+            $before  = KunenaSettingsHistory::paramsOnSite();
 
             foreach ($changes as $key => $value) {
                 $config->$key = $value;
@@ -393,6 +402,8 @@ class KunenaCategoryTransfer
 
             if ($changes && $config->save()) {
                 $result['config'] = \count($changes);
+                // In the history of the settings, as each other change of them: who imported them was nowhere to be found.
+                KunenaSettingsHistory::recordOnSite($before, 'import');
             }
         }
 

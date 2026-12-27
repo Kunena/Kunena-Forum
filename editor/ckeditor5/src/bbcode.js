@@ -619,7 +619,13 @@ function linkBbcode(node) {
 	const href = node.attrs.href ?? '';
 	const text = inlineBbcode(node.children);
 
-	if (/^mailto:/i.test(href)) {
+	// A telephone number is no link in the forum: the post showed the tag as text.
+	if (/^(?:tel|sms):/i.test(href)) {
+		return text;
+	}
+
+	// [email] takes an address only: with a subject behind it (mailto:a@example.org?subject=Hello) the post showed the tag as text.
+	if (/^mailto:[^?]*$/i.test(href)) {
 		// An address with a % which is no escape (a%b@example.org) is kept as it is written: decodeURIComponent() threw, the editor
 		// stopped converting, and the edits of the message were lost on submit.
 		let address;

@@ -690,7 +690,8 @@
 
 				// make sure this link is not an e-mail,
 				// if it is return e-mail BBCode
-				if (url.substr(0, 7) === 'mailto:') {
+				// Kunena: not with a subject behind it (mailto:a@example.org?subject=Hello), [email] takes an address only
+				if (url.substr(0, 7) === 'mailto:' && url.indexOf('?') < 0) {
 					return '[email="' + url.substr(7) + '"]' +
 						content + '[/email]';
 				}

@@ -272,3 +272,8 @@ test('a size of an old forum is shown as the forum shows it', () => {
 		assert.match(bbcodeToHtml(`[size=${size}]x[/size]`), new RegExp(`font-size:${style.replace('.', '\\.')}"`), size);
 	}
 });
+
+test('a mail link with a subject stays a link, a telephone number is text', () => {
+	assert.equal(roundTrip('[url=mailto:a@example.org?subject=Hello]Write[/url]'), '[url=mailto:a@example.org?subject=Hello]Write[/url]');
+	assert.equal(htmlToBbcode('<p>Call <a href="tel:+3112345">12345</a></p>'), 'Call 12345');
+});

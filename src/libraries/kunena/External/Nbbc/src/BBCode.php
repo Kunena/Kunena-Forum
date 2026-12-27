@@ -2276,6 +2276,14 @@ REGEX;
             // If this token pushes us past the output limit, split it up on a whitespace
             // boundary, add as much as we can, and then abort.
             if ($this->output_limit > 0 && $this->text_length + strlen($this->lexer->text) >= $this->output_limit) {
+                // Change made by Kunena: half an address of an image or a video is another address: the whole tag is left out.
+                if (($tag_rule['class'] ?? '') !== 'code') {
+                    array_splice($this->stack, $start);
+                    $this->lexer->verbatim = false;
+                    $this->doLimit();
+                    return;
+                }
+                // End of change made by Kunena
                 $text = $this->limitText($this->lexer->text, $this->output_limit - $this->text_length);
                 if (strlen($text) > 0) {
                     $this->text_length += strlen($text);
@@ -2811,6 +2819,12 @@ REGEX;
                 case self::BBCODE_TAG:
                     // Use a separate function to handle tags, because they're complicated.
                     $this->parseStartTagToken();
+                    // Change made by Kunena: a block which was cut at the limit is the end of the output. The rest of the block was read as
+                    // text, and cut once more: "...[/code]...".
+                    if ($this->was_limited) {
+                        break 2;
+                    }
+                    // End of change made by Kunena
                     break;
 
                 case self::BBCODE_ENDTAG:

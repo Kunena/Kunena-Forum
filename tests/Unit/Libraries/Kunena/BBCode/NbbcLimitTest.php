@@ -123,5 +123,25 @@ class NbbcLimitTest extends UnitTestCase
 
         $this->assertStringContainsString('echo', $html);
         $this->assertStringNotContainsString('after', $html);
+        $this->assertStringNotContainsString('[/code]', $html, 'Nothing of the block is behind it.');
+        $this->assertSame(1, substr_count($html, '...'));
+    }
+
+    /**
+     * An image whose address does not fit is left out: half its address was a link to nothing.
+     */
+    public function testAnImageWhichDoesNotFitIsLeftOut(): void
+    {
+        // A tag whose text is not read, as the media tags of Kunena.
+        $parser = new BBCode();
+        $parser->addRule('pic', [
+            'mode'     => BBCode::BBCODE_MODE_SIMPLE, 'simple_start' => '<img src="', 'simple_end' => '">', 'class' => 'block',
+            'allow_in' => ['listitem', 'block', 'columns'], 'content' => BBCode::BBCODE_VERBATIM,
+        ]);
+        $parser->SetDetectURLs(false);
+        $parser->SetLimit(30);
+
+        $this->assertSame('Hello...', $parser->Parse('Hello [pic]https://example.org/abc/def/ghi/jkl/a.png[/pic] and more'));
+        $this->assertStringContainsString('<img src="a.png">', $parser->Parse('Hello [pic]a.png[/pic] and more words than the limit allows'));
     }
 }

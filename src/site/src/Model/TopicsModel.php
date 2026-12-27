@@ -116,6 +116,8 @@ class TopicsModel extends KunenaModel
         $params['reverse']                  = !$this->getState('list.categories.in');
         $params['starttime']                = $time;
         $params['user']                     = $this->getState('user');
+        // Only the deleted posts which the user sees in their topics ("Show deleted messages"), as the page of the list.
+        $params['seeDeleted']               = true;
         list($this->total, $this->messages) = KunenaMessageHelper::getLatestMessages($this->getState('list.categories'), $start, $limit, $params);
 
         $topicids = [];

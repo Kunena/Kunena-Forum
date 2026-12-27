@@ -34,4 +34,14 @@ class SearchModelDeletedSeeDeletedTest extends UnitTestCase
         // Before the list of the allowed categories is made.
         $this->assertLessThan(strpos($helper, '$allowed = implode('), strpos($helper, 'filterSeeDeleted($catlist'));
     }
+
+    /**
+     * The module of the latest posts shows the deleted ones through this model: to a moderator who does not see them in the topic, too.
+     */
+    public function testTheListOfTheLatestPostsAsksForIt(): void
+    {
+        $model = Files::read('src/site/src/Model/TopicsModel.php');
+
+        $this->assertMatchesRegularExpression('/\[\'seeDeleted\'\] += true;\s+list\(\$this->total, \$this->messages\) = KunenaMessageHelper::getLatestMessages\(/', $model);
+    }
 }

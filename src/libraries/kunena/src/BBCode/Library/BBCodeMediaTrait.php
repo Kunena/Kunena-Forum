@@ -202,8 +202,8 @@ trait BBCodeMediaTrait
         }
 
         if (!empty($content)) {
-            // Display tag in activity streams etc..
-            if (!empty($bbcode->parent->forceMinimal)) {
+            // The address in activity streams and in the e-mails, whose programs remove a frame.
+            if (!empty($bbcode->parent->forceMinimal) || !empty($bbcode->context)) {
                 return self::minimalLink($content);
             }
 
@@ -832,6 +832,12 @@ trait BBCodeMediaTrait
     public static function renderInstagram($bbcode, $content)
     {
         $before  = $content;
+
+        // The address in activity streams and in the e-mails, whose programs remove a frame.
+        if (!empty($bbcode->parent->forceMinimal) || !empty($bbcode->context)) {
+            return self::minimalLink($before);
+        }
+
         $content = strip_tags($content);
 
         $content = trim($content);
@@ -840,9 +846,9 @@ trait BBCodeMediaTrait
 
         if (isset($url_parsed['scheme'])) {
             if ($url_parsed['scheme'] == 'https' || $url_parsed['scheme'] == 'http') {
-                $content = $url_parsed['host'] . $url_parsed['path'];
+                $content = ($url_parsed['host'] ?? '') . ($url_parsed['path'] ?? '');
             } else {
-                $content = $url_parsed['path'];
+                $content = $url_parsed['path'] ?? '';
             }
         }
 
@@ -852,11 +858,6 @@ trait BBCodeMediaTrait
             $url = 'https://' . rtrim($content, '/');
 
             return '<div class="embed-container"><iframe src="' . htmlspecialchars($url, ENT_COMPAT, 'UTF-8') . '/embed/" style="border: 0"></iframe></div>';
-        }
-
-        // Display tag in activity streams etc..
-        if (!empty($bbcode->parent->forceMinimal)) {
-            return self::minimalLink($before);
         }
 
         // A bare post code

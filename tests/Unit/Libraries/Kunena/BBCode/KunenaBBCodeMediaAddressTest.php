@@ -172,6 +172,78 @@ class KunenaBBCodeMediaAddressTest extends UnitTestCase
         );
     }
 
+    public static function players(): array
+    {
+        return [
+            'YouTube'    => ['autoEmbedYoutube', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'],
+            'SoundCloud' => ['autoEmbedSoundcloud', 'https://soundcloud.com/artist/track'],
+            'Instagram'  => ['autoEmbedInstagram', 'https://www.instagram.com/p/abc123'],
+            'Spotify'    => ['autoEmbedSpotify', 'https://open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC'],
+            'Deezer'     => ['autoEmbedDeezer', 'https://www.deezer.com/track/3135556'],
+            'Bluesky'    => ['autoEmbedBluesky', 'https://bsky.app/profile/did:plc:z72i7hdynmk6r22z27h6tvur/post/3l6oveex3ii2l'],
+        ];
+    }
+
+    /**
+     * A link in the e-mail to the subscribers stays an address: it became a player in a frame, which the mail programs remove, so
+     * the reader of the mail saw nothing of the link.
+     */
+    #[DataProvider('players')]
+    public function testALinkIsNoPlayerInAMail(string $option, string $url): void
+    {
+        $params = parse_url($url) + ['url' => $url, 'text' => $url];
+        $parser = $this->parser();
+        $config = (new ReflectionProperty(KunenaConfig::class, 'config'));
+        $config->setValue($parser->config, [$option => 1] + $config->getValue($parser->config));
+
+        $this->assertStringContainsString('<iframe', (string) $parser->parseUrl($params), 'the page of the topic');
+
+        $parser->context = 'subscription';
+        $html            = (string) $parser->parseUrl($params);
+
+        $this->assertStringNotContainsString('<iframe', $html);
+        $this->assertStringContainsString($url, $html);
+    }
+
+    public static function playerTags(): array
+    {
+        return [
+            'SoundCloud'                => ['DoSoundcloud', 'https://soundcloud.com/artist/track', 'https://soundcloud.com/artist/track'],
+            'Instagram'                 => ['DoInstagram', 'https://www.instagram.com/p/abc123', 'https://www.instagram.com/p/abc123'],
+            'Instagram, the code only'  => ['DoInstagram', 'abc123', 'abc123'],
+        ];
+    }
+
+    /**
+     * The same for the tags, in the mails and (Instagram) in the activity streams.
+     */
+    #[DataProvider('playerTags')]
+    public function testATagIsNoPlayerInAMailOrAnActivityStream(string $tag, string $content, string $text): void
+    {
+        $mail          = $this->parser();
+        $mail->context = 'subscription';
+        $stream        = $this->parser();
+        $stream->parent->forceMinimal = true;
+
+        foreach ([$mail, $stream] as $parser) {
+            $html = (string) $this->library()->$tag($parser, BBCode::BBCODE_OUTPUT, '', '', [], $content);
+
+            $this->assertStringNotContainsString('<iframe', $html);
+            $this->assertStringContainsString($text, $html);
+        }
+    }
+
+    /**
+     * The address of Instagram itself has no path: a PHP warning, on every view of the post.
+     */
+    public function testTheAddressOfInstagramItselfIsText(): void
+    {
+        $this->assertSame(
+            'https://www.instagram.com',
+            $this->library()->DoInstagram($this->parser(), BBCode::BBCODE_OUTPUT, 'instagram', '', [], 'https://www.instagram.com')
+        );
+    }
+
     public static function images(): array
     {
         return [

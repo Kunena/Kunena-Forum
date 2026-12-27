@@ -796,7 +796,10 @@ class KunenaBBCode extends BBCode
             $params['path'] = '';
         }
 
-        if (empty($this->parent->forceMinimal) && isset($params['host'])) {
+        // No players in the activity streams nor in the e-mails (the context): the mail programs remove a frame, and the link was gone.
+        $players = empty($this->parent->forceMinimal) && empty($this->context) && isset($params['host']);
+
+        if ($players) {
             // The players of Spotify and Deezer.
             $embed = ($this->config->autoEmbedSpotify ? KunenaMediaEmbed::spotify($params['host'], $params['path']) : null)
                 ?? ($this->config->autoEmbedDeezer ? KunenaMediaEmbed::deezer($params['host'], $params['path']) : null);
@@ -806,7 +809,7 @@ class KunenaBBCode extends BBCode
             }
         }
 
-        if ($this->config->autoEmbedSoundcloud && empty($this->parent->forceMinimal) && isset($params['host'])) {
+        if ($this->config->autoEmbedSoundcloud && $players) {
             parse_str($params['query'], $query);
             $path = explode('/', $params['path']);
 
@@ -821,7 +824,7 @@ class KunenaBBCode extends BBCode
             }
         }
 
-        if ($this->config->autoEmbedInstagram && empty($this->parent->forceMinimal) && isset($params['host'])) {
+        if ($this->config->autoEmbedInstagram && $players) {
             parse_str($params['query'], $query);
             $path = explode('/', $params['path']);
 
@@ -836,7 +839,7 @@ class KunenaBBCode extends BBCode
             }
         }
 
-        if ($this->config->autoEmbedYoutube && empty($this->parent->forceMinimal) && isset($params['host'])) {
+        if ($this->config->autoEmbedYoutube && $players) {
             // Convert YouTube links to embedded player
             // Also a Short and a live stream (youtube.com/shorts/..., /live/...): they stayed plain links.
             $video = KunenaMediaEmbed::youtube((string) $params['host'], (string) $params['path'], (string) $params['query']);
@@ -877,7 +880,7 @@ class KunenaBBCode extends BBCode
         }
 
         // A link to a Bluesky post: the post in the frame of Bluesky, which tells its height to bluesky-embed.js.
-        if (!empty($this->config->autoEmbedBluesky) && empty($this->parent->forceMinimal) && isset($params['host'])) {
+        if (!empty($this->config->autoEmbedBluesky) && $players) {
             $embed = KunenaMediaEmbed::bluesky($params['host'], $params['path']);
 
             if ($embed !== null) {

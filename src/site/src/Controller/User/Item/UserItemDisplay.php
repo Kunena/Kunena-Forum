@@ -330,7 +330,7 @@ class UserItemDisplay extends KunenaControllerDisplay
     {
         $page = [
             'type'     => 'profile',
-            'url'      => Uri::current(),
+            'url'      => KunenaSocialMeta::pageUrl(),
             'title'    => $name,
             'siteName' => (string) ($this->app->get('sitename') ?: $this->config->boardTitle),
         ];

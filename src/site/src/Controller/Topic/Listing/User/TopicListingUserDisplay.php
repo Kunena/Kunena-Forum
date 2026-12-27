@@ -28,6 +28,7 @@ use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicFinder;
 use Kunena\Forum\Libraries\Pagination\KunenaPagination;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
+use Kunena\Forum\Libraries\Seo\KunenaSocialMeta;
 use Kunena\Forum\Libraries\User\KunenaUserFollow;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Forum\Site\Controller\Topic\Listing\ListDisplay;
@@ -354,7 +355,7 @@ class TopicListingUserDisplay extends ListDisplay
      */
     protected function prepareDocument()
     {
-        $this->setMetaData('og:url', Uri::current(), 'property');
+        $this->setMetaData('og:url', KunenaSocialMeta::pageUrl(), 'property');
 
         if (is_file(JPATH_SITE . '/' . $this->config->emailHeader)) {
             $image = Uri::base() . $this->config->emailHeader;
@@ -371,7 +372,7 @@ class TopicListingUserDisplay extends ListDisplay
         $robots    = $this->app->get('robots');
         $menu_item = $this->app->getMenu()->getActive();
 
-        $this->setMetaData('og:url', Uri::current(), 'property');
+        $this->setMetaData('og:url', KunenaSocialMeta::pageUrl(), 'property');
 
         if (is_file(JPATH_SITE . '/' . $this->config->emailHeader)) {
             $image = Uri::base() . $this->config->emailHeader;

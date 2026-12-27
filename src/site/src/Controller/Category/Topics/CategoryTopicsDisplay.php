@@ -302,7 +302,7 @@ class CategoryTopicsDisplay extends KunenaControllerDisplay
         // which read the tags of a shared link read them as a guest).
         $social = [
             'type'     => 'website',
-            'url'      => Uri::current(),
+            'url'      => KunenaSocialMeta::pageUrl(),
             'title'    => (string) $this->category->name,
             'siteName' => (string) ($this->app->get('sitename') ?: $this->config->boardTitle),
         ];

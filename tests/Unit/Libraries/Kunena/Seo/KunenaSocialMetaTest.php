@@ -12,9 +12,13 @@
 
 namespace Kunena\Tests\Unit\Libraries\Kunena\Seo;
 
+use FilesystemIterator;
 use Joomla\CMS\Uri\Uri;
 use Kunena\Forum\Libraries\Seo\KunenaSocialMeta;
+use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
+use RecursiveDirectoryIterator;
+use RecursiveIteratorIterator;
 use ReflectionProperty;
 
 /**
@@ -183,5 +187,32 @@ class KunenaSocialMetaTest extends UnitTestCase
         $this->assertSame([0, 0], KunenaSocialMeta::imageSize(self::HOST . '/site/media/kunena/attachments/missing.png', $this->root));
         $this->assertSame([0, 0], KunenaSocialMeta::imageSize(self::HOST . '/site/media/kunena/attachments', $this->root));
         $this->assertSame([0, 0], KunenaSocialMeta::imageSize('', $this->root));
+    }
+
+    /**
+     * A site without search engine friendly addresses has the page in the parameters: without them every shared topic had the
+     * address of the home page of the site.
+     */
+    public function testTheAddressOfAPageKeepsTheParametersWhichNameIt(): void
+    {
+        $this->assertTrue(method_exists(KunenaSocialMeta::class, 'pageUrl'));
+
+        $url = self::HOST . '/index.php?option=com_kunena&view=topic&catid=3&id=9&Itemid=5';
+
+        $this->assertSame($url, KunenaSocialMeta::pageUrl(new Uri($url . '&limitstart=20&utm_source=mail&id2[]=1')));
+        $this->assertSame(self::HOST . '/forum/main/9-topic', KunenaSocialMeta::pageUrl(new Uri(self::HOST . '/forum/main/9-topic?start=6&fbclid=x')));
+        $this->assertSame(self::HOST . '/index.php?view=topic', KunenaSocialMeta::pageUrl(new Uri(self::HOST . '/index.php?view=topic&id[]=9')));
+    }
+
+    /**
+     * Every page of the forum with these tags takes its address from pageUrl(): Uri::current() has no parameters.
+     */
+    public function testNoPageTakesTheAddressWithoutItsParameters(): void
+    {
+        $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator(Files::path('src/site/src/Controller'), FilesystemIterator::SKIP_DOTS));
+
+        foreach ($files as $file) {
+            $this->assertStringNotContainsString('Uri::current()', (string) file_get_contents($file->getPathname()), $file->getPathname());
+        }
     }
 }

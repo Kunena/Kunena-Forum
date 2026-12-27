@@ -23,6 +23,7 @@ use Kunena\Forum\Libraries\Html\KunenaParser;
 use Kunena\Forum\Libraries\Layout\KunenaLayout;
 use Kunena\Forum\Libraries\Layout\KunenaPage;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
+use Kunena\Forum\Libraries\Seo\KunenaSocialMeta;
 use RuntimeException;
 
 /**
@@ -106,7 +107,7 @@ class MiscDisplay extends Display
             $image = Uri::base() . $this->config->emailHeader;
         }
 
-        foreach (static::getSocialMetaData($pageTitle, $metaDescription, (string) $this->config->boardTitle, Uri::current(), $image) as [$name, $content, $attribute]) {
+        foreach (static::getSocialMetaData($pageTitle, $metaDescription, (string) $this->config->boardTitle, KunenaSocialMeta::pageUrl(), $image) as [$name, $content, $attribute]) {
             $this->setMetaData($name, $content, $attribute);
         }
 

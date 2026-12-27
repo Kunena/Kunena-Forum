@@ -469,7 +469,7 @@ class CategoryIndexDisplay extends KunenaControllerDisplay
 
         $this->setSocialMetaData([
             'type'        => 'website',
-            'url'         => Uri::current(),
+            'url'         => KunenaSocialMeta::pageUrl(),
             'title'       => (string) $title,
             'description' => (string) $description,
             'image'       => (string) $image,

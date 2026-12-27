@@ -748,7 +748,7 @@ class TopicItemDisplay extends KunenaControllerDisplay
         // The subject as text: Joomla escapes the meta tags (the HTML of displayField() showed "Q&amp;A" in a share).
         $page = [
             'type'     => 'article',
-            'url'      => Uri::current(),
+            'url'      => KunenaSocialMeta::pageUrl(),
             'title'    => (string) $this->topic->subject,
             'siteName' => (string) ($this->app->get('sitename') ?: $this->config->boardTitle),
         ];

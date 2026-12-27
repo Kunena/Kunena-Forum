@@ -50,6 +50,30 @@ abstract class KunenaSocialMeta
     }
 
     /**
+     * The address of a page for the sites which share it: without the page number, the filters and the tracking parameters. The
+     * parameters which name the page stay: a site without search engine friendly addresses has the page in them, every shared
+     * topic had the address of the home page.
+     *
+     * @param   Uri|null  $uri  The address of the request.
+     *
+     * @return  string
+     *
+     * @since   Kunena 8.0
+     */
+    public static function pageUrl(?Uri $uri = null): string
+    {
+        $uri ??= Uri::getInstance();
+        $url  = $uri->toString(['scheme', 'host', 'port', 'path']);
+        $keep = array_intersect_key(
+            $uri->getQuery(true),
+            array_flip(['option', 'view', 'layout', 'mode', 'catid', 'id', 'userid', 'Itemid', 'lang'])
+        );
+        $keep = array_filter($keep, 'is_scalar');
+
+        return $url . ($keep ? '?' . http_build_query($keep) : '');
+    }
+
+    /**
      * The tags of a page.
      *
      * @param   array  $page  title, description, url, type (website, article, profile), image (an absolute address),

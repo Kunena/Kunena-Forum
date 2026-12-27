@@ -17,7 +17,7 @@ async function form({ options = {}, text = '', messageId = '', files = {}, serve
 	const page = openPage(`
 		<div id="kattachments-message-container"></div><div id="files"></div><div id="kattach-list"></div><div id="progress" hidden></div>
 		<div id="progress-bar"></div><button id="remove-all" hidden></button><button id="insert-all" hidden></button><button id="set-secure-all" hidden></button>
-		<button id="form_submit_button"></button><input id="fileupload"><textarea id="message"></textarea>
+		<button id="form_submit_button"></button><button id="form_draft_button"></button><input id="fileupload"><textarea id="message"></textarea>
 		<input id="kmessageid" value="${messageId}"><input id="kunena_upload" value="3"><input id="postcatid"><input id="kunena_upload_files_url">`, {
 		options: {
 			'com_kunena.ckeditor_config': {},
@@ -74,12 +74,14 @@ test('the form waits for every upload', async () => {
 	const [first, second] = page.choose('a.png', 'b.png');
 
 	assert.equal(submit.disabled, true);
+	assert.equal(page.byId('form_draft_button').disabled, true, 'a draft waits too');
 	page.done(first, 1, 'a.png');
 	assert.equal(submit.disabled, true, 'the second file is still on its way');
 	assert.equal(submit.dataset.kunenaUploading, '1', 'the editors do not enable the form meanwhile');
 	page.uploader.fail('Network error', second);
 	assert.equal(submit.disabled, false);
 	assert.equal(submit.dataset.kunenaUploading, '');
+	assert.equal(page.byId('form_draft_button').disabled, false);
 	assert.match(second.textContent, /Network error/);
 	assert.deepEqual(page.names(), ['attachments[1]', 'attachment[1]'], 'only the file which is on the server is sent with the form');
 });

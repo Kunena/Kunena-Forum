@@ -431,6 +431,13 @@
 			// sent without the file.
 			submit.dataset.kunenaUploading = enabled ? '' : '1';
 		}
+
+		// A draft which was saved during an upload lost the file as well.
+		const draft = byId('form_draft_button');
+
+		if (draft) {
+			draft.disabled = !enabled;
+		}
 	};
 
 	// The item of a file in the list: <div><p>[picture]<br><span>name</span><br></p></div>

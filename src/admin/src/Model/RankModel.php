@@ -86,6 +86,13 @@ class RankModel extends AdminModel
         unset($path);
 
         $rankImages = $files1 + $files2;
+
+        // An image whose file is gone stays chosen: the list had no such entry, the browser showed its first image, and a save of another
+        // field stored that one.
+        if ((string) ($selected->rankImage ?? '') !== '' && !isset($rankImages[$selected->rankImage])) {
+            $rankImages[$selected->rankImage] = $rankPath . $selected->rankImage;
+        }
+
         ksort($rankImages);
 
         $rankList = [];

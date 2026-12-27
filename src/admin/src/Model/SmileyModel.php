@@ -86,6 +86,13 @@ class SmileyModel extends AdminModel
         unset($path);
 
         $smileyImages = $files1 + $files2;
+
+        // An image whose file is gone stays chosen: the list had no such entry, the browser showed its first image, and a save of another
+        // field stored that one.
+        if ((string) ($selected->location ?? '') !== '' && !isset($smileyImages[$selected->location])) {
+            $smileyImages[$selected->location] = $smileyPath . $selected->location;
+        }
+
         ksort($smileyImages);
 
         $smileyList = [];

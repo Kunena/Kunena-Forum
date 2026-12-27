@@ -28,6 +28,7 @@ use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicTags;
 use Kunena\Forum\Libraries\Icons\KunenaIcons;
 use Kunena\Forum\Libraries\Icons\KunenaSvgIcons;
 use Kunena\Forum\Libraries\Language\KunenaMultilanguage;
+use Kunena\Forum\Libraries\Login\KunenaLogin;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
@@ -308,7 +309,10 @@ if (!$this->message->name) {
                     <!-- Encourage guest user to login or register -->
                     <?php
                     $login    = '<a class="btn-link" href="' . Route::_('index.php?option=com_users&view=login&return=' . base64_encode((string) Uri::getInstance())) . '"> ' . Text::_('JLOGIN') . '</a>';
-                    $register = ' ' . Text::_('COM_KUNENA_LOGIN_OR') . ' <a class="btn-link" href="index.php?option=com_users&view=registration">' . Text::_('JREGISTER') . '</a>';
+                    // The address of the login integration (none when the site takes no new users): a relative one went to
+                    // /forum/topic/index.php, which is no page of the registration.
+                    $registerUrl = KunenaLogin::getInstance()->getRegistrationURL();
+                    $register    = $registerUrl ? ' ' . Text::_('COM_KUNENA_LOGIN_OR') . ' <a class="btn-link" href="' . $registerUrl . '">' . Text::_('JREGISTER') . '</a>' : '';
                     echo Text::sprintf('COM_KUNENA_LOGIN_PLEASE_SKIP', $login, $register);
                     ?>
                 </div>

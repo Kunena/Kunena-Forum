@@ -94,6 +94,27 @@ test('edit: the text of the quick reply goes into the message, once', async () =
 	assert.equal((await edit({ blocked: true, text: 'x' })).byId('form_submit_button').disabled, false, 'a blocked storage does not stop the form');
 });
 
+test('edit: a text of the quick reply which was left behind does not replace the text of a post', async () => {
+	const page = await edit({ text: 'Post text', stored: { copyKunenaeditor: 'From the quick reply' } });
+
+	assert.equal(page.editors.message.getData(), 'Post text');
+	assert.deepEqual(page.localStorage.values(), {});
+	assert.equal(page.byId('postform').hasAttribute('data-kunena-unsent'), false);
+	assert.equal((await edit({ stored: { copyKunenaeditor: 'x' } })).byId('postform').hasAttribute('data-kunena-unsent'), true, 'leaving asks first');
+});
+
+test('edit: "Go to editor" takes the text out of the quick reply', async () => {
+	const released = [];
+	const page = await edit({
+		html: '<form id="postform"><textarea id="editor">Reply</textarea><a id="gotoeditor"></a></form>',
+		globals: { KunenaFormRecover: { protect() {}, release: (form) => released.push(form.id) } },
+	});
+
+	page.fire(page.byId('gotoeditor'), 'click');
+	assert.deepEqual(page.localStorage.values(), { copyKunenaeditor: 'Reply' });
+	assert.deepEqual(released, ['postform']);
+});
+
 test('edit: the poll button follows the category', async () => {
 	const page = await edit();
 

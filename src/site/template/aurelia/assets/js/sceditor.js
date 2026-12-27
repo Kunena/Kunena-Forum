@@ -649,8 +649,19 @@
 					});
 				}
 
+				// The forum keeps this number of options (0: any number): the ones above it were lost without a word.
+				var max_options = parseInt(document.getElementById('nb_options_allowed')?.value, 10) || 0;
+				var limitOptions = function () {
+					field('.addpolloption').disabled = max_options > 0 && poll_number_option >= max_options;
+				};
+
+				limitOptions();
+
 				field('.addpolloption').addEventListener('click', function () {
-					addPollOption();
+					if (!this.disabled) {
+						addPollOption();
+						limitOptions();
+					}
 				});
 
 				field('.removepolloption').addEventListener('click', function () {
@@ -658,6 +669,7 @@
 						field('#poll_option' + poll_number_option)?.remove();
 						field('#poll_option_label' + poll_number_option)?.remove();
 						poll_number_option--;
+						limitOptions();
 					}
 				});
 
@@ -818,11 +830,30 @@
 
 			if (kunenaCopy && textarea && textarea.value === '') {
 				textarea.value = kunenaCopy;
-				localStorage.removeItem('copyKunenaeditor');
+				// It is kept nowhere else: leaving the form asks first (leavewarning.js).
+				textarea.form?.setAttribute('data-kunena-unsent', '1');
 			}
+
+			// Also one which was not used: it came into the next empty message.
+			localStorage.removeItem('copyKunenaeditor');
 		} catch (e) {
 			kunenaCopy = null;
 		}
+
+		// The dialogs of the editor are in the form of the message: Enter in one of their fields sent the message, without the poll or the map.
+		textarea?.form?.addEventListener('keydown', function (e) {
+			var dropdown = e.key === 'Enter' && !e.isComposing && e.target.tagName === 'INPUT' ? e.target.closest('.sceditor-dropdown') : null;
+
+			if (dropdown) {
+				e.preventDefault();
+
+				if (e.target.type !== 'button') {
+					dropdown.querySelector('input.button')?.click();
+				} else {
+					e.target.click();
+				}
+			}
+		});
 
 		sceditor.create(textarea, {
 			plugins: 'undo,autoyoutube,kunenapaste',

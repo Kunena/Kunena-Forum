@@ -164,7 +164,13 @@ test('the text of the quick reply goes into an empty message only', () => {
 
 	assert.equal(page.editors.get('message').value, 'Copied');
 	assert.deepEqual(page.localStorage.values(), {});
-	assert.equal(open({ stored, text: 'Mine' }).editors.get('message').value, 'Mine');
+	assert.equal(page.find('form').hasAttribute('data-kunena-unsent'), true, 'leaving asks first');
+
+	const mine = open({ stored, text: 'Mine' });
+
+	assert.equal(mine.editors.get('message').value, 'Mine');
+	assert.deepEqual(mine.localStorage.values(), {}, 'it does not come into the next message');
+	assert.equal(mine.find('form').hasAttribute('data-kunena-unsent'), false);
 	assert.equal(open({ blocked: true }).editors.size, 2);
 });
 
@@ -214,6 +220,33 @@ test('a poll goes into the form, and comes back into the dialog', () => {
 	assert.deepEqual(fields(page), sent);
 	poll(page).querySelector('.button').click();
 	assert.deepEqual(fields(page), sent);
+});
+
+test('a poll has no more options than the forum keeps', () => {
+	const page = open({ options: { 'com_kunena.pollcategoriesid': '{"1":1}' }, html: '<input id="nb_options_allowed" value="2">' });
+	const dialog = poll(page);
+	const add = dialog.querySelector('.addpolloption');
+
+	[1, 2, 3].forEach(() => add.click());
+	assert.deepEqual([dialog.querySelectorAll('#sceditor_poll_options input').length, add.disabled], [2, true]);
+	dialog.querySelector('.removepolloption').click();
+	assert.equal(add.disabled, false);
+});
+
+test('Enter in a field of a dialog is for the dialog, not for the message', () => {
+	const page = open({ options: { 'com_kunena.pollcategoriesid': '{"1":1}' } });
+	const dialog = poll(page);
+	const dropdown = page.document.createElement('div');
+
+	dropdown.className = 'sceditor-dropdown';
+	page.find('form').append(dropdown);
+	dropdown.append(dialog);
+	dialog.querySelector('#polltitle').value = 'Which?';
+	dialog.querySelector('.addpolloption').click();
+	dialog.querySelector('#poll_option1').value = 'A';
+	assert.equal(page.press(dialog.querySelector('#polltitle'), 'Enter').defaultPrevented, true);
+	assert.deepEqual(fields(page).slice(0, 1), [['poll_title', 'Which?']]);
+	assert.equal(page.press(page.byId('message'), 'Enter').defaultPrevented, false);
 });
 
 test('the label of a poll option is a text of the language', () => {

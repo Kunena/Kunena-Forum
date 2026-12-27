@@ -104,6 +104,32 @@ test('a submit and a reset remove what is kept, and leaving the page afterwards 
 	}
 });
 
+test('the first text which an editor puts back after a reset is not kept', async () => {
+	let change;
+	const page = open({}, { globals: { KunenaEditor: { ready: (id, callback) => callback({ on: (name, listener) => { change = listener; }, getData: () => '', setData() {} }) } } });
+
+	page.byId('message').value = 'Changed';
+	change();
+	page.fire(page.form, 'reset');
+	page.window.setTimeout(change, 0);
+	await page.wait(10);
+	page.fire(page.window, 'pagehide');
+	assert.deepEqual(page.localStorage.values(), {});
+	await page.wait(100);
+	change();
+	await page.wait(500);
+	assert.notDeepEqual(page.localStorage.values(), {}, 'what is written afterwards is kept again');
+});
+
+test('a text which came back is not sent yet: leaving the form asks first', async () => {
+	const page = open();
+
+	assert.equal(page.form.hasAttribute('data-kunena-unsent'), false);
+	page.type(page.byId('message'), 'New text');
+	await page.wait(500);
+	assert.equal(open(page.localStorage.values()).form.hasAttribute('data-kunena-unsent'), true);
+});
+
 test('leaving the page keeps what was written a moment ago', () => {
 	const page = open();
 

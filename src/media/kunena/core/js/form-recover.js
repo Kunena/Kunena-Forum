@@ -100,6 +100,10 @@
 	});
 
 	const save = (state) => {
+		if (state.quiet) {
+			return;
+		}
+
 		// Nothing is written, or the form is sent or reset: nothing is kept until the user writes.
 		state.written = state.written || isWrittenInEditor(state);
 
@@ -214,6 +218,11 @@
 			const value = storage.get(keyOf(state, field));
 
 			if (value !== null) {
+				// The text is kept nowhere else once the form is left with Cancel: that asks first (leavewarning.js).
+				if (field instanceof HTMLTextAreaElement && value !== '' && value !== field.value) {
+					state.form.setAttribute('data-kunena-unsent', '1');
+				}
+
 				restoreField(field, value);
 			}
 		});
@@ -244,11 +253,17 @@
 			listKeys: new Map(),
 			pending: 0,
 			written: false,
+			quiet: false,
 			texts: new Map(),
 		};
 		// A text is kept a moment after the last key (not at every key), and at the latest every "timeout" seconds. Writing again
 		// after a submit which did not leave the page (a check of the form stopped it) keeps the text again.
 		const later = () => {
+			// The editor puts its first text back after a reset: nobody wrote it.
+			if (state.quiet) {
+				return;
+			}
+
 			state.written = true;
 			window.clearTimeout(state.pending);
 			state.pending = window.setTimeout(() => save(state), 500);
@@ -262,7 +277,14 @@
 		form.addEventListener('input', later);
 		form.addEventListener('change', later);
 		form.addEventListener('submit', () => release(form));
-		form.addEventListener('reset', () => release(form));
+		form.addEventListener('reset', () => {
+			state.quiet = true;
+			release(form);
+			window.setTimeout(() => {
+				state.quiet = false;
+				noteEditors(state);
+			}, 50);
+		});
 		// The page is left (a closed tab, another page): what is written now is kept.
 		window.addEventListener('pagehide', () => {
 			if (forms.has(form)) {

@@ -286,6 +286,13 @@
 
 		byId('gotoeditor')?.addEventListener('click', () => {
 			storage('setItem', byId('editor')?.value ?? '');
+
+			// The text goes to the other form: kept for this one too, it was in the quick reply again after it was posted.
+			const form = byId('editor')?.form;
+
+			if (form) {
+				window.KunenaFormRecover?.release(form);
+			}
 		});
 
 		if (!hasCkeditor() || !window.KunenaEditor) {
@@ -329,10 +336,14 @@
 		const restoreCopy = (instance) => {
 			const copy = storage('getItem');
 
-			if (copy) {
+			// Into an empty message only: a text which was left behind (the editor did not open) replaced the text of the post which was edited next.
+			if (copy && instance.getData() === '') {
 				instance.setData(copy);
-				storage('removeItem');
+				// It is kept nowhere else: leaving the form asks first (leavewarning.js).
+				byId('message')?.form?.setAttribute('data-kunena-unsent', '1');
 			}
+
+			storage('removeItem');
 		};
 
 		window.KunenaEditor.create('message', { mentions: dataFeed }).then((instance) => {

@@ -71,4 +71,18 @@ class KunenaLanguageOverridesTest extends UnitTestCase
 
         $this->assertStringContainsString("glob(JPATH_SITE . '/components/com_kunena/template/*/language', GLOB_ONLYDIR)", $code);
     }
+
+    /**
+     * Polish and other languages have more plural forms than English: their overrides are in use.
+     */
+    public function testThePluralFormsWhichEnglishDoesNotHave(): void
+    {
+        $english = ['COM_KUNENA_N_POSTS' => '%d posts', 'COM_KUNENA_N_POSTS_1' => '%d post'];
+
+        $this->assertSame([], T::check(['COM_KUNENA_N_POSTS_2' => '%d posty', 'COM_KUNENA_N_POSTS_FEW' => '%d posty'], $english));
+        $this->assertSame(
+            ['COM_KUNENA_N_POSTS_3' => 'dropped', 'COM_KUNENA_OLD_2' => T::UNKNOWN],
+            array_column(T::check(['COM_KUNENA_N_POSTS_3' => 'posty', 'COM_KUNENA_OLD_2' => 'x'], $english), 'kind', 'key')
+        );
+    }
 }

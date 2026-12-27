@@ -76,16 +76,20 @@ class KunenaLanguageOverrides
                 continue;
             }
 
-            if (!isset($english[$key])) {
+            // The plural forms which English does not have (Polish, Russian, Czech: _2, _FEW): the text of the key without its form. They were
+            // "no longer there", with the offer to remove a text which is in use.
+            $source = isset($english[$key]) ? $key : (string) preg_replace('/_(\d+|ZERO|ONE|TWO|FEW|MANY|OTHER|MORE)$/', '', $key);
+
+            if (!isset($english[$source])) {
                 $problems[] = ['key' => $key, 'kind' => self::UNKNOWN, 'text' => (string) $text, 'english' => ''];
 
                 continue;
             }
 
-            $kind = KunenaTranslationCheck::difference((string) $english[$key], (string) $text);
+            $kind = KunenaTranslationCheck::difference((string) $english[$source], (string) $text);
 
             if ($kind !== null) {
-                $problems[] = ['key' => $key, 'kind' => $kind, 'text' => (string) $text, 'english' => (string) $english[$key]];
+                $problems[] = ['key' => $key, 'kind' => $kind, 'text' => (string) $text, 'english' => (string) $english[$source]];
             }
         }
 

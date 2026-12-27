@@ -96,6 +96,98 @@ class KunenaImage extends Image
     }
 
     /**
+     * Is a picture animated (GIF, PNG or WebP): saved again it has its first picture only.
+     *
+     * @param   string  $path  The file.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    public static function isAnimated(string $path): bool
+    {
+        $file = @fopen($path, 'rb');
+
+        if (!$file) {
+            return false;
+        }
+
+        try {
+            $head = (string) fread($file, 21);
+
+            // The second of the flags of an extended WebP.
+            if (str_starts_with($head, 'RIFF') && substr($head, 8, 8) === 'WEBPVP8X') {
+                return (\ord($head[20] ?? "\0") & 2) !== 0;
+            }
+
+            if (str_starts_with($head, 'GIF8')) {
+                return self::hasMorePictures($file, \ord($head[10] ?? "\0"));
+            }
+
+            if (!str_starts_with($head, "\x89PNG\r\n\x1a\n")) {
+                return false;
+            }
+
+            // The parts of a PNG: the one of the animation (acTL) is before the picture (IDAT).
+            fseek($file, 8);
+
+            while (\strlen($part = (string) fread($file, 8)) === 8) {
+                $type = substr($part, 4);
+
+                if ($type === 'acTL' || $type === 'IDAT') {
+                    return $type === 'acTL';
+                }
+
+                if (fseek($file, unpack('N', $part)[1] + 4, SEEK_CUR) !== 0) {
+                    return false;
+                }
+            }
+
+            return false;
+        } finally {
+            fclose($file);
+        }
+    }
+
+    /**
+     * Has a GIF more than one picture.
+     *
+     * @param   resource  $file   The open file.
+     * @param   integer   $flags  The flags of its header.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    private static function hasMorePictures($file, int $flags): bool
+    {
+        // A table of colours follows the header, and the description of a picture, when the first of the flags is set.
+        $colours = static fn (int $flags): int => $flags & 0x80 ? 3 * 2 ** (($flags & 7) + 1) : 0;
+        $found   = 0;
+        fseek($file, 13 + $colours($flags));
+
+        while (($block = fgetc($file)) === "\x21" || $block === "\x2C") {
+            if ($block === "\x2C") {
+                if (++$found > 1) {
+                    return true;
+                }
+
+                $picture = (string) fread($file, 9);
+                fseek($file, $colours(\ord($picture[8] ?? "\0")), SEEK_CUR);
+            }
+
+            // The label of an extension or the size of the codes of a picture, then parts with their length before them.
+            fgetc($file);
+
+            while (($length = \ord((string) fgetc($file))) > 0) {
+                fseek($file, $length, SEEK_CUR);
+            }
+        }
+
+        return false;
+    }
+
+    /**
      * Correct Image Orientation
      *
      * @return  void

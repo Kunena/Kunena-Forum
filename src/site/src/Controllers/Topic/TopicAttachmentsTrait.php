@@ -576,7 +576,8 @@ trait TopicAttachmentsTrait
                     $maxWidth  = (int) $this->config->imageWidth > 0 ? (int) $this->config->imageWidth : (int) $imageInfo->width;
                     $maxHeight = (int) $this->config->imageHeight > 0 ? (int) $this->config->imageHeight : (int) $imageInfo->height;
 
-                    if ($imageInfo->width > $maxWidth || $imageInfo->height > $maxHeight) {
+                    // An animated picture stays as it is (its size in bytes was checked): made smaller it was a still one.
+                    if (($imageInfo->width > $maxWidth || $imageInfo->height > $maxHeight) && !KunenaImage::isAnimated((string) $uploadFile)) {
                         // Calculate quality for both JPG and PNG.
                         $quality = $this->config->imageQuality;
 

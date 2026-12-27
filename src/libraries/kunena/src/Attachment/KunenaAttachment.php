@@ -1504,7 +1504,10 @@ class KunenaAttachment extends KunenaDatabaseObject
                 $maxWidth  = (int) $config->imageWidth > 0 ? (int) $config->imageWidth : (int) $imageInfo->width;
                 $maxHeight = (int) $config->imageHeight > 0 ? (int) $config->imageHeight : (int) $imageInfo->height;
 
-                if ($file->size / 1024 > (float) $config->imageSize || $imageInfo->width > $maxWidth || $imageInfo->height > $maxHeight) {
+                // An animated picture which is not too large in bytes stays as it is: made smaller it was a still one.
+                $tooLarge = ($imageInfo->width > $maxWidth || $imageInfo->height > $maxHeight) && !KunenaImage::isAnimated((string) $stored);
+
+                if ($file->size / 1024 > (float) $config->imageSize || $tooLarge) {
                     // Calculate quality for both JPG and PNG.
                     $quality = $config->imageQuality;
 

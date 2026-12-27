@@ -12,7 +12,12 @@
 
 namespace Kunena\Tests\Integration\Libraries\Kunena\Forum\Topic;
 
+use Joomla\CMS\Router\Route;
+use Joomla\CMS\Router\SiteRouter;
+use Joomla\CMS\Uri\Uri;
+use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicRedirect;
+use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Tests\Integration\LibraryTestCase;
 
 /**
@@ -72,5 +77,23 @@ class KunenaTopicRedirectTest extends LibraryTestCase
         KunenaTopicRedirect::add('');
 
         $this->assertSame([], $this->rows());
+    }
+
+    /**
+     * A topic deleted in the administrator: the address of the site, which visitors and search engines have.
+     */
+    public function testTheAddressInTheAdministratorIsTheOneOfTheSite(): void
+    {
+        $router = $this->createStub(SiteRouter::class);
+        $router->method('build')->willReturnCallback(static fn ($url): Uri => new Uri(str_replace('index.php?option=com_kunena&view=topic&catid=3&id=12', 'https://example.org/forum/category/12-topic', (string) $url)));
+        $topic = $this->createStub(KunenaTopic::class);
+        $topic->method('getUrl')->willReturn('/index.php?option=com_kunena&view=topic&catid=3&id=12&Itemid=0');
+        [$topic->id, $topic->category_id] = [12, 3];
+        $this->replace(Route::class, '_router', ['site' => $router]);
+        $this->replace(KunenaRoute::class, 'adminApp', true);
+        // Joomla puts the host of the request before the address.
+        $this->replace(Uri::class, 'instances', ['SERVER' => new Uri('https://example.org/administrator/index.php')]);
+
+        $this->assertSame('https://example.org/forum/category/12-topic', KunenaTopicRedirect::getOldUrl($topic));
     }
 }

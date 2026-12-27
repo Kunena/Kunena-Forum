@@ -21,7 +21,9 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Uri\Uri;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
+use Kunena\Forum\Libraries\Api\KunenaApi;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
+use Kunena\Forum\Libraries\Route\KunenaRoute;
 
 /**
  * Makes an entry in the redirects of Joomla (com_redirect) with the status 410 Gone for a topic which is deleted, so the
@@ -117,7 +119,10 @@ abstract class KunenaTopicRedirect
     public static function getOldUrl(KunenaTopic $topic): string
     {
         try {
-            $url = (string) $topic->getUrl(null, false);
+            // The administrator has no addresses of the site: the entry had one which nobody asks for, and the page stayed a 404.
+            $url = KunenaRoute::$adminApp
+                ? KunenaApi::siteUrl('index.php?option=com_kunena&view=topic&catid=' . (int) $topic->category_id . '&id=' . (int) $topic->id)
+                : (string) $topic->getUrl(null, false);
         } catch (Exception) {
             return '';
         }

@@ -203,6 +203,24 @@ class ToolsControllerPostsToolsTest extends IntegrationTestCase implements DBTes
     }
 
     /**
+     * A subject which is only the text was left empty: a message without a subject cannot be saved any more, so nobody could approve
+     * it or move it to the trash, and its topic had no title to click on in the lists.
+     */
+    public function testPurgeRestatementsLeavesASubjectWhichWouldBeEmpty(): void
+    {
+        $this->insertRows('#__kunena_topics', [['id' => 1, 'category_id' => 2, 'subject' => 'Re: '], ['id' => 2, 'category_id' => 2, 'subject' => 'Re: Re: Hi']]);
+        $this->insertRows('#__kunena_messages', [
+            ['id' => 1, 'thread' => 1, 'catid' => 2, 'subject' => 'Re: '],
+            ['id' => 2, 'thread' => 2, 'catid' => 2, 'subject' => 'Re: Re: Hi'],
+        ]);
+
+        $this->runTool('purgeReStatements', ['reString' => 'Re:']);
+
+        $this->assertSame(['Re:', 'Re: Hi'], array_map('trim', array_column($this->fetchAll('SELECT subject FROM #__kunena_messages ORDER BY id'), 'subject')));
+        $this->assertSame(['Re:', 'Re: Hi'], array_map('trim', array_column($this->fetchAll('SELECT subject FROM #__kunena_topics ORDER BY id'), 'subject')));
+    }
+
+    /**
      * The log of the moderation keeps the address of each action: the clean-up left every one of them there.
      */
     public function testTheCleanUpOfTheAddressesCleansTheLogToo(): void

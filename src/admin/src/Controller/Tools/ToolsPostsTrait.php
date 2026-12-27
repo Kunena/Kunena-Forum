@@ -200,16 +200,21 @@ trait ToolsPostsTrait
             $db = Factory::getContainer()->get('DatabaseDriver');
 
             $starts = $db->quote($reString . '%');
+            // Not a subject which is only the text: it was left empty, and the forum refuses to save a message without a subject, so
+            // nobody could approve it or move it to the trash any more.
+            $purged = "TRIM(TRIM(LEADING {$db->quote($reString)} FROM subject))";
             $query  = $db->createQuery()
                 ->update($db->quoteName('#__kunena_messages'))
-                ->set("subject=TRIM(TRIM(LEADING {$db->quote($reString)} FROM subject))")
-                ->where("subject LIKE {$starts}");
+                ->set("subject={$purged}")
+                ->where("subject LIKE {$starts}")
+                ->where("{$purged} <> ''");
 
             // The titles of the topics too: the lists and the page of a topic show the subject of the topic, which kept the text.
             $topics = $db->createQuery()
                 ->update($db->quoteName('#__kunena_topics'))
-                ->set("subject=TRIM(TRIM(LEADING {$db->quote($reString)} FROM subject))")
-                ->where("subject LIKE {$starts}");
+                ->set("subject={$purged}")
+                ->where("subject LIKE {$starts}")
+                ->where("{$purged} <> ''");
 
             try {
                 $db->setQuery($query)->execute();

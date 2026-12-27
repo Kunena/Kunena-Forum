@@ -866,13 +866,15 @@ trait TopicModerationTrait
         // Before the notification below marks the message: the mentions of a message published before are told once.
         $publishedBefore = (bool) $message->notified;
 
+        // The e-mails go into the queue, as for the approval of several posts: sent here, one which failed was lost (the message counts as
+        // told), and the moderator read that all went well.
         if (!$message->notified) {
             // A topic sends the notification of its first post; a message (a reply) sends its own (KunenaMessage has no
             // sendNotification() anymore).
             if ($target instanceof KunenaMessage) {
-                $target->processNotification(null, $wasUnapproved, true);
+                $target->processNotification(null, $wasUnapproved);
             } else {
-                $target->sendNotification(null, $wasUnapproved, true);
+                $target->sendNotification(null, $wasUnapproved);
             }
         }
 

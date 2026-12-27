@@ -106,4 +106,16 @@ class KunenaMessageNotifiedTest extends IntegrationTestCase implements DBTestInt
         $this->assertSame(1, preg_match('/public function approve\(\)\s*\{(.*?)\n    \}/s', $source, $topics));
         $this->assertMatchesRegularExpression('/\$publishedBefore = \(bool\) KunenaMessageHelper::get\(\$topic->first_post_id\)->notified;\s*if \(!\$publishedBefore\) \{\s*\$topic->sendNotification\(/', $topics[1]);
     }
+
+    /**
+     * The approval of one post sent its e-mails in the request: when the mail server refused, they were lost. The queue tries again.
+     */
+    public function testTheApprovalsPutTheirMailsIntoTheQueue(): void
+    {
+        foreach (['src/site/src/Controllers/Topic/TopicModerationTrait.php', 'src/site/src/Controllers/TopicsController.php'] as $file) {
+            preg_match_all('/->(?:processNotification|sendNotification)\(([^;]*)\);/', Files::read($file), $calls);
+
+            $this->assertSame(['null, $wasUnapproved', 'null, $wasUnapproved'], $calls[1], $file);
+        }
+    }
 }

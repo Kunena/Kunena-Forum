@@ -222,7 +222,9 @@ trait TopicPrivatePartTrait
             $private->attachments()->setMapped($attachIds);
         }
 
-        if (!$private->body && !$private->attachments) {
+        // The files as they are after this edit: "attachments" is the number of the last save, so a private part whose text was
+        // removed and which got its first file was deleted, and the new file with it.
+        if (!$private->body && !$private->attachments()->getMapped()) {
             try {
                 $private->delete();
             } catch (Exception $e) {

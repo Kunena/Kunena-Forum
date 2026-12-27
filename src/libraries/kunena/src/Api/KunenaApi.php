@@ -21,6 +21,7 @@ use Joomla\CMS\Uri\Uri;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
+use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicAnswer;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Html\KunenaGuestMedia;
 use Kunena\Forum\Libraries\Html\KunenaParser;
@@ -151,6 +152,9 @@ abstract class KunenaApi
      */
     public static function topic(KunenaTopic $topic): object
     {
+        // The accepted answer as the site shows it: a deleted one, or one which went to another topic, was still named.
+        $answer = KunenaTopicAnswer::getAnswer($topic);
+
         return (object) [
             'id'              => (int) $topic->id,
             'category_id'     => (int) $topic->category_id,
@@ -163,7 +167,7 @@ abstract class KunenaApi
             'hits'            => (int) $topic->hits,
             'locked'          => (bool) $topic->locked,
             'sticky'          => (bool) $topic->ordering,
-            'answer_id'       => (int) $topic->answer_id,
+            'answer_id'       => (int) ($answer->id ?? 0),
             'last_post_id'    => (int) $topic->last_post_id,
             'last_post_time'  => self::date($topic->last_post_time),
             'url'             => self::siteUrl('index.php?option=com_kunena&view=topic&catid=' . (int) $topic->category_id . '&id=' . (int) $topic->id),

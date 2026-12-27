@@ -25,6 +25,7 @@ use Kunena\Forum\Libraries\Api\KunenaApi;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Integration\KunenaAvatar;
@@ -168,6 +169,29 @@ class KunenaApiAuthorTest extends IntegrationTestCase implements DBTestInterface
     {
         // The message keeps the name HTML-escaped (KunenaMessage::check() stored getName()).
         $this->assertSame('Old & Name', KunenaApi::topic($this->topic(99999999, 'Old &amp; Name'))->author);
+    }
+
+    /**
+     * An accepted answer which went to another topic (a split) or into the trash is no answer of the topic any more.
+     */
+    public function testTheAnswerOfATopicIsTheOneWhichTheForumShows(): void
+    {
+        $this->replace(KunenaMessageHelper::class, '_instances', []);
+
+        foreach ([[1, 1, 0], [2, 1, 0], [3, 9, 0], [4, 1, 2]] as [$id, $thread, $hold]) {
+            $this->insertRow('#__kunena_messages', ['id' => $id, 'thread' => $thread, 'catid' => 2, 'hold' => $hold, 'subject' => 'Topic', 'time' => 1000]);
+            $this->insertRow('#__kunena_messages_text', ['mesid' => $id, 'message' => 'Text']);
+        }
+
+        $answers = [];
+
+        foreach ([0, 2, 3, 4, 99] as $id) {
+            $topic            = $this->topic(50, 'tom');
+            $topic->answer_id = $id;
+            $answers[$id]     = KunenaApi::topic($topic)->answer_id;
+        }
+
+        $this->assertSame([0 => 0, 2 => 2, 3 => 0, 4 => 0, 99 => 0], $answers);
     }
 
     /**

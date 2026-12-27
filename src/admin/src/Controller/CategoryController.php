@@ -111,6 +111,26 @@ class CategoryController extends KunenaController
     }
 
     /**
+     * Has the category topics, also topics which wait or are in the trash (its counter has only the others)?
+     *
+     * @param   int  $id  The id of the category.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    private function hasTopics(int $id): bool
+    {
+        $db    = Factory::getContainer()->get('DatabaseDriver');
+        $query = $db->createQuery()
+            ->select($db->quoteName('id'))
+            ->from($db->quoteName('#__kunena_topics'))
+            ->where($db->quoteName('category_id') . ' = ' . $id);
+
+        return (bool) $db->setQuery($query, 0, 1)->loadResult();
+    }
+
+    /**
      * Internal method to save category
      *
      * @return  KunenaCategory|false
@@ -253,6 +273,18 @@ class CategoryController extends KunenaController
             }
 
             $oldParent = (int) $category->parentid;
+
+            // A category with topics does not become a section, which shows no topics: nobody could read them any more, and the repair of
+            // the diagnostics ("Topics in a section") deletes them. It keeps its parent, the other fields are saved.
+            if (
+                $category->exists() && $oldParent && isset($post['parentid']) && !(int) $post['parentid'] && !\in_array('parentid', $ignore, true)
+                && $this->hasTopics((int) $category->id)
+            ) {
+                KunenaFactory::loadLanguage('com_kunena.views', 'admin');
+                $this->app->enqueueMessage(Text::_('COM_KUNENA_TOOLS_CATMERGE_SECTIONS'), 'warning');
+                $ignore[] = 'parentid';
+            }
+
             $category->bind($post, $ignore);
 
             // A new category, or one moved to another parent, goes after the categories of its parent: a moved one kept its place

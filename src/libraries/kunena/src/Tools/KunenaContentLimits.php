@@ -38,6 +38,13 @@ class KunenaContentLimits
     public const LIMIT = 200;
 
     /**
+     * The attachments read at once.
+     *
+     * @since   Kunena 8.0
+     */
+    private const BLOCK = 2000;
+
+    /**
      * The extensions of a setting: "jpg, PNG,gif" => ['jpg', 'png', 'gif'].
      *
      * @param   string  $setting  The setting.
@@ -162,13 +169,29 @@ class KunenaContentLimits
             'fileBytes'  => (int) $config->fileSize * 1024,
             'maxSig'     => (int) $config->maxSig,
         ];
-        $db    = Factory::getContainer()->get('DatabaseDriver');
-        $query = $db->createQuery()
-            ->select($db->quoteName(['id', 'mesid', 'userid', 'size', 'filetype']))
-            ->select('COALESCE(NULLIF(' . $db->quoteName('filename_real') . ', ' . $db->quote('') . '), ' . $db->quoteName('filename') . ') AS ' . $db->quoteName('filename'))
-            ->from($db->quoteName('#__kunena_attachments'))
-            ->order($db->quoteName('id') . ' DESC');
-        $attachments = self::attachments((array) $db->setQuery($query)->loadAssocList(), $limits['imageTypes'], $limits['fileTypes'], $limits['imageBytes'], $limits['fileBytes']);
+        $db          = Factory::getContainer()->get('DatabaseDriver');
+        $attachments = [];
+        $total       = 0;
+        $last        = 0;
+
+        // Block by block: all the attachments of a big forum at once took more memory than PHP has, and the page "Health" ended with it.
+        do {
+            $query = $db->createQuery()
+                ->select($db->quoteName(['id', 'mesid', 'userid', 'size', 'filetype']))
+                ->select('COALESCE(NULLIF(' . $db->quoteName('filename_real') . ', ' . $db->quote('') . '), ' . $db->quoteName('filename') . ') AS ' . $db->quoteName('filename'))
+                ->from($db->quoteName('#__kunena_attachments'))
+                ->order($db->quoteName('id') . ' DESC');
+
+            if ($last) {
+                $query->where($db->quoteName('id') . ' < ' . $last);
+            }
+
+            $rows  = (array) $db->setQuery($query, 0, self::BLOCK)->loadAssocList();
+            $found = self::attachments($rows, $limits['imageTypes'], $limits['fileTypes'], $limits['imageBytes'], $limits['fileBytes']);
+            $total += \count($found);
+            $attachments = \array_slice([...$attachments, ...$found], 0, self::LIMIT);
+            $last        = $rows ? (int) end($rows)['id'] : 0;
+        } while (\count($rows) === self::BLOCK);
 
         $signatures = [];
 
@@ -183,8 +206,8 @@ class KunenaContentLimits
         }
 
         return [
-            'attachments'      => \array_slice($attachments, 0, self::LIMIT),
-            'attachmentsTotal' => \count($attachments),
+            'attachments'      => $attachments,
+            'attachmentsTotal' => $total,
             'signatures'       => \array_slice($signatures, 0, self::LIMIT),
             'signaturesTotal'  => \count($signatures),
             'limits'           => $limits,

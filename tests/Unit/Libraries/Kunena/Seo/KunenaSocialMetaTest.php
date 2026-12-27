@@ -215,4 +215,25 @@ class KunenaSocialMetaTest extends UnitTestCase
             $this->assertStringNotContainsString('Uri::current()', (string) file_get_contents($file->getPathname()), $file->getPathname());
         }
     }
+
+    /**
+     * The canonical address of a page has no query, but on a site without search engine friendly addresses the page is in it: every topic
+     * had the address of the home page.
+     */
+    public function testTheCanonicalAddressNamesThePage(): void
+    {
+        $this->requireJoomla();
+
+        foreach (['src/site/src/Controller/Topic/Item/TopicItemDisplay.php', 'src/site/src/Controller/Topic/Form/Reply/TopicFormReplyDisplay.php', 'src/libraries/kunena/src/Controller/Application/Display.php'] as $file) {
+            $this->assertStringContainsString('KunenaSocialMeta::canonicalUrl(', Files::read($file));
+        }
+
+        $this->assertSame('/forum/general/12-topic', KunenaSocialMeta::canonicalUrl('/forum/general/12-topic?us=search&amp;utm_source=x'));
+        $this->assertSame('/forum/general/12-topic', KunenaSocialMeta::canonicalUrl('/forum/general/12-topic'));
+        $this->assertSame('', KunenaSocialMeta::canonicalUrl(null));
+        $this->assertSame(
+            '/index.php?option=com_kunena&amp;view=topic&amp;catid=3&amp;id=12&amp;Itemid=101',
+            KunenaSocialMeta::canonicalUrl('/index.php?option=com_kunena&amp;view=topic&amp;catid=3&amp;id=12&amp;utm_source=x&amp;Itemid=101')
+        );
+    }
 }

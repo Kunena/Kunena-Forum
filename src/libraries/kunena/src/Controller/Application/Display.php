@@ -33,6 +33,7 @@ use Kunena\Forum\Libraries\Layout\KunenaModuleContent;
 use Kunena\Forum\Libraries\Layout\KunenaPage;
 use Kunena\Forum\Libraries\Profiler\KunenaProfiler;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
+use Kunena\Forum\Libraries\Seo\KunenaSocialMeta;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Libraries\User\KunenaBan;
 use Kunena\Forum\Libraries\User\KunenaUser;
@@ -175,7 +176,7 @@ class Display extends KunenaControllerDisplay
         $limitstart = $kinput->getInt('limitstart', 0);
 
         if (!$limitstart) {
-            $uri = trim(strtok(KunenaRoute::_(), '?'));
+            $uri = KunenaSocialMeta::canonicalUrl(KunenaRoute::_());
 
             if ($uri !== '') {
                 $this->document->addHeadLink($uri, 'canonical', 'rel');

@@ -871,7 +871,7 @@ class TopicItemDisplay extends KunenaControllerDisplay
             $canonicalUri = $this->getCanonicalUri(['option', 'view', 'catid', 'id', 'Itemid'], ($page - 1) * $this->pagination->limit);
             $this->setCanonicalLink($doc, KunenaRoute::_($canonicalUri));
         } else {
-            $this->setCanonicalLink($doc, trim(strtok($this->topic->getUrl(), '?')));
+            $this->setCanonicalLink($doc, KunenaSocialMeta::canonicalUrl($this->topic->getUrl()));
         }
 
         $menu_item = $this->app->getMenu()->getActive();

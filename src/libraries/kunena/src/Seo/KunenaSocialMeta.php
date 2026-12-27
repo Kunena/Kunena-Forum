@@ -50,6 +50,24 @@ abstract class KunenaSocialMeta
     }
 
     /**
+     * The canonical address of a page: its address without the query, which has the filters and the tracking parameters. On a site without
+     * search engine friendly addresses the page itself is in the query: cut off, every topic told the search engines that it was a copy of
+     * the home page.
+     *
+     * @param   string|null  $url  The address of the page, as KunenaRoute::_() gives it (with &amp;).
+     *
+     * @return  string
+     *
+     * @since   Kunena 8.0
+     */
+    public static function canonicalUrl(?string $url): string
+    {
+        $uri = new Uri(htmlspecialchars_decode((string) $url));
+
+        return $uri->getVar('option') === null ? explode('?', trim((string) $url), 2)[0] : htmlspecialchars(self::pageUrl($uri));
+    }
+
+    /**
      * The address of a page for the sites which share it: without the page number, the filters and the tracking parameters. The
      * parameters which name the page stay: a site without search engine friendly addresses has the page in them, every shared
      * topic had the address of the home page.

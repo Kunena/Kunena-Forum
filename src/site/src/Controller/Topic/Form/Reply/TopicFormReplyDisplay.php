@@ -30,6 +30,7 @@ use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageQuotes;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\KunenaPrivate\KunenaPrivateMessage;
+use Kunena\Forum\Libraries\Seo\KunenaSocialMeta;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
@@ -190,7 +191,7 @@ class TopicFormReplyDisplay extends KunenaControllerDisplay
             }
         }
 
-        $uri = trim(strtok($this->topic->getUrl(), '?'));
+        $uri = KunenaSocialMeta::canonicalUrl($this->topic->getUrl());
         $doc->addHeadLink($uri, 'canonical');
 
         $this->category = $this->topic->getCategory();

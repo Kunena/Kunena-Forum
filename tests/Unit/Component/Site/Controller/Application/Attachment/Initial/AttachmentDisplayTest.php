@@ -138,4 +138,43 @@ class AttachmentDisplayTest extends UnitTestCase
         $this->assertStringContainsString('!$this->config->regOnly', $m[1]);
         $this->assertStringContainsString('!$this->config->boardOffline', $m[1]);
     }
+
+    /**
+     * A protected video or sound is played in the post: it was sent as a download, which not every player plays.
+     */
+    public function testAVideoAndASoundAreSentWithTheirType(): void
+    {
+        foreach (['video/mp4', 'audio/mpeg'] as $filetype) {
+            $headers = $this->headers($filetype);
+
+            $this->assertSame([$filetype], $this->values($headers, 'Content-Type'));
+            $this->assertStringStartsWith('inline;', $this->values($headers, 'Content-Disposition')[0]);
+            $this->assertStringContainsString('sandbox', $this->values($headers, 'Content-Security-Policy')[0]);
+            $this->assertStringStartsWith('attachment;', $this->values($this->headers($filetype, true), 'Content-Disposition')[0]);
+        }
+
+        $this->assertStringStartsWith('attachment;', $this->values($this->headers('text/html; video/mp4'), 'Content-Disposition')[0]);
+    }
+
+    public function testThePartOfTheFileWhichAPlayerAsksFor(): void
+    {
+        foreach (
+            [
+                ''                => null,
+                'bytes=0-'        => [0, 99],
+                'bytes=0-1'       => [0, 1],
+                'bytes=50-500'    => [50, 99],
+                'bytes=-10'       => [90, 99],
+                'bytes=-500'      => [0, 99],
+                'bytes=100-'      => false,
+                'bytes=-0'        => false,
+                'bytes=9-3'       => null,
+                'bytes=0-1,5-6'   => null,
+                'bytes=-'         => null,
+                "bytes=0-1\r\nX: " => null,
+            ] as $header => $range
+        ) {
+            $this->assertSame($range, $this->invoke(AttachmentDisplay::class, 'range', $header, 100), $header);
+        }
+    }
 }

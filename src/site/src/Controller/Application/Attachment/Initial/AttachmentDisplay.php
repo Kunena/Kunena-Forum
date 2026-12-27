@@ -169,11 +169,31 @@ class AttachmentDisplay extends KunenaControllerDisplay
         }
 
         header('Content-Transfer-Encoding: binary');
-        header('Content-Length: ' . fileSize($path));
-        flush();
+        header('Accept-Ranges: bytes');
 
-        // Output the file contents.
-        @readfile($path);
+        // A player asks for parts of the file: to go to another moment, and Safari plays nothing without them. A part of an older file is
+        // not sent (If-Range).
+        $size  = (int) filesize($path);
+        $older = isset($_SERVER['HTTP_IF_RANGE'])
+            && !\in_array($_SERVER['HTTP_IF_RANGE'], [(string) $attachment->hash, gmdate('D, d M Y H:i:s', filemtime($path)) . ' GMT'], true);
+        $range = self::range($older ? '' : (string) ($_SERVER['HTTP_RANGE'] ?? ''), $size);
+
+        if ($range === false) {
+            header('Content-Range: bytes */' . $size, true, 416);
+            header('Content-Length: 0');
+        } elseif ($range) {
+            header('Content-Range: bytes ' . $range[0] . '-' . $range[1] . '/' . $size, true, 206);
+            header('Content-Length: ' . ($range[1] - $range[0] + 1));
+            flush();
+            self::sendPart($path, $range[0], $range[1]);
+        } else {
+            header('Content-Length: ' . $size);
+            flush();
+
+            // Output the file contents.
+            @readfile($path);
+        }
+
         flush();
 
         $this->app->close();
@@ -199,6 +219,74 @@ class AttachmentDisplay extends KunenaControllerDisplay
     }
 
     /**
+     * The part of the file which the browser asks for.
+     *
+     * @param   string  $header  The header Range of the request.
+     * @param   int     $size    The size of the file.
+     *
+     * @return  array|false|null  The first and the last byte, null: the whole file (no part, or several ones), false: not in the file.
+     *
+     * @since   Kunena 8.0
+     */
+    private static function range(string $header, int $size): array|false|null
+    {
+        if (!preg_match('/^bytes=(\d{0,18})-(\d{0,18})$/D', trim($header), $m) || ($m[1] === '' && $m[2] === '')) {
+            return null;
+        }
+
+        if ($m[1] === '') {
+            // The last bytes.
+            $start = max(0, $size - (int) $m[2]);
+            $end   = (int) $m[2] > 0 ? $size - 1 : -1;
+        } else {
+            $start = (int) $m[1];
+            $end   = $m[2] === '' ? $size - 1 : min((int) $m[2], $size - 1);
+
+            // The end before the start is no range: the header counts as not sent.
+            if ($m[2] !== '' && (int) $m[2] < $start) {
+                return null;
+            }
+        }
+
+        return $start < $size && $end >= $start ? [$start, $end] : false;
+    }
+
+    /**
+     * Send a part of a file.
+     *
+     * @param   string  $path   The file.
+     * @param   int     $start  The first byte.
+     * @param   int     $end    The last byte.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    private static function sendPart(string $path, int $start, int $end): void
+    {
+        $file = @fopen($path, 'rb');
+
+        if (!$file) {
+            return;
+        }
+
+        fseek($file, $start);
+
+        for ($left = $end - $start + 1; $left > 0 && !connection_aborted(); $left -= \strlen($part)) {
+            $part = (string) fread($file, min(65536, $left));
+
+            if ($part === '') {
+                break;
+            }
+
+            echo $part;
+            flush();
+        }
+
+        fclose($file);
+    }
+
+    /**
      * The headers which depend on the kind of answer: an inline picture, an inline PDF or a download. The administration
      * sends the same ones for the images it shows (AttachmentsController::preview).
      *
@@ -218,8 +306,10 @@ class AttachmentDisplay extends KunenaControllerDisplay
         $name    = self::dispositionName($attachment->getFilename(false));
 
         $pdf = !$download && $attachment->isPdf();
+        // The type of a video or a sound: with the type of a download the players of some browsers did not play it.
+        $media = !$download && preg_match('~^(?:video|audio)/[a-z0-9.+-]+$~iD', (string) $attachment->filetype);
 
-        if (!$pdf && ($download || !$attachment->isImage())) {
+        if (!$pdf && !$media && ($download || !$attachment->isImage())) {
             // Otherwise force file download.
             return [
                 $sandbox,
@@ -252,6 +342,9 @@ class AttachmentDisplay extends KunenaControllerDisplay
             // blocks. The fixed type and nosniff let only the viewer of the browser show the file; no other site frames it.
             $headers[] = "Content-Security-Policy: frame-ancestors 'self'";
             $headers[] = 'Content-Type: application/pdf';
+        } elseif ($media) {
+            $headers[] = "Content-Security-Policy: default-src 'none'; media-src 'self'; style-src 'unsafe-inline'; sandbox";
+            $headers[] = 'Content-Type: ' . $attachment->filetype;
         } else {
             $headers[] = $sandbox;
             $headers[] = 'Content-type: ' . $attachment->filetype;

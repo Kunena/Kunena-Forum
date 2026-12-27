@@ -208,6 +208,39 @@ abstract class KunenaMailTemplate
     }
 
     /**
+     * A text with a number in a language: as Text::plural(), but with the texts of this language only. The language of the page keeps
+     * the texts of a language which was loaded over it: Polish has a text for 2 and for 3, and an English member who got his mail
+     * after a Polish one read those.
+     *
+     * @param   Language  $language  The language (see language()).
+     * @param   string    $key       The key of the text.
+     * @param   int       $number    The number, the first value of the text.
+     * @param   mixed     ...$values The other values of the text.
+     *
+     * @return  string
+     *
+     * @since   Kunena 8.0
+     */
+    public static function plural(Language $language, string $key, int $number, mixed ...$values): string
+    {
+        $suffixes = $language->getPluralSuffixes($number);
+
+        if ($number !== 1) {
+            array_unshift($suffixes, (string) $number);
+        }
+
+        foreach ($suffixes as $suffix) {
+            if ($language->hasKey($key . '_' . $suffix)) {
+                $key .= '_' . $suffix;
+
+                break;
+            }
+        }
+
+        return \sprintf($language->_($key), $number, ...$values);
+    }
+
+    /**
      * Does the mail template have its own html body: the one of the language, else the one for all languages (as Joomla reads it
      * when it sends the mail)?
      *

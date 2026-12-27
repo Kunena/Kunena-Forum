@@ -553,7 +553,8 @@ abstract class KunenaDigest
             $config = KunenaFactory::getConfig();
             $base   = rtrim(KunenaRoute::siteHost(), '/');
             $count  = array_sum(array_map('count', $topics));
-            $intro  = Text::plural('COM_KUNENA_DIGEST_INTRO', $count, (string) $config->boardTitle);
+            $texts  = KunenaMailTemplate::language($mailLanguage ?: $currentLanguage);
+            $intro  = KunenaMailTemplate::plural($texts, 'COM_KUNENA_DIGEST_INTRO', $count, (string) $config->boardTitle);
             // The posts as HTML, and the same as plain text.
             $posts = ['html' => '', 'text' => ''];
 
@@ -583,7 +584,7 @@ abstract class KunenaDigest
                 $posts['text'] .= $part['text'];
             }
 
-            $moreText   = $more ? Text::plural('COM_KUNENA_DIGEST_MORE', $more) : '';
+            $moreText   = $more ? KunenaMailTemplate::plural($texts, 'COM_KUNENA_DIGEST_MORE', $more) : '';
             $moreHtml   = $more ? '<p>' . $moreText . '</p>' : '';
             $settings   = $base . KunenaRoute::_('index.php?option=com_kunena&view=user&layout=edit', false);
             $footerHtml = Text::sprintf(
@@ -591,7 +592,7 @@ abstract class KunenaDigest
                 '<a href="' . self::escape($settings) . '">' . Text::_('COM_KUNENA_DIGEST_SETTINGS') . '</a>'
             );
             $footerText = Text::sprintf('COM_KUNENA_DIGEST_FOOTER', Text::_('COM_KUNENA_DIGEST_SETTINGS')) . "\n" . $settings;
-            $subject    = MailHelper::cleanSubject(Text::plural('COM_KUNENA_DIGEST_SUBJECT', $count, (string) $config->boardTitle));
+            $subject    = MailHelper::cleanSubject(KunenaMailTemplate::plural($texts, 'COM_KUNENA_DIGEST_SUBJECT', $count, (string) $config->boardTitle));
 
             try {
                 $mail = Factory::getContainer()->get(MailerFactoryInterface::class)->createMailer();

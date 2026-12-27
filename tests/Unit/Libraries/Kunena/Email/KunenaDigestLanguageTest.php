@@ -12,6 +12,8 @@
 
 namespace Kunena\Tests\Unit\Libraries\Kunena\Email;
 
+use Joomla\CMS\Language\Language;
+use Kunena\Forum\Libraries\Email\KunenaMailTemplate;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 
@@ -33,7 +35,7 @@ class KunenaDigestLanguageTest extends UnitTestCase
 
         // The language of the user, loaded before the text is made and put back in a finally.
         $load    = strpos($send, "KunenaFactory::loadLanguageMail('com_kunena', 'site', \$mailLanguage);");
-        $text    = strpos($send, "Text::plural('COM_KUNENA_DIGEST_INTRO'");
+        $text    = strpos($send, "::plural(\$texts, 'COM_KUNENA_DIGEST_INTRO'");
         $restore = strpos($send, "KunenaFactory::loadLanguageMail('com_kunena', 'site', \$currentLanguage);");
 
         $this->assertNotFalse($load);
@@ -64,5 +66,25 @@ class KunenaDigestLanguageTest extends UnitTestCase
         $send  = substr($source, $start, (int) strpos($source, "\n    }\n", $start) - $start);
         $this->assertStringContainsString("KunenaFactory::loadLanguageMail('com_kunena.libraries', 'admin', \$mailLanguage);", $send);
         $this->assertStringContainsString("KunenaFactory::loadLanguageMail('com_kunena.libraries', 'admin', \$currentLanguage);", $send);
+    }
+
+    /**
+     * Polish has a text for 3 posts, English only one for several: the English digest after a Polish one had the Polish text.
+     */
+    public function testTheNumbersAreInTheLanguageOfTheReader(): void
+    {
+        $this->requireJoomla();
+        $this->assertStringNotContainsString('Text::plural(', Files::read('src/libraries/kunena/src/Email/KunenaDigest.php'));
+
+        $texts = static function (string $tag): Language {
+            $language = new Language($tag);
+            $language->load('com_kunena', Files::path('src/site'), $tag, true, false);
+
+            return $language;
+        };
+
+        $this->assertSame('Forum: 3 new posts in your subscriptions', KunenaMailTemplate::plural($texts('en-GB'), 'COM_KUNENA_DIGEST_SUBJECT', 3, 'Forum'));
+        $this->assertSame('Forum: 1 new post in your subscriptions', KunenaMailTemplate::plural($texts('en-GB'), 'COM_KUNENA_DIGEST_SUBJECT', 1, 'Forum'));
+        $this->assertSame('Forum: 3 nowych postów w twoich subskrypcjach', KunenaMailTemplate::plural($texts('pl-PL'), 'COM_KUNENA_DIGEST_SUBJECT', 3, 'Forum'));
     }
 }

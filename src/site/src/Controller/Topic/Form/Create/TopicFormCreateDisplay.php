@@ -210,11 +210,21 @@ class TopicFormCreateDisplay extends KunenaControllerDisplay
         $this->anonymousCategories = $arrayanynomousbox;
         $this->ktemplate->addScriptOptions('com_kunena.pollcategoriesid', $arraypollcatid);
 
-        $this->category                    = KunenaCategoryHelper::get($catid);
+        $this->category = KunenaCategoryHelper::get($catid);
+
+        // The category which was chosen in the refused post or in the draft, as the list shows it: the box "post as anonymous" and the
+        // icons were those of the category of the address. The box was hidden and not ticked then, and the post which was sent
+        // again had the name of the member.
+        $chosen = KunenaCategoryHelper::get((int) ($saved['catid'] ?? 0));
+
+        if ($chosen->exists() && $chosen->isAuthorised('topic.create')) {
+            $this->category = $chosen;
+        }
+
         list($this->topic, $this->message) = $this->category->newTopic($saved);
 
         // When no category set, use default icon set
-        $iconset = $catid ? $this->topic->getCategory()->iconset : 'default';
+        $iconset = $catid || $this->category === $chosen ? $this->topic->getCategory()->iconset : 'default';
         $this->ktemplate->setCategoryIconset($iconset);
 
         // Get topic icons if they are enabled.

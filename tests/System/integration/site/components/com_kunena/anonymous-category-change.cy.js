@@ -73,4 +73,28 @@ describe('Kunena anonymous: the box of a new topic when the category is changed'
     cy.get('#kanonymous-section h2').should('be.visible');
     cy.get('#kanonymous').should('be.visible').and('be.checked');
   });
+
+  // The box was the one of the category of the address: hidden and not ticked, so the topic was sent again with the name of the user.
+  it('keeps the box ticked when the topic is refused', () => {
+    cy.doFrontendLogin(user.name, user.password, false);
+    cy.visit(`${base}&view=topic&layout=create&catid=${ids.first}`);
+    cy.task('queryDB', `UPDATE #__kunena_categories SET allowAnonymous = 0 WHERE id = ${ids.first}`);
+    cy.reload();
+    cy.get('#kanonymous-section').should('not.be.visible');
+    cy.get('#postcatid').then(($select) => {
+      $select.val(String(ids.allows));
+      $select[0].dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    cy.get('#kanonymous').check();
+    cy.get('#subject').type(`Cypress refused ${stamp}`);
+    // Without a text, and without the checks of the browser: the server refuses it.
+    cy.get('#postform').then(($form) => {
+      $form[0].dataset.sent = '1';
+      HTMLFormElement.prototype.submit.call($form[0]);
+    });
+    cy.get('#postform:not([data-sent])').should('exist');
+    cy.get('#subject').should('have.value', `Cypress refused ${stamp}`);
+    cy.get('#postcatid').should('have.value', String(ids.allows));
+    cy.get('#kanonymous').should('be.visible').and('be.checked');
+  });
 });

@@ -78,7 +78,7 @@ class WidgetAnnouncementDisplay extends KunenaControllerDisplay
     }
 
     /**
-     * The announcement: the same for all the users of a kind, on the pages which show it (view and layout).
+     * The announcement: the same for all the users of a kind and a time zone, on the pages which show it (view and layout).
      *
      * @return  array|null
      *
@@ -90,6 +90,8 @@ class WidgetAnnouncementDisplay extends KunenaControllerDisplay
             'user'   => KunenaLayoutCache::userType(KunenaUserHelper::getMyself()),
             'view'   => $this->input->getWord('view', 'default'),
             'layout' => $this->input->getWord('layout', 'default'),
+            // Its date is in the time zone of the user: another user got the date of the one who opened the page first.
+            'zone' => (string) ($this->app->getIdentity()?->getParam('timezone') ?: $this->app->get('offset', 'UTC')),
         ];
     }
 }

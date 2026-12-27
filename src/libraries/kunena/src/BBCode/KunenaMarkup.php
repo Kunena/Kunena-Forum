@@ -775,11 +775,13 @@ final class KunenaMarkup
      */
     private function tableCells(string $row, string $tag): string
     {
-        $cells = explode('|', trim(trim($row), '|'));
+        // One line at each side is the border: with all of them an empty first cell was lost, and the values stood one column too far to the
+        // left. A line with a backslash belongs to the text of its cell.
+        $cells = preg_split('/(?<!\\\\)\|/', self::replace('/^\||(?<!\\\\)\|$/D', '', trim($row))) ?: [$row];
         $out   = '';
 
         foreach ($cells as $cell) {
-            $out .= '[' . $tag . ']' . $this->inline(trim($cell)) . '[/' . $tag . ']';
+            $out .= '[' . $tag . ']' . $this->inline(str_replace('\\|', '|', trim($cell))) . '[/' . $tag . ']';
         }
 
         return $out;

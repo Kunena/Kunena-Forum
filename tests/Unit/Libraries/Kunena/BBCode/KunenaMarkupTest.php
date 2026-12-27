@@ -334,6 +334,21 @@ class KunenaMarkupTest extends UnitTestCase
     }
 
     /**
+     * The values of a table stay in their column: with an empty first cell in the header, and with a "\|" in the text of a cell.
+     */
+    public function testTheCellsOfATable(): void
+    {
+        $this->assertSame(
+            "[table][tr][th][/th][th]Jan[/th][th]Feb[/th][/tr]\n[tr][td]Tom[/td][td]1[/td][td]2[/td][/tr][/table]",
+            KunenaMarkup::toBBCode("||Jan|Feb|\n|---|---|---|\n|Tom|1|2|", true, false)
+        );
+        $this->assertSame(
+            "[table][tr][th]a | x[/th][th]b[/th][/tr]\n[tr][td][font=monospace]c|d[/font][/td][td]e[/td][/tr][/table]",
+            KunenaMarkup::toBBCode("| a \\| x | b |\n|---|---|\n| `c\\|d` | e |", true, false)
+        );
+    }
+
+    /**
      * A quote inside an item of a list, a heading or a cell stays in it: its end got a line of its own, and the rest of the item was text.
      */
     public function testAQuoteInOneLineOfAListOrATable(): void

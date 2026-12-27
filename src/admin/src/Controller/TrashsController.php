@@ -176,9 +176,13 @@ class TrashsController extends AdminController
                     // The first message of a topic in the trash restores the topic with its replies, as the restore of the topic:
                     // published alone it made the topic with this message as its only post, and the replies stayed deleted.
                     if ((int) $topic->hold >= KunenaForum::DELETED) {
-                        $topic->publish(KunenaForum::PUBLISHED);
+                        if (!$topic->publish(KunenaForum::PUBLISHED)) {
+                            throw new Exception(Text::_('JERROR_AN_ERROR_HAS_OCCURRED'));
+                        }
                     } else {
-                        $target->publish();
+                        if (!$target->publish()) {
+                            throw new Exception(Text::_('JERROR_AN_ERROR_HAS_OCCURRED'));
+                        }
                     }
                 } catch (Exception $e) {
                     $this->app->enqueueMessage($e->getMessage(), 'error');
@@ -208,7 +212,9 @@ class TrashsController extends AdminController
                 }
 
                 try {
-                    $target->publish($status);
+                    if (!$target->publish($status)) {
+                        throw new Exception(Text::_('JERROR_AN_ERROR_HAS_OCCURRED'));
+                    }
                 } catch (Exception $e) {
                     $this->app->enqueueMessage($e->getMessage(), 'error');
 

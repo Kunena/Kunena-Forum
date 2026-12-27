@@ -217,7 +217,10 @@ class TopicsController extends KunenaController
             foreach ($topics as $topic) {
                 try {
                     $topic->tryAuthorise('delete');
-                    $topic->publish(KunenaForum::TOPIC_DELETED);
+                    if (!$topic->publish(KunenaForum::TOPIC_DELETED)) {
+                        throw new Exception(Text::_('JERROR_AN_ERROR_HAS_OCCURRED'));
+                    }
+
                     $done[] = $topic;
 
                     $message = Text::_('COM_KUNENA_BULKMSG_DELETED');
@@ -284,7 +287,10 @@ class TopicsController extends KunenaController
 
                 try {
                     $topic->tryAuthorise('undelete');
-                    $topic->publish(KunenaForum::PUBLISHED);
+                    if (!$topic->publish(KunenaForum::PUBLISHED)) {
+                        throw new Exception(Text::_('JERROR_AN_ERROR_HAS_OCCURRED'));
+                    }
+
                     $done[] = $topic;
 
                     $message = Text::_('COM_KUNENA_POST_SUCCESS_UNDELETE');
@@ -352,7 +358,10 @@ class TopicsController extends KunenaController
                         continue;
                     }
 
-                    $topic->publish(KunenaForum::PUBLISHED);
+                    if (!$topic->publish(KunenaForum::PUBLISHED)) {
+                        throw new Exception(Text::_('JERROR_AN_ERROR_HAS_OCCURRED'));
+                    }
+
                     $done[] = $topic;
 
                     $message = Text::_('COM_KUNENA_MODERATE_APPROVE_SUCCESS');
@@ -738,7 +747,10 @@ class TopicsController extends KunenaController
                         continue;
                     }
 
-                    $message->publish(KunenaForum::PUBLISHED);
+                    if (!$message->publish(KunenaForum::PUBLISHED)) {
+                        throw new Exception(Text::_('JERROR_AN_ERROR_HAS_OCCURRED'));
+                    }
+
                     $this->logPost(KunenaLog::LOG_POST_APPROVE, $message);
 
                     // The subscribers are told about a message once, as in the approval of one message: a reply which an edit sent
@@ -797,7 +809,10 @@ class TopicsController extends KunenaController
             foreach ($messages as $message) {
                 try {
                     $message->tryAuthorise('delete');
-                    $message->publish(KunenaForum::DELETED);
+                    if (!$message->publish(KunenaForum::DELETED)) {
+                        throw new Exception(Text::_('JERROR_AN_ERROR_HAS_OCCURRED'));
+                    }
+
                     $this->logPost(KunenaLog::LOG_POST_DELETE, $message);
 
                     $success++;
@@ -858,7 +873,10 @@ class TopicsController extends KunenaController
                         continue;
                     }
 
-                    $message->publish(KunenaForum::PUBLISHED);
+                    if (!$message->publish(KunenaForum::PUBLISHED)) {
+                        throw new Exception(Text::_('JERROR_AN_ERROR_HAS_OCCURRED'));
+                    }
+
                     $this->logPost(KunenaLog::LOG_POST_UNDELETE, $message);
 
                     $success++;
@@ -913,7 +931,9 @@ class TopicsController extends KunenaController
                     $message->tryAuthorise('permdelete');
 
                     // The topic counts its files again without the ones of the message (KunenaTopic::update()).
-                    $message->delete();
+                    if (!$message->delete()) {
+                        throw new Exception(Text::_('JERROR_AN_ERROR_HAS_OCCURRED'));
+                    }
 
                     $this->logPost(KunenaLog::LOG_POST_DESTROY, $message);
 

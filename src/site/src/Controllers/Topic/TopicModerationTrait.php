@@ -588,7 +588,9 @@ trait TopicModerationTrait
         }
 
         try {
-            $target->publish($hold);
+            if (!$target->publish($hold)) {
+                throw new Exception(Text::_('JERROR_AN_ERROR_HAS_OCCURRED'));
+            }
 
             if ($this->config->logModeration) {
                 KunenaLog::log(
@@ -675,7 +677,9 @@ trait TopicModerationTrait
         }
 
         try {
-            $target->publish(KunenaForum::PUBLISHED);
+            if (!$target->publish(KunenaForum::PUBLISHED)) {
+                throw new Exception(Text::_('JERROR_AN_ERROR_HAS_OCCURRED'));
+            }
 
             if ($this->config->logModeration) {
                 KunenaLog::log(
@@ -733,7 +737,9 @@ trait TopicModerationTrait
         }
 
         try {
-            $target->delete();
+            if (!$target->delete()) {
+                throw new Exception(Text::_('JERROR_AN_ERROR_HAS_OCCURRED'));
+            }
 
             if ($this->config->logModeration) {
                 KunenaLog::log(
@@ -756,9 +762,8 @@ trait TopicModerationTrait
             $this->app->enqueueMessage($e->getMessage(), 'error');
         }
 
-        if (isset($url)) {
-            $this->setRedirect($url);
-        }
+        // Not deleted: back to the page, which was left empty.
+        isset($url) ? $this->setRedirect($url) : $this->setRedirectBack();
     }
 
     /**
@@ -827,7 +832,9 @@ trait TopicModerationTrait
         }
 
         try {
-            $target->publish(KunenaForum::PUBLISHED);
+            if (!$target->publish(KunenaForum::PUBLISHED)) {
+                throw new Exception(Text::_('JERROR_AN_ERROR_HAS_OCCURRED'));
+            }
         } catch (Exception $e) {
             $this->app->enqueueMessage($e->getMessage(), 'error');
             $this->setRedirect($target->getUrl($this->return, false));

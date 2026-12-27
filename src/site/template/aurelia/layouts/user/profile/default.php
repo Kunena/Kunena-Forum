@@ -56,15 +56,12 @@ $medals   = $activity?->getUserMedals((int) $user->userid);
         ?>
         <li>
             <?php echo $user->getLink($avatar, null, '', '', null, 0, $this->config->avatarEdit); ?>
-            <?php
-            if (isset($this->topic_starter) && $this->topic_starter) :
-                ?>
-                <span class="d-none d-lg-block topic-starter"><?php echo Text::_('COM_KUNENA_TOPIC_AUTHOR') ?></span>
-            <?php endif;
-            ?>
-            <?php /*if (!$this->topic_starter && $user->isModerator()) : */ ?><!--
-            <span class="topic-moderator"><?php /*echo Text::_('COM_KUNENA_MODERATOR') */ ?></span>
-        --><?php /*endif;*/ ?>
+        </li>
+    <?php endif; ?>
+    <?php // Also without an avatar (the forum may have none): the mark was part of it. ?>
+    <?php if (!empty($this->topic_starter)) : ?>
+        <li>
+            <span class="d-none d-lg-block topic-starter"><?php echo Text::_('COM_KUNENA_TOPIC_AUTHOR') ?></span>
         </li>
     <?php endif; ?>
 

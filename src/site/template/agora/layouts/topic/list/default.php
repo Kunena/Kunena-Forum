@@ -76,7 +76,6 @@ $ids = [
     'sel'         => $this->uniqueId('sel'),
 ];
 
-
 // Another period is a new list, which begins with its first page: the address of a later page has the start in it.
 $firstPage = clone Uri::getInstance();
 $firstPage->delVar('start');

@@ -1,0 +1,39 @@
+<?php
+
+/**
+ * Kunena Component
+ *
+ * @package         Kunena.Tests
+ *
+ * @copyright       Copyright (C) 2008 - @currentyear@ Kunena Team. All rights reserved.
+ * @license         https://www.gnu.org/copyleft/gpl.html GNU/GPL
+ * @link            https://www.kunena.org
+ **/
+
+namespace Kunena\Tests\Unit\Component\Site\Template;
+
+use Kunena\Tests\Unit\Support\Files;
+use Kunena\Tests\Unit\UnitTestCase;
+
+/**
+ * The mark "Topic Author" beside a post does not need an avatar: it was gone on a forum without avatars. (The layout needs a whole site: its
+ * code is read.)
+ */
+class TopicAuthorWithoutAvatarTest extends UnitTestCase
+{
+    public function testTheMarkIsNotInTheConditionOfTheAvatar(): void
+    {
+        foreach (['default', 'horizontal'] as $layout) {
+            $code   = Files::read('src/site/template/aurelia/layouts/user/profile/' . $layout . '.php');
+            $avatar = strpos($code, 'if ($avatar) :');
+            $mark   = strpos($code, 'topic-starter');
+
+            $this->assertNotFalse($avatar, $layout);
+            $this->assertNotFalse($mark, $layout);
+
+            // The condition of the avatar has ended before the mark: as many ends as beginnings between them, but the one of the mark.
+            $between = substr($code, $avatar, $mark - $avatar);
+            $this->assertSame(preg_match_all('/\bif \(/', $between) - 1, preg_match_all('/\bendif;/', $between), $layout);
+        }
+    }
+}

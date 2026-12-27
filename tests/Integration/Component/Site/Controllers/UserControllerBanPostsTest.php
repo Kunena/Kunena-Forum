@@ -59,4 +59,17 @@ class UserControllerBanPostsTest extends ControllerTestCase
         $this->assertContains(['COM_KUNENA_LIB_TABLE_MESSAGES_ERROR_NO_MESSAGE', 'error'], $this->messages);
         $this->assertNotContains('COM_KUNENA_MODERATE_DELETED_BAD_MESSAGES', array_column($this->messages, 0));
     }
+
+    /**
+     * An end in the past (the wrong year) banned nobody, but the posts were deleted.
+     */
+    public function testABanWithAnEndInThePastIsRefusedAndDeletesNothing(): void
+    {
+        \defined('KPATH_SITE') || \define('KPATH_SITE', \dirname(__DIR__, 5) . '/src/site');
+        $this->runTask('ban', self::ADMIN, ['userid' => self::SPAMMER, 'expiration' => '2020-01-01 00:00:00', 'bandelposts' => '1'], 'post', 'site');
+
+        $this->assertSame([1 => 0, 2 => 0], $this->column('#__kunena_messages', 'hold'), json_encode($this->messages));
+        $this->assertSame([], $this->fetchAll('SELECT id FROM #__kunena_users_banned'));
+        $this->assertContains('error', array_column($this->messages, 1));
+    }
 }

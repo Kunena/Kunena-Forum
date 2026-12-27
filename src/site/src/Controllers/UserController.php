@@ -1016,6 +1016,14 @@ class UserController extends KunenaController
 
         try {
             if (!$ban->id) {
+                // An end in the past is a mistake (the wrong year): the ban had ended when it was saved, the user was not banned, but his posts
+                // and his profile were deleted.
+                if ($expiration !== '' && $expiration !== '0000-00-00 00:00:00' && Factory::getDate($expiration)->toUnix() <= time()) {
+                    KunenaFactory::loadLanguage('com_kunena.templates');
+
+                    throw new Exception(Text::sprintf('JLIB_FORM_VALIDATE_FIELD_INVALID', Text::_('COM_KUNENA_BAN_EXPIRETIME')));
+                }
+
                 $ban->ban($user->userid, $ip, $banlevel, $expiration, $reason_private, $reason_public, $comment);
                 $success = $ban->save();
 

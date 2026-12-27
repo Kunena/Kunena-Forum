@@ -666,6 +666,25 @@ class KunenaTopic extends KunenaDatabaseObject
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_LIB_TOPIC_AUTHORISE_FAILED_NO_POLL'), 404);
         }
 
+        // The poll belongs to the first post: while that waits for its approval (after an edit) in a topic which stays public, only its
+        // author and the moderators see the poll, which nobody has looked at.
+        if ((int) $this->hold === KunenaForum::PUBLISHED && !$user->isModerator($this->getCategory())) {
+            $first = $this->_db->setQuery(
+                $this->_db->createQuery()
+                    ->select($this->_db->quoteName(['hold', 'userid']))
+                    ->from($this->_db->quoteName('#__kunena_messages'))
+                    ->where($this->_db->quoteName('thread') . ' = ' . (int) $this->id)
+                    ->where($this->_db->quoteName('hold') . ' < ' . KunenaForum::DELETED)
+                    ->order($this->_db->quoteName('time') . ', ' . $this->_db->quoteName('id')),
+                0,
+                1
+            )->loadObject();
+
+            if ($first && (int) $first->hold === KunenaForum::UNAPPROVED && (!$user->exists() || (int) $first->userid !== (int) $user->userid)) {
+                return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_LIB_TOPIC_AUTHORISE_FAILED_NO_POLL'), 404);
+            }
+        }
+
         return null;
     }
 

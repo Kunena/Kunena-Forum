@@ -13,7 +13,9 @@
 namespace Kunena\Tests\Integration\Component\Site\Controllers;
 
 use Joomla\Registry\Registry;
+use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
+use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Forum\Site\Controllers\TopicController;
 use Kunena\Tests\Integration\Component\ControllerTestCase;
 
@@ -105,5 +107,25 @@ class TopicControllerPollOfReviewTest extends ControllerTestCase
         $this->runTask('edit', 43, ['mesid' => 2, 'subject' => 'Topic', 'message' => 'Changed text', 'poll_title' => 'Which?', 'polloptionsID' => ['new1' => 'One']], 'post', 'site');
 
         $this->assertSame([], $this->fetchAll('SELECT id FROM #__kunena_polls'));
+    }
+
+    /**
+     * The poll is public with its post: a topic with a reply stays public while its first post waits, and showed the new poll to everybody.
+     */
+    public function testThePollOfAWaitingFirstPostIsForItsAuthorOnly(): void
+    {
+        $this->assertSame(['Which?'], $this->edit('review = 1', []), json_encode($this->messages));
+
+        $sees = function (int $userid): bool {
+            // The topic remembers what a user may do.
+            $this->replace(KunenaTopicHelper::class, '_instances', []);
+
+            return KunenaTopicHelper::get(1)->isAuthorised('poll.read', KunenaUserHelper::get($userid));
+        };
+
+        $this->assertSame([true, false], [$sees(self::AUTHOR), $sees(43)]);
+
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_messages SET hold = 0')->execute();
+        $this->assertTrue($sees(43), 'The post is approved.');
     }
 }

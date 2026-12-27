@@ -21,6 +21,7 @@ defined('_JEXEC') or die();
 
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Session\Session;
+use Kunena\Forum\Libraries\Access\KunenaAccess;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageQuotes;
@@ -298,7 +299,7 @@ if ($this->topic->locked) {
         <?php
         // No card for a category without moderators (the layout is then empty, or only has the comments of the debug mode).
         $moderators = $this->config->topicShowModerators
-            ? (string) $this->subLayout('Category/Moderators')->set('moderators', $this->category->getModerators(false))
+            ? (string) $this->subLayout('Category/Moderators')->set('moderators', KunenaAccess::withoutBanned($this->category->getModerators(false)))
             : '';
         ?>
         <?php if (trim((string) preg_replace('/<!--.*?-->/s', '', $moderators)) !== '') : ?>

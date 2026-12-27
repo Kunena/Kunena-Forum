@@ -21,6 +21,7 @@ defined('_JEXEC') or die();
 
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Session\Session;
+use Kunena\Forum\Libraries\Access\KunenaAccess;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageQuotes;
@@ -285,7 +286,7 @@ if ($this->topic->locked) {
     } ?>
     <div class="clearfix"></div>
 <?php if ($this->config->topicShowModerators) : ?>
-    <div class="float-end"><?php echo $this->subLayout('Category/Moderators')->set('moderators', $this->category->getModerators(false)); ?></div>
+    <div class="float-end"><?php echo $this->subLayout('Category/Moderators')->set('moderators', KunenaAccess::withoutBanned($this->category->getModerators(false))); ?></div>
 <?php endif; ?>
     </div>
 

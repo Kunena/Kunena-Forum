@@ -76,11 +76,16 @@ $userId    = $user->id;
                                     <input type="radio" aria-label="<?php echo $this->escape($row->name); ?>" id="cb<?php echo $i; ?>" name="cid[]" value="<?php echo $this->escape($row->directory); ?>" data-kunena-checked />
                                 </td>
                                 <th>
-                                    <?php $img_path = Uri::root(true) . '/components/com_kunena/template/' . $row->directory . '/assets/images/template_thumbnail.png'; ?>
-                                    <span class="editlinktip hasTip" title="<?php echo $this->escape($row->name . '::<img loading=lazy border="1" src="' . $this->escape($img_path) . '" name="imagelib" alt="' . Text::_('COM_KUNENA_A_TEMPLATE_MANAGER_NO_PREVIEW') . '" width="200" height="145" />'); ?>">
-                                        <a href="<?php echo Route::_('index.php?option=com_kunena&view=template&layout=edit&name=' . $this->escape($row->directory)); ?>" title="<?php echo $this->escape($row->name); ?>">
-                                            <?php echo $this->escape($row->name); ?></a>
-                                    </span>
+                                    <?php // The picture of the template is shown at its link. It was in a title, which shows the code of the image.
+                                    $picture = '/components/com_kunena/template/' . $row->directory . '/assets/images/template_thumbnail.png';
+                                    $tip     = is_file(JPATH_SITE . $picture) ? 'kunena-template-tip' . $i : ''; ?>
+                                    <a href="<?php echo Route::_('index.php?option=com_kunena&view=template&layout=edit&name=' . $this->escape($row->directory)); ?>"<?php echo $tip !== '' ? ' aria-describedby="' . $tip . '"' : ''; ?>>
+                                        <?php echo $this->escape($row->name); ?></a>
+                                    <?php if ($tip !== '') : ?>
+                                        <div role="tooltip" id="<?php echo $tip; ?>">
+                                            <img loading="lazy" src="<?php echo $this->escape(Uri::root(true) . $picture); ?>" alt="<?php echo $this->escape($row->name); ?>" width="200" height="145">
+                                        </div>
+                                    <?php endif; ?>
                                 </th>
                                 <td class="text-center tbody-icon">
                                     <?php // The default is chosen by choosing another one: there is no task to unset it (its star sent a task which the

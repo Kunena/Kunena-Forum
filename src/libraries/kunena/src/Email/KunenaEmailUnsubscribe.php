@@ -18,6 +18,7 @@ namespace Kunena\Forum\Libraries\Email;
 use Exception;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Uri\Uri;
+use Joomla\Input\Input;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\User\KunenaUserFollow;
@@ -107,6 +108,39 @@ abstract class KunenaEmailUnsubscribe
         $secret = (string) Factory::getApplication()->get('secret');
 
         return hash_hmac('sha256', "kunena-unsubscribe|{$type}|{$id}|{$userid}", $secret);
+    }
+
+    /**
+     * Is the request a link of a notification e-mail, with its right signature: the page which asks to confirm, or the task? The
+     * recipient of the e-mail opens it without a menu item of the forum and without a login.
+     *
+     * @param   Input  $input  The request.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    public static function isLink(Input $input): bool
+    {
+        // "func" would show the page of another view.
+        if ($input->getWord('view') !== 'topic' || $input->get('func', null, 'raw') !== null) {
+            return false;
+        }
+
+        $task = $input->get('task', '', 'raw') ?: 'display';
+
+        if ($task !== 'unsubscribemail' && ($task !== 'display' || $input->getWord('layout') !== 'unsubscribe')) {
+            return false;
+        }
+
+        // A list in the request (id[]=1) is no value.
+        $values = array_map(static fn ($name) => $input->get($name, '', 'raw'), ['type', 'id', 'uid', 'sig']);
+
+        if (\in_array(false, array_map('is_scalar', $values), true)) {
+            return false;
+        }
+
+        return self::verify((string) $values[0], (int) $values[1], (int) $values[2], (string) $values[3]);
     }
 
     /**

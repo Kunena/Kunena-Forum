@@ -23,6 +23,7 @@ use Joomla\Event\DispatcherInterface;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Controller\KunenaController;
 use Kunena\Forum\Libraries\Controller\KunenaControllerApplication;
+use Kunena\Forum\Libraries\Email\KunenaEmailUnsubscribe;
 use Kunena\Forum\Libraries\Error\KunenaError;
 use Kunena\Forum\Libraries\Event\KunenaAfterRenderEvent;
 use Kunena\Forum\Libraries\Event\KunenaBeforeRenderEvent;
@@ -277,7 +278,8 @@ class Dispatcher extends ComponentDispatcher
     protected function checkAccess()
     {
         // Prevent direct access to the component if the option has been disabled.
-        if (!KunenaConfig::getInstance()->accessComponent) {
+        // Not for the links to unsubscribe in the e-mails: they have no menu item, so every one of them ended in a 404.
+        if (!KunenaConfig::getInstance()->accessComponent && !KunenaEmailUnsubscribe::isLink(Factory::getApplication()->getInput())) {
             $active = Factory::getApplication()->getMenu()->getActive();
 
             if (!$active) {

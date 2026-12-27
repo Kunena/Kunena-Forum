@@ -955,6 +955,34 @@ abstract class KunenaTopicHelper
             $topics = [];
         }
 
+        // A topic without a message in its own state takes the state of its messages, as KunenaTopic::recount() does: a shown topic whose messages
+        // are all in the trash was marked empty below, and was in no list and not in the trash either. A deleted topic with replies which only
+        // wait for approval stays deleted (see below).
+        $subQuery = $db->createQuery()
+            ->select([$db->quoteName('m.thread'), 'MIN(' . $db->quoteName('m.hold') . ') AS ' . $db->quoteName('hold')])
+            ->from($db->quoteName('#__kunena_messages', 'm'))
+            ->group($db->quoteName('m.thread'));
+
+        if ($threads) {
+            $subQuery->where($threads);
+        }
+
+        $query = $db->createQuery()
+            ->update($db->quoteName('#__kunena_topics', 'tt'))
+            ->join('INNER', '(' . $subQuery . ') AS ' . $db->quoteName('c') . ' ON ' . $db->quoteName('tt.id') . ' = ' . $db->quoteName('c.thread'))
+            ->leftJoin($db->quoteName('#__kunena_messages', 'o') . ' ON ' . $db->quoteName('o.thread') . ' = ' . $db->quoteName('tt.id') . ' AND ' . $db->quoteName('o.hold') . ' = ' . $db->quoteName('tt.hold'))
+            ->set($db->quoteName('tt.hold') . ' = ' . $db->quoteName('c.hold'))
+            ->where(array_merge([$db->quoteName('tt.moved_id') . ' = 0', $db->quoteName('o.id') . ' IS NULL', $db->quoteName('c.hold') . ' IN (2,3)'], $topics, $empty));
+        $db->setQuery($query);
+
+        try {
+            $db->execute();
+        } catch (ExecutionFailureException $e) {
+            KunenaError::displayDatabaseError($e);
+
+            return false;
+        }
+
         // Mark all empty topics as deleted
         $query = $db->createQuery();
         $query->update($db->quoteName('#__kunena_topics', 'tt'))

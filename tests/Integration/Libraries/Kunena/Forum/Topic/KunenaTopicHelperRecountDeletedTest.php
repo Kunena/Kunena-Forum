@@ -118,6 +118,24 @@ class KunenaTopicHelperRecountDeletedTest extends IntegrationTestCase implements
     }
 
     /**
+     * A shown topic whose messages are all in the trash goes to the trash too: it was marked empty (hold 4), and was nowhere to be found.
+     */
+    public function testAShownTopicWithDeletedMessagesOnlyGoesToTheTrash(): void
+    {
+        $this->insertRow('#__kunena_topics', ['id' => 8, 'category_id' => self::CATEGORY, 'subject' => 'Damaged', 'hold' => 0, 'posts' => 2]);
+
+        foreach ([80, 81] as $id) {
+            $this->insertRow('#__kunena_messages', ['id' => $id, 'thread' => 8, 'catid' => self::CATEGORY, 'subject' => 'Damaged', 'time' => 1000 + $id, 'hold' => 2, 'userid' => 42]);
+            $this->insertRow('#__kunena_messages_text', ['mesid' => $id, 'message' => 'Text']);
+        }
+
+        KunenaTopicHelper::recount(false, 1, 5000);
+
+        $this->assertSame([['hold' => 2, 'first_post_id' => 80]], $this->topic(8));
+        $this->assertSame([['hold' => 3, 'first_post_id' => 1]], $this->topic(self::TOPIC));
+    }
+
+    /**
      * The recount in parts reads the messages of its own topics only.
      */
     public function testAPartReadsTheMessagesOfItsTopicsOnly(): void

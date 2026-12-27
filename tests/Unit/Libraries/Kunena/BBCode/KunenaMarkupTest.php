@@ -413,4 +413,29 @@ class KunenaMarkupTest extends UnitTestCase
 
         $this->assertSame('[i]новый файл[/i], [b]да[/b] “[i]x[/i]”', KunenaMarkup::toBBCode('_новый файл_, __да__ “_x_”', true, false));
     }
+
+    /**
+     * A hidden block over several items of a list, or lines of a quote, is closed where its own end tag is: the end of the item or the
+     * quote came first, and the rest of the block was shown to everyone.
+     */
+    public function testAHiddenBlockKeepsItsEnd(): void
+    {
+        foreach (['hide', 'hidetext', 'confidential', 'private'] as $tag) {
+            $this->assertSame(
+                "[ul][li][$tag]a\n[ul][li]b\n[/li][/ul]\n[/$tag]\n[/li][li]c\n[/li][/ul]",
+                KunenaMarkup::toBBCode("- [$tag]a\n- b[/$tag]\n- c", true, false)
+            );
+            $this->assertStringContainsString("[/$tag]\nc[/quote]", KunenaMarkup::toBBCode("> [$tag]a\n> b[/$tag]\n> c\nd", true, false));
+        }
+    }
+
+    /**
+     * The brackets in the code of a line are text: `[hide]` hid the rest of the post, and `$row[0]` could lose its brackets.
+     */
+    public function testATagInTheCodeOfALineIsText(): void
+    {
+        $this->assertSame('Use [icode][hide][/icode] here', KunenaMarkup::toBBCode('Use `[hide]` here', true, false));
+        $this->assertSame('Use [icode]$row[0][/icode] here', KunenaMarkup::toBBCode('Use <code>$row[0]</code> here', false, true));
+        $this->assertSame('[icode][ /icode][/icode]', KunenaMarkup::toBBCode('`[/icode]`', true, false));
+    }
 }

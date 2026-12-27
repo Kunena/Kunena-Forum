@@ -174,6 +174,26 @@ final class KunenaMarkup
     }
 
     /**
+     * Code in a line. With a bracket in it the tag [icode], in which a tag is text: `$row[0]` lost its brackets, and `[hide]` hid the rest.
+     *
+     * @param   string  $code  The code.
+     *
+     * @return  string
+     *
+     * @since   Kunena 8.0
+     */
+    private function codeInLine(string $code): string
+    {
+        $code = $this->restore($code);
+
+        if (!str_contains($code, '[')) {
+            return $this->stash('[font=monospace]' . $code . '[/font]');
+        }
+
+        return $this->stash('[icode]' . str_ireplace('[/icode]', '[ /icode]', $code) . '[/icode]');
+    }
+
+    /**
      * The language of the code of a tag as <code class="language-php">.
      *
      * @param   string  $tag  The tag.
@@ -254,6 +274,15 @@ final class KunenaMarkup
         );
 
         if ($markdown) {
+            // A hidden block is read on its own: an item of a list, a quote or a cell in it closed what was around the block, and with it the block.
+            $text = self::blocks(
+                $text,
+                '~\[(hidetext|hide|confidential|private)\b~i',
+                ']',
+                '[/%s]',
+                fn (string $block, string $tag, string $inner): string
+                    => $this->stash($tag . $this->markdown($inner) . '[/' . strtolower(preg_replace('/\W.*/s', '', substr($tag, 1))) . ']')
+            );
             $text = $this->markdown($text);
         }
 
@@ -370,7 +399,7 @@ final class KunenaMarkup
             '~<(code)\b~i',
             '>',
             '</%s>',
-            fn (string $block, string $tag, string $code): string => $this->stash('[font=monospace]' . htmlspecialchars_decode(strip_tags($code), ENT_QUOTES) . '[/font]')
+            fn (string $block, string $tag, string $code): string => $this->codeInLine(htmlspecialchars_decode(strip_tags($code), ENT_QUOTES))
         );
 
         // An editor can store the characters of a tag as entities: they are the tag again before it is converted.
@@ -451,7 +480,7 @@ final class KunenaMarkup
     {
         // Code in a line, before the backslashes: in code they are text (a regular expression, a path of Windows lost them). One in front of the
         // mark makes it plain text.
-        $text = self::replace('/(?<!\\\\)`([^`\n]+)`/', fn (array $m): string => $this->stash('[font=monospace]' . $m[1] . '[/font]'), $text);
+        $text = self::replace('/(?<!\\\\)`([^`\n]+)`/', fn (array $m): string => $this->codeInLine($m[1]), $text);
 
         // A backslash makes the next character plain text.
         $text = self::replace('/\\\\([\\\\`*_{}\[\]()#+\-.!>|~])/', fn (array $m): string => $this->stash($m[1]), $text);

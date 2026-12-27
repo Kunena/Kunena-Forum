@@ -1077,6 +1077,15 @@ class KunenaBBCodeLibrary extends BBCodeLibrary // phpcs:ignore PSR1.Classes.Cla
             'class'    => 'inline',
             'allow_in' => ['listitem', 'block', 'columns', 'inline', 'link'],
         ],
+        // The code in a line of Markdown and HTML (KunenaMarkup): the tags in it are text.
+        'icode' => [
+            'mode'         => BBCode::BBCODE_MODE_SIMPLE,
+            'simple_start' => '<span style="font-family: monospace;">',
+            'simple_end'   => '</span>',
+            'class'        => 'inline',
+            'allow_in'     => ['listitem', 'block', 'columns', 'inline', 'link'],
+            'content'      => BBCode::BBCODE_VERBATIM,
+        ],
         // A name, a hex value, or rgb()/hsl() (the colours of CKEditor are hsl(0, 75%, 60%)): the tag of such a colour was left as
         // text. No quote and no ";" reach the style.
         'color' => [

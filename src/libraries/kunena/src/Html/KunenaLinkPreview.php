@@ -20,6 +20,7 @@ use Exception;
 use Joomla\CMS\Cache\Cache;
 use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Factory;
+use Joomla\CMS\String\PunycodeHelper;
 use Joomla\CMS\Uri\Uri;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Throwable;
@@ -139,7 +140,8 @@ abstract class KunenaLinkPreview
         }
 
         // Do not let the server read addresses of its own network: every address of the name (IPv4 and IPv6) must be public.
-        $host = trim($parts['host'], '[]');
+        $parts['host'] = self::asciiHost($parts['host']);
+        $host          = trim($parts['host'], '[]');
 
         if (filter_var($host, FILTER_VALIDATE_IP)) {
             $ips = [$host];
@@ -246,6 +248,30 @@ abstract class KunenaLinkPreview
         }
 
         return $body;
+    }
+
+    /**
+     * The name of a site as the DNS and the site know it: a name with other letters (münchen.de) is xn--mnchen-3ya.de there. It was looked
+     * up as it is written: such a site had no link card, and the tool "Broken links in posts" listed its pages as gone.
+     *
+     * @param   string  $host  The name in an address.
+     *
+     * @return  string
+     *
+     * @since   Kunena 8.0
+     */
+    protected static function asciiHost(string $host): string
+    {
+        if (!preg_match('/[^\x00-\x7F]/', $host)) {
+            return $host;
+        }
+
+        try {
+            return (string) PunycodeHelper::toPunycode($host);
+        } catch (Throwable) {
+            // No name of a site: it is not found.
+            return $host;
+        }
     }
 
     /**

@@ -161,7 +161,8 @@ abstract class KunenaBrokenLinks extends KunenaLinkPreview
             return self::NOT_READ;
         }
 
-        $host = trim($parts['host'], '[]');
+        $parts['host'] = self::asciiHost($parts['host']);
+        $host          = trim($parts['host'], '[]');
 
         if (filter_var($host, FILTER_VALIDATE_IP)) {
             $ips = [$host];

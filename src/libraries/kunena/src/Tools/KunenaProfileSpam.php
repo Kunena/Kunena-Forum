@@ -209,6 +209,7 @@ class KunenaProfileSpam
 
         $user = KunenaUserHelper::get($userid);
 
-        return $user->isAdmin() || $user->isModerator();
+        // Also a moderator of one category: isModerator() without a category is true for the global moderators only.
+        return $user->isAdmin() || $user->isModeratorAnywhere();
     }
 }

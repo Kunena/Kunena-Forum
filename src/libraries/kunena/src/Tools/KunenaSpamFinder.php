@@ -219,7 +219,8 @@ class KunenaSpamFinder
         foreach (array_unique(array_map('intval', array_column($rows, 'userid'))) as $userid) {
             $user = $userid > 0 ? KunenaUserHelper::get($userid) : null;
 
-            if ($user && ($user->isAdmin() || $user->isModerator())) {
+            // Also a moderator of one category: isModerator() without a category is true for the global moderators only.
+            if ($user && ($user->isAdmin() || $user->isModeratorAnywhere())) {
                 $staff[$userid] = true;
             }
         }

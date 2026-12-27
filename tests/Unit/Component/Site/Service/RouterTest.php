@@ -303,4 +303,19 @@ class RouterTest extends UnitTestCase
             }
         }
     }
+
+    /**
+     * An old link whose category is deleted, with an alias which begins with the name of a page: the number of the topic was read as the one
+     * of a category.
+     */
+    public function testAnOldAliasWhichBeginsWithTheNameOfAPageOpensTheTopic(): void
+    {
+        foreach (['user-guides', 'home-improvements', 'create-stuff'] as $alias) {
+            $vars = $this->parse([$alias, '12-topic']);
+
+            $this->assertSame(['topic', 12, null], [$vars['view'], $vars['id'] ?? null, $vars['catid'] ?? null], $alias);
+        }
+
+        $this->assertSame(62, $this->parse(['user', '62-name'])['userid'] ?? null);
+    }
 }

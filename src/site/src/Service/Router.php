@@ -695,10 +695,10 @@ class Router extends RouterView
 
             // The alias of a category which was deleted, before the number of a topic (forum/old-category/12-topic): the number was taken for
             // the one of a category, so an old link opened another page. The page of the topic redirects to its address of today.
-            // Not the name of a page (forum/user/62-name).
+            // Not the name of a page (forum/user/62-name), but an alias which only begins with one (forum/user-guides/12-topic).
             if (
                 $noAlias && !is_numeric($var) && empty($vars['catid'])
-                && !isset(KunenaRoute::$parsevars[$var]) && !isset(KunenaRoute::$views[$var]) && !isset(KunenaRoute::$layouts[$var])
+                && !isset(KunenaRoute::$parsevars[$var]) && ($value !== null || (!isset(KunenaRoute::$views[$var]) && !isset(KunenaRoute::$layouts[$var])))
                 && preg_match('/^\d+:/', (string) ($segments[0] ?? ''))
             ) {
                 $gone = true;

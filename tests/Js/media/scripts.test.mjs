@@ -160,6 +160,7 @@ test('localstorage: the button and the address clear what is of Kunena only', ()
 
 	button.byId('clear-kunena-storage-button').click();
 	assert.deepEqual(button.localStorage.values(), { other: '3' });
+	assert.equal(button.byId('clear-kunena-storage-button').textContent, 'COM_KUNENA_CLEARED', 'the user sees that it is done');
 	assert.deepEqual(address.localStorage.values(), { other: '3' });
 });
 

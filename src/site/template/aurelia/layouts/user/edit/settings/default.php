@@ -51,8 +51,7 @@ Text::script('COM_KUNENA_CLEARED');
         <tr>
             <td class="col-md-3"><?php echo Text::_('COM_KUNENA_USER_SETTINGS_CLEAR'); ?></td>
             <td>
-                <button id="clear-kunena-storage-button" type="button" class="btn btn-outline-primary border btn-small"
-                    data-loading-text="Loading..."><?php echo Text::_('COM_KUNENA_USER_SETTINGS_CLEAR'); ?></button>
+                <button id="clear-kunena-storage-button" type="button" class="btn btn-outline-primary border btn-small"><?php echo Text::_('COM_KUNENA_USER_SETTINGS_CLEAR'); ?></button>
             </td>
         </tr>
         <?php

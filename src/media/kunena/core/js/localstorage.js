@@ -27,6 +27,10 @@ document.addEventListener("DOMContentLoaded", function () {
     if (clearButton) {
         clearButton.addEventListener("click", function () {
             clearLocalStorageByPrefix("kunena-");
+
+            // Say that it is done: nothing on the page changed, the button seemed to do nothing.
+            clearButton.classList.add("btn-success");
+            clearButton.textContent = Joomla.Text._("COM_KUNENA_CLEARED");
         });
     }
 

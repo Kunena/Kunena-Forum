@@ -847,7 +847,8 @@ abstract class KunenaRoute
         KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
         self::$config = KunenaFactory::getConfig();
 
-        if (Factory::getApplication()->isClient('administrator') || Factory::getApplication()->isClient('cli')) {
+        // The application of the REST API has no menu either: a reply was saved, and then ended with an error, without its topic updated.
+        if (Factory::getApplication()->isClient('administrator') || Factory::getApplication()->isClient('cli') || Factory::getApplication()->isClient('api')) {
             self::$adminApp = true;
             KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
 

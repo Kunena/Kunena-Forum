@@ -298,8 +298,9 @@ trait TopicReaderTrait
             $this->app->enqueueMessage(Text::_('COM_KUNENA_THANKYOU_REMOVED_SUCCESS'), 'success');
 
             if ($this->config->logModeration) {
+                // A member who takes his own thank you back does not moderate: he was in the moderation log as a moderator.
                 KunenaLog::log(
-                    KunenaLog::TYPE_MODERATION,
+                    (int) $whose->userid === (int) $this->me->userid ? KunenaLog::TYPE_ACTION : KunenaLog::TYPE_MODERATION,
                     KunenaLog::LOG_POST_UNTHANKYOU,
                     // The user whose thank you was removed (a moderator removes the one of another user), not the author of the post.
                     ['mesid' => $message->id, 'userid' => (int) $whose->userid],

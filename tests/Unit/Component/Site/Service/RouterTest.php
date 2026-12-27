@@ -16,6 +16,7 @@ use Joomla\CMS\Factory;
 use Joomla\DI\Container;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
+use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Site\Service\Router;
 use Kunena\Tests\Unit\Support\EmptyDatabase;
 use Kunena\Tests\Unit\Support\Files;
@@ -286,5 +287,20 @@ class RouterTest extends UnitTestCase
         $this->assertSame(['topic', 5, 12, 45], [$vars['view'], $vars['catid'], $vars['id'], $vars['mesid']]);
         $vars = $this->router->segments(['welcome-mat', '12-title'], ['view' => '']);
         $this->assertSame(['topic', 2, 12], [$vars['view'], $vars['catid'], $vars['id']]);
+    }
+
+    /**
+     * The name of a page is no alias of a category which is gone: the address of a profile was the one of a topic.
+     */
+    public function testTheNumberBehindTheNameOfAPageIsNoTopic(): void
+    {
+        $vars = $this->router->segments(['user', '62-admin'], ['view' => '']);
+        $this->assertSame(['user', 62, null], [$vars['view'], $vars['userid'] ?? null, $vars['id'] ?? null]);
+
+        foreach (array_keys(KunenaRoute::$views) as $view) {
+            if ($view !== 'topic') {
+                $this->assertNotSame('topic', $this->router->segments([$view, '12-title'], ['view' => ''])['view'] === 'topic' && $view !== 'category' ? 'topic' : $view, $view);
+            }
+        }
     }
 }

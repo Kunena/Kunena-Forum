@@ -29,7 +29,18 @@ test('a link in a message ends before the signs of the sentence', () => {
 
 test('an answer leaves the new message which is not sent yet', () => {
 	assert.doesNotMatch(source('send'), /kinbox-body/);
-	assert.match(source('sendNew'), /kinbox-body'[^\n]*value = ''/);
+});
+
+test('a new message which is sent is emptied and the list is shown, also without the field for files', () => {
+	const fields = { 'kinbox-to': { value: 'a' }, 'kinbox-subject': { value: 'b' }, 'kinbox-body': { value: 'c' } };
+	const shown = [];
+	const names = ['document', 'send', 'recipientId', 'show', 'setFilter', 'load'];
+	const sendNew = new Function(...names, `${source('sendNew')}\nreturn sendNew;`)(
+		{ getElementById: (id) => fields[id] ?? null }, () => ({ then: (done) => done(true) }), () => 0, (view) => shown.push(view), (filter) => shown.push(filter), () => {},
+	);
+
+	sendNew(null);
+	assert.deepEqual([fields['kinbox-subject'].value, fields['kinbox-body'].value, shown], ['', '', ['list', 'sent']]);
 });
 
 test('a new entry leaves the list alone while messages are ticked', () => {

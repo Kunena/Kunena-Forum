@@ -568,7 +568,14 @@ $e = static fn (string $text): string => htmlspecialchars($text, ENT_QUOTES, 'UT
         send({to: document.getElementById('kinbox-to').value, toid: recipientId(), subject: document.getElementById('kinbox-subject').value, body: document.getElementById('kinbox-body').value}, document.getElementById('kinbox-files'), button).then(function (ok) {
             if (ok) {
                 // Only here: an answer emptied the new message which was not sent yet.
-                ['kinbox-subject', 'kinbox-body', 'kinbox-files'].forEach(function (id) { document.getElementById(id).value = ''; });
+                ['kinbox-subject', 'kinbox-body', 'kinbox-files'].forEach(function (id) {
+                    var input = document.getElementById(id);
+
+                    // No field for files when the attachments of the inbox are off.
+                    if (input) {
+                        input.value = '';
+                    }
+                });
                 show('list');
                 setFilter('sent');
                 load(false);

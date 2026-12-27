@@ -20,6 +20,7 @@ use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
 use Kunena\Forum\Libraries\Access\KunenaAccess;
 use Kunena\Forum\Libraries\Cache\KunenaCacheHelper;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessageReporters;
 use Kunena\Forum\Libraries\Forum\Message\Thankyou\KunenaMessageThankyouHelper;
 use Kunena\Forum\Libraries\Forum\Topic\Rate\KunenaRateHelper;
 use Kunena\Forum\Libraries\Forum\Topic\User\KunenaTopicUserHelper;
@@ -255,6 +256,10 @@ class KunenaUserMerge
                     ->where($db->quoteName($first) . ' = ' . $db->quoteName($second));
                 $db->setQuery($query)->execute();
             }
+
+            // The reports of the plugin Reports keep their reporters in a list: with both accounts in it one person counted as two, and held
+            // a post alone.
+            KunenaMessageReporters::merge($from, $into);
 
             // The reactions of the user on his own messages (one of the two reacted to a post of the other): nobody reacts to his own
             // post (KunenaMessageReactions::mayReact()), so neither the button nor the task could take them away, and they counted.

@@ -163,6 +163,28 @@ class KunenaUserMergeInboxTest extends IntegrationTestCase implements DBTestInte
     }
 
     /**
+     * The plugin Reports: the merged account stayed in the lists of the reporters, so the same person counted twice for the number of
+     * reporters which holds a post.
+     */
+    public function testTheReportsOfTheMergedAccountAreThoseOfTheOtherOne(): void
+    {
+        $sql = (string) file_get_contents(\dirname(__DIR__, 5) . '/src/plugins/plg_kunena_reports/sql/install.mysql.utf8.sql');
+        $db  = $this->getDBDriver();
+        $db->setQuery('DROP TABLE IF EXISTS #__kunena_reports')->execute();
+        $db->setQuery(rtrim(trim($sql), ';'))->execute();
+
+        try {
+            $db->setQuery("INSERT INTO #__kunena_reports (message_id, reporters) VALUES (1, '[101]'), (2, '[103,101,102]'), (3, '[1101,103]')")->execute();
+
+            KunenaUserMerge::merge(self::FROM, self::INTO);
+
+            $this->assertSame(['[102]', '[103,102]', '[1101,103]'], array_column($this->fetchAll('SELECT reporters FROM #__kunena_reports ORDER BY message_id'), 'reporters'));
+        } finally {
+            $db->setQuery('DROP TABLE IF EXISTS #__kunena_reports')->execute();
+        }
+    }
+
+    /**
      * Without the plugin there are no such tables, and the merge works as before.
      */
     public function testAForumWithoutThePluginIsMerged(): void

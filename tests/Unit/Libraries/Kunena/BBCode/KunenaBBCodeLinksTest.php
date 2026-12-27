@@ -368,6 +368,7 @@ class KunenaBBCodeLinksTest extends UnitTestCase
             'an address which is no image'   => ['[img]a.png[/img]', [], []],
             'a video which is not embedded'  => ['[video]https://203.0.113.5/a.avi?b="c&d=e[/video]', ['https://203.0.113.5/a.avi?b="c&d=e'], []],
             'a text in a video tag'          => ['[video]203.0.113.5[/video]', [], []],
+            'a tweet of another host'        => ['[tweet]https://203.0.113.5/a[/tweet]', ['https://203.0.113.5/a'], []],
             'a sound of another host'        => ['[soundcloud]https://203.0.113.5/a[/soundcloud]', ['https://203.0.113.5/a'], []],
         ];
     }
@@ -493,5 +494,27 @@ class KunenaBBCodeLinksTest extends UnitTestCase
         $parser->expects($this->never())->method('find');
 
         KunenaApiReply::checkLinks('https://203.0.113.5', self::SITE, false, null, $parser);
+    }
+
+    /**
+     * The address of a tweet in its tag, as it is copied from the browser: with "Trim long URLs" the automatic link shortened it before the
+     * tag read it, and the post had a broken link instead of the tweet.
+     */
+    #[DataProvider('tweets')]
+    public function testTheAddressOfATweetIsRead(array $options): void
+    {
+        $url = 'https://x.com/some_long_name_of_a_user/status/1234567890123456789';
+
+        self::page("[tweet]{$url}[/tweet]", $options, $html);
+
+        $this->assertStringContainsString('href="https://x.com/i/status/1234567890123456789"', $html);
+    }
+
+    public static function tweets(): array
+    {
+        return [
+            'the address as it is' => [[]],
+            'long links trimmed'   => [['trimLongUrls' => 1, 'trimLongUrlsFront' => 10, 'trimLongUrlsBack' => 5]],
+        ];
     }
 }

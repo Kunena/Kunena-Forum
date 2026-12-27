@@ -1538,12 +1538,13 @@ class KunenaBBCodeLibrary extends BBCodeLibrary // phpcs:ignore PSR1.Classes.Cla
             'plain_start'   => "\nTerminal:\n",
             'plain_end'     => "\n",
         ],
+        // The content as it was written: the address of a tweet was made a link first, with a shortened text without its number.
         'tweet' => [
             'mode'          => BBCode::BBCODE_MODE_LIBRARY,
             'method'        => 'DoTweet',
             'class'         => 'block',
             'allow_in'      => ['listitem', 'block', 'columns'],
-            'content'       => BBCode::BBCODE_REQUIRED,
+            'content'       => BBCode::BBCODE_VERBATIM,
             'plain_content' => [],
         ],
         'soundcloud' => [

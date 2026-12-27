@@ -117,6 +117,7 @@ class KunenaBBCodeLinks extends KunenaBBCode
                 break;
 
             case 'soundcloud':
+            case 'tweet':
             case 'video':
                 // An address which is not embedded is a link.
                 if (preg_match('/^<a href="([^"]*)"/', KunenaBBCodeLibrary::minimalLink($contents), $link)) {

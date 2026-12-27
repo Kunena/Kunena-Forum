@@ -1,0 +1,95 @@
+<?php
+
+/**
+ * Kunena Component
+ *
+ * @package         Kunena.Tests
+ *
+ * @copyright       Copyright (C) 2008 - @currentyear@ Kunena Team. All rights reserved.
+ * @license         https://www.gnu.org/copyleft/gpl.html GNU/GPL
+ * @link            https://www.kunena.org
+ **/
+
+namespace Kunena\Tests\Integration\Component\Site\Controllers;
+
+use Joomla\Registry\Registry;
+use Kunena\Forum\Libraries\Template\KunenaTemplate;
+use Kunena\Forum\Site\Controllers\TopicController;
+use Kunena\Tests\Integration\Component\ControllerTestCase;
+
+/**
+ * The poll which is sent with an edit of the first post is saved, also when the edit takes the post out of the topic (it waits for its
+ * approval again) or away from its author (made anonymous): the right to it was asked after the save.
+ */
+class TopicControllerPollOfReviewTest extends ControllerTestCase
+{
+    private const AUTHOR = 42;
+
+    protected array $settings = ['pubWrite' => 1, 'userEdit' => 1, 'userEditTime' => 0, 'floodProtection' => 0, 'pollEnabled' => 1];
+
+    protected function controller(): string
+    {
+        return TopicController::class;
+    }
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        \defined('KPATH_FRAMEWORK') || \define('KPATH_FRAMEWORK', \dirname(__DIR__, 5) . '/src/libraries/kunena');
+
+        $template         = $this->createStub(KunenaTemplate::class);
+        $template->params = new Registry(['disableEmoticons' => '1']);
+        $this->replace(KunenaTemplate::class, '_instances', ['agora' => $template]);
+    }
+
+    private function topic(): void
+    {
+        $this->user(self::AUTHOR);
+        $this->user(43);
+        $this->insertRow('#__kunena_topics', [
+            'id'            => 1, 'category_id' => self::CATEGORY, 'subject' => 'Topic', 'hold' => 0, 'posts' => 2, 'language' => '*',
+            'first_post_id' => 1, 'first_post_time' => 1000, 'first_post_userid' => self::AUTHOR, 'last_post_id' => 2, 'last_post_time' => 1100, 'last_post_userid' => 43,
+        ]);
+
+        foreach ([1 => self::AUTHOR, 2 => 43] as $id => $userid) {
+            $this->insertRow('#__kunena_messages', ['id' => $id, 'parent' => $id - 1, 'thread' => 1, 'catid' => self::CATEGORY, 'userid' => $userid, 'name' => "Name $userid", 'subject' => 'Topic', 'ip' => '', 'time' => 900 + 100 * $id, 'hold' => 0, 'notified' => 1]);
+            $this->insertRow('#__kunena_messages_text', ['mesid' => $id, 'message' => 'Message']);
+        }
+
+        $this->insertRow('#__kunena_user_topics', ['user_id' => self::AUTHOR, 'topic_id' => 1, 'category_id' => self::CATEGORY, 'posts' => 1, 'last_post_id' => 1, 'owner' => 1]);
+        $this->insertRow('#__kunena_user_topics', ['user_id' => 43, 'topic_id' => 1, 'category_id' => self::CATEGORY, 'posts' => 1, 'last_post_id' => 2, 'owner' => 0]);
+    }
+
+    /**
+     * The titles of the polls after the edit of a post.
+     */
+    private function edit(string $category, array $request): array
+    {
+        $this->topic();
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_categories SET allowPolls = 1, ' . $category . ' WHERE id = ' . self::CATEGORY)->execute();
+        $this->runTask('edit', self::AUTHOR, $request + ['mesid' => 1, 'subject' => 'Topic', 'message' => 'Changed text', 'poll_title' => 'Which?', 'polloptionsID' => ['new1' => 'One', 'new2' => 'Two']], 'post', 'site');
+
+        return array_column($this->fetchAll('SELECT p.title FROM #__kunena_polls AS p INNER JOIN #__kunena_topics AS t ON t.poll_id = p.id'), 'title');
+    }
+
+    public function testAFirstPostWhichWaitsForItsApprovalAgainKeepsThePoll(): void
+    {
+        $this->assertSame(['Which?'], $this->edit('review = 1', []), json_encode($this->messages));
+        $this->assertSame([1 => 1, 2 => 0], array_map('intval', $this->column('#__kunena_messages', 'hold')));
+    }
+
+    public function testAFirstPostWhichIsMadeAnonymousKeepsThePoll(): void
+    {
+        $this->assertSame(['Which?'], $this->edit('allowAnonymous = 1', ['anonymous' => 1]), json_encode($this->messages));
+    }
+
+    public function testAReplyHasNoPoll(): void
+    {
+        $this->topic();
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_categories SET allowPolls = 1 WHERE id = ' . self::CATEGORY)->execute();
+        $this->runTask('edit', 43, ['mesid' => 2, 'subject' => 'Topic', 'message' => 'Changed text', 'poll_title' => 'Which?', 'polloptionsID' => ['new1' => 'One']], 'post', 'site');
+
+        $this->assertSame([], $this->fetchAll('SELECT id FROM #__kunena_polls'));
+    }
+}

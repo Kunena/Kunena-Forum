@@ -1108,6 +1108,20 @@ class TopicController extends KunenaController
         $activity = KunenaFactory::getActivityIntegration();
         $activity->onBeforeEdit($message);
 
+        // Asked before the save: a first post which goes back to its approval (or is made anonymous by its author) is not the first post of the
+        // topic, or not of its author, afterwards. The changes of the poll and of the tags of the same form were lost.
+        $isFirstPost = (int) $topic->first_post_id === (int) $message->id;
+        $mayTag      = $this->me->userid == $topic->first_post_userid || $this->me->isModerator($topic->getCategory());
+        $pollRefusal = [];
+
+        foreach ($isFirstPost && $fields['poll_title'] !== null ? ['poll.create', 'poll.edit', 'poll.delete'] : [] as $action) {
+            try {
+                $topic->tryAuthorise($action);
+            } catch (Exception $e) {
+                $pollRefusal[$action] = $e;
+            }
+        }
+
         // Save message
         try {
             // A save which the database refused gives false (no exception): the page said the message was posted (or saved), and
@@ -1149,9 +1163,9 @@ class TopicController extends KunenaController
 
         // The tags of the topic are changed with its first message, by the author of the topic or a moderator.
         if (
-            KunenaTopicTags::isEnabled() && $topic->first_post_id == $message->id
+            KunenaTopicTags::isEnabled() && $isFirstPost
             && $this->app->getInput()->post->getInt('topic_tags_present', 0)
-            && ($this->me->userid == $topic->first_post_userid || $this->me->isModerator($topic->getCategory()))
+            && $mayTag
         ) {
             KunenaTopicTags::save((int) $topic->id, $this->app->getInput()->post->get('topic_tags', [], 'array'));
         }
@@ -1188,7 +1202,7 @@ class TopicController extends KunenaController
         // The poll of the topic is changed with its first post only. The edit form of a reply had the button of the poll too, with an
         // empty dialog: its OK button sent an empty title, which removed the poll of the topic, and a filled dialog replaced the poll
         // and its votes.
-        $poll_title = (int) $topic->first_post_id === (int) $message->id ? $fields['poll_title'] : null;
+        $poll_title = $isFirstPost ? $fields['poll_title'] : null;
 
         if ($poll_title !== null) {
             // Save changes into poll. Without the options whose text is empty: a poll whose options were all emptied was kept with
@@ -1212,7 +1226,7 @@ class TopicController extends KunenaController
                 if (!$topic->poll_id) {
                     // Create a new poll
                     try {
-                        $topic->tryAuthorise('poll.create');
+                        isset($pollRefusal['poll.create']) && throw $pollRefusal['poll.create'];
                         $poll->save();
                         $topic->poll_id = $poll->id;
                         $topic->save();
@@ -1223,7 +1237,7 @@ class TopicController extends KunenaController
                 } else {
                     // Edit existing poll, the right poll.edit also refuses a poll with votes when allowUserEditPoll is off
                     try {
-                        $topic->tryAuthorise('poll.edit');
+                        isset($pollRefusal['poll.edit']) && throw $pollRefusal['poll.edit'];
                         $poll->save();
                         $this->app->enqueueMessage(Text::_('COM_KUNENA_POLL_EDITED'), 'success');
                     } catch (KunenaExceptionAuthorise $e) {
@@ -1236,8 +1250,8 @@ class TopicController extends KunenaController
             } elseif ($poll->exists()) {
                 // Delete poll
                 try {
-                    $topic->tryAuthorise('poll.edit');
-                    $topic->tryAuthorise('poll.delete');
+                    isset($pollRefusal['poll.edit']) && throw $pollRefusal['poll.edit'];
+                    isset($pollRefusal['poll.delete']) && throw $pollRefusal['poll.delete'];
                     $poll->delete();
                     $this->app->enqueueMessage(Text::_('COM_KUNENA_POLL_DELETED'), 'success');
                 } catch (KunenaExceptionAuthorise $e) {

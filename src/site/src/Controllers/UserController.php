@@ -1426,7 +1426,8 @@ class UserController extends KunenaController
             return KunenaMailTemplate::send($templateId, KunenaUserHelper::getMailLanguage($user), $mail, $values['html'], $values['plain'], $values['unsafe'], (string) $user->email);
         }
 
-        $mail->setBody($mailBody);
+        // Without a text in the settings (their default) the mail says what its title says: a mail without a text is not sent at all.
+        $mail->setBody(trim((string) $mailBody) !== '' ? $mailBody : $mailTitle);
 
         return KunenaEmail::send($mail, [$user->email]);
     }

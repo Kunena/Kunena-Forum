@@ -1927,3 +1927,23 @@ button.kreaction:hover {
   top: 40px;
   left: 0;
 }
+
+/* A long word (the address of a page as the title) is broken where it does not fit, else the page scrolls sideways. */
+& {
+  overflow-wrap: break-word;
+}
+
+/* break-word does not make the column of a table or an item of a flex box narrower. */
+h1,
+h2,
+h3,
+.breadcrumb-item,
+.topictitle,
+.ktopic-category,
+.kmsg,
+.kmessage,
+.agora-search-result-category,
+#poll-results td,
+.statistics td {
+  overflow-wrap: anywhere;
+}

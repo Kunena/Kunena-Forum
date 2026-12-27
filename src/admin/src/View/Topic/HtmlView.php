@@ -156,9 +156,11 @@ class HtmlView extends BaseHtmlView
             }
         }
 
-        // The buttons which the template of the forum shows.
+        // The buttons which the template of the forum leaves out. When the forum has the other editor (SCEditor), the setting is the list of the
+        // buttons which it shows: this editor removed them, and had nearly no buttons.
         try {
-            $buttons = (string) KunenaTemplate::getInstance()->params->get('editorButtons', '');
+            $params  = KunenaTemplate::getInstance()->params;
+            $buttons = $params->get('editorType') === 'sceditor' ? '' : (string) $params->get('editorButtons', '');
         } catch (Throwable) {
             $buttons = '';
         }

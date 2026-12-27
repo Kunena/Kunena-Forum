@@ -1,0 +1,31 @@
+<?php
+
+/**
+ * Kunena Component
+ *
+ * @package         Kunena.Tests
+ *
+ * @copyright       Copyright (C) 2008 - @currentyear@ Kunena Team. All rights reserved.
+ * @license         https://www.gnu.org/copyleft/gpl.html GNU/GPL
+ * @link            https://www.kunena.org
+ **/
+
+namespace Kunena\Tests\Unit\Component\Administrator\View;
+
+use Kunena\Tests\Unit\Support\Files;
+use Kunena\Tests\Unit\UnitTestCase;
+
+/**
+ * The editor of the backend is CKEditor, whose setting "editorButtons" is the list of the buttons to leave out. With SCEditor on the forum it
+ * is the list of the buttons to show: the editor of the backend removed them all. (The view needs a whole site: its code is read.)
+ */
+class TopicEditorButtonsTest extends UnitTestCase
+{
+    public function testTheButtonsOfTheOtherEditorAreNotUsed(): void
+    {
+        $this->assertMatchesRegularExpression(
+            '/\$buttons = \$params->get\(\'editorType\'\) === \'sceditor\' \? \'\' : \(string\) \$params->get\(\'editorButtons\', \'\'\);/',
+            Files::read('src/admin/src/View/Topic/HtmlView.php')
+        );
+    }
+}

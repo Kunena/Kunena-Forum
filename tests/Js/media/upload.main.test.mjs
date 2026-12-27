@@ -200,6 +200,33 @@ test('Remove all leaves the files of a quoted message alone', async () => {
 	assert.equal(page.text, quote);
 });
 
+test('Remove all takes a file which is still on its way too', async () => {
+	const page = await form();
+	const [small, large] = page.choose('small.png', 'large.png');
+
+	page.done(small, 1, 'small.png');
+	await page.byId('remove-all').click();
+	assert.equal(page.byId('files').children.length, 0);
+	assert.equal(page.byId('form_submit_button').disabled, true, 'the form waits for the file, else it stays on the server');
+
+	page.done(large, 2, 'large.png');
+	await settle();
+	assert.deepEqual(page.names(), [], 'the message does not name the file');
+	assert.deepEqual(page.requests.map((request) => request.fields.files_id_delete), ['1', '2']);
+	assert.equal(page.byId('form_submit_button').disabled, false);
+});
+
+test('Remove all of a file whose upload then fails leaves an empty list and a form which can be sent', async () => {
+	const page = await form({ options: { 'com_kunena.kunena_upload_files_maxfiles': 1 } });
+	const [only] = page.choose('a.png');
+
+	await page.byId('remove-all').click();
+	page.uploader.fail('Network error', only);
+	assert.equal(page.byId('files').children.length, 0);
+	assert.equal(page.byId('form_submit_button').disabled, false);
+	assert.notEqual(page.choose('b.png'), false, 'the removed file does not count against the limit');
+});
+
 test('Remove all stops at the first file which the server does not remove', async () => {
 	const page = await form({ server: () => ({ refused: true }) });
 

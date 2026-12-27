@@ -443,8 +443,21 @@
 		return item;
 	};
 
+	// The items of the files which are on their way, and those of them which "Remove all" took off the list.
+	const uploading = new Set();
+	const removed = new WeakSet();
+
 	const removeAll = async (e) => {
 		e.preventDefault();
+
+		// A file which is still on its way has no id to remove yet: it is removed when it arrives. It was taken off the list only,
+		// and went out with the message, where the author no longer saw it.
+		uploading.forEach((item) => {
+			removed.add(item);
+			item.remove();
+			fileCount = Math.max(0, fileCount - 1);
+		});
+		uploading.clear();
 
 		show(byId('progress'), false);
 
@@ -772,6 +785,7 @@
 				const item = fileItem(file.name);
 
 				byId('files')?.append(item);
+				uploading.add(item);
 
 				return item;
 			},
@@ -790,6 +804,18 @@
 				const span = item.querySelector('span');
 
 				const last = finished();
+
+				uploading.delete(item);
+
+				if (removed.has(item)) {
+					setSubmit(last);
+
+					if (result.success === true) {
+						deleteAttachment(result.data.id).catch(reportRemovalFailure);
+					}
+
+					return;
+				}
 
 				if (result.success === true) {
 					setSubmit(last);
@@ -837,6 +863,14 @@
 				}
 			},
 			fail: (message, item) => {
+				uploading.delete(item);
+
+				if (removed.has(item)) {
+					setSubmit(finished());
+
+					return;
+				}
+
 				const error = document.createElement('span');
 
 				// No answer: the file is not on the server, so it is no file of the message either.

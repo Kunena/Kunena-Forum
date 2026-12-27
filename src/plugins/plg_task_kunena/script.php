@@ -37,6 +37,14 @@ class plgTaskKunenaInstallerScript extends InstallerScript // phpcs:ignore PSR1.
     protected $extension = 'plg_task_kunena';
 
     /**
+     * The version which is updated.
+     *
+     * @var    string
+     * @since  Kunena 8.0
+     */
+    protected string $previousVersion = '0';
+
+    /**
      * Function called before extension installation/update/removal procedure commences
      *
      * @param   string            $type    The type of change (install, update or discover_install, not uninstall)
@@ -50,6 +58,9 @@ class plgTaskKunenaInstallerScript extends InstallerScript // phpcs:ignore PSR1.
         if (!parent::preflight($type, $parent)) {
             return false;
         }
+
+        // Before the update writes the new one.
+        $this->previousVersion = $type === 'update' ? $this->installedVersion() : '0';
 
         // Delete kunena.php
         $this->deleteFiles[] = '/plugins/task/kunena/kunena.script.php';
@@ -71,14 +82,66 @@ class plgTaskKunenaInstallerScript extends InstallerScript // phpcs:ignore PSR1.
      */
     public function postflight($type, $parent)
     {
-        $this->enablePlugin('plg_task_kunena');
-        $this->addRemoveExpiredBansTask();
-        $this->addPurgeTrashTask();
-        $this->addMailsQueueTask();
-        $this->addCleanPendingAttachmentsTask();
-        $this->addUnsubscribeInactiveUsersTask();
-        $this->addPublishScheduledRepliesTask();
-        $this->addSendDigestsTask();
+        // Only when it is new, as its tasks: an administrator may have switched it off, or deleted a task ("Trash purge" deletes posts
+        // for good). Each update switched the plugin on and made the task again. An update makes the tasks which the installed version
+        // did not have.
+        if ($type !== 'update') {
+            $this->enablePlugin('plg_task_kunena');
+        }
+
+        $since = [
+            'addRemoveExpiredBansTask'        => '7.0.0',
+            'addPurgeTrashTask'               => '7.1.0',
+            'addMailsQueueTask'               => '7.1.0',
+            'addCleanPendingAttachmentsTask'  => '7.1.0',
+            'addUnsubscribeInactiveUsersTask' => '7.1.0',
+            // Of the pre-releases of 8.0.
+            'addPublishScheduledRepliesTask' => '8.0.0-rc2-dev',
+            'addSendDigestsTask'             => '8.0.0-rc2-dev',
+        ];
+
+        $this->addTasks(array_keys(array_filter(
+            $since,
+            fn (string $version): bool => $type !== 'update' || version_compare($this->previousVersion, $version, '<')
+        )));
+    }
+
+    /**
+     * Makes tasks which are not there.
+     *
+     * @param   string[]  $tasks  The methods which make them.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    protected function addTasks(array $tasks): void
+    {
+        foreach ($tasks as $task) {
+            $this->$task();
+        }
+    }
+
+    /**
+     * The version of the plugin which is installed.
+     *
+     * @return  string  "0" when it is not known (a git checkout has the placeholder of the version).
+     *
+     * @since   Kunena 8.0
+     */
+    private function installedVersion(): string
+    {
+        $db    = Factory::getContainer()->get('DatabaseDriver');
+        $query = $db->createQuery()
+            ->select($db->quoteName('manifest_cache'))
+            ->from($db->quoteName('#__extensions'))
+            ->where($db->quoteName('type') . ' = ' . $db->quote('plugin'))
+            ->where($db->quoteName('folder') . ' = ' . $db->quote('task'))
+            ->where($db->quoteName('element') . ' = ' . $db->quote('kunena'));
+        $manifest = json_decode((string) $db->setQuery($query)->loadResult(), true);
+        $version  = strtolower((string) ($manifest['version'] ?? ''));
+
+        return preg_match('/^\d/', $version) ? $version : '0';
     }
 
     /**

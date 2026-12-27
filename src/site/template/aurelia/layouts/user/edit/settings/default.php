@@ -48,12 +48,17 @@ Text::script('COM_KUNENA_CLEARED');
                 </td>
             </tr>
         <?php endforeach ?>
-        <tr>
-            <td class="col-md-3"><?php echo Text::_('COM_KUNENA_USER_SETTINGS_CLEAR'); ?></td>
-            <td>
-                <button id="clear-kunena-storage-button" type="button" class="btn btn-outline-primary border btn-small"><?php echo Text::_('COM_KUNENA_USER_SETTINGS_CLEAR'); ?></button>
-            </td>
-        </tr>
+        <?php
+        // Only when the template remembers something in the browser (its option loads the script of the button): without it there is
+        // nothing to clear, and the button did nothing.
+        if ($this->ktemplate->params->get('localstorage')) : ?>
+            <tr>
+                <td class="col-md-3"><?php echo Text::_('COM_KUNENA_USER_SETTINGS_CLEAR'); ?></td>
+                <td>
+                    <button id="clear-kunena-storage-button" type="button" class="btn btn-outline-primary border btn-small"><?php echo Text::_('COM_KUNENA_USER_SETTINGS_CLEAR'); ?></button>
+                </td>
+            </tr>
+        <?php endif; ?>
         <?php
         // The users whom the user ignores, with a link to stop ignoring them.
         if ($this->profile->isMyself() && KunenaUserIgnore::isEnabled()) :

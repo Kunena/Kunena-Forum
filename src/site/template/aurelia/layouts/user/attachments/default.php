@@ -87,6 +87,10 @@ $attachments = $this->attachments;
                 <?php else :
                         $i = $this->pagination->limitstart;
 
+                        // The boxes are numbered from 0 on every page: the script of Joomla clears the ticks of cb0, cb1... up to the
+                        // first one which is missing before the bin of one file, and else every ticked file was deleted with it.
+                        $box = 0;
+
                     foreach ($attachments as $attachment) :
                         $message = $attachment->getMessage();
                         $canDelete = $attachment->isAuthorised('delete');
@@ -112,7 +116,7 @@ $attachments = $this->attachments;
                             if ($canDelete) :
                                 ?>
                                     <td class="center">
-                                    <?php echo HTMLHelper::_('grid.id', $i, \intval($attachment->id)); ?>
+                                    <?php echo HTMLHelper::_('grid.id', $box, \intval($attachment->id)); ?>
                                     </td>
                             <?php endif; ?>
                                 <td class="center">
@@ -155,7 +159,7 @@ $attachments = $this->attachments;
                                                 </div>
                                                 <div class="modal-footer">
                                                     <button type="button" class="btn btn-outline-primary border"
-                                                        data-kunena-item="cb<?php echo $i; ?>" data-kunena-item-task="delfile"><?php echo Text::_('COM_KUNENA_FILES_CONFIRM_DELETE_MODAL_BUTTON') ?></button>
+                                                        data-kunena-item="cb<?php echo $box; ?>" data-kunena-item-task="delfile"><?php echo Text::_('COM_KUNENA_FILES_CONFIRM_DELETE_MODAL_BUTTON') ?></button>
                                                     <?php // The safe choice has the focus: the file stays. ?>
                                                     <button type="button" command="close" commandfor="modaldelete<?php echo $i ?>" autofocus
                                                         class="btn btn-outline-primary"><?php echo Text::_('COM_KUNENA_FILES_CANCEL_DELETE_MODAL_BUTTON') ?></button>
@@ -163,6 +167,7 @@ $attachments = $this->attachments;
                                             </div>
                                         </dialog>
                                     </td>
+                                    <?php $box++; ?>
                                 <?php endif; ?>
                             </tr>
                         <?php endif; ?>

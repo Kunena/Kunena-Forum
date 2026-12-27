@@ -10226,6 +10226,13 @@
 		 * @param {boolean} saveRange If to call rangeHelper.saveRange().
 		 * @private
 		 */
+		/**
+		 * Kunena: tells the page that the text changed, for a plugin which changes it itself (undo).
+		 */
+		base.signalValueChanged = function () {
+			triggerValueChanged(false);
+		};
+
 		triggerValueChanged = function (saveRange) {
 			if (!pluginManager ||
 				(!pluginManager.hasHandler('valuechangedEvent') &&

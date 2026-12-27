@@ -74,4 +74,22 @@ describe('Kunena SCEditor: the buttons of the toolbar', () => {
       expect($label.text(), 'the label').to.not.contain('COM_KUNENA_');
     });
   });
+
+  it('opens the button to send again when Undo brings the text back', () => {
+    openWith('cut,copy,pastetext,source,undo,redo,bold');
+    cy.window().then((win) => {
+      const editor = win.sceditor.instance(win.document.getElementById('message'));
+      const send = () => win.document.querySelector('#form_submit_button, #postform button[type="submit"]');
+
+      editor.val('Hello world');
+      expect(send().disabled, 'with text').to.equal(false);
+      editor.val('');
+      expect(send().disabled, 'without text').to.equal(true);
+      cy.get('#postform .sceditor-button-undo').first().click();
+      cy.wrap(null).should(() => {
+        expect(editor.val()).to.contain('Hello world');
+        expect(send().disabled, 'after undo').to.equal(false);
+      });
+    });
+  });
 });

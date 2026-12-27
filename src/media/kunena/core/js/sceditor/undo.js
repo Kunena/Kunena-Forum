@@ -50,6 +50,9 @@
 
 			editor.focus();
 			isApplying = false;
+
+			// Kunena: the text was back, but the button to send it stayed disabled.
+			editor.signalValueChanged();
 		};
 
 		/**

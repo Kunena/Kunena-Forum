@@ -90,3 +90,28 @@ test('an image which is not loaded keeps its size, and its text the quotes', () 
 	assert.equal(image.html({}, { size: '100', alt: 'My "big" cat' }, 'https://example.org/x.png'), '<img width="100" alt="My &#34;big&#34; cat" src="https://example.org/x.png" />');
 	assert.equal(image.format({ width: '100', src: 'https://example.org/x.png', complete: false, style: {} }, ''), '[img size=100]https://example.org/x.png[/img]');
 });
+
+test('undo tells the page that the text changed', () => {
+	for (const folder of ['dev/sceditor', 'sceditor']) {
+		const undoCode = readFileSync(new URL(`../../../src/media/kunena/core/js/${folder}/undo.js`, import.meta.url), 'utf8');
+		const sceditor = { plugins: {}, utils: { extend: Object.assign } };
+		const body = { innerHTML: 'Hello', addEventListener() {}, normalize() {} };
+		let changes = 0;
+		const editor = {
+			commands: {}, addShortcut() {}, sourceMode: () => false, focus() {}, getBody: () => body, signalValueChanged() { changes += 1; },
+			getRangeHelper: () => ({ selectedRange() {}, hasSelection: () => false, insertNode() {} }),
+			getContentAreaContainer: () => ({ nextSibling: { addEventListener() {} } }),
+		};
+
+		new Function('sceditor', 'document', undoCode)(sceditor, { addEventListener() {} });
+		const plugin = new sceditor.plugins.undo();
+		plugin.init.call(editor);
+		plugin.signalReady();
+		body.innerHTML = '';
+		plugin.signalInputEvent({ inputType: 'deleteByCut' });
+		plugin.undo();
+
+		assert.equal(body.innerHTML, 'Hello');
+		assert.equal(changes, 1);
+	}
+});

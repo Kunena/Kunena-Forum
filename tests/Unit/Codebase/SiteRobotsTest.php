@@ -33,4 +33,22 @@ class SiteRobotsTest extends UnitTestCase
 
         $this->assertSame([], $wrong);
     }
+
+    /**
+     * And a page which says "index, follow" asks the site first: the profiles did not.
+     */
+    public function testAPageWithRobotsReadsThoseOfTheSite(): void
+    {
+        $wrong = [];
+
+        foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator(Files::path('src/site/src/Controller'), \FilesystemIterator::SKIP_DOTS)) as $file) {
+            $source = (string) file_get_contents($file->getPathname());
+
+            if (str_contains($source, "'index, follow'") && !str_contains($source, "app->get('robots')")) {
+                $wrong[] = $file->getFilename();
+            }
+        }
+
+        $this->assertSame([], $wrong);
+    }
 }

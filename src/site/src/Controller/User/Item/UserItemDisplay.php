@@ -221,7 +221,8 @@ class UserItemDisplay extends KunenaControllerDisplay
         $name = $this->profile->getName('', false);
 
         $menu_item = $this->app->getMenu()->getActive();
-        $this->setMetaData('robots', 'index, follow');
+        // The robots of the site: the profiles of a site which is closed for the search engines said "index, follow".
+        $this->setMetaData('robots', $this->app->get('robots') ?: 'index, follow');
 
         // The title, the description and the tags of Open Graph also without an active menu item (a link without an Itemid): the page
         // had none of them then. The settings of the menu item replace the defaults when there is one.

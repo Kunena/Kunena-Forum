@@ -176,6 +176,21 @@ test('edit: the template text of a category asks before it replaces a text', asy
 	assert.equal(page.editors.message.getData(), 'Template');
 });
 
+test('edit: the template text of a category is for SCEditor too', async () => {
+	let text = '';
+	const sceditor = { instance: () => ({ val: (value) => { if (value === undefined) { return text; } text = value; return null; } }) };
+	const page = await edit({ options: { 'com_kunena.ckeditor_config': undefined }, globals: { sceditor }, server: (request) => (request.path === '/template' ? { data: 'Template' } : {}) });
+
+	await page.category('2');
+	assert.equal(text, 'Template');
+	text = 'Mine';
+	await page.category('3');
+	assert.equal(text, 'Mine');
+	assert.equal(page.find('dialog').open, true);
+	page.byId('modal_confirm_erase_keep_old').click();
+	assert.equal(text, 'Template Mine');
+});
+
 test('edit: the users for a mention, searched by the server in a new topic', async () => {
 	const users = [...Array(12)].map((_, i) => ({ username: 'Anna' + i })).concat({ username: 'Bob' });
 	const page = await edit({ server: () => JSON.stringify(JSON.stringify(users)), options: { 'com_kunena.kunena_url_topic_get_mentions': '/mentions?x=1', 'com_kunena.mentions_search': 1 } });

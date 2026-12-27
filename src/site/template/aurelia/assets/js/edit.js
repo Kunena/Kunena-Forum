@@ -40,6 +40,11 @@
 	const hasCkeditor = () => Joomla.getOptions('com_kunena.ckeditor_config') !== undefined;
 	const messageEditor = () => window.KunenaEditor?.get('message');
 
+	// The text of the message in either editor: the template of a category was only for CKEditor.
+	const sceditorOfMessage = () => (window.sceditor && byId('message') ? sceditor.instance(byId('message')) : null);
+	const messageText = () => (hasCkeditor() ? messageEditor()?.getData() : sceditorOfMessage()?.val()) ?? '';
+	const setMessageText = (text) => (hasCkeditor() ? messageEditor()?.setData(text) : sceditorOfMessage()?.val(text));
+
 	// A POST of form fields, answered with JSON.
 	const postJson = async (url, fields) => {
 		const response = await fetch(url, {
@@ -241,7 +246,7 @@
 			// The template text of the category: into an empty editor, or after the question when the editor has a text
 			const templateUrl = byId('kurl_category_template_text')?.value;
 
-			if (!templateUrl || !hasCkeditor()) {
+			if (!templateUrl || (!hasCkeditor() && !sceditorOfMessage())) {
 				return;
 			}
 
@@ -261,24 +266,22 @@
 				return;
 			}
 
-			if ((messageEditor()?.getData() ?? '').length > 1) {
+			if (messageText().length > 1) {
 				showTemplateModal(true);
 			} else {
-				messageEditor()?.setData(categoryTemplate);
+				setMessageText(categoryTemplate);
 			}
 		});
 
 		byId('modal_confirm_erase')?.addEventListener('click', () => {
 			showTemplateModal(false);
-			messageEditor()?.setData(categoryTemplate);
+			setMessageText(categoryTemplate);
 		});
 
 		byId('modal_confirm_erase_keep_old')?.addEventListener('click', () => {
 			showTemplateModal(false);
 
-			const existing = messageEditor()?.getData() ?? '';
-
-			messageEditor()?.setData(categoryTemplate + ' ' + existing);
+			setMessageText(categoryTemplate + ' ' + messageText());
 		});
 
 		byId('gotoeditor')?.addEventListener('click', () => {

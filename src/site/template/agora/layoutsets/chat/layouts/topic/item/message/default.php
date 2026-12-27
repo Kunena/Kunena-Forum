@@ -14,6 +14,7 @@
 defined('_JEXEC') or die();
 
 use Joomla\CMS\Language\Text;
+use Kunena\Forum\Libraries\User\KunenaUserBadges;
 use Kunena\Forum\Libraries\User\KunenaUserIgnore;
 
 /*
@@ -52,6 +53,7 @@ $rank         = $this->profile->exists() && $this->config->showUserStats ? (stri
             <?php if ($rank !== '') : ?>
                 <span class="agora-chat-rank"><?php echo $this->escape($rank); ?></span>
             <?php endif; ?>
+            <?php echo KunenaUserBadges::render($this->profile); ?>
         </div>
         <?php echo $this->subLayout('Message/Item')->setProperties($this->getProperties()); ?>
         <?php echo $this->subRequest('Message/Item/Actions')->set('mesid', $this->message->id); ?>

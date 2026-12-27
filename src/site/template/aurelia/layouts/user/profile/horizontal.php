@@ -17,6 +17,7 @@ namespace Kunena\Forum\Site;
 
 use Joomla\CMS\Language\Text;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
+use Kunena\Forum\Libraries\User\KunenaUserBadges;
 
 $user              = $this->user;
 $avatar            = $user->getAvatarImage($this->ktemplate->params->get('avatarType'), 'thumb');
@@ -88,6 +89,13 @@ $medals   = $activity?->getUserMedals((int) $user->userid);
                     ?>
                 <li>
                     <?php echo $this->escape($rankTitle); ?>
+                </li>
+                <?php endif; ?>
+
+                <?php $userBadges = KunenaUserBadges::render($user); ?>
+                <?php if ($userBadges !== '') : ?>
+                <li>
+                    <?php echo $userBadges; ?>
                 </li>
                 <?php endif; ?>
 

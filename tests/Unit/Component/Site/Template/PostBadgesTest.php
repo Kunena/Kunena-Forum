@@ -1,0 +1,31 @@
+<?php
+
+/**
+ * Kunena Component
+ *
+ * @package         Kunena.Tests
+ *
+ * @copyright       Copyright (C) 2008 - @currentyear@ Kunena Team. All rights reserved.
+ * @license         https://www.gnu.org/copyleft/gpl.html GNU/GPL
+ * @link            https://www.kunena.org
+ **/
+
+namespace Kunena\Tests\Unit\Component\Site\Template;
+
+use Kunena\Tests\Unit\Support\Files;
+use Kunena\Tests\Unit\UnitTestCase;
+
+/**
+ * The badges of a member are with his posts in every place of the profile: next to, above and below the message, and in the layout Chat.
+ */
+class PostBadgesTest extends UnitTestCase
+{
+    public function testEveryProfileOfAPostHasTheBadges(): void
+    {
+        foreach (['aurelia/layouts/user/profile/default.php', 'aurelia/layouts/user/profile/horizontal.php', 'agora/layoutsets/chat/layouts/topic/item/message/default.php'] as $file) {
+            $source = Files::read('src/site/template/' . $file);
+            $this->assertStringContainsString('KunenaUserBadges::render($', $source, $file);
+            $this->assertStringContainsString('use Kunena\Forum\Libraries\User\KunenaUserBadges;', $source, $file);
+        }
+    }
+}

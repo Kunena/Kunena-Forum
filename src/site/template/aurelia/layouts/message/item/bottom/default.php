@@ -118,7 +118,8 @@ if ($this->config->orderingSystem == 'mesid') {
             <?php echo $this->subLayout('User/Profile')->set('user', $this->profile)->setLayout('horizontal')->set('topic_starter', $topicStarter)->set('category_id', $this->category->id)->set('ktemplate', $this->ktemplate)->set('config', $this->config); ?>
         </div>
     </div>
-    <?php if ($this->config->reportMsg && $this->me->exists()) : ?>
+    <?php // The button and its dialog: not for his own message when "User can send own report" is off (the button opened nothing). ?>
+    <?php if ($this->config->reportMsg && $this->me->exists() && ($this->me->isModerator($this->topic->getCategory()) || $this->config->userReport || $this->me->userid != $this->message->userid)) : ?>
         <div class="report pb-5">
             <?php echo KunenaLayout::factory('Widget/Button')
                 ->setProperties([
@@ -127,22 +128,20 @@ if ($this->config->orderingSystem == 'mesid') {
                     'modal' => 'modal', 'pullright' => 'pullright',
                 ]); ?>
         </div>
-        <?php if ($this->me->isModerator($this->topic->getCategory()) || $this->config->userReport || (!$this->config->userReport && $this->me->userid != $this->message->userid)) : ?>
-            <dialog id="report<?php echo $this->message->id; ?>" class="kunena-dialog" aria-labelledby="reportModalLabel<?php echo $this->message->id; ?>">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h2 class="modal-title fs-5" id="reportModalLabel<?php echo $this->message->id; ?>">
-                            <?php echo Text::_('COM_KUNENA_REPORT_TO_MODERATOR'); ?>
-                        </h2>
-                        <button type="button" class="btn-close" command="close" commandfor="report<?php echo $this->message->id; ?>" aria-label="<?php echo Text::_('JLIB_HTML_BEHAVIOR_CLOSE'); ?>"></button>
-                    </div>
-                    <div class="modal-body">
-                        <?php echo $this->subRequest('Topic/Report')->set('id', $this->topic->id); ?>
-                    </div>
+        <dialog id="report<?php echo $this->message->id; ?>" class="kunena-dialog" aria-labelledby="reportModalLabel<?php echo $this->message->id; ?>">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="reportModalLabel<?php echo $this->message->id; ?>">
+                        <?php echo Text::_('COM_KUNENA_REPORT_TO_MODERATOR'); ?>
+                    </h2>
+                    <button type="button" class="btn-close" command="close" commandfor="report<?php echo $this->message->id; ?>" aria-label="<?php echo Text::_('JLIB_HTML_BEHAVIOR_CLOSE'); ?>"></button>
                 </div>
-            </dialog>
-            <div class="clearfix"></div>
-        <?php endif; ?>
+                <div class="modal-body">
+                    <?php echo $this->subRequest('Topic/Report')->set('id', $this->topic->id); ?>
+                </div>
+            </div>
+        </dialog>
+        <div class="clearfix"></div>
     <?php endif; ?>
     <?php echo $this->subLayout('Message/Item/Attachments')->set('attachments', $attachments); ?>
     <?php if (!$attachs->readable && $attachs->totalNonProtected > 0 && !$this->me->exists()) :

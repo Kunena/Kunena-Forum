@@ -59,6 +59,20 @@ class TopicReportDisplay extends KunenaControllerDisplay
     public mixed $category = null;
 
     /**
+     * What was written in a report which the flood protection has refused (TopicReaderTrait::report()).
+     *
+     * @var     string
+     * @since   Kunena 8.0
+     */
+    public string $reason = '';
+
+    /**
+     * @var     string
+     * @since   Kunena 8.0
+     */
+    public string $text = '';
+
+    /**
      * Prepare report message form.
      *
      * @return  void
@@ -103,6 +117,15 @@ class TopicReportDisplay extends KunenaControllerDisplay
 
         if (!$this->config->userReport && (int) $reported->userid === (int) $me->userid && !$me->isModerator($this->category)) {
             throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_NO_ACCESS'), 403);
+        }
+
+        // Only the report of this message, once.
+        $refused = (array) $this->app->getUserState('com_kunena.reportfields', []);
+
+        if ($refused && (int) $refused['mesid'] === (int) $mesid && (int) $refused['id'] === (int) $this->topic->id) {
+            $this->reason = (string) $refused['reason'];
+            $this->text   = (string) $refused['text'];
+            $this->app->setUserState('com_kunena.reportfields', null);
         }
 
         $this->uri = "index.php?option=com_kunena&view=topic&layout=report&catid={$this->category->id}" .

@@ -707,7 +707,12 @@ trait TopicReaderTrait
 
             if ((int) $floodCache->get($floodKey) > time() - $flood) {
                 $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_REPORT_FLOOD', $flood), 'error');
-                $this->setRedirectBack();
+                // What he wrote is in the form of the report again: it was lost, and he had to write it once more after the wait.
+                $this->app->setUserState('com_kunena.reportfields', ['mesid' => (int) $this->mesid, 'id' => (int) $topic->id, 'reason' => $reason, 'text' => $text]);
+                $this->setRedirect(KunenaRoute::_(
+                    "index.php?option=com_kunena&view=topic&layout=report&catid={$topic->category_id}&id={$topic->id}" . ($this->mesid ? '&mesid=' . (int) $this->mesid : ''),
+                    false
+                ));
 
                 return;
             }

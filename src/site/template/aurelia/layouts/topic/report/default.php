@@ -42,7 +42,7 @@ $uid = $this->message ? (int) $this->message->id : 0;
                 <?php echo Text::_('COM_KUNENA_REPORT_REASON'); ?>
             </label>
             <div class="controls">
-                <input class="input-xxlarge form-control" type="text" name="reason" size="30" id="kreport-reason<?php echo $uid; ?>"/>
+                <input class="input-xxlarge form-control" type="text" name="reason" size="30" value="<?php echo $this->escape((string) $this->reason); ?>" id="kreport-reason<?php echo $uid; ?>"/>
             </div>
         </div>
         <div class="control-group">
@@ -51,7 +51,7 @@ $uid = $this->message ? (int) $this->message->id : 0;
             </label>
             <div class="controls">
                 <textarea class="input-xxlarge form-control" id="kreport-msg<?php echo $uid; ?>" name="text" cols="40"
-                          rows="10"></textarea>
+                          rows="10"><?php echo $this->escape((string) $this->text); ?></textarea>
             </div>
         </div>
         <br>

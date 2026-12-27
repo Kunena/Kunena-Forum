@@ -12,6 +12,10 @@
 
 namespace Kunena\Tests\Integration\Component\Site\Controllers\Topic;
 
+use Joomla\CMS\Cache\CacheControllerFactoryInterface;
+use Joomla\CMS\Cache\Controller\OutputController;
+use Joomla\CMS\Factory;
+use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Site\Controllers\TopicController;
 use Kunena\Tests\Integration\Component\ControllerTestCase;
 
@@ -98,5 +102,28 @@ class TopicReaderTraitTest extends ControllerTestCase
                 $this->assertSame([self::TOPIC, self::CLOSED_TOPIC], $this->subscribed(self::OTHER));
             }
         }
+    }
+
+    /**
+     * A report within the time of the flood protection is refused, and what was written goes back into the form of the report.
+     */
+    public function testAReportWhichComesTooSoonKeepsItsText(): void
+    {
+        $this->setting(['reportMsg' => 1, 'userReport' => 1, 'floodProtection' => 30]);
+        $this->insertRow('#__kunena_messages', ['id' => self::TOPIC, 'thread' => self::TOPIC, 'catid' => self::CATEGORY, 'userid' => self::OTHER, 'name' => 'x', 'subject' => 'Topic 1', 'hold' => 0, 'time' => 1000]);
+        $this->insertRow('#__kunena_messages_text', ['mesid' => self::TOPIC, 'message' => 'Text']);
+
+        $this->replace(KunenaTemplate::class, '_instances', ['agora' => $this->createStub(KunenaTemplate::class)]);
+
+        $cache = $this->createStub(OutputController::class);
+        $cache->method('get')->willReturn((string) time());
+        $factory = $this->createStub(CacheControllerFactoryInterface::class);
+        $factory->method('createCacheController')->willReturn($cache);
+        Factory::getContainer()->set(CacheControllerFactoryInterface::class, $factory);
+
+        $this->runTask('report', self::READER, ['id' => self::TOPIC, 'mesid' => self::TOPIC, 'catid' => self::CATEGORY, 'reason' => 'Spam', 'text' => 'Look <here>'], 'post', 'site');
+
+        $this->assertSame(['mesid' => self::TOPIC, 'id' => self::TOPIC, 'reason' => 'Spam', 'text' => 'Look <here>'], $this->userState['com_kunena.reportfields'] ?? null);
+        $this->assertStringContainsString('layout=report', (string) $this->redirect);
     }
 }

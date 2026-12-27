@@ -58,6 +58,11 @@ describe('Kunena reports: the flood protection', () => {
       expect(first, 'the notifications of the first report').to.be.greaterThan(0);
       report(`Second report ${stamp}`, posts[1]);
       notifications().should('eq', first);
+      // What was written is in the form of the report again, once.
+      const form = `${base}&view=topic&layout=report&catid=${posts[1].category}&id=${posts[1].topic}&mesid=${posts[1].message}`;
+
+      cy.request(form).its('body').should('contain', `value="Second report ${stamp}"`).and('contain', `The text of the report ${stamp}</textarea>`);
+      cy.request(form).its('body').should('not.contain', `Second report ${stamp}`);
     });
   });
 });

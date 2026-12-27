@@ -137,7 +137,7 @@ describe('Kunena polls: the poll dialog of the SCEditor edits the existing poll'
     cy.get('#poll_option1').should('have.value', 'Yes').and('have.attr', 'data-poll-option-id', String(ids.options[0]));
     cy.get('#poll_option2').should('have.value', htmlText).and('have.attr', 'data-poll-option-id', String(ids.options[1]));
     cy.get('#poll_option3').should('not.exist');
-    cy.get('#poll_option_label2').should('have.text', 'Poll option 2');
+    cy.get('#poll_option_label2').should('have.text', 'Option 2');
     cy.get('#sceditor_poll_options b').should('not.exist');
   });
 
@@ -166,7 +166,7 @@ describe('Kunena polls: the poll dialog of the SCEditor edits the existing poll'
       openEdit();
       openDialog();
       cy.get('#polltitle').closest('.sceditor-dropdown').find('.addpolloption').click();
-      cy.get('#poll_option_label3').should('have.text', 'Poll option 3');
+      cy.get('#poll_option_label3').should('have.text', 'Option 3');
       cy.get('#poll_option3').should('not.have.attr', 'data-poll-option-id');
       cy.get('#poll_option3').type('Maybe');
       insert();

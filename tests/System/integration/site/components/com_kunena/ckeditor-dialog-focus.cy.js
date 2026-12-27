@@ -64,9 +64,9 @@ describe('Kunena CKEditor: the focus after a dialog', () => {
         expect($editable[0].ownerDocument.activeElement, 'the element with the focus').to.equal($editable[0]);
       });
 
-      // type() clicks only an element which does not have the focus yet.
+      // A space before the code: the forum shows no emoticon right after a word. type() clicks only an element without the focus.
       cy.focused().type('typed on ');
-      cy.editor_data().should('eq', `before${code} typed on after`);
+      cy.editor_data().should('eq', `before ${code} typed on after`);
     });
   });
 });

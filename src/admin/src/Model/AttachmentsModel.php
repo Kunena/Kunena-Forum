@@ -21,6 +21,7 @@ use Joomla\CMS\MVC\Model\ListModel;
 use Joomla\Database\QueryInterface;
 use Kunena\Forum\Libraries\Attachment\KunenaAttachment;
 use Kunena\Forum\Libraries\Attachment\KunenaAttachmentHelper;
+use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Model\KunenaListModelTrait;
 use Kunena\Forum\Libraries\Tools\KunenaSizeFilter;
@@ -192,6 +193,10 @@ class AttachmentsModel extends ListModel
         $query->select('m.name AS user_title');
         $query->join('LEFT', '#__kunena_messages AS m ON m.id = a.mesid');
 
+        // The list shows the present name of the author, the message has the name at the time of the post: a member who changed his name was not
+        // found by the name in the list, and the order by name was the one of the old names.
+        $query->join('LEFT', '#__users AS u ON u.id = m.userid');
+
         // Filter by search.
         $search = $this->getState('filter.search');
 
@@ -200,7 +205,7 @@ class AttachmentsModel extends ListModel
                 $query->where('a.id = ' . (int) substr($search, 3));
             } else {
                 $search = $db->quote('%' . $db->escape($search, true) . '%');
-                $query->where('(a.filename LIKE ' . $search . ' OR a.filename_real LIKE ' . $search . ' OR a.filetype LIKE ' . $search . ' OR m.name LIKE ' . $search . ' OR m.subject LIKE ' . $search . ' OR a.id LIKE ' . $search . ')');
+                $query->where('(a.filename LIKE ' . $search . ' OR a.filename_real LIKE ' . $search . ' OR a.filetype LIKE ' . $search . ' OR m.name LIKE ' . $search . ' OR u.name LIKE ' . $search . ' OR u.username LIKE ' . $search . ' OR m.subject LIKE ' . $search . ' OR a.id LIKE ' . $search . ')');
             }
         }
 
@@ -241,7 +246,7 @@ class AttachmentsModel extends ListModel
 
         if (!empty($filter)) {
             $username = $db->quote('%' . $db->escape($filter, true) . '%');
-            $query->where('(m.name LIKE ' . $username . ')');
+            $query->where('(m.name LIKE ' . $username . ' OR u.name LIKE ' . $username . ' OR u.username LIKE ' . $username . ')');
         }
 
         $filter = $this->getState('filter.post');
@@ -261,7 +266,7 @@ class AttachmentsModel extends ListModel
             'filename' => 'a.filename',
             'filetype' => 'a.filetype',
             'size'     => 'a.size',
-            'username' => 'm.name',
+            'username' => KunenaFactory::getConfig()->username ? 'COALESCE(u.username, m.name)' : 'COALESCE(u.name, m.name)',
             'post'     => 'm.subject',
         ];
         $column  = $columns[$this->state->get('list.ordering')] ?? 'a.id';

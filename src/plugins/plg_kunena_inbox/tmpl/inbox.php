@@ -531,6 +531,11 @@ $e = static fn (string $text): string => htmlspecialchars($text, ENT_QUOTES, 'UT
     }
 
     function send(data, fileInput, button) {
+        // Ctrl+Enter does not look at the button: pressed twice, or held, it sent the message twice.
+        if (button && button.disabled) {
+            return Promise.resolve(false);
+        }
+
         var form = new FormData();
 
         Object.keys(data).forEach(function (key) { form.append(key, data[key]); });
@@ -587,6 +592,8 @@ $e = static fn (string $text): string => htmlspecialchars($text, ENT_QUOTES, 'UT
         send({reply: state.reply, body: el('replybody').value, subject: ''}, el('replyfiles'), button).then(function (ok) {
             if (ok) {
                 notice('');
+                // The text is sent: it stayed, to be sent again, until the conversation was loaded.
+                el('replybody').value = '';
                 openItem(state.reply, 'message', '');
                 load(false);
             }

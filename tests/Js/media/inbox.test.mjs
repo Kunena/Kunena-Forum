@@ -57,3 +57,21 @@ test('a new entry leaves the list alone while messages are ticked', () => {
 	assert.equal(loads({ m5: false }), 1);
 	assert.equal(loads({ m5: true }), 0);
 });
+
+test('a reply is sent once, however often the keys are pressed', async () => {
+	const answers = [];
+	const fields = { replybody: { value: 'Hello' }, replyfiles: null };
+	const names = ['call', 'notice', 'fail', 'el', 'state', 'openItem', 'load'];
+	const sendReply = new Function(...names, `${source('send')}\n${source('sendReply')}\nreturn sendReply;`)(
+		() => new Promise((done) => { answers.push(done); }), () => {}, () => {}, (name) => fields[name], { reply: 1 }, () => {}, () => {},
+	);
+	const button = { disabled: false };
+
+	sendReply(button);
+	sendReply(button);
+	assert.equal(answers.length, 1);
+	answers[0]({ message: 'Sent' });
+	await new Promise((done) => { setTimeout(done, 5); });
+	assert.equal(button.disabled, false);
+	assert.equal(fields.replybody.value, '');
+});

@@ -294,4 +294,19 @@ class KunenaMarkupTest extends UnitTestCase
 
         $this->assertSame($text, KunenaMarkup::toBBCode($text, true, true));
     }
+
+    /**
+     * The button Quote puts the text between the tags without line breaks: a code block at the start of the quoted post was no code, its
+     * end opened a code block, and the answer was in the quote.
+     */
+    public function testMarkdownAtTheEdgesOfAQuote(): void
+    {
+        $this->assertSame(
+            "[quote=\"Jane\"]\n[code]echo 1;[/code]\nDoes it work?[/quote]\n\nTry:\n[code]ls -l[/code]\nBye",
+            KunenaMarkup::toBBCode("[quote=\"Jane\"]```\necho 1;\n```\nDoes it work?[/quote]\n\nTry:\n```\nls -l\n```\nBye", true, false)
+        );
+        $this->assertSame("[quote]\na\n[code]b[/code]\n[/quote]\nc", KunenaMarkup::toBBCode("[quote]\na\n```\nb\n```[/quote]\nc", true, false));
+        $this->assertSame("[quote]\n[size=6][b]Title[/b][/size]\n[/quote]", KunenaMarkup::toBBCode('[quote]# Title[/quote]', true, false));
+        $this->assertSame('[quote]a[/quote] b', KunenaMarkup::toBBCode('[quote]a[/quote] b', true, false));
+    }
 }

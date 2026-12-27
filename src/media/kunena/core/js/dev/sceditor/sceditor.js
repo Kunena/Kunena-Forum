@@ -1743,7 +1743,6 @@
 			'&': '&amp;',
 			'<': '&lt;',
 			'>': '&gt;',
-			'  ': '&nbsp; ',
 			'\r\n': '<br />',
 			'\r': '<br />',
 			'\n': '<br />'
@@ -1755,7 +1754,12 @@
 			replacements['`']  = '&#96;';
 		}
 
-		str = str.replace(/ {2}|\r\n|[&<>\r\n'"`]/g, function (match) {
+		str = str.replace(/ {2,}|\r\n|[&<>\r\n'"`]/g, function (match) {
+			// Kunena: every space but the last one, else the browser shows (and the editor keeps) two of three.
+			if (match[0] === ' ') {
+				return '&nbsp;'.repeat(match.length - 1) + ' ';
+			}
+
 			return replacements[match] || match;
 		});
 

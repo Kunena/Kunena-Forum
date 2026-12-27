@@ -29,6 +29,21 @@ test('a tab is four spaces, but not in code', () => {
 	assert.match(convert([{ type: 'open', name: 'code', attrs: {}, children: [{ ...text }] }], true), /<code>\t- b/);
 });
 
+test('the spaces of an indent come back as they were', () => {
+	const editorCode = readFileSync(new URL('../../../src/media/kunena/core/js/dev/sceditor/sceditor.js', import.meta.url), 'utf8').replace(/\r/g, '');
+	const entities = new Function(`${editorCode.match(/\n\tfunction entities\([\s\S]*?\n\t\}\n/)[0]}\nreturn entities;`)();
+	const source = code.match(/\n\t\tfunction normalSpaces\([\s\S]*?\n\t\t\}\n/)?.[0] ?? 'function normalSpaces(text) { return text; }';
+	const normalSpaces = new Function(`${source}\nreturn normalSpaces;`)();
+	// As the browser reads it: spaces in a row are one, the no-break ones stay.
+	const shown = (html) => html.replace(/ +/g, ' ').replaceAll('&nbsp;', '\u00a0');
+
+	assert.match(code, /bbcode = normalSpaces\(parser\.toBBCode\(bbcode, true\)\);/);
+
+	for (const text of ['x  y', 'if x:   y', '    y = 1', '     - b', 'Quoi\u00a0?']) {
+		assert.equal(normalSpaces(shown(entities(text))), text);
+	}
+});
+
 test('[*] is an item in a list only', () => {
 	const escape = (text) => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 	const editor = {

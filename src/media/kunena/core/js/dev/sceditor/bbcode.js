@@ -2625,6 +2625,20 @@
 		}
 
 		/**
+		 * Kunena: the spaces of an indent are no-break spaces in the editor. They stayed that in the message: code which was
+		 * copied from it did not run, and a list in a list of Markdown was text. A single one (before a French "?") stays.
+		 *
+		 * @param {string} text
+		 * @return {string}
+		 * @private
+		 */
+		function normalSpaces(text) {
+			return text.replace(/[\u00a0 ]{2,}/g, function (spaces) {
+				return ' '.repeat(spaces.length);
+			});
+		}
+
+		/**
 		 * Converts HTML into BBCode
 		 *
 		 * @param {boolean} asFragment
@@ -2675,7 +2689,7 @@
 
 			context.body.removeChild(containerParent);
 
-			bbcode = parser.toBBCode(bbcode, true);
+			bbcode = normalSpaces(parser.toBBCode(bbcode, true));
 
 			if (base.opts.bbcodeTrim) {
 				bbcode = bbcode.trim();

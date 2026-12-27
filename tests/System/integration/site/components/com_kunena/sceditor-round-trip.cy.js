@@ -82,4 +82,10 @@ describe('Kunena SCEditor: quotes, code and lists keep their parameters', () => 
     });
     edited('[list]\n[*]a\n[/list]').should('equal', '[ul]\n[li]a[/li]\n[/ul]');
   });
+
+  it('keeps the indent of code and of a Markdown list', () => {
+    ['[code]if x:\n    y = 1\n   z[/code]', '- a\n    - b\n   - c'].forEach((text) => {
+      edited(text).should('equal', text);
+    });
+  });
 });

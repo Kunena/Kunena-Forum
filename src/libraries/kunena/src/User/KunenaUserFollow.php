@@ -17,6 +17,7 @@ namespace Kunena\Forum\Libraries\User;
 
 use Joomla\CMS\Factory;
 use Joomla\Database\DatabaseInterface;
+use Joomla\Database\Exception\ExecutionFailureException;
 use Joomla\Database\ParameterType;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 
@@ -107,7 +108,16 @@ abstract class KunenaUserFollow
                 ->bind(':userid', $uid, ParameterType::INTEGER)
                 ->bind(':followedid', $tid, ParameterType::INTEGER)
                 ->bind(':created', $now, ParameterType::INTEGER);
-            $db->setQuery($query)->execute();
+
+            try {
+                $db->setQuery($query)->execute();
+            } catch (ExecutionFailureException $e) {
+                // A double click: the other request stored it in the meantime, and the user read the error of the database although it
+                // was done.
+                if (stripos($e->getMessage(), 'Duplicate') === false) {
+                    throw $e;
+                }
+            }
         }
 
         unset(self::$lists[(int) $user->userid]);

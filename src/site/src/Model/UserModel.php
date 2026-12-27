@@ -272,14 +272,9 @@ class UserModel extends KunenaModel
 
         $this->setState('list.limit', $limit);
 
-        $value = $this->getUserStateFromRequest("com_kunena.users_{$active}_list_start", 'limitstart', 0, 'int');
-
-        // A search without a page (the form of the search): its first page, not the page of the list before it.
-        if ($this->app->getInput()->getString('search', '') !== '' && $this->app->getInput()->get('limitstart') === null) {
-            $value = 0;
-            $this->app->setUserState("com_kunena.users_{$active}_list_start", 0);
-        }
-
+        // The page of the address only: the link to the first page has no number, and with the page of the session it opened the page
+        // on which the visitor was before (so did a search, and the menu item of the list).
+        $value  = max(0, $this->getInt('limitstart', 0));
         $value -= $value % $limit;
         $this->setState('list.start', $value);
 

@@ -229,7 +229,8 @@ class KunenaAccessAcl extends KunenaAccessAbstract
             $html['kunena-rank']['special'] = [
                 'title' => Text::_('PLG_KUNENA_ACL_SPECIAL_TITLE'),
                 'desc'  => Text::_('PLG_KUNENA_ACL_SPECIAL_DESC'),
-                'input' => HTMLHelper::_(
+                // Without a choice the browser sends nothing: a section (it has no other options) kept the ranks which were taken away.
+                'input' => '<input type="hidden" name="params-kunena-rank[special_ranks][]" value="">' . HTMLHelper::_(
                     'select.genericlist',
                     $special,
                     'params-kunena-rank[special_ranks][]',

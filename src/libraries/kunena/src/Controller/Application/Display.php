@@ -26,6 +26,7 @@ use Joomla\CMS\Plugin\PluginHelper;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Controller\KunenaControllerDisplay;
 use Kunena\Forum\Libraries\Date\KunenaDate;
+use Kunena\Forum\Libraries\Email\KunenaEmailUnsubscribe;
 use Kunena\Forum\Libraries\Exception\KunenaExceptionAuthorise;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Layout\KunenaLayout;
@@ -248,8 +249,8 @@ class Display extends KunenaControllerDisplay
             $this->content = KunenaLayout::factory('Widget/Custom')
                 ->set('header', Text::_('COM_KUNENA_FORUM_IS_OFFLINE'))
                 ->set('body', $this->config->offlineMessage);
-        } elseif ($this->config->regOnly && !$this->me->exists()) {
-            // Forum is for registered users only.
+        } elseif ($this->config->regOnly && !$this->me->exists() && !KunenaEmailUnsubscribe::isLink($this->input)) {
+            // Forum is for registered users only (the page of the link to unsubscribe in an e-mail needs no login).
             $this->setResponseStatus(403);
             $this->output->setLayout('offline');
 
@@ -261,7 +262,11 @@ class Display extends KunenaControllerDisplay
                     . KunenaLayout::factory('Widget/Login/Login')->setLayout('login')->set('showHeading', false)->render()
                 );
         } else {
-            // Display real content.
+            // Display real content. A guest who may see only this page of a forum for registered users gets no menu of the forum.
+            if ($this->config->regOnly && !$this->me->exists()) {
+                $this->output->setLayout('offline');
+            }
+
             try {
                 // Split into two lines for exception handling.
                 $content       = $this->display()->set('breadcrumb', $this->breadcrumb);

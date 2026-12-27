@@ -70,4 +70,30 @@ describe('Kunena e-mail: the link to unsubscribe', () => {
     });
     subscribed().should('eq', 1);
   });
+
+  // The recipient is not logged in (a mail program never is), and the address has no menu item.
+  it('works without a login on a forum for registered users only, and without direct access to the component', () => {
+    const old = {};
+
+    Object.entries({ regOnly: '1', accessComponent: '0' }).forEach(([name, value]) => cy.kunena_setOption(name, value).then((previous) => {
+      old[name] = previous;
+    }));
+    cy.wrap(sign('topic', topic, user)).then((sig) => {
+      const params = { type: 'topic', id: topic, uid: user, sig };
+
+      cy.request({ url: `${base}&view=topic&layout=unsubscribe&${new URLSearchParams(params)}`, failOnStatusCode: false }).then((response) => {
+        cy.wrap(response.status).as('page');
+        cy.wrap(String(response.body).includes('Cypress unsubscribe')).as('named');
+      });
+      cy.request({ url: `${base}&view=topic&layout=unsubscribe&${new URLSearchParams({ ...params, sig: 'x' })}`, failOnStatusCode: false }).its('status').as('wrong');
+      post(params).its('status').as('posted');
+    });
+    cy.then(() => Object.entries(old).forEach(([name, value]) => cy.kunena_setOption(name, value ?? '')));
+
+    cy.get('@page').should('eq', 200);
+    cy.get('@named').should('eq', true);
+    cy.get('@wrong').should('eq', 404);
+    cy.get('@posted').should('be.lessThan', 400);
+    subscribed().should('eq', 0);
+  });
 });

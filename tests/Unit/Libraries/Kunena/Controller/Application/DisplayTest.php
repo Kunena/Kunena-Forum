@@ -42,7 +42,7 @@ class DisplayTest extends UnitTestCase
 
     private function regOnlyBranch(): string
     {
-        return $this->branch('} elseif ($this->config->regOnly && !$this->me->exists()) {', '} else {');
+        return $this->branch('} elseif ($this->config->regOnly && !$this->me->exists() && !KunenaEmailUnsubscribe::isLink($this->input)) {', '} else {');
     }
 
     public function testTheRegisteredOnlyPageKeepsStatus403AndThePageLayoutOffline(): void

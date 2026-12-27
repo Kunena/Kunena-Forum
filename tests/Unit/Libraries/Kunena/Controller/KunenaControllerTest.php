@@ -14,6 +14,7 @@ namespace Kunena\Tests\Unit\Libraries\Kunena\Controller;
 
 use Kunena\Forum\Libraries\Controller\KunenaController;
 use Kunena\Forum\Site\Controllers\CategoryController;
+use Kunena\Forum\Site\Controllers\TopicController;
 use Kunena\Forum\Site\Controllers\UserController;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
@@ -38,6 +39,15 @@ class KunenaControllerTest extends UnitTestCase
     public function testAVisitorMayLogIn(): void
     {
         $this->assertTrue(self::guestMayRun(UserController::class, 'login'));
+    }
+
+    /**
+     * The link to unsubscribe in an e-mail is signed for its recipient, and a mail program which posts it has no login.
+     */
+    public function testAVisitorMayUnsubscribeWithTheLinkOfAnEmail(): void
+    {
+        $this->assertTrue(self::guestMayRun(TopicController::class, 'unsubscribemail'));
+        $this->assertFalse(self::guestMayRun(TopicController::class, 'unsubscribe'));
     }
 
     public static function refusedTasks(): array

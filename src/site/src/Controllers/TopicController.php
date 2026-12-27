@@ -91,6 +91,14 @@ class TopicController extends KunenaController
         'deletedraft',
     ];
 
+    /**
+     * The link of an e-mail, signed for its recipient, needs no login (the one-click unsubscribe of a mail program has none).
+     *
+     * @var     string[]
+     * @since   Kunena 8.0
+     */
+    protected array $regOnlyGuestTasks = ['unsubscribemail'];
+
     public mixed $catid = null;
 
     public mixed $return = null;

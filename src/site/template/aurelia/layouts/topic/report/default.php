@@ -15,6 +15,7 @@ namespace Kunena\Forum\Site;
 
 \defined('_JEXEC') or die();
 
+use Joomla\CMS\Factory;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
@@ -59,9 +60,15 @@ $uid = $this->message ? (int) $this->message->id : 0;
             <div class="controls">
                 <input class="btn btn-outline-primary" type="submit" name="Submit"
                        value="<?php echo Text::_('COM_KUNENA_REPORT_SEND'); ?>"/>
-                <?php // In the dialog of a message: the form closes its dialog and is not sent (the page of the report has no dialog). ?>
-                <button type="submit" class="btn btn-secondary border" formmethod="dialog" formnovalidate>
-                    <?php echo Text::_('COM_KUNENA_REPORT_CLOSEMODAL_LABEL'); ?></button>
+                <?php if (Factory::getApplication()->getInput()->getCmd('layout') === 'report') : ?>
+                    <?php // The page of the report has no dialog to close (the button did nothing): back to the post. ?>
+                    <a class="btn btn-secondary border" href="<?php echo $this->escape($this->message ? $this->message->getUrl() : $this->topic->getUrl()); ?>">
+                        <?php echo Text::_('COM_KUNENA_REPORT_CLOSEMODAL_LABEL'); ?></a>
+                <?php else : ?>
+                    <?php // In the dialog of a message: the form closes its dialog and is not sent. ?>
+                    <button type="submit" class="btn btn-secondary border" formmethod="dialog" formnovalidate>
+                        <?php echo Text::_('COM_KUNENA_REPORT_CLOSEMODAL_LABEL'); ?></button>
+                <?php endif; ?>
             </div>
         </div>
     </div>

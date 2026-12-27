@@ -11,6 +11,7 @@
  * The uploads of the forum (the attachments of a message, the avatar), Kunena's own code in place of jQuery File Upload.
  *
  *   KunenaUploader.attach(input, options)
+ *   KunenaUploader.add(files)   files for the uploads of the page, from another script (an editor)
  *
  * The files come from the file field, or are dropped on the page. Each file is sent alone, as soon as it is chosen, in the request
  * which the server reads (KunenaUpload::ajaxUpload()): a POST of multipart/form-data with the file in the field of the name of the
@@ -108,6 +109,9 @@
 		request.addEventListener('abort', () => reject(new Error('Aborted')));
 		request.send(data);
 	});
+
+	// Takes files for the uploads of the page (those which can be dropped on it).
+	let ofThePage = null;
 
 	const attach = (input, options = {}) => {
 		if (!(input instanceof HTMLInputElement) || input.dataset.kunenaUploader) {
@@ -218,8 +222,23 @@
 			});
 		}
 
+		if (zone === document) {
+			ofThePage = (files) => {
+				if (input.disabled) {
+					return false;
+				}
+
+				take(files);
+
+				return true;
+			};
+		}
+
 		return { add: take };
 	};
 
-	window.KunenaUploader = { attach };
+	// Files which an editor got (dropped on its text, or pasted): uploaded as those which are dropped on the page. False without uploads.
+	const add = (files) => (ofThePage ? ofThePage(files) : false);
+
+	window.KunenaUploader = { attach, add };
 })();

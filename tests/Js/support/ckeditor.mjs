@@ -88,7 +88,7 @@ class ClassicEditor {
 		this.data = {};
 		this.commands = new Map([['bold', new Command()], ...(pluginNames.has('Mention') ? [['mention', new Command()]] : [])]);
 		this.plugins = { has: (name) => pluginNames.has(name), get: (name) => pluginObjects[name] };
-		this.editing = { view: { focus: () => { this.focused++; } } };
+		this.editing = { view: { focus: () => { this.focused++; }, document: new Emitter() } };
 		this.selected = '';
 		this.model = {
 			document: Object.assign(new Emitter(), {

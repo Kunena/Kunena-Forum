@@ -199,6 +199,19 @@ test('in the source view an emoticon goes into the text which is shown', async (
 	assert.equal(page.editor.text, 'hidden');
 });
 
+test('files which are dropped on the text or pasted go to the uploads of the page', async () => {
+	const page = await start();
+	const got = [];
+	const input = (files, data = {}) => page.editor.editing.view.document.fire('clipboardInput', { dataTransfer: { files, getData: (type) => data[type] ?? '' } }).stopped;
+
+	assert.equal(input(['a.png']), false, 'no uploads on this page');
+	page.window.KunenaUploader = { add: (files) => got.push(...files) > 0 };
+	assert.equal(input(['b.png']), true);
+	assert.equal(input(['c.png'], { 'text/html': '<img src="x">' }), false);
+	assert.equal(input([]), false);
+	assert.deepEqual(got, ['b.png']);
+});
+
 test('an image is resized in pixels, the only unit which [img size] has', async () => {
 	const page = await start();
 

@@ -228,3 +228,17 @@ test('an avatar which the server does not remove stays', async () => {
 	await settle();
 	assert.equal(page.byId('files').children.length, 1);
 });
+
+test('the files of an editor go to the uploads of the page', async () => {
+	const page = open('<input type="file" id="avatar" name="avatar"><input type="file" id="fileupload" name="file">');
+	const uploader = page.global('KunenaUploader');
+
+	uploader.attach(page.byId('avatar'), { url: '/avatar', dropZone: null });
+	assert.equal(uploader.add([page.file('a.txt')]), false);
+	uploader.attach(page.byId('fileupload'), { url: '/upload' });
+	assert.equal(uploader.add([page.file('a.txt')]), true);
+	await settle();
+	assert.deepEqual(page.sent.map((request) => request.url), ['/upload']);
+	page.byId('fileupload').disabled = true;
+	assert.equal(uploader.add([page.file('b.txt')]), false);
+});

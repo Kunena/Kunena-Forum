@@ -316,6 +316,26 @@ class KunenaBlockImagePaste extends Plugin {
 	}
 }
 
+/**
+ * Files which are dropped on the text or pasted (a screenshot) are attachments of the message: they go to the uploads of the page.
+ * CKEditor took them and did nothing with them. Not with a text next to them (a picture copied from a web page, a part of a document).
+ */
+class KunenaFiles extends Plugin {
+	static get pluginName() {
+		return 'KunenaFiles';
+	}
+
+	init() {
+		this.editor.editing.view.document.on('clipboardInput', (event, data) => {
+			const files = [...(data.dataTransfer.files ?? [])];
+
+			if (files.length && !data.dataTransfer.getData('text/html') && !data.dataTransfer.getData('text/plain') && window.KunenaUploader?.add?.(files)) {
+				event.stop();
+			}
+		});
+	}
+}
+
 /** BBCode has no headings: a pasted heading (from Word, a web page) is a paragraph in bold, so the structure of the text stays visible. */
 class KunenaPasteHeadings extends Plugin {
 	static get pluginName() {
@@ -428,7 +448,7 @@ function config(textarea, options) {
 			Alignment, List, ListProperties, BlockQuote, CodeBlock, Link, Image, ImageInline, ImageInsertViaUrl, ImageResize, SourceEditing,
 			// The lists of Word are lists, and a pasted table is a table ([table]): they were loose lines.
 			PasteFromOffice, Table, TableToolbar,
-			GeneralHtmlSupport, KunenaBBCode, KunenaTags, KunenaDialogs, KunenaBlockImagePaste, KunenaPasteHeadings,
+			GeneralHtmlSupport, KunenaBBCode, KunenaTags, KunenaDialogs, KunenaBlockImagePaste, KunenaFiles, KunenaPasteHeadings,
 			...(mentions ? [Mention, KunenaMention] : []),
 		],
 		...(mentions ? { mention: mentionConfig(options.mentions) } : {}),

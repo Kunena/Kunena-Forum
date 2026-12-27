@@ -949,6 +949,8 @@ abstract class KunenaTopicHelper
             }
 
             $topics = [$db->quoteName('tt.id') . " BETWEEN {$start} AND {$end}"];
+            // Also the messages: every part of the recount of a big forum read and grouped all the messages of the forum.
+            $threads[] = $db->quoteName('m.thread') . " BETWEEN {$start} AND {$end}";
         } else {
             $topics = [];
         }

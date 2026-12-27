@@ -15,6 +15,7 @@ namespace Kunena\Tests\Integration\Libraries\Kunena\Forum\Topic;
 use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Factory;
 use Joomla\Database\DatabaseInterface;
+use Joomla\Database\Monitor\DebugMonitor;
 use Joomla\DI\Container;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Tests\Integration\DBTestInterface;
@@ -114,6 +115,31 @@ class KunenaTopicHelperRecountDeletedTest extends IntegrationTestCase implements
         KunenaTopicHelper::recount([7]);
 
         $this->assertSame([['hold' => 4, 'first_post_id' => 0]], $this->topic(7));
+    }
+
+    /**
+     * The recount in parts reads the messages of its own topics only.
+     */
+    public function testAPartReadsTheMessagesOfItsTopicsOnly(): void
+    {
+        $monitor = new DebugMonitor();
+        $this->getDBDriver()->setMonitor($monitor);
+
+        try {
+            KunenaTopicHelper::recount(false, 1, 5000);
+        } finally {
+            $this->getDBDriver()->setMonitor(null);
+        }
+
+        $grouped = array_filter($monitor->getLogs(), static fn ($query) => str_contains($query, 'GROUP BY'));
+
+        $this->assertNotEmpty($grouped);
+
+        foreach ($grouped as $query) {
+            $this->assertStringContainsString('`m`.`thread` BETWEEN 1 AND 5000', $query);
+        }
+
+        $this->assertSame([['hold' => 3, 'first_post_id' => 1]], $this->topic(self::TOPIC));
     }
 
     /**

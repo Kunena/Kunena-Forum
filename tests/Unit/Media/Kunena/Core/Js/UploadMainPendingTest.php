@@ -29,7 +29,7 @@ class UploadMainPendingTest extends UnitTestCase
 
         $this->assertStringContainsString('pending += files.length;', $script);
         $this->assertStringContainsString('const last = finished();', $script);
-        $this->assertSame(2, substr_count($script, 'setSubmit(last);'));
+        $this->assertSame(3, substr_count($script, 'setSubmit(last);'), 'A saved file, a refused one, and one which Remove all took off the list.');
         $this->assertStringContainsString('setSubmit(finished());', $script);
 
         // No upload enables the form on its own any more, nor the removal of a file or the refusal of too many files while another

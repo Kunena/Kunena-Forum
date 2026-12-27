@@ -28,6 +28,7 @@ use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicAnswer;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicNewReplies;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicTags;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
+use Kunena\Forum\Libraries\Template\KunenaTemplate;
 
 Text::script('COM_KUNENA_RATE_LOGIN');
 Text::script('COM_KUNENA_RATE_NOT_YOURSELF');
@@ -127,6 +128,10 @@ if ($this->topic->locked) {
                 echo $this->subLayout('Widget/Label')->set('topic', $this->topic)->setLayout('default');
             }
             ?>
+            <?php // The icon which the author or a moderator chose: "solved" is set with it, and nothing else on the page told it. ?>
+            <?php if (KunenaConfig::getInstance()->topicIcons && $this->topic->icon_id) : ?>
+                <?php echo KunenaTemplate::getInstance()->getTopicIcon($this->topic); ?>
+            <?php endif; ?>
             <?php echo $this->topic->displayField('subject'); ?>
         </h1>
 

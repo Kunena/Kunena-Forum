@@ -103,6 +103,10 @@ if (!empty($this->spacing)) : ?>
             </header>
 
             <h3 class="agora-card-title">
+                <?php // The icon which the author or a moderator chose: "solved" is set with it, and nothing else on the page told it. ?>
+                <?php if ($config->topicIcons && $topic->icon_id) : ?>
+                    <?php echo KunenaTemplate::getInstance()->getTopicIcon($topic); ?>
+                <?php endif; ?>
                 <?php
                 if ($this->ktemplate->params->get('labels') != 0) {
                     echo $this->subLayout('Widget/Label')->set('topic', $topic)->setLayout('default');

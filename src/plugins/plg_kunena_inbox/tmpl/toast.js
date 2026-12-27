@@ -179,7 +179,8 @@
         }
     };
 
-    const show = (items) => {
+    // The answer has the newest entries only, and the number of all of them: "N more" counts the others too.
+    const show = (items, number) => {
         const fresh = items.filter((item) => item.id > seen());
 
         if (!fresh.length) {
@@ -188,7 +189,8 @@
 
         remember(fresh[fresh.length - 1].id);
 
-        const shown = fresh.length > MAX_CARDS ? fresh.slice(-(MAX_CARDS - 1)) : fresh;
+        const total = fresh.length === items.length ? Math.max(fresh.length, Number(number) || 0) : fresh.length;
+        const shown = total > MAX_CARDS ? fresh.slice(-(MAX_CARDS - 1)) : fresh;
 
         shown.forEach((item) => {
             if (item.type === 'message') {
@@ -198,8 +200,8 @@
             }
         });
 
-        if (fresh.length > shown.length) {
-            card('notification', (S.more || '%d').replace('%d', String(fresh.length - shown.length)), [], options.inbox, S.openInbox || '');
+        if (total > shown.length) {
+            card('notification', (S.more || '%d').replace('%d', String(total - shown.length)), [], options.inbox, S.openInbox || '');
         }
 
         document.dispatchEvent(new CustomEvent('kunena-inbox:new', {detail: {items: fresh}}));
@@ -245,7 +247,7 @@
                 }
 
                 failures = 0;
-                show(data.items || []);
+                show(data.items || [], data.new);
                 latest = Math.max(latest, Number(data.latest) || 0);
                 count(data.unread);
             })

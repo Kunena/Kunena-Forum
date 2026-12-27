@@ -183,7 +183,9 @@ class InboxPollTest extends IntegrationTestCase implements DBTestInterface
 
     public function testTheNumberOfEntriesIsLimited(): void
     {
-        $this->assertSame([2], array_column(InboxHelper::newSince(10, 0, 1), 'id'));
+        // The newest ones, the oldest of them first.
+        $this->assertSame([6], array_column(InboxHelper::newSince(10, 0, 1), 'id'));
+        $this->assertSame([4, 6], array_column(InboxHelper::newSince(10, 0, 2), 'id'));
     }
 
     public function testNoUserOrANegativeStartGivesNothing(): void

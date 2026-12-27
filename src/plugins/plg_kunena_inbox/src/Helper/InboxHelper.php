@@ -126,7 +126,7 @@ class InboxHelper
     }
 
     /**
-     * The unread entries which the user received after an entry, the oldest first: the live notices of the page.
+     * The newest unread entries which the user received after an entry, the oldest of them first: the live notices of the page.
      *
      * A message of a user whom he blocked is never stored, and a notification which the user may no longer read has no subject
      * nor link (toArray), so a notice tells nothing which the inbox does not tell.
@@ -153,14 +153,41 @@ class InboxHelper
             ->where($db->quoteName('id') . ' > :after')
             ->where($db->quoteName('read_time') . ' = 0')
             ->where($db->quoteName('deleted_recipient') . ' = 0')
-            ->order($db->quoteName('id') . ' ASC')
+            ->order($db->quoteName('id') . ' DESC')
             ->bind(':user', $userid, ParameterType::INTEGER)
             ->bind(':after', $after, ParameterType::INTEGER);
         $query->setLimit(max(1, min(20, $limit)));
 
-        $rows = $db->setQuery($query)->loadObjectList();
+        // The newest ones: with more than the limit the page showed the oldest, and never told the ones after them.
+        $rows = array_reverse($db->setQuery($query)->loadObjectList());
 
         return array_map(static fn ($row) => self::toArray($row, $userid, false), $rows);
+    }
+
+    /**
+     * The number of the unread entries which the user received after an entry, for the notice "N more" of the page.
+     *
+     * @param   int  $userid  The user.
+     * @param   int  $after   The id of the last entry which the page knows.
+     *
+     * @return  int
+     *
+     * @since   Kunena 8.0
+     */
+    public static function countSince(int $userid, int $after): int
+    {
+        $db    = self::db();
+        $query = $db->createQuery()
+            ->select('COUNT(*)')
+            ->from($db->quoteName('#__kunena_inbox'))
+            ->where($db->quoteName('user_id') . ' = :user')
+            ->where($db->quoteName('id') . ' > :after')
+            ->where($db->quoteName('read_time') . ' = 0')
+            ->where($db->quoteName('deleted_recipient') . ' = 0')
+            ->bind(':user', $userid, ParameterType::INTEGER)
+            ->bind(':after', $after, ParameterType::INTEGER);
+
+        return (int) $db->setQuery($query)->loadResult();
     }
 
     /**

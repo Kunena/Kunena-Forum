@@ -323,7 +323,9 @@ class Inbox extends CMSPlugin implements SubscriberInterface, DatabaseAwareInter
                 break;
             case 'poll':
                 // The live notices of the pages: what arrived after the last entry which the page knows. It changes nothing.
-                $items = $this->params->get('toast', 1) ? InboxHelper::newSince($userid, max(0, $input->getInt('after', 0))) : [];
+                $after = max(0, $input->getInt('after', 0));
+                $items = $this->params->get('toast', 1) ? InboxHelper::newSince($userid, $after) : [];
+                $new   = $items ? InboxHelper::countSince($userid, $after) : 0;
 
                 // Each entry opens in the inbox: a message in its conversation, a notification on its post once the inbox has
                 // marked it as read.
@@ -333,7 +335,7 @@ class Inbox extends CMSPlugin implements SubscriberInterface, DatabaseAwareInter
 
                 unset($item);
 
-                $result = ['unread' => InboxHelper::unreadCount($userid), 'latest' => InboxHelper::latestId($userid), 'items' => $items];
+                $result = ['unread' => InboxHelper::unreadCount($userid), 'latest' => InboxHelper::latestId($userid), 'items' => $items, 'new' => $new];
                 break;
             case 'send':
                 if (!$this->params->get('private', 1)) {

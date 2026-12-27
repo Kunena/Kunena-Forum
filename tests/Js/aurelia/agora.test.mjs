@@ -98,6 +98,13 @@ test('inbox: many messages are two cards and the number of the others', async ()
 	assert.deepEqual(page.texts('.kinbox-toast__subject'), ['Subject 9', 'Subject 10']);
 });
 
+test('inbox: the number of the others counts the messages which the answer leaves out', async () => {
+	const page = inbox([{ items: [16, 17, 18, 19, 20].map((id) => message(id)), latest: 20, new: 15 }]);
+
+	await page.wait(30000);
+	assert.deepEqual(page.cards().map((card) => card.querySelector('strong').textContent), ['From Anna', 'From Anna', '13 more']);
+});
+
 test('inbox: what another tab showed is not shown again', async () => {
 	const page = inbox([{ items: [message(6), message(7)], latest: 7 }], { stored: { 'kunena.inbox.seen.4': '6' } });
 

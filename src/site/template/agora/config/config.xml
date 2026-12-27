@@ -284,7 +284,7 @@
             <option value="1">COM_KUNENA_YES</option>
         </field>
         <field name="RemoveFormat" type="list" default="1" label="COM_KUNENA_TEMPLATE_DISPLAY_REMOVEFORMAT"
-               description="COM_KUNENA_TEMPLATE_DISPLAY_REMOVEFORMAT_DESC">
+               description="COM_KUNENA_TEMPLATE_DISPLAY_REMOVEFORMAT_DESC" showon="editorType:sceditor">
             <option value="0">COM_KUNENA_NO</option>
             <option value="1">COM_KUNENA_YES</option>
         </field>
@@ -384,17 +384,17 @@
             <option value="1">COM_KUNENA_YES</option>
         </field>
         <field name="Maximize" type="list" default="1" label="COM_KUNENA_TEMPLATE_DISPLAY_MAXIMIZE"
-               description="COM_KUNENA_TEMPLATE_DISPLAY_MAXIMIZE_DESC">
+               description="COM_KUNENA_TEMPLATE_DISPLAY_MAXIMIZE_DESC" showon="editorType:sceditor">
             <option value="0">COM_KUNENA_NO</option>
             <option value="1">COM_KUNENA_YES</option>
         </field>
         <field name="Table" type="list" default="1" label="COM_KUNENA_TEMPLATE_DISPLAY_TABLE"
-               description="COM_KUNENA_TEMPLATE_DISPLAY_TABLE_DESC">
+               description="COM_KUNENA_TEMPLATE_DISPLAY_TABLE_DESC" showon="editorType:sceditor">
             <option value="0">COM_KUNENA_NO</option>
             <option value="1">COM_KUNENA_YES</option>
         </field>
         <field name="Horizontalrule" type="list" default="1" label="COM_KUNENA_TEMPLATE_DISPLAY_HR"
-               description="COM_KUNENA_TEMPLATE_DISPLAY_HR_DESC">
+               description="COM_KUNENA_TEMPLATE_DISPLAY_HR_DESC" showon="editorType:sceditor">
             <option value="0">COM_KUNENA_NO</option>
             <option value="1">COM_KUNENA_YES</option>
         </field>

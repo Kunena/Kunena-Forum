@@ -13,6 +13,7 @@
 
 defined('_JEXEC') or die();
 
+use Joomla\CMS\Form\FormHelper;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Uri\Uri;
@@ -25,6 +26,8 @@ HTMLHelper::_('bootstrap.framework');
 /** @var WebAssetManager $wa */
 $wa = $this->document->getWebAssetManager();
 $wa->useScript('multiselect');
+// The options which count only with another one (showon) are hidden without it.
+$wa->useScript('showon');
 ?>
 
 <div id="kunena" class="container-fluid">
@@ -166,7 +169,7 @@ $wa->useScript('multiselect');
                                                                  <td class="paramlist_value"><?php echo $field->input; ?></td> <td class="paramlist_key"><?php echo $field->description; ?></td> 
                                                                  </tr> 
                                                              <?php else :
-                                                                    ?> <tr> <td style="width: 40%" class="paramlist_key"><?php echo $field->label; ?></td> 
+                                                                    ?> <tr<?php echo $field->showon ? ' data-showon=\'' . htmlspecialchars((string) json_encode(FormHelper::parseShowOnConditions($field->showon, $field->formControl, $field->group)), ENT_QUOTES, 'UTF-8') . '\'' : ''; ?>> <td style="width: 40%" class="paramlist_key"><?php echo $field->label; ?></td>
                                                                  <td class="paramlist_value"><?php echo $field->input; ?></td> <td class="paramlist_key"<?php echo $field->description ? ' id="' . $field->id . '-desc"' : ''; ?>><?php echo Text::_($field->description); ?></td> </tr>
                                                              <?php endif; ?>
                                                         <?php endforeach; ?>

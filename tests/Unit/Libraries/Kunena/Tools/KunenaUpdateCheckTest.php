@@ -65,4 +65,24 @@ class KunenaUpdateCheckTest extends UnitTestCase
         $this->assertMatchesRegularExpression("/'" . preg_quote(U::MIN_MARIADB, '/') . "'\\s*=>\\s*'" . preg_quote(U::MIN_MARIADB, '/') . "',\\s*'0'/", $script);
         $this->assertStringContainsString("\$extensions = ['" . implode("', '", U::EXTENSIONS) . "']", $script);
     }
+
+    /**
+     * The version of a template of another developer is in its manifest.
+     */
+    public function testTheVersionOfAnOwnTemplate(): void
+    {
+        $this->requireJoomla();
+        $folder = JPATH_SITE . '/components/com_kunena/template/updatechecktest' . bin2hex(random_bytes(3));
+
+        try {
+            mkdir($folder . '/config', 0755, true);
+            file_put_contents($folder . '/config/template.xml', '<extension><version>1.2.0</version></extension>');
+
+            $this->assertContains(basename($folder) . ' 1.2.0', $this->invoke(U::class, 'templatesCheck')[3]);
+        } finally {
+            @unlink($folder . '/config/template.xml');
+            @rmdir($folder . '/config');
+            @rmdir($folder);
+        }
+    }
 }

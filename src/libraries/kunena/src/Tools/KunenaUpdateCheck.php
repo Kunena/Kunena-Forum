@@ -288,7 +288,9 @@ class KunenaUpdateCheck
             $name = basename($folder);
 
             if (!\in_array($name, self::SHIPPED_TEMPLATES, true)) {
-                $xml     = is_file($folder . '/' . $name . '.xml') ? @simplexml_load_string((string) file_get_contents($folder . '/' . $name . '.xml')) : false;
+                // The manifest of a template of Kunena (KunenaTemplateHelper): <name>.xml was read, which no template has.
+                $file    = $folder . '/config/template.xml';
+                $xml     = is_file($file) ? @simplexml_load_string((string) file_get_contents($file)) : false;
                 $found[] = $name . ($xml && (string) $xml->version !== '' ? ' ' . (string) $xml->version : '');
             }
         }

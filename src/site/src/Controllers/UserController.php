@@ -1007,6 +1007,15 @@ class UserController extends KunenaController
             return;
         }
 
+        // "Remove ban" while the ban is lifted already (a double click, another moderator): the request went on as a new ban, and banned the
+        // user again with the end and the reasons of the old one.
+        if ($delban !== '' && (!$ban->id || !$ban->isEnabled())) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_USER_UNBANNED_DONE'), 'success');
+            $this->setRedirect($user->getUrl(false));
+
+            return;
+        }
+
         // Whether the user was banned before this change (for the mail below).
         $wasBanned = $ban->id && $ban->isEnabled();
 

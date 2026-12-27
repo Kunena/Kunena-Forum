@@ -34,13 +34,7 @@ class UserControllerBanTwiceTest extends ControllerTestCase
 
     public function testTheBanOfAnotherRequestWhichWasFasterIsTheOnlyOne(): void
     {
-        \defined('KPATH_SITE') || \define('KPATH_SITE', JPATH_ROOT . '/components/com_kunena');
-        $template         = $this->createStub(KunenaTemplate::class);
-        $template->params = new Registry();
-        $this->replace(KunenaTemplate::class, '_instances', ['agora' => $template]);
-        $this->user(self::ADMIN);
-        $this->user(self::MEMBER);
-        $this->insertRow('#__kunena_user_categories', ['user_id' => self::ADMIN, 'category_id' => 0, 'role' => 2, 'params' => '']);
+        $this->moderatorAndMember();
 
         // The other request stores its ban after this one has read that there is none.
         $driver = $this->getDBDriver();
@@ -78,5 +72,29 @@ class UserControllerBanTwiceTest extends ControllerTestCase
 
         $this->assertCount(1, $this->fetchAll('SELECT id FROM #__kunena_users_banned WHERE userid = ' . self::MEMBER));
         $this->assertContains(['COM_KUNENA_USER_BAN_ALREADY', 'error'], $this->messages);
+    }
+
+    /**
+     * "Remove ban" for a user whose ban is lifted already: the second request banned the user again, for the time of the old ban.
+     */
+    public function testRemovingABanWhichIsGoneDoesNotBanAgain(): void
+    {
+        $this->moderatorAndMember();
+
+        $this->runTask('ban', self::ADMIN, ['userid' => self::MEMBER, 'delban' => '1', 'banlevel' => 0, 'expiration' => '9999-12-31 23:59:59', 'reason_public' => 'Spam'], 'post', 'site');
+
+        $this->assertSame([], $this->fetchAll('SELECT id FROM #__kunena_users_banned WHERE userid = ' . self::MEMBER));
+        $this->assertContains(['COM_KUNENA_USER_UNBANNED_DONE', 'success'], $this->messages);
+    }
+
+    private function moderatorAndMember(): void
+    {
+        \defined('KPATH_SITE') || \define('KPATH_SITE', JPATH_ROOT . '/components/com_kunena');
+        $template         = $this->createStub(KunenaTemplate::class);
+        $template->params = new Registry();
+        $this->replace(KunenaTemplate::class, '_instances', ['agora' => $template]);
+        $this->user(self::ADMIN);
+        $this->user(self::MEMBER);
+        $this->insertRow('#__kunena_user_categories', ['user_id' => self::ADMIN, 'category_id' => 0, 'role' => 2, 'params' => '']);
     }
 }

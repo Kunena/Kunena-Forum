@@ -567,6 +567,7 @@ class TemplateController extends FormController
         // The name of a folder in the templates, no path (../ would lead out of the folder of the templates).
         if (!$this->isSafeTemplateName($template)) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_A_TEMPLATE_MANAGER_TEMPLATE_NOT_SPECIFIED'), 'error');
+            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
 
             return;
         }
@@ -575,6 +576,7 @@ class TemplateController extends FormController
 
         if (!is_dir($tBaseDir . '/' . $template)) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_A_TEMPLATE_MANAGER_TEMPLATE_NOT_FOUND'), 'error');
+            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
 
             return;
         }
@@ -611,6 +613,7 @@ class TemplateController extends FormController
 
         if (!is_dir($tBaseDir . '/' . $templatename . '/assets/scss')) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_A_TEMPLATE_MANAGER_NO_SCSS'), 'warning');
+            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
 
             return;
         }

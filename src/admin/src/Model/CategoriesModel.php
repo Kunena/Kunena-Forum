@@ -527,8 +527,16 @@ class CategoriesModel extends KunenaModel
             $categories = KunenaCategoryHelper::getIndentation($categories);
             $this->setState('list.total', \count($categories));
 
-            if ($this->getState('list.limit')) {
-                $this->internalAdminCategories = \array_slice($categories, $this->getState('list.start'), $this->getState('list.limit'));
+            $limit = (int) $this->getState('list.limit');
+
+            if ($limit) {
+                // A page beyond the end is the last page, as in the lists of Joomla: a search from page 3 which finds two categories (or
+                // the removal of all categories of the last page) left the list empty, also when it was opened again.
+                if ((int) $this->getState('list.start') >= \count($categories)) {
+                    $this->setState('list.start', max(0, (int) (ceil(\count($categories) / $limit) - 1) * $limit));
+                }
+
+                $this->internalAdminCategories = \array_slice($categories, (int) $this->getState('list.start'), $limit);
             } else {
                 $this->internalAdminCategories = $categories;
             }

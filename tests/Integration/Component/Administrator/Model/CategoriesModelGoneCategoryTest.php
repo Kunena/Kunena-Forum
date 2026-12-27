@@ -35,7 +35,7 @@ class CategoriesModelGoneCategoryTest extends ControllerTestCase
     /**
      * The ids of the list, and the filter afterwards.
      */
-    private function listOf(int $category): array
+    private function listOf(int $category, int $start = 0, int $limit = 0): array
     {
         $this->user(10);
         $this->runTask('publish', 10, [], 'wrong', 'administrator');
@@ -47,6 +47,8 @@ class CategoriesModelGoneCategoryTest extends ControllerTestCase
         $model->setState('list.ordering', 'ordering');
         $model->setState('list.direction', 'asc');
         $model->setState('filter.category', (string) $category);
+        $model->setState('list.start', $start);
+        $model->setState('list.limit', $limit);
 
         $ids = array_map(static fn ($row): int => (int) $row->id, array_values($model->getAdminCategories()));
 
@@ -56,6 +58,16 @@ class CategoriesModelGoneCategoryTest extends ControllerTestCase
     public function testTheFilterOfAGoneCategoryIsNone(): void
     {
         $this->assertSame([[self::SECTION, self::CATEGORY, self::OTHER_CATEGORY, self::CLOSED_CATEGORY], ''], $this->listOf(99999999));
+    }
+
+    public function testAPageBeyondTheEndIsTheLastPage(): void
+    {
+        $this->assertSame([self::CLOSED_CATEGORY], $this->listOf(0, 60, 3)[0]);
+    }
+
+    public function testAPageOfTheListStays(): void
+    {
+        $this->assertSame([self::OTHER_CATEGORY, self::CLOSED_CATEGORY], $this->listOf(0, 2, 2)[0]);
     }
 
     public function testTheFilterOfACategoryStays(): void

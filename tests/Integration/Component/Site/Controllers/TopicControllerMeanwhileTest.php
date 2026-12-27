@@ -15,6 +15,7 @@ namespace Kunena\Tests\Integration\Component\Site\Controllers;
 use Joomla\CMS\Factory;
 use Joomla\Event\DispatcherInterface;
 use Joomla\Registry\Registry;
+use Joomla\Utilities\IpHelper;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Site\Controllers\TopicController;
@@ -99,6 +100,18 @@ class TopicControllerMeanwhileTest extends ControllerTestCase
             ['banned' => '9999-12-31 23:59:59', 'posts' => 7, 'thankyou' => 2, 'karma' => 2],
             $this->fetchAll('SELECT banned, posts, thankyou, karma FROM #__kunena_users WHERE userid = ' . self::AUTHOR)[0]
         );
+    }
+
+    /**
+     * A moderator empties the profile of a spammer and changes the rank while the user posts: the save of the IP address wrote them back.
+     */
+    public function testTheProfileWhichAModeratorEmptiedStaysEmpty(): void
+    {
+        $this->sql("UPDATE #__kunena_users SET signature = 'Buy this', avatar = 'users/a.png', ip = '' WHERE userid = " . self::AUTHOR);
+        $this->replace(IpHelper::class, 'ip', '192.0.2.7');
+        $this->replyWhile("UPDATE #__kunena_users SET signature = '', avatar = '', `rank` = 5 WHERE userid = " . self::AUTHOR);
+
+        $this->assertEquals(['signature' => '', 'avatar' => '', 'rank' => 5, 'ip' => '192.0.2.7'], $this->fetchAll('SELECT signature, avatar, `rank`, ip FROM #__kunena_users WHERE userid = ' . self::AUTHOR)[0]);
     }
 
     public function testTheLockOfAModeratorStays(): void

@@ -380,7 +380,7 @@ class KunenaUser
     protected mixed $_exists = false;
 
     /**
-     * The columns which other requests change too (a ban, a thank you), as they were loaded.
+     * The columns as they were loaded: other requests change them too (a ban, a thank you, a rank).
      *
      * @var     array
      * @since   Kunena 8.0
@@ -2107,7 +2107,7 @@ class KunenaUser
     }
 
     /**
-     * The values of the columns which other requests change too: a moderator, or the readers of the posts of the user.
+     * The values of the columns. Other requests change them too: a moderator, or the readers of the posts of the user.
      *
      * @return  array
      *
@@ -2115,7 +2115,36 @@ class KunenaUser
      */
     private function shared(): array
     {
-        return ['banned' => $this->banned, 'posts' => $this->posts, 'karma' => $this->karma, 'thankyou' => $this->thankyou, 'moderator' => $this->moderator];
+        return [
+            'status'              => $this->status,
+            'status_text'         => $this->status_text,
+            'view'                => $this->view,
+            'signature'           => $this->signature,
+            'moderator'           => $this->moderator,
+            'banned'              => $this->banned,
+            'ordering'            => $this->ordering,
+            'posts'               => $this->posts,
+            'avatar'              => $this->avatar,
+            'timestamp'           => $this->timestamp,
+            'karma'               => $this->karma,
+            'group_id'            => $this->group_id,
+            'uhits'               => $this->uhits,
+            'personalText'        => $this->personalText,
+            'gender'              => $this->gender,
+            'birthdate'           => $this->birthdate,
+            'location'            => $this->location,
+            'websitename'         => $this->websitename,
+            'websiteurl'          => $this->websiteurl,
+            'rank'                => $this->rank,
+            'hideEmail'           => $this->hideEmail,
+            'showOnline'          => $this->showOnline,
+            'displayAgeBirthdate' => $this->displayAgeBirthdate,
+            'canSubscribe'        => $this->canSubscribe,
+            'userListtime'        => $this->userListtime,
+            'thankyou'            => $this->thankyou,
+            'ip'                  => $this->ip,
+            'language'            => $this->language,
+        ];
     }
 
     /**
@@ -2312,37 +2341,7 @@ class KunenaUser
         // Create the user table object
         $table  = $this->getTable();
 
-        $properties = [
-            'userid'              => $this->userid,
-            'status'              => $this->status,
-            'status_text'         => $this->status_text,
-            'view'                => $this->view,
-            'signature'           => $this->signature,
-            'moderator'           => $this->moderator,
-            'banned'              => $this->banned,
-            'ordering'            => $this->ordering,
-            'posts'               => $this->posts,
-            'avatar'              => $this->avatar,
-            'timestamp'           => $this->timestamp,
-            'karma'               => $this->karma,
-            'group_id'            => $this->group_id,
-            'uhits'               => $this->uhits,
-            'personalText'        => $this->personalText,
-            'gender'              => $this->gender,
-            'birthdate'           => $this->birthdate,
-            'location'            => $this->location,
-            'websitename'         => $this->websitename,
-            'websiteurl'          => $this->websiteurl,
-            'rank'                => $this->rank,
-            'hideEmail'           => $this->hideEmail,
-            'showOnline'          => $this->showOnline,
-            'displayAgeBirthdate' => $this->displayAgeBirthdate,
-            'canSubscribe'        => $this->canSubscribe,
-            'userListtime'        => $this->userListtime,
-            'thankyou'            => $this->thankyou,
-            'ip'                  => $this->ip,
-            'language'            => $this->language,
-        ];
+        $properties = ['userid' => $this->userid] + $this->shared();
 
         // The texts of the profile fit their columns: with a strict database one long text (a place, the name of a website) was
         // an error and nothing of the profile was saved. A website address which does not fit is no address (a part of it

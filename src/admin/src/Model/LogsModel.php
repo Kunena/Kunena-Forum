@@ -324,12 +324,11 @@ class LogsModel extends ListModel
             }
         }
 
-        // Filter by type.
+        // Filter by type (0 is a change of the settings).
         $type = $this->getState('filter.type');
 
-        if (!empty($type)) {
-            $type = $db->quote('%' . $db->escape($type, true) . '%');
-            $query->where('kl.type LIKE ' . $type);
+        if (is_numeric($type)) {
+            $query->where($db->quoteName('kl.type') . ' = ' . (int) $type);
         }
 
         // Filter by operation.

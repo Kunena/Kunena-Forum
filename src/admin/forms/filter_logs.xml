@@ -30,6 +30,7 @@
 			default=""
 			validate="options">
 			<option value="">COM_KUNENA_FILTER_SELECT_TYPE</option>
+			<option value="0">ADM</option>
 			<option value="1">MOD</option>
 			<option value="2">ACT</option>
 			<option value="3">ERR</option>

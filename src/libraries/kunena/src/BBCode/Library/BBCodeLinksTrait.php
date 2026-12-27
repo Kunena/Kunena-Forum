@@ -30,7 +30,6 @@ use Joomla\CMS\Uri\Uri;
 use Joomla\Component\Content\Site\Helper\RouteHelper;
 use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\BBCode\KunenaBBCode;
-use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Layout\KunenaLayout;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
@@ -372,11 +371,10 @@ trait BBCodeLinksTrait
         }
 
         if (!$bbcode->IsValidURL($url, $isMail, true)) {
-            if (KunenaFactory::getConfig()->autoEmbedYoutube) {
-                return $content;
-            }
-
-            return htmlspecialchars($params['_tag'], ENT_COMPAT, 'UTF-8') . $content . htmlspecialchars($params['_endtag'], ENT_COMPAT, 'UTF-8');
+            // The tag as it was written. With the embedding of YouTube on (the default) only its text was left: the address was lost, and a
+            // post which is nothing but such a tag was empty. No closing tag where the post has none.
+            return htmlspecialchars($params['_tag'], ENT_COMPAT, 'UTF-8') . $content
+                . (empty($params['_hasend']) ? '' : htmlspecialchars($params['_endtag'], ENT_COMPAT, 'UTF-8'));
         }
 
         // A member may choose where the link opens, not how it looks: the class parameter of the tag is ignored. It was printed

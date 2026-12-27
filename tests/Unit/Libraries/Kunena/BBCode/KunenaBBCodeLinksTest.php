@@ -529,4 +529,18 @@ class KunenaBBCodeLinksTest extends UnitTestCase
             $this->assertStringContainsString('/embed/abcdefghijk', $html, $query);
         }
     }
+
+    /**
+     * A link with an address which the forum refuses stays as it was written, whatever the option of YouTube says: its address was lost.
+     */
+    public function testALinkWithARefusedAddressStaysAsItIs(): void
+    {
+        foreach ([0, 1] as $youtube) {
+            foreach (['[url=localhost:8080/admin]Test server[/url]', 'Use [url=address] to link', '[url=address]'] as $message) {
+                self::page($message, ['autoEmbedYoutube' => $youtube], $html);
+
+                $this->assertSame($message, trim(html_entity_decode(strip_tags($html))), "YouTube $youtube");
+            }
+        }
+    }
 }

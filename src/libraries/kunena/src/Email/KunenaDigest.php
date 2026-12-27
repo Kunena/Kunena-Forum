@@ -349,6 +349,21 @@ abstract class KunenaDigest
     }
 
     /**
+     * Can the forum send e-mails now?
+     *
+     * @return  boolean
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    private static function mailIsOn(): bool
+    {
+        $config = KunenaFactory::getConfig();
+
+        return Factory::getApplication()->get('mailonline', 1) && $config->sendEmails && MailHelper::isEmailAddress((string) $config->email);
+    }
+
+    /**
      * Send the digests which are due (the scheduler task): each user gets one e-mail with his collected posts which still exist and
      * which he may still read; his collected posts are removed, and the time of his digest is kept.
      *
@@ -364,7 +379,9 @@ abstract class KunenaDigest
         $result  = ['users' => 0, 'sent' => 0];
         $pending = self::pending();
 
-        if (!$pending) {
+        // Without e-mails (the mail of the site or of the forum is off, the forum has no valid address) the posts wait: every e-mail
+        // failed, and the collected posts were deleted all the same.
+        if (!$pending || !self::mailIsOn()) {
             return $result;
         }
 

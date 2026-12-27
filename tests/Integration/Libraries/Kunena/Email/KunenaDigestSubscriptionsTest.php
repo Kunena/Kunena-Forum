@@ -12,11 +12,19 @@
 
 namespace Kunena\Tests\Integration\Libraries\Kunena\Email;
 
+use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Language;
+use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
+use Joomla\Event\Dispatcher;
+use Joomla\Event\DispatcherInterface;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Email\KunenaDigest;
+use Kunena\Forum\Libraries\User\KunenaUser;
+use Kunena\Forum\Libraries\User\KunenaUserHelper;
+use Kunena\Tests\Integration\DBTestHelper;
 use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
@@ -85,6 +93,58 @@ class KunenaDigestSubscriptionsTest extends IntegrationTestCase implements DBTes
     {
         $this->assertSame(['topics' => [1 => true], 'categories' => [2 => true]], KunenaDigest::subscriptions(42, [1, 3], [2, 4]));
         $this->assertSame(['topics' => [], 'categories' => []], KunenaDigest::subscriptions(43, [1, 3], [2, 4]));
+    }
+
+    /**
+     * The collected posts wait while no e-mail can be sent: the task deleted them, and the members never heard of those posts.
+     */
+    public function testTheCollectedPostsWaitWhileTheMailIsOff(): void
+    {
+        \defined('KPATH_SITE') || \define('KPATH_SITE', \dirname(__DIR__, 5) . '/src/site');
+        DBTestHelper::markDirty('#__kunena_digest');
+        $this->getDBDriver()->setQuery('DELETE FROM #__users WHERE id = 42')->execute();
+        $this->insertRow('#__users', ['id' => 42, 'name' => 'Daily', 'username' => 'daily', 'email' => 'daily@forum.example', 'params' => '{"kunena_digest":1}']);
+        KunenaDigest::collect(7, [42], 1000);
+
+        $application = Factory::$application;
+        $online      = 0;
+        $app         = $this->createStub(CMSApplication::class);
+        $app->method('getLanguage')->willReturn($this->createStub(Language::class));
+        $app->method('getDispatcher')->willReturn(new Dispatcher());
+        $app->method('get')->willReturnCallback(static function ($name, $default = null) use (&$online) {
+            return $name === 'mailonline' ? $online : $default;
+        });
+        Factory::$application = $app;
+        Factory::getContainer()->share(DispatcherInterface::class, static fn () => new Dispatcher());
+        $config               = ['allowSubscriptions' => 1, 'topicSubscriptions' => 'every', 'categorySubscriptions' => 'post', 'fallbackEnglish' => 1];
+        $none                 = ['users' => 0, 'sent' => 0];
+
+        $plugins = new ReflectionProperty(PluginHelper::class, 'plugins');
+        $before  = $plugins->getValue();
+        $plugins->setValue(null, []);
+
+        // An account which gets no e-mail: only what happens to the collected posts counts here.
+        $users = new ReflectionProperty(KunenaUserHelper::class, '_instances');
+        $known = $users->getValue();
+        $users->setValue(null, [42 => (new ReflectionClass(KunenaUser::class))->newInstanceWithoutConstructor()] + $known);
+
+        try {
+            $this->config($config + ['sendEmails' => 1, 'email' => 'forum@forum.example']);
+            $this->assertSame($none, KunenaDigest::sendDue(1000000));
+
+            $online = 1;
+            $this->config($config + ['sendEmails' => 0, 'email' => 'forum@forum.example']);
+            $this->assertSame($none, KunenaDigest::sendDue(1000000));
+
+            $this->config($config + ['sendEmails' => 1, 'email' => '']);
+            $this->assertSame($none, KunenaDigest::sendDue(1000000));
+
+            $this->assertSame([42], array_keys(KunenaDigest::pending()));
+        } finally {
+            Factory::$application = $application;
+            $users->setValue(null, $known);
+            $plugins->setValue(null, $before);
+        }
     }
 
     public function testNoneWithTheSubscriptionsOff(): void

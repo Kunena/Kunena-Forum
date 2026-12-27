@@ -24,6 +24,7 @@ use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Email\KunenaDigest;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
+use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Tests\Integration\DBTestHelper;
@@ -192,6 +193,10 @@ class KunenaDigestSubscriptionsTest extends IntegrationTestCase implements DBTes
         $known                = new ReflectionProperty(KunenaMessageHelper::class, '_instances');
         $before               = $known->getValue();
         $known->setValue(null, $messages);
+        // Not the topics which an earlier test left.
+        $topics     = new ReflectionProperty(KunenaTopicHelper::class, '_instances');
+        $topicsKept = $topics->getValue();
+        $topics->setValue(null, []);
 
         try {
             $sent = KunenaDigest::send($user, range(52, 1));
@@ -200,6 +205,7 @@ class KunenaDigestSubscriptionsTest extends IntegrationTestCase implements DBTes
         } finally {
             Factory::$application = $application;
             $known->setValue(null, $before);
+            $topics->setValue(null, $topicsKept);
         }
 
         $this->assertSame('There is an e-mail.', $sent);

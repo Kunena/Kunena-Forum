@@ -105,6 +105,17 @@ test('topiclist: another period keeps the filters', async () => {
 	assert.equal(page.requests.at(-1).query.catid, '3');
 });
 
+test('topiclist: another page is not ticked, nor the box for all its topics', async () => {
+	const page = topicList([row(1, 10)], () => [row(5, 50)]);
+	const all = Object.assign(page.document.createElement('input'), { type: 'checkbox', className: 'kcheckall', checked: true });
+
+	page.byId('ktopicsform').append(all);
+	page.byId('page2').click();
+	await settle();
+	assert.equal(page.find('tr').dataset.topicId, '5');
+	assert.equal(all.checked, false);
+});
+
 test('topiclist: only the list of the newest filter is shown', async () => {
 	const late = lateAnswer();
 	const page = topicList([row(1, 10)], () => [], { server: (request) => (request.query.catid ? topics([row(3, 30)]) : late.answer) });

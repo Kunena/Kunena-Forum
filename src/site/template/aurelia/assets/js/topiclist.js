@@ -182,6 +182,11 @@
 			list.replaceChildren(...[...fresh.childNodes].map((node) => document.importNode(node, true)));
 			addTooltips(list);
 
+			// The new rows are not ticked: the box of all of them stayed ticked, and the next click on it ticked nothing.
+			document.querySelectorAll('#ktopicsform input.kcheckall').forEach((box) => {
+				box.checked = false;
+			});
+
 			// The pagination (above and under the list) and the number of topics.
 			const pagination = document.querySelectorAll('[data-ktopics-pagination]');
 

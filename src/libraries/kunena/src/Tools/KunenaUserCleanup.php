@@ -417,13 +417,7 @@ class KunenaUserCleanup
 
         try {
             $socials = KunenaUserSocials::getInstance($userid);
-
-            foreach ($socials as $key => $social) {
-                if (isset($social->value)) {
-                    $socials->$key->value = '';
-                }
-            }
-
+            $socials->clearValues();
             $socials->save();
         } catch (Throwable) {
             // The rest of the profile is still emptied.

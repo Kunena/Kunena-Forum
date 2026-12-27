@@ -234,6 +234,14 @@ class KunenaUserSocials
     protected $userid = 0;
 
     /**
+     * The entries of the user for websites which the admin removed from the list: not shown, but kept in the database.
+     *
+     * @var    array
+     * @since  Kunena 8.0
+     */
+    private array $unlisted = [];
+
+    /**
      * The providers of the request, null until they are read.
      *
      * @var    object|null
@@ -809,7 +817,25 @@ JSON;
         // providers which are shut down (Skype, Yahoo Messenger, Google+) are never shown, also not with the values of the users.
         $custom = self::hasCustomProviders();
 
+        // A website which is in the list again has the value of the user again.
+        foreach ($this->unlisted as $key => $value) {
+            if (isset($defaults->$key)) {
+                $this->$key = $value;
+                unset($this->unlisted[$key]);
+            }
+        }
+
         foreach (get_object_vars($this) as $key => $value) {
+            if ($key === 'unlisted') {
+                continue;
+            }
+
+            // Kept for the save: it wrote only what is shown, so the next save of the profile lost the values of a removed website, which
+            // the page Socials says are kept.
+            if ($custom && !isset($defaults->$key) && \is_object($value) && !\in_array($key, self::RETIRED, true)) {
+                $this->unlisted[$key] = $value;
+            }
+
             if ($key !== 'userid' && !isset($defaults->$key) && ($custom || !\is_object($value) || \in_array($key, self::RETIRED, true))) {
                 unset($this->$key);
             }
@@ -842,6 +868,24 @@ JSON;
     }
 
     /**
+     * Empty the values of all the websites, also of those which are not in the list any more.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    public function clearValues(): void
+    {
+        $this->unlisted = [];
+
+        foreach (get_object_vars($this) as $social) {
+            if (isset($social->value)) {
+                $social->value = '';
+            }
+        }
+    }
+
+    /**
      * @return  void
      *
      * @throws  Exception
@@ -856,7 +900,8 @@ JSON;
 
         // Get current configuration
         $params = get_object_vars($this);
-        unset($params['id']);
+        unset($params['id'], $params['unlisted']);
+        $params += $this->unlisted;
 
         $fields = [
             $db->quoteName('socials') . ' = ' . $db->quote(json_encode($params)),

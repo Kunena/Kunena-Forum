@@ -15,6 +15,7 @@ namespace Kunena\Tests\Unit\Libraries\Kunena\Install;
 use Joomla\Database\DatabaseDriver;
 use Kunena\Forum\Libraries\Install\KunenaModelInstall;
 use Kunena\Tests\Unit\UnitTestCase;
+use PDOException;
 use RuntimeException;
 use SimpleXMLElement;
 
@@ -50,5 +51,34 @@ class KunenaModelInstallTest extends UnitTestCase
         $action = new SimpleXMLElement('<query mode="silenterror">ALTER TABLE `#__kunena_messages` ADD `scheduled_time` int(11)</query>');
 
         $this->assertNull($this->model()->processUpgradeXMLNode($action));
+    }
+
+    /**
+     * All queries of the upgrade are silent, since most of them may find their work done. A full disk, a missing right or a lock which was
+     * not given was silent too: the administrator read that the database was upgraded.
+     */
+    public function testAnErrorOfTheServerIsToldInTheSilentModeToo(): void
+    {
+        $this->requireJoomla();
+
+        $pdo            = new PDOException('SQLSTATE[42000]: ALTER command denied');
+        $pdo->errorInfo = ['42000', 1142, 'ALTER command denied'];
+
+        foreach (
+            [
+                [new RuntimeException('Lock wait timeout exceeded', 1205), 'Lock wait timeout exceeded'],
+                [new RuntimeException('ALTER command denied', 0, $pdo), 'ALTER command denied'],
+                [new RuntimeException('Duplicate column name', 1060), null],
+                [new RuntimeException("Can't DROP 'x'; check that column/key exists", 1091), null],
+            ] as [$error, $told]
+        ) {
+            $db = $this->createStub(DatabaseDriver::class);
+            $db->method('execute')->willThrowException($error);
+
+            $result = self::bare(KunenaModelInstall::class, ['db' => $db])
+                ->processUpgradeXMLNode(new SimpleXMLElement('<query mode="silenterror">ALTER TABLE x</query>'));
+
+            $this->assertSame($told, $result['action'] ?? null);
+        }
     }
 }

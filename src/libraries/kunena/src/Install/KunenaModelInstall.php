@@ -34,6 +34,7 @@ use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Menu\KunenaMenuHelper;
 use Kunena\Forum\Libraries\Menu\KunenaMenuTable;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
+use PDOException;
 
 /**
  * The steps of the upgrade of the database (kunena.install.upgrade.xml, which the install script of the component runs) and the
@@ -78,6 +79,35 @@ class KunenaModelInstall extends BaseDatabaseModel
         }
 
         @set_time_limit(300);
+    }
+
+    /**
+     * The errors of MySQL and MariaDB which say that the server could not run a query, whatever the query is: the disk or the table is
+     * full (3, 1021, 1026, 1030, 1114), no memory (1037, 1038, 1041), no right (1044, 1045, 1142, 1227), a lock which was not given
+     * (1205, 1206, 1213), a query or a connection which was ended (1317, 1053, 1969, 2006, 2013, 3024), a server which is read only
+     * (1290, 1792, 1836).
+     *
+     * @since   Kunena 8.0
+     */
+    private const array SERVER_ERRORS = [
+        3, 1021, 1026, 1030, 1037, 1038, 1041, 1044, 1045, 1053, 1114, 1142, 1205, 1206, 1213, 1227, 1290, 1317, 1792, 1836, 1969, 2006, 2013, 3024,
+    ];
+
+    /**
+     * The number of the error of the database server.
+     *
+     * @param   Exception  $e  The exception of the database driver.
+     *
+     * @return  integer
+     *
+     * @since   Kunena 8.0
+     */
+    private function databaseErrorNumber(Exception $e): int
+    {
+        // The driver "MySQL (PDO)" has the state of SQL as its code (42000), the number is in the exception of PDO.
+        $pdo = $e->getPrevious() instanceof PDOException ? $e->getPrevious() : $e;
+
+        return $pdo instanceof PDOException && isset($pdo->errorInfo[1]) ? (int) $pdo->errorInfo[1] : (int) $e->getCode();
     }
 
     /**
@@ -127,8 +157,16 @@ class KunenaModelInstall extends BaseDatabaseModel
 
                 try {
                     $this->db->execute();
-                } catch (Exception) {
+                } catch (Exception $e) {
                     $success = false;
+
+                    // Silent is for a step which was done before (the column is there already). A server which could not do the step is
+                    // told in every mode: the update said that the database was upgraded, and a column was missing.
+                    if (\in_array($this->databaseErrorNumber($e), self::SERVER_ERRORS, true)) {
+                        $result = ['action' => $e->getMessage(), 'name' => '', 'success' => false];
+
+                        break;
+                    }
                 }
 
                 if ($action['mode'] == 'silenterror' || $success) {

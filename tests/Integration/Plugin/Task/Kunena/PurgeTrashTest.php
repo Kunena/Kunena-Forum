@@ -195,6 +195,13 @@ class PurgeTrashTest extends IntegrationTestCase implements DBTestInterface
 
     public function testEveryMessageOfTheTrashOlderThanTheAgeIsPurged(): void
     {
+        $this->purge();
+
+        $this->assertSame([['id' => 1], ['id' => 5]], $this->fetchAll('SELECT id FROM #__kunena_messages ORDER BY id'));
+    }
+
+    private function purge(): void
+    {
         $plugin = (new ReflectionClass(Kunena::class))->newInstanceWithoutConstructor();
         $plugin->setDatabase($this->getDBDriver());
 
@@ -202,8 +209,29 @@ class PurgeTrashTest extends IntegrationTestCase implements DBTestInterface
         $event->method('getArgument')->willReturnCallback(static fn ($name, $default = null) => $name === 'params' ? (object) ['age' => 31] : $default);
 
         (new ReflectionMethod(Kunena::class, 'purgeTrash'))->invoke($plugin, $event);
+    }
 
-        $this->assertSame([['id' => 1], ['id' => 5]], $this->fetchAll('SELECT id FROM #__kunena_messages ORDER BY id'));
+    /**
+     * A topic of the trash with a reply which waited for approval came back in the list of the moderators, as a topic of that reply alone.
+     */
+    public function testATopicOfTheTrashGoesWithItsWaitingReply(): void
+    {
+        // Topic 20 is in the trash; the last visible post of topic 30, which is no topic of the trash, too.
+        foreach ([20 => 3, 30 => 0] as $topic => $hold) {
+            $this->insertRow('#__kunena_topics', ['id' => $topic, 'category_id' => 2, 'subject' => 'Topic', 'hold' => $hold, 'posts' => 1,
+                'first_post_id' => $topic, 'first_post_time' => 100, 'first_post_userid' => 42, 'last_post_id' => $topic, 'last_post_time' => 100, 'last_post_userid' => 42]);
+
+            foreach ([[$topic, $hold, $hold ? 1000 : 0], [$topic + 1, 1, 0], [$topic + 2, 2, 1000]] as [$id, $state, $deleted]) {
+                $this->insertRow('#__kunena_messages', ['id' => $id, 'parent' => $id === $topic ? 0 : $topic, 'thread' => $topic, 'catid' => 2, 'userid' => 42,
+                    'subject' => 'Topic', 'time' => 100 + $id, 'hold' => $state, 'deleted_time' => $deleted]);
+                $this->insertRow('#__kunena_messages_text', ['mesid' => $id, 'message' => "Message $id"]);
+            }
+        }
+
+        $this->purge();
+
+        $this->assertEquals([1, 5, 30, 31], array_column($this->fetchAll('SELECT id FROM #__kunena_messages ORDER BY id'), 'id'));
+        $this->assertEquals([['id' => 1, 'hold' => 0], ['id' => 30, 'hold' => 0]], $this->fetchAll('SELECT id, hold FROM #__kunena_topics ORDER BY id'));
     }
 
     /**

@@ -2608,6 +2608,13 @@ class KunenaTopic extends KunenaDatabaseObject
                     ->from($this->_db->quoteName('#__kunena_messages', 'm'))
                     ->where($this->_db->quoteName('m.thread') . ' = ' . $this->_db->quote($this->id))
                     ->group($this->_db->quoteName('m.thread'));
+
+                // A topic of the trash stays there. With a reply which still waits for approval it took the state of that reply when its own
+                // posts were deleted for good, and came back in the list of the moderators. Without a post in the trash it goes (updateFrom()).
+                if ((int) $this->_hold >= KunenaForum::DELETED) {
+                    $query->where($this->_db->quoteName('m.hold') . ' >= ' . KunenaForum::DELETED);
+                }
+
                 $this->_db->setQuery($query);
 
                 try {

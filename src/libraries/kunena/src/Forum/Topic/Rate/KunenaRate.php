@@ -20,6 +20,7 @@ use Joomla\CMS\Factory;
 use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\Exception\ExecutionFailureException;
+use Kunena\Forum\Libraries\Cache\KunenaLayoutCache;
 use Kunena\Forum\Libraries\Error\KunenaError;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
@@ -337,7 +338,9 @@ class KunenaRate
 
         try {
             $this->_db->execute();
-            KunenaRateHelper::flushCount((int) $this->topic_id);
+            // Only the rating of the topic: a save of the topic took back a reply, a lock or a move which was made at the same moment.
+            KunenaRateHelper::recountTopics([(int) $this->topic_id]);
+            KunenaLayoutCache::clear();
             $activityIntegration = KunenaFactory::getActivityIntegration();
 
             $topic = KunenaTopicHelper::get($this->topic_id);

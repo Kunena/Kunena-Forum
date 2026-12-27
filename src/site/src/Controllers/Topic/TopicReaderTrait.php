@@ -155,12 +155,6 @@ trait TopicReaderTrait
             $rate->topic_id = $topicid;
 
             $response = $rate->save($this->me);
-
-            $selected = KunenaRateHelper::getSelected($topicid);
-
-            $topic         = KunenaTopicHelper::get($topicid);
-            $topic->rating = $selected;
-            $topic->save();
         }
 
         // Set the MIME type and header for JSON output.

@@ -77,6 +77,17 @@ class KunenaRateTest extends LibraryTestCase
         ));
     }
 
+    /**
+     * The rating of the topic is stored with the vote, and nothing else of the topic: a save of the whole topic after it took back the
+     * lock of a moderator or a reply of the same moment.
+     */
+    public function testTheTopicHasItsNewRating(): void
+    {
+        $this->insertRow('#__kunena_rate', ['topic_id' => 1, 'userid' => 99, 'rate' => 2, 'time' => '2026-01-01 00:00:00']);
+        $this->assertTrue($this->rate(self::USER, 4)->success);
+        $this->assertSame(3, (int) $this->fetchAll('SELECT rating FROM #__kunena_topics WHERE id = 1')[0]['rating']);
+    }
+
     public function testTheOneWhoStartedTheTopicAGuestAndABannedUserDoNotRate(): void
     {
         $this->user(30, ['banned' => '9999-12-31 23:59:59']);

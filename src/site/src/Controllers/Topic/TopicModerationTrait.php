@@ -896,6 +896,15 @@ trait TopicModerationTrait
         } else {
             $topic   = $object = KunenaTopicHelper::get($topicId);
             $message = KunenaMessageHelper::get($topic->first_post_id);
+
+            // Moved meanwhile: this is the link which stays in the old category. The link was moved, the topic was not, and the page told that
+            // the topic was moved.
+            if ($topic->moved_id) {
+                $this->app->enqueueMessage(Text::_('COM_KUNENA_MODERATION_NOTHING_CHANGED'), 'notice');
+                $this->setRedirect($topic->getTopic()->getUrl(null, false));
+
+                return;
+            }
         }
 
         // A message stays in its topic unless the moderator chose a target topic: submitting the form without a choice must not split it.

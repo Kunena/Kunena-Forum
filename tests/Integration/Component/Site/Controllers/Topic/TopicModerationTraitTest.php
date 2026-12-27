@@ -560,4 +560,18 @@ class TopicModerationTraitTest extends ControllerTestCase
             $this->assertEquals(['answer_id' => 0, 'icon_id' => 0], $answer(), "time $time");
         }
     }
+
+    /**
+     * Another moderator moved the topic meanwhile, with a link in the old category: the form moved the link, and told that the topic was moved.
+     */
+    public function testAFormFromBeforeAMoveDoesNotMoveTheLink(): void
+    {
+        $this->insertRow('#__kunena_topics', ['id' => 9, 'category_id' => self::CATEGORY, 'subject' => 'Topic 1', 'hold' => 0, 'moved_id' => self::TOPIC, 'language' => '*',
+            'first_post_id' => self::FIRST, 'first_post_time' => 1001, 'first_post_userid' => self::AUTHOR]);
+
+        $this->task('move', self::MODERATOR, ['id' => 9, 'targetcategory' => self::OTHER_CATEGORY]);
+
+        $this->assertOnlyMessage('COM_KUNENA_MODERATION_NOTHING_CHANGED', 'notice');
+        $this->assertSame(self::CATEGORY, $this->column('#__kunena_topics', 'category_id')[9]);
+    }
 }

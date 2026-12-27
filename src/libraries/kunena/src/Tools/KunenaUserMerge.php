@@ -18,6 +18,7 @@ namespace Kunena\Forum\Libraries\Tools;
 use Joomla\CMS\Factory;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
+use Kunena\Forum\Libraries\Access\KunenaAccess;
 use Kunena\Forum\Libraries\Cache\KunenaCacheHelper;
 use Kunena\Forum\Libraries\Forum\Message\Thankyou\KunenaMessageThankyouHelper;
 use Kunena\Forum\Libraries\Forum\Topic\Rate\KunenaRateHelper;
@@ -307,12 +308,39 @@ class KunenaUserMerge
             KunenaUserHelper::recount();
             KunenaMessageThankyouHelper::recount();
             KunenaRateHelper::recountTopics($rated);
+            self::updateModerators([$from, $into]);
             KunenaCacheHelper::clear();
         } catch (Throwable) {
             // The rows are moved; the recount of the tools fixes the counters.
         }
 
         return array_filter($moved);
+    }
+
+    /**
+     * The role of a moderator goes along with the merge, and "Moderator" of the profile follows it: it stayed "No", so the next save of the
+     * user in the backend took the role away.
+     *
+     * @param   int[]  $userids  The users.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    private static function updateModerators(array $userids): void
+    {
+        $access = KunenaAccess::getInstance();
+        $access->clearCache();
+
+        foreach ($userids as $userid) {
+            $user      = KunenaUserHelper::get($userid, true);
+            $moderator = (int) !empty($access->getModeratorStatus($user));
+
+            if ($user->exists() && (int) $user->moderator !== $moderator) {
+                $user->moderator = $moderator;
+                $user->save();
+            }
+        }
     }
 
     /**

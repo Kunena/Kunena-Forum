@@ -182,7 +182,9 @@
 
 			try {
 				// A poll in the background is no visit of the member (X-Kunena-Background): it kept his visit open for ever.
-				const response = await fetch(options.url + '&after=' + getCursor(), {
+				// The address has no "?" with the suffix of Joomla ("task-notifications.json"): the server never got the cursor then, and
+				// no notification was shown.
+				const response = await fetch(options.url + (options.url.includes('?') ? '&' : '?') + 'after=' + getCursor(), {
 					credentials: 'same-origin',
 					headers: {Accept: 'application/json', 'X-Kunena-Background': '1'}
 				});

@@ -166,6 +166,15 @@ test('notifications: each one is shown once, as a text, also when the next answe
 	assert.ok(!page.texts('.kunena-notify-title').includes('Reply 6'));
 });
 
+test('notifications: the server gets the cursor also when the address has a suffix and no parameters', async () => {
+	const page = await notified([{ enabled: true, items: [], cursor: 5 }], {
+		options: { 'com_kunena.notifications': { url: '/forum/user/task-notifications.json', interval: 10, userid: 4, labels: {} } },
+	});
+
+	await page.wait(10000);
+	assert.deepEqual(page.requests.map((request) => request.query.after), ['0', '5']);
+});
+
 test('notifications: what another tab showed is not shown again', async () => {
 	const late = lateAnswer();
 	const page = await notified([late.answer], { stored: { 'kunena.notify.4': '5' } });

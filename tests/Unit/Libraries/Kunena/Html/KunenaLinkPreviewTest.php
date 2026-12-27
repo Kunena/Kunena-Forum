@@ -56,6 +56,20 @@ class KunenaLinkPreviewTest extends UnitTestCase
         $this->assertSame('example.com', $card['site']);
     }
 
+    /**
+     * The page is converted to UTF-8 when it is read: the character set which its text still names is not used again.
+     */
+    public function testAConvertedPageIsNotReadInItsOldCharacterSet(): void
+    {
+        foreach (['windows-1251' => 'Привет мир', 'iso-8859-1' => 'Größe für alle', 'shift_jis' => '日本語のページ'] as $charset => $title) {
+            foreach (['<meta charset="' . $charset . '">', '<meta http-equiv="Content-Type" content="text/html; charset=' . $charset . '">'] as $meta) {
+                $card = $this->call('parse', '<html><head>' . $meta . '<title>' . $title . '</title></head></html>', 'https://example.org/');
+
+                $this->assertSame($title, $card['title'] ?? null, $meta);
+            }
+        }
+    }
+
     public function testTwitterDataIsUsedWhenThereIsNoOpenGraphData(): void
     {
         $html = '<head><meta name="twitter:title" content="Tweet title"><meta name="twitter:image" content="https://i.example.com/t.png"></head>';

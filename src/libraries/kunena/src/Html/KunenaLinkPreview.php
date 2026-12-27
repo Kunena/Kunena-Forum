@@ -473,6 +473,12 @@ abstract class KunenaLinkPreview
     {
         $meta = [];
 
+        // The text is UTF-8 now, but the page may still name its old character set: the parser believed it and read the text a second time
+        // ("РџСЂРёРІРµС‚" for "Привет"; no title at all for a Japanese page).
+        if (mb_check_encoding($html, 'UTF-8')) {
+            $html = preg_replace('/(<meta[^>]+charset=["\']?)[\w\-]+/i', '${1}utf-8', $html) ?? $html;
+        }
+
         try {
             $previous = libxml_use_internal_errors(true);
             $dom      = new DOMDocument();

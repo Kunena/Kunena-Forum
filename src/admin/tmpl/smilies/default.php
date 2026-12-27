@@ -38,7 +38,7 @@ if ($saveOrder) {
 <div class="row">
     <div class="col-md-12">
         <div id="j-main-container" class="j-main-container">
-            <?php echo HTMLHelper::_('uitab.startTabSet', 'myTab', ['active' => 'emoticaons']); ?>
+            <?php echo HTMLHelper::_('uitab.startTabSet', 'myTab', ['active' => 'emoticons']); ?>
             <?php echo HTMLHelper::_('uitab.addTab', 'myTab', 'emoticons', Text::_('COM_KUNENA_A_EMOTICONS')); ?>
             <form action="<?php echo KunenaRoute::_('administrator/index.php?option=com_kunena&view=smilies') ?>" method="post" id="adminForm" name="adminForm">
                 <?php
@@ -77,7 +77,7 @@ if ($saveOrder) {
                             ?>
                             <tr data-draggable-group="0" data-item-id="<?php echo (int) $row->id; ?>">
                                 <td class="text-center">
-                                    <?php echo HTMLHelper::_('grid.id', $i, intval($row->id)) ?>
+                                    <?php echo HTMLHelper::_('grid.id', $i++, intval($row->id), false, 'cid', 'cb', $row->code) ?>
                                 </td>
                                 <td class="text-center d-none d-md-table-cell">
                                     <?php
@@ -132,6 +132,7 @@ if ($saveOrder) {
                 <?php echo HTMLHelper::_('form.token'); ?>
             </form>
             <?php echo HTMLHelper::_('uitab.endTab'); ?>
+            <?php echo HTMLHelper::_('uitab.endTabSet'); ?>
         </div>
     </div>
 </div>

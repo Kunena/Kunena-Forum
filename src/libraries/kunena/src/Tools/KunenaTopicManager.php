@@ -266,6 +266,12 @@ class KunenaTopicManager
                 if (!$topic->exists()) {
                     $ok = false;
                 } elseif ($action === 'lock' || $action === 'unlock') {
+                    // The reason belongs to the lock it was given for: it was shown again at the next lock, for another cause. A topic
+                    // which is locked already keeps its reason.
+                    if ($action === 'unlock' || !$topic->locked) {
+                        $topic->lock_reason = '';
+                    }
+
                     $topic->locked = $action === 'lock' ? 1 : 0;
                     $ok            = $topic->save();
                 } elseif ($action === 'stick' || $action === 'unstick') {

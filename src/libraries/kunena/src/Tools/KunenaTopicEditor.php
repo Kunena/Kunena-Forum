@@ -217,7 +217,14 @@ class KunenaTopicEditor
         }
 
         // The settings of the topic.
-        $topic->locked   = !empty($fields['locked']) ? 1 : 0;
+        $locked = !empty($fields['locked']) ? 1 : 0;
+
+        // The reason belongs to the lock it was given for: it was shown again at the next lock, for another cause.
+        if ($locked !== (int) $topic->locked) {
+            $topic->lock_reason = '';
+        }
+
+        $topic->locked   = $locked;
         $topic->ordering = !empty($fields['sticky']) ? 1 : 0;
 
         try {

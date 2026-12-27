@@ -517,4 +517,16 @@ class KunenaBBCodeLinksTest extends UnitTestCase
             'long links trimmed'   => [['trimLongUrls' => 1, 'trimLongUrlsFront' => 10, 'trimLongUrlsBack' => 5]],
         ];
     }
+
+    /**
+     * The address of a video of YouTube whose number is not its first value: the post had a link instead of the video.
+     */
+    public function testTheNumberOfAVideoMayBeAnyValueOfItsAddress(): void
+    {
+        foreach (['?v=abcdefghijk&t=5', '?app=desktop&v=abcdefghijk'] as $query) {
+            self::page("[video]https://www.youtube.com/watch{$query}[/video]", [], $html);
+
+            $this->assertStringContainsString('/embed/abcdefghijk', $html, $query);
+        }
+    }
 }

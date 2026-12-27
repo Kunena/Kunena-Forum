@@ -434,7 +434,9 @@ trait BBCodeMediaTrait
                     case 'youtube-nocookie':
                         // Any address of a video of YouTube: a short link (youtu.be), a Short, a live stream and the address
                         // of the player showed nothing, only the page of a video (watch?v=) was read.
-                        $vid_parts = parse_url($content) ?: [];
+                        // The content is HTML (&amp;): a video whose number is not the first value of the address (?app=desktop&v=...) was not
+                        // found.
+                        $vid_parts = parse_url(html_entity_decode($content, ENT_QUOTES, 'UTF-8')) ?: [];
                         $vid_code  = KunenaMediaEmbed::youtube((string) ($vid_parts['host'] ?? ''), (string) ($vid_parts['path'] ?? ''), (string) ($vid_parts['query'] ?? ''));
 
                         if ($vid_code !== null) {

@@ -861,7 +861,8 @@ trait MessageNotificationTrait
         // Store the notification in queue
         $columns = ['subject', 'messageId', 'url', 'emailListJson', 'categoryName', 'once', 'sentusers'];
 
-        $values = [$this->_db->quote($subject), $this->id, $this->_db->quote($url), $this->_db->quote(json_encode($emailToList)), $this->_db->quote($this->getCategory()->name), (int) $once, $this->_db->quote(json_encode($sentusers))];
+        // The title is a TINYTEXT column (255 bytes): an edited message has its title as it was typed, longer than it is saved.
+        $values = [$this->_db->quote(mb_strcut((string) $subject, 0, 255, 'UTF-8')), $this->id, $this->_db->quote($url), $this->_db->quote(json_encode($emailToList)), $this->_db->quote($this->getCategory()->name), (int) $once, $this->_db->quote(json_encode($sentusers))];
 
         $query     = $this->_db->createQuery()
             ->insert($this->_db->quoteName('#__kunena_notifications_mailsqueue'))

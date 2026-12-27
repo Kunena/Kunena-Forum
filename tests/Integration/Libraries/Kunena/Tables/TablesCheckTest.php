@@ -105,6 +105,9 @@ class TablesCheckTest extends LibraryTestCase
         $this->assertNotNull($this->check(TableKunenaPrivate::class, ['body' => '', 'attachments' => 1] + $row));
         $this->assertNull($this->check(TableKunenaPrivate::class, ['body' => ''] + $row));
         $this->assertNull($this->check(TableKunenaPrivate::class, ['subject' => ' '] + $row));
+
+        // The title of an edited message is as it was typed: the column has 255 bytes, 127 letters of Cyrillic.
+        $this->assertSame(str_repeat('Ж', 127), $this->check(TableKunenaPrivate::class, ['subject' => str_repeat('Ж', 200)] + $row)->subject);
     }
 
     public function testAnAttachmentNeedsItsFile(): void

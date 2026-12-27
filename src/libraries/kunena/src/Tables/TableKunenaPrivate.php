@@ -107,7 +107,9 @@ class TableKunenaPrivate extends KunenaTable
             $this->created_at = Date::getInstance()->toSql();
         }
 
-        $this->subject = trim((string) $this->subject);
+        // A TINYTEXT column (255 bytes), cut at a character: an edited message has its title as it was typed, and with a long one in
+        // Cyrillic or Chinese the strict database refused the private part of the edit.
+        $this->subject = mb_strcut(trim((string) $this->subject), 0, 255, 'UTF-8');
 
         if ($this->subject === '') {
             throw new UnexpectedValueException(Text::sprintf('COM_KUNENA_LIB_TABLE_PRIVATE_ERROR_NO_SUBJECT'));

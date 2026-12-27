@@ -691,4 +691,44 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
         $this->assertSame(1, (int) $this->fetchAll('SELECT COUNT(*) AS n FROM #__kunena_notifications_mailsqueue')[0]['n']);
         $this->assertSame([['subscribed' => 2]], $this->fetchAll('SELECT subscribed FROM #__kunena_user_topics WHERE user_id = 44'));
     }
+
+    /**
+     * An edited message has its title as it was typed: one of more than 255 bytes (128 letters of Cyrillic) was refused by the column
+     * of the queue, and nobody was told of the post.
+     */
+    public function testTheQueueTakesALongTitleOfAnEditedMessage(): void
+    {
+        $this->seed('A reply');
+        $this->option('allowSubscriptions', 1);
+        $this->option('sendEmails', 1);
+        $this->option('digestEmails', 0);
+        $this->option('categorySubscriptions', 'topic');
+        $this->option('topicSubscriptions', 'first');
+        $this->option('mailModerators', -1);
+        $this->option('mailAdministrators', -1);
+        $this->option('emailVisibleAddress', 'forum@forum.example');
+        DBTestHelper::markDirty('#__kunena_notifications_mailsqueue');
+        $this->insertRow('#__kunena_user_topics', ['user_id' => 44, 'topic_id' => self::TOPIC, 'category_id' => self::CATEGORY, 'subscribed' => 1]);
+
+        $access = $this->createStub(KunenaAccess::class);
+        $access->method('getSubscribers')->willReturn([(object) ['id' => 44, 'email' => 'user44@forum.example', 'subscription' => 1, 'moderator' => 0, 'admin' => 0]]);
+        $access->method('loadSubscribers')->willReturn([]);
+        $this->replace(KunenaAccess::class, 'instance', $access);
+
+        $message          = KunenaMessageHelper::get(self::REPLY);
+        $message->subject = str_repeat('Ж', 200);
+
+        // The strict mode of the database of a site: the tests run without it, and the database cuts the title by itself.
+        $driver = $this->getDBDriver();
+        $mode   = (string) $driver->setQuery('SELECT @@SESSION.sql_mode')->loadResult();
+        $driver->setQuery("SET SESSION sql_mode = 'STRICT_TRANS_TABLES'")->execute();
+
+        try {
+            $this->assertTrue($message->processNotification());
+        } finally {
+            $driver->setQuery('SET SESSION sql_mode = ' . $driver->quote($mode))->execute();
+        }
+
+        $this->assertSame([['subject' => str_repeat('Ж', 127)]], $this->fetchAll('SELECT subject FROM #__kunena_notifications_mailsqueue'));
+    }
 }

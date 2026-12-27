@@ -1175,6 +1175,12 @@ class KunenaMessage extends KunenaDatabaseObject
         // The author, for the edit history (see save()).
         $this->_anonymousAuthor = (int) $this->userid;
 
+        // The name too: check() gives the post the name "Anonymous". It did that for the exact name of an account only: a long name (cut
+        // to 35 characters), one with two spaces, or the name of before in an older post stayed, and told who wrote it.
+        if ($this->userid) {
+            $this->name = '';
+        }
+
         // Remove userid, email and ip address
         $this->userid = 0;
         $this->ip     = '';

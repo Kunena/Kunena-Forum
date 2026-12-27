@@ -112,4 +112,31 @@ class TopicControllerAnonymousEditLogTest extends ControllerTestCase
             $driver->setQuery('DROP TABLE IF EXISTS #__kunena_inbox')->execute();
         }
     }
+
+    /**
+     * The name of the author is cut to 35 characters for a post without a user: it was the name of no account then, and stayed.
+     */
+    public function testAnAnonymousReplyDoesNotHaveTheNameOfItsAuthor(): void
+    {
+        $this->getDBDriver()->setQuery("UPDATE #__users SET name = 'Maria Alejandra Fernandez de la Vega Montes', username = 'maria.fernandez.montes@department.example.com' WHERE id = 42")->execute();
+        $this->runTask('post', self::AUTHOR, ['catid' => self::CATEGORY, 'parentid' => 1, 'subject' => 'Re: Topic', 'message' => 'Secret', 'anonymous' => 1], 'post', 'site');
+
+        $rows = $this->fetchAll('SELECT userid, name FROM #__kunena_messages WHERE id > 1');
+
+        $this->assertCount(1, $rows, json_encode($this->messages));
+        $this->assertSame(0, (int) $rows[0]['userid']);
+        $this->assertNotSame('', $rows[0]['name']);
+        $this->assertDoesNotMatchRegularExpression('/maria|fernandez/i', $rows[0]['name']);
+    }
+
+    /**
+     * An older post has the name of its author of that time, which is the name of no account when it was changed since.
+     */
+    public function testAPostMadeAnonymousDoesNotHaveTheFormerNameOfItsAuthor(): void
+    {
+        $this->getDBDriver()->setQuery("UPDATE #__kunena_messages SET name = 'Former Name'")->execute();
+        $this->edit(1);
+
+        $this->assertNotSame([['name' => 'Former Name']], $this->fetchAll('SELECT name FROM #__kunena_messages'));
+    }
 }

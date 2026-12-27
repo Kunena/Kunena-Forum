@@ -1,0 +1,46 @@
+<?php
+
+/**
+ * Kunena Component
+ *
+ * @package         Kunena.Tests
+ *
+ * @copyright       Copyright (C) 2008 - @currentyear@ Kunena Team. All rights reserved.
+ * @license         https://www.gnu.org/copyleft/gpl.html GNU/GPL
+ * @link            https://www.kunena.org
+ **/
+
+namespace Kunena\Tests\Unit\Component\Site\Template\Aurelia;
+
+use Kunena\Tests\Unit\Support\Files;
+use Kunena\Tests\Unit\UnitTestCase;
+
+/**
+ * The cells of a list stand under their heading. (The layouts need a whole site: their code is read.)
+ */
+class ListColumnsTest extends UnitTestCase
+{
+    /**
+     * A phone hides the cells with the date and the id of an announcement, but it kept the headings: the titles stood under "Date".
+     */
+    public function testAPhoneHidesTheHeadingsOfTheHiddenCellsOfTheAnnouncements(): void
+    {
+        $row     = Files::read('src/site/template/aurelia/layouts/announcement/listing/row/default.php');
+        $heading = Files::read('src/site/template/aurelia/layouts/announcement/listing/default.php');
+
+        foreach (['created' => 'COM_KUNENA_ANN_DATE', 'id' => 'COM_KUNENA_ANN_ID'] as $field => $key) {
+            $this->assertMatchesRegularExpression('/<td class="[^"]*d-none d-md-table-cell">\s*<\?php echo \$announcement->displayField\(\'' . $field . '\'/', $row);
+            $this->assertMatchesRegularExpression('/<th scope="col" class="[^"]*d-none d-md-table-cell">\s*<\?php echo Text::_\(\'' . $key . '\'\)/', $heading);
+        }
+    }
+
+    /**
+     * A category without a topic had one cell less: its box stood under the last post, not under the box which selects all.
+     */
+    public function testACategoryWithoutATopicHasAllColumns(): void
+    {
+        $source = Files::read('src/site/template/aurelia/layouts/category/list/row/default.php');
+
+        $this->assertMatchesRegularExpression('/<td colspan="2">\s*<\?php echo Text::_\(\'COM_KUNENA_NO_POSTS\'\)/', $source);
+    }
+}

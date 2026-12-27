@@ -54,7 +54,8 @@ HTMLHelper::_('behavior.core');
             <caption class="visually-hidden"><?php echo Text::_('COM_KUNENA_ANN_ANNOUNCEMENTS'); ?></caption>
             <thead>
             <tr>
-                <th scope="col" class="col-md-1">
+                <?php // Hidden on a phone, as the cells of this column: the titles stood under "Date". ?>
+                <th scope="col" class="col-md-1 d-none d-md-table-cell">
                     <?php echo Text::_('COM_KUNENA_ANN_DATE'); ?>
                 </th>
                 <th scope="col" class="col-md-5">
@@ -80,7 +81,7 @@ HTMLHelper::_('behavior.core');
                     </th>
                 <?php endif; ?>
 
-                <th scope="col" class="col-md-1 center">
+                <th scope="col" class="col-md-1 center d-none d-md-table-cell">
                     <?php echo Text::_('COM_KUNENA_ANN_ID'); ?>
                 </th>
 

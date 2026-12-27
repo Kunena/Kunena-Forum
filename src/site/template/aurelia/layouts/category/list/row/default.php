@@ -39,7 +39,8 @@ $avatar = $this->config->avatarOnCategory ? $topic->getLastPostAuthor()->getAvat
 
     <?php if (!$topic->exists()) :
         ?>
-        <td>
+        <?php // Two columns, as the avatar and the last post: the box to select the category stood under the last post, not under its heading. ?>
+        <td colspan="2">
             <?php echo Text::_('COM_KUNENA_NO_POSTS'); ?>
         </td>
 

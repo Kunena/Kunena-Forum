@@ -12,9 +12,12 @@
 
 namespace Kunena\Tests\Unit\Libraries\Kunena\Integration;
 
+use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Application\CMSApplicationInterface;
+use Joomla\CMS\Document\HtmlDocument;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Language;
+use Joomla\CMS\WebAsset\WebAssetManager;
 use Joomla\Input\Input;
 use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
@@ -25,6 +28,7 @@ use Kunena\Forum\Plugin\Kunena\Kunena\Helper\KunenaAvatarKunena;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
+use ReflectionMethod;
 use ReflectionProperty;
 
 /**
@@ -208,5 +212,39 @@ class KunenaAvatarDefaultTest extends UnitTestCase
 
         $this->assertStringStartsWith('<img loading=lazy class="kavatar" src="https://example.com/media/kunena/avatars/users/avatar47.jpg"', $html);
         $this->assertStringNotContainsString('kavatar-default', $html);
+    }
+
+    /**
+     * The style goes to the document each time: a cached part of the page ("Who is online") is made with an empty document, and kept no style
+     * when an avatar before it had added it.
+     */
+    public function testTheStyleOfTheDefaultAvatarIsInEveryDocument(): void
+    {
+        $this->link(5, 'Jane', 'kavatar', 'thumb');
+
+        $avatar = new class () extends KunenaAvatar {
+        };
+        $user         = $this->createStub(KunenaUser::class);
+        $user->userid = 5;
+        $user->method('getName')->willReturn('Jane');
+
+        foreach (['the page', 'the part which is cached'] as $part) {
+            $styles = 0;
+            $assets = $this->createStub(WebAssetManager::class);
+            $assets->method('__call')->willReturnCallback(static function (string $method) use (&$styles, $assets) {
+                $styles += (int) ($method === 'addInlineStyle');
+
+                return $assets;
+            });
+            $document = $this->createStub(HtmlDocument::class);
+            $document->method('getWebAssetManager')->willReturn($assets);
+            $site = $this->createStub(CMSApplication::class);
+            $site->method('getDocument')->willReturn($document);
+            Factory::$application = $site;
+
+            (new ReflectionMethod(KunenaAvatar::class, 'getDefault'))->invoke($avatar, $user, 'kavatar', (object) ['x' => 36, 'y' => 48, 'width' => 36, 'height' => 48], '');
+
+            $this->assertSame(1, $styles, $part);
+        }
     }
 }

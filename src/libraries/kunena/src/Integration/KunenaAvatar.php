@@ -329,16 +329,13 @@ class KunenaAvatar
      */
     protected function getDefault(KunenaUser $user, $class, StdClass $size, string $online): string
     {
-        static $styled = \false;
+        $application = Factory::getApplication();
+        $document    = method_exists($application, 'getDocument') ? $application->getDocument() : \null;
 
-        if (!$styled) {
-            $application = Factory::getApplication();
-            $document    = method_exists($application, 'getDocument') ? $application->getDocument() : \null;
-
-            if ($document instanceof HtmlDocument) {
-                $document->getWebAssetManager()->addInlineStyle(self::DEFAULT_CSS, [], ['data-kunena' => 'avatar-default']);
-                $styled = \true;
-            }
+        // Each time: Joomla has the same style once in a page, and a part of the page which is cached needs it in its own copy. With the style
+        // of an avatar before it, the copy of "Who is online" had none, and its avatars were as wide as the box on another page.
+        if ($document instanceof HtmlDocument) {
+            $document->getWebAssetManager()->addInlineStyle(self::DEFAULT_CSS, [], ['data-kunena' => 'avatar-default']);
         }
 
         $hue = self::hue((int) $user->userid);

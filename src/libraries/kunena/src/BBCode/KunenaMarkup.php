@@ -633,7 +633,8 @@ final class KunenaMarkup
                     $i++;
                 }
 
-                $out[] = '[quote]' . $this->markdown(implode("\n", $quote), $depth + 1) . '[/quote]';
+                // Code of more lines is found only now, without the ">" of its lines: its marks were shown, and its text was Markdown.
+                $out[] = '[quote]' . $this->markdown($this->fencedCode(implode("\n", $quote)), $depth + 1) . '[/quote]';
 
                 continue;
             }

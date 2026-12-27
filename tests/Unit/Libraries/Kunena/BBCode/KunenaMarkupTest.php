@@ -325,6 +325,15 @@ class KunenaMarkupTest extends UnitTestCase
     }
 
     /**
+     * The marks of a code block with ">" in front of them were shown, and its text was read as Markdown.
+     */
+    public function testACodeBlockInAMarkdownQuote(): void
+    {
+        $this->assertSame("[quote][code]# x\na *b* c[/code]\nd[/quote]\ne", KunenaMarkup::toBBCode("> ```\n> # x\n> a *b* c\n> ```\n> d\ne", true, false));
+        $this->assertSame("[quote][quote][code]a[/code][/quote][/quote]", KunenaMarkup::toBBCode("> > ```\n> > a\n> > ```", true, false));
+    }
+
+    /**
      * A quote inside an item of a list, a heading or a cell stays in it: its end got a line of its own, and the rest of the item was text.
      */
     public function testAQuoteInOneLineOfAListOrATable(): void

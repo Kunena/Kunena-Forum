@@ -81,6 +81,8 @@ class TopicControllerPollOfReviewTest extends ControllerTestCase
 
     public function testAFirstPostWhichIsMadeAnonymousKeepsThePoll(): void
     {
+        // On a site without the plugin of the inbox: its missing table ended the save.
+        $this->getDBDriver()->setQuery('DROP TABLE IF EXISTS #__kunena_inbox')->execute();
         $this->assertSame(['Which?'], $this->edit('allowAnonymous = 1', ['anonymous' => 1]), json_encode($this->messages));
     }
 

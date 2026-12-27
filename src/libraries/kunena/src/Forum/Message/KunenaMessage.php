@@ -55,6 +55,7 @@ use Kunena\Forum\Libraries\User\KunenaGuestName;
 use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Forum\Libraries\User\KunenaUserName;
+use RuntimeException;
 use Throwable;
 use UnexpectedValueException;
 
@@ -1397,8 +1398,8 @@ class KunenaMessage extends KunenaDatabaseObject
                     'UPDATE ' . $this->_db->quoteName('#__kunena_inbox') . ' SET sender_id = 0 WHERE message_id = ' . (int) $this->id
                     . ' AND sender_id = ' . (int) $this->_anonymousAuthor . ' AND type <> ' . $this->_db->quote('message')
                 )->execute();
-            } catch (ExecutionFailureException) {
-                // No inbox.
+            } catch (RuntimeException) {
+                // No inbox. (A table which is not there fails when the query is prepared, not when it is executed: the save ended there.)
             }
 
             $this->_anonymousAuthor = 0;

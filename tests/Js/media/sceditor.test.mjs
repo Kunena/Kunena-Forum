@@ -79,3 +79,14 @@ test('a table over several lines has no empty lines in it', () => {
 
 	assert.doesNotMatch(html.match(/<table>[\s\S]*?<td>/)[0], /<br/);
 });
+
+test('an image which is not loaded keeps its size, and its text the quotes', () => {
+	const source = code.match(/\n\t\timg: (\{[\s\S]*?\n\t\t\}),\n/)[1];
+	const escape = (text) => String(text).replace(/&/g, '&amp;').replace(/"/g, '&#34;');
+	const image = new Function('attr', 'EMOTICON_DATA_ATTR', 'dom', 'escapeEntities', 'escapeUriScheme', 'QuoteType', `return ${source};`)(
+		(element, name) => element[name], 'data-sceditor-emoticon', { width: () => 0, height: () => 0 }, escape, (url) => url, {},
+	);
+
+	assert.equal(image.html({}, { size: '100', alt: 'My "big" cat' }, 'https://example.org/x.png'), '<img width="100" alt="My &#34;big&#34; cat" src="https://example.org/x.png" />');
+	assert.equal(image.format({ width: '100', src: 'https://example.org/x.png', complete: false, style: {} }, ''), '[img size=100]https://example.org/x.png[/img]');
+});

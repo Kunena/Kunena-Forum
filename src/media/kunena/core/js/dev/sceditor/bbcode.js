@@ -620,6 +620,9 @@
 
 					attribs = ' size=' + dom.width(element) + 'x' +
 						dom.height(element);
+				} else if (/^\d+$/.test(attr(element, 'width') || '')) {
+					// Kunena: the picture is not loaded (yet), its height is not known: the size was lost.
+					attribs = ' size=' + attr(element, 'width');
 				}
 				
 				if (float){
@@ -661,7 +664,7 @@
 					attribs += ' width="' + escapeEntities(width, true) + '"';
 				}
 
-				if (height !== undef) {
+				if (height) {
 					attribs += ' height="' + escapeEntities(height, true) + '"';
 				}
 				
@@ -670,7 +673,7 @@
 				}
 				
 				if (altxt) {
-					attribs += ' alt="' + altxt + '"'; 
+					attribs += ' alt="' + escapeEntities(altxt, true) + '"';
 				}  
 
 				return '<img' + attribs +

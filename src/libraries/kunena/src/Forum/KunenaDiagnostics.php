@@ -24,6 +24,7 @@ use Joomla\Database\QueryInterface;
 use Kunena\Forum\Libraries\Error\KunenaError;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
+use Kunena\Forum\Libraries\Forum\Topic\Rate\KunenaRateHelper;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
 /**
@@ -140,10 +141,16 @@ abstract class KunenaDiagnostics
         if (method_exists(__CLASS__, $queryFunction)) {
             $query = self::$queryFunction();
             $db    = Factory::getContainer()->get('DatabaseDriver');
-            $db->setQuery($query);
 
             try {
-                return (bool) $db->execute();
+                // The rating of a topic is stored with it: without the removed ratings it is another one.
+                $rated   = $function === 'ratingUserOrphaned'
+                    ? (array) $db->setQuery(self::query_ratingUserOrphaned()->select('DISTINCT a.topic_id'))->loadColumn()
+                    : [];
+                $deleted = (bool) $db->setQuery($query)->execute();
+                KunenaRateHelper::recountTopics($rated);
+
+                return $deleted;
             } catch (ExecutionFailureException $e) {
                 KunenaError::displayDatabaseError($e);
             }

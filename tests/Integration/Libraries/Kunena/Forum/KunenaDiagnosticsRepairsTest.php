@@ -255,4 +255,19 @@ class KunenaDiagnosticsRepairsTest extends IntegrationTestCase implements DBTest
     {
         $this->assertNotContains('userAvatarOrphaned', KunenaDiagnostics::getList());
     }
+
+    /**
+     * The rating of a topic is stored with it: it kept the removed ratings, and nothing repaired it.
+     */
+    public function testTheTopicsAreRatedWithoutTheRemovedRatings(): void
+    {
+        $this->insertRow('#__users', ['id' => 4343, 'name' => 'Rater', 'username' => 'rater4343', 'params' => '']);
+        $this->insertRow('#__kunena_topics', ['id' => 60, 'category_id' => 2, 'subject' => 'Rated', 'rating' => 3]);
+        $this->insertRow('#__kunena_rate', ['topic_id' => 60, 'userid' => 4343, 'rate' => 1, 'time' => '2026-01-01 00:00:00']);
+        $this->insertRow('#__kunena_rate', ['topic_id' => 60, 'userid' => 99999999, 'rate' => 5, 'time' => '2026-01-01 00:00:00']);
+
+        $this->assertTrue(KunenaDiagnostics::delete('ratingUserOrphaned'));
+        $this->assertSame(0, KunenaDiagnostics::count('ratingUserOrphaned'));
+        $this->assertSame([['rating' => 1]], $this->fetchAll('SELECT rating FROM #__kunena_topics WHERE id = 60'));
+    }
 }

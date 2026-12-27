@@ -260,6 +260,8 @@ class TopicListingUserDisplay extends ListDisplay
 
         $this->topics = $finder
             ->order($order, -1)
+            // The id last: rows of the same second had no order of their own, so one could be on two pages and another on none.
+            ->order('id', -1)
             ->start($this->pagination->limitstart)
             ->limit($this->pagination->limit)
             ->find();

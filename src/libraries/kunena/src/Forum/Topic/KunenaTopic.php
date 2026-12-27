@@ -2488,11 +2488,29 @@ class KunenaTopic extends KunenaDatabaseObject
             $value = 0;
         }
 
-        $date = new Date();
+        $date  = new Date();
+        $value = (int) $value;
+
+        if ($this->exists() && (int) $this->_hold !== $value) {
+            $before      = KunenaMessageLock::takeHold($this->_db, '#__kunena_topics', (int) $this->id, (int) $this->_hold, $value);
+            $approved    = (int) $this->_hold === KunenaForum::UNAPPROVED && $value === KunenaForum::PUBLISHED;
+            $this->_hold = $before;
+
+            // Another request did it: it counts the topic and its posts, and tells the subscribers.
+            if ($before === $value) {
+                $this->hold = $value;
+
+                if ($approved) {
+                    KunenaMessageHelper::get($this->first_post_id)->notified = 1;
+                }
+
+                return true;
+            }
+        }
 
         $wasDeleted = $this->_hold >= 2;
 
-        $this->hold = (int) $value;
+        $this->hold = $value;
 
         // A deleted topic is gone for the search engines, a restored topic is there again.
         if ($this->exists() && $this->moved_id == 0) {
@@ -2544,6 +2562,11 @@ class KunenaTopic extends KunenaDatabaseObject
             $this->_db->execute();
         } catch (ExecutionFailureException $e) {
             KunenaError::displayDatabaseError($e);
+
+            // Not done: the topic is as it was.
+            if ($this->exists()) {
+                KunenaMessageLock::takeHold($this->_db, '#__kunena_topics', (int) $this->id, $value, (int) $this->_hold);
+            }
 
             return false;
         }

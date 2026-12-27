@@ -12,7 +12,9 @@
 
 namespace Kunena\Tests\Integration\Component\Site\Controllers\Topic;
 
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
+use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Log\KunenaLog;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Site\Controllers\TopicController;
@@ -573,5 +575,35 @@ class TopicModerationTraitTest extends ControllerTestCase
 
         $this->assertOnlyMessage('COM_KUNENA_MODERATION_NOTHING_CHANGED', 'notice');
         $this->assertSame(self::CATEGORY, $this->column('#__kunena_topics', 'category_id')[9]);
+    }
+
+    /**
+     * The same delete, restore or approval sent twice (a double click, two moderators): both requests read the state from before, and both
+     * changed the counts of the topic and of the category.
+     */
+    public function testTheSameChangeSentTwiceCountsOnce(): void
+    {
+        $load = function (string $helper, int $id): object {
+            // As another request: nothing is in memory.
+            foreach ([KunenaMessageHelper::class, KunenaTopicHelper::class] as $class) {
+                $this->replace($class, '_instances', []);
+            }
+
+            return $helper::get($id);
+        };
+        $counts = fn (): array => [
+            (int) $this->fetchAll('SELECT posts FROM #__kunena_topics WHERE id = ' . self::TOPIC)[0]['posts'],
+            (int) $this->fetchAll('SELECT numTopics FROM #__kunena_categories WHERE id = ' . self::CATEGORY)[0]['numTopics'],
+            (int) $this->fetchAll('SELECT numPosts FROM #__kunena_categories WHERE id = ' . self::CATEGORY)[0]['numPosts'],
+        ];
+
+        foreach ([[KunenaMessageHelper::class, self::REPLY, 2, [2, 2, 4]], [KunenaMessageHelper::class, self::REPLY, 0, [3, 2, 5]], [KunenaMessageHelper::class, self::WAITING, 0, [4, 2, 6]], [KunenaTopicHelper::class, self::TOPIC, 3, [4, 1, 2]], [KunenaTopicHelper::class, self::TOPIC, 0, [4, 2, 6]]] as [$helper, $id, $hold, $expected]) {
+            $second = $load($helper, $id);
+            $first  = $load($helper, $id);
+
+            $this->assertTrue($first->publish($hold));
+            $this->assertTrue($second->publish($hold));
+            $this->assertSame($expected, $counts(), "$helper $id to $hold");
+        }
     }
 }

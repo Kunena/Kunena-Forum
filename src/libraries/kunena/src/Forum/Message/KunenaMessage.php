@@ -1297,9 +1297,38 @@ class KunenaMessage extends KunenaDatabaseObject
             return true;
         }
 
-        $this->hold = (int) $value;
+        $value = (int) $value;
 
-        return $this->save();
+        if (!$this->_exists) {
+            $this->hold = $value;
+
+            return $this->save();
+        }
+
+        $before      = KunenaMessageLock::takeHold($this->_db, '#__kunena_messages', (int) $this->id, (int) $this->_hold, $value);
+        $approved    = (int) $this->_hold === KunenaForum::UNAPPROVED && $value === KunenaForum::PUBLISHED;
+        $this->_hold = $before;
+        $this->hold  = $value;
+
+        if ($before === $value) {
+            // Another request did it, and tells the subscribers.
+            if ($approved) {
+                $this->notified = 1;
+            }
+
+            return true;
+        }
+
+        $saved = false;
+
+        try {
+            return $saved = $this->save();
+        } finally {
+            // Not saved: the message is as it was.
+            if (!$saved) {
+                KunenaMessageLock::takeHold($this->_db, '#__kunena_messages', (int) $this->id, $value, $before);
+            }
+        }
     }
 
     /**

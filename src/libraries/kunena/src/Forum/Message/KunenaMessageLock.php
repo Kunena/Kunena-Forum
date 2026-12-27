@@ -87,4 +87,44 @@ final class KunenaMessageLock
             }
         }
     }
+
+    /**
+     * Take the change of the state (hold) of a message or a topic, at once and in the database: of the same delete or approval which was sent
+     * twice (a double click, two moderators) both had read the old state, and both changed the counts, the points and the mails.
+     *
+     * @param   DatabaseInterface  $db     The database.
+     * @param   string             $table  #__kunena_messages or #__kunena_topics.
+     * @param   int                $id     The message or the topic.
+     * @param   int                $from   The state which was read.
+     * @param   int                $to     The new state.
+     *
+     * @return  int  The state from which this request changed it; the new one when there was nothing to change any more.
+     *
+     * @since   Kunena 8.0
+     */
+    public static function takeHold(DatabaseInterface $db, string $table, int $id, int $from, int $to): int
+    {
+        while ($from !== $to) {
+            $query = $db->createQuery()
+                ->update($db->quoteName($table))
+                ->set($db->quoteName('hold') . ' = ' . $to)
+                ->where($db->quoteName('id') . ' = ' . $id)
+                ->where($db->quoteName('hold') . ' = ' . $from);
+            $db->setQuery($query)->execute();
+
+            if ($db->getAffectedRows() > 0) {
+                break;
+            }
+
+            // Another request was first: from the state which it left.
+            $query = $db->createQuery()
+                ->select($db->quoteName('hold'))
+                ->from($db->quoteName($table))
+                ->where($db->quoteName('id') . ' = ' . $id);
+            $now  = $db->setQuery($query)->loadResult();
+            $from = $now === null || (int) $now === $from ? $to : (int) $now;
+        }
+
+        return $from;
+    }
 }

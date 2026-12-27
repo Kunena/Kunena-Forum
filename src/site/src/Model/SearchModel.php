@@ -531,7 +531,8 @@ class SearchModel extends KunenaModel
                 $orderby = "m.time {$order1}";
         }
 
-        return $orderby;
+        // Posts of the same moment (an import) had no order of their own: a post could be on two pages of the results, and another on none.
+        return $orderby . ", m.id {$order1}";
     }
 
     /**

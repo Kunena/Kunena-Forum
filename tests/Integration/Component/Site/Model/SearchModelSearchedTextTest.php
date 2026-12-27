@@ -218,4 +218,28 @@ secret"],
         $this->assertStringContainsString('public', $text);
         $this->assertStringContainsString('end', $text);
     }
+
+    /**
+     * Posts of the same second had no order of their own: one could be on two pages of the results, and another on none.
+     */
+    public function testPostsOfTheSameMomentHaveAnOrder(): void
+    {
+        foreach ([3, 1, 2] as $id) {
+            $this->insertRow('#__kunena_messages', ['id' => $id, 'thread' => 1, 'catid' => 2, 'userid' => 42, 'subject' => 'S', 'time' => 1000]);
+        }
+
+        $model = (new ReflectionClass(SearchModel::class))->newInstanceWithoutConstructor();
+        (new ReflectionProperty(SearchModel::class, '__state_set'))->setValue($model, true);
+
+        foreach (['title', 'views', 'forum', 'lastpost'] as $sort) {
+            foreach (['dec' => [3, 2, 1], 'inc' => [1, 2, 3]] as $order => $expected) {
+                $model->setState('query.order', $order);
+                $model->setState('query.sortby', $sort);
+                $by  = (new ReflectionMethod(SearchModel::class, 'buildOrderBy'))->invoke($model);
+                $ids = array_column($this->fetchAll('SELECT m.id FROM #__kunena_messages AS m ORDER BY ' . $by), 'id');
+
+                $this->assertSame($expected, array_map('intval', $ids), $sort . ' ' . $order);
+            }
+        }
+    }
 }

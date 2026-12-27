@@ -29,6 +29,7 @@ use Kunena\Forum\Libraries\Date\KunenaDate;
 use Kunena\Forum\Libraries\Error\KunenaError;
 use Kunena\Forum\Libraries\Exception\KunenaException;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessageLock;
 use Kunena\Forum\Libraries\Tables\KunenaUserBans;
 use stdClass;
 
@@ -962,6 +963,41 @@ class KunenaBan
      * @since   Kunena 1.6
      */
     public function save($updateOnly = false, bool $byRule = false): bool
+    {
+        if ($this->id || !$this->userid || $updateOnly) {
+            return $this->store($updateOnly, $byRule);
+        }
+
+        // A double click on "Ban" (two requests which both read that the user is not banned) stored two bans: the end of one of them told
+        // that the user is no longer banned, and the other one still held.
+        return (bool) KunenaMessageLock::run(
+            Factory::getContainer()->get('DatabaseDriver'),
+            'ban.' . (int) $this->userid,
+            function () use ($byRule): bool {
+                if ($this->isEnabled() && $this->getTable()->loadByUserid((int) $this->userid)) {
+                    KunenaFactory::loadLanguage('com_kunena', 'site');
+
+                    throw new KunenaException(Text::_('COM_KUNENA_USER_BAN_ALREADY'));
+                }
+
+                return $this->store(false, $byRule);
+            },
+            false
+        );
+    }
+
+    /**
+     * Save the ban, see save().
+     *
+     * @param   boolean  $updateOnly  Save the object only if not a new ban
+     * @param   bool     $byRule      The ban follows from a rule (see canBan()).
+     *
+     * @return  boolean True on success
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    private function store(bool $updateOnly, bool $byRule): bool
     {
         try {
             $this->canBan($byRule);

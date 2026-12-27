@@ -197,6 +197,9 @@
 
 	const restore = (state) => {
 		const lists = new Set();
+		// The server filled the form with a post which it refused (a quick reply too): that text is the newest, and is kept nowhere
+		// else. An older copy of this browser replaced it.
+		const refused = state.form.hasAttribute('data-kunena-unsent');
 
 		fieldsOf(state.form).forEach((field) => {
 			// A list of boxes is kept under the key of its first box.
@@ -208,7 +211,7 @@
 
 				const value = storage.get(state.listKeys.get(field.name));
 
-				if (value !== null) {
+				if (value !== null && !refused) {
 					restoreField(field, value);
 				}
 
@@ -217,7 +220,7 @@
 
 			const value = storage.get(keyOf(state, field));
 
-			if (value !== null) {
+			if (value !== null && !refused) {
 				// The text is kept nowhere else once the form is left with Cancel: that asks first (leavewarning.js).
 				if (field instanceof HTMLTextAreaElement && value !== '' && value !== field.value) {
 					state.form.setAttribute('data-kunena-unsent', '1');

@@ -130,6 +130,20 @@ test('a text which came back is not sent yet: leaving the form asks first', asyn
 	assert.equal(open(page.localStorage.values()).form.hasAttribute('data-kunena-unsent'), true);
 });
 
+test('an older copy does not replace the text of a post which the server refused', async () => {
+	const older = open();
+
+	older.type(older.byId('message'), 'Older text');
+	await older.wait(500);
+
+	const page = openPage(FORM.replace('name="postform"', 'name="postform" data-kunena-unsent="1"').replace('Old text', 'Refused reply'), { stored: older.localStorage.values(), url: 'http://localhost/forum/edit?id=3' })
+		.run('src/media/kunena/core/js/form-recover.js');
+
+	page.window.KunenaFormRecover.protect(page.byId('postform'));
+	assert.equal(page.byId('message').value, 'Refused reply');
+	assert.equal(open(older.localStorage.values()).byId('message').value, 'Older text');
+});
+
 test('leaving the page keeps what was written a moment ago', () => {
 	const page = open();
 

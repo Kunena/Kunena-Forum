@@ -48,6 +48,11 @@ trait ForumOpenTrait
             throw new NotAllowed(Text::_('COM_KUNENA_FORUM_IS_OFFLINE'), 403);
         }
 
+        // A member who never opened the forum has no profile yet: the site makes it at his first visit, and the API refused him as a guest.
+        if ($me->userid > 0 && !$me->exists()) {
+            $me->save();
+        }
+
         if ($config->regOnly && !$me->exists()) {
             KunenaFactory::loadLanguage('com_kunena.libraries', 'admin');
 

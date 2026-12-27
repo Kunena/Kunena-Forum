@@ -316,7 +316,7 @@ class KunenaConfig
      *
      * @var string[]
      */
-    private const array EMPTY_IS_OFF = ['reactions'];
+    private const array EMPTY_IS_OFF = ['reactions', 'emailHeader'];
 
     /**
      * @var KunenaConfig|null

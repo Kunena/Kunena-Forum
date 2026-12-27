@@ -237,6 +237,20 @@ class KunenaConfigTest extends UnitTestCase
         $this->assertSame('👍 ❤️', self::invoke(KunenaConfig::class, 'buildConfig', $path)['reactions']);
     }
 
+    /**
+     * The header image of the e-mails: "Leave empty for no image". The emptied field gave the image of Kunena again.
+     */
+    public function testAnEmptiedHeaderOfTheMailsIsNoImage(): void
+    {
+        $path = $this->xml('<config><fieldset name="mail"><field name="emailHeader" type="text" default="media/kunena/email/hero-wide.png"/></fieldset></config>');
+
+        $this->seedParams(['emailHeader' => '']);
+        $this->assertSame('', self::invoke(KunenaConfig::class, 'buildConfig', $path)['emailHeader']);
+
+        $this->seedParams([]);
+        $this->assertSame('media/kunena/email/hero-wide.png', self::invoke(KunenaConfig::class, 'buildConfig', $path)['emailHeader']);
+    }
+
     public function testAnUnknownKeyThrowsOnGet(): void
     {
         $config = self::bare(KunenaConfig::class, ['config' => ['boardTitle' => 'Forum']]);

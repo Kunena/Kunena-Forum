@@ -241,7 +241,7 @@ if ($this->config->enableForumJump && !$this->embedded && $this->topics) {
                     </a>
                 </td>
                 <?php if (!empty($this->actions) || !empty($this->moreUri)) : ?>
-                    <td colspan="5" class="d-none d-md-table-cell">
+                    <td colspan="5">
                         <div class="form-group">
                             <div class="input-group" role="group">
                                 <?php if (!empty($this->topics) && !empty($this->moreUri)) {

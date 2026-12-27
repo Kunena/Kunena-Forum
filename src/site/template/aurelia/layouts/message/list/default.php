@@ -165,7 +165,7 @@ $ids = [
                     </td>
                     <?php // "More" is for every reader (as in the lists of topics): without the actions of a moderator it was left out. ?>
                     <?php if (!empty($this->actions) || !empty($this->moreUri)) : ?>
-                        <td colspan="4" class="d-none d-md-table-cell">
+                        <td colspan="4">
                             <div class="form-group">
                                 <div class="input-group" role="group">
                                     <?php if (!empty($this->moreUri)) {

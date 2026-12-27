@@ -117,7 +117,7 @@ $this->addStyleSheet('rating.css');
                                     <?php echo KunenaIcons::arrowup(); ?>
                                 </a>
                             </td>
-                            <td colspan="4" class="d-none d-md-table-cell">
+                            <td colspan="4">
                                 <div class="form-group">
                                     <div class="input-group" role="group">
                                         <?php if (!empty($this->moreUri)) {

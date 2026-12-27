@@ -12,12 +12,14 @@
 
 namespace Kunena\Tests\Integration\Plugin\Privacy\Kunena;
 
+use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Event\Privacy\ExportRequestEvent;
 use Joomla\CMS\Event\Privacy\RemoveDataEvent;
 use Joomla\CMS\Factory;
 use Joomla\CMS\User\User;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
+use Kunena\Forum\Libraries\Cache\KunenaLayoutCache;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Plugin\Privacy\Kunena\Extension\Kunena;
 use Kunena\Tests\Integration\DBTestInterface;
@@ -92,6 +94,46 @@ class RemoveDataKarmaTest extends IntegrationTestCase implements DBTestInterface
             [['userid' => 7, 'target_userid' => 8]],
             $this->fetchAll('SELECT userid, target_userid FROM #__kunena_karma ORDER BY id')
         );
+    }
+
+    /**
+     * The copies of the widgets go: his name was in them until their time ended.
+     */
+    public function testTheCopiesOfTheWidgetsAreRemoved(): void
+    {
+        $cleared = new ReflectionProperty(KunenaLayoutCache::class, 'cleared');
+        $before  = $cleared->getValue();
+        $cleared->setValue(null, false);
+
+        $user     = new User();
+        $user->id = 42;
+
+        $event = $this->createStub(RemoveDataEvent::class);
+        $event->method('getUser')->willReturn($user);
+
+        try {
+            (new ReflectionClass(Kunena::class))->newInstanceWithoutConstructor()->onPrivacyRemoveData($event);
+            $this->assertTrue($cleared->getValue());
+        } finally {
+            $cleared->setValue(null, $before);
+        }
+    }
+
+    /**
+     * Joomla exports the data of a request through its web services (the API) too: the data of the forum was not in it.
+     */
+    public function testTheRequestsOfTheApiHaveTheDataOfTheForum(): void
+    {
+        $before      = Factory::$application;
+        $application = $this->createStub(CMSApplicationInterface::class);
+        $application->method('isClient')->willReturnCallback(static fn ($client) => $client === 'api');
+        Factory::$application = $application;
+
+        try {
+            $this->assertArrayHasKey('onPrivacyExportRequest', Kunena::getSubscribedEvents());
+        } finally {
+            Factory::$application = $before;
+        }
     }
 
     /**

@@ -30,6 +30,7 @@ use Joomla\Database\DatabaseAwareInterface;
 use Joomla\Database\DatabaseAwareTrait;
 use Joomla\Database\ParameterType;
 use Joomla\Event\SubscriberInterface;
+use Kunena\Forum\Libraries\Cache\KunenaLayoutCache;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageReporters;
 use Kunena\Forum\Libraries\Forum\Message\Thankyou\KunenaMessageThankyouHelper;
 use Kunena\Forum\Libraries\Forum\Topic\Poll\KunenaPollHelper;
@@ -58,23 +59,13 @@ class Kunena extends PrivacyPlugin implements SubscriberInterface, DatabaseAware
      */
     public static function getSubscribedEvents(): array
     {
-        $app     = Factory::getApplication();
-        $mapping = [];
-
-        if ($app->isClient('site') || $app->isClient('administrator')) {
-            $mapping['onPrivacyCanRemoveData']            = 'onPrivacyCanRemoveData';
-            $mapping['onPrivacyExportRequest']            = 'onPrivacyExportRequest';
-            $mapping['onPrivacyRemoveData']               = 'onPrivacyRemoveData';
-            $mapping['onPrivacyCollectAdminCapabilities'] = 'onPrivacyCollectAdminCapabilities';
-
-            if ($app->isClient('site')) {
-                // Only allowed in the frontend
-            } elseif ($app->isClient('administrator')) {
-                // Only allowed in the backend
-            }
-        }
-
-        return $mapping;
+        // In every application: Joomla exports the data of a request through its web services (the API) too, without those of the forum.
+        return [
+            'onPrivacyCanRemoveData'            => 'onPrivacyCanRemoveData',
+            'onPrivacyExportRequest'            => 'onPrivacyExportRequest',
+            'onPrivacyRemoveData'               => 'onPrivacyRemoveData',
+            'onPrivacyCollectAdminCapabilities' => 'onPrivacyCollectAdminCapabilities',
+        ];
     }
 
     /**
@@ -312,6 +303,9 @@ class Kunena extends PrivacyPlugin implements SubscriberInterface, DatabaseAware
                 // The inbox is not installed.
             }
         }
+
+        // The copies of the widgets showed his name until their time ended (as the plugin System - Kunena, when a user is deleted).
+        KunenaLayoutCache::clear();
     }
 
     /**

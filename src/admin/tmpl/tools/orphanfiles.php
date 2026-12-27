@@ -147,6 +147,9 @@ $folders = [
                         </tbody>
                     </table>
                 </div>
+                <?php if (\count($this->tool['missing']) > $limit) : ?>
+                    <p class="kd-form__hint"><?php echo Text::sprintf('COM_KUNENA_TOOLS_N_MORE', \count($this->tool['missing']) - $limit) ?></p>
+                <?php endif ?>
                 <?php if ($this->canAdmin) : ?>
                     <div class="kd-form__actions">
                         <button type="submit" class="kd-btn kd-btn--danger" data-kd-confirm>

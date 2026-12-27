@@ -32,6 +32,9 @@ $topic = static fn (array $row) => Route::link('site', 'index.php?option=com_kun
             <div>
                 <h2 class="kd-hero__title"><?php echo Text::plural('COM_KUNENA_TOOLS_POLLS_N_FOUND', \count($polls)) ?></h2>
                 <p class="kd-hero__meta"><?php echo Text::_('COM_KUNENA_TOOLS_POLLS_INTRO') ?></p>
+                <?php if (\count($polls) >= KunenaPollsOverview::LIST_LIMIT) : ?>
+                    <p class="kd-hero__meta"><?php echo Text::sprintf('COM_KUNENA_TOOLS_TRANSLATIONS_FIRST_N', KunenaPollsOverview::LIST_LIMIT) ?></p>
+                <?php endif ?>
             </div>
         </div>
     </section>

@@ -82,6 +82,9 @@ $count  = $report['attachmentsTotal'] + $report['signaturesTotal'];
                             </tbody>
                         </table>
                     </div>
+                    <?php if ($report['attachmentsTotal'] > \count($report['attachments'])) : ?>
+                        <p class="kd-form__hint"><?php echo Text::sprintf('COM_KUNENA_TOOLS_N_MORE', $report['attachmentsTotal'] - \count($report['attachments'])) ?></p>
+                    <?php endif ?>
                 </section>
             <?php endif ?>
 
@@ -116,6 +119,9 @@ $count  = $report['attachmentsTotal'] + $report['signaturesTotal'];
                             </tbody>
                         </table>
                     </div>
+                    <?php if ($report['signaturesTotal'] > \count($report['signatures'])) : ?>
+                        <p class="kd-form__hint"><?php echo Text::sprintf('COM_KUNENA_TOOLS_N_MORE', $report['signaturesTotal'] - \count($report['signatures'])) ?></p>
+                    <?php endif ?>
                 </section>
             <?php endif ?>
 

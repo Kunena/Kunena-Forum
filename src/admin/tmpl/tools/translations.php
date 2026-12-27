@@ -97,6 +97,9 @@ $percent  = static fn (array $row) => $row['texts'] ? (int) floor(100 * ($row['t
             <?php if (!$detail['problems']) : ?>
                 <p class="kd-form__hint"><?php echo Text::_('COM_KUNENA_TOOLS_TRANSLATIONS_NO_PROBLEMS') ?></p>
             <?php else : ?>
+                <?php if (\count($detail['problems']) > KunenaTranslationCheck::LIST_LIMIT) : ?>
+                    <p class="kd-form__hint"><?php echo Text::sprintf('COM_KUNENA_TOOLS_TRANSLATIONS_FIRST_N', KunenaTranslationCheck::LIST_LIMIT) ?></p>
+                <?php endif ?>
                 <div class="kd-scroll">
                     <table class="table">
                         <thead>

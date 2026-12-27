@@ -129,9 +129,10 @@ class TopicItemActionsDisplay extends KunenaControllerDisplay
             );
         }
 
-        // Mark as solved: the author of the topic (when it is not locked) and the moderators.
+        // Mark as solved: the author of the topic (when he may write in it) and the moderators, as the task.
         $moderator = KunenaUserHelper::getMyself()->isModerator($this->topic->getCategory());
-        $owner     = KunenaUserHelper::getMyself()->exists() && (int) $this->topic->first_post_userid === (int) KunenaUserHelper::getMyself()->userid && !$this->topic->locked;
+        $owner     = KunenaUserHelper::getMyself()->exists() && (int) $this->topic->first_post_userid === (int) KunenaUserHelper::getMyself()->userid && !$this->topic->locked
+            && !$this->topic->getCategory()->locked && !KunenaUserHelper::getMyself()->isBanned();
 
         if ($this->config->topicIcons && ($moderator || $owner) && isset($template->getUserTopicIcons()[KunenaTopic::ICON_SOLVED])) {
             $solvedName = (int) $this->topic->icon_id === KunenaTopic::ICON_SOLVED ? 'unsolved' : 'solved';

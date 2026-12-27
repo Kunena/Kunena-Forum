@@ -341,8 +341,9 @@ trait BBCodeTextTrait
             return "[{$name}]{$content}";
         }
 
-        // Display only spoiler text in activity streams etc..
-        if (!empty($bbcode->parent->forceMinimal)) {
+        // Only the title in activity streams and in the e-mails: its button needs a script, so the reader could not open it there, and a mail
+        // program which does not know the style of the box showed the text at once.
+        if (!empty($bbcode->parent->forceMinimal) || !empty($bbcode->context)) {
             // The title is the text of the member as it was written: it is encoded here.
             return '[' . ($default ? htmlspecialchars((string) $default, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') : Text::_('COM_KUNENA_BBCODE_SPOILER')) . ']';
         }

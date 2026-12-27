@@ -96,4 +96,12 @@ class KunenaBBCodeMailTest extends UnitTestCase
             $this->mail('[instagram]' . $url . '[/instagram]')
         );
     }
+
+    /**
+     * The button of a spoiler does nothing in an e-mail, and the hidden text can be shown by the mail program.
+     */
+    public function testASpoilerIsOnlyItsTitle(): void
+    {
+        $this->assertSame('a [The end &lt;b&gt;] b', preg_replace('/\s+/', ' ', $this->mail('a [spoiler="The end <b>"]He dies[/spoiler] b')));
+    }
 }

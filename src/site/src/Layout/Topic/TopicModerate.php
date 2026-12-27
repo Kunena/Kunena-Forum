@@ -109,7 +109,8 @@ class TopicModerate extends KunenaLayout
         [, $topics] = KunenaTopicHelper::getLatestTopics($this->category->id, 0, 30, $params);
 
         foreach ($topics as $topic) {
-            $options[] = HTMLHelper::_('select.option', $topic->id, $this->escape($topic->subject));
+            // The title as it is: the list of Joomla escapes it. An escaped apostrophe was escaped again ("Don&#039;t").
+            $options[] = HTMLHelper::_('select.option', $topic->id, (string) $topic->subject);
         }
 
         return $options;

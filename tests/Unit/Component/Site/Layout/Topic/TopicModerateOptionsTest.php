@@ -1,0 +1,44 @@
+<?php
+
+/**
+ * Kunena Component
+ *
+ * @package         Kunena.Tests
+ *
+ * @copyright       Copyright (C) 2008 - @currentyear@ Kunena Team. All rights reserved.
+ * @license         https://www.gnu.org/copyleft/gpl.html GNU/GPL
+ * @link            https://www.kunena.org
+ **/
+
+namespace Kunena\Tests\Unit\Component\Site\Layout\Topic;
+
+use Joomla\CMS\HTML\Helpers\Select;
+use Kunena\Tests\Unit\Support\Files;
+use Kunena\Tests\Unit\UnitTestCase;
+
+/**
+ * The titles in the list of topics of the moderation form are escaped once: by the list of Joomla.
+ */
+class TopicModerateOptionsTest extends UnitTestCase
+{
+    public function testTheTitlesAreGivenToTheListAsTheyAre(): void
+    {
+        $source = Files::read('src/site/src/Layout/Topic/TopicModerate.php');
+
+        $this->assertSame(1, preg_match_all('/HTMLHelper::_\(\'select\.option\', \$topic->id, ([^\n]+)\);/', $source, $texts));
+        $this->assertStringContainsString('$topic->subject', $texts[1][0]);
+        $this->assertStringNotContainsString('escape', $texts[1][0]);
+        $this->assertStringNotContainsString('htmlspecialchars', $texts[1][0]);
+    }
+
+    public function testTheListOfJoomlaEscapesATitleOnce(): void
+    {
+        $this->requireJoomla();
+
+        $title = 'Don\'t use <b> & "quotes"';
+        $list  = Select::options([Select::option(5, $title)]);
+
+        $this->assertStringContainsString('>' . htmlspecialchars($title, ENT_COMPAT, 'UTF-8') . '</option>', $list);
+        $this->assertStringNotContainsString('<b>', $list);
+    }
+}

@@ -201,14 +201,23 @@ class TopicController extends KunenaController
             return;
         }
 
+        $this->id = $this->app->getInput()->getInt('parentid', 0);
+
+        // A refused quick reply, or its draft, opens the form of the reply, which shows what was written: the box of the topic page came
+        // back empty.
+        if ($this->id && $this->app->getInput()->post->getInt('quickreply', 0)) {
+            $parent                = KunenaMessageHelper::get($this->id);
+            $this->refusedReplyUrl = $parent->exists() && $parent->isAuthorised('reply')
+                ? KunenaRoute::_("index.php?option=com_kunena&view=topic&layout=reply&catid={$parent->catid}&id={$parent->thread}&mesid={$parent->id}", false)
+                : '';
+        }
+
         // The editor has a second submit button which keeps the message as a draft instead of posting it.
         if ($this->app->getInput()->post->getInt('savedraft', 0)) {
             $this->savedraft();
 
             return;
         }
-
-        $this->id = $this->app->getInput()->getInt('parentid', 0);
 
         // The title of the poll as it is written, as the subject and the options: "List<string>" lost what looks like a tag.
         $fields = [
@@ -247,14 +256,6 @@ class TopicController extends KunenaController
         // With the topic of the post (0 for a new topic): the form of another topic does not take them (a quick reply refused by the
         // flood protection filled the next reply form, also of another topic, with its text, its subject and its private part).
         $this->app->setUserState('com_kunena.postfields', $fields + ['_topic' => $this->id ? (int) KunenaMessageHelper::get($this->id)->thread : 0, 'files' => $this->postedFiles()] + $this->postedTopicFields());
-
-        // A refused quick reply opens the form of the reply, which shows those fields: the box of the topic page came back empty.
-        if ($this->id && $this->app->getInput()->post->getInt('quickreply', 0)) {
-            $parent                = KunenaMessageHelper::get($this->id);
-            $this->refusedReplyUrl = $parent->exists() && $parent->isAuthorised('reply')
-                ? KunenaRoute::_("index.php?option=com_kunena&view=topic&layout=reply&catid={$parent->catid}&id={$parent->thread}&mesid={$parent->id}", false)
-                : '';
-        }
 
         // A scheduled reply: the date is read in the time zone of the user (as the dates are shown to him), and is in the future.
         $scheduledTime = 0;

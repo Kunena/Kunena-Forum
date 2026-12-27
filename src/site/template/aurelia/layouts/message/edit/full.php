@@ -62,6 +62,7 @@ if ($me->canDoCaptcha() && KunenaConfig::getInstance()->quickReply) {
     <form action="<?php echo KunenaRoute::_('index.php?option=com_kunena&view=topic'); ?>" method="post" enctype="multipart/form-data" name="postform" id="postform" class="form-horizontal" data-kunena-submit-once>
         <input type="hidden" name="task" value="post" />
         <input type="hidden" name="parentid" value="<?php echo $topic->last_post_id; ?>" />
+        <input type="hidden" name="quickreply" value="1" />
         <input type="hidden" name="catid" value="<?php echo $category->displayField('id'); ?>" />
         <?php
         if (!$config->allowChangeSubject) :

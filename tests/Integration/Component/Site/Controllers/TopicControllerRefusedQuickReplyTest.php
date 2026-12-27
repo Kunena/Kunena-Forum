@@ -13,6 +13,7 @@
 namespace Kunena\Tests\Integration\Component\Site\Controllers;
 
 use Joomla\Registry\Registry;
+use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Site\Controllers\TopicController;
 use Kunena\Tests\Integration\Component\ControllerTestCase;
@@ -76,5 +77,25 @@ class TopicControllerRefusedQuickReplyTest extends ControllerTestCase
         $this->reply([]);
 
         $this->assertStringNotContainsString('layout=reply', (string) $this->redirect);
+    }
+
+    /**
+     * The box which is always under the posts (the option "Quick reply" of the template) is a quick reply too.
+     */
+    public function testTheBoxUnderThePostsIsAQuickReply(): void
+    {
+        $this->assertSame(1, substr_count(Files::read('src/site/template/aurelia/layouts/message/edit/full.php'), '<input type="hidden" name="quickreply" value="1" />'));
+    }
+
+    /**
+     * "Save draft" of the quick reply, refused (here: no text), went back to the empty box.
+     */
+    public function testARefusedDraftOfAQuickReplyOpensTheFormOfTheReply(): void
+    {
+        KunenaConfig::getInstance()->enableDrafts = 1;
+
+        $this->runTask('post', self::AUTHOR, ['catid' => self::CATEGORY, 'parentid' => 1, 'subject' => '', 'message' => ' ', 'savedraft' => 1, 'quickreply' => 1], 'post', 'site');
+
+        $this->assertStringContainsString('layout=reply&catid=' . self::CATEGORY . '&id=1&mesid=1', (string) $this->redirect);
     }
 }

@@ -24,6 +24,10 @@ use Kunena\Forum\Libraries\User\KunenaUserHelper;
 HTMLHelper::_('behavior.core');
 
 $attachments = $this->attachments;
+
+// The columns of the box and the bin: a cell for each file, also for one which may not be deleted (a banned user), else the cells of its row
+// stood under the headings of others.
+$mayDelete = $this->me->userid == $this->profile->userid || KunenaUserHelper::getMyself()->isModerator();
 ?>
 <h3>
     <?php echo $this->headerText; ?>
@@ -43,7 +47,7 @@ $attachments = $this->attachments;
                     <th scope="col" class="col-md-1 center">
                         #
                     </th>
-                    <?php if ($this->me->userid == $this->profile->userid || KunenaUserHelper::getMyself()->isModerator()) :
+                    <?php if ($mayDelete) :
                         ?>
                         <th scope="col" class="col-md-1 center">
                             <label>
@@ -68,7 +72,7 @@ $attachments = $this->attachments;
                     <th scope="col" class="col-md-1 center">
                         <?php echo Text::_('COM_KUNENA_PREVIEW'); ?>
                     </th>
-                    <?php if ($this->me->userid == $this->profile->userid || KunenaUserHelper::getMyself()->isModerator()) :
+                    <?php if ($mayDelete) :
                         ?>
                         <th scope="col" class="col-md-1 center">
                             <?php echo Text::_('COM_KUNENA_DELETE'); ?>
@@ -113,10 +117,10 @@ $attachments = $this->attachments;
                             <tr>
                                 <td class="center"><?php echo ++$i; ?></td>
                             <?php
-                            if ($canDelete) :
+                            if ($mayDelete) :
                                 ?>
                                     <td class="center">
-                                    <?php echo HTMLHelper::_('grid.id', $box, \intval($attachment->id)); ?>
+                                    <?php echo $canDelete ? HTMLHelper::_('grid.id', $box, \intval($attachment->id)) : ''; ?>
                                     </td>
                             <?php endif; ?>
                                 <td class="center">
@@ -168,6 +172,8 @@ $attachments = $this->attachments;
                                         </dialog>
                                     </td>
                                     <?php $box++; ?>
+                                <?php elseif ($mayDelete) : ?>
+                                    <td></td>
                                 <?php endif; ?>
                             </tr>
                         <?php endif; ?>

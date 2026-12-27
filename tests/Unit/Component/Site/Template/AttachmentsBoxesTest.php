@@ -30,4 +30,16 @@ class AttachmentsBoxesTest extends UnitTestCase
         $this->assertMatchesRegularExpression('/\$' . $match[1] . '\s*= 0;/', $code);
         $this->assertStringContainsString('$' . $match[1] . '++;', $code);
     }
+
+    /**
+     * A file which may not be deleted (the list of a banned user) has the cells of the two columns too: the others moved under wrong headings.
+     */
+    public function testEveryRowHasTheCellsOfTheHeadings(): void
+    {
+        $code = Files::read('src/site/template/aurelia/layouts/user/attachments/default.php');
+
+        $this->assertSame(2, preg_match_all('/if \(\$mayDelete\) :\s+\?>\s+<th /', $code));
+        $this->assertMatchesRegularExpression('/if \(\$mayDelete\) :\s+\?>\s+<td /', $code);
+        $this->assertMatchesRegularExpression('/elseif \(\$mayDelete\) : \?>\s+<td><\/td>/', $code);
+    }
 }

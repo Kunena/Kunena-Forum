@@ -37,7 +37,7 @@ class DraftsTextTest extends UnitTestCase
     public function testTheListShowsTheTextOfADraft(): void
     {
         $this->assertStringContainsString(
-            '<?php echo $this->escape((string) $draft->message); ?>',
+            '<?php echo nl2br($this->escape((string) $draft->message), false); ?>',
             Files::read('src/site/template/aurelia/layouts/topic/drafts/default.php')
         );
     }

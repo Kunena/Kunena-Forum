@@ -142,8 +142,9 @@ class BBCodeLexer {
             // still may not contain newlines.
             ."| {$b}{$b} (?: [^{$e}\\r\\n] | {$e}[^{$e}\\r\\n] ){1,256} {$e}{$e}"
 
-            // Match single-line comments, which start with [-- or [' or [rem .
-            ."| {$b} (?: -- | ' ) (?: [^{$e}\\n\\r]* ) {$e}"
+            // Change made by Kunena: no single-line comments, which start with [-- or [' . They are text: a post with $row['name']
+            // lost the name without a trace.
+            // End of change made by Kunena
 
             // Match multi-line comments, which start with [!-- and end with --] and contain
             // no --] in between.

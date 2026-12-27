@@ -145,4 +145,16 @@ class NbbcLexerTest extends UnitTestCase
 
         $this->assertSame([], $notices);
     }
+
+    /**
+     * Brackets with a quote or two hyphens were a comment of the parser: the name in $row['name'] was gone from the post, the mails and
+     * the search.
+     */
+    public function testBracketsWithAQuoteOrHyphensAreText(): void
+    {
+        foreach (["\$row['name'] = \$_POST['name']; \$a[0]", "\$a['b']['c'] and [i]['d'][/i]", 'See [-- here --] ok', "['a', 'b']"] as $text) {
+            $expected = str_replace(['[i]', '[/i]'], ['<i>', '</i>'], $text);
+            $this->assertSame($expected, html_entity_decode(self::html($text), ENT_QUOTES));
+        }
+    }
 }

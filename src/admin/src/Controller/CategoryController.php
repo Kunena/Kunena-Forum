@@ -202,6 +202,15 @@ class CategoryController extends KunenaController
             $post['params']['moderatorGroups'] = $category->params->get('moderatorGroups');
         }
 
+        // The plugin of the access type is switched off: its fields are not in the form. Its settings (who may post and reply) stay, they were
+        // gone when the plugin was switched on again.
+        if (
+            $category->exists() && strtr((string) $category->accesstype, '.', '-') === $accesstype
+            && !\in_array($category->accesstype, ['joomla.level', 'joomla.group'], true) && !$this->input->exists("params-{$accesstype}")
+        ) {
+            $post['params'] += $category->params->toArray();
+        }
+
         // A request without an access level keeps the level of the category (a new category is for everybody).
         $post['access'] = $this->input->getInt("access-{$accesstype}", $this->input->getInt('access', $category->exists() ? (int) $category->access : 1));
 

@@ -913,7 +913,9 @@ class TopicController extends KunenaController
         $message->edit($fields);
 
         // If requested by its author: make the message anonymous. A moderator who edited the post of a member made it anonymous.
-        if ($fields['anonymous'] && $message->getCategory()->allowAnonymous && (int) $message->userid === (int) $this->me->userid) {
+        $madeAnonymous = $fields['anonymous'] && $message->getCategory()->allowAnonymous && (int) $message->userid === (int) $this->me->userid;
+
+        if ($madeAnonymous) {
             $message->makeAnonymous();
         }
 
@@ -1108,7 +1110,9 @@ class TopicController extends KunenaController
             KunenaTopicTags::save((int) $topic->id, $this->app->getInput()->post->get('topic_tags', [], 'array'));
         }
 
-        if ($this->config->logModeration) {
+        // Not the edit which made the message anonymous: its author was not "mine" any more, so the moderation log told the moderators of
+        // the category his name with the topic. His history does not name him either.
+        if ($this->config->logModeration && !$madeAnonymous) {
             KunenaLog::log(
                 $isMine ? KunenaLog::TYPE_ACTION : KunenaLog::TYPE_MODERATION,
                 KunenaLog::LOG_POST_EDIT,

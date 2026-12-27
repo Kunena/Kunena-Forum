@@ -757,15 +757,9 @@ final class KunenaMarkup
      */
     private static function quoteLevels(string $text, int $place): int
     {
-        // Not further back than a quote can be read: a long line with many blocks was read again for each of them.
-        $before = substr($text, max(0, $place - 200), min(200, $place));
-        $line   = strrpos($before, "\n");
+        $line = $place > 0 ? strrpos($text, "\n", $place - 1 - \strlen($text)) : false;
 
-        if ($line === false && $place > 200) {
-            return 0;
-        }
-
-        preg_match('/^(?:[ \t]{0,3}>[ \t]?)*/', $line === false ? $before : substr($before, $line + 1), $m);
+        preg_match('/\G(?:[ \t]{0,3}>[ \t]?)*/', substr($text, $line === false ? 0 : $line + 1, 200), $m);
 
         return min(self::MAX_QUOTE_DEPTH, substr_count($m[0] ?? '', '>'));
     }

@@ -452,6 +452,7 @@ class KunenaMarkupTest extends UnitTestCase
                 "> [hide]\n> secret\n> [/hide]"          => "[quote][hide]\nsecret\n[/hide][/quote]",
                 ">> [hide]a\n>> b[/hide]"                => "[quote][quote][hide]a\nb[/hide][/quote][/quote]",
                 "> [hide]a\n>> b\n> c[/hide]"            => "[quote][hide]a\n[quote]b[/quote]\nc[/hide][/quote]",
+                '> ' . str_repeat('long ', 60) . "[hide]a\n> b[/hide]" => '[quote]' . str_repeat('long ', 60) . "[hide]a\nb[/hide][/quote]",
                 "[hide]a\n> b[/hide]"                    => "[hide]a\n[quote]b[/quote][/hide]",
             ] as $text => $code
         ) {

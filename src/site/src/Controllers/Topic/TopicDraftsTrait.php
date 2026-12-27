@@ -139,8 +139,8 @@ trait TopicDraftsTrait
         // The category of the message or the topic, not the one of the request.
         $fields['catid'] = $catid;
 
-        // The text is BBCode, no HTML: a draft with only "<3" is not empty.
-        if (trim((string) $fields['subject']) === '' && trim((string) $fields['message']) === '') {
+        // The text is BBCode, no HTML: a draft with only "<3" is not empty. Nor is one with only a private text, which can be sent by itself.
+        if (trim((string) $fields['subject']) === '' && trim((string) $fields['message']) === '' && trim($fields['private']) === '') {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_DRAFT_EMPTY'), 'warning');
             $this->setRedirectBack();
 

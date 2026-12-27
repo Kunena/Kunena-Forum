@@ -424,4 +424,17 @@ class TopicAttachmentsTraitTest extends ControllerTestCase
         $this->task('orphans', self::AUTHOR, []);
         $this->assertSame([1, 2, 3, 6, 7, 8], $this->left());
     }
+
+    /**
+     * A reply with only a private text can be sent, so it can be a draft too: it was refused as empty.
+     */
+    public function testADraftWithOnlyAPrivateTextIsNotEmpty(): void
+    {
+        $this->update('DELETE FROM #__kunena_drafts');
+        $this->setting(['enableDrafts' => 1]);
+        $this->runTask('savedraft', self::AUTHOR, ['parentid' => 1, 'subject' => '', 'message' => '', 'message_private' => 'For the moderators'], 'post', 'site');
+
+        $this->assertSame([['COM_KUNENA_DRAFT_SAVED', 'success']], $this->messages);
+        $this->assertCount(1, $this->fetchAll('SELECT id FROM #__kunena_drafts'));
+    }
 }

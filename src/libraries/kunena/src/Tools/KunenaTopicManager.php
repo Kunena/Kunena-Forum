@@ -18,6 +18,7 @@ namespace Kunena\Forum\Libraries\Tools;
 use Joomla\CMS\Factory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Throwable;
 
@@ -289,6 +290,10 @@ class KunenaTopicManager
                     $from = $action === 'approve' ? [KunenaForum::UNAPPROVED] : [KunenaForum::DELETED, KunenaForum::TOPIC_DELETED];
                     $hold = (int) $topic->hold;
                     $ok   = $hold === KunenaForum::PUBLISHED || (\in_array($hold, $from, true) && $topic->publish(KunenaForum::PUBLISHED));
+
+                    if ($ok && $action === 'approve' && $hold === KunenaForum::UNAPPROVED) {
+                        KunenaModerationQueue::notifyApproved(KunenaMessageHelper::get((int) $topic->first_post_id, true));
+                    }
                 }
             } catch (Throwable) {
                 $ok = false;

@@ -910,13 +910,14 @@ trait MessageNotificationTrait
      * mentions mailed then: only the users which the edit added are told, from the version before the edit (none when the history
      * is off). Every mentioned user got the e-mail again at each approval.
      *
-     * @param   bool  $publishedBefore  The message was notified before this approval (read before the approval marks it).
+     * @param   bool    $publishedBefore  The message was notified before this approval (read before the approval marks it).
+     * @param   string  $url              The address of the message in the e-mail (see sendMentionNotifications()).
      *
      * @return  int  The number of e-mails which were sent.
      *
      * @since   Kunena 8.0
      */
-    public function sendApprovalMentionNotifications(bool $publishedBefore): int
+    public function sendApprovalMentionNotifications(bool $publishedBefore, string $url = ''): int
     {
         $old = '';
 
@@ -927,7 +928,7 @@ trait MessageNotificationTrait
 
         // As a new message only at its first approval: nobody gets the e-mail of a message which was published before, so a subscriber whom
         // the edit mentions was left out for an e-mail which did not come.
-        return $this->sendMentionNotifications($old, !$publishedBefore);
+        return $this->sendMentionNotifications($old, !$publishedBefore, $url);
     }
 
     /**

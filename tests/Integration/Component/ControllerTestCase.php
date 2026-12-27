@@ -114,6 +114,11 @@ abstract class ControllerTestCase extends LibraryTestCase
      */
     abstract protected function controller(): string;
 
+    /**
+     * The configuration of Joomla. Without "mailonline" the site sends no mail.
+     */
+    protected array $siteConfig = [];
+
     protected function setUp(): void
     {
         // The defaults of the options, as a new install has them; a test changes one in $settings before this.
@@ -329,8 +334,7 @@ abstract class ControllerTestCase extends LibraryTestCase
 
         $app = $this->createStub(CMSApplication::class);
         $app->method('getDispatcher')->willReturn(Factory::getContainer()->get(DispatcherInterface::class));
-        // No "mailonline": the site sends no mail.
-        $app->method('getConfig')->willReturn(new Registry());
+        $app->method('getConfig')->willReturn(new Registry($this->siteConfig));
         $app->method('isClient')->willReturnCallback(static fn ($name) => $name === $client);
         $app->method('getName')->willReturn($client);
         $app->method('getIdentity')->willReturn($this->account($userid));

@@ -16,8 +16,11 @@ namespace Kunena\Forum\Libraries\Tools;
 \defined('_JEXEC') or die();
 
 use Joomla\CMS\Factory;
+use Joomla\CMS\Log\Log;
+use Joomla\CMS\Uri\Uri;
 use Joomla\Database\ParameterType;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Log\KunenaLog;
 use Throwable;
@@ -193,6 +196,10 @@ class KunenaModerationQueue
                             && (!(int) $message->scheduled_time || (int) $message->scheduled_review)
                         : (int) $message->hold < KunenaForum::DELETED)
                     && $message->publish($hold);
+
+                if ($ok && $action === self::APPROVE) {
+                    self::notifyApproved($message);
+                }
             } catch (Throwable) {
                 $ok = false;
             }
@@ -201,5 +208,34 @@ class KunenaModerationQueue
         }
 
         return $result;
+    }
+
+    /**
+     * The notifications of a message which was approved in the backend, as after an approval on the site: the subscribers, the author
+     * and the mentioned users. They were told nothing.
+     *
+     * @param   KunenaMessage  $message  The approved message.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    public static function notifyApproved(KunenaMessage $message): void
+    {
+        // The message is approved: an e-mail which cannot be queued does not change that.
+        try {
+            // The link of the e-mail is made for the site.
+            $url             = Uri::root() . $message->getPermaUri()->toString();
+            $publishedBefore = (bool) $message->notified;
+
+            // Once for a message: an edit can send it back to review.
+            if (!$publishedBefore) {
+                $message->processNotification($url, true);
+            }
+
+            $message->sendApprovalMentionNotifications($publishedBefore, $url);
+        } catch (Throwable $e) {
+            Log::add('Kunena: the notifications of the approved message ' . (int) $message->id . ' failed: ' . $e->getMessage(), Log::ERROR, 'kunena');
+        }
     }
 }

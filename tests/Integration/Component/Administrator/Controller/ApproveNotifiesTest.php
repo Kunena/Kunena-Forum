@@ -1,0 +1,103 @@
+<?php
+
+/**
+ * Kunena Component
+ *
+ * @package         Kunena.Tests
+ *
+ * @copyright       Copyright (C) 2008 - @currentyear@ Kunena Team. All rights reserved.
+ * @license         https://www.gnu.org/copyleft/gpl.html GNU/GPL
+ * @link            https://www.kunena.org
+ **/
+
+namespace Kunena\Tests\Integration\Component\Administrator\Controller;
+
+use Joomla\CMS\Factory;
+use Joomla\Registry\Registry;
+use Kunena\Forum\Administrator\Controller\ToolsController;
+use Kunena\Forum\Libraries\Template\KunenaTemplate;
+use Kunena\Forum\Libraries\Tools\KunenaTopicManager;
+use Kunena\Tests\Integration\Component\ControllerTestCase;
+
+/**
+ * A message or a topic which is approved in the backend (the tool "Moderation queue", the list of the topics) is told to the
+ * subscribers, as after an approval on the site.
+ */
+class ApproveNotifiesTest extends ControllerTestCase
+{
+    private const ADMIN = 10;
+
+    private const AUTHOR = 20;
+
+    private const SUBSCRIBER = 30;
+
+    protected array $settings = ['email' => 'forum@example.org', 'sendEmails' => 1, 'allowSubscriptions' => 1, 'mailSubscribers' => 1, 'digestEmails' => 0];
+
+    protected array $siteConfig = ['mailonline' => 1];
+
+    protected array $superUsers = [self::ADMIN];
+
+    protected function controller(): string
+    {
+        return ToolsController::class;
+    }
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        \defined('KPATH_ADMIN') || \define('KPATH_ADMIN', \dirname(__DIR__, 5) . '/src/admin');
+
+        Factory::$language->method('getPluralSuffixes')->willReturn(['1']);
+        $template         = $this->createStub(KunenaTemplate::class);
+        $template->params = new Registry();
+        $this->replace(KunenaTemplate::class, '_instances', ['agora' => $template]);
+
+        array_map($this->user(...), [self::ADMIN, self::AUTHOR, self::SUBSCRIBER]);
+        $this->insertRow('#__kunena_user_categories', ['user_id' => self::SUBSCRIBER, 'category_id' => self::CATEGORY, 'role' => 0, 'subscribed' => 1, 'params' => '']);
+
+        foreach ([1 => 1000, 2 => 2000] as $id => $time) {
+            $this->insertRow('#__kunena_messages', ['id' => $id, 'parent' => $id - 1, 'thread' => 1, 'catid' => self::CATEGORY, 'userid' => self::AUTHOR, 'name' => 'Author', 'subject' => 'Topic', 'time' => $time, 'hold' => 1, 'ip' => '', 'notified' => 0]);
+            $this->insertRow('#__kunena_messages_text', ['mesid' => $id, 'message' => 'Message']);
+        }
+    }
+
+    private function topic(int $hold): void
+    {
+        $this->insertRow('#__kunena_topics', [
+            'id'            => 1, 'category_id' => self::CATEGORY, 'subject' => 'Topic', 'hold' => $hold, 'posts' => 1, 'language' => '*',
+            'first_post_id' => 1, 'first_post_time' => 1000, 'first_post_userid' => self::AUTHOR,
+            'last_post_id'  => 1, 'last_post_time' => 1000, 'last_post_userid' => self::AUTHOR,
+        ]);
+    }
+
+    private function assertTold(int $message): void
+    {
+        $this->assertSame(1, (int) $this->column('#__kunena_messages', 'notified')[$message]);
+        $mails = $this->fetchAll('SELECT messageId, url, emailListJson FROM #__kunena_notifications_mailsqueue');
+        $this->assertSame([$message], array_map('intval', array_column($mails, 'messageId')));
+        $this->assertStringContainsString('user' . self::SUBSCRIBER . '@example.org', $mails[0]['emailListJson']);
+        $this->assertStringNotContainsString('administrator', $mails[0]['url']);
+    }
+
+    public function testAMessageOfTheModerationQueue(): void
+    {
+        $this->topic(0);
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_messages SET hold = 0 WHERE id = 1')->execute();
+
+        $this->runTask('moderateQueue', self::ADMIN, ['queue_action' => 'approve', 'ids' => [2]], 'post', 'administrator');
+
+        $this->assertSame([1 => 0, 2 => 0], array_map('intval', $this->column('#__kunena_messages', 'hold')), json_encode($this->messages));
+        $this->assertTold(2);
+    }
+
+    public function testATopicOfTheListOfTheTopics(): void
+    {
+        $this->topic(1);
+        // The application and the administrator of a task.
+        $this->runTask('moderateQueue', self::ADMIN, ['ids' => []], 'post', 'administrator');
+
+        $this->assertSame(['done' => 1, 'failed' => 0], KunenaTopicManager::apply([1], 'approve'));
+        $this->assertTold(1);
+    }
+}

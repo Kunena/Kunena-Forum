@@ -196,4 +196,27 @@ class KunenaFindReplaceAfterTest extends IntegrationTestCase implements DBTestIn
             KunenaMessageHelper::cleanup();
         }
     }
+
+    /**
+     * A message which cannot be saved (its subject becomes too long for its column) is counted, and the page tells it: it said how many
+     * were changed only, and the text stayed in the others.
+     */
+    public function testTheMessagesWhichCannotBeSavedAreTold(): void
+    {
+        $this->getDBDriver()->setQuery("UPDATE #__kunena_messages SET subject = 'example.com'")->execute();
+
+        // The strict mode of the database of a site: the tests run without it, and the database cuts the text by itself.
+        $driver = $this->getDBDriver();
+        $mode   = (string) $driver->setQuery('SELECT @@SESSION.sql_mode')->loadResult();
+        $driver->setQuery("SET SESSION sql_mode = 'STRICT_TRANS_TABLES'")->execute();
+
+        try {
+            $result = $this->apply(['search' => 'example.com', 'replace' => str_repeat('x', 300), 'subjects' => 1]);
+        } finally {
+            $driver->setQuery('SET SESSION sql_mode = ' . $driver->quote($mode))->execute();
+        }
+
+        $this->assertSame([0, 2], [$result['changed'], $result['failed'] ?? 0]);
+        $this->assertStringContainsString("Text::plural('COM_KUNENA_TOPIC_EDIT_N_FAILED', \$result['failed'])", Files::read('src/admin/src/Controller/Tools/ToolsPostsTrait.php'));
+    }
 }

@@ -198,7 +198,7 @@ class KunenaFindReplace
      * @param   array       $options  The options.
      * @param   KunenaUser  $editor   Who changes them.
      *
-     * @return  array{changed: int, empty: int, left: int, last: int}  The messages kept because they would be empty, and the last
+     * @return  array{changed: int, empty: int, failed: int, left: int, last: int}  The messages kept because they would be empty, and the last
      *          message of the batch: the next one starts after it.
      *
      * @since   Kunena 8.0
@@ -211,6 +211,7 @@ class KunenaFindReplace
         $topics  = [];
         $changed = 0;
         $empty   = 0;
+        $failed  = 0;
         $now     = time();
         $reason  = 'Find and replace';
 
@@ -278,7 +279,8 @@ class KunenaFindReplace
             } catch (Throwable) {
                 $db->transactionRollback();
                 KunenaMessageHelper::cleanup();
-                // The others are still changed.
+                // The others are still changed, and the page tells how many were not: it said nothing, and the text stayed in those posts.
+                $failed++;
             }
         }
 
@@ -309,7 +311,7 @@ class KunenaFindReplace
 
         // The messages after this batch: a replacement which contains the text still matches ("example.com" by
         // "www.example.com"), so the next batch took the same messages again (www.www.) and never reached the others.
-        return ['changed' => $changed, 'empty' => $empty, 'left' => \count($ids) - \count($batch), 'last' => $batch ? (int) end($batch) : (int) $options['after']];
+        return ['changed' => $changed, 'empty' => $empty, 'failed' => $failed, 'left' => \count($ids) - \count($batch), 'last' => $batch ? (int) end($batch) : (int) $options['after']];
     }
 
     /**

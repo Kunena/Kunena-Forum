@@ -27,7 +27,7 @@ if ($item) :
     ?>
     <nav class="pagination-container-links pt-4" aria-label="breadcrumbs">
         <ol class="mod-kunena-breadcrumbs breadcrumb"<?php echo $schema ? ' itemtype="https://schema.org/BreadcrumbList" itemscope=""' : ''; ?>>
-            <li class="mod-kunena-breadcrumbs__item breadcrumb-item active" aria-current="page"<?php echo $schema
+            <li class="mod-kunena-breadcrumbs__item breadcrumb-item active"<?php echo $pathway ? '' : ' aria-current="page"', $schema
                 ? ' itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"' : ''; ?>>
                 <?php echo KunenaIcons::home(); ?>
                 <a<?php echo $schema ? ' itemprop="item"' : ''; ?> href="<?php echo $item->link; ?>"><span<?php echo $schema ? ' itemprop="name"' : ''; ?>><?php
@@ -37,9 +37,10 @@ if ($item) :
                 <?php endif; ?>
             </li>
 
-            <?php foreach ($pathway as $item) :
+            <?php // The last one is the page itself (a screen reader called the start of the forum "current page" on every page). ?>
+            <?php foreach ($pathway as $key => $item) :
                 ?>
-                <li class="mod-kunena-breadcrumbs__item breadcrumb-item"<?php echo $schema
+                <li class="mod-kunena-breadcrumbs__item breadcrumb-item"<?php echo $key === array_key_last($pathway) ? ' aria-current="page"' : '', $schema
                     ? ' itemtype="https://schema.org/ListItem" itemscope="" itemprop="itemListElement"' : ''; ?>>
                     <a<?php echo $schema ? ' itemprop="item"' : ''; ?> href="<?php echo $item->link; ?>"><span<?php echo $schema ? ' itemprop="name"' : ''; ?>><?php
                         echo $this->escape($item->name); ?></span></a>

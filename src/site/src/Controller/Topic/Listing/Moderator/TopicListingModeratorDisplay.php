@@ -154,6 +154,8 @@ class TopicListingModeratorDisplay extends ListDisplay
 
         $this->topics = $finder
             ->order('last_post_time', -1)
+            // The id last, as in the other lists: topics of the same second had no order of their own.
+            ->order('id', -1)
             ->start($this->pagination->limitstart)
             ->limit($this->pagination->limit)
             ->find();

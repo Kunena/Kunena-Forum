@@ -17,8 +17,10 @@ namespace Kunena\Forum\Libraries\Forum\Category;
 
 use Exception;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Multilanguage;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
+use Throwable;
 
 /**
  * The translations of the name and the descriptions of the categories, one row per category and language.
@@ -81,6 +83,37 @@ abstract class KunenaCategoryTranslation
         } catch (Exception) {
             return [];
         }
+    }
+
+    /**
+     * Show a category in a language, for an e-mail to a reader of that language: the category has the texts of the page, so the e-mail had
+     * the name in the language of the author of the post. Without a translation it has its own texts.
+     *
+     * @param   KunenaCategory  $category  The category.
+     * @param   string          $language  The language code.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    public static function show(KunenaCategory $category, string $language): void
+    {
+        static $translations = [];
+
+        // The task which sends the queue runs outside of the site too: there KunenaMultilanguage::isEnabled() is off.
+        try {
+            $enabled = Multilanguage::isEnabled();
+        } catch (Throwable) {
+            $enabled = false;
+        }
+
+        if (!$enabled) {
+            return;
+        }
+
+        $translations[$language] ??= self::loadLanguage($language);
+        $category->removeTranslation();
+        $category->applyTranslation($translations[$language][(int) $category->id] ?? null);
     }
 
     /**

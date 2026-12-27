@@ -18,6 +18,7 @@ use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Component\ComponentRecord;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Language;
+use Joomla\CMS\Language\Multilanguage;
 use Joomla\CMS\Mail\Mail;
 use Joomla\CMS\Mail\MailerFactoryInterface;
 use Joomla\CMS\Plugin\PluginHelper;
@@ -376,6 +377,53 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
         );
 
         $this->assertSame(['anna@forum.example', 'noprofile@forum.example'], $message->mailed);
+    }
+
+    /**
+     * The name of the category in an e-mail is in the language of its reader (on a multilingual site): it was the one of the page of the
+     * author. The header for the filters of the mail program is the same for everybody.
+     */
+    public function testTheCategoryIsInTheLanguageOfTheReader(): void
+    {
+        $this->seed('A reply');
+        $this->option('emailVisibleAddress', '');
+        $this->option('emailForumHeaders', 1);
+        $this->insertRow('#__kunena_categories_translations', ['category_id' => self::CATEGORY, 'language' => 'nl-NL', 'name' => 'Nieuws']);
+        $this->insertRow('#__users', ['id' => 52, 'name' => 'Tom', 'username' => 'tom', 'email' => 'tom@forum.example', 'params' => '', 'registerDate' => '2020-01-01 00:00:00']);
+        $this->getDBDriver()->setQuery("UPDATE #__kunena_users SET language = 'nl-NL' WHERE userid = " . self::MENTIONED)->execute();
+
+        $message = new class () extends KunenaMessage {
+            public array $subjects = [];
+
+            protected function deliverNotification(Mail $mail, int $subscription, string $subject, string $url, bool $once, int $recipientId, bool $follower, string $email, string $language, bool $approvedAuthor = false): bool
+            {
+                $this->addForumHeaders($mail);
+                $this->subjects[$email] = [$subject, array_column($mail->getCustomHeaders(), 1, 0)['X-Forum-Category']];
+
+                return true;
+            }
+        };
+        $message->load(self::REPLY);
+        $multilingual           = Multilanguage::$enabled;
+        Multilanguage::$enabled = true;
+
+        try {
+            $message->sendNotificationNow(
+                [
+                    (object) ['id' => self::MENTIONED, 'email' => 'anna@forum.example', 'subscription' => 1, 'moderator' => 0],
+                    (object) ['id' => 52, 'email' => 'tom@forum.example', 'subscription' => 1, 'moderator' => 0],
+                ],
+                'Topic',
+                'http://forum.example/topic',
+                false,
+                []
+            );
+        } finally {
+            Multilanguage::$enabled = $multilingual;
+        }
+
+        $this->assertSame(['anna@forum.example' => ['Topic (Nieuws)', 'Category'], 'tom@forum.example' => ['Topic (Category)', 'Category']], $message->subjects);
+        $this->assertSame('Category', $message->getCategory()->name);
     }
 
     /**

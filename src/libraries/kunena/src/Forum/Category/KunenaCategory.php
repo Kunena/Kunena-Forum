@@ -667,6 +667,18 @@ class KunenaCategory extends KunenaDatabaseObject
     }
 
     /**
+     * The name which the category was saved with, also while its translation is shown.
+     *
+     * @return  string
+     *
+     * @since   Kunena 8.0
+     */
+    public function getOriginalName(): string
+    {
+        return (string) ($this->_translated['name'] ?? $this->name);
+    }
+
+    /**
      * Put back the values which the translation of the page replaced (name, description, header): for a form which edits the
      * category, which saves what it shows.
      *

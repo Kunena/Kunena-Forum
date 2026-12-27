@@ -33,6 +33,7 @@ use Kunena\Forum\Libraries\Email\KunenaEmailUnsubscribe;
 use Kunena\Forum\Libraries\Email\KunenaMailTemplate;
 use Kunena\Forum\Libraries\Error\KunenaError;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
+use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryTranslation;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHistory;
 use Kunena\Forum\Libraries\Forum\Topic\User\KunenaTopicUserHelper;
@@ -95,7 +96,7 @@ trait MessageNotificationTrait
             'X-Forum'             => 'kunena',
             'X-Forum-URL'         => Uri::root(),
             'X-Forum-Name'        => $this->_config->boardTitle,
-            'X-Forum-Category'    => $category->name,
+            'X-Forum-Category'    => $category->getOriginalName(),
             'X-Forum-Category-Id' => (int) $category->id,
             'X-Forum-Topic'       => $topic->subject,
             'X-Forum-Topic-Id'    => (int) $topic->id,
@@ -1225,6 +1226,8 @@ trait MessageNotificationTrait
                 $recipientLanguage
             );
 
+            KunenaCategoryTranslation::show($this->getCategory(), $recipientLanguage ?: $currentLanguage);
+
             try {
                 $mailSubject = MailHelper::cleanSubject($subject . " (" . $this->getCategory()->name . ")");
 
@@ -1247,6 +1250,9 @@ trait MessageNotificationTrait
                     KunenaFactory::loadLanguageMail('com_kunena', 'site', $currentLanguage);
                     KunenaFactory::loadLanguageMail('com_kunena.libraries', 'admin', $currentLanguage);
                 }
+
+                // And the category as the page shows it.
+                KunenaCategoryTranslation::show($this->getCategory(), $currentLanguage);
             }
         }
 

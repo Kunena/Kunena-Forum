@@ -505,6 +505,43 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
     }
 
     /**
+     * The delete of a category takes all its messages out of the index: only those went which the user who deletes it may read, so a
+     * message in the trash (or every message of a category which he may not read) stayed in it, with a link to a page which is gone.
+     */
+    public function testTheDeleteOfACategoryRemovesAllItsMessagesFromTheIndex(): void
+    {
+        $driver = $this->getDBDriver();
+        $driver->setQuery('UPDATE #__kunena_messages SET hold = 2 WHERE id = 4')->execute();
+        $driver->setQuery('CREATE TABLE #__finder_links (link_id int NOT NULL, url varchar(255) NOT NULL)')->execute();
+
+        try {
+            $driver->setQuery("INSERT INTO #__finder_links SELECT 100 + id, CONCAT('index.php?option=com_kunena&view=topic&id=', id) FROM #__kunena_messages")->execute();
+
+            $plugin = (new ReflectionClass(Kunena::class))->newInstanceWithoutConstructor();
+            $plugin->setDatabase($driver);
+            (new ReflectionProperty(Kunena::class, 'db'))->setValue($plugin, $driver);
+
+            $removed = [];
+            $indexer = $this->createStub(Indexer::class);
+            $indexer->method('remove')->willReturnCallback(static function ($id) use (&$removed): bool {
+                $removed[] = (int) $id;
+
+                return true;
+            });
+            (new ReflectionProperty(Kunena::class, 'indexer'))->setValue($plugin, $indexer);
+
+            $table = new TableKunenaCategories($driver);
+            $table->load(2);
+            $plugin->onFinderBeforeDelete(new KunenaBeforeDeleteEvent('onFinderBeforeDelete', ['com_kunena.category', $table]));
+        } finally {
+            $driver->setQuery('DROP TABLE #__finder_links')->execute();
+        }
+
+        sort($removed);
+        $this->assertSame([101, 104, 109], $removed);
+    }
+
+    /**
      * Set a static property of a class and give back the value it had.
      */
     private function replace(string $class, string $name, mixed $value): mixed

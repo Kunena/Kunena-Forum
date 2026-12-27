@@ -348,10 +348,10 @@ final class Kunena extends Adapter implements SubscriberInterface
         $table = $event->getItem();
 
         if ($table instanceof TableKunenaCategories) {
-            $messages = $this->getMessagesByCategory($table->id);
-
-            foreach ($messages as $message) {
-                $this->remove($message->id);
+            // All of them, not only the messages which the user who deletes the category may read: the others (in the trash, waiting,
+            // or of a category which he may not read) stayed in the index, with a link to a page which is gone.
+            foreach ($this->getMessageIdsByCategories([(int) $table->id]) as $id) {
+                $this->remove($id);
             }
         } elseif ($table instanceof TableKunenaTopics) {
             $messages = $this->getMessagesByTopic($table->id);
@@ -824,35 +824,6 @@ final class Kunena extends Adapter implements SubscriberInterface
 
         // Translate the state
         return \intval($item == 1);
-    }
-
-    /**
-     * Method to retrieve the messages under the category given
-     *
-     * @param   int $cat_id The id of the category
-     *
-     * @return  mixed
-     * @since   Kunena 6.0
-     * @throws  Exception
-     */
-    protected function getMessagesByCategory($cat_id)
-    {
-        static $messages = [];
-
-        // empty(): the first call of a request has no entry yet ("Undefined array key" with every deletion).
-        if (empty($messages[$cat_id])) {
-            $db    = $this->getDatabase();
-            $query = $db->createQuery();
-            $query->select('m.id');
-            $query->from('#__kunena_messages as m');
-            $query->join('INNER', '#__kunena_categories as c on m.catid = c.id');
-            $query->where('c.id = ' . $db->quote($cat_id));
-            $db->setQuery($query);
-            $ids               = $db->loadColumn();
-            $messages[$cat_id] = KunenaMessageHelper::getMessages($ids);
-        }
-
-        return $messages[$cat_id];
     }
 
     /**

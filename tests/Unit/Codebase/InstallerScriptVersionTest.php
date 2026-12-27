@@ -88,6 +88,10 @@ class InstallerScriptVersionTest extends UnitTestCase
             'an earlier pre-release of 8.0'              => ['8.0.0-ALPHA1-DEV', '8.0.0-DEV', true],
             'the released version 8.0'                   => ['8.0.0', '8.0.0-DEV', false],
             'a later version'                            => ['8.1.0', '8.0.0-DEV', false],
+            'a nightly build before the pre-release'     => ['8.0.0-RC2-DEV', '8.0.0-RC2-DEV', true],
+            'the pre-release'                            => ['8.0.0-RC2', '8.0.0-RC2-DEV', false],
+            'the version after the pre-release'          => ['8.0.0', '8.0.0-RC2-DEV', false],
+            'a block of an old pre-release'              => ['6.4.5', '6.0.0-RC4-DEV', false],
             'the placeholder block of a git checkout'    => ['8.1.0', '@kunenaversion@', true],
         ];
     }

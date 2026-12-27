@@ -515,7 +515,8 @@ class Com_KunenaInstallerScript extends InstallerScript
      * version_compare() 8.0.0-DEV is older than 8.0.0-ALPHA1-DEV, so a site which has installed an earlier pre-release would
      * never run the statements which were added to the block since. The block is run again as long as the installed version is
      * older than the version itself (8.0.0): its statements can be run twice, and the installed version of a released
-     * version never runs it again.
+     * version never runs it again. The same for the block of a pre-release (8.0.0-RC2-DEV) and the nightly builds before it: a
+     * site which had one of them never ran what the block got later.
      *
      * @param   string  $blockVersion  The version of the block in the upgrade file.
      *
@@ -525,11 +526,11 @@ class Com_KunenaInstallerScript extends InstallerScript
      */
     private function isOpenDevelopmentBlock(string $blockVersion): bool
     {
-        if (!preg_match('/^(\d+\.\d+\.\d+)-DEV$/i', $blockVersion, $match)) {
+        if (!preg_match('/^(\d+\.\d+\.\d+(?:-(?:ALPHA|BETA|RC)\d+)?)-DEV$/i', $blockVersion, $match)) {
             return false;
         }
 
-        return version_compare($this->installedVersion, $match[1], '<');
+        return version_compare(strtolower($this->installedVersion), strtolower($match[1]), '<');
     }
 
     /**

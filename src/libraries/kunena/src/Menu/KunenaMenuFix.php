@@ -148,9 +148,23 @@ abstract class KunenaMenuFix
             return false;
         }
 
-        $db     = Factory::getContainer()->get(DatabaseInterface::class);
+        $db = Factory::getContainer()->get(DatabaseInterface::class);
+
+        // An item below this one which has the alias of an item beside it cannot move up under that name.
+        $query = $db->createQuery()
+            ->update($db->quoteName('#__menu', 'c'))
+            ->join('INNER', $db->quoteName('#__menu', 'p') . ' ON ' . $db->quoteName('p.id') . ' = ' . $db->quoteName('c.parent_id'))
+            ->join('INNER', $db->quoteName('#__menu', 's') . ' ON ' . $db->quoteName('s.parent_id') . ' = ' . $db->quoteName('p.parent_id')
+                . ' AND ' . $db->quoteName('s.id') . ' <> ' . $db->quoteName('p.id') . ' AND ' . $db->quoteName('s.alias') . ' = ' . $db->quoteName('c.alias')
+                . ' AND ' . $db->quoteName('s.client_id') . ' = ' . $db->quoteName('c.client_id'))
+            ->set($db->quoteName('c.alias') . ' = CONCAT(' . $db->quoteName('c.alias') . ", '-', " . $db->quoteName('c.id') . ')')
+            ->where($db->quoteName('c.parent_id') . ' = ' . $itemid);
+        $db->setQuery($query)->execute();
+
+        // The items below it stay and move up: they can be the ones of another extension (an article "Rules" below the forum), which were
+        // deleted for good when Kunena was uninstalled.
         $table  = new Menu($db);
-        $result = $table->delete($itemid);
+        $result = $table->delete($itemid, false);
         KunenaMenuHelper::cleanCache();
 
         return $result;

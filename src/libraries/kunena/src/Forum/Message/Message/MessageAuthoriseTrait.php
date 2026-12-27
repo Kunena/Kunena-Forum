@@ -21,6 +21,7 @@ use Joomla\CMS\Language\Text;
 use Kunena\Forum\Libraries\Access\KunenaAccess;
 use Kunena\Forum\Libraries\Database\KunenaDatabaseObject;
 use Kunena\Forum\Libraries\Exception\KunenaExceptionAuthorise;
+use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\User\KunenaUser;
 
 /**
@@ -128,7 +129,7 @@ trait MessageAuthoriseTrait
             }
 
             // When no replies
-            if ($this->_config->userDeleteMessage == '1' && ($this->getTopic()->first_post_id != $this->id || $this->getTopic()->getReplies())) {
+            if ($this->_config->userDeleteMessage == '1' && !$this->waitsForItsDate() && ($this->getTopic()->first_post_id != $this->id || $this->getTopic()->getReplies())) {
                 return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_POST_ERROR_DELETE_REPLY_AFTER'), 403);
             }
 
@@ -138,10 +139,22 @@ trait MessageAuthoriseTrait
             }
 
             // Only the last message
-            if ($this->_config->userDeleteMessage == '4' && $this->id != $this->getTopic()->last_post_id) {
+            if ($this->_config->userDeleteMessage == '4' && !$this->waitsForItsDate() && $this->id != $this->getTopic()->last_post_id) {
                 return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_POST_ERROR_DELETE_ONLY_LAST_MESSAGE'), 403);
             }
         }
+    }
+
+    /**
+     * A scheduled reply of which the date has not come: only its author and the moderators see it.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    private function waitsForItsDate(): bool
+    {
+        return (int) $this->hold === KunenaForum::UNAPPROVED && (int) $this->scheduled_time > 0 && !(int) $this->scheduled_review;
     }
 
     /**
@@ -159,6 +172,12 @@ trait MessageAuthoriseTrait
         // Do not perform rest of the checks to moderators and admins
         if ($user->isModerator($this->getCategory())) {
             return false;
+        }
+
+        // A scheduled reply which waits for its date: nobody has read or answered it, and it is not the last post before it appears.
+        // The limits of the published posts took the right to correct it from its author, the time limit within minutes.
+        if ($this->waitsForItsDate() && \in_array((int) $this->_config->userEdit, [1, 2, 3], true)) {
+            return;
         }
 
         // User is only allowed to edit post within time specified in the configuration

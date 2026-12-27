@@ -19,6 +19,8 @@ use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicTags;
 use Kunena\Forum\Libraries\Icons\KunenaIcons;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
+use Kunena\Forum\Libraries\User\KunenaUserFollow;
+use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
 /*
  * The layout Cards: a topic as a card. The table of the list stays (one cell over all the columns), the style sheet lays the cards out
@@ -82,8 +84,14 @@ if (!empty($this->spacing)) : ?>
                     <?php if ($topic->locked != 0) : ?>
                         <?php echo $this->subLayout('Widget/Lock')->set('topic', $topic); ?>
                     <?php endif; ?>
+                    <?php if (KunenaUserFollow::isFollowing(KunenaUserHelper::getMyself()->userid, (int) $topic->first_post_userid)) : ?>
+                        <span class="kfollowed" title="<?php echo Text::sprintf('COM_KUNENA_FOLLOW_MARKER', $this->escape($topic->getAuthor()->getName('', false))); ?>"><?php echo KunenaIcons::bookmark(); ?></span>
+                    <?php endif; ?>
                     <?php if ($userTopic->favorite) : ?>
                         <span title="<?php echo Text::_('COM_KUNENA_FAVORITE'); ?>"><?php echo KunenaIcons::star(); ?></span>
+                    <?php endif; ?>
+                    <?php if ($userTopic->posts) : ?>
+                        <span title="<?php echo Text::_('COM_KUNENA_MYPOSTS'); ?>"><?php echo KunenaIcons::flag(); ?></span>
                     <?php endif; ?>
                     <?php if ($topic->attachments) : ?>
                         <span title="<?php echo Text::_('COM_KUNENA_ATTACH'); ?>"><?php echo KunenaIcons::attach(); ?></span>

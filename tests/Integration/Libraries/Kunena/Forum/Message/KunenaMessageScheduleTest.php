@@ -21,6 +21,7 @@ use Joomla\CMS\Uri\Uri;
 use Joomla\CMS\User\User;
 use Joomla\CMS\User\UserFactoryInterface;
 use Joomla\Database\DatabaseInterface;
+use Joomla\Database\QueryMonitorInterface;
 use Joomla\DI\Container;
 use Joomla\Event\Dispatcher;
 use Joomla\Event\DispatcherInterface;
@@ -41,6 +42,7 @@ use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
 use ReflectionClass;
 use ReflectionProperty;
+use RuntimeException;
 
 /**
  * A scheduled reply (issue #9830) is published by the scheduler task when its time has come, as if its author posted it then: it is
@@ -186,6 +188,8 @@ class KunenaMessageScheduleTest extends IntegrationTestCase implements DBTestInt
 
     protected function tearDown(): void
     {
+        $this->getDBDriver()->setMonitor(null);
+
         if ($this->saved) {
             Factory::$container   = $this->saved['container'];
             Factory::$application = $this->saved['application'];
@@ -473,5 +477,49 @@ class KunenaMessageScheduleTest extends IntegrationTestCase implements DBTestInt
 
         // Nothing is left for the task.
         $this->assertSame(['published' => 0, 'skipped' => 0], KunenaMessageSchedule::publishDue(self::NOW + 7200));
+    }
+
+    /**
+     * The database fails once while the reply is saved: the next run publishes it. Its schedule was cleared before, so it waited
+     * unapproved for good. After a day it is not tried again.
+     */
+    public function testAReplyWhichCouldNotBeSavedIsTriedAgain(): void
+    {
+        $this->seed(self::NOW - 60);
+        $this->failOnce();
+        $this->assertSame(['published' => 0, 'skipped' => 1], KunenaMessageSchedule::publishDue(self::NOW));
+        $this->assertSame([1, self::NOW - 60], [(int) $this->state()['reply'][0]['hold'], (int) $this->state()['reply'][0]['scheduled_time']]);
+
+        $this->assertSame(['published' => 1, 'skipped' => 0], KunenaMessageSchedule::publishDue(self::NOW + 300));
+        $this->assertSame(0, (int) $this->state()['reply'][0]['hold']);
+    }
+
+    public function testAReplyWhichFailsForADayWaitsForAModerator(): void
+    {
+        $this->seed(self::NOW - 90000);
+        $this->failOnce();
+        $this->assertSame(['published' => 0, 'skipped' => 1], KunenaMessageSchedule::publishDue(self::NOW));
+        $this->assertSame([1, 0], [(int) $this->state()['reply'][0]['hold'], (int) $this->state()['reply'][0]['scheduled_time']]);
+    }
+
+    /**
+     * The save of the message fails once (the second change of the table: the first one takes the reply for the run).
+     */
+    private function failOnce(): void
+    {
+        $this->getDBDriver()->setMonitor(new class () implements QueryMonitorInterface {
+            private int $changes = 0;
+
+            public function startQuery(string $sql, ?array $boundParams = null): void
+            {
+                if (preg_match('/^\s*UPDATE\s+`?\w*kunena_messages`?\s/i', $sql) && ++$this->changes === 2) {
+                    throw new RuntimeException('Deadlock found when trying to get lock');
+                }
+            }
+
+            public function stopQuery(): void
+            {
+            }
+        });
     }
 }

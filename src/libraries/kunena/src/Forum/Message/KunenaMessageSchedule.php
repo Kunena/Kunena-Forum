@@ -25,6 +25,7 @@ use Joomla\Database\ParameterType;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
+use RuntimeException;
 use Throwable;
 
 /**
@@ -133,9 +134,13 @@ abstract class KunenaMessageSchedule
         $result = ['published' => 0, 'skipped' => 0];
 
         foreach ($db->loadColumn() as $id) {
+            $message   = KunenaMessageHelper::get((int) $id, true);
+            $scheduled = (int) $message->scheduled_time;
+
             try {
-                $published = self::publishOne(KunenaMessageHelper::get((int) $id, true));
+                $published = self::publishOne($message);
             } catch (Throwable $e) {
+                self::again((int) $id, $scheduled, $now);
                 Log::add('Kunena: the scheduled reply ' . (int) $id . ' could not be published: ' . $e->getMessage(), Log::ERROR, 'kunena');
                 $published = false;
             }
@@ -201,7 +206,7 @@ abstract class KunenaMessageSchedule
 
         try {
             if (!$message->publish(KunenaForum::PUBLISHED)) {
-                return false;
+                throw new RuntimeException('The reply was not saved.');
             }
 
             // The reply is published: an e-mail which cannot be queued does not make it unpublished.
@@ -220,6 +225,40 @@ abstract class KunenaMessageSchedule
         }
 
         return true;
+    }
+
+    /**
+     * A reply which could not be saved (a lock of the database, a full disk) is tried again by the next runs, for a day: its schedule was
+     * taken for the run, so one failure left it unapproved for good, and its author was not told. After that day it waits for a moderator,
+     * so a reply which can never be saved does not keep the others back.
+     *
+     * @param   integer  $id         The id of the reply.
+     * @param   integer  $scheduled  The time for which it was scheduled.
+     * @param   integer  $now        The current time.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    protected static function again(int $id, int $scheduled, int $now): void
+    {
+        if ($scheduled < $now - 86400) {
+            return;
+        }
+
+        $db    = Factory::getContainer()->get('DatabaseDriver');
+        $query = $db->createQuery()
+            ->update($db->quoteName('#__kunena_messages'))
+            ->set($db->quoteName('scheduled_time') . ' = ' . $scheduled)
+            ->where($db->quoteName('id') . ' = ' . $id)
+            ->where($db->quoteName('hold') . ' = 1')
+            ->where($db->quoteName('scheduled_time') . ' = 0');
+
+        try {
+            $db->setQuery($query)->execute();
+        } catch (Throwable $e) {
+            Log::add('Kunena: the scheduled reply ' . $id . ' is not tried again: ' . $e->getMessage(), Log::ERROR, 'kunena');
+        }
     }
 
     /**

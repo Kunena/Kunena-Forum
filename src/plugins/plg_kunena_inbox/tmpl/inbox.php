@@ -545,7 +545,6 @@ $e = static fn (string $text): string => htmlspecialchars($text, ENT_QUOTES, 'UT
 
         return call('send', form, true).then(function (result) {
             notice(result.message, 'success');
-            ['kinbox-subject', 'kinbox-body', 'kinbox-files'].forEach(function (id) { var input = document.getElementById(id); if (input) { input.value = ''; } });
             return true;
         }).catch(function (error) { fail(error); return false; }).then(function (ok) {
             if (button) {
@@ -568,6 +567,8 @@ $e = static fn (string $text): string => htmlspecialchars($text, ENT_QUOTES, 'UT
     function sendNew(button) {
         send({to: document.getElementById('kinbox-to').value, toid: recipientId(), subject: document.getElementById('kinbox-subject').value, body: document.getElementById('kinbox-body').value}, document.getElementById('kinbox-files'), button).then(function (ok) {
             if (ok) {
+                // Only here: an answer emptied the new message which was not sent yet.
+                ['kinbox-subject', 'kinbox-body', 'kinbox-files'].forEach(function (id) { document.getElementById(id).value = ''; });
                 show('list');
                 setFilter('sent');
                 load(false);
@@ -712,7 +713,8 @@ $e = static fn (string $text): string => htmlspecialchars($text, ENT_QUOTES, 'UT
 
     // A live notice of another page tells of a new entry: the list shows it.
     document.addEventListener('kunena-inbox:new', function () {
-        if (state.start <= 20) {
+        // Not while messages are ticked: the new list took the ticks away.
+        if (state.start <= 20 && !Object.values(state.selected).some(Boolean)) {
             load(false);
         }
     });

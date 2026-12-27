@@ -26,3 +26,23 @@ test('a link in a message ends before the signs of the sentence', () => {
 		assert.ok(html(text).endsWith(`href="${address}">${address}</a>${after}`), `${text}: ${html(text)}`);
 	}
 });
+
+test('an answer leaves the new message which is not sent yet', () => {
+	assert.doesNotMatch(source('send'), /kinbox-body/);
+	assert.match(source('sendNew'), /kinbox-body'[^\n]*value = ''/);
+});
+
+test('a new entry leaves the list alone while messages are ticked', () => {
+	const ticked = code.match(/'kunena-inbox:new', function \(\) \{([\s\S]*?)\n {4}\}\);/)[1];
+	const loads = (selected) => {
+		let count = 0;
+
+		new Function('state', 'load', ticked)({ start: 20, selected }, () => { count += 1; });
+
+		return count;
+	};
+
+	assert.equal(loads({}), 1);
+	assert.equal(loads({ m5: false }), 1);
+	assert.equal(loads({ m5: true }), 0);
+});

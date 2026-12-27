@@ -165,6 +165,23 @@ class TopicControllerAnonymousEditLogTest extends ControllerTestCase
     }
 
     /**
+     * A moderator moved the post before that.
+     */
+    public function testTheEntryOfTheMovedPostDoesNotNameTheAuthor(): void
+    {
+        $row = static fn (int $id, int $message): array => [
+            'id'   => $id, 'type' => KunenaLog::TYPE_MODERATION, 'user_id' => 7, 'category_id' => self::CATEGORY, 'topic_id' => 1, 'target_user' => self::AUTHOR, 'ip' => '',
+            'time' => 1000, 'operation' => KunenaLog::LOG_POST_MODERATE,
+            'data' => json_encode(['move' => ['id' => 1, 'mesid' => $message, 'mode' => 'selected'], 'target' => ['category_id' => self::CATEGORY]]),
+        ];
+        $this->insertRow('#__kunena_logs', $row(1, 1));
+        $this->insertRow('#__kunena_logs', $row(2, 12));
+        $this->edit(1);
+
+        $this->assertSame([1 => 0, 2 => self::AUTHOR], array_map('intval', $this->column('#__kunena_logs', 'target_user')));
+    }
+
+    /**
      * The entries of before the post was anonymous: they named its author, with his IP address.
      */
     public function testTheEarlierEntriesDoNotNameTheAuthor(): void

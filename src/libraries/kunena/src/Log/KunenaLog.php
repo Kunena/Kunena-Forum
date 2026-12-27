@@ -556,8 +556,10 @@ class KunenaLog
         $others = [];
 
         foreach ((array) $db->setQuery($query)->loadObjectList() as $entry) {
-            // The number itself: 12 is in 123 too.
-            if ((int) (json_decode((string) $entry->data, true)['mesid'] ?? 0) !== $messageId) {
+            // The number itself: 12 is in 123 too. The entry of a moved post has it one level deeper: it kept the name.
+            $data = (array) json_decode((string) $entry->data, true);
+
+            if ((int) ($data['mesid'] ?? $data['move']['mesid'] ?? 0) !== $messageId) {
                 continue;
             }
 

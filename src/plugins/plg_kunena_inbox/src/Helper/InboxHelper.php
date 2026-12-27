@@ -238,6 +238,12 @@ class InboxHelper
                 ->bind(':message', $messageId, ParameterType::INTEGER)
                 ->bind(':sender', $author, ParameterType::INTEGER);
 
+            // A post which is reported again, or which waits for approval again after an edit, asks for something new: an entry which was read
+            // does not stand for it. The moderator got neither an entry nor an e-mail.
+            if ($type === 'report' || ($type === 'moderation' && (int) $message->hold === 1)) {
+                $query->where($db->quoteName('read_time') . ' = 0');
+            }
+
             if ((int) $db->setQuery($query)->loadResult()) {
                 continue;
             }

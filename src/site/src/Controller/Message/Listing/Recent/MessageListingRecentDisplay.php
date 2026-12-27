@@ -151,6 +151,14 @@ class MessageListingRecentDisplay extends ListDisplay
                     throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_NO_ACCESS'), 404);
                 }
 
+                // The thank-yous of one user, without a choice those of the visitor: for a guest, who has none, no user was a list of
+                // all the posts of the forum.
+                $user ??= KunenaUserHelper::getMyself();
+
+                if (!$user->exists()) {
+                    throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_NO_ACCESS'), 401);
+                }
+
                 $finder
                     ->filterByUser($user, $this->state->get('list.mode') === 'mythanks' ? 'thanker' : 'thankee')
                     ->filterByHold([0]);

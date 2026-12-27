@@ -30,4 +30,15 @@ class MessageListingThankyouOffTest extends UnitTestCase
         $this->assertStringContainsString('if (!$this->config->showThankYou) {', $m[1]);
         $this->assertLessThan(strpos($m[1], '$finder'), strpos($m[1], 'showThankYou'), 'It is refused before the list is read.');
     }
+
+    /**
+     * A guest has no thank-yous: the list without a user was one of all the posts of the forum.
+     */
+    public function testAGuestGetsNoListOfAllThePosts(): void
+    {
+        $source = str_replace("\r\n", "\n", Files::read('src/site/src/Controller/Message/Listing/Recent/MessageListingRecentDisplay.php'));
+
+        $this->assertSame(1, preg_match("/case 'mythanks':\n\s*case 'thankyou':(.*?)break;/s", $source, $m));
+        $this->assertMatchesRegularExpression('/\$user \?\?= KunenaUserHelper::getMyself\(\);\s+if \(!\$user->exists\(\)\) \{\s+throw [^;]+401\);.*filterByUser\(\$user,/s', $m[1]);
+    }
 }

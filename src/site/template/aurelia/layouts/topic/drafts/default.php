@@ -74,7 +74,7 @@ $topics   = $topicIds ? KunenaTopicHelper::getTopics(array_values(array_unique($
                     <?php if (trim((string) $draft->message) !== '') : ?>
                         <details>
                             <summary><?php echo Text::_('COM_KUNENA_MESSAGE'); ?></summary>
-                            <div class="text-break" style="white-space: pre-wrap"><?php echo $this->escape((string) $draft->message); ?></div>
+                            <div class="text-break"><?php echo nl2br($this->escape((string) $draft->message), false); ?></div>
                         </details>
                     <?php endif; ?>
                 </td>

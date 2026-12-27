@@ -176,6 +176,8 @@
 
 		// The rating which the server has: the stars go back to it when a rating is refused (a guest, the own topic...).
 		let saved = 0;
+		// A rating was given before the one of the topic was there: that answer put the old stars back over the new ones.
+		let rated = false;
 		const rating = create(list, {
 			value: 0,
 			max: 5,
@@ -188,6 +190,8 @@
 
 						if (success) {
 							saved = stars;
+							rated = true;
+							rating.set(stars);
 						} else {
 							rating.set(saved);
 						}
@@ -207,6 +211,10 @@
 
 		getJson(`${loadUrl.value}${loadUrl.value.includes('?') ? '&' : '?'}topic_id=${encodeURIComponent(topicId)}`)
 			.then((answer) => {
+				if (rated) {
+					return;
+				}
+
 				saved = typeof answer === 'number' ? answer : answer && answer.success ? Number(answer.data) || 0 : 0;
 				rating.set(saved);
 			})

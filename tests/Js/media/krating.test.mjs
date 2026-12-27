@@ -89,3 +89,20 @@ test('Home goes to the first star, and leaving the stars puts the rating back', 
 	page.stars[0].blur();
 	assert.equal(page.lit(), 3);
 });
+
+test('the rating of the topic which comes late does not replace the one just given', async () => {
+	for (const loadFirst of [false, true]) {
+		const answers = {};
+		const page = await open((request) => new Promise((done) => { answers[request.path] = done; }));
+
+		page.stars[4].click();
+		await settle();
+
+		for (const path of loadFirst ? ['/load', '/rate'] : ['/rate', '/load']) {
+			answers[path](path === '/load' ? { success: true, data: 2 } : { success: true, message: 'Saved' });
+			await settle();
+		}
+
+		assert.equal(page.lit(), 5, String(loadFirst));
+	}
+});

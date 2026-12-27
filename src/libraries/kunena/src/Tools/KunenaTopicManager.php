@@ -265,7 +265,8 @@ class KunenaTopicManager
             try {
                 $topic = KunenaTopicHelper::get($id);
 
-                if (!$topic->exists()) {
+                // The list has no shadow: a topic which moved with one after the list was opened is another topic now.
+                if (!$topic->exists() || (int) $topic->moved_id) {
                     $ok = false;
                 } elseif ($action === 'lock' || $action === 'unlock') {
                     // The reason belongs to the lock it was given for: it was shown again at the next lock, for another cause. A topic

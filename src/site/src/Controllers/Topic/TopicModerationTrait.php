@@ -252,7 +252,8 @@ trait TopicModerationTrait
             return;
         }
 
-        $topic    = KunenaTopicHelper::get($this->id);
+        // The topic itself for a page from before it moved: the shadow got the icon.
+        $topic    = KunenaTopicHelper::get($this->id)->getTopic();
         $category = $topic->getCategory();
 
         try {
@@ -939,6 +940,11 @@ trait TopicModerationTrait
             }
         }
 
+        // The category of the form was not changed, and another moderator moved the topic meanwhile: it stays there (it was moved back).
+        if (!$messageId && !$targetTopic && $targetCategory && $targetCategory === $this->app->getInput()->post->getInt('catid', 0)) {
+            $targetCategory = (int) $topic->category_id;
+        }
+
         if ($targetTopic) {
             $target = KunenaTopicHelper::get($targetTopic);
         } else {
@@ -1045,7 +1051,7 @@ trait TopicModerationTrait
 
         // Go to where the messages are now (the new or merged topic), not to the topic they left.
         if ($targetobject instanceof KunenaTopic) {
-            $redirect = $targetobject->getUrl($this->return, false, 'last');
+            $redirect = $targetobject->getUrl(null, false, 'last');
         }
 
         $this->setRedirect($redirect);

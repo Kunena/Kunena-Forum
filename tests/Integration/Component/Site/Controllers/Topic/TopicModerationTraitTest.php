@@ -581,6 +581,19 @@ class TopicModerationTraitTest extends ControllerTestCase
     }
 
     /**
+     * Another moderator moved the topic without a link meanwhile: a form from before it, in which only the subject was changed, moved it back.
+     */
+    public function testAFormFromBeforeAMoveDoesNotMoveTheTopicBack(): void
+    {
+        $this->task('move', self::ADMIN, ['id' => self::TOPIC, 'targetcategory' => self::OTHER_CATEGORY, 'catid' => self::CATEGORY]);
+        $this->assertSame(self::OTHER_CATEGORY, $this->column('#__kunena_topics', 'category_id')[self::TOPIC]);
+
+        $this->task('move', self::ADMIN, ['id' => self::TOPIC, 'targetcategory' => self::CATEGORY, 'catid' => self::CATEGORY, 'subject' => 'Better']);
+
+        $this->assertSame([self::OTHER_CATEGORY, 'Better'], array_values($this->fetchAll('SELECT category_id, subject FROM #__kunena_topics WHERE id = ' . self::TOPIC)[0]));
+    }
+
+    /**
      * The same delete, restore or approval sent twice (a double click, two moderators): both requests read the state from before, and both
      * changed the counts of the topic and of the category.
      */

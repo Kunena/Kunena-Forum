@@ -12,6 +12,7 @@
 
 namespace Kunena\Tests\Integration\Libraries\Kunena\Forum\Topic;
 
+use Exception;
 use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Factory;
@@ -24,7 +25,9 @@ use Joomla\Event\DispatcherInterface;
 use Kunena\Forum\Libraries\Access\KunenaAccess;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
+use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
+use Kunena\Forum\Libraries\Tools\KunenaTopicManager;
 use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
@@ -390,5 +393,92 @@ class KunenaTopicSplitPollTest extends IntegrationTestCase implements DBTestInte
             ['7' => 1, '8' => 1, '9' => 2],
             array_map('intval', array_column($this->fetchAll('SELECT user_id, subscribed FROM #__kunena_user_topics WHERE topic_id = 9 ORDER BY user_id'), 'subscribed', 'user_id'))
         );
+    }
+
+    /**
+     * As another request: the topics are read from the database.
+     */
+    private function load(int $id): KunenaTopic
+    {
+        $this->replace(KunenaTopicHelper::class, '_instances', []);
+
+        return KunenaTopicHelper::get($id);
+    }
+
+    /**
+     * The same move sent twice (a double click, two moderators): the second one counted the topic again in its new category, or made a second
+     * topic without a message.
+     */
+    public function testTheSameMoveSentTwiceIsDoneOnce(): void
+    {
+        $state = fn (): array => [
+            $this->fetchAll('SELECT id, category_id, moved_id, posts FROM #__kunena_topics ORDER BY id'),
+            $this->fetchAll('SELECT id, numTopics, numPosts FROM #__kunena_categories ORDER BY id'),
+        ];
+
+        foreach ([[[2], false], [false, true]] as [$ids, $shadow]) {
+            $first  = $this->load(self::TARGET);
+            $second = $this->load(self::TARGET);
+            $first->move(KunenaCategoryHelper::get(self::OTHER_CATEGORY), $ids, $shadow);
+            $after = $state();
+
+            try {
+                $second->move(KunenaCategoryHelper::get(self::OTHER_CATEGORY), $ids, $shadow);
+            } catch (Exception) {
+                // It is told that nothing was changed.
+            }
+
+            $this->assertEquals($after, $state());
+        }
+    }
+
+    /**
+     * A reply which was posted while the page of the moderator was open: the move wrote the count and the last post from before it.
+     */
+    public function testAMoveKeepsAReplyOfTheMeantime(): void
+    {
+        $topic = $this->load(self::TARGET);
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_topics SET posts = 3, last_post_id = 20, last_post_time = 1200 WHERE id = ' . self::TARGET)->execute();
+        $this->insertRow('#__kunena_messages', ['id' => 20, 'parent' => 1, 'thread' => self::TARGET, 'catid' => self::CATEGORY, 'subject' => 'Target', 'time' => 1200, 'hold' => 0]);
+
+        $topic->move(KunenaCategoryHelper::get(self::OTHER_CATEGORY));
+
+        $this->assertEquals(
+            [['category_id' => self::OTHER_CATEGORY, 'posts' => 3, 'last_post_id' => 20]],
+            $this->fetchAll('SELECT category_id, posts, last_post_id FROM #__kunena_topics WHERE id = ' . self::TARGET)
+        );
+    }
+
+    /**
+     * A reply split from a sticky and solved topic is a new question: it was sticky and "solved" too.
+     */
+    public function testASplitIsNotStickyAndSolvedWithItsAnswerOnly(): void
+    {
+        $solved = KunenaTopic::ICON_SOLVED;
+
+        foreach ([1 => [0, 0], 2 => [2, $solved]] as $answer => $expected) {
+            $this->getDBDriver()->setQuery('UPDATE #__kunena_messages SET thread = ' . self::TARGET . ' WHERE id = 2')->execute();
+            $this->getDBDriver()->setQuery("UPDATE #__kunena_topics SET ordering = 1, icon_id = $solved, answer_id = $answer WHERE id = " . self::TARGET)->execute();
+
+            $new = $this->load(self::TARGET)->move(KunenaCategoryHelper::get(self::OTHER_CATEGORY), [2]);
+
+            $this->assertEquals(
+                [['ordering' => 0, 'answer_id' => $expected[0], 'icon_id' => $expected[1]]],
+                $this->fetchAll('SELECT ordering, answer_id, icon_id FROM #__kunena_topics WHERE id = ' . (int) $new->id)
+            );
+        }
+    }
+
+    /**
+     * The list of the topics in the backend was opened before the topic moved with a shadow: the shadow was moved, locked or deleted.
+     */
+    public function testTheToolOfTheTopicsDoesNotChangeAShadow(): void
+    {
+        $this->insertRow('#__kunena_topics', ['id' => 30, 'category_id' => self::CATEGORY, 'subject' => 'Target', 'hold' => 0, 'moved_id' => self::TARGET]);
+
+        foreach (['lock', 'stick', 'move', 'trash'] as $action) {
+            $this->replace(KunenaTopicHelper::class, '_instances', []);
+            $this->assertSame(['done' => 0, 'failed' => 1], KunenaTopicManager::apply([30], $action, self::OTHER_CATEGORY), $action);
+        }
     }
 }

@@ -1896,6 +1896,88 @@ class KunenaTopic extends KunenaDatabaseObject
      */
     public function move(object $target, $ids = false, $shadow = false, $subject = '', $subjectall = false, $topic_iconid = null, $keep_poll = 0)
     {
+        // A reply is counted under the same lock: the move writes the counts of the topics, and one posted meanwhile was not in them. In
+        // the order of the ids, so that two merges never wait for each other.
+        $locks = array_unique([(int) $this->id, $target instanceof self ? (int) $target->id : (int) $this->id]);
+        sort($locks);
+
+        $move = function () use ($target, $ids, $shadow, $subject, $subjectall, $topic_iconid, $keep_poll) {
+            $this->stopWhenMoved($ids);
+            $this->refreshCounts();
+
+            if ($target instanceof self && $target->exists()) {
+                $target->refreshCounts();
+            }
+
+            return $this->moveMessages($target, $ids, $shadow, $subject, $subjectall, $topic_iconid, $keep_poll);
+        };
+
+        foreach ($locks as $id) {
+            $move = fn () => KunenaMessageLock::run($this->_db, 'topic.' . $id, $move, false);
+        }
+
+        return $move();
+    }
+
+    /**
+     * Stop a move which another request did already (a double click, two moderators): the topic was counted again in its new category, or
+     * a second topic without a message was made.
+     *
+     * @param   mixed  $ids  The messages of the move, as for move().
+     *
+     * @return  void
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    private function stopWhenMoved(mixed $ids): void
+    {
+        $query = $this->_db->createQuery()
+            ->select($this->_db->quoteName(['category_id', 'moved_id', 'hold']))
+            ->from($this->_db->quoteName('#__kunena_topics'))
+            ->where($this->_db->quoteName('id') . ' = ' . (int) $this->id);
+        $row   = $this->_db->setQuery($query)->loadAssoc();
+        $same  = $row && (int) $row['category_id'] === (int) ($this->_loaded['category_id'] ?? $this->category_id)
+            && (int) $row['moved_id'] === (int) $this->moved_id && (int) $row['hold'] === (int) $this->hold;
+
+        if ($same && $ids) {
+            $query = $this->_db->createQuery()
+                ->select('COUNT(*)')
+                ->from($this->_db->quoteName('#__kunena_messages'))
+                ->where($this->_db->quoteName('thread') . ' = ' . (int) $this->id);
+
+            if ($ids instanceof Date) {
+                $query->where($this->_db->quoteName('time') . ' >= ' . (int) $ids->toUnix());
+            } else {
+                $query->whereIn($this->_db->quoteName('id'), array_map('intval', \is_array($ids) ? $ids : explode(',', (string) $ids)));
+            }
+
+            $same = (int) $this->_db->setQuery($query)->loadResult() > 0;
+        }
+
+        if (!$same) {
+            throw new Exception(Text::_('COM_KUNENA_MODERATION_NOTHING_CHANGED'));
+        }
+    }
+
+    /**
+     * The move itself, see move().
+     *
+     * @param   object    $target        The category or the topic.
+     * @param   mixed     $ids           The messages, all of them when it is empty.
+     * @param   bool      $shadow        Leave a shadow.
+     * @param   string    $subject       New subject.
+     * @param   bool      $subjectall    Change the subject of every message.
+     * @param   int|null  $topic_iconid  New topic icon.
+     * @param   int       $keep_poll     Keep the poll with the original topic.
+     *
+     * @return  boolean|KunenaCategory|KunenaTopic
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    private function moveMessages(object $target, $ids, $shadow, $subject, $subjectall, $topic_iconid, $keep_poll)
+    {
         // Warning: logic in this function is very complicated and even with full understanding its easy to miss some details!
 
         // Clear authentication cache
@@ -2043,6 +2125,19 @@ class KunenaTopic extends KunenaDatabaseObject
                 // The whole topic moved with a shadow keeps its views (a split starts at 0): they were lost.
                 $target->hits   = $ids ? 0 : $this->hits;
                 $target->params = '';
+
+                // A split is a topic of its own: it is not sticky, and solved only with the answer in it.
+                if ($ids) {
+                    $target->ordering = 0;
+                    $answered         = $ids instanceof Date
+                        ? (int) KunenaMessageHelper::get((int) $this->answer_id)->time >= $ids->toUnix()
+                        : \in_array((int) $this->answer_id, array_map('intval', explode(',', $ids)), true);
+
+                    if (!$this->answer_id || !$answered) {
+                        $target->answer_id = 0;
+                        $target->icon_id   = (int) $this->icon_id === self::ICON_SOLVED ? 0 : $this->icon_id;
+                    }
+                }
             } else {
                 // If we just move into another category, we can keep using the old topic
                 $target = $this;

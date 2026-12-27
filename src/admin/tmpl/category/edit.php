@@ -112,7 +112,7 @@ $this->document->addScript(Uri::root() . 'media/kunena/core/js/category-edit.js'
                                             <fieldset>
                                                 <table class="table table-striped">
                                                     <tr>
-                                                        <td><?php echo Text::_('COM_KUNENA_PARENT'); ?></td>
+                                                        <td><label for="parentid"><?php echo Text::_('COM_KUNENA_PARENT'); ?></label></td>
                                                         <td>
                                                             <?php echo $this->options ['categories']; ?>
                                                             <p><?php echo Text::_('COM_KUNENA_PARENTDESC'); ?></p>
@@ -126,12 +126,10 @@ $this->document->addScript(Uri::root() . 'media/kunena/core/js/category-edit.js'
                                                         </td>
                                                     </tr>
                                                     <tr>
-                                                        <td><?php echo Text::_('COM_KUNENA_A_CATEGORY_ALIAS'); ?></td>
+                                                        <td><label for="jform_aliases"><?php echo Text::_('COM_KUNENA_A_CATEGORY_ALIAS'); ?></label></td>
                                                         <td>
-                                                            <label for="jform_aliases"></label><input class="inputbox form-control w-100" id="jform_aliases"
-                                                                                                      type="text"
-                                                                                                      name="alias"
-                                                                                                      value="<?php echo $this->escape($this->category->alias); ?>"/>
+                                                            <input class="inputbox form-control w-100" id="jform_aliases" type="text" name="alias"
+                                                                   value="<?php echo $this->escape($this->category->alias); ?>"/>
                                                             <span id="aliasinfo"></span>
                                                             <?php
                                                             if ($this->options ['aliases']) :
@@ -141,7 +139,7 @@ $this->document->addScript(Uri::root() . 'media/kunena/core/js/category-edit.js'
                                                         </td>
                                                     </tr>
                                                     <tr>
-                                                        <td><?php echo Text::_('COM_KUNENA_PUBLISHED'); ?>:</td>
+                                                        <td><label for="published"><?php echo Text::_('COM_KUNENA_PUBLISHED'); ?></label>:</td>
                                                         <td><?php echo $this->options ['published']; ?></td>
                                                     </tr>
                                                     <?php if (KunenaMultilanguage::hasLanguages()) : ?>
@@ -229,7 +227,7 @@ $this->document->addScript(Uri::root() . 'media/kunena/core/js/category-edit.js'
                                                 <table class="table table-striped">
                                                     <thead>
                                                     <tr>
-                                                        <td><?php echo Text::_('COM_KUNENA_A_ACCESSTYPE_TITLE'); ?></td>
+                                                        <td><label for="accesstype"><?php echo Text::_('COM_KUNENA_A_ACCESSTYPE_TITLE'); ?></label></td>
                                                         <td><?php echo $this->options ['accesstypes']; ?></td>
                                                         <td><?php echo Text::_('COM_KUNENA_A_ACCESSTYPE_DESC'); ?></td>
                                                     </tr>
@@ -239,7 +237,8 @@ $this->document->addScript(Uri::root() . 'media/kunena/core/js/category-edit.js'
                                                             ?>
                                                             <tr class="kaccess kaccess-<?php echo $accesstype ?>"
                                                                 style="<?php echo $this->category->accesstype != $accesstype ? 'display:none' : '' ?>">
-                                                                <td><?php echo $accessinput['title'] ?></td>
+                                                                <?php // The lists come from the access plugins: the id is the one which the list has. ?>
+                                                                <td><?php echo preg_match('/<select[^>]* id="([^"]+)"/', $accessinput['input'], $field) ? '<label for="' . $field[1] . '">' . $accessinput['title'] . '</label>' : $accessinput['title'] ?></td>
                                                                 <td><?php echo $accessinput['input'] ?></td>
                                                                 <td><?php echo $accessinput['desc'] ?></td>
                                                             </tr>
@@ -256,51 +255,51 @@ $this->document->addScript(Uri::root() . 'media/kunena/core/js/category-edit.js'
                                                 <fieldset>
                                                     <table class="table table-striped">
                                                         <tr>
-                                                            <td><?php echo Text::_('COM_KUNENA_LOCKED1'); ?></td>
+                                                            <td><label for="locked"><?php echo Text::_('COM_KUNENA_LOCKED1'); ?></label></td>
                                                             <td><?php echo $this->options ['forumLocked']; ?></td>
                                                             <td><?php echo Text::_('COM_KUNENA_LOCKEDDESC'); ?></td>
                                                         </tr>
                                                         <tr>
-                                                            <td><?php echo Text::_('COM_KUNENA_REV'); ?></td>
+                                                            <td><label for="review"><?php echo Text::_('COM_KUNENA_REV'); ?></label></td>
                                                             <td><?php echo $this->options ['forumReview']; ?></td>
                                                             <td><?php echo Text::_('COM_KUNENA_REVDESC'); ?></td>
                                                         </tr>
                                                         <tr>
-                                                            <td><?php echo Text::_('COM_KUNENA_CATEGORY_ANONYMOUS_ALLOW'); ?>
+                                                            <td><label for="allowAnonymous"><?php echo Text::_('COM_KUNENA_CATEGORY_ANONYMOUS_ALLOW'); ?></label>
                                                                 :
                                                             </td>
                                                             <td><?php echo $this->options ['allowAnonymous']; ?></td>
                                                             <td><?php echo Text::_('COM_KUNENA_CATEGORY_ANONYMOUS_ALLOW_DESC'); ?></td>
                                                         </tr>
                                                         <tr>
-                                                            <td><?php echo Text::_('COM_KUNENA_CATEGORY_ANONYMOUS_DEFAULT'); ?>
+                                                            <td><label for="postAnonymous"><?php echo Text::_('COM_KUNENA_CATEGORY_ANONYMOUS_DEFAULT'); ?></label>
                                                                 :
                                                             </td>
                                                             <td><?php echo $this->options ['postAnonymous']; ?></td>
                                                             <td><?php echo Text::_('COM_KUNENA_CATEGORY_ANONYMOUS_DEFAULT_DESC'); ?></td>
                                                         </tr>
                                                         <tr>
-                                                            <td><?php echo Text::_('COM_KUNENA_A_POLL_CATEGORIES_ALLOWED'); ?>
+                                                            <td><label for="allowPolls"><?php echo Text::_('COM_KUNENA_A_POLL_CATEGORIES_ALLOWED'); ?></label>
                                                                 :
                                                             </td>
                                                             <td><?php echo $this->options ['allowPolls']; ?></td>
                                                             <td><?php echo Text::_('COM_KUNENA_A_POLL_CATEGORIES_ALLOWED_DESC'); ?></td>
                                                         </tr>
                                                         <tr>
-                                                            <td><?php echo Text::_('COM_KUNENA_CATEGORY_CHANNELS'); ?>:
+                                                            <td><label for="channels"><?php echo Text::_('COM_KUNENA_CATEGORY_CHANNELS'); ?></label>:
                                                             </td>
                                                             <td><?php echo $this->options ['channels']; ?></td>
                                                             <td><?php echo Text::_('COM_KUNENA_CATEGORY_CHANNELS_DESC'); ?></td>
                                                         </tr>
                                                         <tr>
-                                                            <td><?php echo Text::_('COM_KUNENA_CATEGORY_TOPIC_ORDERING'); ?>
+                                                            <td><label for="topicOrdering"><?php echo Text::_('COM_KUNENA_CATEGORY_TOPIC_ORDERING'); ?></label>
                                                                 :
                                                             </td>
                                                             <td><?php echo $this->options ['topicOrdering']; ?></td>
                                                             <td><?php echo Text::_('COM_KUNENA_CATEGORY_TOPIC_ORDERING_DESC'); ?></td>
                                                         </tr>
                                                         <tr>
-                                                            <td><?php echo Text::_('COM_KUNENA_A_CATEGORY_TOPICICONSET'); ?>
+                                                            <td><label for="iconset"><?php echo Text::_('COM_KUNENA_A_CATEGORY_TOPICICONSET'); ?></label>
                                                                 :
                                                             </td>
                                                             <td><?php echo $this->options ['categoryIconset']; ?></td>
@@ -343,7 +342,7 @@ $this->document->addScript(Uri::root() . 'media/kunena/core/js/category-edit.js'
                                                             <td><?php echo Text::_('COM_KUNENA_CATEGORY_INACTIVE_LOCK_DAYS_DESC'); ?></td>
                                                         </tr>
                                                         <tr>
-                                                            <td><?php echo Text::_('COM_KUNENA_RATING_CATEGORIES_ALLOWED'); ?>
+                                                            <td><label for="allowRatings"><?php echo Text::_('COM_KUNENA_RATING_CATEGORIES_ALLOWED'); ?></label>
                                                                 :
                                                             </td>
                                                             <td><?php echo $this->options ['allowRatings']; ?></td>
@@ -359,12 +358,12 @@ $this->document->addScript(Uri::root() . 'media/kunena/core/js/category-edit.js'
                                                 <legend><?php echo Text::_('COM_KUNENA_A_CATEGORY_CFG_DISPLAY_INDEX_LEGEND'); ?></legend>
                                                 <table class="table table-striped">
                                                     <tr>
-                                                        <td><?php echo Text::_('COM_KUNENA_A_CATEGORY_CFG_DISPLAY_PARENT'); ?></td>
+                                                        <td><label for="paramsdisplayindexparent"><?php echo Text::_('COM_KUNENA_A_CATEGORY_CFG_DISPLAY_PARENT'); ?></label></td>
                                                         <td class="w-25"><?php echo $this->options ['display_parent']; ?></td>
                                                         <td><?php echo Text::_('COM_KUNENA_A_CATEGORY_CFG_DISPLAY_PARENT_DESC'); ?></td>
                                                     </tr>
                                                     <tr>
-                                                        <td><?php echo Text::_('COM_KUNENA_A_CATEGORY_CFG_DISPLAY_CHILDREN'); ?></td>
+                                                        <td><label for="paramsdisplayindexchildren"><?php echo Text::_('COM_KUNENA_A_CATEGORY_CFG_DISPLAY_CHILDREN'); ?></label></td>
                                                         <td class="w-25"><?php echo $this->options ['display_children']; ?></td>
                                                         <td><?php echo Text::_('COM_KUNENA_A_CATEGORY_CFG_DISPLAY_CHILDREN_DESC'); ?></td>
                                                     </tr>

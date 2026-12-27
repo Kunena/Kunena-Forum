@@ -47,19 +47,19 @@ use Kunena\Forum\Libraries\Version\KunenaVersion;
                                 </td>
                             </tr>
                             <tr>
-                                <td><?php echo Text::_('COM_KUNENA_PRUNE_DELETEORTRASH') ?></td>
+                                <td><label for="trashDelete"><?php echo Text::_('COM_KUNENA_PRUNE_DELETEORTRASH') ?></label></td>
                                 <td><?php echo $this->listTrashDelete ?></td>
                             </tr>
                             <tr>
-                                <td><?php echo Text::_('COM_KUNENA_A_PRUNE_NAME') ?></td>
+                                <td><label for="PruneSelectCats"><?php echo Text::_('COM_KUNENA_A_PRUNE_NAME') ?></label></td>
                                 <td><?php echo $this->forumList ?></td>
                             </tr>
                             <tr>
-                                <td><?php echo Text::_('COM_KUNENA_A_PRUNE_CONTROL_OPTIONS') ?></td>
+                                <td><label for="controlOptions"><?php echo Text::_('COM_KUNENA_A_PRUNE_CONTROL_OPTIONS') ?></label></td>
                                 <td><?php echo $this->controlOptions ?></td>
                             </tr>
                             <tr>
-                                <td><?php echo Text::_('COM_KUNENA_A_PRUNE_KEEP_STICKY') ?></td>
+                                <td><label for="keepsticky"><?php echo Text::_('COM_KUNENA_A_PRUNE_KEEP_STICKY') ?></label></td>
                                 <td><?php echo $this->keepSticky ?></td>
                             </tr>
                         </table>

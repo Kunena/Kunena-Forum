@@ -246,6 +246,9 @@ class TrashsModel extends ListModel
         $ordering  = strtoupper((string) $this->getState('list.ordering')) ?: 'ID';
         $query->order($db->escape($ordering . ' ' . $direction));
 
+        // The id last: rows with the same value had no order of their own, so one could be on two pages of the list and another on none.
+        $query->order($db->escape('ID ' . $direction));
+
         return $query;
     }
 

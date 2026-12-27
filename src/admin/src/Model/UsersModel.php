@@ -364,6 +364,9 @@ class UsersModel extends ListModel
                 $query->order($db->escape('a.username ' . $direction));
         }
 
+        // The id last: rows with the same value had no order of their own, so one could be on two pages of the list and another on none.
+        $query->order($db->escape('a.id ' . $direction));
+
         return $query;
     }
 }

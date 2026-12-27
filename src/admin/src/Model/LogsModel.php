@@ -430,6 +430,12 @@ class LogsModel extends ListModel
                 break;
         }
 
+        // The id last: rows with the same value had no order of their own, so one could be on two pages of the list and another on none.
+        // (A row of grouped entries has no id of its own.)
+        if (!$group) {
+            $query->order($db->escape('kl.id ' . $direction));
+        }
+
         return $query;
     }
 }

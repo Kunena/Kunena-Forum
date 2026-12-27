@@ -153,6 +153,9 @@ class UserListingDisplay extends KunenaControllerDisplay
 
         $this->users = $finder
             ->order($this->state->get('list.ordering'), $this->state->get('list.direction') == 'asc' ? 1 : -1, $alias)
+            // Many members share a number (no karma, no posts): without a second order the database chose their order for each page
+            // again, so a member was on two pages and another one on none.
+            ->order('id')
             ->start($this->pagination->limitstart)
             ->limit($this->pagination->limit)
             ->find();

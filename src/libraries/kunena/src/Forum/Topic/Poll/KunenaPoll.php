@@ -775,6 +775,11 @@ class KunenaPoll
         $myvotes    = (int) $this->getMyVotes($user);
         $userid     = (int) $user->userid;
 
+        // The same option again is no change: it took one of the votes of the user, and started the waiting time again.
+        if ($change && $myvotes && (int) $lastVoteId === $option) {
+            return true;
+        }
+
         // Store the vote time in UTC like the other database dates (the user's own time zone would be stored otherwise).
         $now = Factory::getDate()->toSql();
 

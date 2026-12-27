@@ -109,6 +109,22 @@ class TopicsDisplayHiddenTextTest extends LibraryTestCase
     }
 
     /**
+     * Joomla takes tags out of a title: "Price <5 euro - by: Tom" was "Price".
+     */
+    public function testATitleKeepsItsText(): void
+    {
+        $this->user(20);
+
+        foreach ([TopicsDisplay::class, CategoryDisplay::class] as $feed) {
+            $item  = $this->item("Te\x0Bxt", 'Price <5 euro, a <div> and <3', $feed);
+            $title = htmlspecialchars(strip_tags($item->title), ENT_COMPAT, 'UTF-8');
+
+            $this->assertSame('Price &lt; 5 euro, a &lt; div&gt; and &lt; 3', $title, $feed);
+            $this->assertSame('Text', $item->description, $feed);
+        }
+    }
+
+    /**
      * The renderer of RSS writes the address of the feed as it is: without the friendly URLs it has a "&", which is no XML.
      */
     public function testTheAddressOfTheFeedIsEscaped(): void

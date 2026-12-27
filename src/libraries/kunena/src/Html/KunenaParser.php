@@ -195,15 +195,18 @@ abstract class KunenaParser
      * A text for a feed, which Joomla escapes. Without the control characters: XML has none, and one in a subject (copied from a PDF) broke the
      * whole feed.
      *
-     * @param   string  $text  The text.
+     * @param   string  $text   The text.
+     * @param   bool    $title  A title: Joomla takes tags out of it, and "Price <5 euro - by: Tom" was "Price". A "<" with a space stays.
      *
      * @return  string
      *
      * @since   Kunena 8.0
      */
-    public static function feedText(string $text): string
+    public static function feedText(string $text, bool $title = false): string
     {
-        return preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F]/', '', $text);
+        $text = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F]/', '', $text);
+
+        return $title ? preg_replace('/<(?=\S)/', '< ', $text) : $text;
     }
 
     /**

@@ -161,6 +161,7 @@ class KunenaTemplateTest extends UnitTestCase
 
         $application = $this->createStub(CMSApplication::class);
         $application->method('getTemplate')->willReturn('cassiopeia');
+        $application->method('isClient')->willReturn(true);
 
         $template = self::bare(KunenaTemplate::class, ['app' => $application, 'default' => ['agora', 'aurelia', 'system'], 'paths' => []]);
         $site     = KPATH_SITE . '/template';
@@ -179,5 +180,25 @@ class KunenaTemplateTest extends UnitTestCase
             ],
             $template->getTemplatePaths('layouts/topic/item', true)
         );
+    }
+
+    /**
+     * In the administrator the overrides are those of the template of the site too, never those of the administrator template.
+     */
+    public function testTheAdministratorTemplateHasNoOverridesOfTheForum(): void
+    {
+        $this->requireJoomla();
+
+        if (!\defined('KPATH_SITE')) {
+            \define('KPATH_SITE', \dirname(__DIR__, 5) . '/src/site');
+        }
+
+        $application = $this->createStub(CMSApplication::class);
+        $application->method('getTemplate')->willReturn('atum');
+        $application->method('isClient')->willReturnCallback(static fn ($client) => $client === 'administrator');
+
+        $template = self::bare(KunenaTemplate::class, ['app' => $application, 'default' => ['agora', 'aurelia', 'system'], 'paths' => []]);
+
+        $this->assertStringNotContainsString('/atum/', implode("\n", $template->getTemplatePaths('layouts/email', true)));
     }
 }

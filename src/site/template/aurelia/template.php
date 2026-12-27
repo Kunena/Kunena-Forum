@@ -40,7 +40,7 @@ class KunenaTemplateAurelia extends KunenaTemplate // phpcs:ignore PSR1.Classes.
      * @var array
      * @since   Kunena 6.0
      */
-    protected mixed $default = ['Aurelia'];
+    protected mixed $default = ['aurelia'];
 
     /**
      * Relative paths to various file types in this template.

@@ -160,7 +160,7 @@ class KunenaTemplate
      * @var     array
      * @since   Kunena 6.0
      */
-    protected mixed $default = ['Aurelia'];
+    protected mixed $default = ['aurelia'];
 
     /**
      * @var     array
@@ -424,7 +424,8 @@ class KunenaTemplate
     }
 
     /**
-     * Get the name of the Joomla site template; console applications (cron tasks) have no getTemplate().
+     * Get the name of the Joomla site template; console applications (cron tasks) have no getTemplate(), and the administrator gives its own
+     * template (the test run of the task which sends the e-mails did not find the overrides of their layouts).
      *
      * @return  string
      *
@@ -432,7 +433,7 @@ class KunenaTemplate
      */
     protected function getSiteTemplateName(): string
     {
-        if (method_exists($this->app, 'getTemplate')) {
+        if (method_exists($this->app, 'getTemplate') && $this->app->isClient('site')) {
             $template = $this->app->getTemplate();
 
             return \is_object($template) ? (string) $template->template : (string) $template;

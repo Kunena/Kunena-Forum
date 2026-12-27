@@ -461,6 +461,23 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
         $this->assertSame(['anna@forum.example' => true, 'moderator@forum.example' => false], $message->told);
     }
 
+    /**
+     * A user who is banned from the forum (not blocked in Joomla) gets no e-mail of new posts, but he got the one of a mention.
+     */
+    public function testABannedUserGetsNoEmail(): void
+    {
+        $this->seed('Hello ' . $this->mention());
+        $message = KunenaMessageHelper::get(self::REPLY);
+        $user    = KunenaUserHelper::get(self::MENTIONED);
+        $this->assertTrue($message->mayGetNotification($user, false));
+
+        $user->banned = '9999-12-31 23:59:59';
+
+        $message->sendMentionNotifications('', false);
+        $this->assertSame([], array_column($this->mails, 0));
+        $this->assertFalse($message->mayGetNotification($user, false));
+    }
+
     public function testAMentionedUserGetsAnEmail(): void
     {
         $this->seed('Hello ' . $this->mention());

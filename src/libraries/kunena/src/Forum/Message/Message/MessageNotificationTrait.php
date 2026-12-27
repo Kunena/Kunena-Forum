@@ -1002,7 +1002,7 @@ trait MessageNotificationTrait
         foreach ($userids as $userid) {
             $recipient = KunenaUserHelper::get($userid);
 
-            if (!isset($skip[$userid]) && $recipient->exists() && !$recipient->blocked && $this->isAuthorised('read', $recipient)) {
+            if (!isset($skip[$userid]) && $recipient->exists() && !$recipient->blocked && !$recipient->isBanned() && $this->isAuthorised('read', $recipient)) {
                 $recipients[] = (int) $userid;
             }
         }
@@ -1034,7 +1034,7 @@ trait MessageNotificationTrait
 
             // A user who is blocked, has no valid address, may not read the message or has switched the e-mail off gets none.
             if (
-                !$recipient->exists() || $recipient->blocked || !MailHelper::isEmailAddress((string) $recipient->email)
+                !$recipient->exists() || $recipient->blocked || $recipient->isBanned() || !MailHelper::isEmailAddress((string) $recipient->email)
                 || KunenaUserHelper::getJoomlaParam($userid, 'kunena_mention_email', 1) == 0
                 || !$this->isAuthorised('read', $recipient)
             ) {
@@ -1117,7 +1117,8 @@ trait MessageNotificationTrait
         // An account without a profile of the forum (he never opened it) does not "exist" for Kunena, but it has a user name.
         $hasProfile = $user->exists();
 
-        if ((!$hasProfile && (string) $user->username === '') || $user->blocked) {
+        // Nor who was banned after the post was written: a new post is not mailed to him either (KunenaAccess::loadSubscribers()).
+        if ((!$hasProfile && (string) $user->username === '') || $user->blocked || $user->isBanned()) {
             return false;
         }
 

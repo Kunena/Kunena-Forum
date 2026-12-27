@@ -254,11 +254,12 @@ function emoticonSource(src, smileyPath) {
  * The HTML of the inline content of a node (text, inline tags, links, images). A line break is a <br>.
  */
 function inlineHtml(nodes, options) {
+	const linesHtml = (text) => escapeHtml(keepSpaces(text)).replace(/\n/g, '<br>');
 	let html = '';
 
 	for (const node of nodes) {
 		if (node.text !== undefined) {
-			html += escapeHtml(keepSpaces(node.text)).replace(/\n/g, '<br>');
+			html += linesHtml(node.text);
 			continue;
 		}
 
@@ -293,8 +294,9 @@ function inlineHtml(nodes, options) {
 
 			html += `<img ${attrs.join(' ')}>`;
 		} else {
-			// A block tag inside a line (a quote in a list item...): its text.
-			html += escapeHtml(node.raw + textOf(node) + (node.closeRaw ?? ''));
+			// A block tag inside a line (a quote in a list item...): its text, with its lines. The editor joins the lines of HTML: after an edit a
+			// post with a list without [/list], or with code in bold text, was one line.
+			html += linesHtml(node.raw + textOf(node) + (node.closeRaw ?? ''));
 		}
 	}
 

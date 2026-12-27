@@ -20,6 +20,23 @@ import { bbcodeToHtml, htmlToBbcode } from '../../../editor/ckeditor5/src/bbcode
 
 const roundTrip = (bbcode, options) => htmlToBbcode(bbcodeToHtml(bbcode, options));
 
+/** As the editor reads HTML: every white space outside of code is one space. */
+const collapsed = (html) => html.split(/(<pre[\s\S]*?<\/pre>)/).map((part) => (part.startsWith('<pre') ? part : part.replace(/[ \n\t\r]+/g, ' '))).join('');
+
+test('a block tag inside a line keeps its lines and its indent', () => {
+	[
+		'[list]\n[*]one\n[*]two\n\nText after\nmore',
+		'[list]\n[*]use a[i] here\n[*]second\n[/list]\nPara 1\n\nPara 2\nlast',
+		'[b]Example:\n[code]\nif (a) {\n    b();\n}\n[/code][/b]',
+		'[color=red]a\n[quote]one\ntwo[/quote][/color]',
+	].forEach((bbcode) => {
+		const back = htmlToBbcode(collapsed(bbcodeToHtml(bbcode)));
+
+		assert.equal(back.split('\n').length, bbcode.split('\n').length, back);
+		assert.equal(back.replace(/\[\/?[a-z*]+[^\]]*\]/g, ''), bbcode.replace(/\[\/?[a-z*]+[^\]]*\]/g, ''));
+	});
+});
+
 const same = [
 	['plain text', 'Hello world'],
 	['lines and an empty line', 'one\ntwo\n\nfour'],

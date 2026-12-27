@@ -1328,6 +1328,18 @@ class KunenaBBCodeLibrary extends BBCodeLibrary // phpcs:ignore PSR1.Classes.Cla
             'plain_start'   => "\n",
             'plain_end'     => "\n",
         ],
+        // The button Justify of both editors writes it: the post showed the tag as text.
+        'justify' => [
+            'simple_start'  => "\n<div class=\"bbcode_justify\" style=\"text-align:justify\">\n",
+            'simple_end'    => "\n</div>\n",
+            'allow_in'      => ['listitem', 'block', 'columns'],
+            'before_tag'    => "sns",
+            'after_tag'     => "sns",
+            'before_endtag' => "sns",
+            'after_endtag'  => "sns",
+            'plain_start'   => "\n",
+            'plain_end'     => "\n",
+        ],
         'rtl' => [
             'simple_start' => '<div style="direction: rtl;">',
             'simple_end'   => '</div>',

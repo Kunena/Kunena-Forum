@@ -237,7 +237,11 @@ class KunenaBBCodeCheck
         $markdown = !empty($config->enableMarkdown);
         $html     = !empty($config->enableHtml);
 
+        // The messages which were read: not those behind the last one of a full list ("100 of 3000" was 100 of 150).
+        $checked = 0;
+
         foreach ($rows as $row) {
+            $checked++;
             $text     = (string) $row['message'];
             $problems = self::check($markdown || $html ? KunenaMarkup::toBBCode($text, $markdown, $html) : $text, $tags);
 
@@ -250,6 +254,6 @@ class KunenaBBCodeCheck
             }
         }
 
-        return ['checked' => \count($rows), 'items' => $items];
+        return ['checked' => $checked, 'items' => $items];
     }
 }

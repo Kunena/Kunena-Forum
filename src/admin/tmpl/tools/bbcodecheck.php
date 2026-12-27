@@ -16,6 +16,7 @@ defined('_JEXEC') or die();
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
+use Kunena\Forum\Libraries\Tools\KunenaBBCodeCheck;
 use Kunena\Forum\Libraries\Version\KunenaVersion;
 
 $items   = $this->tool['items'];
@@ -42,6 +43,10 @@ $link    = static fn (array $m) => Route::link('site', 'index.php?option=com_kun
     </section>
 
     <?php if ($items) : ?>
+        <?php if (\count($items) >= KunenaBBCodeCheck::LIST_LIMIT) : ?>
+            <p class="kd-form__hint"><?php echo Text::sprintf('COM_KUNENA_TOOLS_TRANSLATIONS_FIRST_N', KunenaBBCodeCheck::LIST_LIMIT) ?></p>
+        <?php endif ?>
+
         <div class="kd-scroll">
             <table class="table">
                 <thead>

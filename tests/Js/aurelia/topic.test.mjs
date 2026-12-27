@@ -69,6 +69,17 @@ test('topic: another category lists its topics, without the moderated one, and t
 	assert.equal(page.visible(page.byId('kmod_subject')), true);
 });
 
+test('topic: another category after a topic was chosen shows the fields of the choice which is left', async () => {
+	const page = openPage(MODERATE.replace('<option value="-2">Do not move</option>', ''), { globals: { kunena_url_ajax: '/topics?x=1' }, server: () => ({ topiclist: [] }) }).run(js('topic'));
+
+	page.choose(page.byId('kmod_topics'), '5');
+	assert.equal(page.visible(page.byId('kmod_subject')), false);
+	page.choose(page.byId('kmod_categories'), '2');
+	await settle();
+	assert.equal(page.byId('kmod_topics').value, '0');
+	assert.equal(page.visible(page.byId('kmod_subject')), true);
+});
+
 /* ---- multiquote.js ---- */
 
 const quotes = (more = {}) => openPage(`<div data-kmultiquote-url="/reply?id=3" data-kmultiquote-topic="3" data-kmultiquote-max="2"></div>

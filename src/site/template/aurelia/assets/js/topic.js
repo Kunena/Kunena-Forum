@@ -109,11 +109,17 @@
 			return;
 		}
 
+		const before = topics.value;
+
 		[...topics.options].filter((option) => parseInt(option.value, 10) > 0).forEach((option) => option.remove());
 
 		// Another category is a move: a message which would not move goes into a new topic there.
 		if (parseInt(topics.value, 10) === -2) {
 			topics.value = '0';
+		}
+
+		// Also when the chosen topic was one of the removed ones: the fields were still the ones of that choice (the subject was hidden).
+		if (topics.value !== before) {
 			topics.dispatchEvent(new Event('change', { bubbles: true }));
 		}
 

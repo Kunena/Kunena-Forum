@@ -45,6 +45,7 @@ use Kunena\Forum\Libraries\Forum\Message\KunenaMessageSchedule;
 use Kunena\Forum\Libraries\Path\KunenaPath;
 use Kunena\Forum\Libraries\Upload\KunenaUpload;
 use Kunena\Forum\Libraries\User\KunenaBan;
+use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Throwable;
 
 /**
@@ -117,9 +118,37 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
     {
         return [
             'onTaskOptionsList'    => 'advertiseRoutines',
-            'onExecuteTask'        => 'standardRoutineHandler',
+            'onExecuteTask'        => 'runRoutine',
             'onContentPrepareForm' => 'enhanceTaskItemForm',
         ];
+    }
+
+    /**
+     * Run a task as nobody. The scheduler works in the request of any visitor, and the visitor sees only the categories of the language of his
+     * page: his own scheduled reply in a category of another language was refused for good, and his digest and e-mails were left out.
+     *
+     * @param   ExecuteTaskEvent  $event  The `onExecuteTask` event.
+     *
+     * @return  void
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    public function runRoutine(ExecuteTaskEvent $event): void
+    {
+        if (!\array_key_exists($event->getRoutineId(), self::TASKS_MAP)) {
+            return;
+        }
+
+        $me = class_exists(KunenaUserHelper::class) ? KunenaUserHelper::setMyself(KunenaUserHelper::get(0)) : null;
+
+        try {
+            $this->standardRoutineHandler($event);
+        } finally {
+            if (class_exists(KunenaUserHelper::class)) {
+                KunenaUserHelper::setMyself($me);
+            }
+        }
     }
 
     /**

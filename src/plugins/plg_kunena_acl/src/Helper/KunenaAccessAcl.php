@@ -180,8 +180,16 @@ class KunenaAccessAcl extends KunenaAccessAbstract
     {
         $options   = [];
         $options[] = HTMLHelper::_('select.option', 0, $zero);
+        $ranks     = $this->getRanks();
 
-        foreach ($this->getRanks() as $rank) {
+        // The chosen rank was deleted or is a special one now, so nobody gets in (hasRank()). Without its option the browser chose the first one,
+        // and any save of the category opened it to every registered user.
+        if ($selected > 0 && (!isset($ranks[$selected]) || $ranks[$selected]->rankSpecial)) {
+            $title     = isset($ranks[$selected]) ? Text::_($ranks[$selected]->rankTitle) : '#' . $selected . ' (' . Text::_('COM_KUNENA_TOOLS_QUEUE_STATE_GONE') . ')';
+            $options[] = HTMLHelper::_('select.option', $selected, $title);
+        }
+
+        foreach ($ranks as $rank) {
             if (!$rank->rankSpecial) {
                 $options[] = HTMLHelper::_('select.option', (int) $rank->rankId, Text::sprintf('PLG_KUNENA_ACL_OPTION_FROM_POSTS', Text::_($rank->rankTitle), (int) $rank->rankMin));
             }

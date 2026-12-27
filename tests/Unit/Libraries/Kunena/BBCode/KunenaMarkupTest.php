@@ -430,6 +430,36 @@ class KunenaMarkupTest extends UnitTestCase
     }
 
     /**
+     * A whole hidden block between two backticks stays hidden, also over several lines: as code its text was shown to everyone.
+     */
+    public function testAHiddenBlockBetweenBackticksStaysHidden(): void
+    {
+        foreach (['hide', 'hidetext', 'confidential', 'private'] as $tag) {
+            $this->assertSame("Key: [font=monospace][$tag]ABC[/$tag][/font]", KunenaMarkup::toBBCode("Key: `[$tag]ABC[/$tag]`", true, false));
+            $this->assertSame("Key: [font=monospace][$tag]ABC[/$tag][/font]", KunenaMarkup::toBBCode("Key: <code>[$tag]ABC[/$tag]</code>", false, true));
+            $this->assertStringNotContainsString('[icode]', KunenaMarkup::toBBCode("Text `[$tag]\nsecret\n[/$tag]` end", true, false));
+        }
+    }
+
+    /**
+     * The ">" of the lines of a hidden block in a quote are the marks of that quote.
+     */
+    public function testAHiddenBlockInAQuoteHasNoQuoteOfItsOwn(): void
+    {
+        foreach (
+            [
+                "> [hide]a\n> b[/hide]\n> c"              => "[quote][hide]a\nb[/hide]\nc[/quote]",
+                "> [hide]\n> secret\n> [/hide]"          => "[quote][hide]\nsecret\n[/hide][/quote]",
+                ">> [hide]a\n>> b[/hide]"                => "[quote][quote][hide]a\nb[/hide][/quote][/quote]",
+                "> [hide]a\n>> b\n> c[/hide]"            => "[quote][hide]a\n[quote]b[/quote]\nc[/hide][/quote]",
+                "[hide]a\n> b[/hide]"                    => "[hide]a\n[quote]b[/quote][/hide]",
+            ] as $text => $code
+        ) {
+            $this->assertSame($code, KunenaMarkup::toBBCode($text, true, false), $text);
+        }
+    }
+
+    /**
      * The brackets in the code of a line are text: `[hide]` hid the rest of the post, and `$row[0]` could lose its brackets.
      */
     public function testATagInTheCodeOfALineIsText(): void

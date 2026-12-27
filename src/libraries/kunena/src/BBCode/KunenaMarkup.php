@@ -70,7 +70,7 @@ final class KunenaMarkup
      * @param   string         $start    The expression for the start of the opening tag, with its name as the first group.
      * @param   string         $end      The character which ends the opening tag.
      * @param   string         $close    The closing tag, with %s for the name; empty for a tag without content.
-     * @param   callable       $replace  Gives the new text of the block, its opening tag and its content.
+     * @param   callable       $replace  Gives the new text of the block, its opening tag, its content and its place in the text.
      * @param   callable|null  $accept   Tells for an opening tag whether it is replaced, null: each one is.
      *
      * @return  string
@@ -120,7 +120,7 @@ final class KunenaMarkup
             }
 
             $at   = $stop + \strlen($closing);
-            $out .= substr($text, $from, $begin - $from) . $replace(substr($text, $begin, $at - $begin), $tag, substr($text, $inner, $stop - $inner));
+            $out .= substr($text, $from, $begin - $from) . $replace(substr($text, $begin, $at - $begin), $tag, substr($text, $inner, $stop - $inner), $begin);
             $from = $at;
         }
 
@@ -186,7 +186,8 @@ final class KunenaMarkup
     {
         $code = $this->restore($code);
 
-        if (!str_contains($code, '[')) {
+        // Not a whole hidden block: its text is for some readers only, also between two backticks.
+        if (!str_contains($code, '[') || preg_match('~\[(hidetext|hide|confidential|private)\b.*\[/\1\]~is', $code)) {
             return $this->stash('[font=monospace]' . $code . '[/font]');
         }
 
@@ -280,8 +281,8 @@ final class KunenaMarkup
                 '~\[(hidetext|hide|confidential|private)\b~i',
                 ']',
                 '[/%s]',
-                fn (string $block, string $tag, string $inner): string
-                    => $this->stash($tag . $this->markdown($inner) . '[/' . strtolower(preg_replace('/\W.*/s', '', substr($tag, 1))) . ']')
+                fn (string $block, string $tag, string $inner, int $begin): string
+                    => $this->stash($tag . $this->hiddenText($inner, self::quoteLevels($text, $begin)) . '[/' . strtolower(preg_replace('/\W.*/s', '', substr($tag, 1))) . ']')
             );
             $text = $this->markdown($text);
         }
@@ -357,6 +358,25 @@ final class KunenaMarkup
         }
 
         return implode("\n", $out);
+    }
+
+    /**
+     * The text of a hidden block. In a quote its lines have the ">" of the quote: they are marks of that quote, not of one in the block.
+     *
+     * @param   string  $text    The text of the block.
+     * @param   int     $levels  The number of quotes in which the block starts.
+     *
+     * @return  string
+     *
+     * @since   Kunena 8.0
+     */
+    private function hiddenText(string $text, int $levels): string
+    {
+        if ($levels > 0 && str_contains($text, "\n")) {
+            $text = $this->fencedCode(self::replace('/(?<=\n)(?:[ \t]{0,3}>[ \t]?){1,' . $levels . '}/', '', $text));
+        }
+
+        return $this->markdown($text, $levels);
     }
 
     /**
@@ -723,6 +743,31 @@ final class KunenaMarkup
         }
 
         return $out . substr($text, $from);
+    }
+
+    /**
+     * The number of quotes (">") at the start of the line of a place in the text.
+     *
+     * @param   string  $text   The text.
+     * @param   int     $place  The place.
+     *
+     * @return  int
+     *
+     * @since   Kunena 8.0
+     */
+    private static function quoteLevels(string $text, int $place): int
+    {
+        // Not further back than a quote can be read: a long line with many blocks was read again for each of them.
+        $before = substr($text, max(0, $place - 200), min(200, $place));
+        $line   = strrpos($before, "\n");
+
+        if ($line === false && $place > 200) {
+            return 0;
+        }
+
+        preg_match('/^(?:[ \t]{0,3}>[ \t]?)*/', $line === false ? $before : substr($before, $line + 1), $m);
+
+        return min(self::MAX_QUOTE_DEPTH, substr_count($m[0] ?? '', '>'));
     }
 
     /**

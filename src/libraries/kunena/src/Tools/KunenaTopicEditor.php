@@ -51,10 +51,11 @@ class KunenaTopicEditor
      * with the line ends of the saved one (a browser sends CRLF).
      *
      * @param   array  $saved   The messages as they are: id => ['subject' => ..., 'message' => ...].
-     * @param   array  $posted  The form: id => ['subject' => ..., 'message' => ...].
+     * @param   array  $posted  The form: id => ['subject' => ..., 'message' => ..., 'opened' => the hash() when the form was opened].
      *
      * @return  array{changes: array<int, array{subject: string, message: string}>, empty: int[], unknown: int[]}
-     *          The changes; the messages left without a text or a subject (not saved); the ids which are not in the topic.
+     *          The changes; the messages left without a text or a subject (not saved); the ids which are not in the topic, or which
+     *          somebody else changed since the form was opened.
      *
      * @since   Kunena 8.0
      */
@@ -80,6 +81,19 @@ class KunenaTopicEditor
                 continue;
             }
 
+            // The form has every message of the page: one which was edited on the site meanwhile got its old text back.
+            $opened = (string) ($fields['opened'] ?? '');
+
+            if ($opened !== '' && $opened === self::hash($subject, $message)) {
+                continue;
+            }
+
+            if ($opened !== '' && $opened !== self::hash((string) $saved[$id]['subject'], $before)) {
+                $result['unknown'][] = $id;
+
+                continue;
+            }
+
             if ($subject === '' || trim($message) === '') {
                 $result['empty'][] = $id;
 
@@ -90,6 +104,21 @@ class KunenaTopicEditor
         }
 
         return $result;
+    }
+
+    /**
+     * What a message was when the form was opened. Without the line ends around the text: a browser drops the first one of a field.
+     *
+     * @param   string  $subject  The subject.
+     * @param   string  $message  The text.
+     *
+     * @return  string
+     *
+     * @since   Kunena 8.0
+     */
+    public static function hash(string $subject, string $message): string
+    {
+        return md5(self::subject($subject) . "\n" . trim(str_replace(["\r\n", "\r"], "\n", $message), "\n"));
     }
 
     /**
@@ -166,8 +195,8 @@ class KunenaTopicEditor
      * Saves a topic of this site: its settings, then the changed messages, each as an edit of the current user.
      *
      * @param   int     $id       The topic.
-     * @param   array   $fields   The topic: category, locked, sticky.
-     * @param   array   $posted   The messages of the form: id => ['subject' => ..., 'message' => ...].
+     * @param   array   $fields   The topic: category, locked, sticky, and in opened the same when the form was opened.
+     * @param   array   $posted   The messages of the form: id => ['subject' => ..., 'message' => ..., 'opened' => ...].
      * @param   string  $reason   The reason of the edit, shown under the edited messages.
      *
      * @return  array{saved: int, empty: int, failed: int, moved: bool|null, topic: bool}  moved: null when it stays.
@@ -216,8 +245,19 @@ class KunenaTopicEditor
             }
         }
 
-        // The settings of the topic.
+        // The settings of the topic. One which is as it was when the form was opened is not changed: a moderator locked or moved the topic
+        // meanwhile, and the save undid it.
+        $opened = \is_array($fields['opened'] ?? null) ? $fields['opened'] : [];
         $locked = !empty($fields['locked']) ? 1 : 0;
+        $sticky = !empty($fields['sticky']) ? 1 : 0;
+
+        if (isset($opened['locked']) && (int) $opened['locked'] === $locked) {
+            $locked = (int) $topic->locked;
+        }
+
+        if (isset($opened['sticky']) && (int) $opened['sticky'] === $sticky) {
+            $sticky = (int) $topic->ordering;
+        }
 
         // The reason belongs to the lock it was given for: it was shown again at the next lock, for another cause.
         if ($locked !== (int) $topic->locked) {
@@ -225,7 +265,7 @@ class KunenaTopicEditor
         }
 
         $topic->locked   = $locked;
-        $topic->ordering = !empty($fields['sticky']) ? 1 : 0;
+        $topic->ordering = $sticky;
 
         try {
             $result['topic'] = (bool) $topic->saveChange();
@@ -235,7 +275,7 @@ class KunenaTopicEditor
 
         $target = (int) ($fields['category'] ?? 0);
 
-        if ($target > 0 && $target !== (int) $topic->category_id) {
+        if ($target > 0 && $target !== (int) $topic->category_id && $target !== (int) ($opened['category'] ?? 0)) {
             $category = KunenaCategoryHelper::get($target);
 
             try {

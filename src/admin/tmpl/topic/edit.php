@@ -54,6 +54,10 @@ $walk(0, 0);
         <?php foreach ($this->back as $key => $value) : ?>
             <input type="hidden" name="filter[<?php echo $this->escape($key) ?>]" value="<?php echo $this->escape((string) $value) ?>">
         <?php endforeach ?>
+        <?php // The topic as it is now: only what is changed in the form is saved. ?>
+        <input type="hidden" name="topic[opened][category]" value="<?php echo (int) $topic['category_id'] ?>">
+        <input type="hidden" name="topic[opened][locked]" value="<?php echo (int) $topic['locked'] ?>">
+        <input type="hidden" name="topic[opened][sticky]" value="<?php echo (int) $topic['sticky'] ?>">
         <?php echo HTMLHelper::_('form.token') ?>
 
         <section class="kd-hero kd-diag__hero">
@@ -135,6 +139,7 @@ $walk(0, 0);
                         <span class="kd-pill kd-pill--warn"><?php echo Text::_('COM_KUNENA_TOOLS_TOPICS_STATE_TRASHED') ?></span>
                     <?php endif ?>
                 </div>
+                <input type="hidden" name="messages[<?php echo $mesid ?>][opened]" value="<?php echo KunenaTopicEditor::hash((string) $message['subject'], (string) $message['message']) ?>">
                 <div class="kd-form__field">
                     <label for="kd-post-subject-<?php echo $mesid ?>"><?php echo Text::_($first ? 'COM_KUNENA_TOPIC_EDIT_SUBJECT_TOPIC' : 'COM_KUNENA_TOPIC_EDIT_SUBJECT') ?></label>
                     <input type="text" class="form-control" id="kd-post-subject-<?php echo $mesid ?>" name="messages[<?php echo $mesid ?>][subject]"

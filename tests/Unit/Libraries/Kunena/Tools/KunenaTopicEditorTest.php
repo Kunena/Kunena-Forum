@@ -62,4 +62,27 @@ class KunenaTopicEditorTest extends UnitTestCase
         $this->assertSame('One two', E::subject("  One\r\ntwo "));
         $this->assertSame(E::SUBJECT_LENGTH, mb_strlen(E::subject(str_repeat('é', 300))));
     }
+
+    /**
+     * The form has every message of the page: one which a member edited on the site while it was open got its old text back.
+     */
+    public function testAMessageWhichWasEditedMeanwhileKeepsItsNewText(): void
+    {
+        $opened = md5("Hello\nOld text");
+        $saved  = [1 => ['subject' => 'Hello', 'message' => 'New text of the member']];
+
+        $this->assertSame(
+            ['changes' => [], 'empty' => [], 'unknown' => []],
+            E::changes($saved, [1 => ['subject' => 'Hello', 'message' => "Old text\r\n", 'opened' => $opened]])
+        );
+        // Changed in the form too: nothing is overwritten, and it is told that the message was not saved.
+        $this->assertSame(
+            ['changes' => [], 'empty' => [], 'unknown' => [1]],
+            E::changes($saved, [1 => ['subject' => 'Hello', 'message' => 'My text', 'opened' => $opened]])
+        );
+        $this->assertSame(
+            [1 => ['subject' => 'Hello', 'message' => 'My text']],
+            E::changes([1 => ['subject' => 'Hello', 'message' => 'Old text']], [1 => ['subject' => 'Hello', 'message' => 'My text', 'opened' => $opened]])['changes']
+        );
+    }
 }

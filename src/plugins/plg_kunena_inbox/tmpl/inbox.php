@@ -482,11 +482,14 @@ $e = static fn (string $text): string => htmlspecialchars($text, ENT_QUOTES, 'UT
             type = type || data.items[0].type;
             url = url || data.items[0].url;
 
-            var listed = root.querySelector('.kinbox-row[data-id="' + Number(id) + '"]');
+            // All the messages of a conversation are read when it is opened: the others stayed bold.
+            data.items.forEach(function (item) {
+                var listed = root.querySelector('.kinbox-row[data-id="' + Number(item.id) + '"]');
 
-            if (listed) {
-                listed.classList.remove('is-unread');
-            }
+                if (listed) {
+                    listed.classList.remove('is-unread');
+                }
+            });
 
             if (type !== 'message') {
                 if (url) {

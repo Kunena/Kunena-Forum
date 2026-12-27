@@ -105,3 +105,16 @@ test('only the answer to the last request fills the list', async () => {
 	await answer(3, 's3', 's4');
 	assert.deepEqual([rows.join(''), state.start], ['<ul class="kinbox-rows">[s1][s2]</ul>[s3][s4]', 4]);
 });
+
+test('the messages of an opened conversation are all read in the list', async () => {
+	const unread = new Set(['4', '5', '6']);
+	const root = { dataset: {}, querySelector: (selector) => ({ classList: { remove: () => unread.delete(selector.match(/data-id="(\d+)"/)[1]) } }) };
+	const names = ['call', 'badge', 'root', 'el', 'state', 'esc', 'S', 'I', 'avatar', 'message', 'format', 'show', 'markActive', 'fail'];
+	const openItem = new Function(...names, `${source('openItem')}\nreturn openItem;`)(
+		async () => ({ unread: 0, items: [{ id: 4, type: 'message' }, { id: 5, type: 'message' }] }), () => {}, root, () => ({}), {}, String, {}, {}, () => '', () => '', () => '', () => {}, () => {}, (error) => { throw error; },
+	);
+
+	openItem(5, 'message', '');
+	await new Promise((done) => { setTimeout(done, 5); });
+	assert.deepEqual([...unread], ['6']);
+});

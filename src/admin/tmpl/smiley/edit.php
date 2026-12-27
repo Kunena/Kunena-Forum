@@ -55,7 +55,7 @@ $wa->useScript('multiselect');
             <form action="<?php echo KunenaRoute::_('administrator/index.php?option=com_kunena') ?>" method="post"
                   id="adminForm" name="adminForm">
                 <input type="hidden" name="view" value="smilies"/>
-                <input type="hidden" name="task" value="save"/>
+                <input type="hidden" name="task" value="smiley.save"/>
                 <?php if ($this->state->get('item.id')) :
                     ?><input type="hidden" name="smileyId"
                              value="<?php echo $this->state->get('item.id') ?>" /><?php

@@ -43,4 +43,14 @@ class RankAndSmileyEditFormTest extends UnitTestCase
         $this->assertSame($places, $encoded, 'Every one of them is encoded.');
         $this->assertSame(0, preg_match('/echo isset\([^)]*\) \? ' . preg_quote($value, '/') . ' :/', $source), 'None prints the value as it is stored.');
     }
+
+    /**
+     * Enter in a field of the form sends the task of the form: "save" alone belongs to no controller, and what was typed was lost.
+     */
+    public function testEnterSaves(): void
+    {
+        foreach (['rank', 'smiley'] as $name) {
+            $this->assertStringContainsString('name="task" value="' . $name . '.save"', Files::read("src/admin/tmpl/$name/edit.php"));
+        }
+    }
 }

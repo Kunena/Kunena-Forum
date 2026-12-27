@@ -41,6 +41,8 @@ class SearchModelWordsTest extends UnitTestCase
             'a word and a phrase'          => ["it's 'a phrase'", ["it's", 'a phrase']],
             // A minus leaves the phrase out of the results: the minus was dropped, and the phrase was looked for.
             'a phrase with a minus'        => ['forum -"two words" -one', ['forum', '-two words', '-one']],
+            // Quoted, the minus is no sign to leave the phrase out: the posts with it were the only ones not found.
+            'a minus in the quotes'        => ['"-5 degrees" "--force"', ['5 degrees', 'force']],
             'a minus in a word'            => ['sub-"title"', ['sub-', 'title']],
             'commas'                       => ["forum,'b c',post", ['forum', 'b c', 'post']],
         ];

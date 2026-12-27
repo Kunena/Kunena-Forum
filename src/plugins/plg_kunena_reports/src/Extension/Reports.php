@@ -30,6 +30,7 @@ use Joomla\Event\SubscriberInterface;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessageLock;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Html\KunenaParser;
 
@@ -170,75 +171,80 @@ class Reports extends CMSPlugin implements SubscriberInterface, DatabaseAwareInt
                 . '[quote="' . $authorName . ' post=' . (int) $message->id . ' userid=' . (int) $message->userid . '"]';
             $body .= self::cutQuote($quoted, \strlen($body)) . '[/quote]';
 
-            $db          = Factory::getContainer()->get(DatabaseInterface::class);
-            $existing    = $this->getReportTopicId($db, (int) $message->id);
-            // The topic it points to when a moderator moved it with a shadow, or merged it: the reply was saved in the shadow, where nobody
-            // sees it.
-            $reportTopic = $existing ? KunenaTopicHelper::get($existing)->getTopic() : null;
+            $db = Factory::getContainer()->get(DatabaseInterface::class);
 
-            // The users who reported the post: a post which enough different users report is held for review.
-            $reporters                          = $this->getReporters($db, (int) $message->id);
-            $before                             = \count($reporters);
-            $reporters[(int) $reporter->userid] = (int) $reporter->userid;
+            // One report of a post after the other: two at the same moment both found no topic (two topics were made) and the list of the second
+            // one replaced the list of the first (a reporter was not counted, the post was not held).
+            KunenaMessageLock::run($db, 'report.' . (int) $message->id, function () use ($db, $message, $topic, $reporter, $category, $catid, $author, $name, $reason, $body, $event): void {
+                $existing = $this->getReportTopicId($db, (int) $message->id);
+                // The topic it points to when a moderator moved it with a shadow, or merged it: the reply was saved in the shadow, where nobody
+                // sees it.
+                $reportTopic = $existing ? KunenaTopicHelper::get($existing)->getTopic() : null;
 
-            // A moderator of the category is not held, as a global moderator is not: isModerator() without the category asked
-            // only for a global moderator, and the posts of the moderators of the category were held.
-            $threshold = (int) $this->params->get('holdThreshold', 0);
-            // Held by the report which reaches the number, not by the ones after it: the list of the reporters stays when a
-            // moderator approves the post, so one more report (also of a user who had reported it) held the post again after
-            // every approval.
-            $hold      = self::reachesThreshold($before, \count($reporters), $threshold) && (int) $message->hold === 0
-                && (int) $message->id !== (int) $topic->first_post_id && !$author->isModerator($message->getCategory());
+                // The users who reported the post: a post which enough different users report is held for review.
+                $reporters                          = $this->getReporters($db, (int) $message->id);
+                $before                             = \count($reporters);
+                $reporters[(int) $reporter->userid] = (int) $reporter->userid;
 
-            if ($hold) {
-                $body .= "\n\n[b]" . Text::sprintf('PLG_KUNENA_REPORTS_HELD', \count($reporters)) . '[/b]';
-            }
+                // A moderator of the category is not held, as a global moderator is not: isModerator() without the category asked
+                // only for a global moderator, and the posts of the moderators of the category were held.
+                $threshold = (int) $this->params->get('holdThreshold', 0);
+                // Held by the report which reaches the number, not by the ones after it: the list of the reporters stays when a
+                // moderator approves the post, so one more report (also of a user who had reported it) held the post again after
+                // every approval.
+                $hold      = self::reachesThreshold($before, \count($reporters), $threshold) && (int) $message->hold === 0
+                    && (int) $message->id !== (int) $topic->first_post_id && !$author->isModerator($message->getCategory());
 
-            // A topic of the reports which a moderator deleted (in the trash) is no place for a new report: nobody sees it there, the
-            // report starts a new topic (and replaces the row below).
-            $deleted = $reportTopic && \in_array((int) $reportTopic->hold, [KunenaForum::DELETED, KunenaForum::TOPIC_DELETED], true);
+                if ($hold) {
+                    $body .= "\n\n[b]" . Text::sprintf('PLG_KUNENA_REPORTS_HELD', \count($reporters)) . '[/b]';
+                }
 
-            if ($reportTopic && $reportTopic->exists() && !$deleted) {
-                // A report of the post exists already: this one is a reply in the topic.
-                $reply          = $reportTopic->newReply(['message' => '[b]' . Text::sprintf('PLG_KUNENA_REPORTS_SUBJECT_AGAIN', $name) . "[/b]\n" . $body], $reporter);
-                $reply->hold    = 0;
-                // A report is no post of the reporter: the flood limit refused it when he had just posted.
-                $reply->skipFloodCheck();
-                $reply->save();
+                // A topic of the reports which a moderator deleted (in the trash) is no place for a new report: nobody sees it there, the
+                // report starts a new topic (and replaces the row below).
+                $deleted = $reportTopic && \in_array((int) $reportTopic->hold, [KunenaForum::DELETED, KunenaForum::TOPIC_DELETED], true);
 
-                $messageId = (int) $message->id;
-                $json      = json_encode(array_values($reporters));
-                $query     = $db->createQuery()
-                    ->update($db->quoteName('#__kunena_reports'))
-                    ->set($db->quoteName('reports') . ' = ' . $db->quoteName('reports') . ' + 1')
-                    ->set($db->quoteName('reporters') . ' = :reporters')
-                    ->where($db->quoteName('message_id') . ' = :message')
-                    ->bind(':reporters', $json)
-                    ->bind(':message', $messageId, ParameterType::INTEGER);
-                $db->setQuery($query)->execute();
-            } else {
-                $subject = mb_substr(Text::sprintf('PLG_KUNENA_REPORTS_SUBJECT', $name, $reason !== '' ? $reason : (string) $topic->subject), 0, 250);
+                if ($reportTopic && $reportTopic->exists() && !$deleted) {
+                    // A report of the post exists already: this one is a reply in the topic.
+                    $reply          = $reportTopic->newReply(['message' => '[b]' . Text::sprintf('PLG_KUNENA_REPORTS_SUBJECT_AGAIN', $name) . "[/b]\n" . $body], $reporter);
+                    $reply->hold    = 0;
+                    // A report is no post of the reporter: the flood limit refused it when he had just posted.
+                    $reply->skipFloodCheck();
+                    $reply->save();
 
-                [$newTopic, $newMessage] = $category->newTopic(['subject' => $subject, 'message' => $body], $reporter, ['category_id' => $catid]);
+                    $messageId = (int) $message->id;
+                    $json      = json_encode(array_values($reporters));
+                    $query     = $db->createQuery()
+                        ->update($db->quoteName('#__kunena_reports'))
+                        ->set($db->quoteName('reports') . ' = ' . $db->quoteName('reports') . ' + 1')
+                        ->set($db->quoteName('reporters') . ' = :reporters')
+                        ->where($db->quoteName('message_id') . ' = :message')
+                        ->bind(':reporters', $json)
+                        ->bind(':message', $messageId, ParameterType::INTEGER);
+                    $db->setQuery($query)->execute();
+                } else {
+                    $subject = mb_substr(Text::sprintf('PLG_KUNENA_REPORTS_SUBJECT', $name, $reason !== '' ? $reason : (string) $topic->subject), 0, 250);
 
-                // A report is for the moderators to read: it is not held back for review.
-                $newMessage->hold = 0;
-                $newMessage->skipFloodCheck();
-                $newMessage->save();
+                    [$newTopic, $newMessage] = $category->newTopic(['subject' => $subject, 'message' => $body], $reporter, ['category_id' => $catid]);
 
-                $row = (object) ['message_id' => (int) $message->id, 'topic_id' => (int) $newTopic->id, 'reports' => 1, 'reporters' => json_encode(array_values($reporters)), 'created_time' => time()];
+                    // A report is for the moderators to read: it is not held back for review.
+                    $newMessage->hold = 0;
+                    $newMessage->skipFloodCheck();
+                    $newMessage->save();
 
-                // A report of the same post which was deleted with its topic is replaced.
-                $db->setQuery($db->createQuery()->delete($db->quoteName('#__kunena_reports'))->where($db->quoteName('message_id') . ' = ' . (int) $message->id))->execute();
-                $db->insertObject('#__kunena_reports', $row);
-            }
+                    $row = (object) ['message_id' => (int) $message->id, 'topic_id' => (int) $newTopic->id, 'reports' => 1, 'reporters' => json_encode(array_values($reporters)), 'created_time' => time()];
 
-            $event->setArgument('handled', true);
+                    // A report of the same post which was deleted with its topic is replaced.
+                    $db->setQuery($db->createQuery()->delete($db->quoteName('#__kunena_reports'))->where($db->quoteName('message_id') . ' = ' . (int) $message->id))->execute();
+                    $db->insertObject('#__kunena_reports', $row);
+                }
 
-            // Hold the post for review: it is not shown until a moderator approves it.
-            if ($hold) {
-                $message->publish(KunenaForum::UNAPPROVED);
-            }
+                $event->setArgument('handled', true);
+
+                // Hold the post for review: it is not shown until a moderator approves it.
+                if ($hold) {
+                    $message->publish(KunenaForum::UNAPPROVED);
+                }
+            }, false);
         } catch (Exception $e) {
             // The report is not lost: the e-mail to the moderators still goes out.
             Log::add('Kunena reports: ' . $e->getMessage(), Log::ERROR, 'kunena');

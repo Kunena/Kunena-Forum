@@ -18,6 +18,7 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Language;
 use Joomla\CMS\Uri\Uri;
 use Joomla\Database\DatabaseInterface;
+use Joomla\Database\QueryMonitorInterface;
 use Joomla\DI\Container;
 use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
@@ -189,6 +190,40 @@ class ReportsTest extends IntegrationTestCase implements DBTestInterface
     {
         $this->assertFalse($this->report(12, 'Moderator', 'Reporter', 1, true), 'The post of the moderator of its category is not held.');
         $this->assertTrue($this->report(13, 'Member', 'Reporter', 1), 'The post of a member is held.');
+    }
+
+    /**
+     * Two users report a post at the same moment: the report of the other one, which is stored while this one waits, is counted. The second
+     * list replaced the first one.
+     */
+    public function testTheReportOfAnotherUserAtTheSameMomentIsCounted(): void
+    {
+        $driver = $this->getDBDriver();
+        $driver->setMonitor(new class ($driver->getConnection(), $driver->replacePrefix('#__kunena_reports')) implements QueryMonitorInterface {
+            public function __construct(private readonly object $connection, private readonly string $table)
+            {
+            }
+
+            public function startQuery(string $sql, ?array $boundParams = null): void
+            {
+                if (str_contains($sql, 'GET_LOCK')) {
+                    $this->connection->query("INSERT INTO $this->table (message_id, topic_id, reports, reporters, created_time) VALUES (14, 5, 1, '[9]', 1)");
+                }
+            }
+
+            public function stopQuery(): void
+            {
+            }
+        });
+
+        try {
+            $held = $this->report(14, 'Member', 'Reporter', 2);
+        } finally {
+            $driver->setMonitor(null);
+        }
+
+        $this->assertSame([['reporters' => '[9,8]']], $this->fetchAll('SELECT reporters FROM #__kunena_reports WHERE message_id = 14'));
+        $this->assertTrue($held);
     }
 
     /**

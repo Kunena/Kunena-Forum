@@ -666,7 +666,8 @@ class TopicController extends KunenaController
             $this->me->save();
         }
 
-        if ($this->me->isModerator($category) && $this->config->logModeration) {
+        // Not an anonymous post: the entry has the user and his IP address.
+        if ((int) $message->userid && $this->me->isModerator($category) && $this->config->logModeration) {
             KunenaLog::log(
                 KunenaLog::TYPE_ACTION,
                 $isNew ? KunenaLog::LOG_TOPIC_CREATE : KunenaLog::LOG_POST_CREATE,

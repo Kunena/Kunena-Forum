@@ -27,7 +27,7 @@ class TopicControllerAnonymousEditLogTest extends ControllerTestCase
 {
     private const AUTHOR = 42;
 
-    protected array $settings = ['logModeration' => 1, 'pubWrite' => 1, 'userEdit' => 1, 'userEditTime' => 0, 'floodProtection' => 0];
+    protected array $settings = ['privateMessage' => 1, 'logModeration' => 1, 'pubWrite' => 1, 'userEdit' => 1, 'userEditTime' => 0, 'floodProtection' => 0];
 
     protected function controller(): string
     {
@@ -138,5 +138,29 @@ class TopicControllerAnonymousEditLogTest extends ControllerTestCase
         $this->edit(1);
 
         $this->assertNotSame([['name' => 'Former Name']], $this->fetchAll('SELECT name FROM #__kunena_messages'));
+    }
+
+    /**
+     * The entry of a new post of a moderator and the one of a private part have the user and his IP address.
+     */
+    public function testTheLogDoesNotNameTheAuthorOfAnAnonymousReply(): void
+    {
+        // A moderator of the category.
+        $this->insertRow('#__kunena_user_categories', ['user_id' => self::AUTHOR, 'category_id' => self::CATEGORY, 'role' => 1]);
+        $operations = [];
+
+        foreach ([1, 0] as $anonymous) {
+            $this->replace(KunenaLog::class, 'entries', []);
+            $this->runTask('post', self::AUTHOR, [
+                'catid' => self::CATEGORY, 'parentid' => 1, 'subject' => 'Re: Topic', 'message' => "Reply $anonymous", 'message_private' => 'Only for you', 'anonymous' => $anonymous,
+            ], 'post', 'site');
+            $entries = (new ReflectionProperty(KunenaLog::class, 'entries'))->getValue();
+            $names   = array_map(static fn ($entry) => $entry->getData()['operation'], $entries);
+            sort($names);
+            $operations[$anonymous] = $names;
+        }
+
+        $this->assertCount(2, $this->fetchAll('SELECT id FROM #__kunena_private'), json_encode($this->messages));
+        $this->assertSame([1 => [], 0 => [KunenaLog::LOG_POST_CREATE, KunenaLog::LOG_PRIVATE_POST_CREATE]], $operations);
     }
 }

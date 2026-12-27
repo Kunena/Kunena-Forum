@@ -141,6 +141,11 @@ trait TopicPrivatePartTrait
             KunenaError::displayDatabaseError($e);
         }
 
+        // The entry has the user and his IP address, which an anonymous message does not keep.
+        if (!(int) $message->userid) {
+            return;
+        }
+
         KunenaLog::log(
             KunenaLog::TYPE_ACTION,
             KunenaLog::LOG_PRIVATE_POST_CREATE,

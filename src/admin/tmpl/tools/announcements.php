@@ -23,7 +23,7 @@ use Kunena\Forum\Libraries\Version\KunenaVersion;
 $items   = $this->tool['items'];
 $shown   = array_filter($items, static fn ($item) => \in_array($item['state'], ['expired', 'old'], true));
 $date    = static fn (int $time) => $time ? HTMLHelper::_('date', $time, Text::_('DATE_FORMAT_LC4')) : '—';
-$listing = Route::link('site', 'index.php?option=com_kunena&view=announcement&layout=listing');
+$listing = Route::link('site', 'index.php?option=com_kunena&view=announcement&layout=listing', false);
 ?>
 
 <div id="kunena" class="kd">
@@ -67,7 +67,7 @@ $listing = Route::link('site', 'index.php?option=com_kunena&view=announcement&la
                                 </td>
                                 <th scope="row">
                                     <label for="kd-announcement-<?php echo $id ?>"><?php echo $this->escape($item['title']) ?></label>
-                                    <br><a class="kd-form__hint" href="<?php echo $this->escape(Route::link('site', 'index.php?option=com_kunena&view=announcement&layout=default&id=' . $id)) ?>" target="_blank" rel="noopener"><?php echo Text::_('COM_KUNENA_TOOLS_TITLES_VIEW') ?> ›</a>
+                                    <br><a class="kd-form__hint" href="<?php echo $this->escape(Route::link('site', 'index.php?option=com_kunena&view=announcement&layout=default&id=' . $id, false)) ?>" target="_blank" rel="noopener"><?php echo Text::_('COM_KUNENA_TOOLS_TITLES_VIEW') ?> ›</a>
                                 </th>
                                 <td><span class="kd-pill<?php echo \in_array($item['state'], ['expired', 'old'], true) ? ' kd-pill--warn' : '' ?>"><?php echo Text::_('COM_KUNENA_TOOLS_ANNOUNCEMENTS_' . strtoupper($item['state'])) ?></span></td>
                                 <td><?php echo $date($item['created']) ?></td>

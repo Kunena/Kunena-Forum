@@ -94,7 +94,7 @@ $user   = fn (int $id) => $id > 0 ? '<a href="' . Route::_('index.php?option=com
                             <td><?php echo HTMLHelper::_('date', $item['time'], Text::_('DATE_FORMAT_LC5')) ?></td>
                             <th scope="row">
                                 <?php if ($topic) : ?>
-                                    <a href="<?php echo $this->escape(Route::link('site', 'index.php?option=com_kunena&view=topic&catid=' . (int) $topic['category_id'] . '&id=' . (int) $topic['id'] . ($item['message'] ? '&mesid=' . $item['message'] : ''))) ?>" target="_blank" rel="noopener"><?php echo $this->escape((string) $topic['subject']) ?></a>
+                                    <a href="<?php echo $this->escape(Route::link('site', 'index.php?option=com_kunena&view=topic&catid=' . (int) $topic['category_id'] . '&id=' . (int) $topic['id'] . ($item['message'] ? '&mesid=' . $item['message'] : ''), false)) ?>" target="_blank" rel="noopener"><?php echo $this->escape((string) $topic['subject']) ?></a>
                                     <?php if ((int) $topic['hold'] !== 0) : ?>
                                         <span class="kd-pill"><?php echo Text::_('COM_KUNENA_TOOLS_REPORTS_HIDDEN') ?></span>
                                     <?php endif ?>

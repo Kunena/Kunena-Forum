@@ -126,7 +126,7 @@ $mark = function (string $text, string $needle) use ($options): string {
                         </thead>
                         <tbody>
                             <?php foreach ($found['items'] as $item) :
-                                $link = Route::link('site', 'index.php?option=com_kunena&view=topic&catid=' . $item['catid'] . '&id=' . $item['thread'] . '&mesid=' . $item['id']) . '#' . $item['id']; ?>
+                                $link = Route::link('site', 'index.php?option=com_kunena&view=topic&catid=' . $item['catid'] . '&id=' . $item['thread'] . '&mesid=' . $item['id'], false) . '#' . $item['id']; ?>
                                 <tr>
                                     <th scope="row">
                                         <a href="<?php echo $this->escape($link) ?>" target="_blank" rel="noopener"><?php echo $this->escape($item['subject']) ?></a>

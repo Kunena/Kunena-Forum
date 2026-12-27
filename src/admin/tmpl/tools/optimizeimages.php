@@ -75,7 +75,7 @@ $size  = static fn ($value) => HTMLHelper::_('number.bytes', (int) $value);
                                 <th scope="row">
                                     <label for="kd-image-<?php echo $id ?>"><?php echo $this->escape($item['filename_real'] ?: $item['filename']) ?></label>
                                     <?php if ((int) $item['mesid'] && $item['thread']) : ?>
-                                        · <a href="<?php echo $this->escape(Route::link('site', 'index.php?option=com_kunena&view=topic&catid=' . (int) $item['catid'] . '&id=' . (int) $item['thread'] . '&mesid=' . (int) $item['mesid']) . '#' . (int) $item['mesid']) ?>"
+                                        · <a href="<?php echo $this->escape(Route::link('site', 'index.php?option=com_kunena&view=topic&catid=' . (int) $item['catid'] . '&id=' . (int) $item['thread'] . '&mesid=' . (int) $item['mesid'], false) . '#' . (int) $item['mesid']) ?>"
                                              target="_blank" rel="noopener"><?php echo Text::_('COM_KUNENA_TOOLS_SPAM_MESSAGE') ?></a>
                                     <?php endif ?>
                                     <br><code class="kd-check__code"><?php echo $this->escape((string) $item['filetype']) ?></code>

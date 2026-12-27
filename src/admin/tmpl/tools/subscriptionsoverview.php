@@ -38,7 +38,7 @@ $button = function (string $scope, int $id, int $userid = 0, string $label = 'CO
 };
 $user     = $data['user'];
 $userSubs = $data['userSubs'];
-$topicUrl = static fn (array $row) => Route::link('site', 'index.php?option=com_kunena&view=topic&catid=' . (int) $row['category_id'] . '&id=' . (int) $row['id']);
+$topicUrl = static fn (array $row) => Route::link('site', 'index.php?option=com_kunena&view=topic&catid=' . (int) $row['category_id'] . '&id=' . (int) $row['id'], false);
 $lists = [
     'categories' => ['COM_KUNENA_TOOLS_SUBS_TOP_CATEGORIES', $data['topCategories'], 'category'],
     'topics'     => ['COM_KUNENA_TOOLS_SUBS_TOP_TOPICS', $data['topTopics'], 'topic'],
@@ -175,7 +175,7 @@ $lists = [
                                         <?php if ($scope === 'category') : ?>
                                             <?php echo $this->escape($row['name']) ?>
                                         <?php elseif ($scope === 'topic') : ?>
-                                            <a href="<?php echo $this->escape(Route::link('site', 'index.php?option=com_kunena&view=topic&catid=' . (int) $row['category_id'] . '&id=' . (int) $row['id'])) ?>"
+                                            <a href="<?php echo $this->escape(Route::link('site', 'index.php?option=com_kunena&view=topic&catid=' . (int) $row['category_id'] . '&id=' . (int) $row['id'], false)) ?>"
                                                target="_blank" rel="noopener"><?php echo $this->escape($row['subject']) ?></a>
                                         <?php else : ?>
                                             <a href="<?php echo Route::_('index.php?option=com_kunena&view=tools&layout=subscriptionsoverview&userid=' . (int) $row['id']) ?>#kd-subs-user"><?php echo $this->escape($row['username']) ?></a>

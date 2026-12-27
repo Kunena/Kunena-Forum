@@ -74,7 +74,7 @@ $suspects = $this->tool['suspects'];
                 </thead>
                 <tbody>
                     <?php foreach ($suspects as $row) :
-                        $link = Route::link('site', 'index.php?option=com_kunena&view=topic&catid=' . (int) $row['catid'] . '&id=' . (int) $row['thread'] . '&mesid=' . (int) $row['id'])
+                        $link = Route::link('site', 'index.php?option=com_kunena&view=topic&catid=' . (int) $row['catid'] . '&id=' . (int) $row['thread'] . '&mesid=' . (int) $row['id'], false)
                             . '#' . (int) $row['id']; ?>
                         <tr>
                             <td><span class="kd-pill kd-pill--warn"><?php echo (int) $row['score'] ?></span></td>

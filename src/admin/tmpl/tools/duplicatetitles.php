@@ -70,7 +70,7 @@ $groups = $this->tool['groups'];
                                         <td class="w-15"><?php echo HTMLHelper::_('date', (int) $topic['first_post_time'], Text::_('DATE_FORMAT_LC4')) ?></td>
                                         <td class="w-15 text-end">
                                             <a href="<?php echo Route::_('index.php?option=com_kunena&view=topic&layout=edit&id=' . $id) ?>"><?php echo Text::_('JACTION_EDIT') ?></a>
-                                            · <a href="<?php echo $this->escape(Route::link('site', 'index.php?option=com_kunena&view=topic&catid=' . $category . '&id=' . $id)) ?>" target="_blank" rel="noopener"><?php echo Text::_('COM_KUNENA_TOOLS_TITLES_VIEW') ?></a>
+                                            · <a href="<?php echo $this->escape(Route::link('site', 'index.php?option=com_kunena&view=topic&catid=' . $category . '&id=' . $id, false)) ?>" target="_blank" rel="noopener"><?php echo Text::_('COM_KUNENA_TOOLS_TITLES_VIEW') ?></a>
                                         </td>
                                     </tr>
                                 <?php endforeach ?>

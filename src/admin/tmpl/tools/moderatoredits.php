@@ -91,7 +91,7 @@ $name   = fn (int $id) => $this->escape($report['names'][$id] ?? '#' . $id);
                         <tr>
                             <td><?php echo HTMLHelper::_('date', (int) $edit['modified_time'], Text::_('DATE_FORMAT_LC5')) ?></td>
                             <th scope="row">
-                                <a href="<?php echo $this->escape(Route::link('site', 'index.php?option=com_kunena&view=topic&catid=' . (int) $edit['catid'] . '&id=' . (int) $edit['thread'] . '&mesid=' . (int) $edit['id'])) ?>" target="_blank" rel="noopener"><?php echo $this->escape((string) $edit['subject']) ?></a>
+                                <a href="<?php echo $this->escape(Route::link('site', 'index.php?option=com_kunena&view=topic&catid=' . (int) $edit['catid'] . '&id=' . (int) $edit['thread'] . '&mesid=' . (int) $edit['id'], false)) ?>" target="_blank" rel="noopener"><?php echo $this->escape((string) $edit['subject']) ?></a>
                                 <br>
                                 <?php if ($reason !== '') : ?>
                                     <span class="kd-form__hint kd-break"><?php echo $this->escape($reason) ?></span>

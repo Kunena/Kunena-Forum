@@ -22,7 +22,7 @@ use Kunena\Forum\Libraries\Version\KunenaVersion;
 
 $unapproved = $this->tool['unapproved'];
 $reports    = $this->tool['reports'];
-$link       = static fn (array $m) => Route::link('site', 'index.php?option=com_kunena&view=topic&catid=' . (int) $m['catid'] . '&id=' . (int) $m['thread'] . '&mesid=' . (int) $m['id']) . '#' . (int) $m['id'];
+$link       = static fn (array $m) => Route::link('site', 'index.php?option=com_kunena&view=topic&catid=' . (int) $m['catid'] . '&id=' . (int) $m['thread'] . '&mesid=' . (int) $m['id'], false) . '#' . (int) $m['id'];
 $plain      = static fn (string $text) => mb_substr(trim(preg_replace('/\s+/u', ' ', preg_replace('/\[[^\]]{1,40}\]/u', '', $text) ?? $text) ?? $text), 0, 160);
 $cleanup    = static fn (int $userid) => Route::_('index.php?option=com_kunena&view=tools&layout=usercleanup&userid=' . $userid);
 $states     = [0 => ['COM_KUNENA_TOOLS_QUEUE_STATE_PUBLISHED', 'ok'], 1 => ['COM_KUNENA_TOOLS_QUEUE_STATE_UNAPPROVED', 'warn']];

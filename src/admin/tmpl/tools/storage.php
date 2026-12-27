@@ -137,7 +137,7 @@ $share = static fn ($value) => $data['bytes'] ? round(100 * (int) $value / $data
                         <tr>
                             <th scope="row">
                                 <?php if ((int) $row['mesid'] && $row['thread']) : ?>
-                                    <a href="<?php echo $this->escape(Route::link('site', 'index.php?option=com_kunena&view=topic&catid=' . (int) $row['catid'] . '&id=' . (int) $row['thread'] . '&mesid=' . (int) $row['mesid']) . '#' . (int) $row['mesid']) ?>"
+                                    <a href="<?php echo $this->escape(Route::link('site', 'index.php?option=com_kunena&view=topic&catid=' . (int) $row['catid'] . '&id=' . (int) $row['thread'] . '&mesid=' . (int) $row['mesid'], false) . '#' . (int) $row['mesid']) ?>"
                                        target="_blank" rel="noopener"><?php echo $this->escape($row['filename_real'] ?: $row['filename']) ?></a>
                                 <?php else : ?>
                                     <?php echo $this->escape($row['filename_real'] ?: $row['filename']) ?>

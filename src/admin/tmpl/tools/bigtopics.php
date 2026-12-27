@@ -93,7 +93,7 @@ $report = $this->tool;
                                     <?php endif ?>
                                     <br><span class="kd-form__hint"><?php echo $this->escape($report['categories'][$category] ?? '#' . $category) ?></span>
                                     · <a class="kd-form__hint" href="<?php echo Route::_('index.php?option=com_kunena&view=topic&layout=edit&id=' . $id) ?>"><?php echo Text::_('JACTION_EDIT') ?></a>
-                                    · <a class="kd-form__hint" href="<?php echo $this->escape(Route::link('site', 'index.php?option=com_kunena&view=topic&catid=' . $category . '&id=' . $id)) ?>" target="_blank" rel="noopener"><?php echo Text::_('COM_KUNENA_TOOLS_TITLES_VIEW') ?></a>
+                                    · <a class="kd-form__hint" href="<?php echo $this->escape(Route::link('site', 'index.php?option=com_kunena&view=topic&catid=' . $category . '&id=' . $id, false)) ?>" target="_blank" rel="noopener"><?php echo Text::_('COM_KUNENA_TOOLS_TITLES_VIEW') ?></a>
                                 </th>
                                 <td class="text-end"><?php echo (int) $topic['posts'] ?></td>
                                 <td class="text-end"><?php echo (int) $topic['pages'] ?></td>

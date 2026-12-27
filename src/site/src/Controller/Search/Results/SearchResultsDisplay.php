@@ -118,6 +118,15 @@ class SearchResultsDisplay extends KunenaControllerDisplay
             $this->state->get('list.limit')
         );
 
+        // The words as they are: the links to the next pages searched "R" for "R&D".
+        foreach (['query', 'searchuser'] as $name) {
+            $value = $name === 'query' ? $this->state->get('searchwords') : $this->state->get('query.searchuser');
+
+            if (\is_string($value) && $value !== '') {
+                $this->pagination->setAdditionalUrlParam($name, $value);
+            }
+        }
+
         // The day of the search: the current address does not keep a value with a hyphen, and page 2 searched the last year.
         if ((string) $this->state->get('query.searchatdate') !== '') {
             $this->pagination->setAdditionalUrlParam('searchatdate', (string) $this->state->get('query.searchatdate'));

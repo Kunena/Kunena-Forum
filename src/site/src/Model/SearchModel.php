@@ -595,11 +595,26 @@ class SearchModel extends KunenaModel
             }
 
             if ($value != $defaults[$param]) {
-                $url_params .= "&$param=" . urlencode($value);
+                $url_params .= "&$param=" . self::encode((string) $value);
             }
         }
 
         return $url_params;
+    }
+
+    /**
+     * A value for getSearchURL(). The text of the address is read, and its query is written decoded, by KunenaRoute and by the router: only the
+     * third round is left in the address. Encoded once, a search of "R&D" was one of "R", and "C++" one of "C".
+     *
+     * @param   string  $value  The value.
+     *
+     * @return  string
+     *
+     * @since   Kunena 8.0
+     */
+    private static function encode(string $value): string
+    {
+        return rawurlencode(rawurlencode(rawurlencode($value)));
     }
 
     /**
@@ -630,7 +645,7 @@ class SearchModel extends KunenaModel
         }
 
         if ($searchword) {
-            $searchword = '&query=' . urlencode($searchword);
+            $searchword = '&query=' . self::encode((string) $searchword);
         }
 
         return KunenaRoute::_("index.php?option=com_kunena&view={$view}{$searchword}{$params}{$limitstr}", $xhtml);

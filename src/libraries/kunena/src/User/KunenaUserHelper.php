@@ -1005,6 +1005,41 @@ abstract class KunenaUserHelper
     }
 
     /**
+     * The users which this request has loaded get the number of thank yous which is stored now: a later save of one of them wrote the
+     * old number back (the clean-up of a user deletes his posts for good, then empties his profile or bans him).
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     *
+     * @throws  Exception
+     */
+    public static function refreshThankyou(): void
+    {
+        $cached = array_filter(self::$_instances, static fn ($user): bool => $user instanceof KunenaUser && (int) $user->userid > 0);
+
+        if (!$cached) {
+            return;
+        }
+
+        $db    = Factory::getContainer()->get('DatabaseDriver');
+        $query = $db->createQuery()
+            ->select($db->quoteName(['userid', 'thankyou']))
+            ->from($db->quoteName('#__kunena_users'))
+            ->whereIn($db->quoteName('userid'), array_map('intval', array_keys($cached)));
+
+        try {
+            foreach ((array) $db->setQuery($query)->loadAssocList('userid', 'thankyou') as $userid => $thankyou) {
+                if (isset($cached[$userid])) {
+                    $cached[$userid]->thankyou = (int) $thankyou;
+                }
+            }
+        } catch (ExecutionFailureException $e) {
+            KunenaError::displayDatabaseError($e);
+        }
+    }
+
+    /**
      * @param   int[]  $userids  Only these users, all the users when empty.
      *
      * @return  boolean|integer

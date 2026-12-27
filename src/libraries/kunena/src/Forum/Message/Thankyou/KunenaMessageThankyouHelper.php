@@ -409,7 +409,14 @@ abstract class KunenaMessageThankyouHelper
             return false;
         }
 
-        return $db->getAffectedRows();
+        $affected = $db->getAffectedRows();
+
+        // Without the class no user is loaded.
+        if (class_exists(KunenaUserHelper::class, false)) {
+            KunenaUserHelper::refreshThankyou();
+        }
+
+        return $affected;
     }
 
     /**

@@ -801,4 +801,23 @@ class KunenaMessageApproveCountTest extends IntegrationTestCase implements DBTes
         $this->assertSame([], $this->fetchAll('SELECT id FROM #__kunena_attachments'));
         $this->assertCount(2, $this->fetchAll('SELECT id FROM #__kunena_messages'));
     }
+
+    /**
+     * The clean-up of a user loads him, deletes his posts for good (with their thank yous), then empties his profile or bans him: that
+     * save wrote the old number of thank yous back.
+     */
+    public function testTheThankYousOfADeletedPostDoNotComeBackWithASaveOfItsAuthor(): void
+    {
+        $this->seed(KunenaForum::PUBLISHED, 2, 3, 7, [[10, 0, KunenaForum::PUBLISHED, 1000], [11, 10, KunenaForum::PUBLISHED, 1100]]);
+        $this->insertRow('#__kunena_thankyou', ['postid' => 11, 'userid' => 7, 'targetuserid' => self::AUTHOR, 'time' => '2026-01-01 00:00:00']);
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_users SET thankyou = 1')->execute();
+
+        $author = KunenaUserHelper::get(self::AUTHOR);
+        $this->assertSame(1, (int) $author->thankyou);
+
+        $this->assertTrue(KunenaMessageHelper::get(11)->delete());
+
+        $this->assertSame([['thankyou' => 0]], array_map(static fn ($row) => ['thankyou' => (int) $row['thankyou']], $this->fetchAll('SELECT thankyou FROM #__kunena_users')));
+        $this->assertSame(0, (int) $author->thankyou, 'The next save of the author writes this number.');
+    }
 }

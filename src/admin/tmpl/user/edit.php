@@ -252,8 +252,7 @@ $template = KunenaTemplate::getInstance();
                                                             </td>
                                                             <td>
                                                                 <span class="hasTooltip d-block"
-                                                                    title="<?php echo Text::_('COM_KUNENA_MYPROFILE_WEBSITE_NAME')
-                                                                                . '::' . Text::_('COM_KUNENA_MYPROFILE_WEBSITE_NAME_DESC'); ?>">
+                                                                    title="<?php echo Text::_('COM_KUNENA_MYPROFILE_WEBSITE_NAME_DESC'); ?>">
                                                                     <input id="social-site" type="text" name="websitename"
                                                                         class="inputbox form-control w-100"
                                                                         value="<?php echo $this->escape($this->user->websitename); ?>" />
@@ -268,7 +267,7 @@ $template = KunenaTemplate::getInstance();
                                                             </td>
                                                             <td>
                                                                 <span class="hasTooltip d-block"
-                                                                    title="<?php echo Text::_('COM_KUNENA_MYPROFILE_WEBSITE_URL') . '::' . Text::_('COM_KUNENA_MYPROFILE_WEBSITE_URL_DESC'); ?>">
+                                                                    title="<?php echo Text::_('COM_KUNENA_MYPROFILE_WEBSITE_URL_DESC'); ?>">
                                                                     <input id="social-url" type="text" name="websiteurl"
                                                                         class="inputbox form-control w-100"
                                                                         value="<?php echo $this->escape($this->user->websiteurl); ?>" />

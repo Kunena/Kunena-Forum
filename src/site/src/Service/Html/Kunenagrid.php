@@ -104,7 +104,7 @@ class Kunenagrid
         $action = $value ? Text::_('COM_KUNENA_LIB_UNPUBLISH_ITEM') : Text::_('COM_KUNENA_LIB_PUBLISH_ITEM');
         $class  = $task == 'unpublish' ? 'publish' : 'unpublish';
 
-        $title = $alt . '::' . $action;
+        $title = $alt . ': ' . $action;
 
         return self::action($i, $task, $prefix, $alt, $title, $class, $bootstrap);
     }

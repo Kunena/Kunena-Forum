@@ -107,8 +107,7 @@ $template = KunenaTemplate::getInstance();
                 </label>
             </td>
             <td>
-                <span class="hasTooltip" data-bs-toggle="tooltip" title="<?php echo Text::_('COM_KUNENA_MYPROFILE_WEBSITE_NAME')
-                                                                                . '::' . Text::_('COM_KUNENA_MYPROFILE_WEBSITE_NAME_DESC'); ?>">
+                <span class="hasTooltip" data-bs-toggle="tooltip" title="<?php echo Text::_('COM_KUNENA_MYPROFILE_WEBSITE_NAME_DESC'); ?>">
                     <input id="social-site" type="text" maxlength="25" name="websitename" class="form-control"
                         value="<?php echo $this->escape($this->profile->websitename); ?>" />
                 </span>
@@ -122,7 +121,7 @@ $template = KunenaTemplate::getInstance();
             </td>
             <td>
                 <span class="hasTooltip"
-                    data-bs-toggle="tooltip" title="<?php echo Text::_('COM_KUNENA_MYPROFILE_WEBSITE_URL') . '::' . Text::_('COM_KUNENA_MYPROFILE_WEBSITE_URL_DESC'); ?>">
+                    data-bs-toggle="tooltip" title="<?php echo Text::_('COM_KUNENA_MYPROFILE_WEBSITE_URL_DESC'); ?>">
                     <input id="social-url" type="url" name="websiteurl" class="form-control"
                         value="<?php echo $this->escape($this->profile->getWebsiteURL()); ?>" />
                 </span>
@@ -159,8 +158,7 @@ $template = KunenaTemplate::getInstance();
                     </label>
                 </td>
                 <td>
-                    <span class="hasTooltip" data-bs-toggle="tooltip" title="<?php echo Text::_('COM_KUNENA_MYPROFILE_SIGNATURE')
-                                                                                    . '::' . Text::_('COM_KUNENA_MYPROFILE_SIGNATURE_DESC'); ?>">
+                    <span class="hasTooltip" data-bs-toggle="tooltip" title="<?php echo Text::_('COM_KUNENA_MYPROFILE_SIGNATURE_DESC'); ?>">
                         <textarea class="input-xxlarge form-control"<?php echo (int) $this->config->maxSig > 0 ? ' maxlength="' . (int) $this->config->maxSig . '"' : ''; ?>
                             name="signature" id="signature" rows="10"
                             cols="30"><?php echo $this->escape($this->profile->signature); ?></textarea>

@@ -34,4 +34,16 @@ class CategoryManageFieldsTest extends UnitTestCase
         $this->assertStringNotContainsString("HTMLHelper::_('select.genericlist', \$channelsOptions, 'channels',", $source);
         $this->assertStringContainsString("\$catParams = ['sections' => 1, 'catid' => (int) \$category->id, 'unpublished' => 1, 'action' => 'none'];", $source);
     }
+
+    /**
+     * The aliases were a list to choose one from, which the save does not use: an old alias could not be removed here. The save
+     * removes the ones which are not ticked in the list of the backend.
+     */
+    public function testTheAliasesAreTheListOfTheBackend(): void
+    {
+        $list = "HTMLHelper::_('kunenaforum.checklist', 'aliases', \$aliases, true, 'category_aliases')";
+
+        $this->assertStringContainsString($list, Files::read('src/admin/src/Model/CategoriesModel.php'));
+        $this->assertStringContainsString($list, Files::read('src/site/src/Controller/Category/Manage/CategoryManageDisplay.php'));
+    }
 }

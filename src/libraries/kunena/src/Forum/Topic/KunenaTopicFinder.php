@@ -111,7 +111,7 @@ class KunenaTopicFinder extends KunenaFinder
             return $this;
         }
 
-        $like  = $this->db->quote('%' . $this->db->escape($text, true) . '%', false);
+        $like  = $this->db->quote('%' . $this->db->escape(str_replace('\\', '\\\\', $text), true) . '%', false);
         // The name which the forum shows of each user, as the other searches of users: the username and the real name were both
         // searched, so anybody could find out the login of a member (or the real name, when the forum shows the usernames) by
         // trying it in the filter of a topic list.
@@ -253,7 +253,7 @@ class KunenaTopicFinder extends KunenaFinder
         $conditions = [];
 
         foreach ($words as $word) {
-            $conditions[] = $this->db->quoteName('a.subject') . ' LIKE ' . $this->db->quote('%' . $this->db->escape($word, true) . '%', false);
+            $conditions[] = $this->db->quoteName('a.subject') . ' LIKE ' . $this->db->quote('%' . $this->db->escape(str_replace('\\', '\\\\', $word), true) . '%', false);
         }
 
         // Without words nothing is similar.
@@ -308,7 +308,7 @@ class KunenaTopicFinder extends KunenaFinder
         $text = trim($text);
 
         if ($text !== '') {
-            $this->query->where($this->db->quoteName('a.subject') . ' LIKE ' . $this->db->quote('%' . $this->db->escape($text, true) . '%', false));
+            $this->query->where($this->db->quoteName('a.subject') . ' LIKE ' . $this->db->quote('%' . $this->db->escape(str_replace('\\', '\\\\', $text), true) . '%', false));
         }
 
         return $this;

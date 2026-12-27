@@ -103,6 +103,18 @@ class KunenaUserNameSearchConditionTest extends IntegrationTestCase implements D
         $this->assertSame([self::JOE, self::ANN, self::BOB], $this->find('Real'), 'the real names (a nickname is shown only when the forum shows them)');
     }
 
+    /**
+     * The backslash is the escape character of LIKE: DOMAIN\user was searched as DOMAINuser.
+     */
+    public function testANameWithABackslashIsFound(): void
+    {
+        $this->insertRow('#__users', ['id' => 60, 'name' => 'A', 'username' => 'DOMAIN\\joe', 'email' => 'a@example.com', 'params' => '{}']);
+        $this->insertRow('#__users', ['id' => 61, 'name' => 'B', 'username' => 'DOMAINjoe', 'email' => 'b@example.com', 'params' => '{}']);
+        $this->configure(KunenaUserName::USERNAME, false);
+
+        $this->assertSame([60], $this->find('DOMAIN\\joe'));
+    }
+
     public function testTheUsernamesOfTheForumAreFoundAndNotTheRealNames(): void
     {
         $this->configure(KunenaUserName::USERNAME, false);

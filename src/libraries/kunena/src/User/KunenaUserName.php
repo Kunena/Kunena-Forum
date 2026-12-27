@@ -221,7 +221,8 @@ abstract class KunenaUserName
     public static function getSearchCondition(string $search, string $alias = 'a', bool $exact = false, bool $fromStart = false): string
     {
         $db       = Factory::getContainer()->get(DatabaseInterface::class);
-        $like     = $db->quote(($exact || $fromStart ? '' : '%') . $db->escape($search, true) . ($exact ? '' : '%'), false);
+        // The backslash is the escape character of LIKE too (a name like DOMAIN\user was not found).
+        $like     = $db->quote(($exact || $fromStart ? '' : '%') . $db->escape(str_replace('\\', '\\\\', $search), true) . ($exact ? '' : '%'), false);
         $username = $db->quoteName($alias . '.username');
         $name     = $db->quoteName($alias . '.name');
 

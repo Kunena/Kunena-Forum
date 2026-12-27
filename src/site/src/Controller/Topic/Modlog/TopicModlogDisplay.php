@@ -193,7 +193,7 @@ class TopicModlogDisplay extends KunenaControllerDisplay
         }
 
         if ($this->logFilters['user'] !== '') {
-            $like    = $db->quote('%' . $db->escape($this->logFilters['user'], true) . '%', false);
+            $like    = $db->quote('%' . $db->escape(str_replace('\\', '\\\\', $this->logFilters['user']), true) . '%', false);
             $where[] = '(' . $db->quoteName('u.username') . ' LIKE ' . $like . ' OR ' . $db->quoteName('u.name') . ' LIKE ' . $like . ')';
         }
 

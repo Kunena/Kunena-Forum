@@ -342,8 +342,9 @@ class SearchModel extends KunenaModel
                 $searchword = StringHelper::substr($searchword, 1);
             }
 
-            // Escape the searchword for use in SQL (a % or an _ in the word is that character, not a wildcard of LIKE)
-            $escapedSearchword = $db->escape($searchword, true);
+            // Escape the searchword for use in SQL (a % or an _ in the word is that character, not a wildcard of LIKE). The backslash is the
+            // escape character of LIKE too: Joomla\CMS was searched as JoomlaCMS, and not found.
+            $escapedSearchword = $db->escape(str_replace('\\', '\\\\', $searchword), true);
 
             if (!$this->getState('query.titleonly')) {
                 $querystrings[] = "({$text} {$not} LIKE '%{$escapedSearchword}%' {$operator} m.subject {$not} LIKE '%{$escapedSearchword}%')";
@@ -376,7 +377,7 @@ class SearchModel extends KunenaModel
 
             if ($username) {
                 // Escape the username for use in SQL
-                $escapedUsername = $db->escape($username, true);
+                $escapedUsername = $db->escape(str_replace('\\', '\\\\', $username), true);
 
                 // The messages of the account, and of guests who signed with that name; not the ones of a guest who signed with the
                 // name of somebody else (see KunenaSearchUserFilter, Kunena 7.1).

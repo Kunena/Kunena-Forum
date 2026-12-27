@@ -126,6 +126,11 @@ class BBCodeLexer {
         // of your conf\extra\httpd-mpm.conf file.
         // More info, see:
         // http://stackoverflow.com/questions/5058845/how-do-i-increase-the-stack-size-for-apache-running-under-windows-7
+        // Change made by Kunena: a tag which hides its text is never a part of another token (a wiki link, a quoted value of a tag): the
+        // token was shown as text, with the hidden text in it.
+        $hidden = "(?i: \\/?+ (?: hide | hidetext | confidential | private ) (?= [\\s=\\/{$e}] ) )";
+        // End of change made by Kunena
+
         $this->pat_main = "/( "
             // Match tags, as long as they do not start with [-- or [' or [!-- or [rem or [[.
             // Tags may contain "quoted" or 'quoted' sections that may contain [ or ] characters.
@@ -133,14 +138,14 @@ class BBCodeLexer {
             ."{$b}"
             ."(?! -- | ' | !-- | {$b}{$b} )"
             // Change made by Kunena: possessive, so an unclosed [ followed by many quotes does not backtrack until PCRE fails
-            ."(?: [^\\n\\r{$b}{$e}] | \\\" [^\\\"\\n\\r]* \\\" | \\' [^\\'\\n\\r]* \\' )*+"
+            ."(?: [^\\n\\r{$b}{$e}] | \\\" (?: (?! {$b}{$hidden} ) [^\\\"\\n\\r] )* \\\" | \\' (?: (?! {$b}{$hidden} ) [^\\'\\n\\r] )* \\' )*+"
             // End of change made by Kunena
             ."{$e}"
 
             // Match wiki-links, which are of the form [[...]] or [[...|...]].  Unlike
             // tags, wiki-links treat " and ' marks as normal input characters; but they
             // still may not contain newlines.
-            ."| {$b}{$b} (?: [^{$e}\\r\\n] | {$e}[^{$e}\\r\\n] ){1,256} {$e}{$e}"
+            ."| {$b}{$b} (?! {$hidden} ) (?: (?! {$e}?+ {$b}{$hidden} ) (?: [^{$e}\\r\\n] | {$e}[^{$e}\\r\\n] ) ){1,256} {$e}{$e}"
 
             // Change made by Kunena: no single-line comments, which start with [-- or [' . They are text: a post with $row['name']
             // lost the name without a trace.

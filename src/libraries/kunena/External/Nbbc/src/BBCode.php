@@ -1536,6 +1536,68 @@ REGEX;
         return $output;
     }
 
+    // Change made by Kunena: the tags which hide their text. Such a block ended where a tag around or in it did not fit ([*] of a list, [/td]),
+    // and everyone read the rest of it: with its own end tag behind this place it stays open, and the other tag is text in it.
+    private const HIDDEN_TAGS = ['hide', 'hidetext', 'confidential', 'private'];
+
+    // For each place of the input the number of hidden blocks around it, by the name of the tag; false before the first question.
+    private $hiddenBlocks = false;
+
+    // The place on the stack of the innermost hidden block with its end tag still to come, -1 without one. Nothing below it is closed.
+    private function hiddenBlockPlace() {
+        $place = -1;
+        foreach (self::HIDDEN_TAGS as $name) {
+            if (empty($this->start_tags[$name]))
+                continue;
+            if ($this->hiddenBlocks === false)
+                $this->hiddenBlocks = $this->findHiddenBlocks();
+            if (!empty($this->hiddenBlocks[$name][$this->lexer->ptr]))
+                $place = max($place, end($this->start_tags[$name]));
+        }
+        return $place;
+    }
+
+    // An open tag without an end tag of its own has no block here: it ends as every other tag, so the text behind it is not lost.
+    private function findHiddenBlocks() {
+        $input  = $this->lexer->input;
+        $count  = count($input);
+        $steps  = $open = $never = [];
+
+        // The input has text and tags in turn, the first tag is at 1.
+        for ($i = 1; $i < $count; $i += 2) {
+            if (!preg_match('~^[\[<{(](/?)(\w+)~', $input[$i], $m))
+                continue;
+            $name = strtolower($m[2]);
+
+            if (in_array($name, self::HIDDEN_TAGS, true)) {
+                if ($m[1] === '') {
+                    $open[$name][] = $i;
+                } elseif (!empty($open[$name])) {
+                    $start = array_pop($open[$name]);
+                    $steps[$name][$start + 1] = ($steps[$name][$start + 1] ?? 0) + 1;
+                    $steps[$name][$i + 1] = ($steps[$name][$i + 1] ?? 0) - 1;
+                }
+            } elseif ($m[1] === '' && !isset($never[$name]) && ($this->tag_rules[$name]['content'] ?? null) === self::BBCODE_VERBATIM) {
+                // The tags in a block of code are its text.
+                for ($k = $i + 2; $k < $count && strcasecmp(substr($input[$k], 1, -1), '/' . $name) !== 0; $k += 2);
+                if ($k < $count)
+                    $i = $k;
+                else
+                    $never[$name] = true;
+            }
+        }
+
+        $blocks = [];
+        foreach ($steps as $name => $changes) {
+            for ($i = 0, $depth = 0; $i <= $count; $i++) {
+                $depth += $changes[$i] ?? 0;
+                $blocks[$name][$i] = $depth;
+            }
+        }
+        return $blocks;
+    }
+    // End of change made by Kunena
+
     // We're transitioning into a class that's not allowed inside the current one
     // (like they tried to put a [center] tag inside a [b] tag), so we need to
     // unwind the stack, outputting content until we're inside a valid state again.
@@ -1559,9 +1621,11 @@ REGEX;
 
         // Change made by Kunena: a class on the stack is the root class or the class of an open tag. Without one which is allowed the
         // whole stack was searched for nothing, again for each tag outside its parent: a post of some thousand [*] took seconds.
-        $possible = in_array($this->root_class, $class_list);
+        // A hidden block does not end before its end tag: only a tag in it counts.
+        $hidden   = $this->hiddenBlockPlace();
+        $possible = $hidden < 0 && in_array($this->root_class, $class_list);
         foreach ($this->start_tags as $name => $places) {
-            $possible = $possible || ($places && in_array($this->tag_rules[$name]['class'] ?? $this->root_class, $class_list));
+            $possible = $possible || ($places && end($places) >= $hidden && in_array($this->tag_rules[$name]['class'] ?? $this->root_class, $class_list));
         }
         if (!$possible)
             return false;
@@ -1637,6 +1701,13 @@ REGEX;
         // end tag, so tell the caller.
         if ($pos < 0)
             return false;
+
+        // Change made by Kunena: a hidden block does not end before its end tag.
+        if ($pos < $this->hiddenBlockPlace()) {
+            $this->start_tags[$tag_name][] = $pos;
+            return false;
+        }
+        // End of change made by Kunena
 
         // Okay, we're doing pretty good here.  We need to do whitespace
         // cleanup for after the start tag and before the end tag, though.  We
@@ -2628,6 +2699,7 @@ REGEX;
         // must be known in advance, which is why the tag marker cannot be changed
         // during the parse.
         $this->lexer = new BBCodeLexer($string, $this->tag_marker);
+        $this->hiddenBlocks = false; // Change made by Kunena
         $this->lexer->debug = $this->debug;
 
         // If we're fuzzily limiting the text length, see if we need to actually

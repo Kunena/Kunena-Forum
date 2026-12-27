@@ -84,4 +84,22 @@ class UserControllerBanMailTest extends ControllerTestCase
 
         $this->assertSame(['COM_KUNENA_USER_BANNED_MAIL_TITLE'], self::$sent, json_encode($this->messages));
     }
+
+    /**
+     * The warning which bans the user is a ban too.
+     */
+    public function testTheBanOfTheWarningsIsMailed(): void
+    {
+        $this->setting(['warnings' => 1, 'warningBanPoints' => 5, 'warningBanDays' => 7, 'warningExpireDays' => 30, 'logModeration' => 0]);
+        $this->insertRow('#__kunena_topics', ['id' => 1, 'category_id' => self::CATEGORY, 'subject' => 'T', 'posts' => 1, 'first_post_id' => 1, 'first_post_time' => 1000, 'first_post_userid' => self::MEMBER, 'last_post_id' => 1, 'last_post_time' => 1000, 'last_post_userid' => self::MEMBER, 'language' => '*']);
+        $this->insertRow('#__kunena_messages', ['id' => 1, 'thread' => 1, 'catid' => self::CATEGORY, 'userid' => self::MEMBER, 'name' => 'N', 'subject' => 'T', 'time' => 1000, 'ip' => '']);
+        $this->insertRow('#__kunena_messages_text', ['mesid' => 1, 'message' => 'Text']);
+
+        Factory::$language->method('getPluralSuffixes')->willReturn(['1']);
+
+        foreach ([[2, []], [5, ['COM_KUNENA_USER_BANNED_MAIL_TITLE']]] as [$points, $mails]) {
+            $this->runTask('warn', self::ADMIN, ['mesid' => 1, 'id' => 1, 'points' => $points, 'reason' => 'Rude'], 'post', 'site');
+            $this->assertSame($mails, self::$sent, json_encode($this->messages));
+        }
+    }
 }

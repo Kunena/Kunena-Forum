@@ -1323,6 +1323,11 @@ class UserController extends KunenaController
                 KunenaLog::log(KunenaLog::TYPE_MODERATION, KunenaLog::LOG_USER_BAN, ['reason_public' => Text::sprintf('COM_KUNENA_WARNING_BAN_REASON', $active)], null, null, $user);
             }
 
+            // The mail of a ban, as when a moderator bans the user (ban()): the option names every ban, and this user was not told.
+            if ($this->config->sendMailUserBanned && $this->config->sendEmails && MailHelper::isEmailAddress((string) $user->email)) {
+                $this->sendMailWhenUserBannedAndUnbanned($user, KunenaBan::getInstanceByUserid((int) $user->userid, true));
+            }
+
             $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_WARNING_BANNED', $user->getName()), 'warning');
         }
 

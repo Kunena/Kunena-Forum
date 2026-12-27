@@ -17,9 +17,11 @@ namespace Kunena\Forum\Libraries\Layout;
 
 use Exception;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Uri\Uri;
 use Joomla\Input\Input;
 use Kunena\Forum\Libraries\Controller\KunenaControllerDisplay;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
+use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Request\KunenaRequest;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 
@@ -49,19 +51,53 @@ class KunenaPage extends KunenaLayout
      */
     public function addBreadcrumb(string $text, $uri, $ignore = true)
     {
-        if ($ignore) {
-            $active = KunenaRoute::$active;
-            $view   = isset($active->query['view']) ? $active->query['view'] : '';
-            $layout = isset($active->query['layout']) ? $active->query['layout'] : 'default';
-
-            if ($active && $active->component == 'com_kunena' && strtolower("{$view}/{$layout}") == strtolower($this->_name)) {
-                return $this;
-            }
+        if ($ignore && $this->isInMenuPath($uri)) {
+            return $this;
         }
 
         $this->breadcrumb->addItem($text, KunenaRoute::normalize($uri));
 
         return $this;
+    }
+
+    /**
+     * Is the page of the address in the breadcrumb already, through the active menu item?
+     *
+     * @param   mixed  $uri  The address.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    private function isInMenuPath($uri): bool
+    {
+        $active = KunenaRoute::$active;
+
+        if (!$active || $active->component != 'com_kunena') {
+            return false;
+        }
+
+        $view   = $active->query['view'] ?? '';
+        $layout = $active->query['layout'] ?? 'default';
+        $target = $uri instanceof Uri ? $uri : new Uri((string) $uri);
+        $catid  = $target->getVar('view') === 'category' ? (int) $target->getVar('catid') : 0;
+        $item   = $view === 'category' ? (int) ($active->query['catid'] ?? 0) : 0;
+
+        // Below the menu item of a category: that category and the ones above it are there, its subcategories are not. Only the view and the
+        // layout were compared: the page of a subcategory did not have its own name, and a topic had the category of the menu item twice.
+        if ($catid && $view === 'category') {
+            for ($seen = 0; $item && $seen < 100; $seen++) {
+                if ($item === $catid) {
+                    return true;
+                }
+
+                $item = (int) KunenaCategoryHelper::get($item)->parentid;
+            }
+
+            return false;
+        }
+
+        return strtolower("{$view}/{$layout}") == strtolower($this->_name);
     }
 
     /**

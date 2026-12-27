@@ -28,7 +28,7 @@
  *   done(answer, item, file)      the answer of the server
  *   fail(message, item, file)     no answer (the network, an error page of the server)
  *   resize          {maxWidth, maxHeight}: a JPEG, PNG or WebP image which is larger is made smaller before it is sent (not a
- *                   GIF, which would lose its animation, nor an SVG, which is cleaned on the server and never drawn)
+ *                   GIF nor an animated PNG or WebP, which would lose its animation, nor an SVG, which is cleaned on the server and never drawn)
  *   dropZone        where files may be dropped (the document by default; null: nowhere)
  */
 (function () {
@@ -55,6 +55,29 @@
 		return canvas;
 	};
 
+	// An animated PNG or WebP: drawn on a canvas it has its first picture only.
+	const isAnimated = async (file) => {
+		if (file.type === 'image/jpeg') {
+			return false;
+		}
+
+		const data = new DataView(await file.arrayBuffer());
+		const text = (at) => (at + 4 <= data.byteLength ? String.fromCharCode(...[0, 1, 2, 3].map((byte) => data.getUint8(at + byte))) : '');
+
+		if (text(8) === 'WEBP') {
+			return text(12) === 'VP8X' && data.byteLength > 20 && (data.getUint8(20) & 2) !== 0;
+		}
+
+		// The parts of a PNG: the one of the animation (acTL) is before the picture (IDAT).
+		for (let at = 8; text(at + 4) && text(at + 4) !== 'IDAT'; at += data.getUint32(at) + 12) {
+			if (text(at + 4) === 'acTL') {
+				return true;
+			}
+		}
+
+		return false;
+	};
+
 	const resized = async (file, limits) => {
 		if (!limits || !RESIZED.includes(file.type)) {
 			return file;
@@ -65,7 +88,7 @@
 		const limit = (value) => Number(value) || Infinity;
 		const scale = Math.min(1, limit(limits.maxWidth) / bitmap.width, limit(limits.maxHeight) / bitmap.height);
 
-		if (scale >= 1) {
+		if (scale >= 1 || await isAnimated(file)) {
 			bitmap.close();
 
 			return file;

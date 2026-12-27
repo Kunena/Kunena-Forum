@@ -15,6 +15,8 @@ const open = (html, { image = { width: 100, height: 100 }, ...more } = {}) => {
 			constructor(parts, name, { type = '', lastModified = 1 } = {}) {
 				Object.assign(this, { parts, name, type, lastModified, size: parts.join('').length });
 			}
+
+			async arrayBuffer() { return Uint8Array.from(this.parts.join(''), (letter) => letter.charCodeAt(0)).buffer; }
 		},
 		createImageBitmap: async () => {
 			if (!image) {
@@ -147,6 +149,26 @@ test('a large photo is made smaller, a GIF, an SVG and a small photo are sent as
 	small.uploader.add([photo]);
 	await settle();
 	assert.equal(small.sent[0].fields.file, photo);
+});
+
+test('an animated PNG or WebP is sent as it is, a still one is made smaller', async () => {
+	const part = (type, data) => `\0\0\0${String.fromCharCode(data.length)}${type}${data}CRC!`;
+	const png = `\x89PNG\r\n\x1a\n${part('IHDR', '\0'.repeat(13))}`;
+	const page = attached({ resize: { maxWidth: 800 } }, { image: { width: 1600, height: 400 } });
+	const files = [
+		page.file('moves.png', 'image/png', png + part('acTL', '\0'.repeat(8)) + part('IDAT', 'x')),
+		page.file('moves.webp', 'image/webp', 'RIFF\0\0\0\0WEBPVP8X\x0a\0\0\0\x02\0\0\0'),
+		page.file('still.png', 'image/png', png + part('IDAT', 'acTL')),
+		page.file('still.webp', 'image/webp', 'RIFF\0\0\0\0WEBPVP8 \x0a\0\0\0\x02\0\0\0'),
+	];
+
+	page.uploader.add(files);
+	await settle();
+	await settle();
+
+	const same = Object.fromEntries(page.sent.map((request) => [request.fields.filename, files.includes(request.fields.file)]));
+
+	assert.deepEqual(same, { 'moves.png': true, 'moves.webp': true, 'still.png': false, 'still.webp': false });
 });
 
 test('an image which the browser cannot read is sent all the same', async () => {

@@ -19,7 +19,7 @@ use Kunena\Forum\Libraries\Route\KunenaRoute;
 ?>
 
 <div class="alert alert-info shadow-lg rounded alert-dismissible fade show" id="announcement<?php echo $this->announcement->id; ?>">
-    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="<?php echo Text::_('JCLOSE'); ?>"></button>
     <h2 class="kannouncement-title h5">
         <a class="btn-link"
             href="<?php echo KunenaRoute::_('index.php?option=com_kunena&view=announcement&layout=listing'); ?>"

@@ -32,7 +32,7 @@ $this->addStyleSheet('rating.css');
     <br>
     <div id="category-headerdesc<?php echo $this->category->id; ?>" class="alert alert-info shadow-lg rounded alert-dismissible fade show">
         <?php echo $this->category->displayField('headerdesc'); ?>
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="<?php echo Text::_('JCLOSE'); ?>"></button>
     </div>
 <?php endif; ?>
 

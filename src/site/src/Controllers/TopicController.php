@@ -653,7 +653,7 @@ class TopicController extends KunenaController
             $poll->title = $poll_title;
 
             if (!empty($fields['poll_time_to_live'])) {
-                $poll->polltimetolive = $this->pollEndDate((string) $fields['poll_time_to_live']) ?? $poll->polltimetolive;
+                $poll->polltimetolive = $this->pollEndDate((string) $fields['poll_time_to_live'], (string) $poll->polltimetolive) ?? $poll->polltimetolive;
             }
 
             $poll->setOptions($poll_options);
@@ -1154,7 +1154,7 @@ class TopicController extends KunenaController
                     // was kept, so the poll still closed on it.
                     $poll->polltimetolive = '1000-01-01 00:00:00';
                 } elseif (!empty($fields['poll_time_to_live'])) {
-                    $poll->polltimetolive = $this->pollEndDate((string) $fields['poll_time_to_live']) ?? $poll->polltimetolive;
+                    $poll->polltimetolive = $this->pollEndDate((string) $fields['poll_time_to_live'], (string) $poll->polltimetolive) ?? $poll->polltimetolive;
                 }
 
                 $poll->setOptions($poll_options);
@@ -1249,13 +1249,14 @@ class TopicController extends KunenaController
      * the date picker (the end of that day). A text which is no date is no end (and a message says so): it was an error of the
      * date parser, after the topic was saved already.
      *
-     * @param   string  $value  The text of the field.
+     * @param   string  $value   The text of the field.
+     * @param   string  $stored  The end which the poll has (SQL date, UTC).
      *
      * @return  string|null  The end as SQL date, null for a text which is no date.
      *
      * @since   Kunena 8.0
      */
-    protected function pollEndDate(string $value): ?string
+    protected function pollEndDate(string $value, string $stored = ''): ?string
     {
         $value = trim($value);
 
@@ -1280,6 +1281,12 @@ class TopicController extends KunenaController
         // A day without a time (the date field of the browser sends yyyy-mm-dd) is the end of that day, as a date of the date
         // picker is: PHP reads it as the start of the day, and the poll ended a day early.
         if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $value)) {
+            // The day which the dialog showed: the end was not changed, and it keeps its time. It became the end of that day of the
+            // user who edits: a moderator in another time zone moved the end, and opened a poll again which had ended.
+            if ((int) $stored >= 1970 && (new Date($stored))->setTimezone($timezone)->format('Y-m-d', true) === $value) {
+                return $stored;
+            }
+
             $date = KunenaDate::fromPicker($value);
 
             if ($date !== null) {

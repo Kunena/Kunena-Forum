@@ -28,11 +28,11 @@ class TopicPollEndDateTest extends UnitTestCase
         $this->requireJoomla();
     }
 
-    private function endDate(string $value): ?string
+    private function endDate(string $value, string ...$stored): ?string
     {
         $controller = (new \ReflectionClass(TopicController::class))->newInstanceWithoutConstructor();
 
-        return (new \ReflectionMethod(TopicController::class, 'pollEndDate'))->invoke($controller, $value);
+        return (new \ReflectionMethod(TopicController::class, 'pollEndDate'))->invoke($controller, $value, ...$stored);
     }
 
     public function testTheDateOfNoEndIsNoEnd(): void
@@ -42,5 +42,19 @@ class TopicPollEndDateTest extends UnitTestCase
 
         // A real day is the end of that day.
         $this->assertSame('2030-05-01 23:59:59', $this->endDate('2030-05-01'));
+    }
+
+    /**
+     * The dialog sends the day only: the poll of an author in New York (the end of 10 March there) was open until the end of 11 March
+     * in Berlin after a moderator there corrected its title, also when it had ended already.
+     */
+    public function testTheEndWhichWasNotChangedKeepsItsTime(): void
+    {
+        $this->assertSame('2027-03-11 04:59:59', $this->endDate('2027-03-11', '2027-03-11 04:59:59'));
+
+        // Another day is the end of that day, and so is the first end of a poll without one.
+        $this->assertSame('2027-03-12 23:59:59', $this->endDate('2027-03-12', '2027-03-11 04:59:59'));
+        $this->assertSame('2027-03-11 23:59:59', $this->endDate('2027-03-11', '1000-01-01 00:00:00'));
+        $this->assertSame('2027-03-11 23:59:59', $this->endDate('2027-03-11', ''));
     }
 }

@@ -99,6 +99,8 @@ echo $this->subLayout('Message/Item/Reactions')
 
         <div class="kreplymessage">
             <?php echo $this->message_closed; ?>
+            <?php // A bookmark needs no right to reply: in a locked topic it could not be set, nor removed. ?>
+            <?php echo $this->messageButtons->get('bookmark'); ?>
         </div>
     <?php endif;
 endif; ?>
@@ -179,6 +181,8 @@ endif; ?>
     <?php else : ?>
         <div class="kreplymessage">
             <?php echo $this->message_closed; ?>
+            <?php // A bookmark needs no right to reply: in a locked topic it could not be set, nor removed. ?>
+            <?php echo $this->messageButtons->get('bookmark'); ?>
         </div>
     <?php endif;
 endif;

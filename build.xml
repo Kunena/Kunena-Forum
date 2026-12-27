@@ -421,9 +421,30 @@
 			todir="${tmp_dir}/packages/kunena_media"
 			overwrite="true">
 			<filterchain refid="filter" />
+			<!-- Not what the forum of a linked test site wrote there: the uploads of its users went into the package. -->
 			<fileset dir="${kunena.media}">
 				<exclude name="core/js/dev/sceditor/sceditor.js" />
 				<exclude name="core/js/dev/sceditor/bbcode.js" />
+				<exclude name="kunena/attachments/**" />
+				<exclude name="kunena/avatars/gallery/**" />
+				<exclude name="kunena/avatars/resized/**" />
+				<exclude name="kunena/avatars/users/**" />
+				<exclude name="kunena/cache/**" />
+				<exclude name="kunena/category_images/**" />
+				<exclude name="kunena/inbox/**" />
+			</fileset>
+			<!-- The empty folders of the uploads with the files which protect them. -->
+			<fileset dir="${kunena.media}">
+				<include name="kunena/attachments/.htaccess" />
+				<include name="kunena/attachments/index.html" />
+				<include name="kunena/avatars/gallery/index.html" />
+				<include name="kunena/avatars/resized/.htaccess" />
+				<include name="kunena/avatars/resized/index.html" />
+				<include name="kunena/avatars/users/.htaccess" />
+				<include name="kunena/avatars/users/index.html" />
+				<include name="kunena/category_images/index.html" />
+				<include name="kunena/inbox/.htaccess" />
+				<include name="kunena/inbox/index.html" />
 			</fileset>
 		</copy>
 		<!-- Add version information to all xml files and forum.php -->

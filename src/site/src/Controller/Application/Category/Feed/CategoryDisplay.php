@@ -175,7 +175,8 @@ class CategoryDisplay extends KunenaControllerDisplay
         $this->setDescription($current !== '' ? $current . '. ' . $metaDesc : $metaDesc);
 
         // The page of the category (the renderer of Joomla puts the host in front; without a link the feed had the host alone).
-        $this->document->link = $this->category->getUrl(null, false);
+        // Escaped: the renderer of RSS writes the address as it is, and an address with a "&" (without the friendly URLs) broke the whole feed.
+        $this->document->link = $this->category->getUrl();
 
         // Create image for feed
         $image                 = new FeedImage();
@@ -183,7 +184,7 @@ class CategoryDisplay extends KunenaControllerDisplay
         // Addresses with the host: the renderer writes them as they are, a feed reader has no page to read a path against. The image
         // of the feed is the one of Kunena (the image of the templates, icons/rss.png, is not there).
         $image->url            = Uri::root() . 'media/kunena/core/images/icons/rss.png';
-        $image->link           = Uri::getInstance()->toString(['scheme', 'host', 'port']) . $this->category->getUrl(null, false);
+        $image->link           = Uri::getInstance()->toString(['scheme', 'host', 'port']) . $this->document->link;
         $image->description    = $this->document->getDescription();
         $this->document->image = $image;
     }

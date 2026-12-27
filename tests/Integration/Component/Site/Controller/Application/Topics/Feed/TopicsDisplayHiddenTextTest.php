@@ -16,6 +16,7 @@ use Joomla\CMS\Date\Date;
 use Joomla\CMS\Document\Feed\FeedItem;
 use Joomla\CMS\Document\FeedDocument;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
+use Kunena\Forum\Site\Controller\Application\Category\Feed\CategoryDisplay;
 use Kunena\Forum\Site\Controller\Application\Topics\Feed\TopicsDisplay;
 use Kunena\Tests\Integration\LibraryTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -31,7 +32,7 @@ class TopicsDisplayHiddenTextTest extends LibraryTestCase
         'showImgForGuest' => 1, 'showFileForGuest' => 1,
     ];
 
-    private function item(string $text): FeedItem
+    private function item(string $text, string $title = 'Title', string $feed = TopicsDisplay::class): FeedItem
     {
         $items    = [];
         $document = $this->createStub(FeedDocument::class);
@@ -41,11 +42,11 @@ class TopicsDisplayHiddenTextTest extends LibraryTestCase
             return $document;
         });
 
-        $class   = new ReflectionClass(TopicsDisplay::class);
+        $class   = new ReflectionClass($feed);
         $display = $class->newInstanceWithoutConstructor();
         $class->getProperty('config')->setValue($display, KunenaConfig::getInstance());
         $class->getProperty('document')->setValue($display, $document);
-        $display->createItem('Title', '/topic', $text, 'Category', new Date('2026-01-01'), 20, 'user20');
+        $display->createItem($title, '/topic', $text, 'Category', new Date('2026-01-01'), 20, 'user20');
 
         $this->assertCount(1, $items);
 
@@ -89,5 +90,21 @@ class TopicsDisplayHiddenTextTest extends LibraryTestCase
 
         $this->assertSame('user20', $item->author);
         $this->assertSame('', (string) ($item->authorEmail ?? ''));
+    }
+
+    /**
+     * The renderer of RSS writes the address of the feed as it is: without the friendly URLs it has a "&", which is no XML.
+     */
+    public function testTheAddressOfTheFeedIsEscaped(): void
+    {
+        $folder = \dirname(__DIR__, 8) . '/src/site/src/Controller/Application/';
+
+        foreach (['Topics/Feed/TopicsDisplay.php', 'Category/Feed/CategoryDisplay.php'] as $file) {
+            $code = (string) file_get_contents($folder . $file);
+
+            $this->assertSame(1, preg_match('/\$this->document->link = (.*);/', $code, $link), $file);
+            $this->assertStringNotContainsString('false', $link[1], $file);
+            $this->assertStringContainsString("'port']) . \$this->document->link;", $code, $file);
+        }
     }
 }

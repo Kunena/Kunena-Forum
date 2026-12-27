@@ -102,7 +102,8 @@ class TopicsDisplay extends KunenaControllerDisplay
 
         // The link of the feed is the list of the forum (the renderer of Joomla puts the host in front; without a link the feed had
         // the host alone).
-        $this->document->link = KunenaRoute::_('index.php?option=com_kunena&view=topics&mode=' . $mode, false);
+        // Escaped: the renderer of RSS writes the address as it is, and an address with a "&" (without the friendly URLs) broke the whole feed.
+        $this->document->link = KunenaRoute::_('index.php?option=com_kunena&view=topics&mode=' . $mode);
 
         if ($mode == 'topics') {
             $this->topics = $this->topicsModel->getTopics();

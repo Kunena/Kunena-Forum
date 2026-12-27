@@ -23,7 +23,7 @@ class PhoneMenuRightToLeftTest extends UnitTestCase
     public function testTheButtonAndItsMenuFollowTheDirectionOfTheLanguage(): void
     {
         $source = str_replace("\r\n", "\n", Files::read('src/site/template/agora/assets/scss/navigation.scss'));
-        $start  = strpos($source, "  .agora-navbar-end .klogout {\n    position: fixed;");
+        $start  = strpos($source, "  .agora-navbar:not(.agora-tonal-nav) .agora-navbar-end .klogout {\n    position: fixed;");
         $this->assertIsInt($start);
         $button = substr($source, $start, (int) strpos($source, 'overflow-y: auto;', $start) - $start);
 

@@ -556,6 +556,11 @@
      the user, the menu panel) above the tab bar, not under it. */
   .agora-navbar {
     z-index: auto;
+  }
+
+  /* Not in the layout App (.agora-tonal-nav): it has no tab bar, its login stays in the top bar. A guest had no way to sign in there, and
+     the button of the user was over the tabs of App. */
+  .agora-navbar:not(.agora-tonal-nav) {
     min-height: 0;
     padding: 0 !important;
     margin: 0 !important;
@@ -565,13 +570,13 @@
   }
 
   /* The login of a guest: the tab Sign in replaces it. */
-  .agora-navbar-end > .d-lg-none {
+  .agora-navbar:not(.agora-tonal-nav) .agora-navbar-end > .d-lg-none {
     display: none !important;
   }
 
   /* The button of the picture of a signed-in user, over the last tab (.agora-tabbar-me): the same place and size, inside the
      border (1px) and the padding (0.375rem) of the bar. Its menu opens upwards. */
-  .agora-navbar-end .klogout {
+  .agora-navbar:not(.agora-tonal-nav) .agora-navbar-end .klogout {
     position: fixed;
     /* The end of the line: the last tab is on the left in a language from right to left. */
     inset-inline-end: calc(max(0.75rem, 50vw - 13rem) + 0.375rem + 1px);

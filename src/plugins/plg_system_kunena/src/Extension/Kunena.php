@@ -255,9 +255,9 @@ class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
      */
     public function onUserAfterDelete(AfterDeleteEvent $event): void
     {
+        // Also while the forum is disabled (maintenance, an update): nothing removes his data afterwards.
         if (
             !$event->getDeletingResult()
-            || !ComponentHelper::isEnabled('com_kunena')
             || !KunenaForum::isCompatible('7.1')
             || !KunenaForum::installed()
         ) {

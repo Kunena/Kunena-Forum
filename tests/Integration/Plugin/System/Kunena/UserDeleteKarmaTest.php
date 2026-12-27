@@ -243,6 +243,26 @@ class UserDeleteKarmaTest extends IntegrationTestCase implements DBTestInterface
     }
 
     /**
+     * Also while the forum is disabled: nothing removed his data afterwards.
+     */
+    public function testTheDataGoesWhileTheForumIsDisabled(): void
+    {
+        $this->replace(ComponentHelper::class, 'components', ['com_kunena' => (object) ['id' => 1, 'enabled' => 0]]);
+        $this->insertRow('#__kunena_users', ['userid' => self::USER, 'signature' => 'His']);
+
+        $plugin = (new ReflectionClass(Kunena::class))->newInstanceWithoutConstructor();
+        $plugin->setDatabase($this->getDBDriver());
+
+        $event = $this->createStub(AfterDeleteEvent::class);
+        $event->method('getDeletingResult')->willReturn(true);
+        $event->method('getUser')->willReturn(['id' => self::USER]);
+
+        $plugin->onUserAfterDelete($event);
+
+        $this->assertSame([], $this->fetchAll('SELECT userid FROM #__kunena_users WHERE userid = ' . self::USER));
+    }
+
+    /**
      * The versions which he made of the posts of other users (a moderator who corrected them) stay in their history, without his
      * id; the versions of his own posts go. All of them were deleted, so the history of the posts of others lost them (the plugin
      * of the privacy, which removes a user on his request, already kept them).

@@ -16,7 +16,8 @@ use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 
 /**
- * The button of the bookmark is on the messages of a locked topic too: the task needs the right to read only.
+ * The buttons which need no right to reply (bookmark, thanks, accepted answer, delete) are on the messages of a topic which takes no more
+ * replies too: each is made only for who may use it.
  */
 class ClosedMessageBookmarkTest extends UnitTestCase
 {
@@ -27,7 +28,9 @@ class ClosedMessageBookmarkTest extends UnitTestCase
         $this->assertSame(2, preg_match_all('/echo \$this->message_closed; \?>(.*?)<\/div>/s', $source, $blocks));
 
         foreach ($blocks[1] as $block) {
-            $this->assertStringContainsString('$this->messageButtons->get(\'bookmark\')', $block);
+            foreach (['bookmark', 'thankyou', 'unthankyou', 'answer', 'delete'] as $button) {
+                $this->assertStringContainsString('$this->messageButtons->get(\'' . $button . '\')', $block);
+            }
         }
     }
 }

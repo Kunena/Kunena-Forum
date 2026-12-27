@@ -99,7 +99,11 @@ echo $this->subLayout('Message/Item/Reactions')
 
         <div class="kreplymessage">
             <?php echo $this->message_closed; ?>
-            <?php // A bookmark needs no right to reply: in a locked topic it could not be set, nor removed. ?>
+            <?php // These need no right to reply: in a topic which takes no more replies they could not be set, nor removed. ?>
+            <?php echo $this->messageButtons->get('delete'); ?>
+            <?php echo $this->messageButtons->get('thankyou'); ?>
+            <?php echo $this->messageButtons->get('unthankyou'); ?>
+            <?php echo $this->messageButtons->get('answer'); ?>
             <?php echo $this->messageButtons->get('bookmark'); ?>
         </div>
     <?php endif;
@@ -181,7 +185,11 @@ endif; ?>
     <?php else : ?>
         <div class="kreplymessage">
             <?php echo $this->message_closed; ?>
-            <?php // A bookmark needs no right to reply: in a locked topic it could not be set, nor removed. ?>
+            <?php // These need no right to reply: in a topic which takes no more replies they could not be set, nor removed. ?>
+            <?php echo $this->messageButtons->get('delete')?->set('normal', false); // A button, not the entry of a menu. ?>
+            <?php echo $this->messageButtons->get('thankyou'); ?>
+            <?php echo $this->messageButtons->get('unthankyou'); ?>
+            <?php echo $this->messageButtons->get('answer'); ?>
             <?php echo $this->messageButtons->get('bookmark'); ?>
         </div>
     <?php endif;

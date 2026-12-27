@@ -235,7 +235,8 @@ class TrashsModel extends ListModel
 
         if (!empty($search)) {
             $search = $db->quote('%' . $db->escape($search, true) . '%');
-            $query->where('(km.subject LIKE ' . $search . ' OR kt.subject LIKE ' . $search . ' OR kc.name LIKE ' . $search . ' OR COALESCE(u.name, km.name) LIKE ' . $search . ' OR km.ip LIKE ' . $search . ')');
+            // The name of the forum is the user name by default: a search for it found nothing when the real name is another one.
+            $query->where('(km.subject LIKE ' . $search . ' OR kt.subject LIKE ' . $search . ' OR kc.name LIKE ' . $search . ' OR COALESCE(u.name, km.name) LIKE ' . $search . ' OR u.username LIKE ' . $search . ' OR km.ip LIKE ' . $search . ')');
         }
 
         // Add the list ordering clause.

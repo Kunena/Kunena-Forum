@@ -33,6 +33,11 @@ class TrashsModelAuthorTest extends IntegrationTestCase implements DBTestInterfa
 {
     use DBTestTrait;
 
+    public function getSchemasToLoad(): array
+    {
+        return ['kunena', 'joomla'];
+    }
+
     #[DataProvider('layouts')]
     public function testTheAuthorsWithoutAnAccountHaveTheirName(string $layout): void
     {
@@ -49,6 +54,21 @@ class TrashsModelAuthorTest extends IntegrationTestCase implements DBTestInterfa
 
         $this->assertSame(['Member', 'Visitor Ann', 'Removed Bob'], $this->authors($layout, ''));
         $this->assertSame(['Visitor Ann'], $this->authors($layout, 'ann'));
+    }
+
+    #[DataProvider('layouts')]
+    public function testTheUserNameIsFoundToo(string $layout): void
+    {
+        if (!\defined('JVERSION')) {
+            $this->markTestSkipped('The framework of Joomla is not loaded: set KUNENA_TEST_JOOMLA to a Joomla installation.');
+        }
+
+        $this->insertRow('#__users', ['id' => 50, 'name' => 'John Doe', 'username' => 'jdoe', 'params' => '{}']);
+        $this->insertRow('#__kunena_topics', ['id' => 1, 'category_id' => 2, 'subject' => 'Topic', 'hold' => 2, 'first_post_id' => 1, 'first_post_userid' => 50]);
+        $this->insertRow('#__kunena_messages', ['id' => 1, 'parent' => 0, 'thread' => 1, 'catid' => 2, 'userid' => 50, 'name' => 'x', 'subject' => 'Topic', 'time' => 1, 'hold' => 2]);
+
+        $this->assertSame(['John Doe'], $this->authors($layout, 'jdoe'));
+        $this->assertSame([], $this->authors($layout, 'nobody'));
     }
 
     public static function layouts(): array

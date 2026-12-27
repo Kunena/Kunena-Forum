@@ -234,8 +234,11 @@
 				}
 
 				// The form of the period sends its choice to the address of the page: the filters of the list which is shown go along. They
-				// were lost, it still had the address with which the page was opened.
-				document.querySelectorAll('form[name="timeselect"]').forEach((form) => form.setAttribute('action', url));
+				// were lost, it still had the address with which the page was opened. Another period starts with its first page.
+				const action = new URL(url, window.location.href);
+
+				['start', 'limitstart'].forEach((key) => action.searchParams.delete(key));
+				document.querySelectorAll('form[name="timeselect"]').forEach((form) => form.setAttribute('action', action.toString()));
 
 				if (push) {
 					window.history.pushState({}, '', url);

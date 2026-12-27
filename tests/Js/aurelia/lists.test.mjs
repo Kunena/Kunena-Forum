@@ -103,6 +103,11 @@ test('topiclist: another period keeps the filters', async () => {
 	await settle();
 	assert.equal(page.find('form[name="timeselect"]').getAttribute('action'), page.requests.at(-1).url);
 	assert.equal(page.requests.at(-1).query.catid, '3');
+
+	page.byId('page2').click();
+	await settle();
+	assert.match(page.requests.at(-1).url, /start=/);
+	assert.doesNotMatch(page.find('form[name="timeselect"]').getAttribute('action'), /start=/);
 });
 
 test('topiclist: another page is not ticked, nor the box for all its topics', async () => {

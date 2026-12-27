@@ -85,7 +85,7 @@ if ($saveOrder) {
                         </tr>
                     </thead>
                     <tbody <?php if ($saveOrder) :
-                        ?> class="js-draggable" data-url="<?php echo $saveOrderingUrl; ?>" data-direction="<?php echo strtolower($listDirn); ?>" data-nested="false" <?php
+                        ?> class="js-draggable" data-url="<?php echo $saveOrderingUrl; ?>" data-direction="<?php echo strtolower($listDirn); ?>" data-nested="true" <?php
                            endif; ?>>
                         <?php
                         $img_no  = '<span class="icon-unpublish" aria-hidden="true"></span>';

@@ -42,4 +42,13 @@ class CategoriesDragOrderTest extends UnitTestCase
         $this->assertSame(1, preg_match_all('/<\?php if \((.*)\) : \?>/', substr($before, (int) strrpos($before, 'sortable-handler')), $m));
         $this->assertSame(['$saveOrder'], $m[1]);
     }
+
+    /**
+     * A category is dropped only before one of the same parent, as in the menu items of Joomla. A section which was dropped between its own
+     * categories did not move, but the script gave it the ordering of the next section, and the two changed places on the next load.
+     */
+    public function testACategoryIsDroppedOnlyBetweenThoseOfItsParent(): void
+    {
+        $this->assertStringContainsString('data-nested="true"', Files::read('src/admin/tmpl/categories/default.php'));
+    }
 }

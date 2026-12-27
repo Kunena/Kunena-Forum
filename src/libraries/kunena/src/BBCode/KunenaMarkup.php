@@ -213,12 +213,13 @@ final class KunenaMarkup
         $text = self::blocks($text, '~\[(code|noparse|terminal)\b~i', ']', '[/%s]', fn (string $block): string => $this->stash($block));
 
         if ($markdown) {
-            // A quote has no line breaks at its tags (the button Quote, the editors): Markdown which needs a line of its own (code, a table,
+            // A quote or another box has no line breaks at its tags (the button Quote, the editors): Markdown which needs a line of its own (code, a table,
             // a list, a heading) gets one. A closing ``` of the quote opened a code block which took [/quote] and the answer behind it.
-            // The parser takes these line breaks away again. Not a quote which starts and ends in one line of a list, a heading or a table.
+            // The parser takes these line breaks away again. Not a box which starts and ends in one line of a list, a heading or a table.
+            $boxes = '(?:quote|spoiler|hide|hidetext|confidential|private|left|center|right|justify)\b';
             $block = '(?:`{3}|\~{3}|\||#{1,6}\s|[-*+]\s|\d+[.)]\s)';
-            $text  = self::replace('~(\[quote\b[^\]\n]*+\])(?=' . $block . ')~i', static fn (array $m): string => $m[1] . "\n", $text);
-            $text  = self::replace('~^([ \t]*' . $block . '(?:(?!\[quote\b)[^\n])*?)(?=\[/quote\])~mi', static fn (array $m): string => $m[1] . "\n", $text);
+            $text  = self::replace('~(\[' . $boxes . '[^\]\n]*+\])(?=' . $block . ')~i', static fn (array $m): string => $m[1] . "\n", $text);
+            $text  = self::replace('~^([ \t]*' . $block . '(?:(?!\[' . $boxes . ')[^\n])*?)(?=\[/' . $boxes . '\])~mi', static fn (array $m): string => $m[1] . "\n", $text);
 
             $text = $this->fencedCode($text);
         }

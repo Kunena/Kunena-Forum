@@ -311,6 +311,20 @@ class KunenaMarkupTest extends UnitTestCase
     }
 
     /**
+     * The same for the other boxes: the end of a spoiler was taken by the code in it, so the rest of the post was hidden in the spoiler.
+     */
+    public function testMarkdownAtTheEdgesOfABox(): void
+    {
+        $this->assertSame(
+            "[spoiler]\n[code]a[/code]\n[/spoiler]\nanswer\n[code]b[/code]\nend",
+            KunenaMarkup::toBBCode("[spoiler]```\na\n```[/spoiler]\nanswer\n```\nb\n```\nend", true, false)
+        );
+        $this->assertSame("[spoiler=x]\n[ul][li]a\n[/li][li]b\n[/li][/ul]\n[/spoiler]", KunenaMarkup::toBBCode("[spoiler=x]- a\n- b[/spoiler]", true, false));
+        $this->assertSame("[center]\n[size=6][b]Title[/b][/size]\n[/center]", KunenaMarkup::toBBCode('[center]# Title[/center]', true, false));
+        $this->assertSame('[ul][li][hide]a[/hide] b' . "\n[/li][/ul]", KunenaMarkup::toBBCode('- [hide]a[/hide] b', true, false));
+    }
+
+    /**
      * A quote inside an item of a list, a heading or a cell stays in it: its end got a line of its own, and the rest of the item was text.
      */
     public function testAQuoteInOneLineOfAListOrATable(): void

@@ -1202,7 +1202,7 @@
                default="0"/>
         <field name="params"
                type="text"
-               null="0"/>
+               null="1"/>
         <key name="PRIMARY"
              unique="1"
              columns="user_id,topic_id"/>

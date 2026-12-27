@@ -112,6 +112,22 @@ class KunenaTopicUserHelperTest extends IntegrationTestCase implements DBTestInt
         $this->assertArrayNotHasKey(1, $this->rows(self::USER_B));
     }
 
+    /**
+     * A row which the recount or a post made has no params (NULL, not an empty text): it was never deleted, and the table kept a row
+     * without a post, a favorite or a subscription for each topic which the user had left.
+     */
+    public function testARowWithoutParamsIsDeletedToo(): void
+    {
+        $this->splitReply(['params' => null]);
+
+        $this->assertNull($this->rows(self::USER_B)[1]['params']);
+
+        KunenaTopicUserHelper::recountRows($this->getDBDriver(), [1, 2]);
+
+        $this->assertRepaired();
+        $this->assertArrayNotHasKey(1, $this->rows(self::USER_B));
+    }
+
     public function testASubscriptionKeepsTheResetRow(): void
     {
         $this->splitReply(['subscribed' => 1]);

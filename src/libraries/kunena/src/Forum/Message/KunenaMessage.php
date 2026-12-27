@@ -1450,6 +1450,12 @@ class KunenaMessage extends KunenaDatabaseObject
             // Nor do the entries of before in the log: his post, his earlier edits, and the edits and thanks of others which name him.
             KunenaLog::anonymize((int) $this->id, $this->_anonymousAuthor);
 
+            // Nor does a warning which he got for it: it stays, without the link to the post.
+            $this->_db->setQuery(
+                'UPDATE ' . $this->_db->quoteName('#__kunena_warnings') . ' SET message_id = 0 WHERE message_id = ' . (int) $this->id
+                . ' AND user_id = ' . (int) $this->_anonymousAuthor
+            )->execute();
+
             // Nor do the notices of it in the inbox of others ("... wrote in the topic", with his name, avatar and id). The thanks of others keep
             // their sender. Without the plugin of the inbox there is no table.
             try {

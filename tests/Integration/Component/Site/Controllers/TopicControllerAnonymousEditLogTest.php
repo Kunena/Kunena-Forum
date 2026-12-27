@@ -93,6 +93,20 @@ class TopicControllerAnonymousEditLogTest extends ControllerTestCase
     }
 
     /**
+     * The author was warned for the post: the warning in his profile still linked to it, and told who wrote it.
+     */
+    public function testTheWarningDoesNotLinkToThePostAnyMore(): void
+    {
+        foreach ([[1, self::AUTHOR, 1], [2, self::AUTHOR, 9], [3, 7, 1]] as [$id, $user, $post]) {
+            $this->insertRow('#__kunena_warnings', ['id' => $id, 'user_id' => $user, 'moderator_id' => 90, 'message_id' => $post, 'points' => 1, 'reason' => 'Rude']);
+        }
+
+        $this->edit(1);
+
+        $this->assertSame([1 => 0, 2 => 9, 3 => 1], $this->column('#__kunena_warnings', 'message_id'));
+    }
+
+    /**
      * The notices of the post in the inbox of others named the author: "Author wrote in the topic", with his avatar.
      */
     public function testTheNoticesInTheInboxDoNotNameTheAuthor(): void

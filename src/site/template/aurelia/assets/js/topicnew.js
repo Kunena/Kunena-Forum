@@ -39,6 +39,19 @@
 		link.className = 'btn btn-primary btn-sm';
 		link.textContent = text('COM_KUNENA_TOPIC_NEW_REPLIES_SHOW');
 
+		// The replies are on this page of the topic: only the #part of the address changed, and the browser showed nothing new.
+		link.addEventListener('click', (event) => {
+			const page = window.location;
+
+			if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || link.href.split('#')[0] !== page.href.split('#')[0]) {
+				return;
+			}
+
+			event.preventDefault();
+			page.href = link.href;
+			page.reload();
+		});
+
 		bar.append(status, link);
 		root.prepend(bar);
 

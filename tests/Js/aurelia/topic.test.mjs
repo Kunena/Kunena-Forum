@@ -149,6 +149,21 @@ test('topicnew: new replies are told in the page and in the title, once', async 
 	assert.equal(page.requests.length, 4);
 });
 
+test('topicnew: Show loads the page again when the new reply is on it', async () => {
+	for (const [url, reloads] of [['/topic#12', true], ['/topic?start=20#12', false]]) {
+		const page = openPage('<div class="kunena-topic-item"></div>', {
+			url: 'http://localhost/topic', server: () => ({ data: { count: 1, url } }), options: { 'com_kunena.topicnew': { url: '/new', interval: 10 } },
+		}).run(js('topicnew'));
+
+		await page.wait(10000);
+
+		const click = page.fire(page.find('.ktopic-new-replies a'), 'click');
+
+		assert.equal(click.defaultPrevented, reloads, url);
+		assert.deepEqual(page.location.visited, reloads ? ['http://localhost/topic#12', 'reload'] : [], url);
+	}
+});
+
 /* ---- notifications.js ---- */
 
 const item = (id, more = {}) => ({ id, type: 'reply', title: `Reply ${id}`, topic: 'Topic', url: `/m${id}`, ...more });

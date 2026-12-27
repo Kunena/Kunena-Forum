@@ -363,11 +363,11 @@ class CategoryTopicsDisplay extends KunenaControllerDisplay
 
         if ($menu_item) {
             $params        = $menu_item->getParams();
-            $params_title  = $params->get('page_title');
+            $params_title  = static::getMenuItemTitle($menu_item, ['view' => 'category', 'layout' => ['', 'default'], 'catid' => (int) $this->category->id]);
             $params_robots = $params->get('robots');
 
             if (!empty($params_title)) {
-                $title = $params->get('page_title') . $pagesText;
+                $title = $params_title . $pagesText;
                 $this->setTitle($title);
             } else {
                 // The name is text, not the format of sprintf(): a name with a "%" (100% Free) gave an error page.

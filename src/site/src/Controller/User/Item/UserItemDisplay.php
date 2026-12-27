@@ -226,7 +226,13 @@ class UserItemDisplay extends KunenaControllerDisplay
         // The title, the description and the tags of Open Graph also without an active menu item (a link without an Itemid): the page
         // had none of them then. The settings of the menu item replace the defaults when there is one.
         $params             = $menu_item ? $menu_item->getParams() : null;
-        $params_title       = $params ? $params->get('page_title') : '';
+        $ownProfile         = (int) $this->profile->userid === (int) KunenaUserHelper::getMyself()->userid;
+        $params_title       = static::getMenuItemTitle($menu_item, [
+            'view'   => 'user',
+            'layout' => ['', 'default'],
+            // The menu item "Profile" without a user is the profile of the visitor.
+            'userid' => $ownProfile ? ['', '0', (string) $this->profile->userid] : (string) $this->profile->userid,
+        ]);
         $params_description = $params ? $params->get('menu-meta_description') : '';
 
         if (!empty($params_title)) {

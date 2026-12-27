@@ -96,12 +96,11 @@ class AnnouncementItemDisplay extends KunenaControllerDisplay
 
         if ($menu_item) {
             $params             = $menu_item->getParams();
-            $params_title       = $params->get('page_title');
+            $params_title       = static::getMenuItemTitle($menu_item, ['view' => 'announcement', 'layout' => ['', 'default'], 'id' => (int) $this->announcement->id]);
             $params_description = $params->get('menu-meta_description');
 
             if (!empty($params_title)) {
-                $title = $params->get('page_title');
-                $this->setTitle($title);
+                $this->setTitle($params_title);
             } else {
                 $this->setTitle($this->announcement->title);
             }

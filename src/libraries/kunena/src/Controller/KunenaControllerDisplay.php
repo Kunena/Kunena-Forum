@@ -502,6 +502,32 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
     }
 
     /**
+     * The "Browser Page Title" of the active menu item, when the item is of this page. A page without an item of its own has the item of the
+     * forum (or of a list) as the active one: with the title of that item every category, profile and announcement had the same title.
+     *
+     * @param   ?object                             $item   The active menu item.
+     * @param   array<string, string|int|string[]>  $query  The variables of the page: the value, or the values which mean this page.
+     *
+     * @return  string  Empty when there is none.
+     *
+     * @since   Kunena 8.0
+     */
+    protected static function getMenuItemTitle(?object $item, array $query): string
+    {
+        if (!$item) {
+            return '';
+        }
+
+        foreach (['option' => 'com_kunena'] + $query as $name => $values) {
+            if (!\in_array((string) ($item->query[$name] ?? ''), array_map('strval', (array) $values), true)) {
+                return '';
+            }
+        }
+
+        return (string) $item->getParams()->get('page_title', '');
+    }
+
+    /**
      * Shortcut for $this->input->set()
      *
      * @param   mixed  $key    key

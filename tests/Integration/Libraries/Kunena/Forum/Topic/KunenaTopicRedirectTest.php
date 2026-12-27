@@ -17,6 +17,7 @@ use Joomla\CMS\Router\Route;
 use Joomla\CMS\Router\SiteRouter;
 use Joomla\CMS\Uri\Uri;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
+use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicRedirect;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Tests\Integration\LibraryTestCase;
@@ -26,7 +27,7 @@ use Kunena\Tests\Integration\LibraryTestCase;
  */
 class KunenaTopicRedirectTest extends LibraryTestCase
 {
-    protected array $settings = ['redirectDeletedTopics' => 1];
+    protected array $settings = ['redirectDeletedTopics' => 1, 'ratingEnabled' => 0, 'readOnly' => 0];
 
     protected function setUp(): void
     {
@@ -115,5 +116,38 @@ class KunenaTopicRedirectTest extends LibraryTestCase
         }
 
         $this->assertSame('', $url);
+    }
+
+    /**
+     * The prune of a category deletes its topics with one query: they had no entry, only a topic deleted by itself had one.
+     */
+    public function testPrunedTopicsAreGoneToo(): void
+    {
+        $router = $this->createStub(SiteRouter::class);
+        $router->method('build')->willReturnCallback(static fn ($url): Uri => new Uri('https://example.org/forum/' . preg_replace('/^.*&id=(\d+).*$/', '$1', (string) $url)));
+        $this->replace(Route::class, '_router', ['site' => $router]);
+        $this->replace(KunenaRoute::class, 'adminApp', true);
+        $this->replace(Uri::class, 'instances', ['SERVER' => new Uri('https://example.org/administrator/index.php')]);
+
+        // A topic, the shadow of a moved one, and one which is in the trash already.
+        foreach ([[12, 0, 0], [13, 0, 12], [14, 2, 0], [15, 0, 0]] as [$id, $hold, $moved]) {
+            $this->insertRow('#__kunena_topics', ['id' => $id, 'category_id' => 3, 'subject' => 'Topic', 'hold' => $hold, 'moved_id' => $moved, 'language' => '*']);
+        }
+
+        $gone = fn () => array_map(static fn ($row) => basename($row[0]), $this->rows());
+
+        KunenaTopicHelper::trash([12, 13, 14]);
+        $this->assertSame(['12'], $gone());
+
+        // The tags of Joomla go with a topic which is deleted for good.
+        $this->getDBDriver()->setQuery('CREATE TEMPORARY TABLE #__contentitem_tag_map (type_alias varchar(255), content_item_id int)')->execute();
+
+        try {
+            $this->assertSame(1, KunenaTopicHelper::delete([15]));
+        } finally {
+            $this->getDBDriver()->setQuery('DROP TEMPORARY TABLE IF EXISTS #__contentitem_tag_map')->execute();
+        }
+
+        $this->assertSame(['12', '15'], $gone());
     }
 }

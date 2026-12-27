@@ -283,6 +283,7 @@ abstract class KunenaTopicHelper
         }
 
         $topicIds = self::withoutShadows($db, $db->quoteName('id') . ' IN (' . $idlist . ')');
+        $goneUrls = self::goneUrls($topicIds);
 
         // The files of the messages go with them, as in KunenaTopic::delete() (the row, and the file when no other row uses it):
         // they stayed as rows without a message, and as files which the site served without the protection of their message.
@@ -321,8 +322,25 @@ abstract class KunenaTopicHelper
         $count = $db->getAffectedRows();
 
         self::tellDeleted($topicIds);
+        array_map(KunenaTopicRedirect::add(...), $goneUrls);
 
         return $count;
+    }
+
+    /**
+     * The addresses of topics which are deleted by a query, for the entries with 410 Gone (the option "redirectDeletedTopics"): the prune
+     * made none, only the delete of one topic. Made while the topics still exist.
+     *
+     * @param   integer[]  $ids  The ids of the topics.
+     *
+     * @return  string[]  None with the option off.
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    private static function goneUrls(array $ids): array
+    {
+        return $ids && KunenaTopicRedirect::isEnabled() ? array_map(KunenaTopicRedirect::getOldUrl(...), self::getTopics($ids, 'none')) : [];
     }
 
     /**
@@ -1230,6 +1248,8 @@ abstract class KunenaTopicHelper
 
         self::unindexTopics((string) $idlist);
 
+        $goneUrls = self::goneUrls(self::withoutShadows($db, $db->quoteName('id') . ' IN (' . $idlist . ') AND ' . $db->quoteName('hold') . ' < ' . KunenaForum::DELETED));
+
         // As the delete of a topic (KunenaTopic::publish(TOPIC_DELETED)): the messages in the state of their topic become "deleted
         // with the topic", the others keep theirs. Every message was set to deleted, so a restore of the topic (which brings back the
         // messages deleted with it) published the replies which waited for approval and the replies which were deleted before.
@@ -1262,6 +1282,10 @@ abstract class KunenaTopicHelper
             }
         }
 
-        return $db->getAffectedRows();
+        $count = $db->getAffectedRows();
+
+        array_map(KunenaTopicRedirect::add(...), $goneUrls);
+
+        return $count;
     }
 }

@@ -223,7 +223,7 @@ KunenaFactory::getTemplate()->addScriptOptions('com_kunena.usersearch_url', Kune
             $avatar = $config->userlistAvatar ? $user->getAvatarImage($this->ktemplate->params->get('avatarType'), 'thumb') : null;
             ?>
             <tr>
-                <td class="col-md-1 center">
+                <td class="col-md-1 center d-none d-md-table-cell">
                     <?php echo ++$i; ?>
                 </td>
 

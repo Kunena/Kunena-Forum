@@ -43,4 +43,15 @@ class ListColumnsTest extends UnitTestCase
 
         $this->assertMatchesRegularExpression('/<td colspan="2">\s*<\?php echo Text::_\(\'COM_KUNENA_NO_POSTS\'\)/', $source);
     }
+
+    /**
+     * A phone hides the heading of the numbers of the members, but it kept the numbers: they stood under "Username", the names beside it.
+     */
+    public function testAPhoneHidesTheNumbersOfTheMembersWithTheirHeading(): void
+    {
+        $source = Files::read('src/site/template/aurelia/layouts/user/list/default.php');
+
+        $this->assertMatchesRegularExpression('/<th scope="col" class="[^"]*d-none d-md-table-cell">\s*<a id="forumtop">/', $source);
+        $this->assertMatchesRegularExpression('/<td class="[^"]*d-none d-md-table-cell">\s*<\?php echo \+\+\$i;/', $source);
+    }
 }

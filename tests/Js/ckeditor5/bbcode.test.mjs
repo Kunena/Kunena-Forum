@@ -269,8 +269,12 @@ test('a size of an old forum is shown as the forum shows it', () => {
 	const styles = { 150: '1.2em', 200: '1.8em', 100: '1em', 85: '0.8em', 50: '0.6em', 20: '2.2em', '4.5': '1.2em', 7: '2.2em' };
 
 	for (const [size, style] of Object.entries(styles)) {
-		assert.match(bbcodeToHtml(`[size=${size}]x[/size]`), new RegExp(`font-size:${style.replace('.', '\\.')}"`), size);
+		assert.match(bbcodeToHtml(`[size=${size}]x[/size]`), new RegExp(`font-size:${style.replace('.', '\\.')}" data-kunena-size="[1-7]"`), size);
 	}
+
+	// The editor keeps a size only when the attribute has one of its own sizes too.
+	assert.equal(roundTrip('[size=150]x[/size]'), '[size=4]x[/size]');
+	assert.equal(roundTrip('[size=20]x[/size]'), '[size=7]x[/size]');
 });
 
 test('a mail link with a subject stays a link, a telephone number is text', () => {

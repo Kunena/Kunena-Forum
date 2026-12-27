@@ -27,7 +27,10 @@ export const SIZES = { 1: '0.6em', 2: '0.8em', 3: '1em', 4: '1.2em', 5: '1.4em',
 /** The sizes of old forums ([size=150]) as the forum shows them (BBCodeTextTrait::DoSize()). */
 const OLD_SIZES = { 200: 6, 150: 4, 100: 3, 85: 2, 50: 1 };
 
-/** A size as one of SIZES, as the layout of the forum takes it: the editor dropped any other number, and the text was normal after an edit. */
+/**
+ * A size as one of SIZES, as the layout of the forum takes it: the editor drops any other number, also in the attribute with the size, and
+ * the text was normal after an edit.
+ */
 function knownSize(size) {
 	const number = Math.floor(OLD_SIZES[size] ?? size);
 
@@ -282,7 +285,7 @@ function inlineHtml(nodes, options) {
 			html += `<span style="color:${escapeHtml(mainParam(node.param))}">${inner()}</span>`;
 		} else if (node.tag === 'size') {
 			const size = mainParam(node.param);
-			html += `<span style="font-size:${escapeHtml(SIZES[knownSize(size)] ?? size)}" data-kunena-size="${escapeHtml(size)}">${inner()}</span>`;
+			html += `<span style="font-size:${escapeHtml(SIZES[knownSize(size)] ?? size)}" data-kunena-size="${escapeHtml(knownSize(size))}">${inner()}</span>`;
 		} else if (node.tag === 'url') {
 			html += linkHtml(node, options);
 		} else if (node.tag === 'email') {

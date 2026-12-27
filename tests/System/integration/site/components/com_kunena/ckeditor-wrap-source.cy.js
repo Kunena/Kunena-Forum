@@ -139,6 +139,9 @@ describe('Kunena CKEditor: the tag buttons keep the content, and the source view
   it('keeps the largest size', () => {
     editor().invoke('setData', '[size=7]large[/size]');
     cy.editor_data().should('eq', '[size=7]large[/size]');
+    // The sizes of an old forum, as they are shown.
+    editor().invoke('setData', '[size=150]a[/size] [size=20]b[/size]');
+    cy.editor_data().should('eq', '[size=4]a[/size] [size=7]b[/size]');
   });
 
   it('writes the size of a resized image', () => {

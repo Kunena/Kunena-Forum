@@ -20,7 +20,6 @@ use Exception;
 use InvalidArgumentException;
 use Joomla\CMS\Access\Access;
 use Joomla\CMS\Application\CMSApplicationInterface;
-use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Date\Date;
 use Joomla\CMS\Factory;
 use Joomla\CMS\HTML\HTMLHelper;
@@ -937,8 +936,7 @@ class KunenaUser
             }
 
             if ($rels == 'rel="canonical"') {
-                $componentParams = ComponentHelper::getParams('com_config');
-                $robots          = $componentParams->get('robots');
+                $robots = Factory::getApplication()->get('robots');
 
                 if ($robots == 'noindex, follow' || $robots == 'noindex, nofollow') {
                     $rels = 'rel="nofollow"';

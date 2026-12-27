@@ -16,7 +16,6 @@ namespace Kunena\Forum\Site\Controller\Message\Listing\Recent;
 \defined('_JEXEC') or die();
 
 use Exception;
-use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Date\Date;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
@@ -376,10 +375,9 @@ class MessageListingRecentDisplay extends ListDisplay
         $user  = KunenaUserHelper::get($this->state->get('user'));
 
         // The name as text: the title and the description of the page are escaped by Joomla (it had &amp; for a &).
-        $headerText      = $this->headerText . ' ' . Text::_('COM_KUNENA_FROM') . ' ' . $user->getName('', false) . ($total > 1 && $page > 1 ? " - " . Text::_('COM_KUNENA_PAGES') . " {$page}" : '');
-        $menu_item       = $this->app->getMenu()->getActive();
-        $componentParams = ComponentHelper::getParams('com_config');
-        $robots          = $componentParams->get('robots');
+        $headerText = $this->headerText . ' ' . Text::_('COM_KUNENA_FROM') . ' ' . $user->getName('', false) . ($total > 1 && $page > 1 ? " - " . Text::_('COM_KUNENA_PAGES') . " {$page}" : '');
+        $menu_item  = $this->app->getMenu()->getActive();
+        $robots     = $this->app->get('robots');
 
         if ($robots == 'noindex, follow') {
             $this->setMetaData('robots', 'noindex, follow');

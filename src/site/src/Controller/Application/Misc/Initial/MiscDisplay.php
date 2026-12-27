@@ -16,7 +16,6 @@ namespace Kunena\Forum\Site\Controller\Application\Misc\Initial;
 \defined('_JEXEC') or die();
 
 use Exception;
-use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Uri\Uri;
 use Kunena\Forum\Libraries\Controller\Application\Display;
 use Kunena\Forum\Libraries\Html\KunenaParser;
@@ -58,8 +57,7 @@ class MiscDisplay extends Display
     {
         $menu_item = $this->app->getMenu()->getActive();
 
-        $componentParams = ComponentHelper::getParams('com_config');
-        $robots          = $componentParams->get('robots');
+        $robots = $this->app->get('robots');
 
         if ($robots == 'noindex, follow') {
             $this->setMetaData('robots', 'noindex, follow');

@@ -16,7 +16,6 @@ namespace Kunena\Forum\Site\Controller\Statistics\General;
 \defined('_JEXEC') or die();
 
 use Exception;
-use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Language\Text;
 use Kunena\Forum\Libraries\Controller\KunenaControllerDisplay;
 use Kunena\Forum\Libraries\Exception\KunenaExceptionAuthorise;
@@ -146,9 +145,8 @@ class StatisticsGeneralDisplay extends KunenaControllerDisplay
      */
     protected function prepareDocument()
     {
-        $menu_item       = $this->app->getMenu()->getActive();
-        $componentParams = ComponentHelper::getParams('com_config');
-        $robots          = $componentParams->get('robots');
+        $menu_item = $this->app->getMenu()->getActive();
+        $robots    = $this->app->get('robots');
 
         if ($robots == 'noindex, follow') {
             $this->setMetaData('robots', 'noindex, follow');

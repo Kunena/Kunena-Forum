@@ -190,7 +190,7 @@ class TopicListingRecentDisplay extends ListDisplay
         }
 
         // Filters of the filter bar.
-        $this->applyFilters($finder);
+        $this->applyFilters($finder, false, \in_array($this->state->get('list.mode'), ['unapproved', 'deleted'], true));
 
         $categories = KunenaCategoryHelper::getCategories($categoryIds, $reverse, $authorise);
 

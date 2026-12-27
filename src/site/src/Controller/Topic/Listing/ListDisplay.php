@@ -112,15 +112,19 @@ abstract class ListDisplay extends KunenaControllerDisplay
      *
      * @param   KunenaTopicFinder  $finder    The finder of the list.
      * @param   boolean            $category  True if the list does not filter on the category itself.
+     * @param   boolean            $work      True for a list of the work of the moderators (approve, restore, topics without an answer).
      *
      * @return  void
      *
      * @since   Kunena 8.0
      */
-    protected function applyFilters(KunenaTopicFinder $finder, bool $category = false): void
+    protected function applyFilters(KunenaTopicFinder $finder, bool $category = false, bool $work = false): void
     {
-        // The topics of the users whom the logged in user ignores are left out.
-        $finder->filterOutAuthors(KunenaUserIgnore::getIgnored(KunenaUserHelper::getMyself()->userid));
+        // The topics of the users whom the logged in user ignores are left out, but not of the work of a moderator: a topic which waits for
+        // his approval was in no list of topics, and the one of the posts had it.
+        if (!$work) {
+            $finder->filterOutAuthors(KunenaUserIgnore::getIgnored(KunenaUserHelper::getMyself()->userid));
+        }
 
         // On a multilingual site the topics are of the language of the page (and of all languages) unless another language, or all
         // languages, was chosen.

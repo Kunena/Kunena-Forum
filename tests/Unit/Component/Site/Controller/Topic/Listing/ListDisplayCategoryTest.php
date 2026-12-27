@@ -27,4 +27,18 @@ class ListDisplayCategoryTest extends UnitTestCase
 
         $this->assertLessThan(strpos($code, "params->get('ajaxTopicList'"), strpos($code, 'filterByCategories(KunenaCategoryHelper::getCategories([$catid]'));
     }
+
+    /**
+     * A moderator who ignores a member did not see the topics of that member in the lists of his work: those which wait for approval, the
+     * deleted ones and the topics without an answer. (The lists need a whole site: their code is read.)
+     */
+    public function testTheWorkOfAModeratorHasTheTopicsOfWhomHeIgnores(): void
+    {
+        $folder = 'src/site/src/Controller/Topic/Listing/';
+
+        $this->assertMatchesRegularExpression('/if \(!\$work\) \{\s+\$finder->filterOutAuthors\(/', Files::read($folder . 'ListDisplay.php'));
+        $this->assertStringContainsString("applyFilters(\$finder, false, \in_array(\$this->state->get('list.mode'), ['unapproved', 'deleted'], true));", Files::read($folder . 'Recent/TopicListingRecentDisplay.php'));
+        $this->assertStringContainsString('applyFilters($finder, false, true);', Files::read($folder . 'Moderator/TopicListingModeratorDisplay.php'));
+        $this->assertStringContainsString('applyFilters($finder);', Files::read($folder . 'User/TopicListingUserDisplay.php'));
+    }
 }

@@ -140,7 +140,7 @@ class TopicListingModeratorDisplay extends ListDisplay
         $finder = new KunenaTopicFinder();
 
         // Filters of the filter bar.
-        $this->applyFilters($finder);
+        $this->applyFilters($finder, false, true);
 
         $finder
             ->filterByCategories($categories)

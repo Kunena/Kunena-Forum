@@ -146,7 +146,8 @@ $tmpParams      = KunenaFactory::getTemplate()->params;
                         </div>
                         <?php endif; ?>
 
-                        <?php if ($this->me->isModerator()) : ?>
+                        <?php // The moderators of one category too: the page is for them as well, but they had no link to it. ?>
+                        <?php if ($this->me->isModeratorAnywhere()) : ?>
                         <div id="modlog">
                             <a href="<?php echo KunenaRoute::_('index.php?option=com_kunena&view=topic&layout=modlog'); ?>" class="btn btn-link">
                                 <?php echo KunenaIcons::shield(); ?>

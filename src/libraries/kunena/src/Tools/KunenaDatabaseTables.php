@@ -99,7 +99,7 @@ class KunenaDatabaseTables
      * @param   string    $operation  A key of OPERATIONS.
      * @param   string[]  $names      The tables.
      *
-     * @return  array<string, string>  By table, the message of the database.
+     * @return  array<string, array{ok: bool, message: string}>  By table, whether it was done and the message of the database.
      *
      * @since   Kunena 8.0
      */
@@ -117,9 +117,12 @@ class KunenaDatabaseTables
                 $rows = (array) $db->setQuery(self::OPERATIONS[$operation] . ' ' . $db->quoteName($name))->loadAssocList();
                 $last = end($rows) ?: [];
 
-                $results[$name] = (string) ($last['Msg_text'] ?? 'OK');
+                // The database tells a failure in a row of the type "error"; the last row only says "Operation failed".
+                $errors = array_filter($rows, static fn ($row) => strcasecmp((string) ($row['Msg_type'] ?? ''), 'error') === 0);
+
+                $results[$name] = ['ok' => !$errors, 'message' => (string) ((reset($errors) ?: $last)['Msg_text'] ?? 'OK')];
             } catch (Throwable $e) {
-                $results[$name] = $e->getMessage();
+                $results[$name] = ['ok' => false, 'message' => $e->getMessage()];
             }
         }
 

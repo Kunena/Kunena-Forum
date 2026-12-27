@@ -830,11 +830,16 @@ trait ToolsRepairTrait
             return;
         }
 
-        $this->app->enqueueMessage(Text::plural('COM_KUNENA_TOOLS_TABLES_N_' . strtoupper($operation), \count($results)), 'success');
+        // Not the tables which the database refused: they were counted as done.
+        $done = \count(array_filter(array_column($results, 'ok')));
 
-        foreach ($results as $table => $message) {
-            if (!\in_array(strtolower($message), ['ok', 'table is already up to date'], true)) {
-                $this->app->enqueueMessage($this->escapeText($table . ': ' . $message), 'info');
+        if ($done) {
+            $this->app->enqueueMessage(Text::plural('COM_KUNENA_TOOLS_TABLES_N_' . strtoupper($operation), $done), 'success');
+        }
+
+        foreach ($results as $table => ['ok' => $ok, 'message' => $message]) {
+            if (!$ok || !\in_array(strtolower($message), ['ok', 'table is already up to date'], true)) {
+                $this->app->enqueueMessage($this->escapeText($table . ': ' . $message), $ok ? 'info' : 'error');
             }
         }
     }

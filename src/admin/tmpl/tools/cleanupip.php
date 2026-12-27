@@ -26,6 +26,8 @@ use Kunena\Forum\Libraries\Version\KunenaVersion;
             <form action="<?php echo KunenaRoute::_('administrator/index.php?option=com_kunena&view=tools') ?>"
                   method="post" id="adminForm"
                   name="adminForm">
+                <?php // Enter in the field sent the form without the task of the toolbar: the list of the tools opened, and nothing was done. ?>
+                <button type="submit" disabled hidden></button>
                 <input type="hidden" name="task" value="cleanupip"/>
                 <?php echo HTMLHelper::_('form.token'); ?>
 

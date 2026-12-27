@@ -408,6 +408,20 @@ test('poll: options without a title keep the dialog open, the poll of the topic 
 	assert.deepEqual(poll(page).slice(0, 1), [['poll_title', 'New']]);
 });
 
+test('poll: options which were removed stay away when the dialog is opened again, and no end is an empty date', async () => {
+	const page = await start('', { html: `<input id="ckeditor_dialog_polltitle" value="Old"><input id="ckeditor_dialog_polltimetolive" value="1000-01-01 00:00:00">
+		<input class="ckeditor_dialog_polloption" name="polloption71" value="A">` });
+
+	page.editor.button('polls').fire('execute');
+	assert.equal(page.dialog.field('Vote until').value, '');
+	page.find('.kunena-poll-options input[type="checkbox"]').checked = true;
+	page.find('.btn-outline-danger').click();
+	page.dialog.ok();
+	assert.deepEqual(poll(page), [['poll_title', 'Old'], ['poll_time_to_live', '']]);
+	page.editor.button('polls').fire('execute');
+	assert.equal(page.all('.kunena-poll-option').length, 0);
+});
+
 test('poll: a dialog which is closed changes nothing', async () => {
 	const page = await start();
 

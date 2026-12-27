@@ -142,10 +142,15 @@ export function openPollDialog() {
 	title.value = valueOf('#poll_options input[name="poll_title"]') ?? valueOf('#ckeditor_dialog_polltitle') ?? '';
 	lifespan.value = String(valueOf('#poll_options input[name="poll_time_to_live"]') ?? valueOf('#ckeditor_dialog_polltimetolive') ?? '').slice(0, 10);
 
-	const kept = document.querySelectorAll('#poll_options input[name^="polloptionsID"]');
+	// The end of a poll which has none.
+	if (lifespan.value === '1000-01-01') {
+		lifespan.value = '';
+	}
 
-	if (kept.length) {
-		kept.forEach((input) => {
+	// This dialog was used before when the title is in the form: all options may have been removed in it, and those of the topic came
+	// back when it was opened again.
+	if (document.querySelector('#poll_options input[name="poll_title"]')) {
+		document.querySelectorAll('#poll_options input[name^="polloptionsID"]').forEach((input) => {
 			const match = /\[(new)?(\d+)\]$/.exec(input.name);
 
 			if (match) {

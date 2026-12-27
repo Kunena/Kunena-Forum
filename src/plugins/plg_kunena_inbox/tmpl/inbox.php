@@ -185,7 +185,7 @@ $e = static fn (string $text): string => htmlspecialchars($text, ENT_QUOTES, 'UT
     var el = function (role) { return root.querySelector('[data-role="' + role + '"]'); };
     var panes = el('panes');
     var lang = document.documentElement.lang || undefined;
-    var state = {filter: 'all', start: 0, selected: {}, reply: 0, open: 0};
+    var state = {filter: 'all', start: 0, selected: {}, reply: 0, open: 0, opening: 0, thread: 0, drafts: {}};
 
     // The text is also put in attributes (the link of a message, data-url): the quotes are escaped too, or a quote in the text ends the
     // attribute and what follows is an attribute of the attacker.
@@ -346,6 +346,12 @@ $e = static fn (string $text): string => htmlspecialchars($text, ENT_QUOTES, 'UT
         var pane = view === 'list' ? 'placeholder' : view;
 
         panes.dataset.view = view;
+
+        // A conversation which is still loading does not come over the new message or the list.
+        if (view !== 'thread') {
+            state.opening += 1;
+        }
+
         ['placeholder', 'compose', 'thread'].forEach(function (role) {
             var box = el(role);
             box.classList.toggle('d-none', role !== pane);
@@ -478,8 +484,15 @@ $e = static fn (string $text): string => htmlspecialchars($text, ENT_QUOTES, 'UT
     }
 
     function openItem(id, type, url) {
+        // The answer of the last click only: a late one replaced the conversation which was opened after it, with the text typed in it.
+        var opening = state.opening += 1;
+
         call('view', {id: id}).then(function (data) {
             badge(data.unread);
+
+            if (opening !== state.opening) {
+                return;
+            }
 
             // An entry opened by its number only (the link of a live notice): its kind and its link are those of the answer.
             type = type || data.items[0].type;
@@ -511,6 +524,14 @@ $e = static fn (string $text): string => htmlspecialchars($text, ENT_QUOTES, 'UT
             var otherAvatar = other ? other.avatar : first.to_avatar;
             var attach = root.dataset.attach === '1';
 
+            // The answer which is not sent yet comes back with its conversation: it was gone when another one was opened.
+            var typed = el('replybody');
+
+            if (typed && state.thread) {
+                state.drafts[state.thread] = typed.value;
+            }
+
+            state.thread = first.id;
             state.reply = last.id;
             state.open = id;
             box.innerHTML = '<div class="kinbox-head">'
@@ -531,6 +552,7 @@ $e = static fn (string $text): string => htmlspecialchars($text, ENT_QUOTES, 'UT
                 + '</div>'
                 + '<div class="kinbox-replynote"><span class="kinbox-pickedfiles" data-role="picked"></span></div>'
                 + '</div>';
+            el('replybody').value = state.drafts[first.id] || '';
             show('thread');
             markActive();
 
@@ -608,12 +630,23 @@ $e = static fn (string $text): string => htmlspecialchars($text, ENT_QUOTES, 'UT
     }
 
     function sendReply(button) {
+        var thread = state.thread;
+
         send({reply: state.reply, body: el('replybody').value, subject: ''}, el('replyfiles'), button).then(function (ok) {
             if (ok) {
                 notice('');
-                // The text is sent: it stayed, to be sent again, until the conversation was loaded.
-                el('replybody').value = '';
-                openItem(state.reply, 'message', '');
+                delete state.drafts[thread];
+
+                // The text is sent: it stayed, to be sent again, until the conversation was loaded. Not the one of another conversation, which
+                // was opened while it was sent.
+                if (state.thread === thread) {
+                    el('replybody').value = '';
+
+                    if (panes.dataset.view === 'thread') {
+                        openItem(state.reply, 'message', '');
+                    }
+                }
+
                 load(false);
             }
         });

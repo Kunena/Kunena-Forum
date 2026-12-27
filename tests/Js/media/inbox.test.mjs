@@ -61,9 +61,9 @@ test('a new entry leaves the list alone while messages are ticked', () => {
 test('a reply is sent once, however often the keys are pressed', async () => {
 	const answers = [];
 	const fields = { replybody: { value: 'Hello' }, replyfiles: null };
-	const names = ['call', 'notice', 'fail', 'el', 'state', 'openItem', 'load'];
+	const names = ['call', 'notice', 'fail', 'el', 'state', 'openItem', 'load', 'panes'];
 	const sendReply = new Function(...names, `${source('send')}\n${source('sendReply')}\nreturn sendReply;`)(
-		() => new Promise((done) => { answers.push(done); }), () => {}, () => {}, (name) => fields[name], { reply: 1 }, () => {}, () => {},
+		() => new Promise((done) => { answers.push(done); }), () => {}, () => {}, (name) => fields[name], { reply: 1, drafts: {} }, () => {}, () => {}, { dataset: {} },
 	);
 	const button = { disabled: false };
 
@@ -131,10 +131,72 @@ test('the messages of an opened conversation are all read in the list', async ()
 	const root = { dataset: {}, querySelector: (selector) => ({ classList: { remove: () => unread.delete(selector.match(/data-id="(\d+)"/)[1]) } }) };
 	const names = ['call', 'badge', 'root', 'el', 'state', 'esc', 'S', 'I', 'avatar', 'message', 'format', 'show', 'markActive', 'fail'];
 	const openItem = new Function(...names, `${source('openItem')}\nreturn openItem;`)(
-		async () => ({ unread: 0, items: [{ id: 4, type: 'message' }, { id: 5, type: 'message' }] }), () => {}, root, () => ({}), {}, String, {}, {}, () => '', () => '', () => '', () => {}, () => {}, (error) => { throw error; },
+		async () => ({ unread: 0, items: [{ id: 4, type: 'message' }, { id: 5, type: 'message' }] }), () => {}, root, () => ({}), { opening: 0, drafts: {} }, String, {}, {}, () => '', () => '', () => '', () => {}, () => {}, (error) => { throw error; },
 	);
 
 	openItem(5, 'message', '');
 	await new Promise((done) => { setTimeout(done, 5); });
 	assert.deepEqual([...unread], ['6']);
+});
+
+/** The inbox with two conversations (their number is the one of their only message); the answers come when the test gives them. */
+const conversations = () => {
+	const state = { reply: 0, open: 0, opening: 0, thread: 0, drafts: {} };
+	const fields = {};
+	const waiting = [];
+	const panes = { dataset: {} };
+	const later = (id) => ({ then: (done) => { waiting.push([id, done]); return { catch: () => {} }; } });
+	const thread = {};
+
+	Object.defineProperty(thread, 'innerHTML', { set: () => { fields.replybody = { value: '' }; } });
+
+	const names = ['state', 'el', 'call', 'send', 'panes', 'root', 'S', 'I', 'show', 'badge', 'markActive', 'notice', 'load', 'fail', 'esc', 'format', 'avatar', 'message'];
+	const none = () => '';
+	const made = new Function(...names, `${source('openItem')}\n${source('sendReply')}\nreturn { openItem, sendReply };`)(
+		state, (name) => (name === 'thread' ? thread : name === 'messages' ? {} : fields[name] ?? null), (task, data) => later(data.id), () => later('sent'), panes,
+		{ querySelector: () => null, dataset: {} }, {}, {}, (view) => { panes.dataset.view = view; }, none, none, none, none, none, none, none, none, none,
+	);
+	const answer = (id) => {
+		const index = waiting.findIndex((entry) => entry[0] === id);
+		const [[, done]] = waiting.splice(index, 1);
+
+		done(id === 'sent' ? true : { unread: 0, items: [{ id, type: 'message', from: 'Anna', from_id: 5 }] });
+	};
+
+	return { ...made, answer, fields, state, waiting };
+};
+
+test('a late answer does not replace the conversation which was opened after it', () => {
+	const inbox = conversations();
+
+	inbox.openItem(1, 'message', '');
+	inbox.openItem(2, 'message', '');
+	inbox.answer(2);
+	inbox.fields.replybody.value = 'For the second';
+	inbox.answer(1);
+	assert.deepEqual([inbox.state.open, inbox.fields.replybody.value], [2, 'For the second']);
+});
+
+test('the answer which is typed stays with its conversation, also while the one of another is sent', () => {
+	const inbox = conversations();
+
+	inbox.openItem(1, 'message', '');
+	inbox.answer(1);
+	inbox.fields.replybody.value = 'For the first';
+	inbox.openItem(2, 'message', '');
+	inbox.answer(2);
+	assert.equal(inbox.fields.replybody.value, '');
+	inbox.fields.replybody.value = 'For the second';
+	inbox.openItem(1, 'message', '');
+	inbox.answer(1);
+	assert.equal(inbox.fields.replybody.value, 'For the first');
+
+	inbox.sendReply(null);
+	inbox.openItem(2, 'message', '');
+	inbox.answer(2);
+	inbox.answer('sent');
+	assert.deepEqual([inbox.fields.replybody.value, inbox.waiting.length], ['For the second', 0]);
+	inbox.openItem(1, 'message', '');
+	inbox.answer(1);
+	assert.equal(inbox.fields.replybody.value, '');
 });

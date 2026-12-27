@@ -415,6 +415,12 @@ class KunenaAttachment extends KunenaDatabaseObject
      */
     protected function authoriseOwn(KunenaUser $user)
     {
+        // The upload of a guest which waits for its message is his in the session which made it, as when it goes into his message: he could
+        // not remove it from the form, and a file which he put into the text was listed under the post a second time.
+        if (!$user->exists() && $this->id && !$this->userid && !$this->mesid && \in_array((int) $this->id, KunenaPendingAttachment::guestUploads(), true)) {
+            return;
+        }
+
         // Checks if KunenaAttachment is users own or user is moderator in the category (or global)
         if (($this->userid != $user->userid && !$user->isModerator($this->getMessage()->getCategory())) || !$user->exists() || $user->isBanned()) {
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_ATTACHMENT_NO_ACCESS'), 403);

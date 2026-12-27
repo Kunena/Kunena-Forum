@@ -15,7 +15,10 @@ namespace Kunena\Tests\Unit\Libraries\Kunena\Attachment;
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Session\Session;
+use Kunena\Forum\Libraries\Attachment\KunenaAttachment;
 use Kunena\Forum\Libraries\Attachment\KunenaPendingAttachment;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
+use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -86,6 +89,52 @@ class KunenaPendingAttachmentGuestTest extends UnitTestCase
         KunenaPendingAttachment::rememberGuestUpload(0);
 
         $this->assertSame([10, 12], KunenaPendingAttachment::guestUploads());
+    }
+
+    /**
+     * "Remove File" and "Insert" of the form ask the right to delete the file: a guest had none for his own upload.
+     */
+    public function testAGuestMayRemoveTheWaitingUploadsOfHisSessionOnly(): void
+    {
+        $session = $this->createStub(Session::class);
+        $session->method('get')->willReturn([10, 11, 12]);
+        $app = $this->createStub(CMSApplication::class);
+        $app->method('getSession')->willReturn($session);
+        Factory::$application = $app;
+
+        $guest = $this->createStub(KunenaUser::class);
+        $guest->method('exists')->willReturn(false);
+        $guest->userid = 0;
+
+        $may = static function (int $id, int $uploader, int $message) use ($guest): bool {
+            $attachment = self::bare(KunenaAttachment::class, ['id' => $id, 'userid' => $uploader, 'mesid' => $message]);
+
+            // A file of a message has its category to ask.
+            if ($message) {
+                $attachment = new class () extends KunenaAttachment {
+                    public function __construct()
+                    {
+                    }
+
+                    public function getMessage(): KunenaMessage
+                    {
+                        return new class () extends KunenaMessage {
+                            public function __construct()
+                            {
+                            }
+                        };
+                    }
+                };
+                [$attachment->id, $attachment->userid, $attachment->mesid] = [$id, $uploader, $message];
+            }
+
+            return self::invoke($attachment, 'authoriseOwn', $guest) === null;
+        };
+
+        $this->assertTrue($may(10, 0, 0));
+        // Of another guest, and one of his own which is in a message now.
+        $this->assertFalse($may(13, 0, 0));
+        $this->assertFalse($may(11, 0, 5));
     }
 
     public function testTheUploadAndTheMessageUseTheSession(): void

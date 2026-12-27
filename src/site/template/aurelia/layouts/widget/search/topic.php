@@ -34,6 +34,8 @@ $childforums = (int) (!isset($this->childforums) || $this->childforums);
         <?php if (isset($this->id)) :
             ?>
             <input type="hidden" name="ids[]" value="<?php echo $this->id; ?>" />
+            <?php // All the posts of the topic: with the default period (a year) a word which is on the page was not found in an old topic. ?>
+            <input type="hidden" name="searchdate" value="all" />
         <?php endif; ?>
         <?php echo HTMLHelper::_('form.token'); ?>
         <div class="input-group">

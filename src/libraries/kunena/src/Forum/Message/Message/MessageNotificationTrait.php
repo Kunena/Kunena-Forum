@@ -918,7 +918,9 @@ trait MessageNotificationTrait
             $old      = $versions ? (string) end($versions)->message : (string) $this->message;
         }
 
-        return $this->sendMentionNotifications($old);
+        // As a new message only at its first approval: nobody gets the e-mail of a message which was published before, so a subscriber whom
+        // the edit mentions was left out for an e-mail which did not come.
+        return $this->sendMentionNotifications($old, !$publishedBefore);
     }
 
     /**

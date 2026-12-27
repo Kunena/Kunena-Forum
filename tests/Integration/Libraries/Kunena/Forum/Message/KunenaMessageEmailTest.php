@@ -776,4 +776,19 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
         $this->assertSame(1, (int) $this->fetchAll('SELECT COUNT(*) AS n FROM #__kunena_notifications_mailsqueue')[0]['n']);
         $this->assertSame([], $this->mails);
     }
+
+    /**
+     * The approval of an edited message sends no notification of the message: a subscriber whom the edit mentions was left out all the same,
+     * for the e-mail which did not come.
+     */
+    public function testTheApprovalOfAnEditedMessageTellsASubscriberWhomTheEditAdded(): void
+    {
+        $this->seed('Hello ' . $this->mention());
+        $this->subscribers([self::MENTIONED]);
+        $this->insertRow('#__kunena_messages_history', ['message_id' => self::REPLY, 'edited_by' => self::AUTHOR, 'edited_time' => 1200, 'subject' => 'Topic', 'message' => 'Hello']);
+
+        KunenaMessageHelper::get(self::REPLY, true)->sendApprovalMentionNotifications(true);
+
+        $this->assertSame(['anna@forum.example'], array_column($this->mails, 0));
+    }
 }

@@ -335,6 +335,13 @@ class KunenaUserCleanup
         }
 
         if ($options['account'] !== self::ACCOUNT_KEEP) {
+            // Who never opened the forum has no profile, and a user without one cannot be banned.
+            $user = KunenaUserHelper::get($userid);
+
+            if (!$user->exists()) {
+                $user->save();
+            }
+
             $ban = KunenaBan::getInstanceByUserid($userid, true);
 
             if (!$ban->id || !$ban->isEnabled()) {
@@ -343,7 +350,15 @@ class KunenaUserCleanup
                 $ban->blocked = 1;
             }
 
-            if ($ban->save()) {
+            // The ban tells by an exception that it is refused (Joomla does not save the account). That was an error page, after the posts
+            // were deleted, and nothing told how many.
+            try {
+                $saved = $ban->save();
+            } catch (Throwable) {
+                $saved = false;
+            }
+
+            if ($saved) {
                 $done['account'] = $options['account'];
                 KunenaUserHelper::recountBanned();
 

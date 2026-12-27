@@ -440,7 +440,10 @@ $e = static fn (string $text): string => htmlspecialchars($text, ENT_QUOTES, 'UT
             }
 
             var list = el('list');
-            var rows = data.items.map(row).join('');
+            // A message which came in the meantime moved the others one place: the last one of the list was shown again.
+            var rows = data.items.filter(function (item) {
+                return !append || !list.querySelector('.kinbox-row[data-id="' + Number(item.id) + '"]');
+            }).map(row).join('');
 
             if (!append) {
                 list.innerHTML = rows ? '<ul class="kinbox-rows">' + rows + '</ul>' : '<div class="kinbox-empty">' + esc(S.empty) + '</div>';

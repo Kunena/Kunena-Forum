@@ -119,7 +119,8 @@ $firstPage->delVar('limitstart');
             ->setLayout('topic'); ?>
     </div>
 
-    <?php if ($view != 'user') : ?>
+    <?php // Only a list with a period ("Topics need attention" has none, and showed the button alone). ?>
+    <?php if ($view != 'user' && isset($this->state)) : ?>
         <div class="agora-list-time" id="<?php echo $ids['time']; ?>">
             <form action="<?php echo $this->escape($firstPage->toString()); ?>"
                   id="<?php echo $ids['timeselect']; ?>" name="timeselect"

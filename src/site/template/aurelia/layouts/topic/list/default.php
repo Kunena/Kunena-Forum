@@ -64,6 +64,11 @@ $ids = [
     'sel'        => $this->uniqueId('sel'),
 ];
 
+
+// Another period is a new list, which begins with its first page: the address of a later page has the start in it.
+$firstPage = clone Uri::getInstance();
+$firstPage->delVar('start');
+$firstPage->delVar('limitstart');
 ?>
 <div class="row">
     <div class="col-md-12">        
@@ -88,7 +93,7 @@ $ids = [
 
         <?php if ($view != 'user') : ?>
             <div class="float-end" id="<?php echo $ids['time']; ?>">
-                <form action="<?php echo $this->escape(Uri::getInstance()->toString()); ?>"
+                <form action="<?php echo $this->escape($firstPage->toString()); ?>"
                       id="<?php echo $ids['timeselect']; ?>" name="timeselect"
                       method="post" target="_self" class="form-inline d-none d-sm-block">
                     <div class="d-flex gap-2 align-items-center">

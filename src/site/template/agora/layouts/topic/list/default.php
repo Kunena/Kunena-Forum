@@ -76,6 +76,11 @@ $ids = [
     'sel'         => $this->uniqueId('sel'),
 ];
 
+
+// Another period is a new list, which begins with its first page: the address of a later page has the start in it.
+$firstPage = clone Uri::getInstance();
+$firstPage->delVar('start');
+$firstPage->delVar('limitstart');
 ?>
 <header class="agora-list-head">
     <div class="agora-list-title">
@@ -116,7 +121,7 @@ $ids = [
 
     <?php if ($view != 'user') : ?>
         <div class="agora-list-time" id="<?php echo $ids['time']; ?>">
-            <form action="<?php echo $this->escape(Uri::getInstance()->toString()); ?>"
+            <form action="<?php echo $this->escape($firstPage->toString()); ?>"
                   id="<?php echo $ids['timeselect']; ?>" name="timeselect"
                   method="post" target="_self">
                 <?php // A change of the period does not load the page by itself: its button does (the rule of the time filters). ?>

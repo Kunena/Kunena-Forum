@@ -172,6 +172,12 @@ class InboxAttachments
                 throw new RuntimeException(Text::sprintf('PLG_KUNENA_INBOX_ERROR_FILE_TYPE', $name));
             }
         }
+
+        // The folder too, before the message is sent: a server which cannot write there gave an error after that, so the sender sent
+        // the message again and the receiver had it twice, without its files.
+        if (!is_writable(self::folder())) {
+            throw new RuntimeException(Text::sprintf('PLG_KUNENA_INBOX_ERROR_FILE_UPLOAD', basename($uploads[array_key_first($uploads)]['name'])));
+        }
     }
 
     /**

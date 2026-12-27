@@ -365,4 +365,22 @@ class KunenaParserStripBBCodeTest extends UnitTestCase
 
         $this->assertSame($expected, trim(preg_replace('/\s+/', ' ', KunenaParser::stripBBCode($text, 0, false))));
     }
+
+    /**
+     * With the plugin of Joomla which hides e-mail addresses an excerpt has none, and only they go: a link with an "@" and the text next to
+     * an address went too.
+     */
+    public function testOnlyTheAddressesAreTakenOut(): void
+    {
+        $this->replace(PluginHelper::class, 'plugins', [(object) ['type' => 'content', 'name' => 'emailcloak', 'params' => '{}', 'id' => 1]]);
+
+        $texts = [
+            'Mail jan.jansen+forum@example.org now'         => 'Mail now',
+            'Ask her(ann@example.org),then wait.'           => 'Ask her( ),then wait.',
+            'Read https://medium.test/@ann/a-post.html now' => 'Read https://medium.test/@ann/a-post.html now',
+            '[b]ann@example.co.uk[/b] end'                  => 'end',
+        ];
+
+        $this->assertSame(array_values($texts), array_map(static fn (string $text): string => (string) KunenaParser::stripBBCode($text, 0, false), array_keys($texts)));
+    }
 }

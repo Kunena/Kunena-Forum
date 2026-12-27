@@ -232,7 +232,7 @@ class KunenaBBCodeLinksTest extends UnitTestCase
             'a table and its cells'         => ["[table][tr][td]{$ip}[/td][/tr][/table]", [$ip]],
             'size, colour and font'         => ["[size=3][color=red][font=Arial]{$ip}[/font][/color][/size]", [$ip]],
             'after a tableau'               => ["[tableau]x[/tableau] $ip", [$ip]],
-            'after a tableau which is open' => ["[tableau]x $ip [url =203.0.113.5]y[/url]", ['http://203.0.113.5']],
+            'after a tableau which is open' => ["[tableau]x $ip [url =203.0.113.5]y[/url]", [$ip, 'http://203.0.113.5']],
 
             // No link on the page.
             'a block of code'                 => ["[code]$ip/a [url=$ip]x[/url][/code]", []],

@@ -97,11 +97,6 @@ class KunenaBBCodeLinks extends KunenaBBCode
                 $mark = $this->urlMark((string) $default_value, $contents);
                 break;
 
-            case 'tableau':
-                // Its check counted the open tag, as the one of [url].
-                $this->autoLink_disable--;
-                break;
-
             case 'img':
                 $url = $this->UnHTMLEncode(trim(strip_tags($contents)));
 

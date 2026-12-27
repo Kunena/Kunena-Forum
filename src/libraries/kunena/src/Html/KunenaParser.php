@@ -634,7 +634,9 @@ abstract class KunenaParser
         $txt = preg_replace('/\[PRIVATE(.*?)\]/s', '', $txt);
 
         if (PluginHelper::isEnabled('content', 'emailcloak')) {
-            $pattern     = "/[^@\s]*@[^@\s]*\.[^@\s]*/";
+            // The address only: a link with an "@" in it (https://medium.com/@name/post) is none, and what is next to an address ("(a@b.nl),")
+            // stays.
+            $pattern     = '~https?://[^\s\[\]<>"]+(*SKIP)(*FAIL)|[\w.+\x80-\xff-]++@[\w\x80-\xff-]++(?:\.[\w\x80-\xff-]++)++~';
             $replacement = ' ';
             $txt         = preg_replace($pattern, $replacement, $txt);
         }

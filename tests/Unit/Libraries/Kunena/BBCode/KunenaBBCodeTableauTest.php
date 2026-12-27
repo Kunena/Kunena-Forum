@@ -164,4 +164,16 @@ class KunenaBBCodeTableauTest extends UnitTestCase
         $this->assertStringContainsString('self::tableauNames(', $m[1]);
         $this->assertStringNotContainsString('preg_match(', $m[1], 'One place reads the address.');
     }
+
+    /**
+     * A [tableau] without its end tag is text: the parser checks the tag and gives no output, and no address behind it became a link.
+     */
+    public function testAnOpenTagDoesNotTurnTheLinksOff(): void
+    {
+        $bbcode  = (object) ['autoLink_disable' => 0];
+        $library = self::bare(KunenaBBCodeLibrary::class);
+
+        $this->assertTrue($library->doTableau($bbcode, BBCode::BBCODE_CHECK, 'tableau', '', [], ''));
+        $this->assertSame(0, $bbcode->autoLink_disable);
+    }
 }

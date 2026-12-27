@@ -12,12 +12,18 @@
 
 namespace Kunena\Tests\Unit\Libraries\Kunena\BBCode;
 
+use Joomla\CMS\Application\CMSApplication;
+use Joomla\CMS\Document\HtmlDocument;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Language;
+use Kunena\Forum\Libraries\BBCode\KunenaBBCode;
 use Kunena\Forum\Libraries\BBCode\KunenaBBCodeLibrary;
+use Kunena\Forum\Libraries\Config\KunenaConfig;
+use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use Nbbc\BBCode;
+use ReflectionProperty;
 
 /**
  * The error of a [map] without a place and of an [ebay] with a wrong item id is the output of the tag, in the post. It was printed
@@ -76,5 +82,43 @@ class KunenaBBCodeErrorOutputTest extends UnitTestCase
 
         $this->assertStringContainsString("return '<b>' . Text::_('COM_KUNENA_LIB_BBCODE_EBAY_ERROR_WRONG_ITEM_ID') . '</b>';", $source);
         $this->assertStringNotContainsString("echo '<b>' . Text::_('COM_KUNENA_LIB_BBCODE_EBAY_ERROR_WRONG_ITEM_ID')", $source);
+    }
+
+    /**
+     * An e-mail has no scripts: a map is a link in it, not an empty box.
+     */
+    public function testAMapInAnEmailIsALink(): void
+    {
+        $application = $this->createStub(CMSApplication::class);
+        $application->method('getDocument')->willReturn($this->createStub(HtmlDocument::class));
+        $saved                = Factory::$application;
+        Factory::$application = $application;
+
+        $template = $this->createStub(KunenaTemplate::class);
+        $template->method('isHmvc')->willReturn(false);
+        $instances = new ReflectionProperty(KunenaTemplate::class, '_instances');
+        $config    = new ReflectionProperty(KunenaConfig::class, 'instance');
+        $before    = [$instances->getValue(), $config->getValue()];
+        $settings  = self::bare(KunenaConfig::class, ['config' => ['template' => 'aurelia', 'mapProvider' => 'osm']]);
+
+        $instances->setValue(null, ['aurelia' => $template]);
+        $config->setValue(null, $settings);
+
+        $bbcode = $this->createStub(KunenaBBCode::class);
+        $bbcode->method('UnHTMLEncode')->willReturnArgument(0);
+        $bbcode->parent  = (object) [];
+        $bbcode->context = 'subscription';
+
+        try {
+            $html = (string) self::bare(KunenaBBCodeLibrary::class)->DoMap($bbcode, BBCode::BBCODE_OUTPUT, 'map', null, [], 'Eindhoven');
+        } catch (\Throwable $error) {
+            $html = 'The layout was searched: ' . $error->getMessage();
+        } finally {
+            Factory::$application = $saved;
+            $instances->setValue(null, $before[0]);
+            $config->setValue(null, $before[1]);
+        }
+
+        $this->assertMatchesRegularExpression('~^<a href="https://[^"]+Eindhoven[^"]*"[^>]*>Eindhoven</a>$~', $html);
     }
 }

@@ -161,8 +161,8 @@ trait BBCodeMediaTrait
 
         $document = Factory::getApplication()->getDocument();
 
-        // Display only link in activity streams etc..
-        if (!empty($bbcode->parent->forceMinimal) || !($document instanceof HtmlDocument) || (KunenaFactory::getTemplate()->isHmvc() && !$this->templateParams->get('Map'))) {
+        // Display only link in activity streams, e-mails etc..
+        if (!empty($bbcode->parent->forceMinimal) || !empty($bbcode->context) || !($document instanceof HtmlDocument) || (KunenaFactory::getTemplate()->isHmvc() && !$this->templateParams->get('Map'))) {
             $url = KunenaMap::linkUrl($bbcode->UnHTMLEncode($content));
 
             return '<a href="' . $url . '" rel="nofollow noopener noreferrer" target="_blank">' . $content . '</a>';

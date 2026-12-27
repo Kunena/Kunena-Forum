@@ -382,12 +382,8 @@ trait BBCodeTextTrait
     public function doTableau($bbcode, $action, $name, $default, $params, $content)
     {
         if ($action == BBCode::BBCODE_CHECK) {
-            $bbcode->autoLink_disable++;
-
             return true;
         }
-
-        $bbcode->autoLink_disable--;
 
         if (!$content) {
             return '';

@@ -71,6 +71,7 @@ if ($me->canDoCaptcha() && KunenaConfig::getInstance()->quickReply) {
                 <form action="<?php echo KunenaRoute::_('index.php?option=com_kunena&view=topic'); ?>" method="post" enctype="multipart/form-data" name="postform" id="postform-<?php echo $message->id; ?>" class="form-horizontal" data-kunena-submit-once>
                     <input type="hidden" name="task" value="post" />
                     <input type="hidden" name="parentid" value="<?php echo $message->displayField('id'); ?>" />
+                    <input type="hidden" name="quickreply" value="1" />
                     <input type="hidden" name="catid" value="<?php echo $category->displayField('id'); ?>" />
                     <?php if (!$config->allowChangeSubject || $me->isModerator($category)) : ?>
                         <input type="hidden" name="subject" value="<?php echo $this->escape($this->message->subject); ?>" />
@@ -168,6 +169,7 @@ if ($me->canDoCaptcha() && KunenaConfig::getInstance()->quickReply) {
                 <form action="<?php echo KunenaRoute::_('index.php?option=com_kunena&view=topic'); ?>" method="post" enctype="multipart/form-data" name="postform" id="postform-<?php echo $message->id; ?>" class="form-horizontal" data-kunena-submit-once>
                     <input type="hidden" name="task" value="post" />
                     <input type="hidden" name="parentid" value="<?php echo $message->displayField('id'); ?>" />
+                    <input type="hidden" name="quickreply" value="1" />
                     <input type="hidden" name="catid" value="<?php echo $category->displayField('id'); ?>" />
                     <?php if (!$config->allowChangeSubject || $me->isModerator($category)) : ?>
                         <input type="hidden" name="subject" value="<?php echo $this->escape($this->message->subject); ?>" />

@@ -150,6 +150,36 @@ class TopicController extends KunenaController
     }
 
     /**
+     * The form of the reply for a quick reply which is refused, empty for the page the user came from.
+     *
+     * @var     string
+     * @since   Kunena 8.0
+     */
+    private string $refusedReplyUrl = '';
+
+    /**
+     * Back to the page the user came from, a refused quick reply to the form of the reply.
+     *
+     * @param   string|null  $default  The address without a page to go back to.
+     * @param   string|null  $anchor   The anchor.
+     *
+     * @return  void
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    protected function setRedirectBack($default = null, $anchor = null): void
+    {
+        if ($this->refusedReplyUrl !== '') {
+            $this->setRedirect($this->refusedReplyUrl);
+
+            return;
+        }
+
+        parent::setRedirectBack($default, $anchor);
+    }
+
+    /**
      * @return  void
      *
      * @throws  Exception
@@ -209,6 +239,14 @@ class TopicController extends KunenaController
         // With the topic of the post (0 for a new topic): the form of another topic does not take them (a quick reply refused by the
         // flood protection filled the next reply form, also of another topic, with its text, its subject and its private part).
         $this->app->setUserState('com_kunena.postfields', $fields + ['_topic' => $this->id ? (int) KunenaMessageHelper::get($this->id)->thread : 0, 'files' => $this->postedFiles()] + $this->postedTopicFields());
+
+        // A refused quick reply opens the form of the reply, which shows those fields: the box of the topic page came back empty.
+        if ($this->id && $this->app->getInput()->post->getInt('quickreply', 0)) {
+            $parent                = KunenaMessageHelper::get($this->id);
+            $this->refusedReplyUrl = $parent->exists() && $parent->isAuthorised('reply')
+                ? KunenaRoute::_("index.php?option=com_kunena&view=topic&layout=reply&catid={$parent->catid}&id={$parent->thread}&mesid={$parent->id}", false)
+                : '';
+        }
 
         // A scheduled reply: the date is read in the time zone of the user (as the dates are shown to him), and is in the future.
         $scheduledTime = 0;

@@ -411,3 +411,12 @@ test('the poll button says why a poll cannot be changed', () => {
 	assert.equal(page.byId('button').classList.contains('disabled'), true);
 	assert.equal(open({ html: '<a class="sceditor-button-poll" id="button"></a>' }).byId('button').classList.contains('disabled'), true);
 });
+
+test('the video dialog has no fields which do nothing', () => {
+	const page = open();
+	let dialog;
+
+	page.commands.video._dropDown({ _: (text) => text, createDropDown: (caller, name, content) => { dialog = content; } }, null);
+
+	assert.deepEqual([...dialog.querySelectorAll('select, input')].map((field) => field.id).filter(Boolean), ['videotype', 'videourl']);
+});

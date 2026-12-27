@@ -533,18 +533,6 @@
 					'<label for="videourl">' + Joomla.Text._('COM_KUNENA_SCEDITOR_COMMAND_INSERT_VIDEO_URL') + '</label> ' +
 					'<input type="text" id="videourl" placeholder="https://" />' +
 					'</div>' +
-					'<div>' +
-					'<label for="videosize">' + Joomla.Text._('COM_KUNENA_SCEDITOR_COMMAND_INSERT_VIDEO_SIZE') + '</label> ' +
-					'<input type="text" id="videosize" />' +
-					'</div>' +
-					'<div>' +
-					'<label for="videoheight">' + Joomla.Text._('COM_KUNENA_SCEDITOR_COMMAND_INSERT_VIDEO_HEIGHT') + '</label> ' +
-					'<input type="text" id="videoheight" />' +
-					'</div>' +
-					'<div>' +
-					'<label for="videowidth">' + Joomla.Text._('COM_KUNENA_SCEDITOR_COMMAND_INSERT_VIDEO_WIDTH') + '</label> ' +
-					'<input type="text" id="videowidth" />' +
-					'</div>' +
 					'<div><input type="button" class="button" value="' + Joomla.Text._('COM_KUNENA_SCEDITOR_BUTTON_INSERT_LABEL') + '" /></div>' +
 					'</div>'
 				);

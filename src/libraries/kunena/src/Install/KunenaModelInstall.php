@@ -338,7 +338,7 @@ class KunenaModelInstall extends BaseDatabaseModel
             'link'         => $menu['link'],
             'type'         => 'component',
             'published'    => 1,
-            'parentid'     => 1,
+            'parent_id'    => 1,
             'component_id' => $component_id,
             'access'       => $menu['access'],
             'params'       => (string) $params,
@@ -435,6 +435,8 @@ class KunenaModelInstall extends BaseDatabaseModel
             $db    = Factory::getContainer()->get(DatabaseInterface::class);
             $table = new KunenaMenuTable($db);
             $table->load(['menutype' => 'kunenamenu', 'link' => $menuitem['link'], 'language' => $parentLanguage]);
+            // The parent_id, not "parentid", which is no column: Joomla looked for the alias at the top level of the site, and an item
+            // "search" there ended it.
             $data = [
                 'menutype'     => 'kunenamenu',
                 'title'        => $menuitem['name'],
@@ -442,7 +444,7 @@ class KunenaModelInstall extends BaseDatabaseModel
                 'link'         => $menuitem['link'],
                 'type'         => 'component',
                 'published'    => 1,
-                'parentid'     => $parent->id,
+                'parent_id'    => $parent->id,
                 'component_id' => $component_id,
                 'access'       => $menuitem['access'],
                 'params'       => (string) $params,

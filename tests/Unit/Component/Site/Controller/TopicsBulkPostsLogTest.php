@@ -57,7 +57,7 @@ class TopicsBulkPostsLogTest extends UnitTestCase
         $body = self::method('    public function move()');
         $body = substr($body, (int) strpos($body, 'foreach ($messages as $message)'));
 
-        $this->assertStringContainsString('if ($topic->move($target, $message->id) === false) {', $body);
+        $this->assertStringContainsString('if ($topic->move($target, array_keys($posts)) === false) {', $body);
         $this->assertStringContainsString('KunenaLog::LOG_POST_MODERATE,', $body);
         $this->assertStringContainsString("'mesid' => \$message->id", $body);
         $this->assertStringContainsString('$message->getAuthor()', $body);

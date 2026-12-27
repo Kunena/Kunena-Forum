@@ -101,4 +101,17 @@ class TopicPrivatePartTraitTest extends LibraryTestCase
 
         $this->assertSame([], $this->fetchAll('SELECT id FROM #__kunena_private'));
     }
+
+    /**
+     * The form names a private file which was removed before the message was sent: no private part is made of nothing.
+     */
+    public function testARemovedPrivateFileMakesNoPrivatePart(): void
+    {
+        $this->getDBDriver()->setQuery('DELETE FROM #__kunena_private')->execute();
+        $this->getDBDriver()->setQuery('DELETE FROM #__kunena_private_post_map')->execute();
+
+        $this->edit('', '404');
+
+        $this->assertSame([], $this->fetchAll('SELECT id FROM #__kunena_private'));
+    }
 }

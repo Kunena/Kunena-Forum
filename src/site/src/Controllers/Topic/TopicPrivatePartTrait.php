@@ -100,6 +100,13 @@ trait TopicPrivatePartTrait
 
         $attachIds          = isset($attachIds[0]) && $attachIds[0] !== '' ? explode(',', $attachIds[0]) : [];
         $attachIds          = $this->ownPrivateAttachments($attachIds, $message);
+
+        // The form still names a private file which was removed again: a private part without a text and without a file was made of it,
+        // and the message told that it has private attachments.
+        if (!trim($body) && !$attachIds) {
+            return;
+        }
+
         $parent             = $message->getParent();
         $author             = $message->getAuthor();
         $pAuthor            = $parent->getAuthor();

@@ -15,6 +15,7 @@ namespace Kunena\Tests\Integration\Component\Site\Controllers;
 use Joomla\CMS\Factory;
 use Joomla\Event\DispatcherInterface;
 use Joomla\Registry\Registry;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Site\Controllers\TopicController;
 use Kunena\Tests\Integration\Component\ControllerTestCase;
@@ -120,5 +121,81 @@ class TopicControllerMeanwhileTest extends ControllerTestCase
         $this->assertSame([self::OTHER_CATEGORY], array_values(array_unique(array_map('intval', $this->column('#__kunena_messages', 'catid')))));
         $posts = array_map('intval', $this->column('#__kunena_categories', 'numPosts'));
         $this->assertSame([0, 2], [$posts[self::CATEGORY], $posts[self::OTHER_CATEGORY]]);
+    }
+
+    /**
+     * Edit the first post; the queries run while the plugins look at it, before it is stored.
+     */
+    private function editWhile(string ...$queries): void
+    {
+        $done = false;
+        Factory::getContainer()->get(DispatcherInterface::class)->addListener('onKunenaBeforeSave', function () use ($queries, &$done): void {
+            $done || array_map($this->sql(...), $queries);
+            $done = true;
+        });
+        $this->runTask('edit', self::AUTHOR, ['catid' => self::CATEGORY, 'id' => 1, 'mesid' => 1, 'subject' => 'Topic', 'message' => 'My edit'], 'post', 'site');
+        $this->assertTrue($done, json_encode($this->messages));
+        $this->assertSame('My edit', $this->fetchAll('SELECT message FROM #__kunena_messages_text WHERE mesid = 1')[0]['message']);
+    }
+
+    /**
+     * The post which a moderator deletes while its author edits it stays deleted.
+     */
+    public function testAnEditDoesNotBringBackADeletedPost(): void
+    {
+        $this->editWhile('UPDATE #__kunena_messages SET hold = 2, deleted_time = 5000 WHERE id = 1', 'UPDATE #__kunena_topics SET hold = 2, locked = 1, posts = 7, hits = 9 WHERE id = 1');
+
+        $this->assertEquals(['hold' => 2, 'deleted_time' => 5000], $this->fetchAll('SELECT hold, deleted_time FROM #__kunena_messages WHERE id = 1')[0]);
+        $this->assertEquals(['hold' => 2, 'locked' => 1, 'posts' => 7, 'hits' => 9], $this->fetchAll('SELECT hold, locked, posts, hits FROM #__kunena_topics WHERE id = 1')[0]);
+    }
+
+    /**
+     * The text of an edit stays when a moderator approves the post, which was loaded before.
+     */
+    public function testTheApprovalOfAPostKeepsTheEditOfItsAuthor(): void
+    {
+        $this->sql('UPDATE #__kunena_messages SET hold = 1 WHERE id = 1');
+        $post = new KunenaMessage(['id' => 1]);
+        $this->assertTrue($post->load(1));
+        $this->sql("UPDATE #__kunena_messages_text SET message = 'Edited' WHERE mesid = 1");
+        $this->sql("UPDATE #__kunena_messages SET modified_time = 6000, subject = 'Edited' WHERE id = 1");
+        $post->hold = 0;
+        $table      = $post->save();
+
+        $this->assertTrue($table);
+        $this->assertEquals(
+            ['hold' => 0, 'modified_time' => 6000, 'subject' => 'Edited', 'message' => 'Edited'],
+            $this->fetchAll('SELECT m.hold, m.modified_time, m.subject, t.message FROM #__kunena_messages AS m INNER JOIN #__kunena_messages_text AS t ON t.mesid = m.id WHERE m.id = 1')[0]
+        );
+    }
+
+    /**
+     * What a moderator or an administrator does with the topic and the category while a reply is sent.
+     */
+    public function testAReplyKeepsTheStatesOfItsTopicAndItsCategory(): void
+    {
+        $this->replyWhile(
+            "UPDATE #__kunena_topics SET answer_id = 1, icon_id = 8, lock_reason = 'Done', hits = 50 WHERE id = 1",
+            "UPDATE #__kunena_categories SET name = 'Renamed', locked = 1, access = 3 WHERE id = " . self::CATEGORY
+        );
+
+        $this->assertEquals(
+            ['answer_id' => 1, 'icon_id' => 8, 'lock_reason' => 'Done', 'hits' => 50, 'posts' => 2],
+            $this->fetchAll('SELECT answer_id, icon_id, lock_reason, hits, posts FROM #__kunena_topics WHERE id = 1')[0]
+        );
+        $this->assertEquals(
+            ['name' => 'Renamed', 'locked' => 1, 'access' => 3, 'numPosts' => 2],
+            $this->fetchAll('SELECT name, locked, access, numPosts FROM #__kunena_categories WHERE id = ' . self::CATEGORY)[0]
+        );
+    }
+
+    /**
+     * The topic which a moderator deletes while a reply is sent stays deleted.
+     */
+    public function testAReplyDoesNotBringBackADeletedTopic(): void
+    {
+        $this->replyWhile('UPDATE #__kunena_topics SET hold = 2 WHERE id = 1', 'UPDATE #__kunena_messages SET hold = 2 WHERE id = 1');
+
+        $this->assertSame(2, (int) $this->column('#__kunena_topics', 'hold')[1]);
     }
 }

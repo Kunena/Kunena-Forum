@@ -365,7 +365,13 @@ class TableKunenaMessages extends KunenaTable
         }
 
         $this->message = $message;
-        $query         = $this->getDatabase()->createQuery();
+
+        // The text did not change.
+        if ($update && \in_array('message', $this->_leftOut, true)) {
+            return true;
+        }
+
+        $query = $this->getDatabase()->createQuery();
 
         if ($update) {
             $query->update($this->getDatabase()->quoteName('#__kunena_messages_text'))

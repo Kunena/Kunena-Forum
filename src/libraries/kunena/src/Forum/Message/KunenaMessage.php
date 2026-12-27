@@ -1412,12 +1412,14 @@ class KunenaMessage extends KunenaDatabaseObject
                 throw new Exception(Text::_('COM_KUNENA_LIB_TABLE_MESSAGES_ERROR_NO_MESSAGE'));
             }
 
+            // The text only: the other columns are saved.
             $table = $this->getTable();
-            $table->bind($this->getTableProperties());
+            $table->bind(['id' => $this->id, 'message' => $this->message]);
             $table->exists(true);
 
             try {
                 $table->store();
+                $this->rememberRow();
             } catch (Exception $e) {
                 throw new Exception($e->getMessage());
             }

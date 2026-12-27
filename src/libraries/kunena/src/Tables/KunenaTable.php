@@ -335,6 +335,28 @@ abstract class KunenaTable extends Table
     }
 
     /**
+     * The columns which the next update of the row does not write.
+     *
+     * @var     string[]
+     * @since   Kunena 8.0
+     */
+    protected array $_leftOut = [];
+
+    /**
+     * Leave columns out of the update of the row: what another request saved in them stays.
+     *
+     * @param   string[]  $columns  The names of the columns.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    public function leaveOut(array $columns): void
+    {
+        $this->_leftOut = $columns;
+    }
+
+    /**
      * Updates a row in a table based on an object's properties.
      *
      * @param   boolean  $nulls  True to update null fields or false to ignore them.
@@ -358,7 +380,7 @@ abstract class KunenaTable extends Table
         // Iterate over the object variables to build the query fields/value pairs.
         foreach (get_object_vars($this) as $k => $v) {
             // Only process scalars that are not internal fields.
-            if (\is_array($v) || \is_object($v) || $k[0] == '_') {
+            if (\is_array($v) || \is_object($v) || $k[0] == '_' || \in_array($k, $this->_leftOut, true)) {
                 continue;
             }
 

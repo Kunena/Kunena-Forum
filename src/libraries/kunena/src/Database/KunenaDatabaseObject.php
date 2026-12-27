@@ -66,6 +66,14 @@ abstract class KunenaDatabaseObject
     protected mixed $_saving = false;
 
     /**
+     * The columns as they were loaded or saved last. A save writes the ones which this request changed.
+     *
+     * @var     array
+     * @since   Kunena 8.0
+     */
+    protected array $_row = [];
+
+    /**
      * Class constructor, overridden in descendant classes.
      *
      * @param   mixed  $properties  Associative array to set the initial properties of the object.
@@ -85,6 +93,7 @@ abstract class KunenaDatabaseObject
         // Load properties from database.
         if (!empty($this->id)) {
             $this->_exists = true;
+            $this->rememberRow();
         } elseif ($properties !== null) {
             // Bind properties provided as parameters.
             $this->bind($properties);
@@ -217,6 +226,7 @@ abstract class KunenaDatabaseObject
 
         if ($exists !== null) {
             $this->_exists = (bool) $exists;
+            $this->rememberRow();
         }
 
         return $return;
@@ -306,6 +316,7 @@ abstract class KunenaDatabaseObject
 
             // Assuming all is well at this point lets bind the data
             $this->setProperties($table->getProperties());
+            $this->rememberRow();
 
             return $this->_exists;
         }
@@ -355,6 +366,12 @@ abstract class KunenaDatabaseObject
             throw new Exception($e->getMessage());
         }
 
+        // Only the columns which this request changed: the whole row took back what another request saved since it was loaded (a post which a
+        // moderator deleted came back with an edit, and the text of an edit was lost when the post was approved).
+        if (!$isNew && $table instanceof KunenaTable) {
+            $table->leaveOut($this->unchanged($table));
+        }
+
         // Store the data, the store() method from Joomla\CMS\Table\Table return only boolean and not exception: a refusal was a save
         // all the same (the object loaded itself again and told the plugins that it was saved).
         try {
@@ -364,6 +381,8 @@ abstract class KunenaDatabaseObject
         } catch (Exception $e) {
             throw new KunenaException($e->getMessage());
         }
+
+        $this->rememberRow();
 
         // If item was created, load the object.
         if ($isNew) {
@@ -385,6 +404,47 @@ abstract class KunenaDatabaseObject
     }
 
     // Internal functions
+
+    /**
+     * Remember the columns as they are in the database now.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    protected function rememberRow(): void
+    {
+        $this->_row = $this->_exists ? $this->getTableProperties() : [];
+    }
+
+    /**
+     * The columns whose value is the one which was loaded.
+     *
+     * @param   object  $table  The table object with the values to save.
+     *
+     * @return  string[]  The names of the columns.
+     *
+     * @since   Kunena 8.0
+     */
+    private function unchanged(object $table): array
+    {
+        $same = [];
+
+        foreach ($this->_row as $column => $value) {
+            $new = $table->$column ?? null;
+
+            if ($column === 'id' || $new === null || !\is_scalar($value) || !\is_scalar($new)) {
+                continue;
+            }
+
+            // The parameters are written in another way than they were read ({"a":1}): the same ones are no change.
+            if ((string) $new === (string) $value || ($column === 'params' && json_decode((string) $new, true) == (json_decode((string) $value, true) ?: []))) {
+                $same[] = $column;
+            }
+        }
+
+        return $same;
+    }
 
     /**
      * Internal save method.

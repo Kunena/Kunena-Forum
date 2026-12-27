@@ -79,7 +79,7 @@ $wa->useScript('multiselect');
                         </tr>
                         <tr>
                             <td>
-                                <?php echo Text::_('COM_KUNENA_EMOTICONS_URL'); ?>
+                                <label for="smiley_url"><?php echo Text::_('COM_KUNENA_EMOTICONS_URL'); ?></label>
                             </td>
                             <td>
                                 <?php echo $this->listSmileys; ?>
@@ -87,13 +87,11 @@ $wa->useScript('multiselect');
                         </tr>
                         <tr>
                             <td>
-                                <?php echo Text::_('COM_KUNENA_EMOTICONS_EMOTICONBAR'); ?>
+                                <label for="ksmiley-bar"><?php echo Text::_('COM_KUNENA_EMOTICONS_EMOTICONBAR'); ?></label>
                             </td>
                             <td>
-                                <label>
-                                    <input type="checkbox" name="smileyEmoticonBar" value="1"
-                                            <?php echo $this->state->get('item.id') && ($this->smileySelected->emoticonbar ?? 0) == 1 ? 'checked="checked"' : ''; ?> />
-                                </label>
+                                <input id="ksmiley-bar" type="checkbox" name="smileyEmoticonBar" value="1"
+                                        <?php echo $this->state->get('item.id') && ($this->smileySelected->emoticonbar ?? 0) == 1 ? 'checked="checked"' : ''; ?> />
                             </td>
                         </tr>
                     </table>

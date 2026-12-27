@@ -79,7 +79,7 @@ $wa->useScript('multiselect');
                         </tr>
                         <tr>
                             <td>
-                                <?php echo Text::_('COM_KUNENA_RANKSIMAGE'); ?>
+                                <label for="rankImage"><?php echo Text::_('COM_KUNENA_RANKSIMAGE'); ?></label>
                             </td>
                             <td>
                                 <?php echo $this->listRanks; ?>
@@ -124,14 +124,12 @@ $wa->useScript('multiselect');
                         </tr>
                         <tr>
                             <td>
-                                <?php echo Text::_('COM_KUNENA_RANKS_SPECIAL'); ?>
+                                <label for="krank-special"><?php echo Text::_('COM_KUNENA_RANKS_SPECIAL'); ?></label>
                             </td>
                             <td>
-                                <label>
-                                    <input
-                                            type="checkbox" <?php echo isset($this->rankSelected) && $this->rankSelected->rankSpecial ? 'checked="checked"' : '' ?>
-                                            name="rankSpecial" value="1"/>
-                                </label>
+                                <input id="krank-special"
+                                       type="checkbox" <?php echo isset($this->rankSelected) && $this->rankSelected->rankSpecial ? 'checked="checked"' : '' ?>
+                                       name="rankSpecial" value="1"/>
                             </td>
                         </tr>
                     </table>

@@ -35,10 +35,8 @@ use Kunena\Forum\Libraries\Version\KunenaVersion;
                         <table class="table table-bordered table-striped">
                             <tr>
                                 <td>
-                                    <p><?php echo Text::_('COM_KUNENA_A_PURGE_ENTER_RE_STATEMENTS'); ?></p>
-                                    <label>
-                                        <input type="text" name="reString" value=""/>
-                                    </label>
+                                    <p><label for="reString"><?php echo Text::_('COM_KUNENA_A_PURGE_ENTER_RE_STATEMENTS'); ?></label></p>
+                                    <input type="text" id="reString" name="reString" value=""/>
                                 </td>
                             </tr>
                         </table>

@@ -73,7 +73,7 @@ $userId    = $user->id;
                             ?>
                             <tr>
                                 <td class="text-center">
-                                    <label for="cb<?php echo $i; ?>"></label><input type="radio" id="cb<?php echo $i; ?>" name="cid[]" value="<?php echo $this->escape($row->directory); ?>" data-kunena-checked />
+                                    <input type="radio" aria-label="<?php echo $this->escape($row->name); ?>" id="cb<?php echo $i; ?>" name="cid[]" value="<?php echo $this->escape($row->directory); ?>" data-kunena-checked />
                                 </td>
                                 <th>
                                     <?php $img_path = Uri::root(true) . '/components/com_kunena/template/' . $row->directory . '/assets/images/template_thumbnail.png'; ?>

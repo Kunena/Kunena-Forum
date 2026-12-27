@@ -18,7 +18,7 @@ use Joomla\CMS\Language\Text;
 ?>
 <div class="p-3">
     <div class="row">
-        <p><?php echo Text::_('COM_KUNENA_BATCH_USERS_TIP'); ?></p>
+        <p><label for="catidmodslist"><?php echo Text::_('COM_KUNENA_BATCH_USERS_TIP'); ?></label></p>
         <div class="mb-3">
             <div>
                 <?php echo $this->modCatList; ?>
@@ -30,7 +30,7 @@ use Joomla\CMS\Language\Text;
     <button type="button" class="btn btn-danger ms-auto" data-bs-dismiss="modal">
         <?php echo Text::_('JCANCEL'); ?>
     </button>
-    <button type="submit" id='batch-submit-button-id' class="btn btn-success" data-kunena-task="users.batchmoderators">
+    <button type="submit" class="btn btn-success" data-kunena-task="users.batchmoderators">
         <?php echo Text::_('JSUBMIT'); ?>
     </button>
 </div>

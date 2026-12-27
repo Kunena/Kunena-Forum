@@ -38,11 +38,13 @@
 		<field
 			name="operation"
 			type="kunenaoperationlist"
+			label="COM_KUNENA_FILTER_SELECT_OPERATION"
 			default=""
 			class="js-select-submit-on-change" />
 		<field
 			name="user"
 			type="sql"
+			label="COM_KUNENA_FILTER_SELECT_USER"
 			sql_select="a.user_id, u.id, u.name"
 			sql_from="#__kunena_logs AS a"
 			sql_join="#__users AS u ON a.user_id = u.id"
@@ -58,6 +60,7 @@
 		<field
 			name="category"
 			type="sql"
+			label="COM_KUNENA_FILTER_SELECT_CATEGORY"
 			sql_select="a.category_id, c.id, c.name"
 			sql_from="#__kunena_logs AS a"
 			sql_join="#__kunena_categories AS c ON a.category_id = c.id"
@@ -73,6 +76,7 @@
 		<field
 			name="topic"
 			type="sql"
+			label="COM_KUNENA_FILTER_SELECT_TOPIC"
 			sql_select="a.topic_id, t.id, t.subject"
 			sql_from="#__kunena_logs AS a"
 			sql_join="#__kunena_topics AS t ON a.topic_id = t.id"
@@ -88,6 +92,7 @@
 		<field
 			name="target_user"
 			type="sql"
+			label="COM_KUNENA_FILTER_SELECT_TARGETUSER"
 			sql_select="a.target_user, u.id, u.name"
 			sql_from="#__kunena_logs AS a"
 			sql_join="#__users AS u ON a.target_user = u.id"

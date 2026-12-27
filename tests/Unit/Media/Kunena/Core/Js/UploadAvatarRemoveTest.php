@@ -28,4 +28,15 @@ class UploadAvatarRemoveTest extends UnitTestCase
 
         $this->assertMatchesRegularExpression("/if \(result\.success === true\) \{\n\s*context\.append\(removeButton\(userId\(\), file\.name\)\);\n\s*\}/", $script);
     }
+
+    /**
+     * A new avatar keeps the name of the file (avatar42.jpg): without the time of the upload in its address the tab of the profile showed the
+     * old picture from the memory of the browser. (The task ends the request: its code is read.)
+     */
+    public function testTheAddressOfTheAvatarChangesWithTheUpload(): void
+    {
+        $code = Files::read('src/site/src/Controllers/UserController.php');
+
+        $this->assertStringContainsString("\$avatar->path = Uri::root() . 'media/kunena/avatars/' . \$kuser->avatar . (\$kuser->timestamp ? '?' . (int) \$kuser->timestamp : '');", $code);
+    }
 }

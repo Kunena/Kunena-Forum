@@ -2043,7 +2043,8 @@ class UserController extends KunenaController
         // gone since Kunena 6.4).
         if (!empty($kuser->avatar) && is_file(KPATH_MEDIA . '/avatars/' . $kuser->avatar)) {
             $avatar->name = $kuser->avatar;
-            $avatar->path = Uri::root() . 'media/kunena/avatars/' . $kuser->avatar;
+            // With the time of the upload, as everywhere else: a new avatar has the name of the old one, and the browser showed the old picture.
+            $avatar->path = Uri::root() . 'media/kunena/avatars/' . $kuser->avatar . ($kuser->timestamp ? '?' . (int) $kuser->timestamp : '');
         }
 
         header('Content-type: application/json');

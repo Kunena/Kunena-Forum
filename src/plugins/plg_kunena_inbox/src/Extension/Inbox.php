@@ -299,6 +299,14 @@ class Inbox extends CMSPlugin implements SubscriberInterface, DatabaseAwareInter
             throw new RuntimeException(Text::_('PLG_KUNENA_INBOX_ERROR_LOGIN'), 403);
         }
 
+        // PHP drops all of a request which is larger than its limit (post_max_size), so the task was missing and the answer was the list: the
+        // form took that for sent and emptied the message, which nobody got.
+        if ($input->getMethod() === 'POST' && !$_POST) {
+            KunenaFactory::loadLanguage('com_kunena', 'site');
+
+            throw new RuntimeException(Text::_('COM_KUNENA_UPLOAD_ERROR_SIZE'), 400);
+        }
+
         $userid = (int) $me->userid;
         $task   = $input->getCmd('task', 'list');
 

@@ -76,6 +76,17 @@ test('a reply is sent once, however often the keys are pressed', async () => {
 	assert.equal(fields.replybody.value, '');
 });
 
+test('a message is sent only when the answer says so: another answer leaves the text', async () => {
+	const errors = [];
+	const send = (answer) => new Function('call', 'notice', 'fail', 'S', 'FormData', `${source('send')}\nreturn send;`)(
+		() => Promise.resolve(answer), () => {}, (error) => errors.push(error.message), { error: 'Wrong' }, FormData,
+	)({ body: 'Hello' }, null, null);
+
+	assert.equal(await send({ total: 0, items: [], unread: 0 }), false);
+	assert.deepEqual(errors, ['Wrong']);
+	assert.equal(await send({ message: 'Sent' }), true);
+});
+
 test('only the answer to the last request fills the list', async () => {
 	const answers = [];
 	const state = { filter: 'message', start: 0 };

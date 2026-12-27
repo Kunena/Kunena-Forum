@@ -560,6 +560,11 @@ $e = static fn (string $text): string => htmlspecialchars($text, ENT_QUOTES, 'UT
         }
 
         return call('send', form, true).then(function (result) {
+            // Only the answer to a sent message has this text: the message stays in the form without it.
+            if (!result || !result.message) {
+                throw new Error(S.error);
+            }
+
             notice(result.message, 'success');
             return true;
         }).catch(function (error) { fail(error); return false; }).then(function (ok) {

@@ -47,6 +47,13 @@ class KunenaFindReplace
     public const BATCH = 300;
 
     /**
+     * So many messages are read at a time to find the text.
+     *
+     * @since   Kunena 8.0
+     */
+    private const int SLICE = 1000;
+
+    /**
      * At most this many matches are shown.
      *
      * @since   Kunena 8.0
@@ -226,7 +233,7 @@ class KunenaFindReplace
             [$text, $count]     = self::replace((string) $row['message'], $options['search'], $options['replace'], $options['case']);
             [$subject, $count2] = $options['subjects'] ? self::replace((string) $row['subject'], $options['search'], $options['replace'], $options['case']) : [(string) $row['subject'], 0];
 
-            if ($count + $count2 === 0) {
+            if ($text === (string) $row['message'] && $subject === (string) $row['subject']) {
                 continue;
             }
 
@@ -343,6 +350,7 @@ class KunenaFindReplace
 
         // Each condition whole, joined with OR: a condition glued after another (":like1" . '...') is no SQL to PhpStorm.
         $match = [$db->quoteName('t.message') . ' LIKE :like1'];
+        $after = (int) $options['after'];
 
         if ($options['subjects']) {
             $match[] = $db->quoteName('m.subject') . ' LIKE :like2';
@@ -355,7 +363,7 @@ class KunenaFindReplace
             ->where('(' . implode(' OR ', $match) . ')')
             ->where($db->quoteName('m.id') . ' > :after')
             ->bind(':like1', $like)
-            ->bind(':after', $options['after'], ParameterType::INTEGER)
+            ->bind(':after', $after, ParameterType::INTEGER)
             ->order($db->quoteName('m.id'));
 
         if ($options['subjects']) {
@@ -364,14 +372,23 @@ class KunenaFindReplace
 
         $ids = [];
 
-        foreach ((array) $db->setQuery($query)->loadAssocList() as $row) {
-            [, $count]  = self::replace((string) $row['message'], $options['search'], $options['replace'], $options['case']);
-            [, $count2] = $options['subjects'] ? self::replace((string) $row['subject'], $options['search'], $options['replace'], $options['case']) : [null, 0];
+        // A part at a time: the texts of all matches at once (a common word on a big forum) needed more memory than PHP has.
+        do {
+            $rows = (array) $db->setQuery($query, 0, self::SLICE)->loadAssocList();
 
-            if ($count + $count2 > 0) {
-                $ids[] = (int) $row['id'];
+            foreach ($rows as $row) {
+                $after = (int) $row['id'];
+
+                // Only a message which changes: without the case "kunena" by "Kunena" also matches the posts which are right already, and
+                // those were marked as edited by the administrator.
+                if (
+                    self::replace((string) $row['message'], $options['search'], $options['replace'], $options['case'])[0] !== (string) $row['message']
+                    || ($options['subjects'] && self::replace((string) $row['subject'], $options['search'], $options['replace'], $options['case'])[0] !== (string) $row['subject'])
+                ) {
+                    $ids[] = $after;
+                }
             }
-        }
+        } while (\count($rows) === self::SLICE);
 
         return $ids;
     }

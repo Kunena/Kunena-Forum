@@ -198,6 +198,33 @@ class KunenaFindReplaceAfterTest extends IntegrationTestCase implements DBTestIn
     }
 
     /**
+     * "example" by "Example" without the case: a post which has "Example" already was marked as edited by the administrator, with no other
+     * text, and counted as changed.
+     */
+    public function testAMessageWhichIsRightAlreadyIsNotEdited(): void
+    {
+        DBTestHelper::markDirty('#__kunena_messages_history');
+        $this->getDBDriver()->setQuery("UPDATE #__kunena_messages_text SET message = 'See www.Example.com for it' WHERE mesid = 5")->execute();
+        $options = ['search' => 'example', 'replace' => 'Example'];
+
+        $this->assertSame([9], array_column(KunenaFindReplace::findOnSite(KunenaFindReplace::options($options))['items'], 'id'));
+        $this->assertSame(1, $this->apply($options)['changed']);
+        $this->assertSame([5 => 0, 9 => 1], array_column(array_map(static fn ($row) => array_map('intval', $row), $this->fetchAll('SELECT id, modified_by FROM #__kunena_messages ORDER BY id')), 'modified_by', 'id'));
+    }
+
+    /**
+     * The messages are read 1000 at a time, and all of them are found.
+     */
+    public function testTheMessagesAfterTheFirstThousandAreFound(): void
+    {
+        $ids = range(101, 1105);
+        $this->insertRows('#__kunena_messages', array_map(static fn ($id) => ['id' => $id, 'parent' => 0, 'thread' => $id, 'catid' => 2, 'subject' => 'Links', 'time' => 1000], $ids));
+        $this->insertRows('#__kunena_messages_text', array_map(static fn ($id) => ['mesid' => $id, 'message' => 'example.com'], $ids));
+
+        $this->assertSame(1007, KunenaFindReplace::findOnSite(KunenaFindReplace::options(['search' => 'example.com', 'replace' => 'example.org']))['total']);
+    }
+
+    /**
      * Run the tool, with a bare configuration of the forum (the message reads it).
      */
     private function apply(array $options): array

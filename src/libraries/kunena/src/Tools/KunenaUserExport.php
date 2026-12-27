@@ -167,7 +167,10 @@ class KunenaUserExport
             }
         }
 
-        $zip->close();
+        // The ZIP is written here: with a full disk an empty or broken file was sent as the data of the user, without a word.
+        if (!@$zip->close()) {
+            throw new RuntimeException('COM_KUNENA_TOOLS_EXPORT_ERROR_ZIP');
+        }
 
         return ['items' => array_sum(array_map('count', $data)), 'files' => $files];
     }

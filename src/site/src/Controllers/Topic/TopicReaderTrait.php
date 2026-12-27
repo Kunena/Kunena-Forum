@@ -749,12 +749,14 @@ trait TopicReaderTrait
         $mailWanted = !empty($this->config->reportMail);
         $canMail    = $mailWanted && $this->config->sendEmails && $this->config->email && MailHelper::isEmailAddress($this->config->email);
 
-        // The moderators who have the report in the inbox and do not want the e-mail: it reached them. The reporter was told that it
-        // could not be sent (and it was not logged) when they did not want it, or when no e-mail could be sent.
-        $inboxed = $noMail !== [];
+        // The moderators have the report in the inbox: it reached them. The reporter was told that it could not be sent (and it was not
+        // logged) when they did not want the e-mail, or when no e-mail is sent. (The inbox gives no notification to the reporter himself.)
+        $inboxed = $noMail !== [] || (array_diff($moderatorIds, [(int) $this->me->userid]) && KunenaPrivate::getInstance()->keepsNotifications());
 
         if (!$handled && !$canMail && !$inboxed) {
-            $this->app->enqueueMessage(Text::_(!$this->config->sendEmails ? 'COM_KUNENA_EMAIL_DISABLED' : 'COM_KUNENA_EMAIL_INVALID'), 'warning');
+            // Without the option to mail the reports the address of the forum is not the reason.
+            $reasonKey = !$this->config->sendEmails ? 'COM_KUNENA_EMAIL_DISABLED' : 'COM_KUNENA_EMAIL_INVALID';
+            $this->app->enqueueMessage(Text::_($mailWanted ? $reasonKey : 'COM_KUNENA_REPORT_NOT_SEND'), 'warning');
             $this->setRedirectBack();
 
             return;

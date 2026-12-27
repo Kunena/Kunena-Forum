@@ -34,7 +34,7 @@ class TopicReportInboxTest extends UnitTestCase
     {
         $body = self::report();
 
-        $this->assertStringContainsString('$inboxed = $noMail !== [];', $body);
+        $this->assertStringContainsString('$inboxed = $noMail !== [] || (', $body);
         $this->assertStringContainsString('if (!$handled && !$canMail && !$inboxed) {', $body);
         $this->assertStringContainsString('if ($handled || $mailSent || $inboxed) {', $body);
     }

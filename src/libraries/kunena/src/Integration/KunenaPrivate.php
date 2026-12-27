@@ -152,6 +152,18 @@ class KunenaPrivate
     }
 
     /**
+     * Does the integration keep the notifications which it gets with notify() for the users (an inbox)?
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    public function keepsNotifications(): bool
+    {
+        return false;
+    }
+
+    /**
      * Show the icon of the link for private
      *
      * @param   integer  $userid  userid

@@ -15,6 +15,7 @@ namespace Kunena\Tests\Integration\Component\Site\Controllers\Topic;
 use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Cache\Controller\OutputController;
 use Joomla\CMS\Factory;
+use Kunena\Forum\Libraries\Integration\KunenaPrivate;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Site\Controllers\TopicController;
 use Kunena\Tests\Integration\Component\ControllerTestCase;
@@ -125,5 +126,33 @@ class TopicReaderTraitTest extends ControllerTestCase
 
         $this->assertSame(['mesid' => self::TOPIC, 'id' => self::TOPIC, 'reason' => 'Spam', 'text' => 'Look <here>'], $this->userState['com_kunena.reportfields'] ?? null);
         $this->assertStringContainsString('layout=report', (string) $this->redirect);
+    }
+
+    /**
+     * The moderators have the report in their inbox and want the e-mails too, which the forum does not send for reports: the reporter
+     * was told that the address of the forum is wrong. Without an inbox nobody gets it, and he is told so.
+     */
+    public function testAReportInTheInboxOfTheModeratorsIsSent(): void
+    {
+        $this->setting(['reportMsg' => 1, 'userReport' => 1, 'floodProtection' => 0, 'reportMail' => 0, 'sendEmails' => 1, 'logModeration' => 0]);
+        $this->insertRow('#__kunena_messages', ['id' => self::TOPIC, 'thread' => self::TOPIC, 'catid' => self::CATEGORY, 'userid' => self::OTHER, 'name' => 'x', 'subject' => 'Topic 1', 'hold' => 0, 'time' => 1000]);
+        $this->insertRow('#__kunena_messages_text', ['mesid' => self::TOPIC, 'message' => 'Text']);
+        $this->insertRow('#__kunena_user_categories', ['user_id' => self::OTHER, 'category_id' => self::CATEGORY, 'role' => 1]);
+        $this->replace(KunenaTemplate::class, '_instances', ['agora' => $this->createStub(KunenaTemplate::class)]);
+
+        foreach ([[true, 'COM_KUNENA_REPORT_SUCCESS', 'success'], [false, 'COM_KUNENA_REPORT_NOT_SEND', 'warning']] as [$inbox, $key, $type]) {
+            $this->replace(KunenaPrivate::class, 'instance', new class ($inbox) extends KunenaPrivate {
+                public function __construct(private readonly bool $inbox)
+                {
+                }
+
+                public function keepsNotifications(): bool
+                {
+                    return $this->inbox;
+                }
+            });
+            $this->runTask('report', self::READER, ['id' => self::TOPIC, 'mesid' => self::TOPIC, 'catid' => self::CATEGORY, 'reason' => 'Spam', 'text' => 'Look'], 'post', 'site');
+            $this->assertOnlyMessage($key, $type);
+        }
     }
 }

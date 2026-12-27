@@ -127,4 +127,14 @@ class KunenaPrivateInbox extends KunenaPrivate
                 || (\in_array($type, ['mention', 'thanks'], true) && InboxHelper::isBlocked($userid, $author))
         ));
     }
+
+    /**
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    public function keepsNotifications(): bool
+    {
+        return (bool) $this->params->get('notifications', 1);
+    }
 }

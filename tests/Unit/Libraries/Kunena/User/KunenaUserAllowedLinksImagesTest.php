@@ -40,8 +40,8 @@ class KunenaUserAllowedLinksImagesTest extends UnitTestCase
     {
         $this->requireJoomla();
 
-        $user = $this->createPartialMock(KunenaUser::class, ['isModerator', 'isAdmin']);
-        $user->expects($this->once())->method('isModerator')->willReturn(false);
+        $user = $this->createPartialMock(KunenaUser::class, ['isModeratorAnywhere', 'isAdmin']);
+        $user->expects($this->once())->method('isModeratorAnywhere')->willReturn(false);
         $user->expects($this->once())->method('isAdmin')->willReturn(false);
         $user->posts = $posts;
         (new ReflectionProperty(KunenaUser::class, '_config'))->setValue(

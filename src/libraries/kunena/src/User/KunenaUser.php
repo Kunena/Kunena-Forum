@@ -581,7 +581,8 @@ class KunenaUser
             return true;
         }
 
-        if ($this->exists() && !$this->isModerator() && $this->_config->captcha >= 0) {
+        // Not for a moderator of one category either: isModerator() without a category is true for the global moderators only.
+        if ($this->exists() && !$this->isModeratorAnywhere() && $this->_config->captcha >= 0) {
             if ($this->_config->captchaPostLimit > 0 && $this->posts < $this->_config->captchaPostLimit) {
                 return true;
             }
@@ -621,7 +622,8 @@ class KunenaUser
      */
     public function checkUserAllowedLinksImages()
     {
-        if ($this->isModerator() || $this->isAdmin()) {
+        // Also a moderator of one category: isModerator() without a category is true for the global moderators only.
+        if ($this->isModeratorAnywhere() || $this->isAdmin()) {
             return true;
         }
 

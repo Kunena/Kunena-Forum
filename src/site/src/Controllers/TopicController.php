@@ -687,7 +687,13 @@ class TopicController extends KunenaController
 
         if ($pollAllowed) {
             try {
-                $topic->tryAuthorise('poll.create');
+                // The new topic which a member posts anonymously has no owner: he may not change it afterwards, but the poll belongs to this
+                // form. It was refused, and lost.
+                if ($isNew && $this->me->userid && $fields['anonymous'] && $category->allowAnonymous) {
+                    $category->tryAuthorise('topic.poll.create');
+                } else {
+                    $topic->tryAuthorise('poll.create');
+                }
             } catch (Exception $e) {
                 $this->app->enqueueMessage($e->getMessage(), 'error');
                 $pollAllowed = false;

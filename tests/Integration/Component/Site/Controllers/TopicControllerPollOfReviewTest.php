@@ -84,6 +84,18 @@ class TopicControllerPollOfReviewTest extends ControllerTestCase
         $this->assertSame(['Which?'], $this->edit('allowAnonymous = 1', ['anonymous' => 1]), json_encode($this->messages));
     }
 
+    public function testAnAnonymousNewTopicHasItsPoll(): void
+    {
+        $this->user(self::AUTHOR);
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_categories SET allowPolls = 1, allowAnonymous = 1 WHERE id = ' . self::CATEGORY)->execute();
+        $this->runTask('post', self::AUTHOR, ['catid' => self::CATEGORY, 'subject' => 'Topic', 'message' => 'A text', 'anonymous' => 1, 'poll_title' => 'Which?', 'polloptionsID' => ['new1' => 'One', 'new2' => 'Two']], 'post', 'site');
+
+        $this->assertSame([['userid' => '0', 'title' => 'Which?']], array_map(
+            static fn (array $row): array => array_map('strval', $row),
+            $this->fetchAll('SELECT m.userid, p.title FROM #__kunena_messages AS m LEFT JOIN #__kunena_topics AS t ON t.id = m.thread LEFT JOIN #__kunena_polls AS p ON p.id = t.poll_id')
+        ), json_encode($this->messages));
+    }
+
     public function testAReplyHasNoPoll(): void
     {
         $this->topic();

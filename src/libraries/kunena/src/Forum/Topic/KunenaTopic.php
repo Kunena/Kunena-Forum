@@ -2276,6 +2276,9 @@ class KunenaTopic extends KunenaDatabaseObject
             // merge, so the merged discussion was in the list of none of its tags.
             KunenaTopicTags::moveTo((int) $this->id, (int) $target->id);
 
+            // And its ratings: they stayed on the shadow, the merged discussion had none of them.
+            $target->rating = KunenaRateHelper::moveTo((int) $this->id, (int) $target->id);
+
             // Add hits into the target topic
             $target->hits += $this->hits;
 

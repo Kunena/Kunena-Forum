@@ -71,6 +71,35 @@ abstract class KunenaRateHelper
     }
 
     /**
+     * The ratings of a topic which is merged go to the topic which has its messages now. Who rated both keeps his rating of that topic.
+     *
+     * @param   int  $from  The topic which is merged.
+     * @param   int  $to    The topic which gets its messages.
+     *
+     * @return  integer  The rating of that topic (the rounded average).
+     *
+     * @since   Kunena 8.0
+     */
+    public static function moveTo(int $from, int $to): int
+    {
+        $db = Factory::getContainer()->get('DatabaseDriver');
+
+        // The key is the topic with the user: the ratings of who rated both stay behind, and are removed.
+        $db->setQuery('UPDATE IGNORE ' . $db->quoteName('#__kunena_rate') . ' SET ' . $db->quoteName('topic_id') . ' = ' . $to
+            . ' WHERE ' . $db->quoteName('topic_id') . ' = ' . $from)->execute();
+        $db->setQuery($db->createQuery()->delete($db->quoteName('#__kunena_rate'))->where($db->quoteName('topic_id') . ' = ' . $from))->execute();
+
+        self::recountTopics([$from, $to]);
+
+        $query = $db->createQuery()
+            ->select($db->quoteName('rating'))
+            ->from($db->quoteName('#__kunena_topics'))
+            ->where($db->quoteName('id') . ' = ' . $to);
+
+        return (int) $db->setQuery($query)->loadResult();
+    }
+
+    /**
      * The rating of the topics again, from their ratings: the rating is stored with the topic (the lists of topics show it) and is
      * written when a user rates, so a removed rating stayed in it. The rounded average (as getSelected()), 0 without any rating.
      *

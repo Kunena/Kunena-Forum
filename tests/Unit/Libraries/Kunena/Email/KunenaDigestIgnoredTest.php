@@ -29,6 +29,6 @@ class KunenaDigestIgnoredTest extends UnitTestCase
         $send = strpos($source, 'public static function send(KunenaUser $user, array $ids): bool');
 
         $this->assertNotFalse($send);
-        $this->assertStringContainsString('if (KunenaUserIgnore::isIgnoring((int) $user->userid, (int) $message->userid)) {', substr($source, $send, 2000));
+        $this->assertStringContainsString('if (KunenaUserIgnore::isIgnoring((int) $user->userid, (int) $message->userid)) {', substr($source, $send, (int) strpos($source, "\n    }\n", $send) - $send));
     }
 }

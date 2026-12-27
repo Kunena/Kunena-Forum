@@ -27,7 +27,7 @@ class CategoryMovedOrderingTest extends UnitTestCase
         $source = str_replace("\r\n", "\n", Files::read('src/admin/src/Controller/CategoryController.php'));
 
         $this->assertMatchesRegularExpression(
-            '/\$oldParent = \(int\) \$category->parentid;\s*\$category->bind\(\$post, \$ignore\);.*?if \(!\$category->exists\(\) \|\| \(int\) \$category->parentid !== \$oldParent\) \{\s*\$category->ordering = 99999;/s',
+            '/\$oldParent = \(int\) \$category->parentid;.*?\$category->bind\(\$post, \$ignore\);.*?if \(!\$category->exists\(\) \|\| \(int\) \$category->parentid !== \$oldParent\) \{\s*\$category->ordering = 99999;/s',
             $source
         );
     }

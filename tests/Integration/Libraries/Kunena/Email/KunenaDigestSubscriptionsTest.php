@@ -182,7 +182,7 @@ class KunenaDigestSubscriptionsTest extends IntegrationTestCase implements DBTes
         $user->method('exists')->willReturn(true);
         [$user->userid, $user->email] = [42, 'daily@forum.example'];
 
-        $this->config(['allowSubscriptions' => 1, 'topicSubscriptions' => 'every', 'categorySubscriptions' => 'post', 'ratingEnabled' => 0]);
+        $this->config(['allowSubscriptions' => 1, 'topicSubscriptions' => 'every', 'categorySubscriptions' => 'post', 'ratingEnabled' => 0, 'readOnly' => 0]);
 
         // The language is asked for when there is something to send: the test ends there.
         $application = Factory::$application;

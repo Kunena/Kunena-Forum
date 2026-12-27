@@ -12,13 +12,19 @@
 
 namespace Kunena\Tests\Integration\Component\Site\Controllers;
 
+use Joomla\CMS\Component\ComponentHelper;
+use Joomla\CMS\Component\ComponentRecord;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Language;
+use Joomla\CMS\Language\LanguageFactoryInterface;
 use Joomla\CMS\Mail\Mail;
 use Joomla\CMS\Mail\MailerFactoryInterface;
 use Joomla\Registry\Registry;
+use Kunena\Forum\Libraries\Email\KunenaMailTemplate;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Site\Controllers\UserController;
 use Kunena\Tests\Integration\Component\ControllerTestCase;
+use ReflectionProperty;
 
 /**
  * "Send a mail to the user when he is banned and unbanned": each mail has a text.
@@ -70,19 +76,34 @@ class UserControllerBanMailTest extends ControllerTestCase
         $factory->method('createMailer')->willReturn($mailer);
         Factory::getContainer()->set(MailerFactoryInterface::class, $factory);
 
+        // The site is in Dutch; the texts show their language.
+        $languages = $this->createStub(LanguageFactoryInterface::class);
+        $languages->method('createLanguage')->willReturnCallback(function (string $tag): Language {
+            $language = $this->createStub(Language::class);
+            $language->method('_')->willReturnCallback(static fn (string $key): string => "$tag $key");
+
+            return $language;
+        });
+        Factory::getContainer()->set(LanguageFactoryInterface::class, $languages);
+        $this->replace(KunenaMailTemplate::class, 'languages', []);
+        $record = new ComponentRecord(['option' => 'com_languages', 'enabled' => 1]);
+        $record->setParams(new Registry(['site' => 'nl-NL']));
+        $this->replace(ComponentHelper::class, 'components', ['com_languages' => $record] + (array) (new ReflectionProperty(ComponentHelper::class, 'components'))->getValue());
+
         $this->user(self::ADMIN);
         $this->user(self::MEMBER);
         $this->insertRow('#__kunena_user_categories', ['user_id' => self::ADMIN, 'category_id' => 0, 'role' => 2, 'params' => '']);
     }
 
     /**
-     * The texts of the settings are empty by default, and a mail without a text is refused: the user was not told.
+     * The texts of the settings are empty by default, and a mail without a text is refused: the user was not told. The title which is sent
+     * then is in the language of the user, not in the one of the moderator.
      */
     public function testABanWithoutATextInTheSettingsIsMailed(): void
     {
         $this->runTask('ban', self::ADMIN, ['userid' => self::MEMBER, 'block' => 0], 'post', 'site');
 
-        $this->assertSame(['COM_KUNENA_USER_BANNED_MAIL_TITLE'], self::$sent, json_encode($this->messages));
+        $this->assertSame(['nl-NL COM_KUNENA_USER_BANNED_MAIL_TITLE'], self::$sent, json_encode($this->messages));
     }
 
     /**
@@ -97,7 +118,7 @@ class UserControllerBanMailTest extends ControllerTestCase
 
         Factory::$language->method('getPluralSuffixes')->willReturn(['1']);
 
-        foreach ([[2, []], [5, ['COM_KUNENA_USER_BANNED_MAIL_TITLE']]] as [$points, $mails]) {
+        foreach ([[2, []], [5, ['nl-NL COM_KUNENA_USER_BANNED_MAIL_TITLE']]] as [$points, $mails]) {
             $this->runTask('warn', self::ADMIN, ['mesid' => 1, 'id' => 1, 'points' => $points, 'reason' => 'Rude'], 'post', 'site');
             $this->assertSame($mails, self::$sent, json_encode($this->messages));
         }

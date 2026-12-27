@@ -1432,11 +1432,14 @@ class UserController extends KunenaController
      */
     protected function sendMailWhenUserBannedAndUnbanned(KunenaUser $user, $ban)
     {
+        // In the language of the user who gets the mail, not in the one of the moderator.
+        $language = KunenaMailTemplate::language(KunenaUserHelper::getMailLanguage($user) ?: $this->app->getLanguage()->getTag());
+
         if ($ban->isEnabled()) {
-            $mailTitle =  Text::_('COM_KUNENA_USER_BANNED_MAIL_TITLE');
+            $mailTitle = $language->_('COM_KUNENA_USER_BANNED_MAIL_TITLE');
             $mailBody  = $this->config->mailBodyUserBanned;
         } else {
-            $mailTitle = Text::_('COM_KUNENA_USER_UNBANNED_MAIL_TITLE');
+            $mailTitle = $language->_('COM_KUNENA_USER_UNBANNED_MAIL_TITLE');
             $mailBody  = $this->config->mailBodyUserUnBanned;
         }
 

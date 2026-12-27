@@ -21,6 +21,20 @@
 	};
 
 	const addTooltips = (root) => {
+		// Tooltips off (the option of the template): no title either, as tooltips.js does with the titles of the first page.
+		if (Number(Joomla.getOptions('com_kunena.tooltips', '1')) === 0) {
+			root.querySelectorAll('[title]').forEach((el) => {
+				const toggle = el.getAttribute('data-bs-toggle');
+
+				if (el.title && (toggle === null || toggle === 'tooltip')) {
+					el.setAttribute('data-original-title', el.title);
+					el.title = '';
+				}
+			});
+
+			return;
+		}
+
 		if (window.bootstrap && bootstrap.Tooltip) {
 			root.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => new bootstrap.Tooltip(el));
 		}

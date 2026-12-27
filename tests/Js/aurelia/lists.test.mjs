@@ -188,6 +188,26 @@ test('topiclist, categorylist: the tooltip of a row which is replaced goes with 
 	}
 });
 
+test('topiclist, categorylist: a new row has no tooltip and no title when the tooltips are off', async () => {
+	const tip = '<a data-bs-toggle="tooltip" title="Text" href="/t">t</a>';
+
+	for (const script of ['topiclist', 'categorylist']) {
+		const tips = [];
+		const html = (time) => (script === 'topiclist' ? topics([row(1, 10, time, tip)]) : index(category(1, 1, 'a', time + tip)));
+		const page = openPage(html('now'), {
+			server: () => html('1 minute ago'),
+			options: { ['com_kunena.' + script]: { interval: 30 }, 'com_kunena.tooltips': '0' },
+			globals: { bootstrap: { Tooltip: class { constructor(element) { tips.push(element); } static getInstance() { return null; } } } },
+		}).run(js(script));
+
+		await page.wait(30000);
+		assert.equal(page.requests.length, 1, script);
+		assert.deepEqual(tips, [], script);
+		assert.equal(page.find('[data-bs-toggle]').getAttribute('title') ?? '', '', script);
+		assert.equal(page.find('[data-bs-toggle]').getAttribute('data-original-title'), 'Text', script);
+	}
+});
+
 test('topiclist: a filter which the server refuses opens its address', async () => {
 	const page = topicList([row(1, 10)], () => [], { server: () => 500 });
 

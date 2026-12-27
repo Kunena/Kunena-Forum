@@ -154,6 +154,21 @@ class SmiliesController extends FormController
             return;
         }
 
+        // Deleted meanwhile: the update changed no row, which is no error, and the smiley was told as saved.
+        if ($smileyId) {
+            $query = $db->createQuery()
+                ->select($db->quoteName('id'))
+                ->from($db->quoteName('#__kunena_smileys'))
+                ->where($db->quoteName('id') . ' = ' . (int) $smileyId);
+
+            if (!$db->setQuery($query)->loadResult()) {
+                $this->app->enqueueMessage(Text::_('JLIB_APPLICATION_ERROR_RECORD'), 'error');
+                $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+
+                return;
+            }
+        }
+
         if (!$smileyId) {
             try {
                 // A new smiley comes last: MySQL does not allow a subquery on the same table in the insert

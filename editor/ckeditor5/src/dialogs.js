@@ -175,6 +175,13 @@ export function openPollDialog() {
 		title: text('COM_KUNENA_EDITOR_DIALOG_POLLS_PROPERTIES', 'Poll'),
 		body,
 		onOk: () => {
+			// Options without a title: the save made no poll of them, and removed the poll of an edited topic with its votes.
+			if (!title.value.trim() && [...list.querySelectorAll('.kunena-poll-option')].some((input) => input.value.trim())) {
+				title.focus();
+
+				return false;
+			}
+
 			container.replaceChildren(
 				element('input', { type: 'hidden', name: 'poll_title', value: title.value }),
 				element('input', { type: 'hidden', name: 'poll_time_to_live', value: lifespan.value }),

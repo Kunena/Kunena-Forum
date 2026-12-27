@@ -224,6 +224,18 @@ test('the poll of an edited topic keeps the ids of its options', () => {
 	assert.deepEqual(fields(page), [['poll_title', 'Old'], ['poll_time_to_live', '2027-02-03'], ['polloptionsID[41]', 'Yes']]);
 });
 
+test('options of a poll without a title go nowhere: the poll of the topic would be removed', () => {
+	const page = open({ html: `<input id="poll_exist_edit"><input id="ckeditor_dialog_polltitle" value="Old"><input class="ckeditor_dialog_polloption" id="ckeditor_dialog_polloption41" value="Yes">` });
+	const dialog = poll(page);
+
+	dialog.querySelector('#polltitle').value = ' ';
+	dialog.querySelector('.button').click();
+	assert.deepEqual(fields(page), []);
+	dialog.querySelector('#polltitle').value = 'New';
+	dialog.querySelector('.button').click();
+	assert.deepEqual(fields(page).slice(0, 1), [['poll_title', 'New']]);
+});
+
 test('no poll in a category without polls, nor when the poll cannot be changed', () => {
 	const page = open({ options: { 'com_kunena.pollcategoriesid': '{"1":1}' } });
 

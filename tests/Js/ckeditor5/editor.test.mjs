@@ -395,6 +395,19 @@ test('poll: the options of a saved poll keep their ids', async () => {
 	assert.deepEqual(poll(page).slice(2), [['polloptionsID[71]', 'A'], ['polloptionsID[72]', 'B'], ['polloptionsID[new1]', '']]);
 });
 
+test('poll: options without a title keep the dialog open, the poll of the topic would be removed', async () => {
+	const page = await start('', { html: `<input id="ckeditor_dialog_polltitle" value="Old"><input class="ckeditor_dialog_polloption" name="polloption71" value="A">` });
+
+	page.editor.button('polls').fire('execute');
+	page.dialog.field('Title of the poll').value = ' ';
+	page.dialog.ok();
+	assert.equal(page.dialog.isOpen(), true);
+	assert.deepEqual(poll(page), []);
+	page.dialog.field('Title of the poll').value = 'New';
+	page.dialog.ok();
+	assert.deepEqual(poll(page).slice(0, 1), [['poll_title', 'New']]);
+});
+
 test('poll: a dialog which is closed changes nothing', async () => {
 	const page = await start();
 

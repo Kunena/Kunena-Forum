@@ -686,6 +686,19 @@
 						return input;
 					};
 
+					e.preventDefault();
+
+					// Options without a title: the save made no poll of them, and removed the poll of an edited topic with its votes.
+					var filled = Array.from(sceditor_poll_options.querySelectorAll('input')).some(function (input) {
+						return input.value.trim() !== '';
+					});
+
+					if (filled && field('#polltitle').value.trim() === '') {
+						field('#polltitle').focus();
+
+						return;
+					}
+
 					if (poll_options) {
 						poll_options.replaceChildren();
 
@@ -704,7 +717,6 @@
 					}
 
 					editor.closeDropDown(true);
-					e.preventDefault();
 				});
 
 				editor.createDropDown(caller, 'insertpoll', $content);

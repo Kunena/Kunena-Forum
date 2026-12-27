@@ -278,7 +278,7 @@ Factory::getApplication()->getDocument()->addScript(Uri::root() . 'media/kunena/
                                                     <td class="kunena-w-20"><label for="channels"><?php echo Text::_('COM_KUNENA_CATEGORY_CHANNELS'); ?></label>
                                                         :
                                                     </td>
-                                                    <td class="kunena-w-30"><?php echo $this->lists['channels']; ?></td>
+                                                    <td class="kunena-w-30"><input type="hidden" name="channels[]" value=""/><?php echo $this->lists['channels']; ?></td>
                                                     <td class="w-50"><?php echo Text::_('COM_KUNENA_CATEGORY_CHANNELS_DESC'); ?></td>
                                                 </tr>
                                                 <tr>

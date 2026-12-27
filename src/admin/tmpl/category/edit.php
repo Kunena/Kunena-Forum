@@ -288,7 +288,7 @@ $this->document->addScript(Uri::root() . 'media/kunena/core/js/category-edit.js'
                                                         <tr>
                                                             <td><label for="channels"><?php echo Text::_('COM_KUNENA_CATEGORY_CHANNELS'); ?></label>:
                                                             </td>
-                                                            <td><?php echo $this->options ['channels']; ?></td>
+                                                            <td><input type="hidden" name="channels[]" value="" /><?php echo $this->options ['channels']; ?></td>
                                                             <td><?php echo Text::_('COM_KUNENA_CATEGORY_CHANNELS_DESC'); ?></td>
                                                         </tr>
                                                         <tr>

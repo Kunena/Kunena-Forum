@@ -19,6 +19,7 @@ use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Site\Service\Router;
 use Kunena\Tests\Unit\Support\EmptyDatabase;
 use Kunena\Tests\Unit\Support\Files;
+use Kunena\Tests\Unit\Support\LoadsRoute;
 use Kunena\Tests\Unit\UnitTestCase;
 
 /**
@@ -26,6 +27,8 @@ use Kunena\Tests\Unit\UnitTestCase;
  */
 class RouterTest extends UnitTestCase
 {
+    use LoadsRoute;
+
     public const SEF_VIEWS = ['' => 1, 'home' => 1, 'category' => 1, 'topic' => 1];
 
     // The stock "Category list" menu item
@@ -42,7 +45,9 @@ class RouterTest extends UnitTestCase
         $this->requireJoomla();
 
         // First: loading the helper of the categories reads them.
+        \defined('KUNENA_PROFILER') or \define('KUNENA_PROFILER', 0);
         $this->savedContainer = EmptyDatabase::install();
+        $this->loadRoute();
         $this->saved          = KunenaCategoryHelper::$_instances;
 
         // main-forum (1) > welcome-mat (2) > subcategory2 (3); other (4) is under main-forum.
@@ -260,5 +265,26 @@ class RouterTest extends UnitTestCase
         $this->assertFalse($this->isDescendant(7, 5));
         $this->assertFalse($this->isDescendant(7, 1));
         $this->assertFalse($this->isDescendant(5, 5));
+    }
+
+    /**
+     * An old link to a topic of a category which was deleted or merged: its alias is gone, and the number of the topic was taken for the
+     * one of a category (the page of another category, or of the topic with the number of the message).
+     */
+    public function testTheNumberBehindTheAliasOfACategoryWhichIsGoneIsATopic(): void
+    {
+        foreach (['old-alias', 'oldalias'] as $alias) {
+            $vars = $this->router->segments([$alias, '12-title'], ['view' => '']);
+            $this->assertSame(['topic', 12, null, null], [$vars['view'], $vars['id'] ?? null, $vars['catid'] ?? null, $vars['mesid'] ?? null]);
+
+            $vars = $this->router->segments([$alias, '12-title', '45'], ['view' => '']);
+            $this->assertSame(['topic', 12, null, 45], [$vars['view'], $vars['id'] ?? null, $vars['catid'] ?? null, $vars['mesid'] ?? null]);
+        }
+
+        // With a category the numbers are what they were.
+        $vars = $this->router->segments(['5-category', '12-title', '45'], ['view' => '']);
+        $this->assertSame(['topic', 5, 12, 45], [$vars['view'], $vars['catid'], $vars['id'], $vars['mesid']]);
+        $vars = $this->router->segments(['welcome-mat', '12-title'], ['view' => '']);
+        $this->assertSame(['topic', 2, 12], [$vars['view'], $vars['catid'], $vars['id']]);
     }
 }

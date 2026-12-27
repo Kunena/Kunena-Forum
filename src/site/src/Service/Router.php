@@ -627,6 +627,9 @@ class Router extends RouterView
         $menuView  = $vars['view'];
         $inherited = !empty($vars['layout']);
 
+        // The address starts with the alias of a category which is gone
+        $gone = false;
+
         // Handle all segments
         while (($segment = array_shift($segments)) !== null) {
             // Skip //
@@ -676,6 +679,8 @@ class Router extends RouterView
                 }
             }
 
+            // Only the first segment is asked for an alias: it had none
+            $noAlias = $sefcats;
             $sefcats = false;
 
             // Generate variable and value
@@ -688,6 +693,16 @@ class Router extends RouterView
                 continue;
             }
 
+            // The alias of a category which was deleted, before the number of a topic (forum/old-category/12-topic): the number was taken for
+            // the one of a category, so an old link opened another page. The page of the topic redirects to its address of today.
+            if (
+                $noAlias && !is_numeric($var) && empty($vars['catid']) && !isset(KunenaRoute::$parsevars[$var]) && $var !== 'attachment'
+                && preg_match('/^\d+:/', (string) ($segments[0] ?? ''))
+            ) {
+                $gone = true;
+                continue;
+            }
+
             if (is_numeric($var)) {
                 // Handle variables starting by number
                 $value = (int) $var;
@@ -695,7 +710,7 @@ class Router extends RouterView
                 if ($vars['view'] == 'user') {
                     // Special case: User view
                     $var = 'userid';
-                } elseif (empty($vars['catid'])) {
+                } elseif (empty($vars['catid']) && !$gone) {
                     // First number is always category
                     $var          = 'catid';
                     $vars['view'] = 'category';

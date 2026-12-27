@@ -19,6 +19,8 @@ use Joomla\Input\Input;
 use Kunena\Forum\Administrator\Model\AttachmentsModel;
 use Kunena\Forum\Administrator\Model\LogsModel;
 use Kunena\Forum\Administrator\Model\MailsqueuesModel;
+use Kunena\Forum\Administrator\Model\RanksModel;
+use Kunena\Forum\Administrator\Model\SmiliesModel;
 use Kunena\Forum\Administrator\Model\TrashsModel;
 use Kunena\Forum\Administrator\Model\UsersModel;
 use Kunena\Tests\Integration\LibraryTestCase;
@@ -43,13 +45,20 @@ class ListsWithEqualRowsTest extends LibraryTestCase
             'the attachments' => [AttachmentsModel::class, 'filetype'],
             'the logs'        => [LogsModel::class, 'type'],
             'the mails'       => [MailsqueuesModel::class, 'send'],
+            'the ranks'       => [RanksModel::class, 'rankSpecial'],
+            'the smilies'     => [SmiliesModel::class, 'emoticonbar'],
         ];
     }
 
     #[DataProvider('lists')]
     public function testEqualRowsAreInTheOrderOfTheirIds(string $class, string $ordering): void
     {
+        $this->getDBDriver()->setQuery('DELETE FROM #__kunena_ranks')->execute();
+        $this->getDBDriver()->setQuery('DELETE FROM #__kunena_smileys')->execute();
+
         for ($id = 1; $id <= 5; $id++) {
+            $this->insertRow('#__kunena_ranks', ['rankId' => $id, 'rankTitle' => 'R', 'rankMin' => 0, 'rankSpecial' => 1, 'rankImage' => 'r.gif']);
+            $this->insertRow('#__kunena_smileys', ['id' => $id, 'code' => ":$id", 'location' => 's.png', 'emoticonbar' => 1]);
             $this->user($id);
             $this->insertRow('#__kunena_topics', ['id' => $id, 'category_id' => 2, 'subject' => 'T', 'hold' => 2, 'first_post_id' => $id, 'first_post_userid' => 1]);
             $this->insertRow('#__kunena_messages', ['id' => $id, 'parent' => 0, 'thread' => $id, 'catid' => 2, 'userid' => 1, 'name' => 'N', 'subject' => 'T', 'time' => 1, 'hold' => 2]);
@@ -77,7 +86,7 @@ class ListsWithEqualRowsTest extends LibraryTestCase
                 (new ReflectionProperty($model, '__state_set'))->setValue($model, true);
                 $rows = $this->getDBDriver()->setQuery((new ReflectionMethod($model, 'getListQuery'))->invoke($model))->loadAssocList();
 
-                $this->assertSame($expected, array_map(static fn (array $row): int => (int) ($row['id'] ?? $row['ID']), $rows), $direction);
+                $this->assertSame($expected, array_map(static fn (array $row): int => (int) ($row['id'] ?? $row['ID'] ?? $row['rankId']), $rows), $direction);
             }
         } finally {
             Factory::$application = $saved;

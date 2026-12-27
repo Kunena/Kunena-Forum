@@ -204,7 +204,8 @@ class RanksModel extends ListModel
         $orderDirn = $this->state->get('list.direction', 'ASC');
 
         if ($orderCol && $orderDirn) {
-            $query->order($db->escape($orderCol . ' ' . $orderDirn));
+            // The id last: all the special ranks are equal, and one could be on two pages of the list and another on none.
+            $query->order($db->escape($orderCol . ' ' . $orderDirn . ', a.rankId ' . $orderDirn));
         }
 
         return $query;

@@ -168,13 +168,13 @@ class SmiliesModel extends ListModel
 
         switch ($this->state->get('list.ordering')) {
             case 'code':
-                $query->order($db->escape('a.code ' . $direction));
+                $query->order($db->escape('a.code ' . $direction . ', a.id ' . $direction));
                 break;
             case 'location':
-                $query->order($db->escape('a.location ' . $direction));
+                $query->order($db->escape('a.location ' . $direction . ', a.id ' . $direction));
                 break;
             case 'emoticonbar':
-                $query->order($db->escape('a.emoticonbar ' . $direction));
+                $query->order($db->escape('a.emoticonbar ' . $direction . ', a.id ' . $direction));
                 break;
             case 'ordering':
                 $query->order($db->escape('a.ordering ' . $direction . ', a.id ' . $direction));

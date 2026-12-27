@@ -88,7 +88,7 @@ class KunenaBBCodeAttachmentGuestTest extends UnitTestCase
         ]);
         (new ReflectionProperty(KunenaTemplate::class, '_instances'))->setValue(null, ['aurelia' => $template]);
 
-        $parser                      = self::bare(KunenaBBCode::class);
+        $parser                      = self::bare(KunenaBBCode::class, ['escape_content' => true]);
         $parser->context             = null;
         $parser->parent              = new stdClass();
         $parser->parent->attachments = $attachments;
@@ -162,5 +162,16 @@ class KunenaBBCodeAttachmentGuestTest extends UnitTestCase
         $other->method('getFilename')->willReturn('own.png');
 
         $this->assertSame('missing.pdf', $this->show('', 'missing.pdf', false, 1, 1, [9 => $other], ['forceMinimal' => true]));
+    }
+
+    /**
+     * The text of the tag comes from the parser as HTML: it was escaped once more, and the reader saw &amp;.
+     */
+    public function testTheTextIsEscapedOnce(): void
+    {
+        $name = 'Tom&#039;s &amp; co.pdf';
+
+        $this->assertSame($name, $this->show('6', $name, false, 1, 1));
+        $this->assertSame($name, $this->show('', $name, false, 1, 1, [9 => $this->createStub(KunenaAttachment::class)]));
     }
 }

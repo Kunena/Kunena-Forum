@@ -93,7 +93,8 @@ trait BBCodeFilesTrait
             $mine = !$attachment->mesid && $attachment->userid && (int) $attachment->userid === (int) KunenaUserHelper::getMyself()->userid;
 
             if (!$attachment->exists() || (!isset($attachments[$attachment->id]) && !$mine)) {
-                return $bbcode->HTMLEncode($content);
+                // The text of the tag is HTML already.
+                return $content;
             }
 
             unset($attachments[$attachment->id]);
@@ -149,7 +150,7 @@ trait BBCodeFilesTrait
                 return $this->hiddenAttachment(KunenaGuestMedia::isImage(null, $bbcode->UnHTMLEncode(strip_tags($content))));
             }
 
-            return $bbcode->HTMLEncode($content);
+            return $content;
         }
 
         return $this->renderAttachment($attachment, $bbcode);

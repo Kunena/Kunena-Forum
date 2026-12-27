@@ -311,6 +311,18 @@ class KunenaMarkupTest extends UnitTestCase
     }
 
     /**
+     * A quote inside an item of a list, a heading or a cell stays in it: its end got a line of its own, and the rest of the item was text.
+     */
+    public function testAQuoteInOneLineOfAListOrATable(): void
+    {
+        $this->assertSame(
+            "[ol][li][quote]one[/quote] a\n[/li][li][quote]two[/quote] b\n[/li][/ol]",
+            KunenaMarkup::toBBCode("1. [quote]one[/quote] a\n2. [quote]two[/quote] b", true, false)
+        );
+        $this->assertStringContainsString('[quote]x[/quote][/td][td]y', KunenaMarkup::toBBCode("|a|b|\n|---|---|\n| [quote]x[/quote] | y |", true, false));
+    }
+
+    /**
      * In code a backslash is text: a regular expression and a path of Windows lost theirs.
      */
     public function testCodeInALineKeepsItsBackslashes(): void

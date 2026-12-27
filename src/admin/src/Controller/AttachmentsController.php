@@ -93,7 +93,18 @@ class AttachmentsController extends FormController
 
             // An attachment which was uploaded and belongs to no message: only the attachment goes.
             if (!$message->exists()) {
-                $attachment->delete();
+                try {
+                    $deleted = $attachment->delete();
+                    $error   = Text::_('JERROR_AN_ERROR_HAS_OCCURRED');
+                } catch (Exception $e) {
+                    $deleted = false;
+                    $error   = $e->getMessage();
+                }
+
+                if (!$deleted) {
+                    $failed = true;
+                    $this->app->enqueueMessage($error, 'error');
+                }
 
                 continue;
             }

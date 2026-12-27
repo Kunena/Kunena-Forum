@@ -12,6 +12,9 @@
 
 namespace Kunena\Tests\Integration\Component\Administrator\Controller;
 
+use Exception;
+use Joomla\CMS\Factory;
+use Joomla\Event\DispatcherInterface;
 use Kunena\Forum\Administrator\Controller\AttachmentsController;
 use Kunena\Tests\Integration\Component\ControllerTestCase;
 
@@ -67,5 +70,29 @@ class AttachmentsControllerDeleteTest extends ControllerTestCase
         $this->assertSame([9], array_keys($this->column('#__kunena_attachments', 'mesid')));
         $this->assertSame([1 => 1], $this->column('#__kunena_topics', 'attachments'));
         $this->assertSame('Text   [attachment=9]c.txt[/attachment]', $this->fetchAll('SELECT message FROM #__kunena_messages_text')[0]['message']);
+    }
+
+    /**
+     * An upload without a message which cannot be deleted (a plugin refuses it): the task stopped on an error page.
+     */
+    public function testARefusedUploadWithoutAMessageIsAnError(): void
+    {
+        foreach ([20, 21] as $id) {
+            $this->insertRow('#__kunena_attachments', [
+                'id'       => $id, 'mesid' => 0, 'userid' => self::AUTHOR, 'folder' => 'media/kunena/attachments/missing',
+                'filename' => "missing-$id.txt", 'filename_real' => "missing-$id.txt", 'filetype' => 'text/plain',
+            ]);
+        }
+
+        Factory::getContainer()->get(DispatcherInterface::class)->addListener('onKunenaBeforeDelete', static function ($event): void {
+            if ((int) $event->getArgument(1)->id === 20) {
+                throw new Exception('Refused');
+            }
+        });
+
+        $this->runTask('delete', self::MANAGER, ['cid' => [20, 21]], 'post', 'administrator');
+
+        $this->assertOnlyMessage('Refused', 'error');
+        $this->assertSame([7, 8, 9, 20], array_keys($this->column('#__kunena_attachments', 'mesid')));
     }
 }

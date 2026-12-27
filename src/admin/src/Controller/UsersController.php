@@ -140,6 +140,8 @@ class UsersController extends KunenaController
         // A text in the request is the id 0: no user (the messages of all the users were trashed or moved).
         $cid = array_filter(ArrayHelper::toInteger($cid, []), static fn (int $id): bool => $id > 0);
 
+        $failed = false;
+
         if ($cid) {
             foreach ($cid as $id) {
                 // All the messages of the user, the ones which wait for approval too (only the published ones were trashed: one
@@ -147,7 +149,16 @@ class UsersController extends KunenaController
                 $messages = KunenaUserCleanup::messages($id, ['recent', 'unapproved']);
 
                 foreach ($messages as $mes) {
-                    $mes->publish(KunenaForum::DELETED);
+                    // A message which cannot be saved (an imported one without a text) is told, and the other ones are trashed: the task
+                    // stopped at it with an error page, and the rest of the posts stayed in the forum.
+                    try {
+                        if (!$mes->publish(KunenaForum::DELETED)) {
+                            throw new Exception(Text::_('COM_KUNENA_LIB_MESSAGE_ERROR_NOT_SAVED'));
+                        }
+                    } catch (Exception $e) {
+                        $this->app->enqueueMessage($e->getMessage(), 'error');
+                        $failed = true;
+                    }
                 }
             }
         } else {
@@ -157,7 +168,10 @@ class UsersController extends KunenaController
             return;
         }
 
-        $this->app->enqueueMessage(Text::_('COM_KUNENA_A_USERMES_TRASHED_DONE'), 'success');
+        if (!$failed) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_A_USERMES_TRASHED_DONE'), 'success');
+        }
+
         $this->setRedirect(KunenaRoute::_($this->baseurl, false));
     }
 

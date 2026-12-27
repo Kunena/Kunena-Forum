@@ -205,6 +205,22 @@ class UsersControllerTasksTest extends ControllerTestCase
         $this->assertOnlyMessage('COM_KUNENA_A_USERMES_TRASHED_DONE', 'success');
     }
 
+    /**
+     * A message which cannot be saved (an imported one without a text) is named, and the other ones are trashed: the task stopped at it with
+     * an error page, and the rest of the posts of the spammer stayed in the forum.
+     */
+    public function testAMessageWhichCannotBeTrashedDoesNotKeepTheOtherOnes(): void
+    {
+        $this->posts();
+        $this->getDBDriver()->setQuery("UPDATE #__kunena_messages_text SET message = '' WHERE mesid = 1")->execute();
+
+        $this->task('trashusermessages', ['cid' => [self::SPAMMER]]);
+
+        $this->assertSame([1 => 0, 2 => 0, 3 => 2, 4 => 0, 5 => 0], $this->holds());
+        $this->assertOnlyMessage('COM_KUNENA_LIB_TABLE_MESSAGES_ERROR_NO_MESSAGE', 'error');
+        $this->assertNotNull($this->redirect);
+    }
+
     public function testAMoveKeepsTheChosenUsersForTheNextPage(): void
     {
         $this->posts();

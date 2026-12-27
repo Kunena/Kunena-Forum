@@ -19,9 +19,11 @@ use Exception;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Controller\FormController;
+use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\CMS\Session\Session;
 use Joomla\Utilities\ArrayHelper;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\Tools\KunenaAnnouncementsReview;
 use Kunena\Forum\Libraries\Tools\KunenaBrokenLinks;
@@ -40,6 +42,7 @@ use Kunena\Forum\Libraries\Tools\KunenaTopicIcons;
 use Kunena\Forum\Libraries\Tools\KunenaTopicManager;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use RuntimeException;
+use Throwable;
 
 /**
  * The tools for the topics and the posts: the clean-up, duplicates, links, polls, drafts and the queue. A part of the
@@ -216,7 +219,17 @@ trait ToolsPostsTrait
                 ->where("subject LIKE {$starts}")
                 ->where("{$purged} <> ''");
 
+            // The messages for the search of the site (Smart Search), which kept the old subjects: not all of a large forum in one request.
+            $limit = 500;
+            $ids   = $db->createQuery()
+                ->select($db->quoteName('id'))
+                ->from($db->quoteName('#__kunena_messages'))
+                ->where("subject LIKE {$starts}")
+                ->where("{$purged} <> ''")
+                ->setLimit($limit + 1);
+
             try {
+                $ids = (array) $db->setQuery($ids)->loadColumn();
                 $db->setQuery($query)->execute();
                 $count = $db->getAffectedRows();
                 $db->setQuery($topics)->execute();
@@ -230,6 +243,19 @@ trait ToolsPostsTrait
 
             if ($count > 0) {
                 $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_MENU_RE_PURGED', $count, $reString), 'success');
+
+                if (\count($ids) > $limit) {
+                    if (PluginHelper::isEnabled('finder', 'kunena')) {
+                        $this->app->enqueueMessage(Text::_('COM_KUNENA_TOOLS_SEARCHINDEX_INTRO'), 'info');
+                    }
+                } else {
+                    try {
+                        KunenaMessageHelper::indexAgain($ids);
+                    } catch (Throwable) {
+                        // The subjects are changed: the index of the search can be made again in Smart Search.
+                    }
+                }
+
                 $this->setRedirect(KunenaRoute::_($this->baseurl, false));
             } else {
                 $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_MENU_RE_PURGE_FAILED', $reString), 'error');

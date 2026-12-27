@@ -26,6 +26,7 @@ use Joomla\CMS\User\UserFactoryInterface;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Joomla\Event\Dispatcher;
+use Joomla\Event\DispatcherInterface;
 use Joomla\Input\Input;
 use Joomla\Registry\Registry;
 use Kunena\Forum\Administrator\Controller\ToolsController;
@@ -202,6 +203,28 @@ class ToolsControllerPostsToolsTest extends IntegrationTestCase implements DBTes
         $this->assertSame([['COM_KUNENA_MENU_RE_PURGED', 'success']], $messages);
         $this->assertSame('Hello', $this->fetchAll('SELECT subject FROM #__kunena_messages WHERE id = 1')[0]['subject']);
         $this->assertSame('Hello', $this->fetchAll('SELECT subject FROM #__kunena_topics WHERE id = 1')[0]['subject']);
+    }
+
+    /**
+     * The search of the site (Smart Search) is told of the messages which were changed: its results kept the old subjects.
+     */
+    public function testPurgeRestatementsTellsTheSearch(): void
+    {
+        foreach ([1 => 'Re: Hello', 2 => 'Hello', 3 => 'Re:'] as $id => $subject) {
+            $this->insertRow('#__kunena_messages', ['id' => $id, 'thread' => 1, 'catid' => 2, 'subject' => $subject]);
+            $this->insertRow('#__kunena_messages_text', ['mesid' => $id, 'message' => 'Text']);
+        }
+
+        $told = [];
+        Factory::$container->share(DispatcherInterface::class, fn () => $this->dispatcher);
+        $this->dispatcher->addListener('onKunenaAfterSave', static function ($event) use (&$told) {
+            $table                  = $event->getArgument('subject');
+            $told[(int) $table->id] = trim((string) $table->subject);
+        });
+
+        $this->runTool('purgeReStatements', ['reString' => 'Re:']);
+
+        $this->assertSame([1 => 'Hello'], $told);
     }
 
     /**

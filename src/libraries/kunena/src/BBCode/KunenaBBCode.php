@@ -294,6 +294,8 @@ class KunenaBBCode extends BBCode
         // punctuation of "www.;;;;;;" was tried in every possible split, twice the work for each character, at every view of the post.
         // The name before an @ is matched whole from its first character, and from a later one only its last word: a long "a.a.a.a" was
         // read to its end again from each of its letters. (An address with a name and an @ stays text, whatever part is matched.)
+        // The signs of Chinese and Japanese end an address: no space comes behind it, and the rest of the sentence was in the link.
+        $signs  = '。，、；：！？（）「」『』【】《》';
         $search = preg_split('/(?xi)
 		\b
 		(
@@ -309,14 +311,14 @@ class KunenaBBCode extends BBCode
 				(?:[a-zA-Z0-9_]{2,}+[.-]?|[.-]{2,}+[a-zA-Z0-9_]?|[a-zA-Z0-9._-]{2})@
 			)
 			(?:
-				[^\s()<>]
+				[^\s()<>' . $signs . ']
 				|
-				\((?:[^\s()<>]++|\([^\s()<>]++\))*+\)
+				\((?:[^\s()<>' . $signs . ']++|\([^\s()<>' . $signs . ']++\))*+\)
 			)
 			(?:
-				[^\s()<>]*+\((?:[^\s()<>]++|\([^\s()<>]++\))*+\)
+				[^\s()<>' . $signs . ']*+\((?:[^\s()<>' . $signs . ']++|\([^\s()<>' . $signs . ']++\))*+\)
 				|
-				[^\s()<>]*[^\s`!()\[\]{};:\'"\.,<>?«»“”‘’™]
+				[^\s()<>' . $signs . ']*[^\s`!()\[\]{};:\'"\.,<>?«»“”‘’™…؟' . $signs . ']
 			)++
 		)/u', $string, -1, PREG_SPLIT_DELIM_CAPTURE);
 

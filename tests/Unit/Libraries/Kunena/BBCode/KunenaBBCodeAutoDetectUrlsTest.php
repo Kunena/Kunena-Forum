@@ -118,6 +118,11 @@ class KunenaBBCodeAutoDetectUrlsTest extends UnitTestCase
             'a group which is not closed'       => ['http://192.0.2.1/a(b', '{http://192.0.2.1/a}(b'],
             'quoted'                            => ['"http://192.0.2.1/a"', '"{http://192.0.2.1/a}"'],
             'letters of another language'       => ['http://192.0.2.1/é/日本', '{http://192.0.2.1/é/日本}'],
+            // The sign and the words behind it were in the link.
+            'a Chinese full stop behind it'     => ['见 http://192.0.2.1/x。', '见 {http://192.0.2.1/x}。'],
+            'a Chinese comma behind it'         => ['http://192.0.2.1/x，然后', '{http://192.0.2.1/x}，然后'],
+            'Chinese brackets around it'        => ['（http://192.0.2.1/x）', '（{http://192.0.2.1/x}）'],
+            'three dots, an Arabic question'    => ['http://192.0.2.1/x… http://192.0.2.1/x؟', '{http://192.0.2.1/x}… {http://192.0.2.1/x}؟'],
             // These stayed text: only some of the signs were known.
             'behind a colon'                    => ['Site:http://192.0.2.1/a', 'Site:{http://192.0.2.1/a}'],
             'behind a German quotation mark'    => ['„http://192.0.2.1/a“', '„{http://192.0.2.1/a}“'],

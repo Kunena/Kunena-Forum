@@ -447,14 +447,15 @@ final class KunenaMarkup
      */
     private function inline(string $text): string
     {
+        // Code in a line, before the backslashes: in code they are text (a regular expression, a path of Windows lost them). One in front of the
+        // mark makes it plain text.
+        $text = self::replace('/(?<!\\\\)`([^`\n]+)`/', fn (array $m): string => $this->stash('[font=monospace]' . $m[1] . '[/font]'), $text);
+
         // A backslash makes the next character plain text.
         $text = self::replace('/\\\\([\\\\`*_{}\[\]()#+\-.!>|~])/', fn (array $m): string => $this->stash($m[1]), $text);
 
         // The item of a BBCode list is a tag: with two of them in a line ([list][*]a[*]b[/list]) their stars were the marks of italic text.
         $text = self::replace('/\[\*\](?!\()/', fn (array $m): string => $this->stash($m[0]), $text);
-
-        // Code in a line.
-        $text = self::replace('/`([^`\n]+)`/', fn (array $m): string => $this->stash('[font=monospace]' . $m[1] . '[/font]'), $text);
 
         // Images and links: the address must be allowed. After a try which fails the search goes on behind its text (SKIP): the brackets in it
         // have the same end, and a long row of them was read again from each one.

@@ -309,4 +309,16 @@ class KunenaMarkupTest extends UnitTestCase
         $this->assertSame("[quote]\n[size=6][b]Title[/b][/size]\n[/quote]", KunenaMarkup::toBBCode('[quote]# Title[/quote]', true, false));
         $this->assertSame('[quote]a[/quote] b', KunenaMarkup::toBBCode('[quote]a[/quote] b', true, false));
     }
+
+    /**
+     * In code a backslash is text: a regular expression and a path of Windows lost theirs.
+     */
+    public function testCodeInALineKeepsItsBackslashes(): void
+    {
+        foreach (['`\d+\.\d+`' => '\d+\.\d+', '`C:\_tmp\*`' => 'C:\_tmp\*'] as $text => $code) {
+            $this->assertSame("a [font=monospace]{$code}[/font] b", KunenaMarkup::toBBCode("a $text b", true, false));
+        }
+
+        $this->assertSame('`no code` \*', KunenaMarkup::toBBCode('\\`no code\\` \\\\\\*', true, false));
+    }
 }

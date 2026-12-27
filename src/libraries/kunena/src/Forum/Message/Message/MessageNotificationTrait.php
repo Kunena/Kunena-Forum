@@ -1094,7 +1094,7 @@ trait MessageNotificationTrait
                 // A mention e-mail which fails must not stop the post.
             } finally {
                 if ($mailLanguage !== '' && $mailLanguage !== $currentLanguage) {
-                    $language->load('com_kunena', KPATH_SITE, $currentLanguage, true, false);
+                    KunenaFactory::loadLanguageMail('com_kunena', 'site', $currentLanguage);
                 }
             }
         }

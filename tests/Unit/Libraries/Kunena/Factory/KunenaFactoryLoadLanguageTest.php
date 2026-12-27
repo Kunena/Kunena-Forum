@@ -124,4 +124,26 @@ class KunenaFactoryLoadLanguageTest extends UnitTestCase
         $this->assertTrue(KunenaFactory::loadLanguage($file, 'admin'));
         $this->assertSame([JPATH_ADMINISTRATOR . '/components/com_kunena', JPATH_ADMINISTRATOR], $paths);
     }
+
+    /**
+     * The language of a mail: on an installed site the folder of the component has only English, and a language pack is in the folder of Joomla.
+     * That one was not read, so a German subscriber got the mail in the language of whoever posted, or of the receiver before him.
+     */
+    public function testTheLanguageOfAMailIsReadFromThePackToo(): void
+    {
+        $shown = 'French';
+        $files = [JPATH_ADMINISTRATOR . '/components/com_kunena en-GB' => 'English', JPATH_ADMINISTRATOR . ' de-DE' => 'German', JPATH_ADMINISTRATOR . ' fr-FR' => 'French'];
+
+        $this->language()->expects($this->atLeastOnce())->method('load')->willReturnCallback(static function ($file, $folder, $tag) use (&$shown, $files) {
+            $shown = $files["$folder $tag"] ?? $shown;
+
+            return isset($files["$folder $tag"]);
+        });
+
+        // German, English, back to French, and a language without a pack.
+        foreach (['de-DE' => 'German', 'en-GB' => 'English', 'fr-FR' => 'French', 'nl-NL' => 'English'] as $tag => $expected) {
+            KunenaFactory::loadLanguageMail('com_kunena.libraries', 'admin', $tag);
+            $this->assertSame($expected, $shown, $tag);
+        }
+    }
 }

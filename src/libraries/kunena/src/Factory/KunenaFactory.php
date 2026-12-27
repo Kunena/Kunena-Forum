@@ -316,15 +316,17 @@ abstract class KunenaFactory
     {
         KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
 
-        if ($client == 'site') {
-            $lookup2 = KPATH_SITE;
-        } else {
-            $lookup2 = JPATH_ADMINISTRATOR . '/components/com_kunena';
-        }
+        $folders = $client == 'site' ? [KPATH_SITE, JPATH_SITE] : [JPATH_ADMINISTRATOR . '/components/com_kunena', JPATH_ADMINISTRATOR];
 
         $lang = Factory::getApplication()->getLanguage();
 
-        $lang->load($file, $lookup2, $langToLoad, true, false);
+        // The folder of the component has only English on an installed site: a language pack is in the folder of Joomla, which was not
+        // read. The mails had the texts of whoever posted, or of the receiver before. English first, for a text which is not translated.
+        foreach (array_unique(['en-GB', $langToLoad]) as $tag) {
+            foreach ($folders as $folder) {
+                $lang->load($file, $folder, $tag, true, false);
+            }
+        }
 
         KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
 

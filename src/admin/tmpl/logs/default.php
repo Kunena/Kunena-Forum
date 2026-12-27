@@ -103,7 +103,7 @@ $listDirn  = $this->escape($this->state->get('list.direction'));
                     <thead>
                         <tr>
                             <th scope="col" class="w-1 text-center">
-                                <?php echo !$this->group ? HTMLHelper::_('searchtools.sort', 'JGRID_HEADING_ID', 'id', $listDirn, $listOrder) : 'Count'; ?>
+                                <?php echo !$this->group ? HTMLHelper::_('searchtools.sort', 'JGRID_HEADING_ID', 'id', $listDirn, $listOrder) : Text::_('COM_KUNENA_NUMBER_ITEMS'); ?>
                             </th>
                             <th scope="col" class="w-5">
                                 <?php echo HTMLHelper::_('searchtools.sort', 'COM_KUNENA_LOG_TIME_SORT_LABEL', 'time', $listDirn, $listOrder); ?>

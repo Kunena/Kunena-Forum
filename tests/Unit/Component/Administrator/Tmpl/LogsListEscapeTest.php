@@ -31,4 +31,16 @@ class LogsListEscapeTest extends UnitTestCase
         $this->assertStringContainsString("\$this->escape(\$item->category_name) . ' <small>('", $source);
         $this->assertDoesNotMatchRegularExpression('/\?\s*\$item->(topic_subject|category_name)\s*\./', $source);
     }
+
+    /**
+     * The heading of the number of entries of a group was the English word "Count" in every language.
+     */
+    public function testTheHeadingOfAGroupIsInTheLanguageOfTheAdministrator(): void
+    {
+        $source = Files::read('src/admin/tmpl/logs/default.php');
+
+        $this->assertStringContainsString(": Text::_('COM_KUNENA_NUMBER_ITEMS')", $source);
+        $this->assertStringNotContainsString("'Count'", $source);
+        $this->assertStringContainsString("\nCOM_KUNENA_NUMBER_ITEMS = ", Files::read('src/admin/language/en-GB/com_kunena.views.ini'));
+    }
 }

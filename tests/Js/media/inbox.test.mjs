@@ -92,29 +92,38 @@ test('only the answer to the last request fills the list', async () => {
 	const state = { filter: 'message', start: 0 };
 	const rows = [];
 	const parts = {
-		list: { set innerHTML(text) { rows.length = 0; rows.push(text); }, querySelector: () => ({ insertAdjacentHTML: (where, text) => rows.push(text) }) },
+		list: { set innerHTML(text) { rows.length = 0; rows.push(text); }, querySelector: (selector) => {
+			const id = selector.match(/data-id="(\d+)"/);
+
+			return id ? rows.join('').includes(`[${id[1]}]`) || null : { insertAdjacentHTML: (where, text) => rows.push(text) };
+		} },
 		more: { classList: { toggle() {} } },
 	};
 	const names = ['call', 'state', 'el', 'esc', 'S', 'row', 'updateSelection', 'badge', 'fail'];
 	const load = new Function(...names, `${source('load')}\nreturn load;`)(
-		(task, data) => new Promise((done) => { answers.push({ data, done }); }), state, (name) => parts[name], String, {}, (item) => `[${item}]`, () => {}, () => {}, (error) => { throw error; },
+		(task, data) => new Promise((done) => { answers.push({ data, done }); }), state, (name) => parts[name], String, {}, (item) => `[${item.id}]`, () => {}, () => {}, (error) => { throw error; },
 	);
-	const answer = (index, ...items) => { answers[index].done({ items, total: 9, unread: 0 }); return new Promise((done) => { setTimeout(done, 5); }); };
+	const answer = (index, ...ids) => { answers[index].done({ items: ids.map((id) => ({ id })), total: 9, unread: 0 }); return new Promise((done) => { setTimeout(done, 5); }); };
 
 	// Another filter, whose answer comes first.
 	load(false);
 	state.filter = 'sent';
 	load(false);
-	await answer(1, 's1', 's2');
-	await answer(0, 'm1', 'm2');
-	assert.deepEqual([rows.join(''), state.start], ['<ul class="kinbox-rows">[s1][s2]</ul>', 2]);
+	await answer(1, 1, 2);
+	await answer(0, 11, 12);
+	assert.deepEqual([rows.join(''), state.start], ['<ul class="kinbox-rows">[1][2]</ul>', 2]);
 
 	// Two clicks on "Older".
 	load(true);
 	load(true);
-	await answer(2, 's3', 's4');
-	await answer(3, 's3', 's4');
-	assert.deepEqual([rows.join(''), state.start], ['<ul class="kinbox-rows">[s1][s2]</ul>[s3][s4]', 4]);
+	await answer(2, 3, 4);
+	await answer(3, 3, 4);
+	assert.deepEqual([rows.join(''), state.start], ['<ul class="kinbox-rows">[1][2]</ul>[3][4]', 4]);
+
+	// A new message came: the last entry of the list is the first of the next ones.
+	load(true);
+	await answer(4, 4, 5);
+	assert.equal(rows.join(''), '<ul class="kinbox-rows">[1][2]</ul>[3][4][5]');
 });
 
 test('the messages of an opened conversation are all read in the list', async () => {

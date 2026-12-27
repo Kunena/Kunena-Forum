@@ -192,6 +192,21 @@ abstract class KunenaParser
     }
 
     /**
+     * A text for a feed, which Joomla escapes. Without the control characters: XML has none, and one in a subject (copied from a PDF) broke the
+     * whole feed.
+     *
+     * @param   string  $text  The text.
+     *
+     * @return  string
+     *
+     * @since   Kunena 8.0
+     */
+    public static function feedText(string $text): string
+    {
+        return preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F]/', '', $text);
+    }
+
+    /**
      * @param   string  $txt     text
      * @param   int     $len     len
      * @param   string  $target  target

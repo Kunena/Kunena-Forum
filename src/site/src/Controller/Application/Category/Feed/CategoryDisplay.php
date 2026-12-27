@@ -241,11 +241,11 @@ class CategoryDisplay extends KunenaControllerDisplay
 
         // Assign values to feed item
         $item              = new FeedItem();
-        $item->title       = $title;
+        $item->title       = KunenaParser::feedText($title);
         $item->link        = $url;
-        $item->description = $description;
+        $item->description = KunenaParser::feedText((string) $description);
         $item->date        = $date->toSql();
-        $item->author      = $username;
+        $item->author      = KunenaParser::feedText((string) $username);
 
         // The address only when the reader may see it (as on the profile: the choice of the member, the option "Show e-mail
         // addresses"): the feed gave the address of every author to every reader.

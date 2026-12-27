@@ -216,6 +216,14 @@ test('a poll goes into the form, and comes back into the dialog', () => {
 	assert.deepEqual(fields(page), sent);
 });
 
+test('the label of a poll option is a text of the language', () => {
+	const page = open({ options: { 'com_kunena.pollcategoriesid': '{"1":1}' }, texts: { COM_KUNENA_POLL_OPTION_NAME: 'Optie' } });
+	const dialog = poll(page);
+
+	dialog.querySelector('.addpolloption').click();
+	assert.equal(dialog.querySelector('#poll_option_label1').textContent, 'Optie 1');
+});
+
 test('the poll of an edited topic keeps the ids of its options', () => {
 	const page = open({ html: `<input id="poll_exist_edit"><input id="ckeditor_dialog_polltitle" value="Old"><input id="ckeditor_dialog_polltimetolive" value="2027-02-03 00:00:00">
 		<input class="ckeditor_dialog_polloption" id="ckeditor_dialog_polloption41" value="Yes">` });

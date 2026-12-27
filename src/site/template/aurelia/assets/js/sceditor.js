@@ -179,7 +179,7 @@
 				$content = kunenaHtml(
 					'<div>' +
 					'<div>' +
-					'<label for="soundcloud_id">Soundcloud id:</label> ' +
+					'<label for="soundcloud_id">' + Joomla.Text._('COM_KUNENA_SCEDITOR_COMMAND_INSERT_SOUNDCLOUD') + '</label> ' +
 					'<input type="text" id="soundcloud_id" size="10" />' +
 					'</div>' +
 					'<div>' +
@@ -620,7 +620,7 @@
 
 					poll_option_label.htmlFor = 'poll_option' + poll_number_option;
 					poll_option_label.id = 'poll_option_label' + poll_number_option;
-					poll_option_label.textContent = 'Poll option ' + poll_number_option;
+					poll_option_label.textContent = Joomla.Text._('COM_KUNENA_POLL_OPTION_NAME') + ' ' + poll_number_option;
 					poll_option.type = 'text';
 					poll_option.id = 'poll_option' + poll_number_option;
 

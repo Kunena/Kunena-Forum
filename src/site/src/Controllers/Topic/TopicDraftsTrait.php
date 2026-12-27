@@ -100,11 +100,12 @@ trait TopicDraftsTrait
             'params'            => '',
             'quote'             => 0,
             'scheduled_time'    => $parentId && !$messageId ? $input->post->getString('scheduled_time', '') : '',
+            'files'             => $this->postedFiles(),
         ] + $this->postedTopicFields();
 
         // Kept for the form, as in post() and edit(): a draft which is refused below (no category, the most drafts, a topic which was
         // locked meanwhile) went back to an empty form, and what the user wrote was lost.
-        $this->app->setUserState('com_kunena.postfields', $fields + ['files' => $this->postedFiles()] + ($messageId
+        $this->app->setUserState('com_kunena.postfields', $fields + ($messageId
             ? ['mesid' => $messageId]
             : ['_topic' => $parentId ? (int) KunenaMessageHelper::get($parentId)->thread : 0]));
 

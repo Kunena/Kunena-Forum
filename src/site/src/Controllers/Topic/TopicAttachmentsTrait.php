@@ -24,6 +24,7 @@ use Kunena\Forum\Libraries\Attachment\KunenaAttachmentHelper;
 use Kunena\Forum\Libraries\Attachment\KunenaPendingAttachment;
 use Kunena\Forum\Libraries\Controller\KunenaController;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
+use Kunena\Forum\Libraries\Forum\Draft\KunenaDraftHelper;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Image\KunenaImage;
 use Kunena\Forum\Libraries\Response\KunenaResponseJson;
@@ -365,7 +366,9 @@ trait TopicAttachmentsTrait
         // A guest cannot prove that an upload is his: his uploads are left to the scheduled clean-up.
         if ($this->me->exists() && !$this->me->isBanned()) {
             $ids = array_map('intval', (array) $this->input->post->get('ids', [], 'array'));
-            $ids = \array_slice(array_values(array_unique(array_filter($ids, fn ($id) => $id > 0))), 0, 100);
+            // The uploads of a draft stay: Cancel in the form of a draft leaves the draft as it was saved.
+            $ids = array_diff(array_unique(array_filter($ids, fn ($id) => $id > 0)), KunenaDraftHelper::getHeldAttachments((int) $this->me->userid));
+            $ids = \array_slice(array_values($ids), 0, 100);
 
             foreach ($ids as $id) {
                 $attachment = KunenaAttachmentHelper::get($id);
@@ -669,7 +672,14 @@ trait TopicAttachmentsTrait
         $attachments = KunenaAttachmentHelper::getByUserid($this->me, $params);
 
         if (!empty($attachments)) {
+            $held = KunenaDraftHelper::getHeldAttachments((int) $this->me->userid);
+
             foreach ($attachments as $attachment) {
+                // An upload of a draft waits for the post of the draft.
+                if (\in_array((int) $attachment->id, $held, true)) {
+                    continue;
+                }
+
                 // An upload of the last day may belong to another form which is still being written (another tab, another topic):
                 // it stays, as the scheduled task of the pending uploads leaves it. Every pending upload of the user was deleted.
                 $path     = $attachment->getPath();

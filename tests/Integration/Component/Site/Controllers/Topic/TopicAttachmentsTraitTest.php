@@ -12,6 +12,7 @@
 
 namespace Kunena\Tests\Integration\Component\Site\Controllers\Topic;
 
+use Kunena\Forum\Libraries\Forum\Draft\KunenaDraftHelper;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Site\Controllers\TopicController;
 use Kunena\Tests\Integration\Component\ControllerTestCase;
@@ -390,6 +391,36 @@ class TopicAttachmentsTraitTest extends ControllerTestCase
         $this->task('orphans', 0, []);
         $this->assertCount(8, $this->left());
 
+        $this->task('orphans', self::AUTHOR, []);
+        $this->assertSame([1, 2, 3, 6, 7, 8], $this->left());
+    }
+
+    /**
+     * A draft keeps the uploads of its form, also one which is not inserted in the text, and they stay as long as the draft is there: the
+     * draft did not have them (the post was sent without its files), and the clean-ups deleted them.
+     */
+    public function testTheUploadsOfADraftStay(): void
+    {
+        $this->update('DELETE FROM #__kunena_drafts');
+        $this->setting(['enableDrafts' => 1]);
+        $this->runTask('savedraft', self::AUTHOR, [
+            'parentid'    => 1, 'message' => 'My reply [attachment=5]5.txt[/attachment]', 'subject' => 'Topic',
+            'attachments' => [self::PENDING => '1'], 'attachment' => [self::PENDING => '1'],
+        ], 'post', 'site');
+
+        $this->assertSame([['COM_KUNENA_DRAFT_SAVED', 'success']], $this->messages);
+        $draft = (int) $this->fetchAll('SELECT id FROM #__kunena_drafts')[0]['id'];
+
+        $this->assertSame([self::PENDING], KunenaDraftHelper::getFormFields($draft, self::AUTHOR)['files'] ?? null);
+
+        // Cancel in the form of the draft, and the clean-up after another post.
+        $this->assertSame(['removed' => 0], $this->task('removependingattachments', self::AUTHOR, ['ids' => [self::PENDING, self::PENDING_TOO]]));
+        $this->steps();
+        $this->task('orphans', self::AUTHOR, []);
+        $this->assertCount(8, $this->left());
+
+        // Without the draft they are leftovers again.
+        $this->update('DELETE FROM #__kunena_drafts');
         $this->task('orphans', self::AUTHOR, []);
         $this->assertSame([1, 2, 3, 6, 7, 8], $this->left());
     }

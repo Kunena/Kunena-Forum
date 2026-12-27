@@ -38,6 +38,7 @@ use Kunena\Forum\Libraries\Attachment\KunenaPendingAttachment;
 use Kunena\Forum\Libraries\Email\KunenaDigest;
 use Kunena\Forum\Libraries\Error\KunenaError;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
+use Kunena\Forum\Libraries\Forum\Draft\KunenaDraftHelper;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageSchedule;
@@ -517,6 +518,13 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
                 ->where($db->quoteName('mesid') . ' = 0')
                 ->order($db->quoteName('id') . ' ASC')
                 ->setLimit(50);
+
+            // The uploads of the drafts wait for the post of the draft: a draft which was continued after a day had lost its files.
+            $held = KunenaDraftHelper::getHeldAttachments();
+
+            if ($held) {
+                $query->where($db->quoteName('id') . ' NOT IN (' . implode(',', $held) . ')');
+            }
 
             $db->setQuery($query);
             $ids = $db->loadColumn();

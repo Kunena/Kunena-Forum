@@ -18,6 +18,7 @@ namespace Kunena\Forum\Libraries\Forum\Draft;
 use Joomla\CMS\Factory;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 
 /**
@@ -70,6 +71,7 @@ abstract class KunenaDraftHelper
         'scheduled_time'    => '',
         'topic_tags'        => null,
         'topic_language'    => '',
+        'files'             => [],
     ];
 
     /**
@@ -193,6 +195,45 @@ abstract class KunenaDraftHelper
     }
 
     /**
+     * The uploads which drafts hold: the files of their forms, and those which are inserted in their texts. They wait for their message as
+     * long as the draft is there, so the clean-ups of the pending uploads leave them.
+     *
+     * @param   int  $userid  The owner of the drafts, 0 for all users.
+     *
+     * @return  int[]
+     *
+     * @since   Kunena 8.0
+     */
+    public static function getHeldAttachments(int $userid = 0): array
+    {
+        $db    = Factory::getContainer()->get(DatabaseInterface::class);
+        $query = $db->createQuery()
+            ->select($db->quoteName('fields'))
+            ->from($db->quoteName('#__kunena_drafts'))
+            ->where('(' . $db->quoteName('fields') . ' LIKE ' . $db->quote('%[attachment=%') . ' OR ('
+                . $db->quoteName('fields') . ' LIKE ' . $db->quote('%"files":[%') . ' AND ' . $db->quoteName('fields') . ' NOT LIKE ' . $db->quote('%"files":[]%') . '))');
+
+        if ($userid) {
+            $query->where($db->quoteName('user_id') . ' = :userid')->bind(':userid', $userid, ParameterType::INTEGER);
+        }
+
+        $ids = [];
+
+        foreach ((array) $db->setQuery($query)->loadColumn() as $json) {
+            $fields = (array) json_decode((string) $json, true);
+
+            foreach (['message', 'private'] as $name) {
+                $text = $fields[$name] ?? '';
+                $ids  = array_merge($ids, KunenaMessage::getAttachmentIdsInText(\is_string($text) ? $text : ''));
+            }
+
+            $ids = array_merge($ids, array_map('intval', array_filter((array) ($fields['files'] ?? []), 'is_scalar')));
+        }
+
+        return array_values(array_unique(array_filter($ids)));
+    }
+
+    /**
      * Get the drafts of the user, the most recently changed first.
      *
      * @param   int  $userid  Owner of the drafts.
@@ -260,6 +301,9 @@ abstract class KunenaDraftHelper
             static fn ($option) => mb_substr(\is_scalar($option) ? (string) $option : '', 0, 255),
             \array_slice((array) $fields['poll_options'], 0, 100, true)
         );
+
+        // The uploads of the form, also those which are not inserted in the text: the draft did not have them, and the post was sent without.
+        $fields['files'] = \array_slice(array_values(array_filter(array_map('intval', array_filter((array) $fields['files'], 'is_scalar')))), 0, 100);
 
         $message           = $fields['message'];
         $catid             = (int) $fields['catid'];

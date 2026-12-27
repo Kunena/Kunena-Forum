@@ -189,4 +189,26 @@ class ReleaseAddonsTest extends IntegrationTestCase implements DBTestInterface
             $this->app->messages
         );
     }
+
+    /**
+     * Those which were installed on their own too: EasyBlog and EasyProfile were no part of the package of Kunena 6.
+     */
+    public function testAPluginOfKunena6WhichWasInstalledOnItsOwnIsSwitchedOff(): void
+    {
+        $this->extension(1, 'package', 'pkg_kunena');
+        $this->extension(2, 'plugin', 'easyblog', 0, 1);
+        $this->extension(3, 'plugin', 'easyprofile', 0, 1);
+        // One which nobody of us knows, and one which is off.
+        $this->extension(4, 'plugin', 'mine', 0, 1);
+        $this->extension(5, 'plugin', 'easysocial', 9);
+
+        new ReflectionProperty($this->script, 'installedVersion')->setValue($this->script, '6.4.21');
+        new ReflectionMethod($this->script, 'releaseAddons')->invoke($this->script);
+
+        $this->assertSame([1 => 0, 2 => 0, 3 => 0, 4 => 1, 5 => 0], array_map('intval', array_column($this->fetchAll('SELECT extension_id, enabled FROM #__extensions'), 'enabled', 'extension_id')));
+        $this->assertSame(
+            [['PLG_KUNENA_EASYBLOG: COM_PLUGINS_N_ITEMS_UNPUBLISHED_1', 'warning'], ['PLG_KUNENA_EASYPROFILE: COM_PLUGINS_N_ITEMS_UNPUBLISHED_1', 'warning']],
+            $this->app->messages
+        );
+    }
 }

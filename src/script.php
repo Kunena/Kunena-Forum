@@ -457,7 +457,8 @@ return new class () implements ServiceProviderInterface {
                  * One of Kunena 6 is switched off: its classes do not fit those of the library of Kunena 8, and every page with an avatar or
                  * a link to a profile ended with a fatal error of PHP. Its new version is an update, which leaves it off: the notice says so.
                  *
-                 * Only the plugins which belong to the package: an add-on which was installed on its own is left alone.
+                 * An add-on which was installed on its own is left alone, but for that: one of Kunena 6 (EasyBlog and EasyProfile never were in the
+                 * package) gives the same fatal error.
                  *
                  * @return  void
                  *
@@ -524,6 +525,31 @@ return new class () implements ServiceProviderInterface {
                             $installer->setDatabase($db);
                             $installer->uninstall('plugin', $id);
                         }
+                    }
+
+                    if (!$tooOld) {
+                        return;
+                    }
+
+                    $query = $db->createQuery()
+                        ->select($db->quoteName(['extension_id', 'element']))
+                        ->from($db->quoteName('#__extensions'))
+                        ->where($db->quoteName('type') . ' = ' . $db->quote('plugin'))
+                        ->where($db->quoteName('folder') . ' = ' . $db->quote('kunena'))
+                        ->where($db->quoteName('enabled') . ' = 1')
+                        ->whereIn($db->quoteName('element'), [...array_keys($this->addons), 'easyprofile'], ParameterType::STRING);
+
+                    foreach ($db->setQuery($query)->loadObjectList() as $plugin) {
+                        $db->setQuery(
+                            $db->createQuery()
+                                ->update($db->quoteName('#__extensions'))
+                                ->set($db->quoteName('enabled') . ' = 0')
+                                ->where($db->quoteName('extension_id') . ' = ' . (int) $plugin->extension_id)
+                        )->execute();
+
+                        $this->app->getLanguage()->load('plg_kunena_' . $plugin->element . '.sys', JPATH_PLUGINS . '/kunena/' . $plugin->element);
+                        $this->app->getLanguage()->load('com_plugins', JPATH_ADMINISTRATOR);
+                        $this->app->enqueueMessage(Text::_('PLG_KUNENA_' . strtoupper($plugin->element)) . ': ' . Text::_('COM_PLUGINS_N_ITEMS_UNPUBLISHED_1'), 'warning');
                     }
                 }
 

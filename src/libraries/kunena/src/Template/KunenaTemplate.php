@@ -1818,7 +1818,9 @@ HTML;
             $xmlfile = JPATH_ROOT . '/media/kunena/topic_icons/' . $categoryIconset . '/topicicons.xml';
 
             if (!$this->getPathStatCached($xmlfile)['exists']) {
-                $xmlfile = JPATH_ROOT . '/media/kunena/topic_icons/default/topicicons.xml';
+                // The images too: they were still searched in the folder of the set, which is deleted.
+                $categoryIconset = 'default';
+                $xmlfile         = JPATH_ROOT . '/media/kunena/topic_icons/default/topicicons.xml';
             }
 
             $xml  = $this->loadXmlFileCached($xmlfile);

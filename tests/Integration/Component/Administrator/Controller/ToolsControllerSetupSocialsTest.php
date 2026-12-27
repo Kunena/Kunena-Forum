@@ -95,7 +95,7 @@ class ToolsControllerSetupSocialsTest extends IntegrationTestCase implements DBT
         $session = $this->createStub(Session::class);
         $session->method('getToken')->willReturn('token');
         $application = $this->getMockBuilder(AdministratorApplication::class)->disableOriginalConstructor()->onlyMethods(['redirect'])->getMock();
-        $application->expects($this->once())->method('redirect')->willThrowException(new RuntimeException('redirect'));
+        $application->method('redirect')->willThrowException(new RuntimeException('redirect'));
         $application->setDispatcher(new Dispatcher());
         $application->setSession($session);
         $application->setContainer($container);
@@ -225,5 +225,56 @@ class ToolsControllerSetupSocialsTest extends IntegrationTestCase implements DBT
         $property->setValue(null, $value);
 
         return $old;
+    }
+
+    /**
+     * Run the tool; the error which ended it, if any (the redirect at its end is none).
+     */
+    private function runTool(): string
+    {
+        $controller = (new ReflectionClass(ToolsController::class))->newInstanceWithoutConstructor();
+        (new ReflectionProperty(ToolsController::class, 'app'))->setValue($controller, Factory::$application);
+        (new ReflectionProperty(ToolsController::class, 'input'))->setValue($controller, Factory::$application->getInput());
+        (new ReflectionProperty(ToolsController::class, 'baseurl'))->setValue($controller, 'administrator/index.php?option=com_kunena&view=tools');
+        ob_start();
+
+        try {
+            $controller->setupsocials();
+        } catch (RuntimeException $e) {
+            return $e->getMessage() === 'redirect' ? '' : $e->getMessage();
+        } finally {
+            ob_end_clean();
+        }
+
+        return '';
+    }
+
+    /**
+     * The new column cannot be made (it goes after the column ip, which this table does not have): the tool went on without it. The
+     * mysqli driver of these tests then ended in an error page; with the PDO driver the errors of the import were caught, and the old
+     * columns were removed with nothing imported.
+     */
+    public function testTheOldColumnsStayWhenTheNewOneCannotBeMade(): void
+    {
+        $this->insertRow('#__kunena_users', ['userid' => 70, 'facebook' => 'fb70']);
+        $this->getDBDriver()->setQuery('ALTER TABLE #__kunena_users DROP ip')->execute();
+
+        $this->assertSame('', $this->runTool(), 'The tool went on without the new column.');
+
+        $this->assertContains('facebook', array_column($this->fetchAll('SHOW COLUMNS FROM #__kunena_users'), 'Field'));
+        $this->assertSame([['facebook' => 'fb70']], $this->fetchAll('SELECT facebook FROM #__kunena_users'));
+    }
+
+    /**
+     * An old column which this forum does not have: the import stopped at it, and the next run found the new column and said that there is
+     * nothing to do.
+     */
+    public function testAMissingOldColumnDoesNotStopTheImport(): void
+    {
+        $this->insertRow('#__kunena_users', ['userid' => 70, 'facebook' => 'fb70']);
+        $this->getDBDriver()->setQuery('ALTER TABLE #__kunena_users DROP bebo')->execute();
+
+        $this->assertSame('', $this->runTool());
+        $this->assertSame('fb70', json_decode((string) $this->fetchAll('SELECT socials FROM #__kunena_users')[0]['socials'], true)['facebook']['value'] ?? null);
     }
 }

@@ -534,7 +534,12 @@ trait ToolsRepairTrait
             try {
                 $db->execute();
             } catch (Exception $e) {
-                echo htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8');
+                // Nothing goes on without the new column: with the PDO driver the errors of the import were caught, the old columns were
+                // removed all the same, and the social websites of every user were lost (mysqli: an error page).
+                $this->app->enqueueMessage($e->getMessage(), 'error');
+                $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+
+                return;
             }
 
             // Move values of old socials columns to the JSON in column socials
@@ -586,6 +591,9 @@ trait ToolsRepairTrait
                 $listOldSocialsColumns[] = 'delicious';
             }
 
+            // Only the columns which this forum has: the import stopped at a missing one, and the next run found the new column and said
+            // that there is nothing to do.
+            $listOldSocialsColumns          = array_values(array_intersect($listOldSocialsColumns, array_keys($db->getTableColumns('#__kunena_users'))));
             $listOldSocialsColumnsForImport = array_diff($listOldSocialsColumns, ['icq']);
 
             // The social websites of every user go into the column socials through the object of the socials, as the update to 6.4

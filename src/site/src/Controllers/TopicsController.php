@@ -544,19 +544,38 @@ class TopicsController extends KunenaController
                 }
             }
         } else {
-            foreach ($messages as $message) {
-                $topic = $message->getTopic();
+            // The ticked posts of one topic go together into one new topic (or their topic moves when no post is left in it): moved one
+            // by one, each of them became a topic of its own.
+            $selected = [];
 
+            foreach ($messages as $message) {
                 try {
                     $message->tryAuthorise('move');
-                    $source = $topic->getCategory();
+                    $selected[$message->thread][$message->id] = $message;
+                } catch (Exception $e) {
+                    $this->app->enqueueMessage($e->getMessage(), 'error');
+                }
+            }
 
-                    if ($topic->move($target, $message->id) === false) {
+            foreach ($selected as $posts) {
+                $topic  = reset($posts)->getTopic();
+                $source = $topic->getCategory();
+
+                try {
+                    if ($topic->move($target, array_keys($posts)) === false) {
                         continue;
                     }
+                } catch (Exception $e) {
+                    $this->app->enqueueMessage($e->getMessage(), 'error');
 
-                    // As the move of one post (TopicController::move()): the move of the ticked posts was not in the log.
-                    if ($this->config->logModeration) {
+                    continue;
+                }
+
+                $success = Text::_('COM_KUNENA_ACTION_POST_SUCCESS_MOVE');
+
+                // As the move of one post (TopicController::move()): the move of the ticked posts was not in the log.
+                if ($this->config->logModeration) {
+                    foreach ($posts as $message) {
                         KunenaLog::log(
                             KunenaLog::TYPE_MODERATION,
                             KunenaLog::LOG_POST_MODERATE,
@@ -569,10 +588,6 @@ class TopicsController extends KunenaController
                             $message->getAuthor()
                         );
                     }
-
-                    $success = Text::_('COM_KUNENA_ACTION_POST_SUCCESS_MOVE');
-                } catch (Exception $e) {
-                    $this->app->enqueueMessage($e->getMessage(), 'error');
                 }
             }
         }

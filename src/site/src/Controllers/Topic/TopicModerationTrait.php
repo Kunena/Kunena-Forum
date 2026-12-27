@@ -276,7 +276,17 @@ trait TopicModerationTrait
             return;
         }
 
-        $solved         = (int) $topic->icon_id === KunenaTopic::ICON_SOLVED;
+        $solved = (int) $topic->icon_id === KunenaTopic::ICON_SOLVED;
+
+        // The button names what it does (on): from a page which was opened before somebody else did it, "Mark as solved" took the icon and
+        // the accepted answer away.
+        if ($this->app->getInput()->getInt('on', $solved ? 0 : 1) === (int) $solved) {
+            $this->app->enqueueMessage(Text::_($solved ? 'COM_KUNENA_TOPIC_MARKED_SOLVED' : 'COM_KUNENA_TOPIC_MARKED_NOT_SOLVED'), 'success');
+            $this->setRedirectBack();
+
+            return;
+        }
+
         $topic->icon_id = $solved ? 0 : KunenaTopic::ICON_SOLVED;
 
         // A topic marked as not solved has no accepted answer, as the removal of the answer takes the icon away
@@ -349,6 +359,16 @@ trait TopicModerationTrait
         if (!KunenaTopicAnswer::mayChoose($topic, $message, $this->me, $moderator, $enabled)) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_NO_ACCESS'), 'error');
             $this->setRedirectBack();
+
+            return;
+        }
+
+        // As in solved(): two times "Accept" of the same reply took the answer away again.
+        $isAnswer = KunenaTopicAnswer::isAnswer($topic, $message);
+
+        if ($this->app->getInput()->getInt('on', $isAnswer ? 0 : 1) === (int) $isAnswer) {
+            $this->app->enqueueMessage(Text::_($isAnswer ? 'COM_KUNENA_TOPIC_ANSWER_ACCEPTED' : 'COM_KUNENA_TOPIC_ANSWER_REMOVED'), 'success');
+            $this->setRedirect($message->getUrl($category, false));
 
             return;
         }

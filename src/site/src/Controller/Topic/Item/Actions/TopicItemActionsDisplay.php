@@ -138,12 +138,12 @@ class TopicItemActionsDisplay extends KunenaControllerDisplay
 
             $this->topicButtons->set(
                 'solved',
-                $this->getButton(\sprintf($task, 'solved'), $solvedName, 'topic', 'user', false, $button, KunenaIcons::check())
+                $this->getButton(\sprintf($task, 'solved') . '&on=' . (int) ($solvedName === 'solved'), $solvedName, 'topic', 'user', false, $button, KunenaIcons::check())
             );
             // Dropdown Item version
             $this->topicButtons->set(
                 'solved_dropdown',
-                $this->getButton(\sprintf($task, 'solved'), $solvedName, 'topic', 'user', false, true, KunenaIcons::check())
+                $this->getButton(\sprintf($task, 'solved') . '&on=' . (int) ($solvedName === 'solved'), $solvedName, 'topic', 'user', false, true, KunenaIcons::check())
             );
         }
 

@@ -348,13 +348,13 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
 
             $this->messageButtons->set(
                 'answer',
-                $this->getButton(\sprintf($task, 'answer'), $answerName, 'message', 'user', $answerName, false, KunenaIcons::check())
+                $this->getButton(\sprintf($task, 'answer') . '&on=' . (int) ($answerName === 'answer'), $answerName, 'message', 'user', $answerName, false, KunenaIcons::check())
             );
 
             // Dropdown Item version
             $this->messageButtons->set(
                 'answer_dropdown',
-                $this->getButton(\sprintf($task, 'answer'), $answerName, 'message', 'user', $answerName, true, KunenaIcons::check())
+                $this->getButton(\sprintf($task, 'answer') . '&on=' . (int) ($answerName === 'answer'), $answerName, 'message', 'user', $answerName, true, KunenaIcons::check())
             );
         }
 

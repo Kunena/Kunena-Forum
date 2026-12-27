@@ -535,4 +535,29 @@ class TopicModerationTraitTest extends ControllerTestCase
             $this->assertSame([self::TOPIC => 0, self::OTHER_TOPIC => 0, self::CLOSED_TOPIC => 0], $this->column('#__kunena_topics', 'icon_id'), $task);
         }
     }
+
+    /**
+     * "Accept" and "Mark as solved" from a page which was opened before somebody else did it: they took the answer away.
+     */
+    public function testWhatIsDoneAlreadyIsNotUndone(): void
+    {
+        $answer = fn (): array => $this->fetchAll('SELECT answer_id, icon_id FROM #__kunena_topics WHERE id = ' . self::TOPIC)[0];
+        $chosen = ['answer_id' => self::REPLY, 'icon_id' => KunenaTopic::ICON_SOLVED];
+
+        $this->task('answer', self::AUTHOR, ['mesid' => self::REPLY, 'on' => 1]);
+        $this->assertEquals($chosen, $answer());
+        $this->task('answer', self::MODERATOR, ['mesid' => self::REPLY, 'on' => 1]);
+        $this->assertOnlyMessage('COM_KUNENA_TOPIC_ANSWER_ACCEPTED', 'success');
+        $this->assertEquals($chosen, $answer());
+        $this->task('solved', self::MODERATOR, ['id' => self::TOPIC, 'on' => 1]);
+        $this->assertOnlyMessage('COM_KUNENA_TOPIC_MARKED_SOLVED', 'success');
+        $this->assertEquals($chosen, $answer());
+
+        // Not solved, twice.
+        foreach ([1, 2] as $time) {
+            $this->task('solved', self::MODERATOR, ['id' => self::TOPIC, 'on' => 0]);
+            $this->assertOnlyMessage('COM_KUNENA_TOPIC_MARKED_NOT_SOLVED', 'success');
+            $this->assertEquals(['answer_id' => 0, 'icon_id' => 0], $answer(), "time $time");
+        }
+    }
 }

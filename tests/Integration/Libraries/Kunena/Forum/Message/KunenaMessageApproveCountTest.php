@@ -897,4 +897,21 @@ class KunenaMessageApproveCountTest extends IntegrationTestCase implements DBTes
         $this->assertSame([['thankyou' => 0]], array_map(static fn ($row) => ['thankyou' => (int) $row['thankyou']], $this->fetchAll('SELECT thankyou FROM #__kunena_users')));
         $this->assertSame(0, (int) $author->thankyou, 'The next save of the author writes this number.');
     }
+
+    /**
+     * A reply which was approved with its topic, and waits for its approval again after an edit, is no new reply: its author got the points twice.
+     */
+    public function testAReplyWhichWasApprovedWithItsTopicIsNoNewReplyLater(): void
+    {
+        $this->seed(KunenaForum::UNAPPROVED, 2, 3, 7, [[10, 0, KunenaForum::UNAPPROVED, 1000], [11, 10, KunenaForum::UNAPPROVED, 1100]]);
+        $this->assertTrue(KunenaTopicHelper::get(self::TOPIC)->publish(KunenaForum::PUBLISHED));
+        $this->replace(KunenaMessageHelper::class, '_instances', []);
+
+        $this->assertSame(['onAfterDelete', 'onAfterUndelete'], $this->activitiesOf(function (): void {
+            KunenaMessageHelper::get(11)->publish(KunenaForum::UNAPPROVED);
+            $this->replace(KunenaMessageHelper::class, '_instances', []);
+            KunenaMessageHelper::get(11)->publish(KunenaForum::PUBLISHED);
+        }));
+        $this->assertSame(['0', '1'], array_map('strval', array_column($this->fetchAll('SELECT notified FROM #__kunena_messages ORDER BY id'), 'notified')), 'The mail of the new topic is still to be sent.');
+    }
 }

@@ -2537,6 +2537,18 @@ class KunenaTopic extends KunenaDatabaseObject
             $message  = KunenaMessageHelper::get((int) $id, true);
             $activity = KunenaFactory::getActivityIntegration();
             $message->parent == 0 ? $activity->onAfterPost($message) : $activity->onAfterReply($message);
+
+            // A reply is published once now: its next approval (after an edit) is no new reply. Not the first post, whose mark is set with
+            // the e-mail of the new topic.
+            if ($message->parent != 0) {
+                $message->notified = 1;
+                $this->_db->setQuery(
+                    $this->_db->createQuery()
+                        ->update($this->_db->quoteName('#__kunena_messages'))
+                        ->set($this->_db->quoteName('notified') . ' = 1')
+                        ->where($this->_db->quoteName('id') . ' = ' . (int) $id)
+                )->execute();
+            }
         }
 
         return $saved;

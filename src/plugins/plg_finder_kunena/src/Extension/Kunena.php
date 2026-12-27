@@ -374,12 +374,11 @@ final class Kunena extends Adapter implements SubscriberInterface
      */
     public function onFinderAfterDelete(AfterDeleteEvent $event): void
     {
-        $context = $event->getContext();
-        $table   = $event->getItem();
+        $table = $event->getItem();
 
-        if ($context == 'com_finder.index') {
-            $this->remove($table->link_id);
-        } elseif ($table instanceof TableKunenaMessages) {
+        // Not for an entry which is deleted in the list of Smart Search: it is gone already, and its id is no id of a message (the message
+        // with the same number was no longer found).
+        if ($table instanceof TableKunenaMessages) {
             $this->remove($table->id);
         }
     }

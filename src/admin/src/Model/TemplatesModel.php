@@ -120,8 +120,16 @@ class TemplatesModel extends AdminModel
 
         $this->setState('list.total', \count($rows));
 
-        if ($this->getState('list.limit')) {
-            $rows = \array_slice($rows, $this->getState('list.start'), $this->getState('list.limit'));
+        $limit = (int) $this->getState('list.limit');
+
+        if ($limit) {
+            // A page beyond the end is the last page, as in the list of the categories: after the uninstall of the only template of the last
+            // page the list was empty, also when it was opened again.
+            if ((int) $this->getState('list.start') >= \count($rows)) {
+                $this->setState('list.start', max(0, (int) (ceil(\count($rows) / $limit) - 1) * $limit));
+            }
+
+            $rows = \array_slice($rows, (int) $this->getState('list.start'), $limit);
         }
 
         return $rows;

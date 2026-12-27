@@ -33,6 +33,23 @@ describe('Kunena channels: the unapproved messages of a channel', () => {
     return ['own', 'channel'].filter((name) => String(response.body).includes(`Cypress held ${name} ${show} ${stamp}`));
   });
 
+  // "Show deleted messages": 0 for the administrators only, 1 for the moderators too.
+  const seeDeleted = (value) => {
+    cy.task('queryDB', `UPDATE #__extensions SET params = JSON_SET(params, '$.modSeeDeleted', '${value}') WHERE element = 'com_kunena' AND type = 'component'`);
+    cy.task('deleteRelativePath', 'administrator/cache/com_kunena_configuration');
+    cy.task('deleteRelativePath', 'administrator/cache/_system');
+  };
+
+  before(() => {
+    cy.task('queryDB', "SELECT JSON_UNQUOTE(JSON_EXTRACT(params, '$.modSeeDeleted')) AS value FROM #__extensions WHERE element = 'com_kunena' AND type = 'component'").then((rows) => {
+      ids.seeDeleted = rows[0].value ?? '0';
+    });
+  });
+
+  after(() => {
+    seeDeleted(ids.seeDeleted);
+  });
+
   beforeEach(() => {
     addCategory('own');
     addCategory('channel');
@@ -70,9 +87,14 @@ describe('Kunena channels: the unapproved messages of a channel', () => {
   });
 
   it('finds the unapproved and deleted messages of his category only', () => {
+    seeDeleted(1);
     cy.doFrontendLogin(user.name, user.password, false);
     found(1).should('deep.eq', ['own']);
     found(2).should('deep.eq', ['own']);
+    // The deleted ones only when the setting shows them to the moderators.
+    seeDeleted(0);
+    found(1).should('deep.eq', ['own']);
+    found(2).should('deep.eq', []);
   });
 
   // The private part of a post (for its author and the moderators of its category) was shown to the moderators of the category

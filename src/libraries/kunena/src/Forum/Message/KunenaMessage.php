@@ -380,6 +380,12 @@ class KunenaMessage extends KunenaDatabaseObject
     protected bool $_noFloodCheck = false;
 
     /**
+     * @var     boolean  Its author is not there when it is published (publishWithoutAuthor()).
+     * @since   Kunena 8.0
+     */
+    protected bool $_authorAbsent = false;
+
+    /**
      * The subject and the text before an edit (edit()), kept in the edit history when the edit is saved; null when there is none.
      *
      * @var    array|null
@@ -459,6 +465,19 @@ class KunenaMessage extends KunenaDatabaseObject
     public function skipFloodCheck(): void
     {
         $this->_noFloodCheck = true;
+    }
+
+    /**
+     * The message is published without its author (a scheduled reply): he has not seen the topic, which stays unread for him when there
+     * are other new replies.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    public function publishWithoutAuthor(): void
+    {
+        $this->_authorAbsent = true;
     }
 
     /**
@@ -1568,7 +1587,7 @@ class KunenaMessage extends KunenaDatabaseObject
         } elseif ($postDelta > 0) {
             // For the author, who has read his own post: a moderator who approved or restored a post from a list (without opening the
             // topic) got the whole topic marked read, also the other replies which he never saw.
-            if ((int) $this->userid > 0 && (int) $this->userid === (int) KunenaUserHelper::getMyself()->userid) {
+            if (!$this->_authorAbsent && (int) $this->userid > 0 && (int) $this->userid === (int) KunenaUserHelper::getMyself()->userid) {
                 $topic->markRead();
             }
 

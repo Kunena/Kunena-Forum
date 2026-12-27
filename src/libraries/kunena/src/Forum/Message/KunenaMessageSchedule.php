@@ -204,6 +204,9 @@ abstract class KunenaMessageSchedule
         // nobody on the command line) still gets the e-mail of a subscriber, and the topic is not marked read for him.
         $me = KunenaUserHelper::setMyself($author);
 
+        // But he is not there: in the request of a member who is logged in, the topic was marked read for him, with replies which he never saw.
+        $message->publishWithoutAuthor();
+
         try {
             if (!$message->publish(KunenaForum::PUBLISHED)) {
                 throw new RuntimeException('The reply was not saved.');

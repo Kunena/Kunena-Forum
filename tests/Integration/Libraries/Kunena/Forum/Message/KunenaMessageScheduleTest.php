@@ -336,6 +336,22 @@ class KunenaMessageScheduleTest extends IntegrationTestCase implements DBTestInt
     }
 
     /**
+     * The task runs in the request of another member (the lazy scheduler): the author did not see the replies of the meantime.
+     */
+    public function testTheTopicStaysUnreadForItsAbsentAuthor(): void
+    {
+        DBTestHelper::markDirty('#__kunena_user_read');
+        $member        = new User();
+        $member->id    = 7;
+        $member->guest = 0;
+        Factory::$application->method('getIdentity')->willReturn($member);
+        $this->seed(self::NOW - 60);
+
+        $this->assertSame(['published' => 1, 'skipped' => 0], KunenaMessageSchedule::publishDue(self::NOW));
+        $this->assertSame([], $this->fetchAll('SELECT user_id, topic_id FROM #__kunena_user_read'));
+    }
+
+    /**
      * The reply is taken in the database for the run, only while it still waits: the run reads its list first, and a reply which
      * its author deleted in the meantime was published again (one which a moderator approved, or another run published, sent its
      * e-mails a second time).

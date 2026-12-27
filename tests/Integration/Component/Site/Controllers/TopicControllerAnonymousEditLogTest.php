@@ -163,4 +163,21 @@ class TopicControllerAnonymousEditLogTest extends ControllerTestCase
         $this->assertCount(2, $this->fetchAll('SELECT id FROM #__kunena_private'), json_encode($this->messages));
         $this->assertSame([1 => [], 0 => [KunenaLog::LOG_POST_CREATE, KunenaLog::LOG_PRIVATE_POST_CREATE]], $operations);
     }
+
+    /**
+     * The entries of before the post was anonymous: they named its author, with his IP address.
+     */
+    public function testTheEarlierEntriesDoNotNameTheAuthor(): void
+    {
+        $this->getDBDriver()->setQuery("INSERT INTO #__kunena_logs (id, type, user_id, target_user, ip, operation, data) VALUES
+            (1, 2, 42, 0, '192.0.2.1', 'LOG_POST_EDIT', '{\"mesid\":1,\"reason\":\"\"}'), (2, 2, 42, 0, '192.0.2.1', 'LOG_POST_EDIT', '{\"mesid\":12}'),
+            (3, 1, 7, 42, '192.0.2.7', 'LOG_POST_EDIT', '{\"mesid\":\"1\"}'), (4, 1, 42, 42, '192.0.2.1', 'LOG_POST_DELETE', '{\"mesid\":1}')")->execute();
+        $this->edit(1);
+
+        $rows = $this->fetchAll('SELECT user_id, target_user, ip FROM #__kunena_logs ORDER BY id');
+        $this->assertSame(
+            [[0, 0, ''], [42, 0, '192.0.2.1'], [7, 0, '192.0.2.7'], [42, 0, '192.0.2.1']],
+            array_map(static fn (array $row): array => [(int) $row['user_id'], (int) $row['target_user'], $row['ip']], $rows)
+        );
+    }
 }

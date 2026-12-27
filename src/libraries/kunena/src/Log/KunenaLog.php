@@ -530,6 +530,54 @@ class KunenaLog
     }
 
     /**
+     * Takes the author of a message out of the entries about it: he made the message anonymous. What a moderator did with it stays, with
+     * the moderator, also when that is the author himself.
+     *
+     * @param   int  $messageId  The message.
+     * @param   int  $author     The user who wrote it.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    public static function anonymize(int $messageId, int $author): void
+    {
+        if ($messageId < 1 || $author < 1) {
+            return;
+        }
+
+        $db    = Factory::getContainer()->get('DatabaseDriver');
+        $query = $db->createQuery()
+            ->select($db->quoteName(['id', 'type', 'user_id', 'target_user', 'data']))
+            ->from($db->quoteName('#__kunena_logs'))
+            ->where('(' . $db->quoteName('user_id') . ' = ' . $author . ' OR ' . $db->quoteName('target_user') . ' = ' . $author . ')')
+            ->where($db->quoteName('data') . ' LIKE ' . $db->quote('%"mesid":%' . $messageId . '%'));
+        $own    = [];
+        $others = [];
+
+        foreach ((array) $db->setQuery($query)->loadObjectList() as $entry) {
+            // The number itself: 12 is in 123 too.
+            if ((int) (json_decode((string) $entry->data, true)['mesid'] ?? 0) !== $messageId) {
+                continue;
+            }
+
+            if ((int) $entry->user_id === $author && (int) $entry->type === self::TYPE_ACTION) {
+                $own[] = (int) $entry->id;
+            }
+
+            if ((int) $entry->target_user === $author) {
+                $others[] = (int) $entry->id;
+            }
+        }
+
+        foreach ([[$own, 'user_id = 0, ip = ' . $db->quote('')], [$others, 'target_user = 0']] as [$ids, $set]) {
+            if ($ids) {
+                $db->setQuery('UPDATE ' . $db->quoteName('#__kunena_logs') . ' SET ' . $set . ' WHERE id IN (' . implode(',', $ids) . ')')->execute();
+            }
+        }
+    }
+
+    /**
      * The write at the end of the request: a failure there (the database gone) is not shown to the user, after the page.
      *
      * @return  void

@@ -50,6 +50,7 @@ use Kunena\Forum\Libraries\Forum\Topic\User\KunenaTopicUser;
 use Kunena\Forum\Libraries\Forum\Topic\User\Read\KunenaTopicUserReadHelper;
 use Kunena\Forum\Libraries\Html\KunenaParser;
 use Kunena\Forum\Libraries\KunenaPrivate\KunenaPrivateMessage;
+use Kunena\Forum\Libraries\Log\KunenaLog;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\User\KunenaGuestName;
 use Kunena\Forum\Libraries\User\KunenaUser;
@@ -1396,6 +1397,8 @@ class KunenaMessage extends KunenaDatabaseObject
         // it, although the IP address and the e-mail were removed for that).
         if (!$isNew && $this->_anonymousAuthor && !(int) $this->userid) {
             KunenaMessageHistory::anonymize((int) $this->id, $this->_anonymousAuthor);
+            // Nor do the entries of before in the log: his post, his earlier edits, and the edits and thanks of others which name him.
+            KunenaLog::anonymize((int) $this->id, $this->_anonymousAuthor);
 
             // Nor do the notices of it in the inbox of others ("... wrote in the topic", with his name, avatar and id). The thanks of others keep
             // their sender. Without the plugin of the inbox there is no table.

@@ -21,6 +21,7 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Controller\FormController;
 use Joomla\CMS\Session\Session;
+use Kunena\Forum\Libraries\Log\KunenaLog;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 
 /**
@@ -82,7 +83,9 @@ class LogsController extends FormController
         $db    = Factory::getContainer()->get('DatabaseDriver');
         $query = $db->createQuery()
             ->delete('#__kunena_logs')
-            ->where('time < ' . $timestamp->toUnix());
+            ->where('time < ' . $timestamp->toUnix())
+            // The changes of the settings stay, as with the tool Data retention, which promises it: the page Settings history lost them.
+            ->where($db->quoteName('operation') . ' <> ' . $db->quote(KunenaLog::LOG_CONFIG_EDIT));
 
         $db->setQuery($query);
 

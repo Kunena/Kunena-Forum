@@ -81,6 +81,6 @@ class TopicsBulkPostsLogTest extends UnitTestCase
         $body = self::method('    public function approve_posts()');
 
         $this->assertStringContainsString('if (!$wasUnapproved || ((int) $message->scheduled_time && !(int) $message->scheduled_review)) {', $body);
-        $this->assertLessThan(strpos($body, '$message->publish(KunenaForum::PUBLISHED);'), strpos($body, '$message->scheduled_review'));
+        $this->assertLessThan(strpos($body, '$message->publish(KunenaForum::PUBLISHED)'), strpos($body, '$message->scheduled_review'));
     }
 }

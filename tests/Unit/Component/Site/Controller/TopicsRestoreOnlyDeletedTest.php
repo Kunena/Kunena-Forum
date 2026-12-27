@@ -29,7 +29,7 @@ class TopicsRestoreOnlyDeletedTest extends UnitTestCase
         $this->assertSame(1, preg_match('/public function restore\(\).*?\n    \}\n/s', $source, $method));
 
         $check   = strpos($method[0], "if ((int) \$topic->hold < KunenaForum::DELETED) {\n                    continue;\n                }");
-        $publish = strpos($method[0], '$topic->publish(KunenaForum::PUBLISHED);');
+        $publish = strpos($method[0], '$topic->publish(KunenaForum::PUBLISHED)');
 
         $this->assertNotFalse($check);
         $this->assertLessThan($publish, $check);

@@ -30,7 +30,7 @@ class TopicApproveTrashedTopicTest extends UnitTestCase
         $this->assertSame(1, preg_match('/public function approve\(\)\s*\{(.*?)\n    \}\n/s', $source, $m));
 
         $refusal = strpos($m[1], "if (\$target instanceof KunenaMessage && (int) \$topic->hold >= KunenaForum::DELETED) {");
-        $publish = strpos($m[1], '$target->publish(KunenaForum::PUBLISHED);');
+        $publish = strpos($m[1], '$target->publish(KunenaForum::PUBLISHED)');
 
         $this->assertNotFalse($refusal, 'A message of a topic in the trash is refused.');
         $this->assertLessThan($publish, $refusal, 'It is refused before it is published.');

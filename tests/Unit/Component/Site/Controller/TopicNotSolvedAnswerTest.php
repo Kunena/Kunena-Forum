@@ -33,7 +33,7 @@ class TopicNotSolvedAnswerTest extends UnitTestCase
         $reset = strpos($body, "if (\$solved) {\n            \$topic->answer_id = 0;\n        }");
 
         $this->assertNotFalse($reset);
-        $this->assertLessThan(strpos($body, '$topic->save();'), $reset);
+        $this->assertLessThan(strpos($body, '$topic->saveChange()'), $reset);
 
         // The removal of the answer, which takes the icon away.
         $this->assertStringContainsString('$topic->icon_id = 0;', Files::read('src/libraries/kunena/src/Forum/Topic/KunenaTopicAnswer.php'));

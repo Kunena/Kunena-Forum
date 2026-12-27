@@ -28,7 +28,7 @@ class TrashsRestoreTrashedTopicTest extends UnitTestCase
 
         // A reply, not the first message: that one restores its topic (trash-topics.cy.js).
         $check   = strpos($source, 'if ((int) $topic->hold >= KunenaForum::DELETED && (int) $topic->first_post_id !== (int) $target->id) {');
-        $publish = strpos($source, '$target->publish();');
+        $publish = strpos($source, '$target->publish()');
 
         $this->assertNotFalse($check);
         $this->assertLessThan($publish, $check);

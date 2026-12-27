@@ -267,7 +267,7 @@ class KunenaTopicAnswerTest extends UnitTestCase
         $this->assertIsInt($toggle);
         $this->assertLessThan($check, $token);
         $this->assertLessThan($toggle, $check);
-        $this->assertLessThan(strpos($m[1], '$topic->save()'), $toggle);
+        $this->assertLessThan(strpos($m[1], '$topic->saveChange()'), $toggle);
     }
 
     public function testANewInstallCreatesTheColumn(): void

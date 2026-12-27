@@ -31,7 +31,7 @@ class TopicUndeleteNotDeletedTest extends UnitTestCase
 
         $this->assertNotFalse($check);
         $this->assertGreaterThan(strpos($body, "\$target->tryAuthorise('undelete');"), $check);
-        $this->assertLessThan(strpos($body, '$target->publish(KunenaForum::PUBLISHED);'), $check);
+        $this->assertLessThan(strpos($body, '$target->publish(KunenaForum::PUBLISHED)'), $check);
         $this->assertStringContainsString("Text::_('COM_KUNENA_MODERATE_UNDELETE_NOT_DELETED')", substr($body, $check, 200));
         $this->assertStringContainsString("\nCOM_KUNENA_MODERATE_UNDELETE_NOT_DELETED = \"", Files::read('src/site/language/en-GB/com_kunena.ini'));
     }

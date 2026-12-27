@@ -768,7 +768,8 @@ document.addEventListener('DOMContentLoaded', function () {
             if (!empty($subscribers)) {
                 // @var KunenaAccess $access
 
-                foreach ($this->accesstypes[$category->accesstype] as $access) {
+                // None when the plugin of the access type of the category is disabled.
+                foreach ($this->accesstypes[$category->accesstype] ?? [] as $access) {
                     if (method_exists($access, 'authoriseUsers')) {
                         list($a, $d) = $access->authoriseUsers($topic, $subscribers);
 

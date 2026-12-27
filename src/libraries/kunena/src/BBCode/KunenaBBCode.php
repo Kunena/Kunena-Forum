@@ -436,6 +436,11 @@ class KunenaBBCode extends BBCode
      */
     public function canCloakEmail(&$params): bool
     {
+        // Not in an e-mail: the address is hidden from the reader too, whose mail program runs no script.
+        if (!empty($this->context)) {
+            return false;
+        }
+
         if (PluginHelper::isEnabled('content', 'emailcloak')) {
             $plugin = PluginHelper::getPlugin('content', 'emailcloak');
             $params = new Registry($plugin->params);

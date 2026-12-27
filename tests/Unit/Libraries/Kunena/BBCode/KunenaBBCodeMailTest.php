@@ -1,0 +1,85 @@
+<?php
+
+/**
+ * Kunena Component
+ *
+ * @package         Kunena.Tests
+ *
+ * @copyright       Copyright (C) 2008 - @currentyear@ Kunena Team. All rights reserved.
+ * @license         https://www.gnu.org/copyleft/gpl.html GNU/GPL
+ * @link            https://www.kunena.org
+ **/
+
+namespace Kunena\Tests\Unit\Libraries\Kunena\BBCode;
+
+use Kunena\Forum\Libraries\BBCode\KunenaBBCode;
+use Kunena\Forum\Libraries\BBCode\KunenaBBCodeLibrary;
+use Kunena\Tests\Unit\Support\Files;
+use Kunena\Tests\Unit\UnitTestCase;
+use Nbbc\BBCode;
+use PHPUnit\Framework\Attributes\DataProvider;
+
+/**
+ * The tags of a post in the e-mails to the subscribers (the context "subscription"): a mail program runs no script and shows no frame.
+ */
+class KunenaBBCodeMailTest extends UnitTestCase
+{
+    protected function setUp(): void
+    {
+        $this->requireJoomla();
+
+        if (!\defined('KPATH_FRAMEWORK')) {
+            \define('KPATH_FRAMEWORK', Files::path('src/libraries/kunena'));
+        }
+
+        class_exists(KunenaBBCode::class);
+    }
+
+    private function mail(string $post): string
+    {
+        $parser = new class (self::bare(KunenaBBCodeLibrary::class)) extends BBCode {
+            public string $context = 'subscription';
+
+            public ?object $parent = null;
+        };
+        $parser->SetDetectURLs(false);
+        $parser->SetEnableSmileys(false);
+
+        return trim((string) $parser->Parse($post));
+    }
+
+    public static function addresses(): array
+    {
+        return [
+            'an address' => ['[email]joe@example.com[/email]', '<a href="mailto:joe@example.com">joe@example.com</a>'],
+            'a name'     => ['[email=joe@example.com]Joe & Jane[/email]', '<a href="mailto:joe@example.com">Joe &amp; Jane</a>'],
+        ];
+    }
+
+    /**
+     * The address was hidden behind a script: the subscriber read that he needs JavaScript to see it.
+     */
+    #[DataProvider('addresses')]
+    public function testAnAddressCanBeRead(string $post, string $expected): void
+    {
+        $this->assertSame($expected, $this->mail($post));
+    }
+
+    public function testAnAddressInTheTextIsNotHiddenInAnEmail(): void
+    {
+        $parser          = self::bare(KunenaBBCode::class);
+        $parser->context = 'subscription';
+        $params          = null;
+        $plugins         = new \ReflectionProperty(\Joomla\CMS\Plugin\PluginHelper::class, 'plugins');
+        $saved           = $plugins->getValue();
+        $plugins->setValue(null, [(object) ['type' => 'content', 'name' => 'emailcloak', 'params' => '{"mode":1}']]);
+
+        try {
+            $this->assertFalse($parser->canCloakEmail($params));
+            $parser->context = '';
+            $this->assertTrue($parser->canCloakEmail($params));
+        } finally {
+            $plugins->setValue(null, $saved);
+        }
+    }
+}

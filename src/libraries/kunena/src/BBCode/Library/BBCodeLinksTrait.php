@@ -239,6 +239,11 @@ trait BBCodeLinksTrait
             $mailto = $result;
         }
 
+        // In an e-mail a link as it is: the layout hides the address behind a script, and the reader saw neither the address nor the text.
+        if (!empty($bbcode->context)) {
+            return '<a href="mailto:' . htmlspecialchars($email, ENT_COMPAT, 'UTF-8') . '">' . htmlspecialchars($text ?: $email, ENT_COMPAT, 'UTF-8') . '</a>';
+        }
+
         $layout = KunenaLayout::factory('BBCode/Email');
 
         if ($layout->getPath()) {

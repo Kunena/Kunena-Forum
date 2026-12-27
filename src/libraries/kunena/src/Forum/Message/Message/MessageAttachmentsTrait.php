@@ -370,7 +370,11 @@ trait MessageAttachmentsTrait
         }
 
         // Delete removed attachments and update attachments count and message text
-        foreach ($this->_attachments_del as $attachment) {
+        foreach ($this->_attachments_del as $id => $attachment) {
+            // Off the list, whatever happens to it: the message is one object for the request, and its next save (the next chosen file
+            // of it in the backend) stopped at the file which was deleted already.
+            unset($this->_attachments_del[$id]);
+
             if ($attachment->mesid && $attachment->mesid != $this->id) {
                 // Attachment doesn't belong to this message => skip it.
                 continue;

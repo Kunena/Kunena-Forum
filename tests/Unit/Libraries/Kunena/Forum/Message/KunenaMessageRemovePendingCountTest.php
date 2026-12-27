@@ -26,7 +26,7 @@ class KunenaMessageRemovePendingCountTest extends UnitTestCase
     {
         $source = str_replace("\r\n", "\n", Files::read('src/libraries/kunena/src/Forum/Message/KunenaMessage.php'));
 
-        $this->assertSame(1, preg_match('/foreach \(\$this->_attachments_del as \$attachment\) \{(.*?)\n        \}\n/s', $source, $m));
+        $this->assertSame(1, preg_match('/foreach \(\$this->_attachments_del as \$id => \$attachment\) \{(.*?)\n        \}\n/s', $source, $m));
         $this->assertStringContainsString('$counted = (int) $attachment->mesid === (int) $this->id && $this->id;', $m[1]);
         $this->assertMatchesRegularExpression('/if \(\$counted && \(int\) \$this->hold === \(int\) \$this->getTopic\(\)->hold\) \{\n\s*\$this->getTopic\(\)->attachments--;/', $m[1]);
     }

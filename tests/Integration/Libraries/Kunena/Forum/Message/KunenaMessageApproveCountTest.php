@@ -718,6 +718,16 @@ class KunenaMessageApproveCountTest extends IntegrationTestCase implements DBTes
     }
 
     /**
+     * A topic which is deleted for good leaves the activity streams, wherever it is deleted: only the list of the topics told them.
+     */
+    public function testADeletedTopicTellsTheIntegrations(): void
+    {
+        $this->seedThreeShownPosts();
+
+        $this->assertSame(['onAfterDeleteTopic'], $this->activitiesOf(fn () => $this->assertTrue(KunenaTopicHelper::get(self::TOPIC)->delete(false))));
+    }
+
+    /**
      * What the integrations are told while something is done.
      */
     private function activitiesOf(callable $do): array

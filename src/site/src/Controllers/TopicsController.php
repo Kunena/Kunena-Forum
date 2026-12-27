@@ -110,9 +110,6 @@ class TopicsController extends KunenaController
 
                     $done[] = $topic;
 
-                    // Activity integration
-                    $activity = KunenaFactory::getActivityIntegration();
-                    $activity->onAfterDeleteTopic($topic);
                     $message = Text::_('COM_KUNENA_BULKMSG_DELETED');
                     KunenaCategoryHelper::recountBatch($topic->getCategory()->id);
                 } catch (Exception $e) {

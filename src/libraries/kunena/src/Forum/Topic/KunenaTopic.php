@@ -989,6 +989,10 @@ class KunenaTopic extends KunenaDatabaseObject
                 KunenaUserHelper::recount();
                 KunenaMessageThankyouHelper::recount();
             }
+
+            // The entries of the topic in the activity streams, wherever it is deleted for good: only the list of the topics on the site told
+            // the integrations, not the page of the topic nor the trash of the backend.
+            KunenaFactory::getActivityIntegration()->onAfterDeleteTopic($this);
         }
 
         return true;

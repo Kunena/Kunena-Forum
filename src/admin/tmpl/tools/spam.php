@@ -33,6 +33,9 @@ $suspects = $this->tool['suspects'];
                         : Text::sprintf('COM_KUNENA_TOOLS_SPAM_NONE', $this->tool['days']) ?>
                 </h2>
                 <p class="kd-hero__meta"><?php echo Text::sprintf('COM_KUNENA_TOOLS_SPAM_INTRO', KunenaSpamFinder::THRESHOLD) ?></p>
+                <?php if (\count($suspects) >= KunenaSpamFinder::LIST_LIMIT) : ?>
+                    <p class="kd-hero__meta"><?php echo Text::sprintf('COM_KUNENA_TOOLS_TRANSLATIONS_FIRST_N', KunenaSpamFinder::LIST_LIMIT) ?></p>
+                <?php endif ?>
             </div>
         </div>
     </section>

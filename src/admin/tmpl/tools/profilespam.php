@@ -34,6 +34,9 @@ $short    = static fn (string $text) => mb_strimwidth(trim((string) preg_replace
                     <?php echo $items ? Text::plural('COM_KUNENA_TOOLS_PROFILESPAM_N_FOUND', \count($items)) : Text::_('COM_KUNENA_TOOLS_PROFILESPAM_NONE') ?>
                 </h2>
                 <p class="kd-hero__meta"><?php echo Text::_('COM_KUNENA_TOOLS_PROFILESPAM_INTRO') ?></p>
+                <?php if (\count($items) >= KunenaProfileSpam::LIST_LIMIT) : ?>
+                    <p class="kd-hero__meta"><?php echo Text::sprintf('COM_KUNENA_TOOLS_TRANSLATIONS_FIRST_N', KunenaProfileSpam::LIST_LIMIT) ?></p>
+                <?php endif ?>
             </div>
         </div>
     </section>

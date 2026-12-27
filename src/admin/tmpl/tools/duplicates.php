@@ -35,6 +35,9 @@ $plain  = static fn (string $text) => mb_substr(trim(preg_replace('/\s+/u', ' ',
                     <?php echo $groups ? Text::plural('COM_KUNENA_TOOLS_DUPLICATES_N_FOUND', $copies, \count($groups)) : Text::_('COM_KUNENA_TOOLS_DUPLICATES_NONE') ?>
                 </h2>
                 <p class="kd-hero__meta"><?php echo Text::sprintf('COM_KUNENA_TOOLS_DUPLICATES_INTRO', KunenaDuplicatePosts::SCAN_LIMIT, KunenaDuplicatePosts::MIN_LENGTH) ?></p>
+                <?php if (\count($groups) >= KunenaDuplicatePosts::LIST_LIMIT) : ?>
+                    <p class="kd-hero__meta"><?php echo Text::sprintf('COM_KUNENA_TOOLS_TRANSLATIONS_FIRST_N', KunenaDuplicatePosts::LIST_LIMIT) ?></p>
+                <?php endif ?>
             </div>
         </div>
     </section>

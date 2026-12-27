@@ -25,6 +25,9 @@ class ToolsCutListsTest extends UnitTestCase
     {
         $lines = [
             'polls'         => ["if (\count(\$polls) >= KunenaPollsOverview::LIST_LIMIT)", "'COM_KUNENA_TOOLS_TRANSLATIONS_FIRST_N', KunenaPollsOverview::LIST_LIMIT"],
+            'profilespam'   => ["if (\count(\$items) >= KunenaProfileSpam::LIST_LIMIT)", "'COM_KUNENA_TOOLS_TRANSLATIONS_FIRST_N', KunenaProfileSpam::LIST_LIMIT"],
+            'duplicates'    => ["if (\count(\$groups) >= KunenaDuplicatePosts::LIST_LIMIT)", "'COM_KUNENA_TOOLS_TRANSLATIONS_FIRST_N', KunenaDuplicatePosts::LIST_LIMIT"],
+            'spam'          => ["if (\count(\$suspects) >= KunenaSpamFinder::LIST_LIMIT)", "'COM_KUNENA_TOOLS_TRANSLATIONS_FIRST_N', KunenaSpamFinder::LIST_LIMIT"],
             'translations'  => ["if (\count(\$detail['problems']) > KunenaTranslationCheck::LIST_LIMIT)"],
             'orphanfiles'   => ["'COM_KUNENA_TOOLS_N_MORE', \count(\$this->tool['missing']) - \$limit"],
             'contentlimits' => [

@@ -889,6 +889,10 @@
             versionname="Internal">
             <!-- The rank of a user holds the id of every rank: it ended at 127, a rank with a higher id was an error or another rank -->
             <query mode="silenterror">ALTER TABLE `#__kunena_users` MODIFY `rank` mediumint NOT NULL default '0'</query>
+            <!-- The type of a file is longer than 20 characters (the one of a .docx has 71): a site which had a build of 6.0.9 before that step
+                 was made kept the short column, and such a file was refused. First the values without a type, then the column -->
+            <query mode="silenterror">UPDATE `#__kunena_attachments` SET `filetype` = '' WHERE `filetype` IS NULL</query>
+            <query mode="silenterror">ALTER TABLE `#__kunena_attachments` MODIFY `filetype` varchar(100) NOT NULL</query>
             <!-- The posts in Smart Search: the address is the key of an entry, and it was the one of the page with the post (.../12-topic#345)
                  before 8.0. An entry of before was found no more: a post which was edited was there twice, and one which was deleted stayed,
                  with its text, for everybody. The entries get the key of 8.0; of two for one post the older one is hidden, with a key of no

@@ -352,6 +352,32 @@ class KunenaMessageScheduleTest extends IntegrationTestCase implements DBTestInt
     }
 
     /**
+     * But his own reply does not make a topic new for him which he had read to its end.
+     */
+    public function testHisOwnReplyDoesNotMakeTheTopicNew(): void
+    {
+        // The last post before the reply is of 1000.
+        foreach ([1500 => ['time' => self::NOW - 60, 'message_id' => self::REPLY], 900 => ['time' => 900, 'message_id' => self::FIRST]] as $read => $expected) {
+            if ($read === 900) {
+                foreach (['messages', 'messages_text', 'topics', 'user_topics', 'user_read', 'users', 'categories', 'aliases'] as $table) {
+                    $this->getDBDriver()->setQuery('DELETE FROM #__kunena_' . $table)->execute();
+                }
+
+                $this->replace(KunenaMessageHelper::class, '_instances', []);
+                $this->replace(KunenaTopicHelper::class, '_instances', []);
+                $this->replace(KunenaTopicUserHelper::class, '_instances', []);
+                $this->replace(KunenaTopicUserHelper::class, '_topics', []);
+            }
+
+            $this->seed(self::NOW - 60);
+            $this->insertRow('#__kunena_user_read', ['user_id' => self::AUTHOR, 'topic_id' => self::TOPIC, 'category_id' => self::CATEGORY, 'message_id' => self::FIRST, 'time' => $read]);
+
+            $this->assertSame(['published' => 1, 'skipped' => 0], KunenaMessageSchedule::publishDue(self::NOW));
+            $this->assertEquals([$expected], $this->fetchAll('SELECT time, message_id FROM #__kunena_user_read'));
+        }
+    }
+
+    /**
      * The reply is taken in the database for the run, only while it still waits: the run reads its list first, and a reply which
      * its author deleted in the meantime was published again (one which a moderator approved, or another run published, sent its
      * e-mails a second time).

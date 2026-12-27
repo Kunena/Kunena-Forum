@@ -206,11 +206,24 @@ abstract class KunenaMessageSchedule
 
         // But he is not there: in the request of a member who is logged in, the topic was marked read for him, with replies which he never saw.
         $message->publishWithoutAuthor();
+        $lastPostTime = (int) $topic->last_post_time;
 
         try {
             if (!$message->publish(KunenaForum::PUBLISHED)) {
                 throw new RuntimeException('The reply was not saved.');
             }
+
+            // He had read all the posts before it: his own reply does not make the topic new for him.
+            $db->setQuery(
+                $db->createQuery()
+                    ->update($db->quoteName('#__kunena_user_read'))
+                    ->set($db->quoteName('time') . ' = ' . (int) $message->time)
+                    ->set($db->quoteName('message_id') . ' = ' . (int) $message->id)
+                    ->where($db->quoteName('user_id') . ' = ' . (int) $message->userid)
+                    ->where($db->quoteName('topic_id') . ' = ' . (int) $topic->id)
+                    ->where($db->quoteName('time') . ' >= ' . $lastPostTime)
+                    ->where($db->quoteName('time') . ' < ' . (int) $message->time)
+            )->execute();
 
             // The reply is published: an e-mail which cannot be queued does not make it unpublished.
             try {

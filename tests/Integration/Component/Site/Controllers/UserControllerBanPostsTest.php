@@ -12,10 +12,14 @@
 
 namespace Kunena\Tests\Integration\Component\Site\Controllers;
 
+use Joomla\CMS\Component\ComponentHelper;
+use Joomla\CMS\Component\ComponentRecord;
 use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Site\Controllers\UserController;
+use Kunena\Forum\Libraries\User\KunenaUserSocials;
 use Kunena\Tests\Integration\Component\ControllerTestCase;
+use ReflectionProperty;
 
 /**
  * The box "delete the posts" of a ban on the site: a post which cannot be saved (an imported one without a text) is named, and the
@@ -71,5 +75,23 @@ class UserControllerBanPostsTest extends ControllerTestCase
         $this->assertSame([1 => 0, 2 => 0], $this->column('#__kunena_messages', 'hold'), json_encode($this->messages));
         $this->assertSame([], $this->fetchAll('SELECT id FROM #__kunena_users_banned'));
         $this->assertContains('error', array_column($this->messages, 1));
+    }
+
+    /**
+     * The value of a website which was removed from the list stayed, and was shown again with the website.
+     */
+    public function testTheProfileIsClearedOfTheWebsitesWhichAreNotInTheListAnyMore(): void
+    {
+        $driver = $this->getDBDriver();
+        $value  = json_encode(['gone_site' => ['value' => 'spamlink']]);
+        $driver->setQuery('UPDATE #__kunena_users SET socials = ' . $driver->quote($value) . ' WHERE userid = ' . self::SPAMMER)->execute();
+        $record = new ComponentRecord(['option' => 'com_kunena', 'enabled' => 1]);
+        $record->setParams(new Registry(['socials' => [['key' => 'facebook', 'title' => 'F', 'url' => '##VALUE##', 'fa' => '', 'nourl' => 1, 'enabled' => 1]]]));
+        $this->replace(ComponentHelper::class, 'components', ['com_kunena' => $record] + (array) (new ReflectionProperty(ComponentHelper::class, 'components'))->getValue());
+        $this->replace(KunenaUserSocials::class, 'providers', null);
+        $this->runTask('ban', self::ADMIN, ['userid' => self::SPAMMER, 'delprofileinfo' => '1'], 'post', 'site');
+
+        $this->assertCount(1, $this->fetchAll('SELECT id FROM #__kunena_users_banned'), json_encode($this->messages));
+        $this->assertStringNotContainsString('spamlink', json_encode($this->fetchAll('SELECT socials FROM #__kunena_users')));
     }
 }

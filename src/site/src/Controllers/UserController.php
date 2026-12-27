@@ -1147,15 +1147,9 @@ class UserController extends KunenaController
             $user->websiteurl  = '';
             $user->signature   = '';
 
-            // Empty socials value in the user profile if they are filled
+            // All the websites, also the values of the ones which are not in the list any more: they came back with the website.
             $socials = KunenaUserSocials::getInstance($user->userid);
-
-            foreach ($socials as $key => $social) {
-                if (isset($social->value)) {
-                    $socials->$key->value = '';
-                }
-            }
-
+            $socials->clearValues();
             $socials->save();
 
             $user->save();

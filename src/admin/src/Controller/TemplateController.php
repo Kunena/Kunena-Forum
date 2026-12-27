@@ -640,8 +640,8 @@ class TemplateController extends FormController
             $this->app->enqueueMessage(Text::_('COM_KUNENA_A_TEMPLATE_MANAGER_WRONG_SCSS'), 'warning');
 
             // Back to the files of the template when only the file is wrong; a wrong template name is not put in the address.
-            $back = $this->isSafeTemplateName($templatename) ? '&layout=choosescss&id=' . $templatename : '';
-            $this->setRedirect(KunenaRoute::_($this->baseurl . $back, false));
+            $back = $this->isSafeTemplateName($templatename) ? $this->baseurlTemplate . '&layout=choosescss&id=' . $templatename : $this->baseurl;
+            $this->setRedirect(KunenaRoute::_($back, false));
 
             return;
         }
@@ -696,8 +696,8 @@ class TemplateController extends FormController
             $this->app->enqueueMessage(Text::_('COM_KUNENA_A_TEMPLATE_MANAGER_WRONG_CSS'), 'error');
 
             // Back to the files of the template when only the file is wrong; a wrong template name is not put in the address.
-            $back = $this->isSafeTemplateName($templatename) ? '&layout=choosecss&id=' . $templatename : '';
-            $this->setRedirect(KunenaRoute::_($this->baseurl . $back, false));
+            $back = $this->isSafeTemplateName($templatename) ? $this->baseurlTemplate . '&layout=choosecss&id=' . $templatename : $this->baseurl;
+            $this->setRedirect(KunenaRoute::_($back, false));
 
             return;
         }

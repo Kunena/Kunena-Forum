@@ -62,7 +62,9 @@ if ($this->ktemplate->params->get('formRecover')) {
 $this->doc->addScriptOptions('com_kunena.editor_type', $this->editorType);
 $this->doc->addScriptOptions('com_kunena.kunena_topicicontype', $topicicontype);
 $this->doc->addScriptOptions('com_kunena.topicIconLabels', (int) $this->ktemplate->params->get('topicIconLabels', 1));
-$this->doc->addScriptOptions('com_kunena.privateMessage', $this->config->privateMessage);
+// Not for a guest, as the private part of the editor: the server refuses it, and his files stayed for everybody without a word.
+$privateFiles = $this->config->privateMessage && $this->me->exists();
+$this->doc->addScriptOptions('com_kunena.privateMessage', $privateFiles);
 
 // The poll of the edited topic: the editors disable their poll button when it may not be edited, the save checks it again.
 $editPoll        = $this->message->getTopic()->first_post_id == $this->message->id && $this->message->getTopic()->getPoll()->id;
@@ -515,7 +517,7 @@ if (!$this->message->name) {
                             <?php echo KunenaIcons::cancel(); ?>
                             <span><?php echo Text::_('COM_KUNENA_UPLOADED_LABEL_REMOVE_ALL_BUTTON') ?></span>
                         </button>
-                        <?php if ($this->config->privateMessage) : ?>
+                        <?php if ($privateFiles) : ?>
                             <button id="set-secure-all" class="btn btn-outline-primary" type="button" hidden>
                                 <?php echo KunenaIcons::secure(); ?>
                                 <span><?php echo Text::_('COM_KUNENA_UPLOADED_LABEL_SET_SECURE_ALL_BUTTON') ?></span>

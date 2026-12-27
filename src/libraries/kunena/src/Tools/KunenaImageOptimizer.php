@@ -165,7 +165,8 @@ class KunenaImageOptimizer
             $path = JPATH_ROOT . '/' . trim((string) $row['folder'], '/') . '/' . $row['filename'];
             $info = is_file($path) ? @getimagesize($path) : false;
 
-            if (!$info) {
+            // An animated image has only its first picture left when it is saved: it stays as it is, like a GIF.
+            if (!$info || self::isAnimated($path)) {
                 continue;
             }
 
@@ -179,6 +180,56 @@ class KunenaImageOptimizer
         }
 
         return ['maxWidth' => $maxWidth, 'maxHeight' => $maxHeight, 'items' => $items];
+    }
+
+    /**
+     * Is a PNG or a WebP animated.
+     *
+     * @param   string  $path  The file.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    private static function isAnimated(string $path): bool
+    {
+        $file = @fopen($path, 'rb');
+
+        if (!$file) {
+            return false;
+        }
+
+        try {
+            $head = (string) fread($file, 21);
+
+            // The second of the flags of an extended WebP.
+            if (str_starts_with($head, 'RIFF') && substr($head, 8, 8) === 'WEBPVP8X') {
+                return (\ord($head[20] ?? "\0") & 2) !== 0;
+            }
+
+            if (!str_starts_with($head, "\x89PNG\r\n\x1a\n")) {
+                return false;
+            }
+
+            // The parts of a PNG: the one of the animation (acTL) is before the picture (IDAT).
+            fseek($file, 8);
+
+            while (\strlen($part = (string) fread($file, 8)) === 8) {
+                $type = substr($part, 4);
+
+                if ($type === 'acTL' || $type === 'IDAT') {
+                    return $type === 'acTL';
+                }
+
+                if (fseek($file, unpack('N', $part)[1] + 4, SEEK_CUR) !== 0) {
+                    return false;
+                }
+            }
+
+            return false;
+        } finally {
+            fclose($file);
+        }
     }
 
     /**

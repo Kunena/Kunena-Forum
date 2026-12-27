@@ -246,4 +246,22 @@ class KunenaImageOptimizerNameTest extends IntegrationTestCase implements DBTest
             $this->assertSame($expected, \array_slice(getimagesize(JPATH_ROOT . '/' . $this->folder . '/holiday.png'), 0, 2));
         }
     }
+
+    /**
+     * Only the first picture of an animated PNG was left, and the original was gone.
+     */
+    public function testAnAnimatedImageIsLeftAsItIs(): void
+    {
+        $path = JPATH_ROOT . '/' . $this->folder . '/holiday.png';
+        $png  = (string) file_get_contents($path);
+        $data = 'acTL' . pack('NN', 2, 0);
+        // After the header (8 bytes and the IHDR of 25): the part which says that the PNG is animated.
+        $animated = substr($png, 0, 33) . pack('N', 8) . $data . pack('N', crc32($data)) . substr($png, 33);
+        file_put_contents($path, $animated);
+
+        $this->assertSame([], KunenaImageOptimizer::findOnSite()['items']);
+        KunenaImageOptimizer::optimizeOnSite([1], false);
+        clearstatcache();
+        $this->assertSame(md5($animated), is_file($path) ? md5_file($path) : '');
+    }
 }

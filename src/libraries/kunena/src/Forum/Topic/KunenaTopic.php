@@ -2311,8 +2311,9 @@ class KunenaTopic extends KunenaDatabaseObject
             }
 
             // The accepted answer of the merged topic is in the target now (all its messages are): the target takes it when it has
-            // none. It stayed on the shadow, and the answer box was gone.
-            if (!(int) $target->answer_id && (int) $this->answer_id) {
+            // none. It stayed on the shadow, and the answer box was gone. An answer which was deleted or went to another topic is none: its
+            // number is still there, and the good answer was lost.
+            if ((int) $this->answer_id && !KunenaTopicAnswer::getAnswer($target)) {
                 $target->answer_id = (int) $this->answer_id;
             }
 

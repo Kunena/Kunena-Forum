@@ -63,4 +63,21 @@ class KunenaTopicMergeKeepsTest extends ControllerTestCase
         $this->assertSame([[1, 50, 1], [1, 51, 4], [1, 52, 4]], $rows);
         $this->assertSame(3, (int) $this->column('#__kunena_topics', 'rating')[1]);
     }
+
+    /**
+     * The target has the number of an answer which was deleted for good.
+     */
+    public function testTheAnswerWhenTheOneOfTheTargetIsGone(): void
+    {
+        $this->merge(6, 99);
+
+        $this->assertSame(6, (int) $this->column('#__kunena_topics', 'answer_id')[1]);
+    }
+
+    public function testTheTargetKeepsItsOwnAnswer(): void
+    {
+        $this->merge(6, 2);
+
+        $this->assertSame(2, (int) $this->column('#__kunena_topics', 'answer_id')[1]);
+    }
 }

@@ -66,6 +66,22 @@ class UnknownIdTasksTest extends ControllerTestCase
         $this->assertSame([1 => 2, 2 => 2], $this->column('#__kunena_messages', 'catid'), json_encode($this->messages));
     }
 
+    /**
+     * The profile of no user: back to the list of the users with the reason. "Apply" gave an empty page, "Save" the list without a word.
+     */
+    public function testTheProfileOfNoUserIsNotSaved(): void
+    {
+        $this->user(10);
+        $this->class = UserController::class;
+
+        foreach (['applychanges', 'save'] as $task) {
+            $this->runTask($task, 10, ['uid' => 'abc'], 'post', 'administrator');
+
+            $this->assertOnlyMessage('COM_KUNENA_PROFILE_NO_USER', 'error');
+            $this->assertStringContainsString('view=users', (string) $this->redirect, $task);
+        }
+    }
+
     public static function requests(): array
     {
         return [

@@ -197,6 +197,10 @@ class UserController extends FormController
             if ($type !== 'save') {
                 $this->setRedirect(KunenaRoute::_("administrator/index.php?option=com_kunena&view=user&layout=edit&userid={$uid}", false));
             }
+        } else {
+            // No user: back to the list with the reason (Apply gave an empty page, Save the list without a word).
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_PROFILE_NO_USER'), 'error');
+            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
         }
     }
 

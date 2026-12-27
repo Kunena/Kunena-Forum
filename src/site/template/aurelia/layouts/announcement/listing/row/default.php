@@ -17,6 +17,7 @@ namespace Kunena\Forum\Site;
 
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
+use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Forum\Announcement\KunenaAnnouncementHelper;
 use Kunena\Forum\Libraries\Icons\KunenaIcons;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
@@ -47,8 +48,10 @@ $announcement = $this->announcement;
         <td class="center">
             <?php $isBanner = (int) KunenaAnnouncementHelper::getBanner()?->id === (int) $announcement->id; ?>
             <?php if (KunenaUserHelper::getMyself()->isAdmin()) : ?>
+                <?php // The newest one is shown when none is chosen: a click on it chooses it, the text told the opposite.
+                $isChosen = $isBanner && (int) KunenaConfig::getInstance()->bannerAnnouncement === (int) $announcement->id; ?>
                 <a href="#" data-kunena-item="cb<?php echo (int) $row; ?>" data-kunena-item-task="banner"
-                    title="<?php echo Text::_($isBanner ? 'COM_KUNENA_ANN_BANNER_NEWEST_ACTION' : 'COM_KUNENA_ANN_BANNER_ACTION'); ?>">
+                    title="<?php echo Text::_($isChosen ? 'COM_KUNENA_ANN_BANNER_NEWEST_ACTION' : 'COM_KUNENA_ANN_BANNER_ACTION'); ?>">
                     <?php echo $isBanner ? '<span class="text-warning">' . KunenaIcons::star() . '</span>' : KunenaIcons::starOpen(); ?>
                 </a>
             <?php elseif ($isBanner) : ?>

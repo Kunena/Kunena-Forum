@@ -41,13 +41,15 @@ if ($canReply || ($topic && $topic->isAuthorised('edit'))) {
 
 // The edit of a post depends on the posts of the topic: not on the page of a category.
 if ($topic) {
-    $canEdit = $topic->isAuthorised('edit') || ($topic->getUserTopic()->posts && $config->userEdit);
-
-    if ($config->userEdit == 3 && $topic->getLastPostAuthor()->userid != $me->userid) {
-        $canEdit = false;
-    } elseif ($config->userEdit == 4 && $topic->getFirstPostAuthor()->userid != $me->userid && !$me->isAdmin()) {
-        $canEdit = false;
-    }
+    // The rule of the edit itself (KunenaMessage): a moderator may always, a member his own posts in a topic which is not locked, as the option
+    // says. The box refused the moderators who had not written the last (or the first) post, and allowed what the forum refuses.
+    $canEdit = $me->isModerator($category) || ($topic->isAuthorised('post.edit') && $topic->getUserTopic()->posts && match ((int) $config->userEdit) {
+        0       => false,
+        2       => !$topic->getReplies(),
+        3       => $topic->getLastPostAuthor()->userid == $me->userid,
+        4       => $topic->getFirstPostAuthor()->userid == $me->userid,
+        default => true,
+    });
 
     $rights[] = [$canEdit, 'COM_KUNENA_ACCESS_ALLOWED_EDITPOST'];
 }

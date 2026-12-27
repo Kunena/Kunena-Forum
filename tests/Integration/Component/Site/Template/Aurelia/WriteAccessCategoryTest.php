@@ -17,12 +17,20 @@ use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Factory;
 use Joomla\Input\Input;
 use Joomla\Registry\Registry;
+use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
+use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
+use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
+use Kunena\Forum\Libraries\Forum\Topic\User\KunenaTopicUser;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
+use Kunena\Forum\Libraries\User\KunenaUser;
+use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Tests\Integration\LibraryTestCase;
 use Kunena\Tests\Unit\Support\Files;
+use PHPUnit\Framework\Attributes\DataProvider;
 use ReflectionClass;
+use ReflectionProperty;
 
 /**
  * The box "Forum Access" (the template option "Write Access") of the page of a category: the layout took the id of the category as
@@ -40,15 +48,7 @@ class WriteAccessCategoryTest extends LibraryTestCase
         $this->insertRow('#__kunena_topics', ['id' => 7, 'category_id' => 8, 'subject' => 'Elsewhere']);
         $this->replace(KunenaCategoryHelper::class, '_instances', [8 => $this->category(8, [])]);
 
-        $application = $this->createStub(CMSApplicationInterface::class);
-        $application->method('getInput')->willReturn(new Input());
-        $application->method('getDispatcher')->willReturn(Factory::$application->getDispatcher());
-        Factory::$application = $application;
-
-        $template         = (new ReflectionClass(KunenaTemplate::class))->newInstanceWithoutConstructor();
-        $template->params = new Registry(['topicicontype' => 'fa']);
-        $this->replace(KunenaTemplate::class, '_instances', ['agora' => $template]);
-
+        $this->siteWithTemplate();
         $output = $this->render($this->category(7, ['topic.create', 'topic.reply', 'topic.post.attachment.createimage']));
 
         $this->assertSame(
@@ -60,6 +60,58 @@ class WriteAccessCategoryTest extends LibraryTestCase
             ],
             $output
         );
+    }
+
+    /**
+     * [allowed, the option "Edit posts", moderator, locked, the author of the last post, replies].
+     */
+    public static function edits(): array
+    {
+        return [
+            'moderator, last post of someone else'  => [true, 3, true, false, 43, 2],
+            'moderator, first post of someone else' => [true, 4, true, false, 43, 2],
+            'member, locked topic'                  => [false, 1, false, true, 42, 2],
+            'member, only without replies'          => [false, 2, false, false, 42, 2],
+            'member, without replies'               => [true, 2, false, false, 42, 0],
+            'member, his last post'                 => [true, 3, false, false, 42, 2],
+            'member, always'                        => [true, 1, false, false, 43, 2],
+        ];
+    }
+
+    /**
+     * The line of the edit on the page of a topic is the rule of the edit of a post.
+     */
+    #[DataProvider('edits')]
+    public function testTheEditOfAPostInATopic(bool $allowed, int $option, bool $moderator, bool $locked, int $last, int $replies): void
+    {
+        (new ReflectionProperty(KunenaConfig::class, 'config'))->setValue(KunenaConfig::getInstance(), ['userEdit' => $option] + $this->settings);
+        $this->siteWithTemplate();
+
+        $user = static function (int $id): KunenaUser {
+            $user = (new ReflectionClass(KunenaUser::class))->newInstanceWithoutConstructor();
+            (new ReflectionProperty(KunenaUser::class, 'userid'))->setValue($user, $id);
+
+            return $user;
+        };
+        $me         = $this->createStub(KunenaUser::class);
+        $me->userid = 42;
+        $me->method('isModerator')->willReturn($moderator);
+        $this->replace(KunenaUserHelper::class, '_me', $me);
+
+        $posts        = $this->createStub(KunenaTopicUser::class);
+        $posts->posts = 1;
+        $topic        = $this->createStub(KunenaTopic::class);
+        $topic->method('getCategory')->willReturn($this->category(7, []));
+        $topic->method('isAuthorised')->willReturnCallback(static fn ($action) => $action === 'post.edit' && !$locked);
+        $topic->method('getUserTopic')->willReturn($posts);
+        $topic->method('getReplies')->willReturn($replies);
+        $topic->method('getLastPostAuthor')->willReturn($user($last));
+        $topic->method('getFirstPostAuthor')->willReturn($user($moderator ? 43 : 42));
+        $this->replace(KunenaTopicHelper::class, '_instances', [7 => $topic]);
+
+        $lines = $this->render(null);
+
+        $this->assertSame(($allowed ? 'COM_KUNENA_ACCESS_ALLOWED' : 'COM_KUNENA_ACCESS_NOTALLOWED') . ' COM_KUNENA_ACCESS_ALLOWED_EDITPOST', end($lines));
     }
 
     public function testThePageOfACategoryGivesItsCategory(): void
@@ -77,15 +129,27 @@ class WriteAccessCategoryTest extends LibraryTestCase
         return $category;
     }
 
+    private function siteWithTemplate(): void
+    {
+        $application = $this->createStub(CMSApplicationInterface::class);
+        $application->method('getInput')->willReturn(new Input());
+        $application->method('getDispatcher')->willReturn(Factory::$application->getDispatcher());
+        Factory::$application = $application;
+
+        $template         = (new ReflectionClass(KunenaTemplate::class))->newInstanceWithoutConstructor();
+        $template->params = new Registry(['topicicontype' => 'fa']);
+        $this->replace(KunenaTemplate::class, '_instances', ['agora' => $template]);
+    }
+
     /**
      * The lines of the box.
      */
-    private function render(KunenaCategory $category): array
+    private function render(?KunenaCategory $category): array
     {
         $layout = new class ($category) {
             public int $id = 7;
 
-            public function __construct(public KunenaCategory $category)
+            public function __construct(public ?KunenaCategory $category)
             {
             }
 

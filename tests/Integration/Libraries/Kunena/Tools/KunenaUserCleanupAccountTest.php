@@ -63,6 +63,23 @@ class KunenaUserCleanupAccountTest extends ControllerTestCase
     }
 
     /**
+     * "Block" for a user with a ban of some days (the one of the warnings): the block ended with that ban.
+     */
+    public function testABlockOfAUserWithATemporaryBanDoesNotEnd(): void
+    {
+        $this->user(self::MEMBER);
+        $this->insertRow('#__kunena_users_banned', ['userid' => self::MEMBER, 'blocked' => 0, 'expiration' => gmdate('Y-m-d H:i:s', time() + 604800),
+            'created_by' => self::ADMIN, 'created_time' => '2026-01-01 00:00:00', 'comments' => '[]', 'params' => '[]']);
+
+        KunenaUserCleanup::apply(self::MEMBER, KunenaUserCleanup::options(['account' => KunenaUserCleanup::ACCOUNT_BLOCK]));
+
+        $this->assertEquals(
+            [['blocked' => 1, 'expiration' => '9999-12-31 23:59:59']],
+            $this->fetchAll('SELECT blocked, expiration FROM #__kunena_users_banned WHERE userid = ' . self::MEMBER)
+        );
+    }
+
+    /**
      * What the tool did with the account, or the text of its error page.
      */
     private function ban(int $userid): string

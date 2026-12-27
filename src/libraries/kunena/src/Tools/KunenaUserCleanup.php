@@ -347,7 +347,10 @@ class KunenaUserCleanup
             if (!$ban->id || !$ban->isEnabled()) {
                 $ban->ban($userid, null, $options['account'] === self::ACCOUNT_BLOCK ? 1 : 0);
             } elseif ($options['account'] === self::ACCOUNT_BLOCK) {
+                // For good, as for a user without a ban: a ban of some days (the one of the warnings) ended, and the account of the spammer
+                // was open again.
                 $ban->blocked = 1;
+                $ban->setExpiration(null);
             }
 
             // The ban tells by an exception that it is refused (Joomla does not save the account). That was an error page, after the posts

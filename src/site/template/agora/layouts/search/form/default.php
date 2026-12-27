@@ -30,8 +30,15 @@ KunenaFactory::getTemplate()->addScriptOptions('com_kunena.usersearch_url', Kune
 
 $select = 'class="form-select"';
 
-// The options are open on the first visit of the form and when the user changed one of them.
+// The options are open on the first visit of the form and when the user changed one of them: a category, a date, a period or an order was
+// not looked at, so the next search was limited by a choice which nobody saw.
 $options = !$this->state->get('searchwords')
+    || array_filter((array) $this->state->get('query.catids'))
+    || $this->state->get('query.searchatdate')
+    || (string) $this->state->get('query.searchdate') !== (string) $this->config->searchTime
+    || $this->state->get('query.beforeafter') !== 'after'
+    || $this->state->get('query.sortby') !== 'lastpost'
+    || $this->state->get('query.order') !== 'dec'
     || $this->state->get('query.searchuser')
     || (int) $this->state->get('query.show')
     || $this->state->get('query.childforums') === 0;

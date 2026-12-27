@@ -69,4 +69,24 @@ class TopicEditKeepsFieldsTest extends UnitTestCase
         // A draft of an edit names its message.
         $this->assertStringContainsString("['mesid' => \$messageId] + (array) \$draft->fields", Files::read('src/libraries/kunena/src/Forum/Draft/KunenaDraftHelper.php'));
     }
+
+    /**
+     * The fields of a reply which was refused wait in the session: they kept the draft of the address out of the form of another topic, which
+     * was empty when it was loaded again, and its next save wrote that over the draft.
+     */
+    public function testTheFieldsOfAnotherTopicDoNotKeepTheDraftOut(): void
+    {
+        foreach (['Create/TopicFormCreateDisplay.php' => '0', 'Reply/TopicFormReplyDisplay.php' => '(int) $this->topic->id'] as $file => $topic) {
+            $form  = self::method('src/site/src/Controller/Topic/Form/' . $file, '    protected function before()');
+            $check = strpos($form, "(\$saved['_topic'] ?? -1) !== $topic) {");
+            $draft = strpos($form, 'KunenaDraftHelper::getFormFields(');
+
+            $this->assertNotFalse($check, $file);
+            $this->assertNotFalse($draft, $file);
+            $this->assertLessThan($draft, $check, $file);
+
+            // The draft can be one of another topic too.
+            $this->assertNotFalse(strpos($form, "(\$saved['_topic'] ?? -1) !== $topic) {", $draft), $file);
+        }
+    }
 }

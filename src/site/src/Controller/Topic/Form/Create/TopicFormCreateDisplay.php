@@ -133,6 +133,11 @@ class TopicFormCreateDisplay extends KunenaControllerDisplay
             $saved = null;
         }
 
+        // Not the fields of a reply (which was refused): they kept the draft of the address out of the form, which was empty then.
+        if ((int) ($saved['_topic'] ?? -1) !== 0) {
+            $saved = null;
+        }
+
         // The draft of the address, when the fields are not in the session any more (the form was loaded again): the form was empty, and
         // its next save wrote that over the draft.
         $saved = $saved ?: KunenaDraftHelper::getFormFields($this->input->getInt('draftid', 0), (int) KunenaUserHelper::getMyself()->userid);

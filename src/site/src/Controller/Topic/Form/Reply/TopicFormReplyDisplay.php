@@ -149,10 +149,6 @@ class TopicFormReplyDisplay extends KunenaControllerDisplay
             $saved = null;
         }
 
-        // The draft of the address, when the fields are not in the session any more (the form was loaded again): the form was empty, and
-        // its next save wrote that over the draft.
-        $saved = $saved ?: KunenaDraftHelper::getFormFields($this->input->getInt('draftid', 0), (int) KunenaUserHelper::getMyself()->userid);
-
         $this->me        = KunenaUserHelper::getMyself();
         $this->ktemplate = KunenaFactory::getTemplate();
 
@@ -163,6 +159,15 @@ class TopicFormReplyDisplay extends KunenaControllerDisplay
             $parent      = KunenaMessageHelper::get($mesid);
             $this->topic = $parent->getTopic();
         }
+
+        // Not the fields of another topic (a reply which was refused): they kept the draft of the address out of the form, which was empty then.
+        if ((int) ($saved['_topic'] ?? -1) !== (int) $this->topic->id) {
+            $saved = null;
+        }
+
+        // The draft of the address, when the fields are not in the session any more (the form was loaded again): the form was empty, and
+        // its next save wrote that over the draft.
+        $saved = $saved ?: KunenaDraftHelper::getFormFields($this->input->getInt('draftid', 0), (int) KunenaUserHelper::getMyself()->userid);
 
         // Only the fields of a reply of this topic (TopicController::post() keeps its topic with them): the fields of a refused
         // reply of another topic (a quick reply refused by the flood protection) filled this form, its private part too.

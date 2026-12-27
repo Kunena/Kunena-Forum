@@ -127,9 +127,9 @@ test('poll: all the voters take the place of the first ones', () => {
 
 /* ---- localstorage.js ---- */
 
-const COLLAPSE = `<button data-bs-toggle="collapse" data-bs-target="#s1"></button><div id="s1" class="collapse show"></div>
+const COLLAPSE = `<div id="kunena"><button data-bs-toggle="collapse" data-bs-target="#s1"></button><div id="s1" class="collapse show"></div>
 	<button data-bs-toggle="collapse" data-bs-target="#search"></button><div id="search" class="collapse"></div>
-	<div class="alert-dismissible" id="note"></div><button id="clear-kunena-storage-button"></button>`;
+	<div class="alert-dismissible" id="note"></div><button id="clear-kunena-storage-button"></button></div>`;
 
 test('localstorage: a closed section and a closed note stay closed, the search keeps no state', () => {
 	const first = openPage(COLLAPSE).run(js('localstorage')).loaded();
@@ -147,10 +147,17 @@ test('localstorage: a closed section and a closed note stay closed, the search k
 });
 
 test('localstorage: a closed poll does not close the polls of the other topics', () => {
-	const page = openPage('<button data-bs-toggle="collapse" data-bs-target="#poll-results"></button><div id="poll-results" class="collapse show"></div>').run(js('localstorage')).loaded();
+	const page = openPage('<div id="kunena"><button data-bs-toggle="collapse" data-bs-target="#poll-results"></button><div id="poll-results" class="collapse show"></div></div>').run(js('localstorage')).loaded();
 
 	page.fire(page.byId('poll-results'), 'hidden.bs.collapse');
 	assert.deepEqual(page.localStorage.values(), {});
+});
+
+test('localstorage: the menu of the site template is not a part of the forum', () => {
+	const page = openPage('<button data-bs-toggle="collapse" data-bs-target="#navbar1"></button><div id="navbar1" class="collapse"></div><div id="kunena"></div>').run(js('localstorage')).loaded();
+
+	page.fire(page.byId('navbar1'), 'shown.bs.collapse');
+	assert.deepEqual(page.localStorage.values(), {}, 'the menu which was opened once was open on every page of the forum');
 });
 
 test('localstorage: the button and the address clear what is of Kunena only', () => {

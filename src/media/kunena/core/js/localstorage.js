@@ -44,8 +44,9 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // Logic for Collapse elements
+    // Those of the forum only: the menu of the site template on a phone is one too, and once opened it was open on every page.
     const collapseToggles = document.querySelectorAll(
-        '[data-bs-toggle="collapse"]'
+        '#kunena [data-bs-toggle="collapse"]'
     );
     // Not the box of a poll either: its id is the same in every topic, one closed poll would close them all.
     const ignoredCollapseIds = new Set(["search", "searchoptions", "poll-results", "poll-vote"]);

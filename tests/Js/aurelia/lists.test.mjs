@@ -94,6 +94,17 @@ test('topiclist: the filters load the list of their address, with the empty ones
 	assert.deepEqual([page.find('tr').dataset.topicId, page.find('[data-ktopics-count]').textContent], ['5', '9']);
 });
 
+test('topiclist: another period keeps the filters', async () => {
+	const page = openPage('<form name="timeselect" action="/forum/recent"></form>' + topics([row(1, 10)]), {
+		server: () => topics([row(5, 50)]), options: { 'com_kunena.topiclist': { interval: 30 } },
+	}).run(js('topiclist'));
+
+	page.choose(page.byId('catid'), '3');
+	await settle();
+	assert.equal(page.find('form[name="timeselect"]').getAttribute('action'), page.requests.at(-1).url);
+	assert.equal(page.requests.at(-1).query.catid, '3');
+});
+
 test('topiclist: only the list of the newest filter is shown', async () => {
 	const late = lateAnswer();
 	const page = topicList([row(1, 10)], () => [], { server: (request) => (request.query.catid ? topics([row(3, 30)]) : late.answer) });

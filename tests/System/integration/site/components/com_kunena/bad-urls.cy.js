@@ -31,8 +31,12 @@ describe('Kunena addresses with a missing or wrong value', () => {
     });
   });
 
-  it('does not find a topic in a category which is not there (1e9 is a number)', () => {
-    status(`view=topic&catid=1e9&id=${topic.id}`).should('eq', 404);
+  // An old link: the category is gone, the topic is not.
+  it('leads a topic in a category which is not there to the topic (1e9 is a number)', () => {
+    cy.request({ url: `${base}&view=topic&catid=1e9&id=${topic.id}`, failOnStatusCode: false, timeout: 40000 }).then((response) => {
+      expect(response.status).to.eq(200);
+      expect(response.redirects.at(-1)).to.contain(`/${topic.id}-`);
+    });
   });
 
   it('does not find a category which is not there', () => {

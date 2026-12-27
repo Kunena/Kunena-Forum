@@ -25,6 +25,7 @@ use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicAnswer;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Html\KunenaGuestMedia;
 use Kunena\Forum\Libraries\Html\KunenaParser;
+use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
@@ -252,9 +253,15 @@ abstract class KunenaApi
     public static function siteUrl(string $query): string
     {
         try {
-            return Route::link('site', $query, false, Route::TLS_IGNORE, true);
+            $url = Route::link('site', $query, false, Route::TLS_IGNORE, true);
         } catch (Exception) {
-            return rtrim(Uri::root(), '/') . '/' . $query;
+            $url = rtrim(Uri::root(), '/') . '/' . $query;
         }
+
+        // The configured address of the site, as in the e-mails of the site: the host of the request is what the client sent, and the
+        // links in the e-mails about a reply through the API pointed there.
+        $host = KunenaRoute::siteHost();
+
+        return $host === '' ? $url : preg_replace_callback('~^https?://[^/?#]+~i', static fn (): string => $host, $url);
     }
 }

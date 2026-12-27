@@ -206,7 +206,21 @@ $e = static fn (string $text): string => htmlspecialchars($text, ENT_QUOTES, 'UT
 
     function html(text) {
         return esc(text).replace(/(https?:\/\/[^\s<]+)/g, function (url) {
-            return '<a rel="nofollow noopener" target="_blank" href' + '="' + url + '">' + url + '</a>';
+            // The signs after an address belong to the sentence (a full stop, a quote, a bracket which was opened before it): the link
+            // opened an address with them. The text is escaped already, a quote is &quot; here.
+            var end = '';
+            var sign;
+
+            while ((sign = /(?:&quot;|&#39;|&gt;|&lt;|[.,;:!?)\]])$/.exec(url))) {
+                if ((sign[0] === ')' && url.split('(').length >= url.split(')').length) || (sign[0] === ';' && /&\w+;$/.test(url))) {
+                    break;
+                }
+
+                url = url.slice(0, -sign[0].length);
+                end = sign[0] + end;
+            }
+
+            return '<a rel="nofollow noopener" target="_blank" href' + '="' + url + '">' + url + '</a>' + end;
         }).replace(/\n/g, '<br>');
     }
 

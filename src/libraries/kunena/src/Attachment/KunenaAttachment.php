@@ -628,23 +628,20 @@ class KunenaAttachment extends KunenaDatabaseObject
             return;
         }
 
-        $path     = JPATH_ROOT . "/{$this->folder}";
-        $filename = $path . '/' . $this->filename;
+        foreach (['', 'raw/', 'thumb/'] as $folder) {
+            $filename = JPATH_ROOT . "/{$this->folder}/{$folder}{$this->filename}";
 
-        if (is_file($filename)) {
-            File::delete($filename);
-        }
+            if (!is_file($filename)) {
+                continue;
+            }
 
-        $filename = $path . '/raw/' . $this->filename;
-
-        if (is_file($filename)) {
-            File::delete($filename);
-        }
-
-        $filename = $path . '/thumb/' . $this->filename;
-
-        if (is_file($filename)) {
-            File::delete($filename);
+            // The files go in the destructor, at the end of the request: an error there ends PHP, and the files of all the other
+            // attachments of the deleted posts stayed on the server, without a row which names them.
+            try {
+                File::delete($filename);
+            } catch (Exception $e) {
+                Log::add($e->getMessage(), Log::WARNING, 'kunena');
+            }
         }
     }
 

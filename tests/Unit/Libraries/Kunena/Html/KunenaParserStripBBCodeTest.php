@@ -86,6 +86,8 @@ class KunenaParserStripBBCodeTest extends UnitTestCase
             'debug'               => 0,
             'fallbackEnglish'     => 0,
             'autoLink'            => 1,
+            'enableMarkdown'      => 0,
+            'enableHtml'          => 0,
             'trimLongUrls'        => 0,
             'smartLinking'        => 0,
             'linkPreview'         => 0,
@@ -338,5 +340,29 @@ class KunenaParserStripBBCodeTest extends UnitTestCase
 
         $this->assertFalse($parser->GetAllowAmpersand());
         $this->assertSame('Tom &amp; Jerry&#039;s', $parser->htmlEncode("Tom & Jerry's"));
+    }
+
+    public static function markup(): array
+    {
+        return [
+            'a quote of Markdown'  => ['enableMarkdown', "> Jane said this\n> and that\n\nMy answer", 'My answer'],
+            'code of Markdown'     => ['enableMarkdown', "Try\n\n```php\necho 1;\n```\n\nthis", 'Try this'],
+            'an image of Markdown' => ['enableMarkdown', '![pic](https://x.test/a.png) caption', 'caption'],
+            'no Markdown'          => ['enableMarkdown', 'a \\*star\\* **bold**', 'a *star* bold'],
+            'a quote of HTML'      => ['enableHtml', '<blockquote>old</blockquote>My answer', 'My answer'],
+            'code of HTML'         => ['enableHtml', 'Try <pre>echo 1;</pre> this', 'Try this'],
+        ];
+    }
+
+    /**
+     * With Markdown or HTML turned on the excerpt of an answer was the text of the quote above it.
+     */
+    #[DataProvider('markup')]
+    public function testTheBlocksOfMarkdownAndHtmlAreLeftOut(string $option, string $text, string $expected): void
+    {
+        $config = new ReflectionProperty(KunenaConfig::class, 'config');
+        $config->setValue(KunenaConfig::getInstance(), [$option => 1] + $config->getValue(KunenaConfig::getInstance()));
+
+        $this->assertSame($expected, trim(preg_replace('/\s+/', ' ', KunenaParser::stripBBCode($text, 0, false))));
     }
 }

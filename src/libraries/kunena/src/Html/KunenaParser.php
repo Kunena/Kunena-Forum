@@ -25,6 +25,7 @@ use Joomla\Event\Dispatcher;
 use Joomla\Registry\Registry;
 use Joomla\String\StringHelper;
 use Kunena\Forum\Libraries\BBCode\KunenaBBCode;
+use Kunena\Forum\Libraries\BBCode\KunenaMarkup;
 use Kunena\Forum\Libraries\Error\KunenaError;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Profiler\KunenaProfiler;
@@ -612,6 +613,16 @@ abstract class KunenaParser
         // mode drops it, not after the opening tag [PRIVATE] was taken out below).
         $txt = self::removeBlocks($txt, ['confidential', 'hide', 'private']);
 
+        // The quotes, the code and the images of Markdown and HTML are left out too: they were BBCode only when the text was parsed, after the
+        // blocks below were taken out, so an answer to a long quote had the text of the quote as its excerpt.
+        $config   = KunenaFactory::getConfig();
+        $markdown = !empty($config->enableMarkdown);
+        $markup   = !empty($config->enableHtml);
+
+        if ($markdown || $markup) {
+            $txt = self::removeBlocks(KunenaMarkup::toBBCode($txt, $markdown, $markup), ['confidential', 'hide', 'private']);
+        }
+
         // The blocks which an excerpt leaves out: quotes, code, spoilers and the media. The codes of the emoticons go when the text
         // is parsed (withoutEmoticons): only the parser knows where the page shows one. The text in [color] and [url] is shown on
         // the page, so it stays (the parser in the plain mode keeps the text, or the address of a link without text): taking the
@@ -634,9 +645,10 @@ abstract class KunenaParser
         $bbcode->SetLimit($len);
         $bbcode->SetPlainMode(true);
         $bbcode->SetAllowAmpersand($html);
-        $txt = $bbcode->Parse($txt);
-        $txt = self::prepareContent($txt, $target);
-        $txt = strip_tags($txt);
+        $bbcode->converted = $markdown || $markup;
+        $txt               = $bbcode->Parse($txt);
+        $txt               = self::prepareContent($txt, $target);
+        $txt               = strip_tags($txt);
 
         // A tag which is empty without its emoticon ([b]:)[/b]) leaves the blanks around it.
         $txt = trim(preg_replace('/ {2,}/', ' ', $txt));

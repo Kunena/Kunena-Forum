@@ -164,6 +164,14 @@ class KunenaBBCode extends BBCode
     public bool $withoutEmoticons = false;
 
     /**
+     * The next text is BBCode already: its Markdown and HTML were converted before (KunenaParser::stripBBCode()).
+     *
+     * @var     boolean
+     * @since   Kunena 8.0
+     */
+    public bool $converted = false;
+
+    /**
      * Use KunenaBbcode::getInstance() instead.
      *
      * @internal
@@ -741,9 +749,11 @@ class KunenaBBCode extends BBCode
         $markdown = isset($this->config->enableMarkdown) && $this->config->enableMarkdown;
         $html     = isset($this->config->enableHtml) && $this->config->enableHtml;
 
-        if ($markdown || $html) {
+        if (($markdown || $html) && !$this->converted) {
             $string = KunenaMarkup::toBBCode((string) $string, (bool) $markdown, (bool) $html);
         }
+
+        $this->converted = false;
 
         return parent::parse($string);
     }

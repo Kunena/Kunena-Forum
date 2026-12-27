@@ -39,6 +39,7 @@ use Kunena\Forum\Libraries\Forum\Topic\User\KunenaTopicUserHelper;
 use Kunena\Forum\Libraries\KunenaPrivate\Message\KunenaPrivateMessageFinder;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\User\KunenaBan;
+use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Tests\Integration\DBTestHelper;
 use Kunena\Tests\Integration\LibraryTestCase;
@@ -357,6 +358,9 @@ abstract class ControllerTestCase extends LibraryTestCase
         });
         $app->method('getUserState')->willReturnCallback(fn ($key, $default = null) => $this->userState[$key] ?? $default);
         Factory::$application = $app;
+
+        // The user was loaded with the application of the setup, which has no state of the user (the chosen layout of the topics).
+        (new ReflectionProperty(KunenaUser::class, '_app'))->setValue(KunenaUserHelper::getMyself(), $app);
 
         // The token needs the session of the application, and the request needs the token.
         $this->request = new Input([]);

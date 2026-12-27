@@ -403,6 +403,9 @@
 
 	// The alert of too many files, above the list of the files.
 	const tooManyFiles = () => {
+		// One alert: a second choice of too many files made a second one, and only one of them went away.
+		byId('alert_max_file')?.remove();
+
 		const files = byId('files');
 		const alert = document.createElement('div');
 		const close = document.createElement('button');
@@ -506,11 +509,10 @@
 			}
 		}
 
-		if (attachments.length > 0) {
-			byId('files')?.replaceChildren();
-			fileCount = 0;
-			fileeditinline = 0;
-		}
+		// Also the files which the server refused: they have nothing to remove there, and stayed in the list with their error.
+		byId('files')?.replaceChildren();
+		fileCount = 0;
+		fileeditinline = 0;
 	};
 
 	const setSecureAll = async (e) => {

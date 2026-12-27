@@ -301,3 +301,22 @@ test('the name of a file is a text, never markup', async () => {
 	assert.equal(item.querySelector('span').textContent, name);
 	assert.equal(item.querySelectorAll('img').length, 0);
 });
+
+test('"Remove all" takes a refused file off the list too', async () => {
+	const page = await form();
+	const [item] = page.choose('a.exe');
+
+	page.uploader.done({ success: false, message: 'Refused' }, item);
+	assert.equal(page.byId('files').children.length, 1);
+	await page.byId('remove-all').click();
+	await settle();
+	assert.equal(page.byId('files').children.length, 0);
+});
+
+test('too many files twice is one alert', async () => {
+	const page = await form({ options: { 'com_kunena.kunena_upload_files_maxfiles': 1 } });
+
+	assert.equal(page.choose('a.png', 'b.png'), false);
+	assert.equal(page.choose('a.png', 'b.png'), false);
+	assert.equal(page.all('#alert_max_file').length, 1);
+});

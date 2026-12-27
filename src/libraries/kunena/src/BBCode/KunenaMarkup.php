@@ -240,9 +240,10 @@ final class KunenaMarkup
         // such a word ([quote me](https://...)) is no tag.
         $text = self::replace('~\[(?:quote|spoiler)[=\s][^\]\n]*+(*SKIP)\](?!\()~i', fn (array $m): string => $this->stash($m[0]), $text);
 
-        // The marks behind an address close the bold or struck text around it (**https://...**): they are no part of the address.
+        // The marks behind an address close the bold or struck text around it (**https://...**): they are no part of the address, nor the
+        // end of the code or of the cell in which it stands. The address of a Markdown link is read with its link.
         $text = self::replace(
-            '~(?<![(<])\bhttps?://[^\s<>\[\]"]+~i',
+            '~(?<!\]\(|<)\b(?:https?://|www\d{0,3}\.)[^\s<>\[\]"`|]+~i',
             function (array $m): string {
                 $marks = $this->closingMarks($m[0]);
 

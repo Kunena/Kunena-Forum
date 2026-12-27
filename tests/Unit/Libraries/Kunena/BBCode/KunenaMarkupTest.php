@@ -323,6 +323,26 @@ class KunenaMarkupTest extends UnitTestCase
     }
 
     /**
+     * An address in code or in a table took the closing mark along (the text behind it was the code, the cells were one), and an address between
+     * brackets or without https:// was read as bold text at its "__main__".
+     */
+    public function testAnAddressInCodeInATableAndBetweenBrackets(): void
+    {
+        $cases = [
+            'Run `git clone https://e.example/x.git` then `make`' => 'Run [font=monospace]git clone https://e.example/x.git[/font] then [font=monospace]make[/font]',
+            '`https://e.example/x`'                                => '[font=monospace]https://e.example/x[/font]',
+            "|a|b|\n|---|---|\n|see https://c.example/x|d|"        => "[table][tr][th]a[/th][th]b[/th][/tr]\n[tr][td]see https://c.example/x[/td][td]d[/td][/tr][/table]",
+            '(https://e.example/__main__.html)'                    => '(https://e.example/__main__.html)',
+            'www.e.example/__main__.html'                          => 'www.e.example/__main__.html',
+            '[text](https://e.example/__main__.html)'              => '[url=https://e.example/__main__.html]text[/url]',
+        ];
+
+        foreach ($cases as $text => $bbcode) {
+            $this->assertSame($bbcode, KunenaMarkup::toBBCode($text, true, false));
+        }
+    }
+
+    /**
      * In code a backslash is text: a regular expression and a path of Windows lost theirs.
      */
     public function testCodeInALineKeepsItsBackslashes(): void

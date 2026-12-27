@@ -1389,6 +1389,18 @@ class KunenaMessage extends KunenaDatabaseObject
         // it, although the IP address and the e-mail were removed for that).
         if (!$isNew && $this->_anonymousAuthor && !(int) $this->userid) {
             KunenaMessageHistory::anonymize((int) $this->id, $this->_anonymousAuthor);
+
+            // Nor do the notices of it in the inbox of others ("... wrote in the topic", with his name, avatar and id). The thanks of others keep
+            // their sender. Without the plugin of the inbox there is no table.
+            try {
+                $this->_db->setQuery(
+                    'UPDATE ' . $this->_db->quoteName('#__kunena_inbox') . ' SET sender_id = 0 WHERE message_id = ' . (int) $this->id
+                    . ' AND sender_id = ' . (int) $this->_anonymousAuthor . ' AND type <> ' . $this->_db->quote('message')
+                )->execute();
+            } catch (ExecutionFailureException) {
+                // No inbox.
+            }
+
             $this->_anonymousAuthor = 0;
         }
 

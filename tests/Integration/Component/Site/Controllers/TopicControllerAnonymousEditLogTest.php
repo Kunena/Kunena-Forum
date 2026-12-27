@@ -91,4 +91,25 @@ class TopicControllerAnonymousEditLogTest extends ControllerTestCase
 
         $this->assertSame([['email' => '', 'ip' => '']], $this->fetchAll('SELECT email, ip FROM #__kunena_messages'));
     }
+
+    /**
+     * The notices of the post in the inbox of others named the author: "Author wrote in the topic", with his avatar.
+     */
+    public function testTheNoticesInTheInboxDoNotNameTheAuthor(): void
+    {
+        $driver = $this->getDBDriver();
+        $create = explode(';', (string) file_get_contents(\dirname(__DIR__, 5) . '/src/plugins/plg_kunena_inbox/sql/install.mysql.utf8.sql'))[0];
+        $driver->setQuery('DROP TABLE IF EXISTS #__kunena_inbox')->execute();
+        $driver->setQuery($create)->execute();
+
+        try {
+            $driver->setQuery("INSERT INTO #__kunena_inbox (id, user_id, sender_id, type, body, message_id)
+                VALUES (1, 7, 42, 'subscription', '', 1), (2, 42, 7, 'thanks', '', 1), (3, 7, 42, 'subscription', '', 2), (4, 7, 42, 'message', '', 1)")->execute();
+            $this->edit(1);
+
+            $this->assertSame([1 => 0, 2 => 7, 3 => 42, 4 => 42], array_map('intval', $this->column('#__kunena_inbox', 'sender_id')));
+        } finally {
+            $driver->setQuery('DROP TABLE IF EXISTS #__kunena_inbox')->execute();
+        }
+    }
 }

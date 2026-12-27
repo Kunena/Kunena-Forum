@@ -198,7 +198,8 @@ class KunenaFindReplace
      * @param   array       $options  The options.
      * @param   KunenaUser  $editor   Who changes them.
      *
-     * @return  array{changed: int, left: int, last: int}  The last message of the batch: the next one starts after it.
+     * @return  array{changed: int, empty: int, left: int, last: int}  The messages kept because they would be empty, and the last
+     *          message of the batch: the next one starts after it.
      *
      * @since   Kunena 8.0
      */
@@ -209,6 +210,7 @@ class KunenaFindReplace
         $batch   = \array_slice($ids, 0, self::BATCH);
         $topics  = [];
         $changed = 0;
+        $empty   = 0;
         $now     = time();
         $reason  = 'Find and replace';
 
@@ -223,6 +225,14 @@ class KunenaFindReplace
             [$subject, $count2] = $options['subjects'] ? self::replace((string) $row['subject'], $options['search'], $options['replace'], $options['case']) : [(string) $row['subject'], 0];
 
             if ($count + $count2 === 0) {
+                continue;
+            }
+
+            // Not a message which would lose its whole text or subject (a post which is only the text, replaced by nothing): the
+            // forum refuses to save such a message, so nobody could approve it, move it to the trash or restore it any more.
+            if (($count && trim($text) === '') || ($count2 && trim($subject) === '')) {
+                $empty++;
+
                 continue;
             }
 
@@ -299,7 +309,7 @@ class KunenaFindReplace
 
         // The messages after this batch: a replacement which contains the text still matches ("example.com" by
         // "www.example.com"), so the next batch took the same messages again (www.www.) and never reached the others.
-        return ['changed' => $changed, 'left' => \count($ids) - \count($batch), 'last' => $batch ? (int) end($batch) : (int) $options['after']];
+        return ['changed' => $changed, 'empty' => $empty, 'left' => \count($ids) - \count($batch), 'last' => $batch ? (int) end($batch) : (int) $options['after']];
     }
 
     /**

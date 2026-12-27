@@ -13,6 +13,7 @@
 namespace Kunena\Tests\Integration\Component\Administrator\Controller;
 
 use Joomla\CMS\Application\AdministratorApplication;
+use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Language;
 use Joomla\CMS\Plugin\PluginHelper;
@@ -81,6 +82,7 @@ class ToolsControllerPostsToolsTest extends IntegrationTestCase implements DBTes
         $language = $this->createStub(Language::class);
         $language->method('_')->willReturnArgument(0);
         $language->method('getTag')->willReturn('en-GB');
+        $language->method('getPluralSuffixes')->willReturn([]);
 
         // The administrator application (no constructor) with a session, an administrator of the forum and the secret which make
         // the form token.
@@ -218,6 +220,29 @@ class ToolsControllerPostsToolsTest extends IntegrationTestCase implements DBTes
 
         $this->assertSame(['Re:', 'Re: Hi'], array_map('trim', array_column($this->fetchAll('SELECT subject FROM #__kunena_messages ORDER BY id'), 'subject')));
         $this->assertSame(['Re:', 'Re: Hi'], array_map('trim', array_column($this->fetchAll('SELECT subject FROM #__kunena_topics ORDER BY id'), 'subject')));
+    }
+
+    /**
+     * The tool says how many messages it left as they are, because nothing of their text would be left.
+     */
+    public function testFindAndReplaceTellsTheMessagesWhichWouldBeEmpty(): void
+    {
+        $this->insertRow('#__kunena_messages', ['id' => 1, 'thread' => 1, 'catid' => 2, 'subject' => 'Spam']);
+        $this->insertRow('#__kunena_messages_text', ['mesid' => 1, 'message' => 'spam.example.com']);
+
+        Factory::$container->share(CacheControllerFactoryInterface::class, fn () => $this->createStub(CacheControllerFactoryInterface::class));
+        // The tool reads its form from the posted values.
+        $post  = $_POST;
+        $_POST = ['search' => 'spam.example.com', 'replace' => ''];
+
+        try {
+            $messages = $this->runTool('findReplace', []);
+        } finally {
+            $_POST = $post;
+        }
+
+        $this->assertSame([['COM_KUNENA_TOOLS_REPLACE_N_CHANGED', 'info'], ['COM_KUNENA_TOPIC_EDIT_N_EMPTY', 'warning']], $messages);
+        $this->assertSame('spam.example.com', $this->fetchAll('SELECT message FROM #__kunena_messages_text WHERE mesid = 1')[0]['message']);
     }
 
     /**

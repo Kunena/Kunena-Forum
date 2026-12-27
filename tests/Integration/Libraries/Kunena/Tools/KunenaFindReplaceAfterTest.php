@@ -135,9 +135,49 @@ class KunenaFindReplaceAfterTest extends IntegrationTestCase implements DBTestIn
         $db->setQuery("UPDATE #__kunena_messages SET subject = '" . $long . "' WHERE id = 5")->execute();
         $db->setQuery("UPDATE #__kunena_messages_text SET message = 'See the Links' WHERE mesid = 5")->execute();
 
+        try {
+            $this->apply(['search' => 'Links', 'replace' => 'Links and more links', 'subjects' => 1]);
+        } finally {
+            $db->setQuery('SET SESSION sql_mode = ' . $db->quote($mode))->execute();
+        }
+
+        $this->assertSame('See the Links', $this->fetchAll('SELECT message FROM #__kunena_messages_text WHERE mesid = 5')[0]['message']);
+        $this->assertSame($long, $this->fetchAll('SELECT subject FROM #__kunena_messages WHERE id = 5')[0]['subject']);
+        $this->assertSame('Links and more links', $this->fetchAll('SELECT subject FROM #__kunena_messages WHERE id = 9')[0]['subject']);
+    }
+
+    /**
+     * A post which is only the text (a spam link) was left empty by the removal of it: a message without a text or a subject cannot
+     * be saved any more, so nobody could approve it, move it to the trash or restore it.
+     */
+    public function testAMessageIsNotLeftWithoutItsTextOrItsSubject(): void
+    {
+        DBTestHelper::markDirty('#__kunena_messages_history');
+        $db = $this->getDBDriver();
+        $db->setQuery("UPDATE #__kunena_messages_text SET message = ' example.com ' WHERE mesid = 5")->execute();
+        $this->insertRow('#__kunena_messages', ['id' => 12, 'parent' => 0, 'thread' => 12, 'catid' => 2, 'subject' => 'example.com', 'time' => 1000]);
+        $this->insertRow('#__kunena_messages_text', ['mesid' => 12, 'message' => 'Hello']);
+
+        $result = $this->apply(['search' => 'example.com', 'replace' => '', 'subjects' => 1]);
+
+        $this->assertSame(
+            [[5, 'Links', ' example.com '], [9, 'Links', 'See www. for it'], [12, 'example.com', 'Hello']],
+            array_map(
+                static fn ($row) => [(int) $row['id'], $row['subject'], $row['message']],
+                $this->fetchAll('SELECT m.id, m.subject, t.message FROM #__kunena_messages AS m INNER JOIN #__kunena_messages_text AS t ON t.mesid = m.id ORDER BY m.id')
+            )
+        );
+        $this->assertSame(1, $result['changed']);
+        $this->assertSame([9], array_map('intval', array_column($this->fetchAll('SELECT message_id FROM #__kunena_messages_history'), 'message_id')));
+    }
+
+    /**
+     * Run the tool, with a bare configuration of the forum (the message reads it).
+     */
+    private function apply(array $options): array
+    {
         $editor         = (new \ReflectionClass(KunenaUser::class))->newInstanceWithoutConstructor();
         $editor->userid = 1;
-        $options        = KunenaFindReplace::options(['search' => 'Links', 'replace' => 'Links and more links', 'subjects' => 1]);
 
         // A bare configuration of the forum (the message reads it).
         $instance = new \ReflectionProperty(KunenaConfig::class, 'instance');
@@ -149,16 +189,11 @@ class KunenaFindReplaceAfterTest extends IntegrationTestCase implements DBTestIn
         Factory::$application = $stub;
 
         try {
-            KunenaFindReplace::applyOnSite($options, $editor);
+            return KunenaFindReplace::applyOnSite(KunenaFindReplace::options($options), $editor);
         } finally {
             Factory::$application = $application;
             $instance->setValue(null, $config);
             KunenaMessageHelper::cleanup();
-            $db->setQuery('SET SESSION sql_mode = ' . $db->quote($mode))->execute();
         }
-
-        $this->assertSame('See the Links', $this->fetchAll('SELECT message FROM #__kunena_messages_text WHERE mesid = 5')[0]['message']);
-        $this->assertSame($long, $this->fetchAll('SELECT subject FROM #__kunena_messages WHERE id = 5')[0]['subject']);
-        $this->assertSame('Links and more links', $this->fetchAll('SELECT subject FROM #__kunena_messages WHERE id = 9')[0]['subject']);
     }
 }

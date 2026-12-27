@@ -826,6 +826,10 @@ trait ToolsPostsTrait
 
         $this->app->enqueueMessage(Text::plural('COM_KUNENA_TOOLS_REPLACE_N_CHANGED', $result['changed']), $result['changed'] ? 'success' : 'info');
 
+        if ($result['empty']) {
+            $this->app->enqueueMessage(Text::plural('COM_KUNENA_TOPIC_EDIT_N_EMPTY', $result['empty']), 'warning');
+        }
+
         if ($result['left']) {
             $this->app->enqueueMessage(Text::plural('COM_KUNENA_TOOLS_REPLACE_N_LEFT', $result['left']), 'warning');
         }

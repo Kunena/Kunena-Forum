@@ -886,12 +886,12 @@ JSON;
     }
 
     /**
-     * @return  void
+     * @return  boolean  False when the database refused it (the error is shown).
      *
      * @throws  Exception
      * @since   Kunena 6.4
      */
-    public function save(): void
+    public function save(): bool
     {
         $db = Factory::getContainer()->get('DatabaseDriver');
 
@@ -915,15 +915,19 @@ JSON;
             ->update($db->quoteName('#__kunena_users'))->set($fields)->where($conditions);
 
         $db->setQuery($query);
+        $saved = true;
 
         try {
             $db->execute();
         } catch (ExecutionFailureException $e) {
+            $saved = false;
             KunenaError::displayDatabaseError($e);
         }
 
         // Clear cache.
         KunenaCacheHelper::clear();
+
+        return $saved;
     }
 
     /**

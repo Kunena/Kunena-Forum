@@ -18,6 +18,7 @@ use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Component\ComponentRecord;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Language;
+use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Router\Router;
 use Joomla\CMS\Session\Session;
@@ -276,5 +277,38 @@ class ToolsControllerSetupSocialsTest extends IntegrationTestCase implements DBT
 
         $this->assertSame('', $this->runTool());
         $this->assertSame('fb70', json_decode((string) $this->fetchAll('SELECT socials FROM #__kunena_users')[0]['socials'], true)['facebook']['value'] ?? null);
+    }
+
+    /**
+     * The database refuses the socials of one user (a lock which takes too long; here a trigger): the old columns stay, and the tool can be
+     * run again.
+     */
+    public function testTheOldColumnsStayWhenAUserCannotBeSaved(): void
+    {
+        $this->insertRow('#__kunena_users', ['userid' => 70, 'facebook' => 'fb70']);
+        $this->insertRow('#__kunena_users', ['userid' => 71, 'facebook' => 'fb71']);
+        $db = $this->getDBDriver();
+        // Not as a prepared statement, which the driver makes of every query: MySQL does not take a trigger so.
+        $db->getConnection()->query($db->replacePrefix("CREATE TRIGGER #__kunena_refuse BEFORE UPDATE ON #__kunena_users FOR EACH ROW IF NEW.userid = 71 THEN SIGNAL SQLSTATE '45000'; END IF"));
+
+        // The log of the error reads the access levels of the administrator.
+        $db->setQuery('CREATE TABLE IF NOT EXISTS #__viewlevels (id int NOT NULL PRIMARY KEY, rules varchar(20) NOT NULL)')->execute();
+
+        $plugins = $this->replace(PluginHelper::class, 'plugins', []);
+
+        try {
+            $this->assertSame('', $this->runTool());
+        } finally {
+            $this->replace(PluginHelper::class, 'plugins', $plugins);
+            $db->setQuery('DROP TABLE IF EXISTS #__viewlevels')->execute();
+            $db->getConnection()->query($db->replacePrefix('DROP TRIGGER #__kunena_refuse'));
+        }
+
+        $columns = array_column($this->fetchAll('SHOW COLUMNS FROM #__kunena_users'), 'Field');
+        $this->assertContains('facebook', $columns, 'The social websites of user 71 are lost.');
+        $this->assertNotContains('socials', $columns);
+
+        $this->assertSame('', $this->runTool(), 'The second run imports them.');
+        $this->assertSame('fb71', json_decode((string) $this->fetchAll('SELECT socials FROM #__kunena_users WHERE userid = 71')[0]['socials'], true)['facebook']['value'] ?? null);
     }
 }

@@ -629,7 +629,14 @@ trait ToolsRepairTrait
                         $socials->$key->value = (string) $value;
                     }
 
-                    $socials->save();
+                    if (!$socials->save()) {
+                        // The old columns were removed all the same, and the social websites of this user were lost. Without the new column
+                        // the next run begins again.
+                        $db->setQuery('ALTER TABLE ' . $db->quoteName('#__kunena_users') . ' DROP ' . $db->quoteName('socials'))->execute();
+                        $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+
+                        return;
+                    }
                 }
 
                 $offset += $limit;

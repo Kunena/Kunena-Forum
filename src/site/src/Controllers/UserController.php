@@ -1159,11 +1159,25 @@ class UserController extends KunenaController
         if (!empty($banDelPosts)) {
             $messages = $this->messagesOf((int) $user->userid, ['recent', 'unapproved']);
 
+            $failed   = '';
+
             foreach ($messages as $mes) {
-                $mes->publish(KunenaForum::DELETED);
+                // A post which cannot be saved (an imported one without a text) is told, and the other ones are deleted: the ban stopped at
+                // it with an error page, and the rest of the posts stayed in the forum.
+                try {
+                    if (!$mes->publish(KunenaForum::DELETED)) {
+                        throw new Exception(Text::_('COM_KUNENA_LIB_MESSAGE_ERROR_NOT_SAVED'));
+                    }
+                } catch (Exception $e) {
+                    $failed = $e->getMessage();
+                }
             }
 
-            $this->app->enqueueMessage(Text::_('COM_KUNENA_MODERATE_DELETED_BAD_MESSAGES'), 'success');
+            if ($failed !== '') {
+                $this->app->enqueueMessage($failed, 'error');
+            } else {
+                $this->app->enqueueMessage(Text::_('COM_KUNENA_MODERATE_DELETED_BAD_MESSAGES'), 'success');
+            }
         }
 
         if (!empty($banDelPostsPerm)) {

@@ -1,0 +1,62 @@
+<?php
+
+/**
+ * Kunena Component
+ *
+ * @package         Kunena.Tests
+ *
+ * @copyright       Copyright (C) 2008 - @currentyear@ Kunena Team. All rights reserved.
+ * @license         https://www.gnu.org/copyleft/gpl.html GNU/GPL
+ * @link            https://www.kunena.org
+ **/
+
+namespace Kunena\Tests\Integration\Component\Site\Controllers;
+
+use Joomla\Registry\Registry;
+use Kunena\Forum\Libraries\Template\KunenaTemplate;
+use Kunena\Forum\Site\Controllers\UserController;
+use Kunena\Tests\Integration\Component\ControllerTestCase;
+
+/**
+ * The box "delete the posts" of a ban on the site: a post which cannot be saved (an imported one without a text) is named, and the
+ * other ones are deleted. The ban stopped at it with an error page, and the rest of the posts of the spammer stayed in the forum.
+ */
+class UserControllerBanPostsTest extends ControllerTestCase
+{
+    private const ADMIN = 10;
+
+    private const SPAMMER = 20;
+
+    protected function controller(): string
+    {
+        return UserController::class;
+    }
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $template         = $this->createStub(KunenaTemplate::class);
+        $template->params = new Registry();
+        $this->replace(KunenaTemplate::class, '_instances', ['agora' => $template]);
+
+        $this->user(self::ADMIN);
+        $this->user(self::SPAMMER);
+        $this->insertRow('#__kunena_user_categories', ['user_id' => self::ADMIN, 'category_id' => 0, 'role' => 2, 'params' => '']);
+
+        foreach ([1 => '', 2 => 'Spam'] as $id => $text) {
+            $this->insertRow('#__kunena_topics', ['id' => $id, 'category_id' => self::CATEGORY, 'subject' => 'T', 'posts' => 1, 'first_post_id' => $id, 'first_post_time' => 1000, 'first_post_userid' => self::SPAMMER, 'last_post_id' => $id, 'last_post_time' => 1000, 'last_post_userid' => self::SPAMMER, 'language' => '*']);
+            $this->insertRow('#__kunena_messages', ['id' => $id, 'thread' => $id, 'catid' => self::CATEGORY, 'userid' => self::SPAMMER, 'name' => 'N', 'subject' => 'T', 'time' => 1000, 'ip' => '']);
+            $this->insertRow('#__kunena_messages_text', ['mesid' => $id, 'message' => $text]);
+        }
+    }
+
+    public function testAPostWhichCannotBeDeletedDoesNotKeepTheOtherOnes(): void
+    {
+        $this->runTask('ban', self::ADMIN, ['userid' => self::SPAMMER, 'bandelposts' => '1'], 'post', 'site');
+
+        $this->assertSame([1 => 0, 2 => 2], $this->column('#__kunena_messages', 'hold'), json_encode($this->messages));
+        $this->assertContains(['COM_KUNENA_LIB_TABLE_MESSAGES_ERROR_NO_MESSAGE', 'error'], $this->messages);
+        $this->assertNotContains('COM_KUNENA_MODERATE_DELETED_BAD_MESSAGES', array_column($this->messages, 0));
+    }
+}

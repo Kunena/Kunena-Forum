@@ -75,7 +75,7 @@ $avatar = $this->config->avatarOnCategory ? $topic->getLastPostAuthor()->getAvat
         ?>
         <td class="center">
             <label>
-                <input class="kcheckallcategory" type="checkbox"
+                <input class="kcheckallcategory" type="checkbox" aria-label="<?php echo $this->escape($this->category->name); ?>"
                        name="categories[<?php echo (int) $this->category->id ?>]" value="1"/>
             </label>
         </td>

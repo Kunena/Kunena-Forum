@@ -236,10 +236,10 @@ class KunenaBBCodeMediaAddressTest extends UnitTestCase
     /**
      * The address of Instagram itself has no path: a PHP warning, on every view of the post.
      */
-    public function testTheAddressOfInstagramItselfIsText(): void
+    public function testTheAddressOfInstagramItselfIsALink(): void
     {
         $this->assertSame(
-            'https://www.instagram.com',
+            '<a href="https://www.instagram.com" rel="nofollow noopener noreferrer" target="_blank">https://www.instagram.com</a>',
             $this->library()->DoInstagram($this->parser(), BBCode::BBCODE_OUTPUT, 'instagram', '', [], 'https://www.instagram.com')
         );
     }

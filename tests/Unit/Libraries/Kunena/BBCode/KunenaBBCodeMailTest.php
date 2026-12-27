@@ -82,4 +82,18 @@ class KunenaBBCodeMailTest extends UnitTestCase
             $plugins->setValue(null, $saved);
         }
     }
+
+    /**
+     * The address of a picture of Instagram stays a link with its whole address: the parser made it a link first, with a shortened text.
+     */
+    public function testAnInstagramAddressIsALink(): void
+    {
+        $url = 'https://www.instagram.com/p/ABC/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==';
+
+        $this->assertSame(BBCode::BBCODE_VERBATIM, self::bare(KunenaBBCodeLibrary::class)->default_tag_rules['instagram']['content']);
+        $this->assertSame(
+            '<a href="' . htmlspecialchars($url) . '" rel="nofollow noopener noreferrer" target="_blank">' . htmlspecialchars($url) . '</a>',
+            $this->mail('[instagram]' . $url . '[/instagram]')
+        );
+    }
 }

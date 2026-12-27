@@ -1583,13 +1583,14 @@ class KunenaBBCodeLibrary extends BBCodeLibrary // phpcs:ignore PSR1.Classes.Cla
             'plain_end'     => "",
             'plain_content' => [],
         ],
+        // As the tweet: the content was made a link first, with a shortened text, and the address was lost in the e-mails.
         'instagram' => [
             'mode'     => BBCode::BBCODE_MODE_LIBRARY,
             'method'   => 'DoInstagram',
             'allow_in' => ['listitem', 'block', 'columns'],
             'class'    => 'block',
             'allow'    => ['colortext' => '/^[\w\d.-_]*$/'],
-            'content'  => BBCode::BBCODE_PROHIBIT,
+            'content'  => BBCode::BBCODE_VERBATIM,
         ],
         'private' => [
             'mode'          => BBCode::BBCODE_MODE_LIBRARY,

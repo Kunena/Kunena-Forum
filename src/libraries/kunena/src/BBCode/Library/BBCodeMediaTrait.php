@@ -883,7 +883,8 @@ trait BBCodeMediaTrait
             return '<div class="embed-container"><iframe src="https://www.instagram.com/p/' . $content . '/embed/" style="border: 0"></iframe></div>';
         }
 
-        return $before;
+        // Another address stays a link.
+        return self::minimalLink($before);
     }
 
     /**

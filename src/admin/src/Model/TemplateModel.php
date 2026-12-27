@@ -210,7 +210,8 @@ class TemplateModel extends AdminModel
         $curState = ($oldState !== null) ? $oldState : $default;
         $newState = $input->get($request, null, $type);
 
-        if (($curState != $newState) && ($resetPage)) {
+        // Another filter starts at the first page. One which is not in the request did not change: the next page never opened.
+        if ($newState !== null && $curState != $newState && $resetPage) {
             $input->set('limitstart', 0);
         }
 

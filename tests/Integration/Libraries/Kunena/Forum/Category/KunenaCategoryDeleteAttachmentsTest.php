@@ -29,6 +29,7 @@ use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
+use Kunena\Forum\Libraries\Integration\KunenaActivity;
 use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
@@ -57,6 +58,11 @@ class KunenaCategoryDeleteAttachmentsTest extends IntegrationTestCase implements
      * The objects of Joomla and of Kunena which the test replaces, put back after the test.
      */
     private array $saved = [];
+
+    public function getSchemasToLoad(): array
+    {
+        return ['kunena', 'joomla'];
+    }
 
     protected function setUp(): void
     {
@@ -374,5 +380,47 @@ class KunenaCategoryDeleteAttachmentsTest extends IntegrationTestCase implements
         }
 
         $this->assertSame([], $this->fetchAll('SELECT id FROM #__kunena_topics WHERE id IN (60, 61, 62)'));
+    }
+
+    /**
+     * The integrations are told about the topics which a query deletes (a category, the prune): their entries stayed in the activity streams.
+     */
+    public function testTheIntegrationsAreToldAboutTheTopics(): void
+    {
+        foreach ([60, 62] as $id) {
+            $this->topic($id, 0, 0, 1);
+        }
+
+        $this->topic(61, 0, 60, 1, self::OTHER_CATEGORY);
+        $activity = new class () extends KunenaActivity {
+            public array $topics = [];
+
+            public function __construct()
+            {
+            }
+
+            public function __call(string $method, array $arguments)
+            {
+                $method === 'onAfterDeleteTopic' && $this->topics[] = (int) $arguments[0]->id;
+
+                return null;
+            }
+        };
+        $instance = new ReflectionProperty(KunenaActivity::class, 'instance');
+        $saved    = $instance->getValue();
+        $instance->setValue(null, $activity);
+        $this->getDBDriver()->setQuery("CREATE TABLE IF NOT EXISTS #__contentitem_tag_map (type_alias varchar(255) NOT NULL DEFAULT '', content_item_id int NOT NULL DEFAULT 0, tag_id int NOT NULL DEFAULT 0)")->execute();
+
+        try {
+            KunenaTopicHelper::delete([60, 61]);
+            $this->assertSame([60], $activity->topics);
+
+            $this->deleteCategory();
+            $this->assertContains(62, $activity->topics);
+            $this->assertNotContains(61, $activity->topics);
+        } finally {
+            $instance->setValue(null, $saved);
+            $this->getDBDriver()->setQuery('DROP TABLE IF EXISTS #__contentitem_tag_map')->execute();
+        }
     }
 }

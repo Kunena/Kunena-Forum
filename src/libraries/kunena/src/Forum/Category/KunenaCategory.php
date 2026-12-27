@@ -1389,6 +1389,8 @@ class KunenaCategory extends KunenaDatabaseObject
             $attachment->delete();
         }
 
+        $deletedTopics = KunenaTopicHelper::withoutShadows($db, $db->quoteName('category_id') . ' = ' . $catid);
+
         // The ratings of the topics and their Joomla tags (7.2): the rows would stay for topics which are gone.
         $topicIds = $db->createQuery();
         $topicIds->select($db->quoteName('tr.id'))
@@ -1523,6 +1525,7 @@ class KunenaCategory extends KunenaDatabaseObject
             }
         }
 
+        KunenaTopicHelper::tellDeleted($deletedTopics);
         KunenaUserHelper::recount();
         KunenaMessageThankyouHelper::recount();
 

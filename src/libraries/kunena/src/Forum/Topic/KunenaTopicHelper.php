@@ -282,6 +282,8 @@ abstract class KunenaTopicHelper
             $queries [] = $query;
         }
 
+        $topicIds = self::withoutShadows($db, $db->quoteName('id') . ' IN (' . $idlist . ')');
+
         // The files of the messages go with them, as in KunenaTopic::delete() (the row, and the file when no other row uses it):
         // they stayed as rows without a message, and as files which the site served without the protection of their message.
         // They are found before the queries delete the messages.
@@ -316,7 +318,50 @@ abstract class KunenaTopicHelper
             }
         }
 
-        return $db->getAffectedRows();
+        $count = $db->getAffectedRows();
+
+        self::tellDeleted($topicIds);
+
+        return $count;
+    }
+
+    /**
+     * The ids of topics, without the shadows of moved ones.
+     *
+     * @param   DatabaseInterface  $db     The database.
+     * @param   string             $where  Which topics.
+     *
+     * @return  integer[]
+     *
+     * @since   Kunena 8.0
+     */
+    public static function withoutShadows(DatabaseInterface $db, string $where): array
+    {
+        return array_map('intval', $db->setQuery(
+            $db->createQuery()->select($db->quoteName('id'))->from($db->quoteName('#__kunena_topics'))->where($where)->where($db->quoteName('moved_id') . ' = 0')
+        )->loadColumn());
+    }
+
+    /**
+     * Tells the integrations that topics were deleted for good by a query, as KunenaTopic::delete() does for one topic: their entries stayed
+     * in the activity streams, as links to a page which is gone.
+     *
+     * @param   integer[]  $ids  The ids of the topics.
+     *
+     * @return  void
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    public static function tellDeleted(array $ids): void
+    {
+        foreach ($ids as $id) {
+            // The topic is gone: the integrations need its id only.
+            $topic     = new KunenaTopic();
+            $topic->id = $id;
+
+            KunenaFactory::getActivityIntegration()->onAfterDeleteTopic($topic);
+        }
     }
 
     /**

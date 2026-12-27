@@ -137,7 +137,9 @@ abstract class KunenaError
      */
     public static function errorHandler(string $errno, string $errstr, string $errfile, string $errline): bool
     {
-        if (error_reporting() == 0 || !strstr($errfile, 'kunena')) {
+        // Not a warning which the code silenced with @: since PHP 8 error_reporting() is not 0 then, but has no warnings and notices. The
+        // debug mode printed them in front of the JSON of an upload and of the content of a file.
+        if (!(error_reporting() & (int) $errno) || !strstr($errfile, 'kunena')) {
             if (strpos($errstr, "mail()") !== false) {
                 return KunenaEmail::onMailError($errno, $errstr, $errfile, $errline);
             }

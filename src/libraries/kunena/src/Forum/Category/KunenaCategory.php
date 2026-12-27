@@ -2827,7 +2827,8 @@ class KunenaCategory extends KunenaDatabaseObject
                 ->where($db->quoteName('id') . ' = ' . (int) $this->id);
 
             foreach ($db->setQuery($query)->loadAssoc() ?: [] as $column => $value) {
-                $this->$column = (int) $value;
+                // The save compares with the numbers of now: one which was the same as the loaded one after the change was not written.
+                $this->$column = $this->_row[$column] = (int) $value;
             }
 
             return $this->updateFrom($topic, (int) $topicdelta, (int) $postdelta);

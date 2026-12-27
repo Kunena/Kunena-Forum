@@ -89,6 +89,22 @@ class TopicControllerMeanwhileTest extends ControllerTestCase
     }
 
     /**
+     * Another post is deleted while the reply is sent: the number is the one which was loaded again, and it was not saved.
+     */
+    public function testAReplyAndADeleteOfTheSameMomentAreBothCounted(): void
+    {
+        $this->sql('UPDATE #__kunena_topics SET posts = 2 WHERE id = 1');
+        $this->sql('UPDATE #__kunena_categories SET numPosts = 2 WHERE id = ' . self::CATEGORY);
+        $this->replyWhile(
+            'UPDATE #__kunena_topics SET posts = 1 WHERE id = 1',
+            'UPDATE #__kunena_categories SET numPosts = 1 WHERE id = ' . self::CATEGORY
+        );
+
+        $this->assertSame([1 => 2], array_map('intval', $this->column('#__kunena_topics', 'posts')));
+        $this->assertSame(2, (int) $this->column('#__kunena_categories', 'numPosts')[self::CATEGORY]);
+    }
+
+    /**
      * A ban, a thank you and another post of the author, while his reply is sent: the save of his number of posts took them back.
      */
     public function testWhatChangedForTheAuthorStays(): void

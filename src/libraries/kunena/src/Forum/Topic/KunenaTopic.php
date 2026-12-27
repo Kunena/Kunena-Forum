@@ -2713,6 +2713,13 @@ class KunenaTopic extends KunenaDatabaseObject
      */
     public function recount(): bool
     {
+        // Counted anew: always written, also when the result is the number which was loaded (another request may have changed it since).
+        $this->_row = array_filter(
+            $this->_row,
+            static fn (string $column): bool => !\in_array($column, ['posts', 'attachments'], true) && !preg_match('/^(first|last)_post_/', $column),
+            ARRAY_FILTER_USE_KEY
+        );
+
         if (!$this->moved_id) {
             // Recount total posts and attachments
             $query = $this->_db->createQuery();
@@ -3131,8 +3138,9 @@ class KunenaTopic extends KunenaDatabaseObject
             return;
         }
 
+        // The save compares with these: a reply and a delete of the same moment gave the number which was loaded, and it was not written.
         foreach ($counts as $column) {
-            $this->$column = $row[$column];
+            $this->$column = $this->_row[$column] = $row[$column];
         }
 
         $this->_posts = $this->posts;
@@ -3141,6 +3149,8 @@ class KunenaTopic extends KunenaDatabaseObject
             if ((int) $this->$column === $value) {
                 $this->$column = (int) $row[$column];
             }
+
+            $this->_row[$column] = $row[$column];
         }
 
         // The reply follows its topic into the other category.
@@ -3245,6 +3255,7 @@ class KunenaTopic extends KunenaDatabaseObject
         // of the lists), and its delete for good took its files off twice.
         if (($postdelta || !$exists) && !$this->moved_id) {
             $this->attachments = $this->countAttachments();
+            unset($this->_row['attachments']);
         }
 
         if (!$this->save()) {

@@ -84,11 +84,11 @@ class KunenaTopicEditor
             // The form has every message of the page: one which was edited on the site meanwhile got its old text back.
             $opened = (string) ($fields['opened'] ?? '');
 
-            if ($opened !== '' && $opened === self::hash($subject, $message)) {
+            if ($opened !== '' && hash_equals(self::hash($subject, $message), $opened)) {
                 continue;
             }
 
-            if ($opened !== '' && $opened !== self::hash((string) $saved[$id]['subject'], $before)) {
+            if ($opened !== '' && !hash_equals(self::hash((string) $saved[$id]['subject'], $before), $opened)) {
                 $result['unknown'][] = $id;
 
                 continue;

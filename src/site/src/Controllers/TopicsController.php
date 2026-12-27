@@ -626,8 +626,10 @@ class TopicsController extends KunenaController
         if (KunenaTopicHelper::favorite(array_keys($topics), 0)) {
             if ($this->config->logModeration) {
                 foreach ($topics as $topic) {
+                    // Never moderation: the user changes his own list. The moderation log told the moderators of the category which
+                    // topics of others he had as favorites.
                     KunenaLog::log(
-                        $this->me->userid == $topic->getAuthor()->userid ? KunenaLog::TYPE_ACTION : KunenaLog::TYPE_MODERATION,
+                        KunenaLog::TYPE_ACTION,
                         KunenaLog::LOG_TOPIC_UNFAVORITE,
                         ['topic_ids' => $ids],
                         $topic->getCategory(),

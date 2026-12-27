@@ -434,6 +434,26 @@ abstract class KunenaRoute
     }
 
     /**
+     * The categories which a menu item Forum Home names ("Categories of this forum"), without their subcategories.
+     *
+     * @param   mixed  $item  The menu item.
+     *
+     * @return  int[]  Empty for all categories, and for another item.
+     *
+     * @since   Kunena 8.0
+     */
+    private static function getHomeCategories($item): array
+    {
+        if (($item->query['view'] ?? '') !== 'home') {
+            return [];
+        }
+
+        $catids = $item->getParams()->get('catids', []);
+
+        return array_values(array_filter(array_map('intval', \is_array($catids) ? $catids : explode(',', (string) $catids))));
+    }
+
+    /**
      * @param   mixed    $item   item
      * @param   integer  $catid  catid
      *
@@ -450,14 +470,7 @@ abstract class KunenaRoute
         }
 
         if (!isset($cache[$item->id])) {
-            $params = $item->getParams();
-            $catids = $params->get('catids', []);
-
-            if (!\is_array($catids)) {
-                $catids = explode(',', $catids);
-            }
-
-            $catids = array_filter(array_map('intval', $catids));
+            $catids = self::getHomeCategories($item);
 
             // The categories of this forum and their subcategories (the option says so): without them a subcategory had the menu item of
             // another forum, or none, and its links led out of this forum.
@@ -1233,6 +1246,18 @@ abstract class KunenaRoute
                 // This is our best candidate this far
                 $bestid    = $item->id;
                 $bestcount = $matchcount;
+            }
+        }
+
+        // A link from outside of the forums: the forum which names the category itself comes before one which has it through a parent.
+        $catid = (int) $uri->getVar('catid');
+
+        if ($bestid && !self::$home && $catid && self::getHomeCategories(self::$menu[$bestid]) && !\in_array($catid, self::getHomeCategories(self::$menu[$bestid]), true)) {
+            foreach ($candidates[$key] as $id) {
+                if (\in_array($catid, self::getHomeCategories(self::$menu[$id]), true) && self::checkItem(self::$menu[$id], $uri)) {
+                    $bestid = $id;
+                    break;
+                }
             }
         }
 

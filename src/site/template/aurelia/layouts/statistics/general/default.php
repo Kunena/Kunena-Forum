@@ -60,8 +60,10 @@ KunenaFactory::getTemplate()->addStyleDeclaration(implode('', $bars));
                         <?php echo $item->link; ?>
                     </td>
                     <td colspan="6">
-                        <div class="progress">
-                            <div class="progress-bar kstats-percent-<?php echo (int) $item->percent; ?>" role="progressbar"><?php echo $item->count; ?></div>
+                        <?php // Beside the bar: a short bar cut the number off, and one of 0 percent had none. ?>
+                        <?php echo $item->count; ?>
+                        <div class="progress" aria-hidden="true">
+                            <div class="progress-bar kstats-percent-<?php echo (int) $item->percent; ?>"></div>
                         </div>
                     </td>
                 </tr>

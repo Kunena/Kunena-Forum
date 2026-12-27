@@ -263,7 +263,7 @@ class Router extends RouterView
      *
      * @since   Kunena 8.0
      */
-    private static function isAliasOfChildItem(int $itemId, string $alias): bool
+    private function isAliasOfChildItem(int $itemId, string $alias): bool
     {
         static $aliases = [];
 
@@ -274,7 +274,7 @@ class Router extends RouterView
         if (!isset($aliases[$itemId])) {
             $aliases[$itemId] = [];
 
-            foreach (Factory::getApplication()->getMenu()->getMenu() as $item) {
+            foreach ($this->menu->getMenu() as $item) {
                 if ((int) $item->parent_id === $itemId) {
                     $aliases[$itemId][mb_strtolower((string) $item->alias)] = true;
                 }
@@ -329,7 +329,9 @@ class Router extends RouterView
             $Itemid           = $query['Itemid'] = (int) $query['Itemid'];
 
             if (!isset($menuitems[$Itemid])) {
-                $menuitems[$Itemid] = Factory::getApplication()->getMenu()->getItem($Itemid);
+                // The menu of the site, which Joomla gives to the router: a link to the forum is made in the administrator, the API and the
+                // command line too, whose applications have an empty menu or none (a fatal error).
+                $menuitems[$Itemid] = $this->menu->getItem($Itemid);
 
                 if (!$menuitems[$Itemid]) {
                     // Itemid doesn't exist or is invalid
@@ -401,7 +403,7 @@ class Router extends RouterView
                 // reads that path as the menu item, so neither the category nor its topics could be opened. With its id before the alias it is
                 // the category again. (Below the item of a category the first number is a topic: there it stays.) The path of the home page of the
                 // site is empty: below it, the items of the top level (parent 1) count.
-                if (!empty($alias) && empty($menuitem->query['catid']) && self::isAliasOfChildItem(!empty($menuitem->home) ? 1 : (int) ($query['Itemid'] ?? 0), (string) $alias)) {
+                if (!empty($alias) && empty($menuitem->query['catid']) && $this->isAliasOfChildItem(!empty($menuitem->home) ? 1 : (int) ($query['Itemid'] ?? 0), (string) $alias)) {
                     $alias = "{$catid}-{$alias}";
                 }
 

@@ -38,6 +38,8 @@ class RouterMenuAliasTest extends UnitTestCase
 
     private array $saved = [];
 
+    private ?AbstractMenu $menu = null;
+
     protected function setUp(): void
     {
         $this->requireJoomla();
@@ -63,6 +65,7 @@ class RouterMenuAliasTest extends UnitTestCase
         $menu = $this->createStub(AbstractMenu::class);
         $menu->method('getMenu')->willReturn($items);
         $menu->method('getItem')->willReturnCallback(static fn ($id) => $items[(int) $id] ?? null);
+        $this->menu  = $menu;
         $application = $this->createStub(CMSApplication::class);
         $application->method('getMenu')->willReturn($menu);
         Factory::$application = $application;
@@ -97,7 +100,9 @@ class RouterMenuAliasTest extends UnitTestCase
                 return true;
             }
         };
-        $query = ['option' => 'com_kunena', 'view' => 'category', 'catid' => $catid, 'Itemid' => $itemId];
+        // Joomla gives the router the menu of the site.
+        $router->menu = $this->menu;
+        $query        = ['option' => 'com_kunena', 'view' => 'category', 'catid' => $catid, 'Itemid' => $itemId];
 
         return $router->build($query);
     }
@@ -121,5 +126,31 @@ class RouterMenuAliasTest extends UnitTestCase
     {
         $this->assertSame(['7010-help'], $this->segments(7010, 7020));
         $this->assertSame(['news'], $this->segments(7011, 7020));
+    }
+
+    /**
+     * A link which the administrator makes: its own menu has no items, and the address was the one of the menu item Help.
+     */
+    public function testALinkFromTheAdministratorIsTheSame(): void
+    {
+        $empty = $this->createStub(AbstractMenu::class);
+        $empty->method('getMenu')->willReturn([]);
+        $administrator = $this->createStub(CMSApplication::class);
+        $administrator->method('getMenu')->willReturn($empty);
+        Factory::$application = $administrator;
+
+        // Other numbers than in the other tests: the router keeps what it read of a menu item.
+        $item         = new MenuItem();
+        $item->id     = 7031;
+        [$item->parent_id, $item->alias, $item->query] = [1, 'forum', ['view' => 'home']];
+        $item->home   = 0;
+        $child        = new MenuItem();
+        $child->id    = 7032;
+        [$child->parent_id, $child->alias, $child->query] = [7031, 'news', []];
+        $this->menu   = $this->createStub(AbstractMenu::class);
+        $this->menu->method('getMenu')->willReturn([7031 => $item, 7032 => $child]);
+        $this->menu->method('getItem')->willReturnCallback(static fn ($id) => (int) $id === 7031 ? $item : null);
+
+        $this->assertSame(['7011-news'], $this->segments(7011, 7031));
     }
 }

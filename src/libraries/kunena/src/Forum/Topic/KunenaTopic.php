@@ -1284,7 +1284,9 @@ class KunenaTopic extends KunenaDatabaseObject
     public function getPagination($limitstart = 0, $limit = 6, $display = 4, $prefix = ''): ?KunenaPagination
     {
         if (!$this->_pagination) {
-            $this->_pagination = new KunenaPagination($this->posts, $limitstart, $limit, $prefix);
+            // The posts which the reader sees, as the page of the topic: for a moderator the waiting and deleted ones too. The last page of the
+            // topic had no link in the lists.
+            $this->_pagination = new KunenaPagination($this->getTotal(), $limitstart, $limit, $prefix);
             $this->_pagination
                 ->setUri($this->getUri())
                 ->setDisplayedPages($display);

@@ -364,7 +364,18 @@ class KunenaTopicUser
         try {
             $result = $table->store();
         } catch (Exception $e) {
-            throw new Exception($e->getMessage());
+            // The first row of the user, stored by another request in the meantime (a double click on "Subscribe"): it was an error, although
+            // the user was subscribed. What this request changed is added to that row.
+            if (!$isnew || stripos($e->getMessage(), 'Duplicate') === false || !$table->load(['user_id' => $this->user_id, 'topic_id' => $this->topic_id])) {
+                throw new Exception($e->getMessage());
+            }
+
+            foreach (['posts', 'last_post_id', 'owner', 'favorite', 'subscribed'] as $name) {
+                $table->$name = $properties[$name] ?: $table->$name;
+            }
+
+            $table->exists(true);
+            $result = $table->store();
         }
 
         // Fill up \Kunena\Forum\Libraries\Forum\Topic\TopicUser object in case we created a new topic.

@@ -283,7 +283,9 @@ abstract class KunenaCategoryUserHelper
                 ->insert($db->quoteName('#__kunena_user_categories'))
                 ->columns('user_id, category_id, allreadtime, params')
                 ->values($insertList);
-            $db->setQuery($query);
+
+            // A category which got its row in the meantime (a double click, a subscription in another tab) refused the rows of all others.
+            $db->setQuery($query . ' ON DUPLICATE KEY UPDATE ' . $db->quoteName('allreadtime') . ' = ' . $db->quote($time));
 
             try {
                 $db->execute();

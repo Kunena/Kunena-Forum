@@ -399,8 +399,9 @@ class Router extends RouterView
 
                 // A category with the alias of a menu item below the one of the address (Help, Recent, Index... of the forum menu): Joomla
                 // reads that path as the menu item, so neither the category nor its topics could be opened. With its id before the alias it is
-                // the category again. (Below the item of a category the first number is a topic: there it stays.)
-                if (!empty($alias) && empty($menuitem->query['catid']) && self::isAliasOfChildItem((int) ($query['Itemid'] ?? 0), (string) $alias)) {
+                // the category again. (Below the item of a category the first number is a topic: there it stays.) The path of the home page of the
+                // site is empty: below it, the items of the top level (parent 1) count.
+                if (!empty($alias) && empty($menuitem->query['catid']) && self::isAliasOfChildItem(!empty($menuitem->home) ? 1 : (int) ($query['Itemid'] ?? 0), (string) $alias)) {
                     $alias = "{$catid}-{$alias}";
                 }
 

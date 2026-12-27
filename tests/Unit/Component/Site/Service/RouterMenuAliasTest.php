@@ -51,10 +51,12 @@ class RouterMenuAliasTest extends UnitTestCase
 
         $items = [];
 
-        foreach ([[7001, 1, 'forum', ['view' => 'home']], [7002, 7001, 'help', ['view' => 'misc']], [7003, 1, 'news', []], [7004, 7001, 'section', ['view' => 'category', 'catid' => 9]], [7005, 7004, 'help', []]] as [$id, $parent, $alias, $query]) {
+        // 7020 is the home page of the site: its address is empty.
+        foreach ([[7020, 1, 'board', ['view' => 'home']], [7021, 7020, 'news', []], [7001, 1, 'forum', ['view' => 'home']], [7002, 7001, 'help', ['view' => 'misc']], [7003, 1, 'help', []], [7004, 7001, 'section', ['view' => 'category', 'catid' => 9]], [7005, 7004, 'help', []]] as [$id, $parent, $alias, $query]) {
             $item     = new MenuItem();
             $item->id = $id;
             [$item->parent_id, $item->alias, $item->query] = [$parent, $alias, $query];
+            $item->home = $id === 7020 ? 1 : 0;
             $items[$id] = $item;
         }
 
@@ -107,8 +109,17 @@ class RouterMenuAliasTest extends UnitTestCase
 
     public function testTheOtherAddressesStay(): void
     {
-        // "news" is a menu item too, but not below the forum; below the item of a category the first number is a topic.
+        // "news" is a menu item too, but not below this forum; below the item of a category the first number is a topic.
         $this->assertSame(['news'], $this->segments(7011, 7001));
         $this->assertSame(['help'], $this->segments(7010, 7004));
+    }
+
+    /**
+     * The forum is the home page of the site: the items of the top level have the same paths as its categories, its own children do not.
+     */
+    public function testBelowTheHomePageOfTheSite(): void
+    {
+        $this->assertSame(['7010-help'], $this->segments(7010, 7020));
+        $this->assertSame(['news'], $this->segments(7011, 7020));
     }
 }

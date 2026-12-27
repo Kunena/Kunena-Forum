@@ -142,6 +142,13 @@ abstract class ListDisplay extends KunenaControllerDisplay
             $tag = 0;
         }
 
+        // The category of the list is no filter of the bar either: without the bar the unread topics of one category were those of the forum.
+        $catid = $this->input->getInt('catid', 0);
+
+        if ($category && $catid) {
+            $finder->filterByCategories(KunenaCategoryHelper::getCategories([$catid], false, 'read'));
+        }
+
         // The filters need the reload in the background of the template: without it there is no filter bar, and the
         // filters in an old address do nothing. The tag is no filter of the bar only: the badge of a tag in every list links to
         // the list of its topics, which showed all the topics of the forum.
@@ -168,12 +175,6 @@ abstract class ListDisplay extends KunenaControllerDisplay
             ->filterByStatus($this->filters['status'])
             ->filterBySubject($this->filters['q'])
             ->filterByAuthorName($this->filters['author']);
-
-        $catid = $this->input->getInt('catid', 0);
-
-        if ($category && $catid) {
-            $finder->filterByCategories(KunenaCategoryHelper::getCategories([$catid], false, 'read'));
-        }
     }
 
     /**

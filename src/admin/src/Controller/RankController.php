@@ -97,7 +97,7 @@ class RankController extends AdminController
         // src of the image of the rank on every page which shows the rank.
         $rankImage   = (string) preg_replace('/[^\w\-. ()]/u', '', basename((string) $this->app->getInput()->getString('rankImage')));
         $rankSpecial = $this->app->getInput()->getInt('rankSpecial', 0);
-        $rankMin     = $this->app->getInput()->getInt('rankMin');
+        $rankMin     = trim((string) $this->app->getInput()->getString('rankMin')) ?: '0';
         $rankid      = $this->app->getInput()->getInt('rankid', 0);
         $rankGroup   = $this->app->getInput()->getInt('rankGroup', 0);
 
@@ -108,6 +108,37 @@ class RankController extends AdminController
             $this->setRedirect(KunenaRoute::_($this->baseurl, false));
 
             return;
+        }
+
+        // A whole number which fits the column: "1.000" was saved as 1, so everybody had the rank from the first post. And the image as it was
+        // chosen: a name with other characters was changed without a word, to a file which is not there.
+        foreach (
+            [
+                'COM_KUNENA_RANKSMIN'   => ctype_digit($rankMin) && \strlen($rankMin) < 9 && (int) $rankMin <= 16777215,
+                'COM_KUNENA_RANKSIMAGE' => $rankImage === basename((string) $this->app->getInput()->getString('rankImage')),
+            ] as $label => $valid
+        ) {
+            if (!$valid) {
+                $this->app->enqueueMessage(Text::sprintf('JLIB_FORM_VALIDATE_FIELD_INVALID', Text::_($label)), 'error');
+                $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+
+                return;
+            }
+        }
+
+        // Deleted meanwhile: the update changed no row, which is no error, and the rank was told as saved.
+        if ($rankid) {
+            $query = $db->createQuery()
+                ->select($db->quoteName('rankId'))
+                ->from($db->quoteName('#__kunena_ranks'))
+                ->where($db->quoteName('rankId') . ' = ' . (int) $rankid);
+
+            if (!$db->setQuery($query)->loadResult()) {
+                $this->app->enqueueMessage(Text::_('JLIB_APPLICATION_ERROR_RECORD'), 'error');
+                $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+
+                return;
+            }
         }
 
         if (!$rankid) {

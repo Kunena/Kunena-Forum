@@ -33,4 +33,33 @@ class KunenaAttachmentShownNameTest extends UnitTestCase
 
         $this->assertSame(['report.pdf', 'pdf'], [$attachment->getFilename(false), $attachment->getExtension(false)]);
     }
+
+    /**
+     * The list of the files in the form of an edited post had the random names: two PDF files could not be told apart, and "Remove File"
+     * deletes at once.
+     */
+    public function testTheFormListsTheNameOfTheUpload(): void
+    {
+        $this->requireJoomla();
+
+        foreach ([[1, self::RANDOM, 'report.pdf', 'report.pdf'], [0, self::RANDOM, 'report.pdf', 'report.pdf'], [0, 'report-1.pdf', 'report.pdf', 'report-1.pdf']] as [$protected, $filename, $real, $shown]) {
+            $attachment = new class () extends KunenaAttachment {
+                public function __construct()
+                {
+                }
+
+                public function getUrl($thumb = false, $inline = true, $escape = true): string
+                {
+                    return 'index.php?id=1';
+                }
+            };
+            $attachment->protected     = $protected;
+            $attachment->filename      = $filename;
+            $attachment->filename_real = $real;
+            $attachment->filetype      = 'application/pdf';
+            $attachment->size          = 2048;
+
+            $this->assertSame($shown, $attachment->getFormFile()->name);
+        }
+    }
 }

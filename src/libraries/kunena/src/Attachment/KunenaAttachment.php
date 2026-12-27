@@ -567,7 +567,9 @@ class KunenaAttachment extends KunenaDatabaseObject
         $object            = new stdClass();
         $object->id        = $this->id;
         $object->size      = round($this->size / '1024', 0);
-        $object->name      = $this->filename;
+        // The name of the upload: a protected, private or anonymous file has a random name on the disk, and the author could not tell which of
+        // his files a button removes.
+        $object->name      = $this->getFilename(false);
         $object->protected = $this->protected;
         // No folder: it is the folder of the user who uploaded the file, and the author of an anonymous message is not named.
         $object->caption   = $this->caption;

@@ -264,14 +264,20 @@ class TemplatesController extends KunenaController
                                     Folder::delete($tmpKunena . $template->sourcedir . '/assets/images');
                                 }
 
+                                // The package may have no folder for them: the move failed without a word, and the images were
+                                // deleted with the old template.
+                                Folder::create($tmpKunena . $template->sourcedir . '/assets');
                                 Folder::move($dest . $template->directory . '/assets/images', $tmpKunena . $template->sourcedir . '/assets/images');
                             }
 
                             if (is_file($dest . $template->directory . '/assets/scss/custom.scss')) {
+                                // Without its folder in the package the move stopped the update on an error page (custom.css too).
+                                Folder::create($tmpKunena . $template->sourcedir . '/assets/scss');
                                 File::move($dest . $template->directory . '/assets/scss/custom.scss', $tmpKunena . $template->sourcedir . '/assets/scss/custom.scss');
                             }
 
                             if (is_file($dest . $template->directory . '/assets/css/custom.css')) {
+                                Folder::create($tmpKunena . $template->sourcedir . '/assets/css');
                                 File::move($dest . $template->directory . '/assets/css/custom.css', $tmpKunena . $template->sourcedir . '/assets/css/custom.css');
                             }
 

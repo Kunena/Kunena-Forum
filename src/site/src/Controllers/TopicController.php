@@ -593,8 +593,8 @@ class TopicController extends KunenaController
             $message->hold = 1;
         }
 
-        // A reply which waits for approval does not rename its topic: the post was hidden, and its new title was in all the lists.
-        if ($message->hold && !$isNew && !$topic->hold) {
+        // A reply which waits for approval (or for its time) does not rename its topic: the post was hidden, and its new title was in all the lists.
+        if (($message->hold || $scheduledTime > 0) && !$isNew && !$topic->hold) {
             $topic->subject = $topicSubject;
         }
 

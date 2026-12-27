@@ -20,7 +20,14 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Uri\Uri;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
-$base = Uri::getInstance()->toString(['scheme', 'host', 'port', 'path']);
+// The address without the filters: the other parameters (a site without search engine friendly addresses has the page in them) stay,
+// else the filter and the button Reset open the home page of the site.
+$base     = Uri::getInstance()->toString(['scheme', 'host', 'port', 'path']);
+$keep     = array_filter(
+    array_diff_key(Uri::getInstance()->getQuery(true), array_flip(['fop', 'fcat', 'fuser', 'start', 'limitstart'])),
+    'is_scalar'
+);
+$resetUrl = $base . ($keep ? '?' . http_build_query($keep) : '');
 
 // Changing a filter reloads the list in the background (the form works without the script too).
 $this->addScript('assets/js/modlog.js');
@@ -34,6 +41,9 @@ $this->addScript('assets/js/modlog.js');
 <?php endif; ?>
 
 <form action="<?php echo $this->escape($base); ?>" method="get" id="kmodlog-filter" class="row g-2 align-items-center mb-3" role="search">
+    <?php foreach ($keep as $name => $value) : ?>
+        <input type="hidden" name="<?php echo $this->escape((string) $name); ?>" value="<?php echo $this->escape((string) $value); ?>"/>
+    <?php endforeach; ?>
     <div class="col-12 col-md-3">
         <select name="fop" class="form-select form-select-sm" aria-label="<?php echo Text::_('COM_KUNENA_MODLOG_ACTION'); ?>">
             <option value=""><?php echo Text::_('COM_KUNENA_MODLOG_ALL_ACTIONS'); ?></option>
@@ -56,7 +66,7 @@ $this->addScript('assets/js/modlog.js');
     </div>
     <div class="col-12 col-md-3 text-md-end">
         <button type="submit" class="btn btn-sm btn-outline-primary"><?php echo Text::_('COM_KUNENA_FILTER_APPLY'); ?></button>
-        <a href="<?php echo $this->escape($base); ?>" class="btn btn-sm btn-outline-secondary" data-kmodlog-reset><?php echo Text::_('COM_KUNENA_FILTER_RESET'); ?></a>
+        <a href="<?php echo $this->escape($resetUrl); ?>" class="btn btn-sm btn-outline-secondary" data-kmodlog-reset><?php echo Text::_('COM_KUNENA_FILTER_RESET'); ?></a>
     </div>
 </form>
 

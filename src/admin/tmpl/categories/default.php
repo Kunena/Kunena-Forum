@@ -138,7 +138,9 @@ if ($saveOrder) {
                                     <span class="sortable-handler<?php echo $iconClass ?>">
                                         <span class="icon-ellipsis-v"></span>
                                     </span>
-                                    <?php if ($canChange && $saveOrder) : ?>
+                                    <?php // Of every row, also of one which the user may not change: the script of the page puts the rows and these
+                                    // fields together by their place, so a row without one gave the next categories the ordering of others. ?>
+                                    <?php if ($saveOrder) : ?>
                                         <?php // The ordering of the category (its place among its siblings in the database), as the lists of Joomla: the
                                         // draggable script moves these values. The place on the page (from 0) was stored as the ordering, so a drag on
                                         // the second page, or with a search, put the categories of this page before the others. ?>

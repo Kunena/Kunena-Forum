@@ -29,4 +29,17 @@ class CategoriesDragOrderTest extends UnitTestCase
         $this->assertStringContainsString('name="order[]" size="5" value="<?php echo (int) $item->ordering; ?>"', $source);
         $this->assertStringNotContainsString('$orderkey', $source);
     }
+
+    /**
+     * The ids (the checkboxes) and the orderings are put together by their place: every row has both, also a category which the
+     * administrator of some categories may not change. Without it the orderings went to the wrong categories.
+     */
+    public function testEveryRowHasItsOrdering(): void
+    {
+        $source = Files::read('src/admin/tmpl/categories/default.php');
+        $before = substr($source, 0, (int) strpos($source, 'name="order[]"'));
+
+        $this->assertSame(1, preg_match_all('/<\?php if \((.*)\) : \?>/', substr($before, (int) strrpos($before, 'sortable-handler')), $m));
+        $this->assertSame(['$saveOrder'], $m[1]);
+    }
 }

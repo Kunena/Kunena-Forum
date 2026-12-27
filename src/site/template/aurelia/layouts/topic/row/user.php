@@ -18,6 +18,7 @@ namespace Kunena\Forum\Site;
 use Joomla\CMS\Language\Text;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
+use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicTags;
 use Kunena\Forum\Libraries\Icons\KunenaIcons;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Libraries\User\KunenaUserFollow;
@@ -84,7 +85,8 @@ if (!empty($this->spacing)) : ?>
             } else {
                 echo $this->getTopicLink($topic, null, null, null, KunenaTemplate::getInstance()->tooltips() . ' topictitle', $category, true, false);
             }
-            echo $this->subLayout('Widget/Rating')->set('config', $config)->set('category', $category)->set('topic', $this->topic)->setLayout('default'); ?>
+            echo $this->subLayout('Widget/Rating')->set('config', $config)->set('category', $category)->set('topic', $this->topic)->setLayout('default');
+            echo ' ' . KunenaTopicTags::render((int) $topic->id, 'd-inline-block mt-1'); ?>
             <?php if (KunenaUserFollow::isFollowing(KunenaUserHelper::getMyself()->userid, (int) $topic->first_post_userid)) : ?>
                 <span class="kfollowed" <?php echo KunenaTemplate::getInstance()->tooltips(true); ?> data-bs-toggle="tooltip" title="<?php echo Text::sprintf('COM_KUNENA_FOLLOW_MARKER', $this->escape($topic->getAuthor()->getName('', false))); ?>"><?php echo KunenaIcons::bookmark(); ?></span>
             <?php endif; ?>
@@ -110,10 +112,13 @@ if (!empty($this->spacing)) : ?>
         <div class="started">
             <span class="ktopic-category"> <?php echo Text::sprintf('COM_KUNENA_CATEGORY_X', $this->getCategoryLink($this->topic->getCategory(), null, $this->topic->getCategory()->description, KunenaTemplate::getInstance()->tooltips())) ?></span>
             <br />
+            <?php // With the author: the lists of the favorites, the subscriptions and the followed topics have those of others. ?>
+            <?php echo Text::_('COM_KUNENA_TOPIC_STARTED_ON') ?>
             <?php if ($config->postDateFormat != 'none') : ?>
-                <?php echo Text::_('COM_KUNENA_TOPIC_STARTED_ON') ?>
-                <?php echo $topic->getFirstPostTime()->toKunena('config_postDateFormat'); ?>
+                <?php echo $topic->getFirstPostTime()->toKunena('config_postDateFormat'); ?>,
             <?php endif; ?>
+            <?php echo Text::_('COM_KUNENA_BY') ?>
+            <?php echo $topic->getAuthor()->getLink(null, Text::sprintf('COM_KUNENA_VIEW_USER_LINK_TITLE', $this->topic->getFirstPostAuthor()->getName()), '', '', KunenaTemplate::getInstance()->tooltips(), $category->id); ?>
             <div class="float-end">
                 <?php if ($topic->locked != 0) : ?>
                     <?php echo $this->subLayout('Widget/Lock')->set('topic', $topic); ?>

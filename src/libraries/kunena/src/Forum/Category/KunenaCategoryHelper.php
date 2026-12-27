@@ -494,7 +494,7 @@ abstract class KunenaCategoryHelper
      *
      * @since   Kunena 8.0
      */
-    protected static function getCategoriesWithChildren(array $roots): array
+    public static function getCategoriesWithChildren(array $roots): array
     {
         $children = [];
 

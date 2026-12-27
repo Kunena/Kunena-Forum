@@ -2978,6 +2978,18 @@ class KunenaTopic extends KunenaDatabaseObject
         $exists      = $message && $message->exists();
         $firstPostId = (int) $this->first_post_id;
 
+        // The topics of the trash and those which wait count their posts of the same state, but the delete of such a post for good is no change
+        // of the visible ones: the count kept it.
+        if ($message && !$exists && !$postdelta && (int) $this->hold !== KunenaForum::PUBLISHED && !$this->moved_id && $this->exists()) {
+            $this->posts = (int) $this->_db->setQuery(
+                $this->_db->createQuery()
+                    ->select('COUNT(*)')
+                    ->from($this->_db->quoteName('#__kunena_messages'))
+                    ->where($this->_db->quoteName('thread') . ' = ' . (int) $this->id)
+                    ->where($this->_db->quoteName('hold') . ' = ' . (int) $this->hold)
+            )->loadResult();
+        }
+
         if (!$this->exists()) {
             if (!$exists) {
                 throw new Exception(Text::_('COM_KUNENA_LIB_TOPIC_NOT_EXISTS'));

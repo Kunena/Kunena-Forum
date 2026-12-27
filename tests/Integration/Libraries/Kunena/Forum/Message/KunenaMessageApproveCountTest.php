@@ -728,6 +728,17 @@ class KunenaMessageApproveCountTest extends IntegrationTestCase implements DBTes
     }
 
     /**
+     * The number of posts of a topic in the trash follows the delete of one of them for good.
+     */
+    public function testAPostDeletedOutOfATrashedTopicIsNotCounted(): void
+    {
+        $this->seed(KunenaForum::TOPIC_DELETED, 3, 3, 7, [[10, 0, KunenaForum::TOPIC_DELETED, 1000], [11, 10, KunenaForum::TOPIC_DELETED, 1100], [12, 10, KunenaForum::TOPIC_DELETED, 1200]]);
+        KunenaMessageHelper::get(12)->delete();
+
+        $this->assertSame(2, (int) $this->fetchAll('SELECT posts FROM #__kunena_topics WHERE id = ' . self::TOPIC)[0]['posts']);
+    }
+
+    /**
      * What the integrations are told while something is done.
      */
     private function activitiesOf(callable $do): array

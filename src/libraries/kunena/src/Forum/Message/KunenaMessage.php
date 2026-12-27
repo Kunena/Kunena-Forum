@@ -1400,6 +1400,11 @@ class KunenaMessage extends KunenaDatabaseObject
             // Nor do the notices of it in the inbox of others ("... wrote in the topic", with his name, avatar and id). The thanks of others keep
             // their sender. Without the plugin of the inbox there is no table.
             try {
+                // "..., whom you follow, started the topic": told who it was without a name, to a member who follows one user.
+                $this->_db->setQuery(
+                    'DELETE FROM ' . $this->_db->quoteName('#__kunena_inbox') . ' WHERE message_id = ' . (int) $this->id
+                    . ' AND sender_id = ' . (int) $this->_anonymousAuthor . ' AND type = ' . $this->_db->quote('follow')
+                )->execute();
                 $this->_db->setQuery(
                     'UPDATE ' . $this->_db->quoteName('#__kunena_inbox') . ' SET sender_id = 0 WHERE message_id = ' . (int) $this->id
                     . ' AND sender_id = ' . (int) $this->_anonymousAuthor . ' AND type <> ' . $this->_db->quote('message')

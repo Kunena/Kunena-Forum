@@ -104,10 +104,10 @@ class TopicControllerAnonymousEditLogTest extends ControllerTestCase
 
         try {
             $driver->setQuery("INSERT INTO #__kunena_inbox (id, user_id, sender_id, type, body, message_id)
-                VALUES (1, 7, 42, 'subscription', '', 1), (2, 42, 7, 'thanks', '', 1), (3, 7, 42, 'subscription', '', 2), (4, 7, 42, 'message', '', 1)")->execute();
+                VALUES (1, 7, 42, 'subscription', '', 1), (2, 42, 7, 'thanks', '', 1), (3, 7, 42, 'subscription', '', 2), (4, 7, 42, 'message', '', 1), (5, 7, 42, 'follow', '', 1), (6, 7, 42, 'follow', '', 2)")->execute();
             $this->edit(1);
 
-            $this->assertSame([1 => 0, 2 => 7, 3 => 42, 4 => 42], array_map('intval', $this->column('#__kunena_inbox', 'sender_id')));
+            $this->assertSame([1 => 0, 2 => 7, 3 => 42, 4 => 42, 6 => 42], array_map('intval', $this->column('#__kunena_inbox', 'sender_id')));
         } finally {
             $driver->setQuery('DROP TABLE IF EXISTS #__kunena_inbox')->execute();
         }

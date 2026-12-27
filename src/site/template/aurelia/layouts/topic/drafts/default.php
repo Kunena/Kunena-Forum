@@ -69,6 +69,14 @@ $topics   = $topicIds ? KunenaTopicHelper::getTopics(array_values(array_unique($
                     <?php elseif ($draft->parent_id) : ?>
                         <span class="badge bg-secondary"><?php echo Text::_('COM_KUNENA_DRAFT_REPLY'); ?></span>
                     <?php endif; ?>
+                    <?php // The text itself: a draft which may not be posted any more (a locked topic, a closed category) cannot be opened, and
+                    // what was written could be read nowhere. ?>
+                    <?php if (trim((string) $draft->message) !== '') : ?>
+                        <details>
+                            <summary><?php echo Text::_('COM_KUNENA_MESSAGE'); ?></summary>
+                            <div class="text-break" style="white-space: pre-wrap"><?php echo $this->escape((string) $draft->message); ?></div>
+                        </details>
+                    <?php endif; ?>
                 </td>
                 <?php // The name of a category which the user may still read (as the link of the topic): the name of a hidden one was shown. ?>
                 <td><?php echo $category->exists() && $category->isAuthorised('read') ? $category->displayField('name') : ''; ?></td>

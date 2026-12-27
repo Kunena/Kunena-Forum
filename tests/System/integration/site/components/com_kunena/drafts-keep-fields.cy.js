@@ -45,6 +45,15 @@ describe('Kunena drafts: the fields come back', () => {
     });
   });
 
+  it('can be read in the list of the drafts', () => {
+    saveDraft({ catid: 3, message: `<b>First</b> line\nSecond line ${stamp}` });
+    cy.request(`${base}&view=topic&layout=drafts`).then((page) => {
+      const texts = [...new DOMParser().parseFromString(page.body, 'text/html').querySelectorAll('details > div')].map((one) => one.textContent);
+
+      expect(texts).to.include(`<b>First</b> line\nSecond line ${stamp}`);
+    });
+  });
+
   it('have the date of a scheduled reply and the poll of a topic', () => {
     saveDraft({ catid: 3, id: 9, parentid: 10, scheduled_time: '2030-05-06T07:08' });
     openDraft().its('page.body').should('contain', '2030-05-06T07:08');

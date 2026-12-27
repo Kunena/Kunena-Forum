@@ -30,4 +30,15 @@ class DraftsTextTest extends UnitTestCase
         $this->assertStringNotContainsString('strip_tags', $layout);
         $this->assertStringContainsString("\$titleHtml = htmlspecialchars(\$title !== '' ? \$title", $layout);
     }
+
+    /**
+     * A draft which may not be posted any more cannot be opened: the list shows its text, escaped.
+     */
+    public function testTheListShowsTheTextOfADraft(): void
+    {
+        $this->assertStringContainsString(
+            '<?php echo $this->escape((string) $draft->message); ?>',
+            Files::read('src/site/template/aurelia/layouts/topic/drafts/default.php')
+        );
+    }
 }

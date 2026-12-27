@@ -236,6 +236,13 @@ test('options of a poll without a title go nowhere: the poll of the topic would 
 	assert.deepEqual(fields(page).slice(0, 1), [['poll_title', 'New']]);
 });
 
+test('an emoticon gets a space after a word, as the forum shows it only there', () => {
+	const page = open();
+
+	assert.equal(page.editors.get('message').settings.emoticonsCompat, true);
+	assert.equal(page.editors.get('message_private').settings.emoticonsCompat, true);
+});
+
 test('no poll in a category without polls, nor when the poll cannot be changed', () => {
 	const page = open({ options: { 'com_kunena.pollcategoriesid': '{"1":1}' } });
 

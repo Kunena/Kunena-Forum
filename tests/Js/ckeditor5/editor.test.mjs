@@ -480,6 +480,26 @@ test('emoticons: the chosen one is written and the dialog closes', async () => {
 	}
 });
 
+test('emoticons: a space comes between a word and the code, which the forum shows as text otherwise', async () => {
+	const options = { 'com_kunena.ckeditor_emoticons': { ':)': 'smile.png' }, 'com_kunena.ckeditor_smiley_path': '/e/' };
+
+	for (const [text, result] of [['Hi', 'Hi :) '], ['Hi!', 'Hi!:) '], ['', ':) ']]) {
+		const page = await start(text, { options });
+
+		page.editor.model.document.selection.getFirstPosition = () => ({ textNode: { data: page.editor.text, startOffset: 0 }, offset: page.editor.text.length });
+		page.editor.button('emoticons').fire('execute');
+		page.find('.kunena-emoticons button').click();
+		assert.equal(page.editor.getData(), result);
+	}
+
+	const page = await start('hidden', { options });
+	const area = openSource(page, 'Hi there', 2);
+
+	page.editor.button('emoticons').fire('execute');
+	page.find('.kunena-emoticons button').click();
+	assert.equal(area.value, 'Hi :)  there');
+});
+
 test('the emoticons, the map and the video: the editor gets the focus when the dialog is hidden, not before', async (t) => {
 	const dialogs = {
 		emoticons: [(page) => page.find('.kunena-emoticons button').click(), ':) '],

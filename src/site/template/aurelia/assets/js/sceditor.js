@@ -844,6 +844,8 @@
 			locale: userlang,
 			style: Joomla.getOptions('com_kunena.sceditor_style_path'),
 			emoticonsRoot: Joomla.getOptions('com_kunena.root_path')+'/media/kunena/emoticons/',
+			// A space between a word and an emoticon: the forum shows no emoticon for a code right after a letter.
+			emoticonsCompat: true,
 			emoticons: {
 				// Emoticons to be included in the dropdown
 				dropdown: obj,
@@ -887,6 +889,8 @@
 			locale: userlang,
 			style: Joomla.getOptions('com_kunena.sceditor_style_path'),
 			emoticonsRoot: Joomla.getOptions('com_kunena.root_path')+'/media/kunena/emoticons/',
+			// A space between a word and an emoticon: the forum shows no emoticon for a code right after a letter.
+			emoticonsCompat: true,
 			emoticons: {
 				// Emoticons to be included in the dropdown
 				dropdown: obj,

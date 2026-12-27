@@ -305,6 +305,18 @@ export class KunenaDialogs extends Plugin {
 
 	init() {
 		const editor = this.editor;
+		// The text before the cursor, in the source view or in its paragraph.
+		const before = () => {
+			const area = sourceArea(editor);
+
+			if (area) {
+				return area.value.slice(0, area.selectionStart);
+			}
+
+			const { textNode, nodeBefore, offset } = editor.model.document.selection.getFirstPosition();
+
+			return textNode ? textNode.data.slice(0, offset - textNode.startOffset) : (nodeBefore?.data ?? '');
+		};
 		const insert = (value) => {
 			if (insertIntoSource(editor, value)) {
 				// The modal takes the focus back until it is closed.
@@ -340,7 +352,10 @@ export class KunenaDialogs extends Plugin {
 			{ name: 'polls', label: text('COM_KUNENA_EDITOR_POLL', 'Poll'), open: () => openPollDialog() },
 			{ name: 'map', label: text('COM_KUNENA_EDITOR_MAP', 'Map'), open: () => openMapDialog(insert) },
 			{ name: 'video', label: text('COM_KUNENA_EDITOR_VIDEO', 'Video'), open: () => openVideoDialog(insert) },
-			{ name: 'emoticons', label: text('COM_KUNENA_EDITOR_EMOTICONS', 'Emoticons'), open: () => openEmoticonsDialog(insert, emoticons, path) },
+			{ name: 'emoticons', label: text('COM_KUNENA_EDITOR_EMOTICONS', 'Emoticons'), open: () => openEmoticonsDialog((code) => {
+				// The forum shows no emoticon for a code right after a letter or a digit: it stayed text there.
+				insert((/\w$/.test(before()) ? ' ' : '') + code);
+			}, emoticons, path) },
 		];
 
 		for (const button of buttons) {

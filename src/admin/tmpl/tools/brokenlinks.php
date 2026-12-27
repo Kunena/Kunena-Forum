@@ -24,7 +24,9 @@ $links   = $this->tool['links'];
 $checked = array_filter($links, static fn ($link) => $link['verdict'] !== null);
 $broken  = array_filter($links, static fn ($link) => $link['verdict'] === B::BROKEN);
 $unsure  = array_filter($links, static fn ($link) => $link['verdict'] === B::UNSURE);
-$left    = \count($links) - \count($checked);
+// Also the links whose answer is older than a week: once every link had an answer the button was off for good, and the only way to check
+// them again was to throw all the answers away.
+$left    = \count(B::due($links, time()));
 $post    = static fn (array $p) => Route::link('site', 'index.php?option=com_kunena&view=topic&catid=' . $p['catid'] . '&id=' . $p['thread'] . '&mesid=' . $p['id'], false) . '#' . $p['id'];
 $answer  = static fn (int $code) => $code === B::NO_HOST ? Text::_('COM_KUNENA_TOOLS_LINKS_NO_HOST') : ($code === 0 ? Text::_('COM_KUNENA_TOOLS_LINKS_NO_ANSWER') : (string) $code);
 ?>

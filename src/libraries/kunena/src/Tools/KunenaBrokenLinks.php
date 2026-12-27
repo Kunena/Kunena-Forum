@@ -257,6 +257,21 @@ abstract class KunenaBrokenLinks extends KunenaLinkPreview
     }
 
     /**
+     * The links to check: without an answer, or with one older than a week.
+     *
+     * @param   array  $links  The links of findOnSite().
+     * @param   int    $now    The current time.
+     *
+     * @return  array
+     *
+     * @since   Kunena 8.0
+     */
+    public static function due(array $links, int $now): array
+    {
+        return array_filter($links, static fn ($link) => $link['checked'] < $now - self::KEEP);
+    }
+
+    /**
      * Checks the next links which have no answer (or an answer older than a week).
      *
      * @param   int  $now  The current time.
@@ -269,7 +284,7 @@ abstract class KunenaBrokenLinks extends KunenaLinkPreview
     {
         $found = self::findOnSite();
         $kept  = self::readResults();
-        $due   = array_keys(array_filter($found['links'], static fn ($link) => $link['checked'] < $now - self::KEEP));
+        $due   = array_keys(self::due($found['links'], $now));
         $batch = \array_slice($due, 0, self::BATCH);
 
         // A long check must not stop at the time limit of PHP.

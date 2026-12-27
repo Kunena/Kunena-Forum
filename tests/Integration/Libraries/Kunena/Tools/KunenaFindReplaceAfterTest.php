@@ -198,6 +198,48 @@ class KunenaFindReplaceAfterTest extends IntegrationTestCase implements DBTestIn
     }
 
     /**
+     * The messages are read for the plugins only: not without a plugin which listens, and they are not kept.
+     */
+    public function testTheMessagesAreReadForThePluginsOnly(): void
+    {
+        $plugins = new \ReflectionProperty(PluginHelper::class, 'plugins');
+        $before  = $plugins->getValue();
+        $plugins->setValue(null, []);
+        $kept       = new \ReflectionProperty(KunenaMessageHelper::class, '_instances');
+        $dispatcher = Factory::getContainer()->get(DispatcherInterface::class);
+        $kept->setValue(null, []);
+
+        // A bare configuration and application (the messages read them).
+        $instance = new \ReflectionProperty(KunenaConfig::class, 'instance');
+        $config   = $instance->getValue();
+        $instance->setValue(null, (new \ReflectionClass(KunenaConfig::class))->newInstanceWithoutConstructor());
+        $application = Factory::$application;
+        $stub        = $this->createStub(CMSApplicationInterface::class);
+        $stub->method('getDispatcher')->willReturn($dispatcher);
+        Factory::$application = $stub;
+
+        try {
+            KunenaMessageHelper::indexAgain([5, 9]);
+            $this->assertSame([], array_keys($kept->getValue()), 'Nobody listens.');
+
+            $told = [];
+            $dispatcher->addListener('onKunenaAfterSave', static function ($event) use (&$told): void {
+                $told[] = (int) $event->getArgument(1)->id;
+            });
+            $mine = KunenaMessageHelper::get(9);
+            KunenaMessageHelper::indexAgain([5, 9]);
+
+            $this->assertSame([5, 9], $told);
+            $this->assertSame([9 => $mine], $kept->getValue());
+        } finally {
+            Factory::$application = $application;
+            $instance->setValue(null, $config);
+            KunenaMessageHelper::cleanup();
+            $plugins->setValue(null, $before);
+        }
+    }
+
+    /**
      * "example" by "Example" without the case: a post which has "Example" already was marked as edited by the administrator, with no other
      * text, and counted as changed.
      */

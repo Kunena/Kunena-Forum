@@ -91,13 +91,25 @@ abstract class KunenaMessageHelper
         $db         = Factory::getContainer()->get('DatabaseDriver');
         $dispatcher = Factory::getContainer()->get(DispatcherInterface::class);
 
+        // No plugin wants to know it: all messages of a large category were read for nothing.
+        if (!$dispatcher->countListeners('onKunenaAfterSave')) {
+            return;
+        }
+
         foreach (array_map('intval', $ids) as $id) {
+            $known = \array_key_exists($id, self::$_instances);
+
             // The message as it is in the database now (its object of this request is the one before the change).
             self::get($id, true);
 
             $table = new TableKunenaMessages($db);
             $table->load($id);
             $dispatcher->dispatch('onKunenaAfterSave', new KunenaAfterSaveEvent('onKunenaAfterSave', ['com_kunena.message', &$table, false]));
+
+            // The messages which are read for the plugins only are not kept: a large category used all the memory of the page.
+            if (!$known) {
+                unset(self::$_instances[$id]);
+            }
         }
     }
 

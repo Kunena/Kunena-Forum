@@ -454,6 +454,9 @@ return new class () implements ServiceProviderInterface {
                  * stays, as an extension of its own (with its options, on or off), and the administrator reads where the new version is.
                  * On a site without that component it did nothing: it is removed.
                  *
+                 * One of Kunena 6 is switched off: its classes do not fit those of the library of Kunena 8, and every page with an avatar or
+                 * a link to a profile ended with a fatal error of PHP. Its new version is an update, which leaves it off: the notice says so.
+                 *
                  * Only the plugins which belong to the package: an add-on which was installed on its own is left alone.
                  *
                  * @return  void
@@ -469,7 +472,7 @@ return new class () implements ServiceProviderInterface {
                         ->where($db->quoteName('type') . ' = ' . $db->quote('package'))
                         ->where($db->quoteName('element') . ' = ' . $db->quote('pkg_kunena'));
                     $query   = $db->createQuery()
-                        ->select($db->quoteName(['extension_id', 'element']))
+                        ->select($db->quoteName(['extension_id', 'element', 'enabled']))
                         ->from($db->quoteName('#__extensions'))
                         ->where($db->quoteName('type') . ' = ' . $db->quote('plugin'))
                         ->where($db->quoteName('folder') . ' = ' . $db->quote('kunena'))
@@ -477,26 +480,39 @@ return new class () implements ServiceProviderInterface {
                         ->where($db->quoteName('package_id') . ' > 0')
                         ->where($db->quoteName('package_id') . ' = (' . $package . ')');
 
-                    foreach ($db->setQuery($query)->loadObjectList() as $plugin) {
-                        $id = (int) $plugin->extension_id;
+                    // Also when the version is not known ("0").
+                    $tooOld = version_compare($this->installedVersion, '7.0.0-dev', '<');
 
-                        $db->setQuery(
-                            $db->createQuery()
-                                ->update($db->quoteName('#__extensions'))
-                                ->set($db->quoteName('package_id') . ' = 0')
-                                ->where($db->quoteName('extension_id') . ' = ' . $id)
-                        )->execute();
+                    foreach ($db->setQuery($query)->loadObjectList() as $plugin) {
+                        $id      = (int) $plugin->extension_id;
+                        $disable = $tooOld && $plugin->enabled;
+                        $update  = $db->createQuery()
+                            ->update($db->quoteName('#__extensions'))
+                            ->set($db->quoteName('package_id') . ' = 0')
+                            ->where($db->quoteName('extension_id') . ' = ' . $id);
+
+                        if ($disable) {
+                            $update->set($db->quoteName('enabled') . ' = 0');
+                        }
+
+                        $db->setQuery($update)->execute();
 
                         $component = '/components/' . $this->addons[$plugin->element];
 
                         if (is_dir(JPATH_SITE . $component) || is_dir(JPATH_ADMINISTRATOR . $component)) {
+                            $this->app->getLanguage()->load('plg_kunena_' . $plugin->element . '.sys', JPATH_PLUGINS . '/kunena/' . $plugin->element);
+                            $name = Text::_('PLG_KUNENA_' . strtoupper($plugin->element));
+
+                            if ($disable) {
+                                $this->app->getLanguage()->load('com_plugins', JPATH_ADMINISTRATOR);
+                                $this->app->enqueueMessage($name . ': ' . Text::_('COM_PLUGINS_N_ITEMS_UNPUBLISHED_1'), 'warning');
+                            }
+
                             // There is no new version of this one to install.
                             if ($plugin->element === 'uddeim') {
                                 continue;
                             }
 
-                            $this->app->getLanguage()->load('plg_kunena_' . $plugin->element . '.sys', JPATH_PLUGINS . '/kunena/' . $plugin->element);
-                            $name = Text::_('PLG_KUNENA_' . strtoupper($plugin->element));
                             $this->app->enqueueMessage(Text::sprintf('PKG_KUNENA_ADDON', $name, 'https://www.kunena.org'), 'notice');
 
                             continue;

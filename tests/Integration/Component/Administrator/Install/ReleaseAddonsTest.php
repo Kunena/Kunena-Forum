@@ -117,6 +117,7 @@ class ReleaseAddonsTest extends IntegrationTestCase implements DBTestInterface
             $this->script,
             ['comprofiler' => 'com_content', 'uddeim' => 'com_content', 'easyblog' => 'com_content', 'easysocial' => 'com_content']
         );
+        new ReflectionProperty($this->script, 'installedVersion')->setValue($this->script, '7.1.3');
         new ReflectionMethod($this->script, 'releaseAddons')->invoke($this->script);
 
         $this->assertSame(
@@ -161,5 +162,31 @@ class ReleaseAddonsTest extends IntegrationTestCase implements DBTestInterface
             'folder'       => $type === 'plugin' ? 'kunena' : '', 'enabled' => $enabled,
         ];
         $this->getDBDriver()->insertObject('#__extensions', $row);
+    }
+
+    /**
+     * The plugins of Kunena 6 do not fit the library of Kunena 8: a fatal error of PHP on every page with an avatar.
+     */
+    public function testAPluginOfKunena6IsSwitchedOff(): void
+    {
+        $this->extension(1, 'package', 'pkg_kunena');
+        $this->extension(2, 'plugin', 'comprofiler', 1, 1);
+        $this->extension(3, 'plugin', 'uddeim', 1, 1);
+        // Off already: nothing to tell. And one which stays in the package.
+        $this->extension(4, 'plugin', 'community', 1);
+        $this->extension(5, 'plugin', 'gravatar', 1, 1);
+
+        new ReflectionProperty($this->script, 'addons')->setValue($this->script, ['comprofiler' => 'com_content', 'uddeim' => 'com_content', 'community' => 'com_content']);
+        new ReflectionProperty($this->script, 'installedVersion')->setValue($this->script, '6.4.21');
+        new ReflectionMethod($this->script, 'releaseAddons')->invoke($this->script);
+
+        $this->assertSame([1 => 0, 2 => 0, 3 => 0, 4 => 0, 5 => 1], array_map('intval', array_column($this->fetchAll('SELECT extension_id, enabled FROM #__extensions'), 'enabled', 'extension_id')));
+        $this->assertSame(
+            [
+                ['PLG_KUNENA_COMPROFILER: COM_PLUGINS_N_ITEMS_UNPUBLISHED_1', 'warning'], ['PKG_KUNENA_ADDON', 'notice'],
+                ['PLG_KUNENA_UDDEIM: COM_PLUGINS_N_ITEMS_UNPUBLISHED_1', 'warning'], ['PKG_KUNENA_ADDON', 'notice'],
+            ],
+            $this->app->messages
+        );
     }
 }

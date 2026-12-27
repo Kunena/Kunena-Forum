@@ -16,11 +16,10 @@ namespace Kunena\Forum\Site\Controller\Application\Misc\Initial;
 \defined('_JEXEC') or die();
 
 use Exception;
-use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Component\ComponentHelper;
-use Joomla\CMS\Factory;
 use Joomla\CMS\Uri\Uri;
 use Kunena\Forum\Libraries\Controller\Application\Display;
+use Kunena\Forum\Libraries\Html\KunenaParser;
 use Kunena\Forum\Libraries\Layout\KunenaLayout;
 use Kunena\Forum\Libraries\Layout\KunenaPage;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
@@ -229,11 +228,9 @@ class MiscDisplay extends Display
         } elseif ($format == 'text') {
             $this->body = htmlspecialchars($body, ENT_COMPAT, 'UTF-8');
         } else {
-            $options = ['defaultgroup' => 'com_kunena'];
-            $cache   = Factory::getContainer()->get(CacheControllerFactoryInterface::class)->createCacheController('callback', $options);
-            $cache->setLifeTime(180);
-
-            $this->body = $cache->get(['Kunena\Forum\Libraries\Html\KunenaParser', 'parseBBCode'], [$body]);
+            // Not from the cache: the text depends on the reader ([hide], the guest texts of links and images). The copy had only the
+            // text as its key, so with the cache of Joomla on, a guest got the hidden text of the member who had opened the page before.
+            $this->body = KunenaParser::parseBBCode($body);
         }
     }
 }

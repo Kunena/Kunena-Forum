@@ -289,6 +289,16 @@ blockquote {
   }
 }
 
+/* A quote with the link to its message has light colours of its own, for the mails: the text of the dark scheme was not readable on them. */
+blockquote[style] {
+  background: var(--agora-surface-2) !important;
+  border-color: var(--agora-border) var(--agora-border) var(--agora-border) var(--agora-accent) !important;
+
+  > div[style] {
+    background: transparent !important;
+  }
+}
+
 .kmsg pre,
 .kmsg code,
 pre.bbcode_code_body,

@@ -54,5 +54,11 @@ class TemplateStylesCompileTest extends UnitTestCase
 
         $this->assertStringContainsString($selector . ' ', $css);
         $this->assertStringNotContainsString('@import "', $css, 'An imported file was not found.');
+
+        // The quote with the link to its message has a light background in its layout (for the mails): Agora has a dark scheme.
+        if ($template === 'agora') {
+            $this->assertMatchesRegularExpression('/blockquote\[style\]\{background:var\(--agora-surface-2\) ?!important/', $css);
+            $this->assertMatchesRegularExpression('/blockquote\[style\] ?> ?div\[style\]\{background:(transparent|rgba\(0,0,0,0\)) ?!important/', $css);
+        }
     }
 }

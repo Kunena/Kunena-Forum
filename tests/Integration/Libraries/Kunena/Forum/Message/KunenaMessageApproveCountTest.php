@@ -754,6 +754,30 @@ class KunenaMessageApproveCountTest extends IntegrationTestCase implements DBTes
     }
 
     /**
+     * The clean-up of a user trashes his messages, then deletes their files with their tags, which saves the same message again: each
+     * save took the post off the counts.
+     */
+    public function testASecondSaveOfATrashedMessageCountsNothing(): void
+    {
+        $this->seed(KunenaForum::PUBLISHED, 2, 3, 7, [[10, 0, KunenaForum::PUBLISHED, 1000], [11, 10, KunenaForum::PUBLISHED, 1100]]);
+        $this->insertRow('#__kunena_user_topics', ['user_id' => self::AUTHOR, 'topic_id' => self::TOPIC, 'category_id' => self::CATEGORY, 'posts' => 2, 'last_post_id' => 11, 'owner' => 1]);
+
+        $message = KunenaMessageHelper::get(11);
+
+        $this->assertTrue($message->publish(KunenaForum::DELETED));
+        $trashed = $this->counters();
+        $this->assertEquals([['numTopics' => 3, 'numPosts' => 6]], $trashed['category']);
+
+        $this->assertTrue($message->save());
+        $this->assertEquals($trashed, $this->counters());
+
+        // Its restore counts it once more, and no save after that.
+        $this->assertTrue($message->publish(KunenaForum::PUBLISHED));
+        $this->assertTrue($message->save());
+        $this->assertEquals([['numTopics' => 3, 'numPosts' => 7]], $this->counters()['category']);
+    }
+
+    /**
      * A tool which deletes a file of a post takes it off the topic and its tag out of the text; a post which is nothing but the file stays.
      */
     public function testAToolDeletesAFileWithItsTag(): void

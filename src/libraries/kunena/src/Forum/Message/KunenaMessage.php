@@ -1369,6 +1369,11 @@ class KunenaMessage extends KunenaDatabaseObject
         // Cascade changes to other tables
         $this->update($newTopic);
 
+        // The saved state is the one a next save compares with: a message of the trash whose file was removed after that (the clean-up
+        // of a user does both) was taken off the counts of its author, its topic and its category once more for each file.
+        $this->_hold   = $this->hold;
+        $this->_thread = $this->thread;
+
         // The edit history: the version before an edit, when the setting keeps it.
         if (!$isNew && $this->_previousVersion !== null) {
             $previous               = $this->_previousVersion;

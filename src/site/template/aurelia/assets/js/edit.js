@@ -336,9 +336,12 @@
 		const restoreCopy = (instance) => {
 			const copy = storage('getItem');
 
-			// Into an empty message only: a text which was left behind (the editor did not open) replaced the text of the post which was edited next.
-			if (copy && instance.getData() === '') {
-				instance.setData(copy);
+			const text = copy ? instance.getData() : '';
+
+			// Not into a post which is edited: a text which was left behind (the editor did not open) replaced its text. In a new message behind
+			// the text which is there (an older one which form-recover.js put back).
+			if (copy && (text === '' || (!byId('kmessageid') && !text.includes(copy)))) {
+				instance.setData(text === '' ? copy : text + '\n\n' + copy);
 				// It is kept nowhere else: leaving the form asks first (leavewarning.js).
 				byId('message')?.form?.setAttribute('data-kunena-unsent', '1');
 			}

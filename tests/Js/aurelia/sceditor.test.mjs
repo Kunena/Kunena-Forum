@@ -158,7 +158,7 @@ test('the form can be sent when one of the two editors has a text', () => {
 	assert.equal(open({ text: 'Old text' }).byId('form_submit_button').disabled, false);
 });
 
-test('the text of the quick reply goes into an empty message only', () => {
+test('the text of the quick reply goes into a new message only', () => {
 	const stored = { copyKunenaeditor: 'Copied' };
 	const page = open({ stored });
 
@@ -166,7 +166,9 @@ test('the text of the quick reply goes into an empty message only', () => {
 	assert.deepEqual(page.localStorage.values(), {});
 	assert.equal(page.find('form').hasAttribute('data-kunena-unsent'), true, 'leaving asks first');
 
-	const mine = open({ stored, text: 'Mine' });
+	assert.equal(open({ stored, text: 'Older' }).editors.get('message').value, 'Older\n\nCopied', 'an older text was put back');
+
+	const mine = open({ stored, text: 'Mine', html: '<input id="kmessageid">' });
 
 	assert.equal(mine.editors.get('message').value, 'Mine');
 	assert.deepEqual(mine.localStorage.values(), {}, 'it does not come into the next message');

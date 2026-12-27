@@ -828,8 +828,9 @@
 		try {
 			kunenaCopy = localStorage.getItem('copyKunenaeditor');
 
-			if (kunenaCopy && textarea && textarea.value === '') {
-				textarea.value = kunenaCopy;
+			// Not into a post which is edited. In a new message behind the text which is there (an older one which form-recover.js put back).
+			if (kunenaCopy && textarea && (textarea.value === '' || (!document.getElementById('kmessageid') && textarea.value.indexOf(kunenaCopy) === -1))) {
+				textarea.value = textarea.value === '' ? kunenaCopy : textarea.value + '\n\n' + kunenaCopy;
 				// It is kept nowhere else: leaving the form asks first (leavewarning.js).
 				textarea.form?.setAttribute('data-kunena-unsent', '1');
 			}

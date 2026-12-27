@@ -95,12 +95,22 @@ test('edit: the text of the quick reply goes into the message, once', async () =
 });
 
 test('edit: a text of the quick reply which was left behind does not replace the text of a post', async () => {
-	const page = await edit({ text: 'Post text', stored: { copyKunenaeditor: 'From the quick reply' } });
+	const page = await edit({ text: 'Post text', html: EDIT.replace('<form id="postform">', '<form id="postform"><input id="kmessageid">'), stored: { copyKunenaeditor: 'From the quick reply' } });
+
+	assert.ok(page.byId('kmessageid'));
 
 	assert.equal(page.editors.message.getData(), 'Post text');
 	assert.deepEqual(page.localStorage.values(), {});
 	assert.equal(page.byId('postform').hasAttribute('data-kunena-unsent'), false);
 	assert.equal((await edit({ stored: { copyKunenaeditor: 'x' } })).byId('postform').hasAttribute('data-kunena-unsent'), true, 'leaving asks first');
+});
+
+test('edit: the text of the quick reply is not lost when an older one was put back', async () => {
+	const page = await edit({ text: 'Older', stored: { copyKunenaeditor: 'From the quick reply' } });
+
+	assert.equal(page.editors.message.getData(), 'Older\n\nFrom the quick reply');
+	assert.equal(page.byId('postform').hasAttribute('data-kunena-unsent'), true);
+	assert.equal((await edit({ text: 'Older and more', stored: { copyKunenaeditor: 'Older' } })).editors.message.getData(), 'Older and more', 'not twice');
 });
 
 test('edit: "Go to editor" takes the text out of the quick reply', async () => {

@@ -210,7 +210,9 @@ class KunenaTopicManager
                 't.first_post_time', 't.last_post_time', 't.first_post_userid', 't.first_post_guest_name']))
             ->select($db->quoteName('c.name', 'category'))
             ->select($db->quoteName('u.username'))
-            ->order($db->quoteName('t.last_post_time') . ' DESC');
+            ->order($db->quoteName('t.last_post_time') . ' DESC')
+            // The id last: topics of the same second (an import) had no order of their own, so one could be on two pages and another on none.
+            ->order($db->quoteName('t.id') . ' DESC');
 
         // A page after the last one (the list became shorter): the last page.
         $limit = (int) ($filters['limit'] ?? self::PAGE_SIZE);

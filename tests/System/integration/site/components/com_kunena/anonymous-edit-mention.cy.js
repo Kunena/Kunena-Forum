@@ -89,7 +89,8 @@ describe('Kunena anonymous posts: the mention e-mail of an edit which makes the 
       const mail = mails[0];
       const text = `${mail.headers.subject} ${mail.body} ${mail.html || ''}`;
 
-      expect(text, 'the name of the anonymous post').to.contain(`Somebody${stamp}`);
+      // The name of the forum, not one which was sent: a member has no field for another name.
+      expect(text, 'the name of the anonymous post').to.contain('Anonymous').and.not.to.contain('Somebody');
       expect(text, 'the name of the author').not.to.contain(author.name);
     });
   });

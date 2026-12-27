@@ -16,3 +16,15 @@ test('a mail link with a subject stays a link', () => {
 	assert.equal(format({ href: 'mailto:a@example.org' }, 'a'), '[email="a@example.org"]a[/email]');
 	assert.equal(format({ href: 'mailto:a@example.org?subject=Hello' }, 'Write'), '[url=mailto:a@example.org?subject=Hello]Write[/url]');
 });
+
+test('a tab is four spaces, but not in code', () => {
+	const source = code.match(/\n\t\tfunction convertToHTML\([\s\S]*?\n\t\t\}\n/)[0];
+	const handlers = { code: { html: (token, attrs, content) => `<code>${content}</code>`, isInline: false } };
+	const convert = new Function('TOKEN_OPEN', 'TOKEN_NEWLINE', 'bbcodeHandlers', 'isFunction', 'escapeEntities', 'base', `${source}\nreturn convertToHTML;`)(
+		'open', 'newline', handlers, (value) => typeof value === 'function', (text) => text, {},
+	);
+	const text = { type: 'content', val: '\t- b' };
+
+	assert.equal(convert([{ ...text }], true), '<div>    - b</div>\n');
+	assert.match(convert([{ type: 'open', name: 'code', attrs: {}, children: [{ ...text }] }], true), /<code>\t- b/);
+});

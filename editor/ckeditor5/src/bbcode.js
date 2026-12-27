@@ -247,10 +247,11 @@ function addressOf(node) {
 
 /**
  * The spaces which HTML would join or drop (the editor shows HTML): a space at the start of a line and every space after another
- * one are non-breaking spaces, which become spaces again in the BBCode (an indented list, a table of Markdown keep their columns).
+ * one are non-breaking spaces, which become spaces again in the BBCode (an indented list, a table of Markdown keep their columns). A tab is
+ * four spaces: the code and the nested lists of Markdown lost their indent.
  */
 export function keepSpaces(text) {
-	return text.replace(/(^|\n) /g, '$1 ').replace(/ {2,}/g, (spaces) => ' ' + ' '.repeat(spaces.length - 1));
+	return text.replace(/\t/g, '    ').replace(/(^|\n) /g, '$1 ').replace(/ {2,}/g, (spaces) => ' ' + ' '.repeat(spaces.length - 1));
 }
 
 /** The source of an emoticon at the address of the emoticons of this site (the message keeps the address of the site where it was written). */

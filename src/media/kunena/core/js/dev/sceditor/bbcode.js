@@ -1855,7 +1855,7 @@
 		/**
 		 * @private
 		 */
-		function convertToHTML(tokens, isRoot) {
+		function convertToHTML(tokens, isRoot, isCode) {
 			var	undef, token, bbcode, content, html, needsBlockWrap,
 				blockWrapOpen, isInline, lastChild,
 				ret = '';
@@ -1874,7 +1874,8 @@
 					lastChild = token.children[token.children.length - 1] || {};
 					bbcode = bbcodeHandlers[token.name];
 					needsBlockWrap = isRoot && isInline(bbcode);
-					content = convertToHTML(token.children, false);
+					content = convertToHTML(token.children, false,
+						isCode || token.name === 'code');
 
 					if (bbcode && bbcode.html) {
 						// Only add a line break to the end if this is
@@ -1933,7 +1934,11 @@
 				// content
 				} else {
 					needsBlockWrap = isRoot;
-					html           = escapeEntities(token.val, true);
+					// Kunena: a tab is four spaces outside of [code], the
+					// editor joined it with the other white space and the
+					// indent of Markdown was lost
+					html           = escapeEntities(isCode ? token.val :
+						token.val.replace(/\t/g, '    '), true);
 				}
 
 				if (needsBlockWrap && !blockWrapOpen) {

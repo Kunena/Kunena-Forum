@@ -277,3 +277,8 @@ test('a mail link with a subject stays a link, a telephone number is text', () =
 	assert.equal(roundTrip('[url=mailto:a@example.org?subject=Hello]Write[/url]'), '[url=mailto:a@example.org?subject=Hello]Write[/url]');
 	assert.equal(htmlToBbcode('<p>Call <a href="tel:+3112345">12345</a></p>'), 'Call 12345');
 });
+
+test('a tab at the start of a line keeps the indent', () => {
+	assert.equal(htmlToBbcode(collapsed(bbcodeToHtml('- a\n\t- b\n\t\t- c'))), '- a\n    - b\n        - c');
+	assert.equal(htmlToBbcode(collapsed(bbcodeToHtml('[code]\n\ta\n[/code]'))), '[code]\n\ta\n[/code]');
+});

@@ -129,6 +129,43 @@ class TopicReaderTraitTest extends ControllerTestCase
     }
 
     /**
+     * A report which nobody gets keeps its text too, and the next try does not wait for the flood protection.
+     */
+    public function testAReportWhichIsNotSentKeepsItsText(): void
+    {
+        $this->setting(['reportMsg' => 1, 'userReport' => 1, 'floodProtection' => 30, 'reportMail' => 0]);
+        $this->insertRow('#__kunena_messages', ['id' => self::TOPIC, 'thread' => self::TOPIC, 'catid' => self::CATEGORY, 'userid' => self::OTHER, 'name' => 'x', 'subject' => 'Topic 1', 'hold' => 0, 'time' => 1000]);
+        $this->insertRow('#__kunena_messages_text', ['mesid' => self::TOPIC, 'message' => 'Text']);
+        $this->replace(KunenaTemplate::class, '_instances', ['agora' => $this->createStub(KunenaTemplate::class)]);
+
+        $stored = [];
+        $cache  = $this->createStub(OutputController::class);
+        $cache->method('get')->willReturn(false);
+        $cache->method('store')->willReturnCallback(static function ($data, $key) use (&$stored): bool {
+            $stored[$key] = $data;
+
+            return true;
+        });
+        $cache->method('__call')->willReturnCallback(static function ($name, $arguments) use (&$stored): bool {
+            if ($name === 'remove') {
+                unset($stored[$arguments[0]]);
+            }
+
+            return true;
+        });
+        $factory = $this->createStub(CacheControllerFactoryInterface::class);
+        $factory->method('createCacheController')->willReturn($cache);
+        Factory::getContainer()->set(CacheControllerFactoryInterface::class, $factory);
+
+        $this->runTask('report', self::READER, ['id' => self::TOPIC, 'mesid' => self::TOPIC, 'catid' => self::CATEGORY, 'reason' => 'Spam', 'text' => 'Look'], 'post', 'site');
+
+        $this->assertOnlyMessage('COM_KUNENA_REPORT_NOT_SEND', 'warning');
+        $this->assertSame('Look', $this->userState['com_kunena.reportfields']['text'] ?? null);
+        $this->assertStringContainsString('layout=report', (string) $this->redirect);
+        $this->assertSame([], $stored);
+    }
+
+    /**
      * The moderators have the report in their inbox and want the e-mails too, which the forum does not send for reports: the reporter
      * was told that the address of the forum is wrong. Without an inbox nobody gets it, and he is told so.
      */

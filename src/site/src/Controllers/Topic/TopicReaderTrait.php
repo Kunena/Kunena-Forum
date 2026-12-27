@@ -694,31 +694,40 @@ trait TopicReaderTrait
             return;
         }
 
+        // A report which is not sent: what he wrote is in the form of the report again. It was lost, and he had to write it once more.
+        $floodCache = $floodKey = null;
+        $keepReport = function () use (&$floodCache, &$floodKey, $topic, $reason, $text): void {
+            // No report was made, so the next try does not wait.
+            $floodCache?->remove($floodKey);
+            $this->app->setUserState('com_kunena.reportfields', ['mesid' => (int) $this->mesid, 'id' => (int) $topic->id, 'reason' => $reason, 'text' => $text]);
+            $this->setRedirect(KunenaRoute::_(
+                "index.php?option=com_kunena&view=topic&layout=report&catid={$topic->category_id}&id={$topic->id}" . ($this->mesid ? '&mesid=' . (int) $this->mesid : ''),
+                false
+            ));
+        };
+
         // The flood protection of the forum is for the reports too (except for the moderators): each report sends the
         // moderators an e-mail and a notification. The time of the last report of the user is kept in a cache of its own.
         $flood = (int) $this->config->floodProtection;
 
         if ($flood > 0 && !$this->me->isModerator()) {
-            $floodCache = Factory::getContainer()->get(CacheControllerFactoryInterface::class)->createCacheController(
+            $reportCache = Factory::getContainer()->get(CacheControllerFactoryInterface::class)->createCacheController(
                 'output',
                 ['defaultgroup' => 'kunena_report_flood', 'caching' => true, 'lifetime' => (int) ceil($flood / 60) + 1]
             );
-            $floodKey   = 'user' . (int) $this->me->userid;
+            $floodKey    = 'user' . (int) $this->me->userid;
 
-            if ((int) $floodCache->get($floodKey) > time() - $flood) {
+            if ((int) $reportCache->get($floodKey) > time() - $flood) {
                 $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_REPORT_FLOOD', $flood), 'error');
-                // What he wrote is in the form of the report again: it was lost, and he had to write it once more after the wait.
-                $this->app->setUserState('com_kunena.reportfields', ['mesid' => (int) $this->mesid, 'id' => (int) $topic->id, 'reason' => $reason, 'text' => $text]);
-                $this->setRedirect(KunenaRoute::_(
-                    "index.php?option=com_kunena&view=topic&layout=report&catid={$topic->category_id}&id={$topic->id}" . ($this->mesid ? '&mesid=' . (int) $this->mesid : ''),
-                    false
-                ));
+                $keepReport();
 
                 return;
             }
 
+            $floodCache = $reportCache;
             $floodCache->store((string) time(), $floodKey);
         }
+
         $acl         = KunenaAccess::getInstance();
         $emailToList = $acl->getSubscribers($topic->category_id, $topic->id, false, true, false);
         $msglink     = Uri::getInstance()->toString(['scheme', 'host', 'port']) . $target->getPermaUrl(null, false);
@@ -757,7 +766,7 @@ trait TopicReaderTrait
             // Without the option to mail the reports the address of the forum is not the reason.
             $reasonKey = !$this->config->sendEmails ? 'COM_KUNENA_EMAIL_DISABLED' : 'COM_KUNENA_EMAIL_INVALID';
             $this->app->enqueueMessage(Text::_($mailWanted ? $reasonKey : 'COM_KUNENA_REPORT_NOT_SEND'), 'warning');
-            $this->setRedirectBack();
+            $keepReport();
 
             return;
         }
@@ -851,7 +860,7 @@ trait TopicReaderTrait
                         } catch (Exception $e) {
                             // No mail without its text: the report is not sent, and the reporter is told.
                             $this->app->enqueueMessage(Text::_('COM_KUNENA_REPORT_NOT_SEND') . ' ' . $e->getMessage(), 'error');
-                            $this->setRedirectBack();
+                            $keepReport();
 
                             return;
                         }
@@ -891,6 +900,9 @@ trait TopicReaderTrait
             $this->app->enqueueMessage(Text::_('COM_KUNENA_REPORT_SUCCESS'), 'success');
         } else {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_REPORT_NOT_SEND'), 'error');
+            $keepReport();
+
+            return;
         }
 
         $this->setRedirect($target->getUrl($this->return, false));

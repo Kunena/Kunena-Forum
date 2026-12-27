@@ -883,10 +883,11 @@ class TopicItemDisplay extends KunenaControllerDisplay
             // Each page of a long topic its own title (as the pages of a category): "Subject - Pages 2".
             $this->setTitle($subject . ($total > 1 && $page > 1 ? ' - ' . Text::_('COM_KUNENA_PAGES') . " {$page}" : ''));
 
-            $multispaces_replaced_desc = preg_replace('/\s+/', ' ', $this->topic->first_post_message);
+            // The lines are joined afterwards: Markdown needs them (a quote took the whole post with it, and code was no code any more).
+            $firstPost = (string) $this->topic->first_post_message;
 
             if ($total > 1 && $page > 1) {
-                $small = KunenaParser::stripBBCode($multispaces_replaced_desc, 130, false);
+                $small = trim((string) preg_replace('/\s+/u', ' ', (string) KunenaParser::stripBBCode($firstPost, 130, false)));
 
                 if (empty($small)) {
                     $small = $headerText;
@@ -894,7 +895,7 @@ class TopicItemDisplay extends KunenaControllerDisplay
 
                 $this->setDescription($small . " - " . Text::_('COM_KUNENA_PAGES') . " {$page}");
             } else {
-                $small = KunenaParser::stripBBCode($multispaces_replaced_desc, 160, false);
+                $small = trim((string) preg_replace('/\s+/u', ' ', (string) KunenaParser::stripBBCode($firstPost, 160, false)));
 
                 if (empty($small)) {
                     $small = $headerText;

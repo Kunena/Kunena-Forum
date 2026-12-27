@@ -131,7 +131,9 @@ class KunenaLanguageOverrides
 
         foreach (
             [JPATH_SITE . '/language/en-GB', JPATH_ADMINISTRATOR . '/language/en-GB', JPATH_PLUGINS . '/*/*/language/en-GB',
-            JPATH_SITE . '/modules/*/language/en-GB', JPATH_ADMINISTRATOR . '/modules/*/language/en-GB'] as $pattern
+            JPATH_SITE . '/modules/*/language/en-GB', JPATH_ADMINISTRATOR . '/modules/*/language/en-GB',
+            // Another component with Kunena in its name.
+            JPATH_SITE . '/components/*/language/en-GB', JPATH_ADMINISTRATOR . '/components/*/language/en-GB'] as $pattern
         ) {
             foreach (glob($pattern . '/*.ini') ?: [] as $file) {
                 if (stripos(basename($file), 'kunena') !== false) {

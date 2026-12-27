@@ -85,4 +85,22 @@ class KunenaLanguageOverridesTest extends UnitTestCase
             array_column(T::check(['COM_KUNENA_N_POSTS_3' => 'posty', 'COM_KUNENA_OLD_2' => 'x'], $english), 'kind', 'key')
         );
     }
+
+    /**
+     * An add-on which is a component has its texts in its own folder: an override of one was "no longer there" too.
+     */
+    public function testTheTextsOfAnotherComponentOfKunena(): void
+    {
+        $this->requireJoomla();
+        $folder = JPATH_ADMINISTRATOR . '/components/com_kunenatest' . getmypid();
+        mkdir($folder . '/language/en-GB', 0777, true);
+
+        try {
+            file_put_contents($folder . '/language/en-GB/com_kunenatest.ini', 'COM_KUNENATEST_TITLE="Title"');
+            $this->assertSame('Title', T::englishOnSite()['COM_KUNENATEST_TITLE'] ?? '');
+        } finally {
+            unlink($folder . '/language/en-GB/com_kunenatest.ini');
+            array_map('rmdir', [$folder . '/language/en-GB', $folder . '/language', $folder]);
+        }
+    }
 }

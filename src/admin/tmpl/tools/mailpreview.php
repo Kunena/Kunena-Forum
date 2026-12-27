@@ -18,6 +18,7 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
+use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\Tools\KunenaMailPreview;
 use Kunena\Forum\Libraries\Version\KunenaVersion;
@@ -74,6 +75,16 @@ $languageName = $data['languages'][$data['language']] ?? $data['language'];
             </div>
         </div>
     </form>
+
+    <?php // The e-mails of the forum are made from these templates with the setting only: with No (the default) a text which was saved here
+    // was sent by the test of this page, and never by the forum. ?>
+    <?php if (!KunenaConfig::getInstance()->useMailTemplates) : ?>
+        <div class="alert alert-warning">
+            <strong><?php echo Text::_('COM_KUNENA_A_USE_MAIL_TEMPLATES') ?>: <?php echo Text::_('JNO') ?></strong>
+            <br><?php echo Text::_('COM_KUNENA_A_USE_MAIL_TEMPLATES_DESC') ?>
+            <br><a href="<?php echo Route::_('index.php?option=com_kunena&view=config') ?>"><?php echo Text::_('COM_KUNENA_TOOLS_MAILTEST_KUNENA_SETTINGS') ?></a>
+        </div>
+    <?php endif ?>
 
     <?php if (!$rendered) : ?>
         <div class="alert alert-warning"><?php echo Text::_('COM_KUNENA_TOOLS_MAILS_MISSING') ?></div>

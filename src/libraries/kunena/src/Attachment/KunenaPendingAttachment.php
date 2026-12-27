@@ -130,14 +130,15 @@ abstract class KunenaPendingAttachment
      * The uploads of a post which was refused, for its form (com_kunena.pending_files): those of the current user which still wait for a
      * message.
      *
-     * @param   int[]  $ids  The ids which the form sent.
+     * @param   int[]  $ids      The ids which the form sent.
+     * @param   int[]  $private  Those which are marked private in the form.
      *
      * @return  object[]
      *
      * @throws  Exception
      * @since   Kunena 8.0
      */
-    public static function getFormFiles(array $ids): array
+    public static function getFormFiles(array $ids, array $private = []): array
     {
         $userId = (int) KunenaUserHelper::getMyself()->userid;
         $guest  = $userId ? [] : self::guestUploads();
@@ -145,7 +146,13 @@ abstract class KunenaPendingAttachment
 
         foreach ($ids ? KunenaAttachmentHelper::getById($ids, 'none') : [] as $attachment) {
             if (!$attachment->mesid && self::mayAttach((int) $attachment->id, (int) $attachment->userid, $userId, $guest)) {
-                $files[] = $attachment->getFormFile();
+                $file = $attachment->getFormFile();
+
+                if (\in_array((int) $attachment->id, $private, true)) {
+                    $file->protected = KunenaAttachment::PROTECTION_PRIVATE;
+                }
+
+                $files[] = $file;
             }
         }
 

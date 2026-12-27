@@ -101,6 +101,7 @@ trait TopicDraftsTrait
             'quote'             => 0,
             'scheduled_time'    => $parentId && !$messageId ? $input->post->getString('scheduled_time', '') : '',
             'files'             => $this->postedFiles(),
+            'private_files'     => $this->postedPrivateFiles(),
         ] + $this->postedTopicFields();
 
         // Kept for the form, as in post() and edit(): a draft which is refused below (no category, the most drafts, a topic which was

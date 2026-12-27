@@ -12,6 +12,7 @@
 
 namespace Kunena\Tests\Integration\Component\Site\Controllers\Topic;
 
+use Kunena\Forum\Libraries\Attachment\KunenaPendingAttachment;
 use Kunena\Forum\Libraries\Forum\Draft\KunenaDraftHelper;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Site\Controllers\TopicController;
@@ -436,5 +437,23 @@ class TopicAttachmentsTraitTest extends ControllerTestCase
 
         $this->assertSame([['COM_KUNENA_DRAFT_SAVED', 'success']], $this->messages);
         $this->assertCount(1, $this->fetchAll('SELECT id FROM #__kunena_drafts'));
+    }
+
+    /**
+     * A file which is marked private stays so in a draft: it came back as a normal file, and everybody could read it after the post.
+     */
+    public function testAPrivateFileOfADraftStaysPrivate(): void
+    {
+        $this->update('DELETE FROM #__kunena_drafts');
+        $this->setting(['enableDrafts' => 1]);
+        $this->runTask('savedraft', self::AUTHOR, [
+            'parentid'    => 1, 'message' => 'My reply', 'subject' => 'Topic', 'attachment_private' => self::PENDING . ',999',
+            'attachments' => [self::PENDING => '1', self::PENDING_TOO => '1'], 'attachment' => [self::PENDING => '1', self::PENDING_TOO => '1'],
+        ], 'post', 'site');
+
+        $fields = KunenaDraftHelper::getFormFields((int) $this->fetchAll('SELECT id FROM #__kunena_drafts')[0]['id'], self::AUTHOR);
+        $files  = KunenaPendingAttachment::getFormFiles($fields['files'], $fields['private_files'] ?? []);
+
+        $this->assertSame([self::PENDING => 32, self::PENDING_TOO => 0], array_map('intval', array_column($files, 'protected', 'id')));
     }
 }

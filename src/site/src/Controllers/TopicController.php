@@ -141,6 +141,22 @@ class TopicController extends KunenaController
     }
 
     /**
+     * The files of the form which are marked private (attachment_private: the ids with commas). Nothing else knows it before the post is saved: in
+     * the form of a post which was refused, and in a draft, they were normal files again, and everybody could read them after the post.
+     *
+     * @return  int[]
+     *
+     * @since   Kunena 8.0
+     */
+    private function postedPrivateFiles(): array
+    {
+        $ids = $this->app->getInput()->get('attachment_private', [], 'array');
+        $ids = \is_string($ids[0] ?? null) ? explode(',', $ids[0]) : [];
+
+        return array_values(array_intersect($this->postedFiles(), ArrayHelper::toInteger($ids)));
+    }
+
+    /**
      * The tags and the language of the topic, as the form sends them. The tags are null for a form without them.
      *
      * @return  array
@@ -255,7 +271,7 @@ class TopicController extends KunenaController
 
         // With the topic of the post (0 for a new topic): the form of another topic does not take them (a quick reply refused by the
         // flood protection filled the next reply form, also of another topic, with its text, its subject and its private part).
-        $this->app->setUserState('com_kunena.postfields', $fields + ['_topic' => $this->id ? (int) KunenaMessageHelper::get($this->id)->thread : 0, 'files' => $this->postedFiles()] + $this->postedTopicFields());
+        $this->app->setUserState('com_kunena.postfields', $fields + ['_topic' => $this->id ? (int) KunenaMessageHelper::get($this->id)->thread : 0, 'files' => $this->postedFiles(), 'private_files' => $this->postedPrivateFiles()] + $this->postedTopicFields());
 
         // A scheduled reply: the date is read in the time zone of the user (as the dates are shown to him), and is in the future.
         $scheduledTime = 0;
@@ -901,7 +917,7 @@ class TopicController extends KunenaController
         // Kept for the form, as in post(): an edit refused by a rule of the text (a link in the subject, too many links) went back
         // to the form with the saved text, and what the user typed was lost. The fields name their message (mesid): the form of
         // the edit of another message does not take them.
-        $this->app->setUserState('com_kunena.postfields', $fields + ['files' => $this->postedFiles()] + $this->postedTopicFields());
+        $this->app->setUserState('com_kunena.postfields', $fields + ['files' => $this->postedFiles(), 'private_files' => $this->postedPrivateFiles()] + $this->postedTopicFields());
 
         try {
             $message->tryAuthorise('edit');

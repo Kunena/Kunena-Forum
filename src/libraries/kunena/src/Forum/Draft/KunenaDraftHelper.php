@@ -72,6 +72,7 @@ abstract class KunenaDraftHelper
         'topic_tags'        => null,
         'topic_language'    => '',
         'files'             => [],
+        'private_files'     => [],
     ];
 
     /**

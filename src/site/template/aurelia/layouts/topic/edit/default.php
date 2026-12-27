@@ -103,7 +103,7 @@ $this->doc->addScriptOptions(
         Session::getFormToken() . '=1', false)
 );
 // The uploads of a post which was refused: the form came back without them.
-$this->doc->addScriptOptions('com_kunena.pending_files', KunenaPendingAttachment::getFormFiles((array) ($this->savedFields['files'] ?? [])));
+$this->doc->addScriptOptions('com_kunena.pending_files', KunenaPendingAttachment::getFormFiles((array) ($this->savedFields['files'] ?? []), (array) ($this->savedFields['private_files'] ?? [])));
 $this->doc->addScriptOptions(
     'com_kunena.kunena_url_topic_get_mentions',
     KunenaRoute::_('index.php?option=com_kunena&view=user&task=getusersmentions&topicid=' . $this->topic->id . '&' . Session::getFormToken() . '=1', false)

@@ -271,6 +271,14 @@ class SmiliesController extends FormController
         $cid = $this->input->get('cid', [], 'array');
         $cid = ArrayHelper::toInteger($cid, []);
 
+        // Without a chosen emoticon: the message said that it was deleted.
+        if (!$cid) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_A_NO_SMILEYS_SELECTED'), 'notice');
+            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+
+            return;
+        }
+
         $cids = implode(',', $cid);
 
         if ($cids) {

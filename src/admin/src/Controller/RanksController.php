@@ -110,6 +110,14 @@ class RanksController extends AdminController
         $cid = $this->input->get('cid', [], 'array');
         $cid = ArrayHelper::toInteger($cid, []);
 
+        // Without a chosen rank: the message said that it was deleted.
+        if (!$cid) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_A_NO_RANKS_SELECTED'), 'notice');
+            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+
+            return;
+        }
+
         $cids = implode(',', $cid);
 
         if ($cids) {

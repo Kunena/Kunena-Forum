@@ -43,13 +43,15 @@ final class KunenaMessageLock
      * @param   DatabaseInterface  $db      The database.
      * @param   string             $poster  The poster: the id of the user, or the address of a guest. Empty: not known, there is no lock.
      * @param   callable           $save    The check and the save.
+     * @param   bool               $must    False: when the one before it takes too long, the save is done without the lock (a message which
+     *                                      is saved already still has to be counted).
      *
      * @return  mixed  What the save returns.
      *
      * @throws  Exception  429 when the message before it takes too long, and what the save throws.
      * @since   Kunena 8.0
      */
-    public static function run(DatabaseInterface $db, string $poster, callable $save): mixed
+    public static function run(DatabaseInterface $db, string $poster, callable $save, bool $must = true): mixed
     {
         if ($poster === '') {
             return $save();
@@ -63,6 +65,10 @@ final class KunenaMessageLock
         } catch (RuntimeException) {
             // A server without these locks (some clusters): the message is saved as before.
             $locked = null;
+        }
+
+        if (!$must && (int) $locked === 0) {
+            return $save();
         }
 
         if ($locked !== null && (int) $locked === 0) {

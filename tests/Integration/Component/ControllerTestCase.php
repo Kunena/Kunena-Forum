@@ -24,6 +24,7 @@ use Joomla\CMS\Uri\Uri;
 use Joomla\CMS\User\User;
 use Joomla\CMS\User\UserFactoryInterface;
 use Joomla\Event\DispatcherInterface;
+use Joomla\Registry\Registry;
 use Joomla\Input\Input;
 use Kunena\Forum\Libraries\Access\KunenaAccess;
 use Kunena\Forum\Libraries\Attachment\KunenaAttachmentHelper;
@@ -328,6 +329,8 @@ abstract class ControllerTestCase extends LibraryTestCase
 
         $app = $this->createStub(CMSApplication::class);
         $app->method('getDispatcher')->willReturn(Factory::getContainer()->get(DispatcherInterface::class));
+        // No "mailonline": the site sends no mail.
+        $app->method('getConfig')->willReturn(new Registry());
         $app->method('isClient')->willReturnCallback(static fn ($name) => $name === $client);
         $app->method('getName')->willReturn($client);
         $app->method('getIdentity')->willReturn($this->account($userid));

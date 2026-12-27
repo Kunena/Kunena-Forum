@@ -40,6 +40,7 @@ use Kunena\Forum\Libraries\Forum\Category\User\KunenaCategoryUser;
 use Kunena\Forum\Libraries\Forum\Category\User\KunenaCategoryUserHelper;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessageLock;
 use Kunena\Forum\Libraries\Forum\Message\Thankyou\KunenaMessageThankyouHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
@@ -2754,6 +2755,41 @@ class KunenaCategory extends KunenaDatabaseObject
             return false;
         }
 
+        if (!$topicdelta && !$postdelta) {
+            return $this->updateFrom($topic, 0, 0);
+        }
+
+        // One change of the counts at a time, from the numbers of now, as in the topic: two posts which were sent together in the
+        // category were counted as one.
+        $db = Factory::getContainer()->get('DatabaseDriver');
+
+        return KunenaMessageLock::run($db, 'category.' . (int) $this->id, function () use ($db, $topic, $topicdelta, $postdelta): bool {
+            $columns = ['numTopics', 'numPosts', 'last_topic_id', 'last_post_id', 'last_post_time'];
+            $query   = $db->createQuery()
+                ->select($db->quoteName($columns))
+                ->from($db->quoteName('#__kunena_categories'))
+                ->where($db->quoteName('id') . ' = ' . (int) $this->id);
+
+            foreach ($db->setQuery($query)->loadAssoc() ?: [] as $column => $value) {
+                $this->$column = (int) $value;
+            }
+
+            return $this->updateFrom($topic, (int) $topicdelta, (int) $postdelta);
+        }, false);
+    }
+
+    /**
+     * @param   KunenaTopic  $topic       topic
+     * @param   int          $topicdelta  topicdelta
+     * @param   int          $postdelta   postdelta
+     *
+     * @return  boolean
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    private function updateFrom(KunenaTopic $topic, int $topicdelta, int $postdelta): bool
+    {
         $update = false;
 
         if ($topicdelta || $postdelta) {

@@ -40,6 +40,7 @@ use Kunena\Forum\Libraries\Forum\Category\User\KunenaCategoryUserHelper;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessageLock;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageQuotes;
 use Kunena\Forum\Libraries\Forum\Message\Thankyou\KunenaMessageThankyouHelper;
 use Kunena\Forum\Libraries\Forum\Topic\Poll\KunenaPoll;
@@ -452,6 +453,14 @@ class KunenaTopic extends KunenaDatabaseObject
     protected mixed $_posts = 0;
 
     /**
+     * What a moderator changes, as it was loaded or saved: another value in the object is a change of this request.
+     *
+     * @var     array
+     * @since   Kunena 8.0
+     */
+    protected array $_loaded = [];
+
+    /**
      * @var     KunenaPagination|null
      * @since   Kunena 6.0
      */
@@ -471,6 +480,7 @@ class KunenaTopic extends KunenaDatabaseObject
             $this->_exists = true;
             $this->_hold   = $this->hold;
             $this->_posts  = $this->posts;
+            $this->_loaded = $this->moderated();
         } else {
             parent::__construct($properties);
         }
@@ -1034,8 +1044,9 @@ class KunenaTopic extends KunenaDatabaseObject
     public function exists($exists = null): bool
     {
         if ($exists !== null) {
-            $this->_hold  = $this->hold;
-            $this->_posts = $this->posts;
+            $this->_hold   = $this->hold;
+            $this->_posts  = $this->posts;
+            $this->_loaded = $this->moderated();
         }
 
         return parent::exists($exists);
@@ -1727,9 +1738,10 @@ class KunenaTopic extends KunenaDatabaseObject
      */
     public function load($id = null): bool
     {
-        $exists       = parent::load($id);
-        $this->_hold  = $this->hold === null ? 1 : $this->hold;
-        $this->_posts = $this->posts;
+        $exists        = parent::load($id);
+        $this->_hold   = $this->hold === null ? 1 : $this->hold;
+        $this->_posts  = $this->posts;
+        $this->_loaded = $this->moderated();
 
         return $exists;
     }
@@ -2624,8 +2636,9 @@ class KunenaTopic extends KunenaDatabaseObject
         }
 
         // The saved state is the one a next save compares with: a second save in the same request does not count the change again.
-        $this->_hold  = $this->hold;
-        $this->_posts = $this->posts;
+        $this->_hold   = $this->hold;
+        $this->_posts  = $this->posts;
+        $this->_loaded = $this->moderated();
 
         // Clear authentication cache
         $this->_authfcache = $this->_authccache = $this->_authcache = [];
@@ -2825,6 +2838,101 @@ class KunenaTopic extends KunenaDatabaseObject
      * @since   Kunena 6.0
      */
     public function update($message = null, $postdelta = 0): bool
+    {
+        if (!$message || !$postdelta || !$this->exists()) {
+            return $this->updateFrom($message, $postdelta);
+        }
+
+        // One change of the counts of a topic at a time, from the numbers of now: the topic was loaded before the uploads and the spam
+        // check, so of two replies which were sent together one was not counted.
+        return KunenaMessageLock::run($this->_db, 'topic.' . (int) $this->id, function () use ($message, $postdelta): bool {
+            $this->refreshCounts($message);
+
+            return $this->updateFrom($message, $postdelta);
+        }, false);
+    }
+
+    /**
+     * The columns which a moderator changes while somebody writes a reply.
+     *
+     * @return  array
+     *
+     * @since   Kunena 8.0
+     */
+    private function moderated(): array
+    {
+        return ['locked' => (int) $this->locked, 'ordering' => (int) $this->ordering, 'category_id' => (int) $this->category_id];
+    }
+
+    /**
+     * Read what another request saved since this topic was loaded: the save writes all columns, so it also undid the lock or the move
+     * which a moderator made while the reply was being sent. What this request changed itself stays.
+     *
+     * @param   KunenaMessage  $message  The message which changes the counts.
+     *
+     * @return  void
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    private function refreshCounts(KunenaMessage $message): void
+    {
+        if ($this->moved_id || (int) $this->posts !== (int) $this->_posts || (int) $this->hold !== (int) $this->_hold) {
+            return;
+        }
+
+        $counts = ['posts'];
+
+        foreach (['first', 'last'] as $edge) {
+            foreach (['id', 'time', 'userid', 'message', 'guest_name'] as $column) {
+                $counts[] = $edge . '_post_' . $column;
+            }
+        }
+
+        $query = $this->_db->createQuery()
+            ->select($this->_db->quoteName(array_merge(['hold', 'moved_id'], $counts, array_keys($this->_loaded))))
+            ->from($this->_db->quoteName('#__kunena_topics'))
+            ->where($this->_db->quoteName('id') . ' = ' . (int) $this->id);
+        $row = $this->_db->setQuery($query)->loadAssoc();
+
+        // Deleted or moved away with a shadow meanwhile: other counts belong to it, the recount of the forum repairs them.
+        if (!$row || (int) $row['hold'] !== (int) $this->hold || (int) $row['moved_id']) {
+            return;
+        }
+
+        foreach ($counts as $column) {
+            $this->$column = $row[$column];
+        }
+
+        $this->_posts = $this->posts;
+
+        foreach ($this->_loaded as $column => $value) {
+            if ((int) $this->$column === $value) {
+                $this->$column = (int) $row[$column];
+            }
+        }
+
+        // The reply follows its topic into the other category.
+        if ($message->exists() && (int) $message->thread === (int) $this->id && (int) $message->catid !== (int) $this->category_id) {
+            $message->catid = (int) $this->category_id;
+            $query          = $this->_db->createQuery()
+                ->update($this->_db->quoteName('#__kunena_messages'))
+                ->set($this->_db->quoteName('catid') . ' = ' . (int) $this->category_id)
+                ->where($this->_db->quoteName('id') . ' = ' . (int) $message->id);
+            $this->_db->setQuery($query)->execute();
+        }
+    }
+
+    /**
+     * @param   KunenaMessage|null  $message    message
+     * @param   int                 $postdelta  postdelta
+     *
+     * @return  boolean
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    private function updateFrom($message, $postdelta): bool
     {
         // Update post count
         $this->posts += $postdelta;

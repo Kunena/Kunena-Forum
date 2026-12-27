@@ -121,12 +121,6 @@ class TopicListingRecentDisplay extends ListDisplay
             $time = new Date(Factory::getDate()->toUnix() - ($time * 3600));
         }
 
-        if ($holding) {
-            $hold = '0,2,3';
-        } else {
-            $hold = '0';
-        }
-
         // Get categories for the filter.
         $categoryIds = $this->state->get('list.categories');
         $reverse     = !$this->state->get('list.categories.in');
@@ -148,24 +142,24 @@ class TopicListingRecentDisplay extends ListDisplay
             case 'topics':
                 $order = 'first_post_time';
                 $finder
-                    ->filterByHold([$hold])
+                    ->filterByHold([0])
                     ->filterByTime($time, null, false);
                 break;
             case 'sticky':
                 $finder
-                    ->filterByHold([$hold])
+                    ->filterByHold([0])
                     ->where('a.ordering', '>', 0)
                     ->filterByTime($time);
                 break;
             case 'locked':
                 $finder
-                    ->filterByHold([$hold])
+                    ->filterByHold([0])
                     ->where('a.locked', '>', 0)
                     ->filterByTime($time);
                 break;
             case 'noreplies':
                 $finder
-                    ->filterByHold([$hold])
+                    ->filterByHold([0])
                     ->where('a.posts', '=', 1)
                     ->filterByTime($time);
                 break;
@@ -184,7 +178,7 @@ class TopicListingRecentDisplay extends ListDisplay
             case 'replies':
             default:
                 $finder
-                    ->filterByHold([$hold])
+                    ->filterByHold([0])
                     ->filterByTime($time);
                 break;
         }
@@ -200,6 +194,11 @@ class TopicListingRecentDisplay extends ListDisplay
         }
 
         $finder->filterByCategories($categories);
+
+        // The option "Deleted Topics" of the menu item. It gave the text "0,2,3" as one state, which is 0: no deleted topic was shown.
+        if ($holding && !\in_array($this->state->get('list.mode'), ['unapproved', 'deleted'], true)) {
+            $finder->filterBySeenDeleted($this->me);
+        }
 
         $this->pagination = new KunenaPagination($finder->count(), $start, $limit);
         $this->keepFilters();

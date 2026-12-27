@@ -184,6 +184,11 @@ class MessageListingRecentDisplay extends ListDisplay
                 if (!$user) {
                     $finder->filterOutAuthors(KunenaUserIgnore::getIgnored((int) KunenaUserHelper::getMyself()->userid));
                 }
+
+                // The option "Deleted Topics" of the menu item, which nothing read.
+                if ($this->getOptions()->get('topics_deletedtopics')) {
+                    $finder->filterBySeenDeleted(KunenaUserHelper::getMyself());
+                }
                 break;
         }
 

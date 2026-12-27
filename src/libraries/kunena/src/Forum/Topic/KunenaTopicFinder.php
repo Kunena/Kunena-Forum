@@ -19,6 +19,7 @@ use Exception;
 use Joomla\CMS\Date\Date;
 use Joomla\Database\QueryInterface;
 use Joomla\Utilities\ArrayHelper;
+use Kunena\Forum\Libraries\Access\KunenaAccess;
 use Kunena\Forum\Libraries\Database\Finder\KunenaFinder;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
@@ -52,6 +53,14 @@ class KunenaTopicFinder extends KunenaFinder
     protected mixed $moved = null;
 
     /**
+     * The categories of which the deleted ones are found too (filterBySeenDeleted), with those of $hold.
+     *
+     * @var     int[]
+     * @since   Kunena 8.0
+     */
+    protected array $deletedIn = [];
+
+    /**
      * Constructor.
      *
      * @since   Kunena 6.0
@@ -77,7 +86,14 @@ class KunenaTopicFinder extends KunenaFinder
         if (!empty($this->hold)) {
             $this->hold = ArrayHelper::toInteger($this->hold, 0);
             $hold       = implode(',', $this->hold);
-            $query->where($this->db->quoteName('a.hold') . ' IN (' . $hold . ')');
+            $where      = $this->db->quoteName('a.hold') . ' IN (' . $hold . ')';
+
+            if ($this->deletedIn) {
+                $where = '(' . $where . ' OR (' . $this->db->quoteName('a.hold') . ' IN (2, 3) AND '
+                    . $this->db->quoteName('a.category_id') . ' IN (' . implode(',', $this->deletedIn) . ')))';
+            }
+
+            $query->where($where);
         }
 
         // The shadows of moved topics (filterByMoved): the filter was kept but never applied, so the lists which leave the shadows
@@ -203,6 +219,24 @@ class KunenaTopicFinder extends KunenaFinder
     public function filterByHold(array $hold = [0]): KunenaTopicFinder
     {
         $this->hold = $hold;
+
+        return $this;
+    }
+
+    /**
+     * Find also the deleted ones, of the categories where the user sees them ("Show deleted messages"): the option "Deleted Topics" of the menu
+     * items.
+     *
+     * @param   KunenaUser  $user  The user.
+     *
+     * @return  $this
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    public function filterBySeenDeleted(KunenaUser $user): KunenaTopicFinder
+    {
+        $this->deletedIn = array_map('intval', array_keys(KunenaAccess::getInstance()->filterSeeDeleted(KunenaCategoryHelper::getCategories(false, false, 'read'), $user)));
 
         return $this;
     }

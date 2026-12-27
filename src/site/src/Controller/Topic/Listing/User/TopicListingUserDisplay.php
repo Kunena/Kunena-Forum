@@ -101,12 +101,6 @@ class TopicListingUserDisplay extends ListDisplay
 
         $holding = $this->getOptions()->get('topics_deletedtopics');
 
-        if ($holding) {
-            $hold = '0,2,3';
-        } else {
-            $hold = '0';
-        }
-
         $this->user = KunenaUserHelper::get($this->state->get('user'));
 
         // Get categories for the filter.
@@ -118,8 +112,13 @@ class TopicListingUserDisplay extends ListDisplay
         $finder = new KunenaTopicFinder();
         $finder
             ->filterByMoved(false)
-            ->filterByHold([$hold])
+            ->filterByHold([0])
             ->filterByTime($time);
+
+        // The option "Deleted Topics" of the menu item. It gave the text "0,2,3" as one state, which is 0: no deleted topic was shown.
+        if ($holding) {
+            $finder->filterBySeenDeleted($this->me);
+        }
 
         // What a user favorites, subscribes to and follows is for him (and the moderators): it shows who wrote an anonymous topic, because the
         // author is subscribed to it. The others see the topics where the user wrote.

@@ -696,6 +696,24 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
     }
 
     /**
+     * The subscriber read the topic after the post, before the task sent the e-mail of it: he waits for the next reply again. The task
+     * marked him as told once more, and he got no e-mail of the next replies. An e-mail which is sent at once marks him.
+     */
+    public function testTheTaskLeavesASubscriberWhoHasReadTheTopic(): void
+    {
+        $this->seed('A reply');
+        $this->subscribers([44]);
+        $this->insertRow('#__kunena_user_topics', ['user_id' => 44, 'topic_id' => self::TOPIC, 'category_id' => self::CATEGORY, 'subscribed' => 1]);
+        $state = fn () => (int) $this->fetchAll('SELECT subscribed FROM #__kunena_user_topics WHERE user_id = 44')[0]['subscribed'];
+
+        $this->assertTrue(KunenaMessageHelper::get(self::REPLY)->sendNotificationNow([], 'Reply', 'http://localhost/', true, [44]));
+        $this->assertSame(1, $state());
+
+        $this->assertTrue(KunenaMessageHelper::get(self::REPLY)->processNotification(null, false, true));
+        $this->assertSame(2, $state());
+    }
+
+    /**
      * An edited message has its title as it was typed: one of more than 255 bytes (128 letters of Cyrillic) was refused by the column
      * of the queue, and nobody was told of the post.
      */

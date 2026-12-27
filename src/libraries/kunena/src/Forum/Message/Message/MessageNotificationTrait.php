@@ -866,8 +866,15 @@ trait MessageNotificationTrait
 
         if ($type) {
             // Send the notification now
-            return $this->sendNotificationNow($emailToList, $subject, $url, $once, $sentusers);
+            $sent = $this->sendNotificationNow($emailToList, $subject, $url, $once, $sentusers);
+
+            if ($sent && $once && $sentusers) {
+                $this->markFirstPostSent($sentusers);
+            }
+
+            return $sent;
         }
+
         // Store the notification in queue
         $columns = ['subject', 'messageId', 'url', 'emailListJson', 'categoryName', 'once', 'sentusers'];
 
@@ -1240,11 +1247,8 @@ trait MessageNotificationTrait
             }
         }
 
-        // Update subscriptions.
-        if ($success && $once && $sentusers) {
-            $this->markFirstPostSent($sentusers);
-        }
-
+        // The subscriptions are marked by processNotification(), not here: when the task sends the queue, a subscriber may have read the
+        // topic since the post. He was marked again, and got no e-mail of the next replies.
         return $success;
     }
 

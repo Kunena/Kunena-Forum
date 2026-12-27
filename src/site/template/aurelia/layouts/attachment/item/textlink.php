@@ -16,6 +16,7 @@ namespace Kunena\Forum\Site;
 \defined('_JEXEC') or die();
 
 use Joomla\CMS\HTML\HTMLHelper;
+use Joomla\CMS\Language\Text;
 use Kunena\Forum\Libraries\Attachment\KunenaAttachmentHelper;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Html\KunenaLightbox;
@@ -35,7 +36,7 @@ $attributesLink = $attachment->isImage() ? KunenaLightbox::attributes('none', $a
 <a class="btn btn-outline-primary border btn-sm" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-trigger="hover"
     target="_blank"
     rel="noopener noreferrer"
-    data-bs-content="Filesize: <?php echo HTMLHelper::_('kunenaforum.formatfilesize', $attachment->size, 2); ?>
+    data-bs-content="<?php echo Text::_('COM_KUNENA_FILESIZE') . ' ' . HTMLHelper::_('kunenaforum.formatfilesize', $attachment->size, 2); ?>
 " data-original-title="<?php echo $attachment->getShortName(); ?>"
     href="<?php echo $attachment->getUrl(false, false, true); ?>"
     title="<?php echo htmlspecialchars(KunenaAttachmentHelper::shortenFilename($attachment->getFilename(false), (int) $config->attachStart, (int) $config->attachEnd), ENT_QUOTES, 'UTF-8'); ?>" <?php echo $attributesLink; ?>>

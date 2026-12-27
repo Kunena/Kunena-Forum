@@ -18,7 +18,6 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Language;
 use Joomla\CMS\Mail\Mail;
 use Joomla\CMS\Mail\MailerFactoryInterface;
-use Kunena\Forum\Libraries\Email\KunenaEmailUnsubscribe;
 use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\CMS\Uri\Uri;
 use Joomla\CMS\User\User;
@@ -30,6 +29,8 @@ use Joomla\Event\DispatcherInterface;
 use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Access\KunenaAccess;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
+use Kunena\Forum\Libraries\Email\KunenaDigest;
+use Kunena\Forum\Libraries\Email\KunenaEmailUnsubscribe;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
@@ -790,5 +791,30 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
         KunenaMessageHelper::get(self::REPLY, true)->sendApprovalMentionNotifications(true);
 
         $this->assertSame(['anna@forum.example'], array_column($this->mails, 0));
+    }
+
+    /**
+     * A subscriber who chose a weekly digest and is mentioned gets the e-mail of the mention: he was left out as a user who gets the e-mail
+     * of the post, which waits for his digest.
+     */
+    public function testAMentionedSubscriberWithADigestGetsTheEmailOfTheMention(): void
+    {
+        $this->seed('Hello ' . $this->mention());
+        $this->subscribers([self::MENTIONED]);
+        $this->option('digestEmails', 1);
+        $available = $this->replace(KunenaDigest::class, 'available', true);
+
+        try {
+            foreach ([KunenaDigest::WEEKLY => ['anna@forum.example'], KunenaDigest::EACH => []] as $frequency => $expected) {
+                $this->mails = [];
+                $this->getDBDriver()->setQuery('UPDATE #__users SET params = ' . $this->getDBDriver()->quote(json_encode([KunenaDigest::PARAM => $frequency])) . ' WHERE id = ' . self::MENTIONED)->execute();
+
+                KunenaMessageHelper::get(self::REPLY, true)->sendMentionNotifications();
+
+                $this->assertSame($expected, array_column($this->mails, 0));
+            }
+        } finally {
+            $this->replace(KunenaDigest::class, 'available', $available);
+        }
     }
 }

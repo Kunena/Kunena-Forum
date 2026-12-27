@@ -954,6 +954,8 @@ trait MessageNotificationTrait
         // himself are left out as for his other posts (the ignore list of nobody was read). The notifications do not name him.
         $author = $this->_anonymousAuthor ?: (int) $this->userid;
 
+        $emailToList = [];
+
         // The users who get the e-mail of the new message (subscribers, moderators) do not need a second one.
         $skip = [(int) $this->userid => true, $author => true];
 
@@ -974,6 +976,15 @@ trait MessageNotificationTrait
             // e-mail about the same post when it mentioned him.
             $skip += array_fill_keys(self::$toldUsers[(int) $this->id] ?? [], true);
             unset(self::$toldUsers[(int) $this->id]);
+        }
+
+        // The subscribers with a daily or weekly digest get no e-mail now: they were left out, and read a week later that they were
+        // mentioned. They are told in the inbox already.
+        $digest = [];
+
+        if ($isNew && $emailToList && (int) ($this->_config->digestEmails ?? 1) && KunenaDigest::isAvailable()) {
+            $digest = KunenaDigest::split($emailToList, KunenaDigest::frequencies(array_column($emailToList, 'id')))[1];
+            $digest = array_diff($digest, [(int) $this->userid, $author], KunenaUserIgnore::getIgnoredBy($author));
         }
 
         // The users who are mentioned and may read the message.
@@ -1004,7 +1015,7 @@ trait MessageNotificationTrait
         KunenaFactory::loadLanguage('com_kunena', 'site');
 
         foreach ($userids as $userid) {
-            if (isset($skip[$userid]) || \in_array((int) $userid, $noMail, true)) {
+            if ((isset($skip[$userid]) && !\in_array((int) $userid, $digest, true)) || \in_array((int) $userid, $noMail, true)) {
                 continue;
             }
 

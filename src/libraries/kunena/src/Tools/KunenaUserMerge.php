@@ -421,7 +421,15 @@ class KunenaUserMerge
                 ->bind(':into', $into, ParameterType::INTEGER);
 
             foreach ($keep as $value) {
-                $query->set($db->quoteName('i.' . $value) . ' = GREATEST(' . $db->quoteName('i.' . $value) . ', ' . $db->quoteName('f.' . $value) . ')');
+                $greatest = 'GREATEST(' . $db->quoteName('i.' . $value) . ', ' . $db->quoteName('f.' . $value) . ')';
+
+                // A subscription which waits for its e-mail (1) wins over one which had it (2, "first new post only"), as in a merge of
+                // topics: the larger number stopped the e-mails of the topic.
+                if ($value === 'subscribed') {
+                    $greatest = 'IF(1 IN (' . $db->quoteName('i.subscribed') . ', ' . $db->quoteName('f.subscribed') . "), 1, $greatest)";
+                }
+
+                $query->set($db->quoteName('i.' . $value) . " = $greatest");
             }
 
             $db->setQuery($query)->execute();

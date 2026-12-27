@@ -52,6 +52,23 @@ class KunenaUserMergeSubscriptionsTest extends IntegrationTestCase implements DB
         );
     }
 
+    /**
+     * "First new post only": the account which waits for the e-mail of the topic (1) wins over the one which had it (2).
+     */
+    public function testASubscriptionWhichWaitsForItsMailStaysSo(): void
+    {
+        $this->insertRows('#__kunena_user_topics', [
+            ['user_id' => self::FROM, 'topic_id' => 7, 'category_id' => 2, 'subscribed' => 1],
+            ['user_id' => self::INTO, 'topic_id' => 7, 'category_id' => 2, 'subscribed' => 2],
+            ['user_id' => self::FROM, 'topic_id' => 8, 'category_id' => 2, 'subscribed' => 2],
+            ['user_id' => self::INTO, 'topic_id' => 8, 'category_id' => 2, 'subscribed' => 0],
+        ]);
+
+        $this->move('#__kunena_user_topics', 'topic_id');
+
+        $this->assertSame([1, 2], array_map('intval', array_column($this->fetchAll('SELECT subscribed FROM #__kunena_user_topics ORDER BY topic_id'), 'subscribed')));
+    }
+
     public function testTheSubscriptionOfACategoryIsKept(): void
     {
         $this->insertRows('#__kunena_user_categories', [

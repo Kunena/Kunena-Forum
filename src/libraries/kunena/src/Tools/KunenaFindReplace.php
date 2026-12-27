@@ -216,6 +216,7 @@ class KunenaFindReplace
         $ids     = self::matchingIds($options);
         $batch   = \array_slice($ids, 0, self::BATCH);
         $topics  = [];
+        $titled  = [];
         $done    = [];
         $changed = 0;
         $empty   = 0;
@@ -285,6 +286,10 @@ class KunenaFindReplace
                 $changed++;
                 $done[]                       = $id;
                 $topics[(int) $row['thread']] = (int) $row['thread'];
+
+                if ($subject !== (string) $row['subject']) {
+                    $titled[] = $id;
+                }
             } catch (Throwable) {
                 $db->transactionRollback();
                 KunenaMessageHelper::cleanup();
@@ -293,7 +298,7 @@ class KunenaFindReplace
             }
         }
 
-        // The topics of the changed messages keep the text of their first and last post, and the subject of the first one: the
+        // The topics of the changed messages keep the text of their first and last post, and the title (see replaceTitles): the
         // lists, the feeds and the topic page showed the old text (a spam link which was replaced), and the subjects were compared
         // without the case and the accents ("kunena" was "Kunena"), in every topic of the forum.
         if ($topics) {
@@ -303,10 +308,6 @@ class KunenaFindReplace
                 'UPDATE #__kunena_topics AS t INNER JOIN #__kunena_messages_text AS x ON x.mesid = t.last_post_id SET t.last_post_message = x.message WHERE t.id IN (' . $list . ')',
             ];
 
-            if ($options['subjects']) {
-                $queries[] = 'UPDATE #__kunena_topics AS t INNER JOIN #__kunena_messages AS m ON m.id = t.first_post_id SET t.subject = m.subject WHERE t.id IN (' . $list . ')';
-            }
-
             foreach ($queries as $query) {
                 try {
                     $db->setQuery($query)->execute();
@@ -315,6 +316,8 @@ class KunenaFindReplace
                 }
             }
         }
+
+        self::replaceTitles($titled, $options);
 
         // The search of the site (Smart Search) has the new text too: it still found the old one, and showed it in its results.
         try {
@@ -413,5 +416,52 @@ class KunenaFindReplace
             ->bind(':id', $id, ParameterType::INTEGER);
 
         return $db->setQuery($query)->loadAssoc() ?: null;
+    }
+
+    /**
+     * Replaces the text in the titles of the topics whose first post has a new subject. In the title itself: a moderator gives a topic a title
+     * of its own ("Moderate", a split), and the subject of the first post was written over it, in every topic with a changed message.
+     *
+     * @param   int[]  $ids      The messages whose subject is changed.
+     * @param   array  $options  The options.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    private static function replaceTitles(array $ids, array $options): void
+    {
+        if (!$ids) {
+            return;
+        }
+
+        $db = Factory::getContainer()->get('DatabaseDriver');
+
+        try {
+            $query = $db->createQuery()
+                ->select($db->quoteName(['t.id', 't.subject']))
+                ->from($db->quoteName('#__kunena_topics', 't'))
+                ->innerJoin($db->quoteName('#__kunena_messages', 'm') . ' ON ' . $db->quoteName('m.id') . ' = ' . $db->quoteName('t.first_post_id') . ' AND ' . $db->quoteName('m.thread') . ' = ' . $db->quoteName('t.id'))
+                ->whereIn($db->quoteName('m.id'), $ids);
+
+            foreach ($db->setQuery($query)->loadObjectList() as $topic) {
+                [$title, $count] = self::replace((string) $topic->subject, $options['search'], $options['replace'], $options['case']);
+
+                if (!$count || trim($title) === '') {
+                    continue;
+                }
+
+                $id    = (int) $topic->id;
+                $query = $db->createQuery()
+                    ->update($db->quoteName('#__kunena_topics'))
+                    ->set($db->quoteName('subject') . ' = :subject')
+                    ->where($db->quoteName('id') . ' = :id')
+                    ->bind(':subject', $title)
+                    ->bind(':id', $id, ParameterType::INTEGER);
+                $db->setQuery($query)->execute();
+            }
+        } catch (Throwable) {
+            // The messages are changed.
+        }
     }
 }

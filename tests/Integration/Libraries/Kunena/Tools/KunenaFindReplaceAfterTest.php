@@ -106,17 +106,39 @@ class KunenaFindReplaceAfterTest extends IntegrationTestCase implements DBTestIn
 
     /**
      * The topics of the changed messages get the new text of their first and last post (the lists, the feeds and the topic page
-     * read those copies, they kept the old text), and the subject of the first one, in those topics only: the subjects were
-     * compared without the case and the accents, so "kunena" by "Kunena" did not reach the topic.
+     * read those copies, they kept the old text).
      */
-    public function testTheTopicsOfTheChangedMessagesGetTheirNewTextAndSubject(): void
+    public function testTheTopicsOfTheChangedMessagesGetTheirNewText(): void
     {
         $tool = str_replace("\r\n", "\n", Files::read('src/libraries/kunena/src/Tools/KunenaFindReplace.php'));
 
         $this->assertStringContainsString('SET t.first_post_message = x.message WHERE t.id IN (', $tool);
         $this->assertStringContainsString('SET t.last_post_message = x.message WHERE t.id IN (', $tool);
-        $this->assertStringContainsString('SET t.subject = m.subject WHERE t.id IN (', $tool);
-        $this->assertStringNotContainsString('WHERE t.subject <> m.subject', $tool);
+    }
+
+    /**
+     * The title of a topic changes with the subject of its first post, also when only the case is another one ("links" by "LINKS"). A
+     * title which a moderator gave the topic stays: the subject of the first post was written over it, also when only the text of a
+     * reply was changed.
+     */
+    public function testTheTitleWhichAModeratorGaveATopicStays(): void
+    {
+        foreach ([5 => 'Links', 9 => 'Title of a moderator', 20 => 'Links of a moderator', 30 => 'Another title'] as $id => $title) {
+            $this->insertRow('#__kunena_topics', ['id' => $id, 'category_id' => 2, 'subject' => $title, 'first_post_id' => $id, 'last_post_id' => $id]);
+        }
+
+        foreach ([[20, 20, 'Links'], [30, 30, 'Old subject'], [31, 30, 'Old subject']] as [$id, $thread, $subject]) {
+            $this->insertRow('#__kunena_messages', ['id' => $id, 'parent' => 0, 'thread' => $thread, 'catid' => 2, 'subject' => $subject, 'time' => 1000]);
+            $this->insertRow('#__kunena_messages_text', ['mesid' => $id, 'message' => $id === 31 ? 'With links' : 'Text']);
+        }
+
+        $this->apply(['search' => 'Links', 'replace' => 'LINKS', 'subjects' => 1]);
+
+        $this->assertSame(
+            [[5, 'LINKS'], [9, 'Title of a moderator'], [20, 'LINKS of a moderator'], [30, 'Another title']],
+            array_map(static fn ($row) => [(int) $row['id'], $row['subject']], $this->fetchAll('SELECT id, subject FROM #__kunena_topics ORDER BY id'))
+        );
+        $this->assertSame('With LINKS', $this->fetchAll('SELECT message FROM #__kunena_messages_text WHERE mesid = 31')[0]['message']);
     }
 
     /**

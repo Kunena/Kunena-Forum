@@ -264,4 +264,37 @@ class KunenaImageOptimizerNameTest extends IntegrationTestCase implements DBTest
         clearstatcache();
         $this->assertSame(md5($animated), is_file($path) ? md5_file($path) : '');
     }
+
+    /**
+     * The file of an anonymous message has a random name without an extension: "<name>-1" was shown to the readers, not its real name.
+     */
+    public function testAFileWithARandomNameGetsAnotherRandomName(): void
+    {
+        $name = str_repeat('ab', 16);
+        rename(JPATH_ROOT . '/' . $this->folder . '/holiday.png', JPATH_ROOT . '/' . $this->folder . '/' . $name);
+        $this->getDBDriver()->setQuery("UPDATE #__kunena_attachments SET filename = '$name' WHERE id = 1")->execute();
+
+        $this->assertSame(1, KunenaImageOptimizer::optimizeOnSite([1], true)['done']);
+
+        $row = $this->fetchAll('SELECT filename, filename_real FROM #__kunena_attachments WHERE id = 1')[0];
+        $this->assertMatchesRegularExpression('/^[0-9a-f]{32}$/', $row['filename']);
+        $this->assertNotSame($name, $row['filename']);
+        $this->assertSame('holiday.webp', $row['filename_real']);
+        $this->assertFileExists(JPATH_ROOT . '/' . $this->folder . '/' . $row['filename']);
+    }
+
+    /**
+     * A picture with more pixels than fit in the memory is counted as failed: PHP ended with a fatal error.
+     */
+    public function testAPictureWhichDoesNotFitInTheMemoryIsLeft(): void
+    {
+        // The header of a PNG of 30000 x 30000 pixels (without its pixels): GD would ask for 3.6 GB.
+        $chunk = 'IHDR' . pack('NNCCCCC', 30000, 30000, 8, 6, 0, 0, 0);
+        $file  = JPATH_ROOT . '/' . $this->folder . '/holiday.png';
+        file_put_contents($file, "\x89PNG\r\n\x1a\n" . pack('N', 13) . $chunk . pack('N', crc32($chunk)) . str_repeat("\0", 100));
+        $source = (string) file_get_contents(\dirname(__DIR__, 5) . '/src/libraries/kunena/src/Tools/KunenaImageOptimizer.php');
+
+        $this->assertSame(1, KunenaImageOptimizer::optimizeOnSite([1], false)['failed']);
+        $this->assertLessThan(strpos($source, 'new KunenaImage('), (int) strpos($source, 'KunenaImage::canDecode(') ?: PHP_INT_MAX);
+    }
 }

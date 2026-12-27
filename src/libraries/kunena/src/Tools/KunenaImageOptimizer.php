@@ -123,9 +123,14 @@ class KunenaImageOptimizer
     private static function freeName(string $folder, string $filename): string
     {
         $dot  = strrpos($filename, '.');
-        $base = $dot === false ? $filename : substr($filename, 0, $dot);
-        $ext  = $dot === false ? '' : substr($filename, $dot);
+        $base = substr($filename, 0, (int) $dot);
+        $ext  = substr($filename, (int) $dot);
         $name = $filename;
+
+        // The random name of a private file or of the file of an anonymous message: with "-1" behind it, it was shown instead of the real name.
+        if ($dot === false) {
+            return bin2hex(random_bytes(16));
+        }
 
         for ($n = 1; is_file($folder . '/' . $name) || is_file($folder . '/' . $name . '.new'); $n++) {
             $name = $base . '-' . $n . $ext;
@@ -211,6 +216,14 @@ class KunenaImageOptimizer
 
             $folder = JPATH_ROOT . '/' . trim((string) $row['folder'], '/');
             $path   = $folder . '/' . $row['filename'];
+
+            // More pixels than fit in the memory of PHP: a fatal error, which no catch stops, and the other images were not optimized.
+            if (!KunenaImage::canDecode((int) $row['width'], (int) $row['height'], $path)) {
+                $result['failed']++;
+
+                continue;
+            }
+
             [$type] = self::TYPES[strtolower((string) $row['filetype'])];
             $toType = $webp ? IMAGETYPE_WEBP : $type;
             $temp   = $folder . '/.kd-optimize-' . bin2hex(random_bytes(6));

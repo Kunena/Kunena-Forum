@@ -158,7 +158,8 @@
 
 	// Takes the [attachment=ID] tags of the file out of the editor and leaves every other character of the text as it is.
 	const removeAttachmentFromEditor = (fileId) => {
-		const tag = new RegExp('\\[attachment=' + fileId + '\\][^[\\]]+\\[/attachment\\]', 'g');
+		// Up to the end tag, as the server does: the name of a file can have square brackets ("photo [1].jpg").
+		const tag = new RegExp('\\[attachment=' + fileId + '\\].*?\\[/attachment\\]', 'g');
 
 		// CKEditor 5: the tag is taken out of the texts of the editor, the paragraphs and the formatting stay as they are.
 		if (isCkeditor()) {

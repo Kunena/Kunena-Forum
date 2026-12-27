@@ -166,6 +166,14 @@ test('Remove takes the file from the server, the list and the text', async () =>
 	assert.equal(page.shown('remove-all'), false);
 });
 
+test('Remove takes the tag of a file with square brackets in its name out of the text', async () => {
+	const page = await form({ text: `before ${tag(5, 'photo [1].jpg')} after ${tag(55, '[2024] c.png')}` });
+
+	page.upload(5, 'photo [1].jpg');
+	await page.buttons('remove')[0].click();
+	assert.equal(page.text, `before  after ${tag(55, '[2024] c.png')}`);
+});
+
 test('a file which the server does not remove stays, with the reason', async () => {
 	for (const [answer, reason] of [[{ refused: true, message: 'No right' }, 'No right'], [{ result: false }, 'COM_KUNENA_UPLOADED_LABEL_ERROR_REMOVE_FILE']]) {
 		const page = await form({ text: tag(5, 'a.png'), server: () => answer });

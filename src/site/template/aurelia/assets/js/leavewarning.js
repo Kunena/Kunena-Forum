@@ -97,6 +97,19 @@
 		});
 	}
 
+	// The page before this one. In a tab of its own there is none, and Cancel did nothing: the page which opened it, or the site.
+	function back() {
+		if (window.history.length !== 1) {
+			window.history.back();
+
+			return;
+		}
+
+		const from = document.referrer;
+
+		window.location.href = from && new URL(from).origin === window.location.origin ? from : (window.Joomla?.getOptions?.('system.paths')?.rootFull ?? '/');
+	}
+
 	function init() {
 		document.querySelectorAll('form[data-kunena-leave-warning]').forEach(function (form) {
 			guards.set(form, {armed: true, sent: false, subject: undefined, editors: {}});
@@ -123,7 +136,7 @@
 
 					const leave = function () {
 						form.reset();
-						window.history.back();
+						back();
 					};
 
 					if (!url) {

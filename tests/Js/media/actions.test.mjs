@@ -103,6 +103,16 @@ test('a head of a column sorts the list of its form', () => {
 	assert.ok(page.byId('list').submitted);
 });
 
+test('back in a tab of its own goes to the page which opened it', () => {
+	const page = open('<input id="i" type="button" data-kunena-back>');
+
+	page.window.history.length = 1;
+	page.document.referrer = 'http://localhost/forum/topic';
+	page.byId('i').click();
+	assert.equal(page.location.href, 'http://localhost/forum/topic');
+	assert.deepEqual(page.history, []);
+});
+
 test('another page of a list of the backend, also the first (0)', () => {
 	const page = open(`<form id="adminForm"><input name="limitstart" value="40"></form>
 		<a id="a" href="#" data-kunena-start="0" data-kunena-start-field="limitstart">1</a>`);

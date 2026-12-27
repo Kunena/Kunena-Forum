@@ -29,6 +29,19 @@
 	// onclick did.
 	const listen = (type, callback) => document.addEventListener(type, callback, true);
 
+	/** The page before this one. In a tab of its own there is none, and nothing happened: the page which opened it, or the site. */
+	const back = () => {
+		if (window.history.length !== 1) {
+			window.history.back();
+
+			return;
+		}
+
+		const from = document.referrer;
+
+		window.location.href = from && new URL(from).origin === window.location.origin ? from : (window.Joomla?.getOptions?.('system.paths')?.rootFull ?? '/');
+	};
+
 	/** The answer to the question of an element; without a question it is yes. */
 	const confirmed = (element, event) => {
 		if (!element || window.confirm(element.dataset.kunenaConfirm)) {
@@ -59,7 +72,7 @@
 				event.preventDefault();
 			}
 
-			window.history.back();
+			back();
 		} else if (data.kunenaTask) {
 			event.preventDefault();
 			Joomla.submitbutton(data.kunenaTask);

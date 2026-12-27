@@ -325,6 +325,19 @@ test('leavewarning: Cancel of a form without uploads asks the server nothing', a
 	assert.deepEqual([page.requests.length, page.history], [0, ['back']]);
 });
 
+test('leavewarning: Cancel in a tab of its own goes to the page which opened it', async () => {
+	for (const [referrer, target] of [['http://localhost/forum/topic', 'http://localhost/forum/topic'], ['https://example.org/', 'http://localhost/']]) {
+		const page = await guarded();
+
+		page.window.history.length = 1;
+		page.document.referrer = referrer;
+		page.byId('kattach-list').replaceChildren();
+		page.byId('form_cancel_button').click();
+		assert.equal(page.location.href, target);
+		assert.deepEqual(page.history, []);
+	}
+});
+
 /* ---- submitonce.js ---- */
 
 test('submitonce: a second click sends nothing, until the first one is stopped or the page comes back', async () => {

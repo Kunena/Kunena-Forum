@@ -272,4 +272,16 @@ class KunenaMarkupTest extends UnitTestCase
     {
         $this->assertSame($expected, KunenaMarkup::toBBCode($text, true, true));
     }
+
+    /**
+     * The stars of two items in one line were the marks of italic text, and the list was gone.
+     */
+    public function testABBCodeListInOneLineStays(): void
+    {
+        foreach (['[list][*]one[*]two[*]three[/list]', '[list=1][*]one [*]two[/list]'] as $text) {
+            $this->assertSame($text, KunenaMarkup::toBBCode($text, true, false));
+        }
+
+        $this->assertSame('[list][*][i]one[/i][*][b]two[/b][/list]', KunenaMarkup::toBBCode('[list][*]*one*[*]**two**[/list]', true, false));
+    }
 }

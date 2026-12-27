@@ -443,6 +443,9 @@ final class KunenaMarkup
         // A backslash makes the next character plain text.
         $text = self::replace('/\\\\([\\\\`*_{}\[\]()#+\-.!>|~])/', fn (array $m): string => $this->stash($m[1]), $text);
 
+        // The item of a BBCode list is a tag: with two of them in a line ([list][*]a[*]b[/list]) their stars were the marks of italic text.
+        $text = self::replace('/\[\*\](?!\()/', fn (array $m): string => $this->stash($m[0]), $text);
+
         // Code in a line.
         $text = self::replace('/`([^`\n]+)`/', fn (array $m): string => $this->stash('[font=monospace]' . $m[1] . '[/font]'), $text);
 

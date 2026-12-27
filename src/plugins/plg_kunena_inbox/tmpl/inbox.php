@@ -430,7 +430,15 @@ $e = static fn (string $text): string => htmlspecialchars($text, ENT_QUOTES, 'UT
             el('list').innerHTML = '<div class="kinbox-empty">' + esc(S.loading) + '</div>';
         }
 
+        // The answer of the last request only: two clicks on "Older" showed the same entries twice and left out the next ones, and a late
+        // answer of another filter took the place of the list.
+        var request = state.request = (state.request || 0) + 1;
+
         call('list', {filter: state.filter, start: state.start}).then(function (data) {
+            if (request !== state.request) {
+                return;
+            }
+
             var list = el('list');
             var rows = data.items.map(row).join('');
 

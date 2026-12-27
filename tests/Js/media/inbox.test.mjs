@@ -75,3 +75,33 @@ test('a reply is sent once, however often the keys are pressed', async () => {
 	assert.equal(button.disabled, false);
 	assert.equal(fields.replybody.value, '');
 });
+
+test('only the answer to the last request fills the list', async () => {
+	const answers = [];
+	const state = { filter: 'message', start: 0 };
+	const rows = [];
+	const parts = {
+		list: { set innerHTML(text) { rows.length = 0; rows.push(text); }, querySelector: () => ({ insertAdjacentHTML: (where, text) => rows.push(text) }) },
+		more: { classList: { toggle() {} } },
+	};
+	const names = ['call', 'state', 'el', 'esc', 'S', 'row', 'updateSelection', 'badge', 'fail'];
+	const load = new Function(...names, `${source('load')}\nreturn load;`)(
+		(task, data) => new Promise((done) => { answers.push({ data, done }); }), state, (name) => parts[name], String, {}, (item) => `[${item}]`, () => {}, () => {}, (error) => { throw error; },
+	);
+	const answer = (index, ...items) => { answers[index].done({ items, total: 9, unread: 0 }); return new Promise((done) => { setTimeout(done, 5); }); };
+
+	// Another filter, whose answer comes first.
+	load(false);
+	state.filter = 'sent';
+	load(false);
+	await answer(1, 's1', 's2');
+	await answer(0, 'm1', 'm2');
+	assert.deepEqual([rows.join(''), state.start], ['<ul class="kinbox-rows">[s1][s2]</ul>', 2]);
+
+	// Two clicks on "Older".
+	load(true);
+	load(true);
+	await answer(2, 's3', 's4');
+	await answer(3, 's3', 's4');
+	assert.deepEqual([rows.join(''), state.start], ['<ul class="kinbox-rows">[s1][s2]</ul>[s3][s4]', 4]);
+});

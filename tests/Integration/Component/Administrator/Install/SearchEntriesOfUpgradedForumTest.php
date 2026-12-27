@@ -55,8 +55,9 @@ class SearchEntriesOfUpgradedForumTest extends IntegrationTestCase implements DB
 
     public function testTheEntriesGetTheKeyOf8(): void
     {
-        $this->insertRow('#__finder_types', ['id' => 1, 'title' => 'Article']);
-        $this->insertRow('#__finder_types', ['id' => 2, 'title' => 'Forum Post']);
+        // Not with insertRow(): the tests would empty these tables before the next test, after tearDown() dropped them.
+        $db = $this->getDBDriver();
+        $db->setQuery("INSERT INTO #__finder_types (id, title) VALUES (1, 'Article'), (2, 'Forum Post')")->execute();
 
         foreach ([10 => 0, 11 => 0, 12 => 2, 13 => 0] as $id => $hold) {
             $this->insertRow('#__kunena_messages', ['id' => $id, 'parent' => 0, 'thread' => 5, 'catid' => 2, 'subject' => 'Post', 'time' => 1000, 'hold' => $hold]);
@@ -78,7 +79,7 @@ class SearchEntriesOfUpgradedForumTest extends IntegrationTestCase implements DB
         ];
 
         foreach ($links as $id => [$url, $type]) {
-            $this->insertRow('#__finder_links', ['link_id' => $id, 'url' => $url, 'type_id' => $type]);
+            $db->setQuery("INSERT INTO #__finder_links (link_id, url, type_id) VALUES ($id, " . $db->quote($url) . ", $type)")->execute();
         }
 
         $expected = [

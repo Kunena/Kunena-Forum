@@ -215,7 +215,7 @@ class KunenaDigestTest extends UnitTestCase
     {
         $script = Files::read('src/plugins/plg_task_kunena/script.php');
 
-        $this->assertMatchesRegularExpression('/->addSendDigestsTask\(\);/', $script);
+        $this->assertMatchesRegularExpression('/\'addSendDigestsTask\' +=>.*function addSendDigestsTask\(\)/s', $script);
         $this->assertStringContainsString("'type'            => 'send.digests'", $script);
         $this->assertStringContainsString("'" . KunenaDigest::TASK . "' => [", Files::read('src/plugins/plg_task_kunena/src/Extension/Kunena.php'));
     }

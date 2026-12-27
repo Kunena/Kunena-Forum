@@ -200,7 +200,7 @@ class FeatureWiringTest extends UnitTestCase
 
         $this->assertFileHas('src/site/src/Controllers/TopicController.php', 'KunenaMessageSchedule::parse(', "'COM_KUNENA_POST_SUCCESS_SCHEDULED'");
         $this->assertFileHas('src/plugins/plg_task_kunena/src/Extension/Kunena.php', "'publish.scheduledreplies' => [", "'method'          => 'publishScheduledReplies'", 'KunenaMessageSchedule::publishDue(');
-        $this->assertFileHas('src/plugins/plg_task_kunena/script.php', '$this->addPublishScheduledRepliesTask();', "'type'            => 'publish.scheduledreplies'", "'interval-minutes' => 5");
+        $this->assertFileHas('src/plugins/plg_task_kunena/script.php', "'addPublishScheduledRepliesTask' =>", 'function addPublishScheduledRepliesTask()', "'type'            => 'publish.scheduledreplies'", "'interval-minutes' => 5");
     }
 
     public function testTheReportsPluginHasItsParts(): void

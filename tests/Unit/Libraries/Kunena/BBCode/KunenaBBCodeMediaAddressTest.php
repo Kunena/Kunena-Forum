@@ -270,4 +270,15 @@ class KunenaBBCodeMediaAddressTest extends UnitTestCase
 
         $this->assertSame($shown, $html !== $url, $html);
     }
+
+    /**
+     * The address of Tableau as the browser shows it is no address of a view: the post showed nothing.
+     */
+    public function testAnotherAddressOfTableauIsALink(): void
+    {
+        $url  = 'https://public.tableau.com/app/profile/joe/viz/Sales/Sheet1';
+        $html = (string) $this->library()->doTableau($this->parser(), BBCode::BBCODE_OUTPUT, 'tableau', null, [], $url);
+
+        $this->assertStringContainsString('href="' . $url . '"', $html);
+    }
 }

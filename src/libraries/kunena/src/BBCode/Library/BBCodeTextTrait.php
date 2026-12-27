@@ -419,7 +419,8 @@ trait BBCodeTextTrait
             }
         }
 
-        return '';
+        // Another address (the page of a member, as the browser shows it) as a link, like the other media: the post lost it.
+        return self::minimalLink((string) $content);
     }
 
     /**

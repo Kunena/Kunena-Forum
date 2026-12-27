@@ -12,10 +12,13 @@
 
 namespace Kunena\Tests\Integration\Component\Site\Controllers\Topic;
 
+use Joomla\CMS\Factory;
+use Joomla\Event\DispatcherInterface;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Log\KunenaLog;
+use Kunena\Forum\Libraries\Tables\TableKunenaMessages;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Site\Controllers\TopicController;
 use Kunena\Tests\Integration\Component\ControllerTestCase;
@@ -638,6 +641,28 @@ class TopicModerationTraitTest extends ControllerTestCase
 
             $this->assertTrue($topic->$change(1));
             $this->assertEquals(['changed' => 1] + $row, $this->fetchAll($select)[0], $change);
+        }
+    }
+
+    /**
+     * Smart Search is told of the messages of a topic which is deleted or restored, in their new state: it kept the posts of a deleted topic.
+     */
+    public function testTheSearchIsToldOfTheMessagesOfADeletedTopic(): void
+    {
+        $told = [];
+        Factory::getContainer()->get(DispatcherInterface::class)->addListener('onKunenaAfterSave', static function ($event) use (&$told): void {
+            $row = $event->getArgument(1) ?? $event->getArgument('subject');
+
+            if ($row instanceof TableKunenaMessages) {
+                $told[(int) $row->id] = (int) $row->hold;
+            }
+        });
+
+        foreach (['delete' => 3, 'undelete' => 0] as $task => $hold) {
+            $told = [];
+            $this->task($task, self::ADMIN, ['id' => self::TOPIC]);
+
+            $this->assertSame([self::FIRST => $hold, self::REPLY => $hold, self::LAST => $hold, self::WAITING => 1], $told, $task);
         }
     }
 }

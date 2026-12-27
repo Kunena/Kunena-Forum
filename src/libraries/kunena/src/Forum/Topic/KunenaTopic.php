@@ -2496,8 +2496,10 @@ class KunenaTopic extends KunenaDatabaseObject
             $approved    = (int) $this->_hold === KunenaForum::UNAPPROVED && $value === KunenaForum::PUBLISHED;
             $this->_hold = $before;
 
+            $changed     = $before !== $value;
+
             // Another request did it: it counts the topic and its posts, and tells the subscribers.
-            if ($before === $value) {
+            if (!$changed) {
                 $this->hold = $value;
 
                 if ($approved) {
@@ -2572,6 +2574,16 @@ class KunenaTopic extends KunenaDatabaseObject
         }
 
         $saved = $this->_db->getAffectedRows() ? $this->recount() : $this->save();
+
+        // Smart Search compares the state of the topic before its save, which is the new one already: its messages are told one by one.
+        if ($saved && !empty($changed)) {
+            $query = $this->_db->createQuery()
+                ->select($this->_db->quoteName('id'))
+                ->from($this->_db->quoteName('#__kunena_messages'))
+                ->where($this->_db->quoteName('thread') . ' = ' . (int) $this->id)
+                ->order($this->_db->quoteName('id'));
+            KunenaMessageHelper::indexAgain((array) $this->_db->setQuery($query)->loadColumn());
+        }
 
         // The points and the entries of the activity stream of the posts, as with the approval of one post: the approval of the whole topic
         // changes the rows of its posts, and told the integrations nothing.

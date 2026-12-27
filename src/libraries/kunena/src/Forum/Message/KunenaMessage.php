@@ -1177,7 +1177,8 @@ class KunenaMessage extends KunenaDatabaseObject
         // Remove userid, email and ip address
         $this->userid = 0;
         $this->ip     = '';
-        $this->email  = null;
+        // An empty text: the save leaves out null, so the address of the author stayed with the anonymous post.
+        $this->email  = '';
     }
 
     /**

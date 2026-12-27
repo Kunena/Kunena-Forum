@@ -80,4 +80,15 @@ class TopicControllerAnonymousEditLogTest extends ControllerTestCase
         $this->assertSame([], $this->edit(1));
         $this->assertSame([1 => 0], $this->column('#__kunena_messages', 'userid'));
     }
+
+    /**
+     * An imported post can have the e-mail address of its author.
+     */
+    public function testTheAnonymousPostHasNoAddressOfItsAuthor(): void
+    {
+        $this->getDBDriver()->setQuery("UPDATE #__kunena_messages SET email = 'author@example.org', ip = '192.0.2.1'")->execute();
+        $this->edit(1);
+
+        $this->assertSame([['email' => '', 'ip' => '']], $this->fetchAll('SELECT email, ip FROM #__kunena_messages'));
+    }
 }

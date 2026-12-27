@@ -89,6 +89,14 @@ class AnnouncementEditDisplay extends KunenaControllerDisplay
             }
         }
 
+        // What was typed in a form which was refused: the text was lost.
+        $refused = $this->app->getUserState('com_kunena.announcement.refused');
+
+        if (\is_array($refused) && (int) $refused['id'] === (int) $id) {
+            $this->app->setUserState('com_kunena.announcement.refused', null);
+            $this->announcement->bind($refused['fields']);
+        }
+
         return true;
     }
 

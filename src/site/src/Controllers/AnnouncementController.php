@@ -377,6 +377,8 @@ class AnnouncementController extends KunenaController
         try {
             $announcement->save();
         } catch (Exception $e) {
+            // The form is shown again with what was typed.
+            $this->app->setUserState('com_kunena.announcement.refused', ['id' => $id, 'fields' => $fields]);
             $this->app->enqueueMessage($e->getMessage(), 'error');
             $this->setRedirectBack();
 

@@ -249,6 +249,19 @@ class CategoriesControllerTasksTest extends ControllerTestCase
     }
 
     /**
+     * Back to the list with a reason: "archive" and "trash" without a chosen category gave an empty page.
+     */
+    public function testATaskOfNoCategoryGoesBackToTheListWithAReason(): void
+    {
+        foreach (array_keys(self::TOGGLES) as $task) {
+            $this->task($task, ['cid' => []]);
+
+            $this->assertOnlyMessage('COM_KUNENA_A_NO_CATEGORIES_SELECTED', 'notice');
+            $this->assertNotNull($this->redirect, $task);
+        }
+    }
+
+    /**
      * Each chosen category goes with its topics and messages, the other ones keep theirs.
      */
     public function testDeleteTakesTheChosenCategoriesWithTheirPosts(): void

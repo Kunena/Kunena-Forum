@@ -736,10 +736,9 @@ class CategoriesController extends KunenaController
     {
         $cid = $this->input->get('cid', [], 'array');
 
-        if (!empty($cid)) {
-            $this->setVariable(ArrayHelper::toInteger($cid), 'published', 2);
-            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
-        }
+        // Also without a chosen category, as the other tasks: it gives the reason, and goes back to the list (the page was empty).
+        $this->setVariable(ArrayHelper::toInteger($cid), 'published', 2);
+        $this->setRedirect(KunenaRoute::_($this->baseurl, false));
     }
 
     /**
@@ -754,10 +753,9 @@ class CategoriesController extends KunenaController
     {
         $cid = $this->input->get('cid', [], 'array');
 
-        if (!empty($cid)) {
-            $this->setVariable(ArrayHelper::toInteger($cid), 'published', -2);
-            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
-        }
+        // Also without a chosen category, as the other tasks: it gives the reason, and goes back to the list (the page was empty).
+        $this->setVariable(ArrayHelper::toInteger($cid), 'published', -2);
+        $this->setRedirect(KunenaRoute::_($this->baseurl, false));
     }
 
     /**

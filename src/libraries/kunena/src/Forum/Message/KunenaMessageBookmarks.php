@@ -17,6 +17,7 @@ namespace Kunena\Forum\Libraries\Forum\Message;
 
 use Joomla\CMS\Factory;
 use Joomla\Database\DatabaseInterface;
+use Joomla\Database\Exception\ExecutionFailureException;
 use Joomla\Database\ParameterType;
 use Kunena\Forum\Libraries\User\KunenaUser;
 
@@ -144,7 +145,16 @@ abstract class KunenaMessageBookmarks
             ->bind(':userid', $userid, ParameterType::INTEGER)
             ->bind(':id', $id, ParameterType::INTEGER)
             ->bind(':time', $time, ParameterType::INTEGER);
-        $db->setQuery($query)->execute();
+
+        try {
+            $db->setQuery($query)->execute();
+        } catch (ExecutionFailureException $e) {
+            // Another request of the user stored it in the meantime (a double click): the key of the table refuses the second one, and
+            // the user read the error of the database although his bookmark was saved.
+            if (stripos($e->getMessage(), 'Duplicate') === false) {
+                throw $e;
+            }
+        }
 
         return true;
     }

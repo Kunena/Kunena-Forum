@@ -12,8 +12,10 @@
 
 namespace Kunena\Tests\Integration\Libraries\Kunena\Forum\Message;
 
+use Exception;
 use Joomla\CMS\Factory;
 use Joomla\Database\DatabaseInterface;
+use Joomla\Database\QueryMonitorInterface;
 use Joomla\DI\Container;
 use Kunena\Forum\Libraries\Forum\KunenaDiagnostics;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageBookmarks;
@@ -119,5 +121,40 @@ class KunenaMessageBookmarksTest extends IntegrationTestCase implements DBTestIn
 
         $this->assertFalse(KunenaMessageBookmarks::isBookmarked(5, 42));
         $this->assertTrue(KunenaMessageBookmarks::isBookmarked(6, 42));
+    }
+
+    /**
+     * A double click: the other request stores its row between the delete and the insert of this one.
+     */
+    public function testAnotherRequestWhichWasFasterIsNoError(): void
+    {
+        $driver = $this->getDBDriver();
+        $table  = $driver->replacePrefix('#__kunena_bookmarks');
+        $driver->setMonitor(new class ($driver->getConnection(), $table) implements QueryMonitorInterface {
+            public function __construct(private readonly object $connection, private readonly string $table)
+            {
+            }
+
+            public function startQuery(string $sql, ?array $boundParams = null): void
+            {
+                if (stripos($sql, 'INSERT') !== false) {
+                    $this->connection->query("INSERT INTO $this->table (user_id, message_id, created_time) VALUES (10, 5, 1)");
+                }
+            }
+
+            public function stopQuery(): void
+            {
+            }
+        });
+
+        try {
+            $saved = KunenaMessageBookmarks::toggle(5, 10);
+        } catch (Exception $e) {
+            $saved = $e->getMessage();
+        } finally {
+            $driver->setMonitor(null);
+        }
+
+        $this->assertTrue($saved);
     }
 }

@@ -12,8 +12,10 @@
 
 namespace Kunena\Tests\Integration\Libraries\Kunena\Forum\Message;
 
+use Exception;
 use Joomla\CMS\Factory;
 use Joomla\Database\DatabaseInterface;
+use Joomla\Database\QueryMonitorInterface;
 use Joomla\DI\Container;
 use Kunena\Forum\Libraries\Forum\KunenaDiagnostics;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageReactions;
@@ -146,5 +148,40 @@ class KunenaMessageReactionsTest extends IntegrationTestCase implements DBTestIn
             [6],
             array_map('intval', $this->getDBDriver()->setQuery('SELECT message_id FROM #__kunena_reactions')->loadColumn())
         );
+    }
+
+    /**
+     * A double click: the other request stores its row between the delete and the insert of this one.
+     */
+    public function testAnotherRequestWhichWasFasterIsNoError(): void
+    {
+        $driver = $this->getDBDriver();
+        $table  = $driver->replacePrefix('#__kunena_reactions');
+        $driver->setMonitor(new class ($driver->getConnection(), $table) implements QueryMonitorInterface {
+            public function __construct(private readonly object $connection, private readonly string $table)
+            {
+            }
+
+            public function startQuery(string $sql, ?array $boundParams = null): void
+            {
+                if (stripos($sql, 'INSERT') !== false) {
+                    $this->connection->query("INSERT INTO $this->table (message_id, user_id, reaction, created_time) VALUES (5, 10, 'x', 1)");
+                }
+            }
+
+            public function stopQuery(): void
+            {
+            }
+        });
+
+        try {
+            $saved = KunenaMessageReactions::toggle(5, 10, '👍');
+        } catch (Exception $e) {
+            $saved = $e->getMessage();
+        } finally {
+            $driver->setMonitor(null);
+        }
+
+        $this->assertTrue($saved);
     }
 }

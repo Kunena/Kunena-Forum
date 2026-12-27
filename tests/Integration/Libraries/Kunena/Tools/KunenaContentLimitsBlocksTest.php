@@ -13,6 +13,7 @@
 namespace Kunena\Tests\Integration\Libraries\Kunena\Tools;
 
 use Kunena\Forum\Libraries\Tools\KunenaContentLimits;
+use Kunena\Tests\Integration\DBTestHelper;
 use Kunena\Tests\Integration\LibraryTestCase;
 
 /**
@@ -27,6 +28,8 @@ class KunenaContentLimitsBlocksTest extends LibraryTestCase
     {
         $driver = $this->getDBDriver();
         $digits = '(SELECT 0 n UNION SELECT 1 UNION SELECT 2 UNION SELECT 3 UNION SELECT 4 UNION SELECT 5 UNION SELECT 6 UNION SELECT 7 UNION SELECT 8 UNION SELECT 9)';
+        // Not with insertRow(): the next test which uses the table has to find it empty.
+        DBTestHelper::markDirty('#__kunena_attachments');
         // 12,000 files, each third of a type which is not allowed.
         $driver->setQuery(
             "INSERT INTO #__kunena_attachments (id, mesid, userid, size, folder, filetype, filename, filename_real)

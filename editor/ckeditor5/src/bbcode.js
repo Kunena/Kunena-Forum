@@ -24,6 +24,16 @@ const EDITOR_LANGUAGES = new Set(['plaintext', ...CODE_LANGUAGES]);
 /** The sizes of Kunena ([size=1] to [size=7], layouts/bbcode/size of the templates): the editor drops the size of a text which it does not know. */
 export const SIZES = { 1: '0.6em', 2: '0.8em', 3: '1em', 4: '1.2em', 5: '1.4em', 6: '1.8em', 7: '2.2em' };
 
+/** The sizes of old forums ([size=150]) as the forum shows them (BBCodeTextTrait::DoSize()). */
+const OLD_SIZES = { 200: 6, 150: 4, 100: 3, 85: 2, 50: 1 };
+
+/** A size as one of SIZES, as the layout of the forum takes it: the editor dropped any other number, and the text was normal after an edit. */
+function knownSize(size) {
+	const number = Math.floor(OLD_SIZES[size] ?? size);
+
+	return Number.isNaN(number) ? size : Math.min(number < 1 ? 3 : number, 7);
+}
+
 /**
  * The styles of the lists of Kunena (BBCodeTextTrait::DoList()) with the names of CKEditor, which calls the letters lower-latin and
  * upper-latin. The first three are bullets ([list=circle]), not numbers.
@@ -271,7 +281,7 @@ function inlineHtml(nodes, options) {
 			html += `<span style="color:${escapeHtml(mainParam(node.param))}">${inner()}</span>`;
 		} else if (node.tag === 'size') {
 			const size = mainParam(node.param);
-			html += `<span style="font-size:${escapeHtml(SIZES[size] ?? size)}" data-kunena-size="${escapeHtml(size)}">${inner()}</span>`;
+			html += `<span style="font-size:${escapeHtml(SIZES[knownSize(size)] ?? size)}" data-kunena-size="${escapeHtml(size)}">${inner()}</span>`;
 		} else if (node.tag === 'url') {
 			html += linkHtml(node, options);
 		} else if (node.tag === 'email') {

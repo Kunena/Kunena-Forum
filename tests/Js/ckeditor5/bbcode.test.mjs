@@ -264,3 +264,11 @@ test('the messages of a site come back as they were written', { skip: !corpus &&
 
 	assert.deepEqual(failures, []);
 });
+
+test('a size of an old forum is shown as the forum shows it', () => {
+	const styles = { 150: '1.2em', 200: '1.8em', 100: '1em', 85: '0.8em', 50: '0.6em', 20: '2.2em', '4.5': '1.2em', 7: '2.2em' };
+
+	for (const [size, style] of Object.entries(styles)) {
+		assert.match(bbcodeToHtml(`[size=${size}]x[/size]`), new RegExp(`font-size:${style.replace('.', '\\.')}"`), size);
+	}
+});

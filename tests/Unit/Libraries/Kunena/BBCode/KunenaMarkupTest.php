@@ -349,6 +349,16 @@ class KunenaMarkupTest extends UnitTestCase
     }
 
     /**
+     * A link with brackets in its address lost the address (HTML) or was shown with its marks (Markdown).
+     */
+    public function testALinkWithBracketsInItsAddress(): void
+    {
+        $this->assertSame('[url=https://e.example/a%5B1%5D]t[/url]', KunenaMarkup::toBBCode('<a href="https://e.example/a[1]">t</a>', false, true));
+        $this->assertSame('[url=https://e.example/?f%5B%5D=1]t[/url]', KunenaMarkup::toBBCode('[t](https://e.example/?f[]=1)', true, false));
+        $this->assertNull(KunenaMarkup::safeUrl('javascript:a[1]'));
+    }
+
+    /**
      * A quote inside an item of a list, a heading or a cell stays in it: its end got a line of its own, and the rest of the item was text.
      */
     public function testAQuoteInOneLineOfAListOrATable(): void

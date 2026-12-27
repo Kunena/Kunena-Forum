@@ -26,7 +26,7 @@ use Kunena\Forum\Libraries\User\KunenaUserBadges;
 // The numbers of the user: posts, karma, profile views, thank you and points (each one when the forum shows it).
 $stats = [];
 
-if (!empty($this->profile->posts)) {
+if ($this->config->showUserStats && !empty($this->profile->posts)) {
     $stats[] = [(int) $this->profile->posts, Text::_('COM_KUNENA_POSTS')];
 }
 

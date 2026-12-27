@@ -116,7 +116,7 @@ $medals   = $activity?->getUserMedals((int) $user->userid);
         </div>
         <div class="col-6 col-md-2">
             <br>
-            <?php if ($user->posts >= 1) :
+            <?php if ($show && $user->posts >= 1) :
                 ?>
             <li>
                 <strong> <?php echo Text::_('COM_KUNENA_POSTS'); ?> </strong>
@@ -124,7 +124,7 @@ $medals   = $activity?->getUserMedals((int) $user->userid);
             </li>
             <?php endif; ?>
 
-            <?php if ($canseekarma && $this->config->showKarma) :
+            <?php if ($show && $canseekarma && $this->config->showKarma) :
                 if ((int) $user->karma !== 0) :
                     $karmanumber = $user->karma;
                 else :

@@ -254,6 +254,37 @@ class Router extends RouterView
     }
 
     /**
+     * Has a menu item below this one the alias? All items count, also those which the visitor may not see: Joomla still reads their path.
+     *
+     * @param   int     $itemId  The id of the menu item of the address.
+     * @param   string  $alias   The alias of a category.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    private static function isAliasOfChildItem(int $itemId, string $alias): bool
+    {
+        static $aliases = [];
+
+        if ($itemId <= 0) {
+            return false;
+        }
+
+        if (!isset($aliases[$itemId])) {
+            $aliases[$itemId] = [];
+
+            foreach (Factory::getApplication()->getMenu()->getMenu() as $item) {
+                if ((int) $item->parent_id === $itemId) {
+                    $aliases[$itemId][mb_strtolower((string) $item->alias)] = true;
+                }
+            }
+        }
+
+        return isset($aliases[$itemId][mb_strtolower($alias)]);
+    }
+
+    /**
      * Build SEF URL
      *
      * All SEF URLs are formatted like this:
@@ -365,6 +396,13 @@ class Router extends RouterView
                 }
 
                 $alias = $categoryAliasCache[$catid];
+
+                // A category with the alias of a menu item below the one of the address (Help, Recent, Index... of the forum menu): Joomla
+                // reads that path as the menu item, so neither the category nor its topics could be opened. With its id before the alias it is
+                // the category again. (Below the item of a category the first number is a topic: there it stays.)
+                if (!empty($alias) && empty($menuitem->query['catid']) && self::isAliasOfChildItem((int) ($query['Itemid'] ?? 0), (string) $alias)) {
+                    $alias = "{$catid}-{$alias}";
+                }
 
                 // If category alias is empty, use category id; otherwise use alias
                 $segments[] = empty($alias) ? $catid : $alias;

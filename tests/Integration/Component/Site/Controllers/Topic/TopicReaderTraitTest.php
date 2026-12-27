@@ -192,4 +192,19 @@ class TopicReaderTraitTest extends ControllerTestCase
             $this->assertOnlyMessage($key, $type);
         }
     }
+
+    /**
+     * A page which was opened before the topic was moved (with a link in the old category, which has the old id): the user read "unsubscribed",
+     * but the subscription of the topic stayed, and a new one was stored for the link.
+     */
+    public function testTheSubscriptionOfAMovedTopicIsTheOneOfTheTopic(): void
+    {
+        $this->insertRow('#__kunena_topics', ['id' => 9, 'category_id' => self::CATEGORY, 'subject' => 'Topic 1', 'hold' => 0, 'moved_id' => self::TOPIC, 'language' => '*',
+            'first_post_id' => self::TOPIC, 'first_post_time' => 1000, 'first_post_userid' => self::OTHER]);
+
+        $this->runTask('unsubscribe', self::READER, ['id' => 9], 'get', 'site');
+
+        $this->assertNotContains(self::TOPIC, $this->subscribed(self::READER));
+        $this->assertContains(self::TOPIC, $this->subscribed(self::OTHER));
+    }
 }

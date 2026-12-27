@@ -344,7 +344,8 @@ trait TopicReaderTrait
             return;
         }
 
-        $topic = KunenaTopicHelper::get($this->id);
+        // Of the topic itself: a page which was opened before the topic was moved names the place where it was.
+        $topic = KunenaTopicHelper::get($this->id)->getTopic();
 
         try {
             // The rules of the action (switched off, banned), not only the right to read the topic.
@@ -388,7 +389,8 @@ trait TopicReaderTrait
             return;
         }
 
-        $topic = KunenaTopicHelper::get($this->id);
+        // Of the topic itself: a page which was opened before the topic was moved names the place where it was.
+        $topic = KunenaTopicHelper::get($this->id)->getTopic();
 
         try {
             $topic->tryAuthorise('read');
@@ -431,7 +433,8 @@ trait TopicReaderTrait
             return;
         }
 
-        $topic = KunenaTopicHelper::get($this->id);
+        // Of the topic itself: a page which was opened before the topic was moved names the place where it was.
+        $topic = KunenaTopicHelper::get($this->id)->getTopic();
 
         try {
             // The rules of the action (switched off, banned), not only the right to read the topic.
@@ -475,7 +478,8 @@ trait TopicReaderTrait
             return;
         }
 
-        $topic = KunenaTopicHelper::get($this->id);
+        // Of the topic itself: a page which was opened before the topic was moved names the place where it was.
+        $topic = KunenaTopicHelper::get($this->id)->getTopic();
 
         try {
             $topic->tryAuthorise('read');

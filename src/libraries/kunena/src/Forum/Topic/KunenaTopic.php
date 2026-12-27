@@ -1566,6 +1566,13 @@ class KunenaTopic extends KunenaDatabaseObject
 
             if ($mesid) {
                 $uri->setFragment($mesid);
+
+                // The threaded layout shows one post, and the server never sees the anchor: the link to a reply (the last post, a reply
+                // which was just sent) opened the first post of the topic.
+                if (Factory::getApplication()->isClient('site') && KunenaUserHelper::getMyself()->getTopicLayout() === 'threaded') {
+                    $uri->setVar('mesid', $mesid);
+                }
+
                 $limitstart = \intval($this->getPostLocation($mesid) / $limit) * $limit;
 
                 if ($limitstart) {

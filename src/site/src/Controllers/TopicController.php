@@ -451,6 +451,8 @@ class TopicController extends KunenaController
         ) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_POST_DUPLICATE_IGNORED'), 'error');
 
+            // The text is posted: the next form of a reply in this topic had it again, in the place of its quote.
+            $this->app->setUserState('com_kunena.postfields', null);
             $this->setRedirect(KunenaRoute::_("index.php?option=com_kunena&view=topic&catid={$category->id}&id={$lastTopic->id}&mesid={$lastTopic->last_post_id}", false));
 
             return;

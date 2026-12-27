@@ -219,6 +219,8 @@ class Kunena extends PrivacyPlugin implements SubscriberInterface, DatabaseAware
         // Anonymize User name in messages
         KunenaHelper::anomynizeUserData('#__kunena_messages', 'userid', $user->id, 'name', $anonymizedname);
         KunenaHelper::anomynizeUserData('#__kunena_messages', 'userid', $user->id, 'ip', '');
+        // The address of the form of an older version, or of a post which he wrote as a guest and which was given to him.
+        KunenaHelper::anomynizeUserData('#__kunena_messages', 'userid', $user->id, 'email', '');
 
         // Anonymize User name in topics
         KunenaHelper::anomynizeUserData('#__kunena_topics', 'first_post_userid', $user->id, 'first_post_guest_name', $anonymizedname);

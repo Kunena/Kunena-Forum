@@ -95,6 +95,26 @@ class RemoveDataKarmaTest extends IntegrationTestCase implements DBTestInterface
     }
 
     /**
+     * The e-mail address which is stored with a post goes with the name and the address of the computer: it stayed.
+     */
+    public function testTheEmailOfThePostsIsRemoved(): void
+    {
+        foreach ([1 => 42, 2 => 7] as $id => $userid) {
+            $this->insertRow('#__kunena_messages', ['id' => $id, 'parent' => 0, 'thread' => $id, 'catid' => 2, 'subject' => 'a', 'time' => 1000, 'userid' => $userid, 'email' => "user$userid@example.invalid"]);
+        }
+
+        $user     = new User();
+        $user->id = 42;
+
+        $event = $this->createStub(RemoveDataEvent::class);
+        $event->method('getUser')->willReturn($user);
+
+        (new ReflectionClass(Kunena::class))->newInstanceWithoutConstructor()->onPrivacyRemoveData($event);
+
+        $this->assertSame(['1' => '', '2' => 'user7@example.invalid'], array_column($this->fetchAll('SELECT id, email FROM #__kunena_messages ORDER BY id'), 'email', 'id'));
+    }
+
+    /**
      * His votes are taken off the options of the polls: the results had a vote more than the voters.
      */
     public function testTheVotesOfTheUserAreTakenOffThePolls(): void

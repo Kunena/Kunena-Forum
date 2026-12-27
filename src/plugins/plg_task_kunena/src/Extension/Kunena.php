@@ -46,6 +46,7 @@ use Kunena\Forum\Libraries\Path\KunenaPath;
 use Kunena\Forum\Libraries\Upload\KunenaUpload;
 use Kunena\Forum\Libraries\User\KunenaBan;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
+use RuntimeException;
 use Throwable;
 
 /**
@@ -83,7 +84,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
         ],
         'add.mailsqueue' => [
             'langConstPrefix' => 'PLG_TASK_SENDNOTIFICATIONSKUNENA_SENDING',
-            'method'          => 'sendNotifications',
+            'method'          => 'sendAlone',
         ],
         'clean.pendingattachments' => [
             'langConstPrefix' => 'PLG_TASK_KUNENA_CLEANPENDINGATTACHMENTS',
@@ -100,7 +101,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
         ],
         'send.digests' => [
             'langConstPrefix' => 'PLG_TASK_KUNENA_SENDDIGESTS',
-            'method'          => 'sendDigests',
+            'method'          => 'sendAlone',
         ],
     ];
 
@@ -147,6 +148,48 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
         } finally {
             if (class_exists(KunenaUserHelper::class)) {
                 KunenaUserHelper::setMyself($me);
+            }
+        }
+    }
+
+    /**
+     * Run a task which sends e-mails, when no other run of it is still busy. Joomla takes a run of more than five minutes (its option
+     * "Task Timeout") for a dead one and starts the next beside it: both had read the same recipients, who got the e-mail twice.
+     *
+     * @param   ExecuteTaskEvent  $event  The `onExecuteTask` event.
+     *
+     * @return  integer  The status of the task.
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    protected function sendAlone(ExecuteTaskEvent $event): int
+    {
+        $db = $this->getDatabase();
+        // The locks are those of the whole server: the name has the database and the prefix of the site. At most 64 characters.
+        $name = $db->quote('kunena.' . md5(Factory::getApplication()->get('db') . '.' . $db->getPrefix() . '.' . $event->getRoutineId()));
+
+        try {
+            $locked = $db->setQuery('SELECT GET_LOCK(' . $name . ', 0)')->loadResult();
+        } catch (RuntimeException) {
+            // A server without these locks (some clusters): the task runs as before.
+            $locked = null;
+        }
+
+        // The other run goes on with the e-mails; what it leaves is for the next one.
+        if ($locked !== null && (int) $locked === 0) {
+            return Status::OK;
+        }
+
+        try {
+            return $event->getRoutineId() === 'send.digests' ? $this->sendDigests($event) : $this->sendNotifications($event);
+        } finally {
+            if ($locked !== null) {
+                try {
+                    $db->setQuery('SELECT RELEASE_LOCK(' . $name . ')')->loadResult();
+                } catch (RuntimeException) {
+                    // It ends with the connection.
+                }
             }
         }
     }

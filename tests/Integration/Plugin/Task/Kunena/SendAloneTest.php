@@ -1,0 +1,90 @@
+<?php
+
+/**
+ * Kunena Component
+ *
+ * @package         Kunena.Tests
+ *
+ * @copyright       Copyright (C) 2008 - @currentyear@ Kunena Team. All rights reserved.
+ * @license         https://www.gnu.org/copyleft/gpl.html GNU/GPL
+ * @link            https://www.kunena.org
+ **/
+
+namespace Kunena\Tests\Integration\Plugin\Task\Kunena;
+
+use Joomla\CMS\Component\ComponentHelper;
+use Joomla\CMS\Factory;
+use Joomla\Component\Scheduler\Administrator\Event\ExecuteTaskEvent;
+use Joomla\Component\Scheduler\Administrator\Task\Status;
+use Joomla\Registry\Registry;
+use Kunena\Forum\Libraries\Config\KunenaConfig;
+use Kunena\Forum\Plugin\Task\Kunena\Extension\Kunena;
+use Kunena\Tests\Integration\DBTestHelper;
+use Kunena\Tests\Integration\LibraryTestCase;
+use mysqli;
+use ReflectionClass;
+use ReflectionMethod;
+
+/**
+ * Joomla starts a task again when its run takes more than five minutes, also when that run is still busy: both runs of the mail queue
+ * sent the e-mail to the same subscribers.
+ */
+class SendAloneTest extends LibraryTestCase
+{
+    /**
+     * Run the task as the scheduler does: the method which its list has for it.
+     */
+    private function runTask(string $routine): int
+    {
+        require_once \dirname(__DIR__, 5) . '/src/plugins/plg_task_kunena/src/Extension/Kunena.php';
+
+        $event = $this->createStub(ExecuteTaskEvent::class);
+        $event->method('getRoutineId')->willReturn($routine);
+
+        $class  = new ReflectionClass(Kunena::class);
+        $plugin = $class->newInstanceWithoutConstructor();
+        $plugin->setDatabase($this->getDBDriver());
+        $class->getProperty('snapshot')->setValue($plugin, ['logCategory' => 'task']);
+
+        return (new ReflectionMethod(Kunena::class, $class->getConstant('TASKS_MAP')[$routine]['method']))->invoke($plugin, $event);
+    }
+
+    private function sent(): int
+    {
+        return (int) $this->fetchAll('SELECT send FROM #__kunena_notifications_mailsqueue')[0]['send'];
+    }
+
+    public function testASecondRunLeavesTheQueueToTheFirst(): void
+    {
+        // The log of the task, and the address of the site which the API of the forum reads.
+        Factory::$application->method('getLanguage')->willReturn(Factory::$language);
+        $_SERVER['HTTP_HOST'] ??= 'localhost';
+        Factory::$container->share('config', static fn () => new Registry());
+        $this->replace(ComponentHelper::class, 'components', ['com_kunena' => (object) ['id' => 1, 'enabled' => 1]]);
+        $config = (new ReflectionClass(KunenaConfig::class))->newInstanceWithoutConstructor();
+        (new \ReflectionProperty(KunenaConfig::class, 'config'))->setValue($config, ['email' => 'forum@example.org', 'emailBatchSize' => 50, 'profiler' => 0, 'fallbackEnglish' => 0, 'debug' => 0]);
+        $this->replace(KunenaConfig::class, 'instance', $config);
+
+        // The message of the entry is gone: a run marks it as done and sends nothing.
+        $this->insertRow('#__kunena_notifications_mailsqueue', [
+            'subject' => 'Topic', 'messageId' => 999, 'url' => '', 'emailListJson' => '[]', 'categoryName' => '', 'once' => '0', 'sentusers' => '[]', 'send' => 0,
+        ]);
+
+        // The first run is still busy: it has the lock on its own connection.
+        $settings = DBTestHelper::settings();
+        $busy     = new mysqli($settings['host'], $settings['user'], $settings['password'], $settings['name'], $settings['port']);
+        $name     = 'kunena.' . md5(Factory::getApplication()->get('db') . '.' . $this->getDBDriver()->getPrefix() . '.add.mailsqueue');
+        $this->assertSame('1', (string) $busy->query("SELECT GET_LOCK('$name', 0)")->fetch_row()[0]);
+
+        $this->assertSame(Status::OK, $this->runTask('add.mailsqueue'));
+        $this->assertSame(0, $this->sent());
+
+        // It has ended: the next run works, and leaves no lock behind.
+        $busy->close();
+        usleep(200000);
+
+        $this->assertSame(Status::OK, $this->runTask('add.mailsqueue'));
+        $this->assertSame(1, $this->sent());
+        $this->assertSame('1', (string) $this->fetchAll("SELECT IS_FREE_LOCK('$name') AS free")[0]['free']);
+    }
+}

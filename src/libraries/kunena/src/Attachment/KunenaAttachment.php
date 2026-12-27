@@ -994,6 +994,28 @@ class KunenaAttachment extends KunenaDatabaseObject
     }
 
     /**
+     * Is the file in the text of its message? "Insert" of the editor marks it (inline) at once: with the edit cancelled, or the tag taken out
+     * again, it is not, and belongs in the list of the files.
+     *
+     * @return  boolean
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    public function isInText(): bool
+    {
+        // A private file can be in the text of the private part, which is not the one of the message.
+        if (!$this->inline || $this->protected >= 32) {
+            return (bool) $this->inline;
+        }
+
+        $text = (string) $this->getMessage()->message;
+
+        return \in_array((int) $this->id, KunenaMessage::getAttachmentIdsInText($text), true)
+            || str_contains($text, (string) ($this->filename_real ?: $this->filename));
+    }
+
+    /**
      * Say if the attachment belong to the user
      *
      * @return boolean

@@ -16,7 +16,6 @@ namespace Kunena\Forum\Site;
 \defined('_JEXEC') or die();
 
 use Joomla\CMS\Language\Text;
-use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 
 /*
  * The list of the attachments under a message, for each place of the profile (template option avatarPosition): the files which the user
@@ -24,26 +23,12 @@ use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
  * is none. The property attachments has the files of the message.
  */
 
-// A file is in the text when its tag is there. "Insert" of the editor marks it (inline) at once: with the edit cancelled, or the tag taken out
-// again, the file was neither in the text nor in this list.
-$inText = static function ($attachment): bool {
-    // A private file can be in the text of the private part, which is not the one of the message.
-    if ($attachment->protected >= 32) {
-        return (bool) $attachment->inline;
-    }
-
-    $text = (string) $attachment->getMessage()->message;
-
-    return $attachment->inline && (\in_array((int) $attachment->id, KunenaMessage::getAttachmentIdsInText($text), true)
-        || str_contains($text, (string) ($attachment->filename_real ?: $attachment->filename)));
-};
-
 $listed = array_filter(
     (array) $this->attachments,
     // A protected file which is in the text is not for the list; a private file only for the users of its private message.
     static fn ($attachment) => !$attachment->protected || $attachment->isAuthorised('private')
-        ? !$inText($attachment) || $attachment->isAudio() || $attachment->isVideo()
-        : $attachment->protected < 32 && !$inText($attachment)
+        ? !$attachment->isInText() || $attachment->isAudio() || $attachment->isVideo()
+        : $attachment->protected < 32 && !$attachment->isInText()
 );
 
 if (!$listed) {

@@ -76,7 +76,7 @@ use Kunena\Forum\Libraries\Icons\KunenaIcons;
 
                     if (!empty($visibleAttachments)) :
                         foreach ($visibleAttachments as $attachment) {
-                            if (!$attachment->inline) {
+                            if (!$attachment->isInText()) {
                                 $hasVisibleAttachments = true;
                                 break;
                             }
@@ -91,7 +91,7 @@ use Kunena\Forum\Libraries\Icons\KunenaIcons;
                             <div class="card-body kattach">
                                 <ul class="thumbnails">
                                     <?php foreach ($visibleAttachments as $attachment) :
-                                        if (!$attachment->inline) : ?>
+                                        if (!$attachment->isInText()) : ?>
                                             <li class="col-md-3 text-center">
                                                 <div class="thumbnail">
                                                     <?php echo $attachment->getLayout()->render('thumbnail'); ?>

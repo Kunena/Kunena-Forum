@@ -27,6 +27,7 @@ use Joomla\CMS\Uri\Uri;
 use Joomla\Database\DatabaseAwareInterface;
 use Joomla\Database\DatabaseAwareTrait;
 use Joomla\Event\SubscriberInterface;
+use Joomla\Input\Input;
 use Kunena\Forum\Libraries\Event\KunenaGetPrivateEvent;
 use Kunena\Forum\Libraries\Event\KunenaUserTabsEvent;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
@@ -356,7 +357,7 @@ class Inbox extends CMSPlugin implements SubscriberInterface, DatabaseAwareInter
                 }
 
                 $replyTo  = $input->getInt('reply', 0);
-                $username = trim($input->getString('to', ''));
+                $username = trim(self::postedText($input, 'to'));
 
                 // The form of a message to a user of a profile sends his number (its field shows the name which the forum
                 // shows); a typed name is a username.
@@ -378,7 +379,7 @@ class Inbox extends CMSPlugin implements SubscriberInterface, DatabaseAwareInter
                 $uploads = InboxAttachments::getUploads();
                 InboxAttachments::check($uploads, $this->params);
 
-                $id = InboxHelper::send($userid, $toId, $input->getString('subject', ''), (string) $input->get('body', '', 'raw'), $replyTo);
+                $id = InboxHelper::send($userid, $toId, self::postedText($input, 'subject'), (string) $input->get('body', '', 'raw'), $replyTo);
 
                 InboxAttachments::store($id, $userid, $uploads);
 
@@ -392,7 +393,7 @@ class Inbox extends CMSPlugin implements SubscriberInterface, DatabaseAwareInter
                 $target = $input->getInt('id', 0);
 
                 if (!$target) {
-                    $target = $this->findByShownName(trim($input->getString('to', '')));
+                    $target = $this->findByShownName(trim(self::postedText($input, 'to')));
                 }
 
                 InboxHelper::block($userid, $target);
@@ -423,5 +424,23 @@ class Inbox extends CMSPlugin implements SubscriberInterface, DatabaseAwareInter
         }
 
         $event->addResult($result);
+    }
+
+    /**
+     * A text of the form as it was typed, as the text of the message. Not with the filter of a string, which takes a "<" for a tag: of the
+     * subject "Price <5 euro" only "Price" was sent. It is escaped where it is shown.
+     *
+     * @param   Input   $input  The request.
+     * @param   string  $name   Name of the field.
+     *
+     * @return  string
+     *
+     * @since   Kunena 8.0
+     */
+    private static function postedText(Input $input, string $name): string
+    {
+        $value = $input->get($name, '', 'raw');
+
+        return \is_scalar($value) ? (string) $value : '';
     }
 }

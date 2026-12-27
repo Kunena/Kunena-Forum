@@ -132,7 +132,9 @@ class TableKunenaAttachments extends KunenaTable
         $user    = KunenaUserHelper::get($this->userid);
         $message = KunenaMessageHelper::get($this->mesid);
 
-        if ($user->userid != 0 && !$user->exists()) {
+        // Only a new file: the ones of a user who is gone (his account deleted) stay with their posts, and no change of them was saved: an edit of the
+        // post gave an error, and a moderator could not make the file private.
+        if (!$this->id && $user->userid != 0 && !$user->exists()) {
             throw new RuntimeException(Text::sprintf('COM_KUNENA_LIB_TABLE_ATTACHMENTS_ERROR_USER_INVALID', (int) $user->userid));
         }
 

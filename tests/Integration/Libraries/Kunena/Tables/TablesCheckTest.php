@@ -121,5 +121,6 @@ class TablesCheckTest extends LibraryTestCase
         $this->assertNull($this->check(TableKunenaAttachments::class, ['filename' => ''] + $row));
         $this->assertNull($this->check(TableKunenaAttachments::class, ['folder' => '/'] + $row));
         $this->assertNull($this->check(TableKunenaAttachments::class, ['userid' => 99] + $row));
+        $this->assertNotNull($this->check(TableKunenaAttachments::class, ['id' => 7, 'userid' => 99] + $row), 'the file of a user who is gone');
     }
 }

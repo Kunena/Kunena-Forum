@@ -273,6 +273,18 @@ class KunenaUserMerge
                 ->bind(':id', $into, ParameterType::INTEGER);
             $db->setQuery($query)->execute();
 
+            // And on his topics, for their first and their last post: they kept the name of the merged account, so the topic manager
+            // found them under it, and the lists showed it once the other account was deleted.
+            foreach (['first_post_userid' => 'first_post_guest_name', 'last_post_userid' => 'last_post_guest_name'] as $key => $column) {
+                $query = $db->createQuery()
+                    ->update($db->quoteName('#__kunena_topics'))
+                    ->set($db->quoteName($column) . ' = :name')
+                    ->where($db->quoteName($key) . ' = :id')
+                    ->bind(':name', $name)
+                    ->bind(':id', $into, ParameterType::INTEGER);
+                $db->setQuery($query)->execute();
+            }
+
             $query = $db->createQuery()
                 ->delete($db->quoteName('#__kunena_sessions'))
                 ->where($db->quoteName('userid') . ' = :id')

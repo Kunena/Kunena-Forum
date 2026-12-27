@@ -606,4 +606,21 @@ class TopicModerationTraitTest extends ControllerTestCase
             $this->assertSame($expected, $counts(), "$helper $id to $hold");
         }
     }
+
+    /**
+     * A page which was opened before the topic was moved: the lock and the sticky were of the link in the old category, and told as done.
+     */
+    public function testAPageFromBeforeAMoveChangesTheTopicNotTheLink(): void
+    {
+        $this->insertRow('#__kunena_topics', ['id' => 9, 'category_id' => self::CATEGORY, 'subject' => 'Topic 1', 'hold' => 0, 'moved_id' => self::TOPIC, 'language' => '*',
+            'params' => '']);
+        $values = fn (int $id): array => array_map('intval', $this->fetchAll('SELECT locked, ordering FROM #__kunena_topics WHERE id = ' . $id)[0]);
+
+        foreach (['lock' => ['locked' => 1, 'ordering' => 0], 'sticky' => ['locked' => 1, 'ordering' => 1], 'unlock' => ['locked' => 0, 'ordering' => 1], 'unsticky' => ['locked' => 0, 'ordering' => 0]] as $task => $expected) {
+            $this->task($task, self::MODERATOR, ['id' => 9, 'catid' => self::CATEGORY]);
+
+            $this->assertSame($expected, $values(self::TOPIC), $task);
+            $this->assertSame(['locked' => 0, 'ordering' => 0], $values(9), $task);
+        }
+    }
 }

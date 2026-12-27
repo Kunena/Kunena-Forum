@@ -146,7 +146,8 @@ trait TopicModerationTrait
             return;
         }
 
-        $topic = KunenaTopicHelper::get($this->id);
+        // Of the topic itself: a page which was opened before the topic was moved names the place where it was.
+        $topic = KunenaTopicHelper::get($this->id)->getTopic();
 
         try {
             $topic->tryAuthorise('sticky');
@@ -199,7 +200,8 @@ trait TopicModerationTrait
             return;
         }
 
-        $topic = KunenaTopicHelper::get($this->id);
+        // Of the topic itself: a page which was opened before the topic was moved names the place where it was.
+        $topic = KunenaTopicHelper::get($this->id)->getTopic();
 
         try {
             $topic->tryAuthorise('sticky');
@@ -418,7 +420,8 @@ trait TopicModerationTrait
             return;
         }
 
-        $topic   = KunenaTopicHelper::get($this->id);
+        // Of the topic itself: a page which was opened before the topic was moved names the place where it was.
+        $topic   = KunenaTopicHelper::get($this->id)->getTopic();
         $value   = $this->input->getRaw('reason', '');
         $reasons = KunenaTopicLockReason::fromConfig($this->config);
         $reason  = '';
@@ -512,7 +515,8 @@ trait TopicModerationTrait
             return;
         }
 
-        $topic = KunenaTopicHelper::get($this->id);
+        // Of the topic itself: a page which was opened before the topic was moved names the place where it was.
+        $topic = KunenaTopicHelper::get($this->id)->getTopic();
 
         try {
             $topic->tryAuthorise('lock');

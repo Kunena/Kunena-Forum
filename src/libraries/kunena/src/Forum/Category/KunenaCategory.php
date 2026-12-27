@@ -1261,7 +1261,16 @@ class KunenaCategory extends KunenaDatabaseObject
 
         // Is alias free to be used?
         if (!$item) {
-            return 'insert';
+            // The database takes "schon" and "schön" (Unicode aliases) for the same key, which PHP does not: the alias was free here, and the
+            // save replaced the one of the other category, whose page was gone.
+            $db    = Factory::getContainer()->get('DatabaseDriver');
+            $query = $db->createQuery()
+                ->select([$db->quoteName('type'), $db->quoteName('item')])
+                ->from($db->quoteName('#__kunena_aliases'))
+                ->where($db->quoteName('alias') . ' = ' . $db->quote($alias));
+            $same  = $db->setQuery($query)->loadObject();
+
+            return !$same || ($same->type === 'catid' && (int) $same->item === (int) $this->id) ? 'insert' : false;
         }
 
         // Fail if alias is reserved or used by another category.

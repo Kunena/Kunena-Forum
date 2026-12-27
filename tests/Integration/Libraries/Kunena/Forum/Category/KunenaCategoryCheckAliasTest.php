@@ -151,6 +151,24 @@ class KunenaCategoryCheckAliasTest extends IntegrationTestCase implements DBTest
         $this->assertSame('general-2', $category->alias);
     }
 
+    /**
+     * The table of the aliases takes "schon" and "schön" for the same alias: the second category replaced the alias of the first one.
+     */
+    public function testAnAliasWhichDiffersByAnAccentOnlyIsNotFree(): void
+    {
+        $this->insertRow('#__kunena_aliases', ['alias' => 'schon', 'type' => 'catid', 'item' => '1', 'state' => 1]);
+
+        $category       = $this->category(2, '');
+        $category->name = 'Schön';
+
+        $this->assertTrue($category->check());
+        $this->assertSame('schön-2', $category->alias);
+        $this->assertTrue($this->category(1, 'schön', 'schon')->check(), 'the category itself gets the accent');
+
+        $this->expectException(KunenaException::class);
+        $this->category(2, 'schön')->check();
+    }
+
     public function testAFreeAliasAndTheOwnAliasAreTaken(): void
     {
         $this->assertTrue($this->category(2, 'news')->check());

@@ -334,8 +334,8 @@ class KunenaBBCode extends BBCode
                         $url = (strpos($token, '@') ? 'mailto:' : 'http://') . $token;
                     }
 
-                    // Never start URL from the middle of text (except for punctuation).
-                    $invalid = preg_match('#[^\s`!()\[\]{};\'"\.,<>?«»“”‘’]$#u', $search[$index - 1]);
+                    // Never start URL from the middle of text (except for punctuation and symbols: "Site:https://...", a pointing hand).
+                    $invalid = preg_match('#[^\s`!()\[\]{}:;\'"\.,<>?«»“”‘’„‚–—•…。，、；：！？（）「」『』【】《》\p{So}\x{FE0F}]$#u', $search[$index - 1]);
                     $invalid |= !$this->IsValidURL($url, true);
 
                     // We have a full, complete, and properly-formatted URL, with protocol.

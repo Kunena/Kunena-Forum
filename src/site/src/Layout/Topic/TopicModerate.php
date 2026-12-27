@@ -105,7 +105,9 @@ class TopicModerate extends KunenaLayout
         $db     = Factory::getContainer()->get('DatabaseDriver');
         $params = [
             'orderby' => 'tt.last_post_time DESC',
-            'where'   => " AND tt.id != {$db->quote($this->topic->id)} ", ];
+            'where'   => " AND tt.id != {$db->quote($this->topic->id)} ",
+            // The topics of every language: a moderator could not choose one of another language than that of his page.
+            'language' => 'all', ];
         [, $topics] = KunenaTopicHelper::getLatestTopics($this->category->id, 0, 30, $params);
 
         foreach ($topics as $topic) {

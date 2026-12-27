@@ -41,4 +41,16 @@ class TopicModerateOptionsTest extends UnitTestCase
         $this->assertStringContainsString('>' . htmlspecialchars($title, ENT_COMPAT, 'UTF-8') . '</option>', $list);
         $this->assertStringNotContainsString('<b>', $list);
     }
+
+    /**
+     * On a multilingual site the list had only the topics of the language of the page.
+     */
+    public function testTheTopicsOfEveryLanguageAreInTheList(): void
+    {
+        $source = Files::read('src/site/src/Layout/Topic/TopicModerate.php');
+        $call   = strpos($source, 'KunenaTopicHelper::getLatestTopics($this->category->id, 0, 30, $params)');
+
+        $this->assertIsInt($call);
+        $this->assertMatchesRegularExpression("/'language'\s*=> 'all'/", substr($source, 0, $call));
+    }
 }

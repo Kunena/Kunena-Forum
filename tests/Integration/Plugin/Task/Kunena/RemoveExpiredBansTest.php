@@ -112,7 +112,7 @@ class RemoveExpiredBansTest extends IntegrationTestCase implements DBTestInterfa
 
         $config = (new ReflectionClass(KunenaConfig::class))->newInstanceWithoutConstructor();
         (new ReflectionProperty(KunenaConfig::class, 'config'))->setValue($config, [
-            'threadsPerPage' => 20, 'messagesPerPage' => 20, 'ratingEnabled' => 0, 'readOnly' => 0, 'showNew' => 1,
+            'threadsPerPage' => 20, 'messagesPerPage' => 20, 'ratingEnabled' => 0, 'readOnly' => 0, 'showNew' => 1, 'fallbackEnglish' => 0,
         ]);
 
         $this->saved = [
@@ -197,6 +197,11 @@ class RemoveExpiredBansTest extends IntegrationTestCase implements DBTestInterfa
     private array $unblocked = [];
 
     /**
+     * The accounts whose save Joomla refuses.
+     */
+    private array $refused = [];
+
+    /**
      * A ban of the user 42 which blocks the account.
      */
     private function ban(int $id, string $expiration): void
@@ -219,17 +224,21 @@ class RemoveExpiredBansTest extends IntegrationTestCase implements DBTestInterfa
 
                 public function save($updateOnly = false)
                 {
-                    ($this->saved)($this);
-
-                    return true;
+                    return ($this->saved)($this);
                 }
             };
             $user->id    = $id;
             $user->block = 1;
-            $user->saved = static function (User $user) use ($test): void {
+            $user->saved = static function (User $user) use ($test): bool {
+                if (\in_array((int) $user->id, $test->refused, true)) {
+                    return false;
+                }
+
                 if (!$user->block) {
                     $test->unblocked[] = (int) $user->id;
                 }
+
+                return true;
             };
 
             return $user;
@@ -283,6 +292,31 @@ class RemoveExpiredBansTest extends IntegrationTestCase implements DBTestInterfa
         $this->run42();
 
         $this->assertSame([42], $this->unblocked);
+        $this->assertSame([1, 2], $this->state()['handled']);
+    }
+
+    /**
+     * Joomla refuses the save of an account (its table, a user plugin) with false: the ban is not marked as handled, so the next run
+     * tries again. It was marked, and the account stayed blocked for good. The other bans are lifted all the same.
+     */
+    public function testABanWhoseAccountCannotBeUnblockedIsTriedAgain(): void
+    {
+        $this->insertRow('#__users', ['id' => 43, 'name' => 'Other', 'username' => 'other', 'params' => '', 'block' => 1, 'registerDate' => '2020-01-01 00:00:00']);
+        $this->ban(1, '2021-01-01 00:00:00');
+        $this->insertRow('#__kunena_users_banned', [
+            'id' => 2, 'userid' => 43, 'blocked' => 1, 'expiration' => '2021-01-01 00:00:00', 'created_by' => 1, 'created_time' => '2020-01-01 00:00:00',
+        ]);
+        $this->refused = [42];
+
+        $this->run42();
+
+        $this->assertSame([43], $this->unblocked);
+        $this->assertSame([2], $this->state()['handled']);
+
+        $this->refused = [];
+        $this->run42();
+
+        $this->assertSame([43, 42], $this->unblocked);
         $this->assertSame([1, 2], $this->state()['handled']);
     }
 

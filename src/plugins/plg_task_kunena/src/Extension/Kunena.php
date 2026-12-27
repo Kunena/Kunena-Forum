@@ -155,6 +155,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
             $db->setQuery($query);
             $expiredBans      = $db->loadObjectList();
             $countExpiredbans = \count($expiredBans ?? []);
+            $refused          = 0;
 
             foreach ($expiredBans as $ban) {
                 // A user who is banned again (a newer ban which has not ended) stays blocked and banned: only the old ban is
@@ -179,7 +180,22 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
                     // a registration which waits for its activation) stays blocked.
                     if ($user && $user->block && KunenaBan::forumBlocked($ban->params ?? null)) {
                         $user->block = 0;
-                        $user->save();
+
+                        // Joomla tells a refused save by false (the check of its table, a user plugin). The ban is not marked as
+                        // handled then, so the next run tries again: it was marked, and the account stayed blocked for good.
+                        if (!$user->save()) {
+                            KunenaFactory::loadLanguage('com_kunena.libraries', 'admin');
+                            $this->logTask(
+                                Text::sprintf(
+                                    'PLG_TASK_KUNENA_REMOVE_EXPIRED_BANS_ERROR',
+                                    Text::_('COM_KUNENA_LIB_USER_BAN_ERROR_UNBLOCK_ACCOUNT') . ' (ID ' . (int) $ban->userid . ')'
+                                ),
+                                'warning'
+                            );
+                            $refused++;
+
+                            continue;
+                        }
                     }
 
                     // Update Kunena user profile
@@ -209,7 +225,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
                 )->execute();
             }
 
-            $this->logTask(Text::sprintf('PLG_TASK_KUNENA_REMOVE_EXPIRED_BANS_SUCCESS', $countExpiredbans));
+            $this->logTask(Text::sprintf('PLG_TASK_KUNENA_REMOVE_EXPIRED_BANS_SUCCESS', $countExpiredbans - $refused));
         } catch (Exception $e) {
             $this->logTask(Text::sprintf('PLG_TASK_KUNENA_REMOVE_EXPIRED_BANS_ERROR', $e->getMessage()));
 

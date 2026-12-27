@@ -18,6 +18,7 @@ namespace Kunena\Forum\Administrator\Model;
 use Exception;
 use Joomla\CMS\Date\Date;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Factory\MVCFactoryInterface;
 use Joomla\CMS\MVC\Model\ListModel;
 use Joomla\Database\QueryInterface;
@@ -261,6 +262,7 @@ class TrashsModel extends ListModel
         $topics     = KunenaTopicHelper::getTopics($cid, 'none');
         $topicIds   = [];
         $categories = [];
+        $success    = \true;
 
         foreach ($topics as $topic) {
             // Only a topic of the trash is deleted for good: the ids come from the request, and any live topic went.
@@ -271,12 +273,14 @@ class TrashsModel extends ListModel
             $topicIds[]                      = $topic->id;
             $categories[$topic->category_id] = $topic->category_id;
 
+            // One which cannot be deleted does not stop the others, and what was deleted is counted below.
             try {
-                $topic->delete();
+                if (!$topic->delete()) {
+                    throw new Exception(Text::_('JERROR_AN_ERROR_HAS_OCCURRED'));
+                }
             } catch (Exception $e) {
                 $app->enqueueMessage($e->getMessage(), 'error');
-
-                return \false;
+                $success = \false;
             }
         }
 
@@ -285,7 +289,7 @@ class TrashsModel extends ListModel
             KunenaCategoryHelper::recountBatch(array_values($categories));
         }
 
-        return \true;
+        return $success;
     }
 
     /**
@@ -303,6 +307,7 @@ class TrashsModel extends ListModel
         $messages   = KunenaMessageHelper::getMessages($cid, 'none');
         $date       = (new Date('now - ' . $age . ' days'))->toUnix();
         $processed  = \false;
+        $success    = \true;
         $topicIds   = [];
         $categories = [];
 
@@ -313,12 +318,15 @@ class TrashsModel extends ListModel
             }
 
             if ($message->deleted_time < $date || $age === 0) {
+                // One which cannot be deleted does not stop the others (the purge task takes the oldest first: it never came past that
+                // one), and what was deleted is counted below.
                 try {
-                    $message->delete();
+                    if (!$message->delete()) {
+                        throw new Exception(Text::_('JERROR_AN_ERROR_HAS_OCCURRED'));
+                    }
                 } catch (Exception $e) {
                     $app->enqueueMessage($e->getMessage(), 'error');
-
-                    return \false;
+                    $success = \false;
                 }
 
                 $processed = \true;
@@ -338,6 +346,6 @@ class TrashsModel extends ListModel
             KunenaCategoryHelper::recountBatch(array_values($categories));
         }
 
-        return \true;
+        return $success;
     }
 }

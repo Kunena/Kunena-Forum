@@ -29,9 +29,10 @@ class TrashsPurgeOnlyTrashTest extends UnitTestCase
             $this->assertSame(1, preg_match('/public function ' . $method . '\(.*?\n    \}\n/s', $source, $m), $method);
 
             $check  = strpos($m[0], "if ((int) {$item}->hold < KunenaForum::DELETED) {");
-            $delete = strpos($m[0], "{$item}->delete();");
+            $delete = strpos($m[0], "{$item}->delete()");
 
             $this->assertNotFalse($check, $method);
+            $this->assertNotFalse($delete, $method);
             $this->assertLessThan($delete, $check, $method);
         }
     }

@@ -36,15 +36,19 @@ if ($this->poll->polltimetolive != '1000-01-01 00:00:00') {
     }
 }
 ?>
-    <div class="float-end btn btn-outline-primary border btn-small" data-bs-toggle="collapse"
-         data-bs-target="#poll-vote">
+    <button class="btn btn-outline-primary border float-end" type="button" data-bs-toggle="collapse"
+            data-bs-target="#poll-vote"
+            aria-label="<?php echo $this->escape(Text::sprintf('COM_KUNENA_TOGGLE_NAMED', $this->poll->title)); ?>"
+            aria-expanded="true"
+            aria-controls="poll-vote">
         &times;
-    </div>
+    </button>
     <h2>
         <?php echo Text::_('COM_KUNENA_POLL_NAME') . ' ' . KunenaParser::parseText($this->poll->title) . $polllifespan; ?>
     </h2>
 
-    <div class="" id="poll-vote">
+    <?php // The classes of an open box: without them the first click on the button opened it again, and only the second one closed it. ?>
+    <div class="collapse show" id="poll-vote">
         <form action="<?php echo KunenaRoute::_('index.php?option=com_kunena&view=topic'); ?>" method="post">
             <input type="hidden" name="task" value="vote"/>
             <input type="hidden" name="catid" value="<?php echo $this->topic->category_id; ?>"/>

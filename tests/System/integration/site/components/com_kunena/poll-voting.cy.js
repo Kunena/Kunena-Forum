@@ -103,6 +103,23 @@ describe('Kunena polls: the votes', () => {
     cy.get('#poll-results').should('be.visible');
   });
 
+  it('closes the poll with one click on its button, and opens it with the next one', () => {
+    const toggles = (box) => {
+      cy.get(box).should('be.visible');
+      cy.get(`[data-bs-target="${box}"]`).click();
+      cy.get(box).should('not.be.visible');
+      cy.get(`[data-bs-target="${box}"]`).click();
+      cy.get(box).should('be.visible');
+    };
+
+    // A guest has the results, a user the form.
+    cy.visit(`${base}&view=topic&catid=3&id=${ids.open.topic}`);
+    toggles('#poll-results');
+    cy.doFrontendLogin(user.name, user.password, false);
+    cy.visit(`${base}&view=topic&catid=3&id=${ids.open.topic}`);
+    toggles('#poll-vote');
+  });
+
   it('does not count the vote of a guest', () => {
     vote(ids.open, ids.open.first);
     totalVotes(ids.open.poll).should('eq', 0);

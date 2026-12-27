@@ -42,7 +42,8 @@ if ($this->show_title && $this->poll->polltimetolive != '1000-01-01 00:00:00') {
     ?>
     <button class="btn btn-outline-primary border float-end" type="button" data-bs-toggle="collapse"
             data-bs-target="#poll-results"
-            aria-expanded="false"
+            aria-label="<?php echo $this->escape(Text::sprintf('COM_KUNENA_TOGGLE_NAMED', $this->poll->title)); ?>"
+            aria-expanded="true"
             aria-controls="poll-results">
         &times;
     </button>
@@ -51,7 +52,8 @@ if ($this->show_title && $this->poll->polltimetolive != '1000-01-01 00:00:00') {
     </h2>
 <?php endif; ?>
 
-<div class="" id="poll-results" <?php echo $this->show_title ? '' : 'hidden'; ?>>
+<?php // The classes of an open box: without them the first click on the button opened it again, and only the second one closed it. ?>
+<div class="collapse show" id="poll-results" <?php echo $this->show_title ? '' : 'hidden'; ?>>
     <table class="table table-striped table-bordered table-condensed">
 
         <?php

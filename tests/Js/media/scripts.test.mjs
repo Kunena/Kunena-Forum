@@ -146,6 +146,13 @@ test('localstorage: a closed section and a closed note stay closed, the search k
 	assert.equal(again.byId('note').classList.contains('d-none'), true);
 });
 
+test('localstorage: a closed poll does not close the polls of the other topics', () => {
+	const page = openPage('<button data-bs-toggle="collapse" data-bs-target="#poll-results"></button><div id="poll-results" class="collapse show"></div>').run(js('localstorage')).loaded();
+
+	page.fire(page.byId('poll-results'), 'hidden.bs.collapse');
+	assert.deepEqual(page.localStorage.values(), {});
+});
+
 test('localstorage: the button and the address clear what is of Kunena only', () => {
 	const stored = { 'kunena-a': '1', 'kunena-b': '2', other: '3' };
 	const button = openPage(COLLAPSE, { stored }).run(js('localstorage')).loaded();

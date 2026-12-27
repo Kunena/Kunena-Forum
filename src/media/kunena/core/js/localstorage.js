@@ -43,7 +43,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const collapseToggles = document.querySelectorAll(
         '[data-bs-toggle="collapse"]'
     );
-    const ignoredCollapseIds = new Set(["search", "searchoptions"]);
+    // Not the box of a poll either: its id is the same in every topic, one closed poll would close them all.
+    const ignoredCollapseIds = new Set(["search", "searchoptions", "poll-results", "poll-vote"]);
 
     collapseToggles.forEach((toggle) => {
         const targetId = toggle.getAttribute("data-bs-target");

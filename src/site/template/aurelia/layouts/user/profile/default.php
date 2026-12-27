@@ -35,6 +35,11 @@ if ($this->config->showKarma) {
 $rankImage    = $show ? $user->getRank($this->category_id, 'image') : null;
 $rankTitle    = $show ? $user->getRank($this->category_id, 'title') : null;
 $personalText = $user->getPersonalText();
+
+// The points and medals of the activity integration (Community Builder...), as in the profile: nothing set them here any more.
+$activity = $show && $user->exists() ? KunenaFactory::getActivityIntegration() : null;
+$points   = $activity?->getUserPoints((int) $user->userid);
+$medals   = $activity?->getUserMedals((int) $user->userid);
 ?>
 <ul class="unstyled center profilebox">
     <li>
@@ -136,17 +141,17 @@ if ($user->userid > 1) :
                     </li>
                 <?php endif; ?>
 
-                <?php if ($show && !empty($points)) :
+                <?php if (!empty($points)) :
                     ?>
                     <li>
-                        <?php echo Text::_('COM_KUNENA_AUP_POINTS') . ' ' . $this->points; ?>
+                        <?php echo Text::_('COM_KUNENA_AUP_POINTS') . ' ' . $points; ?>
                     </li>
                 <?php endif; ?>
 
-                <?php if ($show && !empty($medals)) :
+                <?php if (!empty($medals)) :
                     ?>
                     <li>
-                        <?php echo implode(' ', $this->medals); ?>
+                        <?php echo implode(' ', $medals); ?>
                     </li>
                 <?php endif; ?>
 

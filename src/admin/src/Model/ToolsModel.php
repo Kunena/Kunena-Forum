@@ -720,10 +720,12 @@ class ToolsModel extends AdminModel
 
             foreach ($params as $key => $value) {
                 // The report is posted on the forum of the support: no keys, secrets or passwords of the services (also of the
-                // options which come later, by the end of their name).
+                // options which come later, by the end of their name), and nothing which names the site: its own domains, the name of the
+                // sender of its e-mails, the address of its feed and the one of its own geocoder.
                 if (
                     !\is_array($value) && $key != 'id' && $key != 'boardTitle' && $key != 'email' && $key != 'offlineMessage'
-                    && $key != 'emailVisibleAddress' && $key != 'stopForumSpamKey' && $key != 'ebayAffiliateId'
+                    && $key != 'emailVisibleAddress' && $key != 'emailSenderName' && $key != 'ownDomains' && $key != 'geocoderUrl'
+                    && $key != 'rssFeedBurnerUrl' && $key != 'stopForumSpamKey' && $key != 'ebayAffiliateId'
                     && $key != 'ebayApiKey' && $key != 'ebayCertId' && $key != 'blueskyappHandleOfApp' && $key != 'blueskyappPasswordOfApp'
                     && $key != 'XConsumerKey' && $key != 'XConsumerSecret'
                     && $key != 'googleMapApiKey'

@@ -199,4 +199,16 @@ class InboxPollTest extends IntegrationTestCase implements DBTestInterface
         $this->assertFalse(InboxToast::attach(10, new Registry(['toast' => 1])));
         $this->assertFalse(InboxToast::attach(10, new Registry(['toast' => 0])));
     }
+
+    /**
+     * The newest id is asked before the entries: an entry which arrived between the two questions was not in the answer, but the page went on
+     * from its id, so its notice never came. (The task ends the request: its code is read.)
+     */
+    public function testTheNewestIdIsReadBeforeTheEntries(): void
+    {
+        $code = (string) file_get_contents(\dirname(__DIR__, 5) . '/src/plugins/plg_kunena_inbox/src/Extension/Inbox.php');
+        $poll = substr($code, (int) strpos($code, "case 'poll':"), 2000);
+
+        $this->assertLessThan(strpos($poll, 'InboxHelper::newSince('), strpos($poll, 'InboxHelper::latestId('));
+    }
 }

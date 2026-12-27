@@ -776,6 +776,31 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
     }
 
     /**
+     * With "E-mail First Update", the digest of a subscriber had only the first new post when somebody else got an e-mail of it.
+     */
+    public function testASubscriberWithADigestIsNotMarkedAsTold(): void
+    {
+        $this->seed('A reply');
+        $this->subscribers([44, self::MENTIONED]);
+        $this->option('digestEmails', 1);
+        $this->getDBDriver()->setQuery('UPDATE #__users SET params = ' . $this->getDBDriver()->quote(json_encode([KunenaDigest::PARAM => KunenaDigest::WEEKLY])) . ' WHERE id = ' . self::MENTIONED)->execute();
+        $available = $this->replace(KunenaDigest::class, 'available', true);
+
+        foreach ([44, self::MENTIONED] as $userid) {
+            $this->insertRow('#__kunena_user_topics', ['user_id' => $userid, 'topic_id' => self::TOPIC, 'category_id' => self::CATEGORY, 'subscribed' => 1]);
+        }
+
+        try {
+            KunenaMessageHelper::get(self::REPLY)->processNotification();
+        } finally {
+            $this->replace(KunenaDigest::class, 'available', $available);
+        }
+
+        $rows = array_column($this->fetchAll('SELECT user_id, subscribed FROM #__kunena_user_topics WHERE topic_id = ' . self::TOPIC), 'subscribed', 'user_id');
+        $this->assertSame([2, 1], [(int) $rows[44], (int) $rows[self::MENTIONED]]);
+    }
+
+    /**
      * The subscriber read the topic after the post, before the task sent the e-mail of it: he waits for the next reply again. The task
      * marked him as told once more, and he got no e-mail of the next replies. An e-mail which is sent at once marks him.
      */

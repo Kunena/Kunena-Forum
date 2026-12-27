@@ -842,6 +842,10 @@ trait MessageNotificationTrait
             [$emailToList, $digestUsers] = KunenaDigest::split($emailToList, KunenaDigest::frequencies(array_column($emailToList, 'id')));
 
             if ($digestUsers) {
+                // "E-mail First Update" is about the e-mails: a digest has all the new posts. It had only the first one when another
+                // subscriber got an e-mail of it (all of them when nobody did).
+                $sentusers = array_values(array_diff(array_map('intval', (array) $sentusers), $digestUsers));
+
                 try {
                     KunenaDigest::collect((int) $this->id, $digestUsers, (int) $this->time);
                 } catch (ExecutionFailureException $e) {

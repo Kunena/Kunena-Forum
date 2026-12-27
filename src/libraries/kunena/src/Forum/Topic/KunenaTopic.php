@@ -1849,7 +1849,7 @@ class KunenaTopic extends KunenaDatabaseObject
         $this->locked      = (int) $value;
         $this->lock_reason = $this->locked ? $reason : '';
 
-        return $this->save();
+        return $this->saveChange();
     }
 
     /**
@@ -2786,7 +2786,7 @@ class KunenaTopic extends KunenaDatabaseObject
     {
         $this->ordering = (int) $value;
 
-        return $this->save();
+        return $this->saveChange();
     }
 
     /**
@@ -2953,6 +2953,28 @@ class KunenaTopic extends KunenaDatabaseObject
     }
 
     /**
+     * Save what a moderator or the author changed in the topic itself (the lock, the status...): a save writes all columns, so it also took
+     * the count and the last post back to the ones from before a reply which was posted meanwhile.
+     *
+     * @return  boolean
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    public function saveChange(): bool
+    {
+        if (!$this->exists()) {
+            return $this->save();
+        }
+
+        return KunenaMessageLock::run($this->_db, 'topic.' . (int) $this->id, function (): bool {
+            $this->refreshCounts();
+
+            return $this->save();
+        }, false);
+    }
+
+    /**
      * The columns which a moderator changes while somebody writes a reply.
      *
      * @return  array
@@ -2968,14 +2990,14 @@ class KunenaTopic extends KunenaDatabaseObject
      * Read what another request saved since this topic was loaded: the save writes all columns, so it also undid the lock or the move
      * which a moderator made while the reply was being sent. What this request changed itself stays.
      *
-     * @param   KunenaMessage  $message  The message which changes the counts.
+     * @param   KunenaMessage|null  $message  The message which changes the counts.
      *
      * @return  void
      *
      * @throws  Exception
      * @since   Kunena 8.0
      */
-    private function refreshCounts(KunenaMessage $message): void
+    private function refreshCounts(?KunenaMessage $message = null): void
     {
         if ($this->moved_id || (int) $this->posts !== (int) $this->_posts || (int) $this->hold !== (int) $this->_hold) {
             return;
@@ -3013,7 +3035,7 @@ class KunenaTopic extends KunenaDatabaseObject
         }
 
         // The reply follows its topic into the other category.
-        if ($message->exists() && (int) $message->thread === (int) $this->id && (int) $message->catid !== (int) $this->category_id) {
+        if ($message?->exists() && (int) $message->thread === (int) $this->id && (int) $message->catid !== (int) $this->category_id) {
             $message->catid = (int) $this->category_id;
             $query          = $this->_db->createQuery()
                 ->update($this->_db->quoteName('#__kunena_messages'))

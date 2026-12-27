@@ -445,7 +445,7 @@ class TopicsController extends KunenaController
             try {
                 $topic->tryAuthorise('status');
                 $topic->icon_id = $iconId;
-                $topic->save();
+                $topic->saveChange();
                 $count++;
 
                 if ($this->config->logModeration) {

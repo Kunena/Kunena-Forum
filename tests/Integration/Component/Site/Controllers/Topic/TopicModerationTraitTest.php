@@ -623,4 +623,21 @@ class TopicModerationTraitTest extends ControllerTestCase
             $this->assertSame(['locked' => 0, 'ordering' => 0], $values(9), $task);
         }
     }
+
+    /**
+     * A reply which is posted while a moderator locks the topic: the save of the lock wrote the count and the last post from before it.
+     */
+    public function testTheLockKeepsAReplyOfTheMeantime(): void
+    {
+        foreach (['lock' => 'locked', 'sticky' => 'ordering'] as $change => $column) {
+            $this->replace(KunenaTopicHelper::class, '_instances', []);
+            $topic = KunenaTopicHelper::get(self::OTHER_TOPIC);
+            $this->getDBDriver()->setQuery('UPDATE #__kunena_topics SET posts = posts + 1, last_post_id = last_post_id + 10 WHERE id = ' . self::OTHER_TOPIC)->execute();
+            $select = "SELECT posts, last_post_id, $column AS changed FROM #__kunena_topics WHERE id = " . self::OTHER_TOPIC;
+            $row    = $this->fetchAll($select)[0];
+
+            $this->assertTrue($topic->$change(1));
+            $this->assertEquals(['changed' => 1] + $row, $this->fetchAll($select)[0], $change);
+        }
+    }
 }

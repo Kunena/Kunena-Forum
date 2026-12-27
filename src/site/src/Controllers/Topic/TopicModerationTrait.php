@@ -298,7 +298,7 @@ trait TopicModerationTrait
         }
 
         try {
-            $topic->save();
+            $topic->saveChange();
         } catch (Exception $e) {
             $this->app->enqueueMessage($e->getMessage(), 'error');
             $this->setRedirectBack();
@@ -379,7 +379,7 @@ trait TopicModerationTrait
         $accepted   = KunenaTopicAnswer::toggle($topic, $message, $solvedIcon);
 
         try {
-            $topic->save();
+            $topic->saveChange();
         } catch (Exception $e) {
             $this->app->enqueueMessage($e->getMessage(), 'error');
             $this->setRedirectBack();

@@ -275,10 +275,10 @@ class KunenaTopicManager
                     }
 
                     $topic->locked = $action === 'lock' ? 1 : 0;
-                    $ok            = $topic->save();
+                    $ok            = $topic->saveChange();
                 } elseif ($action === 'stick' || $action === 'unstick') {
                     $topic->ordering = $action === 'stick' ? 1 : 0;
-                    $ok              = $topic->save();
+                    $ok              = $topic->saveChange();
                 } elseif ($action === 'move') {
                     $ok = (int) $topic->category_id === (int) $category->id || (bool) $topic->move($category);
                 } elseif ($action === 'trash') {

@@ -228,7 +228,7 @@ class KunenaTopicEditor
         $topic->ordering = !empty($fields['sticky']) ? 1 : 0;
 
         try {
-            $result['topic'] = (bool) $topic->save();
+            $result['topic'] = (bool) $topic->saveChange();
         } catch (Throwable) {
             $result['topic'] = false;
         }

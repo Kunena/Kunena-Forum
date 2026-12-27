@@ -521,6 +521,7 @@ trait TopicAttachmentsTrait
                 'size'       => $this->input->getInt('size'),
                 'mime'       => $this->input->getString('mime'),
                 'hash'       => $this->input->getString('hash'),
+                'upload'     => $this->input->getCmd('upload', ''),
                 'chunkStart' => $this->input->getInt('chunkStart', 0),
                 'chunkEnd'   => $this->input->getInt('chunkEnd', 0),
                 'image_type' => 'attachment',

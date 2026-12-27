@@ -75,6 +75,14 @@ class KunenaUpload
     protected mixed $filename = null;
 
     /**
+     * What tells this upload from another one of the same name at the same moment (sent by the uploader of the page), empty without it.
+     *
+     * @var     string
+     * @since   Kunena 8.0
+     */
+    protected string $uploadId = '';
+
+    /**
      * Add file extensions to allowed list.
      *
      * @param   array  $extensions  List of file extensions, supported values are like: zip, .zip, tar.gz, .tar.gz.
@@ -168,6 +176,7 @@ class KunenaUpload
         try {
             // Set filename for future queries.
             $this->filename = $options['filename'];
+            $this->uploadId = (string) ($options['upload'] ?? '');
 
             $folder = $this->getFolder();
 
@@ -714,6 +723,12 @@ class KunenaUpload
 
         foreach ([(string) $name, (string) (int) $user->id, (string) $session->getToken(), (string) $ext] as $value) {
             $parts[] = \strlen($value) . ':' . $value;
+        }
+
+        // Two pictures from the clipboard are both image.png: sent at once they were written into one file, and one of them was lost or both
+        // were the same picture.
+        if ($this->uploadId !== '') {
+            $parts[] = \strlen($this->uploadId) . ':' . $this->uploadId;
         }
 
         // With the owner in front of it, so that the unfinished uploads of one user can be counted (see unfinished()).

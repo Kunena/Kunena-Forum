@@ -93,6 +93,20 @@ test('every file is sent alone, with its fields, and its answer comes with its i
 	assert.deepEqual(called(page, 'done').map(([answer, item]) => [{ ...answer }, item]), [[{ success: true }, 'b.txt']]);
 });
 
+test('two files of one name are two uploads', async () => {
+	const page = attached();
+
+	page.byId('f').files = [page.file('image.png'), page.file('image.png')];
+	page.fire(page.byId('f'), 'change');
+	await settle();
+
+	const ids = page.sent.map((request) => request.fields.upload);
+
+	assert.equal(ids.length, 2);
+	assert.match(String(ids[0]), /^[0-9a-z]{8,}$/);
+	assert.notEqual(ids[0], ids[1]);
+});
+
 test('an error of Kunena is an answer, an error page or a lost connection is a failure', async () => {
 	const page = attached();
 

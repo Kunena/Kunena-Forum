@@ -182,6 +182,8 @@
 			const params = call('params', file) || {};
 
 			Object.keys(params).forEach((name) => data.append(name, params[name]));
+			// Files of the same name which are sent at once (pictures from the clipboard are all image.png) are told apart by it.
+			data.append('upload', Date.now().toString(36) + Math.random().toString(36).slice(2));
 			data.append(field, file, file.name);
 			sizes.set(file, { loaded: 0, total: file.size });
 

@@ -145,6 +145,26 @@ class KunenaUploadTest extends UnitTestCase
         $this->assertSame($this->protectedName('file.png'), $this->protectedName('file.png'));
     }
 
+    /**
+     * Two pictures from the clipboard (both image.png) which are sent at once: they were written into one temporary file.
+     */
+    public function testTwoUploadsOfOneNameHaveTheirOwnFiles(): void
+    {
+        $this->application(self::SECRET, 42, self::TOKEN);
+        $this->assertTrue(property_exists(KunenaUpload::class, 'uploadId'), 'the name knows the upload');
+
+        $name = static function (string $id): string {
+            $upload = self::bare(KunenaUpload::class, ['uploadId' => $id]);
+            $upload->addExtensions(['png']);
+
+            return $upload->getProtectedFilename('image.png');
+        };
+
+        $this->assertNotSame($name('a1'), $name('b2'));
+        $this->assertSame($name('a1'), $name('a1'), 'the parts of one upload meet in one file');
+        $this->assertSame($this->protectedName('image.png'), $name(''), 'without an id as before');
+    }
+
     public function testProtectedFilenameChangesWithEachInput(): void
     {
         $name = $this->protectedName('file.png');

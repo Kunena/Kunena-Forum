@@ -218,8 +218,8 @@ class TableKunenaMessages extends KunenaTable
 
         $this->message = trim((string) $this->message);
 
-        // The text "0" is a text.
-        if ($this->message === '') {
+        // The text "0" is a text. A post which has none in the database (its only picture was deleted) can still be deleted, moved or approved.
+        if ($this->message === '' && !($this->_exists && $this->getSavedLength() === 0)) {
             throw new UnexpectedValueException(Text::_('COM_KUNENA_LIB_TABLE_MESSAGES_ERROR_NO_MESSAGE'));
         }
 

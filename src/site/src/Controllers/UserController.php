@@ -2156,8 +2156,13 @@ class UserController extends KunenaController
                     $message->message = $message_text;
                 }
 
-                if ($message->save()) {
-                    $number++;
+                // One which is refused does not stop the other ones.
+                try {
+                    if ($message->save()) {
+                        $number++;
+                    }
+                } catch (Exception $e) {
+                    $this->app->enqueueMessage($e->getMessage(), 'error');
                 }
             }
 

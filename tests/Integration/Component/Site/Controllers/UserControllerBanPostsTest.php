@@ -22,7 +22,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
 use ReflectionProperty;
 
 /**
- * The box "delete the posts" of a ban on the site: a post which cannot be saved (an imported one without a text) is named, and the
+ * The box "delete the posts" of a ban on the site: a post which cannot be saved (an imported one without a subject) is named, and the
  * other ones are deleted. The ban stopped at it with an error page, and the rest of the posts of the spammer stayed in the forum.
  */
 class UserControllerBanPostsTest extends ControllerTestCase
@@ -48,10 +48,10 @@ class UserControllerBanPostsTest extends ControllerTestCase
         $this->user(self::SPAMMER);
         $this->insertRow('#__kunena_user_categories', ['user_id' => self::ADMIN, 'category_id' => 0, 'role' => 2, 'params' => '']);
 
-        foreach ([1 => '', 2 => 'Spam'] as $id => $text) {
+        foreach ([1 => '', 2 => 'T'] as $id => $subject) {
             $this->insertRow('#__kunena_topics', ['id' => $id, 'category_id' => self::CATEGORY, 'subject' => 'T', 'posts' => 1, 'first_post_id' => $id, 'first_post_time' => 1000, 'first_post_userid' => self::SPAMMER, 'last_post_id' => $id, 'last_post_time' => 1000, 'last_post_userid' => self::SPAMMER, 'language' => '*']);
-            $this->insertRow('#__kunena_messages', ['id' => $id, 'thread' => $id, 'catid' => self::CATEGORY, 'userid' => self::SPAMMER, 'name' => 'N', 'subject' => 'T', 'time' => 1000, 'ip' => '']);
-            $this->insertRow('#__kunena_messages_text', ['mesid' => $id, 'message' => $text]);
+            $this->insertRow('#__kunena_messages', ['id' => $id, 'thread' => $id, 'catid' => self::CATEGORY, 'userid' => self::SPAMMER, 'name' => 'N', 'subject' => $subject, 'time' => 1000, 'ip' => '']);
+            $this->insertRow('#__kunena_messages_text', ['mesid' => $id, 'message' => 'Spam']);
         }
     }
 
@@ -60,8 +60,19 @@ class UserControllerBanPostsTest extends ControllerTestCase
         $this->runTask('ban', self::ADMIN, ['userid' => self::SPAMMER, 'bandelposts' => '1'], 'post', 'site');
 
         $this->assertSame([1 => 0, 2 => 2], $this->column('#__kunena_messages', 'hold'), json_encode($this->messages));
-        $this->assertContains(['COM_KUNENA_LIB_TABLE_MESSAGES_ERROR_NO_MESSAGE', 'error'], $this->messages);
+        $this->assertContains(['COM_KUNENA_LIB_TABLE_MESSAGES_ERROR_NO_SUBJECT', 'error'], $this->messages);
         $this->assertNotContains('COM_KUNENA_MODERATE_DELETED_BAD_MESSAGES', array_column($this->messages, 0));
+    }
+
+    /**
+     * A post without a text: the forum makes one itself when the only picture of a post is deleted. Nobody could delete it any more.
+     */
+    public function testAPostWithoutATextIsDeleted(): void
+    {
+        $this->getDBDriver()->setQuery("UPDATE #__kunena_messages_text SET message = '' WHERE mesid = 2")->execute();
+        $this->runTask('ban', self::ADMIN, ['userid' => self::SPAMMER, 'bandelposts' => '1'], 'post', 'site');
+
+        $this->assertSame(2, $this->column('#__kunena_messages', 'hold')[2], json_encode($this->messages));
     }
 
     /**

@@ -3267,11 +3267,10 @@ class KunenaTopic extends KunenaDatabaseObject
             }
 
             // Update post count from user
-            $user        = KunenaUserHelper::get($message->userid);
-            $user->posts += $postdelta;
+            $user = KunenaUserHelper::get($message->userid);
 
             try {
-                $user->save();
+                $user->addTo('posts', (int) $postdelta);
             } catch (Exception $e) {
                 throw new Exception($e->getMessage());
             }

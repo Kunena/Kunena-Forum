@@ -380,6 +380,14 @@ class KunenaUser
     protected mixed $_exists = false;
 
     /**
+     * The columns which other requests change too (a ban, a thank you), as they were loaded.
+     *
+     * @var     array
+     * @since   Kunena 8.0
+     */
+    protected array $_loaded = [];
+
+    /**
      * @var     DatabaseDriver|null
      * @since   Kunena 6.0
      */
@@ -688,6 +696,7 @@ class KunenaUser
 
         if ($exists !== null) {
             $this->_exists = $exists;
+            $this->_loaded = $exists ? $this->shared() : [];
         }
 
         return $return;
@@ -2089,10 +2098,65 @@ class KunenaUser
                 $this->displayAgeBirthdate = self::getDefaultBirthdateChoice();
             }
 
+            $this->_loaded = $this->_exists ? $this->shared() : [];
+
             return $this->_exists;
         }
 
         return false;
+    }
+
+    /**
+     * The values of the columns which other requests change too: a moderator, or the readers of the posts of the user.
+     *
+     * @return  array
+     *
+     * @since   Kunena 8.0
+     */
+    private function shared(): array
+    {
+        return ['banned' => $this->banned, 'posts' => $this->posts, 'karma' => $this->karma, 'thankyou' => $this->thankyou, 'moderator' => $this->moderator];
+    }
+
+    /**
+     * Add to a number of the user (posts, karma), to the one which is in the database now: of two changes at the same time one was lost.
+     *
+     * @param   string  $field  posts or karma.
+     * @param   int     $delta  What is added.
+     *
+     * @return  boolean
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    public function addTo(string $field, int $delta): bool
+    {
+        if (!\in_array($field, ['posts', 'karma'], true)) {
+            throw new InvalidArgumentException($field);
+        }
+
+        if (!$this->_exists) {
+            $this->$field = (int) $this->$field + $delta;
+
+            return $this->save();
+        }
+
+        $db    = Factory::getContainer()->get(DatabaseInterface::class);
+        $where = $db->quoteName('userid') . ' = ' . (int) $this->userid;
+        $db->setQuery(
+            $db->createQuery()
+                ->update($db->quoteName('#__kunena_users'))
+                ->set($db->quoteName($field) . ' = COALESCE(' . $db->quoteName($field) . ', 0) + (' . $delta . ')')
+                ->where($where)
+        )->execute();
+
+        $this->$field          = (int) $db->setQuery($db->createQuery()->select($db->quoteName($field))->from($db->quoteName('#__kunena_users'))->where($where))->loadResult();
+        $this->_loaded[$field] = $this->$field;
+
+        KunenaAccess::getInstance()->clearCache();
+        KunenaLayoutCache::clear();
+
+        return true;
     }
 
     /**
@@ -2303,6 +2367,16 @@ class KunenaUser
             $properties['displayAgeBirthdate'] = self::getDefaultBirthdateChoice();
         }
 
+        // What this request did not change stays as it is in the database (null: the column is left out). The ban which a moderator gave while
+        // the user sent a post was taken back by the save of his number of posts.
+        if ($this->_exists) {
+            foreach ($this->_loaded as $field => $value) {
+                if ($properties[$field] === $value) {
+                    $properties[$field] = null;
+                }
+            }
+        }
+
         $table->bind($properties);
         $table->exists($this->_exists);
 
@@ -2350,6 +2424,7 @@ class KunenaUser
         // the forum (KunenaDatabaseObject), else a new name stayed in them until their time ended.
         if ($result) {
             KunenaLayoutCache::clear();
+            $this->_loaded = $isnew ? [] : $this->shared();
         }
 
         // Set the id for the \Kunena\Forum\Libraries\User\KunenaUser object in case we created a new user.

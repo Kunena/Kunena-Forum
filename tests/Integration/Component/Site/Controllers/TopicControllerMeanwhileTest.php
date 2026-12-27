@@ -86,6 +86,20 @@ class TopicControllerMeanwhileTest extends ControllerTestCase
         $this->assertSame(3, (int) $this->column('#__kunena_categories', 'numPosts')[self::CATEGORY]);
     }
 
+    /**
+     * A ban, a thank you and another post of the author, while his reply is sent: the save of his number of posts took them back.
+     */
+    public function testWhatChangedForTheAuthorStays(): void
+    {
+        $this->sql('UPDATE #__kunena_users SET posts = 5, thankyou = 1, karma = 1 WHERE userid = ' . self::AUTHOR);
+        $this->replyWhile("UPDATE #__kunena_users SET banned = '9999-12-31 23:59:59', posts = 6, thankyou = 2, karma = 2 WHERE userid = " . self::AUTHOR);
+
+        $this->assertEquals(
+            ['banned' => '9999-12-31 23:59:59', 'posts' => 7, 'thankyou' => 2, 'karma' => 2],
+            $this->fetchAll('SELECT banned, posts, thankyou, karma FROM #__kunena_users WHERE userid = ' . self::AUTHOR)[0]
+        );
+    }
+
     public function testTheLockOfAModeratorStays(): void
     {
         $this->replyWhile('UPDATE #__kunena_topics SET locked = 1, ordering = 1 WHERE id = 1');

@@ -217,7 +217,8 @@ if ($this->config->enableForumJump && !$this->embedded && $this->topics) {
                         <?php echo KunenaIcons::arrowdown(); ?>
                     </a>
                 </th>
-                <th scope="col" class="d-none d-md-table-cell"><?php echo Text::_('COM_KUNENA_GEN_SUBJECT'); ?></th>
+                <?php // With the boxes also on a phone: without it the box which selects all stood above the subjects. ?>
+                <th scope="col"<?php echo empty($this->actions) ? ' class="d-none d-md-table-cell"' : ''; ?>><?php echo Text::_('COM_KUNENA_GEN_SUBJECT'); ?></th>
                 <th scope="col" class="d-none d-md-table-cell"><?php echo Text::_('COM_KUNENA_GEN_REPLIES'); ?>
                     / <?php echo Text::_('COM_KUNENA_GEN_HITS'); ?></th>
                 <th scope="col" class="d-none d-md-table-cell"><?php echo Text::_('COM_KUNENA_GEN_LAST_POST'); ?></th>

@@ -54,4 +54,20 @@ class ListColumnsTest extends UnitTestCase
         $this->assertMatchesRegularExpression('/<th scope="col" class="[^"]*d-none d-md-table-cell">\s*<a id="forumtop">/', $source);
         $this->assertMatchesRegularExpression('/<td class="[^"]*d-none d-md-table-cell">\s*<\?php echo \+\+\$i;/', $source);
     }
+
+    /**
+     * The box which selects all is shown on a phone, the heading of the subjects was not: the box stood above the subjects.
+     */
+    public function testAPhoneKeepsTheHeadingOfTheSubjectsWithTheBoxWhichSelectsAll(): void
+    {
+        foreach (['topic/list' => 'actions', 'message/list' => 'actions', 'category/item' => 'topicActions'] as $layout => $actions) {
+            $source = Files::read('src/site/template/aurelia/layouts/' . $layout . '/default.php');
+
+            $this->assertStringContainsString(
+                '<th scope="col"<?php echo empty($this->' . $actions . ') ? \' class="d-none d-md-table-cell"\' : \'\'; ?>><?php echo Text::_(\'COM_KUNENA_GEN_SUBJECT\')',
+                $source,
+                $layout
+            );
+        }
+    }
 }

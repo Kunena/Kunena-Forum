@@ -387,6 +387,80 @@ class KunenaTopicMoveUnpublishedTest extends IntegrationTestCase implements DBTe
     }
 
     /**
+     * A second published topic (8): its first post 20 and the reply 21.
+     */
+    private function secondTopic(): void
+    {
+        $this->insertRow('#__kunena_topics', [
+            'id' => 8, 'category_id' => self::CATEGORY, 'subject' => 'Second', 'hold' => 0, 'posts' => 2,
+            'first_post_id' => 20, 'first_post_time' => 3000, 'last_post_id' => 21, 'last_post_time' => 3100,
+        ]);
+        $this->insertRows('#__kunena_messages', [
+            ['id' => 20, 'parent' => 0, 'thread' => 8, 'catid' => self::CATEGORY, 'subject' => 'Second', 'time' => 3000, 'hold' => 0],
+            ['id' => 21, 'parent' => 20, 'thread' => 8, 'catid' => self::CATEGORY, 'subject' => 'Second', 'time' => 3100, 'hold' => 0],
+        ]);
+    }
+
+    /**
+     * The message which each message answers (0: it starts its topic).
+     */
+    private function parents(): array
+    {
+        $rows = $this->fetchAll('SELECT id, parent FROM #__kunena_messages ORDER BY id');
+
+        return array_combine(array_map('intval', array_column($rows, 'id')), array_map('intval', array_column($rows, 'parent')));
+    }
+
+    /**
+     * After a merge only the first post of the topic starts it: the first post of the merged topic answers it. It still answered nothing,
+     * so it was a new topic for the statistics of today, the popups, the moderation queue and the e-mails.
+     */
+    public function testTheFirstPostOfAMergedTopicIsAReplyOfTheTarget(): void
+    {
+        $this->secondTopic();
+
+        KunenaTopicHelper::get(8)->move(KunenaTopicHelper::get(self::TARGET));
+
+        $this->assertSame([1 => 0, 2 => 1, 10 => 0, 20 => 1, 21 => 20], $this->parents());
+    }
+
+    /**
+     * The merged topic is the older one: the former first post of the target answers it.
+     */
+    public function testTheFormerFirstPostOfTheTargetIsAReplyOfAnOlderMergedTopic(): void
+    {
+        $this->secondTopic();
+
+        KunenaTopicHelper::get(self::TARGET)->move(KunenaTopicHelper::get(8));
+
+        $this->assertSame([1 => 0, 2 => 1, 10 => 0, 20 => 1, 21 => 20], $this->parents());
+    }
+
+    /**
+     * A topic which waits for approval is merged: its approval is the one of a reply (the subscribers of the category got the e-mail of a
+     * new topic).
+     */
+    public function testTheMessageOfAMergedUnapprovedTopicIsAReply(): void
+    {
+        KunenaTopicHelper::get(self::UNAPPROVED)->move(KunenaTopicHelper::get(self::TARGET));
+
+        $this->assertSame([1 => 0, 2 => 1, 10 => 1], $this->parents());
+    }
+
+    /**
+     * A split: the reply 2 starts the new topic, and the reply 3, which answered it and stays, answers the first post of its topic. Both
+     * still answered a message of the other topic (Diagnostics listed them as posts with a wrong parent).
+     */
+    public function testTheFirstPostOfASplitAnswersNothing(): void
+    {
+        $this->insertRow('#__kunena_messages', ['id' => 3, 'parent' => 2, 'thread' => self::TARGET, 'catid' => self::CATEGORY, 'subject' => 'Target', 'time' => 1200, 'hold' => 0]);
+
+        KunenaTopicHelper::get(self::TARGET)->move(KunenaCategoryHelper::get(self::OTHER_CATEGORY), '2');
+
+        $this->assertSame([1 => 0, 2 => 0, 3 => 1, 10 => 0], $this->parents());
+    }
+
+    /**
      * The read marks: user, topic, category (and the message and the time).
      */
     private function readMarks(bool $all = false): array

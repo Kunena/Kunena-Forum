@@ -2330,11 +2330,57 @@ class KunenaTopic extends KunenaDatabaseObject
             $target->recount();
         }
 
+        // The first post of a topic answers nothing, every other one answers a message of its topic: the first post of a merged topic still
+        // answered nothing, so it was a new topic for the statistics of today, the popups, the moderation queue and the e-mails, and the
+        // messages of a split answered messages of the other topic.
+        if ($target !== $this) {
+            $this->repairParents($target);
+            $this->repairParents($this);
+        }
+
         // The activity streams keep a copy of the posts with the access of the category at that time: after a move into a closed
         // category, everybody could still read them there.
         KunenaFactory::getActivityIntegration()->onAfterMove($this, $categoryFrom, $target);
 
         return $target;
+    }
+
+    /**
+     * After a split or a merge: the first post of the topic answers nothing, and a message which answers nothing, or a message of
+     * another topic, answers the first post (as the repair of Diagnostics does).
+     *
+     * @param   KunenaTopic  $topic  The topic, with its first post after the move.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    private function repairParents(KunenaTopic $topic): void
+    {
+        $first = (int) $topic->first_post_id;
+
+        // A topic without messages (they are all in the other one).
+        if (!$first) {
+            return;
+        }
+
+        $query = $this->_db->createQuery()
+            ->update($this->_db->quoteName('#__kunena_messages', 'a'))
+            ->leftJoin($this->_db->quoteName('#__kunena_messages', 'p') . ' ON ' . $this->_db->quoteName('p.id') . ' = ' . $this->_db->quoteName('a.parent'))
+            ->set($this->_db->quoteName('a.parent') . ' = IF(' . $this->_db->quoteName('a.id') . ' = ' . $first . ', 0, ' . $first . ')')
+            ->where($this->_db->quoteName('a.thread') . ' = ' . (int) $topic->id)
+            ->where(
+                '(' . $this->_db->quoteName('a.id') . ' = ' . $first
+                . ' OR ' . $this->_db->quoteName('p.id') . ' IS NULL'
+                . ' OR ' . $this->_db->quoteName('p.thread') . ' <> ' . (int) $topic->id . ')'
+            );
+        $this->_db->setQuery($query);
+
+        try {
+            $this->_db->execute();
+        } catch (RuntimeException $e) {
+            Factory::getApplication()->enqueueMessage($e->getMessage(), 'error');
+        }
     }
 
     /**

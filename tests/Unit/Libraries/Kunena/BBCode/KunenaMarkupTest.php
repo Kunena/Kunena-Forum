@@ -284,4 +284,14 @@ class KunenaMarkupTest extends UnitTestCase
 
         $this->assertSame('[list][*][i]one[/i][*][b]two[/b][/list]', KunenaMarkup::toBBCode('[list][*]*one*[*]**two**[/list]', true, false));
     }
+
+    /**
+     * The text of [terminal] is shown as it is, as that of [code]: a comment of a shell became a heading, and the reader saw its tags.
+     */
+    public function testTheTextOfATerminalIsNotConverted(): void
+    {
+        $text = "[terminal]\n# apt update\necho \"<b>\" * 2 *\n[/terminal]";
+
+        $this->assertSame($text, KunenaMarkup::toBBCode($text, true, true));
+    }
 }

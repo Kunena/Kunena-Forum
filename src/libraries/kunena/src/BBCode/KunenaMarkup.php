@@ -210,7 +210,7 @@ final class KunenaMarkup
         $text = str_replace(["\x1A", "\x1B", "\r\n", "\r"], ['', '', "\n", "\n"], $text);
 
         // Code is never converted: existing BBCode code, and the code of Markdown and HTML.
-        $text = self::blocks($text, '~\[(code|noparse)\b~i', ']', '[/%s]', fn (string $block): string => $this->stash($block));
+        $text = self::blocks($text, '~\[(code|noparse|terminal)\b~i', ']', '[/%s]', fn (string $block): string => $this->stash($block));
 
         if ($markdown) {
             $text = $this->fencedCode($text);

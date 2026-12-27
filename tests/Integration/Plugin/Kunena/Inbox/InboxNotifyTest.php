@@ -113,7 +113,7 @@ class InboxNotifyTest extends LibraryTestCase
         $this->user(11);
         $this->user(12);
         $this->replace(KunenaAccess::class, 'instance', $this->createStub(KunenaAccess::class));
-        $this->insertRow('#__kunena_inbox_blocks', ['user_id' => 10, 'blocked_id' => 11]);
+        $this->getDBDriver()->setQuery('INSERT INTO #__kunena_inbox_blocks (user_id, blocked_id) VALUES (10, 11)')->execute();
 
         $inbox = new KunenaPrivateInbox(new Registry(['notifications' => 0, 'emailDefault' => 0]));
 

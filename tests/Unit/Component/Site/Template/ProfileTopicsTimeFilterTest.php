@@ -27,7 +27,7 @@ class ProfileTopicsTimeFilterTest extends UnitTestCase
             $source = Files::read('src/site/template/' . $template . '/layouts/topic/list/default.php');
 
             $this->assertMatchesRegularExpression('/\$view\s+= Factory::getApplication\(\)->getInput\(\)->getWord\(\'view\'\);/', $source, $template);
-            $this->assertStringContainsString('<?php if ($view != \'user\') : ?>', $source, $template);
+            $this->assertStringContainsString('<?php if ($view != \'user\' && isset($this->state)) : ?>', $source, $template);
         }
     }
 }

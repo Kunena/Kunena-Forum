@@ -257,6 +257,36 @@ class KunenaCategoryDeleteAttachmentsTest extends IntegrationTestCase implements
     }
 
     /**
+     * The messages of the subcategories of a deleted category which was not published are shown again: Smart Search is told of them.
+     */
+    public function testTheSubcategoriesOfADeletedHiddenCategoryAreIndexedAgain(): void
+    {
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_categories SET published = 0 WHERE id = ' . self::CATEGORY)->execute();
+        $this->insertRows('#__kunena_categories', [
+            ['id' => 4, 'parentid' => self::CATEGORY, 'name' => 'Below', 'alias' => '4-below', 'published' => 1],
+            ['id' => 5, 'parentid' => 4, 'name' => 'Deeper', 'alias' => '5-deeper', 'published' => 1],
+        ]);
+
+        foreach ([self::OTHER_CATEGORY, 4, 5] as $catid) {
+            $this->insertRow('#__kunena_messages', ['id' => 100 + $catid, 'parent' => 0, 'thread' => 50, 'catid' => $catid, 'subject' => 'Other', 'time' => 1000, 'hold' => 0]);
+            $this->insertRow('#__kunena_messages_text', ['mesid' => 100 + $catid, 'message' => 'Other']);
+        }
+
+        $told = [];
+        Factory::getContainer()->get(DispatcherInterface::class)->addListener('onKunenaAfterSave', static function ($event) use (&$told): void {
+            if ($event->getArgument(0) === 'com_kunena.message') {
+                $told[(int) $event->getArgument(1)->id] = (int) KunenaCategoryHelper::get(4)->parentid;
+            }
+        });
+
+        KunenaCategoryHelper::get(4);
+        $this->deleteCategory();
+
+        ksort($told);
+        $this->assertSame([104 => 0, 105 => 0], $told, 'the messages, with the new parent of their category');
+    }
+
+    /**
      * A deleted category takes the private messages of its posts with it. They stayed in the database, with their text, their
      * recipients and their links, shown nowhere.
      */

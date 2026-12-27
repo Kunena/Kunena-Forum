@@ -23,10 +23,12 @@ use Joomla\Database\Exception\ExecutionFailureException;
 use Joomla\Database\QueryInterface;
 use Kunena\Forum\Libraries\Error\KunenaError;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Forum\Topic\Rate\KunenaRateHelper;
 use Kunena\Forum\Libraries\Forum\Topic\User\KunenaTopicUserHelper;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
+use Throwable;
 
 /**
  * Class KunenaForumDiagnostics
@@ -1158,6 +1160,29 @@ abstract class KunenaDiagnostics
             ->leftJoin('#__kunena_messages_text AS mt ON a.id=mt.mesid')
             ->set('a.catid=t.category_id')
             ->where('t.category_id!=a.catid');
+    }
+
+    /**
+     * The messages get the category of their topic, and Smart Search is told: it kept the access of the old category for them.
+     *
+     * @return  boolean
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    protected static function repair_messageWrongCategory(): bool
+    {
+        $ids = self::ids('messageWrongCategory', 'a.id');
+
+        Factory::getContainer()->get('DatabaseDriver')->setQuery(self::fix_messageWrongCategory())->execute();
+
+        try {
+            KunenaMessageHelper::indexAgain($ids);
+        } catch (Throwable) {
+            // The messages are repaired: the index of the search can be made again in Smart Search.
+        }
+
+        return true;
     }
 
     /**

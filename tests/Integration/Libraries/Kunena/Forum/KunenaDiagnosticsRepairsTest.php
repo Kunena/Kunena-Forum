@@ -12,13 +12,21 @@
 
 namespace Kunena\Tests\Integration\Libraries\Kunena\Forum;
 
+use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
+use Joomla\Event\Dispatcher;
+use Joomla\Event\DispatcherInterface;
+use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Forum\KunenaDiagnostics;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
+use ReflectionClass;
+use ReflectionProperty;
 
 /**
  * The repairs of the diagnostics of the backend on the real tables:
@@ -98,6 +106,49 @@ class KunenaDiagnosticsRepairsTest extends IntegrationTestCase implements DBTest
         }
 
         $this->assertSame([50], array_map('intval', array_column(KunenaDiagnostics::getItems('topicsOwnersOrphaned'), 'id')));
+    }
+
+    /**
+     * A message gets the category of its topic, and Smart Search is told of it: it kept the access of the old category.
+     */
+    public function testAMessageInTheWrongCategoryIsRepairedAndIndexedAgain(): void
+    {
+        $dispatcher = new Dispatcher();
+        $told       = [];
+        $dispatcher->addListener('onKunenaAfterSave', static function ($event) use (&$told): void {
+            $told[] = (int) $event->getArgument(1)->id;
+        });
+        Factory::$container->share(DispatcherInterface::class, static fn () => $dispatcher);
+        $plugins = new ReflectionProperty(PluginHelper::class, 'plugins');
+        $before  = $plugins->getValue();
+        $plugins->setValue(null, []);
+        $saved       = Factory::$application;
+        $application = $this->createStub(CMSApplicationInterface::class);
+        $application->method('getDispatcher')->willReturn($dispatcher);
+        Factory::$application = $application;
+        // The message reads the configuration: a bare one.
+        $config      = new ReflectionProperty(KunenaConfig::class, 'instance');
+        $savedConfig = $config->getValue();
+        $config->setValue(null, (new ReflectionClass(KunenaConfig::class))->newInstanceWithoutConstructor());
+
+        $this->insertRow('#__kunena_topics', ['id' => 10, 'category_id' => 2, 'subject' => 'Topic']);
+        $this->insertRows('#__kunena_messages', [
+            ['id' => 11, 'parent' => 0, 'thread' => 10, 'catid' => 2, 'subject' => 'Right', 'time' => 1000],
+            ['id' => 12, 'parent' => 11, 'thread' => 10, 'catid' => 3, 'subject' => 'Wrong', 'time' => 1100],
+        ]);
+        $this->insertRows('#__kunena_messages_text', [['mesid' => 11, 'message' => 'Right'], ['mesid' => 12, 'message' => 'Wrong']]);
+
+        try {
+            $this->assertTrue(KunenaDiagnostics::fix('messageWrongCategory'));
+        } finally {
+            $plugins->setValue(null, $before);
+            Factory::$application = $saved;
+            $config->setValue(null, $savedConfig);
+            (new ReflectionProperty(KunenaMessageHelper::class, '_instances'))->setValue(null, []);
+        }
+
+        $this->assertSame([2, 2], array_map('intval', array_column($this->fetchAll('SELECT catid FROM #__kunena_messages ORDER BY id'), 'catid')));
+        $this->assertSame([12], $told);
     }
 
     public function testATopicWhosePollIsMissingForgetsThePollAndStays(): void

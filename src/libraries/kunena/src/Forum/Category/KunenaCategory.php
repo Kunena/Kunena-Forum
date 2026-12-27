@@ -40,6 +40,7 @@ use Kunena\Forum\Libraries\Forum\Category\User\KunenaCategoryUser;
 use Kunena\Forum\Libraries\Forum\Category\User\KunenaCategoryUserHelper;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageLock;
 use Kunena\Forum\Libraries\Forum\Message\Thankyou\KunenaMessageThankyouHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
@@ -54,6 +55,7 @@ use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\User\KunenaBan;
 use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
+use Throwable;
 
 /**
  * Class \Kunena\Forum\Libraries\Forum\Category\Category
@@ -1367,6 +1369,18 @@ class KunenaCategory extends KunenaDatabaseObject
         )->loadResult();
         $parentid = $parentid === null ? (int) $this->parentid : (int) $parentid;
 
+        // An unpublished category hides everything below it. Its subcategories are shown again when they get the parent of the deleted one.
+        $shown = [];
+
+        for ($below = (int) $this->published === 1 ? [] : [(int) $this->id]; $below; $shown = array_merge($shown, $below)) {
+            $below = array_diff(array_map('intval', (array) $db->setQuery(
+                $db->createQuery()
+                    ->select($db->quoteName('id'))
+                    ->from($db->quoteName('#__kunena_categories'))
+                    ->whereIn($db->quoteName('parentid'), $below)
+            )->loadColumn()), $shown, [(int) $this->id]);
+        }
+
         if (!parent::delete()) {
             return false;
         }
@@ -1567,6 +1581,24 @@ class KunenaCategory extends KunenaDatabaseObject
 
         $this->id = null;
         KunenaCategoryHelper::register($this);
+
+        // Smart Search did not have the messages of the subcategories which are shown again, until its whole index was made again.
+        if ($shown) {
+            foreach ($shown as $id) {
+                KunenaCategoryHelper::get($id, true);
+            }
+
+            try {
+                KunenaMessageHelper::indexAgain((array) $db->setQuery(
+                    $db->createQuery()
+                        ->select($db->quoteName('id'))
+                        ->from($db->quoteName('#__kunena_messages'))
+                        ->whereIn($db->quoteName('catid'), $shown)
+                )->loadColumn());
+            } catch (Throwable) {
+                // The category is deleted: the index of the search can be made again in Smart Search.
+            }
+        }
 
         return true;
     }

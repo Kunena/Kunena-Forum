@@ -92,7 +92,7 @@ class RankController extends AdminController
             return;
         }
 
-        $rankTitle   = $this->app->getInput()->getString('rankTitle');
+        $rankTitle   = trim((string) $this->app->getInput()->getString('rankTitle'));
         // The name of a file of the folder of the ranks: letters, digits, spaces, dots, dashes and brackets. A quote in it closed the
         // src of the image of the rank on every page which shows the rank.
         $rankImage   = (string) preg_replace('/[^\w\-. ()]/u', '', basename((string) $this->app->getInput()->getString('rankImage')));
@@ -100,6 +100,15 @@ class RankController extends AdminController
         $rankMin     = $this->app->getInput()->getInt('rankMin');
         $rankid      = $this->app->getInput()->getInt('rankid', 0);
         $rankGroup   = $this->app->getInput()->getInt('rankGroup', 0);
+
+        // The form asks for the title with a rule of the browser, which a space passes: a rank without a title was saved, and the list of
+        // the ranks had no link to repair it.
+        if ($rankTitle === '') {
+            $this->app->enqueueMessage(Text::sprintf('JLIB_FORM_VALIDATE_FIELD_REQUIRED', Text::_('COM_KUNENA_RANKS_LABEL_TITLE')), 'error');
+            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+
+            return;
+        }
 
         if (!$rankid) {
             $query = $db->createQuery();
@@ -154,7 +163,11 @@ class RankController extends AdminController
         try {
             KunenaRankGroups::setGroup((int) $rankid, $rankGroup);
         } catch (RuntimeException $e) {
+            // Not saved: the message of the success came after the error.
             $this->app->enqueueMessage($e->getMessage(), 'error');
+            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+
+            return;
         }
 
         $this->app->enqueueMessage(Text::_('COM_KUNENA_RANK_SAVED'), 'success');

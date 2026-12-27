@@ -28,6 +28,6 @@ class SceditorVideoEscapeTest extends UnitTestCase
 
         $this->assertStringContainsString(".replace('{src}', () => content)", $script);
         $this->assertStringContainsString("return sceditor.escapeEntities(token.val, true) + content + sceditor.escapeEntities(token.closing ? token.closing.val : '', true);", $script);
-        $this->assertStringContainsString('html           = escapeEntities(token.val, true);', Files::read('src/media/kunena/core/js/dev/sceditor/bbcode.js'));
+        $this->assertStringContainsString('html           = escapeEntities(isCode ? token.val :', Files::read('src/media/kunena/core/js/dev/sceditor/bbcode.js'));
     }
 }

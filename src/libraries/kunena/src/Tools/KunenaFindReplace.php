@@ -209,6 +209,7 @@ class KunenaFindReplace
         $ids     = self::matchingIds($options);
         $batch   = \array_slice($ids, 0, self::BATCH);
         $topics  = [];
+        $done    = [];
         $changed = 0;
         $empty   = 0;
         $failed  = 0;
@@ -275,6 +276,7 @@ class KunenaFindReplace
                 $db->transactionCommit();
 
                 $changed++;
+                $done[]                       = $id;
                 $topics[(int) $row['thread']] = (int) $row['thread'];
             } catch (Throwable) {
                 $db->transactionRollback();
@@ -305,6 +307,13 @@ class KunenaFindReplace
                     // The messages are changed.
                 }
             }
+        }
+
+        // The search of the site (Smart Search) has the new text too: it still found the old one, and showed it in its results.
+        try {
+            KunenaMessageHelper::indexAgain($done);
+        } catch (Throwable) {
+            // The messages are changed: the index of the search can be made again in Smart Search.
         }
 
         KunenaCacheHelper::clear();

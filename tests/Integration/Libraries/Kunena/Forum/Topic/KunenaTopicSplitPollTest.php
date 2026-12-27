@@ -252,6 +252,27 @@ class KunenaTopicSplitPollTest extends IntegrationTestCase implements DBTestInte
     }
 
     /**
+     * "Change the subject of all replies" without another category: the search of the site found the messages by the old subject.
+     */
+    public function testTheMessagesWithANewSubjectAreIndexedAgain(): void
+    {
+        $saved = [];
+        $this->dispatcher->addListener('onKunenaAfterSave', static function ($event) use (&$saved): void {
+            if ($event->getArgument(0) === 'com_kunena.message') {
+                $saved[(int) $event->getArgument(1)->id] = $event->getArgument(1)->subject;
+            }
+        });
+
+        $topic = KunenaTopicHelper::get(self::TARGET);
+        $topic->move($topic->getCategory(), false, false, 'A new subject', true);
+
+        $ids = array_map('intval', array_column($this->fetchAll('SELECT id FROM #__kunena_messages WHERE thread = ' . self::TARGET . ' ORDER BY id'), 'id'));
+
+        $this->assertGreaterThan(1, \count($ids));
+        $this->assertSame(array_fill_keys($ids, 'A new subject'), $saved);
+    }
+
+    /**
      * The prune deletes and trashes topics with SQL (KunenaTopicHelper::delete() and trash()): their messages leave the search of the
      * site as before the delete of one topic (onKunenaBeforeDelete of the topic, which the plugin Kunena - Finder turns into the
      * removal of its messages). Their posts stayed in the results: deleted ones as published, and leading to a page which is gone.

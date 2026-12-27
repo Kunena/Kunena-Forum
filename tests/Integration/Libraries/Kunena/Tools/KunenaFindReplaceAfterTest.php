@@ -15,6 +15,7 @@ namespace Kunena\Tests\Integration\Libraries\Kunena\Tools;
 use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Joomla\Event\Dispatcher;
@@ -169,6 +170,31 @@ class KunenaFindReplaceAfterTest extends IntegrationTestCase implements DBTestIn
         );
         $this->assertSame(1, $result['changed']);
         $this->assertSame([9], array_map('intval', array_column($this->fetchAll('SELECT message_id FROM #__kunena_messages_history'), 'message_id')));
+    }
+
+    /**
+     * The search of the site (Smart Search, which the plugin Kunena - Finder tells of a saved message) still found the old text.
+     */
+    public function testTheChangedMessagesAreIndexedAgain(): void
+    {
+        DBTestHelper::markDirty('#__kunena_messages_history');
+        $this->getDBDriver()->setQuery("UPDATE #__kunena_messages_text SET message = 'Nothing' WHERE mesid = 5")->execute();
+
+        $plugins = new \ReflectionProperty(PluginHelper::class, 'plugins');
+        $before  = $plugins->getValue();
+        $plugins->setValue(null, []);
+        $saved = [];
+        Factory::getContainer()->get(DispatcherInterface::class)->addListener('onKunenaAfterSave', static function ($event) use (&$saved): void {
+            $saved[] = [$event->getArgument(0), (int) $event->getArgument(1)->id];
+        });
+
+        try {
+            $this->assertSame(1, $this->apply(['search' => 'example.com', 'replace' => 'example.org'])['changed']);
+        } finally {
+            $plugins->setValue(null, $before);
+        }
+
+        $this->assertSame([['com_kunena.message', 9]], $saved);
     }
 
     /**

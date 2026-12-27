@@ -17,16 +17,20 @@ namespace Kunena\Forum\Libraries\Forum\Message;
 
 use Exception;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\CMS\User\User;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\Exception\ExecutionFailureException;
+use Joomla\Event\DispatcherInterface;
 use Kunena\Forum\Libraries\Access\KunenaAccess;
 use Kunena\Forum\Libraries\Error\KunenaError;
+use Kunena\Forum\Libraries\Event\KunenaAfterSaveEvent;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Language\KunenaMultilanguage;
+use Kunena\Forum\Libraries\Tables\TableKunenaMessages;
 use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use stdClass;
@@ -68,6 +72,33 @@ abstract class KunenaMessageHelper
         self::$_instances = [];
         self::$_location  = [];
         self::$_usersByIp = [];
+    }
+
+    /**
+     * Tell the plugins (Smart Search) of messages which were changed in the database directly, not saved one by one.
+     *
+     * @param   int[]  $ids  The ids of the messages.
+     *
+     * @return  void
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    public static function indexAgain(array $ids): void
+    {
+        PluginHelper::importPlugin('kunena');
+
+        $db         = Factory::getContainer()->get('DatabaseDriver');
+        $dispatcher = Factory::getContainer()->get(DispatcherInterface::class);
+
+        foreach (array_map('intval', $ids) as $id) {
+            // The message as it is in the database now (its object of this request is the one before the change).
+            self::get($id, true);
+
+            $table = new TableKunenaMessages($db);
+            $table->load($id);
+            $dispatcher->dispatch('onKunenaAfterSave', new KunenaAfterSaveEvent('onKunenaAfterSave', ['com_kunena.message', &$table, false]));
+        }
     }
 
     /**

@@ -131,8 +131,9 @@ KunenaFactory::getTemplate()->addScriptOptions('com_kunena.usersearch_url', Kune
                                             </legend>
                                             <div class="row g-2">
                                                 <div class="col-sm-6">
+                                                    <?php // Always the first result: the field had the start of the page of results shown, so a new search from page 2 left out its best results. ?>
                                                     <label for="klimitstart" class="visually-hidden"><?php echo Text::_('COM_KUNENA_SEARCH_START'); ?></label>
-                                                    <input id="klimitstart" type="text" name="limitstart" class="form-control" value="<?php echo $this->escape($this->state->get('list.start')); ?>" size="5" />
+                                                    <input id="klimitstart" type="text" name="limitstart" class="form-control" value="0" size="5" />
                                                 </div>
                                                 <div class="col-sm-6">
                                                     <label for="limit" class="visually-hidden"><?php echo Text::_('COM_KUNENA_SEARCH_START'); ?></label>

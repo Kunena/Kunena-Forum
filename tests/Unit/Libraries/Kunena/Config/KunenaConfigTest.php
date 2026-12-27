@@ -19,6 +19,7 @@ use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Component\ComponentRecord;
 use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
+use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use ReflectionProperty;
 
@@ -249,6 +250,17 @@ class KunenaConfigTest extends UnitTestCase
 
         $this->seedParams([]);
         $this->assertSame('media/kunena/email/hero-wide.png', self::invoke(KunenaConfig::class, 'buildConfig', $path)['emailHeader']);
+    }
+
+    /**
+     * "Allow Image Uploads" and "Allow File Uploads" on "Nobody" (an empty value): the forum took the default, the registered users.
+     */
+    public function testNobodyMayUploadWhenTheSettingSaysNobody(): void
+    {
+        $this->seedParams(['imageUpload' => '', 'fileUpload' => '']);
+        $config = self::invoke(KunenaConfig::class, 'buildConfig', Files::path('src/admin/config.xml'));
+
+        $this->assertSame(['', ''], [$config['imageUpload'], $config['fileUpload']]);
     }
 
     public function testAnUnknownKeyThrowsOnGet(): void

@@ -109,6 +109,8 @@ class SocialsController extends FormController
      */
     public function cancel($key = null)
     {
+        // The rows of a refused save are kept for the form: after Close the page showed them again as if they were the saved ones.
+        $this->app->setUserState('com_kunena.edit.socials.data', null);
         $this->setRedirect(Route::_('index.php?option=com_kunena&view=cpanel', false));
 
         return true;

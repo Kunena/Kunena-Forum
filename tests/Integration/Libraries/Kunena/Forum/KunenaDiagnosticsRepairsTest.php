@@ -270,4 +270,27 @@ class KunenaDiagnosticsRepairsTest extends IntegrationTestCase implements DBTest
         $this->assertSame(0, KunenaDiagnostics::count('ratingUserOrphaned'));
         $this->assertSame([['rating' => 1]], $this->fetchAll('SELECT rating FROM #__kunena_topics WHERE id = 60'));
     }
+
+    /**
+     * The owner of a topic has his posts in it: his row was made with none, and the check of the posts of the users then took them off
+     * his number of posts.
+     */
+    public function testTheOwnerOfATopicHasHisPosts(): void
+    {
+        $this->insertRow('#__users', ['id' => 4444, 'name' => 'Owner', 'username' => 'owner4444', 'params' => '']);
+        $this->insertRow('#__kunena_topics', ['id' => 70, 'category_id' => 2, 'subject' => 'Imported', 'first_post_id' => 700, 'first_post_userid' => 4444]);
+        $this->insertRow('#__kunena_messages', ['id' => 700, 'parent' => 0, 'thread' => 70, 'catid' => 2, 'userid' => 4444, 'subject' => 'Imported', 'time' => 1000]);
+        // The first post of this one is gone.
+        $this->insertRow('#__kunena_topics', ['id' => 71, 'category_id' => 2, 'subject' => 'No post', 'first_post_id' => 710, 'first_post_userid' => 4444]);
+
+        $this->assertTrue(KunenaDiagnostics::fix('topicsOwnersOrphaned'));
+        $this->assertSame(
+            [
+                ['topic_id' => 70, 'posts' => 1, 'last_post_id' => 700, 'owner' => 1],
+                ['topic_id' => 71, 'posts' => 0, 'last_post_id' => 0, 'owner' => 1],
+            ],
+            $this->fetchAll('SELECT topic_id, posts, last_post_id, owner FROM #__kunena_user_topics WHERE user_id = 4444 ORDER BY topic_id')
+        );
+        $this->assertSame(0, KunenaDiagnostics::count('topicsOwnersOrphaned'));
+    }
 }

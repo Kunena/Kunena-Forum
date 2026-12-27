@@ -25,6 +25,7 @@ use Kunena\Forum\Libraries\Error\KunenaError;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Forum\Topic\Rate\KunenaRateHelper;
+use Kunena\Forum\Libraries\Forum\Topic\User\KunenaTopicUserHelper;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
 /**
@@ -2910,9 +2911,14 @@ abstract class KunenaDiagnostics
      */
     protected static function repair_topicsOwnersOrphaned(): bool
     {
+        $db = Factory::getContainer()->get('DatabaseDriver');
+
+        // From the posts first: a row made here has no posts, and the number of posts of its user was then "repaired" without them.
+        KunenaTopicUserHelper::recountRows($db, (array) $db->setQuery(self::query_topicsOwnersOrphaned()->select('a.id'))->loadColumn());
+
+        // The topics whose first post is not found by the recount.
         $select = self::query_topicsOwnersOrphaned();
         $select->select('a.id, a.first_post_userid, a.category_id, 1');
-        $db = Factory::getContainer()->get('DatabaseDriver');
         $db->setQuery('INSERT INTO #__kunena_user_topics (topic_id, user_id, category_id, owner) ' . $select . ' ON DUPLICATE KEY UPDATE owner=1');
 
         return (bool) $db->execute();

@@ -36,8 +36,8 @@ use Kunena\Forum\Libraries\Route\KunenaRoute;
             <label class="control-label" for="ann-title">
                 <?php echo Text::_('COM_KUNENA_ANN_TITLE'); ?>
             </label>
-            <div class="controls" id="ann-title">
-                <?php echo $this->displayInput('title', 'class="form-control input-xxlarge" required placeholder="' . Text::_('COM_KUNENA_ANN_LABEL_PLACEHOLDER_TITLE') . '"'); ?>
+            <div class="controls">
+                <?php echo $this->displayInput('title', 'id="ann-title" class="form-control input-xxlarge" required placeholder="' . Text::_('COM_KUNENA_ANN_LABEL_PLACEHOLDER_TITLE') . '"'); ?>
             </div>
         </div>
 
@@ -45,8 +45,8 @@ use Kunena\Forum\Libraries\Route\KunenaRoute;
             <label class="control-label" for="ann-short">
                 <?php echo Text::_('COM_KUNENA_ANN_SORTTEXT'); ?>
             </label>
-            <div class="controls" id="ann-short">
-                <?php echo $this->displayInput('sdescription', 'rows="9" class="form-control input-xxlarge" required placeholder="' . Text::_('COM_KUNENA_ANN_LABEL_PLACEHOLDER_SDESCRIPTION') . '"'); ?>
+            <div class="controls">
+                <?php echo $this->displayInput('sdescription', 'id="ann-short" rows="9" class="form-control input-xxlarge" required placeholder="' . Text::_('COM_KUNENA_ANN_LABEL_PLACEHOLDER_SDESCRIPTION') . '"'); ?>
             </div>
         </div>
 
@@ -54,8 +54,8 @@ use Kunena\Forum\Libraries\Route\KunenaRoute;
             <label class="control-label" for="ann-long">
                 <?php echo Text::_('COM_KUNENA_ANN_LONGTEXT'); ?>
             </label>
-            <div class="controls" id="ann-long">
-                <?php echo $this->displayInput('description', 'rows="12" class="form-control input-xxlarge" placeholder="' . Text::_('COM_KUNENA_ANN_LABEL_PLACEHOLDER_DESCRITPION') . '"'); ?>
+            <div class="controls">
+                <?php echo $this->displayInput('description', 'id="ann-long" rows="12" class="form-control input-xxlarge" placeholder="' . Text::_('COM_KUNENA_ANN_LABEL_PLACEHOLDER_DESCRITPION') . '"'); ?>
             </div>
         </div>
 
@@ -90,8 +90,8 @@ use Kunena\Forum\Libraries\Route\KunenaRoute;
             <label class="control-label" for="ann-showdate">
                 <?php echo Text::_('COM_KUNENA_ANN_SHOWDATE'); ?>
             </label>
-            <div class="controls" id="ann-showdate">
-                <?php echo $this->displayInput('showdate', 'class="form-select"'); ?>
+            <div class="controls">
+                <?php echo $this->displayInput('showdate', 'class="form-select"', 'ann-showdate'); ?>
             </div>
         </div>
 
@@ -99,13 +99,13 @@ use Kunena\Forum\Libraries\Route\KunenaRoute;
             <label class="control-label" for="ann-publish">
                 <?php echo Text::_('COM_KUNENA_ANN_PUBLISH'); ?>
             </label>
-            <div class="controls" id="ann-publish">
-                <?php echo $this->displayInput('published', 'class="form-select col-md-2"'); ?>
+            <div class="controls">
+                <?php echo $this->displayInput('published', 'class="form-select col-md-2"', 'ann-publish'); ?>
             </div>
         </div>
 
         <div class="control-group">
-            <div class="controls center" id="ann-publish">
+            <div class="controls center">
                 <input name="submit" class="btn btn-outline-primary" type="submit"
                        value="<?php echo Text::_('COM_KUNENA_SAVE'); ?>"/>
                 <input data-kunena-back name="cancel" class="btn btn-outline-primary border"

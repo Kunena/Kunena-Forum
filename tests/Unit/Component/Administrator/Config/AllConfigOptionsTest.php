@@ -422,4 +422,20 @@ class AllConfigOptionsTest extends UnitTestCase
 
         $this->assertSame(1, preg_match('/(?:->|[\'"_])' . $name . '\b/', self::code()), "No code reads the option $name.");
     }
+
+    /**
+     * The offline message keeps its HTML when the configuration is saved (without scripts): the field had no filter, and Joomla then removes every
+     * tag, also from the default text.
+     */
+    public function testTheOfflineMessageKeepsItsHtml(): void
+    {
+        $this->requireJoomla();
+        $element = simplexml_load_string(Files::read('src/admin/config.xml'))->xpath('//field[@name="offlineMessage"]')[0];
+        $field   = new \Joomla\CMS\Form\Field\TextareaField();
+        $field->setForm(new \Joomla\CMS\Form\Form('test'));
+        $field->setup($element, '');
+
+        $this->assertSame((string) $element['default'], $field->filter((string) $element['default']));
+        $this->assertSame('See <a href="https://example.org">status</a> x', $field->filter('See <a href="https://example.org">status</a> <script>x</script>'));
+    }
 }

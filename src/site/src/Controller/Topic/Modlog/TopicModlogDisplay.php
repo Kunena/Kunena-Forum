@@ -213,11 +213,19 @@ class TopicModlogDisplay extends KunenaControllerDisplay
             $this->pagination->setAdditionalUrlParam('fuser', $this->logFilters['user']);
         }
 
+        // The title which a topic has now, only from the categories of the viewer: a topic which was moved into a category which he may not
+        // read showed him its title in the old entries.
+        $subject = $db->quoteName('t.subject');
+
+        if (!$this->isAdmin) {
+            $subject = 'CASE WHEN ' . $db->quoteName('t.category_id') . ' IN (' . implode(',', array_map('intval', array_keys($categories))) . ') THEN ' . $subject . ' END';
+        }
+
         $query = $db->createQuery()
             ->select([
                 $db->quoteName('l.id'), $db->quoteName('l.user_id'), $db->quoteName('l.category_id'), $db->quoteName('l.topic_id'),
                 $db->quoteName('l.target_user'), $db->quoteName('l.time'), $db->quoteName('l.operation'),
-                $db->quoteName('c.name', 'category_name'), $db->quoteName('t.subject', 'topic_subject'),
+                $db->quoteName('c.name', 'category_name'), $subject . ' AS ' . $db->quoteName('topic_subject'),
             ])
             ->from($db->quoteName('#__kunena_logs', 'l'))
             ->leftJoin($db->quoteName('#__users', 'u') . ' ON ' . $db->quoteName('u.id') . ' = ' . $db->quoteName('l.user_id'))

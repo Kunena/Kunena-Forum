@@ -360,6 +360,12 @@ class KunenaStatistics
                 ->where(
                     $this->_db->quoteName('time') . ' >= ' . $this->_db->quote($yesterdaystart) . ' AND ' .
                         $this->_db->quoteName('hold') . ' = 0'
+                )
+                // The categories of the totals (loadCategoryCount()): the posts of today in a category which was unpublished were counted
+                // here and not there, so the page had more topics today than topics.
+                ->where(
+                    $this->_db->quoteName('catid') . ' IN (SELECT ' . $this->_db->quoteName('id') . ' FROM ' . $this->_db->quoteName('#__kunena_categories')
+                        . ' WHERE ' . $this->_db->quoteName('published') . ' = 1 AND ' . $this->_db->quoteName('parentid') . ' > 0)'
                 );
             $this->_db->setQuery($query);
 

@@ -96,6 +96,7 @@ class KunenaStatisticsLastDaysTest extends IntegrationTestCase implements DBTest
         $application->method('get')->willReturnCallback(static fn ($key, $default = null) => $key === 'offset' ? $zone : $default);
         Factory::$application = $application;
 
+        $this->insertRow('#__kunena_categories', ['id' => 2, 'parentid' => 1, 'name' => 'Open', 'published' => 1]);
         $this->insertRows('#__kunena_messages', [
             ['id' => 1, 'parent' => 0, 'thread' => 1, 'catid' => 2, 'name' => 'U', 'userid' => 42, 'email' => '', 'subject' => 'S',
                 'time' => $time, 'ip' => '', 'hold' => 0],
@@ -106,6 +107,29 @@ class KunenaStatisticsLastDaysTest extends IntegrationTestCase implements DBTest
 
         $expected = $day === 'today' ? [1, 0] : [0, 1];
         $this->assertSame($expected, [$statistics->todayTopicCount, $statistics->yesterdayTopicCount], "$zone, $day");
+    }
+
+    /**
+     * The totals leave out a category which is not published: its posts of today were counted all the same.
+     */
+    public function testThePostsOfAnUnpublishedCategoryAreNotCounted(): void
+    {
+        $application = $this->createStub(CMSApplicationInterface::class);
+        $application->method('get')->willReturnCallback(static fn ($key, $default = null) => $key === 'offset' ? 'UTC' : $default);
+        Factory::$application = $application;
+
+        foreach ([2 => 1, 3 => 0, 4 => 2, 5 => -2] as $category => $published) {
+            $this->insertRow('#__kunena_categories', ['id' => $category, 'parentid' => 1, 'name' => "Category $category", 'published' => $published]);
+            $this->insertRow('#__kunena_messages', [
+                'id' => $category, 'parent' => 0, 'thread' => $category, 'catid' => $category, 'name' => 'U', 'userid' => 42, 'email' => '', 'subject' => 'S',
+                'time' => time(), 'ip' => '', 'hold' => 0,
+            ]);
+        }
+
+        $statistics = new KunenaStatistics();
+        $statistics->loadLastDays();
+
+        $this->assertSame(1, $statistics->todayTopicCount);
     }
 
     /**

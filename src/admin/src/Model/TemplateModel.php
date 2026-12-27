@@ -115,7 +115,7 @@ class TemplateModel extends AdminModel
             return;
         }
 
-        return htmlspecialchars($content, ENT_COMPAT, 'UTF-8');
+        return self::fieldText($content);
     }
 
     /**
@@ -134,7 +134,26 @@ class TemplateModel extends AdminModel
             return;
         }
 
-        return htmlspecialchars($content, ENT_COMPAT);
+        return self::fieldText($content);
+    }
+
+    /**
+     * The content of a file for the text field of the editor. A file which is not saved as UTF-8 (an "é" of an older editor in a comment) is
+     * converted: htmlspecialchars() gives nothing for it, so the field was empty, and saving it emptied the file.
+     *
+     * @param   string  $content  The content of the file.
+     *
+     * @return  string
+     *
+     * @since   Kunena 8.0
+     */
+    private static function fieldText(string $content): string
+    {
+        if (!mb_check_encoding($content, 'UTF-8')) {
+            $content = (string) mb_convert_encoding($content, 'UTF-8', 'Windows-1252');
+        }
+
+        return htmlspecialchars($content, ENT_COMPAT, 'UTF-8');
     }
 
     /**

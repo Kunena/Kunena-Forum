@@ -522,6 +522,8 @@
 			isInline: false,
 			isHtmlInline: true,
 			skipLastLineBreak: true,
+			// Kunena: the line after the opening tag became an empty line above the table (one for each row too).
+			breakStart: true,
 			format: '[table]{0}[/table]',
 			html: '<table>{0}</table>'
 		},
@@ -531,6 +533,7 @@
 			},
 			isInline: false,
 			skipLastLineBreak: true,
+			breakStart: true,
 			format: '[tr]{0}[/tr]',
 			html: '<tr>{0}</tr>'
 		},

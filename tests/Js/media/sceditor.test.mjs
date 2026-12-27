@@ -63,3 +63,19 @@ test('[*] is an item in a list only', () => {
 	assert.equal(html('[list][*]a[*]b[/list]').match(/<li/g).length, 2);
 	assert.equal(html('[list][*]a [b][*]b[/b][/list]').match(/<li/g).length, 2);
 });
+
+test('a table over several lines has no empty lines in it', () => {
+	const editor = {
+		escapeEntities: (text) => text, escapeUriScheme: (url) => url, dom: { css() {}, attr() {}, is() {} }, command: { get: () => ({}), set() {} }, formats: {},
+		utils: {
+			extend: (...objects) => Object.assign(...objects.filter((object) => typeof object !== 'boolean')),
+			each: (object, use) => Object.entries(object).forEach(([key, value]) => use(key, value)),
+			isEmptyObject: (object) => !Object.keys(object).length,
+		},
+	};
+	new Function('sceditor', code)(editor);
+
+	const html = new editor.BBCodeParser({}).toHTML('text\n\n[table]\n[tr]\n[td]a[/td][td]b[/td]\n[/tr]\n[/table]\nafter');
+
+	assert.doesNotMatch(html.match(/<table>[\s\S]*?<td>/)[0], /<br/);
+});

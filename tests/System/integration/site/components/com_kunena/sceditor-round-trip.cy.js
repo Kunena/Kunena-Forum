@@ -88,4 +88,8 @@ describe('Kunena SCEditor: quotes, code and lists keep their parameters', () => 
       edited(text).should('equal', text);
     });
   });
+
+  it('adds no empty lines above a table over several lines', () => {
+    edited('text\n\n[table]\n[tr]\n[td]a[/td]\n[td]b[/td]\n[/tr]\n[tr]\n[td]c[/td]\n[td]d[/td]\n[/tr]\n[/table]\nafter').should('match', /^text\n\n\[table]/);
+  });
 });

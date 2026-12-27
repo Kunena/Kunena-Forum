@@ -17,6 +17,6 @@ namespace Kunena\Forum\Site;
 
 $attachment = $this->attachment;
 ?>
-<div id="results1" class="kmsgimage">
+<div class="kmsgimage">
     <?php echo $this->subLayout('Attachment/Item')->set('attachment', $attachment); ?>
 </div>

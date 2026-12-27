@@ -281,4 +281,18 @@ class KunenaBBCodeMediaAddressTest extends UnitTestCase
 
         $this->assertStringContainsString('href="' . $url . '"', $html);
     }
+
+    /**
+     * The addresses of the share buttons: the key of an unlisted video of Vimeo was left out (the player refuses the video without it), and
+     * the short address of Dailymotion was a link.
+     */
+    public function testTheAddressesOfTheShareButtons(): void
+    {
+        $video = fn (string $url): string => (string) $this->library()->DoVideo($this->parser(), BBCode::BBCODE_OUTPUT, 'video', null, [], $url);
+
+        $this->assertStringContainsString('src="https://player.vimeo.com/video/76979871?color=ff0179&amp;h=0a1b2c3d4e"', $video('https://vimeo.com/76979871/0a1b2c3d4e?share=copy'));
+        $this->assertStringContainsString('ff0179&amp;h=0a1b2c3d4e"', $video('https://player.vimeo.com/video/76979871?badge=0&amp;h=0a1b2c3d4e'));
+        $this->assertStringNotContainsString(';h=', strstr($video('https://vimeo.com/76979871'), 'ff0179'), 'A public video.');
+        $this->assertStringContainsString('https://www.dailymotion.com/embed/video/x8abcd', $video('https://dai.ly/x8abcd'));
+    }
 }

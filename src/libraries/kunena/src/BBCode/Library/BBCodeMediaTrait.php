@@ -429,6 +429,14 @@ trait BBCodeMediaTrait
                     case 'wideo':
                         $vid["type"] = 'wideo.fr';
                         break;
+                    case 'dai':
+                        // The short address of the share button of Dailymotion, which the editor shows as a video: the post had a link.
+                        if (preg_match('#^https?://dai\.ly/([a-z0-9]+)#i', $content, $vid_regs)) {
+                            $vid["type"] = 'dailymotion';
+                            $content     = $vid_regs[1];
+                            $vid_auto    = 0;
+                        }
+                        break;
                     case 'youtu':
                     case 'youtube':
                     case 'youtube-nocookie':
@@ -461,6 +469,8 @@ trait BBCodeMediaTrait
 
         unset($vid_providers);
 
+        $vid_address = $content;
+
         if (!empty($vid_auto)) {
             if ($vid_match && (preg_match("/$vid_match/i", $content, $vid_regs) > 0)) {
                 $content = $vid_regs[1];
@@ -475,6 +485,11 @@ trait BBCodeMediaTrait
         }
 
         $vid_source = str_replace('%vcode%', htmlspecialchars($content, ENT_QUOTES, 'UTF-8'), $vid_source);
+
+        // An unlisted video of Vimeo plays with its key only, which is behind the number (vimeo.com/123/abc) or in the address of the player.
+        if ($vid["type"] === 'vimeo' && preg_match('#/\d+(?:/|\?(?:[^\#]*[&;])?h=)([0-9a-f]{6,64})(?:[/?&\#]|$)#', $vid_address, $vid_regs)) {
+            $vid_source .= '&amp;h=' . $vid_regs[1];
+        }
 
         $vid_size = isset($params["size"]) ? \intval($params["size"]) : 0;
 

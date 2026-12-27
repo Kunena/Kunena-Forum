@@ -12,6 +12,7 @@
 
 namespace Kunena\Tests\Integration\Libraries\Kunena\Forum\Topic;
 
+use Error;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Router\SiteRouter;
 use Joomla\CMS\Uri\Uri;
@@ -91,9 +92,28 @@ class KunenaTopicRedirectTest extends LibraryTestCase
         [$topic->id, $topic->category_id] = [12, 3];
         $this->replace(Route::class, '_router', ['site' => $router]);
         $this->replace(KunenaRoute::class, 'adminApp', true);
-        // Joomla puts the host of the request before the address.
-        $this->replace(Uri::class, 'instances', ['SERVER' => new Uri('https://example.org/administrator/index.php')]);
 
-        $this->assertSame('https://example.org/forum/category/12-topic', KunenaTopicRedirect::getOldUrl($topic));
+        // Joomla puts the host of the first request before it, which it remembers: only the path is compared.
+        $this->replace(Uri::class, 'instances', ['SERVER' => new Uri('https://example.org/administrator/index.php')]);
+        $this->assertStringEndsWith('/forum/category/12-topic', KunenaTopicRedirect::getOldUrl($topic));
+    }
+
+    /**
+     * An error (not an exception) in the router of the site: there is no address, and the topic is still deleted.
+     */
+    public function testAnErrorInTheRouterGivesNoAddress(): void
+    {
+        $router = $this->createStub(SiteRouter::class);
+        $router->method('build')->willThrowException(new Error('A plugin of the router'));
+        $this->replace(Route::class, '_router', ['site' => $router]);
+        $this->replace(KunenaRoute::class, 'adminApp', true);
+
+        try {
+            $url = KunenaTopicRedirect::getOldUrl($this->createStub(KunenaTopic::class));
+        } catch (Error) {
+            $url = 'the error stops the deletion';
+        }
+
+        $this->assertSame('', $url);
     }
 }

@@ -68,8 +68,8 @@ $wa->useScript('multiselect');
                                                             data-bs-toggle="tab"
                                                             data-bs-target="#tab_<?php echo strtolower($fieldset->name); ?>"
                                                             type="button" role="tab"
-                                                            aria-controls="tab_<?php echo strtolower(Text::_($fieldset->name)); ?>"
-                                                            aria-selected="true"><?php echo Text::_($fieldset->name); ?></button>
+                                                            aria-controls="tab_<?php echo strtolower($fieldset->name); ?>"
+                                                            aria-selected="false"><?php echo Text::_($fieldset->name); ?></button>
                                                 </li>
                                                 <?php endif; ?>
                                             <?php endforeach; ?>
@@ -157,7 +157,7 @@ $wa->useScript('multiselect');
                                                 <div class="tab-pane fade show"
                                                      id="tab_<?php echo strtolower($fieldset->name); ?>"
                                                      role="tabpanel"
-                                                     aria-labelledby="tab_<?php echo strtolower(Text::_($fieldset->name)); ?>-tab">
+                                                     aria-labelledby="tab_<?php echo strtolower($fieldset->name); ?>-tab">
                                                     <table class="table table-bordered table-striped">
                                                         <?php foreach ($this->form->getFieldset($fieldset->name) as $field) :
                                                             ?>
@@ -167,7 +167,7 @@ $wa->useScript('multiselect');
                                                                  </tr> 
                                                              <?php else :
                                                                     ?> <tr> <td style="width: 40%" class="paramlist_key"><?php echo $field->label; ?></td> 
-                                                                 <td class="paramlist_value"><?php echo $field->input; ?></td> <td class="paramlist_key"><?php echo Text::_($field->description); ?></td> </tr> 
+                                                                 <td class="paramlist_value"><?php echo $field->input; ?></td> <td class="paramlist_key"<?php echo $field->description ? ' id="' . $field->id . '-desc"' : ''; ?>><?php echo Text::_($field->description); ?></td> </tr>
                                                              <?php endif; ?>
                                                         <?php endforeach; ?>
                                                     </table>
@@ -179,6 +179,7 @@ $wa->useScript('multiselect');
                                 </div>
                             </div>
                         </div>
+                    </div>
                 </form>
             </div>
             <div class="float-end small">

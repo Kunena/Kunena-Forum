@@ -748,13 +748,7 @@ class SearchModel extends KunenaModel
         $value = Factory::getApplication()->getInput()->getInt('show', 0);
         $this->setState('query.show', $value);
 
-        $value = $this->getInt('limitstart', 0);
-
-        if ($value < 0) {
-            $value = 0;
-        }
-
-        $this->setState('list.start', $value);
+        $start = max(0, $this->getInt('limitstart', 0));
 
         $value = $this->getInt('limit', 0);
 
@@ -763,5 +757,8 @@ class SearchModel extends KunenaModel
         }
 
         $this->setState('list.limit', $value);
+
+        // From the start of a page, as the pagination counts: "Jump to result number" 3 said "1 - 5" above the results 4 to 8.
+        $this->setState('list.start', $start - $start % max(1, (int) $value));
     }
 }

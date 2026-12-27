@@ -53,4 +53,12 @@ class SearchModelStateTest extends UnitTestCase
         $this->assertStringContainsString("'searchdate'   => (string) \$this->config->searchTime,", $source);
         $this->assertStringContainsString("getString('searchdate', \$this->config->searchTime)", $source);
     }
+
+    /**
+     * The pagination says the page in which the chosen result is: the list begins at the start of that page too.
+     */
+    public function testTheListBeginsAtTheStartOfAPage(): void
+    {
+        $this->assertMatchesRegularExpression('/setState\(\'list\.start\', \$start - \$start % max\(1, \(int\) \$value\)\)/', $this->source());
+    }
 }

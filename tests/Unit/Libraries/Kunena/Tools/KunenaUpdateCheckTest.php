@@ -85,4 +85,29 @@ class KunenaUpdateCheckTest extends UnitTestCase
             @rmdir($folder);
         }
     }
+
+    /**
+     * The package refuses the first releases of some branches (MySQL 8.4.0, MariaDB 11.4.1): the tool told that they are fine.
+     */
+    public function testTheMinimumOfEachBranchIsTheOneOfThePackage(): void
+    {
+        $script = Files::read('src/script.php');
+
+        foreach (['MySQL' => false, 'mariaDB' => true] as $name => $mariadb) {
+            preg_match("/'" . $name . "' => \\[(.*?)\\]/s", $script, $list);
+            preg_match_all("/'(\\d+\\.\\d+)'\\s*=> '([\\d.]+)'/", $list[1] ?? '', $rows, PREG_SET_ORDER);
+            $this->assertNotSame([], $rows);
+
+            foreach ($rows as [, $branch, $oldest]) {
+                [$major, $minor, $patch] = array_map(intval(...), explode('.', $oldest . '.0'));
+                $check                   = static fn (string $version) => U::versionStatus($version, \defined(U::class . '::MYSQL_BRANCHES') ? U::databaseMinimum($version, $mariadb) : ($mariadb ? U::MIN_MARIADB : U::MIN_MYSQL));
+
+                $this->assertSame(U::OK, $check("$major.$minor.$patch"), "$name $branch");
+
+                if ($patch > 0) {
+                    $this->assertSame(U::PROBLEM, $check("$major.$minor." . ($patch - 1)), "$name $branch");
+                }
+            }
+        }
+    }
 }

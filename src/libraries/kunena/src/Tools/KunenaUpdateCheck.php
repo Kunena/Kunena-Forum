@@ -56,6 +56,35 @@ class KunenaUpdateCheck
     public const MIN_MARIADB = '10.6';
 
     /**
+     * The branches of MySQL of which the first releases are refused (the package script): branch => oldest release.
+     *
+     * @since   Kunena 8.0
+     */
+    public const array MYSQL_BRANCHES = [
+        '8.4' => '8.4.2',
+        '8.0' => '8.0.16',
+    ];
+
+    /**
+     * The same of MariaDB.
+     *
+     * @since   Kunena 8.0
+     */
+    public const array MARIADB_BRANCHES = [
+        '13.1' => '13.1.2',
+        '13.0' => '13.0.2',
+        '12.3' => '12.3.2',
+        '12.2' => '12.2.2',
+        '12.1' => '12.1.2',
+        '12.0' => '12.0.2',
+        '11.8' => '11.8.2',
+        '11.7' => '11.7.2',
+        '11.6' => '11.6.2',
+        '11.5' => '11.5.2',
+        '11.4' => '11.4.2',
+    ];
+
+    /**
      * The extensions of PHP which Kunena needs (the package script).
      *
      * @since   Kunena 8.0
@@ -97,6 +126,23 @@ class KunenaUpdateCheck
     public static function versionStatus(string $version, string $minimum): string
     {
         return version_compare(self::clean($version), $minimum, '>=') ? self::OK : self::PROBLEM;
+    }
+
+    /**
+     * The oldest release of the database for the branch of this one: the package refuses the first releases of some branches.
+     *
+     * @param   string  $version  The version of the database.
+     * @param   bool    $mariadb  MariaDB, not MySQL.
+     *
+     * @return  string
+     *
+     * @since   Kunena 8.0
+     */
+    public static function databaseMinimum(string $version, bool $mariadb): string
+    {
+        $branch = implode('.', \array_slice(explode('.', self::clean($version)), 0, 2));
+
+        return ($mariadb ? self::MARIADB_BRANCHES : self::MYSQL_BRANCHES)[$branch] ?? ($mariadb ? self::MIN_MARIADB : self::MIN_MYSQL);
     }
 
     /**
@@ -180,7 +226,7 @@ class KunenaUpdateCheck
 
         $dbVersion = (string) $db->getVersion();
         $mariadb   = stripos($dbVersion, 'mariadb') !== false || (method_exists($db, 'isMariaDb') && $db->isMariaDb());
-        $minimum   = $mariadb ? self::MIN_MARIADB : self::MIN_MYSQL;
+        $minimum   = self::databaseMinimum($dbVersion, $mariadb);
         $checks[]  = ['database', $db->getServerType() === 'mysql' ? self::versionStatus($dbVersion, $minimum) : self::PROBLEM,
             ($mariadb ? 'MariaDB ' : 'MySQL ') . self::clean($dbVersion), [$minimum]];
 

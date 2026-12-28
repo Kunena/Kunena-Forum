@@ -309,4 +309,21 @@ class ExportDataOfOthersTest extends IntegrationTestCase implements DBTestInterf
         $this->assertEquals([['message_id' => 1], ['message_id' => 3]], $reports);
         $this->assertSame([1 => '[7,-1]', 2 => '[421,7]', 3 => '[-1,-2,8]'], $lists);
     }
+    /**
+     * His entries of the moderation log without the other person: a moderator got the e-mail address and the IP address of the spammers whom
+     * he reported, and the private reasons of the bans.
+     */
+    public function testHisLogDoesNotTellAboutTheOthers(): void
+    {
+        $this->insertRow('#__kunena_logs', [
+            'id'   => 1, 'type' => 1, 'user_id' => self::USER, 'target_user' => self::OTHER, 'ip' => '203.0.113.1', 'time' => 1, 'operation' => 'LOG_USER_REPORT_STOPFORUMSPAM',
+            'data' => '{"email_reported":"spammer@example.org"}',
+        ]);
+
+        $logs = $this->export()['items']['kunena_user_logs'] ?? [];
+
+        $this->assertSame(['LOG_USER_REPORT_STOPFORUMSPAM'], array_column($logs, 'operation'));
+        $this->assertSame(['203.0.113.1'], array_column($logs, 'ip'));
+        $this->assertSame([[], []], [array_column($logs, 'data'), array_column($logs, 'target_user')]);
+    }
 }

@@ -427,7 +427,9 @@ class Kunena extends PrivacyPlugin implements SubscriberInterface, DatabaseAware
     {
         $domain   = $this->createDomain('kunena_user_logs', 'kunena_user_logs_data');
         $redacted = [];
-        $excluded = [];
+        // Not of whom the entry is and what it tells of him: the name, the e-mail address and the IP address of a reported spammer, the
+        // reasons of a ban or a warning.
+        $excluded = ['target_user', 'data'];
         $items    = KunenaHelper::getUserItems('#__kunena_logs', 'user_id', $userid);
 
         foreach ($items as $item) {

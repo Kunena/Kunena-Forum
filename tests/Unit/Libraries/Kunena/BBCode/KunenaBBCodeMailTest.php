@@ -15,6 +15,7 @@ namespace Kunena\Tests\Unit\Libraries\Kunena\BBCode;
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Document\FeedDocument;
 use Joomla\CMS\Factory;
+use Joomla\CMS\HTML\HTMLHelper;
 use Kunena\Forum\Libraries\BBCode\KunenaBBCode;
 use Kunena\Forum\Libraries\BBCode\KunenaBBCodeLibrary;
 use Kunena\Tests\Unit\Support\Files;
@@ -144,6 +145,53 @@ class KunenaBBCodeMailTest extends UnitTestCase
             $this->assertStringNotContainsString('Joe@Example.com', $shown);
         } finally {
             Factory::$application = $saved;
+        }
+    }
+
+    /**
+     * [email] around a text, or never closed, is no link: the addresses in it are hidden from robots as in the rest of the post.
+     */
+    public function testTheAddressesInAnEmailTagWithoutAnAddressAreHidden(): void
+    {
+        $parser = new class () extends KunenaBBCode {
+            public function __construct()
+            {
+            }
+
+            public function canCloakEmail(&$params): bool
+            {
+                return true;
+            }
+        };
+        HTMLHelper::register('email.cloak', static fn (string $address): string => '{' . strrev($address) . '}');
+
+        try {
+            $this->assertSame(
+                '[email]write {gro.elpmaxe@eoj} or <b title="a@example.org">{gro.elpmaxe@nna}</b>.[/email]',
+                self::bare(KunenaBBCodeLibrary::class)->DoEmail(
+                    $parser,
+                    BBCode::BBCODE_OUTPUT,
+                    'email',
+                    null,
+                    ['_tag' => '[email]', '_endtag' => '[/email]'],
+                    'write joe@example.org or <b title="a@example.org">ann@example.org</b>.'
+                )
+            );
+
+            // The address in the tag itself too, and the text of a link stays: a link in a link is none.
+            $this->assertSame(
+                '[email=mailto:{gro.elpmaxe@eoj}]<a href="http://e.org/joe@example.org">e.org/joe@example.org</a>[/email]',
+                self::bare(KunenaBBCodeLibrary::class)->DoEmail(
+                    $parser,
+                    BBCode::BBCODE_OUTPUT,
+                    'email',
+                    'mailto:joe@example.org',
+                    ['_tag' => '[email=mailto:joe@example.org]', '_endtag' => '[/email]'],
+                    '<a href="http://e.org/joe@example.org">e.org/joe@example.org</a>'
+                )
+            );
+        } finally {
+            HTMLHelper::unregister('email.cloak');
         }
     }
 }

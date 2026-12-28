@@ -226,7 +226,22 @@ trait BBCodeLinksTrait
         // Not an address: the tag stays as text with its text, as [img] and [url] do (the tag and all its text were gone, while the
         // plain text of the excerpts kept them).
         if (!$result) {
-            return htmlspecialchars($params['_tag'], ENT_COMPAT, 'UTF-8') . $content . htmlspecialchars($params['_endtag'], ENT_COMPAT, 'UTF-8');
+            $tag = htmlspecialchars($params['_tag'], ENT_COMPAT, 'UTF-8');
+
+            // The addresses in it are hidden as in the rest of the post: the parser leaves the text of [email] to this tag. Also the
+            // one in the tag ([email=mailto:...]); not the text of a link, a link in a link is none.
+            if ($bbcode instanceof KunenaBBCode && $bbcode->canCloakEmail($cloak)) {
+                [$tag, $content] = array_map(
+                    static fn (string $text): string => (string) preg_replace_callback(
+                        '/<a\b[^>]*>.*?<\/a>(*SKIP)(*F)|<[^>]*>(*SKIP)(*F)|[\w.+-]+@[\w-]+(?:\.[\w-]+)+/us',
+                        static fn (array $address): string => HTMLHelper::_('email.cloak', $address[0]),
+                        $text
+                    ),
+                    [$tag, (string) $content]
+                );
+            }
+
+            return $tag . $content . htmlspecialchars($params['_endtag'], ENT_COMPAT, 'UTF-8');
         }
 
         $text      = \is_string($default) ? $bbcode->UnHTMLEncode($content) : $default;

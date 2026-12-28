@@ -166,6 +166,19 @@ test('Remove takes the file from the server, the list and the text', async () =>
 	assert.equal(page.shown('remove-all'), false);
 });
 
+test('a double click on Remove asks the server once', async () => {
+	const page = await form({ text: tag(5, 'a.png') });
+
+	page.upload(5, 'a.png');
+
+	const [button] = page.buttons('remove');
+
+	await Promise.all([button.click(), button.click()]);
+	await settle();
+	assert.equal(page.requests.length, 1);
+	assert.equal(button.disabled, false);
+});
+
 test('Remove takes the tag of a file with square brackets in its name out of the text', async () => {
 	const page = await form({ text: `before ${tag(5, 'photo [1].jpg')} after ${tag(55, '[2024] c.png')}` });
 

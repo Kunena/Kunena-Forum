@@ -392,7 +392,18 @@
 				return;
 			}
 
-			if (await removeFile(fileId)) {
+			// One request: the second click of a double click asked for a file which was gone, and gave an error.
+			if (button.disabled) {
+				return;
+			}
+
+			button.disabled = true;
+
+			const removed = await removeFile(fileId);
+
+			button.disabled = false;
+
+			if (removed) {
 				byId('alert_max_file')?.remove();
 				// Not while another file is still on its way: the post was sent without it.
 				setSubmit(pending === 0);

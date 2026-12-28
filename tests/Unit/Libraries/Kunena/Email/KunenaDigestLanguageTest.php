@@ -87,4 +87,19 @@ class KunenaDigestLanguageTest extends UnitTestCase
         $this->assertSame('Forum: 1 new post in your subscriptions', KunenaMailTemplate::plural($texts('en-GB'), 'COM_KUNENA_DIGEST_SUBJECT', 1, 'Forum'));
         $this->assertSame('Forum: 3 nowych postów w twoich subskrypcjach', KunenaMailTemplate::plural($texts('pl-PL'), 'COM_KUNENA_DIGEST_SUBJECT', 3, 'Forum'));
     }
+
+    /**
+     * The names of the months are texts of Joomla (OCTOBER_SHORT): a German digest had "12 Oct 2026" when an English visitor ran the task.
+     */
+    public function testTheNamesOfTheMonthsAreInTheLanguageOfTheReader(): void
+    {
+        $source  = str_replace("\r\n", "\n", Files::read('src/libraries/kunena/src/Email/KunenaDigest.php'));
+        $load    = strpos($source, "\$language->load('joomla', JPATH_SITE, \$mailLanguage, true, false);");
+        $restore = strpos($source, "\$language->load('joomla', JPATH_BASE, \$currentLanguage, true, false);");
+
+        $this->assertNotFalse($load);
+        $this->assertNotFalse($restore);
+        $this->assertLessThan(strpos($source, "toKunena('datetime', \$timezone)"), $load);
+        $this->assertLessThan($restore, strpos($source, '} finally {', $load));
+    }
 }

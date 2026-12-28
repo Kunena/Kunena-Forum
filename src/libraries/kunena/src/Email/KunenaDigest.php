@@ -547,6 +547,8 @@ abstract class KunenaDigest
         if ($switch) {
             KunenaFactory::loadLanguageMail('com_kunena', 'site', $mailLanguage);
             KunenaFactory::loadLanguageMail('com_kunena.libraries', 'admin', $mailLanguage);
+            // The names of the months in the dates are texts of Joomla.
+            $language->load('joomla', JPATH_SITE, $mailLanguage, true, false);
         }
 
         try {
@@ -631,6 +633,7 @@ abstract class KunenaDigest
             if ($switch) {
                 KunenaFactory::loadLanguageMail('com_kunena', 'site', $currentLanguage);
                 KunenaFactory::loadLanguageMail('com_kunena.libraries', 'admin', $currentLanguage);
+                $language->load('joomla', JPATH_BASE, $currentLanguage, true, false);
             }
         }
     }

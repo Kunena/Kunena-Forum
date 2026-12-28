@@ -19,6 +19,7 @@ use Exception;
 use Joomla\CMS\Factory;
 use Kunena\Forum\Libraries\Controller\KunenaControllerDisplay;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
+use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Forum\Site\Model\CategoryModel;
 use StdClass;
@@ -72,7 +73,9 @@ class CategoryDisplay extends KunenaControllerDisplay
 
             try {
                 $category->tryAuthorise('read');
-                $topics = $model->getTopics();
+                // The list the moderate page starts with (TopicModerate::getTopicOptions()): the list of the category had the links of moved topics and the ones in
+                // the trash, which are refused as a target, and not the topics in another language.
+                [, $topics] = KunenaTopicHelper::getLatestTopics($category->id, 0, 30, ['orderby' => 'tt.last_post_time DESC', 'language' => 'all']);
             } catch (Exception $e) {
                 // The list stays empty and says why (the list of topics only has the topics of readable categories anyway).
                 $topics            = [];

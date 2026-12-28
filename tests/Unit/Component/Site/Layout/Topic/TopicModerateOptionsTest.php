@@ -53,4 +53,16 @@ class TopicModerateOptionsTest extends UnitTestCase
         $this->assertIsInt($call);
         $this->assertMatchesRegularExpression("/'language'\s*=> 'all'/", substr($source, 0, $call));
     }
+
+    /**
+     * The topics of another category, which is chosen on the page: links of moved topics and topics in the trash were offered as a target, which is always refused,
+     * and the topics of another language were missing.
+     */
+    public function testAnotherCategoryGivesTheSameKindOfTopics(): void
+    {
+        $code = Files::read('src/site/src/Controller/Application/Category/Raw/CategoryDisplay.php');
+
+        $this->assertStringContainsString("KunenaTopicHelper::getLatestTopics(\$category->id, 0, 30, ['orderby' => 'tt.last_post_time DESC', 'language' => 'all'])", $code);
+        $this->assertStringNotContainsString('$model->getTopics()', $code);
+    }
 }

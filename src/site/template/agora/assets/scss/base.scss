@@ -488,6 +488,11 @@ select.inputbox:not([multiple]):not([size]) {
   background-position: right 1rem center !important;
   background-size: 14px 10px !important;
   appearance: none;
+
+  /* The room for the arrow is at the end of the text (padding-inline-end): on the left in a right-to-left language. */
+  &:dir(rtl) {
+    background-position: left 1rem center !important;
+  }
 }
 
 &[data-bs-theme="dark"] .form-select:not([multiple]):not([size]),

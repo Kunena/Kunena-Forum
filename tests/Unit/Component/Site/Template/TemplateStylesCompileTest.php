@@ -77,6 +77,10 @@ class TemplateStylesCompileTest extends UnitTestCase
             // The tick of a box is dark on the lime of Midnight, and so is the chosen entry of the lists of the editor.
             $this->assertMatchesRegularExpression('/\[data-agora-style="?midnight"?\]\[data-bs-theme="?dark"?\] input\[type="?checkbox"?\]:not\(\.form-check-input\):not\(\.btn-check\):checked[^}]*%230b1020/', $css);
             $this->assertMatchesRegularExpression('/--ck-color-list-button-on-text: ?var\(--agora-accent-text\)/', $css);
+            // Right-to-left: the arrow of a list and the button of a block are on the side which has room for them.
+            $this->assertMatchesRegularExpression('/:dir\(rtl\)[^{]*\{background-position:left 1rem center ?!important\}/', $css);
+            $this->assertMatchesRegularExpression('/\.kfrontend>\.btn-toolbar\.float-end[^}]*inset-inline-end:\.?0?\.?5rem/', $css);
+            $this->assertMatchesRegularExpression('/padding:1rem;padding-inline-end:3\.5rem/', $css);
             $this->assertMatchesRegularExpression('/blockquote\[style\] ?> ?div\[style\]\{background:(transparent|rgba\(0,0,0,0\)) ?!important/', $css);
         }
     }

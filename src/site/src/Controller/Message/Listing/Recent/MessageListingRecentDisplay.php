@@ -207,6 +207,12 @@ class MessageListingRecentDisplay extends ListDisplay
 
         $this->pagination = new KunenaPagination($finder->count(), $start, $limit);
 
+        // The posts of a member who is gone can still be there; without any there is no such list (a page "Recent Posts from ").
+        // A member who never visited the forum has no row of the forum, but a date of registration.
+        if ($user && !$user->exists() && !$user->registerDate && !$this->pagination->total && !$this->embedded) {
+            throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_USER_UNKNOWN'), 404);
+        }
+
         $doc = $this->app->getDocument();
 
         $pagdata = $this->pagination->getData();
@@ -349,8 +355,11 @@ class MessageListingRecentDisplay extends ListDisplay
         $total = $this->pagination->pagesTotal;
         $user  = KunenaUserHelper::get($this->state->get('user'));
 
+        // Each page of the list its own title (the titles of the later pages were the one of the first).
+        $pageText = $total > 1 && $page > 1 ? ' - ' . Text::_('COM_KUNENA_PAGES') . " {$page}" : '';
+
         // The name as text: the title and the description of the page are escaped by Joomla (it had &amp; for a &).
-        $headerText = $this->headerText . ' ' . Text::_('COM_KUNENA_FROM') . ' ' . $user->getName('', false) . ($total > 1 && $page > 1 ? " - " . Text::_('COM_KUNENA_PAGES') . " {$page}" : '');
+        $headerText = $this->headerText . ' ' . Text::_('COM_KUNENA_FROM') . ' ' . $user->getName('', false) . $pageText;
         $menu_item  = $this->app->getMenu()->getActive();
         $robots     = $this->app->get('robots');
 
@@ -374,19 +383,19 @@ class MessageListingRecentDisplay extends ListDisplay
                 $this->setTitle($headerText);
             } elseif (!empty($params_title)) {
                 // The "Browser Page Title" of the menu item (menu-title, which was read, is no parameter: the title was empty).
-                $this->setTitle($params_title);
+                $this->setTitle($params_title . $pageText);
             } else {
                 $title = $this->headerText . ' ' . Text::_('COM_KUNENA_ON') . ' ' . $menu_item->title;
-                $this->setTitle($title);
+                $this->setTitle($title . $pageText);
             }
 
             if ($this->state->get('list.mode') == 'latest' && !empty($this->state->get('user'))) {
                 $this->setDescription($headerText);
             } elseif (!empty($params_description)) {
-                $description = $params->get('menu-meta_description') . ' ' . Text::_('COM_KUNENA_ON') . ' ' . $menu_item->title . ($total > 1 && $page > 1 ? " - " . Text::_('COM_KUNENA_PAGES') . " {$page}" : '');
+                $description = $params->get('menu-meta_description') . ' ' . Text::_('COM_KUNENA_ON') . ' ' . $menu_item->title . $pageText;
                 $this->setDescription($description);
             } else {
-                $description = $this->headerText . ' ' . Text::_('COM_KUNENA_ON') . ' ' . $menu_item->title . ': ' . $this->config->boardTitle . ($total > 1 && $page > 1 ? " - " . Text::_('COM_KUNENA_PAGES') . " {$page}" : '');
+                $description = $this->headerText . ' ' . Text::_('COM_KUNENA_ON') . ' ' . $menu_item->title . ': ' . $this->config->boardTitle . $pageText;
                 $this->setDescription($description);
             }
 
@@ -394,6 +403,11 @@ class MessageListingRecentDisplay extends ListDisplay
                 $robots = $params->get('robots');
                 $this->setMetaData('robots', $robots);
             }
+        }
+
+        // An empty list is a thin page, as the empty lists of topics.
+        if (!$this->messages) {
+            $this->keepOutOfIndex();
         }
     }
 }

@@ -58,4 +58,17 @@ class TopicListingRecentCanonicalTest extends UnitTestCase
     {
         $this->assertMatchesRegularExpression("/getActive\\(\\)\\?->component === 'com_kunena'\\s+\\? .*\\s+: 'index\\.php\\?option=com_kunena&view=category&layout=list';/", Files::read('src/site/src/Controller/Category/Index/CategoryIndexDisplay.php'));
     }
+
+    /**
+     * A list of posts: not found for a user who does not exist, out of the index when it is empty, and each page has its own title.
+     */
+    public function testTheListsOfPosts(): void
+    {
+        $source = Files::read('src/site/src/Controller/Message/Listing/Recent/MessageListingRecentDisplay.php');
+
+        $this->assertStringContainsString('if ($user && !$user->exists() && !$user->registerDate && !$this->pagination->total && !$this->embedded) {', $source);
+        $this->assertMatchesRegularExpression('/if \(!\$this->messages\) \{\s+\$this->keepOutOfIndex\(\);/', $source);
+        $this->assertStringContainsString('$this->setTitle($title . $pageText);', $source);
+        $this->assertStringContainsString('$this->setTitle($params_title . $pageText);', $source);
+    }
 }

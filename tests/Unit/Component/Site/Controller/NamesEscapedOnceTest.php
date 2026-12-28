@@ -32,7 +32,7 @@ class NamesEscapedOnceTest extends UnitTestCase
             ],
             'the title of the recent posts of a member' => [
                 'src/site/src/Controller/Message/Listing/Recent/MessageListingRecentDisplay.php',
-                "Text::_('COM_KUNENA_FROM') . ' ' . \$user->getName('', false) . (",
+                "Text::_('COM_KUNENA_FROM') . ' ' . \$user->getName('', false) . ",
             ],
             'the last author in the feed of a category' => [
                 'src/site/src/Controller/Application/Category/Feed/CategoryDisplay.php',

@@ -720,18 +720,22 @@ class TopicsModel extends KunenaModel
             // Selection time from user state / menu item / url parameter / configuration.
             // At most 100 years, in hours: a larger number is no date any more, and as the session keeps it, every list of topics was an
             // error page until the member logged out.
+            // "My bookmarks" has all of them: it had only the ones of posts of the last month (the period is of the post, not of the
+            // bookmark).
+            $bookmarks = $layout === 'posts' && $mode === 'bookmarks';
+
             if (!$this->me->exists() || ($this->me->exists() && $this->me->userListtime == -2)) {
                 $value = $this->getUserStateFromRequest(
                     "com_kunena.topics_{$active}_{$layout}_{$mode}_{$userid}_{$catid}_list_time",
                     'sel',
-                    $params->get('topics_time', $this->config->showListTime),
+                    $params->get('topics_time', $bookmarks ? -1 : $this->config->showListTime),
                     'int'
                 );
                 $this->setState('list.time', min((int) $value, 876000));
             }
 
             if ($this->me->exists() && $this->me->userListtime != -2) {
-                $value = $this->getUserStateFromRequest("com_kunena.topics_{$active}_{$layout}_{$mode}_{$userid}_{$catid}_list_time", 'sel', $this->me->userListtime, 'int');
+                $value = $this->getUserStateFromRequest("com_kunena.topics_{$active}_{$layout}_{$mode}_{$userid}_{$catid}_list_time", 'sel', $bookmarks ? -1 : $this->me->userListtime, 'int');
                 $this->setState('list.time', min((int) $value, 876000));
             }
         } else {

@@ -58,6 +58,9 @@ class TemplateStylesCompileTest extends UnitTestCase
         // The quote with the link to its message has a light background in its layout (for the mails): Agora has a dark scheme.
         if ($template === 'agora') {
             $this->assertMatchesRegularExpression('/blockquote\[style\]\{background:var\(--agora-surface-2\) ?!important/', $css);
+            // A held or deleted post looks like one in the layout Chat too.
+            $this->assertMatchesRegularExpression('/\[data-agora-layout="?chat"?\] \.agora-chat \.agora-chat-bubble\.message-unapproved\{background:color-mix/', $css);
+            $this->assertMatchesRegularExpression('/\[data-agora-layout="?chat"?\] \.agora-chat \.agora-chat-bubble\.message-deleted\{background:color-mix/', $css);
             $this->assertMatchesRegularExpression('/blockquote\[style\] ?> ?div\[style\]\{background:(transparent|rgba\(0,0,0,0\)) ?!important/', $css);
         }
     }

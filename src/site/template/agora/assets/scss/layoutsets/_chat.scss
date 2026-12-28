@@ -236,6 +236,15 @@
     border-start-end-radius: 4px;
   }
 
+  /* A post which waits for approval, or a deleted one: a moderator saw it as any other. */
+  .agora-chat .agora-chat-bubble.message-unapproved {
+    background: color-mix(in srgb, var(--agora-warning) 8%, var(--agora-surface));
+  }
+
+  .agora-chat .agora-chat-bubble.message-deleted {
+    background: color-mix(in srgb, var(--agora-danger) 8%, var(--agora-surface));
+  }
+
   .agora-chat:has(.kmsg-answer) .agora-chat-bubble {
     border-color: var(--agora-success);
   }

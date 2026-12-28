@@ -7,6 +7,7 @@
 		"phpunit/phpunit" : "^13.5.6",
 		"friendsofphp/php-cs-fixer" : "~3.95.33",
 		"phing/phing" : "dev-main",
+		"rector/rector": "^2.9.8",
 		"squizlabs/php_codesniffer": "^4.0.4",
 		"vimeo/psalm": "^7.56.1"
 	},

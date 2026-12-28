@@ -25,11 +25,12 @@ test('topic: a spoiler opens and closes', () => {
 });
 
 test('topic: more and less of a profile take the place of each other', () => {
-	const page = openPage('<div><p class="heading heading-less" id="less" hidden>less</p><p class="heading" id="more">more</p><div class="content" hidden>c</div></div>').run(js('topic'));
+	const page = openPage('<div><button type="button" class="heading heading-less" id="less" hidden>less</button><button type="button" class="heading" id="more">more</button><div class="content" hidden>c</div></div>').run(js('topic'));
 	const state = () => ['less', 'more'].map((id) => page.visible(page.byId(id))).concat(page.visible(page.find('.content')));
 
 	page.byId('more').click();
 	assert.deepEqual(state(), [true, false, true]);
+	assert.equal(page.document.activeElement?.id, 'less');
 	page.byId('less').click();
 	assert.deepEqual(state(), [false, true, false]);
 });

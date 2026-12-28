@@ -108,8 +108,8 @@ $medals   = $activity?->getUserMedals((int) $user->userid);
 if ($user->userid > 1) :
     ?>
     <div class="profile-expand center">
-        <span class="heading btn btn-outline-primary border btn-xs heading-less hasTooltip" hidden data-bs-toggle="tooltip" title="<?php echo Text::_('COM_KUNENA_USER_PROFILE_TOOLTIP_LABEL_SHOW_LESS') ?>"><?php echo KunenaIcons::arrowup(); ?><?php echo Text::_('COM_KUNENA_USER_PROFILE_BUTTON_LABEL_SHOW_LESS') ?></span>
-        <span class="heading btn btn-outline-primary border btn-xs hasTooltip" data-bs-toggle="tooltip" title="<?php echo Text::_('COM_KUNENA_USER_PROFILE_TOOLTIP_LABEL_MORE') ?>"><?php echo KunenaIcons::arrowdown(); ?><?php echo Text::_('COM_KUNENA_USER_PROFILE_BUTTON_LABEL_MORE') ?></span>
+        <button type="button" class="heading btn btn-outline-primary border btn-xs heading-less hasTooltip" aria-expanded="true" hidden data-bs-toggle="tooltip" title="<?php echo Text::_('COM_KUNENA_USER_PROFILE_TOOLTIP_LABEL_SHOW_LESS') ?>"><?php echo KunenaIcons::arrowup(); ?><?php echo Text::_('COM_KUNENA_USER_PROFILE_BUTTON_LABEL_SHOW_LESS') ?></button>
+        <button type="button" class="heading btn btn-outline-primary border btn-xs hasTooltip" aria-expanded="false" data-bs-toggle="tooltip" title="<?php echo Text::_('COM_KUNENA_USER_PROFILE_TOOLTIP_LABEL_MORE') ?>"><?php echo KunenaIcons::arrowdown(); ?><?php echo Text::_('COM_KUNENA_USER_PROFILE_BUTTON_LABEL_MORE') ?></button>
         <div class="content" hidden>
             <ul>
                 <?php if ($show && $user->posts >= 1) :

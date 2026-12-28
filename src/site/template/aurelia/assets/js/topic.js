@@ -56,6 +56,8 @@
 
 			show(other, true);
 			show(heading, false);
+			// The pressed button is gone: the keyboard goes on from the one in its place.
+			other?.focus();
 
 			if (content) {
 				show(content, isHidden(content));

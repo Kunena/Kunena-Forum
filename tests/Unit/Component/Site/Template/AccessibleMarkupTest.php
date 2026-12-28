@@ -88,4 +88,15 @@ class AccessibleMarkupTest extends UnitTestCase
             Files::read('src/site/template/agora/layouts/category/index/default.php')
         );
     }
+    /**
+     * "More" and "Less" of the author box were texts with a click: no keyboard and no screen reader could use them.
+     */
+    public function testMoreAndLessOfTheAuthorBoxAreButtonsWhichSayWhetherTheDetailsAreOpen(): void
+    {
+        $code = (string) file_get_contents(\dirname(__DIR__, 5) . '/src/site/template/aurelia/layouts/user/profile/default.php');
+
+        $this->assertStringNotContainsString('<span class="heading', $code);
+        $this->assertMatchesRegularExpression('/<button type="button" class="heading [^"]*heading-less[^"]*" aria-expanded="true" hidden /', $code);
+        $this->assertMatchesRegularExpression('/<button type="button" class="heading [^"]*" aria-expanded="false" data-bs/', $code);
+    }
 }

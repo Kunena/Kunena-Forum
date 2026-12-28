@@ -116,7 +116,7 @@ class WidgetPaginationListTest extends UnitTestCase
             public function __construct(object $data)
             {
                 $this->pagination = new class ($data) {
-                    public function __construct(private object $data)
+                    public function __construct(private readonly object $data)
                     {
                     }
 

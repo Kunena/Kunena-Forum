@@ -73,7 +73,7 @@ class KunenaDatabaseObjectSaveTest extends UnitTestCase
         $object = new class ($table) extends KunenaDatabaseObject {
             public $id = 5;
 
-            public function __construct(private KunenaTable $refusing)
+            public function __construct(private readonly KunenaTable $refusing)
             {
                 parent::__construct();
             }

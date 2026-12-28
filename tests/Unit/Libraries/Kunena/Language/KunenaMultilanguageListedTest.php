@@ -43,7 +43,7 @@ class KunenaMultilanguageListedTest extends UnitTestCase
 
         $languages = array_map(static fn ($code): \stdClass => (object) ['lang_code' => $code, 'title' => $code, 'published' => 1, 'ordering' => 1], ['en-GB', 'nl-NL']);
         $cache     = new class ($languages) extends OutputController {
-            public function __construct(private array $languages)
+            public function __construct(private readonly array $languages)
             {
             }
 

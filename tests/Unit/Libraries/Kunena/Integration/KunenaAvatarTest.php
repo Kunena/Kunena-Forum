@@ -110,7 +110,7 @@ class KunenaAvatarTest extends UnitTestCase
         $user->method('getName')->willReturn('Jane Doe');
 
         $avatar = new class ($url) extends KunenaAvatar {
-            public function __construct(private string $url)
+            public function __construct(private readonly string $url)
             {
             }
 

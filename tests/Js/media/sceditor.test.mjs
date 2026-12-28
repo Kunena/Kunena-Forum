@@ -115,3 +115,24 @@ test('undo tells the page that the text changed', () => {
 		assert.equal(changes, 1);
 	}
 });
+
+test('the image dialog is empty when no image is selected', () => {
+	const editorCode = readFileSync(new URL('../../../src/media/kunena/core/js/dev/sceditor/sceditor.js', import.meta.url), 'utf8').replace(/\r/g, '');
+	const source = editorCode.match(/\n\t\thandleCommand = (function \(caller, cmd\) \{[\s\S]*?\n\t\t\});/)[1];
+	const selected = [];
+	const image = { tagName: 'IMG', src: 'a.png', width: 10, height: 20, style: { cssFloat: 'left' }, alt: 'A' };
+	let focused = image;
+	const editor = { contentWindow: { document: { querySelectorAll: () => ({ item: () => focused }) } } };
+	const seen = [];
+	const handle = new Function('base', 'wysiwygEditor', 'selected', 'isUndefined', 'isFunction', `return ${source};`)(
+		{ inSourceMode: () => false }, editor, selected, (value) => value === undefined, (value) => typeof value === 'function',
+	);
+	const click = () => handle({ classList: { contains: (name) => name === 'sceditor-button-image' } }, { exec: () => seen.push(selected.url) });
+
+	click();
+	focused = null;
+	click();
+
+	assert.deepEqual(seen, ['a.png', '']);
+	assert.equal(selected.alt, '');
+});

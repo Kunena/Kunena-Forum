@@ -9099,7 +9099,9 @@
 				}
 			} else if (cmd.exec) {
 				// Kunena
-				if (caller.classList.contains('sceditor-button-image') && !isUndefined(wysiwygEditor.contentWindow)) {                
+				if (caller.classList.contains('sceditor-button-image') && !isUndefined(wysiwygEditor.contentWindow)) {
+					// Nothing of the image which was edited before: a new image got its address, size and text.
+					selected.url = selected.width = selected.height = selected.float = selected.alt = '';
 					var selectitem = wysiwygEditor.contentWindow.document.querySelectorAll(':focus').item(0);                   
 						if (!isUndefined(selectitem) && selectitem && selectitem.tagName === 'IMG'){ 
 				        	selected.url = selectitem.src;

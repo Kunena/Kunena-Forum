@@ -172,6 +172,12 @@ class TrashsController extends AdminController
                     continue;
                 }
 
+                if ($target->waitsForFirstMessage()) {
+                    $this->app->enqueueMessage(Text::_('COM_KUNENA_MODERATE_APPROVE_FIRST_MESSAGE'), 'notice');
+
+                    continue;
+                }
+
                 try {
                     // The first message of a topic in the trash restores the topic with its replies, as the restore of the topic:
                     // published alone it made the topic with this message as its only post, and the replies stayed deleted.

@@ -12,9 +12,12 @@
 
 namespace Kunena\Tests\Integration\Component\Site\Controllers;
 
+use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
+use Kunena\Forum\Libraries\Template\KunenaTemplate;
+use Kunena\Forum\Libraries\Tools\KunenaModerationQueue;
 use Kunena\Forum\Site\Controllers\TopicController;
 use Kunena\Tests\Integration\Component\ControllerTestCase;
 
@@ -38,7 +41,12 @@ class TopicControllerTrashStatesTest extends ControllerTestCase
     {
         parent::setUp();
 
+        $template         = $this->createStub(KunenaTemplate::class);
+        $template->params = new Registry();
+        $this->replace(KunenaTemplate::class, '_instances', ['agora' => $template]);
+
         array_map($this->user(...), [self::MODERATOR, self::AUTHOR]);
+        $this->insertRow('#__kunena_user_categories', ['user_id' => self::MODERATOR, 'category_id' => 0, 'role' => 2, 'params' => '']);
     }
 
     /**
@@ -82,5 +90,31 @@ class TopicControllerTrashStatesTest extends ControllerTestCase
         $this->assertSame([1 => 0, 2 => 2], $this->holds());
         $topic = $this->fetchAll('SELECT hold, posts, first_post_id FROM #__kunena_topics')[0];
         $this->assertSame(['0', '1', '1'], array_map('strval', array_values($topic)));
+    }
+    /**
+     * The author edited his first post, so the topic waits, and a reply waits too: the approval of the reply published the topic.
+     */
+    public function testAReplyOfATopicWhichWaitsIsNotApprovedBeforeTheFirstMessage(): void
+    {
+        $this->topic(1, [1, 1]);
+
+        $this->runTask('approve', self::MODERATOR, ['mesid' => 2], 'get', 'site');
+        $this->assertSame([1 => 1, 2 => 1], $this->holds(), json_encode($this->messages));
+        $this->assertSame([1 => 1], $this->column('#__kunena_topics', 'hold'));
+
+        // The backend approves both when both are chosen, in any order.
+        $this->assertSame(['done' => 0, 'failed' => 1], KunenaModerationQueue::apply([2], KunenaModerationQueue::APPROVE));
+        $this->assertSame(['done' => 2, 'failed' => 0], KunenaModerationQueue::apply([2, 1], KunenaModerationQueue::APPROVE));
+        $this->assertSame([1 => 0, 2 => 0], $this->holds());
+    }
+    public function testADeletedReplyOfATopicWhichWaitsIsNotRestoredBeforeTheFirstMessage(): void
+    {
+        $this->topic(1, [1, 2]);
+
+        $this->runTask('undelete', self::MODERATOR, ['mesid' => 2], 'get', 'site');
+
+        $this->assertSame([1 => 1, 2 => 2], $this->holds());
+        $this->assertSame([1 => 1], $this->column('#__kunena_topics', 'hold'));
+        $this->assertSame('COM_KUNENA_MODERATE_APPROVE_FIRST_MESSAGE', $this->messages[0][0]);
     }
 }

@@ -729,6 +729,9 @@ class TopicsController extends KunenaController
         if (!$messages) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_NO_MESSAGES_SELECTED'), 'notice');
         } else {
+            // The first message of a topic before its replies.
+            ksort($messages);
+
             foreach ($messages as $message) {
                 try {
                     $message->tryAuthorise('approve');
@@ -743,6 +746,12 @@ class TopicsController extends KunenaController
                     // Not a message of a topic in the trash: it published the topic again with that message only (as one approval).
                     if ((int) $message->getTopic()->hold >= KunenaForum::DELETED) {
                         $topicDeleted = true;
+
+                        continue;
+                    }
+
+                    if ($message->waitsForFirstMessage()) {
+                        $firstMessage = true;
 
                         continue;
                     }
@@ -776,6 +785,10 @@ class TopicsController extends KunenaController
 
         if (!empty($topicDeleted)) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_MODERATE_APPROVE_TOPIC_DELETED'), 'notice');
+        }
+
+        if (!empty($firstMessage)) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_MODERATE_APPROVE_FIRST_MESSAGE'), 'notice');
         }
 
         $this->setRedirectBack();
@@ -873,6 +886,12 @@ class TopicsController extends KunenaController
                         continue;
                     }
 
+                    if ($message->waitsForFirstMessage()) {
+                        $firstMessage = true;
+
+                        continue;
+                    }
+
                     if (!$message->publish(KunenaForum::PUBLISHED)) {
                         throw new Exception(Text::_('JERROR_AN_ERROR_HAS_OCCURRED'));
                     }
@@ -892,6 +911,10 @@ class TopicsController extends KunenaController
 
         if (!empty($topicDeleted)) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_MODERATE_APPROVE_TOPIC_DELETED'), 'notice');
+        }
+
+        if (!empty($firstMessage)) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_MODERATE_APPROVE_FIRST_MESSAGE'), 'notice');
         }
 
         if (!empty($notDeleted)) {

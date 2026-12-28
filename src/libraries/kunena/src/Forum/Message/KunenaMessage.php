@@ -481,6 +481,23 @@ class KunenaMessage extends KunenaDatabaseObject
     }
 
     /**
+     * The topic waits for approval with its first message, and this is a later message of it: the approval (or the restore) of this one
+     * alone published the topic, with a title which nobody approved and without its first message.
+     *
+     * @return  boolean
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    public function waitsForFirstMessage(): bool
+    {
+        $topic = $this->getTopic();
+
+        return (int) $topic->hold === KunenaForum::UNAPPROVED && (int) $topic->first_post_id !== (int) $this->id
+            && (int) $topic->first_post_time <= (int) $this->time;
+    }
+
+    /**
      * @return  boolean
      *
      * @throws  Exception

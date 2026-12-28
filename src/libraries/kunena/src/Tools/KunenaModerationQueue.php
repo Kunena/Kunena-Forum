@@ -185,7 +185,11 @@ class KunenaModerationQueue
         $result = ['done' => 0, 'failed' => 0];
         $hold   = $action === self::APPROVE ? KunenaForum::PUBLISHED : KunenaForum::DELETED;
 
-        foreach (array_unique(array_filter(array_map('intval', $ids))) as $id) {
+        // The first message of a topic before its replies: they wait for it.
+        $ids = array_unique(array_filter(array_map('intval', $ids)));
+        sort($ids);
+
+        foreach ($ids as $id) {
             try {
                 $message = KunenaMessageHelper::get($id);
 
@@ -194,6 +198,7 @@ class KunenaModerationQueue
                     && ($action === self::APPROVE
                         ? (int) $message->hold === KunenaForum::UNAPPROVED && (int) $message->getTopic()->hold < KunenaForum::DELETED
                             && (!(int) $message->scheduled_time || (int) $message->scheduled_review)
+                            && !$message->waitsForFirstMessage()
                         : (int) $message->hold < KunenaForum::DELETED)
                     && $message->publish($hold);
 

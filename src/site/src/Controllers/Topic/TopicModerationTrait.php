@@ -681,6 +681,13 @@ trait TopicModerationTrait
             return;
         }
 
+        if (isset($message) && $message->waitsForFirstMessage()) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_MODERATE_APPROVE_FIRST_MESSAGE'), 'notice');
+            $this->setRedirectBack();
+
+            return;
+        }
+
         try {
             if (!$target->publish(KunenaForum::PUBLISHED)) {
                 throw new Exception(Text::_('JERROR_AN_ERROR_HAS_OCCURRED'));
@@ -831,6 +838,13 @@ trait TopicModerationTrait
         // stayed in the trash). The topic is restored first.
         if ($target instanceof KunenaMessage && (int) $topic->hold >= KunenaForum::DELETED) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_MODERATE_APPROVE_TOPIC_DELETED'), 'notice');
+            $this->setRedirect($target->getUrl($this->return, false));
+
+            return;
+        }
+
+        if ($target instanceof KunenaMessage && $target->waitsForFirstMessage()) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_MODERATE_APPROVE_FIRST_MESSAGE'), 'notice');
             $this->setRedirect($target->getUrl($this->return, false));
 
             return;

@@ -416,7 +416,8 @@ abstract class KunenaAttachmentHelper
             return false;
         }
 
-        return (array) array_merge((array) $imageTypes, (array) $fileTypes);
+        // False when the user may upload only one of the two: as an array it is an empty type, a stray comma in the list of the form.
+        return array_merge($imageTypes ?: [], $fileTypes ?: []);
     }
 
     /**

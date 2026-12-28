@@ -243,10 +243,9 @@ class KunenaTopicUser
         }
 
         // Create the KunenaUserTopics table object
-        $db          = Factory::getContainer()->get(DatabaseInterface::class);
-        $tableObject = new KunenaUserTopics($db);
+        $db = Factory::getContainer()->get(DatabaseInterface::class);
 
-        return $tableObject;
+        return new KunenaUserTopics($db);
     }
 
     /**

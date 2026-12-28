@@ -44,14 +44,12 @@ class KunenaUser extends KunenaDatabaseObject
      */
     protected function getTableProperties(): array
     {
-        $properties = [
+        return [
             'private_id' => $this->private_id,
             'user_id'    => $this->user_id,
             'read_at'    => $this->read_at,
             'replied_at' => $this->replied_at,
             'deleted_at' => $this->deleted_at,
         ];
-
-        return $properties;
     }
 }

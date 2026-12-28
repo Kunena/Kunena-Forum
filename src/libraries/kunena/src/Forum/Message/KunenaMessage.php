@@ -1002,7 +1002,7 @@ class KunenaMessage extends KunenaDatabaseObject
      */
     protected function getTableProperties(): array
     {
-        $properties = [
+        return [
             'id'               => $this->id,
             'parent'           => $this->parent,
             'thread'           => $this->thread,
@@ -1027,8 +1027,6 @@ class KunenaMessage extends KunenaDatabaseObject
             'scheduled_review' => $this->scheduled_review,
             'message'          => $this->message,
         ];
-
-        return $properties;
     }
 
     /**

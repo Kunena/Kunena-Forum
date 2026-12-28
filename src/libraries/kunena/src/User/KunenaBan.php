@@ -637,10 +637,9 @@ class KunenaBan
         }
 
         // Create the user table object
-        $db          = Factory::getContainer()->get(DatabaseInterface::class);
-        $tableObject = new KunenaUserBans($db);
+        $db = Factory::getContainer()->get(DatabaseInterface::class);
 
-        return $tableObject;
+        return new KunenaUserBans($db);
     }
 
     /**

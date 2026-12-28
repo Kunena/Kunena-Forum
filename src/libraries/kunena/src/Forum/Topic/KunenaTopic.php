@@ -1431,7 +1431,7 @@ class KunenaTopic extends KunenaDatabaseObject
      */
     protected function getTableProperties(): array
     {
-        $properties = [
+        return [
             'id'                    => $this->id,
             'category_id'           => $this->category_id,
             'subject'               => $this->subject,
@@ -1461,8 +1461,6 @@ class KunenaTopic extends KunenaDatabaseObject
             'params'                => $this->params,
             'language'              => $this->language ?: '*',
         ];
-
-        return $properties;
     }
 
     /**

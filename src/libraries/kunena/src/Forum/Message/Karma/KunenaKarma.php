@@ -171,10 +171,9 @@ class KunenaKarma
         }
 
         // Create the TableKunenaKarma table object
-        $db          = Factory::getContainer()->get(DatabaseInterface::class);
-        $tableObject = new TableKunenaKarma($db);
+        $db = Factory::getContainer()->get(DatabaseInterface::class);
 
-        return $tableObject;
+        return new TableKunenaKarma($db);
     }
 
     /**

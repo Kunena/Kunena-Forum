@@ -484,13 +484,12 @@ class KunenaConfig
 
         /** @var CallbackController $cache */
         $cache ??= self::getConfigCacheController();
-        $config  = $cache->get(
+
+        return $cache->get(
             fn (): array => self::buildConfig($path),
             [],
             $id
         );
-
-        return $config;
     }
 
     /**
@@ -635,9 +634,7 @@ class KunenaConfig
             return \false;
         }
 
-        $xml = new SimpleXMLElement(file_get_contents($path));
-
-        return $xml;
+        return new SimpleXMLElement(file_get_contents($path));
     }
 
     /**

@@ -75,8 +75,6 @@ class SearchController extends KunenaController
     {
         $className = $prefix . 'Model\\' . ucfirst($name) . 'Model';
 
-        $model = new $className($config);
-
-        return $model;
+        return new $className($config);
     }
 }

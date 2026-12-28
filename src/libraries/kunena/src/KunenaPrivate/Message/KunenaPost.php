@@ -41,11 +41,9 @@ class KunenaPost extends KunenaDatabaseObject
      */
     protected function getTableProperties(): array
     {
-        $properties = [
+        return [
             'private_id' => $this->private_id,
             'message_id' => $this->message_id,
         ];
-
-        return $properties;
     }
 }

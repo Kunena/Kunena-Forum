@@ -489,9 +489,8 @@ class Com_KunenaInstallerScript extends InstallerScript
             ->where($db->quoteName('element') . ' = :element')
             ->bind([':type', ':element'], $bindValues, [ParameterType::STRING, ParameterType::STRING]);
         $db->setQuery($query);
-        $componentId = (int) ($db->loadResult() ?? 0);
 
-        return $componentId;
+        return (int) ($db->loadResult() ?? 0);
     }
 
     /**

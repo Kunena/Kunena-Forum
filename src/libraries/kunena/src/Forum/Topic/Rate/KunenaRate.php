@@ -181,10 +181,9 @@ class KunenaRate
         }
 
         // Create the TableKunenaRate table object
-        $db          = Factory::getContainer()->get(DatabaseInterface::class);
-        $tableObject = new TableKunenaRate($db);
+        $db = Factory::getContainer()->get(DatabaseInterface::class);
 
-        return $tableObject;
+        return new TableKunenaRate($db);
     }
 
     /**

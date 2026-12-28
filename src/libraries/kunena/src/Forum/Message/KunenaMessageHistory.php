@@ -67,7 +67,6 @@ abstract class KunenaMessageHistory
     /**
      * The numbers of versions of the messages which are loaded: [message id => number].
      *
-     * @var    array
      * @since  Kunena 8.0
      */
     protected static array $counts = [];

@@ -39,7 +39,6 @@ abstract class KunenaAnnouncementHelper
     /**
      * The rows of the last query, by the filter: the start and the rows.
      *
-     * @var     array
      * @since   Kunena 8.0
      */
     protected static array $rows = [];

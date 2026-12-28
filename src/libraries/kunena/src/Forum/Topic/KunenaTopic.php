@@ -455,7 +455,6 @@ class KunenaTopic extends KunenaDatabaseObject
     /**
      * What a moderator changes, as it was loaded or saved: another value in the object is a change of this request.
      *
-     * @var     array
      * @since   Kunena 8.0
      */
     protected array $_loaded = [];

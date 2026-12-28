@@ -42,7 +42,6 @@ abstract class KunenaAttachmentHelper
     protected static mixed $_instances = [];
 
     /**
-     * @var     array
      * @since   Kunena 6.0
      */
     protected static array $_messages = [];

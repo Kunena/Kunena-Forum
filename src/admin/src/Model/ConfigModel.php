@@ -38,7 +38,6 @@ class ConfigModel extends BaseModel
     public const DATA_CONTEXT = 'com_config.edit.component.com_kunena.data';
 
     /**
-     * @var  ComponentModel|null
      * @since   Kunena 8.0
      */
     private ?ComponentModel $componentModel = null;

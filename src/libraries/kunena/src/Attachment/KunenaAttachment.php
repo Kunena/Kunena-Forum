@@ -260,7 +260,6 @@ class KunenaAttachment extends KunenaDatabaseObject
      * The answers of the check of a private attachment, by user: a page asks it more than once for one file (may he delete it,
      * may he read it), the answer is the same for every action (but creating) and does not change while the page is made.
      *
-     * @var     array
      * @since   Kunena 8.0
      */
     protected array $_privateAuthorised = [];

@@ -130,7 +130,6 @@ abstract class KunenaMediaEmbed
     /**
      * Finds the DID of a Bluesky handle, for the tests (a function of the handle which gives the DID or null).
      *
-     * @var    Closure|null
      * @since  Kunena 8.0
      */
     public static ?Closure $blueskyResolver = null;

@@ -175,7 +175,6 @@ class TopicController extends KunenaController
     /**
      * The form of the reply for a quick reply which is refused, empty for the page the user came from.
      *
-     * @var     string
      * @since   Kunena 8.0
      */
     private string $refusedReplyUrl = '';

@@ -41,13 +41,11 @@ class PluginsController extends AdminController
     protected mixed $baseurl = null;
 
     /**
-     * @var string
      * @since Kunena 2.0
      */
     private string $textPrefix = 'COM_PLUGINS';
 
     /**
-     * @var string
      * @since Kunena 2.0
      */
     private string $viewList = 'plugins';

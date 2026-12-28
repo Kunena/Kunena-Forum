@@ -40,7 +40,6 @@ use Kunena\Forum\Site\Model\TopicsModel;
 class TopicsDisplay extends KunenaControllerDisplay
 {
     /**
-     * @var     mixed
      * @since   Kunena 6.0
      */
     public mixed $messages = null;

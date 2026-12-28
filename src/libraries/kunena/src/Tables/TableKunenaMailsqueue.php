@@ -74,7 +74,6 @@ class TableKunenaMailsqueue extends KunenaTable
     public mixed $send = null;
 
     /**
-     * @var     mixed
      * @since   Kunena 8.0
      */
     public mixed $sentusers = null;

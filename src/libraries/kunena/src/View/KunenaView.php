@@ -76,7 +76,6 @@ class KunenaView extends HtmlView
     public mixed $embedded = false;
 
     /**
-     * @var     array
      * @since   Kunena 6.0
      */
     public array $templateFiles = [];
@@ -142,7 +141,6 @@ class KunenaView extends HtmlView
     protected mixed $state = null;
 
     /**
-     * @var KunenaProfiler
      * @since Kunena 6.0
      */
     private ?KunenaProfiler $profiler = null;

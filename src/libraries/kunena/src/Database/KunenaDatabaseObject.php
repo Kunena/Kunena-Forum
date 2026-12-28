@@ -68,7 +68,6 @@ abstract class KunenaDatabaseObject
     /**
      * The columns as they were loaded or saved last. A save writes the ones which this request changed.
      *
-     * @var     array
      * @since   Kunena 8.0
      */
     protected array $_row = [];

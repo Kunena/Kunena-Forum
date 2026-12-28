@@ -112,7 +112,6 @@ final class Kunena extends Adapter implements SubscriberInterface
     /**
      * The view levels of the site (id => groups), read once.
      *
-     * @var    ?array
      * @since  Kunena 7.1
      */
     protected ?array $viewLevels = \null;
@@ -121,7 +120,6 @@ final class Kunena extends Adapter implements SubscriberInterface
      * The user groups of the site, read once: 'parents' (id => id of the parent group) and 'always' (the groups of the
      * administrators of the site).
      *
-     * @var    ?array
      * @since  Kunena 8.0
      */
     protected ?array $userGroups = \null;
@@ -129,7 +127,6 @@ final class Kunena extends Adapter implements SubscriberInterface
     /**
      * The category and the state of the topics which are being saved (id => [category, hold]), from onFinderBeforeSave().
      *
-     * @var    array
      * @since  Kunena 8.0
      */
     protected array $oldTopics = [];
@@ -137,7 +134,6 @@ final class Kunena extends Adapter implements SubscriberInterface
     /**
      * What the index took from the categories which are being saved (id => categoryIndexState()), from onFinderBeforeSave().
      *
-     * @var    array
      * @since  Kunena 8.0
      */
     protected array $oldCategories = [];

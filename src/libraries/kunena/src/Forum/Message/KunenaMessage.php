@@ -389,7 +389,6 @@ class KunenaMessage extends KunenaDatabaseObject
     /**
      * The subject and the text before an edit (edit()), kept in the edit history when the edit is saved; null when there is none.
      *
-     * @var    array|null
      * @since  Kunena 8.0
      */
     protected ?array $_previousVersion = null;
@@ -397,7 +396,6 @@ class KunenaMessage extends KunenaDatabaseObject
     /**
      * The author of a message which was made anonymous (makeAnonymous()), whose name the edit history loses when it is saved.
      *
-     * @var    int
      * @since  Kunena 8.0
      */
     protected int $_anonymousAuthor = 0;

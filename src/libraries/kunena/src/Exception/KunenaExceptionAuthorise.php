@@ -25,7 +25,6 @@ use RuntimeException;
 class KunenaExceptionAuthorise extends RuntimeException
 {
     /**
-     * @var     array
      * @since   Kunena 6.0
      */
     protected array $responseCodes = [

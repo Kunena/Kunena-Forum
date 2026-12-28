@@ -62,7 +62,6 @@ abstract class KunenaUserName
     /**
      * The nicknames by user id.
      *
-     * @var     array
      * @since   Kunena 8.0
      */
     protected static array $displayNames = [];

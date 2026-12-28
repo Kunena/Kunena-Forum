@@ -40,13 +40,11 @@ use Kunena\Forum\Site\Model\CategoryModel;
 class CategoryDisplay extends KunenaControllerDisplay
 {
     /**
-     * @var     mixed
      * @since   Kunena 6.0
      */
     public mixed $category = null;
 
     /**
-     * @var     mixed
      * @since   Kunena 6.0
      */
     public mixed $topics = null;

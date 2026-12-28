@@ -118,7 +118,6 @@ class HtmlView extends BaseHtmlView
     /**
      * The data of the tool of the layout (loadTool()).
      *
-     * @var     array
      * @since   Kunena 8.0
      */
     protected array $tool = [];
@@ -134,7 +133,6 @@ class HtmlView extends BaseHtmlView
     /**
      * The address of the suggestions of the user fields (task tools.searchUsers, with the token of the session).
      *
-     * @var     string
      * @since   Kunena 8.0
      */
     protected string $usersEndpoint = '';
@@ -142,7 +140,6 @@ class HtmlView extends BaseHtmlView
     /**
      * The files which Kunena no longer ships, found on the site (tool "Prune old files"): path => size, time, status.
      *
-     * @var     array
      * @since   Kunena 8.0
      */
     protected array $obsoleteFiles = [];
@@ -230,7 +227,6 @@ class HtmlView extends BaseHtmlView
     /**
      * The diagnostics check whose rows are shown ('' for the list of the checks).
      *
-     * @var     string
      * @since   Kunena 8.0
      */
     protected string $check = '';
@@ -238,7 +234,6 @@ class HtmlView extends BaseHtmlView
     /**
      * The rows the check found, at most KunenaDiagnostics::ITEMS_LIMIT of them.
      *
-     * @var     array
      * @since   Kunena 8.0
      */
     protected array $items = [];
@@ -254,7 +249,6 @@ class HtmlView extends BaseHtmlView
     /**
      * The markers of the fields of the check (for example 'invalid').
      *
-     * @var     array
      * @since   Kunena 8.0
      */
     protected array $fieldInfo = [];

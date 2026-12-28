@@ -102,7 +102,6 @@ class KunenaBase extends KunenaLayoutBase
     /**
      * Support for closure variables.
      *
-     * @var     array
      * @since   Kunena 6.0
      */
     protected array $closures = [];

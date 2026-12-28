@@ -85,7 +85,6 @@ class KunenaController extends BaseController
     /**
      * Tasks a visitor may run when the forum is for registered users only.
      *
-     * @var     array
      * @since   Kunena 8.0
      */
     protected array $regOnlyGuestTasks = [];

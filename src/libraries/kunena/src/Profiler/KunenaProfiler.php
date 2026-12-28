@@ -789,7 +789,6 @@ class KunenaProfilerItem // phpcs:ignore PSR1.Classes.ClassDeclaration.MultipleC
      */
     public mixed $calls = null;
     /**
-     * @var float
      * @since Kunena 6.0
      */
     private ?float $external = null;

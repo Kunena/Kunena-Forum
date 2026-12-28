@@ -37,7 +37,6 @@ use RuntimeException;
 class AttachmentDisplay extends KunenaControllerDisplay
 {
     /**
-     * @var KunenaUser|null
      * @since Kunena 4.0
      */
     private ?KunenaUser $me = null;

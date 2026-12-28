@@ -32,7 +32,6 @@ final class KunenaMessageLock
     /**
      * How long a message waits for the one before it, in seconds.
      *
-     * @var     int
      * @since   Kunena 8.0
      */
     private const int WAIT = 10;

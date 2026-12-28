@@ -72,7 +72,6 @@ class KunenaAccess
     protected static mixed $cacheKey = 'com_kunena.access.global.v1';
 
     /**
-     * @var     array
      * @since   Kunena 6.0
      */
     protected array $accesstypes = ['all' => []];
@@ -104,7 +103,6 @@ class KunenaAccess
     /**
      * The categories which each user may read, for the request: user id => [category id => category id].
      *
-     * @var     array
      * @since   Kunena 8.0
      */
     protected array $allowedCategories = [];
@@ -112,7 +110,6 @@ class KunenaAccess
     /**
      * The same, without the categories of another language: "language|user id" => the list.
      *
-     * @var     array
      * @since   Kunena 8.0
      */
     protected array $allowedCategoriesByLanguage = [];

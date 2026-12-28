@@ -87,7 +87,6 @@ class CategoriesModel extends KunenaModel
     /**
      * A list of forbidden filter variables to not merge into the model's state
      *
-     * @var    array
      * @since  Kunena 6.3.0-BETA3
      */
     protected array $filterForbiddenList = [];
@@ -95,7 +94,6 @@ class CategoriesModel extends KunenaModel
     /**
      * A list of forbidden variables to not merge into the model's state
      *
-     * @var    array
      * @since  Kunena 6.3.0-BETA3
      */
     protected array $listForbiddenList = ['select'];

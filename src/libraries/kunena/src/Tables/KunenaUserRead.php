@@ -61,7 +61,6 @@ class KunenaUserRead extends KunenaTable
     public mixed $time = null;
 
     /**
-     * @var     mixed
      * @since   Kunena 8.0
      */
     public mixed $category_id = null;

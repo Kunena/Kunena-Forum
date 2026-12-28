@@ -226,7 +226,6 @@ class ToolsModel extends AdminModel
     private array|string $ktemplateParams = [];
 
     /**
-     * @var CMSApplicationInterface|null
      * @since Kunena 2.0
      */
     private ?CMSApplicationInterface $app = null;

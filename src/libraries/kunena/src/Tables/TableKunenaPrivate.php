@@ -79,7 +79,6 @@ class TableKunenaPrivate extends KunenaTable
     public mixed $params = null;
 
     /**
-     * @var     mixed
      * @since   Kunena 8.0
      */
     public mixed $parent_id = null;

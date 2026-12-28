@@ -55,7 +55,6 @@ abstract class KunenaMessageReactions
     /**
      * The numbers of the reactions of the messages which are loaded: [message id => [reaction => number]].
      *
-     * @var    array
      * @since  Kunena 8.0
      */
     protected static array $counts = [];
@@ -63,7 +62,6 @@ abstract class KunenaMessageReactions
     /**
      * The reaction of a user on the messages which are loaded: [user id => [message id => reaction or '']].
      *
-     * @var    array
      * @since  Kunena 8.0
      */
     protected static array $mine = [];

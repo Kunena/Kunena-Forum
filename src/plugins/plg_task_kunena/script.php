@@ -39,7 +39,6 @@ class plgTaskKunenaInstallerScript extends InstallerScript // phpcs:ignore PSR1.
     /**
      * The version which is updated.
      *
-     * @var    string
      * @since  Kunena 8.0
      */
     protected string $previousVersion = '0';

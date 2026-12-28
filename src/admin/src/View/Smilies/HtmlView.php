@@ -31,13 +31,11 @@ use Kunena\Forum\Libraries\Template\KunenaTemplate;
 class HtmlView extends BaseHtmlView
 {
     /**
-     * @var mixed
      * @since Kunena 1.X
      */
     protected mixed $pagination = null;
 
     /**
-     * @var mixed
      * @since Kunena 1.X
      */
     protected mixed $state = null;

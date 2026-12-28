@@ -74,7 +74,6 @@ abstract class KunenaTopicListPreload
     /**
      * What loads the collection (a test gives its own): null for the loading of the helpers.
      *
-     * @var     Closure|null
      * @since   Kunena 8.0
      */
     protected static ?Closure $loader = null;
@@ -98,7 +97,6 @@ abstract class KunenaTopicListPreload
     /**
      * The topics and the messages which the finders found while surveying, by id.
      *
-     * @var     array
      * @since   Kunena 8.0
      */
     protected static array $surveyed = ['topics' => [], 'messages' => []];
@@ -106,7 +104,6 @@ abstract class KunenaTopicListPreload
     /**
      * What loads the topics and the messages of a survey (a test gives its own): null for the loading of the helpers.
      *
-     * @var     Closure|null
      * @since   Kunena 8.0
      */
     protected static ?Closure $surveyLoader = null;

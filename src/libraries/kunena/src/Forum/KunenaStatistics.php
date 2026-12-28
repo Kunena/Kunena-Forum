@@ -139,7 +139,6 @@ class KunenaStatistics
     public mixed $topThanks = null;
 
     /**
-     * @var     array
      * @since   Kunena 6.0
      */
     public array $top = [];

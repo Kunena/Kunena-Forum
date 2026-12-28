@@ -48,7 +48,6 @@ class KunenaModelInstall extends BaseDatabaseModel
     /**
      * The database.
      *
-     * @var    DatabaseDriver|null
      * @since  Kunena 6.0
      */
     private ?DatabaseDriver $db = null;

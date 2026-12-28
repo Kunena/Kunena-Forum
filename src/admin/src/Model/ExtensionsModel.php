@@ -58,7 +58,6 @@ class ExtensionsModel extends BaseDatabaseModel
     /**
      * The message of the last failure of the list, '' when it was read.
      *
-     * @var    string
      * @since  Kunena 8.0
      */
     private string $failure = '';

@@ -61,13 +61,11 @@ class TopicReportDisplay extends KunenaControllerDisplay
     /**
      * What was written in a report which the flood protection has refused (TopicReaderTrait::report()).
      *
-     * @var     string
      * @since   Kunena 8.0
      */
     public string $reason = '';
 
     /**
-     * @var     string
      * @since   Kunena 8.0
      */
     public string $text = '';

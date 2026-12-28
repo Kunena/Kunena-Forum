@@ -34,73 +34,61 @@ use StdClass;
 class HtmlView extends BaseHtmlView
 {
     /**
-     * @var mixed
      * @since Kunena 6.0
      */
     protected mixed $config = null;
 
     /**
-     * @var mixed
      * @since Kunena 6.0
      */
     protected mixed $avatar = null;
 
     /**
-     * @var mixed
      * @since Kunena 6.0
      */
     protected mixed $editavatar = null;
 
     /**
-     * @var mixed
      * @since Kunena 6.0
      */
     protected mixed $maxSig = '';
 
     /**
-     * @var mixed
      * @since Kunena 6.0
      */
     protected mixed $maxPersonalText = '';
 
     /**
-     * @var mixed
      * @since Kunena 6.0
      */
     protected mixed $selectMod = null;
 
     /**
-     * @var mixed
      * @since Kunena 6.0
      */
     protected mixed $sub = null;
 
     /**
-     * @var mixed
      * @since Kunena 6.0
      */
     protected mixed $ipslist = null;
 
     /**
-     * @var mixed
      * @since Kunena 6.0
      */
     protected mixed $selectOrder = null;
 
     /**
-     * @var mixed
      * @since Kunena 6.0
      */
     protected mixed $settings = null;
 
     /**
-     * @var mixed
      * @since Kunena 6.0
      */
     protected mixed $selectRank = null;
 
     /**
-     * @var mixed
      * @since Kunena 6.0
      */
     protected mixed $modCats = null;

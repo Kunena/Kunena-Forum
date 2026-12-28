@@ -44,7 +44,6 @@ class CategoryModel extends CategoriesModel
     protected mixed $topics = false;
 
     /**
-     * @var     array
      * @since   Kunena 6.0
      */
     protected array $pending = [];

@@ -28,7 +28,6 @@ use Joomla\CMS\Plugin\PluginHelper;
 abstract class KunenaIpLocation
 {
     /**
-     * @var     array
      * @since   Kunena 8.0
      */
     protected static array $locations = [];

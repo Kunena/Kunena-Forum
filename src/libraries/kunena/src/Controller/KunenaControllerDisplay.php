@@ -96,7 +96,6 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
     /**
      * The error of before() when it was run by prepare(): it is thrown when the view is made, as before() would have thrown it.
      *
-     * @var     Throwable|null
      * @since   Kunena 8.0
      */
     protected ?Throwable $prepareError = null;

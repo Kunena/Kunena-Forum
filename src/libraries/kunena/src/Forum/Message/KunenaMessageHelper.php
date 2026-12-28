@@ -49,7 +49,6 @@ abstract class KunenaMessageHelper
     protected static mixed $_instances = [];
 
     /**
-     * @var     array
      * @since   Kunena 6.0
      */
     protected static array $_location = [];

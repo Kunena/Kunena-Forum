@@ -32,7 +32,6 @@ trait KunenaRefusalTrait
     /**
      * The last reason of a refusal, or null.
      *
-     * @var    string|null
      * @since  Kunena 8.0
      */
     private ?string $refusal = null;
@@ -40,7 +39,6 @@ trait KunenaRefusalTrait
     /**
      * Every reason given, in their order (a text or an exception each), for getError().
      *
-     * @var    array
      * @since  Kunena 8.0
      */
     private array $refusals = [];

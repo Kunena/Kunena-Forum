@@ -156,7 +156,6 @@ class KunenaLayout extends KunenaBase
     /**
      * Content to be appended after the main output.
      *
-     * @var     array
      * @since   Kunena 6.0
      */
     protected array $after = [];
@@ -164,7 +163,6 @@ class KunenaLayout extends KunenaBase
     /**
      * Object KunenaView
      *
-     * @var     mixed
      * @since   Kunena 6.0
      */
     protected mixed $legacy = null;

@@ -24,7 +24,6 @@ use Joomla\CMS\Factory;
 class KunenaInstaller
 {
     /**
-     * @var     array
      * @since   Kunena 6.0
      */
     protected static array $downgrade = ['3.1' => '3.0.95'];

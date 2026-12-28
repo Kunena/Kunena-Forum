@@ -106,7 +106,6 @@ class HtmlView extends KunenaView
     public mixed $actionMove = null;
 
     /**
-     * @var mixed
      * @since Kunena 6.0
      */
     public mixed $total = null;
@@ -114,19 +113,16 @@ class HtmlView extends KunenaView
     public mixed $params = null;
 
     /**
-     * @var array
      * @since   Kunena 7.1
      */
     protected array $userTypeCache = [];
 
     /**
-     * @var array
      * @since   Kunena 7.1
      */
     protected array $avatarCache = [];
 
     /**
-     * @var array
      * @since   Kunena 7.1
      */
     protected array $categoryLinkCache = [];

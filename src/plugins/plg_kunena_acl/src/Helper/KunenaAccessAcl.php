@@ -44,7 +44,6 @@ class KunenaAccessAcl extends KunenaAccessAbstract
     /**
      * The access type of this plugin. It must be less than 20 characters.
      *
-     * @var     string
      * @since   Kunena 8.0
      */
     public const string TYPE = 'kunena.rank';
@@ -52,7 +51,6 @@ class KunenaAccessAcl extends KunenaAccessAbstract
     /**
      * The ranks of the forum, loaded once: rankId => rank.
      *
-     * @var     array|null
      * @since   Kunena 8.0
      */
     private static ?array $ranks = null;

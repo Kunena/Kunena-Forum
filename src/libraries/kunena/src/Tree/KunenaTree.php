@@ -33,19 +33,16 @@ class KunenaTree implements Iterator
     protected mixed $_instances = [];
 
     /**
-     * @var     array
      * @since   Kunena 6.0
      */
     protected array $_tree = [];
 
     /**
-     * @var     array
      * @since   Kunena 6.0
      */
     protected array $_parents = [];
 
     /**
-     * @var     array
      * @since   Kunena 6.0
      */
     protected array $_levels = [];

@@ -286,7 +286,8 @@ if ($this->config->enableForumJump && !$this->embedded && $this->topics) {
                 <tr>
                     <td colspan="4" class="text-center fw-bold">
                         <?php echo Text::_('COM_KUNENA_VIEW_NO_TOPICS') ?>
-                        <?php echo $this->subLayout('Topic/List')->setLayout('languages'); ?>
+                        <?php // Not in the lists of a profile: they do not read the language of the address. ?>
+                        <?php echo $this->embedded ? '' : $this->subLayout('Topic/List')->setLayout('languages'); ?>
                     </td>
                 </tr>
             <?php else : ?>

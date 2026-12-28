@@ -56,4 +56,18 @@ class KunenaMultilanguageAllLanguagesUrlTest extends UnitTestCase
             );
         }
     }
+
+    /**
+     * The lists of a profile keep the language of the page: the link did nothing there.
+     */
+    public function testTheListsOfAProfileHaveNoHint(): void
+    {
+        foreach (['agora', 'aurelia'] as $template) {
+            $this->assertStringContainsString(
+                "\$this->embedded ? '' : \$this->subLayout('Topic/List')->setLayout('languages')",
+                Files::read('src/site/template/' . $template . '/layouts/topic/list/default.php'),
+                $template
+            );
+        }
+    }
 }

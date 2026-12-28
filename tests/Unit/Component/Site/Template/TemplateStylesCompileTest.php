@@ -74,6 +74,9 @@ class TemplateStylesCompileTest extends UnitTestCase
             $this->assertMatchesRegularExpression('/@media ?\(max-width: ?991\.98px\)\{[^@]*\.kmultiquote-bar\{bottom:calc\(5\.5rem \+ env/', $css);
             // The layout App keeps room for its bar under the whole page.
             $this->assertMatchesRegularExpression('/@media ?\(max-width: ?767\.98px\)\{body:has\(#kunena\.layout\.agora \.agora-tonal-nav\)\{padding-bottom:calc\(5rem/', $css);
+            // The tick of a box is dark on the lime of Midnight, and so is the chosen entry of the lists of the editor.
+            $this->assertMatchesRegularExpression('/\[data-agora-style="?midnight"?\]\[data-bs-theme="?dark"?\] input\[type="?checkbox"?\]:not\(\.form-check-input\):not\(\.btn-check\):checked[^}]*%230b1020/', $css);
+            $this->assertMatchesRegularExpression('/--ck-color-list-button-on-text: ?var\(--agora-accent-text\)/', $css);
             $this->assertMatchesRegularExpression('/blockquote\[style\] ?> ?div\[style\]\{background:(transparent|rgba\(0,0,0,0\)) ?!important/', $css);
         }
     }

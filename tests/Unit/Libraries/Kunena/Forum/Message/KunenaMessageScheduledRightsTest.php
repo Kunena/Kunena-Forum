@@ -48,6 +48,7 @@ class KunenaMessageScheduledRightsTest extends UnitTestCase
         $scheduled = ['hold' => 1, 'scheduled_time' => 4000000000, 'scheduled_review' => 0];
         $published = ['hold' => 0, 'scheduled_time' => 0, 'scheduled_review' => 0];
         $review    = ['scheduled_review' => 1] + $scheduled;
+        $waiting   = ['hold' => 1] + $published;
 
         return [
             'edit, within some minutes'        => ['EditTime', ['userEdit' => 1, 'userEditTime' => 60], $scheduled, true],
@@ -62,6 +63,13 @@ class KunenaMessageScheduledRightsTest extends UnitTestCase
             'delete, the last post'            => ['Delete', ['userDeleteMessage' => '4'], $scheduled, true],
             'delete, never'                    => ['Delete', ['userDeleteMessage' => '0'], $scheduled, false],
             'delete, published, not the last'  => ['Delete', ['userDeleteMessage' => '4'], $published, false],
+            // A reply which waits for a moderator is the last one as long as no later post is published (the last published one is 9).
+            'edit, waits, the last'            => ['EditTime', ['userEdit' => 3], ['id' => 10] + $waiting, true],
+            'edit, waits, a later post'        => ['EditTime', ['userEdit' => 3], $waiting, false],
+            'edit, waits, the last, too late'  => ['EditTime', ['userEdit' => 3, 'userEditTime' => 60], ['id' => 10] + $waiting, false],
+            'delete, waits, the last'          => ['Delete', ['userDeleteMessage' => '4'], ['id' => 10] + $waiting, true],
+            'delete, waits, a later post'      => ['Delete', ['userDeleteMessage' => '4'], $waiting, false],
+            'edit, deleted, after the last'    => ['EditTime', ['userEdit' => 3], ['id' => 10, 'hold' => 2] + $waiting, false],
         ];
     }
 
@@ -81,7 +89,7 @@ class KunenaMessageScheduledRightsTest extends UnitTestCase
         $message->method('getTopic')->willReturn($topic);
         $message->method('getCategory')->willReturn($this->createStub(KunenaCategory::class));
 
-        foreach (['id' => 5, 'userid' => 42, 'time' => 1000, 'modified_time' => 0, 'modified_by' => 0] + $reply as $name => $value) {
+        foreach ($reply + ['id' => 5, 'userid' => 42, 'time' => 1000, 'modified_time' => 0, 'modified_by' => 0] as $name => $value) {
             $message->$name = $value;
         }
 

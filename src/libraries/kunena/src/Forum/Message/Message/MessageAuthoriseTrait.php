@@ -139,7 +139,7 @@ trait MessageAuthoriseTrait
             }
 
             // Only the last message
-            if ($this->_config->userDeleteMessage == '4' && !$this->waitsForItsDate() && $this->id != $this->getTopic()->last_post_id) {
+            if ($this->_config->userDeleteMessage == '4' && !$this->waitsForItsDate() && !$this->isLastOfTopic()) {
                 return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_POST_ERROR_DELETE_ONLY_LAST_MESSAGE'), 403);
             }
         }
@@ -155,6 +155,22 @@ trait MessageAuthoriseTrait
     private function waitsForItsDate(): bool
     {
         return (int) $this->hold === KunenaForum::UNAPPROVED && (int) $this->scheduled_time > 0 && !(int) $this->scheduled_review;
+    }
+
+    /**
+     * Is this the last message of the topic, for the right to edit or delete only that one. A reply which waits for a moderator is never the
+     * last post of the topic, so its author could not correct or withdraw it: it is when no later post is published.
+     *
+     * @return  boolean
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    private function isLastOfTopic(): bool
+    {
+        $last = (int) $this->getTopic()->last_post_id;
+
+        return (int) $this->id === $last || ((int) $this->hold === KunenaForum::UNAPPROVED && (int) $this->id > $last);
     }
 
     /**
@@ -199,7 +215,7 @@ trait MessageAuthoriseTrait
             }
 
             // Edit allowed for the last message of the topic
-            if (\intval($this->_config->userEdit) == 3 && $this->id != $this->getTopic()->last_post_id) {
+            if (\intval($this->_config->userEdit) == 3 && !$this->isLastOfTopic()) {
                 return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_POST_EDIT_ALLOWED_ONLY_LAST_MESSAGE_OF_TOPIC'), 403);
             }
         }

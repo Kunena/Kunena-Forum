@@ -381,6 +381,11 @@ class CategoriesControllerTasksTest extends ControllerTestCase
             $this->task('batchcategories', ['cid' => [self::CATEGORY, self::CHILD], 'batch' => ['assetgroup_id' => '2']]);
             $this->assertContains(['COM_KUNENA_A_CATEGORY_X_CHECKED_OUT', 'notice'], $this->messages);
             $this->assertSame([1 => 1, 2 => 1, 3 => 1, 4 => 3, 5 => 2, 6 => 1], $this->values('access'));
+            $this->assertContains(['COM_KUNENA_CATEGORIES_LABEL_BATCH_ACCESS_SUCCESS', 'success'], $this->messages);
+
+            // It has the level now: nothing is changed, which is no success.
+            $this->task('batchcategories', ['cid' => [self::CHILD], 'batch' => ['assetgroup_id' => '2']]);
+            $this->assertOnlyMessage('COM_KUNENA_CATEGORIES_LABEL_BATCH_ACCESS_SUCCESS', 'notice');
         } finally {
             $this->getDBDriver()->setQuery('DROP TABLE IF EXISTS #__viewlevels')->execute();
         }

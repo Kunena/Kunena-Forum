@@ -886,7 +886,7 @@ class CategoriesController extends KunenaController
                 $count++;
             }
 
-            $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_CATEGORIES_LABEL_BATCH_ACCESS_SUCCESS', $count), 'success');
+            $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_CATEGORIES_LABEL_BATCH_ACCESS_SUCCESS', $count), $count ? 'success' : 'notice');
         }
 
         if ($catParent && $task == 'move') {

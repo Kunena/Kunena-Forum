@@ -287,7 +287,7 @@ Sold"]));
         }
 
         $this->assertContains(
-            "ALTER TABLE `#__kunena_topics` ADD `lock_reason` varchar(255) NOT NULL default '' AFTER `locked`",
+            "ALTER TABLE `#__kunena_topics` ADD `lock_reason` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL default '' AFTER `locked`",
             $queries,
             'The block 8.0.0-DEV does not add the reason of a lock.'
         );
@@ -296,7 +296,7 @@ Sold"]));
     public function testTheUpdateFileOfJoomlaAddsTheColumn(): void
     {
         $this->assertStringContainsString(
-            "ALTER TABLE `#__kunena_topics` ADD COLUMN `lock_reason` varchar(255) NOT NULL default '' AFTER `locked`;",
+            "ALTER TABLE `#__kunena_topics` ADD COLUMN `lock_reason` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL default '' AFTER `locked`;",
             Files::read('src/admin/sql/updates/mysql/8.0.0-DEV.sql')
         );
     }

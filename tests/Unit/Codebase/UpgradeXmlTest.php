@@ -200,4 +200,24 @@ class UpgradeXmlTest extends UnitTestCase
 
         $this->assertSame([], array_values(array_diff($created[1], $dropped[1])));
     }
+
+    /**
+     * A text column which the upgrade to 8.0 adds or changes names its character set: the tables of a forum which began with 5.x have an old one, and
+     * an emoji in the reason of a locked topic was an error there.
+     */
+    public function testATextColumnOf8NamesItsCharacterSet(): void
+    {
+        $xml     = new SimpleXMLElement(Files::read(self::UPGRADE));
+        $queries = array_map(strval(...), $xml->xpath("//upgrade/version[starts-with(@version, '8.0.0')]/query"));
+        $queries = array_merge($queries, explode("\n", Files::read(self::UPDATE)), explode("\n", Files::read('src/admin/sql/updates/mysql/8.0.0-RC2-DEV.sql')));
+        $without = [];
+
+        foreach ($queries as $query) {
+            if (preg_match('/^\s*ALTER TABLE/', $query) && preg_match('/ varchar\(\d+\)(?! CHARACTER SET utf8mb4)/', $query)) {
+                $without[] = trim($query);
+            }
+        }
+
+        $this->assertSame([], $without);
+    }
 }

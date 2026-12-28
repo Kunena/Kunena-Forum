@@ -2,6 +2,7 @@
 ALTER TABLE `#__kunena_users` MODIFY `rank` mediumint NOT NULL default '0';
 -- The type of a file is longer than 20 characters (the one of a .docx has 71): some sites which come from 6.0 kept the short column.
 UPDATE `#__kunena_attachments` SET `filetype` = '' WHERE `filetype` IS NULL;
-ALTER TABLE `#__kunena_attachments` MODIFY `filetype` varchar(100) NOT NULL;
+ALTER TABLE `#__kunena_attachments` MODIFY `filetype` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL;
+ALTER TABLE `#__kunena_topics` MODIFY `lock_reason` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL default '';
 -- The links of a moved topic, which follow its state: every deletion of a topic read the whole table for them.
 ALTER TABLE `#__kunena_topics` ADD INDEX `moved_id` (`moved_id`);

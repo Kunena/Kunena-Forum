@@ -83,7 +83,7 @@ ALTER TABLE `#__kunena_rate` ADD UNIQUE KEY `topic_user` (`topic_id`, `userid`);
 ALTER TABLE `#__kunena_smileys` ADD COLUMN `ordering` int(11) NOT NULL default '0' AFTER `emoticonbar`;
 UPDATE `#__kunena_smileys` SET `ordering` = `id` WHERE `ordering` = 0;
 -- A locked topic can have a reason (closed, solved, sold...): the topics which are already locked have none.
-ALTER TABLE `#__kunena_topics` ADD COLUMN `lock_reason` varchar(255) NOT NULL default '' AFTER `locked`;
+ALTER TABLE `#__kunena_topics` ADD COLUMN `lock_reason` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL default '' AFTER `locked`;
 -- The reply which the author or a moderator accepted as the answer of the topic: the topics which are there have none.
 ALTER TABLE `#__kunena_topics` ADD COLUMN `answer_id` int(11) NOT NULL default '0' AFTER `lock_reason`;
 -- The warnings of the users: points which a moderator gave, which expire, and lead to a ban at a threshold.
@@ -172,8 +172,8 @@ DELETE a FROM `#__kunena_private_attachment_map` AS a LEFT JOIN `#__kunena_priva
 ALTER TABLE `#__kunena_ranks` MODIFY `rankTitle` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '';
 ALTER TABLE `#__kunena_ranks` MODIFY `rankImage` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL;
 -- The language of a category and of a topic: in the install only, an upgraded site had no column (errors in the lists of a multilingual site, the language of a topic not saved).
-ALTER TABLE `#__kunena_categories` ADD COLUMN `language` varchar(7) NOT NULL DEFAULT '*' AFTER `allowRatings`;
-ALTER TABLE `#__kunena_topics` ADD COLUMN `language` varchar(7) NOT NULL DEFAULT '*' AFTER `params`;
+ALTER TABLE `#__kunena_categories` ADD COLUMN `language` varchar(7) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '*' AFTER `allowRatings`;
+ALTER TABLE `#__kunena_topics` ADD COLUMN `language` varchar(7) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '*' AFTER `params`;
 ALTER TABLE `#__kunena_topics` ADD INDEX `language` (`language`);
 -- The choice of the age and the birthdate of a profile: a forum installed with 7.1 had no column, and every save of a profile was an error.
 ALTER TABLE `#__kunena_users` ADD COLUMN `displayAgeBirthdate` tinyint(1) NOT NULL default '1' AFTER `showOnline`;

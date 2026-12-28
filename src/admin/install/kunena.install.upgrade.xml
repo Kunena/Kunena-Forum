@@ -697,7 +697,7 @@
             <query mode="silenterror">ALTER TABLE `#__kunena_smileys` ADD `ordering` int(11) NOT NULL default '0' AFTER `emoticonbar`</query>
             <query mode="silenterror">UPDATE `#__kunena_smileys` SET `ordering` = `id` WHERE `ordering` = 0</query>
             <!-- A locked topic can have a reason (closed, solved, sold...): the topics which are already locked have none -->
-            <query mode="silenterror">ALTER TABLE `#__kunena_topics` ADD `lock_reason` varchar(255) NOT NULL default '' AFTER `locked`</query>
+            <query mode="silenterror">ALTER TABLE `#__kunena_topics` ADD `lock_reason` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL default '' AFTER `locked`</query>
             <!-- The reply which the author or a moderator accepted as the answer of the topic: the topics which are there have none -->
             <query mode="silenterror">ALTER TABLE `#__kunena_topics` ADD `answer_id` int(11) NOT NULL default '0' AFTER `lock_reason`</query>
             <!-- The topic keeps a copy of its first and last post: as long as a post (mediumtext), else a recount fails on a long post -->
@@ -859,8 +859,8 @@
                 DEFAULT COLLATE = utf8mb4_unicode_ci</query>
             <!-- The language of a category and of a topic (a multilingual forum): they were in the install only, so an upgraded site
                  had no column, its lists ended in an error on a multilingual site and the language of a topic was never saved -->
-            <query mode="silenterror">ALTER TABLE `#__kunena_categories` ADD `language` varchar(7) NOT NULL DEFAULT '*' AFTER `allowRatings`</query>
-            <query mode="silenterror">ALTER TABLE `#__kunena_topics` ADD `language` varchar(7) NOT NULL DEFAULT '*' AFTER `params`, ADD KEY `language` (`language`)</query>
+            <query mode="silenterror">ALTER TABLE `#__kunena_categories` ADD `language` varchar(7) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '*' AFTER `allowRatings`</query>
+            <query mode="silenterror">ALTER TABLE `#__kunena_topics` ADD `language` varchar(7) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '*' AFTER `params`, ADD KEY `language` (`language`)</query>
             <!-- A forum installed with 7.1 had no column of the age and birthdate choice (the install of 7.1 missed it, and the step
                  of 7.1.0-BETA2 runs only for older versions): every save of a profile was an error -->
             <query mode="silenterror">ALTER TABLE `#__kunena_users` ADD `displayAgeBirthdate` tinyint(1) NOT NULL default '1' AFTER `showOnline`</query>
@@ -896,7 +896,10 @@
             <!-- The type of a file is longer than 20 characters (the one of a .docx has 71): a site which had a build of 6.0.9 before that step
                  was made kept the short column, and such a file was refused. First the values without a type, then the column -->
             <query mode="silenterror">UPDATE `#__kunena_attachments` SET `filetype` = '' WHERE `filetype` IS NULL</query>
-            <query mode="silenterror">ALTER TABLE `#__kunena_attachments` MODIFY `filetype` varchar(100) NOT NULL</query>
+            <query mode="silenterror">ALTER TABLE `#__kunena_attachments` MODIFY `filetype` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL</query>
+            <!-- The reason of a locked topic: on a forum which began with 5.x the new column took the old character set of the table, an emoji
+                 in the reason was an error and the topic was not locked -->
+            <query mode="silenterror">ALTER TABLE `#__kunena_topics` MODIFY `lock_reason` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL default ''</query>
             <!-- The links of a moved topic, which follow its state: every deletion of a topic read the whole table for them -->
             <query mode="silenterror">ALTER TABLE `#__kunena_topics` ADD INDEX `moved_id` (`moved_id`)</query>
             <!-- The posts in Smart Search: the address is the key of an entry, and it was the one of the page with the post (.../12-topic#345)

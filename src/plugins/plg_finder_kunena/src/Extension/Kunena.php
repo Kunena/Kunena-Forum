@@ -711,6 +711,9 @@ final class Kunena extends Adapter implements SubscriberInterface
             . '&mesid=' . (int) $message->id . ($itemid ? '&Itemid=' . (int) $itemid : '');
         $item->alias = KunenaRoute::stringURLSafe($subject);
 
+        // The date of the post: Smart Search shows it, sorts by it and has filters for it, which found no post of the forum.
+        $item->start_date = gmdate('Y-m-d H:i:s', (int) $message->time);
+
         // Set body context.
         // The text for some readers only ([hide], [confidential]) is not for the index of the site: the search shows the text.
         $text          = KunenaParser::removeBlocks((string) $message->message, ['confidential', 'hide']);

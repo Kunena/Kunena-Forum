@@ -23,6 +23,7 @@ use Rector\DeadCode\Rector\Property\RemoveUselessVarTagRector;
 use Rector\DeadCode\Rector\Ternary\TernaryToBooleanOrFalseToBooleanAndRector;
 use Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertCompareOnCountableWithMethodToAssertCountRector;
 use Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertEmptyNullableObjectToAssertInstanceofRector;
+use Rector\PHPUnit\PHPUnit120\Rector\MethodCall\ExplicitMockExpectsCallRector;
 use Rector\Php53\Rector\Ternary\TernaryToElvisRector;
 use Rector\Php55\Rector\Class_\ClassConstantToSelfClassRector;
 use Rector\Php55\Rector\FuncCall\GetCalledClassToStaticClassRector;
@@ -83,6 +84,7 @@ return RectorConfig::configure()
         ClosureReturnTypeRector::class,
         CombinedAssignRector::class,
         ConsistentImplodeRector::class,
+        ExplicitMockExpectsCallRector::class,
         ExplicitReturnNullRector::class,
         FunctionFirstClassCallableRector::class,
         GetCalledClassToStaticClassRector::class,

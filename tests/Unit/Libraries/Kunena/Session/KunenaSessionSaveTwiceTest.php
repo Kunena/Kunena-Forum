@@ -105,8 +105,8 @@ class KunenaSessionSaveTwiceTest extends UnitTestCase
         // The table of the sessions, which says whether each store inserts (the row does not exist) or updates.
         $stores = [];
         $table  = $this->createPartialMock(KunenaSessions::class, ['bind', 'check', 'store']);
-        $table->method('bind')->willReturn(true);
-        $table->method('check')->willReturn(true);
+        $table->expects($this->atLeastOnce())->method('bind')->willReturn(true);
+        $table->expects($this->atLeastOnce())->method('check')->willReturn(true);
         $table->expects($this->exactly(2))->method('store')->willReturnCallback(function () use (&$stores, $table): true {
             $stores[] = $table->exists() ? 'update' : 'insert';
 

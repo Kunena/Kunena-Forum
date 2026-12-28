@@ -146,4 +146,17 @@ class KunenaIconsTest extends UnitTestCase
         $this->assertMatchesRegularExpression('/^<i class="fa fa-folder fa-3x "/', $old);
         $this->assertStringNotContainsString('kcaticon', $new . $old);
     }
+    /**
+     * The link around the icon tells what is there: the icon itself said "New Posts" for a category without a new post too.
+     */
+    public function testTheIconOfACategoryHasNoTextOfItsOwn(): void
+    {
+        foreach (['fa', 'svg', 'image', 'none'] as $type) {
+            $this->iconType($type);
+
+            foreach ([true, false] as $new) {
+                $this->assertStringNotContainsString('title=', KunenaIcons::caticon('fa-folder', $new), $type);
+            }
+        }
+    }
 }

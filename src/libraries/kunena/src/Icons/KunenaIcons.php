@@ -353,7 +353,7 @@ class KunenaIcons
         }
 
         if ($topicicontype == 'fa') {
-            return '<i class="fa ' . $categoryicon . $bigicon . $newchar . '" data-bs-toggle="tooltip" title="' . Text::_('COM_KUNENA_GEN_FORUM_NEWPOST') . '" aria-hidden="true"> </i>';
+            return '<i class="fa ' . $categoryicon . $bigicon . $newchar . '" aria-hidden="true"> </i>';
         }
 
         if ($topicicontype == 'svg') {
@@ -378,14 +378,14 @@ class KunenaIcons
                 $categoryicon = 'fa ' . $categoryicon;
             }
 
-            return '<span class="icon ' . $categoryicon . $bigicon . $svgclass . '" data-bs-toggle="tooltip" title="' . Text::_('COM_KUNENA_GEN_FORUM_NEWPOST') . '" aria-hidden="true"></span>';
+            return '<span class="icon ' . $categoryicon . $bigicon . $svgclass . '" aria-hidden="true"></span>';
         }
 
         if ($topicicontype == 'image') {
-            return '<div class="' . $categoryicon . $bigicon . $newchar . '" data-bs-toggle="tooltip" title="' . Text::_('COM_KUNENA_GEN_FORUM_NEWPOST') . '" aria-hidden="true"> </div>';
+            return '<div class="' . $categoryicon . $bigicon . $newchar . '" aria-hidden="true"> </div>';
         }
 
-        return '<i class="icon ' . $categoryicon . $bigicon . $newchar . '" data-bs-toggle="tooltip" title="' . Text::_('COM_KUNENA_GEN_FORUM_NEWPOST') . '" aria-hidden="true"> </i>';
+        return '<i class="icon ' . $categoryicon . $bigicon . $newchar . '" aria-hidden="true"> </i>';
     }
 
     /**

@@ -376,7 +376,7 @@ class KunenaTableMap
         $key = md5(serialize([$this->_tbl, $this->_tbl_mapped, $this->_tbl_key]));
 
         if (!isset($instance[$key])) {
-            $c              = \get_called_class();
+            $c              = static::class;
             $instance[$key] = new $c($this->_tbl, $this->_tbl_mapped, $this->_tbl_key);
         }
 

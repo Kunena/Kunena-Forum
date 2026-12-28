@@ -655,6 +655,22 @@ trait TopicModerationTrait
             $this->app->enqueueMessage($e->getMessage(), 'error');
         }
 
+        $this->setRedirect($this->urlAfterDelete($target));
+    }
+
+    /**
+     * Where the user goes after a delete: to what was deleted if he may see it, else to the last message of the topic or to the category.
+     *
+     * @param   KunenaMessage|KunenaTopic  $target  The deleted message or topic.
+     *
+     * @return  string
+     *
+     * @since   Kunena 8.0
+     *
+     * @throws  Exception
+     */
+    protected function urlAfterDelete(KunenaMessage|KunenaTopic $target): string
+    {
         if (!$target->isAuthorised('read')) {
             if ($target instanceof KunenaMessage && $target->getTopic()->isAuthorised('read')) {
                 $target = $target->getTopic();
@@ -664,7 +680,7 @@ trait TopicModerationTrait
             }
         }
 
-        $this->setRedirect($target->getUrl($this->return, false));
+        return (string) $target->getUrl($this->return, false);
     }
 
     /**

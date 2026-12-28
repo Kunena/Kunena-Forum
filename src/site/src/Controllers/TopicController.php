@@ -1083,11 +1083,23 @@ class TopicController extends KunenaController
                 }
 
                 if ($deleted) {
+                    // As the delete button: in the log, and not back to a message which the user can no longer see ("no access").
+                    if ($this->config->logModeration) {
+                        $category = $topic->getCategory();
+                        KunenaLog::log(
+                            $this->me->isModerator($category) ? KunenaLog::TYPE_MODERATION : KunenaLog::TYPE_ACTION,
+                            KunenaLog::LOG_POST_DELETE,
+                            ['mesid' => $message->id],
+                            $category,
+                            $topic
+                        );
+                    }
+
                     $this->app->enqueueMessage(Text::_('COM_KUNENA_POST_SUCCESS_DELETE'), 'success');
                     $this->app->setUserState('com_kunena.postfields', null);
                 }
 
-                $this->setRedirect($message->getUrl($this->return, false));
+                $this->setRedirect($this->urlAfterDelete($message));
 
                 return;
             }

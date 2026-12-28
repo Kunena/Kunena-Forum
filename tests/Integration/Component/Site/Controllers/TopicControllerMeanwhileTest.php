@@ -17,10 +17,12 @@ use Joomla\Event\DispatcherInterface;
 use Joomla\Registry\Registry;
 use Joomla\Utilities\IpHelper;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
+use Kunena\Forum\Libraries\Log\KunenaLog;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Site\Controllers\TopicController;
 use Kunena\Tests\Integration\Component\ControllerTestCase;
 use ReflectionMethod;
+use ReflectionProperty;
 
 /**
  * What others do while a reply is being sent (its uploads, the spam check): another reply was not counted, and the lock or the move of a
@@ -252,5 +254,22 @@ class TopicControllerMeanwhileTest extends ControllerTestCase
         foreach (['', '&nbsp;', '<b> </b>', "\u{A0}<br />", "<script>alert(1)</script>"] as $html) {
             $this->assertFalse((new ReflectionMethod(TopicController::class, 'isVisible'))->invoke(null, $html), $html);
         }
+    }
+
+    /**
+     * An edit which leaves nothing visible deletes the post, as the delete button does: it was not in the moderation log, and the author
+     * was sent to a topic which he could no longer read.
+     */
+    public function testAPostDeletedByAnEditIsLoggedAndNotOpened(): void
+    {
+        // The entries are written at the end of the request.
+        $this->replace(KunenaLog::class, 'entries', []);
+        $this->replace(KunenaLog::class, 'flushRegistered', true);
+        $this->setting(['userDeleteMessage' => 2, 'logModeration' => 1]);
+        $this->runTask('edit', self::AUTHOR, ['catid' => self::CATEGORY, 'id' => 1, 'mesid' => 1, 'subject' => 'Topic', 'message' => '[b] [/b]'], 'post', 'site');
+
+        $this->assertSame(3, (int) $this->column('#__kunena_messages', 'hold')[1], json_encode($this->messages));
+        $this->assertSame(['LOG_POST_DELETE'], array_map(static fn ($entry) => $entry->getData()['operation'], (new ReflectionProperty(KunenaLog::class, 'entries'))->getValue()));
+        $this->assertStringContainsString('view=category', (string) $this->redirect);
     }
 }

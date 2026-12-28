@@ -326,7 +326,16 @@ class KunenaDate extends Date
             $errors = DateTime::getLastErrors();
 
             if ($date && (!$errors || (!$errors['warning_count'] && !$errors['error_count']))) {
-                return $date->setTimezone(new DateTimeZone('UTC'))->format('Y-m-d H:i:s');
+                // A year typed with two digits (27) comes from the browser as 0027, see fromPicker(): an announcement ended 2000 years ago.
+                if ((int) $date->format('Y') < 100) {
+                    $short = (string) preg_replace('/^\d+/', $date->format('y'), $value);
+                    $date  = DateTime::createFromFormat(str_replace('Y', 'y', $format), $short, self::zone($timezone)) ?: $date;
+                }
+
+                $date->setTimezone(new DateTimeZone('UTC'));
+
+                // The last day which the database has ("never") is a day later in UTC for a user in America: the database refused the year 10000.
+                return (int) $date->format('Y') > 9999 ? '9999-12-31 23:59:59' : $date->format('Y-m-d H:i:s');
             }
         }
 

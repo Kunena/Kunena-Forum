@@ -173,4 +173,23 @@ class KunenaDatePickerTest extends UnitTestCase
         $this->assertSame('1945-03-01', KunenaDate::fromPicker('1/3/45', 'dd/mm/yyyy'));
         $this->assertSame('2004-03-01', KunenaDate::fromPicker('1/3/04', 'dd/mm/yyyy'));
     }
+
+    /**
+     * A year typed with two digits, which the browser sends as 0027: the announcement was saved with an end in the year 27 and nobody saw it.
+     */
+    public function testADateAndTimeWithAYearOfTwoDigits(): void
+    {
+        $this->assertSame('2027-01-31 15:00:00', KunenaDate::fromDateTimeLocal('0027-01-31T10:00', 'America/New_York'));
+        $this->assertSame('2027-01-31 10:00:30', KunenaDate::fromDateTimeLocal('0027-01-31T10:00:30'));
+        $this->assertSame('2005-06-01 00:00:00', KunenaDate::fromDateTimeLocal('0005-06-01 00:00:00'));
+    }
+
+    /**
+     * The last day of the database, typed west of UTC: it was the year 10000 there, which the database refuses.
+     */
+    public function testTheLastDayOfTheDatabaseInAnotherTimeZone(): void
+    {
+        $this->assertSame('9999-12-31 23:59:59', KunenaDate::fromDateTimeLocal('9999-12-31T23:59', 'America/New_York'));
+        $this->assertSame('9999-12-31 22:59:00', KunenaDate::fromDateTimeLocal('9999-12-31T23:59', 'Europe/Amsterdam'));
+    }
 }

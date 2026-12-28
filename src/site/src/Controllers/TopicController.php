@@ -493,8 +493,14 @@ class TopicController extends KunenaController
             $message->ip = '';
         }
 
+        // Asked in a form from before the category became one where the users see only their own topics (or of an override): not posted with the
+        // name of the member.
+        if ($this->refusesAnonymous($category, (bool) $fields['anonymous'])) {
+            return;
+        }
+
         // If requested: Make message to be anonymous
-        if ($fields['anonymous'] && $category->allowAnonymous) {
+        if ($fields['anonymous'] && $category->allowsAnonymous()) {
             $message->makeAnonymous();
         }
 
@@ -703,7 +709,7 @@ class TopicController extends KunenaController
             try {
                 // The new topic of a guest, and the one which a member posts anonymously, has no owner: he may not change it afterwards, but the poll
                 // belongs to this form, which offered it. It was refused, and lost.
-                if ($isNew && (!$this->me->userid || ($fields['anonymous'] && $category->allowAnonymous))) {
+                if ($isNew && (!$this->me->userid || ($fields['anonymous'] && $category->allowsAnonymous()))) {
                     $category->tryAuthorise('topic.poll.create');
                 } else {
                     $topic->tryAuthorise('poll.create');
@@ -868,6 +874,29 @@ class TopicController extends KunenaController
     }
 
     /**
+     * Refuses an anonymous post in a category which allows them, but where the users see only their own topics.
+     *
+     * @param   KunenaCategory  $category   The category of the post.
+     * @param   bool            $anonymous  The member asked for it.
+     *
+     * @return  boolean  True when it was refused, with its message.
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    private function refusesAnonymous(KunenaCategory $category, bool $anonymous): bool
+    {
+        if (!$anonymous || !$this->me->exists() || !$category->allowAnonymous || $category->allowsAnonymous()) {
+            return false;
+        }
+
+        $this->app->enqueueMessage(Text::_('COM_KUNENA_POST_ERROR_ANONYMOUS_FORBITTEN'), 'error');
+        $this->setRedirectBack();
+
+        return true;
+    }
+
+    /**
      * @return  void
      *
      * @throws  Exception
@@ -980,11 +1009,15 @@ class TopicController extends KunenaController
         // took the date away and left the reply waiting for good, and no moderator was told.
         if (
             $fields['anonymous'] && $message->hold == 1 && $message->scheduled_time > 0
-            && $message->getCategory()->allowAnonymous && (int) $message->userid === (int) $this->me->userid
+            && $message->getCategory()->allowsAnonymous() && (int) $message->userid === (int) $this->me->userid
         ) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_POST_SCHEDULE_ERROR_ANONYMOUS'), 'error');
             $this->setRedirectBack();
 
+            return;
+        }
+
+        if ((int) $message->userid === (int) $this->me->userid && $this->refusesAnonymous($message->getCategory(), (bool) $fields['anonymous'])) {
             return;
         }
 
@@ -999,7 +1032,7 @@ class TopicController extends KunenaController
         $message->edit($fields);
 
         // If requested by its author: make the message anonymous. A moderator who edited the post of a member made it anonymous.
-        $madeAnonymous = $fields['anonymous'] && $message->getCategory()->allowAnonymous && (int) $message->userid === (int) $this->me->userid;
+        $madeAnonymous = $fields['anonymous'] && $message->getCategory()->allowsAnonymous() && (int) $message->userid === (int) $this->me->userid;
 
         if ($madeAnonymous) {
             $message->makeAnonymous();

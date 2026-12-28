@@ -125,7 +125,7 @@ if ($me->canDoCaptcha() && KunenaConfig::getInstance()->quickReply) {
                         </div>
                     <?php endif; ?>
 
-                    <?php if ($me->exists() && $category->allowAnonymous) : ?>
+                    <?php if ($me->exists() && $category->allowsAnonymous()) : ?>
                         <div class="control-group">
                             <div class="controls">
                                 <input class="kanonymous-check" type="checkbox" id="kanonymous<?php echo $message->displayField('id'); ?>" name="anonymous" value="1" <?php echo ($category->postAnonymous) ? 'checked="checked"' : ''; ?> />
@@ -220,7 +220,7 @@ if ($me->canDoCaptcha() && KunenaConfig::getInstance()->quickReply) {
                                 </div>
                             </div>
                         <?php endif; ?>
-                        <?php if ($me->exists() && $category->allowAnonymous) : ?>
+                        <?php if ($me->exists() && $category->allowsAnonymous()) : ?>
                             <div class="control-group">
                                 <div class="controls">
                                     <input class="kanonymous-check" type="checkbox" id="kanonymous<?php echo $message->displayField('id'); ?>" name="anonymous" value="1" <?php echo ($category->postAnonymous) ? 'checked="checked"' : ''; ?> />

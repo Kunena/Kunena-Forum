@@ -2423,6 +2423,19 @@ class KunenaCategory extends KunenaDatabaseObject
     }
 
     /**
+     * May the members post anonymously in the category. Not where the users see only their own topics: an anonymous topic has no author, so its
+     * starter could never open it again nor read the answers.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    public function allowsAnonymous(): bool
+    {
+        return $this->allowAnonymous && !$this->params->get('ownTopicsOnly');
+    }
+
+    /**
      * @return  boolean
      *
      * @since   Kunena 6.0

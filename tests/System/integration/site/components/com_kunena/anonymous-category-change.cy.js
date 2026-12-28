@@ -9,9 +9,9 @@ describe('Kunena anonymous: the box of a new topic when the category is changed'
   const ids = {};
 
   // The categories of the test are children of the first one: the form of a category without children has no list of categories.
-  const category = (key, parentid, allowAnonymous, postAnonymous) => cy.task(
+  const category = (key, parentid, allowAnonymous, postAnonymous, params = '{}') => cy.task(
     'queryDB',
-    `INSERT INTO #__kunena_categories (parentid, name, alias, icon, class_sfx, description, headerdesc, topictemplate, accesstype, access, pubAccess, pubRecurse, adminAccess, adminRecurse, ordering, published, allowAnonymous, postAnonymous, params, iconset) VALUES (${parentid}, 'Cypress anon ${key} ${stamp}', 'cypress-anon-${key}-${stamp}', '', '', '', '', '', 'joomla.level', 1, 1, 1, 8, 1, 99, 1, ${allowAnonymous}, ${postAnonymous}, '{}', 'default')`,
+    `INSERT INTO #__kunena_categories (parentid, name, alias, icon, class_sfx, description, headerdesc, topictemplate, accesstype, access, pubAccess, pubRecurse, adminAccess, adminRecurse, ordering, published, allowAnonymous, postAnonymous, params, iconset) VALUES (${parentid}, 'Cypress anon ${key} ${stamp}', 'cypress-anon-${key}-${stamp}', '', '', '', '', '', 'joomla.level', 1, 1, 1, 8, 1, 99, 1, ${allowAnonymous}, ${postAnonymous}, '${params}', 'default')`,
   ).then((result) => {
     ids[key] = result.insertId;
     cy.task('queryDB', `INSERT INTO #__kunena_aliases (alias, type, item, state) VALUES ('cypress-anon-${key}-${stamp}', 'catid', ${result.insertId}, 0)`);
@@ -22,11 +22,13 @@ describe('Kunena anonymous: the box of a new topic when the category is changed'
       category('allows', ids.first, 1, 0);
       category('default', ids.first, 1, 1);
       category('none', ids.first, 0, 0);
+      // The users see only their own topics: no anonymous post there, although it is allowed (and the default).
+      category('helpdesk', ids.first, 1, 1, '{"ownTopicsOnly":1}');
     });
   });
 
   afterEach(() => {
-    ['none', 'default', 'allows', 'first'].forEach((key) => {
+    ['helpdesk', 'none', 'default', 'allows', 'first'].forEach((key) => {
       cy.task('queryDB', `DELETE FROM #__kunena_aliases WHERE alias = 'cypress-anon-${key}-${stamp}'`);
       cy.task('queryDB', `DELETE FROM #__kunena_user_categories WHERE category_id = ${ids[key]}`);
       cy.task('queryDB', `DELETE FROM #__kunena_categories WHERE id = ${ids[key]}`);
@@ -57,6 +59,15 @@ describe('Kunena anonymous: the box of a new topic when the category is changed'
     });
     cy.get('#kanynomous-check').should('not.be.visible');
     cy.get('#kanonymous').should('not.be.checked');
+
+    ['default', 'helpdesk'].forEach((key) => {
+      cy.get('#postcatid').then(($select) => {
+        $select.val(String(ids[key]));
+        $select[0].dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      cy.get('#kanynomous-check').should(key === 'default' ? 'be.visible' : 'not.be.visible');
+      cy.get('#kanonymous').should(key === 'default' ? 'be.checked' : 'not.be.checked');
+    });
   });
 
   // The form had no box when it opened in a category without anonymous messages: no choice in the category which was chosen then.

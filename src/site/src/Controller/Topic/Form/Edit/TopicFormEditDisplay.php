@@ -150,7 +150,7 @@ class TopicFormEditDisplay extends KunenaControllerDisplay
         $arraypollcatid    = [];
 
         foreach ($categories as $category) {
-            if (!$category->isSection() && $category->allowAnonymous) {
+            if (!$category->isSection() && $category->allowsAnonymous()) {
                 $arrayanynomousbox[$category->id] = $category->postAnonymous;
             }
 

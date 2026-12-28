@@ -594,7 +594,7 @@ if (!$this->message->name) {
     <?php
     // A new topic has the box also when only another category allows it: edit.js shows it when that category is chosen (it was not in the
     // page, so the member had no choice there).
-    $allowAnonymous = (bool) $this->message->getCategory()->allowAnonymous;
+    $allowAnonymous = $this->message->getCategory()->allowsAnonymous();
     ?>
     <?php if ($this->message->userid && (int) $this->message->userid === (int) $this->me->userid && ($allowAnonymous || $this->anonymousCategories)) : ?>
         <div id="kanonymous-section"<?php echo $allowAnonymous ? '' : ' hidden'; ?>>

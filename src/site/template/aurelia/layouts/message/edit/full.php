@@ -139,7 +139,7 @@ if ($me->canDoCaptcha() && KunenaConfig::getInstance()->quickReply) {
                 </div>
             <?php endif; ?>
             <?php
-            if ($me->exists() && $category->allowAnonymous) :
+            if ($me->exists() && $category->allowsAnonymous()) :
                 ?>
                 <div class="mb-2">
                     <div class="form-check">

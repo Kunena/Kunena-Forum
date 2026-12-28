@@ -43,4 +43,27 @@ class KunenaUserMergeTopicNamesTest extends LibraryTestCase
             array_map('array_values', $this->fetchAll('SELECT first_post_guest_name, last_post_guest_name FROM #__kunena_topics ORDER BY id'))
         );
     }
+
+    /**
+     * A name of Joomla has room for more letters than the name on a message (255 bytes): the merge into such an account failed.
+     */
+    public function testALongNameIsCutAsTheOneOfANewPost(): void
+    {
+        $this->user(101);
+        $this->user(102);
+        $this->getDBDriver()->setQuery("UPDATE #__users SET username = '" . str_repeat('Ж', 150) . "' WHERE id = 102")->execute();
+        $this->insertRow('#__kunena_messages', ['id' => 70, 'thread' => 7, 'catid' => 2, 'subject' => 'A', 'userid' => 101, 'name' => 'user101']);
+
+        // As Joomla connects; the tests do not refuse a too long value.
+        $mode = $this->fetchAll('SELECT @@SESSION.sql_mode AS m')[0]['m'];
+        $this->getDBDriver()->setQuery("SET SESSION sql_mode = 'STRICT_TRANS_TABLES'")->execute();
+
+        try {
+            KunenaUserMerge::merge(101, 102);
+        } finally {
+            $this->getDBDriver()->setQuery("SET SESSION sql_mode = '$mode'")->execute();
+        }
+
+        $this->assertSame(str_repeat('Ж', 127), $this->fetchAll('SELECT name FROM #__kunena_messages WHERE id = 70')[0]['name']);
+    }
 }

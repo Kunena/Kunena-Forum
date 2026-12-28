@@ -269,8 +269,8 @@ class KunenaUserMerge
                 . ' WHERE ' . $db->quoteName('r.user_id') . ' = ' . (int) $into . ' AND ' . $db->quoteName('m.userid') . ' = ' . (int) $into
             )->execute();
 
-            // The name of the author kept on his messages.
-            $name  = (string) KunenaUserHelper::get($into)->getName('', false);
+            // The name of the author kept on his messages, cut to the size of the column as the save of a post does (a longer one undid the merge).
+            $name  = mb_strcut((string) KunenaUserHelper::get($into)->getName('', false), 0, 255, 'UTF-8');
             $query = $db->createQuery()
                 ->update($db->quoteName('#__kunena_messages'))
                 ->set($db->quoteName('name') . ' = :name')

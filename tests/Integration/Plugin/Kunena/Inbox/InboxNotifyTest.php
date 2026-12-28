@@ -118,6 +118,7 @@ class InboxNotifyTest extends LibraryTestCase
         $inbox = new KunenaPrivateInbox(new Registry(['notifications' => 0, 'emailDefault' => 0]));
 
         $this->assertSame([10], $inbox->notify($this->message(0), 'mention', [10, 12]));
+        $this->assertSame([true, false], [$inbox->isBlocked(10, 11), $inbox->isBlocked(12, 11)]);
         $this->assertSame([], $inbox->notify($this->message(0), 'report', [10, 12]));
         $this->assertSame([], $this->types());
     }

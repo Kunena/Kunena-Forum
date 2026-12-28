@@ -57,4 +57,14 @@ class KunenaPopupNotificationQuotedMentionTest extends UnitTestCase
         $this->assertStringContainsString(" AS ' . \$db->quoteName('catsub')", $source);
         $this->assertStringContainsString('if (!$row->own && !($row->topicsub > 0) && !(!$row->parent && (int) ($row->catsub ?? 0) === 1)) {', $source);
     }
+
+    /**
+     * A user who is blocked in the inbox still gave a popup of his mentions (the inbox and the e-mail left them out).
+     */
+    public function testThePopupsDropAMentionOfABlockedUser(): void
+    {
+        $source = Files::read('src/libraries/kunena/src/Notification/KunenaPopupNotification.php');
+
+        $this->assertStringContainsString('|| KunenaFactory::getPrivateMessaging()->isBlocked($userid, (int) $message->userid))', $source);
+    }
 }

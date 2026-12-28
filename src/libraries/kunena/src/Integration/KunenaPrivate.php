@@ -152,6 +152,21 @@ class KunenaPrivate
     }
 
     /**
+     * Does the user want no notifications of the mentions of another user (blocked in the inbox)?
+     *
+     * @param   integer  $userid  The user who gets the notification.
+     * @param   integer  $author  The user who wrote the mention.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    public function isBlocked(int $userid, int $author): bool
+    {
+        return false;
+    }
+
+    /**
      * Does the integration keep the notifications which it gets with notify() for the users (an inbox)?
      *
      * @return  boolean

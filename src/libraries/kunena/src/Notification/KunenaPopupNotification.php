@@ -20,6 +20,7 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\Database\DatabaseInterface;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
+use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Html\KunenaParser;
@@ -191,7 +192,12 @@ abstract class KunenaPopupNotification
 
             // A mention in a quote is the mention of the quoted post, as for the e-mails of the mentions: every reply which quoted a
             // post with the user's name gave "X mentioned you". Such a message is shown for another reason only, or not at all.
-            if ($row->mentioned && !\in_array($userid, KunenaMessage::getMentionedUserIds(KunenaMessage::mentionText((string) $message->message)), true)) {
+            // Neither one of a user who is blocked in the inbox: the block "gives no notifications of mentions".
+            if (
+                $row->mentioned
+                && (!\in_array($userid, KunenaMessage::getMentionedUserIds(KunenaMessage::mentionText((string) $message->message)), true)
+                || KunenaFactory::getPrivateMessaging()->isBlocked($userid, (int) $message->userid))
+            ) {
                 $row->mentioned = 0;
 
                 if (!$row->own && !($row->topicsub > 0) && !(!$row->parent && (int) ($row->catsub ?? 0) === 1)) {

@@ -131,6 +131,19 @@ class KunenaPrivateInbox extends KunenaPrivate
     }
 
     /**
+     * @param   integer  $userid  The user who gets the notification.
+     * @param   integer  $author  The user who wrote the mention.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    public function isBlocked(int $userid, int $author): bool
+    {
+        return InboxHelper::isBlocked($userid, $author);
+    }
+
+    /**
      * @return  boolean
      *
      * @since   Kunena 8.0

@@ -138,6 +138,12 @@ abstract class KunenaMultilanguage
 
         $choice = Factory::getApplication()->getInput()->getString('flang', '');
 
+        // An address with a list (flang[]=x) is no choice: outside the forum, whose dispatcher drops it, a module with the numbers of the
+        // forum gave an error page.
+        if (!\is_string($choice)) {
+            return self::getCurrent();
+        }
+
         return $choice === 'all' || isset(self::getLanguages()[$choice]) ? $choice : self::getCurrent();
     }
 

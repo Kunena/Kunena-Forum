@@ -100,6 +100,17 @@ class TopicControllerPollOfReviewTest extends ControllerTestCase
         ), json_encode($this->messages));
     }
 
+    /**
+     * The form offers a guest the poll in a category with polls, and the topic was posted without it ("not a moderator").
+     */
+    public function testTheNewTopicOfAGuestHasItsPoll(): void
+    {
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_categories SET allowPolls = 1 WHERE id = ' . self::CATEGORY)->execute();
+        $this->runTask('post', 0, ['catid' => self::CATEGORY, 'authorname' => 'Visitor', 'subject' => 'Topic', 'message' => 'A text', 'poll_title' => 'Which?', 'polloptionsID' => ['new1' => 'One', 'new2' => 'Two']], 'post', 'site');
+
+        $this->assertSame(['Which?'], array_column($this->fetchAll('SELECT p.title FROM #__kunena_polls AS p INNER JOIN #__kunena_topics AS t ON t.poll_id = p.id'), 'title'), json_encode($this->messages));
+    }
+
     public function testAReplyHasNoPoll(): void
     {
         $this->topic();

@@ -68,4 +68,20 @@ class BackendFieldNamesTest extends UnitTestCase
         preg_match_all('/ id=["\']([^"\']+)["\']/', $dialogs, $ids);
         $this->assertSame(array_unique($ids[1]), $ids[1]);
     }
+    /**
+     * The button "Columns" of Joomla remembers the hidden columns by the name of the table, or by the title of the page: two tables under one
+     * title shared them, and a column hidden in one of them hid another column of the other.
+     */
+    public function testTheTablesOfOnePageRememberTheirOwnColumns(): void
+    {
+        $names = [];
+
+        foreach (['templates/default' => 2, 'trashs/messages' => 1, 'trashs/topics' => 1] as $file => $tables) {
+            preg_match_all('/<table [^>]*data-name="([\w-]+)"/', Files::read("src/admin/tmpl/{$file}.php"), $found);
+            $this->assertCount($tables, $found[1], $file);
+            array_push($names, ...$found[1]);
+        }
+
+        $this->assertSame($names, array_unique($names));
+    }
 }

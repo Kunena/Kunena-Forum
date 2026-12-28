@@ -39,7 +39,7 @@ $userId    = $user->id;
                 <div class="btn-group float-end d-none d-md-block">
                     <label for="limit" class="element-invisible"><?php echo Text::_('JFIELD_PLG_SEARCH_SEARCHLIMIT_DESC'); ?></label>
                 </div>
-                <table class="table">
+                <table class="table" data-name="kunena-templates">
                     <thead>
                         <tr>
                             <td class="w-1 text-center"></td>
@@ -135,7 +135,7 @@ $userId    = $user->id;
                     </div>
                 <?php else : ?>
                     <?php $stability = ['dev' => 'COM_KUNENA_EXTENSIONS_STABILITY_DEV', 'alpha' => 'COM_KUNENA_EXTENSIONS_STABILITY_ALPHA', 'beta' => 'COM_KUNENA_EXTENSIONS_STABILITY_BETA', 'rc' => 'COM_KUNENA_EXTENSIONS_STABILITY_RC']; ?>
-                    <table class="table" id="kunenaOrgTemplates">
+                    <table class="table" id="kunenaOrgTemplates" data-name="kunena-org-templates">
                         <thead>
                             <tr>
                                 <th scope="col"><?php echo Text::_('COM_KUNENA_A_TEMPLATE_MANAGER_TEMPLATE_NAME'); ?></th>

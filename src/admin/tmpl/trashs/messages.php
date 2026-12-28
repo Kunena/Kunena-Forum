@@ -41,7 +41,7 @@ $listDirn  = $this->escape($this->state->get('list.direction'));
                 // Search tools bar
                 echo LayoutHelper::render('joomla.searchtools.default', ['view' => $this]);
                 ?>
-                <table class="table itemList" id="messagesList">
+                <table class="table itemList" id="messagesList" data-name="kunena-trash-messages">
                     <thead>
                         <tr>
                             <td class="w-1 text-center">

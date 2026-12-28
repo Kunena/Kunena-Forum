@@ -188,7 +188,9 @@ class KunenaBBCode extends BBCode
         $this->defaults  = new KunenaBBCodeLibrary();
         $this->tag_rules = $this->defaults->default_tag_rules;
 
-        $this->smileys = $this->defaults->default_smileys;
+        // Only the emoticons of the forum: the pictures of the built-in codes of the parser are not there, so ":/" and ":-D" were broken images, also with the
+        // emoticons turned off.
+        $this->smileys = array_intersect_key($this->defaults->default_smileys, $this->defaults->emoticons);
 
         if (empty($this->smileys)) {
             $this->SetEnableSmileys(false);

@@ -169,6 +169,8 @@ class KunenaParserStripBBCodeTest extends UnitTestCase
         $this->replace($parser, 'defaults', $library);
         $this->replace($parser, 'smileys', $library->default_smileys);
         $this->replace($parser, 'smiley_regex', false);
+        // The parser was made with the emoticons turned off.
+        $this->replace($parser, 'enable_smileys', true);
     }
 
     /**

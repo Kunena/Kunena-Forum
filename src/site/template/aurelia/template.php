@@ -271,10 +271,6 @@ EOF;
     }
 
     /**
-     * @param         $link
-     * @param         $name
-     * @param         $scope
-     * @param         $type
      * @param   string|null  $id  id
      *
      * @since   Kunena 6.0
@@ -311,7 +307,6 @@ HTML;
     }
 
     /**
-     * @param           $name
      * @param   string  $title  title
      *
      * @since   Kunena 6.0
@@ -322,7 +317,6 @@ HTML;
     }
 
     /**
-     * @param           $image
      * @param   string  $alt  alt
      *
      * @since   Kunena 6.0

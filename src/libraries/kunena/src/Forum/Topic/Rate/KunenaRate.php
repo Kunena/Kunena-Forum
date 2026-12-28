@@ -117,7 +117,6 @@ class KunenaRate
 
     /**
      * Bind the data
-     * @param array $properties
      * @return bool
      */
     public function bind(array $properties)

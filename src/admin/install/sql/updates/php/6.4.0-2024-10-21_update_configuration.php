@@ -16,8 +16,6 @@ use Joomla\CMS\Language\Text;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 
 /**
- * @param $parent
- *
  * @return array
  * @throws Exception
  * @since Kunena 6.4.0

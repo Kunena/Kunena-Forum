@@ -17,8 +17,6 @@ use Joomla\Filesystem\File;
 use Joomla\Filesystem\Folder;
 
 /**
- * @param $parent
- *
  * @return array
  * @throws Exception
  * @since Kunena 7.0.6

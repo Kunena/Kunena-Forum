@@ -93,8 +93,6 @@ class plgQuickiconKunenaInstallerScript extends InstallerScript // phpcs:ignore 
     }
 
     /**
-     * @param $pluginName
-     *
      * @return  boolean
      * @since Kunena 6.0
      */

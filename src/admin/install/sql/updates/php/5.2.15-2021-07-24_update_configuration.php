@@ -20,8 +20,6 @@ use Kunena\Forum\Libraries\Error\KunenaError;
 /**
  * Gives the settings of Kunena 5.2 the names which Kunena 6.0 reads (board_title is boardTitle).
  *
- * @param $parent
- *
  * @return array
  * @throws Exception
  * @since Kunena 5.2.4

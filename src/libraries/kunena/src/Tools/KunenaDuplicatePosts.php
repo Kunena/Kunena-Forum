@@ -85,7 +85,7 @@ class KunenaDuplicatePosts
     }
 
     /**
-     * The groups of the messages with the same text, the biggest first; in a group the oldest message first (it stays).
+     * The groups of the messages with the same text, the biggest first; in a group the oldest published message first (it stays).
      *
      * @param   array  $rows  The messages (id, time, message, and what else to show).
      *
@@ -112,7 +112,8 @@ class KunenaDuplicatePosts
                 continue;
             }
 
-            usort($group, static fn ($a, $b) => [(int) $a['time'], (int) $a['id']] <=> [(int) $b['time'], (int) $b['id']]);
+            // A published one before one which waits for approval: the public message went to the trash, and the hidden one was kept.
+            usort($group, static fn ($a, $b) => [(int) !empty($a['hold']), (int) $a['time'], (int) $a['id']] <=> [(int) !empty($b['hold']), (int) $b['time'], (int) $b['id']]);
             $groups[] = $group;
         }
 

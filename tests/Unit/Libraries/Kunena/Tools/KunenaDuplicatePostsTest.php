@@ -72,4 +72,14 @@ class KunenaDuplicatePostsTest extends UnitTestCase
         $this->assertNotSame('', D::normalize($quote . ' ' . self::SPAM));
         $this->assertSame([], D::groups([['id' => 1, 'time' => 1, 'message' => $quote . ' +1'], ['id' => 2, 'time' => 2, 'message' => $quote . ' +1']]));
     }
+
+    /**
+     * Sent twice, and only the second one approved: the public message stays.
+     */
+    public function testThePublishedMessageStays(): void
+    {
+        $groups = D::groups([['id' => 1, 'time' => 1, 'hold' => 1, 'message' => self::SPAM], ['id' => 2, 'time' => 2, 'hold' => 0, 'message' => self::SPAM]]);
+
+        $this->assertSame([1], D::copies($groups));
+    }
 }

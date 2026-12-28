@@ -158,7 +158,7 @@ class KunenaCategory extends KunenaDatabaseObject
      * @var     integer
      * @since   Kunena 6.0
      */
-    public $id = null;
+    public $id;
 
     /**
      * @var     integer

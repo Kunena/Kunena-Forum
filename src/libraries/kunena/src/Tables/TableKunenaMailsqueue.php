@@ -29,7 +29,7 @@ class TableKunenaMailsqueue extends KunenaTable
      * @var     int|null
      * @since   Kunena 7.1
      */
-    public $id = null;
+    public $id;
 
     /**
      * @var     string|null

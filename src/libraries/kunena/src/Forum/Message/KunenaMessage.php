@@ -133,7 +133,7 @@ class KunenaMessage extends KunenaDatabaseObject
      * @var     integer
      * @since   Kunena 6.0
      */
-    public $id = null;
+    public $id;
 
     /**
      * @var     array
@@ -348,7 +348,7 @@ class KunenaMessage extends KunenaDatabaseObject
      * @var     KunenaTopic|null
      * @since   Kunena 6.0
      */
-    protected $_topic = null;
+    protected $_topic;
 
     /**
      * @var     integer

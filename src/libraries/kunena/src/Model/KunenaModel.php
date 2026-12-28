@@ -73,7 +73,7 @@ class KunenaModel extends BaseDatabaseModel
     /**
      * @since   Kunena 6.0
      */
-    protected $state = null;
+    protected $state;
 
     /**
      * @var     boolean

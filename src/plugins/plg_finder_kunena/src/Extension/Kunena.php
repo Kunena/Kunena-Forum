@@ -107,7 +107,7 @@ final class Kunena extends Adapter implements SubscriberInterface
      * @var    ?string
      * @since  7.0.0
      */
-    protected $old_cataccesstype = \null;
+    protected $old_cataccesstype;
 
     /**
      * The view levels of the site (id => groups), read once.

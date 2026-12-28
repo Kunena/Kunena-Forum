@@ -46,13 +46,13 @@ class KunenaUserBans extends KunenaTable
      * @var     int|null
      * @since   Kunena 6.0
      */
-    public $id = null;
+    public $id;
 
     /**
      * @var     int|null
      * @since   Kunena 6.0
      */
-    public $userid = null;
+    public $userid;
 
     /**
      * @var     string|null

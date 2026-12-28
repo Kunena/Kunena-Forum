@@ -53,7 +53,7 @@ class KunenaRate
      * @var     int|null
      * @since   Kunena 6.0
      */
-    public $userid = null;
+    public $userid;
 
     /**
      * @var     string|null

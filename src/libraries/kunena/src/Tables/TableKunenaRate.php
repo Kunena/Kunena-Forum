@@ -35,7 +35,7 @@ class TableKunenaRate extends KunenaTable
      * @var     int|null
      * @since   Kunena 6.0
      */
-    public $userid = null;
+    public $userid;
 
     /**
      * @var     int|null
@@ -53,7 +53,7 @@ class TableKunenaRate extends KunenaTable
      * @var     mixed
      * @since   Kunena 8.0
      */
-    public $id = null;
+    public $id;
 
     /**
      * @param   DatabaseDriver  $db  database driver

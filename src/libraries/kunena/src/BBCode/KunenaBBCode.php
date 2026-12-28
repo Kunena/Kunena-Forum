@@ -71,7 +71,7 @@ class KunenaBBCode extends BBCode
      * @var     object
      * @since   Kunena 6.0
      */
-    public $parent = null;
+    public $parent;
 
     /**
      * @var     integer
@@ -89,7 +89,7 @@ class KunenaBBCode extends BBCode
      * @var     string
      * @since   Kunena 6.0
      */
-    public $url_target = null;
+    public $url_target;
 
     /**
      * @var     KunenaBBCodeLibrary
@@ -989,7 +989,7 @@ class KunenaBBCodeLibrary extends BBCodeLibrary // phpcs:ignore PSR1.Classes.Cla
      * @var     string
      * @since   Kunena 4.0
      */
-    public $token = null;
+    public $token;
 
     /**
      * @var     integer

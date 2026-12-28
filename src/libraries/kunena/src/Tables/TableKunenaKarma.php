@@ -41,13 +41,13 @@ class TableKunenaKarma extends KunenaTable
      * @var     mixed
      * @since   Kunena 8.0
      */
-    public $id = null;
+    public $id;
 
     /**
      * @var     mixed
      * @since   Kunena 8.0
      */
-    public $userid = null;
+    public $userid;
 
     /**
      * @param   DatabaseDriver  $db  database driver

@@ -268,8 +268,9 @@ class KunenaImageOptimizer
 
             $newSize = (int) filesize($temp);
 
-            // The new file only when it is smaller.
-            if ($newSize >= $row['bytes']) {
+            // The new file only when it is really smaller, or has fewer pixels: a photo which was optimized before got a few hundred bytes smaller
+            // each time. It lost quality in every run, and stayed before the images which had no turn yet.
+            if ($newSize >= $row['bytes'] || ($row['newWidth'] >= $row['width'] && $newSize > $row['bytes'] * 0.95)) {
                 @unlink($temp);
                 $result['kept']++;
                 $result['tried'][] = $id;

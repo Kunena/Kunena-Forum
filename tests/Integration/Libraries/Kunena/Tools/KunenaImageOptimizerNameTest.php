@@ -341,4 +341,43 @@ class KunenaImageOptimizerNameTest extends IntegrationTestCase implements DBTest
         $this->assertSame(1, $result['kept']);
         $this->assertSame([6, 5], array_map('intval', array_column(KunenaImageOptimizer::findOnSite($result['tried'] ?? [])['items'], 'id')));
     }
+
+    /**
+     * A photo which was optimized is done: each run saved it again for a few bytes, with a little less quality, and the images behind it had no turn.
+     */
+    public function testAnOptimizedPhotoIsNotSavedAgain(): void
+    {
+        (new ReflectionProperty(KunenaConfig::class, 'config'))->setValue(KunenaConfig::getInstance(), ['imageWidth' => 2000, 'imageHeight' => 2000]);
+
+        $path  = JPATH_ROOT . '/' . $this->folder . '/heavy.jpg';
+        $image = imagecreatetruecolor(700, 700);
+        mt_srand(1);
+
+        for ($x = 0; $x < 700; $x++) {
+            for ($y = 0; $y < 700; $y++) {
+                imagesetpixel($image, $x, $y, mt_rand(0, 0xFFFFFF));
+            }
+        }
+
+        // The quality of the tool is 82; saved again the photo loses the bytes after its end: two percent.
+        for ($run = 0; $run < 4; $run++) {
+            imagejpeg($image, $path, 82);
+            $image = imagecreatefromjpeg($path);
+        }
+
+        file_put_contents($path, str_repeat("\0", (int) (filesize($path) * 0.02)), FILE_APPEND);
+        clearstatcache();
+        $size = (int) filesize($path);
+        $this->assertGreaterThan(KunenaImageOptimizer::HEAVY, $size);
+        $this->insertRow('#__kunena_attachments', [
+            'id' => 5, 'mesid' => 14, 'userid' => 42, 'folder' => $this->folder, 'filetype' => 'image/jpeg', 'filename' => 'heavy.jpg',
+            'filename_real' => 'heavy.jpg', 'size' => $size, 'hash' => '',
+        ]);
+
+        $result = KunenaImageOptimizer::optimizeOnSite([5], false);
+        clearstatcache();
+
+        $this->assertSame([0, 1, [5]], [$result['done'], $result['kept'], $result['tried']]);
+        $this->assertSame($size, (int) filesize($path));
+    }
 }

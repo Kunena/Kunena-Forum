@@ -1549,6 +1549,20 @@ class KunenaTopic extends KunenaDatabaseObject
      */
     public function getUri($category = null, $action = null, $Itemid = 0): Uri
     {
+        // The place of a moved topic keeps no posts: its link to the last post (or to a page) opened the first post of the topic, as the
+        // redirect to the new place has no page. The link goes to the new place itself, for who may read it there.
+        if ($this->moved_id && ($action instanceof KunenaMessage || (string) $action !== '')) {
+            try {
+                $target = $this->getTopic();
+
+                if ($target->exists() && $target->isAuthorised('read')) {
+                    return $target->getUri(null, $action);
+                }
+            } catch (RuntimeException) {
+                // Moved in a circle: the page of the topic tells it.
+            }
+        }
+
         $category = $category ? KunenaCategoryHelper::get($category) : $this->getCategory();
         if ($Itemid == 0) {
             $Itemid   = KunenaRoute::getCategoryItemid($category);

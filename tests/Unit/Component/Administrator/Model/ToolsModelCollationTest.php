@@ -30,7 +30,7 @@ class ToolsModelCollationTest extends UnitTestCase
         $db->method('loadObjectList')->willReturn([(object) ['Field' => 'message', 'Type' => $type, 'Collation' => $collation]]);
 
         $model = new class ($db) extends ToolsModel {
-            public function __construct(private DatabaseInterface $driver)
+            public function __construct(private readonly DatabaseInterface $driver)
             {
             }
 

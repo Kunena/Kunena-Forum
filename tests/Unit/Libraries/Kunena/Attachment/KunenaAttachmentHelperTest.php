@@ -29,7 +29,7 @@ class KunenaAttachmentHelperTest extends UnitTestCase
     private function attachment(int $id, string $name, int $size, string $type): object
     {
         return new class ($id, $name, $size, $type) {
-            public function __construct(public int $id, private string $name, public int $size, public string $filetype)
+            public function __construct(public int $id, private readonly string $name, public int $size, public string $filetype)
             {
             }
 

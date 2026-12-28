@@ -129,7 +129,7 @@ class PackageScriptTemporaryFolderTest extends UnitTestCase
 
         $temporary = $this->temporary;
         $app       = new class ($temporary) extends AdministratorApplication {
-            public function __construct(private string $temporary)
+            public function __construct(private readonly string $temporary)
             {
             }
 

@@ -32,7 +32,7 @@ class KunenaAttachmentPrivateMessageReadTest extends UnitTestCase
         $message->method('isAuthorised')->willReturn($messageReadable);
 
         $attachment = new class ($message) extends KunenaAttachment {
-            public function __construct(private KunenaMessage $stubMessage)
+            public function __construct(private readonly KunenaMessage $stubMessage)
             {
             }
 

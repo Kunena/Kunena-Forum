@@ -26,7 +26,7 @@ class KunenaUserExportTest extends UnitTestCase
     {
         $field = static fn (string $name, $value): \stdClass => (object) ['name' => $name, 'value' => $value];
         $item  = new class ([$field('id', 5), $field('subject', 'Hello')]) {
-            public function __construct(private array $fields)
+            public function __construct(private readonly array $fields)
             {
             }
 
@@ -38,7 +38,7 @@ class KunenaUserExportTest extends UnitTestCase
         $domain = new class ($item) {
             public string $name = 'kunena_user_messages';
 
-            public function __construct(private object $item)
+            public function __construct(private readonly object $item)
             {
             }
 

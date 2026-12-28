@@ -61,7 +61,7 @@ class KunenaUserRankTextOnlyTest extends UnitTestCase
         (new ReflectionProperty(KunenaUser::class, '_ranks'))->setValue(null, $ranks);
 
         $user = new class ($type) extends KunenaUser {
-            public function __construct(private string $type)
+            public function __construct(private readonly string $type)
             {
             }
 

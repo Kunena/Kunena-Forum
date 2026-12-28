@@ -31,7 +31,7 @@ class KunenaControllerDisplayPrepareTest extends UnitTestCase
         return new class ($error) extends KunenaControllerDisplay {
             public int $befores = 0;
 
-            public function __construct(private ?Throwable $error)
+            public function __construct(private readonly ?Throwable $error)
             {
             }
 

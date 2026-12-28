@@ -138,7 +138,7 @@ class KunenaAvatarDefaultTest extends UnitTestCase
         $user->method('getName')->willReturn($name);
 
         $avatar = new class ($default) extends KunenaAvatar {
-            public function __construct(private bool $default)
+            public function __construct(private readonly bool $default)
             {
             }
 

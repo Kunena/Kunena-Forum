@@ -76,7 +76,7 @@ class KunenaUploadTest extends UnitTestCase
         }
 
         Factory::$application = new class ($secret, $userId, $token) {
-            public function __construct(private string $secret, private int $userId, private string $token)
+            public function __construct(private readonly string $secret, private readonly int $userId, private readonly string $token)
             {
             }
 
@@ -93,7 +93,7 @@ class KunenaUploadTest extends UnitTestCase
             public function getSession(): object
             {
                 return new class ($this->token) {
-                    public function __construct(private string $token)
+                    public function __construct(private readonly string $token)
                     {
                     }
 

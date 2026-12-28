@@ -66,7 +66,7 @@ class PackageScriptLinkedFoldersTest extends UnitTestCase
             /** @var array<int,array{string,string}> */
             public array $messages = [];
 
-            public function __construct(private Language $texts)
+            public function __construct(private readonly Language $texts)
             {
             }
 

@@ -88,4 +88,18 @@ class NbbcManyTagsTest extends UnitTestCase
         $this->assertSame('[code] a', $parser->parse('[code] a'));
         $this->assertStringContainsString('[b]x[/b]', $parser->parse('[code][b]x[/b][/code]'));
     }
+    /**
+     * A box with a line break behind its start tag and a list in it which is not closed: the parser removed the start tag of the box with the
+     * white space, and the text in front of the box was taken for it and lost.
+     */
+    public function testTheTextBeforeABoxWithAnOpenListIsKept(): void
+    {
+        $this->requireJoomla();
+
+        $output = self::parser()->parse("[left]before[right]\n[list][*]inside[/right]after[/left]");
+
+        foreach (['before', 'inside', 'after'] as $text) {
+            $this->assertStringContainsString($text, $output);
+        }
+    }
 }

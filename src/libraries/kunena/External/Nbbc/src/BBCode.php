@@ -1740,8 +1740,11 @@ REGEX;
             Debugger::debug("<b>Internal_FinishTag:</b> whitespace cleanup: popping $delta items<br>\n");
 
         // Clean up any 'after_tag' whitespace we skipped.
-        while ($delta-- > 0)
+        // Change made by Kunena: down to the start tag. The output of an inner tag which was left open (a list in a quote) has
+        // already removed that whitespace: counted, the start tag itself was removed, and the text before it was lost.
+        while (count($this->stack) > $pos + 1)
             array_pop($this->stack);
+        // End of change made by Kunena
         $this->computeCurrentClass();
 
         if ($this->debug)

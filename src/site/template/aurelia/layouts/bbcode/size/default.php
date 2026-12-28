@@ -28,6 +28,5 @@ if ($size < 1) {
     $size = 3;
 }
 
-$class = 'style="font-size:' . $size_css[min($size, 7)] . '"';
-?>
-<span <?php echo $class; ?>><?php echo $this->content; ?></span>
+// In one piece: a new line behind the text is a blank on the page, "Big !".
+echo '<span style="font-size:' . $size_css[min($size, 7)] . '">' . $this->content . '</span>';

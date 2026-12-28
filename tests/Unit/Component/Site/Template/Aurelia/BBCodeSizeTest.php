@@ -44,7 +44,7 @@ class BBCodeSizeTest extends UnitTestCase
 
                 include $file;
 
-                return trim((string) ob_get_clean());
+                return (string) ob_get_clean();
             }
         };
         $layout->size = $size;

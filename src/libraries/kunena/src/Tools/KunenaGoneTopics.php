@@ -64,7 +64,7 @@ class KunenaGoneTopics
     /**
      * The addresses of the deleted topics of this site, with whether Kunena makes them.
      *
-     * @return  array{enabled: bool, items: array}
+     * @return  array{enabled: bool, total: int, items: array}
      *
      * @since   Kunena 8.0
      */
@@ -79,8 +79,15 @@ class KunenaGoneTopics
             ->bind(':comment', $comment)
             ->order($db->quoteName('created_date') . ' DESC');
 
+        $count = $db->createQuery()
+            ->select('COUNT(*)')
+            ->from($db->quoteName('#__redirect_links'))
+            ->where($db->quoteName('comment') . ' = :comment')
+            ->bind(':comment', $comment);
+
         return [
             'enabled' => KunenaTopicRedirect::isEnabled(),
+            'total'   => (int) $db->setQuery($count)->loadResult(),
             'items'   => (array) $db->setQuery($query, 0, self::LIST_LIMIT)->loadAssocList(),
         ];
     }

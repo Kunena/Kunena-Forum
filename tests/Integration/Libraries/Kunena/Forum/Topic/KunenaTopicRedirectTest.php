@@ -24,6 +24,7 @@ use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicRedirect;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
+use Kunena\Forum\Libraries\Tools\KunenaGoneTopics;
 use Kunena\Tests\Integration\LibraryTestCase;
 use RuntimeException;
 
@@ -208,5 +209,23 @@ class KunenaTopicRedirectTest extends LibraryTestCase
         KunenaConfig::getInstance()->redirectDeletedTopics = 0;
 
         $this->assertSame('410 Gone', $this->answer('https://example.org/forum/30-gone'));
+    }
+
+    /**
+     * The tool lists the newest 500, and said that there are 500.
+     */
+    public function testTheToolCountsAllTheAddresses(): void
+    {
+        $rows = [];
+
+        for ($i = 1; $i <= KunenaGoneTopics::LIST_LIMIT + 3; $i++) {
+            $rows[] = "('https://example.org/$i', '', '', '" . KunenaTopicRedirect::COMMENT . "', 1, NOW(), NOW(), 410)";
+        }
+
+        $this->getDBDriver()->setQuery('INSERT INTO #__redirect_links (old_url, new_url, referer, comment, published, created_date, modified_date, header) VALUES ' . implode(',', $rows))->execute();
+        $list = KunenaGoneTopics::listOnSite();
+
+        $this->assertCount(KunenaGoneTopics::LIST_LIMIT, $list['items']);
+        $this->assertSame(KunenaGoneTopics::LIST_LIMIT + 3, $list['total'] ?? null);
     }
 }

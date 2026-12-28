@@ -27,8 +27,11 @@ $items = $this->tool['items'];
         <div class="kd-hero__brand">
             <span class="kd-diag__heroicon fa-solid fa-ban" aria-hidden="true"></span>
             <div>
-                <h2 class="kd-hero__title"><?php echo Text::plural('COM_KUNENA_TOOLS_GONE_N_FOUND', \count($items)) ?></h2>
+                <h2 class="kd-hero__title"><?php echo Text::plural('COM_KUNENA_TOOLS_GONE_N_FOUND', $this->tool['total']) ?></h2>
                 <p class="kd-hero__meta"><?php echo Text::_('COM_KUNENA_TOOLS_GONE_INTRO') ?></p>
+                <?php if ($this->tool['total'] > \count($items)) : ?>
+                    <p class="kd-hero__meta"><?php echo Text::sprintf('COM_KUNENA_TOOLS_TRANSLATIONS_FIRST_N', \count($items)) ?></p>
+                <?php endif ?>
             </div>
         </div>
     </section>

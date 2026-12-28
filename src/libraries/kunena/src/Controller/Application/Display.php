@@ -177,11 +177,11 @@ class Display extends KunenaControllerDisplay
         $limitstart = $kinput->getInt('limitstart', 0);
 
         if (!$limitstart) {
-            $uri = KunenaSocialMeta::canonicalUrl(KunenaRoute::_());
+            // With search engine friendly addresses the query of the request does not name the page, and there is no route: the lists, the
+            // profiles and the other pages had no canonical address. It is the address of the page itself then.
+            $uri = KunenaSocialMeta::canonicalUrl(KunenaRoute::_()) ?: htmlspecialchars(KunenaSocialMeta::pageUrl());
 
-            if ($uri !== '') {
-                $this->document->addHeadLink($uri, 'canonical', 'rel');
-            }
+            $this->document->addHeadLink($uri, 'canonical', 'rel');
         }
 
         // Initialize breadcrumb.

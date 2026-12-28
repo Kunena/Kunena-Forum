@@ -274,50 +274,29 @@ class TopicListingUserDisplay extends ListDisplay
         switch ($this->state->get('list.mode')) {
             case 'posted':
                 $this->headerText = Text::_('COM_KUNENA_VIEW_TOPICS_USERS_MODE_POSTED');
-                $canonicalUrl     = KunenaRoute::_('index.php?option=com_kunena&view=topics&layout=user&mode=posted');
                 break;
             case 'started':
                 $this->headerText = Text::_('COM_KUNENA_VIEW_TOPICS_USERS_MODE_STARTED');
-                $canonicalUrl     = KunenaRoute::_('index.php?option=com_kunena&view=topics&layout=user&mode=started');
                 break;
             case 'following':
                 $this->headerText = Text::_('COM_KUNENA_FOLLOWING_LATEST');
-                $canonicalUrl     = KunenaRoute::_('index.php?option=com_kunena&view=topics&layout=user&mode=following');
                 break;
             case 'favorites':
                 $this->headerText = Text::_('COM_KUNENA_VIEW_TOPICS_USERS_MODE_FAVORITES');
-                $canonicalUrl     = KunenaRoute::_('index.php?option=com_kunena&view=topics&layout=user&mode=favorites');
                 $actions          = ['unfavorite'];
                 break;
             case 'subscriptions':
                 $this->headerText = Text::_('COM_KUNENA_VIEW_TOPICS_USERS_MODE_SUBSCRIPTIONS');
-                $canonicalUrl     = KunenaRoute::_('index.php?option=com_kunena&view=topics&layout=user&mode=subscriptions');
                 $actions          = ['unsubscribe'];
                 break;
             case 'plugin':
                 $this->headerText = Text::_('COM_KUNENA_VIEW_TOPICS_USERS_MODE_PLUGIN_' . strtoupper($this->state->get('list.modetype')));
-                $canonicalUrl     = KunenaRoute::_('index.php?option=com_kunena&view=topics&layout=user&mode=plugin');
                 break;
             default:
                 $this->headerText = Text::_('COM_KUNENA_VIEW_TOPICS_USERS_MODE_DEFAULT');
-                $canonicalUrl     = KunenaRoute::_('index.php?option=com_kunena&view=topics&layout=user&mode=default');
         }
 
         $doc = $this->app->getDocument();
-
-        if (!$start) {
-            foreach ($doc->_links as $key => $value) {
-                if (\is_array($value)) {
-                    if (\array_key_exists('relation', $value)) {
-                        if ($value['relation'] == 'canonical') {
-                            $doc->_links[$canonicalUrl] = $value;
-                            unset($doc->_links[$key]);
-                            break;
-                        }
-                    }
-                }
-            }
-        }
 
         $this->page = $this->pagination->pagesCurrent;
 
@@ -330,19 +309,6 @@ class TopicListingUserDisplay extends ListDisplay
 
         if ($pagdata->next->link) {
             $doc->addHeadLink($pagdata->next->link, 'next');
-        }
-
-        foreach ($doc->_links as $key => $value) {
-            if (\is_array($value)) {
-                if (\array_key_exists('relation', $value)) {
-                    if ($value['relation'] == 'canonical') {
-                        $canonicalUrl               = KunenaRoute::_();
-                        $doc->_links[$canonicalUrl] = $value;
-                        unset($doc->_links[$key]);
-                        break;
-                    }
-                }
-            }
         }
 
         $this->actions = $this->getTopicActions($this->topics, $actions);

@@ -36,4 +36,18 @@ class TopicListingRecentCanonicalTest extends UnitTestCase
         $this->assertStringContainsString('&Itemid=\' . (int) $activeItem->id)', Files::read('src/site/src/Controller/Topic/Listing/Recent/TopicListingRecentDisplay.php'));
         $this->assertSame($expected, (new ReflectionMethod(TopicListingRecentDisplay::class, 'isListOfMenuItem'))->invoke(null, $query, $mode));
     }
+
+    /**
+     * With search engine friendly addresses the request has no route of its own: the pages had no canonical address at all, and a list which
+     * has one of its own gave it only to replace another.
+     */
+    public function testAPageWithoutARouteIsItsOwnOriginal(): void
+    {
+        $this->assertStringContainsString('KunenaSocialMeta::canonicalUrl(KunenaRoute::_()) ?: htmlspecialchars(KunenaSocialMeta::pageUrl())', Files::read('src/libraries/kunena/src/Controller/Application/Display.php'));
+        $this->assertStringContainsString('$this->setCanonicalLink($doc, $canonicalUrl);', Files::read('src/site/src/Controller/Topic/Listing/Recent/TopicListingRecentDisplay.php'));
+
+        foreach (['Topic/Listing/Recent/TopicListingRecentDisplay', 'Topic/Listing/User/TopicListingUserDisplay', 'Message/Listing/Recent/MessageListingRecentDisplay'] as $file) {
+            $this->assertStringNotContainsString('_links[', Files::read("src/site/src/Controller/$file.php"), $file);
+        }
+    }
 }

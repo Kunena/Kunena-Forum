@@ -209,21 +209,6 @@ class MessageListingRecentDisplay extends ListDisplay
 
         $doc = $this->app->getDocument();
 
-        if (!$start) {
-            foreach ($doc->_links as $key => $value) {
-                if (\is_array($value)) {
-                    if (\array_key_exists('relation', $value)) {
-                        if ($value['relation'] == 'canonical') {
-                            $canonicalUrl               = KunenaRoute::_();
-                            $doc->_links[$canonicalUrl] = $value;
-                            unset($doc->_links[$key]);
-                            break;
-                        }
-                    }
-                }
-            }
-        }
-
         $pagdata = $this->pagination->getData();
 
         if ($pagdata->previous->link) {
@@ -233,23 +218,6 @@ class MessageListingRecentDisplay extends ListDisplay
 
         if ($pagdata->next->link) {
             $doc->addHeadLink($pagdata->next->link, 'next');
-        }
-
-        $page = $this->pagination->pagesCurrent;
-
-        if ($page > 1) {
-            foreach ($doc->_links as $key => $value) {
-                if (\is_array($value)) {
-                    if (\array_key_exists('relation', $value)) {
-                        if ($value['relation'] == 'canonical') {
-                            $canonicalUrl               = KunenaRoute::_();
-                            $doc->_links[$canonicalUrl] = $value;
-                            unset($doc->_links[$key]);
-                            break;
-                        }
-                    }
-                }
-            }
         }
 
         if ($this->moreUri) {

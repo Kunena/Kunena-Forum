@@ -17,6 +17,7 @@ namespace Kunena\Forum\Site\Controller\Topic\Listing\Recent;
 
 use Exception;
 use Joomla\CMS\Date\Date;
+use Joomla\CMS\Document\HtmlDocument;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Uri\Uri;
@@ -205,8 +206,6 @@ class TopicListingRecentDisplay extends ListDisplay
 
         $doc = $this->app->getDocument();
 
-        $page = $this->pagination->pagesCurrent;
-
         $pagdata = $this->pagination->getData();
 
         if ($pagdata->previous->link) {
@@ -216,21 +215,6 @@ class TopicListingRecentDisplay extends ListDisplay
 
         if ($pagdata->next->link) {
             $doc->addHeadLink($pagdata->next->link, 'next');
-        }
-
-        if ($page > 1) {
-            foreach ($doc->_links as $key => $value) {
-                if (\is_array($value)) {
-                    if (\array_key_exists('relation', $value)) {
-                        if ($value['relation'] == 'canonical') {
-                            $canonicalUrl               = KunenaRoute::_();
-                            $doc->_links[$canonicalUrl] = $value;
-                            unset($doc->_links[$key]);
-                            break;
-                        }
-                    }
-                }
-            }
         }
 
         $this->topics = $finder
@@ -327,16 +311,9 @@ class TopicListingRecentDisplay extends ListDisplay
 
         $doc = $this->app->getDocument();
 
-        foreach ($doc->_links as $key => $value) {
-            if (\is_array($value)) {
-                if (\array_key_exists('relation', $value)) {
-                    if ($value['relation'] == 'canonical') {
-                        $doc->_links[$canonicalUrl] = $value;
-                        unset($doc->_links[$key]);
-                        break;
-                    }
-                }
-            }
+        // The later pages have no canonical address.
+        if (!$start && $doc instanceof HtmlDocument) {
+            $this->setCanonicalLink($doc, $canonicalUrl);
         }
 
         $this->actions = $this->getTopicActions($this->topics, $actions);

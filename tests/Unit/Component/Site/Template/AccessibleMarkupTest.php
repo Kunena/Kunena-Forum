@@ -99,4 +99,13 @@ class AccessibleMarkupTest extends UnitTestCase
         $this->assertMatchesRegularExpression('/<button type="button" class="heading [^"]*heading-less[^"]*" aria-expanded="true" hidden /', $code);
         $this->assertMatchesRegularExpression('/<button type="button" class="heading [^"]*" aria-expanded="false" data-bs/', $code);
     }
+    public function testTheMenuOfSmallScreensHasAName(): void
+    {
+        foreach (['agora', 'aurelia'] as $template) {
+            $code = (string) file_get_contents(\dirname(__DIR__, 5) . "/src/site/template/$template/layouts/widget/menubar/default.php");
+
+            $this->assertMatchesRegularExpression('/id="offcanvasKunena"[^>]*tabindex="-1"[^>]*aria-labelledby="offcanvasKunenaLabel"/', $code, $template);
+            $this->assertStringContainsString('<h5 class="offcanvas-title" id="offcanvasKunenaLabel">', $code, $template);
+        }
+    }
 }

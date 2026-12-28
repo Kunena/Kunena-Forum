@@ -23,9 +23,10 @@ use Joomla\CMS\Language\Text;
                 type="button" data-bs-target="#offcanvasKunena" data-bs-toggle="offcanvas">
             <span class="navbar-toggler-icon"></span>
         </button>
-        <div class="knav-offcanvas offcanvas offcanvas-start" id="offcanvasKunena" data-bs-scroll="false" >
+        <div class="knav-offcanvas offcanvas offcanvas-start" id="offcanvasKunena" data-bs-scroll="false" tabindex="-1"
+             aria-labelledby="offcanvasKunenaLabel">
             <div class="offcanvas-header">
-            <h5 class="offcanvas-title"><?php echo Text::_('COM_KUNENA_TEMPLATE_AURELIA_KUNENA_MENU'); ?></h5>
+            <h5 class="offcanvas-title" id="offcanvasKunenaLabel"><?php echo Text::_('COM_KUNENA_TEMPLATE_AURELIA_KUNENA_MENU'); ?></h5>
                 <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="<?php echo Text::_('JCLOSE'); ?>"></button>
             </div>
             <div class="offcanvas-body">

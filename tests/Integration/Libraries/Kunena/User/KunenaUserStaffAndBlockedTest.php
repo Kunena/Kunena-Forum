@@ -71,7 +71,7 @@ class KunenaUserStaffAndBlockedTest extends IntegrationTestCase implements DBTes
         $application = $this->createStub(CMSApplicationInterface::class);
         $application->method('getDispatcher')->willReturn($dispatcher);
         $application->method('isClient')->willReturnCallback(static fn ($client) => $client === 'site');
-        $application->method('enqueueMessage')->willReturnCallback(static function ($message) {
+        $application->method('enqueueMessage')->willReturnCallback(static function ($message): void {
             throw new RuntimeException($message);
         });
 

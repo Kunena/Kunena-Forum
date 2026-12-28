@@ -67,7 +67,7 @@ class WidgetModuleTest extends UnitTestCase
         (new ReflectionProperty(PluginHelper::class, 'plugins'))->setValue(null, [(object) ['type' => 'system', 'name' => 'kunena', 'params' => $params, 'id' => 1]]);
 
         $dispatcher = new Dispatcher();
-        $dispatcher->addListener('onContentPrepare', static function (ContentPrepareEvent $event) {
+        $dispatcher->addListener('onContentPrepare', static function (ContentPrepareEvent $event): void {
             $event->getItem()->text = str_replace('A module', 'A prepared module (' . $event->getContext() . ')', $event->getItem()->text);
         });
         // HTMLHelper finds its helpers (content.prepare) in the registry of the container.

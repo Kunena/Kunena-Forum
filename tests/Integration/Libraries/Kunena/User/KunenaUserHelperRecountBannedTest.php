@@ -71,7 +71,7 @@ class KunenaUserHelperRecountBannedTest extends IntegrationTestCase implements D
         $application = $this->createStub(CMSApplicationInterface::class);
         $application->method('getDispatcher')->willReturn($dispatcher);
         $application->method('isClient')->willReturnCallback(static fn ($client) => $client === 'administrator');
-        $application->method('enqueueMessage')->willReturnCallback(static function ($message) {
+        $application->method('enqueueMessage')->willReturnCallback(static function ($message): void {
             throw new RuntimeException($message);
         });
 

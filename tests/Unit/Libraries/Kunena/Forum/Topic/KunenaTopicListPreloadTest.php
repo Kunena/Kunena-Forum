@@ -61,7 +61,7 @@ class KunenaTopicListPreloadTest extends UnitTestCase
     public function testASurveyNotesWhatTheListsFindAndLoadsItOnce(): void
     {
         $surveys = [];
-        $this->set('surveyLoader', Closure::fromCallable(function (array $surveyed) use (&$surveys) {
+        $this->set('surveyLoader', Closure::fromCallable(function (array $surveyed) use (&$surveys): void {
             $surveys[] = $surveyed;
         }));
 

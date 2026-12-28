@@ -58,7 +58,7 @@ class KunenaTopicHelperRecountSameTimeTest extends IntegrationTestCase implement
         $container->share(DatabaseInterface::class, static fn () => $driver);
         $application = $this->createStub(CMSApplicationInterface::class);
         $application->method('isClient')->willReturnCallback(static fn ($client) => $client === 'administrator');
-        $application->method('enqueueMessage')->willReturnCallback(static function ($message) {
+        $application->method('enqueueMessage')->willReturnCallback(static function ($message): void {
             throw new RuntimeException($message);
         });
 

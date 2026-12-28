@@ -55,7 +55,7 @@ class KunenaCollectionTest extends UnitTestCase
 
         $seen = [];
 
-        $this->assertSame($list, $list->each(static function (int $value) use (&$seen) {
+        $this->assertSame($list, $list->each(static function (int $value) use (&$seen): void {
             $seen[] = $value;
         }));
         $this->assertSame([1, 2], $seen);

@@ -79,7 +79,7 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
             \define('KPATH_FRAMEWORK', $root . '/src/libraries/kunena');
         }
 
-        spl_autoload_register(static function ($class) use ($root) {
+        spl_autoload_register(static function ($class) use ($root): void {
             if (strpos($class, 'Nbbc\\') === 0 && is_file($file = $root . '/src/libraries/kunena/External/Nbbc/src/' . substr($class, 5) . '.php')) {
                 require_once $file;
             }
@@ -363,7 +363,7 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
             KunenaMessageHelper::getMessages([1, 4, 9], 'none');
 
             // The topic moves into the category 3 (as KunenaTopic::move() does it).
-            $this->saveTopic($plugin, static function () use ($db) {
+            $this->saveTopic($plugin, static function () use ($db): void {
                 $db->setQuery('UPDATE #__kunena_messages SET catid = 3 WHERE thread = 1')->execute();
                 $db->setQuery('UPDATE #__kunena_topics SET category_id = 3 WHERE id = 1')->execute();
             });
@@ -371,7 +371,7 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
 
             // The topic is deleted (as KunenaTopic::publish() does it).
             $items = [];
-            $this->saveTopic($plugin, static function () use ($db) {
+            $this->saveTopic($plugin, static function () use ($db): void {
                 $db->setQuery('UPDATE #__kunena_messages SET hold = 2 WHERE thread = 1')->execute();
                 $db->setQuery('UPDATE #__kunena_topics SET hold = 2 WHERE id = 1')->execute();
             });
@@ -379,7 +379,7 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
 
             // A topic which is saved without a change of its category or state (a new reply, a hit) is not indexed again.
             $items = [];
-            $this->saveTopic($plugin, static function () {
+            $this->saveTopic($plugin, static function (): void {
             });
             $this->assertSame([], $items);
 
@@ -402,7 +402,7 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
                 'first_post_id' => 1, 'last_post_id' => 9]);
             KunenaCategoryHelper::get(2);
             $items = [];
-            $this->saveTopic($plugin, static function () use ($db) {
+            $this->saveTopic($plugin, static function () use ($db): void {
                 $db->setQuery('UPDATE #__kunena_messages SET catid = 2, thread = 2 WHERE thread = 1')->execute();
                 $db->setQuery('UPDATE #__kunena_topics SET moved_id = 2 WHERE id = 1')->execute();
             });

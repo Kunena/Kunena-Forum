@@ -82,7 +82,7 @@ class KunenaAttachmentAfterUploadEventTest extends UnitTestCase
         $attachment = self::attachment(15, true);
         $events     = [];
 
-        $this->dispatcher->addListener(self::EVENT, function ($event) use (&$events) {
+        $this->dispatcher->addListener(self::EVENT, function ($event) use (&$events): void {
             $events[] = $event;
         });
 
@@ -97,7 +97,7 @@ class KunenaAttachmentAfterUploadEventTest extends UnitTestCase
     {
         $calls = 0;
 
-        $this->dispatcher->addListener(self::EVENT, function () use (&$calls) {
+        $this->dispatcher->addListener(self::EVENT, function () use (&$calls): void {
             $calls++;
         });
 
@@ -111,7 +111,7 @@ class KunenaAttachmentAfterUploadEventTest extends UnitTestCase
     {
         $called = false;
 
-        $this->dispatcher->addListener(self::EVENT, function () use (&$called) {
+        $this->dispatcher->addListener(self::EVENT, function () use (&$called): void {
             $called = true;
 
             throw new Exception('The remote storage is down.');
@@ -125,7 +125,7 @@ class KunenaAttachmentAfterUploadEventTest extends UnitTestCase
     public function testWronglyTypedListenerDoesNotFailTheUpload(): void
     {
         // The dispatcher passes the upload event to a listener which expects another event: a TypeError.
-        $this->dispatcher->addListener(self::EVENT, function (KunenaDisplayEvent $event) {
+        $this->dispatcher->addListener(self::EVENT, function (KunenaDisplayEvent $event): void {
         });
 
         $attachment = self::attachment(15, true);

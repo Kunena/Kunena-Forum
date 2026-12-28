@@ -399,6 +399,37 @@ abstract class KunenaAttachmentHelper
     }
 
     /**
+     * The types of files for the form of a new topic, whose category can still be chosen: those of its category, else of the first category
+     * in which the user may start a topic and upload. The upload itself asks the right in the chosen category.
+     *
+     * @param   mixed  $category  The category of the form.
+     * @param   mixed  $user      The user, null for the current one.
+     *
+     * @return  array|boolean  False when he may upload nowhere.
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    public static function getExtensionsForNewTopic($category, $user = null)
+    {
+        $types = self::getExtensions($category, $user);
+        $user  = KunenaUserHelper::get($user);
+
+        // Only the rights of moderators and administrators differ by category.
+        if ($types !== false || !$user->exists()) {
+            return $types;
+        }
+
+        foreach (KunenaCategoryHelper::getCategories(false, false, 'none') as $other) {
+            if ($user->isModerator($other) && $other->isAuthorised('topic.create', $user) && ($types = self::getExtensions($other, $user)) !== false) {
+                return $types;
+            }
+        }
+
+        return false;
+    }
+
+    /**
      * @param   mixed  $category  category
      * @param   mixed  $user      user
      *

@@ -15,6 +15,7 @@ namespace Kunena\Tests\Integration\Libraries\Kunena\Attachment;
 use Kunena\Forum\Libraries\Attachment\KunenaAttachmentHelper;
 use Kunena\Forum\Site\Controllers\UserController;
 use Kunena\Tests\Integration\Component\ControllerTestCase;
+use Kunena\Tests\Unit\Support\Files;
 
 /**
  * The types of files which a user may upload.
@@ -51,5 +52,27 @@ class KunenaAttachmentHelperExtensionsTest extends ControllerTestCase
 
         $this->setting(['imageUpload' => '', 'fileUpload' => '']);
         $this->assertFalse(KunenaAttachmentHelper::getExtensions(self::CATEGORY, 10));
+    }
+
+    /**
+     * Uploads for moderators: the form of a new topic had none for a moderator who opened it from another category than his own.
+     */
+    public function testTheFormOfANewTopicHasTheUploadsOfTheCategoryWhichCanBeChosen(): void
+    {
+        $this->setting(['imageTypes' => 'jpg', 'fileTypes' => 'txt', 'imageUpload' => 'moderator', 'fileUpload' => 'moderator']);
+
+        $this->assertFalse(KunenaAttachmentHelper::getExtensions(self::CATEGORY, 11));
+
+        foreach ([0, self::CATEGORY, self::OTHER_CATEGORY] as $category) {
+            $this->assertSame(['jpg', 'txt'], KunenaAttachmentHelper::getExtensionsForNewTopic($category, 11), "category $category");
+            $this->assertFalse(KunenaAttachmentHelper::getExtensionsForNewTopic($category, 10));
+        }
+
+        $this->setting(['imageUpload' => '', 'fileUpload' => '']);
+        $this->assertFalse(KunenaAttachmentHelper::getExtensionsForNewTopic(self::OTHER_CATEGORY, 11));
+        $this->assertStringContainsString(
+            'KunenaAttachmentHelper::getExtensionsForNewTopic($this->category)',
+            Files::read('src/site/src/Controller/Topic/Form/Create/TopicFormCreateDisplay.php')
+        );
     }
 }

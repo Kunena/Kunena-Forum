@@ -12,6 +12,7 @@
 
 namespace Kunena\Tests\Unit\Libraries\Kunena\BBCode;
 
+use Joomla\CMS\HTML\HTMLHelper;
 use Kunena\Forum\Libraries\BBCode\KunenaBBCode;
 use Kunena\Forum\Libraries\BBCode\KunenaBBCodeLibrary;
 use Kunena\Tests\Unit\Support\Files;
@@ -303,5 +304,34 @@ class KunenaBBCodeAutoDetectUrlsTest extends UnitTestCase
         $this->assertFalse($parser->IsValidURL($address, false));
         $this->assertSame(PREG_NO_ERROR, preg_last_error());
         $this->assertLessThan(self::TIME, (hrtime(true) - $start) / 1e9);
+    }
+
+    /**
+     * The address in [email]...[/email] was replaced by the script which hides it from robots: the tag got no address, and the page showed "[email]" and "[/email]".
+     */
+    public function testTheAddressOfAnEmailTagIsItsText(): void
+    {
+        $parser = new class () extends KunenaBBCode {
+            public function __construct()
+            {
+                $this->start_tags = ['email' => [0]];
+            }
+
+            public function canCloakEmail(&$params): bool
+            {
+                return true;
+            }
+        };
+        HTMLHelper::register('email.cloak', static fn (): string => '<script>hidden</script>');
+
+        try {
+            $this->assertSame('joe@example.com', implode('', self::invoke($parser, 'autoDetectURLs', 'joe@example.com')));
+
+            // An [email] which is never closed is text: the addresses behind it are links.
+            $parser->setURLPattern([self::class, 'mark']);
+            $this->assertSame('tag. {http://192.0.2.1/a}', implode('', self::invoke($parser, 'autoDetectURLs', 'tag. http://192.0.2.1/a')));
+        } finally {
+            HTMLHelper::unregister('email.cloak');
+        }
     }
 }

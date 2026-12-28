@@ -364,7 +364,8 @@ class KunenaBBCode extends BBCode
                     } elseif ($isMail) {
                         $email = StringHelper::substr($url, 7);
 
-                        if ($this->canCloakEmail($params)) {
+                        // Not in [email]: the script which hides the address is no address for the tag, and the page showed the tags.
+                        if (empty($this->start_tags['email']) && $this->canCloakEmail($params)) {
                             $output[$index] = HTMLHelper::_('email.cloak', $email, $this->IsValidEmail($email));
                         } else {
                             $output[$index] = $email;

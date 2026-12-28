@@ -28,6 +28,19 @@ use RuntimeException;
  */
 class KunenaApiReplyTest extends UnitTestCase
 {
+    /**
+     * The tags of the forum are in the parser, which loads its library from this folder.
+     */
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->requireJoomla();
+
+        if (!\defined('KPATH_FRAMEWORK')) {
+            \define('KPATH_FRAMEWORK', Files::path('src/libraries/kunena'));
+        }
+    }
+
     public function testTheFieldsAreReadFlat(): void
     {
         $this->assertSame(
@@ -100,6 +113,8 @@ class KunenaApiReplyTest extends UnitTestCase
             'an image only'        => ['[img]https://example.com/a.png[/img]', true],
             'empty tags and space' => ["[i]\n [/i]  ", false],
             'nothing'              => ['', false],
+            'a word in brackets'   => ['[Solved]', true],
+            'a tag with a value'   => ['[size=4][/size][*]', false],
         ];
     }
 

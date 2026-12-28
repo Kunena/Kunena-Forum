@@ -20,6 +20,8 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\CMS\Uri\Uri;
+use Kunena\Forum\Libraries\BBCode\KunenaBBCode;
+use Kunena\Forum\Libraries\BBCode\KunenaBBCodeLibrary;
 use Kunena\Forum\Libraries\BBCode\KunenaBBCodeLinks;
 use Kunena\Forum\Libraries\Event\KunenaCheckSpamEvent;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
@@ -30,6 +32,7 @@ use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Log\KunenaLog;
 use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
+use ReflectionClass;
 use RuntimeException;
 
 /**
@@ -123,7 +126,12 @@ abstract class KunenaApiReply
             return true;
         }
 
-        return trim(preg_replace('/\[[^\[\]]*\]/', '', $message)) !== '';
+        // Only the tags of the forum: "[Solved]" is text, which the page shows as it is.
+        class_exists(KunenaBBCode::class);
+        $tags = (new ReflectionClass(KunenaBBCodeLibrary::class))->getDefaultProperties()['default_tag_rules'];
+        $tags = implode('|', array_map(static fn ($tag) => preg_quote((string) $tag, '/'), array_keys($tags)));
+
+        return trim((string) preg_replace('/\[\/?(?:' . $tags . ')(?=[\s=\/\]])[^\[\]]*\]/i', '', $message)) !== '';
     }
 
     /**

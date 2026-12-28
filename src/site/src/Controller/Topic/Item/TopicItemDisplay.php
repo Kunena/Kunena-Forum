@@ -868,7 +868,9 @@ class TopicItemDisplay extends KunenaControllerDisplay
         }
 
         if ($page > 1) {
-            $canonicalUri = $this->getCanonicalUri(['option', 'view', 'catid', 'id', 'Itemid'], ($page - 1) * $this->pagination->limit);
+            // In the category of the topic, as the first page: a topic which was opened under another one (a channel) had two originals.
+            $canonicalUri = clone $this->topic->getUri();
+            $canonicalUri->setVar('limitstart', ($page - 1) * $this->pagination->limit);
             $this->setCanonicalLink($doc, KunenaRoute::_($canonicalUri));
         } else {
             $this->setCanonicalLink($doc, KunenaSocialMeta::canonicalUrl($this->topic->getUrl()));

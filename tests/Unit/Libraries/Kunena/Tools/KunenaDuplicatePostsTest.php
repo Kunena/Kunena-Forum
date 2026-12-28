@@ -60,4 +60,16 @@ class KunenaDuplicatePostsTest extends UnitTestCase
 
         $this->assertSame([3, 4, 5], array_column(D::groups($rows)[0], 'id'));
     }
+
+    /**
+     * Two members who quote the same message and add a few words: their answers were ticked for the trash.
+     */
+    public function testShortAnswersToTheSameQuoteAreNoDuplicates(): void
+    {
+        $quote = '[quote="Jane" post=5][quote]An older text which is long enough.[/quote]' . self::SPAM . '[/quote]';
+
+        $this->assertSame('', D::normalize($quote . ' +1'));
+        $this->assertNotSame('', D::normalize($quote . ' ' . self::SPAM));
+        $this->assertSame([], D::groups([['id' => 1, 'time' => 1, 'message' => $quote . ' +1'], ['id' => 2, 'time' => 2, 'message' => $quote . ' +1']]));
+    }
 }

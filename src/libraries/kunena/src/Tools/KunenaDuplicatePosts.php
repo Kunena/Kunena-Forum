@@ -18,6 +18,7 @@ namespace Kunena\Forum\Libraries\Tools;
 use Joomla\CMS\Factory;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
+use Kunena\Forum\Libraries\Html\KunenaParser;
 use Throwable;
 
 /**
@@ -60,10 +61,27 @@ class KunenaDuplicatePosts
      */
     public static function normalize(string $text): string
     {
-        $text = preg_replace('#\[/?[a-z*][^\]]*\]#i', ' ', $text) ?? $text;
-        $text = mb_strtolower(trim(preg_replace('/\s+/u', ' ', $text) ?? $text));
+        // The length of what the author wrote: two short answers ("+1") which quote the same message are no duplicate, and were ticked for
+        // the trash.
+        $own = self::plain(KunenaParser::removeBlocks($text, ['quote']));
 
-        return mb_strlen($text) >= self::MIN_LENGTH ? $text : '';
+        return mb_strlen($own) >= self::MIN_LENGTH ? self::plain($text) : '';
+    }
+
+    /**
+     * A text without its BBCode tags and its case, the spaces folded.
+     *
+     * @param   string  $text  The text.
+     *
+     * @return  string
+     *
+     * @since   Kunena 8.0
+     */
+    private static function plain(string $text): string
+    {
+        $text = preg_replace('#\[/?[a-z*][^\]]*\]#i', ' ', $text) ?? $text;
+
+        return mb_strtolower(trim(preg_replace('/\s+/u', ' ', $text) ?? $text));
     }
 
     /**

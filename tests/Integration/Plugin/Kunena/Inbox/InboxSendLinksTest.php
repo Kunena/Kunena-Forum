@@ -198,4 +198,19 @@ class InboxSendLinksTest extends IntegrationTestCase implements DBTestInterface
         $this->getDBDriver()->setQuery('INSERT INTO #__kunena_inbox_blocks (user_id, blocked_id, created_time) VALUES (10, 11, 1)')->execute();
         $this->assertFalse(InboxHelper::isBlocked(10, 11));
     }
+    /**
+     * A user who was on the site before Kunena and did not log in since has no profile: he was offered as a recipient, and then "does not exist".
+     */
+    public function testAUserWithoutAProfileGetsAMessageAndCanBeBlocked(): void
+    {
+        $this->getDBDriver()->setQuery("INSERT INTO #__users (id, name, username, email, registerDate, params) VALUES (12, 'Old Member', 'old', 'old@example.com', '2020-01-01 00:00:00', '{}'), (13, 'Other', 'other', 'other@example.com', '2020-01-01 00:00:00', '{}')")->execute();
+
+        $this->assertGreaterThan(0, InboxHelper::send(11, 12, 'Hello', 'A text'));
+        InboxHelper::block(11, 13);
+        $this->assertTrue(InboxHelper::isBlocked(11, 13));
+
+        // Nobody of the site.
+        $this->expectExceptionMessage('PLG_KUNENA_INBOX_ERROR_RECIPIENT');
+        InboxHelper::send(11, 99999999, 'Hello', 'A text');
+    }
 }

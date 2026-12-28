@@ -26,6 +26,7 @@ use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
+use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Forum\Libraries\User\KunenaUserIgnore;
 use RuntimeException;
@@ -335,7 +336,7 @@ class InboxHelper
             throw new RuntimeException(Text::_('PLG_KUNENA_INBOX_ERROR_SELF'));
         }
 
-        $recipient = KunenaUserHelper::get($to);
+        $recipient = self::withProfile($to);
 
         if (!$recipient->exists() || $recipient->blocked) {
             throw new RuntimeException(Text::_('PLG_KUNENA_INBOX_ERROR_RECIPIENT'));
@@ -437,6 +438,28 @@ class InboxHelper
     }
 
     /**
+     * A user of the site, also one who was there before Kunena and did not log in since: he has no profile in the forum yet, was offered as a recipient, and then
+     * did not exist. He gets the profile which his next login would give him.
+     *
+     * @param   int  $userid  The user.
+     *
+     * @return  KunenaUser
+     *
+     * @since   Kunena 8.0
+     */
+    private static function withProfile(int $userid): KunenaUser
+    {
+        $user = KunenaUserHelper::get($userid);
+
+        // The date of registration comes from the account of Joomla.
+        if (!$user->exists() && $user->userid && $user->registerDate) {
+            $user->save();
+        }
+
+        return $user;
+    }
+
+    /**
      * Block a user: he can not send private messages to the user, and gives no notifications of mentions and thanks.
      *
      * @param   int  $userid  The user who blocks.
@@ -449,7 +472,7 @@ class InboxHelper
      */
     public static function block(int $userid, int $target): void
     {
-        $user = KunenaUserHelper::get($target);
+        $user = self::withProfile($target);
 
         if ($target === $userid) {
             throw new RuntimeException(Text::_('PLG_KUNENA_INBOX_ERROR_SELF'));

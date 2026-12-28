@@ -188,9 +188,7 @@ abstract class KunenaAttachmentHelper
      */
     public static function getAvailableFilename(string $folder, string $basename, string $extension, $protected = null): string
     {
-        if (\is_null($protected)) {
-            $protected = (bool) KunenaConfig::getInstance()->attachmentProtection;
-        }
+        $protected ??= (bool) KunenaConfig::getInstance()->attachmentProtection;
 
         if ($protected) {
             // Ignore proposed filename and return totally random and unique name without file extension.

@@ -214,9 +214,7 @@ class KunenaStatistics
      */
     public static function getInstance(): ?KunenaStatistics
     {
-        if (self::$_instance === null) {
-            self::$_instance = new KunenaStatistics();
-        }
+        self::$_instance ??= new KunenaStatistics();
 
         return self::$_instance;
     }
@@ -387,9 +385,7 @@ class KunenaStatistics
      */
     public function loadLastUserId(): void
     {
-        if ($this->lastUserId === null) {
-            $this->lastUserId = KunenaUserHelper::getLastId();
-        }
+        $this->lastUserId ??= KunenaUserHelper::getLastId();
     }
 
     /**
@@ -399,9 +395,7 @@ class KunenaStatistics
      */
     public function loadMemberCount(): void
     {
-        if ($this->memberCount === null) {
-            $this->memberCount = KunenaUserHelper::getTotalCount(true);
-        }
+        $this->memberCount ??= KunenaUserHelper::getTotalCount(true);
     }
 
     /**

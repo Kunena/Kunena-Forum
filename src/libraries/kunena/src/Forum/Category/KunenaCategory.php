@@ -1862,7 +1862,7 @@ class KunenaCategory extends KunenaDatabaseObject
      */
     public function getSubscribableChildren(?KunenaUser $user = null): array
     {
-        $user     = $user ?? KunenaUserHelper::getMyself();
+        $user     ??= KunenaUserHelper::getMyself();
         $children = [];
 
         // Every descendant is checked on its own rights: a category which fails the check does not hide its subcategories.
@@ -2715,9 +2715,7 @@ class KunenaCategory extends KunenaDatabaseObject
         }
 
         // Load user if not given.
-        if ($user === null) {
-            $user = KunenaUserHelper::getMyself();
-        }
+        $user ??= KunenaUserHelper::getMyself();
 
         // Optimise read access check.
         if ($action == 'read') {

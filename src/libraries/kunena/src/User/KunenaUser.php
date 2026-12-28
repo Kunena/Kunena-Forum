@@ -692,9 +692,7 @@ class KunenaUser
      */
     public function getAllowedCategories(): ?array
     {
-        if (!isset($this->_allowed)) {
-            $this->_allowed = KunenaAccess::getInstance()->getAllowedCategories($this->userid);
-        }
+        $this->_allowed ??= KunenaAccess::getInstance()->getAllowedCategories($this->userid);
 
         return $this->_allowed;
     }
@@ -993,9 +991,7 @@ class KunenaUser
     {
         static $default;
 
-        if (\is_null($default)) {
-            $default = KunenaConfig::getInstance()->defaultSort == 'desc' ? 'desc' : 'asc';
-        }
+        $default ??= KunenaConfig::getInstance()->defaultSort == 'desc' ? 'desc' : 'asc';
 
         if ($this->exists()) {
             return $this->ordering != '0' ? ($this->ordering == '1' ? 'desc' : 'asc') : $default;
@@ -1057,9 +1053,7 @@ class KunenaUser
             return false;
         }
 
-        if (!isset($this->_personalText)) {
-            $this->_personalText = KunenaParser::parseText((string) $this->personalText);
-        }
+        $this->_personalText ??= KunenaParser::parseText((string) $this->personalText);
 
         return $this->_personalText;
     }
@@ -1484,9 +1478,7 @@ class KunenaUser
             return false;
         }
 
-        if (!isset($this->_signature)) {
-            $this->_signature = KunenaParser::parseBBCode((string) $this->signature, $this, $this->_config->maxSig);
-        }
+        $this->_signature ??= KunenaParser::parseBBCode((string) $this->signature, $this, $this->_config->maxSig);
 
         return $this->_signature;
     }
@@ -2396,9 +2388,7 @@ class KunenaUser
         }
 
         // Load user if not given.
-        if ($user === null) {
-            $user = KunenaUserHelper::getMyself();
-        }
+        $user ??= KunenaUserHelper::getMyself();
 
         $config    = KunenaConfig::getInstance();
         $exception = null;

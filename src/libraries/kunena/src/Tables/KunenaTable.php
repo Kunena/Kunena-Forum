@@ -78,7 +78,7 @@ abstract class KunenaTable extends Table
         }
 
         foreach ($tbl_keys as $key) {
-            $pk[$key] = $pk[$key] ?? $this->$key;
+            $pk[$key] ??= $this->$key;
 
             if ($pk[$key] === null) {
                 throw new UnexpectedValueException('Null primary key not allowed.');

@@ -441,9 +441,7 @@ abstract class KunenaMessageHelper
      */
     public static function getLocation(int $mesid, $direction = null, $hold = null): int
     {
-        if (\is_null($direction)) {
-            $direction = KunenaUserHelper::getMyself()->getMessageOrdering();
-        }
+        $direction ??= KunenaUserHelper::getMyself()->getMessageOrdering();
 
         // The own messages of the user which wait for approval: the page of the topic shows them to him (filterByHoldOrOwnUnapproved()),
         // so they are counted for him too. They were not, and the link of a message of a topic with one of them opened a page before

@@ -80,7 +80,7 @@ class KunenaResponseJson extends JsonResponse
         $iteration     = 0;
         while ($iteration++ < $maxIterations && ($output = ob_get_clean()) !== false) {
             if ($output && \defined('JDEBUG') && JDEBUG) {
-                $this->messages['php']   = $this->messages['php'] ?? [];
+                $this->messages['php']   ??= [];
                 $this->messages['php'][] = $output;
             }
         }

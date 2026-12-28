@@ -242,7 +242,7 @@ class KunenaTableMap
     public function delete($pk = null): bool
     {
         $k  = $this->_tbl_key;
-        $pk = $pk ?? $this->{$k};
+        $pk ??= $this->{$k};
 
         // If no primary key is given, return false.
         if ($pk === null) {

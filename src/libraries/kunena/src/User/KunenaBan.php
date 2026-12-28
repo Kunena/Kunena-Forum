@@ -198,13 +198,9 @@ class KunenaBan
      */
     public function __construct($identifier = null)
     {
-        if (self::$_now === null) {
-            self::$_now = new Date();
-        }
+        self::$_now ??= new Date();
 
-        if (self::$_my === null) {
-            self::$_my = Factory::getApplication()->getIdentity();
-        }
+        self::$_my ??= Factory::getApplication()->getIdentity();
 
         // Always load the data -- if item does not exist: fill empty data
         $this->load($identifier);

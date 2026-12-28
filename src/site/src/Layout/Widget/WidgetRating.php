@@ -43,9 +43,7 @@ class WidgetRating extends KunenaLayout
      */
     public function getReviewCount(): int
     {
-        if ($this->reviewCount === null) {
-            $this->reviewCount = $this->topic ? $this->topic->getReviewCount() : 0;
-        }
+        $this->reviewCount ??= $this->topic ? $this->topic->getReviewCount() : 0;
 
         return (int) $this->reviewCount;
     }

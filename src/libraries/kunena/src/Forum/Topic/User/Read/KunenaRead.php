@@ -238,9 +238,7 @@ class KunenaRead
      */
     public function load($topic_id = null, $user = null): bool
     {
-        if ($topic_id === null) {
-            $topic_id = $this->topic_id;
-        }
+        $topic_id ??= $this->topic_id;
 
         if ($user === null && $this->user_id !== null) {
             $user = $this->user_id;

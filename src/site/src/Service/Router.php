@@ -222,9 +222,7 @@ class Router extends RouterView
 
             $rank = $item->language === $language ? 0 : ($item->language === '*' ? 1 : 2);
 
-            if (!isset($best[$rank])) {
-                $best[$rank] = (int) $item->id;
-            }
+            $best[$rank] ??= (int) $item->id;
         }
 
         ksort($best);

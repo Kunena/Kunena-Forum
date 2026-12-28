@@ -403,9 +403,7 @@ class KunenaView extends HtmlView
             $content = $this->escape($category->name);
         }
 
-        if ($title === null) {
-            $title = Text::sprintf('COM_KUNENA_VIEW_CATEGORY_LIST_CATEGORY_TITLE', $this->escape($category->name));
-        }
+        $title ??= Text::sprintf('COM_KUNENA_VIEW_CATEGORY_LIST_CATEGORY_TITLE', $this->escape($category->name));
 
         return HTMLHelper::_('kunenaforum.link', $category->getUri(), $content, $title, $class, '');
     }

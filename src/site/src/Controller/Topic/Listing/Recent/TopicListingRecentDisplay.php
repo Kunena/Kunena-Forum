@@ -128,9 +128,7 @@ class TopicListingRecentDisplay extends ListDisplay
         $authorise   = 'read';
         $order       = 'last_post_time';
 
-        if (!isset($categoryIds)) {
-            $categoryIds = false;
-        }
+        $categoryIds ??= false;
 
         $finder = new KunenaTopicFinder();
 

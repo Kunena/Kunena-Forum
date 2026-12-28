@@ -795,9 +795,7 @@ class KunenaAttachment extends KunenaDatabaseObject
      */
     public function getShortName($front = 10, $back = 8, $filler = '...', $escape = true)
     {
-        if ($this->shortname === null) {
-            $this->shortname = KunenaAttachmentHelper::shortenFileName($this->getFilename(false), (int) $front, (int) $back, $filler);
-        }
+        $this->shortname ??= KunenaAttachmentHelper::shortenFileName($this->getFilename(false), (int) $front, (int) $back, $filler);
 
         return $escape ? htmlspecialchars($this->shortname, ENT_COMPAT, 'UTF-8') : $this->shortname;
     }
@@ -1166,9 +1164,9 @@ class KunenaAttachment extends KunenaDatabaseObject
         // Hash, size and MIME are set during saving, so let's deal with all other variables.
         // The id of the user (a KunenaUser is no text: the folder below would fail on it).
         $this->userid    = \is_null($this->userid) ? (int) KunenaUserHelper::getMyself()->userid : (int) $this->userid;
-        $this->folder    = $this->folder ?? "media/kunena/attachments/{$this->userid}";
+        $this->folder    ??= "media/kunena/attachments/{$this->userid}";
         $this->protected = KunenaConfig::getInstance()->attachmentProtection ? 1 : 0;
-        $this->status    = $this->status ?? 0;
+        $this->status    ??= 0;
 
         if (!$this->filename_real) {
             $this->filename_real = $this->filename;
@@ -1296,9 +1294,7 @@ class KunenaAttachment extends KunenaDatabaseObject
         }
 
         // Load user if not given.
-        if ($user === null) {
-            $user = KunenaUserHelper::getMyself();
-        }
+        $user ??= KunenaUserHelper::getMyself();
 
         // Unknown action - throw invalid argument exception.
         if (!isset(self::$actions[$action])) {

@@ -78,7 +78,7 @@ a {
 
   &:hover,
   &:focus-visible {
-    color: var(--agora-accent);
+    color: var(--agora-link-hover);
     text-decoration: underline;
   }
 }
@@ -372,7 +372,7 @@ hr {
 
 .btn-link {
   --bs-btn-color: var(--agora-link);
-  --bs-btn-hover-color: var(--agora-accent);
+  --bs-btn-hover-color: var(--agora-link-hover);
   min-height: 0;
   padding-inline: 0.25rem;
 }

@@ -26,6 +26,7 @@
   --agora-accent-soft: color-mix(in srgb, var(--agora-accent) 10%, transparent);
   --agora-accent-text: #fff;
   --agora-link: var(--agora-accent-strong);
+  --agora-link-hover: var(--agora-accent);
 
   --agora-bg: color-mix(in oklab, var(--agora-accent) 4%, #f5f5f6);
   --agora-surface: color-mix(in oklab, var(--agora-accent) 1%, #fff);
@@ -90,13 +91,15 @@
   --border-radius-sm: var(--agora-radius);
   --border-radius-lg: var(--agora-radius);
   --link-color: var(--agora-link);
-  --link-hover-color: var(--agora-accent);
+  --link-hover-color: var(--agora-link-hover);
 }
 
 #kunena.layout.agora[data-bs-theme="dark"] {
   --agora-accent-strong: color-mix(in srgb, var(--agora-accent) 55%, #fff);
   --agora-accent-soft: color-mix(in srgb, var(--agora-accent) 22%, transparent);
   --agora-link: var(--agora-accent-strong);
+  /* The accent is made for light surfaces: on the dark ones it is too dark for a text. */
+  --agora-link-hover: var(--agora-text);
 
   --agora-bg: color-mix(in oklab, var(--agora-accent) 5%, #0e0e11);
   --agora-surface: color-mix(in oklab, var(--agora-accent) 5%, #16161a);

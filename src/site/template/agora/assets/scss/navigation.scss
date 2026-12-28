@@ -239,7 +239,7 @@
     color: var(--agora-text-muted);
 
     &:hover {
-      color: var(--agora-accent);
+      color: var(--agora-link-hover);
     }
   }
 
@@ -786,7 +786,7 @@
     justify-content: center;
     width: 2.75rem;
     height: 2.75rem;
-    color: var(--agora-accent);
+    color: var(--agora-link);
     background: color-mix(in srgb, var(--agora-accent) 14%, transparent);
     border-radius: 50%;
 

@@ -66,6 +66,10 @@ class TemplateStylesCompileTest extends UnitTestCase
             $this->assertStringNotContainsString('var(--agora-accent-strong)', implode((array) (preg_match_all('/--bs-btn-hover-bg:[^;}]*/', $css, $found) ? $found[0] : [])));
             $this->assertMatchesRegularExpression('/--bs-btn-hover-bg: ?var\(--agora-accent-hover\)/', $css);
             $this->assertMatchesRegularExpression('/\[data-bs-theme="?dark"?\] \.btn-danger\{--bs-btn-color: ?#1c0b0b\}/', $css);
+            // A link or a title under the pointer stays readable in the dark scheme.
+            $this->assertMatchesRegularExpression('/\[data-bs-theme="?dark"?\]\{[^}]*--agora-link-hover: ?var\(--agora-text\)/', $css);
+            $this->assertMatchesRegularExpression('/ a:hover,[^{]*a:focus-visible\{color:var\(--agora-link-hover\)/', $css);
+            $this->assertMatchesRegularExpression('/\.topictitle:hover\{color:var\(--agora-link-hover\)/', $css);
             $this->assertMatchesRegularExpression('/blockquote\[style\] ?> ?div\[style\]\{background:(transparent|rgba\(0,0,0,0\)) ?!important/', $css);
         }
     }

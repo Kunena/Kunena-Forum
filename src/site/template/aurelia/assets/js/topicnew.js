@@ -24,7 +24,9 @@
 
 		const interval = Math.max(10, parseInt(options.interval, 10) || 30) * 1000;
 		const text = (name) => (window.Joomla && Joomla.Text ? Joomla.Text._(name) : name);
-		const title = document.title;
+		// Without the number of the unread messages of the inbox: the title had two of them. Another number is of the subject: (2024) Report.
+		const inbox = (Joomla.getOptions('plg_kunena_inbox.toast') || {}).unread;
+		const title = inbox && document.title.startsWith(`(${inbox}) `) ? document.title.slice(`(${inbox}) `.length) : document.title;
 		let busy = false;
 		let shown = 0;
 

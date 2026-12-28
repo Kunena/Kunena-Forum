@@ -137,6 +137,18 @@ test('topicnew: new replies are told in the page and in the title, once', async 
 	assert.equal(page.requests.length, 4);
 });
 
+test('topicnew: the title has one number, not the one of the inbox too', async () => {
+	const page = openPage('<div class="kunena-topic-item"></div>', {
+		server: () => ({ data: { count: 2, url: '/topic#12' } }),
+		options: { 'com_kunena.topicnew': { url: '/new', interval: 10 }, 'plg_kunena_inbox.toast': { unread: 3 } },
+	});
+
+	page.document.title = '(3) (2024) My topic';
+	page.run(js('topicnew'));
+	await page.wait(10000);
+	assert.equal(page.document.title, '(2) (2024) My topic');
+});
+
 test('topicnew: Show loads the page again when the new reply is on it', async () => {
 	for (const [url, reloads] of [['/topic#12', true], ['/topic?start=20#12', false]]) {
 		const page = openPage('<div class="kunena-topic-item"></div>', {

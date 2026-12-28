@@ -26,7 +26,10 @@
     const MAX_CARDS = 3;
     const SHOW_MS = 9000;
     const storageKey = 'kunena.inbox.seen.' + options.user;
-    const baseTitle = document.title.replace(/^\(\d+\)\s+/, '');
+    // As the server sends it: a number in it is of the subject, "(2024) Report".
+    const baseTitle = document.title;
+    // The number in the title.
+    let titled = null;
     let latest = Number(options.latest) || 0;
     let unread = Number(options.unread) || 0;
     let timer = 0;
@@ -209,7 +212,12 @@
 
     const count = (value) => {
         unread = Math.max(0, Number(value) || 0);
-        document.title = (unread ? '(' + unread + ') ' : '') + baseTitle;
+
+        // Only another number: each poll took the number of the new replies (topicnew.js) out of the title.
+        if (unread !== titled) {
+            titled = unread;
+            document.title = (unread ? '(' + unread + ') ' : '') + baseTitle;
+        }
 
         document.querySelectorAll('[data-kunena-inbox-unread]').forEach((node) => {
             node.textContent = String(unread);

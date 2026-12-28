@@ -70,7 +70,7 @@ const inbox = (answers, { latest = 5, unread = 0, ...more } = {}) => {
 	});
 
 	page.window.fetch = page.window.fetch.bind(null);
-	page.document.title = '(3) Forum';
+	page.document.title = more.title ?? 'Forum';
 	page.cards = () => page.all('.kinbox-toast:not(.is-leaving)');
 
 	return page.run('src/plugins/plg_kunena_inbox/tmpl/toast.js');
@@ -88,6 +88,23 @@ test('inbox: a new message comes as a card, as text, and the number goes to the 
 	assert.deepEqual(page.texts('[data-kunena-inbox-label]'), ['2 new']);
 	await page.wait(30000);
 	assert.equal(page.requests[1].query.after, '6');
+});
+
+test('inbox: a poll with the same number leaves the title as it is (the number of the new replies)', async () => {
+	const page = inbox([{ unread: 0 }, { unread: 1 }]);
+
+	page.document.title = '(4) Forum';
+	await page.wait(30000);
+	assert.equal(page.document.title, '(4) Forum');
+	await page.wait(30000);
+	assert.equal(page.document.title, '(1) Forum');
+});
+
+test('inbox: a number in the subject stays in the title', async () => {
+	const page = inbox([{ unread: 2 }], { title: '(2024) Report' });
+
+	await page.wait(30000);
+	assert.equal(page.document.title, '(2) (2024) Report');
 });
 
 test('inbox: many messages are two cards and the number of the others', async () => {

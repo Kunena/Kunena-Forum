@@ -21,6 +21,7 @@ use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Event\Finder\AfterDeleteEvent;
 use Joomla\CMS\Event\Finder\AfterSaveEvent;
 use Joomla\CMS\Event\Finder\BeforeSaveEvent;
+use Joomla\CMS\Language\Multilanguage;
 use Joomla\CMS\Log\Log;
 use Joomla\Component\Finder\Administrator\Indexer\Adapter;
 use Joomla\Component\Finder\Administrator\Indexer\Helper;
@@ -716,7 +717,8 @@ final class Kunena extends Adapter implements SubscriberInterface
         // of the indexer (the router takes the one of the page): the link of the menu item of another language was a 404.
         $category = $message->getCategory();
         $language = $category->language && $category->language !== '*' ? (string) $category->language : (string) ($message->getTopic()->language ?: '*');
-        $itemid   = $language === '*' ? KunenaRoute::fixMissingItemID() : 0;
+        // Nor an item of all the languages on a multilingual site: its visitors come from every language.
+        $itemid = $language === '*' && !Multilanguage::isEnabled() ? KunenaRoute::fixMissingItemID() : 0;
 
         $item->url   = $this->getUrl($message->id, $this->extension, $this->layout);
         $item->route = 'index.php?option=com_kunena&view=topic&catid=' . (int) $message->catid . '&id=' . (int) $message->thread

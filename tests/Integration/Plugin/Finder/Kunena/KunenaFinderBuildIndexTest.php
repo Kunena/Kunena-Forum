@@ -19,6 +19,7 @@ use Joomla\CMS\Event\Finder\AfterSaveEvent;
 use Joomla\CMS\Event\Finder\BeforeSaveEvent;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Language;
+use Joomla\CMS\Language\Multilanguage;
 use Joomla\CMS\Menu\AbstractMenu;
 use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\CMS\Session\Session;
@@ -87,6 +88,8 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
         // The library reads the database of the container of Joomla: that is the database of the tests here. The application has
         // no menu item of the site and no plugin, and gives the session where the indexer keeps its state.
         $driver     = $this->getDBDriver();
+        // Joomla looks there whether the site is multilingual: no language filter here.
+        $driver->setQuery('CREATE TEMPORARY TABLE IF NOT EXISTS #__extensions (type varchar(20), folder varchar(100), element varchar(100), enabled tinyint)')->execute();
         $dispatcher = new Dispatcher();
         $container  = new Container();
         $container->share('DatabaseDriver', static fn () => $driver);
@@ -596,5 +599,48 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
         $plugin->setDatabase($this->getDBDriver());
 
         $this->assertSame('The subject of the topic', (new \ReflectionMethod(Kunena::class, 'getThreadSubject'))->invoke($plugin, 70));
+    }
+
+    /**
+     * On a multilingual site a post for all languages had the menu item of one language: a 404 on the pages of the others.
+     */
+    public function testAPostForAllLanguagesHasNoMenuItemOnAMultilingualSite(): void
+    {
+        $menu = $this->createStub(AbstractMenu::class);
+        $menu->method('getItems')->willReturn([(object) ['id' => 7, 'query' => ['view' => 'category']]]);
+        (new ReflectionProperty(AdministratorApplication::class, 'menus'))->setValue(Factory::$application, ['site' => $menu]);
+
+        $plugin = (new ReflectionClass(Kunena::class))->newInstanceWithoutConstructor();
+        $plugin->setDatabase($this->getDBDriver());
+        (new ReflectionProperty(Kunena::class, 'db'))->setValue($plugin, $this->getDBDriver());
+        (new ReflectionProperty(Kunena::class, 'viewLevels'))->setValue($plugin, []);
+
+        $routes  = [];
+        $indexer = $this->createStub(Indexer::class);
+        $indexer->method('index')->willReturnCallback(static function ($item) use (&$routes) {
+            $routes[] = $item->language . (str_contains((string) $item->route, '&Itemid=7') ? ' menu item' : '');
+
+            return 1;
+        });
+        (new ReflectionProperty(Kunena::class, 'indexer'))->setValue($plugin, $indexer);
+
+        $enabled = Multilanguage::$enabled;
+
+        try {
+            foreach ([false, true] as $multilingual) {
+                Multilanguage::$enabled = $multilingual;
+                $state                  = new \stdClass();
+                $state->batchSize       = 1;
+                $state->batchOffset     = 0;
+                $state->totalItems      = 1;
+                $state->pluginState     = ['Kunena' => ['offset' => 0, 'total' => 1]];
+                $this->replace(Indexer::class, 'state', $state);
+                $plugin->onBuildIndex();
+            }
+        } finally {
+            Multilanguage::$enabled = $enabled;
+        }
+
+        $this->assertSame(['* menu item', '*'], $routes);
     }
 }

@@ -113,8 +113,6 @@ class UserController extends KunenaController
      * @param   bool  $cachable   catchable
      * @param   bool  $urlparams  urlparams
      *
-     * @return BaseController
-     *
      * @since   Kunena 6.0
      * @throws Exception
      */

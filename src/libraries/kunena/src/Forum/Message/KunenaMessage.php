@@ -901,8 +901,6 @@ class KunenaMessage extends KunenaDatabaseObject
      * @param   int   $identifier  The message to load - Can be only an integer.
      * @param   bool  $reload      reload
      *
-     * @return  KunenaMessage
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */

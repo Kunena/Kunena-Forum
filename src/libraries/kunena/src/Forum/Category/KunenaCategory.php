@@ -1890,8 +1890,6 @@ class KunenaCategory extends KunenaDatabaseObject
      * @param   mixed  $identifier  The category id to load.
      * @param   bool   $reload      Force reload from the database.
      *
-     * @return  KunenaCategory
-     *
      * @since   Kunena 6.0
      * @throws  Exception
      */

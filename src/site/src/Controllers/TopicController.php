@@ -1379,16 +1379,6 @@ class TopicController extends KunenaController
     }
 
     /**
-     * Load private data information when edit message
-     *
-     * @param   KunenaMessage  $message  message
-     *
-     * @return  void
-     *
-     * @throws  Exception
-     * @since   Kunena 6.0
-     */
-    /**
      * The end of a poll, from the free text field of the poll dialog: a date and time which PHP reads, or a date in the format of
      * the date picker (the end of that day). A text which is no date is no end (and a message says so): it was an error of the
      * date parser, after the topic was saved already.

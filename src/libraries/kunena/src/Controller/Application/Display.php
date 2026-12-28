@@ -207,8 +207,6 @@ class Display extends KunenaControllerDisplay
     }
 
     /**
-     * @return  BaseLayout
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */

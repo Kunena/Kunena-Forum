@@ -129,6 +129,9 @@ $config = (new Config())
             'ordered_imports'                                  => ['imports_order' => ['class', 'function', 'const'], 'sort_algorithm' => 'alpha'],
             // The @property lines of a class docblock: the types, the names and the descriptions in columns
             'phpdoc_align'                                     => ['align' => 'vertical', 'tags' => ['property', 'property-read', 'property-write']],
+            // No @param, @return or @var which only repeats the native type or the name: a tag with a description or with a more
+            // precise type stays, and mixed too (some methods have no native type)
+            'no_superfluous_phpdoc_tags'                       => ['allow_mixed' => true, 'allow_unused_params' => false, 'remove_inheritdoc' => false],
             // There should not be useless else cases
             'no_useless_else'                                  => true,
             // Native function invocation

@@ -46,8 +46,6 @@ class HomeController extends KunenaController
      * @param   bool  $cachable   catchable
      * @param   bool  $urlparams  urlparams
      *
-     * @return KunenaController
-     *
      * @since   Kunena 1.0
      *
      * @throws KunenaException

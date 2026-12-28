@@ -144,8 +144,6 @@ class plgTaskKunenaInstallerScript extends InstallerScript // phpcs:ignore PSR1.
     /**
      * Function to enable the plugin after installation
      *
-     * @param   string  $pluginName
-     *
      * @since   7.0.0
      */
     public function enablePlugin(string $pluginName): bool

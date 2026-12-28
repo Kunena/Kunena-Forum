@@ -725,8 +725,6 @@ class KunenaAttachment extends KunenaDatabaseObject
      * @param   mixed  $identifier  identifier
      * @param   bool   $reload      reload
      *
-     * @return  KunenaAttachment
-     *
      * @throws  Exception
      * @since   Kunena 4.0
      */

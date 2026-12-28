@@ -1220,8 +1220,6 @@ class KunenaTopic extends KunenaDatabaseObject
      * @param   int   $identifier  The topic to load - Can be only an integer.
      * @param   bool  $reset       reset
      *
-     * @return  KunenaTopic
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */

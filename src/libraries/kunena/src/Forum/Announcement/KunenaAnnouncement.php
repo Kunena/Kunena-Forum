@@ -136,7 +136,6 @@ class KunenaAnnouncement extends KunenaDatabaseObject
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise
      * @since   Kunena 6.0
      */
     protected function authoriseNew(KunenaUser $user): ?KunenaExceptionAuthorise
@@ -197,8 +196,6 @@ class KunenaAnnouncement extends KunenaDatabaseObject
 
     /**
      * @param   KunenaUser  $user  user
-     *
-     * @return  KunenaExceptionAuthorise
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -298,8 +295,6 @@ class KunenaAnnouncement extends KunenaDatabaseObject
      *
      * @param   mixed  $identifier  Announcement id to load.
      * @param   bool   $reload      reload
-     *
-     * @return  KunenaAnnouncement
      *
      * @throws  Exception
      * @since   Kunena 6.0

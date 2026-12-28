@@ -1048,11 +1048,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  QueryInterface
-     *
-     * @since   Kunena 6.0
-     */
-    /**
      * A topic whose poll is missing: the topic forgets the poll. The topic was deleted (its messages then were orphans).
      *
      * @since   Kunena 8.0

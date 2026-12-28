@@ -67,8 +67,6 @@ class KunenaLogFinder extends KunenaFinder
     /**
      * Get log entries.
      *
-     * @return  KunenaCollection
-     *
      * @since   Kunena 5.0
      *
      * @throws  Exception

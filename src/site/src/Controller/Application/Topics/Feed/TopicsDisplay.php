@@ -89,7 +89,8 @@ class TopicsDisplay extends KunenaControllerDisplay
 
         KunenaParser::$relative = false;
 
-        $this->document->setGenerator($this->config->boardTitle);
+        // Joomla writes the generator into the feed as it is, not escaped as the title.
+        $this->document->setGenerator(htmlspecialchars(KunenaParser::feedText((string) $this->config->boardTitle), ENT_QUOTES | ENT_XML1, 'UTF-8'));
 
         // A feed which does not start with the first item says from which one (prepareDocument() adds the name of the forum).
         $start = (int) $this->topicsModel->getState('list.start');
@@ -260,8 +261,6 @@ class TopicsDisplay extends KunenaControllerDisplay
         $this->layout   = 'posts';
         $this->messages = $this->topicsModel->getMessages();
         $this->topics   = $this->topicsModel->getTopics();
-
-        $this->document->setGenerator($this->config->boardTitle);
 
         $this->setTitle(Text::_('COM_KUNENA_VIEW_TOPICS_POSTS_MODE_DEFAULT'));
 

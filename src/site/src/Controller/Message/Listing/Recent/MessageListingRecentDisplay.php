@@ -273,7 +273,7 @@ class MessageListingRecentDisplay extends ListDisplay
             case 'deleted':
                 $this->headerText  = Text::_('COM_KUNENA_VIEW_TOPICS_POSTS_MODE_DELETED');
                 $this->messagemore = 'COM_KUNENA_X_MESSAGES_MORE';
-                $actions           = ['undelete', 'delete', 'move', 'permdelete'];
+                $actions           = ['undelete', 'move', 'permdelete'];
                 break;
             case 'mythanks':
                 $this->headerText  = Text::_('COM_KUNENA_VIEW_TOPICS_POSTS_MODE_MYTHANKS');

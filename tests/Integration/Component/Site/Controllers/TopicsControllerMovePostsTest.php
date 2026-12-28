@@ -104,4 +104,20 @@ class TopicsControllerMovePostsTest extends ControllerTestCase
         $this->assertOnlyMessage('COM_KUNENA_MODERATION_NOTHING_CHANGED', 'notice');
         $this->assertSame([1 => self::CATEGORY, 2 => self::CATEGORY, 9 => self::CATEGORY], $this->column('#__kunena_topics', 'category_id'));
     }
+
+    /**
+     * "Delete selected" on posts which were deleted with their topic: they became posts which were deleted by themselves, and stayed deleted when
+     * the topic was restored.
+     */
+    public function testAPostWhichIsDeletedAlreadyKeepsItsState(): void
+    {
+        $this->setting(['modSeeDeleted' => 1]);
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_messages SET hold = 3 WHERE thread = 1')->execute();
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_topics SET hold = 3 WHERE id = 1')->execute();
+
+        $this->runTask('delete_posts', self::MODERATOR, ['posts' => [2 => '1', 3 => '1']], 'post', 'site');
+
+        $this->assertOnlyMessage('COM_KUNENA_MODERATION_NOTHING_CHANGED', 'notice');
+        $this->assertSame([1 => 3, 2 => 3, 3 => 3, 4 => 0, 5 => 0], $this->column('#__kunena_messages', 'hold'));
+    }
 }

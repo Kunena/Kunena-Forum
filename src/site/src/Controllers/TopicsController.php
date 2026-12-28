@@ -823,12 +823,21 @@ class TopicsController extends KunenaController
         $ids = ArrayHelper::toInteger($ids);
 
         $success  = 0;
+        $deleted  = false;
         $messages = KunenaMessageHelper::getMessages($ids);
 
         if (!$messages) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_NO_MESSAGES_SELECTED'), 'notice');
         } else {
             foreach ($messages as $message) {
+                // Deleted already, by itself or with its topic: a post which was deleted with the topic became one which was deleted by itself,
+                // and stayed deleted when the topic was restored.
+                if ((int) $message->hold >= KunenaForum::DELETED) {
+                    $deleted = true;
+
+                    continue;
+                }
+
                 try {
                     $message->tryAuthorise('delete');
                     if (!$message->publish(KunenaForum::DELETED)) {
@@ -846,6 +855,8 @@ class TopicsController extends KunenaController
 
         if ($success) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_POST_SUCCESS_DELETE'), 'success');
+        } elseif ($deleted) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_MODERATION_NOTHING_CHANGED'), 'notice');
         }
 
         $this->setRedirectBack();

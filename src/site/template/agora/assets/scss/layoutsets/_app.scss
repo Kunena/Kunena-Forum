@@ -182,6 +182,13 @@
       }
     }
   }
+
+  /* The tabs are at the bottom on phones only: no room for them under the bar of the multi-quote on a tablet. */
+  .kmultiquote-bar {
+    @media (min-width: 768px) and (max-width: 991.98px) {
+      bottom: 1rem;
+    }
+  }
 }
 
 /* On dark colours the filled tab and the main tile need a stronger tint to stand out. */

@@ -79,6 +79,9 @@ class TemplateStylesCompileTest extends UnitTestCase
             $this->assertMatchesRegularExpression('/\.topictitle:hover\{color:var\(--agora-link-hover\)/', $css);
             // The bar of the multi-quote is above the tab bar of small screens.
             $this->assertMatchesRegularExpression('/@media ?\(max-width: ?991\.98px\)\{[^@]*\.kmultiquote-bar\{bottom:calc\(5\.5rem \+ env/', $css);
+            // On a tablet the tabs of the layout App are not at the bottom.
+            $this->assertMatchesRegularExpression('/@media ?\(min-width: ?768px\) ?and \(max-width: ?991\.98px\)\{[^@]*data-agora-layout="?app"?\] \.kmultiquote-bar\{bottom:1rem/', $css);
+            $this->assertMatchesRegularExpression('/data-agora-layout="?dense"?\] \.agora-state-moved[^}]*background:var\(--agora-text-muted\)/', $css);
             // The layout App keeps room for its bar under the whole page.
             $this->assertMatchesRegularExpression('/@media ?\(max-width: ?767\.98px\)\{body:has\(#kunena\.layout\.agora \.agora-tonal-nav\)\{padding-bottom:calc\(5rem/', $css);
             // The tick of a box is dark on the lime of Midnight, and so is the chosen entry of the lists of the editor.

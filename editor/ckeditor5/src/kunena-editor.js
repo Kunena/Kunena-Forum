@@ -37,7 +37,8 @@ import {
 	ImageInsertViaUrl,
 	ImageResize,
 	Italic,
-	Link,
+	LinkEditing,
+	LinkUI,
 	List,
 	ListProperties,
 	Mention,
@@ -460,7 +461,9 @@ function config(textarea, options) {
 		licenseKey: 'GPL',
 		plugins: [
 			Essentials, Paragraph, Autoformat, Undo, Clipboard, Bold, Italic, Underline, Strikethrough, Subscript, Superscript, FontColor, FontSize,
-			Alignment, List, ListProperties, BlockQuote, CodeBlock, Link, Image, ImageInline, ImageInsertViaUrl, ImageResize, SourceEditing,
+			// Not Link with its AutoLink: that made a link ([url]) of an address on Enter or a space, and only a bare address becomes the player or
+			// the card of its page. The forum links a bare address itself.
+			Alignment, List, ListProperties, BlockQuote, CodeBlock, LinkEditing, LinkUI, Image, ImageInline, ImageInsertViaUrl, ImageResize, SourceEditing,
 			// The lists of Word are lists, and a pasted table is a table ([table]): they were loose lines.
 			PasteFromOffice, Table, TableToolbar,
 			GeneralHtmlSupport, KunenaBBCode, KunenaTags, KunenaDialogs, KunenaBlockImagePaste, KunenaFiles, KunenaPasteHeadings,

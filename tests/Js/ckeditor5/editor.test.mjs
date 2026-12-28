@@ -586,3 +586,11 @@ test('an image of the text itself can be moved, a pasted one of another page is 
 	paste({}, data('e2'));
 	assert.deepEqual([removed.length, alerts.length], [2, 2]);
 });
+
+test('an address stays as it was pasted: the forum makes the link, the player or the card of it', async () => {
+	const { editor } = await start();
+	const names = editor.config.plugins.map((plugin) => plugin.name);
+
+	assert.ok(names.includes('LinkEditing') && names.includes('LinkUI'), 'the button of the link');
+	assert.ok(!names.includes('Link') && !names.includes('AutoLink'), 'Link has AutoLink, which writes [url] around the address');
+});

@@ -90,15 +90,17 @@ class KunenaDraftsSchedule
     }
 
     /**
-     * Deletes the chosen drafts.
+     * Deletes the chosen drafts of the list of draftsOnSite(): not the ones which their users changed since the list was opened.
      *
      * @param   int[]  $ids  The drafts.
+     * @param   int    $age  The filter of the list: not changed for so many days.
+     * @param   int    $now  The current time.
      *
      * @return  integer  The drafts deleted.
      *
      * @since   Kunena 8.0
      */
-    public static function deleteDraftsOnSite(array $ids): int
+    public static function deleteDraftsOnSite(array $ids, int $age, int $now): int
     {
         $ids = array_values(array_unique(array_filter(array_map('intval', $ids))));
 
@@ -106,8 +108,14 @@ class KunenaDraftsSchedule
             return 0;
         }
 
-        $db = Factory::getContainer()->get('DatabaseDriver');
-        $db->setQuery($db->createQuery()->delete($db->quoteName('#__kunena_drafts'))->whereIn($db->quoteName('id'), $ids))->execute();
+        $before = $now - $age * 86400;
+        $db     = Factory::getContainer()->get('DatabaseDriver');
+        $query  = $db->createQuery()
+            ->delete($db->quoteName('#__kunena_drafts'))
+            ->whereIn($db->quoteName('id'), $ids)
+            ->where('GREATEST(' . $db->quoteName('created_time') . ', ' . $db->quoteName('modified_time') . ') <= :before')
+            ->bind(':before', $before, ParameterType::INTEGER);
+        $db->setQuery($query)->execute();
 
         return $db->getAffectedRows();
     }

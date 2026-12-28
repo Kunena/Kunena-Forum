@@ -179,6 +179,21 @@ class ToolsControllerPostsToolsTest extends IntegrationTestCase implements DBTes
     }
 
     /**
+     * As runTool(), for a task which reads the posted values.
+     */
+    private function postTool(string $task, array $input): array
+    {
+        $post  = $_POST;
+        $_POST = $input;
+
+        try {
+            return $this->runTool($task, []);
+        } finally {
+            $_POST = $post;
+        }
+    }
+
+    /**
      * The plugin "System - Kunena Modify Socials" is on, and answers the event of the tool with $answer (null: no plugin of the
      * group answers).
      */
@@ -450,5 +465,20 @@ class ToolsControllerPostsToolsTest extends IntegrationTestCase implements DBTes
         // Two visible posts, both in topic 70.
         $this->assertSame([['posts' => 2]], $this->fetchAll('SELECT CAST(SUM(posts) AS SIGNED) AS posts FROM #__kunena_user_topics WHERE user_id = 4545'));
         $this->assertSame([['posts' => 2]], $this->fetchAll('SELECT posts FROM #__kunena_users WHERE userid = 4545'));
+    }
+
+    /**
+     * A draft which its user changed after the list of the old drafts was opened was deleted with the old ones.
+     */
+    public function testADraftWhichWasChangedMeanwhileIsNotDeleted(): void
+    {
+        $old = time() - 100 * 86400;
+
+        foreach ([1 => $old, 2 => time()] as $id => $changed) {
+            $this->insertRow('#__kunena_drafts', ['id' => $id, 'user_id' => 5, 'message' => 'Text', 'fields' => '{}', 'created_time' => $old, 'modified_time' => $changed]);
+        }
+
+        $this->assertSame([['COM_KUNENA_TOOLS_DRAFTS_N_DELETED', 'success']], $this->postTool('deleteDrafts', ['age' => 90, 'ids' => [1, 2]]));
+        $this->assertSame([2], array_map('intval', array_column($this->fetchAll('SELECT id FROM #__kunena_drafts'), 'id')));
     }
 }

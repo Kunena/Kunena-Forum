@@ -594,11 +594,13 @@ trait ToolsPostsTrait
      */
     public function deleteDrafts(): void
     {
-        if (!$this->toolAllowed('drafts&age=' . $this->input->post->getInt('age', 90))) {
+        $age = $this->input->post->getInt('age', 90);
+
+        if (!$this->toolAllowed('drafts&age=' . $age)) {
             return;
         }
 
-        $deleted = KunenaDraftsSchedule::deleteDraftsOnSite(ArrayHelper::toInteger((array) $this->input->post->get('ids', [], 'array')));
+        $deleted = KunenaDraftsSchedule::deleteDraftsOnSite(ArrayHelper::toInteger((array) $this->input->post->get('ids', [], 'array')), $age, time());
 
         $this->app->enqueueMessage(
             $deleted ? Text::plural('COM_KUNENA_TOOLS_DRAFTS_N_DELETED', $deleted) : Text::_('COM_KUNENA_TOOLS_DRAFTS_NONE_CHOSEN'),

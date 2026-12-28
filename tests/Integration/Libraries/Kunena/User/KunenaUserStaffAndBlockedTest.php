@@ -14,6 +14,7 @@ namespace Kunena\Tests\Integration\Libraries\Kunena\User;
 
 use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Language;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Joomla\Event\Dispatcher;
@@ -75,7 +76,7 @@ class KunenaUserStaffAndBlockedTest extends IntegrationTestCase implements DBTes
         });
 
         $config = (new ReflectionClass(KunenaConfig::class))->newInstanceWithoutConstructor();
-        (new ReflectionProperty(KunenaConfig::class, 'config'))->setValue($config, ['popUserCount' => 5, 'superAdminUserlist' => 0, 'enableIgnore' => 1]);
+        (new ReflectionProperty(KunenaConfig::class, 'config'))->setValue($config, ['pubProfile' => 1, 'popUserCount' => 5, 'superAdminUserlist' => 0, 'enableIgnore' => 1]);
 
         // The user 102 is a moderator of the forum.
         $access = $this->createStub(KunenaAccess::class);
@@ -197,5 +198,23 @@ class KunenaUserStaffAndBlockedTest extends IntegrationTestCase implements DBTes
         }
 
         $this->assertSame([self::MEMBER], array_map(static fn ($row) => (int) $row->targetuserid, $statistics->topThanks));
+    }
+
+    /**
+     * The profile of a user who does not exist is not found: it was refused with "not available for guests".
+     */
+    public function testAProfileWhichDoesNotExistIsNotFound(): void
+    {
+        $language = $this->createStub(Language::class);
+        $language->method('_')->willReturnArgument(0);
+        $before = $this->replace(Factory::class, 'language', $language);
+
+        try {
+            $refused = KunenaUserHelper::get(99999)->tryAuthorise('read', KunenaUserHelper::getMyself(), false);
+        } finally {
+            $this->replace(Factory::class, 'language', $before);
+        }
+
+        $this->assertSame([404, 'COM_KUNENA_USER_UNKNOWN'], [$refused?->getCode(), $refused?->getMessage()]);
     }
 }

@@ -2487,8 +2487,11 @@ class KunenaUser
 
         switch ($action) {
             case 'read':
-                if (!isset($this->registerDate) || (!$user->exists() && !$config->pubProfile)) {
+                if (!$user->exists() && !$config->pubProfile) {
                     $exception = new KunenaExceptionAuthorise(Text::_('COM_KUNENA_PROFILEPAGE_NOT_ALLOWED_FOR_GUESTS'), 403);
+                } elseif (!isset($this->registerDate)) {
+                    // A user who does not exist (any more) was "not available for guests", to a member too.
+                    $exception = new KunenaExceptionAuthorise(Text::_('COM_KUNENA_USER_UNKNOWN'), 404);
                 }
                 break;
             case 'edit':

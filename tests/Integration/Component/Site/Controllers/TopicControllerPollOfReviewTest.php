@@ -14,6 +14,7 @@ namespace Kunena\Tests\Integration\Component\Site\Controllers;
 
 use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
+use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Forum\Site\Controllers\TopicController;
@@ -158,5 +159,22 @@ class TopicControllerPollOfReviewTest extends ControllerTestCase
 
         $this->runTask('edit', self::AUTHOR, ['mesid' => 1, 'subject' => 'Topic', 'message' => 'Changed text', 'poll_title' => ''], 'post', 'site');
         $this->assertSame([], $this->fetchAll('SELECT id FROM #__kunena_polls'), json_encode($this->messages));
+    }
+    /**
+     * "Save draft" on the edit of a first post, refused (the user has the most drafts already, or here: no text): the form came back with an empty poll title, which
+     * is a poll that was removed. The next save deleted the poll with its votes, which nobody had touched.
+     */
+    public function testARefusedDraftDoesNotRemoveThePoll(): void
+    {
+        KunenaConfig::getInstance()->enableDrafts = 1;
+        $this->topic();
+        $request = ['catid' => self::CATEGORY, 'mesid' => 1, 'subject' => '', 'message' => ' ', 'savedraft' => 1];
+
+        $this->runTask('edit', self::AUTHOR, $request, 'post', 'site');
+        $this->assertNull($this->userState['com_kunena.postfields']['poll_title'], json_encode($this->messages));
+
+        // The poll which was removed in the form stays removed.
+        $this->runTask('edit', self::AUTHOR, $request + ['poll_title' => ''], 'post', 'site');
+        $this->assertSame('', $this->userState['com_kunena.postfields']['poll_title']);
     }
 }

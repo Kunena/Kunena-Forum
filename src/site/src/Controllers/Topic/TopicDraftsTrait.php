@@ -82,6 +82,7 @@ trait TopicDraftsTrait
         $messageId = \is_array($messageId) ? 0 : $messageId;
         $draftId   = \is_array($draftId) ? 0 : $draftId;
 
+        // The poll title is null without the fields of a poll, as in edit(): an empty one is a poll which was removed, and the next save deleted a poll nobody touched.
         $fields = [
             'catid'             => $catid,
             'name'              => $input->getString('authorname', $this->me->getName('', false)),
@@ -91,7 +92,7 @@ trait TopicDraftsTrait
             'modified_reason'   => $this->postedText('modified_reason'),
             'icon_id'           => $input->getInt('topic_emoticon', null),
             'anonymous'         => $input->getInt('anonymous', 0),
-            'poll_title'        => $this->postedText('poll_title'),
+            'poll_title'        => $input->get('poll_title', null, 'raw') === null ? null : $this->postedText('poll_title'),
             'poll_options'      => $input->post->get('polloptionsID', [], 'array'),
             'poll_time_to_live' => $input->getString('poll_time_to_live', 0),
             'subscribe'         => $input->getInt('subscribeMe', 0),

@@ -20,6 +20,12 @@ use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Icons\KunenaSvgIcons;
 
 $this->ktemplate = KunenaFactory::getTemplate();
+
+// "Custom id": a topic without a label has none (label 0 of the list is "Question", which every topic had).
+if ((int) $this->ktemplate->params->get('labels') === 2 && !(int) $this->topic->label_id && !(int) $this->topic->ordering) {
+    return;
+}
+
 $icon            = $this->ktemplate->getTopicLabel($this->topic);
 $topicicontype   = $this->ktemplate->params->get('topicicontype');
 $class           = ' class="badge me-1 bg-' . $icon->labeltype . '"';

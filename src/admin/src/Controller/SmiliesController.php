@@ -56,8 +56,6 @@ class SmiliesController extends FormController
     }
 
     /**
-     * Add
-     *
      * @throws  Exception
      * @since   Kunena 2.0
      */
@@ -74,8 +72,6 @@ class SmiliesController extends FormController
     }
 
     /**
-     * Edit
-     *
      * @param   string|null  $key     key
      * @param   string|null  $urlVar  url var
      *
@@ -107,8 +103,6 @@ class SmiliesController extends FormController
     }
 
     /**
-     * Save
-     *
      * @param   string|null  $key     key
      * @param   string|null  $urlVar  url var
      *
@@ -226,8 +220,6 @@ class SmiliesController extends FormController
     }
 
     /**
-     * Smiley upload
-     *
      * @throws  Exception
      * @since   Kunena 2.0
      */
@@ -269,8 +261,6 @@ class SmiliesController extends FormController
     }
 
     /**
-     * Remove
-     *
      * @throws  Exception
      * @since   Kunena 2.0
      */

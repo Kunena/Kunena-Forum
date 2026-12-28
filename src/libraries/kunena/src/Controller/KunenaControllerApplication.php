@@ -16,8 +16,6 @@ namespace Kunena\Forum\Libraries\Controller;
 \defined('_JEXEC') or die();
 
 /**
- * Class KunenaControllerApplication
- *
  * @since   Kunena 6.0
  */
 class KunenaControllerApplication extends KunenaControllerDisplay

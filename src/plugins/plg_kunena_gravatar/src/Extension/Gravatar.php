@@ -68,9 +68,6 @@ class Gravatar extends CMSPlugin implements SubscriberInterface, DatabaseAwareIn
         return $mapping;
     }
 
-    /**
-     * plgKunenaEasyblog constructor.
-     */
     public function __construct(array $config = [])
     {
         // Do not load if Kunena version is not supported or Kunena is offline

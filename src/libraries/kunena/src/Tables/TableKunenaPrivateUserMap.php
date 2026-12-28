@@ -62,8 +62,6 @@ class TableKunenaPrivateUserMap extends KunenaTable
     protected $_autoincrement = false;
 
     /**
-     * TableKunenaPrivateUserMap constructor.
-     *
      * @param   DatabaseDriver  $db  database driver
      *
      * @since   Kunena 6.0

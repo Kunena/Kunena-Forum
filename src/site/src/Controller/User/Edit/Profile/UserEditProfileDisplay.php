@@ -70,8 +70,6 @@ class UserEditProfileDisplay extends UserEditDisplay
     }
 
     /**
-     * Prepare document.
-     *
      * @return  void
      *
      * @throws  Exception

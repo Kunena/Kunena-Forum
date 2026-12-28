@@ -19,8 +19,6 @@ use DOMDocument;
 use Kunena\Forum\Libraries\Tools\KunenaTopicIcons;
 
 /**
- * Class KunenaSvgIcons
- *
  * @since   Kunena 6.0
  */
 class KunenaSvgIcons

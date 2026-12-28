@@ -338,8 +338,6 @@ class MessageListingRecentDisplay extends ListDisplay
     }
 
     /**
-     * Prepare document.
-     *
      * @return  void
      *
      * @throws  Exception

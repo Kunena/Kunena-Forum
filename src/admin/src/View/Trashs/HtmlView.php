@@ -32,50 +32,36 @@ use Kunena\Forum\Administrator\Helper\ConfigHelper;
 class HtmlView extends BaseHtmlView
 {
     /**
-     * Filter search
-     *
      * @since  6.0
      */
     public mixed $filterSearch = null;
 
     /**
-     * Filter title
-     *
      * @since  6.0
      */
     public mixed $filterTitle = null;
 
     /**
-     * Filter topic
-     *
      * @since  6.0
      */
     public mixed $filterTopic = null;
 
     /**
-     * Filter category
-     *
      * @since  6.0
      */
     public mixed $filterCategory = null;
 
     /**
-     * Filter ip
-     *
      * @since  6.0
      */
     public mixed $filterIp = null;
 
     /**
-     * Filter author
-     *
      * @since  6.0
      */
     public mixed $filterAuthor = null;
 
     /**
-     * Filter active
-     *
      * @since  6.0
      */
     public mixed $filterActive = null;

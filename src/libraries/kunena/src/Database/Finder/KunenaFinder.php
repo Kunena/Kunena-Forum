@@ -119,8 +119,6 @@ abstract class KunenaFinder
     }
 
     /**
-     * Constructor.
-     *
      * @since   Kunena 6.0
      */
     public function __construct()

@@ -288,8 +288,6 @@ class UserEditSettingsDisplay extends UserEditDisplay
     }
 
     /**
-     * Prepare document.
-     *
      * @return  void
      *
      * @throws  Exception

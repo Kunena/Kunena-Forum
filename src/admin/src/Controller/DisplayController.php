@@ -28,8 +28,6 @@ use Joomla\CMS\Uri\Uri;
 class DisplayController extends BaseController
 {
     /**
-     * The default view.
-     *
      * @var    string
      *
      * @since  Kunena 6.0

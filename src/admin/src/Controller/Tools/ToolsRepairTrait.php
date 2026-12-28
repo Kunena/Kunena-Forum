@@ -329,8 +329,6 @@ trait ToolsRepairTrait
     }
 
     /**
-     * Check timeout
-     *
      * @param   bool  $stop  stop
      *
      * @since   Kunena 2.0
@@ -359,8 +357,6 @@ trait ToolsRepairTrait
     }
 
     /**
-     * Trash Menu
-     *
      * @since   Kunena 2.0
      *
      * @throws  Exception

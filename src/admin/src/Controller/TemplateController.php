@@ -60,8 +60,6 @@ class TemplateController extends FormController
     protected mixed $locked = ['aurelia', 'agora'];
 
     /**
-     * Constructor.
-     *
      * @param   array                         $config   An optional associative array of configuration settings.
      * @param   MVCFactoryInterface|null      $factory  The factory.
      * @param   CMSApplicationInterface|null  $app      The CMSApplication for the dispatcher
@@ -589,8 +587,6 @@ class TemplateController extends FormController
     }
 
     /**
-     * Choose scss
-     *
      * @throws  Exception
      * @since   Kunena 2.0
      */
@@ -621,8 +617,6 @@ class TemplateController extends FormController
     }
 
     /**
-     * Edit Scss
-     *
      * @throws  Exception
      * @since   Kunena 2.0
      */
@@ -650,8 +644,6 @@ class TemplateController extends FormController
     }
 
     /**
-     * Choose Css
-     *
      * @throws  Exception
      * @since   Kunena 2.0
      */
@@ -673,8 +665,6 @@ class TemplateController extends FormController
     }
 
     /**
-     * Edit Css
-     *
      * @throws  Exception
      * @since   Kunena 2.0
      */
@@ -730,8 +720,6 @@ class TemplateController extends FormController
     }
 
     /**
-     * Apply scss
-     *
      * @throws  Exception
      * @since   Kunena 2.0
      */
@@ -741,8 +729,6 @@ class TemplateController extends FormController
     }
 
     /**
-     * Save Scss
-     *
      * @throws  Exception
      * @since   Kunena 2.0
      */
@@ -832,8 +818,6 @@ class TemplateController extends FormController
     }
 
     /**
-     * Apply Css
-     *
      * @throws  Exception
      * @since   Kunena 2.0
      */
@@ -843,8 +827,6 @@ class TemplateController extends FormController
     }
 
     /**
-     * Save Css
-     *
      * @throws  Exception
      * @since   Kunena 2.0
      */
@@ -933,8 +915,6 @@ class TemplateController extends FormController
     }
 
     /**
-     * Publish
-     *
      * @throws  Exception
      * @since   Kunena 2.0
      */

@@ -18,8 +18,6 @@ namespace Kunena\Forum\Libraries\Access;
 use Joomla\Registry\Registry;
 
 /**
- * class KunenaAccessAbstract
- *
  * @since   Kunena 7.0
  */
 abstract class KunenaAccessAbstract

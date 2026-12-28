@@ -26,8 +26,6 @@ use Kunena\Forum\Plugin\Kunena\Kunena\Helper\KunenaAvatarKunena;
 use Kunena\Forum\Plugin\Kunena\Kunena\Helper\KunenaProfileKunena;
 
 /**
- * Class Kunena
- *
  * @since   Kunena 6.0
  */
 class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwareInterface

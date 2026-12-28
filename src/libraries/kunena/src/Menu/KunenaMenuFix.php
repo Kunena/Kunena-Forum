@@ -28,8 +28,6 @@ use StdClass;
 KunenaMenuFix::initialize();
 
 /**
- * Class KunenaMenuFix
- *
  * @since   Kunena 6.0
  */
 abstract class KunenaMenuFix

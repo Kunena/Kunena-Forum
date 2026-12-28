@@ -83,8 +83,6 @@ class AnnouncementItemDisplay extends KunenaControllerDisplay
     }
 
     /**
-     * Prepare document.
-     *
      * @return  void
      *
      * @throws  Exception

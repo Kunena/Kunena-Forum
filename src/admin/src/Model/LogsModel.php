@@ -40,8 +40,6 @@ class LogsModel extends ListModel
     protected $option = 'com_kunena';
 
     /**
-     * Constructor.
-     *
      * @param   array  $config  An optional associative array of configuration settings.
      *
      * @throws  Exception

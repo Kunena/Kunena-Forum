@@ -99,8 +99,6 @@ class CategoriesModel extends KunenaModel
     protected array $listForbiddenList = ['select'];
 
     /**
-     * Constructor.
-     *
      * @param   array                     $config   An optional associative array of configuration settings.
      * @param   MVCFactoryInterface|null  $factory  The factory.
      *
@@ -671,8 +669,6 @@ class CategoriesModel extends KunenaModel
     }
 
     /**
-     * Get the filter form
-     *
      * @param   array    $data      data
      * @param   boolean  $loadData  load current data
      *

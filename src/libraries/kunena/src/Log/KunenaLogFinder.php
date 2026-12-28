@@ -24,8 +24,6 @@ use Kunena\Forum\Libraries\Database\Finder\KunenaFinder;
 use Kunena\Forum\Libraries\Error\KunenaError;
 
 /**
- * Class KunenaLogFinder
- *
  * @since 5.0
  */
 class KunenaLogFinder extends KunenaFinder
@@ -46,8 +44,6 @@ class KunenaLogFinder extends KunenaFinder
     }
 
     /**
-     * Filter by time.
-     *
      * @param   Date|null  $starting  Starting date or null if older than ending date.
      * @param   Date|null  $ending    Ending date or null if newer than starting date.
      *

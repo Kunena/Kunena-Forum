@@ -26,8 +26,6 @@ use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Icons\KunenaIcons;
 
 /**
- * Class KunenaPrivate
- *
  * @since   Kunena 6.0
  */
 class KunenaPrivate

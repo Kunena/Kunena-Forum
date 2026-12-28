@@ -21,8 +21,6 @@ use Joomla\Database\ParameterType;
 \defined('_JEXEC') or die;
 
 /**
- * Class KunenaHelper
- *
  * @since  6.1.0
  */
 abstract class KunenaHelper

@@ -21,8 +21,6 @@ use Joomla\CMS\Language\Text;
 use Kunena\Forum\Libraries\Date\KunenaDate;
 
 /**
- * PostDateFormatField
- *
  * @since 7.0.0
  */
 class PostDateFormatField extends ListField

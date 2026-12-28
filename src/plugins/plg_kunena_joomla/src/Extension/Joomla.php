@@ -26,8 +26,6 @@ use Kunena\Forum\Plugin\Kunena\Joomla\Helper\KunenaAccessJoomla;
 use Kunena\Forum\Plugin\Kunena\Joomla\Helper\KunenaLoginJoomla;
 
 /**
- * Class Joomla
- *
  * @since   Kunena 6.0
  */
 class Joomla extends CMSPlugin implements SubscriberInterface, DatabaseAwareInterface
@@ -78,8 +76,6 @@ class Joomla extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
     }
 
     /**
-     * Joomla constructor.
-     *
      * @param   array   $config    An optional associative array of configuration settings.
      *                             Recognized key values include 'name', 'group', 'params', 'language'
      *                             (this list is not meant to be comprehensive).

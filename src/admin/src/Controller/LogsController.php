@@ -52,8 +52,6 @@ class LogsController extends FormController
     }
 
     /**
-     * Clean
-     *
      * @return bool
      *
      * @since   Kunena 6.3.0-BETA3

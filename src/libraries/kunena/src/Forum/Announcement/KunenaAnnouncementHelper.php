@@ -87,8 +87,6 @@ abstract class KunenaAnnouncementHelper
     }
 
     /**
-     * Get Announcements
-     *
      * @param   int   $start   start
      * @param   int   $limit   limit
      * @param   bool  $filter  filter
@@ -183,8 +181,6 @@ abstract class KunenaAnnouncementHelper
     }
 
     /**
-     * Get Count
-     *
      * @param   bool  $filter  filter
      *
      * @throws  Exception
@@ -225,8 +221,6 @@ abstract class KunenaAnnouncementHelper
     }
 
     /**
-     * Get uri
-     *
      * @param   string  $layout  layout
      *
      * @since   Kunena 6.0
@@ -243,8 +237,6 @@ abstract class KunenaAnnouncementHelper
     }
 
     /**
-     * Get url
-     *
      * @param   string|null  $layout  layout
      * @param   bool         $xhtml   xhtml
      *

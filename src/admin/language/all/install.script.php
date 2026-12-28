@@ -23,8 +23,6 @@ use Joomla\Filesystem\Folder;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 
 /**
- * Class pkg_kunena_languagesInstallerScript
- *
  * @since   Kunena 6.0
  */
 class pkg_kunena_languagesInstallerScript

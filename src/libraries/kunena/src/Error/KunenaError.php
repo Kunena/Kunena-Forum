@@ -25,8 +25,6 @@ use StdClass;
 use Throwable;
 
 /**
- * Class KunenaError
- *
  * @since   Kunena 6.0
  */
 abstract class KunenaError

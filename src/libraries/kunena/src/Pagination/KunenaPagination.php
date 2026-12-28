@@ -142,8 +142,6 @@ class KunenaPagination
     protected $additionalUrlParams = [];
 
     /**
-     * Constructor.
-     *
      * @param   integer  $total       The total number of items.
      * @param   integer  $limitstart  The offset of the item to start at.
      * @param   integer  $limit       The number of items to display per page.

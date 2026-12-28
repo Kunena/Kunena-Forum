@@ -39,8 +39,6 @@ class RankController extends AdminController
     protected mixed $baseurl = null;
 
     /**
-     * Constructor.
-     *
      * @param   array                $config   An optional associative array of configuration settings.
      *                                         Recognized key values include 'name', 'default_task', 'model_path', and
      *                                         'view_path' (this list is not meant to be comprehensive).
@@ -73,8 +71,6 @@ class RankController extends AdminController
     }
 
     /**
-     * Save
-     *
      * @param   string|null  $key     key
      * @param   string|null  $urlVar  url var
      *

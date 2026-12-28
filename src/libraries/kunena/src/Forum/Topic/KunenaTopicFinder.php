@@ -61,8 +61,6 @@ class KunenaTopicFinder extends KunenaFinder
     protected array $deletedIn = [];
 
     /**
-     * Constructor.
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception

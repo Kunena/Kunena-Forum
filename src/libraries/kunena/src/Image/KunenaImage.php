@@ -188,8 +188,6 @@ class KunenaImage extends Image
     }
 
     /**
-     * Correct Image Orientation
-     *
      * @return  void
      *
      * @since   Kunena 5.0

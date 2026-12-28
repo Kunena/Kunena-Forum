@@ -25,8 +25,6 @@ use Kunena\Forum\Site\Model\CategoryModel;
 use StdClass;
 
 /**
- * CategoryDisplay
- *
  * @since   Kunena 6.0
  */
 class CategoryDisplay extends KunenaControllerDisplay
@@ -103,8 +101,6 @@ class CategoryDisplay extends KunenaControllerDisplay
     }
 
     /**
-     * Prepare document.
-     *
      * @return void
      *
      * @since   Kunena 6.0

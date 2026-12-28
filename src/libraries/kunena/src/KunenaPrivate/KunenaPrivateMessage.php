@@ -120,8 +120,6 @@ class KunenaPrivateMessage extends KunenaDatabaseObject
     public mixed $parent_id = null;
 
     /**
-     * KunenaPrivateMessage constructor.
-     *
      * @param   array|null  $properties  properties
      *
      * @since   Kunena 6.0

@@ -38,8 +38,6 @@ class MailsqueuesController extends FormController
     protected mixed $baseurl = null;
 
     /**
-     * Constructor
-     *
      * @param   array  $config  config
      *
      * @throws  Exception

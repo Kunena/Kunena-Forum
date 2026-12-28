@@ -46,8 +46,6 @@ abstract class KunenaMessageThankyouHelper
     protected static array $rewards = [];
 
     /**
-     * Cleanup
-     *
      * @since   Kunena 6.0
      */
     public static function cleanup(): void

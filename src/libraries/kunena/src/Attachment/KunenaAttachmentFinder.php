@@ -22,8 +22,6 @@ use Kunena\Forum\Libraries\Error\KunenaError;
 use RuntimeException;
 
 /**
- * Class KunenaAttachmentFinder
- *
  * @since   Kunena 5.0
  */
 class KunenaAttachmentFinder extends KunenaFinder

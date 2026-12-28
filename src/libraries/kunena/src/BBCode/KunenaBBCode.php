@@ -973,8 +973,6 @@ class KunenaBBCode extends BBCode
 }
 
 /**
- * Class KunenaBbcodeLibrary
- *
  * @since   Kunena 6.0
  */
 class KunenaBBCodeLibrary extends BBCodeLibrary // phpcs:ignore PSR1.Classes.ClassDeclaration.MultipleClasses

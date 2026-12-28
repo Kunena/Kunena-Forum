@@ -18,8 +18,6 @@ namespace Kunena\Forum\Libraries\Form\Field;
 use Joomla\CMS\Form\Field\NumberField;
 
 /**
- * FileSizeField
- *
  * @since 7.0.0
  */
 class FileSizeField extends NumberField

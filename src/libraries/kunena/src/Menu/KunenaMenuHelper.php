@@ -27,8 +27,6 @@ use Joomla\Database\DatabaseInterface;
 use Joomla\Registry\Registry;
 
 /**
- * Class KunenaMenuHelper
- *
  * @since   Kunena 6.0
  */
 abstract class KunenaMenuHelper

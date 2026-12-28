@@ -23,8 +23,6 @@ use Kunena\Forum\Libraries\Tables\KunenaSessions;
 use RuntimeException;
 
 /**
- * Class KunenaSession
- *
  * @since   Kunena 6.0
  */
 class KunenaSession

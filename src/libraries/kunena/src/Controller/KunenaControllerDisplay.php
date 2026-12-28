@@ -37,8 +37,6 @@ use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Throwable;
 
 /**
- * Class KunenaControllerDisplay
- *
  * @since   Kunena 6.0
  */
 abstract class KunenaControllerDisplay extends KunenaControllerBase

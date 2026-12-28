@@ -24,8 +24,6 @@ use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Profiler\KunenaProfiler;
 
 /**
- * Class KunenaDate
- *
  * @since   Kunena 6.0
  */
 class KunenaDate extends Date

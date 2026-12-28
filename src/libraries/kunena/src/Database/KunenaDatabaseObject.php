@@ -29,8 +29,6 @@ use Kunena\Forum\Libraries\Exception\KunenaException;
 use Kunena\Forum\Libraries\Tables\KunenaTable;
 
 /**
- * Class KunenaDatabaseObject
- *
  * @since   Kunena 6.0
  */
 abstract class KunenaDatabaseObject

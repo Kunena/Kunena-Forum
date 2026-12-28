@@ -123,8 +123,6 @@ class CpanelController extends FormController
     }
 
     /**
-     * On get icons
-     *
      * Display Kunena updates on dashboard
      *
      * @return  string
@@ -173,8 +171,6 @@ class CpanelController extends FormController
     }
 
     /**
-     * Display
-     *
      * @param   bool  $cachable   cachable
      * @param   bool  $urlparams  url params
      *

@@ -20,8 +20,6 @@ use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 \defined('_JEXEC') or die();
 
 /**
- * Class KunenaActivity
- *
  * @since   Kunena 2.0
  */
 class KunenaActivity
@@ -38,8 +36,6 @@ class KunenaActivity
     }
 
     /**
-     * Get user points.
-     *
      * @param   int  $userid  Users id
      *
      * @since   Kunena 6.0

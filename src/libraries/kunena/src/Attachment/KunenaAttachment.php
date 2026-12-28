@@ -50,8 +50,6 @@ use stdClass;
 use Throwable;
 
 /**
- * Class KunenaAttachment
- *
  * @property int    $id
  * @property int    $userid
  * @property int    $mesid

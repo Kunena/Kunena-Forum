@@ -189,8 +189,6 @@ class KunenaBan
     protected mixed $_exists = false;
 
     /**
-     * Constructor
-     *
      * @access  protected
      *
      * @param   int|null  $identifier  identifier

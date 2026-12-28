@@ -53,8 +53,6 @@ class CategoryController extends KunenaController
     protected mixed $basecategoryurl = null;
 
     /**
-     * Constructor.
-     *
      * @param   array  $config  An optional associative array of configuration settings.
      *
      * @throws Exception
@@ -412,8 +410,6 @@ class CategoryController extends KunenaController
     }
 
     /**
-     * Apply
-     *
      * @throws  Exception
      * @since   Kunena 2.0.0-BETA2
      */
@@ -438,8 +434,6 @@ class CategoryController extends KunenaController
     }
 
     /**
-     * Cancel
-     *
      * @param   string|null  $key     key
      * @param   string|null  $urlVar  url var
      *
@@ -619,8 +613,6 @@ class CategoryController extends KunenaController
     }
 
     /**
-     * Set variable
-     *
      * @param   array   $cid       id
      * @param   string  $variable  variable
      * @param   string  $value     value

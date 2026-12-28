@@ -444,8 +444,6 @@ class KunenaMessage extends KunenaDatabaseObject
     }
 
     /**
-     * Destruct
-     *
      * @since   Kunena 6.0
      */
     public function __destruct()

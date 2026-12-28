@@ -23,8 +23,6 @@ use Joomla\CMS\Router\Route;
 use Kunena\Forum\Libraries\Login\KunenaLoginAbstract;
 
 /**
- * Class KunenaLoginJoomla
- *
  * @since   Kunena 6.0
  */
 class KunenaLoginJoomla extends KunenaLoginAbstract

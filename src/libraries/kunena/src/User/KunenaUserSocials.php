@@ -27,8 +27,6 @@ use Kunena\Forum\Libraries\Error\KunenaError;
 use stdClass;
 
 /**
- * Class KunenaUserSocials
- *
  * @property string $x_social
  * @property string $facebook
  * @property string $myspace

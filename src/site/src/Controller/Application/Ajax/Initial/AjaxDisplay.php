@@ -27,8 +27,6 @@ use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
 /**
- * Class AjaxDisplay
- *
  * @since   Kunena 4.0
  */
 class AjaxDisplay extends KunenaControllerDisplay

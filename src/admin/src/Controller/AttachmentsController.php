@@ -39,8 +39,6 @@ class AttachmentsController extends FormController
     protected mixed $baseurl = null;
 
     /**
-     * Constructor
-     *
      * @param   array  $config  Construct
      *
      * @throws  Exception
@@ -53,8 +51,6 @@ class AttachmentsController extends FormController
     }
 
     /**
-     * Delete
-     *
      * @throws  Exception
      * @since   Kunena 2.0
      */

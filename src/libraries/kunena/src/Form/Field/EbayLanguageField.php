@@ -18,8 +18,6 @@ namespace Kunena\Forum\Libraries\Form\Field;
 use Joomla\CMS\Form\Field\PredefinedlistField;
 
 /**
- * EbayLanguageField
- *
  * @since 7.0.0
  */
 class EbayLanguageField extends PredefinedlistField

@@ -20,8 +20,6 @@ use Kunena\Forum\Libraries\Forum\KunenaForum;
 use stdClass;
 
 /**
- * Class KunenaVersion
- *
  * @since   Kunena 6.0
  */
 class KunenaVersion

@@ -40,8 +40,6 @@ use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
 /**
- * Class KunenaController
- *
  * @since   Kunena 6.0
  */
 class KunenaController extends BaseController
@@ -100,8 +98,6 @@ class KunenaController extends BaseController
     protected array $readOnlyRefusedTasks = [];
 
     /**
-     * Constructor.
-     *
      * @param   array                     $config   An optional associative array of configuration settings.
      *                                         Recognized key values include 'name', 'default_task', 'model_path', and
      *                                         'view_path' (this list is not meant to be comprehensive).

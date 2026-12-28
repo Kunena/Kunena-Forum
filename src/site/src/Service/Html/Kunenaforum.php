@@ -24,8 +24,6 @@ use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
 /**
- * Class KunenaForum
- *
  * @since   Kunena 6.0
  */
 class Kunenaforum

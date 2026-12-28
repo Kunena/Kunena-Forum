@@ -61,6 +61,10 @@ class TemplateStylesCompileTest extends UnitTestCase
         // The avatar beside a message is never wider than its column.
         $this->assertMatchesRegularExpression('/\.profilebox \.kavatar-default\{max-width:100%;height:auto ?!important;aspect-ratio:1/', $css);
 
+        // A list looks like a list: its arrow was taken away.
+        $this->assertDoesNotMatchRegularExpression('/\.form-select,[^{]*\.custom-select\{background:none/', $css);
+        $this->assertMatchesRegularExpression('/\.form-select:not\(\[multiple\]\):not\(\[size\]\)[^{]*\{[^}]*background-image:url\([^}]*svg/', $css);
+
         // The quote with the link to its message has a light background in its layout (for the mails): Agora has a dark scheme.
         if ($template === 'agora') {
             $this->assertMatchesRegularExpression('/blockquote\[style\]\{background:var\(--agora-surface-2\) ?!important/', $css);

@@ -1508,8 +1508,24 @@ pre.bbcode_code_body:has(> code.hljs) {
     background: #0d1117;
 }
 
+/* The lists: without the background of the site template (Cassiopeia has a box with an arrow), but with an arrow of their own. Without one a list
+ * looked like a field to type in. The grey is readable on a light and on a dark page. */
 .form-select, .custom-select {
-  background: none !important /* Joomla template hack */;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+.form-select:not([multiple]):not([size]),
+.form-select[size="1"] {
+  padding-inline-end: 1.625rem;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%237b8591' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 0.5rem center !important;
+  background-size: 14px 10px !important;
+
+  &:dir(rtl) {
+    background-position: left 0.5rem center !important;
+  }
 }
 
 .table th, .table td { background-color: inherit; }

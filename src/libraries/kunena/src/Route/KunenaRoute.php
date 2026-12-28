@@ -258,7 +258,7 @@ abstract class KunenaRoute
                 $uri = $uri->toString();
             }
 
-            if (substr($uri, 0, 14) == 'administrator/') {
+            if (str_starts_with($uri, 'administrator/')) {
                 // Use default routing in administration
                 return Route::_(substr($uri, 14), $xhtml, $ssl);
             }

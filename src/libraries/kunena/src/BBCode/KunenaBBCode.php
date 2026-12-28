@@ -704,7 +704,7 @@ class KunenaBBCode extends BBCode
             return true;
         }
 
-        if ($email_too && substr($string, 0, 7) == "mailto:") {
+        if ($email_too && str_starts_with($string, "mailto:")) {
             // With a subject or a text behind it (mailto:joe@example.com?subject=Hello).
             return $this->IsValidEmail(explode('?', substr($string, 7))[0]);
         }
@@ -957,7 +957,7 @@ class KunenaBBCode extends BBCode
 
             $url = htmlspecialchars($url, ENT_COMPAT, 'UTF-8');
 
-            if (strpos($url, '/index.php') !== 0) {
+            if (!str_starts_with($url, '/index.php')) {
                 $rel = $own ? '' : ' rel="nofollow noopener noreferrer"';
 
                 return "<a class=\"bbcode_url\" href=\"{$url}\" target=\"_blank\"{$rel}>{$text}</a>";

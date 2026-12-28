@@ -341,7 +341,7 @@ class SearchModel extends KunenaModel
             $not      = '';
             $operator = ' OR ';
 
-            if (substr($searchword, 0, 1) == '-' && \strlen($searchword) > 1) {
+            if (str_starts_with($searchword, '-') && \strlen($searchword) > 1) {
                 $not        = 'NOT';
                 $operator   = 'AND';
                 $searchword = StringHelper::substr($searchword, 1);

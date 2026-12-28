@@ -360,7 +360,7 @@ class KunenaTemplate
 
             // Generate CSS variables for scss compiler.
             foreach ($this->params->toArray() as $key => $value) {
-                if (substr($key, 0, 5) == 'style' && $value) {
+                if (str_starts_with($key, 'style') && $value) {
                     $this->style_variables[$key] = $value;
                 }
             }

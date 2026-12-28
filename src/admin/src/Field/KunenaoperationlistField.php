@@ -63,7 +63,7 @@ class KunenaoperationlistField extends ListField
         $operationOptions = [];
 
         foreach ($constants as $key => $value) {
-            if (strpos($key, 'LOG_') === 0) {
+            if (str_starts_with($key, 'LOG_')) {
                 $operationOptions[] = (object) [
                     'value' => $key,
                     'text'  => Text::_("COM_KUNENA_{$value}"),

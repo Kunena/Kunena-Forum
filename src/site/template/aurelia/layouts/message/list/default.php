@@ -53,8 +53,7 @@ $firstPage = KunenaRoute::firstPageOfList(Uri::getInstance()->toString());
             <?php echo '<' . $heading . '>'; ?>
                 <?php echo $this->escape($this->headerText); ?>
                 <small class="d-none d-sm-block">
-                    (<?php echo Text::sprintf($this->messagemore, $this->formatLargeNumber($this->pagination->total)); ?>
-                    )
+                    (<?php echo Text::sprintf($this->messagemore, $this->formatLargeNumber($this->pagination->total)); ?>)
                 </small>
 
                 <?php

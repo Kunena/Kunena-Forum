@@ -13,6 +13,7 @@
 namespace Kunena\Tests\Unit\Component\Site\Controller\Category\Topics;
 
 use Kunena\Forum\Site\Controller\Category\Topics\CategoryTopicsDisplay;
+use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 
 /**
@@ -128,5 +129,14 @@ class CategoryTopicsDisplayTest extends UnitTestCase
         $generated = 'Parent - Category - Pages 2 - Board';
 
         $this->assertSame($generated, $this->description([], '', '', $generated, ' - Pages 2'));
+    }
+
+    /**
+     * A section has no parent: the description of its page began with " - " (and the number of posts of a list stood as "(12 messages )").
+     */
+    public function testTheNameOfASectionHasNoDashBeforeIt(): void
+    {
+        $this->assertStringContainsString('"{$parentText}{$categoryText}{$pagesText}', Files::read('src/site/src/Controller/Category/Topics/CategoryTopicsDisplay.php'));
+        $this->assertDoesNotMatchRegularExpression('/total\)\); \?>\s+\)/', Files::read('src/site/template/aurelia/layouts/message/list/default.php'));
     }
 }

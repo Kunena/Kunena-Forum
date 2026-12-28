@@ -290,7 +290,8 @@ class CategoryTopicsDisplay extends KunenaControllerDisplay
         $image = null;
 
         $pagesText    = ($pages > 1 && $page > 1 ? " - " . Text::_('COM_KUNENA_PAGES') . " {$page}" : '');
-        $parentText   = $this->category->getParent()->name;
+        // A section has no parent: its description began with a dash.
+        $parentText   = (string) $this->category->getParent()->name !== '' ? $this->category->getParent()->name . ' - ' : '';
         $categoryText = $this->category->name;
         $categorydesc = $this->category->description;
 
@@ -356,7 +357,7 @@ class CategoryTopicsDisplay extends KunenaControllerDisplay
                 $menu_item ? (string) $menu_item->getParams()->get('menu-meta_description', '') : '',
                 (int) $this->category->id,
                 !empty($categorydesc) ? (string) KunenaParser::stripBBCode((string) $categorydesc, 0, false) : '',
-                "{$parentText} - {$categoryText}{$pagesText} - {$this->config->boardTitle}",
+                "{$parentText}{$categoryText}{$pagesText} - {$this->config->boardTitle}",
                 $pagesText
             )
         );

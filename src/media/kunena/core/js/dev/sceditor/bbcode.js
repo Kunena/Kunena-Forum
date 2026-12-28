@@ -453,6 +453,12 @@
 					color = elm.style.color || css(elm, 'color');
 				}
 
+				// Kunena: a colour which only the page of a pasted text knows, var(--text), is refused by the forum: the post
+				// showed the tag as text.
+				if (/^(?:var|light-dark|color-mix|env)\(/i.test(color)) {
+					return content;
+				}
+
 				return '[color=' + _normaliseColour(color) + ']' +
 					content + '[/color]';
 			},

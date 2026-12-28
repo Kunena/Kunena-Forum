@@ -57,6 +57,9 @@ class KunenaBBCodeColorTest extends UnitTestCase
             'rgba'       => ['rgba(255, 0, 0, 0.5)'],
             'a name'     => ['red'],
             'a hex value' => ['#ff0000'],
+            'oklch'       => ['oklch(0.21 0.034 264.665)'],
+            'lab'         => ['lab(29.2% -39.3 20 / 0.5)'],
+            'a space'     => ['color(srgb 0.1 0.2 0.3)'],
         ];
     }
 
@@ -74,6 +77,8 @@ class KunenaBBCodeColorTest extends UnitTestCase
         return [
             'another property'  => ['red;background:url(x)'],
             'a quote'           => ['red" onmouseover="x'],
+            'a variable'        => ['var(--text)'],
+            'nested brackets'   => ['color(url(x))'],
             'a function of CSS' => ['expression(alert(1))'],
         ];
     }

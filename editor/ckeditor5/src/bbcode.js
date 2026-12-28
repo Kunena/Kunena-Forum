@@ -601,7 +601,8 @@ function spanBbcode(node) {
 		out = `[size=${size}]${out}[/size]`;
 	}
 
-	if (color) {
+	// Pasted text has colours which only its page knows, var(--text): the forum refuses them, and the post showed the tag as text.
+	if (/^(?:#?[a-z0-9._ -]+|(?:rgba?|hsla?|hwb|(?:ok)?(?:lab|lch)|color)\([a-z0-9.%,+/ -]+\))$/i.test(color)) {
 		out = `[color=${color}]${out}[/color]`;
 	}
 

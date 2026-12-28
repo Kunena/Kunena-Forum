@@ -286,3 +286,10 @@ test('a tab at the start of a line keeps the indent', () => {
 	assert.equal(htmlToBbcode(collapsed(bbcodeToHtml('- a\n\t- b\n\t\t- c'))), '- a\n    - b\n        - c');
 	assert.equal(htmlToBbcode(collapsed(bbcodeToHtml('[code]\n\ta\n[/code]'))), '[code]\n\ta\n[/code]');
 });
+
+test('a colour of CSS which the forum refuses is left out, the others stay', () => {
+	assert.equal(htmlToBbcode('<p><span style="color:var(--text)">x</span></p>'), 'x');
+	assert.equal(htmlToBbcode('<p><span style="color:light-dark(#000, #fff)">x</span></p>'), 'x');
+	assert.equal(htmlToBbcode('<p><span style="color:oklch(0.21 0.034 264.665)">x</span></p>'), '[color=oklch(0.21 0.034 264.665)]x[/color]');
+	assert.equal(htmlToBbcode('<p><span style="color:hsl(0, 75%, 60%)">x</span></p>'), '[color=hsl(0, 75%, 60%)]x[/color]');
+});

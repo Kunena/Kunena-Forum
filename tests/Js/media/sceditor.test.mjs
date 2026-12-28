@@ -147,3 +147,11 @@ test('the text of an image keeps its quotes', () => {
 
 	assert.match(html, / alt="The &#34;new&#34; one" src="a\.png"/);
 });
+
+test('a colour which only the page of a pasted text knows is no tag', () => {
+	const format = /\t\tcolor: \{\s+tags:[\s\S]*?format: (function \(elm, content\) \{[\s\S]*?\n\t\t\t\}),/.exec(readFileSync(new URL('../../../src/media/kunena/core/js/dev/sceditor/bbcode.js', import.meta.url), 'utf8'))[1];
+	const colour = new Function('is', 'attr', 'css', '_normaliseColour', `return ${format}`)(() => false, () => '', () => '', (value) => value);
+
+	assert.equal(colour({ style: { color: 'var(--text)' } }, 'x'), 'x');
+	assert.equal(colour({ style: { color: 'red' } }, 'x'), '[color=red]x[/color]');
+});

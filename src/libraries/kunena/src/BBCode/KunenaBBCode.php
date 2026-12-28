@@ -1094,10 +1094,11 @@ class KunenaBBCodeLibrary extends BBCodeLibrary // phpcs:ignore PSR1.Classes.Cla
             'content'      => BBCode::BBCODE_VERBATIM,
         ],
         // A name, a hex value, or rgb()/hsl() (the colours of CKEditor are hsl(0, 75%, 60%)): the tag of such a colour was left as
-        // text. No quote and no ";" reach the style.
+        // text. So was the one of the newer colours of CSS, oklch(0.21 0.03 264), which a browser pastes with a text. No quote, no ";" and no
+        // bracket in a bracket reach the style.
         'color' => [
             'mode'     => BBCode::BBCODE_MODE_ENHANCED,
-            'allow'    => ['_default' => '/^(?:#?[a-zA-Z0-9._ -]+|(?:rgb|hsl)a?\(\s*[\d.]+%?(?:(?:\s*+[,\/]\s*+|[^\S ]*+ \s*+)[\d.]++%?){2,3}\s*\))$/D'],
+            'allow'    => ['_default' => '/^(?:#?[a-zA-Z0-9._ -]+|(?:rgb|hsl)a?\(\s*[\d.]+%?(?:(?:\s*+[,\/]\s*+|[^\S ]*+ \s*+)[\d.]++%?){2,3}\s*\)|(?:(?:ok)?(?:lab|lch)|hwb|color)\([a-z0-9.%+\/ -]++\))$/D'],
             'template' => '<span style="color: {$_default/tw};">{$_content/v}</span>',
             'class'    => 'inline',
             'allow_in' => ['listitem', 'block', 'columns', 'inline', 'link'],

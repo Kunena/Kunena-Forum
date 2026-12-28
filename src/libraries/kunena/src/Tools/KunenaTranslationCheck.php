@@ -90,7 +90,7 @@ class KunenaTranslationCheck
      */
     public static function signature(string $text): array
     {
-        $types = array_map(static fn ($match) => substr($match[0], -1) === 'd' || substr($match[0], -1) === 'u' ? 'd' : substr($match[0], -1), self::placeholders($text));
+        $types = array_map(static fn ($match) => str_ends_with($match[0], 'd') || str_ends_with($match[0], 'u') ? 'd' : substr($match[0], -1), self::placeholders($text));
         sort($types);
 
         return $types;

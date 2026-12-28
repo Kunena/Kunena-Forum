@@ -15,6 +15,7 @@ namespace Kunena\Tests\Integration\Component\Site\Controllers;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Component\ComponentRecord;
 use Joomla\Registry\Registry;
+use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Site\Controllers\UserController;
 use Kunena\Forum\Libraries\User\KunenaUserSocials;
@@ -59,7 +60,8 @@ class UserControllerBanPostsTest extends ControllerTestCase
     {
         $this->runTask('ban', self::ADMIN, ['userid' => self::SPAMMER, 'bandelposts' => '1'], 'post', 'site');
 
-        $this->assertSame([1 => 0, 2 => 2], $this->column('#__kunena_messages', 'hold'), json_encode($this->messages));
+        // The only post of its topic: deleted with the topic.
+        $this->assertSame([1 => 0, 2 => KunenaForum::TOPIC_DELETED], $this->column('#__kunena_messages', 'hold'), json_encode($this->messages));
         $this->assertContains(['COM_KUNENA_LIB_TABLE_MESSAGES_ERROR_NO_SUBJECT', 'error'], $this->messages);
         $this->assertNotContains('COM_KUNENA_MODERATE_DELETED_BAD_MESSAGES', array_column($this->messages, 0));
     }
@@ -72,7 +74,7 @@ class UserControllerBanPostsTest extends ControllerTestCase
         $this->getDBDriver()->setQuery("UPDATE #__kunena_messages_text SET message = '' WHERE mesid = 2")->execute();
         $this->runTask('ban', self::ADMIN, ['userid' => self::SPAMMER, 'bandelposts' => '1'], 'post', 'site');
 
-        $this->assertSame(2, $this->column('#__kunena_messages', 'hold')[2], json_encode($this->messages));
+        $this->assertSame(KunenaForum::TOPIC_DELETED, $this->column('#__kunena_messages', 'hold')[2], json_encode($this->messages));
     }
 
     /**

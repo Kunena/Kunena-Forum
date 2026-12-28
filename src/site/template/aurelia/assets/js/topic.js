@@ -28,24 +28,6 @@
 	const isHidden = (element) => getComputedStyle(element).display === 'none';
 
 	document.addEventListener('click', (e) => {
-		/* To hide or open spoiler on click */
-		const spoiler = e.target.closest('.kspoiler-expand');
-
-		if (spoiler) {
-			e.preventDefault();
-
-			const button = spoiler.children[0];
-			const open = button.value === Joomla.Text._('COM_KUNENA_LIB_BBCODE_SPOILER_EXPAND');
-
-			button.value = Joomla.Text._(open ? 'COM_KUNENA_LIB_BBCODE_SPOILER_HIDE' : 'COM_KUNENA_LIB_BBCODE_SPOILER_EXPAND');
-
-			[...spoiler.parentElement.children].filter((child) => child.matches('.kspoiler-wrapper')).forEach((wrapper) => {
-				wrapper.style.display = isHidden(wrapper) ? 'block' : 'none';
-			});
-
-			return;
-		}
-
 		/* Button to show more info on profilebox: "more" opens the details, "less" closes them, each button replaces the other */
 		const heading = e.target.closest('.heading');
 

@@ -188,6 +188,10 @@ class KunenaTemplateAurelia extends KunenaTemplate // phpcs:ignore PSR1.Classes.
         // template, which the site template may give without its modal script.
         $this->addScript('dialog.js');
         $this->addScript('assets/js/main.js');
+
+        // The button of a spoiler (main.js): also for one which comes later, in the preview of the editor.
+        Text::script('COM_KUNENA_LIB_BBCODE_SPOILER_HIDE');
+        Text::script('COM_KUNENA_LIB_BBCODE_SPOILER_EXPAND');
         $this->addScript('assets/js/tooltips.js');
 
         // The popups for mentions and replies.

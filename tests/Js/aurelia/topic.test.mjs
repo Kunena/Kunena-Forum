@@ -11,19 +11,6 @@ const js = (name) => `src/site/template/aurelia/assets/js/${name}.js`;
 
 /* ---- topic.js ---- */
 
-test('topic: a spoiler opens and closes', () => {
-	const page = openPage('<div><div class="kspoiler-expand"><input type="button" value="Expand"></div><div class="kspoiler-wrapper" style="display: none">secret</div></div>', {
-		texts: { COM_KUNENA_LIB_BBCODE_SPOILER_EXPAND: 'Expand', COM_KUNENA_LIB_BBCODE_SPOILER_HIDE: 'Hide' },
-	}).run(js('topic'));
-	const button = page.find('input');
-	const state = () => [button.value, page.visible(page.find('.kspoiler-wrapper'))];
-
-	button.click();
-	assert.deepEqual(state(), ['Hide', true]);
-	button.click();
-	assert.deepEqual(state(), ['Expand', false]);
-});
-
 test('topic: more and less of a profile take the place of each other', () => {
 	const page = openPage('<div><button type="button" class="heading heading-less" id="less" hidden>less</button><button type="button" class="heading" id="more">more</button><div class="content" hidden>c</div></div>').run(js('topic'));
 	const state = () => ['less', 'more'].map((id) => page.visible(page.byId(id))).concat(page.visible(page.find('.content')));

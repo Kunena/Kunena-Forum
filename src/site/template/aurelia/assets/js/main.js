@@ -137,6 +137,27 @@ function kunenatableOrdering(order, dir, task, form) {
 		}
 	});
 
+	/* To hide or open a spoiler on click: not only in a topic, a text with one is in the description of a category, an announcement, the
+	 * results of a search and the preview of the editor too. */
+	document.addEventListener('click', (e) => {
+		const spoiler = e.target.closest('.kspoiler-expand');
+
+		if (!spoiler) {
+			return;
+		}
+
+		e.preventDefault();
+
+		const button = spoiler.children[0];
+		const open = button.value === Joomla.Text._('COM_KUNENA_LIB_BBCODE_SPOILER_EXPAND');
+
+		button.value = Joomla.Text._(open ? 'COM_KUNENA_LIB_BBCODE_SPOILER_HIDE' : 'COM_KUNENA_LIB_BBCODE_SPOILER_EXPAND');
+
+		[...spoiler.parentElement.children].filter((child) => child.matches('.kspoiler-wrapper')).forEach((wrapper) => {
+			wrapper.style.display = getComputedStyle(wrapper).display === 'none' ? 'block' : 'none';
+		});
+	});
+
 	if (document.readyState === 'loading') {
 		document.addEventListener('DOMContentLoaded', init);
 	} else {

@@ -566,3 +566,16 @@ test('whoisonline: a role shows its users with a comma between them, the same ro
 	assert.equal(shown(), 'mod,user,gmod');
 	assert.equal(page.find('.kwho-empty').hidden, true);
 });
+
+test('main: a spoiler opens and closes on every page', () => {
+	const page = openPage('<div><div class="kspoiler-expand"><input type="button" value="Expand"></div><div class="kspoiler-wrapper" style="display: none">secret</div></div>', {
+		texts: { COM_KUNENA_LIB_BBCODE_SPOILER_EXPAND: 'Expand', COM_KUNENA_LIB_BBCODE_SPOILER_HIDE: 'Hide' },
+	}).run('src/site/template/aurelia/assets/js/main.js');
+	const button = page.find('input');
+	const state = () => [button.value, page.visible(page.find('.kspoiler-wrapper'))];
+
+	button.click();
+	assert.deepEqual(state(), ['Hide', true]);
+	button.click();
+	assert.deepEqual(state(), ['Expand', false]);
+});

@@ -123,4 +123,21 @@ class TablesCheckTest extends LibraryTestCase
         $this->assertNull($this->check(TableKunenaAttachments::class, ['userid' => 99] + $row));
         $this->assertInstanceOf(KunenaTable::class, $this->check(TableKunenaAttachments::class, ['id' => 7, 'userid' => 99] + $row), 'the file of a user who is gone');
     }
+    /**
+     * The form does not limit the title, the column has 255 bytes: a longer one (also a shorter one in letters of more bytes) was an
+     * error of the database, and the announcement was not saved.
+     */
+    public function testALongTitleOfAnAnnouncementIsCutToItsColumn(): void
+    {
+        foreach ([str_repeat('a', 300) => 255, str_repeat('ж', 200) => 254] as $title => $bytes) {
+            $table = $this->check(TableKunenaAnnouncements::class, ['created_by' => 20, 'title' => $title, 'sdescription' => 'Short', 'description' => '', 'published' => 1, 'publish_up' => '1000-01-01 00:00:00', 'publish_down' => '1000-01-01 00:00:00', 'ordering' => 0, 'showdate' => 1]);
+
+            $this->assertTrue($table->store());
+
+            $saved = (string) $this->fetchAll('SELECT title FROM #__kunena_announcement WHERE id = ' . (int) $table->id)[0]['title'];
+
+            $this->assertSame($bytes, \strlen($saved));
+            $this->assertStringStartsWith($saved, (string) $title);
+        }
+    }
 }

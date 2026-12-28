@@ -138,7 +138,9 @@ class TableKunenaAnnouncements extends KunenaTable
             $this->publish_down = '';
         }
 
-        $this->title = trim((string) $this->title);
+        // A TINYTEXT column (255 bytes) which the form does not limit: a longer title was an error of the database, and the announcement
+        // was not saved.
+        $this->title = mb_strcut(trim((string) $this->title), 0, 255, 'UTF-8');
 
         if (!$this->title) {
             throw new UnexpectedValueException(Text::_('COM_KUNENA_LIB_TABLE_ANNOUNCEMENTS_ERROR_NO_TITLE'));

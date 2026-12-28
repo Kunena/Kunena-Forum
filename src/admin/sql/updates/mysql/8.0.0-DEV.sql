@@ -201,3 +201,5 @@ ALTER TABLE `#__kunena_notifications_mailsqueue` MODIFY `emailListJson` mediumte
 -- The end of a poll is never NULL: the step of 6.4.7 never ran in 6.4 and 7.x, and a forum which comes from 7.x is past it.
 UPDATE `#__kunena_polls` SET `polltimetolive` = '1000-01-01 00:00:00' WHERE `polltimetolive` IS NULL;
 ALTER TABLE `#__kunena_polls` CHANGE `polltimetolive` `polltimetolive` DATETIME NOT NULL DEFAULT '1000-01-01 00:00:00';
+-- Kunena 2 to 4 kept the end of a poll without an end as a zero date: such a poll counts as ended long ago, and nobody could vote.
+UPDATE `#__kunena_polls` SET `polltimetolive` = '1000-01-01 00:00:00' WHERE `polltimetolive` = '0000-00-00 00:00:00';

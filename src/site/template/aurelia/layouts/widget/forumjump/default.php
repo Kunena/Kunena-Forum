@@ -27,7 +27,7 @@ $this->addScript('forumjump.js');
       target="_self">
     <input type="hidden" name="view" value="category"/>
     <input type="hidden" name="task" value="jump"/>
-    <div class="selector col-12 col-sm-6 col-lg-4 mb-3 d-flex gap-2">
+    <div class="selector col-12 col-sm-6 col-lg-5 mb-3 d-flex gap-2">
         <?php echo $this->categorylist; ?>
         <button type="submit" class="btn btn-outline-primary"><?php echo Text::_('COM_KUNENA_GO'); ?></button>
     </div>

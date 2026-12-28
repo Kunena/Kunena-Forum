@@ -68,4 +68,12 @@ class LongTitlesWrapTest extends UnitTestCase
         $this->assertStringContainsString('<td class="col-md-5">', $layout);
         $this->assertMatchesRegularExpression('/<td class="text-nowrap">\s*<\?php echo \$percentage; \?>%/', $layout);
     }
+
+    /**
+     * The forum jump beside a column of the site template: a third of the forum cut off its first text, "Board Categories".
+     */
+    public function testTheForumJumpHasRoomForItsText(): void
+    {
+        $this->assertStringContainsString('selector col-12 col-sm-6 col-lg-5', (string) file_get_contents(\dirname(__DIR__, 5) . '/src/site/template/aurelia/layouts/widget/forumjump/default.php'));
+    }
 }

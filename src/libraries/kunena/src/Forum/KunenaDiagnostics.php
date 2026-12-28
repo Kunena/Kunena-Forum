@@ -25,6 +25,7 @@ use Joomla\Database\QueryInterface;
 use Kunena\Forum\Libraries\Error\KunenaError;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
+use Kunena\Forum\Libraries\Forum\Message\Thankyou\KunenaMessageThankyouHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Forum\Topic\Rate\KunenaRateHelper;
 use Kunena\Forum\Libraries\Forum\Topic\User\KunenaTopicUserHelper;
@@ -152,8 +153,26 @@ abstract class KunenaDiagnostics
                 $rated   = $function === 'ratingUserOrphaned'
                     ? (array) $db->setQuery(self::query_ratingUserOrphaned()->select('DISTINCT a.topic_id'))->loadColumn()
                     : [];
+                // The posts without a text are counted in their topics and for their authors.
+                [$topics, $authors] = $function === 'messageMissingMessageBody'
+                    ? [self::ids($function, 'a.thread'), array_filter(self::ids($function, 'a.userid'))]
+                    : [[], []];
                 $deleted = (bool) $db->setQuery($query)->execute();
                 KunenaRateHelper::recountTopics($rated);
+
+                if ($topics) {
+                    self::recountTopics($topics);
+                    KunenaTopicUserHelper::recount($topics);
+                }
+
+                if ($authors) {
+                    KunenaUserHelper::recount($authors);
+                }
+
+                // The thank yous of the members are stored with them: the removed ones were counted on.
+                if ($function === 'thankyouOrphaned') {
+                    KunenaMessageThankyouHelper::recount();
+                }
 
                 return $deleted;
             } catch (ExecutionFailureException $e) {

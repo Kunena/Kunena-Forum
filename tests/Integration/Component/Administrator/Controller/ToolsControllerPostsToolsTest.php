@@ -32,6 +32,7 @@ use Joomla\Registry\Registry;
 use Kunena\Forum\Administrator\Controller\ToolsController;
 use Kunena\Forum\Libraries\Access\KunenaAccess;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
+use Kunena\Forum\Libraries\Forum\KunenaDiagnostics;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Tests\Integration\DBTestInterface;
@@ -389,5 +390,27 @@ class ToolsControllerPostsToolsTest extends IntegrationTestCase implements DBTes
         } finally {
             $_POST = $post;
         }
+    }
+
+    /**
+     * The numbers of a member are stored with him: they kept the removed thank yous and posts, and no check found it.
+     */
+    public function testTheMembersAreCountedWithoutTheRemovedRows(): void
+    {
+        $this->insertRow('#__users', ['id' => 4545, 'name' => 'Writer', 'username' => 'writer4545', 'params' => '']);
+        $this->insertRow('#__kunena_users', ['userid' => 4545, 'posts' => 2, 'thankyou' => 1]);
+        $this->insertRow('#__kunena_topics', ['id' => 80, 'category_id' => 2, 'subject' => 'Counted', 'posts' => 2, 'first_post_id' => 800, 'first_post_userid' => 4545, 'last_post_id' => 801]);
+        $this->insertRow('#__kunena_user_topics', ['user_id' => 4545, 'topic_id' => 80, 'category_id' => 2, 'posts' => 2, 'last_post_id' => 801, 'owner' => 1]);
+        $this->insertRow('#__kunena_messages', ['id' => 800, 'parent' => 0, 'thread' => 80, 'catid' => 2, 'userid' => 4545, 'subject' => 'Counted', 'time' => 1000]);
+        $this->insertRow('#__kunena_messages_text', ['mesid' => 800, 'message' => 'Text']);
+        // The text of this one is gone, and so is the message of the thank you.
+        $this->insertRow('#__kunena_messages', ['id' => 801, 'parent' => 800, 'thread' => 80, 'catid' => 2, 'userid' => 4545, 'subject' => 'Counted', 'time' => 2000]);
+        $this->insertRow('#__kunena_thankyou', ['postid' => 99999999, 'userid' => 42, 'targetuserid' => 4545, 'time' => '2026-01-01 00:00:00']);
+
+        $this->assertTrue(KunenaDiagnostics::delete('messageMissingMessageBody'));
+        $this->assertTrue(KunenaDiagnostics::delete('thankyouOrphaned'));
+        $this->assertSame([['posts' => 1, 'last_post_id' => 800]], $this->fetchAll('SELECT posts, last_post_id FROM #__kunena_topics WHERE id = 80'));
+        $this->assertSame([['posts' => 1]], $this->fetchAll('SELECT posts FROM #__kunena_user_topics WHERE user_id = 4545'));
+        $this->assertSame([['posts' => 1, 'thankyou' => 0]], $this->fetchAll('SELECT posts, thankyou FROM #__kunena_users WHERE userid = 4545'));
     }
 }

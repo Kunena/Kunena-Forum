@@ -30,8 +30,7 @@ Scheduling never gets around moderation. When the reply would have waited for a 
 or a guest whose posts are held, a spam check which holds it), the moderators get their e-mail when it is posted, as for any held
 message, and it is **not** published at its date: it stays for a moderator.
 
-A moderator can approve a scheduled reply early: it is published at once, with the time it was written, and its schedule is gone.
-Deleting it removes the schedule as well.
+Nobody can approve a scheduled reply early: it comes out at its date. Deleting it removes the schedule as well.
 
 ## When the date comes
 

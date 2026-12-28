@@ -68,7 +68,7 @@ $link  = static fn (array $row): string => Route::link('site', 'index.php?option
                                 </td>
                                 <th scope="row">
                                     <label for="kd-missing-<?php echo $id ?>"><?php echo $this->escape((string) ($row['filename_real'] ?: $row['filename'])) ?></label>
-                                    <br><code class="kd-form__hint"><?php echo $this->escape(KunenaMissingAttachments::path($row) ?: (string) $row['folder'] . '/' . $row['filename']) ?></code>
+                                    <br><code class="kd-form__hint"><?php echo $this->escape(KunenaMissingAttachments::path($row) ?: $row['folder'] . '/' . $row['filename']) ?></code>
                                 </th>
                                 <td>
                                     <?php if ((int) $row['thread']) : ?>

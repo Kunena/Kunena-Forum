@@ -171,7 +171,7 @@ class KunenaPage extends KunenaLayout
             }
 
             // Attempt to load layout class if it doesn't exist.
-            $class = 'KunenaPage' . (string) preg_replace('/[^A-Z0-9_]/i', '', $path);
+            $class = 'KunenaPage' . preg_replace('/[^A-Z0-9_]/i', '', $path);
             $fpath = (string) preg_replace('|\\\|', '/', strtolower($path));
 
             if (!class_exists($class)) {

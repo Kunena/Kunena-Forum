@@ -916,7 +916,7 @@ abstract class KunenaUserHelper
             ->columns([$db->quoteName('userid'), $db->quoteName('posts'), $db->quoteName('displayAgeBirthdate')])
             ->values($selectQuery);
 
-        $query = (string) $query . ' ON DUPLICATE KEY UPDATE ' . $db->quoteName('posts') . '=VALUES(' . $db->quoteName('posts') . ')';
+        $query = $query . ' ON DUPLICATE KEY UPDATE ' . $db->quoteName('posts') . '=VALUES(' . $db->quoteName('posts') . ')';
         $db->setQuery($query);
 
         try {

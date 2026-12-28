@@ -249,16 +249,6 @@ abstract class KunenaDiagnostics
      *
      * @since   Kunena 6.0
      */
-    protected static function delete_movedAndMessages(): string
-    {
-        return "DELETE a FROM #__kunena_topics AS a INNER JOIN #__kunena_messages AS m ON m.thread=a.id LEFT JOIN #__kunena_messages_text AS t ON m.id=t.mesid WHERE a.moved_id>0";
-    }
-
-    /**
-     * @return  string
-     *
-     * @since   Kunena 6.0
-     */
     protected static function delete_movedMissingTopic(): string
     {
         return "DELETE a FROM #__kunena_topics AS a LEFT JOIN #__kunena_topics AS t ON t.id=a.moved_id WHERE a.moved_id>0 AND t.id IS NULL";
@@ -2966,6 +2956,51 @@ abstract class KunenaDiagnostics
         }
 
         return ['first_post_userid' => 'invalid'];
+    }
+
+    /**
+     * The posts in the link of a moved topic (a reply which was sent while the topic was moved) go to that topic. The link was deleted: its posts
+     * had no topic then, the next check offered only to delete them, and with the link it was lost where they belong. A link to a topic
+     * which is gone stays here: the check of those links has it.
+     *
+     * @return  boolean
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    protected static function repair_movedAndMessages(): bool
+    {
+        $db    = Factory::getContainer()->get('DatabaseDriver');
+        $from  = '#__kunena_messages AS m INNER JOIN #__kunena_topics AS a ON a.id=m.thread INNER JOIN #__kunena_topics AS t ON t.id=a.moved_id';
+        $where = ' WHERE a.moved_id>0 AND t.moved_id=0';
+        $posts = array_map('intval', (array) $db->setQuery('SELECT m.id, t.id AS topic FROM ' . $from . $where)->loadAssocList('id', 'topic'));
+
+        if (!$posts) {
+            return true;
+        }
+
+        $links = array_map('intval', (array) $db->setQuery('SELECT DISTINCT a.id FROM ' . $from . $where)->loadColumn());
+
+        // A visible post is deleted, or waits for approval, as its topic: the recount publishes a topic which has a visible post. The time of the
+        // delete: without one the clean-up of the trash removes the post at its next run.
+        $db->setQuery(
+            'UPDATE ' . $from . ' SET m.thread=t.id, m.catid=t.category_id,'
+            . ' m.deleted_time=IF(t.hold IN (2,3) AND m.hold!=1 AND m.deleted_time=0, ' . time() . ', m.deleted_time),'
+            . ' m.hold=IF(m.hold=0 AND t.hold IN (1,2,3), t.hold, m.hold)' . $where
+        )->execute();
+
+        // The links too: the author has the post in one topic.
+        $topics = array_values(array_unique($posts));
+        self::recountTopics($topics);
+        KunenaTopicUserHelper::recount(array_merge($topics, $links));
+
+        try {
+            KunenaMessageHelper::indexAgain(array_keys($posts));
+        } catch (Throwable) {
+            // The messages are repaired: the index of the search can be made again in Smart Search.
+        }
+
+        return true;
     }
 
     /**

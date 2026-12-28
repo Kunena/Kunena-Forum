@@ -342,8 +342,8 @@ class KunenaBBCode extends BBCode
                         // Protocol has been provided, so just use it as-is.
                         $url = $token;
                     } else {
-                        // Add scheme to emails and raw domain URLs.
-                        $url = (strpos($token, '@') ? 'mailto:' : 'http://') . $token;
+                        // Add scheme to emails and raw domain URLs. An "@" in the path (www.youtube.com/@name) makes no e-mail address.
+                        $url = (preg_match('~^[^/@]+@~', $token) ? 'mailto:' : 'http://') . $token;
                     }
 
                     // Never start URL from the middle of text (except for punctuation and symbols: "Site:https://...", a pointing hand).

@@ -108,6 +108,8 @@ class KunenaBBCodeAutoDetectUrlsTest extends UnitTestCase
             'an address'                        => ['see http://192.0.2.1/a here', 'see {http://192.0.2.1/a} here'],
             'two addresses'                     => ['http://192.0.2.1/a https://192.0.2.2/b', '{http://192.0.2.1/a} {https://192.0.2.2/b}'],
             'without a scheme'                  => ['see www.example.org/a.', 'see {http://www.example.org/a}.'],
+            'a name with an @ in the path'      => ['www.example.org/@some.name', '{http://www.example.org/@some.name}'],
+            'an e-mail address'                 => ['joe@example.org', 'joe@example.org'],
             'a number after www'                => ['www2.example.org', '{http://www2.example.org}'],
             'hyphens in the name'               => ['www.my-own-site.example.org', '{http://www.my-own-site.example.org}'],
             'punctuation after it is text'      => ['http://192.0.2.1/a?!...™', '{http://192.0.2.1/a}?!...™'],

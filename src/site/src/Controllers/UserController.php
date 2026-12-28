@@ -415,6 +415,21 @@ class UserController extends KunenaController
         $dispatcher->dispatch('OnKunenaAfterProfileUpdate', new KunenaAfterProfileUpdateEvent('OnKunenaAfterProfileUpdate', [$this->user, $success]));
 
         if ($errors) {
+            // The form is shown again with what was typed, never with a password.
+            if ($mayEditAccount) {
+                $fields = [];
+
+                foreach (['name', 'username', 'email', 'nickname'] as $field) {
+                    $value = $this->app->getInput()->post->get($field, null, 'raw');
+
+                    if (\is_string($value)) {
+                        $fields[$field] = $value;
+                    }
+                }
+
+                $this->app->setUserState('com_kunena.profile.refused', ['id' => (int) $this->user->id, 'fields' => $fields]);
+            }
+
             throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_PROFILE_SAVE_ERROR'), 500);
         }
 

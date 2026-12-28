@@ -18,6 +18,7 @@ namespace Kunena\Forum\Site\Controller\User\Edit\User;
 use Exception;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Language\Text;
+use Kunena\Forum\Libraries\User\KunenaUserName;
 use Kunena\Forum\Site\Controller\User\Edit\UserEditDisplay;
 
 /**
@@ -46,6 +47,14 @@ class UserEditUserDisplay extends UserEditDisplay
     protected mixed $name = 'User/Edit/User';
 
     /**
+     * The name, the username, the e-mail address and the nickname of the form.
+     *
+     * @var     string[]
+     * @since   Kunena 8.0
+     */
+    public array $typed = [];
+
+    /**
      * Load user form.
      *
      * @return  void
@@ -63,6 +72,20 @@ class UserEditUserDisplay extends UserEditDisplay
         $this->changeUsername = $userParams->get('change_login_name', 0);
 
         $this->headerText = Text::_('COM_KUNENA_PROFILE_EDIT_USER_TITLE');
+        $this->typed      = [
+            'name'     => (string) $this->user->get('name'),
+            'username' => (string) $this->user->get('username'),
+            'email'    => (string) $this->user->get('email'),
+            'nickname' => KunenaUserName::getDisplayName((int) $this->user->get('id')),
+        ];
+
+        // What was typed in a form which was refused (a password which is too short, a taken address): the text was lost.
+        $refused = $this->app->getUserState('com_kunena.profile.refused');
+
+        if (\is_array($refused) && (int) $refused['id'] === (int) $this->user->get('id')) {
+            $this->app->setUserState('com_kunena.profile.refused', null);
+            $this->typed = $refused['fields'] + $this->typed;
+        }
     }
 
     /**

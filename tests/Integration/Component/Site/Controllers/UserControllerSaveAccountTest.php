@@ -12,11 +12,17 @@
 
 namespace Kunena\Tests\Integration\Component\Site\Controllers;
 
+use Joomla\CMS\Factory;
+use Joomla\Input\Input;
 use Joomla\Registry\Registry;
+use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Exception\KunenaExceptionAuthorise;
+use Kunena\Forum\Libraries\Integration\KunenaProfile;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
+use Kunena\Forum\Site\Controller\User\Edit\User\UserEditUserDisplay;
 use Kunena\Forum\Site\Controllers\UserController;
 use Kunena\Tests\Integration\Component\ControllerTestCase;
+use ReflectionClass;
 
 /**
  * The account of Joomla (name, e-mail address, password) in the profile of the forum: who takes over the e-mail address of a member
@@ -168,5 +174,37 @@ class UserControllerSaveAccountTest extends ControllerTestCase
         }
 
         $this->assertSame([['signature' => 'Mine']], $this->fetchAll('SELECT signature FROM #__kunena_users WHERE userid = ' . self::OTHER));
+    }
+    /**
+     * A refused change of the account: the form comes back with what was typed. The name and the address were the old ones again.
+     */
+    public function testARefusedChangeKeepsWhatWasTyped(): void
+    {
+        try {
+            $this->runTask('save', self::MEMBER, ['userid' => self::MEMBER, 'name' => 'New name', 'email' => 'new@example.org', 'password' => 'one', 'password2' => 'two'], 'post', 'site');
+            $this->fail('The profile was saved.');
+        } catch (KunenaExceptionAuthorise $e) {
+            $this->assertSame('COM_KUNENA_PROFILE_SAVE_ERROR', $e->getMessage());
+        }
+
+        $this->assertSame(['id' => self::MEMBER, 'fields' => ['name' => 'New name', 'email' => 'new@example.org']], $this->userState['com_kunena.profile.refused'] ?? null);
+
+        // The form, two times: the second one is the account again.
+        $profile          = $this->createStub(KunenaProfile::class);
+        $profile->enabled = true;
+        $this->replace(KunenaProfile::class, 'instance', $profile);
+
+        foreach (['New name', 'Name ' . self::MEMBER] as $name) {
+            $class   = new ReflectionClass(UserEditUserDisplay::class);
+            $display = $class->newInstanceWithoutConstructor();
+
+            foreach (['app' => Factory::getApplication(), 'input' => new Input(['userid' => self::MEMBER]), 'options' => new Registry(), 'config' => KunenaConfig::getInstance()] as $property => $value) {
+                $class->getProperty($property)->setValue($display, $value);
+            }
+
+            $class->getMethod('before')->invoke($display);
+
+            $this->assertSame($name, $display->typed['name']);
+        }
     }
 }

@@ -31,7 +31,7 @@ use Kunena\Forum\Libraries\User\KunenaUserName;
             </td>
             <td>
                 <input type="text" name="username" id="username" class="form-control" autocomplete="username"
-                       value="<?php echo $this->escape($this->user->get('username')); ?>"
+                       value="<?php echo $this->escape($this->typed['username']); ?>"
                     <?php
                     if (!$this->changeUsername) {
                         echo 'disabled="disabled"';
@@ -44,7 +44,7 @@ use Kunena\Forum\Libraries\User\KunenaUserName;
             </td>
             <td>
                 <input class="required form-control" type="text" id="name" name="name" autocomplete="name"
-                       value="<?php echo $this->escape($this->user->get('name')); ?>" size="40"/>
+                       value="<?php echo $this->escape($this->typed['name']); ?>" size="40"/>
             </td>
         </tr>
         <?php if (KunenaUserName::getDisplayNameField()) : ?>
@@ -54,7 +54,7 @@ use Kunena\Forum\Libraries\User\KunenaUserName;
                 </td>
                 <td>
                     <input class="form-control" type="text" id="nickname" name="nickname" maxlength="100" autocomplete="nickname"
-                           value="<?php echo $this->escape(KunenaUserName::getDisplayName((int) $this->user->get('id'))); ?>" size="40"/>
+                           value="<?php echo $this->escape($this->typed['nickname']); ?>" size="40"/>
                 </td>
             </tr>
         <?php endif; ?>
@@ -64,7 +64,7 @@ use Kunena\Forum\Libraries\User\KunenaUserName;
             </td>
             <td>
                 <input class="required validate-email form-control" type="email" id="email" name="email" autocomplete="email"
-                       value="<?php echo $this->escape($this->user->get('email')); ?>" size="40"/>
+                       value="<?php echo $this->escape($this->typed['email']); ?>" size="40"/>
             </td>
         </tr>
         <?php if ($this->user->get('password')) :

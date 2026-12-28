@@ -1356,8 +1356,8 @@ class TopicController extends KunenaController
         }
 
         // The date which stands for "no end" (1000-01-01), as the poll dialog of CKEditor sends it back for a poll without an end:
-        // it was the end of that day, so the poll was closed by any edit of its topic.
-        if (preg_match('/^(\d{4})-/', $value, $year) && (int) $year[1] < 1970) {
+        // it was the end of that day, so the poll was closed by any edit of its topic. Not a year typed with two digits (0027).
+        if (preg_match('/^(\d{4})-/', $value, $year) && (int) $year[1] < 1970 && (int) $year[1] >= 100) {
             return null;
         }
 
@@ -1384,7 +1384,7 @@ class TopicController extends KunenaController
                 return $stored;
             }
 
-            $date = KunenaDate::fromPicker($value);
+            $date = KunenaDate::fromPicker($value, '', false);
 
             if ($date !== null) {
                 return (new Date($date . ' 23:59:59', $timezone))->toSql();
@@ -1394,7 +1394,7 @@ class TopicController extends KunenaController
         try {
             return (new Date($value, $timezone))->toSql();
         } catch (Exception) {
-            $date = KunenaDate::fromPicker($value);
+            $date = KunenaDate::fromPicker($value, '', false);
 
             if ($date !== null) {
                 return (new Date($date . ' 23:59:59', $timezone))->toSql();

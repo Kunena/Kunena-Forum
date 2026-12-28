@@ -150,4 +150,27 @@ class KunenaDatePickerTest extends UnitTestCase
             $this->assertSame($date, KunenaDate::fromPicker(KunenaDate::toPicker($date, $format), $format), "{$date} in {$format}");
         }
     }
+    /**
+     * The date field of the browser sends a year of two digits as 0085: the birthdate was in the year 85, and the profile said 1941 years.
+     */
+    public function testAYearOfTwoDigitsInTheFieldOfTheBrowser(): void
+    {
+        $this->requireJoomla();
+
+        $this->assertSame('1985-02-03', KunenaDate::fromPicker('0085-02-03', 'dd/mm/yyyy'));
+        $this->assertSame('2004-02-29', KunenaDate::fromPicker('0004-02-29', 'dd/mm/yyyy'));
+        $this->assertNull(KunenaDate::fromPicker('0850-02-03', 'dd/mm/yyyy'));
+        $this->assertSame('1000-01-01', KunenaDate::fromPicker('1000-01-01', 'dd/mm/yyyy'));
+    }
+    /**
+     * PHP reads the years 00 to 69 as this century: who was born in 1945 and typed 45 had no birthdate any more, because it was in the year 2045.
+     */
+    public function testAYearOfTwoDigitsIsNotInTheFuture(): void
+    {
+        $this->requireJoomla();
+
+        $this->assertSame('1945-03-01', KunenaDate::fromPicker('0045-03-01', 'dd/mm/yyyy'));
+        $this->assertSame('1945-03-01', KunenaDate::fromPicker('1/3/45', 'dd/mm/yyyy'));
+        $this->assertSame('2004-03-01', KunenaDate::fromPicker('1/3/04', 'dd/mm/yyyy'));
+    }
 }

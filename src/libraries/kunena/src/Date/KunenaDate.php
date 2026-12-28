@@ -37,12 +37,13 @@ class KunenaDate extends Date
      *
      * @param   string  $value   The date of the field.
      * @param   string  $format  The format of the date picker (empty: the option of the forum).
+     * @param   bool    $past    A year of two digits is not in the future (a birthdate, a search); false for the end of a poll.
      *
      * @return  string|null  The date as Y-m-d, null for a text which is no date.
      *
      * @since   Kunena 8.0
      */
-    public static function fromPicker(string $value, string $format = ''): ?string
+    public static function fromPicker(string $value, string $format = '', bool $past = true): ?string
     {
         $value = trim($value);
 
@@ -56,7 +57,17 @@ class KunenaDate extends Date
             $date   = DateTime::createFromFormat('!Y-m-d', $value);
             $errors = DateTime::getLastErrors();
 
-            return $date && (!$errors || (!$errors['warning_count'] && !$errors['error_count'])) ? $date->format('Y-m-d') : null;
+            if (!$date || ($errors && ($errors['warning_count'] || $errors['error_count']))) {
+                return null;
+            }
+
+            // A year typed with two digits (85) comes from the browser as 0085: a member was 1941 years old.
+            if ((int) $date->format('Y') < 100) {
+                $date = DateTime::createFromFormat('!y-m-d', substr($value, 2)) ?: $date;
+                $date = $past ? self::notInTheFuture($date) : $date;
+            }
+
+            return (int) $date->format('Y') >= 1000 ? $date->format('Y-m-d') : null;
         }
 
         if ($format === '') {
@@ -72,6 +83,7 @@ class KunenaDate extends Date
                 // A year of two digits which was typed (1/2/85): PHP reads it as the year 85, also where the format has four.
                 if ((int) $date->format('Y') < 100) {
                     $date = DateTime::createFromFormat('!' . str_replace('Y', 'y', $php), $value) ?: $date;
+                    $date = $past ? self::notInTheFuture($date) : $date;
                 }
 
                 // No date of the forum is before the year 1000 (the database has 1000-01-01 for "no date").
@@ -84,6 +96,20 @@ class KunenaDate extends Date
         } catch (Exception) {
             return null;
         }
+    }
+
+    /**
+     * A date whose year was typed with two digits: PHP reads 00 to 69 as this century, also for a birthdate or the period of a search.
+     *
+     * @param   DateTime  $date  The date.
+     *
+     * @return  DateTime  The date, or the one a century before when it is still to come.
+     *
+     * @since   Kunena 8.0
+     */
+    private static function notInTheFuture(DateTime $date): DateTime
+    {
+        return $date > new DateTime() ? $date->modify('-100 years') : $date;
     }
 
     /**

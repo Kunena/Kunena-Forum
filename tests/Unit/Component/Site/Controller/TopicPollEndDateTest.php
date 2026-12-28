@@ -66,4 +66,12 @@ class TopicPollEndDateTest extends UnitTestCase
         $this->assertSame('9999-12-31 00:00:00', $this->endDate('9999-12-31'));
         $this->assertSame('9998-12-31 23:59:59', $this->endDate('9998-12-31'));
     }
+
+    /**
+     * A year typed with two digits comes from the browser as 0027: the poll had no end. It is no date of the past, as a birthdate is.
+     */
+    public function testAYearOfTwoDigitsIsOneOfThisCentury(): void
+    {
+        $this->assertSame('2067-12-31 23:59:59', $this->endDate('0067-12-31'));
+    }
 }

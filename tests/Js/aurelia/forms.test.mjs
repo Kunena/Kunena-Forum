@@ -177,6 +177,28 @@ test('edit: the icons of the category, the chosen one stays chosen, and their na
 	assert.equal(page.all('#iconset_topicList').length, 1);
 });
 
+test('edit: a category which the browser brought back has its icons and its anonymous box', async () => {
+	const recovered = (id) => edit({
+		server: (request) => (request.path === '/icons' ? { 5: ICONS[5] } : { data: 'Template' }),
+		html: EDIT.replace('id="kanonymous"', 'id="kanonymous" checked'),
+		globals: {
+			KunenaEditor: { get: () => createEditor('Mine'), create: async () => createEditor('Mine') },
+			KunenaFormRecover: { protect: (form) => { form.querySelector('#postcatid').value = id; }, release() {} },
+		},
+	});
+	let page = await recovered('2');
+
+	assert.deepEqual([page.byId('kanynomous-check').hidden, page.byId('kanonymous').checked], [false, true]);
+	assert.deepEqual(page.requests.map((request) => request.path), ['/icons'], 'no question about the template text');
+	assert.deepEqual(page.all('#iconset_topicList input').map((input) => input.value), ['5']);
+	page = await recovered('1');
+	assert.equal(page.requests.length, 0, 'the category of the page');
+	page = await edit({ html: EDIT.replace('id="kanonymous"', 'id="kanonymous" checked'), options: { 'com_kunena.arrayanynomousbox': '{"1":1}' }, globals: {
+		KunenaEditor: { get: () => createEditor(), create: async () => createEditor() }, KunenaFormRecover: { protect: (form) => { form.querySelector('#postcatid').value = '2'; }, release() {} },
+	} });
+	assert.deepEqual([page.byId('kanynomous-check').hidden, page.byId('kanonymous').checked], [true, false]);
+});
+
 test('edit: a late answer for the category which was chosen before is not used', async () => {
 	const late = { '/icons': lateAnswer(), '/template': lateAnswer() };
 	const page = await edit({

@@ -176,7 +176,34 @@
 
 		/* "Recover the form" of the template: what is written in the form is kept in the browser until it is sent (form-recover.js) */
 		if (window.KunenaFormRecover !== undefined) {
+			const shownCategory = byId('postcatid')?.value;
+
 			window.KunenaFormRecover.protect(byId('postform'), { timeout: 5 });
+
+			// The category which came back is not the one of the page: its icons, and the box of the anonymous posts only where it has one
+			// (a member ticked it and posted with his name). Not the event of the field: that asks about the template text, and resets the box.
+			const catid = byId('postcatid')?.value;
+
+			if (catid !== shownCategory) {
+				const anonymous = byId('kanonymous-section') ?? byId('kanynomous-check');
+				const iconsUrl = byId('kurl_topicons_request')?.value;
+
+				if (anonymous && arrayanynomousbox) {
+					anonymous.hidden = arrayanynomousbox[catid] === undefined;
+
+					if (anonymous.hidden && byId('kanonymous')) {
+						byId('kanonymous').checked = false;
+					}
+				}
+
+				if (iconsUrl) {
+					postJson(iconsUrl, { catid }).then((icons) => {
+						if (lastChoice === 0) {
+							showTopicIcons(icons);
+						}
+					}).catch(() => {});
+				}
+			}
 		}
 
 		submitButton?.addEventListener('click', () => {

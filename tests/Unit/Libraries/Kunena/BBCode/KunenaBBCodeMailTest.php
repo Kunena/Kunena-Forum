@@ -12,12 +12,16 @@
 
 namespace Kunena\Tests\Unit\Libraries\Kunena\BBCode;
 
+use Joomla\CMS\Application\CMSApplication;
+use Joomla\CMS\Document\FeedDocument;
+use Joomla\CMS\Factory;
 use Kunena\Forum\Libraries\BBCode\KunenaBBCode;
 use Kunena\Forum\Libraries\BBCode\KunenaBBCodeLibrary;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use Nbbc\BBCode;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Throwable;
 
 /**
  * The tags of a post in the e-mails to the subscribers (the context "subscription"): a mail program runs no script and shows no frame.
@@ -35,13 +39,14 @@ class KunenaBBCodeMailTest extends UnitTestCase
         class_exists(KunenaBBCode::class);
     }
 
-    private function mail(string $post): string
+    private function mail(string $post, string $context = 'subscription'): string
     {
         $parser = new class (self::bare(KunenaBBCodeLibrary::class)) extends BBCode {
             public string $context = 'subscription';
 
             public ?object $parent = null;
         };
+        $parser->context = $context;
         $parser->SetDetectURLs(false);
         $parser->SetEnableSmileys(false);
 
@@ -112,5 +117,33 @@ class KunenaBBCodeMailTest extends UnitTestCase
     public function testTheLinkOfAQuoteHasTheAddressOfTheSite(): void
     {
         $this->assertStringContainsString('!empty($bbcode->context) ? KunenaRoute::siteHost() :', Files::read('src/libraries/kunena/src/BBCode/Library/BBCodeTextTrait.php'));
+    }
+
+    /**
+     * A feed reader runs no script: the link of a text was only the note that the address is hidden. The text stays, without the address.
+     */
+    public function testALinkInAFeedKeepsItsText(): void
+    {
+        $document = $this->createStub(FeedDocument::class);
+        $document->method('getType')->willReturn('feed');
+        $application = $this->createStub(CMSApplication::class);
+        $application->method('getDocument')->willReturn($document);
+        $saved                = Factory::$application;
+        Factory::$application = $application;
+
+        try {
+            $this->assertSame('Joe &amp; Jane', $this->mail('[email=joe@example.com]Joe & Jane[/email]', ''));
+
+            // The layout, which hides it, needs a site.
+            try {
+                $shown = $this->mail('[email=joe@example.com]Write Joe@Example.com[/email]', '');
+            } catch (Throwable) {
+                $shown = '';
+            }
+
+            $this->assertStringNotContainsString('Joe@Example.com', $shown);
+        } finally {
+            Factory::$application = $saved;
+        }
     }
 }

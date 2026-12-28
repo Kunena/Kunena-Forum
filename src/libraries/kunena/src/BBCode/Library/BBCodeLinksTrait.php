@@ -18,6 +18,7 @@ namespace Kunena\Forum\Libraries\BBCode\Library;
 // phpcs:disable PSR1.Methods.CamelCapsMethodName.NotCamelCaps -- The parser of NBBC calls the methods of the tags by the names in the list of the tags (DoQuote...).
 
 use Exception;
+use Joomla\CMS\Application\CMSWebApplicationInterface;
 use Joomla\CMS\Application\SiteApplication;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Event\Content\ContentPrepareEvent;
@@ -243,6 +244,12 @@ trait BBCodeLinksTrait
         // In an e-mail a link as it is: the layout hides the address behind a script, and the reader saw neither the address nor the text.
         if (!empty($bbcode->context)) {
             return '<a href="mailto:' . htmlspecialchars($email, ENT_COMPAT, 'UTF-8') . '">' . htmlspecialchars($text ?: $email, ENT_COMPAT, 'UTF-8') . '</a>';
+        }
+
+        // In a feed the text of the link: the script of the layout does not run in a reader, which showed only that the address is hidden.
+        // Not a text with an address in it, which stays hidden.
+        if ($text !== '' && !preg_match('/\S@\S/', $text) && Factory::$application instanceof CMSWebApplicationInterface && Factory::$application->getDocument()?->getType() === 'feed') {
+            return htmlspecialchars($text, ENT_COMPAT, 'UTF-8');
         }
 
         $layout = KunenaLayout::factory('BBCode/Email');

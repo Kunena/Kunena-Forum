@@ -468,6 +468,12 @@ trait TopicAttachmentsTrait
                 throw new RuntimeException(Text::_('Forbidden'), 403);
             }
 
+            // PHP drops the file and the fields of a request which is larger than its limit (post_max_size): without its category, the
+            // member read "Forbidden". (A file sent as the body of the request has its fields in the address, and none in $_POST.)
+            if ($this->input->getMethod() === 'POST' && !$_POST && !$_FILES && str_starts_with($this->input->server->getString('CONTENT_TYPE', ''), 'multipart/')) {
+                throw new RuntimeException(Text::_('COM_KUNENA_UPLOAD_ERROR_SIZE'), 400);
+            }
+
             $catid = $this->input->getInt('catid', 0);
             $mesid = $this->input->getInt('mesid', 0);
 

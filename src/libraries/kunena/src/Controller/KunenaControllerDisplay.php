@@ -475,7 +475,7 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
     /**
      * Prepare title, description, breadcrumb etc.
      *
-     * @return  boolean|void
+     * @return  boolean|null
      *
      * @since   Kunena 6.0
      *
@@ -489,6 +489,8 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
         if (!empty($format) && $format != 'html') {
             return false;
         }
+
+        return null;
     }
 
     /**

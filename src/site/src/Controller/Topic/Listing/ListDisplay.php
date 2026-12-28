@@ -378,7 +378,7 @@ abstract class ListDisplay extends KunenaControllerDisplay
      * @param   array  $topics   topics
      * @param   array  $actions  actions
      *
-     * @return  array|void
+     * @return  array|null
      *
      * @since   Kunena 6.0
      *
@@ -387,7 +387,7 @@ abstract class ListDisplay extends KunenaControllerDisplay
     protected function getTopicActions(array $topics, $actions = ['delete', 'approve', 'undelete', 'move', 'status', 'permdelete'])
     {
         if (!$actions) {
-            return;
+            return null;
         }
 
         $options                = [];
@@ -427,7 +427,7 @@ abstract class ListDisplay extends KunenaControllerDisplay
         });
 
         if (\count($actions) == 1) {
-            return;
+            return null;
         }
 
         return $actions;
@@ -437,7 +437,7 @@ abstract class ListDisplay extends KunenaControllerDisplay
      * @param   array  $messages  messages
      * @param   array  $actions   actions
      *
-     * @return  array|void
+     * @return  array|null
      *
      * @since   Kunena 6.0
      *
@@ -446,7 +446,7 @@ abstract class ListDisplay extends KunenaControllerDisplay
     protected function getMessageActions(array $messages, $actions = ['approve', 'undelete', 'delete', 'move', 'permdelete'])
     {
         if (!$actions) {
-            return;
+            return null;
         }
 
         $options               = [];
@@ -476,7 +476,7 @@ abstract class ListDisplay extends KunenaControllerDisplay
         });
 
         if (\count($actions) == 1) {
-            return;
+            return null;
         }
 
         return $actions;

@@ -27,7 +27,7 @@ class KunenaControllerApplication extends KunenaControllerDisplay
      * @param   mixed  $input    input
      * @param   mixed  $app      app
      *
-     * @return  mixed|void
+     * @return  mixed|null
      *
      * @since   Kunena 6.0
      */
@@ -55,6 +55,6 @@ class KunenaControllerApplication extends KunenaControllerDisplay
             return $controller;
         }
 
-        return;
+        return null;
     }
 }

@@ -38,7 +38,7 @@ trait MessageAuthoriseTrait
      *
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|void
+     * @return  KunenaExceptionAuthorise|null
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -69,7 +69,7 @@ trait MessageAuthoriseTrait
             }
         }
 
-        return;
+        return null;
     }
 
     /**
@@ -77,7 +77,7 @@ trait MessageAuthoriseTrait
      *
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|void
+     * @return  KunenaExceptionAuthorise|null
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -108,13 +108,13 @@ trait MessageAuthoriseTrait
             }
         }
 
-        return;
+        return null;
     }
 
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|void
+     * @return  KunenaExceptionAuthorise|null
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -143,6 +143,8 @@ trait MessageAuthoriseTrait
                 return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_POST_ERROR_DELETE_ONLY_LAST_MESSAGE'), 403);
             }
         }
+
+        return null;
     }
 
     /**
@@ -174,7 +176,7 @@ trait MessageAuthoriseTrait
      *
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|boolean|void
+     * @return  KunenaExceptionAuthorise|boolean|null
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -189,7 +191,7 @@ trait MessageAuthoriseTrait
         // A scheduled reply which waits for its date: nobody has read or answered it, and it is not the last post before it appears.
         // The limits of the published posts took the right to correct it from its author, the time limit within minutes.
         if ($this->waitsForItsDate() && \in_array((int) $this->_config->userEdit, [1, 2, 3], true)) {
-            return;
+            return null;
         }
 
         // User is only allowed to edit post within time specified in the configuration
@@ -229,13 +231,13 @@ trait MessageAuthoriseTrait
             }
         }
 
-        return;
+        return null;
     }
 
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|void
+     * @return  KunenaExceptionAuthorise|null
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -247,13 +249,13 @@ trait MessageAuthoriseTrait
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_POST_ERROR_ANONYMOUS_FORBITTEN'), 401);
         }
 
-        return;
+        return null;
     }
 
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|void
+     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 6.0
      */
@@ -264,13 +266,13 @@ trait MessageAuthoriseTrait
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_NO_ACCESS'), 403);
         }
 
-        return;
+        return null;
     }
 
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|void
+     * @return  KunenaExceptionAuthorise|null
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -288,7 +290,7 @@ trait MessageAuthoriseTrait
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_POST_EDIT_NOT_ALLOWED'), 403);
         }
 
-        return;
+        return null;
     }
 
     /**
@@ -296,7 +298,7 @@ trait MessageAuthoriseTrait
      *
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|bool|void
+     * @return  KunenaExceptionAuthorise|bool|null
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -312,13 +314,13 @@ trait MessageAuthoriseTrait
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_POST_ERROR_DELETE_REPLY_AFTER'), 403);
         }
 
-        return;
+        return null;
     }
 
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|void
+     * @return  KunenaExceptionAuthorise|null
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -348,13 +350,13 @@ trait MessageAuthoriseTrait
             }
         }
 
-        return;
+        return null;
     }
 
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|void
+     * @return  KunenaExceptionAuthorise|null
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -367,13 +369,13 @@ trait MessageAuthoriseTrait
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_THANKYOU_DISABLED'), 403);
         }
 
-        return;
+        return null;
     }
 
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|void
+     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 6.0
      */
@@ -392,6 +394,6 @@ trait MessageAuthoriseTrait
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_THANKYOU_NOT_OWN'), 403);
         }
 
-        return;
+        return null;
     }
 }

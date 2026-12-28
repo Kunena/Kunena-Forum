@@ -113,7 +113,7 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
     /**
      * Prepare message actions display.
      *
-     * @return  boolean|false|void
+     * @return  boolean|null
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -710,6 +710,8 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
                 ['context' => 'message.action', 'buttons' => $this->messageButtons, 'object' => $this]
             )
         );
+
+        return null;
     }
 
     /**

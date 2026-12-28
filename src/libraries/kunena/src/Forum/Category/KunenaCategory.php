@@ -556,7 +556,7 @@ class KunenaCategory extends KunenaDatabaseObject
     /**
      * @param   string  $alias  alias
      *
-     * @return  boolean|void
+     * @return  boolean|null
      *
      * @since   Kunena 6.0
      * @throws Exception
@@ -596,6 +596,8 @@ class KunenaCategory extends KunenaDatabaseObject
 
             return false;
         }
+
+        return null;
     }
 
     /**

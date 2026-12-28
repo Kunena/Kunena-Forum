@@ -92,4 +92,16 @@ class TopicsControllerMovePostsTest extends ControllerTestCase
         $this->assertSame(array_fill(0, 4, KunenaLog::LOG_POST_MODERATE), array_map(static fn ($entry) => $entry->getData()['operation'], $entries));
         $this->assertSame(array_fill(0, 4, self::CATEGORY), array_map(static fn ($entry) => (int) $entry->getData()['category_id'], $entries));
     }
+    /**
+     * The ticked link of a topic which was moved: the link was moved, and the page told that the topic was.
+     */
+    public function testTheLinkOfAMovedTopicStays(): void
+    {
+        $this->insertRow('#__kunena_topics', ['id' => 9, 'category_id' => self::CATEGORY, 'subject' => 'Topic 1', 'hold' => 0, 'moved_id' => 1, 'language' => '*']);
+
+        $this->runTask('move', self::MODERATOR, ['topics' => [9 => '1'], 'target' => self::OTHER_CATEGORY], 'post', 'site');
+
+        $this->assertOnlyMessage('COM_KUNENA_MODERATION_NOTHING_CHANGED', 'notice');
+        $this->assertSame([1 => self::CATEGORY, 2 => self::CATEGORY, 9 => self::CATEGORY], $this->column('#__kunena_topics', 'category_id'));
+    }
 }

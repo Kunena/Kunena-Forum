@@ -543,6 +543,14 @@ class TopicsController extends KunenaController
                 try {
                     $source = $topic->getCategory();
                     $topic->tryAuthorise('move');
+
+                    // The link of a topic which was moved: only the link went to the category, and the page told that the topic was moved.
+                    if ($topic->moved_id) {
+                        $this->app->enqueueMessage(Text::_('COM_KUNENA_MODERATION_NOTHING_CHANGED'), 'notice');
+
+                        continue;
+                    }
+
                     if ($topic->move($target) === false) {
                         continue;
                     }

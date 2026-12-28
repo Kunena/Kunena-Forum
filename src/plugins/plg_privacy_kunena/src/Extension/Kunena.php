@@ -36,6 +36,7 @@ use Kunena\Forum\Libraries\Forum\Message\Thankyou\KunenaMessageThankyouHelper;
 use Kunena\Forum\Libraries\Forum\Topic\Poll\KunenaPollHelper;
 use Kunena\Forum\Libraries\Forum\Topic\Rate\KunenaRateHelper;
 use Kunena\Forum\Libraries\Log\KunenaLog;
+use Kunena\Forum\Plugin\Kunena\Inbox\Helper\InboxHelper;
 use Kunena\Forum\Plugin\Privacy\Kunena\Helper\KunenaHelper;
 
 /**
@@ -289,7 +290,7 @@ class Kunena extends PrivacyPlugin implements SubscriberInterface, DatabaseAware
 
         // The inbox (plugin Kunena - Inbox): his side of every message and notification is deleted as if he deleted it himself, so a
         // message stays for the other user until he deletes it too, and the blocks of and against him go.
-        $inbox = 'Kunena\\Forum\\Plugin\\Kunena\\Inbox\\Helper\\InboxHelper';
+        $inbox = InboxHelper::class;
 
         if (class_exists($inbox)) {
             try {

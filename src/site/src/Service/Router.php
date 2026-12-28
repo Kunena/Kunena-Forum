@@ -559,7 +559,7 @@ class Router extends RouterView
     public function parse(&$segments)
     {
         // If Kunena Forum isn't installed, do nothing
-        if (!class_exists('Kunena\Forum\Libraries\Forum\KunenaForum') || !KunenaForum::isCompatible('7.1') || !KunenaForum::installed()) {
+        if (!class_exists(KunenaForum::class) || !KunenaForum::isCompatible('7.1') || !KunenaForum::installed()) {
             return [];
         }
 
@@ -611,7 +611,7 @@ class Router extends RouterView
 
         // The aliases of all the segments are read with one query (resolveAlias asks for them one after the other). Only an address
         // with category aliases resolves them (a chain of categories starts with one too).
-        if ($sefcats && class_exists('Kunena\Forum\Libraries\Route\KunenaRoute') && method_exists('Kunena\Forum\Libraries\Route\KunenaRoute', 'preloadAliases')) {
+        if ($sefcats && class_exists(KunenaRoute::class) && method_exists(KunenaRoute::class, 'preloadAliases')) {
             KunenaRoute::preloadAliases(array_map(static fn ($segment): string => strtr((string) $segment, ':', '-'), $segments));
         }
 
@@ -802,7 +802,7 @@ class Router extends RouterView
      */
     protected function isEnabled(): bool
     {
-        return class_exists('Kunena\Forum\Libraries\Forum\KunenaForum') && KunenaForum::isCompatible('7.1') && KunenaForum::installed() && KunenaConfig::getInstance()->sef;
+        return class_exists(KunenaForum::class) && KunenaForum::isCompatible('7.1') && KunenaForum::installed() && KunenaConfig::getInstance()->sef;
     }
 
     /**
@@ -824,7 +824,7 @@ class Router extends RouterView
      */
     protected function resolveAlias(string $alias): array
     {
-        if (!class_exists('Kunena\Forum\Libraries\Route\KunenaRoute') || !method_exists('Kunena\Forum\Libraries\Route\KunenaRoute', 'resolveAlias')) {
+        if (!class_exists(KunenaRoute::class) || !method_exists(KunenaRoute::class, 'resolveAlias')) {
             return [];
         }
 

@@ -540,7 +540,7 @@ final class Kunena extends Adapter implements SubscriberInterface
         }
 
         // Check if Kunena has been installed.
-        if (!class_exists('Kunena\Forum\Libraries\Forum\KunenaForum') || !KunenaForum::isCompatible('7.1') || !KunenaForum::installed()) {
+        if (!class_exists(KunenaForum::class) || !KunenaForum::isCompatible('7.1') || !KunenaForum::installed()) {
             return \false;
         }
 

@@ -78,7 +78,7 @@ class Inbox extends CMSPlugin implements SubscriberInterface, DatabaseAwareInter
     public function __construct(array $config = [])
     {
         // Do not load if Kunena version is not supported or Kunena is offline
-        if (!(class_exists('Kunena\Forum\Libraries\Forum\KunenaForum') && KunenaForum::isCompatible('7.1') && KunenaForum::enabled())) {
+        if (!(class_exists(KunenaForum::class) && KunenaForum::isCompatible('7.1') && KunenaForum::enabled())) {
             return;
         }
 

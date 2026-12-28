@@ -561,7 +561,11 @@
 			.forEach((button) => {
 				markDone(button, 'com_kunena.icons.secure', 'COM_KUNENA_EDITOR_ATTACHMENT_IS_SECURED', true);
 			});
-		markDone(secureAll, 'com_kunena.icons.secure', 'COM_KUNENA_EDITOR_ATTACHMENTS_ARE_SECURED', true);
+
+		// "All attachments are set as private" only when they are: a file which is in the text is still for everybody.
+		if (ids.length === listedFiles().length) {
+			markDone(secureAll, 'com_kunena.icons.secure', 'COM_KUNENA_EDITOR_ATTACHMENTS_ARE_SECURED', true);
+		}
 
 		// Private files are not in the text.
 		fileButtons('insert').forEach((button) => show(button, false));

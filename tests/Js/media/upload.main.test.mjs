@@ -270,6 +270,7 @@ test('Private for all the files leaves out the files which are in the text', asy
 	assert.deepEqual(page.requests, [{ url: '/private', ids: ['2'], fields: {} }]);
 	assert.equal(page.byId('attachment_private').value, '2');
 	assert.deepEqual(page.buttons('private').map((button) => button.disabled), [false, true]);
+	assert.equal(page.byId('set-secure-all').disabled, false, 'one file is still for everybody');
 });
 
 test('a file which is added after the buttons for all the files were used can be made private and put in too', async () => {

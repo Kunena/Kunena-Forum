@@ -120,6 +120,16 @@ class KunenaLinkPreviewDeadlineTest extends UnitTestCase
         $this->assertSame($page ? '<html><head><title>The title</title></head></html>' : null, $html);
     }
 
+    /**
+     * The browsers read iso-8859-1 as windows-1252, which many old pages are: the quotes and the euro sign were control characters.
+     */
+    public function testAnOldWesternPageKeepsItsQuotesAndItsEuro(): void
+    {
+        file_put_contents($this->folder . '/old.php', '<?php header("Content-Type: text/html; charset=ISO-8859-1"); echo "<title>\x93Caf\xe9\x94 5 \x80</title>";');
+
+        $this->assertSame('<title>“Café” 5 €</title>', LocalLinkPreview::fetchPage('http://127.0.0.1:8080/old.php', 2));
+    }
+
     public function testASlowPageIsReadForAtMostTheTimeOfTheFetch(): void
     {
         $start = microtime(true);

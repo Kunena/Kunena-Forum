@@ -239,6 +239,11 @@ abstract class KunenaLinkPreview
             $charset = $m[1];
         }
 
+        // As the browsers read these: the quotes, the dashes and the euro sign of Windows were control characters in the card.
+        if (\in_array(strtolower($charset), ['iso-8859-1', 'latin1', 'us-ascii', 'ascii'], true)) {
+            $charset = 'Windows-1252';
+        }
+
         if ($charset !== '' && strcasecmp($charset, 'utf-8') !== 0 && strcasecmp($charset, 'utf8') !== 0) {
             try {
                 $body = mb_convert_encoding($body, 'UTF-8', $charset);

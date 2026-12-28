@@ -18,6 +18,7 @@ namespace Kunena\Forum\Libraries\Form\Field;
 use Joomla\CMS\Form\Field\ListField;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
+use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 
 /**
@@ -67,10 +68,30 @@ class CategoryListField extends ListField
             $category = KunenaCategoryHelper::get($id);
 
             if ($category->exists()) {
-                $options[] = HTMLHelper::_('select.option', $id, $category->name . ' (' . Text::_('JUNPUBLISHED') . ')');
+                $options[] = HTMLHelper::_('select.option', $id, self::hiddenChoice($category));
             }
         }
 
         return $options;
+    }
+
+    /**
+     * The text of a chosen category which the list of a form leaves out: it is not published, or the administrator may not read it (the access level "Guest").
+     *
+     * @param   KunenaCategory  $category  The category.
+     *
+     * @return  string
+     *
+     * @since   Kunena 8.0
+     */
+    public static function hiddenChoice(KunenaCategory $category): string
+    {
+        for ($parent = $category; $parent->exists(); $parent = $parent->getParent()) {
+            if ((int) $parent->published !== 1) {
+                return $category->name . ' (' . Text::_('JUNPUBLISHED') . ')';
+            }
+        }
+
+        return (string) $category->name;
     }
 }

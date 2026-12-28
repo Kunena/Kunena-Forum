@@ -22,6 +22,8 @@ use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
+use Kunena\Forum\Libraries\Form\Field\CategoryListField;
+use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 
 /**
@@ -83,9 +85,44 @@ class KunenacategorylistField extends ListField
         }
 
         // Get the field options.
-        $options = $this->getOptions();
+        $options = array_merge($this->getOptions(), $this->getHiddenChoices());
 
         return HTMLHelper::_('kunenaforum.categorylist', $this->name, 0, $options, $this->element, $attribs, 'value', 'text', $this->value);
+    }
+
+    /**
+     * The chosen categories which are not in the list, because they (or a section above them) are not published at the moment. Without an option the browser
+     * does not send them: the next save of the menu item or the plugin lost them, a menu item with no category left showed the whole forum, and one which hides
+     * a category showed it again.
+     *
+     * @return  array  The field option objects.
+     *
+     * @since   Kunena 8.0
+     *
+     * @throws  Exception
+     */
+    private function getHiddenChoices(): array
+    {
+        $chosen = array_filter(array_map('intval', (array) $this->value));
+
+        if (!$chosen) {
+            return [];
+        }
+
+        $params  = ((array) $this->element->attributes())['@attributes'] ?? [];
+        $listed  = HTMLHelper::_('kunenaforum.categorylist', $this->name, 0, [], ['return_options' => 1] + $params);
+        $listed  = array_map(static fn ($option): int => (int) $option->value, \is_array($listed) ? $listed : []);
+        $options = [];
+
+        foreach (array_diff($chosen, $listed) as $id) {
+            $category = KunenaCategoryHelper::get($id);
+
+            if ($category->exists()) {
+                $options[] = HTMLHelper::_('select.option', $id, CategoryListField::hiddenChoice($category));
+            }
+        }
+
+        return $options;
     }
 
     /**

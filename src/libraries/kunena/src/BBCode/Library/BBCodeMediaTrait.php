@@ -66,10 +66,6 @@ trait BBCodeMediaTrait
             return true;
         }
 
-        if (KunenaFactory::getTemplate()->isHmvc() && !$this->templateParams->get('Ebay')) {
-            return false;
-        }
-
         $config = KunenaFactory::getConfig();
 
         // The error is the output of the tag, in the post: printed with echo it went before the page (and broke the JSON, raw and
@@ -80,6 +76,11 @@ trait BBCodeMediaTrait
         // post was an error for every reader).
         if (!self::isEbayItemId($content)) {
             return '<b>' . Text::_('COM_KUNENA_LIB_BBCODE_EBAY_ERROR_WRONG_ITEM_ID') . '</b>';
+        }
+
+        // The option takes the button from the editor: the items which are in posts already were gone too. Not embedded, a link to it.
+        if (KunenaFactory::getTemplate()->isHmvc() && !$this->templateParams->get('Ebay')) {
+            return self::minimalLink('https://www.ebay.com/itm/' . $content);
         }
 
         // Display tag in activity streams etc..
@@ -253,10 +254,6 @@ trait BBCodeMediaTrait
             return '';
         }
 
-        if (KunenaFactory::getTemplate()->isHmvc() && !$this->templateParams->get('X_Social')) {
-            return false;
-        }
-
         $tweetid = trim(strip_tags((string) $content));
 
         // The address of the tweet, as it is copied from the browser: the tag took the number only and showed nothing.
@@ -271,8 +268,8 @@ trait BBCodeMediaTrait
             return self::minimalLink((string) $content);
         }
 
-        // Display tag in activity streams etc..
-        if (!empty($bbcode->parent->forceMinimal)) {
+        // Display tag in activity streams etc.. And with the button of the editor turned off: the tweets which are in posts already were gone too.
+        if (!empty($bbcode->parent->forceMinimal) || (KunenaFactory::getTemplate()->isHmvc() && !$this->templateParams->get('X_Social'))) {
             return "<a href=\"https://x.com/kunena/status/" . $tweetid . "\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">" . Text::_('COM_KUNENA_LIB_BBCODE_TWEET_STATUS_LINK') . "</a>";
         }
 
@@ -385,7 +382,7 @@ trait BBCodeMediaTrait
             return true;
         }
 
-        if (!$content || (KunenaFactory::getTemplate()->isHmvc() && !$this->templateParams->get('Video'))) {
+        if (!$content) {
             return '';
         }
 
@@ -397,6 +394,11 @@ trait BBCodeMediaTrait
         // Display nothing in subscription mails
         if (!empty($bbcode->context)) {
             return '';
+        }
+
+        // The option takes the button from the editor: the videos which are in posts already were gone too. Not embedded, the address as a link.
+        if (KunenaFactory::getTemplate()->isHmvc() && !$this->templateParams->get('Video')) {
+            return self::minimalLink($content);
         }
 
         $vid_minwidth  = 200;

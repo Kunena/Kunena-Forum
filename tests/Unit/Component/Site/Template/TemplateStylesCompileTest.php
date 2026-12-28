@@ -58,6 +58,9 @@ class TemplateStylesCompileTest extends UnitTestCase
         // The icons of a topic can be chosen with the keyboard, in the editor and in the moderation of the topic: their radio buttons were "display: none".
         $this->assertMatchesRegularExpression('/\.kmoderate-topicIcons input\[type="?radio"?\]\{display:inline-block;position:absolute/', $css);
 
+        // The avatar beside a message is never wider than its column.
+        $this->assertMatchesRegularExpression('/\.profilebox \.kavatar-default\{max-width:100%;height:auto ?!important;aspect-ratio:1/', $css);
+
         // The quote with the link to its message has a light background in its layout (for the mails): Agora has a dark scheme.
         if ($template === 'agora') {
             $this->assertMatchesRegularExpression('/blockquote\[style\]\{background:var\(--agora-surface-2\) ?!important/', $css);

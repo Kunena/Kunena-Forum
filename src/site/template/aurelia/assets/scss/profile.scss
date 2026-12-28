@@ -185,6 +185,14 @@ span.kicon-profile-pm {
   height: auto;
 }
 
+/* The avatar of a user without a picture has its size in its style attribute: on a tablet it was wider than the column of the author and lay over
+ * the text of the message. */
+.profilebox .kavatar-default {
+  max-width: 100%;
+  height: auto !important;
+  aspect-ratio: 1;
+}
+
 /* The change of the rank (moderators): a small pencil beside the rank, which opens a panel with the list and its button. */
 .krank-edit {
   display: inline-block;

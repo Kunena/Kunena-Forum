@@ -18,7 +18,7 @@ use Joomla\CMS\Router\Route;
 use Kunena\Forum\Libraries\Version\KunenaVersion;
 
 $categories = $this->tool['categories'];
-$nobody     = array_filter($categories, static fn ($c) => $c['nobody']);
+$nobody     = array_filter($categories, static fn (array $c) => $c['nobody']);
 ?>
 
 <div id="kunena" class="kd">

@@ -818,7 +818,7 @@ class KunenaBan
             ->where($db->quoteName('expiration') . ' <= ' . $db->quote((new Date())->toSql()))
             ->where('(' . $db->quoteName('modified_time') . ' IS NULL OR ' . $db->quoteName('modified_time') . ' < ' . $db->quoteName('expiration') . ')');
 
-        return array_any((array) $db->setQuery($query)->loadColumn(), static fn ($params) => self::forumBlocked($params));
+        return array_any((array) $db->setQuery($query)->loadColumn(), static fn ($params): bool => self::forumBlocked($params));
     }
 
     /**

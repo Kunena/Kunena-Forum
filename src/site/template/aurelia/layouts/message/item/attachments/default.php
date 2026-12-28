@@ -26,7 +26,7 @@ use Joomla\CMS\Language\Text;
 $listed = array_filter(
     (array) $this->attachments,
     // A protected file which is in the text is not for the list; a private file only for the users of its private message.
-    static fn ($attachment) => !$attachment->protected || $attachment->isAuthorised('private')
+    static fn ($attachment): bool => !$attachment->protected || $attachment->isAuthorised('private')
         ? !$attachment->isInText() || $attachment->isAudio() || $attachment->isVideo()
         : $attachment->protected < 32 && !$attachment->isInText()
 );

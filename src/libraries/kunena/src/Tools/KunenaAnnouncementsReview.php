@@ -91,7 +91,7 @@ class KunenaAnnouncementsReview
 
         // What is shown and should not be first.
         $order = ['expired' => 0, 'old' => 1, 'waiting' => 2, 'unpublished' => 3];
-        usort($result, static fn ($a, $b) => [$order[$a['state']], -$a['created']] <=> [$order[$b['state']], -$b['created']]);
+        usort($result, static fn (array $a, array $b): int => [$order[$a['state']], -$a['created']] <=> [$order[$b['state']], -$b['created']]);
 
         return $result;
     }

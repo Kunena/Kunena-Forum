@@ -33,7 +33,7 @@ return new class () implements ServiceProviderInterface {
     {
         $container->set(
             PluginInterface::class,
-            function (Container $container) {
+            function (Container $container): Inbox {
                 $subject = $container->get(DispatcherInterface::class);
                 $config  = (array) PluginHelper::getPlugin('kunena', 'inbox');
                 $plugin  = new Inbox($config);

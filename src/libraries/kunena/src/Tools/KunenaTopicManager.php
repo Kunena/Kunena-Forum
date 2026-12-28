@@ -101,7 +101,7 @@ class KunenaTopicManager
      */
     public static function active(array $filters): array
     {
-        return array_filter($filters, static fn ($value, $key) => $value !== '' && $value !== 0 && $value !== false && $value !== 'all'
+        return array_filter($filters, static fn ($value, $key): bool => $value !== '' && $value !== 0 && $value !== false && $value !== 'all'
             && !($key === 'page' && $value === 1) && !($key === 'limit' && $value === self::PAGE_SIZE), ARRAY_FILTER_USE_BOTH);
     }
 

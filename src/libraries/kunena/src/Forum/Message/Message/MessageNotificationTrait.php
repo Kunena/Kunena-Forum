@@ -317,7 +317,7 @@ trait MessageNotificationTrait
         // The followers of the author get an e-mail about a new topic of him (if they may read the category and do not
         // get the e-mail already as subscribers of the category).
         if (!$this->parent && !$this->hold && KunenaUserFollow::isEnabled()) {
-            $known    = array_map(static fn ($recipient) => (int) $recipient->id, (array) $emailToList);
+            $known    = array_map(static fn ($recipient): int => (int) $recipient->id, (array) $emailToList);
             $category = $this->getCategory();
 
             foreach (KunenaUserFollow::getRecipients((int) $this->userid) as $follower) {
@@ -367,7 +367,7 @@ trait MessageNotificationTrait
         if ($emailToList && $this->getCategory()->params->get('ownTopicsOnly')) {
             $emailToList = array_values(array_filter(
                 $emailToList,
-                fn ($emailTo) => !empty($emailTo->id) && $this->isAuthorised('read', KunenaUserHelper::get((int) $emailTo->id))
+                fn ($emailTo): bool => !empty($emailTo->id) && $this->isAuthorised('read', KunenaUserHelper::get((int) $emailTo->id))
             ));
         }
 
@@ -589,7 +589,7 @@ trait MessageNotificationTrait
      */
     public static function notificationExcludeList(int $currentUserId, int $authorId): array
     {
-        return array_values(array_unique(array_filter([$currentUserId, $authorId], static fn (int $id) => $id > 0)));
+        return array_values(array_unique(array_filter([$currentUserId, $authorId], static fn (int $id): bool => $id > 0)));
     }
 
     /**
@@ -643,7 +643,7 @@ trait MessageNotificationTrait
     {
         $authorId = (int) $author->userid;
 
-        $emailToList = array_values(array_filter($emailToList, static fn ($emailTo) => (int) ($emailTo->id ?? 0) !== $authorId));
+        $emailToList = array_values(array_filter($emailToList, static fn ($emailTo): bool => (int) ($emailTo->id ?? 0) !== $authorId));
 
         $emailToList[] = (object) [
             'id'             => $authorId,
@@ -772,10 +772,10 @@ trait MessageNotificationTrait
             }
 
             foreach (array_unique($inboxUsers) as $inboxType) {
-                $noMail = KunenaPrivate::getInstance()->notify($this, $inboxType, array_keys(array_filter($inboxUsers, static fn ($type) => $type === $inboxType)));
+                $noMail = KunenaPrivate::getInstance()->notify($this, $inboxType, array_keys(array_filter($inboxUsers, static fn (string $type): bool => $type === $inboxType)));
 
                 if ($noMail) {
-                    $emailToList = array_values(array_filter($emailToList, static fn ($emailTo) => !\in_array((int) ($emailTo->id ?? 0), $noMail, true)));
+                    $emailToList = array_values(array_filter($emailToList, static fn ($emailTo): bool => !\in_array((int) ($emailTo->id ?? 0), $noMail, true)));
                 }
             }
         }

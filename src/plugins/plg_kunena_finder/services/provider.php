@@ -35,7 +35,7 @@ return new class () implements ServiceProviderInterface {
     {
         $container->set(
             PluginInterface::class,
-            function (Container $container) {
+            function (Container $container): Finder {
                 $plugin = new Finder((array) PluginHelper::getPlugin('kunena', 'finder'));
 
                 $plugin->setDispatcher($container->get(DispatcherInterface::class));

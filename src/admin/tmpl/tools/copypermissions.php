@@ -40,7 +40,7 @@ $walk    = static function (int $parent, int $depth) use (&$walk, &$options, $ch
     }
 };
 $walk(0, 0);
-$user = static fn (int $id) => (string) ($names['users'][$id] ?? '#' . $id);
+$user = static fn (int $id): string => (string) ($names['users'][$id] ?? '#' . $id);
 ?>
 
 <div id="kunena" class="kd">

@@ -66,7 +66,7 @@ class KunenaModeratorActivity
         }
 
         unset($user);
-        uasort($users, static fn ($a, $b) => $b['total'] <=> $a['total']);
+        uasort($users, static fn ($a, $b): int => $b['total'] <=> $a['total']);
 
         return $users;
     }

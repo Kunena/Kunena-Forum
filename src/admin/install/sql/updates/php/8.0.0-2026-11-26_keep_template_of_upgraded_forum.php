@@ -47,7 +47,7 @@ function kunena_800_2026_11_26_keep_template_of_upgraded_forum($parent)
 
     $kunena8 = array_filter(
         $versions,
-        static fn ($version) => !preg_match('/^\d/', (string) $version) || version_compare(strtolower((string) $version), '8.0.0-dev', '>=')
+        static fn ($version): bool => !preg_match('/^\d/', (string) $version) || version_compare(strtolower((string) $version), '8.0.0-dev', '>=')
     );
 
     if (!$versions || $kunena8) {

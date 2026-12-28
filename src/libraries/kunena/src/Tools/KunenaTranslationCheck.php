@@ -75,7 +75,7 @@ class KunenaTranslationCheck
     {
         preg_match_all('/%(?:%|(?:\d+\$)?[-+0#]*\d*(?:\.\d+)?[bcdeEfFgGosuxX])/', $text, $matches, PREG_OFFSET_CAPTURE);
 
-        return array_values(array_filter($matches[0], static fn ($match) => $match[0] !== '%%'));
+        return array_values(array_filter($matches[0], static fn (array $match): bool => $match[0] !== '%%'));
     }
 
     /**
@@ -90,7 +90,7 @@ class KunenaTranslationCheck
      */
     public static function signature(string $text): array
     {
-        $types = array_map(static fn ($match) => str_ends_with($match[0], 'd') || str_ends_with($match[0], 'u') ? 'd' : substr($match[0], -1), self::placeholders($text));
+        $types = array_map(static fn (array $match): string => str_ends_with($match[0], 'd') || str_ends_with($match[0], 'u') ? 'd' : substr($match[0], -1), self::placeholders($text));
         sort($types);
 
         return $types;
@@ -134,7 +134,7 @@ class KunenaTranslationCheck
 
         // The worst first: an error of PHP, then a value which is not shown, then a placeholder glued to a word.
         $order = [self::EXTRA => 0, self::DROPPED => 1, self::GLUED => 2];
-        usort($problems, static fn ($a, $b) => $order[$a['kind']] <=> $order[$b['kind']]);
+        usort($problems, static fn (array $a, array $b): int => $order[$a['kind']] <=> $order[$b['kind']]);
 
         return ['missing' => $missing, 'problems' => $problems];
     }
@@ -247,13 +247,13 @@ class KunenaTranslationCheck
                 'texts'     => $result['texts'],
                 'missing'   => \count($result['missing']),
                 'problems'  => \count($result['problems']),
-                'errors'    => \count(array_filter($result['problems'], static fn ($p) => $p['kind'] === self::EXTRA)),
+                'errors'    => \count(array_filter($result['problems'], static fn (array $p): bool => $p['kind'] === self::EXTRA)),
                 'installed' => isset($known[$tag]),
             ];
         }
 
         // The languages of the site first: they are the ones the visitors see.
-        uksort($summary, static fn ($a, $b) => [!$summary[$a]['installed'], $a] <=> [!$summary[$b]['installed'], $b]);
+        uksort($summary, static fn ($a, $b): int => [!$summary[$a]['installed'], $a] <=> [!$summary[$b]['installed'], $b]);
 
         return $summary;
     }
@@ -322,7 +322,7 @@ class KunenaTranslationCheck
 
         // The worst first over all the files of the language.
         $order = [self::EXTRA => 0, self::DROPPED => 1, self::GLUED => 2];
-        usort($result['problems'], static fn ($a, $b) => $order[$a['kind']] <=> $order[$b['kind']]);
+        usort($result['problems'], static fn (array $a, array $b): int => $order[$a['kind']] <=> $order[$b['kind']]);
 
         return $result;
     }

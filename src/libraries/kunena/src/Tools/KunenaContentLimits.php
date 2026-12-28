@@ -55,7 +55,7 @@ class KunenaContentLimits
      */
     public static function extensions(string $setting): array
     {
-        return array_values(array_unique(array_filter(array_map(static fn ($type) => strtolower(trim($type, " \t.")), explode(',', $setting)))));
+        return array_values(array_unique(array_filter(array_map(static fn ($type): string => strtolower(trim($type, " \t.")), explode(',', $setting)))));
     }
 
     /**
@@ -125,7 +125,7 @@ class KunenaContentLimits
             }
         }
 
-        usort($result, static fn ($a, $b) => [$b['length'], $a['userid']] <=> [$a['length'], $b['userid']]);
+        usort($result, static fn (array $a, array $b): int => [$b['length'], $a['userid']] <=> [$a['length'], $b['userid']]);
 
         return $result;
     }

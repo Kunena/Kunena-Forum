@@ -22,9 +22,9 @@ use Kunena\Forum\Libraries\Version\KunenaVersion;
 
 $report = $this->tool;
 $count  = \count($report['sameScore']) + \count($report['targeted']);
-$user   = fn (int $id) => '<a href="' . Route::_('index.php?option=com_kunena&view=user&layout=edit&userid=' . $id) . '">'
+$user   = fn (int $id): string => '<a href="' . Route::_('index.php?option=com_kunena&view=user&layout=edit&userid=' . $id) . '">'
     . $this->escape($report['names'][$id] ?? '#' . $id) . '</a>';
-$box    = fn (int $id) => '<input type="checkbox" class="form-check-input kd-rater" name="ids[]" value="' . $id . '" aria-label="'
+$box    = fn (int $id): string => '<input type="checkbox" class="form-check-input kd-rater" name="ids[]" value="' . $id . '" aria-label="'
     . $this->escape($report['names'][$id] ?? '#' . $id) . '">';
 ?>
 

@@ -125,7 +125,7 @@ abstract class KunenaApiReply
         // Only the tags of the forum: "[Solved]" is text, which the page shows as it is.
         class_exists(KunenaBBCode::class);
         $tags = (new ReflectionClass(KunenaBBCodeLibrary::class))->getDefaultProperties()['default_tag_rules'];
-        $tags = implode('|', array_map(static fn ($tag) => preg_quote((string) $tag, '/'), array_keys($tags)));
+        $tags = implode('|', array_map(static fn (int|string $tag): string => preg_quote((string) $tag, '/'), array_keys($tags)));
 
         return trim((string) preg_replace('/\[\/?(?:' . $tags . ')(?=[\s=\/\]])[^\[\]]*\]/i', '', $message)) !== '';
     }

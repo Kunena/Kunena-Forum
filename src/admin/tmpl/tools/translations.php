@@ -22,9 +22,9 @@ $summary  = $this->tool['summary'];
 $tag      = $this->tool['language'];
 $detail   = $this->tool['detail'];
 // The languages of the site count: the others are shipped with Kunena but nobody sees them.
-$installed = array_filter($summary, static fn ($row) => $row['installed']);
+$installed = array_filter($summary, static fn (array $row) => $row['installed']);
 $problems  = array_sum(array_column($installed, 'problems'));
-$percent  = static fn (array $row) => $row['texts'] ? (int) floor(100 * ($row['texts'] - $row['missing']) / $row['texts']) : 100;
+$percent  = static fn (array $row): int => $row['texts'] ? (int) floor(100 * ($row['texts'] - $row['missing']) / $row['texts']) : 100;
 ?>
 
 <div id="kunena" class="kd">

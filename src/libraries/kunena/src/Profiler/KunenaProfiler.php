@@ -529,8 +529,8 @@ JS;
         $pageTime = $pageTime > 0 ? $pageTime : 1.0;
         $queries  = $this->collectQueries();
         $sqlTime  = array_sum(array_column($queries, 'ms'));
-        $repeated = \count(array_filter($queries, static fn ($q): bool => $q['dup'] > 1));
-        $similar  = \count(array_filter($queries, static fn ($q): bool => $q['dup'] <= 1 && $q['similar'] > 1));
+        $repeated = \count(array_filter($queries, static fn (array $q): bool => $q['dup'] > 1));
+        $similar  = \count(array_filter($queries, static fn (array $q): bool => $q['dup'] <= 1 && $q['similar'] > 1));
 
         $assets = '';
 
@@ -652,7 +652,7 @@ JS;
      */
     public function sort(array &$array, $property = 'total'): bool
     {
-        return usort($array, function ($a, $b) use ($property) {
+        return usort($array, function ($a, $b) use ($property): int {
 
             if ($a->$property == $b->$property) {
                 return 0;

@@ -991,7 +991,7 @@ class KunenaAttachment extends KunenaDatabaseObject
 
         // The old ways: a tag with only the name, and the address of the file. Not the name anywhere in the text: with a second file of the
         // same name (image.png of the clipboard), or a sentence which names the file, it was shown nowhere.
-        $names = array_map(static fn ($name) => preg_quote((string) $name, '~'), array_filter([$this->filename_real, $this->filename]));
+        $names = array_map(static fn ($name): string => preg_quote((string) $name, '~'), array_filter([$this->filename_real, $this->filename]));
 
         return ($names && preg_match('~\[attachment\]\s*(?:' . implode('|', $names) . ')\s*\[/attachment\]~i', $text))
             || ($this->folder && $this->filename && str_contains($text, $this->folder . '/' . $this->filename));

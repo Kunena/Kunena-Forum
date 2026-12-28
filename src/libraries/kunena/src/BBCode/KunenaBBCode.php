@@ -274,7 +274,7 @@ class KunenaBBCode extends BBCode
             if (!($index & 1)) {
                 $chunks[$index] = preg_replace_callback(
                     $this->smiley_regex,
-                    fn ($match) => isset($this->defaults->emoticons[$match[0]]) ? '' : $match[0],
+                    fn ($match): string => isset($this->defaults->emoticons[$match[0]]) ? '' : $match[0],
                     $chunk
                 );
             }

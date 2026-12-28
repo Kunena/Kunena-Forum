@@ -20,7 +20,7 @@ use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\Version\KunenaVersion;
 
 $files = $this->tool['files'];
-$count = array_sum(array_map(static fn ($file) => \count($file['problems']), $files));
+$count = array_sum(array_map(static fn (array $file): int => \count($file['problems']), $files));
 ?>
 
 <div id="kunena" class="kd">

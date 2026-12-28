@@ -87,7 +87,7 @@ final class GravatarUrl
         $hash = $email !== '' ? hash('sha256', $email) : str_repeat('0', 64);
 
         // The address of a default image is encoded once here (http_build_query would encode it again).
-        $query = implode('&', array_map(static fn ($key, $value) => $key . '=' . $value, array_keys($params), $params));
+        $query = implode('&', array_map(static fn ($key, $value): string => $key . '=' . $value, array_keys($params), $params));
 
         return self::BASE . $hash . '?' . $query;
     }

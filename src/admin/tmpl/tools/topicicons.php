@@ -24,7 +24,7 @@ use Kunena\Forum\Libraries\Version\KunenaVersion;
 KunenaFactory::loadLanguage('com_kunena.templates', 'site');
 
 $report   = $this->tool;
-$unknown  = array_sum(array_map(static fn ($set) => array_sum($set['unknown']), $report['sets']));
+$unknown  = array_sum(array_map(static fn (array $set): int|float => array_sum($set['unknown']), $report['sets']));
 $problems = $unknown + \count($report['missing']) + array_sum($report['unknownLabels']);
 ?>
 

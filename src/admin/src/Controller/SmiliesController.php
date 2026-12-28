@@ -394,7 +394,7 @@ class SmiliesController extends FormController
 
         $ids = array_keys($orderings);
 
-        usort($ids, static fn ($a, $b) => [$orderings[$a], $a] <=> [$orderings[$b], $b]);
+        usort($ids, static fn ($a, $b): int => [$orderings[$a], $a] <=> [$orderings[$b], $b]);
 
         return array_combine($ids, range(1, \count($ids)));
     }

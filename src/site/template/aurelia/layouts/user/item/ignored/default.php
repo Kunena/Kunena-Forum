@@ -22,7 +22,7 @@ use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
 // $this->ignored: the rows (ignored_id, created_time) of the ignore list of the user, the newest first.
-$users = KunenaUserHelper::loadUsers(array_map(static fn ($row) => (int) $row->ignored_id, (array) $this->ignored));
+$users = KunenaUserHelper::loadUsers(array_map(static fn ($row): int => (int) $row->ignored_id, (array) $this->ignored));
 ?>
 <h3><?php echo Text::_('COM_KUNENA_IGNORE_LIST'); ?></h3>
 <p class="text-muted"><?php echo Text::_('COM_KUNENA_IGNORE_LIST_DESC'); ?></p>

@@ -96,7 +96,7 @@ class KunenaBanReview
         }
 
         // The bans which end first, then the permanent ones.
-        usort($items, static fn ($a, $b) => [$a['end'] ?: PHP_INT_MAX, (int) $a['ban']['id']] <=> [$b['end'] ?: PHP_INT_MAX, (int) $b['ban']['id']]);
+        usort($items, static fn (array $a, array $b): int => [$a['end'] ?: PHP_INT_MAX, (int) $a['ban']['id']] <=> [$b['end'] ?: PHP_INT_MAX, (int) $b['ban']['id']]);
 
         return ['active' => $active, 'items' => $items];
     }

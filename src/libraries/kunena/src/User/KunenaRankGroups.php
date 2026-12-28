@@ -101,7 +101,7 @@ abstract class KunenaRankGroups
 
             // A group of the user itself goes before the groups it inherits (Registered for an Author).
             foreach ([$direct, array_diff($inherited, $direct)] as $groups) {
-                $found = array_keys(array_filter($links, static fn ($group) => \in_array($group, $groups, true)));
+                $found = array_keys(array_filter($links, static fn ($group): bool => \in_array($group, $groups, true)));
 
                 if ($found) {
                     sort($found);

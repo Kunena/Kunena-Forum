@@ -177,7 +177,7 @@ abstract class KunenaPopupNotification
         }
 
         // Only the messages the user may read.
-        $messages = KunenaMessageHelper::getMessages(array_map(static fn ($row) => (int) $row->id, $rows), 'read');
+        $messages = KunenaMessageHelper::getMessages(array_map(static fn ($row): int => (int) $row->id, $rows), 'read');
         $items    = [];
 
         foreach ($rows as $row) {

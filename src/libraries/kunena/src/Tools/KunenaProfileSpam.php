@@ -144,7 +144,7 @@ class KunenaProfileSpam
             }
         }
 
-        usort($items, static fn ($a, $b) => [$b['total'], $b['registerDate']] <=> [$a['total'], $a['registerDate']]);
+        usort($items, static fn (array $a, array $b): int => [$b['total'], $b['registerDate']] <=> [$a['total'], $a['registerDate']]);
 
         return \array_slice($items, 0, self::LIST_LIMIT);
     }

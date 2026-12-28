@@ -82,7 +82,7 @@ $firstPage = KunenaRoute::firstPageOfList(Uri::getInstance()->toString());
                 <?php
                 // The topics of the page with posts which the user has not read (not on the list of the unread topics itself).
                 $unreadTopics = $layout != 'unread' && KunenaUserHelper::getMyself()->exists()
-                    ? \count(array_filter((array) $this->topics, static fn ($topic) => (int) $topic->unread > 0)) : 0;
+                    ? \count(array_filter((array) $this->topics, static fn ($topic): bool => (int) $topic->unread > 0)) : 0;
                 ?>
                 <?php // Always there, hidden without a number: topiclist.js gives it the one of the list it loads. ?>
                 <span class="badge bg-success" data-ktopics-unread<?php echo $unreadTopics ? '' : ' hidden'; ?>><?php echo Text::plural('COM_KUNENA_LIST_N_UNREAD_TOPICS', $unreadTopics); ?></span>

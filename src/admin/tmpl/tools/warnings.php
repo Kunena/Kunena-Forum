@@ -22,8 +22,8 @@ use Kunena\Forum\Libraries\Tools\KunenaWarningsOverview;
 use Kunena\Forum\Libraries\Version\KunenaVersion;
 
 $report  = $this->tool;
-$reached = array_filter($report['users'], static fn ($user) => $user['reaches']);
-$user    = fn (int $id) => '<a href="' . Route::_('index.php?option=com_kunena&view=user&layout=edit&userid=' . $id) . '">'
+$reached = array_filter($report['users'], static fn (array $user) => $user['reaches']);
+$user    = fn (int $id): string => '<a href="' . Route::_('index.php?option=com_kunena&view=user&layout=edit&userid=' . $id) . '">'
     . $this->escape($report['names'][$id] ?? '#' . $id) . '</a>';
 ?>
 

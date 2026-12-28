@@ -27,7 +27,7 @@ class TopicPollEmptyOptionsTest extends UnitTestCase
     {
         $source = Files::read('src/site/src/Controllers/TopicController.php');
 
-        $this->assertSame(2, substr_count($source, "\$poll_options = array_filter((array) \$fields['poll_options'], static fn (\$option) => trim((string) \$option) !== '');"));
+        $this->assertSame(2, substr_count($source, "\$poll_options = array_filter((array) \$fields['poll_options'], static fn (\$option): bool => trim((string) \$option) !== '');"));
         $this->assertStringNotContainsString("\$poll_options = \$fields['poll_options'];", $source);
     }
 }

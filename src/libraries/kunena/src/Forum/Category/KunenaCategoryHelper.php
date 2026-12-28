@@ -91,7 +91,7 @@ abstract class KunenaCategoryHelper
 
         // All the topics of the forum are counted: the numbers are kept until a topic or a post is added or removed, which changes the totals
         // of the categories (any save of the forum empties them too).
-        $totals = md5(json_encode(array_map(static fn ($category) => [(int) $category->numTopics, (int) $category->numPosts], (array) self::$_instances)));
+        $totals = md5(json_encode(array_map(static fn ($category): array => [(int) $category->numTopics, (int) $category->numPosts], (array) self::$_instances)));
 
         try {
             $cache = Factory::getContainer()->get(CacheControllerFactoryInterface::class)

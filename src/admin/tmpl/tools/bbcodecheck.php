@@ -20,7 +20,7 @@ use Kunena\Forum\Libraries\Tools\KunenaBBCodeCheck;
 use Kunena\Forum\Libraries\Version\KunenaVersion;
 
 $items   = $this->tool['items'];
-$link    = static fn (array $m) => Route::link('site', 'index.php?option=com_kunena&view=topic&catid=' . (int) $m['catid'] . '&id=' . (int) $m['thread'] . '&mesid=' . (int) $m['id'], false) . '#' . (int) $m['id'];
+$link    = static fn (array $m): string => Route::link('site', 'index.php?option=com_kunena&view=topic&catid=' . (int) $m['catid'] . '&id=' . (int) $m['thread'] . '&mesid=' . (int) $m['id'], false) . '#' . (int) $m['id'];
 ?>
 
 <div id="kunena" class="kd">

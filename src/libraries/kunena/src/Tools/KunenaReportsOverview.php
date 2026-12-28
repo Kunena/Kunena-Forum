@@ -66,7 +66,7 @@ class KunenaReportsOverview
         }
 
         // The most first; the same number: the lowest id first.
-        uksort($counts, static fn ($a, $b) => [$counts[$b], $a] <=> [$counts[$a], $b]);
+        uksort($counts, static fn ($a, $b): int => [$counts[$b], $a] <=> [$counts[$a], $b]);
 
         return \array_slice($counts, 0, $limit, true);
     }

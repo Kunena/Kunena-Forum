@@ -424,7 +424,7 @@ abstract class KunenaTopicHelper
         $session = KunenaFactory::getSession();
 
         // The categories of the topics are needed one by one below: load the data of the user for all of them with one query.
-        KunenaCategoryUserHelper::getCategories(array_unique(array_map(static fn ($topic) => (int) $topic->category_id, $topics)), $user);
+        KunenaCategoryUserHelper::getCategories(array_unique(array_map(static fn ($topic): int => (int) $topic->category_id, $topics)), $user);
 
         $ids = [];
 

@@ -1826,7 +1826,7 @@ class UserController extends KunenaController
             $upload->addExtensions(explode(',', $this->config->avatarTypes));
 
             // addExtensions() refuses svg: an SVG avatar is allowed only when it is configured, and it is cleaned below.
-            $avatarTypes = array_map(static fn ($type) => strtolower(ltrim(trim($type), '.')), explode(',', $this->config->avatarTypes));
+            $avatarTypes = array_map(static fn ($type): string => strtolower(ltrim(trim($type), '.')), explode(',', $this->config->avatarTypes));
 
             if (\in_array('svg', $avatarTypes, true)) {
                 $upload->allowSvgAvatar();
@@ -2448,7 +2448,7 @@ class UserController extends KunenaController
 
             // Only the name which the forum shows: the username is the name with which the user logs in, and the forum may keep
             // it for itself (when it shows the real names).
-            $names = array_map(static fn ($id) => KunenaUserHelper::get((int) $id)->getName('', false), (array) $db->loadColumn());
+            $names = array_map(static fn ($id): string => KunenaUserHelper::get((int) $id)->getName('', false), (array) $db->loadColumn());
 
             foreach (KunenaUserName::orderSuggestions($names, $user) as $name) {
                 $row[] = (object) ['name' => $name];

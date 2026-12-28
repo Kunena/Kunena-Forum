@@ -76,7 +76,7 @@ class KunenaSecurityAudit
         $checks[] = ['types', $listed ? KunenaUpdateCheck::WARNING : KunenaUpdateCheck::OK, implode(', ', $listed), array_values($listed), 'kunena'];
 
         // The .htaccess of the upload folders: on Apache it keeps a script which got there from running.
-        $missing = array_keys(array_filter((array) ($env['protected'] ?? []), static fn ($has) => !$has));
+        $missing = array_keys(array_filter((array) ($env['protected'] ?? []), static fn ($has): bool => !$has));
 
         if (!$missing) {
             $checks[] = ['folders', KunenaUpdateCheck::OK, '', [], ''];
@@ -95,7 +95,7 @@ class KunenaSecurityAudit
         }
 
         // Uploads for everybody: with guest posting, anybody stores files on the site.
-        $everybody = array_values(array_filter(['imageUpload', 'fileUpload'], static fn ($s) => ($config[$s] ?? '') === 'everybody'));
+        $everybody = array_values(array_filter(['imageUpload', 'fileUpload'], static fn (string $s): bool => ($config[$s] ?? '') === 'everybody'));
         $checks[]  = ['uploads', $everybody && $guests ? KunenaUpdateCheck::WARNING : KunenaUpdateCheck::OK, implode(', ', $everybody), $everybody, 'kunena'];
 
         // The type of a file is read from its content too: without it a script can be uploaded with the name of a picture.
@@ -123,11 +123,11 @@ class KunenaSecurityAudit
         } else {
             // The details: "modified:path" and "missing:path", the page names them.
             $changed = array_merge(
-                array_map(static fn ($p) => 'modified:' . $p, (array) ($integrity['modified'] ?? [])),
-                array_map(static fn ($p) => 'missing:' . $p, (array) ($integrity['missing'] ?? []))
+                array_map(static fn ($p): string => 'modified:' . $p, (array) ($integrity['modified'] ?? [])),
+                array_map(static fn ($p): string => 'missing:' . $p, (array) ($integrity['missing'] ?? []))
             );
             // The value: the number of the files which differ, or the algorithms which were checked ("SHA-256, SHA-512").
-            $algorithms = implode(', ', array_map(static fn ($a) => strtoupper(substr($a, 0, 3)) . '-' . substr($a, 3), (array) ($integrity['algorithms'] ?? ['sha256'])));
+            $algorithms = implode(', ', array_map(static fn ($a): string => strtoupper(substr($a, 0, 3)) . '-' . substr($a, 3), (array) ($integrity['algorithms'] ?? ['sha256'])));
             $checks[]   = ['integrity', $changed ? KunenaUpdateCheck::WARNING : KunenaUpdateCheck::OK, $changed ? (string) \count($changed) : $algorithms, $changed, ''];
         }
 

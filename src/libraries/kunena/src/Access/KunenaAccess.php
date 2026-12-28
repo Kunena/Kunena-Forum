@@ -464,7 +464,7 @@ document.addEventListener('DOMContentLoaded', function () {
             if (!isset($byLanguage[$key])) {
                 $byLanguage[$key] = array_filter(
                     $read[$user->userid],
-                    static fn ($categoryId) => KunenaMultilanguage::isVisible(KunenaCategoryHelper::get((int) $categoryId)->language)
+                    static fn ($categoryId): bool => KunenaMultilanguage::isVisible(KunenaCategoryHelper::get((int) $categoryId)->language)
                 );
             }
 
@@ -543,7 +543,7 @@ document.addEventListener('DOMContentLoaded', function () {
      */
     public function filterSeeDeleted(array $categories, $user): array
     {
-        return array_filter($categories, fn ($category) => \in_array(2, (array) $this->getAllowedHold($user, (int) $category->id, false), true));
+        return array_filter($categories, fn ($category): bool => \in_array(2, (array) $this->getAllowedHold($user, (int) $category->id, false), true));
     }
 
     /**

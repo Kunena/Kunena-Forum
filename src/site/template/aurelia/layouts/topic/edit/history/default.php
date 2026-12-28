@@ -70,7 +70,7 @@ use Kunena\Forum\Libraries\Icons\KunenaIcons;
                     $hasVisibleAttachments = false;
 
                     // Filter out private attachments
-                    $visibleAttachments = array_filter($attachments, function ($attachment) {
+                    $visibleAttachments = array_filter($attachments, function ($attachment): bool {
                         return $attachment->protected != 32; // Exclude private attachments
                     });
 

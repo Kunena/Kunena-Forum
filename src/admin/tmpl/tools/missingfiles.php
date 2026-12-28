@@ -21,7 +21,7 @@ use Kunena\Forum\Libraries\Tools\KunenaMissingAttachments;
 use Kunena\Forum\Libraries\Version\KunenaVersion;
 
 $items = $this->tool['items'];
-$link  = static fn (array $row) => Route::link('site', 'index.php?option=com_kunena&view=topic&catid=' . (int) $row['catid'] . '&id=' . (int) $row['thread'] . '&mesid=' . (int) $row['mesid'], false) . '#' . (int) $row['mesid'];
+$link  = static fn (array $row): string => Route::link('site', 'index.php?option=com_kunena&view=topic&catid=' . (int) $row['catid'] . '&id=' . (int) $row['thread'] . '&mesid=' . (int) $row['mesid'], false) . '#' . (int) $row['mesid'];
 ?>
 
 <div id="kunena" class="kd">

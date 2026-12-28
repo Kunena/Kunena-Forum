@@ -80,7 +80,7 @@ abstract class KunenaModuleContent
             }
         }
 
-        uksort($starts, static fn ($a, $b) => \strlen($b) <=> \strlen($a));
+        uksort($starts, static fn ($a, $b): int => \strlen($b) <=> \strlen($a));
 
         foreach ($starts as $list) {
             $targets = array_merge($targets, array_reverse($list));

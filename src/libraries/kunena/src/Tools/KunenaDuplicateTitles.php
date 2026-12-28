@@ -82,14 +82,14 @@ class KunenaDuplicateTitles
             }
         }
 
-        $groups = array_values(array_filter($groups, static fn ($group) => \count($group) > 1));
+        $groups = array_values(array_filter($groups, static fn ($group): bool => \count($group) > 1));
 
         foreach ($groups as &$group) {
-            usort($group, static fn ($a, $b) => [(int) $a['first_post_time'], (int) $a['id']] <=> [(int) $b['first_post_time'], (int) $b['id']]);
+            usort($group, static fn (array $a, array $b): int => [(int) $a['first_post_time'], (int) $a['id']] <=> [(int) $b['first_post_time'], (int) $b['id']]);
         }
 
         unset($group);
-        usort($groups, static fn ($a, $b) => [\count($b), (int) end($b)['first_post_time']] <=> [\count($a), (int) end($a)['first_post_time']]);
+        usort($groups, static fn ($a, $b): int => [\count($b), (int) end($b)['first_post_time']] <=> [\count($a), (int) end($a)['first_post_time']]);
 
         return $groups;
     }
@@ -115,7 +115,7 @@ class KunenaDuplicateTitles
         $rows   = (array) $db->setQuery($query, 0, self::LIMIT)->loadAssocList();
         $groups = self::groups($rows);
         $names  = [];
-        $ids    = array_values(array_unique(array_map(static fn ($group) => (int) $group[0]['category_id'], $groups)));
+        $ids    = array_values(array_unique(array_map(static fn (array $group): int => (int) $group[0]['category_id'], $groups)));
 
         if ($ids) {
             $query = $db->createQuery()->select($db->quoteName(['id', 'name']))->from($db->quoteName('#__kunena_categories'))->whereIn($db->quoteName('id'), $ids);

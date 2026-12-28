@@ -22,7 +22,7 @@ use Kunena\Forum\Libraries\Version\KunenaVersion;
 $changed = $this->tool['changed'];
 $preview = $this->tool['preview'];
 $action  = KunenaRoute::_('administrator/index.php?option=com_kunena&view=tools');
-$show    = static fn ($value) => mb_strimwidth(KunenaSettingsSnapshot::normal($value), 0, 120, '…');
+$show    = static fn ($value): string => mb_strimwidth(KunenaSettingsSnapshot::normal($value), 0, 120, '…');
 ?>
 
 <div id="kunena" class="kd">

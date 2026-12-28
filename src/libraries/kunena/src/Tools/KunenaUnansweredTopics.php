@@ -64,7 +64,7 @@ class KunenaUnansweredTopics
             $oldest = $oldest && $first ? min($oldest, $first) : max($oldest, $first);
         }
 
-        usort($categories, static fn ($a, $b) => [$b['count'], $a['oldest']] <=> [$a['count'], $b['oldest']]);
+        usort($categories, static fn (array $a, array $b): int => [$b['count'], $a['oldest']] <=> [$a['count'], $b['oldest']]);
 
         return ['total' => $total, 'oldest' => $oldest, 'categories' => $categories];
     }

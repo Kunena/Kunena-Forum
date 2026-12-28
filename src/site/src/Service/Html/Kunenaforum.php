@@ -234,7 +234,7 @@ class Kunenaforum
     {
         $options = (array) self::categorylist('catid', 0, [], ['sections' => 1, 'catid' => 0, 'preselect' => false, 'return_options' => 1]);
 
-        return array_map(static fn ($option) => [(string) $option->value, html_entity_decode((string) $option->text, ENT_QUOTES, 'UTF-8'), !empty($option->disable)], $options);
+        return array_map(static fn ($option): array => [(string) $option->value, html_entity_decode((string) $option->text, ENT_QUOTES, 'UTF-8'), !empty($option->disable)], $options);
     }
 
     /**

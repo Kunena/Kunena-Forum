@@ -23,7 +23,7 @@ use Kunena\Forum\Libraries\Version\KunenaVersion;
 $items = $this->tool['items'];
 
 // Only a ban of a user who still moderates or subscribes can be cleaned.
-$cleanable = array_filter($items, static fn ($item) => array_intersect($item['problems'], ['moderator', 'subscribed']));
+$cleanable = array_filter($items, static fn (array $item): array => array_intersect($item['problems'], ['moderator', 'subscribed']));
 ?>
 
 <div id="kunena" class="kd">

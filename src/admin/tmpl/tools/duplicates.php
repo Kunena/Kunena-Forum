@@ -21,9 +21,9 @@ use Kunena\Forum\Libraries\Tools\KunenaDuplicatePosts;
 use Kunena\Forum\Libraries\Version\KunenaVersion;
 
 $groups = $this->tool['groups'];
-$copies = array_sum(array_map(static fn ($group) => \count($group) - 1, $groups));
-$link   = static fn (array $m) => Route::link('site', 'index.php?option=com_kunena&view=topic&catid=' . (int) $m['catid'] . '&id=' . (int) $m['thread'] . '&mesid=' . (int) $m['id'], false) . '#' . (int) $m['id'];
-$plain  = static fn (string $text) => mb_substr(trim(preg_replace('/\s+/u', ' ', preg_replace('/\[[^\]]{1,40}\]/u', '', $text) ?? $text) ?? $text), 0, 220);
+$copies = array_sum(array_map(static fn ($group): int => \count($group) - 1, $groups));
+$link   = static fn (array $m): string => Route::link('site', 'index.php?option=com_kunena&view=topic&catid=' . (int) $m['catid'] . '&id=' . (int) $m['thread'] . '&mesid=' . (int) $m['id'], false) . '#' . (int) $m['id'];
+$plain  = static fn (string $text): string => mb_substr(trim(preg_replace('/\s+/u', ' ', preg_replace('/\[[^\]]{1,40}\]/u', '', $text) ?? $text) ?? $text), 0, 220);
 ?>
 
 <div id="kunena" class="kd">

@@ -22,7 +22,7 @@ use Kunena\Forum\Libraries\Version\KunenaVersion;
 
 $items    = $this->tool['items'];
 $maxPosts = $this->tool['maxPosts'];
-$short    = static fn (string $text) => mb_strimwidth(trim((string) preg_replace('/\s+/u', ' ', $text)), 0, 160, '…');
+$short    = static fn (string $text): string => mb_strimwidth(trim((string) preg_replace('/\s+/u', ' ', $text)), 0, 160, '…');
 ?>
 
 <div id="kunena" class="kd">

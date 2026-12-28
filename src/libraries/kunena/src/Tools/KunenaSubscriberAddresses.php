@@ -185,7 +185,7 @@ class KunenaSubscriberAddresses
                     return null;
                 }
 
-                $domains[$domain] = self::hasMail(static fn (int $type) => @dns_get_record($domain, $type));
+                $domains[$domain] = self::hasMail(static fn (int $type): array|false => @dns_get_record($domain, $type));
             }
 
             return $domains[$domain];

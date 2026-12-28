@@ -315,7 +315,7 @@ class KunenaUserSocials
     {
         $rows = ComponentHelper::getParams('com_kunena')->get('socials', []);
 
-        return \is_object($rows) || \is_array($rows) ? array_values(array_map(static fn ($row) => (array) $row, (array) $rows)) : [];
+        return \is_object($rows) || \is_array($rows) ? array_values(array_map(static fn ($row): array => (array) $row, (array) $rows)) : [];
     }
 
     /**

@@ -79,7 +79,7 @@ class KunenaSettingsSnapshot
         // The choices of a list with several choices (latestCategory, rssIncludedCategories...): their default is "0", the value
         // ["0"] was "changed" in every export.
         if (self::isList($value)) {
-            return implode(',', array_map(static fn ($item) => trim((string) $item), $value));
+            return implode(',', array_map(static fn ($item): string => trim((string) $item), $value));
         }
 
         if (\is_array($value) || \is_object($value)) {
@@ -133,7 +133,7 @@ class KunenaSettingsSnapshot
      */
     public static function export(array $settings, string $version, string $date): string
     {
-        $settings = array_filter($settings, static fn ($name) => !self::isPrivate((string) $name), ARRAY_FILTER_USE_KEY);
+        $settings = array_filter($settings, static fn ($name): bool => !self::isPrivate((string) $name), ARRAY_FILTER_USE_KEY);
         ksort($settings);
 
         return (string) json_encode(['kunena' => $version, 'date' => $date, 'settings' => $settings], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
@@ -162,7 +162,7 @@ class KunenaSettingsSnapshot
 
         // Plain values, and the lists of plain values of the settings with several choices (an export has them: they were dropped
         // without a word, neither changed nor "ignored").
-        return array_filter($data['settings'], static fn ($value) => \is_scalar($value) || $value === null || self::isList($value));
+        return array_filter($data['settings'], static fn ($value): bool => \is_scalar($value) || $value === null || self::isList($value));
     }
 
     /**
@@ -317,7 +317,7 @@ class KunenaSettingsSnapshot
     {
         $changed = self::changed(self::currentOnSite(), self::defaultsOnSite());
 
-        return self::export(array_map(static fn ($c) => $c['value'], $changed), (string) KunenaForum::version(), gmdate('Y-m-d H:i:s'));
+        return self::export(array_map(static fn (array $c) => $c['value'], $changed), (string) KunenaForum::version(), gmdate('Y-m-d H:i:s'));
     }
 
     /**

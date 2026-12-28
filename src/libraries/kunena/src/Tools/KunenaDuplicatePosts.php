@@ -109,11 +109,11 @@ class KunenaDuplicatePosts
             }
 
             // A published one before one which waits for approval: the public message went to the trash, and the hidden one was kept.
-            usort($group, static fn ($a, $b) => [(int) !empty($a['hold']), (int) $a['time'], (int) $a['id']] <=> [(int) !empty($b['hold']), (int) $b['time'], (int) $b['id']]);
+            usort($group, static fn ($a, $b): int => [(int) !empty($a['hold']), (int) $a['time'], (int) $a['id']] <=> [(int) !empty($b['hold']), (int) $b['time'], (int) $b['id']]);
             $groups[] = $group;
         }
 
-        usort($groups, static fn ($a, $b) => [\count($b), (int) end($b)['time']] <=> [\count($a), (int) end($a)['time']]);
+        usort($groups, static fn ($a, $b): int => [\count($b), (int) end($b)['time']] <=> [\count($a), (int) end($a)['time']]);
 
         return $groups;
     }

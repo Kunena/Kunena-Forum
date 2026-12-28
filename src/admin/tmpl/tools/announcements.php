@@ -21,7 +21,7 @@ use Kunena\Forum\Libraries\Tools\KunenaAnnouncementsReview;
 use Kunena\Forum\Libraries\Version\KunenaVersion;
 
 $items   = $this->tool['items'];
-$shown   = array_filter($items, static fn ($item) => \in_array($item['state'], ['expired', 'old'], true));
+$shown   = array_filter($items, static fn (array $item): bool => \in_array($item['state'], ['expired', 'old'], true));
 $date    = static fn (int $time) => $time ? HTMLHelper::_('date', $time, Text::_('DATE_FORMAT_LC4')) : '—';
 $listing = Route::link('site', 'index.php?option=com_kunena&view=announcement&layout=listing', false);
 ?>
@@ -78,7 +78,7 @@ $listing = Route::link('site', 'index.php?option=com_kunena&view=announcement&la
                 </table>
             </div>
 
-            <?php if ($this->canAdmin && array_filter($items, static fn ($item) => $item['state'] !== 'unpublished')) : ?>
+            <?php if ($this->canAdmin && array_filter($items, static fn (array $item): bool => $item['state'] !== 'unpublished')) : ?>
                 <div class="kd-form__actions">
                     <button type="submit" class="kd-btn kd-btn--danger" data-kd-confirm>
                         <span class="fa-solid fa-eye-slash" aria-hidden="true"></span>

@@ -79,7 +79,7 @@ class KunenaCategoryTransfer
     public static function branch(array $rows, int $root): array
     {
         if ($root === 0) {
-            return array_map(static fn ($row) => (int) $row['id'], $rows);
+            return array_map(static fn (array $row): int => (int) $row['id'], $rows);
         }
 
         $children = [];
@@ -102,7 +102,7 @@ class KunenaCategoryTransfer
             $todo     = array_merge($todo, $children[$id] ?? []);
         }
 
-        return array_values(array_intersect(array_values($ids), array_map(static fn ($row) => (int) $row['id'], $rows)));
+        return array_values(array_intersect(array_values($ids), array_map(static fn (array $row): int => (int) $row['id'], $rows)));
     }
 
     /**
@@ -141,7 +141,7 @@ class KunenaCategoryTransfer
             $parent = array_shift($todo);
             $ids    = $children[$parent] ?? [];
 
-            usort($ids, static fn ($a, $b) => [(int) ($byId[$a]['ordering'] ?? 0), $a] <=> [(int) ($byId[$b]['ordering'] ?? 0), $b]);
+            usort($ids, static fn ($a, $b): int => [(int) ($byId[$a]['ordering'] ?? 0), $a] <=> [(int) ($byId[$b]['ordering'] ?? 0), $b]);
 
             foreach ($ids as $id) {
                 if (!isset($sorted[$id])) {

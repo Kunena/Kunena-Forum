@@ -42,6 +42,27 @@
       > tr > td {
         display: block;
       }
+
+      /* The box "check all" of a moderator stays, at the end of a row of its own: he ticked every topic one by one. */
+      > tr:first-child > th:has(.kcheckall) {
+        display: block;
+        width: auto;
+        padding: 0.5rem 1rem;
+        /* Important: the cell has the class center. */
+        text-align: end !important;
+      }
+    }
+
+    /* The foot (the actions of a moderator) too: as a row of a table, with its empty cells, it was wider than the list, which moved
+       sideways then. */
+    > tfoot,
+    > tfoot > tr,
+    > tfoot > tr > td {
+      display: block;
+    }
+
+    > tfoot > tr > td:empty {
+      display: none;
     }
 
     > tbody {

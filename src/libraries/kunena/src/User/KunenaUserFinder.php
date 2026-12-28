@@ -137,11 +137,11 @@ class KunenaUserFinder extends KunenaFinder
     {
         $name = $register ? 'registerDate' : 'lastvisitDate';
 
-        if ($starting && $ending) {
+        if ($starting instanceof Date && $ending instanceof Date) {
             $this->query->where($this->db->quoteName('a.' . $name) . ' BETWEEN ' . $this->db->quote($starting->toSql()) . ' AND ' . $this->db->quote($ending->toSql()));
-        } elseif ($starting) {
+        } elseif ($starting instanceof Date) {
             $this->query->where($this->db->quoteName('a.' . $name) . ' > ' . $this->db->quote($starting->toSql()));
-        } elseif ($ending) {
+        } elseif ($ending instanceof Date) {
             $this->query->where($this->db->quoteName('a.' . $name) . ' <= ' . $this->db->quote($ending->toSql()));
         }
 

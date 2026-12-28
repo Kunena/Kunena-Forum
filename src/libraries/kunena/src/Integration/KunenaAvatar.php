@@ -90,7 +90,7 @@ class KunenaAvatar
      */
     public static function getInstance(): self
     {
-        if (\null === self::$instance) {
+        if (!self::$instance instanceof self) {
             PluginHelper::importPlugin('kunena');
 
             $avatarEvent = new KunenaGetAvatarEvent('onKunenaGetAvatar');

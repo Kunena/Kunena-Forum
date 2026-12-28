@@ -16,6 +16,7 @@ namespace Kunena\Forum\Libraries\Tools;
 \defined('_JEXEC') or die();
 
 use Joomla\CMS\Factory;
+use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
@@ -253,7 +254,7 @@ class KunenaTopicManager
             $category = $target > 0 ? KunenaCategoryHelper::get($target) : null;
 
             // A section holds no topic.
-            if (!$category || !$category->exists() || $category->isSection()) {
+            if (!$category instanceof KunenaCategory || !$category->exists() || $category->isSection()) {
                 $result['failed'] = \count($ids);
 
                 return $result;

@@ -855,7 +855,7 @@ class InboxHelper
 
             // The subject and the link only while the user may read the message (the topic can be deleted, moved into a
             // closed category, or the access of the user can change after the notification).
-            if ($message && $message->exists() && $message->isAuthorised('read', KunenaUserHelper::get($userid))) {
+            if ($message instanceof KunenaMessage && $message->exists() && $message->isAuthorised('read', KunenaUserHelper::get($userid))) {
                 // The address as text (the JSON of the list; the script escapes it): as HTML it had &amp; for each &, and without
                 // the SEF addresses the link opened the wrong page.
                 $url  = (string) $message->getPermaUrl(null, false);

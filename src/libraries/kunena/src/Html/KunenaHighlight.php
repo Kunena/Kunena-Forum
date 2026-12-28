@@ -16,6 +16,7 @@ namespace Kunena\Forum\Libraries\Html;
 \defined('_JEXEC') or die();
 
 use DOMDocument;
+use DOMElement;
 use DOMText;
 use DOMXPath;
 
@@ -64,7 +65,7 @@ class KunenaHighlight
 
         $root = $loaded ? $document->getElementById('kunena-highlight') : null;
 
-        if (!$root) {
+        if (!$root instanceof DOMElement) {
             return $html;
         }
 

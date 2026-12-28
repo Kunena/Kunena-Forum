@@ -62,7 +62,7 @@ class KunenaUserWarningsTest extends IntegrationTestCase implements DBTestInterf
 
     protected function tearDown(): void
     {
-        if ($this->savedContainer !== null) {
+        if ($this->savedContainer instanceof Container) {
             Factory::$container = $this->savedContainer;
         }
 

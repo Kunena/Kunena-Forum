@@ -19,6 +19,7 @@ use Exception;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\Utilities\ArrayHelper;
+use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
@@ -208,7 +209,7 @@ class Kunenaforum
         $options  = [HTMLHelper::_('select.option', '0', Text::_('COM_KUNENA_FORUM_TOP'))];
         $category = $selected ? KunenaCategoryHelper::get($selected) : null;
 
-        if ($category && $category->exists() && $category->isAuthorised('read')) {
+        if ($category instanceof KunenaCategory && $category->exists() && $category->isAuthorised('read')) {
             $options[] = HTMLHelper::_('select.option', $category->id, $category->name);
         } else {
             $selected = 0;

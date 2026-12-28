@@ -1790,7 +1790,7 @@ class KunenaUser
      */
     public function isAdmin(?KunenaCategory $category = null): bool
     {
-        return KunenaAccess::getInstance()->isAdmin($this, $category && $category->exists() ? $category->id : null);
+        return KunenaAccess::getInstance()->isAdmin($this, $category instanceof KunenaCategory && $category->exists() ? $category->id : null);
     }
 
     /**
@@ -1860,7 +1860,7 @@ class KunenaUser
      */
     public function isModerator(?KunenaCategory $category = null): bool
     {
-        return KunenaAccess::getInstance()->isModerator($this, $category && $category->exists() ? $category->id : null);
+        return KunenaAccess::getInstance()->isModerator($this, $category instanceof KunenaCategory && $category->exists() ? $category->id : null);
     }
 
     /**
@@ -2440,7 +2440,7 @@ class KunenaUser
         }
 
         // Throw or return the exception.
-        if ($throw && $exception) {
+        if ($throw && $exception instanceof KunenaExceptionAuthorise) {
             throw $exception;
         }
 

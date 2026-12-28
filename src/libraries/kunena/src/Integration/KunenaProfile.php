@@ -69,7 +69,7 @@ class KunenaProfile
      */
     public static function getInstance(): self
     {
-        if (\null === self::$instance) {
+        if (!self::$instance instanceof self) {
             PluginHelper::importPlugin('kunena');
 
             $profileEvent = new KunenaGetProfileEvent('onKunenaGetProfile');

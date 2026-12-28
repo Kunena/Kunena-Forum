@@ -70,7 +70,7 @@ class KunenaUserGroupTitlesTest extends IntegrationTestCase implements DBTestInt
 
     protected function tearDown(): void
     {
-        if ($this->savedContainer !== null) {
+        if ($this->savedContainer instanceof Container) {
             Factory::$container = $this->savedContainer;
             Access::clearStatics();
         }

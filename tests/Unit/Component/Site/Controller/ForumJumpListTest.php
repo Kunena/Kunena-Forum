@@ -51,7 +51,7 @@ class ForumJumpListTest extends UnitTestCase
 
         $this->assertStringContainsString("self::categorylist('catid', 0, [], ['sections' => 1, 'catid' => 0, 'preselect' => false, 'return_options' => 1])", $source);
         // The list of the page: "Forum top", the chosen category when the user may read it, and the address of the options.
-        $this->assertStringContainsString("\$category && \$category->exists() && \$category->isAuthorised('read')", $source);
+        $this->assertStringContainsString("\$category instanceof KunenaCategory && \$category->exists() && \$category->isAuthorised('read')", $source);
         $this->assertStringContainsString("task=jumpoptions&format=json", $source);
     }
 

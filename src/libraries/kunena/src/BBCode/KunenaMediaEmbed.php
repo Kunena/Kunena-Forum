@@ -211,7 +211,7 @@ abstract class KunenaMediaEmbed
             return null;
         }
 
-        if (self::$blueskyResolver) {
+        if (self::$blueskyResolver instanceof Closure) {
             return self::$blueskyLookups++ < self::MAX_BLUESKY_LOOKUPS ? (self::$blueskyResolver)($handle) : null;
         }
 

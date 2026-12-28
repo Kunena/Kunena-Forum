@@ -129,7 +129,7 @@ class PluginsController extends AdminController
      */
     public static function mayManagePlugins(?User $user): bool
     {
-        return $user !== null && (bool) $user->authorise('core.manage', 'com_plugins');
+        return $user instanceof User && (bool) $user->authorise('core.manage', 'com_plugins');
     }
 
     /**

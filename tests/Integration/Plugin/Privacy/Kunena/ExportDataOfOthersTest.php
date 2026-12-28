@@ -79,7 +79,7 @@ class ExportDataOfOthersTest extends IntegrationTestCase implements DBTestInterf
 
     protected function tearDown(): void
     {
-        if ($this->savedContainer !== null) {
+        if ($this->savedContainer instanceof Container) {
             foreach (['#__kunena_inbox', '#__kunena_inbox_attachments', '#__kunena_inbox_blocks'] as $table) {
                 $this->getDBDriver()->setQuery('DROP TABLE IF EXISTS ' . $table)->execute();
             }

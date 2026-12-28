@@ -106,7 +106,7 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
      */
     public function prepare(): void
     {
-        if ($this->prepared !== null || $this->prepareError !== null) {
+        if ($this->prepared !== null || $this->prepareError instanceof Throwable) {
             return;
         }
 
@@ -139,7 +139,7 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
      */
     protected function runBefore(): bool
     {
-        if ($this->prepareError !== null) {
+        if ($this->prepareError instanceof Throwable) {
             throw $this->prepareError;
         }
 

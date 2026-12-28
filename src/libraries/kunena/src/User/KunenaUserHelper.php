@@ -391,7 +391,7 @@ abstract class KunenaUserHelper
             $me = self::getMyself();
 
             // The current user is on the forum right now, even when their session row is older than the limit.
-            if ($me && $me->userid > 0 && !isset(self::$_online[$me->userid])) {
+            if ($me instanceof KunenaUser && $me->userid > 0 && !isset(self::$_online[$me->userid])) {
                 self::$_online = [$me->userid => (object) ['userid' => $me->userid, 'time' => Factory::getDate()->toUnix()]] + self::$_online;
             }
         }
@@ -424,7 +424,7 @@ abstract class KunenaUserHelper
         $online = false;
         $me     = self::getMyself();
 
-        if (\intval($user->userid) > 0 && $me && $user->userid == $me->userid) {
+        if (\intval($user->userid) > 0 && $me instanceof KunenaUser && $user->userid == $me->userid) {
             return (int) $user->status;
         }
 

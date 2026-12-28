@@ -25,6 +25,7 @@ use Joomla\Utilities\ArrayHelper;
 use Kunena\Forum\Administrator\Model\CategoriesModel;
 use Kunena\Forum\Libraries\Controller\KunenaController;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
+use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\Tables\TableKunenaCategories;
@@ -827,7 +828,7 @@ class CategoriesController extends KunenaController
                 // A category cannot become a child of itself or of one of its own descendants.
                 $isLoop = false;
 
-                for ($ancestor = $target, $guard = 0; $ancestor && $ancestor->id && $guard < 100; $ancestor = $ancestor->getParent(), $guard++) {
+                for ($ancestor = $target, $guard = 0; $ancestor instanceof KunenaCategory && $ancestor->id && $guard < 100; $ancestor = $ancestor->getParent(), $guard++) {
                     if ($ancestor->id == $cat) {
                         $isLoop = true;
                         break;

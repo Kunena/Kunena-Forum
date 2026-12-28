@@ -66,7 +66,7 @@ class KunenaMessageReactionsTest extends IntegrationTestCase implements DBTestIn
 
     protected function tearDown(): void
     {
-        if ($this->savedContainer !== null) {
+        if ($this->savedContainer instanceof Container) {
             Factory::$container = $this->savedContainer;
         }
 

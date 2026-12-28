@@ -402,9 +402,9 @@ class KunenaMailPreview
             return 'COM_KUNENA_TOOLS_MAILS_ERROR_TEMPLATE';
         }
 
-        // Without the HTML of Joomla, the HTML body is kept as it was.
+        // Without the HTML of Joomla, the HTML body is kept as it was: the one of Kunena when the language has no row yet.
         if (!self::htmlOnSite()) {
-            $htmlbody = (string) ($rows[$language]['htmlbody'] ?? '');
+            $htmlbody = (string) (self::editableOnSite($id, $language)['htmlbody'] ?? '');
         }
 
         $db  = Factory::getContainer()->get('DatabaseDriver');

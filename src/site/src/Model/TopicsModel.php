@@ -31,6 +31,7 @@ use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Model\KunenaModel;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
+use Kunena\Forum\Libraries\User\KunenaUserIgnore;
 
 /**
  * Topics Model for Kunena
@@ -117,6 +118,12 @@ class TopicsModel extends KunenaModel
         $params['reverse']                  = !$this->getState('list.categories.in');
         $params['starttime']                = $time;
         $params['user']                     = $this->getState('user');
+
+        // The posts of all the users: not those of the users whom the visitor ignores, as the page of the recent posts.
+        if (!$params['user'] && !\in_array($params['mode'], ['unapproved', 'deleted'], true)) {
+            $params['where'] = $this->withoutIgnored('m.userid');
+        }
+
         // Only the deleted posts which the user sees in their topics ("Show deleted messages"), as the page of the list.
         $params['seeDeleted']               = true;
         list($this->total, $this->messages) = KunenaMessageHelper::getLatestMessages($this->getState('list.categories'), $start, $limit, $params);
@@ -148,6 +155,23 @@ class TopicsModel extends KunenaModel
         }
 
         $this->_common($userlist, $postlist);
+    }
+
+    /**
+     * The condition which leaves out the users whom the visitor ignores.
+     *
+     * @param   string  $column  The column with the id of the author.
+     *
+     * @return  string  Empty when he ignores nobody.
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    private function withoutIgnored(string $column): string
+    {
+        $ignored = array_filter(array_map('intval', KunenaUserIgnore::getIgnored((int) $this->me->userid)));
+
+        return $ignored ? Factory::getContainer()->get('DatabaseDriver')->quoteName($column) . ' NOT IN (' . implode(',', $ignored) . ')' : '';
     }
 
     /**
@@ -388,6 +412,11 @@ class TopicsModel extends KunenaModel
             case 'replies':
             default:
                 break;
+        }
+
+        // Not the topics of the users whom the visitor ignores, as the pages of the lists: a module showed them, with their text.
+        if ($hold === 0 && ($others = $this->withoutIgnored('tt.first_post_userid')) !== '') {
+            $where .= ' AND ' . $others;
         }
 
         $params = [

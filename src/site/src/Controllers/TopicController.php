@@ -703,7 +703,7 @@ class TopicController extends KunenaController
 
         // A poll is created, never changed here: the poll of the topic is edited with the first post (poll.edit). A reply which sent
         // the fields of a poll wrote them over the poll of the topic and its votes, with the right to create a poll only.
-        $pollAllowed = !empty($poll_options) && !empty($poll_title) && !(int) $topic->poll_id;
+        $pollAllowed = !empty($poll_options) && trim((string) $poll_title) !== '' && !(int) $topic->poll_id;
 
         if ($pollAllowed) {
             try {
@@ -1236,7 +1236,8 @@ class TopicController extends KunenaController
             $poll_options = array_filter((array) $fields['poll_options'], static fn ($option) => trim((string) $option) !== '');
             $poll         = $topic->getPoll();
 
-            if (!empty($poll_options) && !empty($poll_title)) {
+            // Not empty(): the title "0" deleted the poll with its votes.
+            if (!empty($poll_options) && trim((string) $poll_title) !== '') {
                 $poll->title = $poll_title;
 
                 if ($fields['poll_time_to_live'] === '') {
@@ -1273,8 +1274,8 @@ class TopicController extends KunenaController
                         $this->app->enqueueMessage($e->getMessage(), 'error');
                     }
                 }
-            } elseif ($poll->exists()) {
-                // Delete poll
+            } elseif ($poll->exists() && (!$poll_options || (string) $poll_title === '')) {
+                // Delete poll. Not for a title of spaces with its options: the poll stays as it was.
                 try {
                     isset($pollRefusal['poll.edit']) && throw $pollRefusal['poll.edit'];
                     isset($pollRefusal['poll.delete']) && throw $pollRefusal['poll.delete'];

@@ -128,4 +128,24 @@ class TopicControllerPollOfReviewTest extends ControllerTestCase
         $this->getDBDriver()->setQuery('UPDATE #__kunena_messages SET hold = 0')->execute();
         $this->assertTrue($sees(43), 'The post is approved.');
     }
+
+    /**
+     * A poll with the title "0" was not made, and a poll which got it was deleted with its votes.
+     */
+    public function testATitleZeroIsATitle(): void
+    {
+        $this->assertSame(['0'], $this->edit('review = 0', ['poll_title' => '0']), json_encode($this->messages));
+    }
+    /**
+     * A title of spaces with the options of the poll deleted the poll with its votes; without options it is the button "Remove poll".
+     */
+    public function testATitleOfSpacesKeepsThePoll(): void
+    {
+        $this->assertSame(['Which?'], $this->edit('review = 0', []), json_encode($this->messages));
+        $this->runTask('edit', self::AUTHOR, ['mesid' => 1, 'subject' => 'Topic', 'message' => 'Changed text', 'poll_title' => '   ', 'polloptionsID' => ['new1' => 'One', 'new2' => 'Two']], 'post', 'site');
+        $this->assertCount(1, $this->fetchAll('SELECT id FROM #__kunena_polls'), json_encode($this->messages));
+
+        $this->runTask('edit', self::AUTHOR, ['mesid' => 1, 'subject' => 'Topic', 'message' => 'Changed text', 'poll_title' => ''], 'post', 'site');
+        $this->assertSame([], $this->fetchAll('SELECT id FROM #__kunena_polls'), json_encode($this->messages));
+    }
 }

@@ -54,6 +54,9 @@ Text::script('COM_KUNENA_EDITOR_LINK_TARGET_NEW');
 // The texts of the editor and of its dialogs (media/kunena/core/js/ckeditor5).
 foreach (
     [
+    'JOK',
+    'JCANCEL',
+    'JCLOSE',
     'COM_KUNENA_EDITOR_CONFIDENTIAL',
     'COM_KUNENA_EDITOR_DIALOG_POLLS_PROPERTIES',
     'COM_KUNENA_EDITOR_EBAY',

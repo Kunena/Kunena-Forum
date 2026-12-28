@@ -594,3 +594,29 @@ test('an address stays as it was pasted: the forum makes the link, the player or
 	assert.ok(names.includes('LinkEditing') && names.includes('LinkUI'), 'the button of the link');
 	assert.ok(!names.includes('Link') && !names.includes('AutoLink'), 'Link has AutoLink, which writes [url] around the address');
 });
+
+test('a second click while a dialog fades away writes nothing twice', async () => {
+	const page = await start('', { options: { 'com_kunena.ckeditor_emoticons': { ':)': 'smile.png' }, 'com_kunena.ckeditor_smiley_path': '/e/' } });
+
+	Modal.fade = true;
+	page.editor.button('emoticons').fire('execute');
+
+	const smile = page.find('.kunena-emoticons button');
+
+	smile.click();
+	smile.click();
+	assert.equal(page.editor.getData().trim(), ':)');
+	Modal.getInstance(page.find('.modal')).hidden();
+
+	page.editor.text = '';
+	page.editor.button('video').fire('execute');
+	page.dialog.field('Address of the video').value = 'https://example.org/v';
+
+	const ok = page.find('.modal-footer .btn-primary');
+
+	ok.click();
+	ok.click();
+	Modal.fade = false;
+	Modal.getInstance(page.find('.modal')).hidden();
+	assert.equal(page.editor.getData(), '[video]https://example.org/v[/video]');
+});

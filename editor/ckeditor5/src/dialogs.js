@@ -40,7 +40,7 @@ function element(tag, attributes = {}, children = []) {
  * A Bootstrap modal with a body and the buttons OK and Cancel; onOk() returns false to keep it open.
  */
 function openModal({ title, body, onOk, onCancel, okLabel }) {
-	const ok = element('button', { type: 'button', class: 'btn btn-primary', text: okLabel ?? text('JAPPLY', 'OK') });
+	const ok = element('button', { type: 'button', class: 'btn btn-primary', text: okLabel ?? text('JOK', 'OK') });
 	const cancel = element('button', { type: 'button', class: 'btn btn-secondary', 'data-bs-dismiss': 'modal', text: text('JCANCEL', 'Cancel') });
 	const titleId = 'kunena-editor-dialog-title';
 	const modal = element('div', { class: 'modal fade kunena-editor-dialog', tabindex: '-1', 'aria-labelledby': titleId, 'aria-hidden': 'true' }, [
@@ -63,7 +63,8 @@ function openModal({ title, body, onOk, onCancel, okLabel }) {
 	let accepted = false;
 
 	ok.addEventListener('click', () => {
-		if (onOk && onOk() !== false) {
+		// Once: a second click while the dialog fades away wrote the video or the map twice.
+		if (!accepted && onOk && onOk() !== false) {
 			accepted = true;
 			instance.hide();
 		}
@@ -279,6 +280,7 @@ function openVideoDialog(insert) {
 function openEmoticonsDialog(insert, emoticons, path) {
 	const grid = element('div', { class: 'd-flex flex-wrap gap-1 kunena-emoticons' });
 	let modal = null;
+	let chosen = false;
 
 	for (const [code, file] of Object.entries(emoticons)) {
 		const button = element('button', { type: 'button', class: 'btn btn-light p-1', title: code, 'aria-label': code }, [
@@ -286,6 +288,12 @@ function openEmoticonsDialog(insert, emoticons, path) {
 		]);
 
 		button.addEventListener('click', () => {
+			// A second click while the dialog fades away.
+			if (chosen) {
+				return;
+			}
+
+			chosen = true;
 			insert(code + ' ');
 			window.bootstrap.Modal.getInstance(modal)?.hide();
 		});

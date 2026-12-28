@@ -59,7 +59,7 @@ function kunena_640_2024_11_02_move_users_socials($parent)
     $columsSocialsInTable   = [];
 
     foreach ($columnsKunenaUsers as $column) {
-        if (array_search($column->Field, $columsToAvoid) === false) {
+        if (!\in_array($column->Field, $columsToAvoid)) {
             $columsSocialsInTable[] = $column->Field;
         }
     }

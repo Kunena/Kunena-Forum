@@ -407,8 +407,9 @@ class Router extends RouterView
                     $alias = "{$catid}-{$alias}";
                 }
 
-                // If category alias is empty, use category id; otherwise use alias
-                $segments[] = empty($alias) ? $catid : $alias;
+                // If category alias is empty, use category id; otherwise use alias. Below the item of a category the first number is a topic: there
+                // the id has its name (a link of the digest, made while a guest opened the page, went to topic 7 for a category 7 of the members).
+                $segments[] = empty($alias) ? (empty($menuitem->query['catid']) ? $catid : "catid-{$catid}") : $alias;
 
                 // This segment fully defines category view so the variable is no longer needed
                 if ($view == 'category') {

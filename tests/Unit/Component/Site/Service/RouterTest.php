@@ -318,4 +318,16 @@ class RouterTest extends UnitTestCase
 
         $this->assertSame(62, $this->parse(['user', '62-name'])['userid'] ?? null);
     }
+
+    /**
+     * Below the menu item of a category the first number is a topic, so the id of another category has its name (as the router writes it).
+     */
+    public function testTheNamedIdOfACategoryBelowTheItemOfACategory(): void
+    {
+        $vars = $this->router->segments(['catid-7', '12-title', '45'], ['view' => 'category', 'catid' => 9]);
+        $this->assertSame(['topic', 7, 12, 45], [$vars['view'], (int) $vars['catid'], $vars['id'], $vars['mesid']]);
+
+        $vars = $this->router->segments(['catid-7'], ['view' => 'category', 'catid' => 9]);
+        $this->assertSame(['category', 7, false], [$vars['view'], (int) $vars['catid'], isset($vars['id'])]);
+    }
 }

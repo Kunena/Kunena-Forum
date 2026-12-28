@@ -70,9 +70,9 @@ class RouterMenuAliasTest extends UnitTestCase
         $application->method('getMenu')->willReturn($menu);
         Factory::$application = $application;
 
-        foreach ([7010 => 'help', 7011 => 'news'] as $id => $alias) {
+        foreach ([7010 => 'help', 7011 => 'news', 7012 => 'secret'] as $id => $alias) {
             $category = $this->createStub(KunenaCategory::class);
-            $category->method('isAuthorised')->willReturn(true);
+            $category->method('isAuthorised')->willReturn($id !== 7012);
             [$category->id, $category->alias]      = [$id, $alias];
             KunenaCategoryHelper::$_instances[$id] = $category;
         }
@@ -152,5 +152,14 @@ class RouterMenuAliasTest extends UnitTestCase
         $this->menu->method('getItem')->willReturnCallback(static fn ($id) => (int) $id === 7031 ? $item : null);
 
         $this->assertSame(['7011-news'], $this->segments(7011, 7031));
+    }
+
+    /**
+     * A category which the visitor may not read has its id in the address. Below the menu item of another category that number is a topic.
+     */
+    public function testTheIdOfACategoryIsNoTopicBelowTheItemOfACategory(): void
+    {
+        $this->assertSame([7012], $this->segments(7012, 7001));
+        $this->assertSame(['catid-7012'], $this->segments(7012, 7004));
     }
 }

@@ -460,7 +460,7 @@ abstract class KunenaUserHelper
      */
     public static function getTopPosters($limit = 0): ?array
     {
-        $limit = $limit ? $limit : KunenaFactory::getConfig()->popUserCount;
+        $limit = $limit ?: KunenaFactory::getConfig()->popUserCount;
 
         if (self::$_topposters === null || \count(self::$_topposters) < $limit) {
             $db    = Factory::getContainer()->get('DatabaseDriver');

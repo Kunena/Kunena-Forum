@@ -453,7 +453,7 @@ class KunenaView extends HtmlView
      */
     public function getTopicLink(KunenaTopic $topic, $action = null, $content = null, $title = null, $class = null, ?KunenaCategory $category = null)
     {
-        $uri = $topic->getUri($category ? $category : ($this->category ?? $topic->category_id), $action);
+        $uri = $topic->getUri($category ?: ($this->category ?? $topic->category_id), $action);
 
         if (!$content) {
             $content = KunenaParser::parseText($topic->subject);

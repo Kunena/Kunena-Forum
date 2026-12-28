@@ -201,7 +201,7 @@ abstract class KunenaForum
             $template = preg_replace('/[^A-Z0-9_]/i', '', $template);
         }
 
-        $template = $template ? $template : null;
+        $template = $template ?: null;
 
         $view  = 'Kunena\Forum\Site\View\\' . $viewName . '\HtmlView';
         $model = 'Kunena\Forum\Site\Model\\' . $viewName . 'Model';

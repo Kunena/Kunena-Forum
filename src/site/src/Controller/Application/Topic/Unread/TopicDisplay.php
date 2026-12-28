@@ -64,7 +64,7 @@ class TopicDisplay extends KunenaControllerDisplay
             $topic->tryAuthorise();
 
             KunenaTopicHelper::fetchNewStatus([$topic->id => $topic]);
-            $message = KunenaMessageHelper::get($topic->lastread ? $topic->lastread : $topic->last_post_id);
+            $message = KunenaMessageHelper::get($topic->lastread ?: $topic->last_post_id);
             $message->tryAuthorise();
 
             $url = $topic->getUrl($category, false, $message);

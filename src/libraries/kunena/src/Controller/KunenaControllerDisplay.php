@@ -450,7 +450,7 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
     {
         $layout = preg_replace('/[^a-z0-9_]/', '', strtolower($this->layout));
 
-        return $layout ? $layout : 'default';
+        return $layout ?: 'default';
     }
 
     /**

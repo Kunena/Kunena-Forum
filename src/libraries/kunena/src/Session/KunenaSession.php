@@ -115,7 +115,7 @@ class KunenaSession
         } else {
             // Deal with users who do not (yet) have all read time set.
             $userCategory      = KunenaCategoryUserHelper::get(0, (int) $identifier);
-            $this->allreadtime = $userCategory->allreadtime ? $userCategory->allreadtime : $this->lasttime;
+            $this->allreadtime = $userCategory->allreadtime ?: $this->lasttime;
         }
     }
 

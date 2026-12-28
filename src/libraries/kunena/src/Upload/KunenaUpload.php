@@ -683,7 +683,7 @@ class KunenaUpload
      */
     public function getProtectedFile($filename = null): string
     {
-        $filename = $filename ? $filename : $this->filename;
+        $filename = $filename ?: $this->filename;
 
         return $this->getFolder() . '/' . $this->getProtectedFilename($filename);
     }
@@ -701,7 +701,7 @@ class KunenaUpload
      */
     public function getProtectedFilename($filename = null): string
     {
-        $filename = $filename ? $filename : $this->filename;
+        $filename = $filename ?: $this->filename;
 
         $user             = Factory::getApplication()->getIdentity();
         $session          = Factory::getApplication()->getSession();
@@ -787,7 +787,7 @@ class KunenaUpload
      */
     public function splitFilename($filename = null): array
     {
-        $filename = $filename ? $filename : $this->filename;
+        $filename = $filename ?: $this->filename;
 
         if (!$filename) {
             throw new RuntimeException(Text::_('COM_KUNENA_UPLOAD_ERROR_NO_FILE'), 400);

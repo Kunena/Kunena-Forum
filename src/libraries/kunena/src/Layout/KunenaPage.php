@@ -206,7 +206,7 @@ class KunenaPage extends KunenaLayout
      */
     public function request($path, ?Input $input = null, $options = null)
     {
-        return KunenaRequest::factory($path . '/Display', $input, $options ? $options : $this->getOptions())
+        return KunenaRequest::factory($path . '/Display', $input, $options ?: $this->getOptions())
             ->setPrimary()->set('layout', $this->getLayout());
     }
 }

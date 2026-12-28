@@ -385,7 +385,7 @@ trait BBCodeTextTrait
         }
 
         $document = Factory::getApplication()->getDocument();
-        $title    = $default ? $default : Text::_('COM_KUNENA_BBCODE_SPOILER');
+        $title    = $default ?: Text::_('COM_KUNENA_BBCODE_SPOILER');
         $hidden   = ($document instanceof HtmlDocument);
 
         $layout = KunenaLayout::factory('BBCode/Spoiler');

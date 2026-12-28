@@ -24,7 +24,7 @@ use Kunena\Forum\Libraries\Route\KunenaRoute;
 
 $author            = $this->message->getAuthor();
 $config            = KunenaConfig::getInstance();
-$subject           = $this->message->subject ? $this->message->subject : $this->message->getTopic()->subject;
+$subject           = $this->message->subject ?: $this->message->getTopic()->subject;
 $this->messageLink = ($this->messageUrl ?? '') ?: KunenaRoute::siteHost() . $this->message->getUrl(null, false);
 if (PHP_SAPI === 'cli') {
     $liveSite   = trim((string) Factory::getApplication()->get('live_site', ''));

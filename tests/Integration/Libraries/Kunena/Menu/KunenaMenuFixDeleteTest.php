@@ -45,7 +45,7 @@ class KunenaMenuFixDeleteTest extends LibraryTestCase
             // Forum (its own item Recent, and the articles Rules and Contact), and another Contact beside it.
             $db->setQuery("INSERT INTO #__menu (id, alias, parent_id, level, lft, rgt) VALUES (1, 'root', 0, 0, 0, 11), (10, 'forum', 1, 1, 1, 8),"
                 . " (11, 'recent', 10, 2, 2, 3), (12, 'rules', 10, 2, 4, 5), (13, 'contact', 10, 2, 6, 7), (14, 'contact', 1, 1, 9, 10)")->execute();
-            KunenaMenuFix::$items = [10 => (object) ['id' => 10], 11 => (object) ['id' => 11]];
+            KunenaMenuFix::$items = [10 => (object) ['id' => 10, 'home' => 0], 11 => (object) ['id' => 11, 'home' => 0], 14 => (object) ['id' => 14, 'home' => 1]];
 
             $application = $this->createStub(CMSApplicationInterface::class);
             $application->method('getIdentity')->willReturn((new ReflectionClass(User::class))->newInstanceWithoutConstructor());
@@ -55,6 +55,8 @@ class KunenaMenuFixDeleteTest extends LibraryTestCase
 
             $this->assertTrue(KunenaMenuFix::delete(10));
             $this->assertTrue(KunenaMenuFix::delete(11));
+            // The home page of the site: without one every page with a menu is an error.
+            $this->assertFalse(KunenaMenuFix::delete(14));
 
             $rows = $db->setQuery('SELECT id, alias, parent_id, level FROM #__menu WHERE id > 1 ORDER BY id')->loadAssocList();
         } finally {

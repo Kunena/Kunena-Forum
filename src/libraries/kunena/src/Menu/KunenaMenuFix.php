@@ -148,6 +148,12 @@ abstract class KunenaMenuFix
             return false;
         }
 
+        // The home page of the site stays, as Joomla refuses to delete it: without a home page every page with a menu is an error. (The
+        // uninstall of Kunena deleted it on a site whose home page is the forum.)
+        if (!empty(self::$items[$itemid]->home)) {
+            return false;
+        }
+
         $db = Factory::getContainer()->get(DatabaseInterface::class);
 
         // An item below this one which has the alias of an item beside it cannot move up under that name.

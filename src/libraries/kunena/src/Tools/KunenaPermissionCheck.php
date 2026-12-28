@@ -17,6 +17,9 @@ namespace Kunena\Forum\Libraries\Tools;
 
 use Joomla\CMS\Access\Access;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Text;
+use Kunena\Forum\Libraries\Config\KunenaConfig;
+use Kunena\Forum\Libraries\Exception\KunenaExceptionAuthorise;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Forum\Libraries\User\KunenaUser;
 use ReflectionClass;
@@ -49,6 +52,16 @@ class KunenaPermissionCheck
         'subscribe'                         => 'COM_KUNENA_TOOLS_PERMS_ACTION_SUBSCRIBE',
         'moderate'                          => 'COM_KUNENA_TOOLS_PERMS_ACTION_MODERATE',
         'admin'                             => 'COM_KUNENA_TOOLS_PERMS_ACTION_ADMIN',
+    ];
+
+    /**
+     * The names of the rules which only a message knows (messageRules()).
+     *
+     * @since   Kunena 8.0
+     */
+    public const array RULE_NAMES = [
+        'Registered' => 'COM_KUNENA_TOOLS_USER_REGISTERED',
+        'Thankyou'   => 'COM_KUNENA_STATISTICS_THANK_YOU',
     ];
 
     /**
@@ -99,10 +112,19 @@ class KunenaPermissionCheck
                 $list[$rule] = $cache[$rule];
             }
 
+            $own  = self::messageRules($action, $user);
+            $list = [...$list, ...$own];
+
             try {
                 $error = $category->tryAuthorise($action, $user, false);
             } catch (Throwable $e) {
                 $error = $e;
+            }
+
+            $refused = array_filter($own);
+
+            if (!$error && $refused) {
+                $error = new KunenaExceptionAuthorise((string) reset($refused), $user->exists() ? 403 : 401);
             }
 
             $result[$action] = [
@@ -114,6 +136,29 @@ class KunenaPermissionCheck
         }
 
         return $result;
+    }
+
+    /**
+     * The rules which only a message knows (MessageAuthoriseTrait), as far as they are the same for each message: the category lets
+     * a guest edit a message and say thank you, and the forum never does.
+     *
+     * @param   string      $action  The action.
+     * @param   KunenaUser  $user    The user (a guest: userid 0).
+     *
+     * @return  array<string, string|null>  Each rule with its refusal (null when it passes).
+     *
+     * @since   Kunena 8.0
+     */
+    private static function messageRules(string $action, KunenaUser $user): array
+    {
+        return match ($action) {
+            'topic.post.edit'     => ['Registered' => $user->exists() ? null : Text::_('COM_KUNENA_POST_EDIT_NOT_ALLOWED')],
+            'topic.post.thankyou' => [
+                'Thankyou'   => KunenaConfig::getInstance()->showThankYou ? null : Text::_('COM_KUNENA_THANKYOU_DISABLED'),
+                'Registered' => $user->exists() ? null : Text::_('COM_KUNENA_THANKYOU_LOGIN'),
+            ],
+            default => [],
+        };
     }
 
     /**

@@ -152,7 +152,7 @@ $yesNo = static fn (bool $value) => Text::_($value ? 'JYES' : 'JNO');
                                     <?php foreach ($item['rules'] as $rule => $message) : ?>
                                         <li title="<?php echo $this->escape((string) $message) ?>">
                                             <span class="fa-solid fa-<?php echo $message === null ? 'check' : 'xmark' ?>" aria-hidden="true"></span>
-                                            <?php echo Text::_('COM_KUNENA_TOOLS_PERMS_RULE_' . strtoupper($rule)) ?>
+                                            <?php echo Text::_(KunenaPermissionCheck::RULE_NAMES[$rule] ?? 'COM_KUNENA_TOOLS_PERMS_RULE_' . strtoupper($rule)) ?>
                                         </li>
                                     <?php endforeach ?>
                                 </ul>

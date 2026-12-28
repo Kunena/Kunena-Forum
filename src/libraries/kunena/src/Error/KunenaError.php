@@ -198,7 +198,7 @@ abstract class KunenaError
             self::$admin  = Factory::getApplication()->isClient('administrator');
 
             // Make sure we are able to log fatal errors.
-            register_shutdown_function(['Kunena\Forum\Libraries\Error\KunenaError', 'shutdownHandler'], self::$debug || self::$admin || KunenaForum::showsProfiler());
+            register_shutdown_function([self::class, 'shutdownHandler'], self::$debug || self::$admin || KunenaForum::showsProfiler());
 
             if (!self::$debug) {
                 return;

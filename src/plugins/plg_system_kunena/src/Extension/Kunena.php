@@ -41,6 +41,7 @@ use Kunena\Forum\Libraries\Forum\Message\KunenaMessageReporters;
 use Kunena\Forum\Libraries\Forum\Message\Thankyou\KunenaMessageThankyouHelper;
 use Kunena\Forum\Libraries\Forum\Topic\Poll\KunenaPollHelper;
 use Kunena\Forum\Libraries\Forum\Topic\Rate\KunenaRateHelper;
+use Kunena\Forum\Plugin\Kunena\Inbox\Helper\InboxHelper;
 use RuntimeException;
 
 /**
@@ -342,7 +343,7 @@ class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
 
         // His inbox (plugin Kunena - Inbox): every message and notification of his side is deleted as if he deleted it himself, so
         // a message stays for the other user until he deletes it too, and the files go with the messages which are removed.
-        $inbox = 'Kunena\\Forum\\Plugin\\Kunena\\Inbox\\Helper\\InboxHelper';
+        $inbox = InboxHelper::class;
 
         if (class_exists($inbox)) {
             try {

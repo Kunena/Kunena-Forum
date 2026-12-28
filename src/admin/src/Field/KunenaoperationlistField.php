@@ -22,6 +22,7 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
+use Kunena\Forum\Libraries\Log\KunenaLog;
 use ReflectionClass;
 
 /**
@@ -47,7 +48,7 @@ class KunenaoperationlistField extends ListField
      */
     protected function getOptions()
     {
-        if (!class_exists('Kunena\Forum\Libraries\Forum\KunenaForum') || !KunenaForum::installed()) {
+        if (!class_exists(KunenaForum::class) || !KunenaForum::installed()) {
             echo '<a href="' . Route::_('index.php?option=com_kunena') . '">PLEASE COMPLETE KUNENA INSTALLATION</a>';
 
             return [];
@@ -56,7 +57,7 @@ class KunenaoperationlistField extends ListField
         Factory::getApplication()->bootComponent('com_kunena');
         KunenaFactory::loadLanguage('com_kunena');
 
-        $reflection = new ReflectionClass('Kunena\Forum\Libraries\Log\KunenaLog');
+        $reflection = new ReflectionClass(KunenaLog::class);
 
         $constants = $reflection->getConstants();
         ksort($constants);

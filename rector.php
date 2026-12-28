@@ -20,6 +20,8 @@ use Rector\DeadCode\Rector\Foreach_\RemoveUnusedForeachKeyRector;
 use Rector\DeadCode\Rector\PropertyProperty\RemoveNullPropertyInitializationRector;
 use Rector\DeadCode\Rector\Property\RemoveUselessVarTagRector;
 use Rector\DeadCode\Rector\Ternary\TernaryToBooleanOrFalseToBooleanAndRector;
+use Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertCompareOnCountableWithMethodToAssertCountRector;
+use Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertEmptyNullableObjectToAssertInstanceofRector;
 use Rector\Php53\Rector\Ternary\TernaryToElvisRector;
 use Rector\Php55\Rector\Class_\ClassConstantToSelfClassRector;
 use Rector\Php55\Rector\FuncCall\GetCalledClassToStaticClassRector;
@@ -39,6 +41,7 @@ use Rector\Php81\Rector\Array_\ArrayToFirstClassCallableRector;
 use Rector\Php81\Rector\Property\ReadOnlyPropertyRector;
 use Rector\Php83\Rector\ClassConst\AddTypeToConstRector;
 use Rector\TypeDeclaration\Rector\ArrowFunction\AddArrowFunctionReturnTypeRector;
+use Rector\TypeDeclaration\Rector\ClassLike\OwnClassNameToSelfRector;
 use Rector\TypeDeclaration\Rector\ClassLike\OwnClassTypeToSelfRector;
 use Rector\TypeDeclaration\Rector\Closure\AddClosureNeverReturnTypeRector;
 use Rector\TypeDeclaration\Rector\Closure\AddClosureVoidReturnTypeWhereNoReturnRector;
@@ -67,6 +70,8 @@ return RectorConfig::configure()
         AddTypeToConstRector::class,
         ArrayKeyFirstLastRector::class,
         ArrayToFirstClassCallableRector::class,
+        AssertCompareOnCountableWithMethodToAssertCountRector::class,
+        AssertEmptyNullableObjectToAssertInstanceofRector::class,
         ChangeArrayPushToArrayAssignRector::class,
         ClassConstantToSelfClassRector::class,
         ClassOnObjectRector::class,
@@ -78,6 +83,7 @@ return RectorConfig::configure()
         GetCalledClassToStaticClassRector::class,
         ListToArrayDestructRector::class,
         NullCoalescingOperatorRector::class,
+        OwnClassNameToSelfRector::class,
         OwnClassTypeToSelfRector::class,
         PowToExpRector::class,
         ReadOnlyPropertyRector::class,

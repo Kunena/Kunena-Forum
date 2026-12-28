@@ -762,7 +762,10 @@ class TopicsModel extends KunenaModel
             // bookmark).
             $bookmarks = $layout === 'posts' && $mode === 'bookmarks';
 
-            if (!$this->me->exists() || ($this->me->exists() && $this->me->userListtime == -2)) {
+            // The period of a module is the one of its settings: the one of the profile is "for pages".
+            $own = $this->me->exists() && $this->me->userListtime != -2 && !($this->embedded && $params->get('modlastestcontext', false));
+
+            if (!$own) {
                 $value = $this->getUserStateFromRequest(
                     "com_kunena.topics_{$active}_{$layout}_{$mode}_{$userid}_{$catid}_list_time",
                     'sel',
@@ -770,9 +773,7 @@ class TopicsModel extends KunenaModel
                     'int'
                 );
                 $this->setState('list.time', min((int) $value, 876000));
-            }
-
-            if ($this->me->exists() && $this->me->userListtime != -2) {
+            } else {
                 $value = $this->getUserStateFromRequest("com_kunena.topics_{$active}_{$layout}_{$mode}_{$userid}_{$catid}_list_time", 'sel', $bookmarks ? -1 : $this->me->userListtime, 'int');
                 $this->setState('list.time', min((int) $value, 876000));
             }

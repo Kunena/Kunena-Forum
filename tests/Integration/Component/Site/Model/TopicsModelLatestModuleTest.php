@@ -106,4 +106,14 @@ class TopicsModelLatestModuleTest extends ControllerTestCase
     {
         $this->assertSame([11, 12], $this->authors($this->model(['layout' => $layout, 'mode' => $mode])));
     }
+
+    /**
+     * A member with a period of his own in his profile ("for pages") got that one in the module too.
+     */
+    #[TestWith([-2])]
+    #[TestWith([24])]
+    public function testThePeriodIsTheOneOfTheModule(int $own): void
+    {
+        $this->assertSame(8760, $this->model(['layout' => 'default', 'mode' => 'topics', 'topics_time' => 8760], ['userListtime' => $own])->getState('list.time'));
+    }
 }

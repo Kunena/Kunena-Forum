@@ -23,6 +23,7 @@ use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
 use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
+use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
@@ -764,8 +765,15 @@ class InboxHelper
     protected static function toArray(object $row, int $userid, bool $sent, bool $full = false): array
     {
         // The names and the texts as text: the script of the page escapes every value (escaped here too, "&" read "&amp;").
-        $name  = KunenaUserHelper::get((int) $row->sender_id)->getName('', false);
-        $url   = '';
+        $sender = KunenaUserHelper::get((int) $row->sender_id);
+        $name   = $sender->getName('', false);
+        $url    = '';
+        // Who was deleted has no name, and gets no answer: the message is still there for the other one.
+        $gone   = static function (): string {
+            KunenaFactory::loadLanguage('com_kunena', 'site');
+
+            return Text::_('COM_KUNENA_USERNAME_ANONYMOUS');
+        };
 
         if ($row->type !== 'message') {
             $message = $row->message_id ? KunenaMessageHelper::get((int) $row->message_id) : null;
@@ -782,6 +790,7 @@ class InboxHelper
                     $name = (string) $message->getAuthor()->getName((string) $message->name, false);
                 }
 
+                $name = $name !== '' ? $name : $gone();
                 $text = Text::sprintf('PLG_KUNENA_INBOX_NOTIFY_' . strtoupper($row->type), $name, $row->subject);
             } else {
                 $row          = clone $row;
@@ -789,17 +798,20 @@ class InboxHelper
                 $text         = Text::_('PLG_KUNENA_INBOX_NOTIFY_UNAVAILABLE');
             }
         } else {
+            $name = $name !== '' ? $name : $gone();
             $text = $full ? (string) $row->body : mb_substr(preg_replace('/\s+/', ' ', (string) $row->body), 0, 160);
         }
+
+        $recipient = KunenaUserHelper::get((int) $row->user_id);
 
         // The stamp is the moment in UTC: the page writes "today", the hour or the day in the language and the time zone of the reader.
         return [
             'id'      => (int) $row->id,
             'type'    => $row->type,
             'from'    => $name,
-            'from_id' => (int) $row->sender_id,
-            'to_id'   => (int) $row->user_id,
-            'to'      => $row->type === 'message' ? KunenaUserHelper::get((int) $row->user_id)->getName('', false) : '',
+            'from_id' => $sender->exists() ? (int) $row->sender_id : 0,
+            'to_id'   => $recipient->exists() ? (int) $row->user_id : 0,
+            'to'      => $row->type === 'message' ? ($recipient->getName('', false) ?: $gone()) : '',
             'mine'    => (int) $row->sender_id === $userid && $row->type === 'message',
             'subject' => (string) $row->subject,
             'text'    => $text,

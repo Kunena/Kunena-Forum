@@ -543,7 +543,8 @@ $e = static fn (string $text): string => htmlspecialchars($text, ENT_QUOTES, 'UT
                 + '<div class="kinbox-messages" role="log" data-role="messages">'
                 + data.items.map(function (m, index) { return message(m, data.items[index + 1], data.items[index - 1]); }).join('')
                 + '</div>'
-                + '<div class="kinbox-replybox">'
+                // Nobody is there to answer when the account of the other user was deleted.
+                + (otherId > 0 ? '<div class="kinbox-replybox">'
                 + '<textarea class="form-control" rows="1" maxlength="10000" data-role="replybody" placeholder="' + esc(format(S.replyTo, otherName)) + '" aria-label="' + esc(format(S.replyTo, otherName)) + '"></textarea>'
                 + '<div class="kinbox-replyactions">'
                 + (attach ? '<label class="kinbox-icon m-0" for="kinbox-replyfiles" title="' + esc(S.attachTo) + '">' + I.clip + '<span class="visually-hidden">' + esc(S.attachTo) + '</span></label>'
@@ -551,8 +552,12 @@ $e = static fn (string $text): string => htmlspecialchars($text, ENT_QUOTES, 'UT
                 + '<button type="button" class="btn btn-primary kinbox-send" data-action="reply">' + I.send + ' ' + esc(S.send) + '</button>'
                 + '</div>'
                 + '<div class="kinbox-replynote"><span class="kinbox-pickedfiles" data-role="picked"></span></div>'
-                + '</div>';
-            el('replybody').value = state.drafts[first.id] || '';
+                + '</div>' : '');
+
+            if (el('replybody')) {
+                el('replybody').value = state.drafts[first.id] || '';
+            }
+
             show('thread');
             markActive();
 

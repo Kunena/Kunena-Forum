@@ -83,6 +83,7 @@ class InboxHelperNamesTest extends IntegrationTestCase implements DBTestInterfac
         // A command line application without plugins: the helper of the users finds the current user (a guest) with it.
         $application = $this->createStub(CMSApplicationInterface::class);
         $application->method('getDispatcher')->willReturn(new Dispatcher());
+        $application->method('getLanguage')->willReturn($language);
         $application->method('isClient')->willReturnCallback(static fn ($client) => $client === 'cli');
 
         $this->saved = [
@@ -250,5 +251,22 @@ class InboxHelperNamesTest extends IntegrationTestCase implements DBTestInterfac
         }
 
         $this->assertSame([['id' => 2], ['id' => 3]], $this->fetchAll('SELECT id FROM #__kunena_inbox WHERE read_time = 0 AND id > 1 ORDER BY id'));
+    }
+
+    /**
+     * A message of a user whose account was deleted stays for the other one: it had no name ("To "), and offered to answer or block nobody.
+     */
+    public function testAMessageOfADeletedUserHasANameAndNobodyToAnswer(): void
+    {
+        (new ReflectionProperty(KunenaUser::class, '_exists'))->setValue(KunenaUserHelper::get(11), true);
+
+        // For the language file of the forum, which has the name.
+        \defined('KPATH_SITE') || \define('KPATH_SITE', \dirname(__DIR__, 5) . '/src/site');
+        (new ReflectionProperty(KunenaConfig::class, 'config'))->setValue(KunenaConfig::getInstance(), ['username' => 1, 'userCanChooseName' => 0, 'displayNameField' => 0, 'fallbackEnglish' => 0]);
+
+        $row   = (object) ['id' => 1, 'type' => 'message', 'sender_id' => 99, 'user_id' => 11, 'message_id' => 0, 'subject' => 'Hello', 'body' => 'Text', 'created_time' => 1000, 'read_time' => 0];
+        $entry = (new ReflectionMethod(InboxHelper::class, 'toArray'))->invoke(null, $row, 11, false);
+
+        $this->assertSame(['COM_KUNENA_USERNAME_ANONYMOUS', 0, 'Tom & Jerry', 11], [$entry['from'], $entry['from_id'], $entry['to'], $entry['to_id']]);
     }
 }

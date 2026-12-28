@@ -280,8 +280,20 @@ final class Kunena extends Adapter implements SubscriberInterface
                 $tree   = $old['published'] !== $new['published'] || $old['parentid'] !== $new['parentid'];
                 $catids = $tree ? $this->getCategoryTree((int) $row->id) : [(int) $row->id];
 
-                foreach ($this->getMessageIdsByCategories($catids) as $id) {
+                // First all of them out of the search, then each one back which may be found: the page of a large category can end (its time, its memory) before
+                // the last message, and the messages of a category which is private now were found with their old access until the next full index.
+                // Not when nobody loses the right to read: the posts would be missing from the search until then.
+                if ($this->mayHideMessages($old, $new)) {
+                    $this->hideMessagesOfCategories($catids);
+                }
+
+                foreach ($this->getMessageIdsByCategories($catids) as $number => $id) {
                     $this->reindex($id);
+
+                    // The messages are not kept: a large category used all the memory of the page.
+                    if ($number % 500 === 499) {
+                        KunenaMessageHelper::cleanup();
+                    }
                 }
             }
         }
@@ -894,6 +906,30 @@ final class Kunena extends Adapter implements SubscriberInterface
     }
 
     /**
+     * Can a change of a category take the right to read its messages from somebody? Not a change of its language, nor of its access when it is
+     * public now.
+     *
+     * @param   array  $old  The state of before (categoryIndexState()).
+     * @param   array  $new  The state of now.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    private function mayHideMessages(array $old, array $new): bool
+    {
+        $harmless = ['language'];
+        // The view level and the group "Public" of Joomla have the id 1.
+        $public   = $new['accesstype'] === 'joomla.level' ? $new['access'] === 1 : $new['accesstype'] === 'joomla.group' && $new['pubAccess'] === 1 && $new['pubRecurse'];
+
+        if ($public) {
+            array_push($harmless, 'accesstype', 'access', 'pubAccess', 'pubRecurse', 'adminAccess', 'adminRecurse');
+        }
+
+        return array_diff(array_keys(array_diff_assoc($new, $old)), $harmless) !== [];
+    }
+
+    /**
      * The id of a category and of all the categories under it.
      *
      * @param   int  $catid  The id of the category.
@@ -922,6 +958,33 @@ final class Kunena extends Adapter implements SubscriberInterface
         }
 
         return array_values($tree);
+    }
+
+    /**
+     * Take the messages of categories out of the results of the search. The signature of an entry goes too: Joomla indexes an item again only when it
+     * differs.
+     *
+     * @param   int[]  $catids  The ids of the categories.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    protected function hideMessagesOfCategories(array $catids): void
+    {
+        $db  = $this->getDatabase();
+        $key = $db->quote($this->getUrl('', $this->extension, $this->layout));
+
+        $query = $db->createQuery()
+            ->update($db->quoteName('#__finder_links', 'l'))
+            ->innerJoin(
+                $db->quoteName('#__kunena_messages', 'm'),
+                $db->quoteName('l.url') . ' = CONCAT(' . $key . ', ' . $db->quoteName('m.id') . ')'
+            )
+            ->set($db->quoteName('l.state') . ' = 0')
+            ->set($db->quoteName('l.md5sum') . ' = ' . $db->quote(''))
+            ->whereIn($db->quoteName('m.catid'), array_map('intval', $catids));
+        $db->setQuery($query)->execute();
     }
 
     /**

@@ -428,6 +428,9 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
             . ' access tinyint unsigned NOT NULL DEFAULT 1, language char(7) NOT NULL DEFAULT \'\', PRIMARY KEY (id))')->execute();
         $db->setQuery('CREATE TABLE IF NOT EXISTS #__finder_taxonomy_map (link_id int unsigned NOT NULL, node_id int unsigned NOT NULL,'
             . ' PRIMARY KEY (link_id, node_id))')->execute();
+        $db->setQuery('CREATE TABLE IF NOT EXISTS #__finder_links (link_id int NOT NULL, url varchar(255) NOT NULL, state int NOT NULL DEFAULT 1, md5sum varchar(32))')->execute();
+        $db->setQuery("INSERT INTO #__finder_links SELECT id, CONCAT('index.php?option=com_kunena&view=topic&id=', id), 1, 'old' FROM #__kunena_messages")->execute();
+        $db->setQuery("INSERT INTO #__finder_links VALUES (900, 'index.php?option=com_content&view=article&id=1', 1, 'old')")->execute();
 
         try {
             $plugin = (new ReflectionClass(Kunena::class))->newInstanceWithoutConstructor();
@@ -436,8 +439,11 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
             (new ReflectionProperty(Kunena::class, 'viewLevels'))->setValue($plugin, [1 => [1]]);
 
             $items   = [];
+            $hidden  = null;
             $indexer = $this->createStub(Indexer::class);
-            $indexer->method('index')->willReturnCallback(static function ($item) use (&$items) {
+            $indexer->method('index')->willReturnCallback(static function ($item) use (&$items, &$hidden, $db) {
+                // The entries when the first message is indexed again: the request can end at any one of them.
+                $hidden ??= $db->setQuery("SELECT GROUP_CONCAT(link_id ORDER BY link_id) FROM #__finder_links WHERE state = 0 AND md5sum = ''")->loadResult();
                 $items[] = [(int) $item->id, (int) $item->state];
 
                 return 1;
@@ -454,9 +460,29 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
             $plugin->onFinderAfterSave(new AfterSaveEvent('onFinderAfterSave', ['context' => 'com_kunena.category', 'subject' => $table, 'isNew' => false]));
 
             $this->assertSame([[1, 0], [4, 0], [9, 0]], $items);
+            $this->assertSame('1,4,9', $hidden);
+
+            // Another language, and a category which becomes public: nobody loses the right to read, so what is not indexed again yet stays in the search.
+            $catid = (int) $db->setQuery('SELECT catid FROM #__kunena_messages WHERE id = 1')->loadResult();
+
+            foreach (["language = 'nl-NL'", "accesstype = 'joomla.level', access = 1"] as $change) {
+                $db->setQuery("UPDATE #__kunena_categories SET accesstype = 'joomla.level', access = 2 WHERE id = $catid")->execute();
+                $db->setQuery("UPDATE #__finder_links SET state = 1, md5sum = 'old'")->execute();
+                $items  = [];
+                $hidden = null;
+                $table->load($catid);
+                $plugin->onFinderBeforeSave(new BeforeSaveEvent('onFinderBeforeSave', ['context' => 'com_kunena.category', 'subject' => $table, 'isNew' => false]));
+                $db->setQuery("UPDATE #__kunena_categories SET $change WHERE id = $catid")->execute();
+                $table->load($catid);
+                $plugin->onFinderAfterSave(new AfterSaveEvent('onFinderAfterSave', ['context' => 'com_kunena.category', 'subject' => $table, 'isNew' => false]));
+
+                $this->assertNotSame([], $items, $change);
+                $this->assertNull($hidden, $change);
+            }
         } finally {
             $db->setQuery('DROP TABLE IF EXISTS #__finder_taxonomy')->execute();
             $db->setQuery('DROP TABLE IF EXISTS #__finder_taxonomy_map')->execute();
+            $db->setQuery('DROP TABLE IF EXISTS #__finder_links')->execute();
         }
     }
 

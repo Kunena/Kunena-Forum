@@ -181,10 +181,17 @@
 		let saved = 0;
 		// A rating was given before the one of the topic was there: that answer put the old stars back over the new ones.
 		let rated = false;
+		// A rating is on its way: the second click of a double click was refused ("already rated"), under the message of the first one.
+		let busy = false;
 		const rating = create(list, {
 			value: 0,
 			max: 5,
 			onRate: (stars) => {
+				if (busy) {
+					return;
+				}
+
+				busy = true;
 				getJson(`${submitUrl.value}&starid=${stars}&catid=${encodeURIComponent(catid)}`)
 					.then((answer) => {
 						const success = Boolean(answer && answer.success);
@@ -204,6 +211,9 @@
 					.catch((error) => {
 						rating.set(saved);
 						notify(false, error.message, text('COM_KUNENA_RATING_WARNING_LABEL', 'Warning!'));
+					})
+					.finally(() => {
+						busy = false;
 					});
 			},
 		});

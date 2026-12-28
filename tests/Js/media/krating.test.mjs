@@ -118,3 +118,16 @@ test('a refused rating tells the reason of the answer, not only the status', asy
 		assert.ok(page.find('.alert-danger').textContent.includes(message), page.find('.alert-danger').textContent);
 	}
 });
+
+test('a double click rates once, and a rating can be changed after its answer', async () => {
+	const page = await open();
+
+	page.stars[3].click();
+	page.stars[3].click();
+	await settle();
+	await settle();
+	assert.equal(page.requests.filter((request) => request.path === '/rate').length, 1);
+	page.stars[1].click();
+	await settle();
+	assert.equal(page.requests.at(-1).query.starid, '2');
+});

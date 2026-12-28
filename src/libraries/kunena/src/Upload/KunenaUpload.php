@@ -419,7 +419,7 @@ class KunenaUpload
             $power = ($bytes > 0) ? min((int) floor(log($bytes, $mod)), \count($units) - 1) : 0;
         }
 
-        return \sprintf($format, $bytes / pow($mod, $power), $units[$power]);
+        return \sprintf($format, $bytes / $mod ** $power, $units[$power]);
     }
 
     /**

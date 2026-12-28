@@ -39,7 +39,7 @@ class KunenaProfile
     /**
      * @since   Kunena 6.0
      */
-    protected static ?KunenaProfile $instance = \null;
+    protected static ?self $instance = \null;
 
     /**
      * @var   boolean
@@ -67,7 +67,7 @@ class KunenaProfile
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    public static function getInstance(): KunenaProfile
+    public static function getInstance(): self
     {
         if (\null === self::$instance) {
             PluginHelper::importPlugin('kunena');

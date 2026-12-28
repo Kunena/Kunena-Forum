@@ -154,7 +154,7 @@ class KunenaTableMap
      *
      * @since   Kunena 6.0
      */
-    public function add(int $id): KunenaTableMap
+    public function add(int $id): self
     {
         if (!\in_array($id, $this->{$this->_tbl_mapped})) {
             array_push($this->{$this->_tbl_mapped}, (int) $id);
@@ -490,7 +490,7 @@ class KunenaTableMap
      *
      * @since   Kunena 6.0
      */
-    protected function remove(int $id): KunenaTableMap
+    protected function remove(int $id): self
     {
         $key = array_search((int) $id, $this->{$this->_tbl_mapped});
 
@@ -578,7 +578,7 @@ class KunenaTableMap
      *
      * @since   Kunena 6.0
      */
-    public function setKey(int $id): KunenaTableMap
+    public function setKey(int $id): self
     {
         $this->{$this->_tbl_key} = (int) $id;
 

@@ -589,7 +589,7 @@ document.addEventListener('DOMContentLoaded', function () {
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    public static function getInstance(): ?KunenaAccess
+    public static function getInstance(): ?self
     {
         KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
 

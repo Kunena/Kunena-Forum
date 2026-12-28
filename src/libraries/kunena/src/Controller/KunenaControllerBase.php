@@ -183,7 +183,7 @@ abstract class KunenaControllerBase implements Serializable
      *
      * @since   Kunena 4.0
      */
-    public function resetOptions(): KunenaControllerBase
+    public function resetOptions(): self
     {
         return $this->setOptions(null);
     }
@@ -207,7 +207,7 @@ abstract class KunenaControllerBase implements Serializable
      *
      * @since   Kunena 4.0
      */
-    public function setOptions($options = null): KunenaControllerBase
+    public function setOptions($options = null): self
     {
         // Received \Joomla\Registry\Registry
         if ($options instanceof Registry) {
@@ -231,7 +231,7 @@ abstract class KunenaControllerBase implements Serializable
      *
      * @throws Exception
      */
-    public function unserialize($input): KunenaControllerBase
+    public function unserialize($input): self
     {
         // Setup dependencies.
         $this->app = $this->loadApplication();

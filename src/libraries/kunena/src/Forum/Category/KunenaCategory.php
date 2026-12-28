@@ -1774,7 +1774,7 @@ class KunenaCategory extends KunenaDatabaseObject
      *
      * @since   Kunena 6.0
      */
-    public function getCategory(): KunenaCategory
+    public function getCategory(): self
     {
         return $this;
     }
@@ -1893,7 +1893,7 @@ class KunenaCategory extends KunenaDatabaseObject
      * @since   Kunena 6.0
      * @throws  Exception
      */
-    public static function getInstance($identifier = null, $reload = false): KunenaCategory
+    public static function getInstance($identifier = null, $reload = false): self
     {
         return KunenaCategoryHelper::get($identifier, $reload);
     }
@@ -2012,7 +2012,7 @@ class KunenaCategory extends KunenaDatabaseObject
      *
      * @since   Kunena 6.0
      */
-    public function getNewTopicCategory($user = null): KunenaCategory
+    public function getNewTopicCategory($user = null): self
     {
         foreach ($this->getChannels() as $category) {
             if ($category->isAuthorised('topic.create', $user)) {
@@ -2096,7 +2096,7 @@ class KunenaCategory extends KunenaDatabaseObject
      * @since   Kunena 6.0
      * @throws  Exception
      */
-    public function getParent(): KunenaCategory
+    public function getParent(): self
     {
         return KunenaCategoryHelper::get(\intval($this->parentid));
     }

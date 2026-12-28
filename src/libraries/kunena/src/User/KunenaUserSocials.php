@@ -544,7 +544,7 @@ JSON;
      * @throws  Exception
      * @since   Kunena 6.4
      */
-    public static function getInstance($userid = 0, $useCache = true, ?string $json = null): ?KunenaUserSocials
+    public static function getInstance($userid = 0, $useCache = true, ?string $json = null): ?self
     {
         static $instances = [];
 

@@ -184,7 +184,7 @@ class KunenaRead
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    public static function getInstance($id = null, $user = null, $reload = false): KunenaRead
+    public static function getInstance($id = null, $user = null, $reload = false): self
     {
         return KunenaTopicUserReadHelper::get($id, $user, $reload);
     }
@@ -219,7 +219,7 @@ class KunenaRead
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    public function getTopic(): KunenaRead
+    public function getTopic(): self
     {
         return KunenaTopicUserReadHelper::get($this->topic_id);
     }

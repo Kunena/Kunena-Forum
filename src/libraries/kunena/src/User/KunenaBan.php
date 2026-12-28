@@ -331,7 +331,7 @@ class KunenaBan
      *
      * @since   Kunena 8.0
      */
-    public static function getBanOfIp(string $ip): ?KunenaBan
+    public static function getBanOfIp(string $ip): ?self
     {
         $packed = filter_var($ip, FILTER_VALIDATE_IP) !== false ? (string) inet_pton($ip) : '';
 
@@ -517,7 +517,7 @@ class KunenaBan
      *
      * @since   Kunena 1.6
      */
-    public static function getInstance($identifier = null): ?KunenaBan
+    public static function getInstance($identifier = null): ?self
     {
         $c = __CLASS__;
 
@@ -545,7 +545,7 @@ class KunenaBan
      *
      * @since   Kunena 1.6
      */
-    public static function getInstanceByIP($identifier = null, $create = false): ?KunenaBan
+    public static function getInstanceByIP($identifier = null, $create = false): ?self
     {
         $c = __CLASS__;
 
@@ -574,7 +574,7 @@ class KunenaBan
      *
      * @since   Kunena 1.6
      */
-    public static function getInstanceByUserid($identifier = null, $create = false): ?KunenaBan
+    public static function getInstanceByUserid($identifier = null, $create = false): ?self
     {
         $c = __CLASS__;
 
@@ -1181,7 +1181,7 @@ class KunenaBan
      *
      * @since   Kunena 6.0
      */
-    private static function storeInstance(KunenaBan $instance): void
+    private static function storeInstance(self $instance): void
     {
         // Fill userid cache
         self::cacheUserid($instance->userid);

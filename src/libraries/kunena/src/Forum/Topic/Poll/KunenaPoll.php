@@ -317,7 +317,7 @@ class KunenaPoll
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    public static function getInstance($identifier = null, $reset = false): KunenaPoll
+    public static function getInstance($identifier = null, $reset = false): self
     {
         return KunenaPollHelper::get($identifier, $reset);
     }

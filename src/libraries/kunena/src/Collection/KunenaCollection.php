@@ -79,7 +79,7 @@ class KunenaCollection implements ArrayAccess, Countable, IteratorAggregate
      *
      * @since   Kunena 6.0
      */
-    public function each(Closure $callback): KunenaCollection
+    public function each(Closure $callback): self
     {
         array_map($callback, $this->items);
 
@@ -93,7 +93,7 @@ class KunenaCollection implements ArrayAccess, Countable, IteratorAggregate
      *
      * @since   Kunena 6.0
      */
-    public function filter(Closure $callback): KunenaCollection
+    public function filter(Closure $callback): self
     {
         return new static(array_filter($this->items, $callback));
     }
@@ -139,7 +139,7 @@ class KunenaCollection implements ArrayAccess, Countable, IteratorAggregate
      *
      * @since   Kunena 6.0
      */
-    public function map(Closure $callback): KunenaCollection
+    public function map(Closure $callback): self
     {
         $keys = array_keys($this->items);
 

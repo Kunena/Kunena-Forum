@@ -89,7 +89,7 @@ class KunenaUpload
      *
      * @since   Kunena 6.0
      */
-    public function addExtensions(array $extensions): KunenaUpload
+    public function addExtensions(array $extensions): self
     {
         foreach ($extensions as $ext) {
             $ext = trim((string) $ext, ". \t\n\r\0\x0B");
@@ -121,7 +121,7 @@ class KunenaUpload
      *
      * @since   Kunena 8.0
      */
-    public function allowSvgAvatar(): KunenaUpload
+    public function allowSvgAvatar(): self
     {
         $this->validExtensions['.svg'] = '.svg';
 
@@ -639,7 +639,7 @@ class KunenaUpload
      *
      * @since   Kunena 6.0
      */
-    public static function getInstance(array $extensions = []): KunenaUpload
+    public static function getInstance(array $extensions = []): self
     {
         $instance = new self();
 

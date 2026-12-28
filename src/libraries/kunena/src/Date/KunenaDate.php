@@ -118,7 +118,7 @@ class KunenaDate extends Date
      *
      * @since   Kunena 6.0
      */
-    public static function getInstance($date = 'now', $tz = null): KunenaDate
+    public static function getInstance($date = 'now', $tz = null): self
     {
         return new self($date, $tz);
     }

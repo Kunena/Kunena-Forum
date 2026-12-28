@@ -73,7 +73,7 @@ class KunenaSession
      * @var     mixed
      * @since   Kunena 6.0
      */
-    private static ?KunenaSession $_instance = null;
+    private static ?self $_instance = null;
 
     /**
      * @var     boolean
@@ -175,7 +175,7 @@ class KunenaSession
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    public static function getInstance($update = false, $userid = null): KunenaSession
+    public static function getInstance($update = false, $userid = null): self
     {
         if (!self::$_instance) {
             $my              = Factory::getApplication()->getIdentity();

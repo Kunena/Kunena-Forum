@@ -315,7 +315,7 @@ class KunenaConfig
      */
     private const array EMPTY_IS_OFF = ['reactions', 'emailHeader', 'imageUpload', 'fileUpload', 'rssLimit'];
 
-    private static ?KunenaConfig $instance = \null;
+    private static ?self $instance = \null;
 
     private array $config = [];
 
@@ -610,7 +610,7 @@ class KunenaConfig
      *
      * @since   7.0.0
      */
-    public static function getInstance(): ?KunenaConfig
+    public static function getInstance(): ?self
     {
         if (\null === self::$instance) {
             $instance         = new KunenaConfig();

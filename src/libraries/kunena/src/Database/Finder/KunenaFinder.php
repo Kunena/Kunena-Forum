@@ -224,7 +224,7 @@ abstract class KunenaFinder
      *
      * @since   Kunena 6.0
      */
-    public function limit($limit = null): KunenaFinder
+    public function limit($limit = null): self
     {
         if ($limit !== null) {
             $this->limit = $limit;
@@ -246,7 +246,7 @@ abstract class KunenaFinder
      *
      * @since   Kunena 6.0
      */
-    public function order(string $by, $direction = 1, $alias = 'a'): KunenaFinder
+    public function order(string $by, $direction = 1, $alias = 'a'): self
     {
         $direction = $direction > 0 ? 'ASC' : 'DESC';
         $by        = (!empty($alias) ? ($alias . '.') : '') . $this->db->quoteName($by);
@@ -264,7 +264,7 @@ abstract class KunenaFinder
      *
      * @since   Kunena 6.0
      */
-    public function start($limitstart = 0): KunenaFinder
+    public function start($limitstart = 0): self
     {
         $this->start = $limitstart;
 
@@ -283,7 +283,7 @@ abstract class KunenaFinder
      *
      * @since   Kunena 6.0
      */
-    public function where(string $field, string $operation, $value, $escape = true): KunenaFinder
+    public function where(string $field, string $operation, $value, $escape = true): self
     {
         $operation = strtoupper($operation);
 

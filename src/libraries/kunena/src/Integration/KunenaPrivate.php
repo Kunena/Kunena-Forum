@@ -38,7 +38,7 @@ class KunenaPrivate
     /**
      * @since   Kunena 6.0
      */
-    protected static ?KunenaPrivate $instance = \null;
+    protected static ?self $instance = \null;
 
     /**
      * @param   string  $text  text
@@ -68,7 +68,7 @@ class KunenaPrivate
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    public static function getInstance(): KunenaPrivate
+    public static function getInstance(): self
     {
         if (\null === self::$instance) {
             PluginHelper::importPlugin('kunena');

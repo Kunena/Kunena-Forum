@@ -728,7 +728,7 @@ class KunenaAttachment extends KunenaDatabaseObject
      * @throws  Exception
      * @since   Kunena 4.0
      */
-    public static function getInstance($identifier = null, $reload = false): KunenaAttachment
+    public static function getInstance($identifier = null, $reload = false): self
     {
         return KunenaAttachmentHelper::get($identifier, $reload);
     }

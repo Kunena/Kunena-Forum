@@ -632,7 +632,7 @@ class KunenaBBCode extends BBCode
      * @since   Kunena 6.0
      * @throws  Exception
      */
-    public static function getInstance($relative = true): KunenaBBCode
+    public static function getInstance($relative = true): self
     {
         static $instance = false;
 

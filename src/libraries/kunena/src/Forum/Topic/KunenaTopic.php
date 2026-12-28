@@ -1223,7 +1223,7 @@ class KunenaTopic extends KunenaDatabaseObject
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    public static function getInstance($identifier = null, $reset = false): KunenaTopic
+    public static function getInstance($identifier = null, $reset = false): self
     {
         return KunenaTopicHelper::get($identifier, $reset);
     }
@@ -1471,7 +1471,7 @@ class KunenaTopic extends KunenaDatabaseObject
      * @throws  Exception
      * @since   Kunena 4.0
      */
-    public function getTopic(): KunenaTopic
+    public function getTopic(): self
     {
         $ids   = [];
         $topic = $this;
@@ -2457,7 +2457,7 @@ class KunenaTopic extends KunenaDatabaseObject
      *
      * @since   Kunena 8.0
      */
-    private function repairParents(KunenaTopic $topic): void
+    private function repairParents(self $topic): void
     {
         $first = (int) $topic->first_post_id;
 

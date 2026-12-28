@@ -169,7 +169,7 @@ class KunenaProfiler extends Profiler
      *
      * @since   Kunena 6.0
      */
-    public static function instance($prefix = 'Kunena'): KunenaProfiler
+    public static function instance($prefix = 'Kunena'): self
     {
         if (empty(self::$_instances[$prefix])) {
             $c                         = __CLASS__;
@@ -833,7 +833,7 @@ class KunenaProfilerItem // phpcs:ignore PSR1.Classes.ClassDeclaration.MultipleC
      *
      * @since   Kunena 6.0
      */
-    public static function getInstance(string $name): KunenaProfilerItem
+    public static function getInstance(string $name): self
     {
         if (empty(self::$_instances[$name])) {
             self::$_instances[$name] = new KunenaProfilerItem($name);

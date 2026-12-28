@@ -188,7 +188,7 @@ class KunenaCategoryUser
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    public static function getInstance($id = null, $user = null, $reload = false): KunenaCategoryUser
+    public static function getInstance($id = null, $user = null, $reload = false): self
     {
         return KunenaCategoryUserHelper::get($id, $user, $reload);
     }

@@ -14,6 +14,7 @@ namespace Kunena\Tests\Unit\Libraries\Kunena\Attachment;
 
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Language;
 use Joomla\CMS\Session\Session;
 use Kunena\Forum\Libraries\Attachment\KunenaAttachment;
 use Kunena\Forum\Libraries\Attachment\KunenaPendingAttachment;
@@ -178,5 +179,37 @@ class KunenaPendingAttachmentGuestTest extends UnitTestCase
 
         $this->assertStringContainsString('$mine = KunenaPendingAttachment::guestUploads();', $controller);
         $this->assertStringContainsString('KunenaPendingAttachment::overLimit($own, $pending, $maxPending, !$this->me->exists())', $controller);
+    }
+
+    /**
+     * "Protect Attachments" protects every upload: the guest was refused his own one before it was asked whose it is.
+     */
+    public function testAGuestMayRemoveHisProtectedUpload(): void
+    {
+        $session = $this->createStub(Session::class);
+        $session->method('get')->willReturn([10, 12]);
+        $language = $this->createStub(Language::class);
+        $language->method('_')->willReturnArgument(0);
+        $app = $this->createStub(CMSApplication::class);
+        $app->method('getSession')->willReturn($session);
+        $app->method('getLanguage')->willReturn($language);
+        Factory::$application = $app;
+        $savedLanguage        = Factory::$language;
+        Factory::$language    = $language;
+
+        $guest = $this->createStub(KunenaUser::class);
+        $guest->method('exists')->willReturn(false);
+        $guest->userid = 0;
+
+        try {
+            // The upload, its uploader: his own, of another guest, of a member.
+            foreach ([[10, 0, true], [13, 0, false], [12, 42, false]] as [$id, $uploader, $expected]) {
+                $attachment = self::bare(KunenaAttachment::class, ['id' => $id, 'userid' => $uploader, 'mesid' => 0, 'protected' => 1, '_exists' => true]);
+
+                $this->assertSame($expected, $attachment->tryAuthorise('delete', $guest, false) === null, "upload $id");
+            }
+        } finally {
+            Factory::$language = $savedLanguage;
+        }
     }
 }

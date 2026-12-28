@@ -417,7 +417,7 @@ class KunenaAttachment extends KunenaDatabaseObject
     {
         // The upload of a guest which waits for its message is his in the session which made it, as when it goes into his message: he could
         // not remove it from the form, and a file which he put into the text was listed under the post a second time.
-        if (!$user->exists() && $this->id && !$this->userid && !$this->mesid && \in_array((int) $this->id, KunenaPendingAttachment::guestUploads(), true)) {
+        if ($this->isWaitingUploadOfGuest($user)) {
             return;
         }
 
@@ -427,6 +427,21 @@ class KunenaAttachment extends KunenaDatabaseObject
         }
 
         return;
+    }
+
+    /**
+     * Is this a file which the guest uploaded in this session, and which waits for its message.
+     *
+     * @param   KunenaUser  $user  The user.
+     *
+     * @return  boolean
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    private function isWaitingUploadOfGuest(KunenaUser $user): bool
+    {
+        return !$user->exists() && $this->id && !$this->userid && !$this->mesid && \in_array((int) $this->id, KunenaPendingAttachment::guestUploads(), true);
     }
 
     /**
@@ -1385,7 +1400,8 @@ class KunenaAttachment extends KunenaDatabaseObject
 
         // Check author access: the user who uploaded a protected file may always read it.
         if ($exception && $this->protected) {
-            $exception = $user->exists() && $user->userid == $this->userid
+            // With "Protect Attachments" a guest could not remove his waiting upload from the form nor see it in the preview.
+            $exception = ($user->exists() && $user->userid == $this->userid) || $this->isWaitingUploadOfGuest($user)
             ? null : new KunenaExceptionAuthorise(Text::_('COM_KUNENA_ATTACHMENT_NO_ACCESS'), $user->userid ? 403 : 401);
         }
 

@@ -127,7 +127,7 @@ trait TopicFormDataTrait
                     $matches      = 0;
 
                     foreach ($words as $word) {
-                        if (mb_strpos($subjectLower, $word) !== false) {
+                        if (str_contains($subjectLower, $word)) {
                             $matches++;
                         }
                     }

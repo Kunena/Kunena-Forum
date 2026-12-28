@@ -144,4 +144,15 @@ class SvgFilesTest extends UnitTestCase
         // The buttons of the karma are icons: their title is the only name they have.
         $this->assertStringContainsString("\$url, \$karmaIcon, \$title)", Files::read('src/site/template/aurelia/layouts/widget/karma/default.php'));
     }
+
+    /**
+     * The RSS icon has the colour of its link: its own orange was hardly visible on a light page (a contrast of 1.7 to 1 at the foot of every page).
+     */
+    public function testTheRssIconHasTheColourOfItsLink(): void
+    {
+        $icon = Files::read('src/media/kunena/core/svg/rss.svg');
+
+        $this->assertStringContainsString('fill="currentColor"', $icon);
+        $this->assertStringNotContainsString('color: orange', $icon);
+    }
 }

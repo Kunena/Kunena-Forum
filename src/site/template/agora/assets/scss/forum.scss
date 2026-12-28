@@ -214,11 +214,6 @@ tr[class^="category"] {
         &:hover {
           color: var(--agora-text);
         }
-
-        /* The RSS icon of Kunena is orange in its own style attribute: the colour of the link. */
-        svg {
-          color: inherit !important;
-        }
       }
     }
 

@@ -100,15 +100,18 @@ class KunenaBBCodeSoundcloudTest extends UnitTestCase
 
     /**
      * A host which only contains "soundcloud." is no site of SoundCloud: a link to soundcloud.example.org became a player of
-     * SoundCloud which plays nothing, and the link was gone. A subdomain of SoundCloud is embedded.
+     * SoundCloud which plays nothing, and the link was gone. So did a short link and the help pages. The site for phones is embedded.
      */
     public function testOnlyAHostOfSoundcloudIsEmbedded(): void
     {
         $parser = $this->parser(['autoEmbedSoundcloud' => 1]);
 
-        $url    = self::link('https://soundcloud.example.org/artist/track');
+        foreach (['https://soundcloud.example.org/artist/track', 'https://on.soundcloud.com/abc', 'https://help.soundcloud.com/hc/en-us'] as $address) {
+            $url = self::link($address);
 
-        $this->assertSame($this->parser([])->parseUrl($url), $parser->parseUrl($url), 'As without the embed.');
+            $this->assertSame($this->parser([])->parseUrl($url), $parser->parseUrl($url), 'As without the embed: ' . $address);
+        }
+
         $this->assertStringContainsString('w.soundcloud.com/player', (string) $parser->parseUrl(self::link('https://m.soundcloud.com/artist/track')));
     }
 

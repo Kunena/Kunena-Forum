@@ -281,10 +281,11 @@ class KunenaPoll
             $success = false;
         }
 
-        // Remove poll from the topic
+        // Remove poll from the topic. Only when the topic shows this poll: a poll left over from an old split names a topic which has another
+        // one, and that topic lost its poll with all its votes.
         $topic = KunenaTopicHelper::get($this->threadid);
 
-        if ($success && $topic->exists() && $topic->poll_id) {
+        if ($success && $topic->exists() && (int) $topic->poll_id === (int) $this->id) {
             $topic->poll_id = 0;
 
             try {

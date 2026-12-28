@@ -17,6 +17,7 @@ use Joomla\CMS\Factory;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Joomla\Event\Dispatcher;
+use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Forum\Topic\Poll\KunenaPoll;
 use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
@@ -101,6 +102,43 @@ class KunenaPollRemovedOptionTest extends IntegrationTestCase implements DBTestI
 
             $this->assertSame([['text' => '1']], $this->fetchAll('SELECT text FROM #__kunena_polls_options'));
         } finally {
+            Factory::$container   = $saved;
+            Factory::$application = $application;
+        }
+    }
+
+    /**
+     * A poll left over from an old split names a topic which shows another poll: deleting the old one (Polls overview) took the poll of that topic.
+     */
+    public function testAnotherPollOfTheTopicStays(): void
+    {
+        $driver               = $this->getDBDriver();
+        $container            = new Container();
+        $saved                = Factory::$container;
+        $application          = Factory::$application;
+        $topics               = new ReflectionProperty(KunenaTopicHelper::class, '_instances');
+        $instances            = $topics->getValue();
+        Factory::$container   = $container;
+        Factory::$application = $this->createStub(CMSApplicationInterface::class);
+        Factory::$application->method('getDispatcher')->willReturn(new Dispatcher());
+        $container->share('DatabaseDriver', static fn () => $driver);
+        $container->share(DatabaseInterface::class, static fn () => $driver);
+
+        try {
+            $this->insertRow('#__kunena_topics', ['id' => 77, 'category_id' => 2, 'subject' => 'Two polls', 'poll_id' => 8]);
+            $this->insertRows('#__kunena_polls', [['id' => 7, 'title' => 'Old', 'threadid' => 77], ['id' => 8, 'title' => 'Shown', 'threadid' => 77]]);
+
+            $poll = (new ReflectionClass(KunenaPoll::class))->newInstanceWithoutConstructor();
+            (new ReflectionProperty(KunenaPoll::class, '_db'))->setValue($poll, $driver);
+            (new ReflectionProperty(KunenaPoll::class, '_exists'))->setValue($poll, true);
+            $poll->id       = 7;
+            $poll->threadid = 77;
+
+            $this->assertTrue($poll->delete());
+            $this->assertSame([['id' => 8]], $this->fetchAll('SELECT id FROM #__kunena_polls ORDER BY id'));
+            $this->assertSame([['poll_id' => 8]], $this->fetchAll('SELECT poll_id FROM #__kunena_topics WHERE id = 77'));
+        } finally {
+            $topics->setValue(null, $instances);
             Factory::$container   = $saved;
             Factory::$application = $application;
         }

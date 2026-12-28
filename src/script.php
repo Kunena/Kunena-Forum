@@ -47,8 +47,8 @@ return new class () implements ServiceProviderInterface {
                 $container->get(AdministratorApplication::class),
                 $container->get(DatabaseInterface::class)
             ) implements InstallerScriptInterface {
-                private AdministratorApplication $app;
-                private DatabaseInterface $db;
+                private readonly AdministratorApplication $app;
+                private readonly DatabaseInterface $db;
 
                 /**
                  * Minimum Joomla! version required to install the extension

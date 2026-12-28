@@ -168,7 +168,7 @@ class KunenaUserNameSearchConditionTest extends IntegrationTestCase implements D
         $query = (new ReflectionProperty(KunenaFinder::class, 'query'))->getValue($finder);
         $query->clear('select')->select($this->getDBDriver()->quoteName('a.id'));
 
-        $this->assertSame([], array_map('intval', $this->getDBDriver()->setQuery($query)->loadColumn()), 'no name starts with Real');
+        $this->assertSame([], array_map(intval(...), $this->getDBDriver()->setQuery($query)->loadColumn()), 'no name starts with Real');
 
         // The list gives the option to the finder.
         $this->assertStringContainsString(
@@ -189,7 +189,7 @@ class KunenaUserNameSearchConditionTest extends IntegrationTestCase implements D
             ->where(KunenaUserName::getSearchCondition($search, 'a', false, $fromStart))
             ->order($db->quoteName('a.id'));
 
-        return array_map('intval', $db->setQuery($query)->loadColumn());
+        return array_map(intval(...), $db->setQuery($query)->loadColumn());
     }
 
     /**

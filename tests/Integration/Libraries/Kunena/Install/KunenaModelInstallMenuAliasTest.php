@@ -90,7 +90,7 @@ class KunenaModelInstallMenuAliasTest extends LibraryTestCase
         $items = $this->fetchAll("SELECT id, alias, parent_id, link FROM #__menu WHERE menutype = 'kunenamenu' ORDER BY lft");
 
         $this->assertCount(10, $items);
-        $this->assertSame([1, ...array_fill(0, 9, (int) $items[0]['id'])], array_map('intval', array_column($items, 'parent_id')));
+        $this->assertSame([1, ...array_fill(0, 9, (int) $items[0]['id'])], array_map(intval(...), array_column($items, 'parent_id')));
         $this->assertStringContainsString('&defaultmenu=', $items[0]['link']);
         $this->assertSame('search', $items[9]['alias']);
     }

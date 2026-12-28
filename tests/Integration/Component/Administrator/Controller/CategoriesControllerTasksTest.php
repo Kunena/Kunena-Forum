@@ -464,7 +464,7 @@ class CategoriesControllerTasksTest extends ControllerTestCase
      */
     private function order(int $parent): array
     {
-        return array_map('intval', array_column($this->fetchAll("SELECT id FROM #__kunena_categories WHERE parentid = $parent ORDER BY ordering, id"), 'id'));
+        return array_map(intval(...), array_column($this->fetchAll("SELECT id FROM #__kunena_categories WHERE parentid = $parent ORDER BY ordering, id"), 'id'));
     }
 
     /**
@@ -499,7 +499,7 @@ class CategoriesControllerTasksTest extends ControllerTestCase
             $db->getConnection()->query('DROP TRIGGER kunena_test_refuse');
         }
 
-        $this->assertContains(self::CATEGORY, array_map('intval', $this->values('id')));
+        $this->assertContains(self::CATEGORY, array_map(intval(...), $this->values('id')));
         $this->assertSame(['error'], array_column($this->messages, 1), print_r($this->messages, true));
     }
 }

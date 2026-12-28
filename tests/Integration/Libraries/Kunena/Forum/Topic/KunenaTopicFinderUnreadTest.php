@@ -128,7 +128,7 @@ class KunenaTopicFinderUnreadTest extends IntegrationTestCase implements DBTestI
         $query = clone $this->query($user ?? self::user(self::USER));
         $query->select('a.id')->order('a.id')->setLimit($limit, $start);
 
-        return array_map('intval', $this->getDBDriver()->setQuery($query)->loadColumn());
+        return array_map(intval(...), $this->getDBDriver()->setQuery($query)->loadColumn());
     }
 
     public function testATopicNeverOpenedWithANewMessageIsUnread(): void

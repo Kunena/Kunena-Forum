@@ -144,7 +144,7 @@ class SmiliesControllerOrderingTest extends UnitTestCase
 
     private function indexOf(array $queries, string $query): ?int
     {
-        $index = array_search($query, array_map('trim', $queries), true);
+        $index = array_search($query, array_map(trim(...), $queries), true);
 
         return $index === false ? null : $index;
     }

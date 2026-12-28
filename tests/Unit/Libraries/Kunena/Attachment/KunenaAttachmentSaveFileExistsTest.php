@@ -58,7 +58,7 @@ class KunenaAttachmentSaveFileExistsTest extends UnitTestCase
         if ($this->source !== '') {
             (new ReflectionProperty(KunenaConfig::class, 'instance'))->setValue(null, $this->config);
             @unlink($this->source);
-            array_map('unlink', glob(JPATH_ROOT . '/' . self::FOLDER . '/*') ?: []);
+            array_map(unlink(...), glob(JPATH_ROOT . '/' . self::FOLDER . '/*') ?: []);
             @rmdir(JPATH_ROOT . '/' . self::FOLDER);
         }
 

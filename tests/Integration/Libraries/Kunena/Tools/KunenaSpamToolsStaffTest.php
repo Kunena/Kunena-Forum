@@ -73,12 +73,12 @@ class KunenaSpamToolsStaffTest extends LibraryTestCase
 
     public function testTheMessagesOfAModeratorOfOneCategoryAreNoSuspects(): void
     {
-        $this->assertSame([self::MEMBER], array_map('intval', array_column(KunenaSpamFinder::findOnSite(7), 'userid')));
+        $this->assertSame([self::MEMBER], array_map(intval(...), array_column(KunenaSpamFinder::findOnSite(7), 'userid')));
     }
 
     public function testTheProfileOfAModeratorOfOneCategoryIsNoSuspect(): void
     {
-        $this->assertSame([self::MEMBER], array_map('intval', array_column(KunenaProfileSpam::findOnSite(0), 'userid')));
+        $this->assertSame([self::MEMBER], array_map(intval(...), array_column(KunenaProfileSpam::findOnSite(0), 'userid')));
     }
 
     public function testTheProfileOfAModeratorOfOneCategoryIsNotEmptied(): void

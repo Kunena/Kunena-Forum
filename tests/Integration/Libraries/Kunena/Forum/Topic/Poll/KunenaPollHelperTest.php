@@ -36,7 +36,7 @@ class KunenaPollHelperTest extends LibraryTestCase
 
         KunenaPollHelper::takeOffVotesOf(20);
 
-        $this->assertSame([1, 1, 0], array_map('intval', array_column($this->fetchAll('SELECT votes FROM #__kunena_polls_options ORDER BY id'), 'votes')));
+        $this->assertSame([1, 1, 0], array_map(intval(...), array_column($this->fetchAll('SELECT votes FROM #__kunena_polls_options ORDER BY id'), 'votes')));
     }
 
     public function testTheRecountGivesTheTopicItsPoll(): void
@@ -48,6 +48,6 @@ class KunenaPollHelperTest extends LibraryTestCase
 
         KunenaPollHelper::recount();
 
-        $this->assertSame([0, 7], array_map('intval', array_column($this->fetchAll('SELECT poll_id FROM #__kunena_topics ORDER BY id'), 'poll_id')));
+        $this->assertSame([0, 7], array_map(intval(...), array_column($this->fetchAll('SELECT poll_id FROM #__kunena_topics ORDER BY id'), 'poll_id')));
     }
 }

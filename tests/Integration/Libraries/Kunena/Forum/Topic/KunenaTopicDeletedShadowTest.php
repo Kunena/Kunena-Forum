@@ -230,7 +230,7 @@ class KunenaTopicDeletedShadowTest extends IntegrationTestCase implements DBTest
      */
     private function categoryCounts(): array
     {
-        return array_map('intval', $this->fetchAll('SELECT numTopics, numPosts FROM #__kunena_categories WHERE id = ' . self::CATEGORY)[0]);
+        return array_map(intval(...), $this->fetchAll('SELECT numTopics, numPosts FROM #__kunena_categories WHERE id = ' . self::CATEGORY)[0]);
     }
 
     public function testRestoringADeletedShadowChangesNoCountOfTheCategory(): void

@@ -165,6 +165,6 @@ class KunenaTopicHelperRecountDeletedTest extends IntegrationTestCase implements
      */
     private function topic(int $id): array
     {
-        return array_map(static fn ($row) => array_map('intval', $row), $this->fetchAll('SELECT hold, first_post_id FROM #__kunena_topics WHERE id = ' . $id));
+        return array_map(static fn ($row) => array_map(intval(...), $row), $this->fetchAll('SELECT hold, first_post_id FROM #__kunena_topics WHERE id = ' . $id));
     }
 }

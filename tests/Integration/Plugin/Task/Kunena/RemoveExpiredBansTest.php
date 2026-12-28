@@ -272,7 +272,7 @@ class RemoveExpiredBansTest extends IntegrationTestCase implements DBTestInterfa
     {
         return [
             'banned'  => $this->fetchAll('SELECT banned FROM #__kunena_users WHERE userid = 42')[0]['banned'],
-            'handled' => array_map('intval', array_column($this->fetchAll('SELECT id FROM #__kunena_users_banned WHERE modified_time IS NOT NULL ORDER BY id'), 'id')),
+            'handled' => array_map(intval(...), array_column($this->fetchAll('SELECT id FROM #__kunena_users_banned WHERE modified_time IS NOT NULL ORDER BY id'), 'id')),
         ];
     }
 

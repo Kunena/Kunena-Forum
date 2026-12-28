@@ -181,7 +181,7 @@ class RemoveDataKarmaTest extends IntegrationTestCase implements DBTestInterface
 
         $this->assertSame(
             ['1' => 1, '2' => 1],
-            array_map('intval', array_column($this->fetchAll('SELECT id, votes FROM #__kunena_polls_options ORDER BY id'), 'votes', 'id'))
+            array_map(intval(...), array_column($this->fetchAll('SELECT id, votes FROM #__kunena_polls_options ORDER BY id'), 'votes', 'id'))
         );
     }
 
@@ -223,8 +223,8 @@ class RemoveDataKarmaTest extends IntegrationTestCase implements DBTestInterface
         (new ReflectionClass(Kunena::class))->newInstanceWithoutConstructor()->onPrivacyRemoveData($event);
 
         return [
-            'ratings' => array_map('intval', array_column($this->fetchAll('SELECT id, rating FROM #__kunena_topics ORDER BY id'), 'rating', 'id')),
-            'thanks'  => array_map('intval', array_column($this->fetchAll('SELECT userid, thankyou FROM #__kunena_users ORDER BY userid'), 'thankyou', 'userid')),
+            'ratings' => array_map(intval(...), array_column($this->fetchAll('SELECT id, rating FROM #__kunena_topics ORDER BY id'), 'rating', 'id')),
+            'thanks'  => array_map(intval(...), array_column($this->fetchAll('SELECT userid, thankyou FROM #__kunena_users ORDER BY userid'), 'thankyou', 'userid')),
         ];
     }
 

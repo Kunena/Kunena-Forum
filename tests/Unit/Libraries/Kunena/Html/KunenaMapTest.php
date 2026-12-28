@@ -49,7 +49,7 @@ class KunenaMapTest extends UnitTestCase
     {
         parse_str((string) parse_url(KunenaMap::osmEmbedUrl(10.0, 20.0, 8), PHP_URL_QUERY), $query);
 
-        [$west, $south, $east, $north] = array_map('floatval', explode(',', $query['bbox']));
+        [$west, $south, $east, $north] = array_map(floatval(...), explode(',', $query['bbox']));
 
         $this->assertEqualsWithDelta(20.0, ($west + $east) / 2, 0.00001);
         $this->assertEqualsWithDelta(10.0, ($south + $north) / 2, 0.00001);
@@ -61,7 +61,7 @@ class KunenaMapTest extends UnitTestCase
     {
         $width = static function (string $url): float {
             parse_str((string) parse_url($url, PHP_URL_QUERY), $query);
-            [$west, , $east] = array_map('floatval', explode(',', $query['bbox']));
+            [$west, , $east] = array_map(floatval(...), explode(',', $query['bbox']));
 
             return $east - $west;
         };

@@ -185,7 +185,7 @@ class KunenaTopicSplitPollTest extends IntegrationTestCase implements DBTestInte
         $this->assertSame([['threadid' => (int) $new->id]], array_map(static fn ($row) => ['threadid' => (int) $row['threadid']], $this->fetchAll('SELECT threadid FROM #__kunena_polls')));
         $this->assertSame(
             [self::TARGET => 0, (int) $new->id => 4],
-            array_map('intval', array_column($this->fetchAll('SELECT id, poll_id FROM #__kunena_topics WHERE id IN (' . self::TARGET . ', ' . (int) $new->id . ')'), 'poll_id', 'id'))
+            array_map(intval(...), array_column($this->fetchAll('SELECT id, poll_id FROM #__kunena_topics WHERE id IN (' . self::TARGET . ', ' . (int) $new->id . ')'), 'poll_id', 'id'))
         );
     }
 
@@ -221,7 +221,7 @@ class KunenaTopicSplitPollTest extends IntegrationTestCase implements DBTestInte
 
         $this->assertSame(
             [self::TARGET => 0, (int) $new->id => 1],
-            array_map('intval', array_column($this->fetchAll('SELECT id, ordering FROM #__kunena_topics WHERE id IN (' . self::TARGET . ', ' . (int) $new->id . ')'), 'ordering', 'id'))
+            array_map(intval(...), array_column($this->fetchAll('SELECT id, ordering FROM #__kunena_topics WHERE id IN (' . self::TARGET . ', ' . (int) $new->id . ')'), 'ordering', 'id'))
         );
     }
 
@@ -269,7 +269,7 @@ class KunenaTopicSplitPollTest extends IntegrationTestCase implements DBTestInte
         $topic = KunenaTopicHelper::get(self::TARGET);
         $topic->move($topic->getCategory(), false, false, 'A new subject', true);
 
-        $ids = array_map('intval', array_column($this->fetchAll('SELECT id FROM #__kunena_messages WHERE thread = ' . self::TARGET . ' ORDER BY id'), 'id'));
+        $ids = array_map(intval(...), array_column($this->fetchAll('SELECT id FROM #__kunena_messages WHERE thread = ' . self::TARGET . ' ORDER BY id'), 'id'));
 
         $this->assertGreaterThan(1, \count($ids));
         $this->assertSame(array_fill_keys($ids, 'A new subject'), $saved);
@@ -322,7 +322,7 @@ class KunenaTopicSplitPollTest extends IntegrationTestCase implements DBTestInte
         }
 
         $this->assertNotSame(self::TARGET, (int) $new->id);
-        $this->assertSame([(int) $new->id], array_map('intval', array_column($map, 'content_item_id')));
+        $this->assertSame([(int) $new->id], array_map(intval(...), array_column($map, 'content_item_id')));
     }
 
     /**
@@ -349,7 +349,7 @@ class KunenaTopicSplitPollTest extends IntegrationTestCase implements DBTestInte
             $db->setQuery('DROP TABLE IF EXISTS #__contentitem_tag_map')->execute();
         }
 
-        $this->assertSame([[9, 7], [9, 8]], array_map(static fn ($row) => array_map('intval', array_values($row)), $map));
+        $this->assertSame([[9, 7], [9, 8]], array_map(static fn ($row) => array_map(intval(...), array_values($row)), $map));
     }
 
     /**
@@ -391,7 +391,7 @@ class KunenaTopicSplitPollTest extends IntegrationTestCase implements DBTestInte
 
         $this->assertSame(
             ['7' => 1, '8' => 1, '9' => 2],
-            array_map('intval', array_column($this->fetchAll('SELECT user_id, subscribed FROM #__kunena_user_topics WHERE topic_id = 9 ORDER BY user_id'), 'subscribed', 'user_id'))
+            array_map(intval(...), array_column($this->fetchAll('SELECT user_id, subscribed FROM #__kunena_user_topics WHERE topic_id = 9 ORDER BY user_id'), 'subscribed', 'user_id'))
         );
     }
 

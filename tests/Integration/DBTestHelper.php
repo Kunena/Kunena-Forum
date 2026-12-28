@@ -303,7 +303,7 @@ class DBTestHelper
                 throw new RuntimeException('The dataset ' . $dataset . ' does not exist.');
             }
 
-            $statements = array_values(array_filter(array_map('trim', preg_split('/;\s*\n/', (string) file_get_contents($file)))));
+            $statements = array_values(array_filter(array_map(trim(...), preg_split('/;\s*\n/', (string) file_get_contents($file)))));
         }
 
         $tables = [];

@@ -124,7 +124,7 @@ class KunenaUserMergeInboxTest extends IntegrationTestCase implements DBTestInte
 
         $this->dropTables();
 
-        foreach (array_filter(array_map('trim', preg_split('/;\s*(?:\n|$)/', $sql))) as $statement) {
+        foreach (array_filter(array_map(trim(...), preg_split('/;\s*(?:\n|$)/', $sql))) as $statement) {
             $this->getDBDriver()->setQuery($statement)->execute();
         }
     }
@@ -151,7 +151,7 @@ class KunenaUserMergeInboxTest extends IntegrationTestCase implements DBTestInte
 
             $moved = KunenaUserMerge::merge(self::FROM, self::INTO);
 
-            $rows = fn (string $sql): array => array_map(static fn ($row) => array_map('intval', array_values($row)), $this->fetchAll($sql));
+            $rows = fn (string $sql): array => array_map(static fn ($row) => array_map(intval(...), array_values($row)), $this->fetchAll($sql));
 
             $this->assertSame(2, $moved['#__kunena_inbox'] ?? 0);
             $this->assertSame([[1, 102, 103], [2, 103, 102], [3, 103, 104]], $rows('SELECT id, user_id, sender_id FROM #__kunena_inbox ORDER BY id'));

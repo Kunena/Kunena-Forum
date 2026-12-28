@@ -93,7 +93,7 @@ class TopicPrivatePartTraitTest extends LibraryTestCase
             static fn ($row) => ['id' => (int) $row['id'], 'body' => $row['body'], 'attachments' => (int) $row['attachments']],
             $this->fetchAll('SELECT id, body, attachments FROM #__kunena_private')
         ));
-        $this->assertSame([1], array_map('intval', array_column($this->fetchAll('SELECT attachment_id FROM #__kunena_private_attachment_map WHERE private_id = 7'), 'attachment_id')));
+        $this->assertSame([1], array_map(intval(...), array_column($this->fetchAll('SELECT attachment_id FROM #__kunena_private_attachment_map WHERE private_id = 7'), 'attachment_id')));
     }
 
     public function testAPrivatePartWithNothingLeftIsDeleted(): void

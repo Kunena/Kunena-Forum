@@ -31,7 +31,7 @@ class KunenaTopicManagerOrderTest extends LibraryTestCase
 
         foreach ([1, 2, 3] as $page) {
             $list  = KunenaTopicManager::findOnSite(['page' => $page, 'limit' => 2] + KunenaTopicManager::filters([]), 2000);
-            $found = array_merge($found, array_map('intval', array_column($list['items'], 'id')));
+            $found = array_merge($found, array_map(intval(...), array_column($list['items'], 'id')));
         }
 
         $this->assertSame([6, 5, 4, 3, 2, 1], $found);

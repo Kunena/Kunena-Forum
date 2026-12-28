@@ -115,7 +115,7 @@ class KunenaSearchUserFilterShownNameTest extends IntegrationTestCase implements
         $ids      = $db->setQuery('SELECT m.id FROM #__kunena_messages AS m WHERE '
             . KunenaSearchUserFilter::condition($db->quote($typed), 0, '#__', $accounts) . ' ORDER BY m.id')->loadColumn();
 
-        return array_map('intval', $ids);
+        return array_map(intval(...), $ids);
     }
 
     /**

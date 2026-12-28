@@ -59,7 +59,7 @@ class KunenaDraftMovedReplyTest extends LibraryTestCase
 
         KunenaDiagnostics::delete('draftOrphaned');
 
-        $this->assertSame([$reply, $edit], array_map('intval', array_column($this->fetchAll('SELECT id FROM #__kunena_drafts ORDER BY id'), 'id')));
+        $this->assertSame([$reply, $edit], array_map(intval(...), array_column($this->fetchAll('SELECT id FROM #__kunena_drafts ORDER BY id'), 'id')));
         $this->assertSame(0, KunenaDiagnostics::count('draftOrphaned'));
     }
 }

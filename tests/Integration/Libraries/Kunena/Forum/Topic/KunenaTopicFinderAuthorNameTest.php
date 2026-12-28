@@ -140,7 +140,7 @@ class KunenaTopicFinderAuthorNameTest extends IntegrationTestCase implements DBT
 
         $finder->filterByAuthorName($author);
 
-        return array_map('intval', $db->setQuery($query)->loadColumn());
+        return array_map(intval(...), $db->setQuery($query)->loadColumn());
     }
 
     /**

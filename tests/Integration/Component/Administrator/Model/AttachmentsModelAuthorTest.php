@@ -35,7 +35,7 @@ class AttachmentsModelAuthorTest extends LibraryTestCase
         (new ReflectionProperty($model, '__state_set'))->setValue($model, true);
         $query = (new ReflectionMethod($model, 'getListQuery'))->invoke($model);
 
-        return array_map('intval', array_column($this->getDBDriver()->setQuery($query)->loadAssocList(), 'id'));
+        return array_map(intval(...), array_column($this->getDBDriver()->setQuery($query)->loadAssocList(), 'id'));
     }
 
     public function testThePresentNameIsSearchedAndSorted(): void

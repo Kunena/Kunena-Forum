@@ -70,7 +70,7 @@ class TopicsModelFeedCategoriesTest extends ControllerTestCase
             ['reverse' => !$model->getState('list.categories.in'), 'exclude' => $model->getState('list.categories.exclude'), 'starttime' => 0]
         );
 
-        $this->assertEqualsCanonicalizing($expected, array_map('intval', array_keys($found[1])));
+        $this->assertEqualsCanonicalizing($expected, array_map(intval(...), array_keys($found[1])));
     }
 
     /**

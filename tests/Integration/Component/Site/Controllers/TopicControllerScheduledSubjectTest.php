@@ -48,7 +48,7 @@ class TopicControllerScheduledSubjectTest extends ControllerTestCase
         $this->insertRow('#__kunena_messages_text', ['mesid' => 1, 'message' => 'Message']);
         $this->runTask('post', self::AUTHOR, $request + ['catid' => self::CATEGORY, 'parentid' => 1, 'subject' => 'New title', 'message' => 'A reply'], 'post', 'site');
 
-        return array_map('array_values', array_merge(
+        return array_map(array_values(...), array_merge(
             $this->fetchAll('SELECT subject FROM #__kunena_topics'),
             array_map(static fn (array $row): array => [(int) $row['hold']], $this->fetchAll('SELECT hold FROM #__kunena_messages WHERE id > 1'))
         ));

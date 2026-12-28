@@ -191,7 +191,7 @@ class KunenaFindReplaceAfterTest extends IntegrationTestCase implements DBTestIn
             )
         );
         $this->assertSame(1, $result['changed']);
-        $this->assertSame([9], array_map('intval', array_column($this->fetchAll('SELECT message_id FROM #__kunena_messages_history'), 'message_id')));
+        $this->assertSame([9], array_map(intval(...), array_column($this->fetchAll('SELECT message_id FROM #__kunena_messages_history'), 'message_id')));
     }
 
     /**
@@ -273,7 +273,7 @@ class KunenaFindReplaceAfterTest extends IntegrationTestCase implements DBTestIn
 
         $this->assertSame([9], array_column(KunenaFindReplace::findOnSite(KunenaFindReplace::options($options))['items'], 'id'));
         $this->assertSame(1, $this->apply($options)['changed']);
-        $this->assertSame([5 => 0, 9 => 1], array_column(array_map(static fn ($row) => array_map('intval', $row), $this->fetchAll('SELECT id, modified_by FROM #__kunena_messages ORDER BY id')), 'modified_by', 'id'));
+        $this->assertSame([5 => 0, 9 => 1], array_column(array_map(static fn ($row) => array_map(intval(...), $row), $this->fetchAll('SELECT id, modified_by FROM #__kunena_messages ORDER BY id')), 'modified_by', 'id'));
     }
 
     /**

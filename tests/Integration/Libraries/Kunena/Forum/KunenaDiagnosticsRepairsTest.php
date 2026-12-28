@@ -105,7 +105,7 @@ class KunenaDiagnosticsRepairsTest extends IntegrationTestCase implements DBTest
             $this->insertRow('#__kunena_topics', ['id' => 50 + $hold, 'category_id' => 2, 'subject' => "Hold $hold", 'hold' => $hold, 'first_post_userid' => 4242]);
         }
 
-        $this->assertSame([50], array_map('intval', array_column(KunenaDiagnostics::getItems('topicsOwnersOrphaned'), 'id')));
+        $this->assertSame([50], array_map(intval(...), array_column(KunenaDiagnostics::getItems('topicsOwnersOrphaned'), 'id')));
     }
 
     /**
@@ -147,7 +147,7 @@ class KunenaDiagnosticsRepairsTest extends IntegrationTestCase implements DBTest
             (new ReflectionProperty(KunenaMessageHelper::class, '_instances'))->setValue(null, []);
         }
 
-        $this->assertSame([2, 2], array_map('intval', array_column($this->fetchAll('SELECT catid FROM #__kunena_messages ORDER BY id'), 'catid')));
+        $this->assertSame([2, 2], array_map(intval(...), array_column($this->fetchAll('SELECT catid FROM #__kunena_messages ORDER BY id'), 'catid')));
         $this->assertSame([12], $told);
     }
 
@@ -216,7 +216,7 @@ class KunenaDiagnosticsRepairsTest extends IntegrationTestCase implements DBTest
      */
     private function privateLeft(): array
     {
-        $ids = fn (string $table, string $column): array => array_map('intval', array_column($this->fetchAll("SELECT $column FROM $table ORDER BY $column"), $column));
+        $ids = fn (string $table, string $column): array => array_map(intval(...), array_column($this->fetchAll("SELECT $column FROM $table ORDER BY $column"), $column));
 
         return [
             'private'     => $ids('#__kunena_private', 'id'),
@@ -251,7 +251,7 @@ class KunenaDiagnosticsRepairsTest extends IntegrationTestCase implements DBTest
         $this->privatePosts();
 
         $queries = array_filter(
-            array_map('trim', preg_split('/\R/', file_get_contents(\dirname(__DIR__, 5) . '/src/admin/sql/updates/mysql/8.0.0-DEV.sql'))),
+            array_map(trim(...), preg_split('/\R/', file_get_contents(\dirname(__DIR__, 5) . '/src/admin/sql/updates/mysql/8.0.0-DEV.sql'))),
             static fn (string $line): bool => str_starts_with($line, 'DELETE a FROM `#__kunena_private')
         );
 
@@ -295,7 +295,7 @@ class KunenaDiagnosticsRepairsTest extends IntegrationTestCase implements DBTest
         $this->assertSame(1, KunenaDiagnostics::count('pollOrphaned'));
         KunenaDiagnostics::delete('pollOrphaned');
 
-        $this->assertSame([6], array_map('intval', array_column($this->fetchAll('SELECT id FROM #__kunena_polls ORDER BY id'), 'id')));
+        $this->assertSame([6], array_map(intval(...), array_column($this->fetchAll('SELECT id FROM #__kunena_polls ORDER BY id'), 'id')));
     }
 
     /**

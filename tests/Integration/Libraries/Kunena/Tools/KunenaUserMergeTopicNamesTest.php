@@ -40,7 +40,7 @@ class KunenaUserMergeTopicNamesTest extends LibraryTestCase
         $this->assertSame('user102', $this->fetchAll('SELECT name FROM #__kunena_messages WHERE id = 70')[0]['name']);
         $this->assertSame(
             [['user102', 'user103'], ['user103', 'user102']],
-            array_map('array_values', $this->fetchAll('SELECT first_post_guest_name, last_post_guest_name FROM #__kunena_topics ORDER BY id'))
+            array_map(array_values(...), $this->fetchAll('SELECT first_post_guest_name, last_post_guest_name FROM #__kunena_topics ORDER BY id'))
         );
     }
 

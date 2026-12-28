@@ -238,7 +238,7 @@ secret"],
                 $by  = (new ReflectionMethod(SearchModel::class, 'buildOrderBy'))->invoke($model);
                 $ids = array_column($this->fetchAll('SELECT m.id FROM #__kunena_messages AS m ORDER BY ' . $by), 'id');
 
-                $this->assertSame($expected, array_map('intval', $ids), $sort . ' ' . $order);
+                $this->assertSame($expected, array_map(intval(...), $ids), $sort . ' ' . $order);
             }
         }
     }

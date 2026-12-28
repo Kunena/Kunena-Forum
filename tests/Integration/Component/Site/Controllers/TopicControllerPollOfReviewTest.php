@@ -79,7 +79,7 @@ class TopicControllerPollOfReviewTest extends ControllerTestCase
     public function testAFirstPostWhichWaitsForItsApprovalAgainKeepsThePoll(): void
     {
         $this->assertSame(['Which?'], $this->edit('review = 1', []), json_encode($this->messages));
-        $this->assertSame([1 => 1, 2 => 0], array_map('intval', $this->column('#__kunena_messages', 'hold')));
+        $this->assertSame([1 => 1, 2 => 0], array_map(intval(...), $this->column('#__kunena_messages', 'hold')));
     }
 
     public function testAFirstPostWhichIsMadeAnonymousKeepsThePoll(): void
@@ -96,7 +96,7 @@ class TopicControllerPollOfReviewTest extends ControllerTestCase
         $this->runTask('post', self::AUTHOR, ['catid' => self::CATEGORY, 'subject' => 'Topic', 'message' => 'A text', 'anonymous' => 1, 'poll_title' => 'Which?', 'polloptionsID' => ['new1' => 'One', 'new2' => 'Two']], 'post', 'site');
 
         $this->assertSame([['userid' => '0', 'title' => 'Which?']], array_map(
-            static fn (array $row): array => array_map('strval', $row),
+            static fn (array $row): array => array_map(strval(...), $row),
             $this->fetchAll('SELECT m.userid, p.title FROM #__kunena_messages AS m LEFT JOIN #__kunena_topics AS t ON t.id = m.thread LEFT JOIN #__kunena_polls AS p ON p.id = t.poll_id')
         ), json_encode($this->messages));
     }

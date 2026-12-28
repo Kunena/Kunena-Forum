@@ -189,7 +189,7 @@ class KunenaTopicDeleteAttachmentsTest extends IntegrationTestCase implements DB
 
         $this->assertTrue(KunenaTopicHelper::get(self::TARGET)->delete());
 
-        $this->assertSame([9, 10], array_map('intval', array_column($this->fetchAll('SELECT id FROM #__kunena_attachments ORDER BY id'), 'id')));
+        $this->assertSame([9, 10], array_map(intval(...), array_column($this->fetchAll('SELECT id FROM #__kunena_attachments ORDER BY id'), 'id')));
     }
 
     /**
@@ -219,7 +219,7 @@ class KunenaTopicDeleteAttachmentsTest extends IntegrationTestCase implements DB
             $this->getDBDriver()->setQuery('DROP TABLE IF EXISTS #__contentitem_tag_map')->execute();
         }
 
-        $this->assertSame([9, 10], array_map('intval', array_column($this->fetchAll('SELECT id FROM #__kunena_attachments ORDER BY id'), 'id')));
+        $this->assertSame([9, 10], array_map(intval(...), array_column($this->fetchAll('SELECT id FROM #__kunena_attachments ORDER BY id'), 'id')));
         $this->assertSame(0, $this->countRows('#__kunena_topics'));
     }
 
@@ -234,7 +234,7 @@ class KunenaTopicDeleteAttachmentsTest extends IntegrationTestCase implements DB
 
         $this->assertTrue(KunenaTopicHelper::get(self::TARGET)->delete());
 
-        $this->assertSame([21], array_map('intval', array_column($this->fetchAll('SELECT id FROM #__kunena_topics ORDER BY id'), 'id')));
+        $this->assertSame([21], array_map(intval(...), array_column($this->fetchAll('SELECT id FROM #__kunena_topics ORDER BY id'), 'id')));
     }
 
     public function testDeletingSeveralTopicsRemovesTheirShadows(): void
@@ -249,7 +249,7 @@ class KunenaTopicDeleteAttachmentsTest extends IntegrationTestCase implements DB
             $this->getDBDriver()->setQuery('DROP TABLE IF EXISTS #__contentitem_tag_map')->execute();
         }
 
-        $this->assertSame([21], array_map('intval', array_column($this->fetchAll('SELECT id FROM #__kunena_topics ORDER BY id'), 'id')));
+        $this->assertSame([21], array_map(intval(...), array_column($this->fetchAll('SELECT id FROM #__kunena_topics ORDER BY id'), 'id')));
     }
 
     /**
@@ -270,7 +270,7 @@ class KunenaTopicDeleteAttachmentsTest extends IntegrationTestCase implements DB
      */
     private function privateLeft(): array
     {
-        $ids = fn (string $table, string $column): array => array_map('intval', array_column($this->fetchAll("SELECT $column FROM $table ORDER BY $column"), $column));
+        $ids = fn (string $table, string $column): array => array_map(intval(...), array_column($this->fetchAll("SELECT $column FROM $table ORDER BY $column"), $column));
 
         return [
             'private'     => $ids('#__kunena_private', 'id'),

@@ -81,7 +81,7 @@ class KunenaSubscriptionsFirstPostTest extends IntegrationTestCase implements DB
         $query = clone $reflection->getProperty('query')->getValue($finder);
         $query->select('a.id')->order('a.id');
 
-        $this->assertSame([7, 8], array_map('intval', $db->setQuery($query)->loadColumn()));
+        $this->assertSame([7, 8], array_map(intval(...), $db->setQuery($query)->loadColumn()));
     }
 
     public function testTheToolEndsIt(): void

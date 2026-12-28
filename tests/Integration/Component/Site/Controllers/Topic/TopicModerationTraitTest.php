@@ -367,7 +367,7 @@ class TopicModerationTraitTest extends ControllerTestCase
 
         $this->assertOnlyMessage('COM_KUNENA_TOPIC_SUCCESS_DELETE', 'success');
         $this->assertSame([5 => self::OTHER_TOPIC, 6 => self::OTHER_TOPIC, 7 => self::CLOSED_TOPIC], $this->threads());
-        $this->assertSame([5, 6, 7], array_map('intval', array_column($this->fetchAll('SELECT mesid FROM #__kunena_messages_text ORDER BY mesid'), 'mesid')));
+        $this->assertSame([5, 6, 7], array_map(intval(...), array_column($this->fetchAll('SELECT mesid FROM #__kunena_messages_text ORDER BY mesid'), 'mesid')));
         $this->assertSame([self::OTHER_TOPIC => 2, self::CLOSED_TOPIC => 1], $this->column('#__kunena_topics', 'posts'));
         $this->assertSame([2 => 2], $this->column('#__kunena_polls', 'threadid'), 'The poll of the other topic stays.');
         $this->assertSame(1, $this->column('#__kunena_categories', 'numTopics')[self::CATEGORY]);
@@ -630,7 +630,7 @@ class TopicModerationTraitTest extends ControllerTestCase
     {
         $this->insertRow('#__kunena_topics', ['id' => 9, 'category_id' => self::CATEGORY, 'subject' => 'Topic 1', 'hold' => 0, 'moved_id' => self::TOPIC, 'language' => '*',
             'params' => '']);
-        $values = fn (int $id): array => array_map('intval', $this->fetchAll('SELECT locked, ordering FROM #__kunena_topics WHERE id = ' . $id)[0]);
+        $values = fn (int $id): array => array_map(intval(...), $this->fetchAll('SELECT locked, ordering FROM #__kunena_topics WHERE id = ' . $id)[0]);
 
         foreach (['lock' => ['locked' => 1, 'ordering' => 0], 'sticky' => ['locked' => 1, 'ordering' => 1], 'unlock' => ['locked' => 0, 'ordering' => 1], 'unsticky' => ['locked' => 0, 'ordering' => 0]] as $task => $expected) {
             $this->task($task, self::MODERATOR, ['id' => 9, 'catid' => self::CATEGORY]);
@@ -693,7 +693,7 @@ class TopicModerationTraitTest extends ControllerTestCase
         ], 'post', 'site');
 
         $rows = $this->fetchAll('SELECT DISTINCT m.catid, m.subject FROM #__kunena_messages AS m WHERE m.id IN (1, 2, 3)');
-        $this->assertSame([[(string) self::OTHER_CATEGORY, str_repeat('主', 85)]], array_map(static fn (array $row): array => array_map('strval', array_values($row)), $rows), json_encode($this->messages));
+        $this->assertSame([[(string) self::OTHER_CATEGORY, str_repeat('主', 85)]], array_map(static fn (array $row): array => array_map(strval(...), array_values($row)), $rows), json_encode($this->messages));
         $this->assertSame([], $this->fetchAll('SELECT t.id FROM #__kunena_topics AS t LEFT JOIN #__kunena_messages AS m ON m.thread = t.id WHERE m.id IS NULL AND t.moved_id = 0'));
     }
 }

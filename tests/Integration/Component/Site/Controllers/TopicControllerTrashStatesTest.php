@@ -72,7 +72,7 @@ class TopicControllerTrashStatesTest extends ControllerTestCase
 
     private function holds(): array
     {
-        return array_map('intval', $this->column('#__kunena_messages', 'hold'));
+        return array_map(intval(...), $this->column('#__kunena_messages', 'hold'));
     }
 
     /**
@@ -85,12 +85,12 @@ class TopicControllerTrashStatesTest extends ControllerTestCase
         $this->runTask('undelete', self::MODERATOR, ['id' => 99999999], 'wrong', 'site');
 
         $this->assertTrue(KunenaMessageHelper::get(1)->publish(KunenaForum::DELETED));
-        $this->assertSame(['3'], array_values(array_map('strval', $this->column('#__kunena_topics', 'hold'))));
+        $this->assertSame(['3'], array_values(array_map(strval(...), $this->column('#__kunena_topics', 'hold'))));
         $this->assertTrue(KunenaTopicHelper::get(1)->publish(KunenaForum::PUBLISHED));
 
         $this->assertSame([1 => 0, 2 => 2], $this->holds());
         $topic = $this->fetchAll('SELECT hold, posts, first_post_id FROM #__kunena_topics')[0];
-        $this->assertSame(['0', '1', '1'], array_map('strval', array_values($topic)));
+        $this->assertSame(['0', '1', '1'], array_map(strval(...), array_values($topic)));
     }
     /**
      * The author edited his first post, so the topic waits, and a reply waits too: the approval of the reply published the topic.
@@ -128,7 +128,7 @@ class TopicControllerTrashStatesTest extends ControllerTestCase
         $this->insertRow('#__kunena_topics', ['id' => 5, 'category_id' => self::CATEGORY, 'subject' => 'Topic', 'hold' => 0, 'moved_id' => 1, 'first_post_time' => 1000, 'last_post_time' => 1000, 'language' => '*']);
         $this->runTask($task, self::MODERATOR, ['id' => 5], 'get', 'site');
 
-        $this->assertSame([1 => 0, 5 => 0], array_map('intval', $this->column('#__kunena_topics', 'hold')));
+        $this->assertSame([1 => 0, 5 => 0], array_map(intval(...), $this->column('#__kunena_topics', 'hold')));
         $this->assertSame([['COM_KUNENA_MODERATION_NOTHING_CHANGED', 'notice']], $this->messages);
     }
 
@@ -146,7 +146,7 @@ class TopicControllerTrashStatesTest extends ControllerTestCase
         $this->getDBDriver()->setQuery('UPDATE #__kunena_messages SET deleted_time = 1500')->execute();
         $this->runTask('delete', self::MODERATOR, ['id' => 1], 'get', 'site');
 
-        $this->assertSame([1 => 1500], array_map('intval', $this->column('#__kunena_messages', 'deleted_time')));
+        $this->assertSame([1 => 1500], array_map(intval(...), $this->column('#__kunena_messages', 'deleted_time')));
         $this->assertSame([['COM_KUNENA_MODERATION_NOTHING_CHANGED', 'notice']], $this->messages);
     }
     /**

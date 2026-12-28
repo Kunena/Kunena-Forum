@@ -30,7 +30,7 @@ class TranslationsSayTheSameTest extends UnitTestCase
 
         foreach (glob(Files::path($folder) . '/*/' . $file) as $path) {
             preg_match_all('/^([A-Z0-9_]+)\s*=\s*"(.*)"\s*$/m', (string) file_get_contents($path), $found);
-            $texts[basename(\dirname($path))] = array_combine($found[1], array_map('trim', $found[2]));
+            $texts[basename(\dirname($path))] = array_combine($found[1], array_map(trim(...), $found[2]));
         }
 
         return $texts;

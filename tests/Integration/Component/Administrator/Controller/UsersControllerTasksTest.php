@@ -120,7 +120,7 @@ class UsersControllerTasksTest extends ControllerTestCase
     {
         $rows = $this->fetchAll("SELECT user_id, category_id, $column AS v FROM #__kunena_user_categories WHERE $column <> 0 ORDER BY user_id, category_id");
 
-        return array_combine(array_map(static fn ($row) => $row['user_id'] . ':' . $row['category_id'], $rows), array_map('intval', array_column($rows, 'v')));
+        return array_combine(array_map(static fn ($row) => $row['user_id'] . ':' . $row['category_id'], $rows), array_map(intval(...), array_column($rows, 'v')));
     }
 
     private function bans(): array

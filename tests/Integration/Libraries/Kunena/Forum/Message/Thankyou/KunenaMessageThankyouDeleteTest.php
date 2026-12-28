@@ -125,7 +125,7 @@ class KunenaMessageThankyouDeleteTest extends IntegrationTestCase implements DBT
         $this->assertSame([], $this->fetchAll('SELECT postid FROM #__kunena_thankyou'));
         $this->assertSame(
             ['0' => 0, '42' => 0],
-            array_map('intval', array_column($this->fetchAll('SELECT userid, thankyou FROM #__kunena_users ORDER BY userid'), 'thankyou', 'userid'))
+            array_map(intval(...), array_column($this->fetchAll('SELECT userid, thankyou FROM #__kunena_users ORDER BY userid'), 'thankyou', 'userid'))
         );
     }
 

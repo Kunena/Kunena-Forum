@@ -56,7 +56,7 @@ class KunenaTopicRedirectTest extends LibraryTestCase
 
     private function rows(): array
     {
-        return array_map(static fn (array $row) => array_map('strval', array_values($row)), $this->fetchAll('SELECT old_url, new_url, header, published, comment FROM #__redirect_links ORDER BY id'));
+        return array_map(static fn (array $row) => array_map(strval(...), array_values($row)), $this->fetchAll('SELECT old_url, new_url, header, published, comment FROM #__redirect_links ORDER BY id'));
     }
 
     public function testADeletedTopicIsGoneUntilItIsRestored(): void

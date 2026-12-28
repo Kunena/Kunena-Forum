@@ -48,7 +48,7 @@ class KunenaTopicMergeKeepsTest extends ControllerTestCase
 
         $this->runTask('post', 0, [], 'wrong', 'site');
         KunenaTopicHelper::get(5)->move(KunenaTopicHelper::get(1));
-        $this->assertSame([1 => 4], array_map('intval', array_intersect_key($this->column('#__kunena_topics', 'posts'), [1 => 1])));
+        $this->assertSame([1 => 4], array_map(intval(...), array_intersect_key($this->column('#__kunena_topics', 'posts'), [1 => 1])));
     }
 
     public function testTheRatings(): void
@@ -59,7 +59,7 @@ class KunenaTopicMergeKeepsTest extends ControllerTestCase
 
         $this->merge();
 
-        $rows = array_map(static fn (array $row): array => array_map('intval', array_values($row)), $this->fetchAll('SELECT topic_id, userid, rate FROM #__kunena_rate ORDER BY userid'));
+        $rows = array_map(static fn (array $row): array => array_map(intval(...), array_values($row)), $this->fetchAll('SELECT topic_id, userid, rate FROM #__kunena_rate ORDER BY userid'));
         $this->assertSame([[1, 50, 1], [1, 51, 4], [1, 52, 4]], $rows);
         $this->assertSame(3, (int) $this->column('#__kunena_topics', 'rating')[1]);
     }

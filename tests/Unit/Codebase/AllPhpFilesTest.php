@@ -236,7 +236,7 @@ class AllPhpFilesTest extends UnitTestCase
         }
 
         $doubles = array_keys(array_filter($declared, static fn ($files) => \count($files) > 1));
-        $known   = array_map('strtolower', self::KNOWN_DOUBLES);
+        $known   = array_map(strtolower(...), self::KNOWN_DOUBLES);
 
         $this->assertSame([], array_values(array_diff($doubles, $known)), 'These classes are declared in two files: ' . implode(', ', array_diff($doubles, $known)));
         $this->assertSame([], array_values(array_diff($known, $doubles)), 'A class of KNOWN_DOUBLES is declared once now: take it out of the list.');

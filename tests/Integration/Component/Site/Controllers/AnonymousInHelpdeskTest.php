@@ -59,7 +59,7 @@ class AnonymousInHelpdeskTest extends ControllerTestCase
     {
         $this->runTask('post', self::AUTHOR, ['catid' => self::CATEGORY, 'subject' => 'Topic', 'message' => 'A text', 'anonymous' => $anonymous], 'post', 'site');
 
-        return array_map('intval', array_values($this->column('#__kunena_messages', 'userid')));
+        return array_map(intval(...), array_values($this->column('#__kunena_messages', 'userid')));
     }
 
     /**
@@ -97,7 +97,7 @@ class AnonymousInHelpdeskTest extends ControllerTestCase
 
         $this->runTask('edit', self::AUTHOR, ['mesid' => 1, 'subject' => 'Topic', 'message' => 'Changed', 'anonymous' => 1], 'post', 'site');
 
-        $this->assertSame([self::AUTHOR], array_map('intval', array_values($this->column('#__kunena_messages', 'userid'))));
+        $this->assertSame([self::AUTHOR], array_map(intval(...), array_values($this->column('#__kunena_messages', 'userid'))));
         $this->assertSame('Message', $this->fetchAll('SELECT message FROM #__kunena_messages_text')[0]['message']);
     }
 

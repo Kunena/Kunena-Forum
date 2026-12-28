@@ -93,7 +93,7 @@ class MailTemplateRowsTest extends UnitTestCase
     public function testTheTextsUseOnlyDeclaredTags(string $id): void
     {
         $strings = Files::language('src/site/language/en-GB/com_kunena.ini');
-        $tags    = array_map('strtoupper', self::rows()[$id]['tags']);
+        $tags    = array_map(strtoupper(...), self::rows()[$id]['tags']);
 
         foreach (['subject', 'body'] as $part) {
             $key = self::rows()[$id][$part];
@@ -131,7 +131,7 @@ class MailTemplateRowsTest extends UnitTestCase
         $this->assertSame('', trim((string) preg_replace('/\{[A-Z_]+\}/', '', strip_tags($row['htmlbody']))));
 
         preg_match_all('/\{([A-Z_]+)\}/', $row['htmlbody'], $used);
-        $used = array_unique(array_map('strtolower', $used[1]));
+        $used = array_unique(array_map(strtolower(...), $used[1]));
 
         $this->assertSame([], array_diff($used, $row['tags']), 'Tags which the template does not declare.');
         $this->assertSame([], array_diff(preg_grep('/^label_/', $used), array_keys(KunenaMailTemplate::LABELS[$id] ?? [])), 'Words without a text.');
@@ -182,7 +182,7 @@ class MailTemplateRowsTest extends UnitTestCase
         foreach (glob(Files::path('src/site/language') . '/*/com_kunena.ini') as $file) {
             $text = file_get_contents($file);
 
-            foreach (array_unique(array_merge(...array_values(array_map('array_values', KunenaMailTemplate::LABELS)))) as $key) {
+            foreach (array_unique(array_merge(...array_values(array_map(array_values(...), KunenaMailTemplate::LABELS)))) as $key) {
                 if (!preg_match('/^' . $key . '\s*=\s*"[^"]/m', $text)) {
                     $missing[] = basename(\dirname($file)) . ': ' . $key;
                 }

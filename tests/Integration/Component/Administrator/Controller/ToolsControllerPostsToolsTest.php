@@ -260,8 +260,8 @@ class ToolsControllerPostsToolsTest extends IntegrationTestCase implements DBTes
 
         $this->runTool('purgeReStatements', ['reString' => 'Re:']);
 
-        $this->assertSame(['Re:', 'Re: Hi'], array_map('trim', array_column($this->fetchAll('SELECT subject FROM #__kunena_messages ORDER BY id'), 'subject')));
-        $this->assertSame(['Re:', 'Re: Hi'], array_map('trim', array_column($this->fetchAll('SELECT subject FROM #__kunena_topics ORDER BY id'), 'subject')));
+        $this->assertSame(['Re:', 'Re: Hi'], array_map(trim(...), array_column($this->fetchAll('SELECT subject FROM #__kunena_messages ORDER BY id'), 'subject')));
+        $this->assertSame(['Re:', 'Re: Hi'], array_map(trim(...), array_column($this->fetchAll('SELECT subject FROM #__kunena_topics ORDER BY id'), 'subject')));
     }
 
     /**
@@ -479,7 +479,7 @@ class ToolsControllerPostsToolsTest extends IntegrationTestCase implements DBTes
         }
 
         $this->assertSame([['COM_KUNENA_TOOLS_DRAFTS_N_DELETED', 'success']], $this->postTool('deleteDrafts', ['age' => 90, 'ids' => [1, 2]]));
-        $this->assertSame([2], array_map('intval', array_column($this->fetchAll('SELECT id FROM #__kunena_drafts'), 'id')));
+        $this->assertSame([2], array_map(intval(...), array_column($this->fetchAll('SELECT id FROM #__kunena_drafts'), 'id')));
     }
 
     /**

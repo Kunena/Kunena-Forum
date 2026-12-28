@@ -58,6 +58,6 @@ class KunenaMessageHelperLatestOfSectionTest extends ControllerTestCase
         $this->runTask('unapproved', self::MODERATOR, ['view' => 'search'], '', 'site');
         [$total, $messages] = $this->controller()::$found;
 
-        $this->assertSame([1, [1]], [(int) $total, array_map('intval', array_keys($messages))]);
+        $this->assertSame([1, [1]], [(int) $total, array_map(intval(...), array_keys($messages))]);
     }
 }

@@ -162,7 +162,7 @@ class TableKunenaCategoriesNameTest extends IntegrationTestCase implements DBTes
             $this->insertRow('#__kunena_categories', ['id' => $id, 'parentid' => $parent, 'name' => $name, 'alias' => "$id-order", 'ordering' => $ordering, 'published' => 1]);
         }
 
-        $numbers = fn (): array => array_map('intval', array_column($this->fetchAll('SELECT id, ordering FROM #__kunena_categories ORDER BY id'), 'ordering', 'id'));
+        $numbers = fn (): array => array_map(intval(...), array_column($this->fetchAll('SELECT id, ordering FROM #__kunena_categories ORDER BY id'), 'ordering', 'id'));
         $table   = new TableKunenaCategories($this->getDBDriver());
 
         $this->assertTrue($table->reOrder('parentid = 5'));

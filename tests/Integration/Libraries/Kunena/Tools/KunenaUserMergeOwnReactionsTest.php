@@ -151,6 +151,6 @@ class KunenaUserMergeOwnReactionsTest extends IntegrationTestCase implements DBT
     {
         KunenaUserMerge::merge(self::FROM, self::INTO);
 
-        $this->assertSame([103], array_map('intval', array_column($this->fetchAll('SELECT user_id FROM #__kunena_reactions ORDER BY user_id'), 'user_id')));
+        $this->assertSame([103], array_map(intval(...), array_column($this->fetchAll('SELECT user_id FROM #__kunena_reactions ORDER BY user_id'), 'user_id')));
     }
 }

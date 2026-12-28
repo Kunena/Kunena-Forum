@@ -87,7 +87,7 @@ class TopicControllerMeanwhileTest extends ControllerTestCase
             'UPDATE #__kunena_categories SET numPosts = 2 WHERE id = ' . self::CATEGORY
         );
 
-        $this->assertSame([1 => 3], array_map('intval', $this->column('#__kunena_topics', 'posts')));
+        $this->assertSame([1 => 3], array_map(intval(...), $this->column('#__kunena_topics', 'posts')));
         $this->assertSame(3, (int) $this->column('#__kunena_categories', 'numPosts')[self::CATEGORY]);
     }
 
@@ -103,7 +103,7 @@ class TopicControllerMeanwhileTest extends ControllerTestCase
             'UPDATE #__kunena_categories SET numPosts = 1 WHERE id = ' . self::CATEGORY
         );
 
-        $this->assertSame([1 => 2], array_map('intval', $this->column('#__kunena_topics', 'posts')));
+        $this->assertSame([1 => 2], array_map(intval(...), $this->column('#__kunena_topics', 'posts')));
         $this->assertSame(2, (int) $this->column('#__kunena_categories', 'numPosts')[self::CATEGORY]);
     }
 
@@ -137,7 +137,7 @@ class TopicControllerMeanwhileTest extends ControllerTestCase
     {
         $this->replyWhile('UPDATE #__kunena_topics SET locked = 1, ordering = 1 WHERE id = 1');
 
-        $this->assertSame(['posts' => 2, 'locked' => 1, 'ordering' => 1], array_map('intval', $this->fetchAll('SELECT posts, locked, ordering FROM #__kunena_topics')[0]));
+        $this->assertSame(['posts' => 2, 'locked' => 1, 'ordering' => 1], array_map(intval(...), $this->fetchAll('SELECT posts, locked, ordering FROM #__kunena_topics')[0]));
     }
 
     public function testAMovedTopicStaysInItsNewCategory(): void
@@ -149,9 +149,9 @@ class TopicControllerMeanwhileTest extends ControllerTestCase
             'UPDATE #__kunena_categories SET numTopics = 1, numPosts = 1 WHERE id = ' . self::OTHER_CATEGORY
         );
 
-        $this->assertSame([1 => self::OTHER_CATEGORY], array_map('intval', $this->column('#__kunena_topics', 'category_id')));
-        $this->assertSame([self::OTHER_CATEGORY], array_values(array_unique(array_map('intval', $this->column('#__kunena_messages', 'catid')))));
-        $posts = array_map('intval', $this->column('#__kunena_categories', 'numPosts'));
+        $this->assertSame([1 => self::OTHER_CATEGORY], array_map(intval(...), $this->column('#__kunena_topics', 'category_id')));
+        $this->assertSame([self::OTHER_CATEGORY], array_values(array_unique(array_map(intval(...), $this->column('#__kunena_messages', 'catid')))));
+        $posts = array_map(intval(...), $this->column('#__kunena_categories', 'numPosts'));
         $this->assertSame([0, 2], [$posts[self::CATEGORY], $posts[self::OTHER_CATEGORY]]);
     }
 

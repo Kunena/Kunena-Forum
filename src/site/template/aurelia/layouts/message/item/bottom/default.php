@@ -144,7 +144,7 @@ if ($this->config->orderingSystem == 'mesid') {
         <div class="clearfix"></div>
     <?php endif; ?>
     <?php echo $this->subLayout('Message/Item/Attachments')->set('attachments', $attachments); ?>
-    <?php if (!$attachs->readable && $attachs->totalNonProtected > 0 && !$this->me->exists()) :
+    <?php if (!$attachs->readable && $attachs->totalNonProtected > 0 && $attachs->inline < $attachs->image + $attachs->file && !$this->me->exists()) :
         if ($attachs->image > 0 && !$this->config->showImgForGuest) {
             if ($attachs->image > 1) {
                 echo KunenaLayout::factory('BBCode/Image')->set('title', Text::_('COM_KUNENA_SHOWIMGFORGUEST_HIDEIMG_MULTIPLES'))->setLayout('unauthorised');

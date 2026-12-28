@@ -36,6 +36,7 @@ $subjectlengthmessage = $this->ktemplate->params->get('SubjectLengthMessage', 20
 $author               = $message->getAuthor();
 $avatar               = $author->getAvatarImage($this->ktemplate->params->get('avatarType'), 'thumb');
 $showPm               = $this->pmHasBody && $this->config->privateMessage;
+$attachs              = $message->getNbAttachments();
 
 $list = [];
 ?>
@@ -142,6 +143,25 @@ $list = [];
 <?php endif; ?>
 
 <?php echo $this->subLayout('Message/Item/Attachments')->set('attachments', $attachments); ?>
+
+<?php // As with the profile above or below the post (message/item/top): a guest is told that there are files. Not for those in the text: they tell it in their place. ?>
+<?php if (!$attachs->readable && $attachs->totalNonProtected > 0 && $attachs->inline < $attachs->image + $attachs->file && !$this->me->exists()) :
+    if ($attachs->image > 0 && !$this->config->showImgForGuest) {
+        if ($attachs->image > 1) {
+            echo KunenaLayout::factory('BBCode/Image')->set('title', Text::_('COM_KUNENA_SHOWIMGFORGUEST_HIDEIMG_MULTIPLES'))->setLayout('unauthorised');
+        } else {
+            echo KunenaLayout::factory('BBCode/Image')->set('title', Text::_('COM_KUNENA_SHOWIMGFORGUEST_HIDEIMG_SIMPLE'))->setLayout('unauthorised');
+        }
+    }
+
+    if ($attachs->file > 0 && !$this->config->showFileForGuest) {
+        if ($attachs->file > 1) {
+            echo KunenaLayout::factory('BBCode/Image')->set('title', Text::_('COM_KUNENA_SHOWIMGFORGUEST_HIDEFILE_MULTIPLES'))->setLayout('unauthorised');
+        } else {
+            echo KunenaLayout::factory('BBCode/Image')->set('title', Text::_('COM_KUNENA_SHOWIMGFORGUEST_HIDEFILE_SIMPLE'))->setLayout('unauthorised');
+        }
+    } ?>
+<?php endif; ?>
 
 <?php if ($message->modified_by && $this->config->editMarkup) :
     $dateshown = $datehover = '';

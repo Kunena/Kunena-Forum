@@ -67,7 +67,7 @@ trait ToolsFilesTrait
             return;
         }
 
-        $paths = array_values(array_filter((array) $this->input->post->get('files', [], 'array'), 'is_string'));
+        $paths = array_values(array_filter((array) $this->input->post->get('files', [], 'array'), is_string(...)));
 
         if (!$paths) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_TOOLS_PRUNE_FILES_NONE_CHOSEN'), 'warning');
@@ -148,7 +148,7 @@ trait ToolsFilesTrait
             return;
         }
 
-        $names = array_values(array_filter((array) $this->input->post->get('folders', [], 'array'), 'is_string'));
+        $names = array_values(array_filter((array) $this->input->post->get('folders', [], 'array'), is_string(...)));
 
         // emptyOnSite() takes no name as all the folders: with nothing ticked every cache was emptied.
         if (!$names) {

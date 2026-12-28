@@ -285,7 +285,7 @@ abstract class KunenaUserHelper
                 ->where($db->quoteName('block') . ' = 0');
 
             if (KunenaFactory::getConfig()->superAdminUserlist && ($filter = Access::getUsersByGroup(8))) {
-                $query->where($db->quoteName('id') . ' NOT IN (' . implode(',', array_map('intval', $filter)) . ')');
+                $query->where($db->quoteName('id') . ' NOT IN (' . implode(',', array_map(intval(...), $filter)) . ')');
             }
 
             try {
@@ -474,7 +474,7 @@ abstract class KunenaUserHelper
             $query->order($db->quoteName('ku.posts') . ' DESC');
 
             if (KunenaFactory::getConfig()->superAdminUserlist && ($filter = Access::getUsersByGroup(8))) {
-                $query->where($db->quoteName('u.id') . ' NOT IN (' . implode(',', array_map('intval', $filter)) . ')');
+                $query->where($db->quoteName('u.id') . ' NOT IN (' . implode(',', array_map(intval(...), $filter)) . ')');
             }
 
             $query->setLimit($limit);
@@ -504,7 +504,7 @@ abstract class KunenaUserHelper
      */
     public static function getTotalCount(bool $asList = false): int
     {
-        $hidden = $asList && KunenaFactory::getConfig()->superAdminUserlist ? array_map('intval', Access::getUsersByGroup(8)) : [];
+        $hidden = $asList && KunenaFactory::getConfig()->superAdminUserlist ? array_map(intval(...), Access::getUsersByGroup(8)) : [];
         $key    = $hidden ? 'list' : 'all';
 
         if (!\is_array(self::$_total)) {
@@ -893,7 +893,7 @@ abstract class KunenaUserHelper
     public static function recount(array $userids = [])
     {
         $db      = Factory::getContainer()->get('DatabaseDriver');
-        $userids = array_values(array_unique(array_filter(array_map('intval', $userids))));
+        $userids = array_values(array_unique(array_filter(array_map(intval(...), $userids))));
 
         // Update user post count
         // Create the SELECT query for user post counts
@@ -944,7 +944,7 @@ abstract class KunenaUserHelper
             $query = $db->createQuery()
                 ->select($db->quoteName(['userid', 'posts']))
                 ->from($db->quoteName('#__kunena_users'))
-                ->whereIn($db->quoteName('userid'), array_map('intval', array_keys($cached)));
+                ->whereIn($db->quoteName('userid'), array_map(intval(...), array_keys($cached)));
 
             try {
                 foreach ((array) $db->setQuery($query)->loadAssocList('userid', 'posts') as $userid => $posts) {
@@ -1019,7 +1019,7 @@ abstract class KunenaUserHelper
         $query = $db->createQuery()
             ->select($db->quoteName(['userid', 'thankyou']))
             ->from($db->quoteName('#__kunena_users'))
-            ->whereIn($db->quoteName('userid'), array_map('intval', array_keys($cached)));
+            ->whereIn($db->quoteName('userid'), array_map(intval(...), array_keys($cached)));
 
         try {
             foreach ((array) $db->setQuery($query)->loadAssocList('userid', 'thankyou') as $userid => $thankyou) {
@@ -1044,7 +1044,7 @@ abstract class KunenaUserHelper
     public static function recountPostsNull(array $userids = [])
     {
         $db      = Factory::getContainer()->get('DatabaseDriver');
-        $userids = array_values(array_unique(array_filter(array_map('intval', $userids))));
+        $userids = array_values(array_unique(array_filter(array_map(intval(...), $userids))));
 
         // If user has no user_topics, set posts into 0
         $query = $db->createQuery();

@@ -123,7 +123,7 @@ class KunenaReactionsOverview
         $db      = Factory::getContainer()->get('DatabaseDriver');
         $removed = 0;
 
-        foreach (array_values(array_unique(array_filter(array_map('intval', $ids)))) as $id) {
+        foreach (array_values(array_unique(array_filter(array_map(intval(...), $ids)))) as $id) {
             $query = $db->createQuery()->delete($db->quoteName('#__kunena_reactions'))->where($db->quoteName('user_id') . ' = :id')
                 ->bind(':id', $id, ParameterType::INTEGER);
             $db->setQuery($query)->execute();

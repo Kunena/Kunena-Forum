@@ -298,7 +298,7 @@ class Kunena extends PrivacyPlugin implements SubscriberInterface, DatabaseAware
                     ->select($db->quoteName('id'))
                     ->from($db->quoteName('#__kunena_inbox'))
                     ->where('(' . $db->quoteName('user_id') . ' = ' . (int) $user->id . ' OR ' . $db->quoteName('sender_id') . ' = ' . (int) $user->id . ')');
-                $inbox::delete((int) $user->id, array_map('intval', (array) $db->setQuery($query)->loadColumn()));
+                $inbox::delete((int) $user->id, array_map(intval(...), (array) $db->setQuery($query)->loadColumn()));
                 KunenaHelper::deleteUserData('#__kunena_inbox_blocks', 'user_id', $user->id);
                 KunenaHelper::deleteUserData('#__kunena_inbox_blocks', 'blocked_id', $user->id);
             } catch (Exception) {

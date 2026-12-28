@@ -193,7 +193,7 @@ class KunenaUserMerge
             ->from($db->quoteName('#__kunena_user_topics'))
             ->where($db->quoteName('user_id') . ' = :id')
             ->bind(':id', $from, ParameterType::INTEGER);
-        $topics = array_map('intval', (array) $db->setQuery($query)->loadColumn());
+        $topics = array_map(intval(...), (array) $db->setQuery($query)->loadColumn());
 
         // The topics which the first user rated: a rating of his on a topic which the second one rated too is dropped, and the
         // rating stored with the topic kept it.
@@ -210,7 +210,7 @@ class KunenaUserMerge
 
         // The private messages, the notifications, the files and the blocks of the plugin Inbox: they stayed with the merged account,
         // where nobody can read them once it is blocked. Without the plugin there are no such tables.
-        $tables   = array_flip(array_map('strtolower', (array) $db->getTableList()));
+        $tables   = array_flip(array_map(strtolower(...), (array) $db->getTableList()));
         $exists   = static fn (string $table): bool => isset($tables[strtolower($db->replacePrefix($table))]);
         $keyed    = array_merge(self::KEYED, array_filter(self::PLUGIN_KEYED, static fn (array $row): bool => $exists($row[0])));
         $columns  = self::COLUMNS + array_filter(self::PLUGIN_COLUMNS, $exists, ARRAY_FILTER_USE_KEY);
@@ -416,7 +416,7 @@ class KunenaUserMerge
             ->from($db->quoteName($table))
             ->where($db->quoteName($column) . ' = :into')
             ->bind(':into', $into, ParameterType::INTEGER);
-        $taken = array_map('intval', (array) $db->setQuery($query)->loadColumn());
+        $taken = array_map(intval(...), (array) $db->setQuery($query)->loadColumn());
 
         // A vote of the first user in a poll where the second one voted too is dropped below: it is taken off its option too.
         // The option kept the vote, so the person behind both accounts stayed counted twice in the result of the poll. (The

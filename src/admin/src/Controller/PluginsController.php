@@ -142,7 +142,7 @@ class PluginsController extends AdminController
      */
     public static function allKunenaPlugins(array $ids, array $kunena): bool
     {
-        return !array_diff(array_map('intval', $ids), array_map('intval', $kunena));
+        return !array_diff(array_map(intval(...), $ids), array_map(intval(...), $kunena));
     }
 
     /**
@@ -162,9 +162,9 @@ class PluginsController extends AdminController
             ->from($db->quoteName('#__extensions'))
             ->where($db->quoteName('type') . ' = ' . $db->quote('plugin'))
             ->where('(' . $db->quoteName('folder') . ' = ' . $db->quote('kunena') . ' OR ' . $db->quoteName('element') . ' LIKE ' . $db->quote('%kunena%') . ')')
-            ->where($db->quoteName('extension_id') . ' IN (' . implode(',', array_map('intval', $ids)) . ')');
+            ->where($db->quoteName('extension_id') . ' IN (' . implode(',', array_map(intval(...), $ids)) . ')');
 
-        return array_map('intval', (array) $db->setQuery($query)->loadColumn());
+        return array_map(intval(...), (array) $db->setQuery($query)->loadColumn());
     }
 
     /**

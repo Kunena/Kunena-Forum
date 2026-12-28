@@ -96,8 +96,8 @@ abstract class KunenaRankGroups
         }
 
         try {
-            $direct    = array_map('intval', Access::getGroupsByUser($userid, false));
-            $inherited = array_map('intval', Access::getGroupsByUser($userid, true));
+            $direct    = array_map(intval(...), Access::getGroupsByUser($userid, false));
+            $inherited = array_map(intval(...), Access::getGroupsByUser($userid, true));
 
             // A group of the user itself goes before the groups it inherits (Registered for an Author).
             foreach ([$direct, array_diff($inherited, $direct)] as $groups) {
@@ -141,7 +141,7 @@ abstract class KunenaRankGroups
 
         // The keys are the ids of the ranks (they have to stay text in the JSON of the parameters).
         $params = ComponentHelper::getParams('com_kunena');
-        $params->set('rankgroups', array_combine(array_map('strval', array_keys($links)), array_values($links)) ?: []);
+        $params->set('rankgroups', array_combine(array_map(strval(...), array_keys($links)), array_values($links)) ?: []);
         $json = $params->toString();
 
         $db    = Factory::getContainer()->get(DatabaseInterface::class);

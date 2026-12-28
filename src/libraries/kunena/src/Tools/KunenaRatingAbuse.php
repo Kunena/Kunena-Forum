@@ -159,7 +159,7 @@ class KunenaRatingAbuse
 
         if ($ids) {
             $query = $db->createQuery()->select($db->quoteName(['id', 'username']))->from($db->quoteName('#__users'))->whereIn($db->quoteName('id'), $ids);
-            $names = array_map('strval', (array) $db->setQuery($query)->loadAssocList('id', 'username'));
+            $names = array_map(strval(...), (array) $db->setQuery($query)->loadAssocList('id', 'username'));
         }
 
         return ['total' => $total, 'sameScore' => $same, 'targeted' => $targeted, 'names' => $names];
@@ -180,7 +180,7 @@ class KunenaRatingAbuse
         $removed = 0;
         $topics  = [];
 
-        foreach (array_values(array_unique(array_filter(array_map('intval', $ids)))) as $id) {
+        foreach (array_values(array_unique(array_filter(array_map(intval(...), $ids)))) as $id) {
             $topics = array_merge($topics, KunenaRateHelper::topicsRatedBy($id));
 
             $query = $db->createQuery()->delete($db->quoteName('#__kunena_rate'))->where($db->quoteName('userid') . ' = :id')

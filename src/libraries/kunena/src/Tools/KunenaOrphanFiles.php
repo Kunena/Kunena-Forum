@@ -88,7 +88,7 @@ class KunenaOrphanFiles
     {
         $root  = rtrim(str_replace('\\', '/', $root), '/');
         $base  = $root . '/' . trim($folder, '/');
-        $used  = array_flip(array_map('strtolower', $used));
+        $used  = array_flip(array_map(strtolower(...), $used));
         $found = [];
 
         if (!is_dir($base)) {
@@ -288,7 +288,7 @@ class KunenaOrphanFiles
         $missing = self::findMissingOnSite();
         $deleted = 0;
 
-        foreach (array_unique(array_map('intval', $ids)) as $id) {
+        foreach (array_unique(array_map(intval(...), $ids)) as $id) {
             if (!isset($missing[$id])) {
                 continue;
             }

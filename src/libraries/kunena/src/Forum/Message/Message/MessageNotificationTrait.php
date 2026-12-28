@@ -305,7 +305,7 @@ trait MessageNotificationTrait
         );
 
         if ($markCategorySubscribers && $emailToList) {
-            $categorySubscribers = array_map('intval', KunenaAccess::getInstance()->loadSubscribers($this->getTopic(), KunenaAccess::CATEGORY_SUBSCRIPTION));
+            $categorySubscribers = array_map(intval(...), KunenaAccess::getInstance()->loadSubscribers($this->getTopic(), KunenaAccess::CATEGORY_SUBSCRIPTION));
 
             foreach ($emailToList as $emailTo) {
                 if (\in_array((int) $emailTo->id, $categorySubscribers, true)) {
@@ -542,7 +542,7 @@ trait MessageNotificationTrait
             return [];
         }
 
-        return array_values(array_unique(array_map('intval', $matches[1])));
+        return array_values(array_unique(array_map(intval(...), $matches[1])));
     }
 
     /**
@@ -759,7 +759,7 @@ trait MessageNotificationTrait
         // Gather data to be able to the handle to send the notification
         list($emailToList, $once, $sentusers) = $this->gatherNotificationData();
 
-        self::$toldUsers[(int) $this->id] = array_map('intval', array_column((array) $emailToList, 'id'));
+        self::$toldUsers[(int) $this->id] = array_map(intval(...), array_column((array) $emailToList, 'id'));
 
         // An inbox stores the notification for the users, and tells which of them do not want the e-mail as well.
         if (!empty($emailToList)) {
@@ -807,7 +807,7 @@ trait MessageNotificationTrait
             if ($digestUsers) {
                 // "E-mail First Update" is about the e-mails: a digest has all the new posts. It had only the first one when another
                 // subscriber got an e-mail of it (all of them when nobody did).
-                $sentusers = array_values(array_diff(array_map('intval', (array) $sentusers), $digestUsers));
+                $sentusers = array_values(array_diff(array_map(intval(...), (array) $sentusers), $digestUsers));
 
                 try {
                     KunenaDigest::collect((int) $this->id, $digestUsers, (int) $this->time);
@@ -976,7 +976,7 @@ trait MessageNotificationTrait
 
         // An inbox stores the notification for them, and tells which of them do not want the e-mail as well.
         // The subscribers with a digest are asked too: one who wants no e-mail, or blocked the author, got the e-mail of the mention.
-        $told   = array_values(array_unique([...$recipients, ...array_intersect(array_map('intval', $userids), $digest)]));
+        $told   = array_values(array_unique([...$recipients, ...array_intersect(array_map(intval(...), $userids), $digest)]));
         $noMail = $told ? KunenaPrivate::getInstance()->notify($this, 'mention', $told) : [];
 
         if (empty($this->_config->mentionEmail) || !$this->_config->sendEmails || !Factory::getApplication()->getConfig()->get('mailonline')) {
@@ -1212,7 +1212,7 @@ trait MessageNotificationTrait
 
         // Who was marked as told when this e-mail was queued and does not get it (the post was deleted or waits for approval again) is told of the
         // next post: he got no e-mail any more until he opened the topic by himself.
-        $untold = $once ? array_intersect($untold, array_map('intval', (array) $sentusers)) : [];
+        $untold = $once ? array_intersect($untold, array_map(intval(...), (array) $sentusers)) : [];
 
         if ($untold) {
             $this->markFirstPostSent($untold, false);
@@ -1234,7 +1234,7 @@ trait MessageNotificationTrait
      */
     protected function markFirstPostSent(array $sentusers, bool $sent = true): void
     {
-        $sentusers = implode(',', array_map('intval', $sentusers));
+        $sentusers = implode(',', array_map(intval(...), $sentusers));
         $query     = $this->_db->createQuery()
             ->update('#__kunena_user_topics')
             ->set('subscribed=' . ($sent ? 2 : 1))

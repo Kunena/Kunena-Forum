@@ -185,7 +185,7 @@ class KunenaModerationQueue
         $hold   = $action === self::APPROVE ? KunenaForum::PUBLISHED : KunenaForum::DELETED;
 
         // The first message of a topic before its replies: they wait for it.
-        $ids = array_unique(array_filter(array_map('intval', $ids)));
+        $ids = array_unique(array_filter(array_map(intval(...), $ids)));
         sort($ids);
 
         foreach ($ids as $id) {

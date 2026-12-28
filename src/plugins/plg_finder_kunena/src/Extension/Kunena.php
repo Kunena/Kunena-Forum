@@ -639,7 +639,7 @@ final class Kunena extends Adapter implements SubscriberInterface
         }
 
         // The ids which the batch read (onBuildIndex() moves its cursor past them and knows the last batch by their number).
-        $this->batchIds = array_map('intval', (array) $ids);
+        $this->batchIds = array_map(intval(...), (array) $ids);
 
         // Convert the items to result objects.
         $messages = KunenaMessageHelper::getMessages($ids, 'none');
@@ -926,7 +926,7 @@ final class Kunena extends Adapter implements SubscriberInterface
                 ->select($db->quoteName('id'))
                 ->from($db->quoteName('#__kunena_categories'))
                 ->whereIn($db->quoteName('parentid'), $parents);
-            $parents = array_diff(array_map('intval', (array) $db->setQuery($query)->loadColumn()), $tree);
+            $parents = array_diff(array_map(intval(...), (array) $db->setQuery($query)->loadColumn()), $tree);
 
             foreach ($parents as $id) {
                 $tree[$id] = $id;
@@ -957,7 +957,7 @@ final class Kunena extends Adapter implements SubscriberInterface
             )
             ->set($db->quoteName('l.state') . ' = 0')
             ->set($db->quoteName('l.md5sum') . ' = ' . $db->quote(''))
-            ->whereIn($db->quoteName('m.catid'), array_map('intval', $catids));
+            ->whereIn($db->quoteName('m.catid'), array_map(intval(...), $catids));
         $db->setQuery($query)->execute();
     }
 
@@ -976,10 +976,10 @@ final class Kunena extends Adapter implements SubscriberInterface
         $query = $db->createQuery()
             ->select($db->quoteName('id'))
             ->from($db->quoteName('#__kunena_messages'))
-            ->whereIn($db->quoteName('catid'), array_map('intval', $catids))
+            ->whereIn($db->quoteName('catid'), array_map(intval(...), $catids))
             ->order($db->quoteName('id') . ' ASC');
 
-        return array_map('intval', (array) $db->setQuery($query)->loadColumn());
+        return array_map(intval(...), (array) $db->setQuery($query)->loadColumn());
     }
 
     /**
@@ -1000,7 +1000,7 @@ final class Kunena extends Adapter implements SubscriberInterface
             ->where($db->quoteName('thread') . ' = ' . $topicId)
             ->order($db->quoteName('id') . ' ASC');
 
-        return array_map('intval', (array) $db->setQuery($query)->loadColumn());
+        return array_map(intval(...), (array) $db->setQuery($query)->loadColumn());
     }
 
     /**

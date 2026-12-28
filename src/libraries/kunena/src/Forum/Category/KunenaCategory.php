@@ -1402,7 +1402,7 @@ class KunenaCategory extends KunenaDatabaseObject
         $shown = [];
 
         for ($below = (int) $this->published === 1 ? [] : [(int) $this->id]; $below; $shown = array_merge($shown, $below)) {
-            $below = array_diff(array_map('intval', (array) $db->setQuery(
+            $below = array_diff(array_map(intval(...), (array) $db->setQuery(
                 $db->createQuery()
                     ->select($db->quoteName('id'))
                     ->from($db->quoteName('#__kunena_categories'))
@@ -1421,7 +1421,7 @@ class KunenaCategory extends KunenaDatabaseObject
 
         // The moderators of the category, whose flag of moderator is worked out again after their rows are deleted below: it stayed
         // set for a user who moderated only this category (and the user page of the backend then offered him the global right).
-        $moderators = array_map('intval', (array) $db->setQuery(
+        $moderators = array_map(intval(...), (array) $db->setQuery(
             $db->createQuery()
                 ->select($db->quoteName('user_id'))
                 ->from($db->quoteName('#__kunena_user_categories'))
@@ -1449,7 +1449,7 @@ class KunenaCategory extends KunenaDatabaseObject
                 ->where($db->quoteName('catid') . ' = ' . $catid)
         )->loadColumn();
 
-        foreach (KunenaAttachmentHelper::getByMessage(array_map('intval', $mesids), 'none') as $attachment) {
+        foreach (KunenaAttachmentHelper::getByMessage(array_map(intval(...), $mesids), 'none') as $attachment) {
             $attachment->delete();
         }
 
@@ -2089,7 +2089,7 @@ class KunenaCategory extends KunenaDatabaseObject
         }
         $query->setLimit($limit);
 
-        return array_map('intval', (array) $db->setQuery($query)->loadColumn());
+        return array_map(intval(...), (array) $db->setQuery($query)->loadColumn());
     }
 
     /**

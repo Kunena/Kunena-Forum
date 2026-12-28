@@ -339,7 +339,7 @@ class CategoriesModel extends KunenaModel
             ->where($db->quoteName('category_id') . ' = ' . (int) $category->id);
         $db->setQuery($query);
 
-        $userids = array_map('intval', (array) $db->loadColumn());
+        $userids = array_map(intval(...), (array) $db->loadColumn());
 
         return $userids ? KunenaUserHelper::loadUsers($userids) : [];
     }

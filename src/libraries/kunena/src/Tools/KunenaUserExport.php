@@ -170,6 +170,6 @@ class KunenaUserExport
             throw new RuntimeException('COM_KUNENA_TOOLS_EXPORT_ERROR_ZIP');
         }
 
-        return ['items' => array_sum(array_map('count', $data)), 'files' => $files];
+        return ['items' => array_sum(array_map(count(...), $data)), 'files' => $files];
     }
 }

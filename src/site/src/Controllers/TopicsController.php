@@ -160,7 +160,7 @@ class TopicsController extends KunenaController
                 $orphanIds = array_keys($list);
 
                 if ($orphanIds) {
-                    $query = $this->db->createQuery()->delete($this->db->quoteName('#__kunena_attachments'))->where($this->db->quoteName('id') . ' IN (' . implode(',', array_map('intval', $orphanIds)) . ')');
+                    $query = $this->db->createQuery()->delete($this->db->quoteName('#__kunena_attachments'))->where($this->db->quoteName('id') . ' IN (' . implode(',', array_map(intval(...), $orphanIds)) . ')');
                     $this->db->setQuery($query);
 
                     try {

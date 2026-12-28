@@ -127,7 +127,7 @@ class KunenaAnnouncementsReview
      */
     public static function unpublishOnSite(array $ids): int
     {
-        $ids = array_values(array_unique(array_filter(array_map('intval', $ids))));
+        $ids = array_values(array_unique(array_filter(array_map(intval(...), $ids))));
 
         if (!$ids) {
             return 0;

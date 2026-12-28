@@ -85,7 +85,7 @@ class InboxAttachments
         $list   = array_merge(explode(',', (string) $config->imageTypes), explode(',', (string) $config->fileTypes));
         $list   = array_map(static fn ($type) => strtolower(trim($type)), $list);
 
-        return array_values(array_diff(array_filter(array_unique($list), 'strlen'), self::FORBIDDEN));
+        return array_values(array_diff(array_filter(array_unique($list), strlen(...)), self::FORBIDDEN));
     }
 
     /**
@@ -140,7 +140,7 @@ class InboxAttachments
         }
 
         $config     = KunenaFactory::getConfig();
-        $images     = array_map('trim', explode(',', strtolower((string) $config->imageTypes)));
+        $images     = array_map(trim(...), explode(',', strtolower((string) $config->imageTypes)));
         $allowed    = self::extensions();
 
         foreach ($uploads as $upload) {
@@ -225,7 +225,7 @@ class InboxAttachments
      */
     public static function getFiles(array $inboxIds): array
     {
-        $inboxIds = array_filter(array_map('intval', $inboxIds));
+        $inboxIds = array_filter(array_map(intval(...), $inboxIds));
 
         if (!$inboxIds) {
             return [];
@@ -314,7 +314,7 @@ class InboxAttachments
      */
     public static function deleteFiles(array $inboxIds): void
     {
-        $inboxIds = array_filter(array_map('intval', $inboxIds));
+        $inboxIds = array_filter(array_map(intval(...), $inboxIds));
 
         if (!$inboxIds) {
             return;

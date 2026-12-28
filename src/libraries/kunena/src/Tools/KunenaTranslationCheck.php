@@ -224,7 +224,7 @@ class KunenaTranslationCheck
      */
     public static function foldersOnSite(): array
     {
-        return array_values(array_filter([JPATH_ADMINISTRATOR . '/components/com_kunena/language', JPATH_SITE . '/components/com_kunena/language'], 'is_dir'));
+        return array_values(array_filter([JPATH_ADMINISTRATOR . '/components/com_kunena/language', JPATH_SITE . '/components/com_kunena/language'], is_dir(...)));
     }
 
     /**

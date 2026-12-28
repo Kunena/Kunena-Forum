@@ -220,16 +220,16 @@ class KunenaInactiveUsers
             $access = KunenaAccess::getInstance();
             $query  = $db->createQuery()->select($db->quoteName('id'))->from($db->quoteName('#__kunena_categories'));
 
-            foreach (array_merge([0], array_map('intval', (array) $db->setQuery($query)->loadColumn())) as $catid) {
+            foreach (array_merge([0], array_map(intval(...), (array) $db->setQuery($query)->loadColumn())) as $catid) {
                 $staff += $access->getAdmins($catid) + $access->getModerators($catid);
             }
 
             // The Super Users: the members of the groups which have core.admin (a few groups, not every account).
             $query = $db->createQuery()->select($db->quoteName('id'))->from($db->quoteName('#__usergroups'));
 
-            foreach (array_map('intval', (array) $db->setQuery($query)->loadColumn()) as $group) {
+            foreach (array_map(intval(...), (array) $db->setQuery($query)->loadColumn()) as $group) {
                 if (Access::checkGroup($group, 'core.admin')) {
-                    $staff += array_flip(array_map('intval', Access::getUsersByGroup($group, true)));
+                    $staff += array_flip(array_map(intval(...), Access::getUsersByGroup($group, true)));
                 }
             }
         } catch (Throwable) {
@@ -237,6 +237,6 @@ class KunenaInactiveUsers
             return null;
         }
 
-        return array_map('intval', array_keys($staff));
+        return array_map(intval(...), array_keys($staff));
     }
 }

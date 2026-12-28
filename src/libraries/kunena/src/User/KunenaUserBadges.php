@@ -66,7 +66,7 @@ abstract class KunenaUserBadges
         }
 
         try {
-            $groups = array_map('intval', Access::getGroupsByUser($userid, true));
+            $groups = array_map(intval(...), Access::getGroupsByUser($userid, true));
             $rank   = null;
 
             foreach ($definitions as $badge) {

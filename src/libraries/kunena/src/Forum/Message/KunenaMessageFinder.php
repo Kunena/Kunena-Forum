@@ -170,7 +170,7 @@ class KunenaMessageFinder extends KunenaFinder
      */
     public function filterBySeenDeleted(KunenaUser $user): KunenaMessageFinder
     {
-        $this->deletedIn = array_map('intval', array_keys(KunenaAccess::getInstance()->filterSeeDeleted(KunenaCategoryHelper::getCategories(false, false, 'read'), $user)));
+        $this->deletedIn = array_map(intval(...), array_keys(KunenaAccess::getInstance()->filterSeeDeleted(KunenaCategoryHelper::getCategories(false, false, 'read'), $user)));
 
         return $this;
     }
@@ -323,7 +323,7 @@ class KunenaMessageFinder extends KunenaFinder
      */
     public function filterByUserAccess(KunenaUser $user): KunenaMessageFinder
     {
-        $categories = array_map('intval', (array) $user->getAllowedCategories());
+        $categories = array_map(intval(...), (array) $user->getAllowedCategories());
 
         // A user without any allowed category sees no message: an empty list must not become "IN ()".
         if (empty($categories)) {

@@ -308,7 +308,7 @@ class Inbox extends CMSPlugin implements SubscriberInterface, DatabaseAwareInter
             throw new RuntimeException(Text::_('JINVALID_TOKEN_NOTICE'), 403);
         }
 
-        $ids = array_filter(array_map('intval', (array) $input->get('ids', [], 'array')));
+        $ids = array_filter(array_map(intval(...), (array) $input->get('ids', [], 'array')));
 
         switch ($task) {
             case 'list':

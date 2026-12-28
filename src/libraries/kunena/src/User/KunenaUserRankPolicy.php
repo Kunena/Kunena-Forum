@@ -75,7 +75,7 @@ abstract class KunenaUserRankPolicy
             return self::ADMIN;
         }
 
-        if (!\in_array($rankId, array_map('intval', $allowedRankIds), true)) {
+        if (!\in_array($rankId, array_map(intval(...), $allowedRankIds), true)) {
             return self::RANK;
         }
 

@@ -350,7 +350,7 @@ class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
                     ->select($db->quoteName('id'))
                     ->from($db->quoteName('#__kunena_inbox'))
                     ->where('(' . $db->quoteName('user_id') . ' = ' . $userid . ' OR ' . $db->quoteName('sender_id') . ' = ' . $userid . ')');
-                $inbox::delete($userid, array_map('intval', (array) $db->setQuery($query)->loadColumn()));
+                $inbox::delete($userid, array_map(intval(...), (array) $db->setQuery($query)->loadColumn()));
             } catch (Exception) {
                 // The inbox is not installed.
             }

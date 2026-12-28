@@ -365,7 +365,7 @@ trait TopicAttachmentsTrait
 
         // A guest cannot prove that an upload is his: his uploads are left to the scheduled clean-up.
         if ($this->me->exists() && !$this->me->isBanned()) {
-            $ids = array_map('intval', (array) $this->input->post->get('ids', [], 'array'));
+            $ids = array_map(intval(...), (array) $this->input->post->get('ids', [], 'array'));
             // The uploads of a draft stay: Cancel in the form of a draft leaves the draft as it was saved.
             $ids = array_diff(array_unique(array_filter($ids, fn ($id) => $id > 0)), KunenaDraftHelper::getHeldAttachments((int) $this->me->userid));
             $ids = \array_slice(array_values($ids), 0, 100);

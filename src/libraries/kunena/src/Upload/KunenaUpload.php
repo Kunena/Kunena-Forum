@@ -380,7 +380,7 @@ class KunenaUpload
      */
     public static function mimeRefused(string $filename, string $mime, bool $check, string $allowed, string $extensions): bool
     {
-        $list = static fn (string $text): array => array_values(array_filter(array_map('trim', explode(',', strtolower($text))), 'strlen'));
+        $list = static fn (string $text): array => array_values(array_filter(array_map(trim(...), explode(',', strtolower($text))), strlen(...)));
         $mime = strtolower(trim(explode(';', $mime)[0]));
 
         if (!$check || $mime === '' || !$list($allowed)) {

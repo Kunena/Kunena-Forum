@@ -215,7 +215,7 @@ class KunenaSubscriberAddresses
     {
         $paused = 0;
 
-        foreach (array_values(array_unique(array_filter(array_map('intval', $ids)))) as $id) {
+        foreach (array_values(array_unique(array_filter(array_map(intval(...), $ids)))) as $id) {
             $paused += KunenaSubscriptions::unsubscribeOnSite('user', $id);
         }
 

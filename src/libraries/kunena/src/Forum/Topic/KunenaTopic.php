@@ -792,7 +792,7 @@ class KunenaTopic extends KunenaDatabaseObject
             // The time between two votes, "HH:MM:SS" (a number alone is seconds). The seconds are compared: the text of the
             // difference ("%H:%I:%S") started again at 00 after a day, and refused a vote a day later. (A second check added the
             // time of the last vote, a date, as a number: 2026 plus the setting, which never refused a vote.)
-            $parts = array_reverse(array_map('intval', explode(':', (string) $config->pollTimeBtVotes)));
+            $parts = array_reverse(array_map(intval(...), explode(':', (string) $config->pollTimeBtVotes)));
             $wait  = ($parts[0] ?? 0) + 60 * ($parts[1] ?? 0) + 3600 * ($parts[2] ?? 0);
 
             // The vote time is stored in UTC
@@ -863,7 +863,7 @@ class KunenaTopic extends KunenaDatabaseObject
                     ->where($db->quoteName('thread') . ' = ' . (int) $this->id)
             )->loadColumn();
 
-            foreach (KunenaAttachmentHelper::getByMessage(array_map('intval', $mesids), 'none') as $attachment) {
+            foreach (KunenaAttachmentHelper::getByMessage(array_map(intval(...), $mesids), 'none') as $attachment) {
                 $attachment->delete();
             }
 
@@ -1916,7 +1916,7 @@ class KunenaTopic extends KunenaDatabaseObject
             if ($ids instanceof Date) {
                 $query->where($this->_db->quoteName('time') . ' >= ' . (int) $ids->toUnix());
             } else {
-                $query->whereIn($this->_db->quoteName('id'), array_map('intval', \is_array($ids) ? $ids : explode(',', (string) $ids)));
+                $query->whereIn($this->_db->quoteName('id'), array_map(intval(...), \is_array($ids) ? $ids : explode(',', (string) $ids)));
             }
 
             $same = (int) $this->_db->setQuery($query)->loadResult() > 0;
@@ -2046,7 +2046,7 @@ class KunenaTopic extends KunenaDatabaseObject
             // topic with a poll were refused too.
             $movesFirstPost = !$ids || ($ids instanceof Date
                 ? $this->first_post_time >= $ids->toUnix()
-                : \in_array((int) $this->first_post_id, array_map('intval', explode(',', (string) $ids)), true));
+                : \in_array((int) $this->first_post_id, array_map(intval(...), explode(',', (string) $ids)), true));
 
             if ($this->poll_id && $target->poll_id && $movesFirstPost) {
                 throw new Exception(Text::_('COM_KUNENA_MODERATION_CANNOT_MOVE_TOPIC_WITH_POLL_INTO_ANOTHER_WITH_POLL'));
@@ -2100,7 +2100,7 @@ class KunenaTopic extends KunenaDatabaseObject
                     $target->ordering = 0;
                     $answered         = $ids instanceof Date
                         ? (int) KunenaMessageHelper::get((int) $this->answer_id)->time >= $ids->toUnix()
-                        : \in_array((int) $this->answer_id, array_map('intval', explode(',', $ids)), true);
+                        : \in_array((int) $this->answer_id, array_map(intval(...), explode(',', $ids)), true);
 
                     if (!$this->answer_id || !$answered) {
                         $target->answer_id = 0;
@@ -2217,7 +2217,7 @@ class KunenaTopic extends KunenaDatabaseObject
             if ($ids instanceof Date) {
                 $moved->where($this->_db->quoteName('time') . ' >= ' . (int) $ids->toUnix());
             } elseif ($ids) {
-                $moved->where($this->_db->quoteName('id') . ' IN (' . implode(',', array_map('intval', \is_array($ids) ? $ids : explode(',', (string) $ids))) . ')');
+                $moved->where($this->_db->quoteName('id') . ' IN (' . implode(',', array_map(intval(...), \is_array($ids) ? $ids : explode(',', (string) $ids))) . ')');
             }
 
             KunenaMessageHelper::indexAgain((array) $this->_db->setQuery($moved)->loadColumn());
@@ -2279,7 +2279,7 @@ class KunenaTopic extends KunenaDatabaseObject
                 if ($ids instanceof Date) {
                     $movesFirstPost = $this->first_post_time >= $ids->toUnix();
                 } else {
-                    $movesFirstPost = \in_array((int) $this->first_post_id, array_map('intval', explode(',', $ids)), true);
+                    $movesFirstPost = \in_array((int) $this->first_post_id, array_map(intval(...), explode(',', $ids)), true);
                 }
 
                 if ($movesFirstPost) {
@@ -3394,7 +3394,7 @@ class KunenaTopic extends KunenaDatabaseObject
             return [];
         }
 
-        return array_values(array_unique(array_filter(array_map('intval', $ids))));
+        return array_values(array_unique(array_filter(array_map(intval(...), $ids))));
     }
 
     /**

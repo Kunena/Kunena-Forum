@@ -185,7 +185,7 @@ class KunenaPermissionCheck
             $query = $db->createQuery()
                 ->select($db->quoteName('title'))
                 ->from($db->quoteName($table))
-                ->whereIn($db->quoteName('id'), array_map('intval', $ids))
+                ->whereIn($db->quoteName('id'), array_map(intval(...), $ids))
                 ->order($db->quoteName('title'));
 
             return (array) $db->setQuery($query)->loadColumn();

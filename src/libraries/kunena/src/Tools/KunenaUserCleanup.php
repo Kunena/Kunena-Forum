@@ -204,7 +204,7 @@ class KunenaUserCleanup
             ->where($db->quoteName('userid') . ' = :id')
             ->bind(':id', $userid, ParameterType::INTEGER)
             ->group($db->quoteName('hold'));
-        $byHold = array_map('intval', (array) $db->setQuery($query)->loadAssocList('hold', 'total'));
+        $byHold = array_map(intval(...), (array) $db->setQuery($query)->loadAssocList('hold', 'total'));
 
         $query = $db->createQuery()
             ->select('COUNT(*)')
@@ -231,7 +231,7 @@ class KunenaUserCleanup
             ->bind(':id', $userid, ParameterType::INTEGER)
             ->group($db->quoteName('ip'))
             ->order('COUNT(*) DESC');
-        $ips = array_map('intval', (array) $db->setQuery($query, 0, self::LIST_LIMIT)->loadAssocList('ip', 'total'));
+        $ips = array_map(intval(...), (array) $db->setQuery($query, 0, self::LIST_LIMIT)->loadAssocList('ip', 'total'));
 
         $others = [];
 
@@ -241,7 +241,7 @@ class KunenaUserCleanup
                 ->select($db->quoteName(['u.id', 'u.username']))
                 ->from($db->quoteName('#__kunena_messages', 'm'))
                 ->innerJoin($db->quoteName('#__users', 'u') . ' ON ' . $db->quoteName('u.id') . ' = ' . $db->quoteName('m.userid'))
-                ->whereIn($db->quoteName('m.ip'), array_map('strval', array_keys($ips)), ParameterType::STRING)
+                ->whereIn($db->quoteName('m.ip'), array_map(strval(...), array_keys($ips)), ParameterType::STRING)
                 ->where($db->quoteName('m.userid') . ' <> :id')
                 ->bind(':id', $userid, ParameterType::INTEGER)
                 ->group($db->quoteName(['u.id', 'u.username']))

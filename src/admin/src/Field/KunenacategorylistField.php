@@ -101,7 +101,7 @@ class KunenacategorylistField extends ListField
      */
     private function getHiddenChoices(): array
     {
-        $chosen = array_filter(array_map('intval', (array) $this->value));
+        $chosen = array_filter(array_map(intval(...), (array) $this->value));
 
         if (!$chosen) {
             return [];

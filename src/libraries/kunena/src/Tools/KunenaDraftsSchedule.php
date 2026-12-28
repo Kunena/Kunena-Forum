@@ -100,7 +100,7 @@ class KunenaDraftsSchedule
      */
     public static function deleteDraftsOnSite(array $ids, int $age, int $now): int
     {
-        $ids = array_values(array_unique(array_filter(array_map('intval', $ids))));
+        $ids = array_values(array_unique(array_filter(array_map(intval(...), $ids))));
 
         if (!$ids) {
             return 0;
@@ -151,7 +151,7 @@ class KunenaDraftsSchedule
      */
     public static function publishNowOnSite(array $ids, int $now): array
     {
-        $ids = array_values(array_unique(array_filter(array_map('intval', $ids))));
+        $ids = array_values(array_unique(array_filter(array_map(intval(...), $ids))));
 
         if (!$ids) {
             return ['published' => 0, 'skipped' => 0];

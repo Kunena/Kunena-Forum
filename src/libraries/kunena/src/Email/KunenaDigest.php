@@ -119,7 +119,7 @@ abstract class KunenaDigest
      */
     public static function canSend(bool $pluginEnabled, array $taskStates): bool
     {
-        return $pluginEnabled && \in_array(1, array_map('intval', $taskStates), true);
+        return $pluginEnabled && \in_array(1, array_map(intval(...), $taskStates), true);
     }
 
     /**
@@ -259,7 +259,7 @@ abstract class KunenaDigest
      */
     protected static function userParams(array $ids): array
     {
-        $ids = array_values(array_unique(array_filter(array_map('intval', $ids), static fn (int $id): bool => $id > 0)));
+        $ids = array_values(array_unique(array_filter(array_map(intval(...), $ids), static fn (int $id): bool => $id > 0)));
 
         if (!$ids) {
             return [];
@@ -292,7 +292,7 @@ abstract class KunenaDigest
      */
     public static function collect(int $messageId, array $userIds, int $time = 0): void
     {
-        $userIds = array_values(array_unique(array_filter(array_map('intval', $userIds), static fn (int $id): bool => $id > 0)));
+        $userIds = array_values(array_unique(array_filter(array_map(intval(...), $userIds), static fn (int $id): bool => $id > 0)));
 
         if ($messageId <= 0 || !$userIds) {
             return;
@@ -432,7 +432,7 @@ abstract class KunenaDigest
         ];
 
         foreach ($lists as $key => [$table, $column, $list, $on]) {
-            $list = array_values(array_unique(array_filter(array_map('intval', $list))));
+            $list = array_values(array_unique(array_filter(array_map(intval(...), $list))));
 
             if (!$list || !$on) {
                 continue;
@@ -538,7 +538,7 @@ abstract class KunenaDigest
         try {
             $config = KunenaFactory::getConfig();
             $base   = rtrim(KunenaRoute::siteHost(), '/');
-            $count  = array_sum(array_map('count', $topics));
+            $count  = array_sum(array_map(count(...), $topics));
             $texts  = KunenaMailTemplate::language($mailLanguage ?: $currentLanguage);
             $intro  = KunenaMailTemplate::plural($texts, 'COM_KUNENA_DIGEST_INTRO', $count, (string) $config->boardTitle);
             // The posts as HTML, and the same as plain text.

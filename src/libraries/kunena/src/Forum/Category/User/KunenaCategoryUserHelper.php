@@ -225,7 +225,7 @@ abstract class KunenaCategoryUserHelper
             ->where($db->quoteName('uc.subscribed') . ' = 1')
             ->order($db->quoteName('u.username') . ' ASC');
 
-        return array_map('intval', (array) $db->setQuery($query)->loadColumn());
+        return array_map(intval(...), (array) $db->setQuery($query)->loadColumn());
     }
 
     /**

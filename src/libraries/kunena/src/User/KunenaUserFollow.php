@@ -171,7 +171,7 @@ abstract class KunenaUserFollow
                 ->order($db->quoteName('created_time') . ' DESC')
                 ->bind(':userid', $userid, ParameterType::INTEGER);
 
-            self::$lists[$userid] = array_map('intval', (array) $db->setQuery($query)->loadColumn());
+            self::$lists[$userid] = array_map(intval(...), (array) $db->setQuery($query)->loadColumn());
         }
 
         return self::$lists[$userid];

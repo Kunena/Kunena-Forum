@@ -108,7 +108,7 @@ class KunenaSchemaUpdate
         $all     = (array) glob(self::folderOnSite() . '/*.sql');
         $current = self::currentOnSite();
         $files   = self::filesFrom($all, $current);
-        $status  = ['current' => $current, 'latest' => self::latest($all), 'files' => array_map('basename', $files), 'pending' => [], 'applied' => 0, 'skipped' => 0, 'items' => []];
+        $status  = ['current' => $current, 'latest' => self::latest($all), 'files' => array_map(basename(...), $files), 'pending' => [], 'applied' => 0, 'skipped' => 0, 'items' => []];
 
         foreach ($files as $file) {
             foreach (DatabaseDriver::splitSql((string) file_get_contents($file)) as $query) {

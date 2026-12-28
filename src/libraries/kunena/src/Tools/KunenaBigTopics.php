@@ -89,11 +89,11 @@ class KunenaBigTopics
         unset($topic);
 
         $names = [];
-        $ids   = array_values(array_unique(array_map('intval', array_column($topics, 'category_id'))));
+        $ids   = array_values(array_unique(array_map(intval(...), array_column($topics, 'category_id'))));
 
         if ($ids) {
             $query = $db->createQuery()->select($db->quoteName(['id', 'name']))->from($db->quoteName('#__kunena_categories'))->whereIn($db->quoteName('id'), $ids);
-            $names = array_map('strval', (array) $db->setQuery($query)->loadAssocList('id', 'name'));
+            $names = array_map(strval(...), (array) $db->setQuery($query)->loadAssocList('id', 'name'));
         }
 
         return ['size' => $size, 'perPage' => $perPage, 'total' => $total, 'topics' => $topics, 'categories' => $names];

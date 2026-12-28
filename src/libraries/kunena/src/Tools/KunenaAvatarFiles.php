@@ -151,7 +151,7 @@ class KunenaAvatarFiles
         $db      = Factory::getContainer()->get('DatabaseDriver');
         $removed = 0;
 
-        foreach (array_values(array_unique(array_filter(array_map('intval', $ids)))) as $id) {
+        foreach (array_values(array_unique(array_filter(array_map(intval(...), $ids)))) as $id) {
             $query  = $db->createQuery()->select($db->quoteName('avatar'))->from($db->quoteName('#__kunena_users'))
                 ->where($db->quoteName('userid') . ' = :id')->bind(':id', $id, ParameterType::INTEGER);
             $avatar = (string) $db->setQuery($query)->loadResult();

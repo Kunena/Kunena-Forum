@@ -686,7 +686,7 @@ abstract class KunenaCategoryHelper
             }
 
             $roots = $item->getParams()->get('catids', []);
-            $roots = array_filter(array_map('intval', \is_array($roots) ? $roots : explode(',', (string) $roots)));
+            $roots = array_filter(array_map(intval(...), \is_array($roots) ? $roots : explode(',', (string) $roots)));
 
             if (!$roots) {
                 return $scope;
@@ -886,7 +886,7 @@ abstract class KunenaCategoryHelper
 
         // Nor the topics of the users whom he ignores, which the lists of topics leave out: the count showed them as new, and only
         // "mark all read" made it go.
-        $ignored = array_filter(array_map('intval', KunenaUserIgnore::getIgnored((int) $user->userid)));
+        $ignored = array_filter(array_map(intval(...), KunenaUserIgnore::getIgnored((int) $user->userid)));
 
         if ($ignored) {
             $query->where($db->quoteName('t.first_post_userid') . ' NOT IN (' . implode(',', $ignored) . ')');
@@ -982,7 +982,7 @@ abstract class KunenaCategoryHelper
             return (int) $category->access === $id;
         }
 
-        $groupPath = array_map('intval', $groupPath);
+        $groupPath = array_map(intval(...), $groupPath);
 
         $groups = [[$category->pubAccess, $category->pubRecurse]];
 
@@ -1019,7 +1019,7 @@ abstract class KunenaCategoryHelper
 
         $group = UserGroupsHelper::getInstance()->get((int) $matches[1]);
 
-        return \is_object($group) && !empty($group->path) ? array_map('intval', $group->path) : [];
+        return \is_object($group) && !empty($group->path) ? array_map(intval(...), $group->path) : [];
     }
 
     /**
@@ -1281,7 +1281,7 @@ abstract class KunenaCategoryHelper
             $categoryIds = explode(',', (string) $categories);
         }
 
-        $categoryIds = array_values(array_filter(array_map('intval', $categoryIds)));
+        $categoryIds = array_values(array_filter(array_map(intval(...), $categoryIds)));
 
         if (empty($categoryIds)) {
             if (!$recountAll) {
@@ -1294,7 +1294,7 @@ abstract class KunenaCategoryHelper
             $db->setQuery($query);
 
             try {
-                $categoryIds = array_map('intval', $db->loadColumn());
+                $categoryIds = array_map(intval(...), $db->loadColumn());
             } catch (ExecutionFailureException $e) {
                 KunenaError::displayDatabaseError($e);
 
@@ -1427,7 +1427,7 @@ abstract class KunenaCategoryHelper
             }
 
             $roots = $item->getParams()->get('catids', []);
-            $roots = array_filter(array_map('intval', \is_array($roots) ? $roots : explode(',', (string) $roots)));
+            $roots = array_filter(array_map(intval(...), \is_array($roots) ? $roots : explode(',', (string) $roots)));
 
             if ($roots && isset(self::getCategoriesWithChildren($roots)[$catid])) {
                 // With the page and the options of the request (as the redirects of a missing Itemid keep them): a link to the page

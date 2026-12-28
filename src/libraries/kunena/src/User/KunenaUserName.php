@@ -277,7 +277,7 @@ abstract class KunenaUserName
             return;
         }
 
-        $userids = array_diff(array_map('intval', $userids), array_keys(self::$displayNames));
+        $userids = array_diff(array_map(intval(...), $userids), array_keys(self::$displayNames));
 
         if (!$userids) {
             return;
@@ -449,7 +449,7 @@ abstract class KunenaUserName
     public static function orderSuggestions(array $names, string $search): array
     {
         $search  = mb_strtolower(trim($search));
-        $names   = array_values(array_unique(array_filter(array_map('strval', $names), static fn ($name) => $name !== '')));
+        $names   = array_values(array_unique(array_filter(array_map(strval(...), $names), static fn ($name) => $name !== '')));
         $first   = static fn (string $name): int => $search !== '' && str_starts_with(mb_strtolower($name), $search) ? 0 : 1;
         $compare = class_exists(Collator::class) ? [new Collator('root'), 'compare'] : 'strnatcasecmp';
 

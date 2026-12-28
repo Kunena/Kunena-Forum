@@ -184,7 +184,7 @@ abstract class KunenaMessageReactions
      */
     public static function load(array $ids, int $userid = 0): void
     {
-        $ids = array_values(array_unique(array_filter(array_map('intval', $ids), static fn (int $id): bool => $id > 0)));
+        $ids = array_values(array_unique(array_filter(array_map(intval(...), $ids), static fn (int $id): bool => $id > 0)));
 
         if (!$ids) {
             return;

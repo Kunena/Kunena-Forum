@@ -84,7 +84,7 @@ trait MessageAttachmentsTrait
             return;
         }
 
-        $skip = array_map('intval', $skip);
+        $skip = array_map(intval(...), $skip);
         $ids  = array_diff(self::getAttachmentIdsInText((string) $this->message), $skip, array_keys($this->_attachments_add));
 
         if (!$ids) {
@@ -109,7 +109,7 @@ trait MessageAttachmentsTrait
             return [];
         }
 
-        return array_values(array_filter(array_unique(array_map('intval', $matches[1]))));
+        return array_values(array_filter(array_unique(array_map(intval(...), $matches[1]))));
     }
 
     /**
@@ -129,7 +129,7 @@ trait MessageAttachmentsTrait
             return [];
         }
 
-        $skip     = array_map('intval', $skip);
+        $skip     = array_map(intval(...), $skip);
         $selected = [];
 
         foreach ($attachments as $attachment) {

@@ -1785,7 +1785,7 @@ abstract class KunenaDiagnostics
      */
     protected static function repair_topicShownEmpty(): bool
     {
-        $ids = array_map('intval', self::ids('topicShownEmpty', 'a.id'));
+        $ids = array_map(intval(...), self::ids('topicShownEmpty', 'a.id'));
 
         // The state of its posts first (deleted, or waiting for approval): the recount counts a topic from the posts in its own
         // state, and gave a topic without any the state 4, which nothing knows (it was in no list and not in the trash).
@@ -1862,7 +1862,7 @@ abstract class KunenaDiagnostics
         $query  = self::$method();
         $query->select('DISTINCT ' . $column);
 
-        return array_map('intval', (array) Factory::getContainer()->get('DatabaseDriver')->setQuery($query)->loadColumn());
+        return array_map(intval(...), (array) Factory::getContainer()->get('DatabaseDriver')->setQuery($query)->loadColumn());
     }
 
     /**
@@ -1881,13 +1881,13 @@ abstract class KunenaDiagnostics
         }
 
         $db         = Factory::getContainer()->get('DatabaseDriver');
-        $categories = $db->setQuery('SELECT DISTINCT category_id FROM #__kunena_topics WHERE id IN (' . implode(',', array_map('intval', $ids)) . ')')->loadColumn();
+        $categories = $db->setQuery('SELECT DISTINCT category_id FROM #__kunena_topics WHERE id IN (' . implode(',', array_map(intval(...), $ids)) . ')')->loadColumn();
 
         if (KunenaTopicHelper::recount($ids) === false) {
             return false;
         }
 
-        return !$categories || KunenaCategoryHelper::recountBatch(array_map('intval', $categories)) !== false;
+        return !$categories || KunenaCategoryHelper::recountBatch(array_map(intval(...), $categories)) !== false;
     }
 
     /**
@@ -2613,14 +2613,14 @@ abstract class KunenaDiagnostics
         $db    = Factory::getContainer()->get('DatabaseDriver');
         $from  = '#__kunena_messages AS m INNER JOIN #__kunena_topics AS a ON a.id=m.thread INNER JOIN #__kunena_topics AS t ON t.id=a.moved_id';
         $where = ' WHERE a.moved_id>0 AND t.moved_id=0';
-        $posts = array_map('intval', (array) $db->setQuery('SELECT m.id, t.id AS topic FROM ' . $from . $where)->loadAssocList('id', 'topic'));
+        $posts = array_map(intval(...), (array) $db->setQuery('SELECT m.id, t.id AS topic FROM ' . $from . $where)->loadAssocList('id', 'topic'));
 
         if (!$posts) {
             return true;
         }
 
-        $links   = array_map('intval', (array) $db->setQuery('SELECT DISTINCT a.id FROM ' . $from . $where)->loadColumn());
-        $authors = array_filter(array_map('intval', (array) $db->setQuery('SELECT DISTINCT m.userid FROM ' . $from . $where)->loadColumn()));
+        $links   = array_map(intval(...), (array) $db->setQuery('SELECT DISTINCT a.id FROM ' . $from . $where)->loadColumn());
+        $authors = array_filter(array_map(intval(...), (array) $db->setQuery('SELECT DISTINCT m.userid FROM ' . $from . $where)->loadColumn()));
 
         // A visible post is deleted, or waits for approval, as its topic: the recount publishes a topic which has a visible post. The time of the
         // delete: without one the clean-up of the trash removes the post at its next run.

@@ -147,7 +147,7 @@ trait ToolsUsersTrait
             $db->setQuery($query);
 
             try {
-                $lifeBanned = array_map('intval', (array) $db->loadColumn());
+                $lifeBanned = array_map(intval(...), (array) $db->loadColumn());
             } catch (RuntimeException $e) {
                 $this->app->enqueueMessage($e->getMessage(), 'error');
 
@@ -212,7 +212,7 @@ trait ToolsUsersTrait
             ->select('DISTINCT ' . $db->quoteName('userid'))
             ->from($db->quoteName('#__kunena_messages'))
             ->where($db->quoteName('userid') . ' > 0');
-        $ids   = array_map('intval', (array) $db->setQuery($query)->loadColumn());
+        $ids   = array_map(intval(...), (array) $db->setQuery($query)->loadColumn());
         $rows  = 0;
 
         foreach (array_chunk($ids, 500) as $chunk) {

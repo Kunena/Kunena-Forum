@@ -444,7 +444,7 @@ class KunenaStatistics
         if ($this->topPolls === null || \count($this->topPolls) < $limit) {
             // Only the polls of the published topics which the visitor may read: the list was cut to its length before the topics
             // he may not read were left out, so a poll of a hidden category took a place (fewer polls, or none).
-            $categories = array_map('intval', array_keys(KunenaAccess::getInstance()->getAllowedCategories()));
+            $categories = array_map(intval(...), array_keys(KunenaAccess::getInstance()->getAllowedCategories()));
 
             if (!$categories) {
                 return [];
@@ -540,7 +540,7 @@ class KunenaStatistics
             $top->titleCount = Text::_('COM_KUNENA_USRL_POSTS');
 
             // Load the users of the list together, not one by one.
-            KunenaUserHelper::loadUsers(array_map('intval', array_column($this->topPosters, 'id')));
+            KunenaUserHelper::loadUsers(array_map(intval(...), array_column($this->topPosters, 'id')));
 
             foreach ($this->topPosters as &$item) {
                 $item           = clone $item;
@@ -578,7 +578,7 @@ class KunenaStatistics
             $top->titleCount = Text::_('COM_KUNENA_USRL_HITS');
 
             // Load the users of the list together, not one by one.
-            KunenaUserHelper::loadUsers(array_map('intval', array_column($this->topProfiles, 'id')));
+            KunenaUserHelper::loadUsers(array_map(intval(...), array_column($this->topProfiles, 'id')));
 
             foreach ($this->topProfiles as &$item) {
                 $item           = clone $item;
@@ -623,7 +623,7 @@ class KunenaStatistics
             $query->order($this->_db->quoteName('count') . ' DESC');
 
             if (KunenaFactory::getConfig()->superAdminUserlist && ($filter = Access::getUsersByGroup(8))) {
-                $query->where($this->_db->quoteName('u.id') . ' NOT IN (' . implode(',', array_map('intval', $filter)) . ')');
+                $query->where($this->_db->quoteName('u.id') . ' NOT IN (' . implode(',', array_map(intval(...), $filter)) . ')');
             }
 
             $query->setLimit($limit);
@@ -648,7 +648,7 @@ class KunenaStatistics
             $top->titleCount = Text::_('COM_KUNENA_STAT_THANKS_YOU_RECEIVED');
 
             // Load the users of the list together, not one by one.
-            KunenaUserHelper::loadUsers(array_map('intval', array_column($this->topThanks, 'id')));
+            KunenaUserHelper::loadUsers(array_map(intval(...), array_column($this->topThanks, 'id')));
 
             foreach ($this->topThanks as &$item) {
                 $item           = clone $item;

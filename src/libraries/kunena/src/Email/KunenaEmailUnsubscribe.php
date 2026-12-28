@@ -126,7 +126,7 @@ abstract class KunenaEmailUnsubscribe
         // A list in the request (id[]=1) is no value.
         $values = array_map(static fn ($name) => $input->get($name, '', 'raw'), ['type', 'id', 'uid', 'sig']);
 
-        if (\in_array(false, array_map('is_scalar', $values), true)) {
+        if (\in_array(false, array_map(is_scalar(...), $values), true)) {
             return false;
         }
 

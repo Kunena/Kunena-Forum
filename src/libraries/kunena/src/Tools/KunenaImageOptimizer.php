@@ -204,7 +204,7 @@ class KunenaImageOptimizer
         $webp   = $webp && self::canWebp();
         $db     = Factory::getContainer()->get('DatabaseDriver');
 
-        foreach (\array_slice(array_values(array_unique(array_map('intval', $ids))), 0, self::BATCH) as $id) {
+        foreach (\array_slice(array_values(array_unique(array_map(intval(...), $ids))), 0, self::BATCH) as $id) {
             $row = $byId[$id] ?? null;
 
             if ($row === null) {

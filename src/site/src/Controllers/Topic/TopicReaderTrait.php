@@ -1006,7 +1006,7 @@ trait TopicReaderTrait
         $sig   = $input->getString('sig', '');
 
         // A list in the request (id[]=1) is no id, no type and no signature.
-        if (\in_array(true, array_map('is_array', [$type, $id, $uid, $sig]), true) || !KunenaEmailUnsubscribe::verify($type, $id, $uid, $sig)) {
+        if (\in_array(true, array_map(is_array(...), [$type, $id, $uid, $sig]), true) || !KunenaEmailUnsubscribe::verify($type, $id, $uid, $sig)) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_EMAIL_UNSUBSCRIBE_INVALID'), 'error');
             $this->setRedirect(KunenaRoute::_('index.php?option=com_kunena', false));
 

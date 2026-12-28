@@ -57,7 +57,7 @@ class KunenaWarningsOverview
             $byUser[(int) $row['user_id']][] = (object) $row;
         }
 
-        $banned = array_flip(array_map('intval', $banned));
+        $banned = array_flip(array_map(intval(...), $banned));
         $users  = [];
 
         foreach ($byUser as $user => $warnings) {
@@ -102,7 +102,7 @@ class KunenaWarningsOverview
             ->order($db->quoteName('id') . ' DESC');
         $rows = (array) $db->setQuery($query)->loadAssocList();
 
-        $ids    = array_values(array_unique(array_filter(array_map('intval', array_column($rows, 'user_id')))));
+        $ids    = array_values(array_unique(array_filter(array_map(intval(...), array_column($rows, 'user_id')))));
         $banned = [];
 
         if ($ids) {
@@ -122,11 +122,11 @@ class KunenaWarningsOverview
         $moderators = KunenaReportsOverview::top($recent, 'moderator_id');
         $users      = self::users($rows, $banned, $threshold, $now);
         $names      = [];
-        $people     = array_values(array_unique(array_merge(array_keys($users), array_keys($moderators), array_map('intval', array_column($recent, 'user_id')))));
+        $people     = array_values(array_unique(array_merge(array_keys($users), array_keys($moderators), array_map(intval(...), array_column($recent, 'user_id')))));
 
         if ($people) {
             $query = $db->createQuery()->select($db->quoteName(['id', 'username']))->from($db->quoteName('#__users'))->whereIn($db->quoteName('id'), $people);
-            $names = array_map('strval', (array) $db->setQuery($query)->loadAssocList('id', 'username'));
+            $names = array_map(strval(...), (array) $db->setQuery($query)->loadAssocList('id', 'username'));
         }
 
         return [
@@ -160,7 +160,7 @@ class KunenaWarningsOverview
             return 0;
         }
 
-        foreach (array_values(array_unique(array_filter(array_map('intval', $ids)))) as $id) {
+        foreach (array_values(array_unique(array_filter(array_map(intval(...), $ids)))) as $id) {
             try {
                 $user   = KunenaUserHelper::get($id);
                 $points = KunenaUserWarnings::activePoints(KunenaUserWarnings::getWarnings($id), $now);

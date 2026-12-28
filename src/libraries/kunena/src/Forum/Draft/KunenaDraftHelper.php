@@ -226,7 +226,7 @@ abstract class KunenaDraftHelper
                 $ids  = array_merge($ids, KunenaMessage::getAttachmentIdsInText(\is_string($text) ? $text : ''));
             }
 
-            $ids = array_merge($ids, array_map('intval', array_filter((array) ($fields['files'] ?? []), 'is_scalar')));
+            $ids = array_merge($ids, array_map(intval(...), array_filter((array) ($fields['files'] ?? []), is_scalar(...))));
         }
 
         return array_values(array_unique(array_filter($ids)));
@@ -300,7 +300,7 @@ abstract class KunenaDraftHelper
         );
 
         // The uploads of the form, also those which are not inserted in the text: the draft did not have them, and the post was sent without.
-        $fields['files'] = \array_slice(array_values(array_filter(array_map('intval', array_filter((array) $fields['files'], 'is_scalar')))), 0, 100);
+        $fields['files'] = \array_slice(array_values(array_filter(array_map(intval(...), array_filter((array) $fields['files'], is_scalar(...))))), 0, 100);
 
         $message           = $fields['message'];
         $catid             = (int) $fields['catid'];

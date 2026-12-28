@@ -169,7 +169,7 @@ class TopicsModel extends KunenaModel
      */
     private function withoutIgnored(string $column): string
     {
-        $ignored = array_filter(array_map('intval', KunenaUserIgnore::getIgnored((int) $this->me->userid)));
+        $ignored = array_filter(array_map(intval(...), KunenaUserIgnore::getIgnored((int) $this->me->userid)));
 
         return $ignored ? Factory::getContainer()->get('DatabaseDriver')->quoteName($column) . ' NOT IN (' . implode(',', $ignored) . ')' : '';
     }
@@ -733,7 +733,7 @@ class TopicsModel extends KunenaModel
                 }
             } else {
                 // Use RSS configuration. The category 0 of the settings means "all categories" and "none" (the empty selection of the field).
-                $positive = static fn (mixed $ids): array => array_values(array_filter(array_map('intval', (array) $ids), static fn (int $id): bool => $id > 0));
+                $positive = static fn (mixed $ids): array => array_values(array_filter(array_map(intval(...), (array) $ids), static fn (int $id): bool => $id > 0));
                 $excluded = $positive($this->config->rssExcludedCategories);
                 $included = $positive($this->config->rssIncludedCategories);
 

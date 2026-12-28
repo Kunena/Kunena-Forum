@@ -658,7 +658,7 @@ class HtmlView extends BaseHtmlView
             case 'copypermissions':
                 $rows       = array_column(KunenaCategoryTransfer::sortTree(KunenaCategoryTransfer::rowsOnSite()), null, 'id');
                 $source     = $input->getInt('source', 0);
-                $targets    = array_map('intval', (array) $input->get('targets', [], 'array'));
+                $targets    = array_map(intval(...), (array) $input->get('targets', [], 'array'));
                 $moderators = (bool) $input->getInt('moderators', 0);
                 $preview    = $source && $targets ? KunenaCategoryPermissions::previewOnSite($rows, $source, $targets, $moderators) : [];
                 $users      = [];

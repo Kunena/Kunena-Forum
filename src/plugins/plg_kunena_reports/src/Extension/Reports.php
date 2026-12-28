@@ -265,7 +265,7 @@ class Reports extends CMSPlugin implements SubscriberInterface, DatabaseAwareInt
 
         $list = json_decode((string) $db->setQuery($query)->loadResult(), true);
 
-        return \is_array($list) ? array_combine(array_map('intval', $list), array_map('intval', $list)) : [];
+        return \is_array($list) ? array_combine(array_map(intval(...), $list), array_map(intval(...), $list)) : [];
     }
 
     /**

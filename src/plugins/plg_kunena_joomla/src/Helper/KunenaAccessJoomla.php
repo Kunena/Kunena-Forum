@@ -358,7 +358,7 @@ class KunenaAccessJoomla extends KunenaAccessAbstract
             $params = json_decode((string) $row->params, true);
             $groups = \is_array($params) ? ($params['moderatorGroups'] ?? null) : null;
             $ids    = \is_array($groups) ? $groups : [];
-            $ids    = array_values(array_unique(array_filter(array_map('intval', array_filter($ids, 'is_numeric')), static fn ($id) => $id > 0)));
+            $ids    = array_values(array_unique(array_filter(array_map(intval(...), array_filter($ids, is_numeric(...))), static fn ($id) => $id > 0)));
 
             if ($ids) {
                 $list[(int) $row->id] = $ids;
@@ -467,7 +467,7 @@ class KunenaAccessJoomla extends KunenaAccessAbstract
 
         if (!$inUsers) {
             // Without a filter of users: take them from the groups which are loaded once.
-            $ids = array_values(array_unique(array_map('intval', explode(',', $groupId))));
+            $ids = array_values(array_unique(array_map(intval(...), explode(',', $groupId))));
             $this->loadGroupUsers($ids, (bool) $recursive);
             $users = [];
 
@@ -511,7 +511,7 @@ class KunenaAccessJoomla extends KunenaAccessAbstract
         $prefix  = $recursive ? '1|' : '0|';
         $missing = [];
 
-        foreach (array_unique(array_map('intval', $groupIds)) as $id) {
+        foreach (array_unique(array_map(intval(...), $groupIds)) as $id) {
             if ($id > 0 && !isset($this->groupUsers[$prefix . $id])) {
                 $missing[] = $id;
             }

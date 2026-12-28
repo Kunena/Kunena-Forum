@@ -80,7 +80,7 @@ abstract class KunenaSocialMeta
             $uri->getQuery(true),
             array_flip(['option', 'view', 'layout', 'mode', 'catid', 'id', 'userid', 'Itemid', 'lang'])
         );
-        $keep = array_filter($keep, 'is_scalar');
+        $keep = array_filter($keep, is_scalar(...));
 
         return $url . ($keep ? '?' . http_build_query($keep) : '');
     }

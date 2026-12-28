@@ -434,7 +434,7 @@ abstract class KunenaRoute
 
         $catids = $item->getParams()->get('catids', []);
 
-        return array_values(array_filter(array_map('intval', \is_array($catids) ? $catids : explode(',', (string) $catids))));
+        return array_values(array_filter(array_map(intval(...), \is_array($catids) ? $catids : explode(',', (string) $catids))));
     }
 
     /**
@@ -1004,7 +1004,7 @@ abstract class KunenaRoute
             // The categories as a list (catids[]=3&catids[]=4, as the form sends them): their ids separated by spaces, which the search reads
             // too. They were lost, and the search went through every category.
             if (\in_array($name, ['catids', 'ids'], true) && \is_array($get[$name] ?? null)) {
-                $get[$name] = implode(' ', array_map('intval', array_filter($get[$name], 'is_scalar')));
+                $get[$name] = implode(' ', array_map(intval(...), array_filter($get[$name], is_scalar(...))));
             }
 
             if (!isset($params[$name]) && isset($get[$name]) && \is_scalar($get[$name]) && $get[$name] !== '') {

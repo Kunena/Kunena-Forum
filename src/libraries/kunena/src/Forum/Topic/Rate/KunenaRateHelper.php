@@ -67,7 +67,7 @@ abstract class KunenaRateHelper
             ->where($db->quoteName('userid') . ' = :userid')
             ->bind(':userid', $userid, ParameterType::INTEGER);
 
-        return array_map('intval', (array) $db->setQuery($query)->loadColumn());
+        return array_map(intval(...), (array) $db->setQuery($query)->loadColumn());
     }
 
     /**
@@ -109,7 +109,7 @@ abstract class KunenaRateHelper
      */
     public static function recountTopics(array $ids): void
     {
-        $ids = array_values(array_unique(array_filter(array_map('intval', $ids))));
+        $ids = array_values(array_unique(array_filter(array_map(intval(...), $ids))));
 
         if (!$ids) {
             return;
@@ -289,7 +289,7 @@ abstract class KunenaRateHelper
      */
     public static function loadCounts(array $ids): void
     {
-        $ids = array_values(array_filter(array_map('intval', $ids), static fn ($id): bool => $id > 0 && !isset(self::$_counts[$id])));
+        $ids = array_values(array_filter(array_map(intval(...), $ids), static fn ($id): bool => $id > 0 && !isset(self::$_counts[$id])));
 
         if (!$ids) {
             return;

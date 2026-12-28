@@ -91,7 +91,7 @@ abstract class KunenaMessageHelper
             return;
         }
 
-        foreach (array_map('intval', $ids) as $id) {
+        foreach (array_map(intval(...), $ids) as $id) {
             $known = \array_key_exists($id, self::$_instances);
 
             // The message as it is in the database now (its object of this request is the one before the change).
@@ -195,7 +195,7 @@ abstract class KunenaMessageHelper
      */
     public static function getUsersByIp(DatabaseInterface $db, array $ips): array
     {
-        $ips     = array_unique(array_filter(array_map('strval', $ips), static fn ($ip) => $ip !== ''));
+        $ips     = array_unique(array_filter(array_map(strval(...), $ips), static fn ($ip) => $ip !== ''));
         $missing = array_diff($ips, array_keys(self::$_usersByIp));
 
         if ($missing) {
@@ -345,7 +345,7 @@ abstract class KunenaMessageHelper
         }
 
         if (\count($catlist) > 0) {
-            $allowed = implode(',', array_map('intval', array_keys($catlist)));
+            $allowed = implode(',', array_map(intval(...), array_keys($catlist)));
             $query->where($db->quoteName('m.catid') . ' IN (' . $allowed . ')');
         } else {
             // No readable category: the messages of other categories must not be listed.
@@ -751,7 +751,7 @@ abstract class KunenaMessageHelper
             $query = $db->createQuery()
                 ->select($db->quoteName(['id', 'catid', 'thread', 'time', 'hold']))
                 ->from($db->quoteName('#__kunena_messages'))
-                ->where($db->quoteName('id') . ' IN (' . implode(',', array_map('intval', $chunk)) . ')');
+                ->where($db->quoteName('id') . ' IN (' . implode(',', array_map(intval(...), $chunk)) . ')');
 
             try {
                 $targets = (array) $db->setQuery($query)->loadObjectList('id');
@@ -1042,7 +1042,7 @@ abstract class KunenaMessageHelper
 
         if (\is_array($topicids)) {
             // An empty list means that there is nothing to recount (not "everything", and not an empty IN () clause).
-            $topicids = array_values(array_filter(array_map('intval', $topicids)));
+            $topicids = array_values(array_filter(array_map(intval(...), $topicids)));
 
             if (!$topicids) {
                 return 0;

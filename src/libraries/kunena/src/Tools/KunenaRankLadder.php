@@ -135,7 +135,7 @@ class KunenaRankLadder
             ->from($db->quoteName('#__kunena_users'))
             ->where($db->quoteName('rank') . ' > 0')
             ->group($db->quoteName('rank'));
-        $given  = array_map('intval', (array) $db->setQuery($query)->loadAssocList('rank', 'users'));
+        $given  = array_map(intval(...), (array) $db->setQuery($query)->loadAssocList('rank', 'users'));
         // A template may have its own images of the ranks (KunenaTemplate::getRankImage()).
         $folders = array_merge([JPATH_ROOT . '/' . self::FOLDER], glob(JPATH_ROOT . '/components/com_kunena/template/*/media/ranks', GLOB_ONLYDIR) ?: []);
         $exists  = static function (string $image) use ($folders): bool {
@@ -186,7 +186,7 @@ class KunenaRankLadder
         $query = $db->createQuery()
             ->update($db->quoteName('#__kunena_users'))
             ->set($db->quoteName('rank') . ' = 0')
-            ->whereIn($db->quoteName('rank'), array_map('intval', $ids));
+            ->whereIn($db->quoteName('rank'), array_map(intval(...), $ids));
         $db->setQuery($query)->execute();
 
         return (int) $db->getAffectedRows();

@@ -153,7 +153,7 @@ trait BBCodeLinksTrait
             switch ($default) {
                 case 'full':
                     // Both parts, or the one which the article has ("Read more" at its start leaves the intro empty).
-                    $article->text = implode('<br />', array_filter([(string) $article->introtext, (string) $article->fulltext], 'strlen'));
+                    $article->text = implode('<br />', array_filter([(string) $article->introtext, (string) $article->fulltext], strlen(...)));
                     break;
 
                 case 'intro':

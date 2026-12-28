@@ -38,7 +38,7 @@ class KunenaValidationException extends KunenaException
      */
     public function __construct(array $messages)
     {
-        $this->messages = array_values(array_filter(array_map('strval', $messages), static fn (string $message): bool => $message !== ''));
+        $this->messages = array_values(array_filter(array_map(strval(...), $messages), static fn (string $message): bool => $message !== ''));
 
         parent::__construct(implode("\n", $this->messages));
     }

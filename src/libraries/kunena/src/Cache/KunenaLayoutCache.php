@@ -102,7 +102,7 @@ abstract class KunenaLayoutCache
         $template = KunenaFactory::getTemplate();
         $app      = Factory::getApplication();
         // The links of a part lead through the menu items which the visitor may open: a member got the one for another access level.
-        $levels = array_unique(array_map('intval', (array) $app->getIdentity()?->getAuthorisedViewLevels()));
+        $levels = array_unique(array_map(intval(...), (array) $app->getIdentity()?->getAuthorisedViewLevels()));
         sort($levels);
 
         return 'layout.' . md5(json_encode([

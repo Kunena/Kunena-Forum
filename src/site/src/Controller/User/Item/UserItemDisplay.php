@@ -322,7 +322,7 @@ class UserItemDisplay extends KunenaControllerDisplay
             return '';
         }
 
-        return Uri::root() . 'media/kunena/avatars/' . implode('/', array_map('rawurlencode', explode('/', $avatar)));
+        return Uri::root() . 'media/kunena/avatars/' . implode('/', array_map(rawurlencode(...), explode('/', $avatar)));
     }
 
     /**

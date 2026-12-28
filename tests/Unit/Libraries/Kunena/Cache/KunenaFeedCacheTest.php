@@ -26,6 +26,7 @@ use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Cache\KunenaFeedCache;
 use Kunena\Forum\Libraries\Cache\KunenaLayoutCache;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
+use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
@@ -58,6 +59,13 @@ class KunenaFeedCacheTest extends UnitTestCase
             'root'        => (new ReflectionProperty(Uri::class, 'root'))->getValue(),
         ];
         (new ReflectionProperty(Uri::class, 'root'))->setValue(null, ['prefix' => 'https://myforum.org', 'path' => '']);
+
+        // Loading KunenaRoute runs its initialize(), which stops at once for an application of the command line.
+        $cli = $this->createStub(CMSApplication::class);
+        $cli->method('isClient')->willReturn(true);
+        Factory::$application = $cli;
+        (new ReflectionProperty(KunenaConfig::class, 'instance'))->setValue(null, self::bare(KunenaConfig::class));
+        class_exists(KunenaRoute::class);
 
         $template = self::bare(KunenaTemplate::class, ['name' => 'agora', 'params' => new Registry()]);
         (new ReflectionProperty(KunenaTemplate::class, '_instances'))->setValue(null, ['agora' => $template, '' => $template]);

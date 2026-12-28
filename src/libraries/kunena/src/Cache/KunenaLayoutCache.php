@@ -23,6 +23,7 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Session\Session;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
+use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\User\KunenaUser;
 use Throwable;
 
@@ -114,7 +115,23 @@ abstract class KunenaLayoutCache
             md5(json_encode($template->params ? $template->params->toArray() : [])),
             method_exists($app, 'getTemplate') ? (string) $app->getTemplate() : '',
             $app->getLanguage()->getTag(),
+            self::forum(),
         ]));
+    }
+
+    /**
+     * The forum of the page (a site can have several menu items Forum Home, each with its own categories): the links of a part lead into it, and the copy of one
+     * forum was shown in the other one.
+     *
+     * @return  int  The id of its menu item, 0 without one.
+     *
+     * @since   Kunena 8.0
+     */
+    public static function forum(): int
+    {
+        $home = KunenaRoute::getMenu();
+
+        return $home ? (int) $home->id : 0;
     }
 
     /**

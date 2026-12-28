@@ -24,6 +24,8 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Session\Session;
 use Joomla\CMS\Uri\Uri;
 use Joomla\Registry\Registry;
+use Kunena\Forum\Libraries\Cache\KunenaLayoutCache;
+use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use stdClass;
 
@@ -137,7 +139,9 @@ abstract class KunenaModule
 
         $app = Factory::getApplication();
         $id  = 'module.' . (int) ($this->module->id ?? 0) . '.' . (int) $app->getIdentity()?->id . '.'
-            . $app->getLanguage()->getTag() . '.' . md5(serialize($this->params->toArray()));
+            . $app->getLanguage()->getTag() . '.' . md5(serialize($this->params->toArray())) . '.'
+            // The categories and the links are those of the forum of the page.
+            . KunenaLayoutCache::forum() . '.' . md5(json_encode(KunenaCategoryHelper::getForumScope()));
 
         $data = $cache->get($id);
 

@@ -20,6 +20,7 @@ use Joomla\Input\Input;
 use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Cache\KunenaLayoutCache;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
+use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Tests\Unit\Support\Files;
@@ -34,6 +35,8 @@ class KunenaLayoutCacheTest extends UnitTestCase
 {
     private array $saved = [];
 
+    private mixed $home = null;
+
     protected function setUp(): void
     {
         $this->requireJoomla();
@@ -44,6 +47,14 @@ class KunenaLayoutCacheTest extends UnitTestCase
             'templates'   => (new ReflectionProperty(KunenaTemplate::class, '_instances'))->getValue(),
         ];
 
+        // Loading KunenaRoute runs its initialize(), which stops at once for an application of the command line.
+        $cli = $this->createStub(CMSApplication::class);
+        $cli->method('isClient')->willReturn(true);
+        Factory::$application = $cli;
+        (new ReflectionProperty(KunenaConfig::class, 'instance'))->setValue(null, self::bare(KunenaConfig::class));
+        class_exists(KunenaRoute::class);
+        $this->home = KunenaRoute::$home;
+
         $template = self::bare(KunenaTemplate::class, ['name' => 'agora', 'params' => new Registry(['layoutSet' => 'default'])]);
         (new ReflectionProperty(KunenaTemplate::class, '_instances'))->setValue(null, ['agora' => $template, '' => $template]);
     }
@@ -52,6 +63,7 @@ class KunenaLayoutCacheTest extends UnitTestCase
     {
         if ($this->saved) {
             Factory::$application = $this->saved['application'];
+            KunenaRoute::$home    = $this->home;
             (new ReflectionProperty(KunenaConfig::class, 'instance'))->setValue(null, $this->saved['config']);
             (new ReflectionProperty(KunenaTemplate::class, '_instances'))->setValue(null, $this->saved['templates']);
         }
@@ -128,6 +140,12 @@ class KunenaLayoutCacheTest extends UnitTestCase
 
         (new ReflectionProperty(KunenaTemplate::class, '_instances'))->getValue()['agora']->params->set('layoutSet', 'dense');
         $this->assertNotSame($key, KunenaLayoutCache::key('Widget/Statistics', ['user' => 'guest']), 'another setting of the template');
+
+        // Another forum of the site (a second menu item Forum Home): its links lead elsewhere.
+        $key = KunenaLayoutCache::key('Widget/Statistics', ['user' => 'guest']);
+        KunenaRoute::$home = (object) ['id' => 77];
+        $this->assertNotSame($key, KunenaLayoutCache::key('Widget/Statistics', ['user' => 'guest']), 'another forum');
+        $this->assertStringContainsString("KunenaLayoutCache::forum() . '.' . md5(json_encode(KunenaCategoryHelper::getForumScope()))", Files::read('src/libraries/kunena/src/Module/KunenaModule.php'));
     }
 
     public function testTheKindsOfUsers(): void

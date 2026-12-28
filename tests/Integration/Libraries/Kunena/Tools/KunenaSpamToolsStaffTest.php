@@ -89,4 +89,14 @@ class KunenaSpamToolsStaffTest extends LibraryTestCase
             array_column($this->fetchAll('SELECT userid, signature FROM #__kunena_users ORDER BY userid'), 'signature', 'userid')
         );
     }
+    /**
+     * The profile makes a link of a website without "http://" and "www.": the tool did not list it.
+     */
+    public function testAWebsiteWithoutAProtocolIsALink(): void
+    {
+        $this->getDBDriver()->setQuery("UPDATE #__kunena_users SET signature = '', websiteurl = 'casino.example' WHERE userid = " . self::MEMBER)->execute();
+
+        $found = KunenaProfileSpam::findOnSite(1000000);
+        $this->assertSame([self::MEMBER => ['websiteurl' => 1]], array_column($found, 'links', 'userid'));
+    }
 }

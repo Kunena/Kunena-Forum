@@ -91,6 +91,11 @@ class KunenaProfileSpam
         foreach (self::FIELDS as $field) {
             $links = self::links((string) ($row[$field] ?? ''));
 
+            // The profile makes a link of every website, also of one without "http://" and "www.".
+            if ($field === 'websiteurl' && trim((string) ($row[$field] ?? '')) !== '') {
+                $links = max(1, $links);
+            }
+
             if ($links > 0) {
                 $found[$field] = $links;
             }
@@ -123,7 +128,7 @@ class KunenaProfileSpam
             ->order($db->quoteName('u.registerDate') . ' DESC');
 
         // Only the profiles where a link can be: the exact count is made below.
-        $like = [];
+        $like = [$db->quoteName('ku.websiteurl') . ' <> ' . $db->quote('')];
 
         foreach (self::FIELDS as $field) {
             foreach (['%http%', '%www.%', '%[url%'] as $pattern) {

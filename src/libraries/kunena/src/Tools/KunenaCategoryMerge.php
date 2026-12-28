@@ -19,6 +19,7 @@ use Joomla\CMS\Factory;
 use Joomla\Database\ParameterType;
 use Kunena\Forum\Libraries\Cache\KunenaCacheHelper;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
+use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Throwable;
 
@@ -177,6 +178,16 @@ class KunenaCategoryMerge
             // unpublished) while it was still there, empty.
             try {
                 if ($after === self::AFTER_DELETE) {
+                    // The links of the topics which were moved out of the category earlier have the old addresses of those topics: they went with the
+                    // category. Hidden in the other one, as the links of a topic which is moved back.
+                    $db->setQuery(
+                        $db->createQuery()
+                            ->update($db->quoteName('#__kunena_topics'))
+                            ->set($db->quoteName('hold') . ' = ' . KunenaForum::DELETED)
+                            ->set($db->quoteName('category_id') . ' = ' . $into)
+                            ->where($db->quoteName('category_id') . ' = ' . $from)
+                            ->where($db->quoteName('moved_id') . ' > 0')
+                    )->execute();
                     $result['closed'] = $category->delete();
                 } else {
                     $category->published = 0;

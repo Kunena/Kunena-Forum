@@ -49,7 +49,7 @@ class KunenaDraftsScheduleReadOnlyTest extends IntegrationTestCase implements DB
 
         // The forum in read-only mode.
         $config = (new ReflectionClass(KunenaConfig::class))->newInstanceWithoutConstructor();
-        (new ReflectionProperty(KunenaConfig::class, 'config'))->setValue($config, ['readOnly' => 1]);
+        (new ReflectionProperty(KunenaConfig::class, 'config'))->setValue($config, ['readOnly' => 1, 'boardOffline' => 0]);
 
         $instance    = new ReflectionProperty(KunenaConfig::class, 'instance');
         $this->saved = ['container' => Factory::$container, 'config' => $instance->getValue()];
@@ -79,6 +79,17 @@ class KunenaDraftsScheduleReadOnlyTest extends IntegrationTestCase implements DB
         $result = KunenaDraftsSchedule::publishNowOnSite([1], 2000000000);
 
         $this->assertSame(0, $result['published']);
+        $this->assertSame(2100000000, (int) $this->fetchAll('SELECT scheduled_time FROM #__kunena_messages WHERE id = 1')[0]['scheduled_time']);
+    }
+
+    /**
+     * Nor while the forum is offline: the task waits then too.
+     */
+    public function testNothingChangesWhileTheForumIsOffline(): void
+    {
+        (new ReflectionProperty(KunenaConfig::class, 'config'))->setValue(KunenaConfig::getInstance(), ['readOnly' => 0, 'boardOffline' => 1]);
+
+        $this->assertSame(['published' => 0, 'skipped' => 1], KunenaDraftsSchedule::publishNowOnSite([1], 2000000000));
         $this->assertSame(2100000000, (int) $this->fetchAll('SELECT scheduled_time FROM #__kunena_messages WHERE id = 1')[0]['scheduled_time']);
     }
 }

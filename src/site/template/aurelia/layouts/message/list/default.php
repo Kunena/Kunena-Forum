@@ -44,9 +44,7 @@ $ids = [
 ];
 
 // Another period is a new list, which begins with its first page: the address of a later page has the start in it.
-$firstPage = clone Uri::getInstance();
-$firstPage->delVar('start');
-$firstPage->delVar('limitstart');
+$firstPage = KunenaRoute::firstPageOfList(Uri::getInstance()->toString());
 ?>
 
 <div class="row">
@@ -77,7 +75,7 @@ $firstPage->delVar('limitstart');
 <?php // Not in the tabs of a profile, as the lists of topics: these show all the posts, the choice did nothing there. ?>
 <?php if ($heading === 'h1') : ?>
 <div class="float-end" id="<?php echo $ids['time']; ?>">
-    <form action="<?php echo $this->escape($firstPage->toString()); ?>"
+    <form action="<?php echo $this->escape($firstPage); ?>"
         id="<?php echo $ids['timeselect']; ?>" name="timeselect"
         method="post" target="_self" class="form-inline d-none d-sm-block">
         <div class="d-flex gap-2 align-items-center">
@@ -86,7 +84,7 @@ $firstPage->delVar('limitstart');
         </div>
         <?php echo HTMLHelper::_('form.token'); ?>
     </form>
-    <form action="<?php echo $this->escape($firstPage->toString()); ?>"
+    <form action="<?php echo $this->escape($firstPage); ?>"
         id="<?php echo $ids['timeselectMobile']; ?>" name="timeselect-mobile"
         method="post" target="_self" class="timefilter d-block d-sm-none">
         <div class="d-flex gap-2 align-items-center">

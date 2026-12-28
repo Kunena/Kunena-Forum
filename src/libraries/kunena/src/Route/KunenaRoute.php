@@ -714,6 +714,29 @@ abstract class KunenaRoute
     }
 
     /**
+     * The address of the first page of a list, without its period ("sel" in the query or, as the router makes it, in the path): the
+     * address of the form in which another period is chosen. The chosen one is kept in the session, and the period of the address came
+     * back on the next page and with each refresh of the list.
+     *
+     * @param   string  $address  The address of the list.
+     *
+     * @return  string
+     *
+     * @since   Kunena 8.0
+     */
+    public static function firstPageOfList(string $address): string
+    {
+        $uri = new Uri($address);
+        $uri->delVar('start');
+        $uri->delVar('limitstart');
+        $uri->delVar('sel');
+        $path = (string) $uri->getPath();
+        $uri->setPath(preg_replace('~/sel--?\d+(?=/|$|\.\w+$)~', '', $path) ?? $path);
+
+        return $uri->toString();
+    }
+
+    /**
      * Is the address one of the site? Like Uri::isInternal(), but an address which Joomla can not read (///evil.com) is no address
      * of the site: Uri::isInternal() threw an exception for it, and the request ended on an error page.
      *

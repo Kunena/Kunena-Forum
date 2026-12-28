@@ -66,9 +66,7 @@ $ids = [
 ];
 
 // Another period is a new list, which begins with its first page: the address of a later page has the start in it.
-$firstPage = clone Uri::getInstance();
-$firstPage->delVar('start');
-$firstPage->delVar('limitstart');
+$firstPage = KunenaRoute::firstPageOfList(Uri::getInstance()->toString());
 ?>
 <div class="row">
     <div class="col-md-12">        
@@ -94,7 +92,7 @@ $firstPage->delVar('limitstart');
         <?php // Only a list with a period ("Topics need attention" has none, and showed the button alone). ?>
         <?php if ($view != 'user' && isset($this->state)) : ?>
             <div class="float-end" id="<?php echo $ids['time']; ?>">
-                <form action="<?php echo $this->escape($firstPage->toString()); ?>"
+                <form action="<?php echo $this->escape($firstPage); ?>"
                       id="<?php echo $ids['timeselect']; ?>" name="timeselect"
                       method="post" target="_self" class="form-inline d-none d-sm-block">
                     <div class="d-flex gap-2 align-items-center">

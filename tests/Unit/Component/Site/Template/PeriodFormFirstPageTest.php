@@ -27,8 +27,9 @@ class PeriodFormFirstPageTest extends UnitTestCase
             $code = Files::read('src/site/template/' . $layout . '/default.php');
 
             $this->assertStringNotContainsString('action="<?php echo $this->escape(Uri::getInstance()->toString()); ?>"', $code, $layout);
-            $this->assertSame($forms, substr_count($code, 'action="<?php echo $this->escape($firstPage->toString()); ?>"'), $layout);
-            $this->assertMatchesRegularExpression('/\$firstPage = clone Uri::getInstance\(\);\s*\$firstPage->delVar\(\'start\'\);\s*\$firstPage->delVar\(\'limitstart\'\);/', $code, $layout);
+            $this->assertSame($forms, substr_count($code, 'action="<?php echo $this->escape($firstPage); ?>"'), $layout);
+            // Without the start, and without the period of the address (KunenaRouteFirstPageOfListTest).
+            $this->assertStringContainsString('$firstPage = KunenaRoute::firstPageOfList(Uri::getInstance()->toString());', $code, $layout);
         }
     }
 }

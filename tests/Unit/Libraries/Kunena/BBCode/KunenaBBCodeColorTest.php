@@ -121,4 +121,19 @@ class KunenaBBCodeColorTest extends UnitTestCase
 
         $this->assertMatchesRegularExpression('~^<b>.*</b>$~s', $bbcode->Parse('[b]a [rtl]b[/rtl] c[/b]'));
     }
+
+    /**
+     * A picture in bold or coloured text ended the format: the words behind it were plain.
+     */
+    public function testAPictureDoesNotEndTheFormatAroundIt(): void
+    {
+        $bbcode = new BBCode(self::bare(KunenaBBCodeLibrary::class));
+
+        foreach (['img', 'attachment'] as $tag) {
+            $bbcode->addRule($tag, ['mode' => BBCode::BBCODE_MODE_CALLBACK, 'method' => static fn ($bbcode, $action) => $action == BBCode::BBCODE_CHECK ? true : '<img>'] + $bbcode->getRule($tag));
+
+            $this->assertSame('<b>Look <img> here</b>', $bbcode->Parse("[b]Look [{$tag}]a.png[/{$tag}] here[/b]"));
+            $this->assertStringEndsWith('<img> here</span>', $bbcode->Parse("[color=red]Look [{$tag}]a.png[/{$tag}] here[/color]"));
+        }
+    }
 }

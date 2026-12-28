@@ -1210,12 +1210,13 @@ class KunenaBBCodeLibrary extends BBCodeLibrary // phpcs:ignore PSR1.Classes.Cla
         ],
         // The alt of an image is any text (several words, punctuation): the layout escapes it. A pattern of word characters only
         // refused the whole tag, which stayed as BBCode in the message.
+        // Allowed in a line too: a picture in bold, coloured or larger text ended the format, the words behind it were plain.
         'img' => [
             'mode'          => BBCode::BBCODE_MODE_LIBRARY,
             'method'        => 'DoImage',
             'allow'         => ['size' => '/^\d*x?\d*$/', 'alt' => '/^[^\[\]]*$/u', 'float' => '/\bleft\b|\bright\b/' ],
             'class'         => 'block',
-            'allow_in'      => ['listitem', 'block', 'columns', 'link'],
+            'allow_in'      => ['listitem', 'block', 'columns', 'inline', 'link'],
             'content'       => BBCode::BBCODE_VERBATIM,
             'plain_start'   => "[image]",
             'plain_end'     => "",
@@ -1237,7 +1238,7 @@ class KunenaBBCodeLibrary extends BBCodeLibrary // phpcs:ignore PSR1.Classes.Cla
             'method'        => 'DoAttachment',
             'allow'         => ['_default' => '/^\d*$/'],
             'class'         => 'block',
-            'allow_in'      => ['listitem', 'block', 'columns'],
+            'allow_in'      => ['listitem', 'block', 'columns', 'inline'],
             'content'       => BBCode::BBCODE_VERBATIM,
             'plain_start'   => "\n[attachment]\n",
             'plain_end'     => "",

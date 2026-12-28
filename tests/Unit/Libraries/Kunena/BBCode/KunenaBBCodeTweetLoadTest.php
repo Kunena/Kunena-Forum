@@ -20,6 +20,8 @@ use Joomla\CMS\Uri\Uri;
 use Joomla\Input\Input;
 use Kunena\Forum\Libraries\BBCode\KunenaBBCode;
 use Kunena\Forum\Libraries\BBCode\KunenaBBCodeLibrary;
+use Kunena\Forum\Libraries\Config\KunenaConfig;
+use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Site\Controllers\MiscController;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
@@ -111,5 +113,39 @@ class KunenaBBCodeTweetLoadTest extends UnitTestCase
         $this->expectExceptionCode(403);
 
         $controller->tweet();
+    }
+
+    /**
+     * Without the keys of X (the default) every reader got "Invalid consumer key/secret in configuration" in the place of the link.
+     */
+    public function testATweetWhichCannotBeReadLeavesTheLink(): void
+    {
+        $library = new class () extends KunenaBBCodeLibrary {
+            public function __construct()
+            {
+            }
+
+            protected function getTweet(int $tweetid)
+            {
+                return (object) ['error' => 'Invalid consumer key/secret in configuration'];
+            }
+        };
+
+        // The template of the layout.
+        $application = $this->createStub(CMSApplication::class);
+        $application->method('getInput')->willReturn(new Input([]));
+        Factory::$application = $application;
+        $config    = new ReflectionProperty(KunenaConfig::class, 'instance');
+        $templates = new ReflectionProperty(KunenaTemplate::class, '_instances');
+        $kept      = [$config->getValue(), $templates->getValue()];
+        $config->setValue(null, self::bare(KunenaConfig::class, ['config' => ['template' => 'agora', 'debug' => 0]]));
+        $templates->setValue(null, ['agora' => $this->createStub(KunenaTemplate::class)]);
+
+        try {
+            $this->assertSame('', $library->renderTweet(1234567890));
+        } finally {
+            $config->setValue(null, $kept[0]);
+            $templates->setValue(null, $kept[1]);
+        }
     }
 }

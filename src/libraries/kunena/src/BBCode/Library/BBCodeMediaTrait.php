@@ -930,10 +930,10 @@ trait BBCodeMediaTrait
                     ->set('verified', $tweet->user->verified)
                     ->setLayout('default');
             }
-        } else {
-            return '<b>' . $tweet->error . '</b>';
         }
 
+        // A tweet which cannot be read (no keys of X in the configuration, a refusal of X): nothing, and the page keeps the link to it. Every
+        // reader got the text of the error in the place of the link.
         return '';
     }
 }

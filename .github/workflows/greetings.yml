@@ -1,16 +1,46 @@
 name: Greetings
 
-on: [pull_request_target, issues]
+# Greets a person on their first issue and on their first pull request. GitHub runs the workflows of these events from the default
+# branch only, so this file does its work there, for all branches. It does not use actions/first-interaction: version 3 greets
+# every pull request of a person who never opened an issue.
+on:
+  issues:
+    types: [opened]
+  pull_request_target:
+    types: [opened]
+
+permissions:
+  issues: write
+  pull-requests: write
 
 jobs:
   greeting:
+    if: (github.event.pull_request || github.event.issue).user.type != 'Bot'
     runs-on: ubuntu-latest
-    permissions:
-      issues: write
-      pull-requests: write
     steps:
-    - uses: actions/first-interaction@v3.1.0
-      with:
-        issue_message: "Thank you for the report, we will looking soon at the issue"
-        pr_message: "Thank you for your first PR!"
-        repo_token: ${{ secrets.GITHUB_TOKEN }}
+    - name: Greet the author
+      env:
+        GH_TOKEN: ${{ github.token }}
+        GH_REPO: ${{ github.repository }}
+        AUTHOR: ${{ (github.event.pull_request || github.event.issue).user.login }}
+        NUMBER: ${{ (github.event.pull_request || github.event.issue).number }}
+        IS_PR: ${{ github.event_name == 'pull_request_target' }}
+      run: |
+        # This list holds the issues and the pull requests of the author.
+        earlier=$(gh api --paginate -X GET "repos/$GH_REPO/issues" -f creator="$AUTHOR" -f state=all -F per_page=100 --jq '
+          .[]
+          | select((.pull_request != null) == (env.IS_PR == "true") and .number < (env.NUMBER | tonumber))
+          | .number')
+
+        if [ -n "$earlier" ]; then
+          echo "Not the first one of $AUTHOR."
+          exit 0
+        fi
+
+        if [ "$IS_PR" = true ]; then
+          message="Thank you for your first PR!"
+        else
+          message="Thank you for the report, we will looking soon at the issue"
+        fi
+
+        gh api "repos/$GH_REPO/issues/$NUMBER/comments" -f body="$message" --silent

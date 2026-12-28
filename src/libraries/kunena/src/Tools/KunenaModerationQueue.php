@@ -19,6 +19,7 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Log\Log;
 use Joomla\CMS\Uri\Uri;
 use Joomla\Database\ParameterType;
+use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
@@ -201,6 +202,18 @@ class KunenaModerationQueue
                             && !$message->waitsForFirstMessage()
                         : (int) $message->hold < KunenaForum::DELETED)
                     && $message->publish($hold);
+
+                // In the log, as on the site: the list of the moderators' activity said that they did nothing.
+                if ($ok && KunenaFactory::getConfig()->logModeration) {
+                    KunenaLog::log(
+                        KunenaLog::TYPE_MODERATION,
+                        $action === self::APPROVE ? KunenaLog::LOG_POST_APPROVE : KunenaLog::LOG_POST_DELETE,
+                        ['mesid' => $message->id],
+                        $message->getCategory(),
+                        $message->getTopic(),
+                        $message->getAuthor()
+                    );
+                }
 
                 if ($ok && $action === self::APPROVE) {
                     self::notifyApproved($message);

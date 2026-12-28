@@ -15,9 +15,11 @@ namespace Kunena\Tests\Integration\Component\Administrator\Controller;
 use Joomla\CMS\Factory;
 use Joomla\Registry\Registry;
 use Kunena\Forum\Administrator\Controller\ToolsController;
+use Kunena\Forum\Libraries\Log\KunenaLog;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Libraries\Tools\KunenaTopicManager;
 use Kunena\Tests\Integration\Component\ControllerTestCase;
+use ReflectionProperty;
 
 /**
  * A message or a topic which is approved in the backend (the tool "Moderation queue", the list of the topics) is told to the
@@ -31,7 +33,7 @@ class ApproveNotifiesTest extends ControllerTestCase
 
     private const SUBSCRIBER = 30;
 
-    protected array $settings = ['email' => 'forum@example.org', 'sendEmails' => 1, 'allowSubscriptions' => 1, 'mailSubscribers' => 1, 'digestEmails' => 0];
+    protected array $settings = ['email' => 'forum@example.org', 'sendEmails' => 1, 'allowSubscriptions' => 1, 'mailSubscribers' => 1, 'digestEmails' => 0, 'logModeration' => 1];
 
     protected array $siteConfig = ['mailonline' => 1];
 
@@ -53,6 +55,9 @@ class ApproveNotifiesTest extends ControllerTestCase
         $template->params = new Registry();
         $this->replace(KunenaTemplate::class, '_instances', ['agora' => $template]);
 
+        // The entries are written at the end of the request: the test reads them before.
+        $this->replace(KunenaLog::class, 'entries', []);
+        $this->replace(KunenaLog::class, 'flushRegistered', true);
         array_map($this->user(...), [self::ADMIN, self::AUTHOR, self::SUBSCRIBER]);
         $this->insertRow('#__kunena_user_categories', ['user_id' => self::SUBSCRIBER, 'category_id' => self::CATEGORY, 'role' => 0, 'subscribed' => 1, 'params' => '']);
 
@@ -103,5 +108,22 @@ class ApproveNotifiesTest extends ControllerTestCase
         $this->assertSame(['done' => 1, 'failed' => 0], KunenaTopicManager::apply([1], 'approve'));
         // The reply which waited too, after the first message: it was published in silence.
         $this->assertTold(1, 2);
+    }
+    /**
+     * The activity of the moderators counts the entries of the log: who worked in the queue had done nothing.
+     */
+    public function testTheModerationQueueIsInTheLog(): void
+    {
+        $this->topic(0);
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_messages SET hold = 0 WHERE id = 1')->execute();
+
+        $this->runTask('moderateQueue', self::ADMIN, ['queue_action' => 'approve', 'ids' => [2]], 'post', 'administrator');
+        $this->runTask('moderateQueue', self::ADMIN, ['queue_action' => 'trash', 'ids' => [2]], 'post', 'administrator');
+
+        $entries = array_map(static fn ($entry): array => $entry->getData(), (new ReflectionProperty(KunenaLog::class, 'entries'))->getValue());
+        $entries = array_values(array_filter($entries, static fn (array $entry): bool => $entry['type'] === KunenaLog::TYPE_MODERATION));
+
+        $this->assertSame([KunenaLog::LOG_POST_APPROVE, KunenaLog::LOG_POST_DELETE], array_column($entries, 'operation'), json_encode($this->messages));
+        $this->assertSame([self::ADMIN, self::ADMIN], array_map('intval', array_column($entries, 'user_id')));
     }
 }

@@ -158,10 +158,12 @@ $medals   = $activity?->getUserMedals((int) $user->userid);
         </div>
         <div class="col-6 col-md-3">
             <br>
-            <li>
-                <strong> <?php echo Text::_('COM_KUNENA_MYPROFILE_GENDER'); ?>:</strong>
-                <span> <?php echo $user->getGender(); ?> </span>
-            </li>
+            <?php if ($user->gender) : ?>
+                <li>
+                    <strong> <?php echo Text::_('COM_KUNENA_MYPROFILE_GENDER'); ?>:</strong>
+                    <span> <?php echo $user->getGender(); ?> </span>
+                </li>
+            <?php endif; ?>
             <?php if ($user->hasBirthdate()) : ?>
                 <li>
                     <strong> <?php echo $user->getBirthdateLabel(); ?>:</strong>

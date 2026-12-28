@@ -186,7 +186,7 @@ use Kunena\Forum\Libraries\User\KunenaUserBadges;
                 </li>
             <?php endif; ?>
 
-            <?php if ($this->profile->getGender()) :
+            <?php if ($this->profile->gender) :
                 ?>
                 <li class="list-group-item">
                     <strong><?php echo Text::_('COM_KUNENA_MYPROFILE_GENDER'); ?>:</strong>

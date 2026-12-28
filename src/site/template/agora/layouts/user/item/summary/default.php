@@ -178,7 +178,7 @@ $type       = $this->profile->getType(0, true);
         </div>
     <?php endif; ?>
 
-    <?php if ($this->profile->getGender()) : ?>
+    <?php if ($this->profile->gender) : ?>
         <div>
             <dt><?php echo KunenaIcons::user(); ?> <?php echo Text::_('COM_KUNENA_MYPROFILE_GENDER'); ?></dt>
             <dd><?php echo $this->profile->getGender(); ?></dd>

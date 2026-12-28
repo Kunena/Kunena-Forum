@@ -104,7 +104,8 @@ class HtmlView extends BaseHtmlView
         $toolbar->addNew('template.addnew', 'COM_KUNENA_TEMPLATES_NEW_TEMPLATE');
         ToolbarHelper::custom('template.edit', 'edit', 'edit', 'COM_KUNENA_EDIT');
         ToolbarHelper::custom('template.publish', 'star', 'star', 'COM_KUNENA_A_TEMPLATE_MANAGER_DEFAULT');
-        ToolbarHelper::custom('template.uninstall', 'remove', 'remove', 'COM_KUNENA_A_TEMPLATE_MANAGER_UNINSTALL');
+        // Asked first: the folder of the template is deleted, with the changes of the site in it.
+        ToolbarHelper::deleteList('COM_KUNENA_TOOLS_CONFIRM', 'template.uninstall', 'COM_KUNENA_A_TEMPLATE_MANAGER_UNINSTALL');
         ToolbarHelper::custom('template.chooseCss', 'edit', 'edit', 'COM_KUNENA_A_TEMPLATE_MANAGER_EDITCSS');
         ToolbarHelper::custom('template.chooseScss', 'edit', 'edit', 'COM_KUNENA_A_TEMPLATE_MANAGER_EDITSCSS');
 

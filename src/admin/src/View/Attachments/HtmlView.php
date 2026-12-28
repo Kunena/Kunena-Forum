@@ -69,11 +69,13 @@ class HtmlView extends BaseHtmlView
         // Set the title bar text
         ToolbarHelper::title(Text::_('COM_KUNENA') . ': ' . Text::_('COM_KUNENA_FILE_MANAGER'), 'folder-open');
 
-        $toolbar->standardButton(
+        // Asked first, as the other deletes of the backend: there is no trash for the files.
+        $toolbar->confirmButton(
             'delete',
             'COM_KUNENA_GEN_DELETE',
             'attachments.delete'
         )
+            ->message('JGLOBAL_CONFIRM_DELETE')
             ->listCheck(true);
 
         $canDo = ContentHelper::getActions('com_kunena');

@@ -252,7 +252,11 @@ class HtmlView extends BaseHtmlView
         ToolbarHelper::spacer();
         ToolbarHelper::save('template.save');
         ToolbarHelper::spacer();
-        ToolbarHelper::custom('template.restore', 'checkin.png', 'checkin_f2.png', 'COM_KUNENA_TRASH_RESTORE_TEMPLATE_SETTINGS', false);
+        // Asked first: every setting of the template goes back to its default at once, it does not only undo what was typed.
+        $this->getDocument()->getToolbar()->confirmButton('checkin', 'COM_KUNENA_TRASH_RESTORE_TEMPLATE_SETTINGS', 'template.restore')
+            ->message('COM_KUNENA_TOOLS_CONFIRM')
+            ->icon('icon-checkin')
+            ->listCheck(false);
         ToolbarHelper::spacer();
         ToolbarHelper::cancel();
         ToolbarHelper::spacer();

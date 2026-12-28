@@ -101,6 +101,11 @@ websites of a profile are managed in the backend (*Components, Kunena Forum, Soc
   `onKunenaReportMessage`.
 - `onContentPrepare` of the content plugins of Joomla still runs on the messages. An administrator can now limit it to chosen
   content plugins (see [content plugins](../8.0/features/content-plugins.md)).
+- The option **Robots** of a menu item of the forum counts for the topics too: they were always "index, follow". Check it before the
+  update: with *noindex* the search engines drop the topics.
+- **Run plugins on** *Bodies* and *Section headers* (plugin *System - Kunena Forum*) works now: the choice did nothing before. Check it
+  before the update: with *Bodies*, the content plugins run on every post of the members, who can then use their tags, such as
+  `{loadmoduleid 12}`. Choose the content plugins which you want there.
 - [plugin-events.md](plugin-events.md) describes every event, with its arguments.
 
 ## Plugins which are add-ons now

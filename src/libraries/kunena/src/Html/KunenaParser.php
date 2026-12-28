@@ -311,7 +311,11 @@ abstract class KunenaParser
     {
         $params = self::contentPluginParams();
 
-        return (int) $params->get('jcontentevents', false) && \in_array($target, (array) $params->get('jcontentevent_target', []), true);
+        // "Bodies" is the posts, and the header of a section belongs to the ones of the categories too (as it did before it had its own
+        // target): the choices "body" and "section_headerdesc" did nothing.
+        $targets = array_merge([$target], ['message' => ['body'], 'section_headerdesc' => ['category_headerdesc']][$target] ?? []);
+
+        return (int) $params->get('jcontentevents', false) && array_intersect($targets, (array) $params->get('jcontentevent_target', [])) !== [];
     }
 
     /**

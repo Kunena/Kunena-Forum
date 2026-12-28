@@ -1691,7 +1691,7 @@ class KunenaCategory extends KunenaDatabaseObject
             case 'topictemplate':
                 return KunenaParser::parseBBCode((string) $this->$field, '', '', '', 'category_topictemplate');
             case 'headerdesc':
-                return KunenaParser::parseBBCode((string) $this->$field, '', '', '', 'category_headerdesc');
+                return KunenaParser::parseBBCode((string) $this->$field, '', '', '', $this->isSection() ? 'section_headerdesc' : 'category_headerdesc');
         }
 
         return '';

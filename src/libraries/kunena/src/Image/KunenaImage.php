@@ -314,6 +314,11 @@ class KunenaImage extends Image
         // Prepare the dimensions for the resize operation.
         $dimensions = $this->prepareDimensions($width, $height, $scaleMethod);
 
+        // The short side of a very wide or very tall picture is rounded to 0, which GD refuses with an error: one member with such an avatar
+        // took the index and every list which showed it from all visitors.
+        $dimensions->width  = max(1, (int) $dimensions->width);
+        $dimensions->height = max(1, (int) $dimensions->height);
+
         // Instantiate offset.
         $offset    = new stdClass();
         $offset->x = $offset->y = 0;

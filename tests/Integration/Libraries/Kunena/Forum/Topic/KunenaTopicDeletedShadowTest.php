@@ -309,4 +309,39 @@ class KunenaTopicDeletedShadowTest extends IntegrationTestCase implements DBTest
             $this->assertSame(['done' => 0, 'failed' => 0], KunenaTopicManager::apply([self::TARGET], $action), $action);
         }
     }
+    private function hold(int $id): int
+    {
+        return (int) $this->fetchAll('SELECT hold FROM #__kunena_topics WHERE id = ' . $id)[0]['hold'];
+    }
+
+    /**
+     * The old category showed the title and the text of a topic which was deleted after its move.
+     */
+    public function testTheShadowGoesAndComesBackWithItsTopic(): void
+    {
+        $this->topic(10, 0, self::TARGET, 2, self::OTHER_CATEGORY);
+        $this->topic(11, 0, self::TARGET, 2, self::OTHER_CATEGORY);
+        // One which a moderator deletes on its own.
+        $this->assertTrue(KunenaTopicHelper::get(11)->publish(KunenaForum::TOPIC_DELETED));
+
+        $this->assertTrue(KunenaTopicHelper::get(self::TARGET)->publish(KunenaForum::TOPIC_DELETED));
+        $this->assertSame(3, $this->hold(10));
+
+        $this->assertTrue(KunenaTopicHelper::get(self::TARGET)->publish(KunenaForum::PUBLISHED));
+        $this->assertSame(0, $this->hold(10));
+        $this->assertSame(2, $this->hold(11));
+
+        $this->assertSame(1, KunenaTopicHelper::trash([self::TARGET]));
+        $this->assertSame(3, $this->hold(10));
+    }
+
+    public function testTheShadowOfATopicWhichIsApprovedIsShown(): void
+    {
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_topics SET hold = 1')->execute();
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_messages SET hold = 1')->execute();
+        $this->topic(10, 1, self::TARGET, 2, self::OTHER_CATEGORY);
+
+        $this->assertTrue(KunenaTopicHelper::get(self::TARGET)->publish(KunenaForum::PUBLISHED));
+        $this->assertSame(0, $this->hold(10));
+    }
 }

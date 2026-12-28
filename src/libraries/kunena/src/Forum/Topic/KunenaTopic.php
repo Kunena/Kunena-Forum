@@ -2631,6 +2631,11 @@ class KunenaTopic extends KunenaDatabaseObject
             $value = 0;
         }
 
+        // A shadow which is deleted on its own, not with its topic: it does not come back with the restore of the topic.
+        if ($this->moved_id && (int) $value === KunenaForum::TOPIC_DELETED) {
+            $value = KunenaForum::DELETED;
+        }
+
         $date  = new Date();
         $value = (int) $value;
 
@@ -2894,8 +2899,14 @@ class KunenaTopic extends KunenaDatabaseObject
             $topicDelta = $postDelta = 0;
         }
 
+        $holdBefore = (int) $this->_hold;
+
         if (!parent::save()) {
             return false;
+        }
+
+        if (!$this->moved_id) {
+            $this->updateShadows($holdBefore, (int) $this->hold);
         }
 
         // The saved state is the one a next save compares with: a second save in the same request does not count the change again.
@@ -2917,6 +2928,35 @@ class KunenaTopic extends KunenaDatabaseObject
         }
 
         return true;
+    }
+
+    /**
+     * The shadows which a move left follow the state of the topic: the old category kept the title and the text of a topic which was
+     * deleted, and the shadow of a topic which was moved before its approval stayed hidden. Not the shadows which were deleted on their own.
+     *
+     * @param   int  $before  The state of the topic before.
+     * @param   int  $after   Its state now.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    private function updateShadows(int $before, int $after): void
+    {
+        $before = $before >= KunenaForum::DELETED ? KunenaForum::TOPIC_DELETED : $before;
+        $after  = $after >= KunenaForum::DELETED ? KunenaForum::TOPIC_DELETED : $after;
+
+        if ($before === $after) {
+            return;
+        }
+
+        $this->_db->setQuery(
+            $this->_db->createQuery()
+                ->update($this->_db->quoteName('#__kunena_topics'))
+                ->set($this->_db->quoteName('hold') . ' = ' . $after)
+                ->where($this->_db->quoteName('moved_id') . ' = ' . (int) $this->id)
+                ->where($this->_db->quoteName('hold') . ' = ' . $before)
+        )->execute();
     }
 
     /**

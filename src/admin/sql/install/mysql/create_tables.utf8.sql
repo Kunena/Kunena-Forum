@@ -173,7 +173,8 @@ CREATE TABLE IF NOT EXISTS `#__kunena_topics`
     KEY `last_post_userid` (last_post_userid),
     KEY `first_post_time` (first_post_time),
     KEY `last_post_time` (last_post_time),
-    KEY `last_post_id` (last_post_id)
+    KEY `last_post_id` (last_post_id),
+    KEY `moved_id` (moved_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8mb4

@@ -893,6 +893,8 @@
                  was made kept the short column, and such a file was refused. First the values without a type, then the column -->
             <query mode="silenterror">UPDATE `#__kunena_attachments` SET `filetype` = '' WHERE `filetype` IS NULL</query>
             <query mode="silenterror">ALTER TABLE `#__kunena_attachments` MODIFY `filetype` varchar(100) NOT NULL</query>
+            <!-- The links of a moved topic, which follow its state: every deletion of a topic read the whole table for them -->
+            <query mode="silenterror">ALTER TABLE `#__kunena_topics` ADD INDEX `moved_id` (`moved_id`)</query>
             <!-- The posts in Smart Search: the address is the key of an entry, and it was the one of the page with the post (.../12-topic#345)
                  before 8.0. An entry of before was found no more: a post which was edited was there twice, and one which was deleted stayed,
                  with its text, for everybody. The entries get the key of 8.0; of two for one post the older one is hidden, with a key of no

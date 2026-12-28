@@ -1284,6 +1284,15 @@ abstract class KunenaTopicHelper
 
         $count = $db->getAffectedRows();
 
+        // Their shadows in other categories go with them.
+        $db->setQuery(
+            $db->createQuery()
+                ->update($db->quoteName('#__kunena_topics'))
+                ->set($db->quoteName('hold') . ' = ' . KunenaForum::TOPIC_DELETED)
+                ->where($db->quoteName('moved_id') . ' IN (' . $idlist . ')')
+                ->where($db->quoteName('hold') . ' < ' . KunenaForum::DELETED)
+        )->execute();
+
         array_map(KunenaTopicRedirect::add(...), $goneUrls);
 
         return $count;

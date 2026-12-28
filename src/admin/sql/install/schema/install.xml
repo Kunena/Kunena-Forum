@@ -438,6 +438,8 @@
              columns="last_post_time"/>
         <key name="last_post_id"
              columns="last_post_id"/>
+        <key name="moved_id"
+             columns="moved_id"/>
     </table>
     <table name="kunena_messages">
         <field primary_key="yes"

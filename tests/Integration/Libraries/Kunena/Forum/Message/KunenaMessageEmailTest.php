@@ -170,6 +170,7 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
             'threadsPerPage'        => 20,
             'ratingEnabled'         => 0,
             'readOnly'              => 0,
+            'boardOffline'          => 0,
             'askEmail'              => 1,
             'floodProtection'       => 0,
             'attachmentLimit'       => 0,

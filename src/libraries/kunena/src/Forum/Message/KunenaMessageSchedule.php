@@ -114,8 +114,9 @@ abstract class KunenaMessageSchedule
     public static function publishDue(int $now, int $limit = 50): array
     {
         // Not in read-only mode (a maintenance): nobody may reply then, so each due reply was taken for the run and its schedule
-        // cleared, and it stayed unapproved for good. The replies wait for the end of the read-only mode.
-        if (KunenaConfig::getInstance()->readOnly) {
+        // cleared, and it stayed unapproved for good. The replies wait for the end of the read-only mode. Nor while the forum is offline: the
+        // inbox is off then, so nobody got a notification of the reply, also not later, and the e-mails led to a closed forum.
+        if (KunenaConfig::getInstance()->readOnly || KunenaConfig::getInstance()->boardOffline) {
             return ['published' => 0, 'skipped' => 0];
         }
 

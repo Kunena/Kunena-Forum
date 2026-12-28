@@ -128,6 +128,7 @@ class KunenaMessageScheduleTest extends IntegrationTestCase implements DBTestInt
             'threadsPerPage'        => 20,
             'ratingEnabled'         => 0,
             'readOnly'              => 0,
+            'boardOffline'          => 0,
             'askEmail'              => 1,
             'floodProtection'       => 0,
             'attachmentLimit'       => 0,
@@ -412,6 +413,21 @@ class KunenaMessageScheduleTest extends IntegrationTestCase implements DBTestInt
         $values   = $property->getValue($config);
         $values['readOnly'] = 1;
         $property->setValue($config, $values);
+
+        $this->assertSame(['published' => 0, 'skipped' => 0], KunenaMessageSchedule::publishDue(self::NOW));
+        $this->assertEquals($this->unpublished(self::NOW - 60, 0), $this->state());
+    }
+
+    /**
+     * While the forum is offline the inbox is off: a reply which was published then notified nobody, also not after it. It waits.
+     */
+    public function testWhileTheForumIsOfflineTheScheduleStays(): void
+    {
+        $this->seed(self::NOW - 60);
+
+        $config   = KunenaConfig::getInstance();
+        $property = new ReflectionProperty(KunenaConfig::class, 'config');
+        $property->setValue($config, ['boardOffline' => 1] + $property->getValue($config));
 
         $this->assertSame(['published' => 0, 'skipped' => 0], KunenaMessageSchedule::publishDue(self::NOW));
         $this->assertEquals($this->unpublished(self::NOW - 60, 0), $this->state());

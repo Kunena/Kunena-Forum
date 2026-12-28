@@ -147,7 +147,7 @@ if (!$config->plainEmail) :
 
         </style>
 
-        <title><?php echo htmlspecialchars((string) $msg1, ENT_QUOTES, 'UTF-8'); ?></title>
+        <title><?php echo htmlspecialchars($msg1, ENT_QUOTES, 'UTF-8'); ?></title>
 
     </head>
 
@@ -184,7 +184,7 @@ if (!$config->plainEmail) :
                     <tr>
                         <td align="center" valign="top" style="border-collapse: collapse; border-spacing: 0; margin: 0; width: 87.5%; font-size: 16px; font-weight: bold; line-height: 130%;
             padding: 25px 6.25% 0;color: #999999;font-family: sans-serif;" class="header">
-                            <?php echo htmlspecialchars((string) $msg1, ENT_QUOTES, 'UTF-8'); ?>
+                            <?php echo htmlspecialchars($msg1, ENT_QUOTES, 'UTF-8'); ?>
                         </td>
                     </tr>
 

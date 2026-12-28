@@ -254,7 +254,7 @@ abstract class KunenaParser
     public static function plainBBCode(string $txt, $len = 0, $target = 'message')
     {
         // Not !$txt: "0" is a text too.
-        if ((string) $txt === '') {
+        if ($txt === '') {
             return false;
         }
 
@@ -623,7 +623,7 @@ abstract class KunenaParser
     public static function stripBBCode(string $txt, $len = 0, $html = true, $target = 'message')
     {
         // Not !$txt: "0" is a text too.
-        if ((string) $txt === '') {
+        if ($txt === '') {
             return false;
         }
 

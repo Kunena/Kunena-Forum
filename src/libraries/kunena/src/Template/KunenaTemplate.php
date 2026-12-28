@@ -1746,7 +1746,7 @@ HTML;
             }
             $iconurl = $this->getTopicIconPath("{$categoryIconset}/{$icon->src}", true);
 
-            return '<img loading=lazy src="' . htmlspecialchars((string) $iconurl, ENT_QUOTES, 'UTF-8') . '" alt="Topic-icon" />';
+            return '<img loading=lazy src="' . htmlspecialchars($iconurl, ENT_QUOTES, 'UTF-8') . '" alt="Topic-icon" />';
         }
         $xmlfile = JPATH_ROOT . '/media/kunena/topic_icons/' . $categoryIconset . '/systemicons.xml';
 

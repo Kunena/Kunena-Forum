@@ -475,6 +475,6 @@ class KunenaUserCleanup
             // The rest of the profile is still emptied.
         }
 
-        return (bool) $user->save();
+        return $user->save();
     }
 }

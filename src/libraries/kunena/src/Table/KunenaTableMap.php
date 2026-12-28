@@ -157,7 +157,7 @@ class KunenaTableMap
     public function add(int $id): self
     {
         if (!\in_array($id, $this->{$this->_tbl_mapped})) {
-            array_push($this->{$this->_tbl_mapped}, (int) $id);
+            array_push($this->{$this->_tbl_mapped}, $id);
         }
 
         return $this;
@@ -492,7 +492,7 @@ class KunenaTableMap
      */
     protected function remove(int $id): self
     {
-        $key = array_search((int) $id, $this->{$this->_tbl_mapped});
+        $key = array_search($id, $this->{$this->_tbl_mapped});
 
         if ($key !== false) {
             unset($this->{$this->_tbl_mapped}[$key]);
@@ -580,7 +580,7 @@ class KunenaTableMap
      */
     public function setKey(int $id): self
     {
-        $this->{$this->_tbl_key} = (int) $id;
+        $this->{$this->_tbl_key} = $id;
 
         return $this;
     }

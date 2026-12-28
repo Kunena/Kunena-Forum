@@ -1539,7 +1539,7 @@ class KunenaAttachment extends KunenaDatabaseObject
                 }
 
                 // A picture whose pixels do not fit in the memory of PHP is no attachment (decoded, it ended the request).
-                if (!KunenaImage::canDecode((int) $imageInfo->width, (int) $imageInfo->height, (string) $stored)) {
+                if (!KunenaImage::canDecode((int) $imageInfo->width, (int) $imageInfo->height, $stored)) {
                     @unlink($stored);
 
                     return false;
@@ -1551,7 +1551,7 @@ class KunenaAttachment extends KunenaDatabaseObject
                 $maxHeight = (int) $config->imageHeight > 0 ? (int) $config->imageHeight : (int) $imageInfo->height;
 
                 // An animated picture which is not too large in bytes stays as it is: made smaller it was a still one.
-                $tooLarge = ($imageInfo->width > $maxWidth || $imageInfo->height > $maxHeight) && !KunenaImage::isAnimated((string) $stored);
+                $tooLarge = ($imageInfo->width > $maxWidth || $imageInfo->height > $maxHeight) && !KunenaImage::isAnimated($stored);
 
                 if ($file->size / 1024 > (float) $config->imageSize || $tooLarge) {
                     // Calculate quality for both JPG and PNG.

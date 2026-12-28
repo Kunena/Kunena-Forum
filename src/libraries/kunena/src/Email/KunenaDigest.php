@@ -553,7 +553,7 @@ abstract class KunenaDigest
                 foreach ($list as $message) {
                     // The text of the post only with "Include post contents" (mailFull), as the e-mails of the subscriptions: the
                     // digest had a part of it with the option off. It is plain text: strip_tags() cut it at a "<" of the member.
-                    $excerpt = $config->mailFull ? (string) mb_substr(trim(preg_replace('/\s+/', ' ', (string) KunenaParser::stripBBCode((string) $message->message, 0, false))), 0, 200, 'UTF-8') : '';
+                    $excerpt = $config->mailFull ? mb_substr(trim(preg_replace('/\s+/', ' ', (string) KunenaParser::stripBBCode((string) $message->message, 0, false))), 0, 200, 'UTF-8') : '';
 
                     $items[] = self::postItem(
                         (string) $message->getAuthor()->getName('', false),

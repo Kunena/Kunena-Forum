@@ -612,7 +612,7 @@ final class Kunena extends Adapter implements SubscriberInterface
             KunenaError::displayDatabaseError($e);
         }
 
-        return (int) $return;
+        return $return;
     }
 
     /**
@@ -914,7 +914,7 @@ final class Kunena extends Adapter implements SubscriberInterface
         // The teaser too: the replies of a category which hides them from the guests have a level without the guests.
         return [
             'accesstype'    => (string) $table->accesstype,
-            'access'        => (int) $table->access,
+            'access'        => $table->access,
             'pubAccess'     => (int) $table->pubAccess,
             'pubRecurse'    => (int) $table->pubRecurse,
             'adminAccess'   => (int) $table->adminAccess,

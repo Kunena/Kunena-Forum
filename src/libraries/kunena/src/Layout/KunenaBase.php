@@ -224,7 +224,7 @@ class KunenaBase extends KunenaLayoutBase
     public function __toString(): string
     {
         try {
-            return (string) $this->render();
+            return $this->render();
         } catch (Exception $e) {
             return $this->renderException($e);
         } catch (Throwable $t) {

@@ -771,8 +771,8 @@ class UserController extends KunenaController
             // The maximum length of the template (the form only stops typing, a request can send more).
             $maxPersonalText = (int) KunenaFactory::getTemplate()->params->get('maxPersonalText', 50);
 
-            if ($maxPersonalText > 0 && mb_strlen((string) $user->personalText) > $maxPersonalText) {
-                $user->personalText = mb_substr((string) $user->personalText, 0, $maxPersonalText);
+            if ($maxPersonalText > 0 && mb_strlen($user->personalText) > $maxPersonalText) {
+                $user->personalText = mb_substr($user->personalText, 0, $maxPersonalText);
             }
         }
 
@@ -1498,7 +1498,7 @@ class UserController extends KunenaController
             $values = KunenaMailTemplate::banValues(
                 (string) $this->app->get('sitename'),
                 (string) $this->config->boardTitle,
-                (string) $user->getName('', false),
+                $user->getName('', false),
                 (string) $mailBody,
                 rtrim(KunenaRoute::siteHost(), '/') . KunenaRoute::_('index.php?option=com_kunena&view=home', false)
             );
@@ -1865,7 +1865,7 @@ class UserController extends KunenaController
                         throw new RuntimeException(Text::_('COM_KUNENA_UPLOAD_ERROR_AVATAR_NOT_IMAGE'), 400);
                     }
 
-                    if (!KunenaImage::canDecode((int) $info[0], (int) $info[1], (string) $uploadFile)) {
+                    if (!KunenaImage::canDecode((int) $info[0], (int) $info[1], $uploadFile)) {
                         File::delete($uploadFile);
 
                         throw new RuntimeException(Text::_('COM_KUNENA_UPLOAD_ERROR_IMAGE_TOO_MANY_PIXELS'), 400);

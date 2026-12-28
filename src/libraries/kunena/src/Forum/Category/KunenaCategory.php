@@ -2669,7 +2669,7 @@ class KunenaCategory extends KunenaDatabaseObject
             KunenaError::displayDatabaseError($e);
         }
 
-        return (bool) $saved;
+        return $saved;
     }
 
     /**
@@ -2872,8 +2872,8 @@ class KunenaCategory extends KunenaDatabaseObject
 
         if ($topicdelta || $postdelta) {
             // Update topic and post count
-            $this->numTopics += (int) $topicdelta;
-            $this->numPosts += (int) $postdelta;
+            $this->numTopics += $topicdelta;
+            $this->numPosts += $postdelta;
             $update          = true;
         }
 

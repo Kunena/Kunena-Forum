@@ -87,7 +87,7 @@ class MissingPageErrorTest extends UnitTestCase
     {
         // The request is cleaned before the name is built, so the debug message has no markup.
         $this->assertStringContainsString(
-            "preg_replace('/[^a-z0-9_]+/i', ' ', (string) \$path)",
+            "preg_replace('/[^a-z0-9_]+/i', ' ', \$path)",
             Files::read('src/libraries/kunena/src/Request/KunenaRequest.php')
         );
     }

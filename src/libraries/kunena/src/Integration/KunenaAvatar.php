@@ -161,7 +161,7 @@ class KunenaAvatar
 
         // The address as an attribute, as srcset(): the address of an integration (Community Builder, JomSocial, EasySocial) went
         // into src="" as it came.
-        $src = htmlspecialchars((string) $avatar, ENT_QUOTES, 'UTF-8');
+        $src = htmlspecialchars($avatar, ENT_QUOTES, 'UTF-8');
 
         if ($topicicontype == 'svg') {
             $link = '<span' . $class . ' data-bs-toggle="tooltip" title="' . Text::sprintf('COM_KUNENA_LIB_AVATAR_TITLE', $user->getName()) . '">
@@ -342,7 +342,7 @@ class KunenaAvatar
         }
 
         // The name as text, which is escaped here: getName() escapes it already, and "Tom & Jerry" was "Tom &amp; Jerry".
-        $title = htmlspecialchars(Text::sprintf('COM_KUNENA_LIB_AVATAR_TITLE', (string) $user->getName('', false)), ENT_QUOTES, 'UTF-8');
+        $title = htmlspecialchars(Text::sprintf('COM_KUNENA_LIB_AVATAR_TITLE', $user->getName('', false)), ENT_QUOTES, 'UTF-8');
         $style = '--kavatar-hue:' . ($hue ?? 0) . ';width:' . $size->x . 'px;height:' . $size->y . 'px';
 
         return '<span class="' . htmlspecialchars($classes, ENT_QUOTES, 'UTF-8') . '" style="' . $style . '" data-bs-toggle="tooltip" title="' . $title

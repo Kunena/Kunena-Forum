@@ -78,7 +78,7 @@ class KunenaBBCodeSiteLinkTest extends UnitTestCase
 
         foreach (['' => 'at the root', '/foldername' => 'in a subfolder'] as $base => $where) {
             foreach (self::sameForEveryBase() as $name => [$url, $expected, $route]) {
-                $cases[$name . ' ' . $where] = [$url, (string) $base, $expected, $route];
+                $cases[$name . ' ' . $where] = [$url, $base, $expected, $route];
             }
         }
 

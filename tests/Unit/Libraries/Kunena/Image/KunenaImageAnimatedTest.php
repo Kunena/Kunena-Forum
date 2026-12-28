@@ -69,7 +69,7 @@ class KunenaImageAnimatedTest extends UnitTestCase
 
     public function testTheUploadsLeaveItAsItIs(): void
     {
-        $this->assertStringContainsString('!KunenaImage::isAnimated((string) $uploadFile)', Files::read('src/site/src/Controllers/Topic/TopicAttachmentsTrait.php'));
-        $this->assertStringContainsString('!KunenaImage::isAnimated((string) $stored)', Files::read('src/libraries/kunena/src/Attachment/KunenaAttachment.php'));
+        $this->assertStringContainsString('!KunenaImage::isAnimated($uploadFile)', Files::read('src/site/src/Controllers/Topic/TopicAttachmentsTrait.php'));
+        $this->assertStringContainsString('!KunenaImage::isAnimated($stored)', Files::read('src/libraries/kunena/src/Attachment/KunenaAttachment.php'));
     }
 }

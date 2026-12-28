@@ -160,7 +160,7 @@ class KunenaTopicUser
     public function bind(array $data, array $ignore = []): void
     {
         $data = array_diff_key($data, array_flip($ignore));
-        foreach ((array) $data as $property => $value) {
+        foreach ($data as $property => $value) {
             $this->{$property} = $value;
         }
     }

@@ -1390,7 +1390,7 @@ class KunenaTopic extends KunenaDatabaseObject
      */
     public function getReplies($hold = null): int
     {
-        return (int) max($this->getTotal($hold) - 1, 0);
+        return max($this->getTotal($hold) - 1, 0);
     }
 
     /**
@@ -1499,7 +1499,7 @@ class KunenaTopic extends KunenaDatabaseObject
     public function getTotal($hold = null): int
     {
         if ($this->moved_id || !KunenaUserHelper::getMyself()->isModerator($this->getCategory())) {
-            return (int) max($this->posts, 0);
+            return max($this->posts, 0);
         }
 
         return KunenaMessageHelper::getLocation($this->last_post_id, 'both', $hold) + 1;
@@ -2098,7 +2098,7 @@ class KunenaTopic extends KunenaDatabaseObject
             // topic with a poll were refused too.
             $movesFirstPost = !$ids || ($ids instanceof Date
                 ? $this->first_post_time >= $ids->toUnix()
-                : \in_array((int) $this->first_post_id, array_map(intval(...), explode(',', (string) $ids)), true));
+                : \in_array((int) $this->first_post_id, array_map(intval(...), explode(',', $ids)), true));
 
             // The posts which started the target and wait for approval again: only they stay its start (see repairParents()).
             $starts = $this->_db->setQuery(
@@ -2617,7 +2617,7 @@ class KunenaTopic extends KunenaDatabaseObject
             $message->message = KunenaMessageQuotes::block(
                 (int) $this->first_post_id,
                 (int) $this->first_post_userid,
-                (string) $author->getName($this->first_post_guest_name, false),
+                $author->getName($this->first_post_guest_name, false),
                 (string) $this->first_post_message,
                 !$message->userid
             );
@@ -3078,7 +3078,7 @@ class KunenaTopic extends KunenaDatabaseObject
     public function subscribe(int $value, $user = null): bool
     {
         $usertopic             = $this->getUserTopic($user);
-        $usertopic->subscribed = (int) $value;
+        $usertopic->subscribed = $value;
 
         try {
             $saved = $usertopic->save();

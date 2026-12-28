@@ -88,7 +88,7 @@ abstract class KunenaStructuredData
 
         $data['author'] = self::person($topic->getFirstPostAuthor());
 
-        $replies    = (int) $topic->getReplies();
+        $replies    = $topic->getReplies();
         $statistics = [self::counter('CommentAction', $replies)];
 
         if ((int) $topic->hits > 0) {
@@ -163,7 +163,7 @@ abstract class KunenaStructuredData
 
         $comment = [
             '@type'         => 'Comment',
-            'url'           => self::absoluteUrl((string) $message->getPermaUrl(null, false)),
+            'url'           => self::absoluteUrl($message->getPermaUrl(null, false)),
             'datePublished' => $message->getTime()->toISO8601(),
             'author'        => self::person($message->getAuthor()),
             'text'          => $text,

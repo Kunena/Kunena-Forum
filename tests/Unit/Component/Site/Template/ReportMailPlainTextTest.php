@@ -162,7 +162,7 @@ class ReportMailPlainTextTest extends UnitTestCase
         preg_match_all('~Content-Type: (text/\w+)[^\n]*\n(?:[\w-]+:[^\n]*\n)*\r?\n(.*?)(?=\r?\n--|\z)~s', $mail, $found, PREG_SET_ORDER);
 
         foreach ($found as [$all, $type, $text]) {
-            $parts[$type] = str_contains($all, 'base64') ? (string) base64_decode($text) : quoted_printable_decode($text);
+            $parts[$type] = str_contains($all, 'base64') ? base64_decode($text) : quoted_printable_decode($text);
         }
 
         return $parts;

@@ -209,7 +209,7 @@ $tile = function (array $item): void {
     <section class="kd-stats" aria-label="<?php echo $this->escape(Text::_('COM_KUNENA_CPANEL_SECTION_OVERVIEW')); ?>">
         <div class="kd-stat">
             <span class="kd-stat__label"><?php echo Text::_('COM_KUNENA_CPANEL_LABEL_USERS'); ?></span>
-            <span class="kd-stat__value"><?php echo (int) KunenaUserHelper::getTotalCount(); ?></span>
+            <span class="kd-stat__value"><?php echo KunenaUserHelper::getTotalCount(); ?></span>
             <span class="kd-stat__hint"><?php echo Text::_('COM_KUNENA_CPANEL_LAST_REGISTERED'); ?> <?php echo $this->lastUserRegisteredDate; ?></span>
         </div>
         <div class="kd-stat">

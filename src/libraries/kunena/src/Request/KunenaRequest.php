@@ -60,7 +60,7 @@ class KunenaRequest
     public static function factory(string $path, ?Input $input = null, $options = null)
     {
         // Normalize input.
-        $words = ucwords(strtolower(trim(preg_replace('/[^a-z0-9_]+/i', ' ', (string) $path))));
+        $words = ucwords(strtolower(trim(preg_replace('/[^a-z0-9_]+/i', ' ', $path))));
 
         if (!$words) {
             throw new InvalidArgumentException('No controller given.', 404);

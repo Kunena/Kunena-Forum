@@ -29,7 +29,7 @@ class FeedSpoilerTest extends UnitTestCase
         foreach (['Category/Feed/CategoryDisplay', 'Topics/Feed/TopicsDisplay'] as $file) {
             $source = Files::read("src/site/src/Controller/Application/$file.php");
 
-            $this->assertStringContainsString("KunenaParser::removeBlocks((string) \$description, ['spoiler', 'code']);", $source, $file);
+            $this->assertStringContainsString("KunenaParser::removeBlocks(\$description, ['spoiler', 'code']);", $source, $file);
             $this->assertStringNotContainsString('[spoiler\]', $source, $file);
         }
 

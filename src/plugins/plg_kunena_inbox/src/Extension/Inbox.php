@@ -225,7 +225,7 @@ class Inbox extends CMSPlugin implements SubscriberInterface, DatabaseAwareInter
                 return '';
             }
 
-            return $urls[$id] ??= (string) KunenaUserHelper::get($id)->getAvatarURL('thumb', 72);
+            return $urls[$id] ??= KunenaUserHelper::get($id)->getAvatarURL('thumb', 72);
         };
 
         foreach ($items as &$item) {

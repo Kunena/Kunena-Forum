@@ -76,7 +76,8 @@ $announcement = $this->announcement;
                 );
             } ?>
         </td>
-        <td class="center">
+        <?php // An announcement has no trash: one click on the cross deleted it for good. ?>
+        <td class="center" data-kunena-confirm="<?php echo $this->escape(Text::_('COM_KUNENA_ANNOUNCEMENT_DELETE_CONFIRM')); ?>">
             <?php if ($this->canDelete()) {
                 echo HTMLHelper::_(
                     'kunenagrid.task',

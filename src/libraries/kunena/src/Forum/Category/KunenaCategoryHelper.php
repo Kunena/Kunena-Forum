@@ -1262,6 +1262,8 @@ abstract class KunenaCategoryHelper
             // A whole condition, after an AND of the query: a text which starts with AND, glued after a condition, is no SQL to
             // PhpStorm.
             $categories   = 't.category_id IN (' . $categoryList . ')';
+            // The innermost query too: it read all topics of the forum for the count of one category.
+            $own          = 'category_id IN (' . $categoryList . ')';
 
             $subQuerySelect = "SELECT t.category_id AS id, COUNT( * ) AS numTopics, SUM( t.posts ) AS numPosts, t2.id as last_topic_id
 					FROM " . $db->quoteName('#__kunena_topics') . " AS t INNER JOIN (SELECT MAX(t.id) AS id, t.category_id, t.last_post_time
@@ -1270,6 +1272,7 @@ abstract class KunenaCategoryHelper
 											FROM  " . $db->quoteName('#__kunena_topics') . "
 											WHERE hold =0
 											AND moved_id =0
+											AND {$own}
 										GROUP BY category_id) AS temp
 										WHERE temp.last_post_time = t.last_post_time
 										AND t.hold = 0

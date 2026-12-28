@@ -570,7 +570,8 @@ abstract class KunenaMessageHelper
         }
 
         if (!empty($topicids)) {
-            KunenaTopicHelper::getTopics($topicids);
+            // Without a check: it kept the answer for the page (a category of another forum is refused), which a later question got too.
+            KunenaTopicHelper::getTopics($topicids, 'none');
         }
 
         $list = [];

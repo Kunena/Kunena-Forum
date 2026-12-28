@@ -19,6 +19,7 @@ use Joomla\CMS\Factory;
 use Joomla\Database\ParameterType;
 use Kunena\Forum\Libraries\Attachment\KunenaAttachmentHelper;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\User\KunenaBan;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
@@ -411,10 +412,43 @@ class KunenaUserCleanup
                 ->where($db->quoteName('hold') . $hold)
                 ->order($db->quoteName('time') . ' DESC, ' . $db->quoteName('id') . ' DESC');
 
-            $messages += KunenaMessageHelper::getMessages($db->setQuery($query)->loadColumn(), $right);
+            $messages += array_filter(
+                KunenaMessageHelper::getMessages($db->setQuery($query)->loadColumn(), 'none'),
+                static fn (KunenaMessage $message): bool => !self::refusalAnywhere($message, $right)
+            );
         }
 
         return $messages;
+    }
+
+    /**
+     * Why the user who is logged in has no right to a message, on whatever page he is: a category of another language, or of another forum of the site, is not
+     * there for the visitor of a page, so the posts of a spammer in it stayed, and the ban said that all of them were deleted.
+     *
+     * @param   KunenaMessage  $message  The message.
+     * @param   string         $right    The right.
+     *
+     * @return  Throwable|null  Null when he has the right.
+     *
+     * @since   Kunena 8.0
+     */
+    public static function refusalAnywhere(KunenaMessage $message, string $right): ?Throwable
+    {
+        $user = KunenaUserHelper::getMyself();
+
+        // The backend has no language or forum of a page.
+        if (!Factory::getApplication()->isClient('site')) {
+            return $message->tryAuthorise($right, $user, false) ?: null;
+        }
+
+        // The language and the forum of the page count for the current user only (KunenaCategory::authoriseRead()).
+        KunenaUserHelper::setMyself(KunenaUserHelper::get(0));
+
+        try {
+            return $message->tryAuthorise($right, $user, false) ?: null;
+        } finally {
+            KunenaUserHelper::setMyself($user);
+        }
     }
 
     /**

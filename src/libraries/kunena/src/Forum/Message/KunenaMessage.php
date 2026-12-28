@@ -1144,8 +1144,8 @@ class KunenaMessage extends KunenaDatabaseObject
     public function isAuthorised(string $action = 'read', ?KunenaUser $user = null)
     {
         if ($this->_config->readOnly) {
-            // Special case to ignore authorisation.
-            if ($action != 'read') {
+            // Special case to ignore authorisation. ('none' asks for no right: the posts of the trash and of a user were not found.)
+            if ($action != 'read' && $action != 'none') {
                 return false;
             }
         }

@@ -15,9 +15,17 @@ namespace Kunena\Tests\Integration\Component\Site\Controllers;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Component\ComponentRecord;
 use Joomla\Registry\Registry;
+use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
+use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
+use Kunena\Forum\Libraries\Exception\KunenaExceptionAuthorise;
+use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
+use Kunena\Forum\Libraries\Tools\KunenaUserCleanup;
 use Kunena\Forum\Site\Controllers\UserController;
+use Kunena\Forum\Libraries\User\KunenaUser;
+use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Forum\Libraries\User\KunenaUserSocials;
 use Kunena\Tests\Integration\Component\ControllerTestCase;
 use ReflectionProperty;
@@ -128,6 +136,34 @@ class UserControllerBanPostsTest extends ControllerTestCase
 
         $this->assertSame(KunenaForum::TOPIC_DELETED, $this->column('#__kunena_messages', 'hold')[2], json_encode($this->messages));
     }
+
+    /**
+     * A category of another language than the page, or of another forum of the site, is not there for the visitor of the page: its posts stayed, and the page said
+     * that all of them were deleted. (The language and the forum of a page are read once in a request: the category of the test asks whose page it is.)
+     */
+    public function testThePostsOfAnotherForumOrLanguageAreDeletedToo(): void
+    {
+        // The application, with the administrator as its user.
+        $this->runTask('ban', self::ADMIN, [], 'wrong', 'site');
+
+        // Refused to the current user, as KunenaCategory::authoriseRead() does for a category of another forum.
+        $category = new class ($this->fetchAll('SELECT * FROM #__kunena_categories WHERE id = ' . self::CATEGORY)[0]) extends KunenaCategory {
+            protected function authoriseRead(KunenaUser $user)
+            {
+                return (int) $user->userid === (int) KunenaUserHelper::getMyself()->userid ? new KunenaExceptionAuthorise('Of another forum', 404) : null;
+            }
+        };
+        $category->exists(true);
+        $this->replace(KunenaCategoryHelper::class, '_instances', [self::CATEGORY => $category] + (new ReflectionProperty(KunenaCategoryHelper::class, '_instances'))->getValue());
+        $this->replace(KunenaMessageHelper::class, '_instances', []);
+        $this->replace(KunenaTopicHelper::class, '_instances', []);
+        $this->assertFalse($category->isAuthorised('read'));
+
+        $this->assertEqualsCanonicalizing([1, 2], array_keys(KunenaUserCleanup::messages(self::SPAMMER)));
+        $this->assertNull(KunenaUserCleanup::refusalAnywhere(KunenaMessageHelper::get(1), 'permdelete'));
+        $this->assertSame(self::ADMIN, (int) KunenaUserHelper::getMyself()->userid);
+    }
+
     /**
      * Both boxes ticked: also the post which waits, the one which was in the trash already, and the one of a topic in another language than the page.
      */

@@ -13,6 +13,7 @@
 namespace Kunena\Tests\Integration\Component\Administrator\Controller;
 
 use Kunena\Forum\Administrator\Controller\UsersController;
+use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Tests\Integration\Component\ControllerTestCase;
 
 /**
@@ -503,5 +504,18 @@ class UsersControllerTasksTest extends ControllerTestCase
 
         $holds = $this->fetchAll('SELECT id FROM #__kunena_messages WHERE userid = ' . self::SPAMMER . ' AND hold < 2');
         $this->assertSame([], $holds);
+    }
+
+    /**
+     * In the read-only mode no post was found, and the page said that all of them were trashed.
+     */
+    public function testTheMessagesAreTrashedInTheReadOnlyModeToo(): void
+    {
+        $this->posts();
+        KunenaConfig::getInstance()->readOnly = 1;
+
+        $this->task('trashusermessages', ['cid' => [self::SPAMMER]]);
+
+        $this->assertSame([1 => 2, 2 => 0, 3 => 2, 4 => 0, 5 => 0], $this->holds());
     }
 }

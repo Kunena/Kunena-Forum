@@ -1750,8 +1750,8 @@ class KunenaTopic extends KunenaDatabaseObject
     public function isAuthorised($action = 'read', ?KunenaUser $user = null): bool
     {
         if (KunenaFactory::getConfig()->readOnly) {
-            // Special case to ignore authorisation.
-            if ($action != 'read') {
+            // Special case to ignore authorisation. ('none' asks for no right: the posts of the trash and of a user were not found.)
+            if ($action != 'read' && $action != 'none') {
                 return false;
             }
         }

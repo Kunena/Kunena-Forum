@@ -1219,10 +1219,10 @@ class UserController extends KunenaController
             foreach ($messages as $mes) {
                 // The right to it, as the button of a post and the list of posts ask: with "Allow moderators to permdelete" off a
                 // moderator deleted all the posts of a user for ever here.
-                try {
-                    $mes->tryAuthorise('permdelete');
-                } catch (Exception $e) {
-                    $refused = $e->getMessage();
+                $refusal = KunenaUserCleanup::refusalAnywhere($mes, 'permdelete');
+
+                if ($refusal !== null) {
+                    $refused = $refusal->getMessage();
 
                     continue;
                 }

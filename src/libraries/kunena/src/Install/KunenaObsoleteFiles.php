@@ -174,13 +174,7 @@ class KunenaObsoleteFiles
             return false;
         }
 
-        foreach (self::ROOTS as $root) {
-            if (str_starts_with($path, $root) && \strlen($path) > \strlen($root)) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any(self::ROOTS, fn (string $root): bool => str_starts_with($path, $root) && \strlen($path) > \strlen($root));
     }
 
     /**

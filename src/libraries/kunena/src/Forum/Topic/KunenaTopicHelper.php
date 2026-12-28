@@ -1175,13 +1175,7 @@ abstract class KunenaTopicHelper
             $query->where($ownTopicsWhere);
         }
 
-        foreach ((array) $db->setQuery($query)->loadColumn() as $candidate) {
-            if (mb_strtolower(trim((string) $candidate)) === $subject) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any((array) $db->setQuery($query)->loadColumn(), fn ($candidate): bool => mb_strtolower(trim((string) $candidate)) === $subject);
     }
 
     /**

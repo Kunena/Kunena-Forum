@@ -1403,7 +1403,8 @@ class UserController extends KunenaController
 
         $mayWarn = $warning && KunenaUserWarnings::mayWarn(
             !isset($this->config->warnings) || (bool) $this->config->warnings,
-            (bool) $this->me->isModerator(),
+            // Of the category of the message, as warn(): who moderates one category could not take back his own warning.
+            KunenaUserWarnings::isModeratorOf($warning, $this->me),
             (int) $this->me->userid,
             (int) $user->userid,
             $user->exists(),

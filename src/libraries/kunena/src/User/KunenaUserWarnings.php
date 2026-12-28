@@ -19,6 +19,7 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 
 /**
  * The warnings of the users: a moderator gives the author of a message a warning with points (1 to 5) and a reason. The points count
@@ -228,6 +229,27 @@ abstract class KunenaUserWarnings
             ->bind(':id', $id, ParameterType::INTEGER);
 
         return $db->setQuery($query)->loadObject() ?: null;
+    }
+
+    /**
+     * Is this moderator the one of the category of the warning (of its message)? A moderator of the whole forum is it of every warning.
+     *
+     * @param   object      $warning    The warning.
+     * @param   KunenaUser  $moderator  The moderator.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    public static function isModeratorOf(object $warning, KunenaUser $moderator): bool
+    {
+        if ($moderator->isModerator()) {
+            return true;
+        }
+
+        $message = KunenaMessageHelper::get((int) $warning->message_id);
+
+        return $message->exists() && $moderator->isModerator($message->getCategory());
     }
 
     /**

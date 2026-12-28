@@ -61,4 +61,28 @@ class UserControllerWarnTwiceTest extends ControllerTestCase
             $this->assertCount($warnings - 1, $this->fetchAll('SELECT id FROM #__kunena_users_banned'), 'Ten points ban the user.');
         }
     }
+    /**
+     * Who moderates one category warns there, and takes back the warnings of that category only: he could remove none.
+     */
+    public function testAModeratorOfOneCategoryTakesBackTheWarningsOfThatCategory(): void
+    {
+        $this->user(11);
+        $this->insertRow('#__kunena_user_categories', ['user_id' => 11, 'category_id' => self::CATEGORY, 'role' => 1, 'params' => '']);
+
+        foreach ([1 => self::CATEGORY, 2 => self::OTHER_CATEGORY] as $id => $category) {
+            $this->insertRow('#__kunena_topics', ['id' => $id, 'category_id' => $category, 'subject' => 'T', 'posts' => 1, 'first_post_id' => $id, 'first_post_time' => 1000, 'first_post_userid' => self::MEMBER, 'last_post_id' => $id, 'last_post_time' => 1000, 'last_post_userid' => self::MEMBER, 'language' => '*']);
+            $this->insertRow('#__kunena_messages', ['id' => $id, 'thread' => $id, 'catid' => $category, 'userid' => self::MEMBER, 'name' => 'N', 'subject' => 'T', 'time' => 1000, 'ip' => '']);
+            $this->insertRow('#__kunena_messages_text', ['mesid' => $id, 'message' => 'Text']);
+            $this->insertRow('#__kunena_warnings', ['id' => $id, 'user_id' => self::MEMBER, 'moderator_id' => 11, 'message_id' => $id, 'points' => 1, 'reason' => 'Rude', 'created_time' => 1000, 'expires_time' => 0]);
+        }
+
+        // A warning whose message is gone: for the moderators of the whole forum.
+        $this->insertRow('#__kunena_warnings', ['id' => 3, 'user_id' => self::MEMBER, 'moderator_id' => 11, 'message_id' => 99, 'points' => 1, 'reason' => 'Rude', 'created_time' => 1000, 'expires_time' => 0]);
+
+        foreach ([1, 2, 3] as $id) {
+            $this->runTask('unwarn', 11, ['id' => $id], 'post', 'site');
+        }
+
+        $this->assertEquals([['id' => 2], ['id' => 3]], $this->fetchAll('SELECT id FROM #__kunena_warnings ORDER BY id'));
+    }
 }

@@ -384,7 +384,7 @@ class UserItem extends KunenaLayout
             $profileUser = KunenaUserHelper::get((int) $this->profile->userid);
             $canWarn     = KunenaUserWarnings::mayWarn(
                 true,
-                $moderator,
+                $this->me->isModeratorAnywhere(),
                 (int) $this->me->userid,
                 (int) $profileUser->userid,
                 $profileUser->exists(),
@@ -394,12 +394,19 @@ class UserItem extends KunenaLayout
             );
             $warnings = ($myProfile || $canWarn) ? KunenaUserWarnings::getWarnings((int) $profileUser->userid) : [];
 
-            if ($canWarn || ($myProfile && $warnings)) {
+            $active   = KunenaUserWarnings::activePoints($warnings, time());
+
+            // Who moderates some categories: the warnings of these (he saw none, not even the ones he gave).
+            if (!$myProfile && !$moderator) {
+                $warnings = array_values(array_filter($warnings, fn (object $warning): bool => KunenaUserWarnings::isModeratorOf($warning, $this->me)));
+            }
+
+            if (($canWarn && $moderator) || $warnings) {
                 $tab               = new stdClass();
                 $tab->title        = Text::_('COM_KUNENA_WARNINGS');
                 $tab->content      = KunenaLayout::factory('User/Item/Warnings')->setProperties([
                     'warnings'  => $warnings,
-                    'active'    => KunenaUserWarnings::activePoints($warnings, time()),
+                    'active'    => $active,
                     'threshold' => (int) ($this->config->warningBanPoints ?? 10),
                     'canRemove' => $canWarn,
                 ]);

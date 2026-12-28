@@ -140,7 +140,12 @@ class KunenaTopicFinder extends KunenaFinder
         $ids = ArrayHelper::toInteger((array) $this->db->setQuery($query)->loadColumn());
         // The stored name only of a visitor: a topic of a member keeps the name of the day it was posted (his login when the forum
         // showed the usernames then, a name he has changed since), so that name still found his topics.
-        $or  = ['(' . $this->db->quoteName('a.first_post_userid') . ' = 0 AND ' . $this->db->quoteName('a.first_post_guest_name') . ' LIKE ' . $like . ')'];
+        // The account of a member can be deleted: then the page shows the stored name too.
+        $or  = [
+            '(' . $this->db->quoteName('a.first_post_guest_name') . ' LIKE ' . $like
+                . ' AND (' . $this->db->quoteName('a.first_post_userid') . ' = 0 OR NOT EXISTS (SELECT 1 FROM ' . $this->db->quoteName('#__users', 'du')
+                . ' WHERE ' . $this->db->quoteName('du.id') . ' = ' . $this->db->quoteName('a.first_post_userid') . ')))',
+        ];
 
         if ($ids) {
             $or[] = $this->db->quoteName('a.first_post_userid') . ' IN (' . implode(',', $ids) . ')';

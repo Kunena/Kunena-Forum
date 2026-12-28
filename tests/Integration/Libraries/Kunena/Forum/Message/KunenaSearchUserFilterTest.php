@@ -99,4 +99,21 @@ class KunenaSearchUserFilterTest extends IntegrationTestCase implements DBTestIn
     {
         return str_replace('#__', $this->getDBDriver()->getPrefix(), $table);
     }
+
+    /**
+     * The account was deleted, the page shows the stored name: none of the posts were found. Not when an account has that name now.
+     */
+    public function testTheAuthorWhoseAccountIsGoneIsFoundByTheStoredName(): void
+    {
+        foreach ([5 => 'John', 6 => 'Anna'] as $id => $name) {
+            $this->insertRow('#__kunena_messages', [
+                'id' => $id, 'parent' => 0, 'thread' => 1, 'catid' => 2, 'userid' => 99, 'name' => $name, 'subject' => 'Topic', 'time' => 1000,
+            ]);
+        }
+
+        $this->assertSame([5], $this->find('John', true));
+        $this->assertSame([5], $this->find('oh', false));
+        $this->assertSame([4], $this->find('Anna', true));
+        $this->assertSame([], $this->find('Old name', true));
+    }
 }

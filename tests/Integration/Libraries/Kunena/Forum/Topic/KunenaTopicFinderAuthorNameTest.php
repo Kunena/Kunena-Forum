@@ -114,6 +114,16 @@ class KunenaTopicFinderAuthorNameTest extends IntegrationTestCase implements DBT
     }
 
     /**
+     * The account of the starter was deleted: the forum shows the name which the topic keeps, and it finds the topic.
+     */
+    public function testTheTopicOfADeletedAccountIsFoundByItsName(): void
+    {
+        $this->insertRow('#__kunena_topics', ['id' => 22, 'category_id' => 2, 'subject' => 'By John', 'hold' => 0, 'first_post_userid' => 99, 'first_post_guest_name' => 'John Gone']);
+
+        $this->assertSame([22], $this->topics('John Gone'));
+    }
+
+    /**
      * The ids of the topics which the author filter keeps.
      */
     private function topics(string $author): array

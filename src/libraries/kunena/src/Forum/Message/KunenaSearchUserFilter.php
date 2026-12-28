@@ -60,7 +60,9 @@ abstract class KunenaSearchUserFilter
         }
 
         return '(m.userid IN (SELECT su.id FROM ' . $users . ' AS su WHERE ' . $accounts . ')'
-            . ' OR (m.userid = 0 AND m.name LIKE ' . $like
+            // The stored name of a guest, and of an account which was deleted: the page shows it, and the search found none of his posts.
+            // The name first: the account is looked up only for the posts which have it.
+            . ' OR (m.name LIKE ' . $like . ' AND (m.userid = 0 OR NOT EXISTS (SELECT 1 FROM ' . $users . ' AS du WHERE du.id = m.userid))'
             . ' AND NOT EXISTS (SELECT 1 FROM ' . $users . ' AS gu WHERE gu.name = m.name OR gu.username = m.name)))';
     }
 }

@@ -214,4 +214,27 @@ class UserControllerSaveAccountTest extends ControllerTestCase
             $this->assertSame($name, $display->typed['name']);
         }
     }
+
+    /**
+     * An account which was imported into the database has no row in the forum yet: the first save of its profile lost the socials.
+     */
+    public function testTheFirstSaveOfAnAccountWithoutAForumRowKeepsTheSocials(): void
+    {
+        $this->getDBDriver()->setQuery('DELETE FROM #__kunena_users WHERE userid = ' . self::MEMBER)->execute();
+        $request = ['userid' => self::MEMBER, 'socialfacebook' => 'member.of.facebook', 'location' => 'Here'];
+        $posted  = $_POST;
+        // The socials are read from the fields of PHP itself ($input->POST).
+        $_POST = $request;
+
+        try {
+            $this->runTask('save', self::ADMIN, $request, 'post', 'site');
+        } finally {
+            $_POST = $posted;
+        }
+
+        $rows = $this->fetchAll('SELECT * FROM #__kunena_users WHERE userid = ' . self::MEMBER);
+
+        $this->assertSame('Here', $rows[0]['location'] ?? null);
+        $this->assertStringContainsString('member.of.facebook', (string) json_encode($rows));
+    }
 }

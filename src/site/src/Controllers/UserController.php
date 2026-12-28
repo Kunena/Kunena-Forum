@@ -709,6 +709,12 @@ class UserController extends KunenaController
         // which puts the cookies in the request variables) the socials and the avatar of another user were changed.
         $user   = KunenaFactory::getUser((int) $this->user->id);
 
+        // An account without a row in the forum (imported into the database): the socials below are only updated in their row, and a picture of
+        // the gallery was refused.
+        if (!$user->exists()) {
+            $user->save();
+        }
+
         if ($this->config->signature) {
             // The browser sends a line break as two characters, the field counts one: a signature of the full length lost its last
             // characters. The stored one may have either.

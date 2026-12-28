@@ -1177,11 +1177,14 @@ class KunenaCategory extends KunenaDatabaseObject
         $categories += $this->getChannels();
         $categories += KunenaCategoryHelper::getChildren($this->id);
 
+        // On a multilingual site the topics which the lists show: "56 topics" stood over a list of the 41 in the language of the page.
+        $counts = KunenaCategoryHelper::getLanguageCounts();
+
         foreach ($categories as $category) {
             $category->buildInfo();
             $lastCategory  = $category->getLastCategory();
-            $this->_topics += $category->_topics ? $category->_topics : max($category->numTopics, 0);
-            $this->_posts += $category->_posts ? $category->_posts : max($category->numPosts, 0);
+            $this->_topics += $category->_topics ?: ($counts === null ? max($category->numTopics, 0) : $counts[$category->id]['topics'] ?? 0);
+            $this->_posts += $category->_posts ?: ($counts === null ? max($category->numPosts, 0) : $counts[$category->id]['posts'] ?? 0);
 
             // A child where the users see only their own topics, and the newest topic is of somebody else: it is not shown (getLastTopic()), and
             // this category had "No topics" in the place of its own last post.

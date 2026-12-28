@@ -439,7 +439,7 @@ Factory::getApplication()->getDocument()->addScript(Uri::root() . 'media/kunena/
         <?php if ($this->category->exists()) : ?>
             <form action="<?php echo KunenaRoute::_('index.php?option=com_kunena&view=category&catid=' . (int) $this->category->id); ?>" method="post"
                   class="mt-4 pt-3 border-top"
-                  data-kunena-confirm="<?php echo $this->escape(Text::sprintf('COM_KUNENA_CATEGORY_DELETE_CONFIRM', $this->category->name, (int) $this->category->getTopics(), (int) $this->category->getPosts())); ?>">
+                  data-kunena-confirm="<?php echo $this->escape(Text::sprintf('COM_KUNENA_CATEGORY_DELETE_CONFIRM', $this->category->name, (int) $this->category->numTopics, (int) $this->category->numPosts)); ?>">
                 <input type="hidden" name="task" value="delete"/>
                 <input type="hidden" name="catid" value="<?php echo \intval($this->category->id); ?>"/>
                 <?php echo HTMLHelper::_('form.token'); ?>

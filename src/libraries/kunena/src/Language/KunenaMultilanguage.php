@@ -124,6 +124,24 @@ abstract class KunenaMultilanguage
     }
 
     /**
+     * The language of the topics which the page lists: the one chosen in the filter of the list, else the one of the page.
+     *
+     * @return  string  "all": the topics of all languages.
+     *
+     * @since   Kunena 8.0
+     */
+    public static function getListed(): string
+    {
+        if (!self::isEnabled()) {
+            return 'all';
+        }
+
+        $choice = Factory::getApplication()->getInput()->getString('flang', '');
+
+        return $choice === 'all' || isset(self::getLanguages()[$choice]) ? $choice : self::getCurrent();
+    }
+
+    /**
      * Does a category or topic of the language show on the page: always on a single language site, else only when
      * it is for all languages or for the language of the page.
      *

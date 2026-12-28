@@ -16,14 +16,17 @@ namespace Kunena\Forum\Libraries\Forum\Category;
 \defined('_JEXEC') or die();
 
 use Exception;
+use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Helper\UserGroupsHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Language\Transliterate;
 use Joomla\Database\Exception\ExecutionFailureException;
+use Joomla\Database\ParameterType;
 use Joomla\String\StringHelper;
 use Kunena\Forum\Libraries\Access\KunenaAccess;
 use Kunena\Forum\Libraries\Cache\KunenaCacheHelper;
+use Kunena\Forum\Libraries\Cache\KunenaLayoutCache;
 use Kunena\Forum\Libraries\Error\KunenaError;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Category\User\KunenaCategoryUserHelper;
@@ -60,6 +63,84 @@ abstract class KunenaCategoryHelper
      * @since   Kunena 6.0
      */
     protected static mixed $allowed = null;
+
+    /**
+     * The numbers of the topics and posts of each category in the language of the page: null when all the languages count, false before
+     * they are read.
+     *
+     * @var     array|null|false
+     * @since   Kunena 8.0
+     */
+    protected static array|null|false $languageCounts = false;
+
+    /**
+     * The numbers of the topics and posts of each category which the lists of the page show, on a multilingual site.
+     *
+     * @return  array|null  By category: topics, posts. A category without such a topic is not in it. Null: the numbers of the categories count.
+     *
+     * @since   Kunena 8.0
+     */
+    public static function getLanguageCounts(): ?array
+    {
+        if (self::$languageCounts !== false) {
+            return self::$languageCounts;
+        }
+
+        $language = KunenaMultilanguage::getListed();
+
+        if ($language === 'all') {
+            return self::$languageCounts = null;
+        }
+
+        // All the topics of the forum are counted: the numbers are kept until a topic or a post is added or removed, which changes the totals
+        // of the categories (any save of the forum empties them too).
+        $totals = md5(json_encode(array_map(static fn ($category) => [(int) $category->numTopics, (int) $category->numPosts], (array) self::$_instances)));
+
+        try {
+            $cache = Factory::getContainer()->get(CacheControllerFactoryInterface::class)
+                ->createCacheController('output', ['defaultgroup' => KunenaLayoutCache::GROUP, 'caching' => true, 'lifetime' => 15]);
+            $kept  = $cache->get('counts.' . $language);
+
+            if (\is_array($kept) && ($kept['totals'] ?? '') === $totals) {
+                return self::$languageCounts = $kept['counts'];
+            }
+
+            self::$languageCounts = self::countOfLanguage($language);
+            $cache->store(['totals' => $totals, 'counts' => self::$languageCounts], 'counts.' . $language);
+        } catch (Exception $e) {
+            // The totals of all the languages.
+            KunenaError::warning($e->getMessage());
+            self::$languageCounts = null;
+        }
+
+        return self::$languageCounts;
+    }
+
+    /**
+     * Counts the topics and posts of each category in a language and for all languages.
+     *
+     * @param   string  $language  The language.
+     *
+     * @return  array  By category: topics, posts.
+     *
+     * @since   Kunena 8.0
+     */
+    public static function countOfLanguage(string $language): array
+    {
+        $db    = Factory::getContainer()->get('DatabaseDriver');
+        $query = $db->createQuery()
+            ->select([$db->quoteName('category_id'), 'COUNT(*) AS ' . $db->quoteName('topics'), 'SUM(' . $db->quoteName('posts') . ') AS ' . $db->quoteName('posts')])
+            ->from($db->quoteName('#__kunena_topics'))
+            ->where($db->quoteName('hold') . ' = 0')
+            ->where($db->quoteName('moved_id') . ' = 0')
+            ->whereIn($db->quoteName('language'), [KunenaMultilanguage::ALL, $language], ParameterType::STRING)
+            ->group($db->quoteName('category_id'));
+
+        return array_map(
+            static fn (array $row): array => ['topics' => (int) $row['topics'], 'posts' => (int) $row['posts']],
+            (array) $db->setQuery($query)->loadAssocList('category_id')
+        );
+    }
 
     /**
      * @param   array  $parents   parents

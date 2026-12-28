@@ -10,6 +10,8 @@ Active only when the Joomla **Language Filter** plugin is on and more than one c
 - Category names and descriptions can be **translated** per language (the *Translations* tab of the category form). The originals are
   never overwritten when the category is saved.
 - Categories and topics of other languages are hidden in the index, on the category page, in the lists of topics and in the search.
+- The numbers of topics and posts of a category count the topics which its list shows: those of the language of the page and those for
+  all languages. With all languages chosen in the filter they count all of them. The statistics of the forum always count everything.
 - The lists of topics get a **language filter** (the language of the page by default, or all languages).
 - An empty list of topics says that the topics in other languages are not shown, with a link which shows all languages.
 - The menu items of the default menu are made for every installed content language. On a site with one content language the

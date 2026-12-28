@@ -25,7 +25,9 @@ if (!empty($this->msglink)) {
         </div>
         <?php echo $this->content; ?>
         </blockquote>
-<?php } else { ?>
-<blockquote><p class="kmsgtext-quote"><?php echo $this->username . $this->content ?></p></blockquote>
+<?php } else {
+    // A box, not a paragraph: a list, a table or a quote in it ended the paragraph, and the rest stood outside of the box.
+    ?>
+<blockquote><div class="kmsgtext-quote"><?php echo $this->username . $this->content ?></div></blockquote>
 
 <?php }  ?>

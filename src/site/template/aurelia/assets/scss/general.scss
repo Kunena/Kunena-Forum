@@ -386,8 +386,12 @@ legend {
     color: inherit;
 }
 
+/* The text of a quote: the space of the paragraph which it was. */
+div.kmsgtext-quote {
+    margin-bottom: 1rem;
+}
+
 div.kmsgtext-article,
-div.kmsgtext-quote,
 div.kmsgtext-hide,
 div.kmsgtext-code,
 div.kmsgtext-confidential {

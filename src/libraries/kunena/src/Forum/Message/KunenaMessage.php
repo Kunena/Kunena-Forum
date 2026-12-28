@@ -851,6 +851,24 @@ class KunenaMessage extends KunenaDatabaseObject
     }
 
     /**
+     * Whether an earlier version of the message had this subject. Without an edit history nobody knows: yes.
+     *
+     * @param   string  $subject  The subject.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    private function hadSubject(string $subject): bool
+    {
+        if ((int) ($this->_config->editHistory ?? KunenaMessageHistory::MODERATORS) === KunenaMessageHistory::OFF) {
+            return true;
+        }
+
+        return \in_array($subject, array_map(static fn ($version): string => (string) $version->subject, KunenaMessageHistory::getVersions((int) $this->id)), true);
+    }
+
+    /**
      * @param   array  $fields  fields
      * @param   mixed  $user    user
      *
@@ -1627,10 +1645,12 @@ class KunenaMessage extends KunenaDatabaseObject
             }
 
             // The first message of a public topic is approved after an edit: its title is the one of the topic now, it was not while
-            // the message waited.
+            // the message waited. Not when the topic has a title of its own, which a moderator gave it: a typo corrected in the text brought the old one back
+            // (a new title of the author does count).
             if (
                 $postDelta > 0 && !$newTopic && (int) $this->_hold === KunenaForum::UNAPPROVED && (int) $topic->first_post_id === (int) $this->id
                 && (string) $this->subject !== '' && (string) $this->subject !== (string) $topic->subject
+                && ($this->hadSubject((string) $topic->subject) || !$this->hadSubject((string) $this->subject))
             ) {
                 $topic->subject = $this->subject;
                 $topic->save();

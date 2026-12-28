@@ -343,7 +343,7 @@ class AllConfigOptionsTest extends UnitTestCase
         $twice = array_keys(array_filter($names, static fn ($times) => $times > 1));
 
         $this->assertSame([], $twice, 'These options are defined twice: ' . implode(', ', $twice));
-        $this->assertSame($count, \count(self::fields()));
+        $this->assertCount($count, self::fields());
     }
 
     public function testTheTabsHaveTextsToo(): void

@@ -140,7 +140,7 @@ class TopicStopForumSpamCacheTest extends UnitTestCase
     {
         $asked      = '';
         $controller = $this->createPartialMock(TopicController::class, ['requestStopForumSpam']);
-        $controller->method('requestStopForumSpam')->willReturnCallback(static function (string $url, string $payload) use (&$asked): bool {
+        $controller->expects($this->once())->method('requestStopForumSpam')->willReturnCallback(static function (string $url, string $payload) use (&$asked): bool {
             $asked = $payload;
 
             return false;

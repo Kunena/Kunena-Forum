@@ -143,7 +143,7 @@ class BadgesModelSaveTest extends IntegrationTestCase implements DBTestInterface
             Factory::$language = $savedLanguage;
         }
 
-        $this->assertNotNull($refused, 'The badge is refused.');
+        $this->assertInstanceOf(KunenaValidationException::class, $refused, 'The badge is refused.');
         $this->assertStringContainsString('Nobody', implode("\n", $refused->getMessages()));
         $this->assertSame($before, $this->fetchAll('SELECT params FROM #__extensions'));
     }

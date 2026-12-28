@@ -45,7 +45,7 @@ class KunenaAttachmentInTextTest extends UnitTestCase
         $message          = $this->createStub(KunenaMessage::class);
         $message->message = $text;
         $attachment       = $this->createPartialMock(KunenaAttachment::class, ['getMessage']);
-        $attachment->method('getMessage')->willReturn($message);
+        $attachment->expects($this->once())->method('getMessage')->willReturn($message);
         [$attachment->id, $attachment->inline, $attachment->protected]            = [6, 1, 0];
         [$attachment->filename, $attachment->filename_real, $attachment->folder] = ['image_2.png', 'image.png', 'media/kunena/attachments/42'];
 

@@ -18,7 +18,6 @@ use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Tests\Unit\UnitTestCase;
-use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\DataProvider;
 use ReflectionProperty;
 
@@ -27,7 +26,6 @@ use ReflectionProperty;
  * the category let the administrators (or the moderators, with the option to see the deleted posts) read it, and each of them on
  * the list got the whole text of the deleted post (the spam which was deleted before the task ran).
  */
-#[AllowMockObjectsWithoutExpectations]
 class KunenaMessageNotificationDeletedTest extends UnitTestCase
 {
     private mixed $access = null;
@@ -70,7 +68,7 @@ class KunenaMessageNotificationDeletedTest extends UnitTestCase
 
         // An administrator may read the deleted posts.
         $message = $this->createPartialMock(KunenaMessage::class, ['getTopic', 'getCategory', 'isAuthorised']);
-        $message->method('getTopic')->willReturn($topic);
+        $message->expects($this->once())->method('getTopic')->willReturn($topic);
         $message->method('getCategory')->willReturn($category);
         $message->method('isAuthorised')->willReturn(true);
         $message->hold = $messageHold;

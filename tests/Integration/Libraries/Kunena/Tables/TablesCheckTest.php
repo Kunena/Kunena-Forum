@@ -64,7 +64,7 @@ class TablesCheckTest extends LibraryTestCase
 
     public function testARowOfAUserAndACategory(): void
     {
-        $this->assertNotNull($this->check(KunenaUserCategories::class, ['user_id' => 20, 'category_id' => 0]), 'all the categories');
+        $this->assertInstanceOf(KunenaTable::class, $this->check(KunenaUserCategories::class, ['user_id' => 20, 'category_id' => 0]), 'all the categories');
         $this->assertNull($this->check(KunenaUserCategories::class, ['user_id' => 99, 'category_id' => 0]));
         $this->assertNull($this->check(KunenaUserCategories::class, ['user_id' => 20, 'category_id' => 99]));
     }
@@ -90,7 +90,7 @@ class TablesCheckTest extends LibraryTestCase
         $row   = ['id' => 7, 'created_by' => 99, 'title' => 'News', 'sdescription' => 'Short'];
         $table = $this->check(TableKunenaAnnouncements::class, $row);
 
-        $this->assertNotNull($table);
+        $this->assertInstanceOf(KunenaTable::class, $table);
         $this->assertSame(99, (int) $table->created_by);
     }
 
@@ -102,7 +102,7 @@ class TablesCheckTest extends LibraryTestCase
 
         $this->assertSame(['Re', '{"a":1}'], [$table->subject, $table->params]);
         $this->assertNotEmpty($table->created_at);
-        $this->assertNotNull($this->check(TableKunenaPrivate::class, ['body' => '', 'attachments' => 1] + $row));
+        $this->assertInstanceOf(KunenaTable::class, $this->check(TableKunenaPrivate::class, ['body' => '', 'attachments' => 1] + $row));
         $this->assertNull($this->check(TableKunenaPrivate::class, ['body' => ''] + $row));
         $this->assertNull($this->check(TableKunenaPrivate::class, ['subject' => ' '] + $row));
 
@@ -121,6 +121,6 @@ class TablesCheckTest extends LibraryTestCase
         $this->assertNull($this->check(TableKunenaAttachments::class, ['filename' => ''] + $row));
         $this->assertNull($this->check(TableKunenaAttachments::class, ['folder' => '/'] + $row));
         $this->assertNull($this->check(TableKunenaAttachments::class, ['userid' => 99] + $row));
-        $this->assertNotNull($this->check(TableKunenaAttachments::class, ['id' => 7, 'userid' => 99] + $row), 'the file of a user who is gone');
+        $this->assertInstanceOf(KunenaTable::class, $this->check(TableKunenaAttachments::class, ['id' => 7, 'userid' => 99] + $row), 'the file of a user who is gone');
     }
 }

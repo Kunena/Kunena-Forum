@@ -42,4 +42,21 @@ class AttachmentsBoxesTest extends UnitTestCase
         $this->assertMatchesRegularExpression('/if \(\$mayDelete\) :\s+\?>\s+<td /', $code);
         $this->assertMatchesRegularExpression('/elseif \(\$mayDelete\) : \?>\s+<td><\/td>/', $code);
     }
+
+    /**
+     * The task (UserController::delfile()) leaves the file of a message which the user may edit no more: such a file has no box and no bin. (The layout
+     * needs a site: its code is read.)
+     */
+    public function testAFileOfAMessageWhichMayNotBeEditedHasNoBox(): void
+    {
+        $this->assertStringContainsString('$attachment->isAuthorised(\'delete\') && (!$message->exists() || $message->isAuthorised(\'edit\'))', file_get_contents(\dirname(__DIR__, 5) . '/src/site/template/aurelia/layouts/user/attachments/default.php'));
+    }
+
+    /**
+     * The whole name of a file was only in the dialog of its bin: a file without a bin had its short name alone.
+     */
+    public function testTheWholeNameIsToldWithoutTheBin(): void
+    {
+        $this->assertStringContainsString('<td title="<?php echo $attachment->getFilename(); ?>">', file_get_contents(\dirname(__DIR__, 5) . '/src/site/template/aurelia/layouts/user/attachments/default.php'));
+    }
 }

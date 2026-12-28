@@ -97,7 +97,9 @@ $mayDelete = $this->me->userid == $this->profile->userid || KunenaUserHelper::ge
 
                     foreach ($attachments as $attachment) :
                         $message = $attachment->getMessage();
-                        $canDelete = $attachment->isAuthorised('delete');
+                        // As the task checks it: the file of a message which may be edited no more had a box and a bin, and was left out of the delete
+                        // without a word.
+                        $canDelete = $attachment->isAuthorised('delete') && (!$message->exists() || $message->isAuthorised('edit'));
 
                         // The file of a message which the reader may not see stays out of the list (its name, its picture
                         // and the topic): without "Protect Attachments" the right of the file alone does not look at the message.
@@ -126,7 +128,8 @@ $mayDelete = $this->me->userid == $this->profile->userid || KunenaUserHelper::ge
                                 <td class="center">
                                     <?php echo $attachment->isImage() ? KunenaIcons::picture() : KunenaIcons::file(); ?>
                                 </td>
-                                <td>
+                                <?php // The whole name too: only the dialog of the bin told it, and not every file has a bin. ?>
+                                <td title="<?php echo $attachment->getFilename(); ?>">
                                     <?php echo $attachment->getShortName(10, 5); ?>
                                 </td>
                                 <td>

@@ -56,8 +56,8 @@ class KunenaBanReview
      */
     public static function review(array $bans, array $moderators, array $subscribers, int $now): array
     {
-        $moderators  = array_flip(array_map('intval', $moderators));
-        $subscribers = array_flip(array_map('intval', $subscribers));
+        $moderators  = array_flip(array_map(intval(...), $moderators));
+        $subscribers = array_flip(array_map(intval(...), $subscribers));
         $active      = 0;
         $items       = [];
 
@@ -119,7 +119,7 @@ class KunenaBanReview
             ->order($db->quoteName('id') . ' DESC');
         $bans = (array) $db->setQuery($query)->loadAssocList();
 
-        $users = array_values(array_unique(array_filter(array_map('intval', array_column($bans, 'userid')))));
+        $users = array_values(array_unique(array_filter(array_map(intval(...), array_column($bans, 'userid')))));
         $mods  = [];
         $subs  = [];
         $names = [];
@@ -138,7 +138,7 @@ class KunenaBanReview
             }
 
             $query = $db->createQuery()->select($db->quoteName(['id', 'username']))->from($db->quoteName('#__users'))->whereIn($db->quoteName('id'), $users);
-            $names = array_map('strval', (array) $db->setQuery($query)->loadAssocList('id', 'username'));
+            $names = array_map(strval(...), (array) $db->setQuery($query)->loadAssocList('id', 'username'));
         }
 
         return self::review($bans, $mods, $subs, $now) + ['names' => $names];
@@ -156,7 +156,7 @@ class KunenaBanReview
     public static function cleanOnSite(array $ids): array
     {
         $result = ['moderator' => 0, 'subscriptions' => 0];
-        $ids    = array_values(array_unique(array_filter(array_map('intval', $ids))));
+        $ids    = array_values(array_unique(array_filter(array_map(intval(...), $ids))));
 
         if (!$ids) {
             return $result;
@@ -170,7 +170,7 @@ class KunenaBanReview
             ->from($db->quoteName('#__kunena_users_banned'))
             ->whereIn($db->quoteName('userid'), $ids)
             ->andWhere([$db->quoteName('expiration') . ' = ' . $db->quote(self::LIFETIME), $db->quoteName('expiration') . ' > ' . $db->quote($now)], 'OR');
-        $banned = array_map('intval', (array) $db->setQuery($query)->loadColumn());
+        $banned = array_map(intval(...), (array) $db->setQuery($query)->loadColumn());
 
         if (!$banned) {
             return $result;

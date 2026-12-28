@@ -110,7 +110,7 @@ class KunenaAccessOverview
         $titles = [];
 
         foreach ((array) $db->setQuery($query)->loadAssocList() as $level) {
-            $levels[(int) $level['id']] = array_map('intval', (array) json_decode((string) $level['rules'], true));
+            $levels[(int) $level['id']] = array_map(intval(...), (array) json_decode((string) $level['rules'], true));
             $titles[(int) $level['id']] = (string) $level['title'];
         }
 

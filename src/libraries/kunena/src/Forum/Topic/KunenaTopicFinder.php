@@ -237,7 +237,7 @@ class KunenaTopicFinder extends KunenaFinder
      */
     public function filterBySeenDeleted(KunenaUser $user): KunenaTopicFinder
     {
-        $this->deletedIn = array_map('intval', array_keys(KunenaAccess::getInstance()->filterSeeDeleted(KunenaCategoryHelper::getCategories(false, false, 'read'), $user)));
+        $this->deletedIn = array_map(intval(...), array_keys(KunenaAccess::getInstance()->filterSeeDeleted(KunenaCategoryHelper::getCategories(false, false, 'read'), $user)));
 
         return $this;
     }
@@ -491,7 +491,7 @@ class KunenaTopicFinder extends KunenaFinder
      */
     public function filterByUserAccess(KunenaUser $user): KunenaTopicFinder
     {
-        $categories = array_map('intval', (array) $user->getAllowedCategories());
+        $categories = array_map(intval(...), (array) $user->getAllowedCategories());
 
         // A user without any allowed category sees no topic: an empty list must not remove the filter.
         if (empty($categories)) {
@@ -593,7 +593,7 @@ class KunenaTopicFinder extends KunenaFinder
     public function filterTopicNotIn(string $topicsId): KunenaTopicFinder
     {
         // Only integer ids are kept, and an empty list excludes nothing (NOT IN () is a syntax error).
-        $ids = array_filter(array_map('intval', explode(',', $topicsId)));
+        $ids = array_filter(array_map(intval(...), explode(',', $topicsId)));
 
         if ($ids) {
             $this->query->where($this->db->quoteName('a.id') . ' NOT IN (' . implode(',', $ids) . ')');

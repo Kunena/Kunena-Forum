@@ -77,7 +77,7 @@ abstract class KunenaPendingAttachment
             return [];
         }
 
-        return array_values(array_unique(array_filter(array_map('intval', (array) $ids))));
+        return array_values(array_unique(array_filter(array_map(intval(...), (array) $ids))));
     }
 
     /**

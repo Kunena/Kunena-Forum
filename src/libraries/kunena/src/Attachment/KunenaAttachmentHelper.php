@@ -456,7 +456,7 @@ abstract class KunenaAttachmentHelper
         $category = KunenaCategoryHelper::get($category);
         $user     = KunenaUserHelper::get($user);
         $config   = KunenaFactory::getConfig();
-        $types    = array_values(array_filter(array_map('trim', explode(',', $config->fileTypes)), 'strlen'));
+        $types    = array_values(array_filter(array_map(trim(...), explode(',', $config->fileTypes)), strlen(...)));
 
         // Check if attachments are allowed at all
         if (!$config->fileUpload) {
@@ -514,7 +514,7 @@ abstract class KunenaAttachmentHelper
 
         $user   = KunenaUserHelper::get($user);
         $config = KunenaFactory::getConfig();
-        $types  = array_values(array_filter(array_map('trim', explode(',', $config->imageTypes)), 'strlen'));
+        $types  = array_values(array_filter(array_map(trim(...), explode(',', $config->imageTypes)), strlen(...)));
 
         // Check if attachments are allowed at all
         if (!$config->imageUpload) {
@@ -634,7 +634,7 @@ abstract class KunenaAttachmentHelper
 
         $renamed = 0;
 
-        foreach (self::getById(array_map('intval', (array) $db->loadColumn()), 'none') as $attachment) {
+        foreach (self::getById(array_map(intval(...), (array) $db->loadColumn()), 'none') as $attachment) {
             $before = (string) $attachment->filename;
 
             // A row which cannot be saved (its message is gone) keeps its file: it does not stop the upgrade for the others.
@@ -683,7 +683,7 @@ abstract class KunenaAttachmentHelper
         }
 
         // The ids come from a request or from a list of messages: only whole numbers go into the query.
-        $idlist = implode(',', array_unique(array_map('intval', array_filter($ids, 'is_scalar'))));
+        $idlist = implode(',', array_unique(array_map(intval(...), array_filter($ids, is_scalar(...)))));
 
         if ($idlist === '') {
             return;
@@ -783,7 +783,7 @@ abstract class KunenaAttachmentHelper
         }
 
         // The ids come from a request or from a list of messages: only whole numbers go into the query.
-        $idlist = implode(',', array_unique(array_map('intval', array_filter($ids, 'is_scalar'))));
+        $idlist = implode(',', array_unique(array_map(intval(...), array_filter($ids, is_scalar(...)))));
 
         if ($idlist === '') {
             return;

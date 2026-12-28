@@ -225,7 +225,7 @@ class KunenaContentLimits
     {
         $deleted = 0;
 
-        foreach (array_values(array_unique(array_filter(array_map('intval', $ids)))) as $id) {
+        foreach (array_values(array_unique(array_filter(array_map(intval(...), $ids)))) as $id) {
             try {
                 $attachment = KunenaAttachmentHelper::get($id);
 
@@ -259,7 +259,7 @@ class KunenaContentLimits
             return 0;
         }
 
-        foreach (array_values(array_unique(array_filter(array_map('intval', $ids)))) as $id) {
+        foreach (array_values(array_unique(array_filter(array_map(intval(...), $ids)))) as $id) {
             $query     = $db->createQuery()->select($db->quoteName('signature'))->from($db->quoteName('#__kunena_users'))
                 ->where($db->quoteName('userid') . ' = :id')->bind(':id', $id, ParameterType::INTEGER);
             $signature = (string) $db->setQuery($query)->loadResult();

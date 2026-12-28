@@ -111,7 +111,7 @@ $this->doc->addScriptOptions('com_kunena.avatar_delete', KunenaIcons::delete());
                             <input type="radio" name="avatar_gallery" id="kavatar-gallery-<?php echo (int) $index ?>"
                                    value="<?php echo htmlspecialchars("gallery/{$image}", ENT_QUOTES, 'UTF-8'); ?>"/>
                             <label class="radio thumbnail" for="kavatar-gallery-<?php echo (int) $index ?>">
-                                <img loading="lazy" src="<?php echo htmlspecialchars($this->galleryUri . '/' . implode('/', array_map('rawurlencode', explode('/', $image))), ENT_QUOTES, 'UTF-8'); ?>" alt="avatar"/>
+                                <img loading="lazy" src="<?php echo htmlspecialchars($this->galleryUri . '/' . implode('/', array_map(rawurlencode(...), explode('/', $image))), ENT_QUOTES, 'UTF-8'); ?>" alt="avatar"/>
                             </label>
                         </li>
                     <?php endforeach; ?>

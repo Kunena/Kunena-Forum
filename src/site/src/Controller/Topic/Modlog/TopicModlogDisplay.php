@@ -156,7 +156,7 @@ class TopicModlogDisplay extends KunenaControllerDisplay
         $scope = [];
 
         if (!$this->isAdmin) {
-            $scope[] = $db->quoteName('l.category_id') . ' IN (' . implode(',', array_map('intval', array_keys($categories))) . ')';
+            $scope[] = $db->quoteName('l.category_id') . ' IN (' . implode(',', array_map(intval(...), array_keys($categories))) . ')';
         }
 
         $where = array_merge([$db->quoteName('l.type') . ' = ' . KunenaLog::TYPE_MODERATION], $scope);
@@ -218,7 +218,7 @@ class TopicModlogDisplay extends KunenaControllerDisplay
         $subject = $db->quoteName('t.subject');
 
         if (!$this->isAdmin) {
-            $subject = 'CASE WHEN ' . $db->quoteName('t.category_id') . ' IN (' . implode(',', array_map('intval', array_keys($categories))) . ') THEN ' . $subject . ' END';
+            $subject = 'CASE WHEN ' . $db->quoteName('t.category_id') . ' IN (' . implode(',', array_map(intval(...), array_keys($categories))) . ') THEN ' . $subject . ' END';
         }
 
         $query = $db->createQuery()

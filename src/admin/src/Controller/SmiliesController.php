@@ -341,7 +341,7 @@ class SmiliesController extends FormController
                 ->select([$db->quoteName('id'), $db->quoteName('ordering')])
                 ->from($db->quoteName('#__kunena_smileys'));
 
-            $current = array_map('intval', $db->setQuery($query)->loadAssocList('id', 'ordering'));
+            $current = array_map(intval(...), $db->setQuery($query)->loadAssocList('id', 'ordering'));
 
             foreach (static::orderPositions($current, $posted) as $id => $position) {
                 if ($current[$id] === $position) {

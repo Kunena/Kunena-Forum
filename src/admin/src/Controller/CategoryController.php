@@ -193,7 +193,7 @@ class CategoryController extends KunenaController
         if (\array_key_exists('moderatorGroups', $post['params'])) {
             $groups = array_filter((array) $post['params']['moderatorGroups'], static fn ($id) => \is_scalar($id) && ctype_digit((string) $id));
 
-            $post['params']['moderatorGroups'] = array_values(array_unique(array_filter(array_map('intval', $groups))));
+            $post['params']['moderatorGroups'] = array_values(array_unique(array_filter(array_map(intval(...), $groups))));
         } elseif ($category->exists() && $category->params->get('moderatorGroups') !== null) {
             $post['params']['moderatorGroups'] = $category->params->get('moderatorGroups');
         }
@@ -404,9 +404,9 @@ class CategoryController extends KunenaController
             return [];
         }
 
-        $ticked = array_filter((array) $ticked, 'is_string');
+        $ticked = array_filter((array) $ticked, is_string(...));
 
-        return array_values(array_diff(array_filter(explode(',', $all), 'strlen'), $ticked));
+        return array_values(array_diff(array_filter(explode(',', $all), strlen(...)), $ticked));
     }
 
     /**

@@ -142,7 +142,7 @@ class KunenaAccessAcl extends KunenaAccessAbstract
         // (A rank which was deleted is none, as there: it went before the rank of his group.)
         $given = isset($this->getRanks()[(int) $user->rank]) ? (int) $user->rank : KunenaRankGroups::getRankIdForUser($userid);
 
-        if ($given && \in_array($given, array_map('intval', $special), true)) {
+        if ($given && \in_array($given, array_map(intval(...), $special), true)) {
             return true;
         }
 
@@ -236,7 +236,7 @@ class KunenaAccessAcl extends KunenaAccessAbstract
                     'class="form-select" multiple="multiple" size="5"',
                     'value',
                     'text',
-                    array_map('intval', (array) $params->get('special_ranks', [])),
+                    array_map(intval(...), (array) $params->get('special_ranks', [])),
                     'params-kunena-rank-special'
                 ),
             ];

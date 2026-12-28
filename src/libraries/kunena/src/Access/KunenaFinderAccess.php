@@ -78,7 +78,7 @@ abstract class KunenaFinderAccess
      */
     public static function groupLevel(int $pubAccess, array $levels, array $groups = []): int
     {
-        $parents  = array_map('intval', (array) ($groups['parents'] ?? []));
+        $parents  = array_map(intval(...), (array) ($groups['parents'] ?? []));
         $children = [];
 
         foreach ($parents as $child => $parent) {
@@ -119,7 +119,7 @@ abstract class KunenaFinderAccess
         $rank = null;
 
         foreach ($levels as $id => $levelGroups) {
-            $levelGroups = array_map('intval', (array) $levelGroups);
+            $levelGroups = array_map(intval(...), (array) $levelGroups);
 
             if (!$levelGroups) {
                 continue;
@@ -175,7 +175,7 @@ abstract class KunenaFinderAccess
         };
 
         $guests = $line($guestGroup) + [1 => true];
-        $groups = array_map('intval', (array) ($levels[$level] ?? []));
+        $groups = array_map(intval(...), (array) ($levels[$level] ?? []));
 
         if (!$groups || !array_intersect_key(array_flip($groups), $guests)) {
             return isset($levels[$level]) ? $level : self::NOBODY;
@@ -191,7 +191,7 @@ abstract class KunenaFinderAccess
         $rank    = null;
 
         foreach ($levels as $id => $levelGroups) {
-            $levelGroups = array_map('intval', (array) $levelGroups);
+            $levelGroups = array_map(intval(...), (array) $levelGroups);
             $flipped     = array_flip($levelGroups);
 
             if (!$levelGroups || array_intersect_key($flipped, $guests) || !array_intersect_key($flipped, $members)) {

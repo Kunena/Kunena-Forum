@@ -76,7 +76,7 @@ class KunenaPrivateMessageFinder extends KunenaFinder
             $this->skip = true;
         } else {
             $this->query->innerJoin('#__kunena_private_post_map AS pm ON a.id=pm.private_id');
-            $this->query->where("pm.message_id IN (" . implode(',', array_map('intval', $ids)) . ")");
+            $this->query->where("pm.message_id IN (" . implode(',', array_map(intval(...), $ids)) . ")");
             $this->limit(0);
         }
 
@@ -135,7 +135,7 @@ class KunenaPrivateMessageFinder extends KunenaFinder
      */
     protected function load(array $ids): array
     {
-        $ids = array_values(array_unique(array_filter(array_map('intval', $ids))));
+        $ids = array_values(array_unique(array_filter(array_map(intval(...), $ids))));
 
         if (empty($ids)) {
             return [];

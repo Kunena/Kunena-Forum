@@ -218,7 +218,7 @@ class TemplatesController extends KunenaController
                         // Never overwrite locked templates, whatever the case of the folder of the package: on Windows and
                         // macOS "Agora" is the folder agora, which was deleted and replaced.
                         // (system: the fallback layouts of every template, which a package replaced.) The admin is told.
-                        if (\in_array(strtolower((string) $template->directory), array_map('strtolower', $this->locked), true)) {
+                        if (\in_array(strtolower((string) $template->directory), array_map(strtolower(...), $this->locked), true)) {
                             $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_A_TEMPLATE_MANAGER_INSTALL_LOCKED', $this->escape((string) $template->directory)), 'error');
                             $result = false;
 

@@ -222,7 +222,7 @@ class HtmlView extends BaseHtmlView
             ->order([$db->quoteName('ordering') . ' ASC', $db->quoteName('id') . ' ASC']);
 
         try {
-            return array_map('strval', (array) $db->setQuery($query)->loadAssocList('code', 'location'));
+            return array_map(strval(...), (array) $db->setQuery($query)->loadAssocList('code', 'location'));
         } catch (Throwable) {
             return [];
         }

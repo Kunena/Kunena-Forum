@@ -193,7 +193,7 @@ class CategoryTopicsDisplay extends KunenaControllerDisplay
         $ignored = KunenaUserIgnore::getIgnored((int) $this->me->userid);
 
         if ($ignored) {
-            $params['where'] = ' AND tt.first_post_userid NOT IN (' . implode(',', array_map('intval', $ignored)) . ')';
+            $params['where'] = ' AND tt.first_post_userid NOT IN (' . implode(',', array_map(intval(...), $ignored)) . ')';
         }
 
         // The list has the topics of the channels of the category too (other categories): the topics which wait for the approval

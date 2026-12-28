@@ -101,7 +101,7 @@ class KunenaGoneTopics
      */
     public static function removeOnSite(array $ids): int
     {
-        $ids = array_values(array_unique(array_filter(array_map('intval', $ids))));
+        $ids = array_values(array_unique(array_filter(array_map(intval(...), $ids))));
 
         if (!$ids) {
             return 0;
@@ -133,7 +133,7 @@ class KunenaGoneTopics
     public static function redirectOnSite(array $ids, string $target): int
     {
         $target = trim($target);
-        $ids    = array_values(array_unique(array_filter(array_map('intval', $ids))));
+        $ids    = array_values(array_unique(array_filter(array_map(intval(...), $ids))));
 
         if (!self::validTarget($target)) {
             return -1;

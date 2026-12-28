@@ -102,12 +102,12 @@ class KunenaModeratorEdits
         }
 
         $edits = \array_slice($rows, 0, self::LIMIT);
-        $users = array_values(array_unique(array_filter(array_merge(array_keys($editors), array_map('intval', array_column($edits, 'userid'))))));
+        $users = array_values(array_unique(array_filter(array_merge(array_keys($editors), array_map(intval(...), array_column($edits, 'userid'))))));
         $names = [];
 
         if ($users) {
             $query = $db->createQuery()->select($db->quoteName(['id', 'username']))->from($db->quoteName('#__users'))->whereIn($db->quoteName('id'), $users);
-            $names = array_map('strval', (array) $db->setQuery($query)->loadAssocList('id', 'username'));
+            $names = array_map(strval(...), (array) $db->setQuery($query)->loadAssocList('id', 'username'));
         }
 
         return ['days' => $days, 'noreason' => $noReason, 'total' => \count($rows), 'editors' => $editors, 'edits' => $edits, 'names' => $names];

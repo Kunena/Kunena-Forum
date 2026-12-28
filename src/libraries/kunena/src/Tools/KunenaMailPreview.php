@@ -245,7 +245,7 @@ class KunenaMailPreview
 
         $lang   = KunenaMailTemplate::language($language);
         $params = json_decode((string) ($template->params ?? ''), true);
-        $tags   = \is_array($params) && \is_array($params['tags'] ?? null) ? array_map('strval', $params['tags']) : [];
+        $tags   = \is_array($params) && \is_array($params['tags'] ?? null) ? array_map(strval(...), $params['tags']) : [];
         $values = self::valuesOnSite($id, $lang);
         $labels = KunenaMailTemplate::labels($id, $lang, $values['plain']);
         $values = [
@@ -299,12 +299,12 @@ class KunenaMailPreview
      */
     public static function unknownTags(string $text, array $tags): array
     {
-        $known = array_map('strtoupper', $tags);
+        $known = array_map(strtoupper(...), $tags);
 
         preg_match_all('/\{([A-Z0-9_]+)\}/i', $text, $matches);
 
         return array_values(array_unique(array_filter(
-            array_map('strtoupper', $matches[1]),
+            array_map(strtoupper(...), $matches[1]),
             static fn (string $tag) => !\in_array($tag, $known, true)
         )));
     }
@@ -344,7 +344,7 @@ class KunenaMailPreview
         }
 
         $params = json_decode((string) ($master['params'] ?? ''), true);
-        $tags   = \is_array($params) && \is_array($params['tags'] ?? null) ? array_map('strval', $params['tags']) : [];
+        $tags   = \is_array($params) && \is_array($params['tags'] ?? null) ? array_map(strval(...), $params['tags']) : [];
 
         if (isset($rows[$language])) {
             $row = $rows[$language];

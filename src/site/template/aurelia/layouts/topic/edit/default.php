@@ -364,7 +364,7 @@ if (!$this->message->name) {
             <?php
             // Those of a post which was refused, or of a draft; else those of the topic.
             $topicTagsChosen = isset($this->savedFields['topic_tags'])
-                ? array_map('intval', (array) $this->savedFields['topic_tags'])
+                ? array_map(intval(...), (array) $this->savedFields['topic_tags'])
                 : ($this->topic->exists() ? array_keys(KunenaTopicTags::get((int) $this->topic->id)) : []);
             ?>
             <div class="form-group row">
@@ -640,7 +640,7 @@ if (!$this->message->name) {
     <div id="poll_options">
         <!-- Placeholder for polls options if inserted in message -->
         <?php // The poll of a post which was refused, or of a draft: the dialog of the editor reads and writes these fields. ?>
-        <?php $savedOptions = array_filter((array) ($this->savedFields['poll_options'] ?? []), 'is_string'); ?>
+        <?php $savedOptions = array_filter((array) ($this->savedFields['poll_options'] ?? []), is_string(...)); ?>
         <?php // A title without options: the poll was removed, and the edit was refused. Without these fields the next save kept the poll. ?>
         <?php if ($savedOptions || ($this->unsentFields && $this->message->exists() && isset($this->savedFields['poll_title']))) : ?>
             <input type="hidden" name="poll_title" value="<?php echo $this->escape((string) ($this->savedFields['poll_title'] ?? '')); ?>" />

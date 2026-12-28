@@ -241,7 +241,7 @@ class KunenaObsoleteFiles
     {
         $root    = rtrim(str_replace('\\', '/', $root), '/');
         $listed  = array_flip($list);
-        $wanted  = array_values(array_filter(array_unique(array_map('strval', $paths)), static fn ($path) => isset($listed[$path])));
+        $wanted  = array_values(array_filter(array_unique(array_map(strval(...), $paths)), static fn ($path) => isset($listed[$path])));
         $found   = self::find($root, $wanted, $inUse);
         $result  = ['deleted' => [], 'skipped' => []];
         $folders = [];
@@ -365,7 +365,7 @@ class KunenaObsoleteFiles
                 try {
                     $db     = Factory::getContainer()->get('DatabaseDriver');
                     $query  = $db->createQuery()->select($db->quoteName('rankImage'))->from($db->quoteName('#__kunena_ranks'));
-                    $images = array_flip(array_map('strtolower', (array) $db->setQuery($query)->loadColumn()));
+                    $images = array_flip(array_map(strtolower(...), (array) $db->setQuery($query)->loadColumn()));
                 } catch (Throwable) {
                     // Without the ranks, no rank image is deleted.
                     return true;

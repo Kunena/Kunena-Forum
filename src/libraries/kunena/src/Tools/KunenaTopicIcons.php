@@ -184,7 +184,7 @@ class KunenaTopicIcons
                 ->whereIn($db->quoteName('category_id'), $categories)
                 ->where($db->quoteName('moved_id') . ' = 0')
                 ->group($db->quoteName('icon_id'));
-            $counts = array_map('intval', (array) $db->setQuery($query)->loadAssocList('icon_id', 'topics'));
+            $counts = array_map(intval(...), (array) $db->setQuery($query)->loadAssocList('icon_id', 'topics'));
             $icons  = self::icons((string) @file_get_contents(JPATH_ROOT . '/' . self::SETS . '/' . $name . '/topicicons.xml'));
 
             // A file with a mistake (it cannot be read) has no icons: every topic was in the list of the unknown icons, and "Give them the default icon" took the
@@ -201,7 +201,7 @@ class KunenaTopicIcons
             ->from($db->quoteName('#__kunena_topics'))
             ->where($db->quoteName('moved_id') . ' = 0')
             ->group($db->quoteName('label_id'));
-        $counts  = array_map('intval', (array) $db->setQuery($query)->loadAssocList('label_id', 'topics'));
+        $counts  = array_map(intval(...), (array) $db->setQuery($query)->loadAssocList('label_id', 'topics'));
         $useOf   = [];
         $unknown = [];
 
@@ -256,7 +256,7 @@ class KunenaTopicIcons
                 ->set($db->quoteName('icon_id') . ' = :zero')
                 ->bind(':zero', $zero, ParameterType::INTEGER)
                 ->whereIn($db->quoteName('category_id'), $categories)
-                ->whereIn($db->quoteName('icon_id'), array_map('intval', $ids));
+                ->whereIn($db->quoteName('icon_id'), array_map(intval(...), $ids));
             $db->setQuery($query)->execute();
             $changed += (int) $db->getAffectedRows();
         }

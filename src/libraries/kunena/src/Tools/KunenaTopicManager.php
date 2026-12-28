@@ -259,7 +259,7 @@ class KunenaTopicManager
             }
         }
 
-        foreach (array_unique(array_filter(array_map('intval', $ids))) as $id) {
+        foreach (array_unique(array_filter(array_map(intval(...), $ids))) as $id) {
             try {
                 $topic = KunenaTopicHelper::get($id);
                 // A topic which is so already is not a failure, and not one which was changed: the tool said "5 topics approved" of one which

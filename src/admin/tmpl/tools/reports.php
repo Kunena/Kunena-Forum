@@ -103,7 +103,7 @@ $user   = fn (int $id) => $id > 0 ? '<a href="' . Route::_('index.php?option=com
                                 <?php endif ?>
                                 <?php if ($item['reason'] !== '' || $item['text'] !== '') : ?>
                                     <?php // The parts which are there, joined (both are trimmed): trim() with " —" took away bytes of a letter at an end ("мусор"), and the escape of the broken text was empty. ?>
-                                    <br><span class="kd-form__hint kd-break"><?php echo $this->escape(implode(' — ', array_filter([$item['reason'], $item['text']], 'strlen'))) ?></span>
+                                    <br><span class="kd-form__hint kd-break"><?php echo $this->escape(implode(' — ', array_filter([$item['reason'], $item['text']], strlen(...)))) ?></span>
                                 <?php endif ?>
                             </th>
                             <td><?php echo $user($item['author']) ?></td>

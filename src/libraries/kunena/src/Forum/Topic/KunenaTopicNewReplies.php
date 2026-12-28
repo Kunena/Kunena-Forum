@@ -103,7 +103,7 @@ abstract class KunenaTopicNewReplies
                 ->bind(':userid', $userid, ParameterType::INTEGER);
         }
 
-        $ids = array_map('intval', $db->setQuery($query)->loadColumn());
+        $ids = array_map(intval(...), $db->setQuery($query)->loadColumn());
 
         return ['count' => \count($ids), 'first' => $ids[0] ?? 0];
     }

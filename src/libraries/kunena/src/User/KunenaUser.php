@@ -1695,7 +1695,7 @@ class KunenaUser
      */
     public function getUserGroup(int $userid): string
     {
-        $groups = array_values(array_filter(array_map('intval', Access::getGroupsByUser($userid, false))));
+        $groups = array_values(array_filter(array_map(intval(...), Access::getGroupsByUser($userid, false))));
 
         if (!$groups) {
             return '<br/>';

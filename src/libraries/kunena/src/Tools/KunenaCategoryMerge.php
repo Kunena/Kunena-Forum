@@ -155,7 +155,7 @@ class KunenaCategoryMerge
             ->bind(':id', $from, ParameterType::INTEGER)
             ->order($db->quoteName('id'));
 
-        foreach (array_map('intval', (array) $db->setQuery($query, 0, self::BATCH)->loadColumn()) as $id) {
+        foreach (array_map(intval(...), (array) $db->setQuery($query, 0, self::BATCH)->loadColumn()) as $id) {
             try {
                 $ok = (bool) KunenaTopicHelper::get($id)->move($target);
             } catch (Throwable) {
@@ -228,7 +228,7 @@ class KunenaCategoryMerge
             ->where($db->quoteName('parentid') . ' = :id')
             ->bind(':id', $from, ParameterType::INTEGER);
 
-        foreach (array_map('intval', (array) $db->setQuery($query)->loadColumn()) as $id) {
+        foreach (array_map(intval(...), (array) $db->setQuery($query)->loadColumn()) as $id) {
             try {
                 $child           = KunenaCategoryHelper::get($id);
                 $child->parentid = $into;
@@ -256,7 +256,7 @@ class KunenaCategoryMerge
             ->where($db->quoteName('category_id') . ' = :id')
             ->where($db->quoteName('subscribed') . ' = 1')
             ->bind(':id', $from, ParameterType::INTEGER);
-        $users = array_map('intval', (array) $db->setQuery($query)->loadColumn());
+        $users = array_map(intval(...), (array) $db->setQuery($query)->loadColumn());
 
         if (!$users) {
             return;
@@ -267,7 +267,7 @@ class KunenaCategoryMerge
             ->from($db->quoteName('#__kunena_user_categories'))
             ->where($db->quoteName('category_id') . ' = :id')
             ->bind(':id', $into, ParameterType::INTEGER);
-        $existing = array_flip(array_map('intval', (array) $db->setQuery($query)->loadColumn()));
+        $existing = array_flip(array_map(intval(...), (array) $db->setQuery($query)->loadColumn()));
 
         foreach ($users as $user) {
             if (isset($existing[$user])) {

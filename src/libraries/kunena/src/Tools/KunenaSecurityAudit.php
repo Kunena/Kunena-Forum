@@ -61,7 +61,7 @@ class KunenaSecurityAudit
 
         // File types which run as a script or as a page: Kunena refuses them at the upload, but they should not be listed.
         $listed    = [];
-        $forbidden = array_map('strtolower', (array) ($env['forbidden'] ?? []));
+        $forbidden = array_map(strtolower(...), (array) ($env['forbidden'] ?? []));
 
         foreach (['fileTypes', 'imageTypes', 'avatarTypes'] as $setting) {
             foreach (explode(',', strtolower((string) ($config[$setting] ?? ''))) as $type) {

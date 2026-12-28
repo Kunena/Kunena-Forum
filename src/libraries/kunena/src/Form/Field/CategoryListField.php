@@ -62,7 +62,7 @@ class CategoryListField extends ListField
         // the form, although nobody had changed it ("RSS Excluded Categories" of the configuration).
         $listed = array_map(static fn ($option): int => (int) $option->value, $options);
 
-        foreach (array_diff(array_filter(array_map('intval', (array) $this->value)), $listed) as $id) {
+        foreach (array_diff(array_filter(array_map(intval(...), (array) $this->value)), $listed) as $id) {
             $category = KunenaCategoryHelper::get($id);
 
             if ($category->exists()) {

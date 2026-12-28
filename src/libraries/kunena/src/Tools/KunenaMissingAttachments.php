@@ -105,7 +105,7 @@ class KunenaMissingAttachments
      */
     public static function deleteOnSite(array $ids): array
     {
-        $ids    = array_values(array_unique(array_filter(array_map('intval', $ids))));
+        $ids    = array_values(array_unique(array_filter(array_map(intval(...), $ids))));
         $result = ['deleted' => 0, 'skipped' => 0];
 
         if (!$ids) {
@@ -116,7 +116,7 @@ class KunenaMissingAttachments
         $missing = array_column(self::missing(self::rows($ids), static fn (string $path) => is_file(JPATH_ROOT . '/' . $path)), 'id');
 
         foreach ($ids as $id) {
-            if (!\in_array($id, array_map('intval', $missing), true)) {
+            if (!\in_array($id, array_map(intval(...), $missing), true)) {
                 $result['skipped']++;
 
                 continue;

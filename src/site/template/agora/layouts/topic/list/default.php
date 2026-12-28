@@ -158,7 +158,7 @@ if ($this->config->enableForumJump && !$this->embedded && $this->topics) {
     $filterBase     = Uri::getInstance()->toString(['scheme', 'host', 'port', 'path']);
     $filterKeep     = array_filter(
         array_diff_key(Uri::getInstance()->getQuery(true), array_flip(['fq', 'fauthor', 'fstatus', 'ftag', 'flang', 'catid', 'start', 'limitstart'])),
-        'is_scalar'
+        is_scalar(...)
     );
     $filterResetUrl = $filterBase . ($filterKeep ? '?' . http_build_query($filterKeep) : '');
     $statusOptions = [

@@ -172,7 +172,7 @@ class KunenaDuplicatePosts
         $copies = array_flip(self::copies(self::findOnSite()));
         $result = ['trashed' => 0, 'skipped' => 0];
 
-        foreach (array_unique(array_filter(array_map('intval', $ids))) as $id) {
+        foreach (array_unique(array_filter(array_map(intval(...), $ids))) as $id) {
             if (!isset($copies[$id])) {
                 $result['skipped']++;
 

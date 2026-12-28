@@ -515,7 +515,7 @@ class UserItem extends KunenaLayout
 
             public function __toString(): string
             {
-                return implode('', array_map('strval', $this->parts));
+                return implode('', array_map(strval(...), $this->parts));
             }
         };
     }

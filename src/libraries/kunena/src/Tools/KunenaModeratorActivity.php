@@ -105,7 +105,7 @@ class KunenaModeratorActivity
         // From the access of the forum, not from the table of the chosen users: the members of a moderator group of a category were "not
         // a moderator" in the report, and missing from the moderators who did nothing.
         $query      = $db->createQuery()->select($db->quoteName('id'))->from($db->quoteName('#__kunena_categories'));
-        $categories = array_map('intval', (array) $db->setQuery($query)->loadColumn());
+        $categories = array_map(intval(...), (array) $db->setQuery($query)->loadColumn());
         $access     = KunenaAccess::getInstance();
         $moderators = [];
 
@@ -119,12 +119,12 @@ class KunenaModeratorActivity
         $idle = array_diff_key($moderators, $users);
 
         // The names of all of them.
-        $ids   = array_map('intval', array_unique(array_merge(array_keys($users), array_keys($moderators))));
+        $ids   = array_map(intval(...), array_unique(array_merge(array_keys($users), array_keys($moderators))));
         $names = [];
 
         if ($ids) {
             $query = $db->createQuery()->select($db->quoteName(['id', 'username']))->from($db->quoteName('#__users'))->whereIn($db->quoteName('id'), $ids);
-            $names = array_map('strval', (array) $db->setQuery($query)->loadAssocList('id', 'username'));
+            $names = array_map(strval(...), (array) $db->setQuery($query)->loadAssocList('id', 'username'));
         }
 
         // The posts which wait for a moderator, as the moderation queue which the page links to lists them: not the ones of a topic

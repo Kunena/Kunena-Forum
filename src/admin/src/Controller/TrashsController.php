@@ -240,7 +240,7 @@ class TrashsController extends AdminController
         if ($topicIds) {
             // The authors of the messages of the restored topics.
             $db      = Factory::getContainer()->get('DatabaseDriver');
-            $authors = array_map('intval', (array) $db->setQuery(
+            $authors = array_map(intval(...), (array) $db->setQuery(
                 $db->createQuery()
                     ->select('DISTINCT ' . $db->quoteName('userid'))
                     ->from($db->quoteName('#__kunena_messages'))

@@ -286,7 +286,7 @@ class KunenaCategoryTransfer
      */
     public static function mapChannels(string $channels, array $map): string
     {
-        $parts = array_filter(array_map('trim', explode(',', $channels)), 'strlen');
+        $parts = array_filter(array_map(trim(...), explode(',', $channels)), strlen(...));
         $out   = [];
 
         foreach ($parts as $part) {
@@ -378,7 +378,7 @@ class KunenaCategoryTransfer
             // The translations of a multilingual site: they were left out of the file, without a word.
             $translations = array_filter(
                 (array) ($row['translations'] ?? []),
-                static fn ($texts, $language): bool => \is_array($texts) && !array_filter($texts, 'is_array') && preg_match('/^[a-z]{2,3}-[A-Z]{2}$/D', (string) $language),
+                static fn ($texts, $language): bool => \is_array($texts) && !array_filter($texts, is_array(...)) && preg_match('/^[a-z]{2,3}-[A-Z]{2}$/D', (string) $language),
                 ARRAY_FILTER_USE_BOTH
             );
 

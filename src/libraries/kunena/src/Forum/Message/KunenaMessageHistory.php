@@ -148,7 +148,7 @@ abstract class KunenaMessageHistory
             ->where($db->quoteName('message_id') . ' = :id')
             ->bind(':id', $id, ParameterType::INTEGER)
             ->order($db->quoteName('id') . ' DESC');
-        $old = \array_slice(array_map('intval', (array) $db->setQuery($query)->loadColumn()), self::MAX_VERSIONS);
+        $old = \array_slice(array_map(intval(...), (array) $db->setQuery($query)->loadColumn()), self::MAX_VERSIONS);
 
         if ($old) {
             $query = $db->createQuery()
@@ -220,7 +220,7 @@ abstract class KunenaMessageHistory
      */
     public static function load(array $ids): void
     {
-        $ids = array_values(array_unique(array_filter(array_map('intval', $ids), static fn (int $id): bool => $id > 0)));
+        $ids = array_values(array_unique(array_filter(array_map(intval(...), $ids), static fn (int $id): bool => $id > 0)));
 
         if (!$ids) {
             return;

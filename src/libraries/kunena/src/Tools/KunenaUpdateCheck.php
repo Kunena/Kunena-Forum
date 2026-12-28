@@ -174,7 +174,7 @@ class KunenaUpdateCheck
             }
         }
 
-        usort($versions, 'version_compare');
+        usort($versions, version_compare(...));
 
         return $versions ? (string) end($versions) : '';
     }
@@ -376,7 +376,7 @@ class KunenaUpdateCheck
     private static function backupCheck($db): array
     {
         $prefix = $db->getPrefix();
-        $tables = array_map('strtolower', (array) $db->getTableList());
+        $tables = array_map(strtolower(...), (array) $db->getTableList());
 
         foreach (['akeebabackup_backups', 'ak_stats'] as $table) {
             if (!\in_array(strtolower($prefix . $table), $tables, true)) {

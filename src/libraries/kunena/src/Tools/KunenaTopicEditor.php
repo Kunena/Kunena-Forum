@@ -228,7 +228,7 @@ class KunenaTopicEditor
         }
 
         // The messages first: the subject of the first one is the subject of the topic.
-        $ids   = array_values(array_filter(array_map('intval', array_keys($posted))));
+        $ids   = array_values(array_filter(array_map(intval(...), array_keys($posted))));
         $saved = [];
 
         foreach ($ids ? KunenaMessageHelper::getMessages($ids, 'none') : [] as $message) {

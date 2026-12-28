@@ -102,11 +102,11 @@ class KunenaUnansweredTopics
         $rows = (array) $db->setQuery($query)->loadAssocList();
 
         $names = [];
-        $ids   = array_map('intval', array_column($rows, 'category_id'));
+        $ids   = array_map(intval(...), array_column($rows, 'category_id'));
 
         if ($ids) {
             $query = $db->createQuery()->select($db->quoteName(['id', 'name']))->from($db->quoteName('#__kunena_categories'))->whereIn($db->quoteName('id'), $ids);
-            $names = array_map('strval', (array) $db->setQuery($query)->loadAssocList('id', 'name'));
+            $names = array_map(strval(...), (array) $db->setQuery($query)->loadAssocList('id', 'name'));
         }
 
         return ['days' => $days] + self::summarize($rows, $names);

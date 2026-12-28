@@ -78,7 +78,7 @@ class TemplatesControllerInstallTest extends UnitTestCase
     public function testALockedTemplateIsFoundWhateverItsCase(): void
     {
         $this->assertStringContainsString(
-            "\\in_array(strtolower((string) \$template->directory), array_map('strtolower', \$this->locked), true)",
+            "\\in_array(strtolower((string) \$template->directory), array_map(strtolower(...), \$this->locked), true)",
             $this->install()
         );
     }

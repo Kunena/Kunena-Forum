@@ -102,7 +102,7 @@ abstract class KunenaTopicTags
             ->where($db->quoteName('content_item_id') . ' = ' . $topicId);
         $db->setQuery($query);
 
-        return array_map('intval', $db->loadColumn());
+        return array_map(intval(...), $db->loadColumn());
     }
 
     /**
@@ -116,7 +116,7 @@ abstract class KunenaTopicTags
      */
     public static function getAvailable(bool $everyLanguage = false): array
     {
-        $levels = array_map('intval', Factory::getApplication()->getIdentity()->getAuthorisedViewLevels());
+        $levels = array_map(intval(...), Factory::getApplication()->getIdentity()->getAuthorisedViewLevels());
 
         if (!$levels) {
             return [];
@@ -219,7 +219,7 @@ abstract class KunenaTopicTags
      */
     public static function preload(array $topicIds): void
     {
-        $topicIds = array_diff(array_map('intval', $topicIds), array_keys(self::$topicTags));
+        $topicIds = array_diff(array_map(intval(...), $topicIds), array_keys(self::$topicTags));
 
         if (!$topicIds || !self::isEnabled()) {
             return;
@@ -229,7 +229,7 @@ abstract class KunenaTopicTags
             self::$topicTags[$id] = [];
         }
 
-        $levels = array_map('intval', Factory::getApplication()->getIdentity()->getAuthorisedViewLevels());
+        $levels = array_map(intval(...), Factory::getApplication()->getIdentity()->getAuthorisedViewLevels());
 
         if (!$levels) {
             return;
@@ -303,7 +303,7 @@ abstract class KunenaTopicTags
         }
 
         $available = array_keys(self::getAvailable());
-        $chosen    = array_values(array_intersect(array_unique(array_map('intval', $tagIds)), $available));
+        $chosen    = array_values(array_intersect(array_unique(array_map(intval(...), $tagIds)), $available));
 
         try {
             $db       = Factory::getContainer()->get(DatabaseInterface::class);
@@ -319,7 +319,7 @@ abstract class KunenaTopicTags
                         ->delete($db->quoteName('#__contentitem_tag_map'))
                         ->where($db->quoteName('type_alias') . ' = ' . $db->quote(self::TYPE_ALIAS))
                         ->where($db->quoteName('content_item_id') . ' = ' . $topicId)
-                        ->where($db->quoteName('tag_id') . ' IN (' . implode(',', array_map('intval', $remove)) . ')')
+                        ->where($db->quoteName('tag_id') . ' IN (' . implode(',', array_map(intval(...), $remove)) . ')')
                 )->execute();
             }
 

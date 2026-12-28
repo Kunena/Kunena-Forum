@@ -296,7 +296,7 @@ abstract class KunenaTopicHelper
         }
 
         if ($mesids) {
-            foreach (KunenaAttachmentHelper::getByMessage(array_map('intval', $mesids), 'none') as $attachment) {
+            foreach (KunenaAttachmentHelper::getByMessage(array_map(intval(...), $mesids), 'none') as $attachment) {
                 $attachment->delete();
             }
         }
@@ -349,7 +349,7 @@ abstract class KunenaTopicHelper
      */
     public static function withoutShadows(DatabaseInterface $db, string $where): array
     {
-        return array_map('intval', $db->setQuery(
+        return array_map(intval(...), $db->setQuery(
             $db->createQuery()->select($db->quoteName('id'))->from($db->quoteName('#__kunena_topics'))->where($where)->where($db->quoteName('moved_id') . ' = 0')
         )->loadColumn());
     }
@@ -610,7 +610,7 @@ abstract class KunenaTopicHelper
             $catlist = array_diff_key($readable, $catlist);
         }
 
-        return array_map('intval', array_keys($catlist));
+        return array_map(intval(...), array_keys($catlist));
     }
 
     /**
@@ -865,7 +865,7 @@ abstract class KunenaTopicHelper
     {
         // The topics which a page asked to load with the next ones (loadAlso): with this query, not with one of their own.
         if (self::$_also) {
-            $ids         = array_values(array_unique(array_map('intval', array_merge($ids, array_values(self::$_also)))));
+            $ids         = array_values(array_unique(array_map(intval(...), array_merge($ids, array_values(self::$_also)))));
             self::$_also = [];
         }
 
@@ -932,7 +932,7 @@ abstract class KunenaTopicHelper
 
         if (\is_array($ids)) {
             // An empty list means that there is nothing to recount (not "everything", and not an empty IN () clause).
-            $ids = array_values(array_filter(array_map('intval', $ids)));
+            $ids = array_values(array_filter(array_map(intval(...), $ids)));
 
             if (!$ids) {
                 return 0;
@@ -1150,7 +1150,7 @@ abstract class KunenaTopicHelper
     public static function subjectExists(DatabaseInterface $db, string $subject, array $categoryIds, string $ownTopicsWhere = ''): bool
     {
         $subject     = mb_strtolower(trim($subject));
-        $categoryIds = array_map('intval', $categoryIds);
+        $categoryIds = array_map(intval(...), $categoryIds);
 
         if ($subject === '' || !$categoryIds) {
             return false;
@@ -1192,7 +1192,7 @@ abstract class KunenaTopicHelper
         $db         = Factory::getContainer()->get('DatabaseDriver');
         $dispatcher = Factory::getContainer()->get(DispatcherInterface::class);
 
-        foreach (array_filter(array_map('intval', explode(',', $idlist))) as $id) {
+        foreach (array_filter(array_map(intval(...), explode(',', $idlist))) as $id) {
             $table = new TableKunenaTopics($db);
 
             if ($table->load($id)) {

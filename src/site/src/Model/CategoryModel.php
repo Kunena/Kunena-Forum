@@ -307,8 +307,8 @@ class CategoryModel extends CategoriesModel
 
                 // Without the categories which the RSS settings exclude from all the feeds: the feed of a category had them (the
                 // category itself and its subcategories), the feeds of the topics leave them out.
-                $excluded = array_filter(array_map('intval', (array) $this->config->rssExcludedCategories));
-                $catid    = array_values(array_diff(array_map('intval', $catid), $excluded));
+                $excluded = array_filter(array_map(intval(...), (array) $this->config->rssExcludedCategories));
+                $catid    = array_values(array_diff(array_map(intval(...), $catid), $excluded));
 
                 // None left: no topic (an empty list is every category).
                 if (!$catid) {

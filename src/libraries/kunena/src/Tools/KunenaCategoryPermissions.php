@@ -105,7 +105,7 @@ class KunenaCategoryPermissions
                 return (string) (int) (\is_scalar($value) ? $value : 0);
             }
 
-            $ids = array_values(array_unique(array_filter(array_map('intval', (array) $value))));
+            $ids = array_values(array_unique(array_filter(array_map(intval(...), (array) $value))));
             sort($ids);
 
             return (string) json_encode($ids);
@@ -161,8 +161,8 @@ class KunenaCategoryPermissions
      */
     public static function moderatorChanges(array $source, array $target): array
     {
-        $source = array_values(array_unique(array_map('intval', $source)));
-        $target = array_values(array_unique(array_map('intval', $target)));
+        $source = array_values(array_unique(array_map(intval(...), $source)));
+        $target = array_values(array_unique(array_map(intval(...), $target)));
 
         return ['add' => array_values(array_diff($source, $target)), 'remove' => array_values(array_diff($target, $source))];
     }
@@ -182,7 +182,7 @@ class KunenaCategoryPermissions
         $levels = (array) $db->setQuery($db->createQuery()->select($db->quoteName(['id', 'title']))->from($db->quoteName('#__viewlevels')))->loadAssocList('id', 'title');
         $groups = (array) $db->setQuery($db->createQuery()->select($db->quoteName(['id', 'title']))->from($db->quoteName('#__usergroups')))->loadAssocList('id', 'title');
         $names  = [];
-        $users  = array_values(array_filter(array_map('intval', $users)));
+        $users  = array_values(array_filter(array_map(intval(...), $users)));
 
         if ($users) {
             $query = $db->createQuery()->select($db->quoteName(['id', 'username']))->from($db->quoteName('#__users'))->whereIn($db->quoteName('id'), $users);
@@ -231,7 +231,7 @@ class KunenaCategoryPermissions
      */
     public static function moderatorsOnSite(array $ids): array
     {
-        $ids = array_values(array_filter(array_map('intval', $ids)));
+        $ids = array_values(array_filter(array_map(intval(...), $ids)));
 
         if (!$ids) {
             return [];
@@ -270,7 +270,7 @@ class KunenaCategoryPermissions
             return [];
         }
 
-        $targets = array_values(array_filter(array_unique(array_map('intval', $targets)), static fn ($id) => $id !== $source && isset($rows[$id])));
+        $targets = array_values(array_filter(array_unique(array_map(intval(...), $targets)), static fn ($id) => $id !== $source && isset($rows[$id])));
         $mods    = $moderators ? self::moderatorsOnSite(array_merge([$source], $targets)) : [];
         $preview = [];
 

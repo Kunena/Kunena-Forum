@@ -163,7 +163,7 @@ class KunenaProfileSpam
         $result = ['cleared' => 0, 'skipped' => 0];
         $db     = Factory::getContainer()->get('DatabaseDriver');
 
-        foreach (array_values(array_unique(array_filter(array_map('intval', $ids)))) as $id) {
+        foreach (array_values(array_unique(array_filter(array_map(intval(...), $ids)))) as $id) {
             if (self::isStaff($id)) {
                 $result['skipped']++;
 

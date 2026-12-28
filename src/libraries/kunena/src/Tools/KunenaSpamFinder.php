@@ -208,7 +208,7 @@ class KunenaSpamFinder
         // The messages of the administrators and the moderators of the forum are not suspects.
         $staff = [];
 
-        foreach (array_unique(array_map('intval', array_column($rows, 'userid'))) as $userid) {
+        foreach (array_unique(array_map(intval(...), array_column($rows, 'userid'))) as $userid) {
             $user = $userid > 0 ? KunenaUserHelper::get($userid) : null;
 
             // Also a moderator of one category: isModerator() without a category is true for the global moderators only.
@@ -235,7 +235,7 @@ class KunenaSpamFinder
                 ->whereIn($db->quoteName('ip'), $chunk, ParameterType::STRING)
                 ->where($db->quoteName('userid') . ' > 0')
                 ->group($db->quoteName('ip'));
-            $ipUsers += array_map('intval', (array) $db->setQuery($query)->loadAssocList('ip', 'users'));
+            $ipUsers += array_map(intval(...), (array) $db->setQuery($query)->loadAssocList('ip', 'users'));
         }
 
         return self::suspects($rows, $ipUsers);

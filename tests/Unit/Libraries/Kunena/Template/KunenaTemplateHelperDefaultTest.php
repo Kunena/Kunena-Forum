@@ -45,6 +45,6 @@ class KunenaTemplateHelperDefaultTest extends UnitTestCase
     {
         $source = Files::read('src/admin/src/Controller/TemplateController.php');
 
-        $this->assertStringContainsString("\\in_array(strtolower((string) \$id), array_map('strtolower', \$this->locked), true)", $source);
+        $this->assertStringContainsString("\\in_array(strtolower((string) \$id), array_map(strtolower(...), \$this->locked), true)", $source);
     }
 }

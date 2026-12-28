@@ -59,7 +59,7 @@ abstract class KunenaMessageBookmarks
      */
     public static function load(array $ids, int $userid): void
     {
-        $ids = array_values(array_unique(array_filter(array_map('intval', $ids), static fn (int $id): bool => $id > 0)));
+        $ids = array_values(array_unique(array_filter(array_map(intval(...), $ids), static fn (int $id): bool => $id > 0)));
 
         if (!$ids || $userid <= 0) {
             return;

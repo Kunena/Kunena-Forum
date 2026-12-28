@@ -113,7 +113,7 @@ class KunenaThankyouRings
 
         if ($ids) {
             $query = $db->createQuery()->select($db->quoteName(['id', 'username']))->from($db->quoteName('#__users'))->whereIn($db->quoteName('id'), $ids);
-            $names = array_map('strval', (array) $db->setQuery($query)->loadAssocList('id', 'username'));
+            $names = array_map(strval(...), (array) $db->setQuery($query)->loadAssocList('id', 'username'));
         }
 
         return ['pairs' => $pairs, 'names' => $names];

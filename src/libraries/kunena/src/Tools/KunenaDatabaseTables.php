@@ -88,7 +88,7 @@ class KunenaDatabaseTables
      */
     public static function filterNames(array $requested, array $known): array
     {
-        return array_values(array_intersect(array_unique(array_filter($requested, 'is_string')), array_keys($known)));
+        return array_values(array_intersect(array_unique(array_filter($requested, is_string(...))), array_keys($known)));
     }
 
     /**

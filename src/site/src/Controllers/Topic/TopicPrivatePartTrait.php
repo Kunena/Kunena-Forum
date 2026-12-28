@@ -180,7 +180,7 @@ trait TopicPrivatePartTrait
      */
     protected function ownPrivateAttachments(array $ids, KunenaMessage $message): array
     {
-        $ids = array_filter(array_map('intval', $ids));
+        $ids = array_filter(array_map(intval(...), $ids));
 
         if (!$ids) {
             return [];

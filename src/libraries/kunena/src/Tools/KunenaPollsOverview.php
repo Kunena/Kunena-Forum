@@ -147,7 +147,7 @@ class KunenaPollsOverview
         $date   = gmdate('Y-m-d H:i:s', $now);
         $db     = Factory::getContainer()->get('DatabaseDriver');
 
-        foreach (array_values(array_unique(array_filter(array_map('intval', $ids)))) as $id) {
+        foreach (array_values(array_unique(array_filter(array_map(intval(...), $ids)))) as $id) {
             $poll = KunenaPollHelper::get($id);
 
             if (!$poll->exists()) {
@@ -186,7 +186,7 @@ class KunenaPollsOverview
     {
         $result = ['deleted' => 0, 'failed' => 0];
 
-        foreach (array_values(array_unique(array_filter(array_map('intval', $ids)))) as $id) {
+        foreach (array_values(array_unique(array_filter(array_map(intval(...), $ids)))) as $id) {
             try {
                 $poll = KunenaPollHelper::get($id);
                 $ok   = $poll->exists() && $poll->delete();

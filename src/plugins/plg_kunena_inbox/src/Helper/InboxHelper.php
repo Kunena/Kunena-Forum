@@ -688,7 +688,7 @@ class InboxHelper
             ->bind(':user', $userid, ParameterType::INTEGER);
 
         if ($ids) {
-            $ids = array_map('intval', $ids);
+            $ids = array_map(intval(...), $ids);
             $query->whereIn($db->quoteName('id'), $ids);
         }
 
@@ -705,7 +705,7 @@ class InboxHelper
      */
     public static function delete(int $userid, array $ids): void
     {
-        $ids = array_map('intval', $ids);
+        $ids = array_map(intval(...), $ids);
 
         if (!$ids) {
             return;
@@ -739,7 +739,7 @@ class InboxHelper
             ->where('(' . $db->quoteName('deleted_sender') . ' = 1 OR ' . $db->quoteName('type') . ' <> ' . $db->quote('message') . ')')
             ->whereIn($db->quoteName('id'), $ids);
 
-        InboxAttachments::deleteFiles(array_map('intval', $db->setQuery($query)->loadColumn()));
+        InboxAttachments::deleteFiles(array_map(intval(...), $db->setQuery($query)->loadColumn()));
 
         $query = $db->createQuery()
             ->delete($db->quoteName('#__kunena_inbox'))

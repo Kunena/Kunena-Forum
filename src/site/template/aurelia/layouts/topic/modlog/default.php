@@ -25,7 +25,7 @@ use Kunena\Forum\Libraries\User\KunenaUserHelper;
 $base     = Uri::getInstance()->toString(['scheme', 'host', 'port', 'path']);
 $keep     = array_filter(
     array_diff_key(Uri::getInstance()->getQuery(true), array_flip(['fop', 'fcat', 'fuser', 'start', 'limitstart'])),
-    'is_scalar'
+    is_scalar(...)
 );
 $resetUrl = $base . ($keep ? '?' . http_build_query($keep) : '');
 

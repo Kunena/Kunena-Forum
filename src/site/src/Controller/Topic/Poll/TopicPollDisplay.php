@@ -132,7 +132,7 @@ class TopicPollDisplay extends KunenaControllerDisplay
 
             if (!$this->canChangeVote && !$this->topic->locked && !$ended && !$outOfVotes) {
                 // The time between two votes, "HH:MM:SS", compared in seconds as in KunenaTopic::authoriseVote().
-                $parts = array_reverse(array_map('intval', explode(':', (string) $this->config->pollTimeBtVotes)));
+                $parts = array_reverse(array_map(intval(...), explode(':', (string) $this->config->pollTimeBtVotes)));
                 $wait  = ($parts[0] ?? 0) + 60 * ($parts[1] ?? 0) + 3600 * ($parts[2] ?? 0);
 
                 // The vote time is stored in UTC

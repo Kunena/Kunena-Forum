@@ -57,7 +57,7 @@ abstract class KunenaMessageReporters
         $reported = [];
 
         foreach ($rows as $row) {
-            $ids = array_map('intval', (array) json_decode((string) $row->reporters, true));
+            $ids = array_map(intval(...), (array) json_decode((string) $row->reporters, true));
 
             // The search in the text finds 142 for 42 too.
             if (\in_array($userid, $ids, true)) {

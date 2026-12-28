@@ -120,7 +120,7 @@ class KunenaPrivateInbox extends KunenaPrivate
         $author = $senderId ?: (int) $message->userid;
 
         return array_values(array_filter(
-            array_map('intval', $userids),
+            array_map(intval(...), $userids),
             fn (int $userid) => ($keeps && !InboxHelper::wantsEmail($userid, $this->params))
                 || (\in_array($type, ['mention', 'thanks'], true) && InboxHelper::isBlocked($userid, $author))
         ));

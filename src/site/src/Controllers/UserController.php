@@ -2139,7 +2139,7 @@ class UserController extends KunenaController
             foreach (KunenaAvatarGalleryName::pictures(JPATH_ROOT . '/media/kunena/avatars/gallery', $name) as $picture) {
                 $list[] = [
                     'value' => 'gallery/' . $picture,
-                    'url'   => Uri::root() . 'media/kunena/avatars/gallery/' . implode('/', array_map('rawurlencode', explode('/', $picture))),
+                    'url'   => Uri::root() . 'media/kunena/avatars/gallery/' . implode('/', array_map(rawurlencode(...), explode('/', $picture))),
                 ];
             }
         }
@@ -2285,7 +2285,7 @@ class UserController extends KunenaController
                 . $db->quoteName('#__user_usergroup_map') . ' WHERE ' . $db->quoteName('group_id') . ' = 8)');
         }
 
-        $ids = array_map('intval', $db->setQuery($query)->loadColumn());
+        $ids = array_map(intval(...), $db->setQuery($query)->loadColumn());
 
         foreach (KunenaUserHelper::loadUsers($ids) as $found) {
             if (\count($list) >= 8) {

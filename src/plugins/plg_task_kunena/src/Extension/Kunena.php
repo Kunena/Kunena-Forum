@@ -359,7 +359,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
             ->order($db->quoteName('deleted_time') . ' ASC, ' . $db->quoteName('id') . ' ASC')
             ->bind(':date', $date, ParameterType::INTEGER)
             ->setLimit(500);
-        $cid = array_map('intval', (array) $db->setQuery($query)->loadColumn());
+        $cid = array_map(intval(...), (array) $db->setQuery($query)->loadColumn());
 
         if (!empty($cid)) {
             $result = $trashsModel->purgeMessages($cid, $age);
@@ -433,7 +433,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
 
             // Failed entries stay queued for a later run but are not retried within this run
             if (!empty($failedIds)) {
-                $query->where($db->quoteName('id') . ' NOT IN (' . implode(',', array_map('intval', $failedIds)) . ')');
+                $query->where($db->quoteName('id') . ' NOT IN (' . implode(',', array_map(intval(...), $failedIds)) . ')');
             }
 
             $db->setQuery($query);
@@ -538,7 +538,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
 
                     // Left out of the next batches of this run, as the failed ones: they stayed "not sent", and the loop read the same rows
                     // again until the run was stopped (a batch which is not full does not end it).
-                    $failedIds    = array_merge($failedIds, array_map('intval', $processedIds));
+                    $failedIds    = array_merge($failedIds, array_map(intval(...), $processedIds));
                     $processedIds = [];
                 }
             }

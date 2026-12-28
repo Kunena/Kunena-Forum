@@ -69,8 +69,6 @@ class KunenaMessageFinder extends KunenaFinder
     protected array $deletedIn = [];
 
     /**
-     * Constructor.
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -212,8 +210,6 @@ class KunenaMessageFinder extends KunenaFinder
     }
 
     /**
-     * Filter by time.
-     *
      * @param   Date|null  $starting  Starting date or null if older than ending date.
      * @param   Date|null  $ending    Ending date or null if newer than starting date.
      *

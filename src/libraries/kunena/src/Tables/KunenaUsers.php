@@ -33,8 +33,6 @@ use UnexpectedValueException;
 class KunenaUsers extends KunenaTable
 {
     /**
-     * User ID
-     *
      * @var     integer
      * @since   Kunena 6.0
      **/
@@ -83,8 +81,6 @@ class KunenaUsers extends KunenaTable
     public mixed $view = null;
 
     /**
-     * Signature
-     *
      * @var     string
      * @since   Kunena 6.0
      **/
@@ -155,24 +151,18 @@ class KunenaUsers extends KunenaTable
     public mixed $uhits = null;
 
     /**
-     * Personal text
-     *
      * @var     string
      * @since   Kunena 6.0
      **/
     public mixed $personalText = null;
 
     /**
-     * Gender
-     *
      * @var     integer
      * @since   Kunena 6.0
      **/
     public mixed $gender = null;
 
     /**
-     * Birthdate
-     *
      * @var     string
      * @since   Kunena 6.0
      **/
@@ -219,8 +209,6 @@ class KunenaUsers extends KunenaTable
     public mixed $hideEmail = null;
 
     /**
-     * Show online
-     *
      * @var     integer
      * @since   Kunena 6.0
      **/
@@ -241,32 +229,24 @@ class KunenaUsers extends KunenaTable
     public mixed $thankyou = null;
 
     /**
-     * canSubscribe
-     *
      * @var     integer
      * @since   Kunena 6.0
      */
     public mixed $canSubscribe = null;
 
     /**
-     * userListtime
-     *
      * @var     integer
      * @since   Kunena 6.0
      */
     public mixed $userListtime = null;
 
     /**
-     * Status
-     *
      * @var     integer
      * @since   Kunena 6.0
      */
     public mixed $status = null;
 
     /**
-     * Status Text
-     *
      * @var     string
      * @since   Kunena 6.0
      */

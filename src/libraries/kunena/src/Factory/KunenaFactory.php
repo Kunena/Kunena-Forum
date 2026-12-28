@@ -33,8 +33,6 @@ use KunenaAdminTemplate;
 use RuntimeException;
 
 /**
- * Class KunenaFactory
- *
  * @since   Kunena 6.0
  */
 abstract class KunenaFactory

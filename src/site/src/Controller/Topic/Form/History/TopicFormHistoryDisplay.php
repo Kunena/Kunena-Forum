@@ -149,8 +149,6 @@ class TopicFormHistoryDisplay extends KunenaControllerDisplay
     }
 
     /**
-     * Prepare document.
-     *
      * @return  void
      *
      * @since   Kunena 6.0

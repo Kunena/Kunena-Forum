@@ -238,8 +238,6 @@ trait TopicDraftsTrait
     }
 
     /**
-     * Delete a draft.
-     *
      * @return  void
      *
      * @throws  Exception

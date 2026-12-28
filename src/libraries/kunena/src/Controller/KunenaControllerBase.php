@@ -138,8 +138,6 @@ abstract class KunenaControllerBase implements Serializable
     }
 
     /**
-     * Get the options.
-     *
      * @return Registry|null Object with the options.
      *
      * @since   Kunena 4.0
@@ -203,8 +201,6 @@ abstract class KunenaControllerBase implements Serializable
     }
 
     /**
-     * Set the options.
-     *
      * @param   mixed  $options  Array / Joomla\Registry\Registry object with the options to load.
      *
      * @return  KunenaControllerBase  Instance of $this to allow chaining.

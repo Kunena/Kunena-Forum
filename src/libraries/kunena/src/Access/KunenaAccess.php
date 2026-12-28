@@ -39,8 +39,6 @@ use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
 /**
- * Class KunenaAccess
- *
  * @since   Kunena 6.0
  */
 class KunenaAccess

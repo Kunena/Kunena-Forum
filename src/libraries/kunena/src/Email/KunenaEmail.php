@@ -23,8 +23,6 @@ use Kunena\Forum\Libraries\Log\KunenaLog;
 use PHPMailer\PHPMailer\PHPMailer;
 
 /**
- * Class KunenaEmail
- *
  * @since   Kunena 6.0
  */
 abstract class KunenaEmail

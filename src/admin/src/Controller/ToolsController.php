@@ -67,8 +67,6 @@ class ToolsController extends FormController
     }
 
     /**
-     * Diagnostics
-     *
      * @since   Kunena 2.0
      *
      * @throws  Exception
@@ -129,8 +127,6 @@ class ToolsController extends FormController
     }
 
     /**
-     * System Report
-     *
      * @since   Kunena 2.0
      *
      * @throws  Exception

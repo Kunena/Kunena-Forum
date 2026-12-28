@@ -25,8 +25,6 @@ use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use RuntimeException;
 
 /**
- * Class AnnouncementListingDisplay
- *
  * @since   Kunena 4.0
  */
 class AnnouncementListingDisplay extends KunenaControllerDisplay
@@ -107,8 +105,6 @@ class AnnouncementListingDisplay extends KunenaControllerDisplay
     }
 
     /**
-     * Prepare document.
-     *
      * @return  void
      *
      * @throws  Exception

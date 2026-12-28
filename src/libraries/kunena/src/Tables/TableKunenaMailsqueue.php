@@ -79,8 +79,6 @@ class TableKunenaMailsqueue extends KunenaTable
     public mixed $sentusers = null;
 
     /**
-     * Constructor
-     *
      * @param   DatabaseDriver  $db  Database driver
      *
      * @since   Kunena 7.1

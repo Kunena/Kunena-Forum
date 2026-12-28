@@ -19,8 +19,6 @@ use Joomla\CMS\Uri\Uri;
 use Kunena\Forum\Libraries\Path\KunenaPath;
 
 /**
- * Class KunenaAdminTemplate
- *
  * @since   Kunena 6.0
  */
 class KunenaAdminTemplate
@@ -39,8 +37,6 @@ class KunenaAdminTemplate
     }
 
     /**
-     * Get template paths.
-     *
      * @param   string      $path      path
      *
      * @param   bool|false  $fullpath  fullpath

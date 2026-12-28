@@ -22,8 +22,6 @@ use Joomla\Filesystem\File;
 use Joomla\Filesystem\Folder;
 
 /**
- * Class KunenaFolder
- *
  * @since   Kunena 6.0
  */
 class KunenaFolder

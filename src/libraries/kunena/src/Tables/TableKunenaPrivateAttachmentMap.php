@@ -44,8 +44,6 @@ class TableKunenaPrivateAttachmentMap extends KunenaTable
     protected $_autoincrement = false;
 
     /**
-     * TableKunenaPrivateAttachmentMap constructor.
-     *
      * @param   DatabaseDriver  $db  database driver
      *
      * @since   Kunena 6.0

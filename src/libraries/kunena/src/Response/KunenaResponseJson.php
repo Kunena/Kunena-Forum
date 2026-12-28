@@ -38,8 +38,6 @@ class KunenaResponseJson extends JsonResponse
     public mixed $location = null;
 
     /**
-     * Constructor
-     *
      * @param   mixed    $response        The Response data
      * @param   string   $message         The main response message
      * @param   boolean  $error           True, if the success flag shall be set to false, defaults to false

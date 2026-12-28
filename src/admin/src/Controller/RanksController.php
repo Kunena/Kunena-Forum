@@ -40,8 +40,6 @@ class RanksController extends AdminController
     protected mixed $baseurl = null;
 
     /**
-     * Constructor.
-     *
      * @param   array                $config   An optional associative array of configuration settings.
      *                                         Recognized key values include 'name', 'default_task', 'model_path', and
      *                                         'view_path' (this list is not meant to be comprehensive).
@@ -89,8 +87,6 @@ class RanksController extends AdminController
     }
 
     /**
-     * Remove
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */

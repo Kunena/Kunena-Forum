@@ -18,8 +18,6 @@ namespace Kunena\Forum\Site\Layout\Bbcode;
 use Kunena\Forum\Libraries\Layout\KunenaLayout;
 
 /**
- * BbcodeImage
- *
  * @since   Kunena 6.3
  */
 class BbcodeImage extends KunenaLayout

@@ -54,8 +54,6 @@ use Throwable;
 trait ToolsUsersTrait
 {
     /**
-     * Sync Users
-     *
      * @since   Kunena 2.0
      *
      * @throws  Exception

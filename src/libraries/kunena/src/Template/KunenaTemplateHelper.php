@@ -63,8 +63,6 @@ abstract class KunenaTemplateHelper
     }
 
     /**
-     * isDefault
-     *
      * @param   string  $template  template
      *
      * @since   Kunena 6.0
@@ -82,8 +80,6 @@ abstract class KunenaTemplateHelper
     }
 
     /**
-     * parseKunenaInstallFile
-     *
      * @param   string  $path  path
      *
      * @return  boolean|stdClass
@@ -173,8 +169,6 @@ abstract class KunenaTemplateHelper
     }
 
     /**
-     * parseXmlFiles
-     *
      * @param   string|null  $templateBaseDir  template
      *
      * @since   Kunena 6.0

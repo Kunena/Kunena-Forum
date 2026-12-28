@@ -22,8 +22,6 @@ use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
 /**
- * Class KunenaIcons
- *
  * @since   Kunena 5.0
  */
 class KunenaIcons

@@ -22,8 +22,6 @@ use Kunena\Forum\Libraries\Html\KunenaNonce;
 use Throwable;
 
 /**
- * Class KunenaProfiler
- *
  * @since   Kunena 6.0
  */
 class KunenaProfiler extends Profiler
@@ -734,8 +732,6 @@ JS;
 }
 
 /**
- * Class KunenaProfilerItem
- *
  * @since   Kunena 6.0
  */
 class KunenaProfilerItem // phpcs:ignore PSR1.Classes.ClassDeclaration.MultipleClasses

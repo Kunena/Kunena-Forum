@@ -106,8 +106,6 @@ abstract class KunenaApi
     }
 
     /**
-     * A category.
-     *
      * @param   KunenaCategory  $category  The category.
      *
      * @since   Kunena 8.0
@@ -135,8 +133,6 @@ abstract class KunenaApi
     }
 
     /**
-     * A topic.
-     *
      * @param   KunenaTopic  $topic  The topic.
      *
      * @since   Kunena 8.0

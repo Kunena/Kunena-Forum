@@ -276,8 +276,6 @@ class CategoryTopicsDisplay extends KunenaControllerDisplay
     }
 
     /**
-     * Prepare document.
-     *
      * @return  void
      *
      * @throws  Exception

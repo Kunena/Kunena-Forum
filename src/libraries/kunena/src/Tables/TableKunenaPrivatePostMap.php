@@ -44,8 +44,6 @@ class TableKunenaPrivatePostMap extends KunenaTable
     protected $_autoincrement = false;
 
     /**
-     * TableKunenaPrivatePostMap constructor.
-     *
      * @param   DatabaseDriver  $db  database driver
      *
      * @since   Kunena 6.0

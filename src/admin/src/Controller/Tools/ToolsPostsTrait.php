@@ -56,8 +56,6 @@ use Throwable;
 trait ToolsPostsTrait
 {
     /**
-     * Prune
-     *
      * @since   Kunena 2.0
      *
      * @throws  Exception
@@ -170,8 +168,6 @@ trait ToolsPostsTrait
     }
 
     /**
-     * Purge restatements
-     *
      * @since   Kunena 2.0
      *
      * @throws  Exception

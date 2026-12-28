@@ -72,8 +72,6 @@ class KunenaSessions extends KunenaTable
     protected mixed $_exists = false;
 
     /**
-     * TableKunenaSessions constructor.
-     *
      * @param   DatabaseDriver  $db  Database driver
      *
      * @since   Kunena 6.0

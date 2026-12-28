@@ -22,8 +22,6 @@ use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 
 /**
- * CategoryListField
- *
  * @since 7.0.0
  */
 class CategoryListField extends ListField

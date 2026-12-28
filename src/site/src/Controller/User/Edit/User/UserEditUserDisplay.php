@@ -89,8 +89,6 @@ class UserEditUserDisplay extends UserEditDisplay
     }
 
     /**
-     * Prepare document.
-     *
      * @return  void
      *
      * @throws  Exception

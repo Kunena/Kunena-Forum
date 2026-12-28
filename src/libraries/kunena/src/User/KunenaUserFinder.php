@@ -41,8 +41,6 @@ class KunenaUserFinder extends KunenaFinder
     protected mixed $config = null;
 
     /**
-     * Constructor.
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception

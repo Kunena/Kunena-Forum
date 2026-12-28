@@ -22,8 +22,6 @@ use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\User\KunenaUser;
 
 /**
- * Class KunenaAvatarGravatar
- *
  * @since   Kunena 6.0
  */
 class KunenaAvatarGravatar extends KunenaAvatar

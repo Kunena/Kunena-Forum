@@ -64,8 +64,6 @@ class CategoriesController extends KunenaController
     }
 
     /**
-     * Lock
-     *
      * @throws  Exception
      * @since   Kunena 2.0.0-BETA2
      */
@@ -79,8 +77,6 @@ class CategoriesController extends KunenaController
     }
 
     /**
-     * Set variable
-     *
      * @param   array   $cid       id
      * @param   string  $variable  variable
      * @param   string  $value     value
@@ -161,8 +157,6 @@ class CategoriesController extends KunenaController
     }
 
     /**
-     * Unlock
-     *
      * @throws  Exception
      * @since   Kunena 2.0.0-BETA2
      */
@@ -176,8 +170,6 @@ class CategoriesController extends KunenaController
     }
 
     /**
-     * Review
-     *
      * @throws  Exception
      * @since   Kunena 2.0.0-BETA2
      */
@@ -191,8 +183,6 @@ class CategoriesController extends KunenaController
     }
 
     /**
-     * Unreview
-     *
      * @throws  Exception
      * @since   Kunena 2.0.0-BETA2
      */
@@ -206,8 +196,6 @@ class CategoriesController extends KunenaController
     }
 
     /**
-     * Allow Anonymous
-     *
      * @throws  Exception
      * @since   Kunena 2.0.0-BETA2
      */
@@ -222,8 +210,6 @@ class CategoriesController extends KunenaController
     }
 
     /**
-     * Deny Anonymous
-     *
      * @throws  Exception
      * @since   Kunena 2.0.0-BETA2
      */
@@ -238,8 +224,6 @@ class CategoriesController extends KunenaController
     }
 
     /**
-     * Allow Polls
-     *
      * @throws  Exception
      * @since   Kunena 2.0.0-BETA2
      */
@@ -254,8 +238,6 @@ class CategoriesController extends KunenaController
     }
 
     /**
-     * Deny Polls
-     *
      * @throws  Exception
      * @since   Kunena 2.0.0-BETA2
      */
@@ -270,8 +252,6 @@ class CategoriesController extends KunenaController
     }
 
     /**
-     * Publish
-     *
      * @throws  Exception
      * @since   Kunena 2.0.0-BETA2
      */
@@ -285,8 +265,6 @@ class CategoriesController extends KunenaController
     }
 
     /**
-     * Unpublish
-     *
      * @throws  Exception
      * @since   Kunena 2.0.0-BETA2
      */
@@ -300,8 +278,6 @@ class CategoriesController extends KunenaController
     }
 
     /**
-     * Add
-     *
      * @return  void
      *
      * @throws  Exception
@@ -326,8 +302,6 @@ class CategoriesController extends KunenaController
     }
 
     /**
-     * Edit
-     *
      * @param   string|null  $key     key
      * @param   string|null  $urlVar  url var
      *
@@ -452,8 +426,6 @@ class CategoriesController extends KunenaController
     }
 
     /**
-     * Cancel
-     *
      * @param   string|null  $key  key
      *
      * @return  void
@@ -488,8 +460,6 @@ class CategoriesController extends KunenaController
     }
 
     /**
-     * Save order
-     *
      * @return  void
      *
      * @throws  Exception
@@ -622,8 +592,6 @@ class CategoriesController extends KunenaController
     }
 
     /**
-     * Order Up
-     *
      * @throws  Exception
      * @since   Kunena 3.0
      */
@@ -637,8 +605,6 @@ class CategoriesController extends KunenaController
     }
 
     /**
-     * Order Up Down
-     *
      * @param   integer  $id         id
      * @param   integer  $direction  direction
      *
@@ -682,8 +648,6 @@ class CategoriesController extends KunenaController
     }
 
     /**
-     * Order Down
-     *
      * @throws  Exception
      * @since   Kunena 3.0
      */

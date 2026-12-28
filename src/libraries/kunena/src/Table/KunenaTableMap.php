@@ -23,8 +23,6 @@ use RuntimeException;
 use UnexpectedValueException;
 
 /**
- * Class KunenaTableMap
- *
  * @since   Kunena 6.0
  */
 class KunenaTableMap

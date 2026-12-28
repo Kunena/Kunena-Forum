@@ -49,8 +49,6 @@ class UserController extends FormController
     protected mixed $baseurl = null;
 
     /**
-     * Constructor.
-     *
      * @param   array                         $config   An optional associative array of configuration settings.
      * @param   MVCFactoryInterface|null      $factory  The factory.
      * @param   CMSApplicationInterface|null  $app      The CMSApplication for the dispatcher
@@ -342,8 +340,6 @@ class UserController extends FormController
     }
 
     /**
-     * Move Messages
-     *
      * @throws  Exception
      * @since   Kunena 2.0
      */

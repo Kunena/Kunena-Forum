@@ -54,8 +54,6 @@ class UsersController extends KunenaController
     protected mixed $baseurl = null;
 
     /**
-     * Constructor.
-     *
      * @param   array  $config  An optional associative array of configuration settings.
      *
      * @throws Exception
@@ -174,8 +172,6 @@ class UsersController extends KunenaController
     }
 
     /**
-     * Move
-     *
      * @throws  Exception
      * @since   Kunena 2.0
      */
@@ -391,8 +387,6 @@ class UsersController extends KunenaController
     }
 
     /**
-     * Ban
-     *
      * @throws  Exception
      * @since   Kunena 2.0
      */
@@ -453,8 +447,6 @@ class UsersController extends KunenaController
     }
 
     /**
-     * Unban
-     *
      * @throws  Exception
      * @since   Kunena 2.0
      */
@@ -588,8 +580,6 @@ class UsersController extends KunenaController
     }
 
     /**
-     * Unmoderate
-     *
      * @throws  Exception
      * @since   Kunena 5.1
      */
@@ -643,8 +633,6 @@ class UsersController extends KunenaController
     }
 
     /**
-     * Block
-     *
      * @return  void
      *
      * @throws  Exception
@@ -709,8 +697,6 @@ class UsersController extends KunenaController
     }
 
     /**
-     * Unblock
-     *
      * @throws  Exception
      * @since   Kunena 2.0
      */
@@ -773,8 +759,6 @@ class UsersController extends KunenaController
     }
 
     /**
-     * Batch Moderators
-     *
      * @throws  Exception
      * @since   Kunena 2.0
      */

@@ -27,8 +27,6 @@ use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserFollow;
 
 /**
- * Class KunenaProfile
- *
  * @since   Kunena 6.0
  */
 class KunenaProfile

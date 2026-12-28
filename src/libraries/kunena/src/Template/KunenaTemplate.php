@@ -289,8 +289,6 @@ class KunenaTemplate
     protected mixed $categoryIconset = '';
 
     /**
-     * Constructor
-     *
      * @access    protected
      *
      * @param   string|null  $name  name
@@ -1181,8 +1179,6 @@ HTML;
     }
 
     /**
-     * getconfigxml
-     *
      * @return  array|false|string|string[]|null
      *
      * @since   Kunena 6.0

@@ -33,8 +33,6 @@ class Dispatcher extends ComponentDispatcher
     protected $option = 'com_kunena';
 
     /**
-     * Load the language
-     *
      * @since   6.0.0
      */
     protected function loadLanguage(): void

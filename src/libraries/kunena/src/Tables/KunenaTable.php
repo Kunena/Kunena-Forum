@@ -24,8 +24,6 @@ use UnexpectedValueException;
 \defined('_JEXEC') or die();
 
 /**
- * Class KunenaTable
- *
  * @since   Kunena 6.0
  */
 abstract class KunenaTable extends Table

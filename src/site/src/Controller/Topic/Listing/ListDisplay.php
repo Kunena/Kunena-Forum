@@ -320,8 +320,6 @@ abstract class ListDisplay extends KunenaControllerDisplay
     }
 
     /**
-     * Prepare document.
-     *
      * @return  void
      *
      * @since   Kunena 6.0
@@ -377,8 +375,6 @@ abstract class ListDisplay extends KunenaControllerDisplay
     }
 
     /**
-     * Get Topic Actions.
-     *
      * @param   array  $topics   topics
      * @param   array  $actions  actions
      *
@@ -438,8 +434,6 @@ abstract class ListDisplay extends KunenaControllerDisplay
     }
 
     /**
-     * Get Message Actions.
-     *
      * @param   array  $messages  messages
      * @param   array  $actions   actions
      *

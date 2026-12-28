@@ -29,8 +29,6 @@ use stdClass;
 use Throwable;
 
 /**
- * class KunenaForum
- *
  * Main class for Kunena Forum which is always present if Kunena framework has been installed.
  *
  * This class can be used to detect and initialize Kunena framework and to make sure that your extension

@@ -18,8 +18,6 @@ namespace Kunena\Forum\Libraries\Exception;
 use RuntimeException;
 
 /**
- * Class KunenaExceptionAuthorise
- *
  * @since   Kunena 6.0
  */
 class KunenaExceptionAuthorise extends RuntimeException

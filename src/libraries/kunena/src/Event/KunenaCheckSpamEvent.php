@@ -73,8 +73,6 @@ class KunenaCheckSpamEvent extends AbstractImmutableEvent
     private string $reason = '';
 
     /**
-     * Constructor.
-     *
      * @param   string  $name       The event name.
      * @param   array   $arguments  The event arguments.
      *

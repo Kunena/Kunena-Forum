@@ -30,8 +30,6 @@ use Kunena\Forum\Libraries\Forum\KunenaForum;
 use stdClass;
 
 /**
- * Class KunenaModule
- *
  * @since   Kunena 6.0
  */
 abstract class KunenaModule

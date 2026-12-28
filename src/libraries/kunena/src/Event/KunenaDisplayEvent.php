@@ -29,8 +29,6 @@ use Joomla\Registry\Registry;
 class KunenaDisplayEvent extends AbstractImmutableEvent
 {
     /**
-     * Constructor.
-     *
      * @param   string  $name       The event name.
      * @param   array   $arguments  The event arguments.
      *

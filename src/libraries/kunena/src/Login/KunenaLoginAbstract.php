@@ -18,8 +18,6 @@ namespace Kunena\Forum\Libraries\Login;
 use Joomla\Registry\Registry;
 
 /**
- * class KunenaLoginAbstract
- *
  * @since   Kunena 7.0
  */
 abstract class KunenaLoginAbstract

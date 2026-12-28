@@ -16,8 +16,6 @@ namespace Kunena\Forum\Libraries\File;
 \defined('_JEXEC') or die;
 
 /**
- * Class KunenaFile
- *
  * @since   Kunena 6.0
  */
 class KunenaFile

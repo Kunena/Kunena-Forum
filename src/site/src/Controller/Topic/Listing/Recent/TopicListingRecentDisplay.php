@@ -337,8 +337,6 @@ class TopicListingRecentDisplay extends ListDisplay
     }
 
     /**
-     * Prepare document.
-     *
      * @return  void
      *
      * @since   Kunena 6.0

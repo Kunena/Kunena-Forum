@@ -17,8 +17,6 @@ namespace Kunena\Forum\Libraries;
 use Joomla\CMS\Factory;
 
 /**
- * Class KunenaInstaller
- *
  * @since   Kunena 6.0
  */
 class KunenaInstaller

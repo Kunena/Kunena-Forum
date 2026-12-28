@@ -41,8 +41,6 @@ use Throwable;
 KunenaRoute::initialize();
 
 /**
- * Class KunenaRoute
- *
  * @since   Kunena 6.0
  */
 abstract class KunenaRoute

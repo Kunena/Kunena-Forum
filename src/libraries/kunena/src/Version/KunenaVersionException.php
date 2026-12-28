@@ -17,8 +17,6 @@ namespace Kunena\Forum\Libraries\Version;
 use Exception;
 
 /**
- * Class KunenaVersionException
- *
  * @since   Kunena 6.0
  */
 class KunenaVersionException extends Exception

@@ -18,8 +18,6 @@ namespace Kunena\Forum\Site\Layout\Widget;
 use Kunena\Forum\Libraries\Layout\KunenaLayout;
 
 /**
- * WidgetAnnouncement
- *
  * @since   Kunena 6.2
  */
 class WidgetAnnouncement extends KunenaLayout

@@ -19,8 +19,6 @@ use Joomla\CMS\Form\Field\RadioField;
 use Joomla\CMS\Uri\Uri;
 
 /**
- * ProtectAttachmentsField
- *
  * @since 7.0.0
  */
 class ProtectAttachmentsField extends RadioField

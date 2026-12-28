@@ -21,8 +21,6 @@ use Joomla\CMS\Plugin\PluginHelper;
 use Kunena\Forum\Libraries\Event\KunenaGetLoginEvent;
 
 /**
- * Class KunenaLogin
- *
  * @since   Kunena 6.0
  */
 class KunenaLogin

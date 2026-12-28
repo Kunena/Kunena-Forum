@@ -44,8 +44,6 @@ use Kunena\Forum\Libraries\Forum\Topic\Rate\KunenaRateHelper;
 use RuntimeException;
 
 /**
- * Class Kunena
- *
  * @since   Kunena 6.0
  */
 class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwareInterface

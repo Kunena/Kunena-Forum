@@ -267,7 +267,7 @@ class KunenaCategoryTransfer
         foreach (self::filterConfig($incoming) as $key => $value) {
             // As the settings snapshot: the file is not checked by the form, so a text for a number ("thankYouMax": "abc") was saved
             // and every page of a topic was an error.
-            if (!KunenaSettingsSnapshot::inRange($value, $ranges[$key] ?? null)) {
+            if (!KunenaSettingsSnapshot::inRange($value, $ranges[$key] ?? null) || KunenaSettingsSnapshot::isMissingTemplate((string) $key, $value)) {
                 continue;
             }
 

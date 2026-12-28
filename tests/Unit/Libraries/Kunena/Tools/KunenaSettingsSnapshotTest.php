@@ -12,6 +12,7 @@
 
 namespace Kunena\Tests\Unit\Libraries\Kunena\Tools;
 
+use Kunena\Forum\Libraries\Tools\KunenaCategoryTransfer;
 use Kunena\Forum\Libraries\Tools\KunenaSettingsSnapshot as S;
 use Kunena\Tests\Unit\UnitTestCase;
 
@@ -102,5 +103,21 @@ class KunenaSettingsSnapshotTest extends UnitTestCase
 
         $this->assertSame(['boardTitle' => ['from' => 'Old', 'to' => 'New']], $preview['changes']);
         $this->assertSame(['stopForumSpamKey', 'unknownOption'], $preview['ignored']);
+    }
+
+    /**
+     * The template of another site, which this one does not have, became the default: the forum fell back to Agora.
+     */
+    public function testATemplateWhichIsNotInstalledIsIgnored(): void
+    {
+        \defined('KPATH_SITE') || \define('KPATH_SITE', \dirname(__DIR__, 5) . '/src/site');
+
+        foreach (['no-such-template', '../agora', ['agora']] as $template) {
+            $this->assertSame(['changes' => [], 'ignored' => ['template']], S::preview(['template' => $template], ['template' => 'agora']));
+        }
+
+        $this->assertSame([], KunenaCategoryTransfer::configChanges(['template' => 'agora'], ['template' => 'no-such-template']));
+        $this->assertSame(['template' => 'aurelia'], KunenaCategoryTransfer::configChanges(['template' => 'agora'], ['template' => 'aurelia']));
+        $this->assertArrayHasKey('template', S::preview(['template' => 'aurelia'], ['template' => 'agora'])['changes']);
     }
 }

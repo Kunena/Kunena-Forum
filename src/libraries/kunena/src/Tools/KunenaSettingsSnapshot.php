@@ -203,7 +203,7 @@ class KunenaSettingsSnapshot
         foreach ($import as $name => $value) {
             $name = (string) $name;
 
-            if (!\array_key_exists($name, $current) || self::isPrivate($name) || !self::inRange($value, $ranges[$name] ?? null)) {
+            if (!\array_key_exists($name, $current) || self::isPrivate($name) || !self::inRange($value, $ranges[$name] ?? null) || self::isMissingTemplate($name, $value)) {
                 $ignored[] = $name;
 
                 continue;
@@ -218,6 +218,23 @@ class KunenaSettingsSnapshot
         sort($ignored);
 
         return ['changes' => $changes, 'ignored' => $ignored];
+    }
+
+    /**
+     * Whether the value is a default template which this site does not have: the forum fell back to Agora, its own template was no longer
+     * used, and the list of the templates had no default (the button there refuses such a template too).
+     *
+     * @param   string  $name   The setting.
+     * @param   mixed   $value  The value of the file.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    public static function isMissingTemplate(string $name, mixed $value): bool
+    {
+        return $name === 'template'
+            && (!\is_string($value) || preg_match('/^[\w\-]+$/', $value) !== 1 || !is_file(KPATH_SITE . "/template/$value/config/template.xml"));
     }
 
     /**

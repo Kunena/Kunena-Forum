@@ -62,7 +62,7 @@ describe('Kunena search: what is found', () => {
   it('says that the keyword is too short', () => {
     ['', '&childforums=0'].forEach((extra) => {
       cy.request(`${base}&view=search&task=results&query=ab&searchdate=all${extra}`).its('body')
-        .should('include', 'At least one keyword should be over three characters long.');
+        .should('include', 'At least one keyword should be at least three characters long.');
     });
   });
 

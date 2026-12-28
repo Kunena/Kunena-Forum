@@ -139,7 +139,7 @@ $walk(0, 0);
                         <span class="kd-pill kd-pill--warn"><?php echo Text::_('COM_KUNENA_TOOLS_TOPICS_STATE_TRASHED') ?></span>
                     <?php endif ?>
                 </div>
-                <input type="hidden" name="messages[<?php echo $mesid ?>][opened]" value="<?php echo KunenaTopicEditor::hash((string) $message['subject'], (string) $message['message']) ?>">
+                <input type="hidden" name="messages[<?php echo $mesid ?>][opened]" value="<?php echo $this->escape((string) ($message['opened'] ?? KunenaTopicEditor::hash((string) $message['subject'], (string) $message['message']))) ?>">
                 <div class="kd-form__field">
                     <label for="kd-post-subject-<?php echo $mesid ?>"><?php echo Text::_($first ? 'COM_KUNENA_TOPIC_EDIT_SUBJECT_TOPIC' : 'COM_KUNENA_TOPIC_EDIT_SUBJECT') ?></label>
                     <input type="text" class="form-control" id="kd-post-subject-<?php echo $mesid ?>" name="messages[<?php echo $mesid ?>][subject]"

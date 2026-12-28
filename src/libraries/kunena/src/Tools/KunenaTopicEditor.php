@@ -192,6 +192,26 @@ class KunenaTopicEditor
     }
 
     /**
+     * The messages of the form with the texts which were typed and not saved. With the hash of when their form was opened: a message which somebody
+     * else changed meanwhile is refused again, not overwritten.
+     *
+     * @param   array  $messages  The messages of the page: id => row.
+     * @param   array  $refused   The refused ones of saveOnSite().
+     *
+     * @return  array
+     *
+     * @since   Kunena 8.0
+     */
+    public static function withRefused(array $messages, array $refused): array
+    {
+        foreach (array_intersect_key($refused, $messages) as $id => $typed) {
+            $messages[$id] = $typed + $messages[$id];
+        }
+
+        return $messages;
+    }
+
+    /**
      * Saves a topic of this site: its settings, then the changed messages, each as an edit of the current user.
      *
      * @param   int     $id       The topic.
@@ -199,13 +219,14 @@ class KunenaTopicEditor
      * @param   array   $posted   The messages of the form: id => ['subject' => ..., 'message' => ..., 'opened' => ...].
      * @param   string  $reason   The reason of the edit, shown under the edited messages.
      *
-     * @return  array{saved: int, empty: int, failed: int, moved: bool|null, topic: bool}  moved: null when it stays.
+     * @return  array{saved: int, empty: int, failed: int, moved: bool|null, topic: bool, refused: array<int, array{subject: string, message: string, opened: string}>}
+     *          moved: null when it stays; refused: the messages which were not saved, as they were typed.
      *
      * @since   Kunena 8.0
      */
     public static function saveOnSite(int $id, array $fields, array $posted, string $reason): array
     {
-        $result = ['saved' => 0, 'empty' => 0, 'failed' => 0, 'moved' => null, 'topic' => false];
+        $result = ['saved' => 0, 'empty' => 0, 'failed' => 0, 'moved' => null, 'topic' => false, 'refused' => []];
         $topic  = KunenaTopicHelper::get($id);
 
         if (!$topic->exists() || (int) $topic->moved_id) {
@@ -227,6 +248,7 @@ class KunenaTopicEditor
         $result['failed'] = \count($found['unknown']);
         $me               = KunenaUserHelper::getMyself();
         $reason           = mb_substr(trim($reason), 0, 200);
+        $refused          = array_merge($found['empty'], array_intersect($found['unknown'], array_keys($saved)));
 
         foreach ($found['changes'] as $mesid => $change) {
             $message = $saved[$mesid]['object'];
@@ -240,11 +262,23 @@ class KunenaTopicEditor
 
             $result[$ok ? 'saved' : 'failed']++;
 
+            if (!$ok) {
+                $refused[] = $mesid;
+            }
+
             // Only a subject which was changed here: a moderator can give the topic another title than its first message, and a corrected
             // text put the old one back.
             if ($ok && $mesid === (int) $topic->first_post_id && $change['subject'] !== self::subject((string) $saved[$mesid]['subject'])) {
                 $topic->subject = $change['subject'];
             }
+        }
+
+        foreach ($refused as $mesid) {
+            $result['refused'][$mesid] = [
+                'subject' => (string) ($posted[$mesid]['subject'] ?? ''),
+                'message' => (string) ($posted[$mesid]['message'] ?? ''),
+                'opened'  => (string) ($posted[$mesid]['opened'] ?? ''),
+            ];
         }
 
         // The settings of the topic. One which is as it was when the form was opened is not changed: a moderator locked or moved the topic

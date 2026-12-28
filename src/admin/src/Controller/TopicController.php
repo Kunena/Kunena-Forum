@@ -31,6 +31,13 @@ use Kunena\Forum\Libraries\Tools\KunenaTopicManager;
 class TopicController extends BaseController
 {
     /**
+     * The messages which the last save refused, in the state of the user: the topic and the messages as they were typed.
+     *
+     * @since   Kunena 8.0
+     */
+    public const REFUSED = 'com_kunena.edit.topic.refused';
+
+    /**
      * Saves the topic and shows it again.
      *
      * @return  void
@@ -106,6 +113,9 @@ class TopicController extends BaseController
         $posted = (array) $this->input->post->get('messages', [], 'raw');
         $result = KunenaTopicEditor::saveOnSite($id, $fields, $posted, (string) $this->input->post->get('reason', '', 'raw'));
 
+        // The form opens again with what was typed: it came from the database, and a long text was gone.
+        $this->app->setUserState(self::REFUSED, $result['refused'] ? ['topic' => $id, 'messages' => $result['refused']] : null);
+
         if (!$result['topic'] && !$result['saved']) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_TOPIC_EDIT_ERROR'), 'error');
 
@@ -129,7 +139,7 @@ class TopicController extends BaseController
             $this->app->enqueueMessage(Text::_('COM_KUNENA_TOPIC_EDIT_NOT_MOVED'), 'warning');
         }
 
-        if ($close) {
+        if ($close && !$result['refused']) {
             $this->cancel();
         }
     }

@@ -23,6 +23,7 @@ use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Toolbar\ToolbarHelper;
 use Joomla\CMS\Uri\Uri;
+use Kunena\Forum\Administrator\Controller\TopicController;
 use Kunena\Forum\Administrator\View\Topics\HtmlView as TopicsView;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Libraries\Tools\KunenaCategoryTransfer;
@@ -105,6 +106,14 @@ class HtmlView extends BaseHtmlView
             Factory::getApplication()->redirect(Route::_('index.php?option=com_kunena&view=topics', false));
 
             return;
+        }
+
+        // What was typed and not saved, once.
+        $refused = (array) Factory::getApplication()->getUserState(TopicController::REFUSED);
+        Factory::getApplication()->setUserState(TopicController::REFUSED, null);
+
+        if ((int) ($refused['topic'] ?? 0) === (int) $this->data['topic']['id']) {
+            $this->data['messages'] = KunenaTopicEditor::withRefused($this->data['messages'], (array) $refused['messages']);
         }
 
         // No other page of the administration while the form is open (the menu on the left).

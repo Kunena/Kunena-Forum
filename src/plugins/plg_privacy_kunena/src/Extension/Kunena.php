@@ -35,6 +35,7 @@ use Kunena\Forum\Libraries\Forum\Message\KunenaMessageReporters;
 use Kunena\Forum\Libraries\Forum\Message\Thankyou\KunenaMessageThankyouHelper;
 use Kunena\Forum\Libraries\Forum\Topic\Poll\KunenaPollHelper;
 use Kunena\Forum\Libraries\Forum\Topic\Rate\KunenaRateHelper;
+use Kunena\Forum\Libraries\Log\KunenaLog;
 use Kunena\Forum\Plugin\Privacy\Kunena\Helper\KunenaHelper;
 
 /**
@@ -239,6 +240,7 @@ class Kunena extends PrivacyPlugin implements SubscriberInterface, DatabaseAware
         // Delete miscellaneous
         KunenaHelper::deleteUserData('#__kunena_logs', 'user_id', $user->id);
         KunenaHelper::deleteUserData('#__kunena_logs', 'target_user', $user->id);
+        $this->deleteReportsToStopForumSpam((string) ($event->getRequest()->email ?? ''));
         // The topics which he rated get the rating of the other ratings, and the users whom he thanked the number of the thanks
         // which are left: both numbers are stored, and kept his ratings and his thanks.
         $rated = KunenaRateHelper::topicsRatedBy((int) $user->id);
@@ -440,6 +442,37 @@ class Kunena extends PrivacyPlugin implements SubscriberInterface, DatabaseAware
         }
 
         return $domain;
+    }
+
+    /**
+     * The entries of the log which tell that he was reported to StopForumSpam did not say whom they are of: they are found by the address in
+     * them. His e-mail address, IP address and username stayed in the log.
+     *
+     * @param   string  $email  His e-mail address (of the request: the one of the account may be gone already).
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    private function deleteReportsToStopForumSpam(string $email): void
+    {
+        if ($email === '') {
+            return;
+        }
+
+        $db    = Factory::getContainer()->get('DatabaseDriver');
+        $query = $db->createQuery()
+            ->select($db->quoteName(['id', 'data']))
+            ->from($db->quoteName('#__kunena_logs'))
+            ->where($db->quoteName('operation') . ' = ' . $db->quote(KunenaLog::LOG_USER_REPORT_STOPFORUMSPAM));
+
+        foreach ($db->setQuery($query)->loadObjectList() as $entry) {
+            $data = json_decode((string) $entry->data, true);
+
+            if (\is_array($data) && strcasecmp((string) ($data['email_reported'] ?? ''), $email) === 0) {
+                KunenaHelper::deleteUserData('#__kunena_logs', 'id', (int) $entry->id);
+            }
+        }
     }
 
     /**

@@ -1529,6 +1529,7 @@ class UserController extends KunenaController
             $data['email']            = $spammer->email;
             $data['stopForumSpamKey'] = $this->config->stopForumSpamKey;
             $data['evidence']         = $evidence;
+            $data['userid']           = $userid;
 
             try {
                 $result = KunenaUserHelper::storeCheckStopforumspam($data, 'add');

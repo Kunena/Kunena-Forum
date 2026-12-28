@@ -107,6 +107,7 @@ trait TopicModerationTrait
             'email'            => $author ? $author->email : (string) $message->email,
             'stopForumSpamKey' => $this->config->stopForumSpamKey,
             'evidence'         => $evidence,
+            'userid'           => $author ? (int) $author->id : 0,
         ];
 
         try {

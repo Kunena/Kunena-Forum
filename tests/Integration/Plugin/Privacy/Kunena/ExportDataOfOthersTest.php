@@ -16,6 +16,7 @@ use Joomla\CMS\Event\Privacy\ExportRequestEvent;
 use Joomla\CMS\Event\Privacy\RemoveDataEvent;
 use Joomla\CMS\Factory;
 use Joomla\CMS\User\User;
+use Joomla\Component\Privacy\Administrator\Table\RequestTable;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
@@ -327,5 +328,27 @@ class ExportDataOfOthersTest extends IntegrationTestCase implements DBTestInterf
         $this->assertSame(['LOG_USER_REPORT_STOPFORUMSPAM'], array_column($logs, 'operation'));
         $this->assertSame(['203.0.113.1'], array_column($logs, 'ip'));
         $this->assertSame([[], []], [array_column($logs, 'data'), array_column($logs, 'target_user')]);
+    }
+    /**
+     * A report to StopForumSpam did not name its user: his address stayed in the log after the removal of his data.
+     */
+    public function testTheRemovalDeletesHisReportsToStopForumSpam(): void
+    {
+        foreach ([1 => 'Spammer@example.org', 2 => 'other@example.org'] as $id => $email) {
+            $this->insertRow('#__kunena_logs', [
+                'id'   => $id, 'type' => 1, 'user_id' => self::OTHER, 'target_user' => 0, 'ip' => '', 'time' => 1, 'operation' => 'LOG_USER_REPORT_STOPFORUMSPAM',
+                'data' => json_encode(['user_ip_reported' => '203.0.113.1', 'username_reported' => 'x', 'email_reported' => $email]),
+            ]);
+        }
+
+        $request        = (new ReflectionClass(RequestTable::class))->newInstanceWithoutConstructor();
+        $request->email = 'spammer@example.org';
+        $event          = $this->createStub(RemoveDataEvent::class);
+        $event->method('getUser')->willReturn($this->user());
+        $event->method('getRequest')->willReturn($request);
+
+        (new ReflectionClass(Kunena::class))->newInstanceWithoutConstructor()->onPrivacyRemoveData($event);
+
+        $this->assertEquals([['id' => 2]], $this->fetchAll('SELECT id FROM #__kunena_logs'));
     }
 }

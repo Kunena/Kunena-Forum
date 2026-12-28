@@ -1213,7 +1213,8 @@ abstract class KunenaUserHelper
                     ],
                     null,
                     null,
-                    null
+                    // Whom the entry is of: the removal of his data (the privacy tools) deletes it.
+                    empty($data['userid']) ? null : self::get((int) $data['userid'])
                 );
             }
         }

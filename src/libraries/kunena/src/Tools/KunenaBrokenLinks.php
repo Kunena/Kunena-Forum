@@ -201,7 +201,7 @@ abstract class KunenaBrokenLinks extends KunenaLinkPreview
         foreach (['HEAD', 'GET'] as $method) {
             $code = self::request($target, $hostHeader, $host, $method, $timeout);
 
-            if ($code !== 405 && $code !== 501 && $code !== 0) {
+            if (!\in_array($code, [405, 501, 0], true)) {
                 return $code;
             }
         }

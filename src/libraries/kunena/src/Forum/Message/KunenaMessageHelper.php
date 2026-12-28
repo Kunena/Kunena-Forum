@@ -256,7 +256,7 @@ abstract class KunenaMessageHelper
         $mode        = $params['mode'] ?? 'recent';
         $user        = $params['user'] ?? false;
         $where       = isset($params['where']) ? (string) $params['where'] : '';
-        $childforums = isset($params['childforums']) ? (bool) $params['childforums'] : false;
+        $childforums = isset($params['childforums']) && (bool) $params['childforums'];
 
         // On a multilingual site the messages of the topics of another language are left out.
         if (KunenaMultilanguage::isEnabled() && ($params['language'] ?? '') !== 'all') {

@@ -35,7 +35,7 @@ class TableKunenaAnnouncements extends KunenaTable
      * @var     int|null
      * @since   Kunena 6.0
      */
-    public $id = null;
+    public $id;
 
     /**
      * @var     string|null

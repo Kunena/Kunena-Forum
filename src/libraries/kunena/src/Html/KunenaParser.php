@@ -457,8 +457,8 @@ abstract class KunenaParser
 
         for ($from = 0; $from < $length; $from = $to) {
             // The text in pieces: up to the next [ or with the next ].
-            $end    = $from + ($txt[$from] === '[' ? 1 : 0);
-            $end    = $end + strcspn($txt, '[]', $end);
+            $end = $from + ($txt[$from] === '[' ? 1 : 0);
+            $end += strcspn($txt, '[]', $end);
             $closed = $end < $length && $txt[$end] === ']';
             $to     = $closed ? $end + 1 : $end;
             $piece  = substr($txt, $from, $to - $from);

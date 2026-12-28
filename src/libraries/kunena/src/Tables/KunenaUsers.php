@@ -36,7 +36,7 @@ class KunenaUsers extends KunenaTable
      * @var     integer
      * @since   Kunena 6.0
      **/
-    public $userid = null;
+    public $userid;
 
     /**
      * @var     string|null

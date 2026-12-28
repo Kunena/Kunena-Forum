@@ -38,7 +38,7 @@ class TableKunenaMessages extends KunenaTable
      * @var     int|null
      * @since   Kunena 6.0
      */
-    public $id = null;
+    public $id;
 
     /**
      * @var     int|null
@@ -68,7 +68,7 @@ class TableKunenaMessages extends KunenaTable
      * @var     int|null
      * @since   Kunena 6.0
      */
-    public $userid = null;
+    public $userid;
 
     /**
      * @var     string|null
@@ -182,7 +182,7 @@ class TableKunenaMessages extends KunenaTable
      * @var     string|null
      * @since   Kunena 6.0
      */
-    public $message = null;
+    public $message;
 
     /**
      * @param   DatabaseDriver  $db  Database driver

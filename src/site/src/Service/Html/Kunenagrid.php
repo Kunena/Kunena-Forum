@@ -185,7 +185,7 @@ class Kunenagrid
             $html[] = '</a>';
         }
 
-        return implode($html);
+        return implode('', $html);
     }
 
     /**

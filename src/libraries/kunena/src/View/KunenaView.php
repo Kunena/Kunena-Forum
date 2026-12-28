@@ -49,7 +49,7 @@ class KunenaView extends HtmlView
      * @var     Document|null
      * @since   Kunena 6.0
      */
-    public $document = null;
+    public $document;
 
     /**
      * @var     CMSApplication|null

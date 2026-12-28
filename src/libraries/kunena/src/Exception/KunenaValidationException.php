@@ -29,7 +29,7 @@ class KunenaValidationException extends KunenaException
      * @var    string[]
      * @since  Kunena 8.0
      */
-    private array $messages;
+    private readonly array $messages;
 
     /**
      * @param   string[]  $messages  The reasons (at least one).

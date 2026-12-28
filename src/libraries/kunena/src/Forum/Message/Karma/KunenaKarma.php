@@ -35,7 +35,7 @@ class KunenaKarma
      * @var     int|null
      * @since   Kunena 8.0
      */
-    public $id = null;
+    public $id;
 
     /**
      * @var     string|null
@@ -47,7 +47,7 @@ class KunenaKarma
      * @var     int|null
      * @since   Kunena 6.2
      */
-    public $userid = null;
+    public $userid;
 
     /**
      * @var     int|null

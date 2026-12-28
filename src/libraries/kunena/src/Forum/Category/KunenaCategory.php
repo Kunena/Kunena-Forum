@@ -158,7 +158,7 @@ class KunenaCategory extends KunenaDatabaseObject
      * @var     integer
      * @since   Kunena 6.0
      */
-    public $id = null;
+    public $id;
 
     /**
      * @var     integer
@@ -547,7 +547,7 @@ class KunenaCategory extends KunenaDatabaseObject
         $this->params = $registry;
 
         if (!$this->_name) {
-            $this->_name = \get_class($this);
+            $this->_name = $this::class;
         }
 
         $this->_alias = $this->alias ?? '';
@@ -556,7 +556,7 @@ class KunenaCategory extends KunenaDatabaseObject
     /**
      * @param   string  $alias  alias
      *
-     * @return  boolean|void
+     * @return  boolean|null
      *
      * @since   Kunena 6.0
      * @throws Exception
@@ -596,6 +596,8 @@ class KunenaCategory extends KunenaDatabaseObject
 
             return false;
         }
+
+        return null;
     }
 
     /**

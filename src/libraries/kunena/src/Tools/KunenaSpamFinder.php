@@ -96,7 +96,7 @@ class KunenaSpamFinder
     public static function score(array $row, int $ipUsers = 0): array
     {
         $signs = [];
-        $links = self::countLinks((string) ($row['subject'] ?? '') . ' ' . (string) ($row['message'] ?? ''));
+        $links = self::countLinks(($row['subject'] ?? '') . ' ' . ($row['message'] ?? ''));
 
         if ($links >= 3) {
             $signs[] = 'links_many';

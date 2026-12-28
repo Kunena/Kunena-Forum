@@ -98,7 +98,7 @@ class TemplateModel extends AdminModel
     }
 
     /**
-     * @return  string|void
+     * @return  string|null
      *
      * @since   Kunena 6.0
      */
@@ -112,14 +112,14 @@ class TemplateModel extends AdminModel
         $content = @file_get_contents(KPATH_SITE . '/template/' . $template . '/assets/scss/' . $filename);
 
         if ($content === false) {
-            return;
+            return null;
         }
 
         return self::fieldText($content);
     }
 
     /**
-     * @return  string|void
+     * @return  string|null
      *
      * @since   Kunena 6.0
      */
@@ -131,7 +131,7 @@ class TemplateModel extends AdminModel
         $content  = @file_get_contents(KPATH_MEDIA . '/core/css/' . $filename);
 
         if ($content === false) {
-            return;
+            return null;
         }
 
         return self::fieldText($content);

@@ -62,7 +62,7 @@ class KunenaResponseJson extends JsonResponse
 
                 if (\defined('JDEBUG') && JDEBUG) {
                     $exception += [
-                        'type' => \get_class($e),
+                        'type' => $e::class,
                         'file' => $e->getFile(),
                         'line' => $e->getLine(),
                     ];

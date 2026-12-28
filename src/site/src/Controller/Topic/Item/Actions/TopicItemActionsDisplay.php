@@ -84,9 +84,9 @@ class TopicItemActionsDisplay extends KunenaControllerDisplay
         $template           = KunenaFactory::getTemplate();
         $this->topicButtons = new Registry();
 
-        $fullactions   = $template->params->get('fullactions');
+        $fullactions = $template->params->get('fullactions');
 
-        $button = $fullactions ? true : false;
+        $button = (bool) $fullactions;
 
         if ($this->config->readOnly) {
             throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_NO_ACCESS'), '401');

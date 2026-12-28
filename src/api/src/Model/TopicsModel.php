@@ -54,6 +54,6 @@ class TopicsModel extends ApiListModel
         // With the id after the time, as the posts: topics of the same second came in another order with each page.
         $items = $finder->order('last_post_time', -1)->order('id', -1)->start($start)->limit($limit)->find();
 
-        return [array_map([KunenaApi::class, 'topic'], array_values($items)), $total];
+        return [array_map(KunenaApi::topic(...), array_values($items)), $total];
     }
 }

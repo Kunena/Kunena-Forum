@@ -107,7 +107,7 @@ final class Kunena extends Adapter implements SubscriberInterface
      * @var    ?string
      * @since  7.0.0
      */
-    protected $old_cataccesstype = \null;
+    protected $old_cataccesstype;
 
     /**
      * The view levels of the site (id => groups), read once.
@@ -420,7 +420,7 @@ final class Kunena extends Adapter implements SubscriberInterface
             $items = $this->getItems($lastId, $limit);
         } catch (Throwable $e) {
             ob_end_clean();
-            Log::add("Finder Kunena plugin: getItems({$lastId}, {$limit}) threw " . \get_class($e) . ': ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine(), Log::ERROR);
+            Log::add("Finder Kunena plugin: getItems({$lastId}, {$limit}) threw " . $e::class . ': ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine(), Log::ERROR);
             throw $e;
         }
 
@@ -438,7 +438,7 @@ final class Kunena extends Adapter implements SubscriberInterface
                 $this->index($item);
             } catch (Throwable $e) {
                 ob_end_clean();
-                Log::add("Finder Kunena plugin: index of message {$item->id} threw " . \get_class($e) . ': ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine(), Log::ERROR);
+                Log::add("Finder Kunena plugin: index of message {$item->id} threw " . $e::class . ': ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine(), Log::ERROR);
                 throw $e;
             }
 

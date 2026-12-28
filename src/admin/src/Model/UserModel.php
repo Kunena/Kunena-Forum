@@ -242,7 +242,7 @@ class UserModel extends KunenaModel
     }
 
     /**
-     * @return  array|void|null
+     * @return  array|null
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -269,7 +269,7 @@ class UserModel extends KunenaModel
         } catch (RuntimeException $e) {
             Factory::getApplication()->enqueueMessage($e->getMessage(), 'error');
 
-            return;
+            return null;
         }
 
         return $userids;

@@ -172,8 +172,7 @@ class KunenaTree implements Iterator
     public function &getIndentation($parentid = 0, $itemIndent = [], $gap = false): array
     {
         $parent_tree = &$this->_tree[$parentid];
-        end($parent_tree);
-        $last_id = key($parent_tree);
+        $last_id     = array_key_last($parent_tree);
 
         $list = [];
 

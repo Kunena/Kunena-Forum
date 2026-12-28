@@ -199,7 +199,7 @@ class KunenaUpdateCheck
         $plugins = [];
 
         foreach ($xml->xpath('//files/file[@type="plugin"]') ?: [] as $file) {
-            $plugins[(string) $file['group'] . '/' . (string) $file['id']] = true;
+            $plugins[$file['group'] . '/' . $file['id']] = true;
         }
 
         return $plugins;
@@ -325,7 +325,7 @@ class KunenaUpdateCheck
                 // The manifest of a template of Kunena (KunenaTemplateHelper): <name>.xml was read, which no template has.
                 $file    = $folder . '/config/template.xml';
                 $xml     = is_file($file) ? @simplexml_load_string((string) file_get_contents($file)) : false;
-                $found[] = $name . ($xml && (string) $xml->version !== '' ? ' ' . (string) $xml->version : '');
+                $found[] = $name . ($xml && (string) $xml->version !== '' ? ' ' . $xml->version : '');
             }
         }
 
@@ -358,8 +358,8 @@ class KunenaUpdateCheck
                 : stripos((string) ($manifest['author'] ?? ''), 'kunena') !== false;
 
             if (!$own) {
-                $found[] = $plugin['folder'] . '/' . $plugin['element'] . ' ' . (string) ($manifest['version'] ?? '?')
-                    . ' (' . (string) ($manifest['author'] ?? '?') . ')' . ((int) $plugin['enabled'] ? '' : ' ×');
+                $found[] = $plugin['folder'] . '/' . $plugin['element'] . ' ' . ($manifest['version'] ?? '?')
+                    . ' (' . ($manifest['author'] ?? '?') . ')' . ((int) $plugin['enabled'] ? '' : ' ×');
             }
         }
 

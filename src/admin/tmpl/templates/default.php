@@ -69,7 +69,7 @@ $userId    = $user->id;
                         $img_no  = '<span class="icon-unfeatured" aria-hidden="true"></span>';
                         $img_yes = '<span class="icon-color-featured icon-star" aria-hidden="true"></span>';
 
-                        foreach ($this->templates as $id => $row) :
+                        foreach ($this->templates as $row) :
                             ?>
                             <tr>
                                 <td class="text-center">

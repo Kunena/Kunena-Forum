@@ -62,7 +62,7 @@ $this->addStyleSheet('rating.css');
             <ul class="inline">
                 <?php if ($categoryActions) : ?>
                     <li>
-                        <?php echo implode($categoryActions); ?>
+                        <?php echo implode('', $categoryActions); ?>
                     </li>
                 <?php endif; ?>
             </ul>

@@ -185,7 +185,7 @@ class CategoryModel extends CategoriesModel
             if ($this->me->ordering != 0) {
                 $topicOrdering = $this->me->ordering == 1;
             } else {
-                $topicOrdering = $this->config->defaultSort == 'asc' ? false : true;
+                $topicOrdering = $this->config->defaultSort != 'asc';
             }
 
             $this->pending = [];
@@ -550,7 +550,7 @@ class CategoryModel extends CategoriesModel
         $this->setState('user', $userid);
 
         // Administrator state
-        if ($layout == 'manage' || $layout == 'create' || $layout == 'edit') {
+        if (\in_array($layout, ['manage', 'create', 'edit'])) {
             parent::populateState();
 
             return;

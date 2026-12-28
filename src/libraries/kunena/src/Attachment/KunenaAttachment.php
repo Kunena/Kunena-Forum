@@ -144,7 +144,7 @@ class KunenaAttachment extends KunenaDatabaseObject
      * @var     integer
      * @since   Kunena 6.0
      */
-    public $id = null;
+    public $id;
 
     /**
      * @var     boolean
@@ -386,7 +386,7 @@ class KunenaAttachment extends KunenaDatabaseObject
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|void
+     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 4.0
      */
@@ -397,13 +397,13 @@ class KunenaAttachment extends KunenaDatabaseObject
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_ATTACHMENT_NO_ACCESS'), 404);
         }
 
-        return;
+        return null;
     }
 
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|void
+     * @return  KunenaExceptionAuthorise|null
      *
      * @throws  Exception
      * @since   Kunena 4.0
@@ -413,7 +413,7 @@ class KunenaAttachment extends KunenaDatabaseObject
         // The upload of a guest which waits for its message is his in the session which made it, as when it goes into his message: he could
         // not remove it from the form, and a file which he put into the text was listed under the post a second time.
         if ($this->isWaitingUploadOfGuest($user)) {
-            return;
+            return null;
         }
 
         // Checks if KunenaAttachment is users own or user is moderator in the category (or global)
@@ -421,7 +421,7 @@ class KunenaAttachment extends KunenaDatabaseObject
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_ATTACHMENT_NO_ACCESS'), 403);
         }
 
-        return;
+        return null;
     }
 
     /**
@@ -511,7 +511,7 @@ class KunenaAttachment extends KunenaDatabaseObject
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|void
+     * @return  KunenaExceptionAuthorise|null
      *
      * @throws  Exception
      * @since   Kunena 4.0
@@ -565,7 +565,7 @@ class KunenaAttachment extends KunenaDatabaseObject
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_ATTACHMENT_NO_ACCESS'), $user->userid ? 403 : 401);
         }
 
-        return;
+        return null;
     }
 
     /**

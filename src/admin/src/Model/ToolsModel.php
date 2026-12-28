@@ -546,7 +546,7 @@ class ToolsModel extends AdminModel
     /**
      * Method to get the default joomla template.
      *
-     * @return  boolean|stdClass|void
+     * @return  boolean|stdClass|null
      *
      * @throws  Exception
      * @since   Kunena 1.6
@@ -567,7 +567,7 @@ class ToolsModel extends AdminModel
         } catch (RuntimeException $e) {
             Factory::getApplication()->enqueueMessage($e->getMessage(), 'error');
 
-            return;
+            return null;
         }
 
         $xml = simplexml_load_string((string) file_get_contents(JPATH_SITE . '/templates/' . $template . '/templateDetails.xml'));

@@ -381,7 +381,7 @@ class TopicController extends KunenaController
             $app    = Factory::getApplication();
             $plugin = $app->get('captcha', '0');
 
-            if ($plugin !== 0 && $plugin !== '0' && $plugin !== '' && $plugin !== null) {
+            if (!\in_array($plugin, [0, '0', '', null], true)) {
                 if (PluginHelper::isEnabled('captcha', $plugin)) {
                     try {
                         $captcha = Captcha::getInstance((string) $plugin, ['namespace' => 'kunena_captcha']);

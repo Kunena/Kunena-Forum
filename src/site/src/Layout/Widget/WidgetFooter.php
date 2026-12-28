@@ -97,7 +97,7 @@ class WidgetFooter extends KunenaLayout
     /**
      * Method to get the time of page generation
      *
-     * @return  string|void
+     * @return  string|null
      *
      * @since   Kunena 6.0
      *
@@ -108,7 +108,7 @@ class WidgetFooter extends KunenaLayout
         $config = KunenaFactory::getConfig();
 
         if (!$config->timeToCreatePage) {
-            return;
+            return null;
         }
 
         $profiler = KunenaProfiler::instance('Kunena');

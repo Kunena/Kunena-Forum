@@ -248,12 +248,10 @@ trait MessageNotificationTrait
     /**
      * Gather necessary data to be able to send the notification mail
      *
-     * @return  array
-     *
      * @throws  Exception
      * @since   Kunena 7.1
      */
-    private function gatherNotificationData()
+    private function gatherNotificationData(): array
     {
         if ($this->hold > 1) {
             return [[], false, []];

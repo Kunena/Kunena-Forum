@@ -36,7 +36,7 @@ class TopicModlogDisplayMovedTopicTest extends ControllerTestCase
     protected function controller(): string
     {
         // The page, run as a task: with the user, the rights and the request of the test case.
-        return \get_class(new class () {
+        return (new class () {
             public mixed $redirect = null;
 
             public function show(): void
@@ -52,7 +52,7 @@ class TopicModlogDisplayMovedTopicTest extends ControllerTestCase
                 $class->getMethod('before')->invoke($display);
                 TopicModlogDisplayMovedTopicTest::$entries = array_column($class->getProperty('entries')->getValue($display), 'topic_subject', 'topic_id');
             }
-        });
+        })::class;
     }
 
     public function testTheTitleOfATopicInACategoryOfOthersIsNotTold(): void

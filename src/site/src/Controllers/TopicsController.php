@@ -65,7 +65,7 @@ class TopicsController extends KunenaController
     }
 
     /**
-     * @return  boolean|void
+     * @return  boolean|null
      *
      * @throws  void
      * @throws  Exception
@@ -77,7 +77,7 @@ class TopicsController extends KunenaController
             $this->app->enqueueMessage(Text::_('COM_KUNENA_ERROR_TOKEN'), 'error');
             $this->setRedirectBack();
 
-            return;
+            return null;
         }
 
         $message = '';
@@ -193,6 +193,8 @@ class TopicsController extends KunenaController
         }
 
         $this->setRedirectBack();
+
+        return null;
     }
 
     /**

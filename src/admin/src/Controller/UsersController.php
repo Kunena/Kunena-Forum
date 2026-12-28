@@ -87,7 +87,7 @@ class UsersController extends KunenaController
     /**
      * Edit the user
      *
-     * @return  boolean|void
+     * @return  boolean|null
      *
      * @throws  Exception
      * @since   Kunena 2.0
@@ -115,6 +115,8 @@ class UsersController extends KunenaController
         $this->app->setUserState('kunena.user.userid', $userid);
 
         $this->setRedirect(Route::_("index.php?option=com_kunena&view=user&layout=edit&userid={$userid}", false));
+
+        return null;
     }
 
     /**

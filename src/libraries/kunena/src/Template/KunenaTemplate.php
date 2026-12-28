@@ -997,7 +997,7 @@ HTML;
         $plugin = $app->get('captcha', '0');
         $result = '';
 
-        if ($plugin === 0 || $plugin === '0' || $plugin === '' || $plugin === null || !PluginHelper::isEnabled('captcha', $plugin)) {
+        if (\in_array($plugin, [0, '0', '', null], true) || !PluginHelper::isEnabled('captcha', $plugin)) {
             return $result;
         }
 

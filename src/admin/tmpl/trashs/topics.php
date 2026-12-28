@@ -72,7 +72,7 @@ $listDirn  = $this->escape($this->state->get('list.direction'));
                         $i      = 0;
                         $itemid = KunenaRoute::fixMissingItemID();
 
-                        foreach ($this->items as $id => $row) :
+                        foreach ($this->items as $row) :
                             ?>
                             <tr>
                                 <td><?php echo HTMLHelper::_('grid.id', $i++, intval($row->id)) ?></td>

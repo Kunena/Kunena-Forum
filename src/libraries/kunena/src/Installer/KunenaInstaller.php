@@ -30,7 +30,7 @@ class KunenaInstaller
      * @var     array|null
      * @since   Kunena 6.0
      */
-    protected static $tables = null;
+    protected static $tables;
 
     /**
      * Check if we are allowed to downgrade from the new to the old version.

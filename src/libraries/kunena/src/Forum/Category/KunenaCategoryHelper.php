@@ -180,9 +180,9 @@ abstract class KunenaCategoryHelper
                     case 'name':
                     case 'p.title':
                         if ($params['direction'] > 0) {
-                            uksort($cats, [__CLASS__, 'compareByNameAsc']);
+                            uksort($cats, self::compareByNameAsc(...));
                         } else {
-                            uksort($cats, [__CLASS__, 'compareByNameDesc']);
+                            uksort($cats, self::compareByNameDesc(...));
                         }
                         break;
                     case 'p.published':
@@ -1244,7 +1244,7 @@ abstract class KunenaCategoryHelper
         while (($parent = array_shift($heap)) !== null) {
             foreach (self::$_tree [$parent] ?? [] as $id => $children) {
                 if (!empty($children)) {
-                    array_push($heap, $id);
+                    $heap[] = $id;
                 }
 
                 $cat_instances[$id]->level = $parent ? $cat_instances[$parent]->level + 1 : 0;
@@ -1273,7 +1273,7 @@ abstract class KunenaCategoryHelper
         $db          = Factory::getContainer()->get('DatabaseDriver');
         $categoryIds = [];
 
-        $recountAll = $categories === '' || $categories === null || $categories === [];
+        $recountAll = \in_array($categories, ['', null, []], true);
 
         if (\is_array($categories)) {
             $categoryIds = $categories;

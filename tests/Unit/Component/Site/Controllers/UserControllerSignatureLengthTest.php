@@ -141,7 +141,7 @@ class UserControllerSignatureLengthTest extends UnitTestCase
         try {
             self::invoke($controller, 'saveProfile');
             $this->fail('The save goes on after the signature without a site.');
-        } catch (KeyNotFoundException $e) {
+        } catch (KeyNotFoundException) {
             return $user->signature;
         }
     }

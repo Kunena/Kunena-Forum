@@ -377,7 +377,6 @@ class AllConfigOptionsTest extends UnitTestCase
      */
     private const array NOT_READ_YET = ['homeId', 'mainMenuId'];
 
-    /** @var string|null */
     private static ?string $code = null;
 
     /**

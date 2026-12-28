@@ -38,7 +38,7 @@ class LanguagePackageTest extends UnitTestCase
             $names = array_map(strval(...), iterator_to_array($files->filename, false));
             sort($names);
 
-            $named[(string) $files['folder'] . ' to ' . $files['target']] = $names;
+            $named[$files['folder'] . ' to ' . $files['target']] = $names;
         }
 
         $this->assertSame(

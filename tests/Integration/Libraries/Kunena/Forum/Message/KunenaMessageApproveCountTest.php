@@ -554,7 +554,7 @@ class KunenaMessageApproveCountTest extends IntegrationTestCase implements DBTes
 
         try {
             KunenaTopicHelper::get(self::TOPIC)->move(KunenaTopicHelper::get(2));
-        } catch (\Exception $e) {
+        } catch (\Exception) {
             $refused = true;
         }
 

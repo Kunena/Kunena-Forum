@@ -79,7 +79,7 @@ $listDirn  = $this->escape($this->state->get('list.direction'));
                         <?php
                         $i = 0;
 
-                        foreach ($this->items as $id => $attachment) :
+                        foreach ($this->items as $attachment) :
                             $message = $attachment->getMessage();
                             ?>
                             <tr>

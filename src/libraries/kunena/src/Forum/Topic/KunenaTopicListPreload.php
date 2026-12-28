@@ -183,7 +183,7 @@ abstract class KunenaTopicListPreload
             return;
         }
 
-        (self::$surveyLoader ?? Closure::fromCallable([self::class, 'loadSurveyed']))($surveyed);
+        (self::$surveyLoader ?? self::loadSurveyed(...))($surveyed);
     }
 
     /**
@@ -318,7 +318,7 @@ abstract class KunenaTopicListPreload
             return;
         }
 
-        (self::$loader ?? Closure::fromCallable([self::class, 'load']))($collected);
+        (self::$loader ?? self::load(...))($collected);
     }
 
     /**

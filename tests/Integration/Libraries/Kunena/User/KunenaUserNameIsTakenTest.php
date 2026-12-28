@@ -64,6 +64,7 @@ class KunenaUserNameIsTakenTest extends IntegrationTestCase implements DBTestInt
             'container' => Factory::$container,
             'config'    => $this->replace(KunenaConfig::class, 'instance', null),
             'field'     => $this->replace(KunenaUserName::class, 'displayNameField', null),
+            'names'     => $this->replace(KunenaUserName::class, 'displayNames', []),
         ];
 
         Factory::$container = $container;
@@ -89,6 +90,7 @@ class KunenaUserNameIsTakenTest extends IntegrationTestCase implements DBTestInt
             Factory::$container = $this->saved['container'];
             $this->replace(KunenaConfig::class, 'instance', $this->saved['config']);
             $this->replace(KunenaUserName::class, 'displayNameField', $this->saved['field']);
+            $this->replace(KunenaUserName::class, 'displayNames', $this->saved['names']);
         }
 
         parent::tearDown();
@@ -104,6 +106,17 @@ class KunenaUserNameIsTakenTest extends IntegrationTestCase implements DBTestInt
     {
         $this->assertTrue(KunenaUserName::isTaken($this->long . 'x', self::ANN), 'saved as the 100 characters of Joe\'s nickname');
         $this->assertTrue(KunenaUserName::isTaken('R' . str_repeat('e', 99) . 'ee', self::ANN), 'saved as the real name of Joe');
+    }
+
+    /**
+     * Joe has his nickname, and later somebody registers with it as his real name: every save of Joe's profile was refused.
+     */
+    public function testTheNicknameWhichTheUserHasIsHis(): void
+    {
+        $this->insertRow('#__users', ['id' => 52, 'name' => $this->long, 'username' => 'later', 'email' => 'later@example.com', 'params' => '{}']);
+
+        $this->assertFalse(KunenaUserName::isTaken($this->long, self::JOE));
+        $this->assertTrue(KunenaUserName::isTaken($this->long, self::ANN));
     }
 
     private function replace(string $class, string $name, mixed $value): mixed

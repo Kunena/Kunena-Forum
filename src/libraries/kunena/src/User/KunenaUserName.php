@@ -348,7 +348,9 @@ abstract class KunenaUserName
         $nickname = trim(preg_replace('/\s+/', ' ', strip_tags($nickname)));
         $nickname = trim(\function_exists('mb_substr') ? mb_substr($nickname, 0, 100) : substr($nickname, 0, 100));
 
-        if ($nickname === '') {
+        // The nickname which the user has already is his: somebody who registered later with it as a name kept him from every save of his
+        // profile, which sends the nickname too.
+        if ($nickname === '' || $nickname === trim(preg_replace('/\s+/', ' ', self::getDisplayName($userid)))) {
             return false;
         }
 

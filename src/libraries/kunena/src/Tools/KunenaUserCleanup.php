@@ -394,18 +394,24 @@ class KunenaUserCleanup
             return $messages;
         }
 
+        // By their author, not with getLatestMessages(): that looks in the channels of the categories, and left out the messages of a
+        // category which shows only the topics of others.
+        $db = Factory::getContainer()->get('DatabaseDriver');
+
         foreach ($modes as $mode) {
-            $params = ['starttime' => '-1', 'nolimit' => -1, 'user' => $userid];
+            [$hold, $right] = match ($mode) {
+                'unapproved' => [' = 1', 'approve'],
+                'deleted'    => [' >= 2', 'undelete'],
+                default      => [' = 0', 'read'],
+            };
+            $query = $db->createQuery()
+                ->select($db->quoteName('id'))
+                ->from($db->quoteName('#__kunena_messages'))
+                ->where($db->quoteName('userid') . ' = ' . $userid)
+                ->where($db->quoteName('hold') . $hold)
+                ->order($db->quoteName('time') . ' DESC, ' . $db->quoteName('id') . ' DESC');
 
-            if ($mode !== 'recent') {
-                $params['mode'] = $mode;
-            }
-
-            [, $list] = KunenaMessageHelper::getLatestMessages(false, 0, 0, $params);
-
-            foreach ($list as $message) {
-                $messages[$message->id] = $message;
-            }
+            $messages += KunenaMessageHelper::getMessages($db->setQuery($query)->loadColumn(), $right);
         }
 
         return $messages;

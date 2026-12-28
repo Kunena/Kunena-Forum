@@ -490,4 +490,18 @@ class UsersControllerTasksTest extends ControllerTestCase
             $this->assertNotSame($before, $this->state(), $task . ': ' . json_encode($this->messages));
         }
     }
+
+    /**
+     * A category which shows only the topics of other categories (its channels) has messages too: those of the user stayed there.
+     */
+    public function testTheMessagesOfACategoryWhichShowsOnlyOthersGoToo(): void
+    {
+        $this->posts();
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_categories SET channels = ' . self::OTHER_CATEGORY . ' WHERE id = ' . self::CATEGORY)->execute();
+
+        $this->task('trashusermessages', ['cid' => [self::SPAMMER]]);
+
+        $holds = $this->fetchAll('SELECT id FROM #__kunena_messages WHERE userid = ' . self::SPAMMER . ' AND hold < 2');
+        $this->assertSame([], $holds);
+    }
 }

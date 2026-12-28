@@ -52,6 +52,21 @@ abstract class KunenaTemplateHelper
     }
 
     /**
+     * May the user change the files of a template (its SCSS and CSS) or put back its settings? Who may install templates, and the
+     * administrators of Kunena: the right to manage the forum is given to people who run it.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    public static function canChangeFiles(): bool
+    {
+        $user = Factory::getApplication()->getIdentity();
+
+        return self::canInstall() || ($user && $user->authorise('core.admin', 'com_kunena'));
+    }
+
+    /**
      * isDefault
      *
      * @param   string  $template  template

@@ -42,4 +42,26 @@ class TemplateControllerRefusedTest extends ControllerTestCase
         $this->assertCount(1, $this->messages);
         $this->assertStringContainsString('view=templates', (string) $this->redirect);
     }
+    /**
+     * Who manages the forum, but may not install extensions nor administer Kunena, changed the look of the forum for everybody and emptied the
+     * settings of a template.
+     */
+    #[TestWith(['restore', ['templatename' => 'no-such-template']])]
+    #[TestWith(['saveScss', ['cid' => ['no-such-template'], 'filename' => 'no-scss.txt', 'filecontent' => '']])]
+    #[TestWith(['applyCss', ['cid' => ['no-such-template'], 'filename' => 'no-css.txt', 'filecontent' => '']])]
+    public function testWhoOnlyManagesTheForumDoesNotChangeTheFilesOfATemplate(string $task, array $request): void
+    {
+        \defined('KPATH_SITE') || \define('KPATH_SITE', \dirname(__DIR__, 5) . '/src/site');
+        $this->user(10);
+
+        $this->runTask($task, 10, $request, 'post', 'administrator');
+        $this->assertOnlyMessage('JERROR_ALERTNOAUTHOR', 'error');
+
+        // An administrator of Kunena comes further (the template is not there, and the name of the file is refused: nothing is written).
+        $this->messages = [];
+        $this->rights[] = 'core.admin:com_kunena';
+        $this->runTask($task, 10, $request, 'post', 'administrator');
+        $this->assertCount(1, $this->messages);
+        $this->assertStringNotContainsString('JERROR_ALERTNOAUTHOR', json_encode($this->messages));
+    }
 }

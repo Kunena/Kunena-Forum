@@ -525,6 +525,13 @@ class TemplateController extends FormController
             return;
         }
 
+        if (!KunenaTemplateHelper::canChangeFiles()) {
+            $this->app->enqueueMessage(Text::_('JERROR_ALERTNOAUTHOR'), 'error');
+            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+
+            return;
+        }
+
         $template = $this->input->getCmd('templatename');
 
         if (!$this->isSafeTemplateName($template)) {
@@ -789,6 +796,13 @@ class TemplateController extends FormController
             return;
         }
 
+        if (!KunenaTemplateHelper::canChangeFiles()) {
+            $this->app->enqueueMessage(Text::_('JERROR_ALERTNOAUTHOR'), 'error');
+            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+
+            return;
+        }
+
         if (!$templatename) {
             $this->app->enqueueMessage(
                 Text::_('COM_KUNENA_A_TEMPLATE_MANAGER_OPERATION_FAILED') . ': '
@@ -884,6 +898,13 @@ class TemplateController extends FormController
 
         if (!Session::checkToken()) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_ERROR_TOKEN'), 'error');
+            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+
+            return;
+        }
+
+        if (!KunenaTemplateHelper::canChangeFiles()) {
+            $this->app->enqueueMessage(Text::_('JERROR_ALERTNOAUTHOR'), 'error');
             $this->setRedirect(KunenaRoute::_($this->baseurl, false));
 
             return;

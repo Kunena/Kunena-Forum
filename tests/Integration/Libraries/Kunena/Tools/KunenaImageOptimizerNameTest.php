@@ -297,4 +297,19 @@ class KunenaImageOptimizerNameTest extends IntegrationTestCase implements DBTest
         $this->assertSame(1, KunenaImageOptimizer::optimizeOnSite([1], false)['failed']);
         $this->assertLessThan(strpos($source, 'new KunenaImage('), (int) strpos($source, 'KunenaImage::canDecode(') ?: PHP_INT_MAX);
     }
+
+    /**
+     * An old post names its image, without the number of the attachment: with the name of the WebP the post showed only the name.
+     */
+    public function testAnImageWhichItsMessageNamesKeepsItsName(): void
+    {
+        foreach (['Look: [attachment]holiday.png[/attachment]', '[img]https://example.org/' . $this->folder . '/holiday.png[/img]'] as $text) {
+            $this->getDBDriver()->setQuery('DELETE FROM #__kunena_messages_text')->execute();
+            $this->insertRow('#__kunena_messages_text', ['mesid' => 10, 'message' => $text]);
+            $this->image(JPATH_ROOT . '/' . $this->folder . '/holiday.png', 400, 300, [200, 30, 30], 'png');
+
+            $this->assertSame(1, KunenaImageOptimizer::optimizeOnSite([1], true)['done']);
+            $this->assertSame('holiday.png', $this->fetchAll('SELECT filename FROM #__kunena_attachments WHERE id = 1')[0]['filename']);
+        }
+    }
 }

@@ -225,7 +225,7 @@ class KunenaImageOptimizer
             }
 
             [$type] = self::TYPES[strtolower((string) $row['filetype'])];
-            $toType = $webp ? IMAGETYPE_WEBP : $type;
+            $toType = $webp && !self::isNamedInText($row) ? IMAGETYPE_WEBP : $type;
             $temp   = $folder . '/.kd-optimize-' . bin2hex(random_bytes(6));
 
             try {
@@ -330,6 +330,36 @@ class KunenaImageOptimizer
         }
 
         return $result;
+    }
+
+    /**
+     * Does its message show the image by its name or its address (old posts: [attachment]photo.jpg[/attachment], a pasted link)? As WebP
+     * it gets another name: the message showed the name instead of the image.
+     *
+     * @param   array  $row  The row of the attachment.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    private static function isNamedInText(array $row): bool
+    {
+        $db    = Factory::getContainer()->get('DatabaseDriver');
+        $mesid = (int) $row['mesid'];
+        $query = $db->createQuery()
+            ->select($db->quoteName('message'))
+            ->from($db->quoteName('#__kunena_messages_text'))
+            ->where($db->quoteName('mesid') . ' = :mesid')
+            ->bind(':mesid', $mesid, ParameterType::INTEGER);
+        $text  = (string) $db->setQuery($query)->loadResult();
+
+        foreach (array_filter([(string) $row['filename_real'], (string) $row['filename']]) as $name) {
+            if (preg_match('~\[attachment\]\s*' . preg_quote($name, '~') . '\s*\[/attachment\]~i', $text)) {
+                return true;
+            }
+        }
+
+        return str_contains($text, $row['folder'] . '/' . $row['filename']);
     }
 
     /**

@@ -750,6 +750,11 @@
 		const input = byId('fileupload');
 
 		if (!input || !window.KunenaUploader) {
+			// No new files (the user may not upload), but the ones of the edited message are listed with their buttons.
+			if (byId('files')) {
+				preload();
+			}
+
 			return;
 		}
 

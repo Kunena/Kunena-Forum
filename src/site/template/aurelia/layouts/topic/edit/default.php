@@ -64,6 +64,10 @@ $this->doc->addScriptOptions('com_kunena.kunena_topicicontype', $topicicontype);
 $this->doc->addScriptOptions('com_kunena.topicIconLabels', (int) $this->ktemplate->params->get('topicIconLabels', 1));
 // Not for a guest, as the private part of the editor: the server refuses it, and his files stayed for everybody without a word.
 $privateFiles = $this->config->privateMessage && $this->me->exists();
+
+// The files of the edited message stay in the form when the user may upload no more (the options, a new user): he could not remove them.
+$mayUpload = $this->allowedExtensions && $this->UserCanPostImage;
+$hasFiles  = $mayUpload || ($this->message->exists() && $this->message->getAttachments());
 $this->doc->addScriptOptions('com_kunena.privateMessage', $privateFiles);
 
 // The poll of the edited topic: the editors disable their poll button when it may not be edited, the save checks it again.
@@ -483,7 +487,7 @@ if (!$this->message->name) {
         </div>
     <?php endif; ?>
 
-    <?php if ($this->allowedExtensions && $this->UserCanPostImage) : ?>
+    <?php if ($hasFiles) : ?>
         <h2>
             <?php echo Text::_('COM_KUNENA_EDITOR_ATTACHMENTS'); ?>
         </h2>
@@ -494,6 +498,7 @@ if (!$this->message->name) {
             <div class="form-group row krow<?php echo 1 + $this->k ^= 1; ?> p-3 mb-5" id="kpost-attachments">
                 <div class="controls">
                     <div id="kattach_form">
+                        <?php if ($mayUpload) : ?>
                         <span class="badge bg-info"><?php echo Text::_('COM_KUNENA_FILE_EXTENSIONS_ALLOWED') ?>
                             : <?php echo $this->escape(implode(', ', $this->allowedExtensions)) ?></span><br /><br />
                         <span class="badge bg-info"><?php echo Text::_('COM_KUNENA_UPLOAD_MAX_FILES_WEIGHT') ?>
@@ -510,6 +515,7 @@ if (!$this->message->name) {
                             <input id="fileupload" type="file" name="file" multiple
                                    aria-label="<?php echo $this->escape(Text::_('COM_KUNENA_UPLOADED_LABEL_ADD_FILES_BUTTON')); ?>">
                         </span>
+                        <?php endif; ?>
                         <?php // Buttons, not submit buttons: Enter in a field of the form clicked the first one (Insert All) and inserted every file. ?>
                         <button id="insert-all" class="btn btn-outline-primary" type="button" hidden>
                             <?php echo KunenaIcons::upload(); ?>
@@ -533,6 +539,7 @@ if (!$this->message->name) {
 
                         <!-- The container for the uploaded files -->
                         <div id="files" class="files"></div>
+                        <?php if ($mayUpload) : ?>
                         <div id="dropzone">
                             <div class="dropzone">
                                 <div class="default message">
@@ -542,6 +549,7 @@ if (!$this->message->name) {
                                 </div>
                             </div>
                         </div>
+                        <?php endif; ?>
                     </div>
                 </div>
             </div>

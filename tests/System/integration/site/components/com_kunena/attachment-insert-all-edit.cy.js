@@ -17,7 +17,7 @@ describe('Kunena edit: Insert all puts each file of the message once in the text
   });
 
   after(() => {
-    cy.kunena_setOption('userEdit', old.userEdit);
+    ['userEdit', 'imageUpload', 'fileUpload'].filter((name) => name in old).forEach((name) => cy.kunena_setOption(name, old[name]));
   });
 
   beforeEach(() => {
@@ -69,5 +69,21 @@ describe('Kunena edit: Insert all puts each file of the message once in the text
 
       expect(tags, 'the tags of the file in the text').to.have.length(1);
     });
+  });
+
+  // Without the right to upload the form had no list of files at all.
+  it('lets the author remove the file when nobody may upload any more', () => {
+    ['imageUpload', 'fileUpload'].forEach((name) => cy.kunena_setOption(name, '').then((value) => {
+      old[name] = value ?? null;
+    }));
+    cy.doFrontendLogin(user.name, user.password, false);
+    cy.visit(`${base}&view=topic&layout=edit&catid=3&id=${ids.topic}&mesid=${ids.message}`);
+    cy.editor_ready();
+    cy.get(`#kattach-${ids.attachment}`).should('exist');
+    cy.get('#fileupload').should('not.exist');
+    cy.get('#dropzone').should('not.exist');
+    cy.get('#files [data-kunena-attachment="remove"]').click();
+    cy.get(`#kattach-${ids.attachment}`).should('not.exist');
+    cy.task('queryDB', `SELECT id FROM #__kunena_attachments WHERE id = ${ids.attachment}`).should('have.length', 0);
   });
 });

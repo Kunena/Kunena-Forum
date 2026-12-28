@@ -12,12 +12,12 @@ import { openPage, settle } from '../support/page.mjs';
 const tag = (id, name) => `[attachment=${id}]${name}[/attachment]`;
 
 /** The form of a message with the script started: the page, the text of the editor, the requests and the callbacks of the uploader. */
-async function form({ options = {}, text = '', messageId = '', files = {}, server = () => ({}) } = {}) {
+async function form({ options = {}, text = '', messageId = '', files = {}, server = () => ({}), input = '<input id="fileupload">' } = {}) {
 	const asks = [];
 	const page = openPage(`
 		<div id="kattachments-message-container"></div><div id="files"></div><div id="kattach-list"></div><div id="progress" hidden></div>
 		<div id="progress-bar"></div><button id="remove-all" hidden></button><button id="insert-all" hidden></button><button id="set-secure-all" hidden></button>
-		<button id="form_submit_button"></button><button id="form_draft_button"></button><input id="fileupload"><textarea id="message"></textarea>
+		<button id="form_submit_button"></button><button id="form_draft_button"></button>${input}<textarea id="message"></textarea>
 		<input id="kmessageid" value="${messageId}"><input id="kunena_upload" value="3"><input id="postcatid"><input id="kunena_upload_files_url">`, {
 		options: {
 			'com_kunena.ckeditor_config': {},
@@ -366,4 +366,18 @@ test('Insert all takes the whole number of a file, also one of nine digits', asy
 	await page.byId('insert-all').click();
 	await settle();
 	assert.equal(page.text, tag(100000129, 'a.png'));
+});
+
+test('a user who may not upload can still remove the files of the message', async () => {
+	const page = await form({ input: '', messageId: '7', text: tag(5, 'a.txt'), files: { 5: { id: 5, name: 'a.txt', image: false, inline: true, protected: 0 } } });
+
+	assert.equal(page.uploader, undefined);
+	assert.equal(page.buttons('remove').length, 1);
+
+	page.buttons('remove')[0].click();
+	await settle();
+
+	assert.equal(page.requests.filter((request) => request.url === '/remove').length, 1);
+	assert.equal(page.buttons('remove').length, 0);
+	assert.equal(page.text, '');
 });

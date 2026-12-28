@@ -1078,7 +1078,8 @@ class TopicController extends KunenaController
         // A private file is something too: the private part stays without its text.
         $hasPrivate = trim((string) $fields['private']) !== '' || $this->postedPrivateFiles();
 
-        if (!$visible && !$hasPrivate && !$message->isAuthorised('delete')) {
+        // A post in the trash is not deleted again: it said "deleted" and was in the moderation log once more.
+        if (!$visible && !$hasPrivate && ((int) $message->hold >= KunenaForum::DELETED || !$message->isAuthorised('delete'))) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_LIB_TABLE_MESSAGES_ERROR_NO_MESSAGE'), 'error');
             $this->setRedirectBack();
 

@@ -285,4 +285,27 @@ class TopicControllerMeanwhileTest extends ControllerTestCase
 
         $this->assertEquals(['hold' => 0, 'subject' => 'Better'], $this->fetchAll('SELECT hold, subject FROM #__kunena_messages WHERE id = 1')[0], json_encode($this->messages));
     }
+
+    /**
+     * A moderator empties a post which is in the trash: it was "deleted" and logged a second time.
+     */
+    public function testAPostInTheTrashIsNotDeletedAgain(): void
+    {
+        $this->replace(KunenaLog::class, 'entries', []);
+        $this->replace(KunenaLog::class, 'flushRegistered', true);
+        $this->setting(['logModeration' => 1, 'modSeeDeleted' => 1]);
+        $this->user(10);
+        $this->insertRow('#__kunena_user_categories', ['user_id' => 10, 'category_id' => 0, 'role' => 2, 'params' => '']);
+
+        foreach ([2, 3] as $hold) {
+            $this->sql("UPDATE #__kunena_messages SET hold = $hold");
+            $this->sql("UPDATE #__kunena_topics SET hold = $hold");
+            $this->runTask('edit', 10, ['catid' => self::CATEGORY, 'id' => 1, 'mesid' => 1, 'subject' => 'Topic', 'message' => ''], 'post', 'site');
+
+            $this->assertSame($hold, (int) $this->column('#__kunena_messages', 'hold')[1]);
+            $this->assertContains(['COM_KUNENA_LIB_TABLE_MESSAGES_ERROR_NO_MESSAGE', 'error'], $this->messages);
+        }
+
+        $this->assertSame([], (new ReflectionProperty(KunenaLog::class, 'entries'))->getValue());
+    }
 }

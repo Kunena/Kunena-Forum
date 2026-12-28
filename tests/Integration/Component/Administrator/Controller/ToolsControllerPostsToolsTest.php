@@ -202,7 +202,7 @@ class ToolsControllerPostsToolsTest extends IntegrationTestCase implements DBTes
         $this->replace(PluginHelper::class, 'plugins', [(object) ['type' => 'system', 'name' => 'modifysocials', 'params' => '{}', 'id' => 1]]);
 
         if ($answer !== null) {
-            $this->dispatcher->addListener($event, static function ($event) use ($answer) {
+            $this->dispatcher->addListener($event, static function ($event) use ($answer): void {
                 $event->addResult($answer);
             });
         }
@@ -236,7 +236,7 @@ class ToolsControllerPostsToolsTest extends IntegrationTestCase implements DBTes
 
         $told = [];
         Factory::$container->share(DispatcherInterface::class, fn () => $this->dispatcher);
-        $this->dispatcher->addListener('onKunenaAfterSave', static function ($event) use (&$told) {
+        $this->dispatcher->addListener('onKunenaAfterSave', static function ($event) use (&$told): void {
             $table                  = $event->getArgument('subject');
             $told[(int) $table->id] = trim((string) $table->subject);
         });

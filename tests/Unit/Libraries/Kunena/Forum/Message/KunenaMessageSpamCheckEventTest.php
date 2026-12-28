@@ -118,7 +118,7 @@ class KunenaMessageSpamCheckEventTest extends UnitTestCase
     {
         $events = [];
 
-        $this->dispatcher->addListener(self::EVENT, function ($event) use (&$events) {
+        $this->dispatcher->addListener(self::EVENT, function ($event) use (&$events): void {
             $events[] = $event;
         });
 
@@ -202,7 +202,7 @@ class KunenaMessageSpamCheckEventTest extends UnitTestCase
         $called = false;
 
         $this->dispatcher->addListener(self::EVENT, fn (KunenaCheckSpamEvent $event) => $event->hold());
-        $this->dispatcher->addListener(self::EVENT, function () use (&$called) {
+        $this->dispatcher->addListener(self::EVENT, function () use (&$called): void {
             $called = true;
 
             throw new Exception('The spam service is down.');
@@ -218,7 +218,7 @@ class KunenaMessageSpamCheckEventTest extends UnitTestCase
     {
         // The dispatcher passes the spam event to a listener which expects another event: a TypeError.
         $this->dispatcher->addListener(self::EVENT, fn (KunenaCheckSpamEvent $event) => $event->reject('spam'));
-        $this->dispatcher->addListener(self::EVENT, function (KunenaDisplayEvent $event) {
+        $this->dispatcher->addListener(self::EVENT, function (KunenaDisplayEvent $event): void {
         }, -1);
 
         $event = $this->check();
@@ -301,7 +301,7 @@ class KunenaMessageSpamCheckEventTest extends UnitTestCase
     {
         $texts = [];
 
-        $this->dispatcher->addListener(self::EVENT, function (KunenaCheckSpamEvent $event) use (&$texts) {
+        $this->dispatcher->addListener(self::EVENT, function (KunenaCheckSpamEvent $event) use (&$texts): void {
             $texts[] = $event->getPrivateText();
         });
 

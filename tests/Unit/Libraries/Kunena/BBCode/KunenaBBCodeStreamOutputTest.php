@@ -29,7 +29,7 @@ class KunenaBBCodeStreamOutputTest extends UnitTestCase
     protected function setUp(): void
     {
         // The parser is in the folder External of the library, and the library of the tags is in the file of KunenaBBCode.
-        spl_autoload_register(static function ($class) {
+        spl_autoload_register(static function ($class): void {
             if (strpos($class, 'Nbbc\\') === 0) {
                 $file = Files::path('src/libraries/kunena/External/Nbbc/src/' . substr($class, 5) . '.php');
 
@@ -79,7 +79,7 @@ class KunenaBBCodeStreamOutputTest extends UnitTestCase
         $path = Files::path($file);
 
         ob_start();
-        (function () use ($path) {
+        (function () use ($path): void {
             include $path;
         })->call($view);
 

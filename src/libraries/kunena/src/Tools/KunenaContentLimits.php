@@ -42,7 +42,7 @@ class KunenaContentLimits
      *
      * @since   Kunena 8.0
      */
-    private const BLOCK = 2000;
+    private const int BLOCK = 2000;
 
     /**
      * The extensions of a setting: "jpg, PNG,gif" => ['jpg', 'png', 'gif'].

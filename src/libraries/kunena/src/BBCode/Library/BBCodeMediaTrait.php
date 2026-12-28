@@ -797,12 +797,14 @@ trait BBCodeMediaTrait
      *
      * @param   int  $ItemID  id
      *
+     * @param   string  $url     The address of the item in the post, for the link without a widget.
+     *
      * @return  false|string
      *
      * @since   Kunena 6.0
      * @throws Exception
      */
-    public static function renderEbayLayout(int $ItemID)
+    public static function renderEbayLayout(int $ItemID, string $url = '')
     {
         // Because the method renderEbayLayout is called in static way need to keep the call of config class here
         $config = KunenaFactory::getConfig();
@@ -810,7 +812,10 @@ trait BBCodeMediaTrait
         // Without a widget (no keys of the eBay API, which is the default, an item which eBay does not give, a failed request) the item
         // is a link. The error for the administrator was printed into the post for every reader, the link of the member disappeared,
         // and a failed request ended the page (or the post) with an exception.
-        $link = '<a href="https://www.ebay.com/itm/' . $ItemID . '" target="_blank" rel="nofollow noopener noreferrer">www.ebay.com/itm/' . $ItemID . '</a>';
+        // The address of the member stays: an item of ebay.de or ebay.co.uk became one of ebay.com.
+        $url  = $url !== '' ? $url : 'https://www.ebay.com/itm/' . $ItemID;
+        $link = '<a href="' . htmlspecialchars($url, ENT_QUOTES, 'UTF-8') . '" target="_blank" rel="nofollow noopener noreferrer">'
+            . htmlspecialchars((string) (parse_url($url, PHP_URL_HOST) ?: 'www.ebay.com'), ENT_QUOTES, 'UTF-8') . '/itm/' . $ItemID . '</a>';
 
         if (empty($config->ebayApiKey) || empty($config->ebayCertId)) {
             return $link;

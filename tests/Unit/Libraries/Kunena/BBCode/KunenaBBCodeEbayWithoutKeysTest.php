@@ -12,6 +12,7 @@
 
 namespace Kunena\Tests\Unit\Libraries\Kunena\BBCode;
 
+use Kunena\Forum\Libraries\BBCode\KunenaBBCode;
 use Kunena\Forum\Libraries\BBCode\KunenaBBCodeLibrary;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Tests\Unit\Support\Files;
@@ -71,5 +72,28 @@ class KunenaBBCodeEbayWithoutKeysTest extends UnitTestCase
         $html = (string) KunenaBBCodeLibrary::renderEbayLayout(123456789012);
 
         $this->assertStringContainsString('href="https://www.ebay.com/itm/123456789012"', $html);
+    }
+    /**
+     * The link of a pasted address keeps it: an item of ebay.de went to ebay.com.
+     */
+    public function testTheItemOfAnotherCountryKeepsItsAddress(): void
+    {
+        $this->requireJoomla();
+
+        $instance     = new ReflectionProperty(KunenaConfig::class, 'instance');
+        $this->config = $instance->getValue();
+        $instance->setValue(null, self::bare(KunenaConfig::class, ['config' => ['ebayApiKey' => '', 'ebayCertId' => '']]));
+
+        $parser         = self::bare(KunenaBBCode::class);
+        $parser->config = (object) ['autoLink' => 0, 'autoEmbedSpotify' => 0, 'autoEmbedDeezer' => 0, 'autoEmbedSoundcloud' => 0, 'autoEmbedInstagram' => 0, 'autoEmbedYoutube' => 0, 'autoEmbedEbay' => 1];
+        $parser->parent = (object) ['forceMinimal' => false];
+
+        $html = (string) $parser->parseUrl([
+            'url'  => 'https://www.ebay.de/itm/123456789012?x="y', 'text' => 'www.ebay.de/itm/123456789012',
+            'host' => 'www.ebay.de', 'path' => '/itm/123456789012', 'query' => 'x="y',
+        ]);
+
+        $this->assertStringContainsString('href="https://www.ebay.de/itm/123456789012?x=&quot;y"', $html);
+        $this->assertStringContainsString('>www.ebay.de/itm/123456789012</a>', $html);
     }
 }

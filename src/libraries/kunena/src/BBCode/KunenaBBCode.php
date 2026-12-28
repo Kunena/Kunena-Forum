@@ -886,7 +886,7 @@ class KunenaBBCode extends BBCode
                     // $itemid starts as an empty string, so isset() was always true: test for an item number.
                     if ($itemid !== '') {
                         // Convert ebay item to embedded widget
-                        return KunenaBBCodeLibrary::renderEbayLayout((int) $itemid);
+                        return KunenaBBCodeLibrary::renderEbayLayout((int) $itemid, (string) $params['url']);
                     }
                     // Without the number of an item the address stays a link: it disappeared from the post.
                 }

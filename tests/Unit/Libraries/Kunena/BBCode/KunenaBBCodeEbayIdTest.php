@@ -74,6 +74,6 @@ class KunenaBBCodeEbayIdTest extends UnitTestCase
         $this->assertStringNotContainsString('is_numeric($content)', $source);
         $this->assertStringNotContainsString('is_numeric($path[', $source);
         $this->assertStringContainsString('return self::renderEbayLayout((int) $content);', $source);
-        $this->assertStringContainsString('return KunenaBBCodeLibrary::renderEbayLayout((int) $itemid);', $source);
+        $this->assertStringContainsString('return KunenaBBCodeLibrary::renderEbayLayout((int) $itemid, (string) $params[\'url\']);', $source);
     }
 }

@@ -116,8 +116,8 @@ class AureliaBootstrapCssTest extends UnitTestCase
     private function siteTemplate(string $name): void
     {
         // SiteApplication is final: an application with only the site template.
-        Factory::$application = new class ($name) {
-            public function __construct(private readonly string $name)
+        Factory::$application = new readonly class ($name) {
+            public function __construct(private string $name)
             {
             }
 

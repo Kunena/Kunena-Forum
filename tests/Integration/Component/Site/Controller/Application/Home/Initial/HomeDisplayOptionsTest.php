@@ -37,8 +37,8 @@ class HomeDisplayOptionsTest extends ControllerTestCase
     public function testTheDefaultPageHasItsOwnOptions(): void
     {
         $params = new Registry(['page_title' => 'Forum', 'topics_categories' => '']);
-        $app    = new class ($params) {
-            public function __construct(private readonly Registry $params)
+        $app    = new readonly class ($params) {
+            public function __construct(private Registry $params)
             {
             }
 

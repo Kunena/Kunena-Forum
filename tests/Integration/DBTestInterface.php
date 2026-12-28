@@ -26,9 +26,6 @@ interface DBTestInterface
      */
     public function setDBDriver(DatabaseDriver $driver);
 
-    /**
-     * @return  DatabaseDriver
-     */
     public function getDBDriver(): DatabaseDriver;
 
     /**

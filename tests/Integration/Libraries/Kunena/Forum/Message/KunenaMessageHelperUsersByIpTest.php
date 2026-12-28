@@ -29,8 +29,6 @@ class KunenaMessageHelperUsersByIpTest extends IntegrationTestCase implements DB
 
     /**
      * The users 10, 11, 12 and 13 exist.
-     *
-     * @return  void
      */
     protected function setUp(): void
     {

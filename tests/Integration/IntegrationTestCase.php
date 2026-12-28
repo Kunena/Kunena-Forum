@@ -20,9 +20,6 @@ use PHPUnit\Framework\TestCase;
  */
 abstract class IntegrationTestCase extends TestCase
 {
-    /**
-     * @return  void
-     */
     protected function setUp(): void
     {
         parent::setUp();

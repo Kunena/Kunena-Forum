@@ -115,8 +115,6 @@ class KunenaBanLoadByUseridsTest extends IntegrationTestCase implements DBTestIn
 
     /**
      * The ban of each user: [id, exists, enabled].
-     *
-     * @return  array
      */
     private function bans(): array
     {

@@ -37,8 +37,6 @@ class KunenaAccessJoomlaModeratorGroupsTest extends IntegrationTestCase implemen
     /**
      * The groups:  1 Public > 2 Registered > 3 Staff > 4 Helpers, and 1 Public > 5 Other.
      * The users:  10 in Staff, 11 in Helpers, 12 in Other, 13 in Registered.
-     *
-     * @return  void
      */
     protected function setUp(): void
     {
@@ -68,9 +66,6 @@ class KunenaAccessJoomlaModeratorGroupsTest extends IntegrationTestCase implemen
         ]);
     }
 
-    /**
-     * @return  void
-     */
     protected function tearDown(): void
     {
         Factory::$container = $this->container;

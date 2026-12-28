@@ -94,8 +94,6 @@ class DisplayTest extends UnitTestCase
      * why, as the one of the logged-in user does. Since the general list of reasons left the box, the guest saw only
      * "403 Forbidden".
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public function testTheRefusedPageOfAGuestSaysWhy(): void

@@ -27,8 +27,6 @@ class KunenaCategoryUserHelperSubscribersTest extends IntegrationTestCase implem
 
     /**
      * The users 10 (charlie), 11 (alice), 12 (bob) and 13 (dave) exist.
-     *
-     * @return  void
      */
     protected function setUp(): void
     {

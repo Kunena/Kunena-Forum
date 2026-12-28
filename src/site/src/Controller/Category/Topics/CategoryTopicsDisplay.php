@@ -348,7 +348,8 @@ class CategoryTopicsDisplay extends KunenaControllerDisplay
         }
 
         // Every page has its canonical, the first one too: its address with ?start=0, a sorting or a tracking parameter is the same page.
-        $canonicalUri = $this->getCanonicalUri(['option', 'view', 'catid', 'Itemid'], ($page - 1) * $this->pagination->limit);
+        // Without the menu item of the request: the forum chooses the one of its links, else the category was an original of its own under each menu item.
+        $canonicalUri = $this->getCanonicalUri(['option', 'view', 'catid'], ($page - 1) * $this->pagination->limit);
         $this->setCanonicalLink($doc, KunenaRoute::_($canonicalUri));
 
         $this->setDescription(

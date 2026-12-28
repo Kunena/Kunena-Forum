@@ -16,6 +16,7 @@ namespace Kunena\Forum\Site\Controller\User\item;
 \defined('_JEXEC') or die();
 
 use Exception;
+use Joomla\CMS\Document\HtmlDocument;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Uri\Uri;
@@ -245,6 +246,14 @@ class UserItemDisplay extends KunenaControllerDisplay
 
         $this->setTitle($title);
         $this->setSocialMetaData($this->getSocialMetaData($name, $title));
+
+        // The address of the links of the forum: the one with the old name after a rename, or any other word behind the id, was an original of its own.
+        $address = (string) $this->profile->getURL();
+        $doc     = $this->app->getDocument();
+
+        if ($address !== '' && $doc instanceof HtmlDocument) {
+            $this->setCanonicalLink($doc, KunenaSocialMeta::canonicalUrl($address));
+        }
 
         // The structured data is for the search engines, which read the forum as a guest: nothing of a profile which a guest may
         // not see, and the date of the registration where the profile shows it to everybody.

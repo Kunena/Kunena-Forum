@@ -551,6 +551,38 @@ trait TopicModerationTrait
     }
 
     /**
+     * The page of the topic was opened before another moderator moved it: only the link in the old category was deleted, and the page
+     * said that the topic was. The moderator gets the topic where it is now, and may have no rights there.
+     *
+     * @param   KunenaTopic  $topic  The topic of the request.
+     *
+     * @return  boolean  True when the topic was moved: the task ends.
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    private function movedMeanwhile(KunenaTopic $topic): bool
+    {
+        if (!$topic->moved_id) {
+            return false;
+        }
+
+        // The address of the topic names its category and its subject: only for who may read it there.
+        try {
+            $target = $topic->getTopic();
+            $url    = $target->exists() && $target->isAuthorised('read') ? $target->getUrl(null, false) : null;
+        } catch (Exception) {
+            // Links which point to each other.
+            $url = null;
+        }
+
+        $this->app->enqueueMessage(Text::_('COM_KUNENA_MODERATION_NOTHING_CHANGED'), 'notice');
+        $this->setRedirect($url ?? $topic->getCategory()->getUrl(null, false));
+
+        return true;
+    }
+
+    /**
      * @return  void
      *
      * @throws  Exception
@@ -578,6 +610,18 @@ trait TopicModerationTrait
             $log   = KunenaLog::LOG_TOPIC_DELETE;
             $hold  = KunenaForum::TOPIC_DELETED;
             $msg   = Text::_('COM_KUNENA_TOPIC_SUCCESS_DELETE');
+
+            if ($this->movedMeanwhile($topic)) {
+                return;
+            }
+        }
+
+        // Another moderator was first: it was logged again, and its time in the trash started again.
+        if ((int) $target->hold >= KunenaForum::DELETED) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_MODERATION_NOTHING_CHANGED'), 'notice');
+            $this->setRedirectBack();
+
+            return;
         }
 
         $category = $topic->getCategory();
@@ -734,6 +778,10 @@ trait TopicModerationTrait
             // Delete topic
             $topic = $target = KunenaTopicHelper::get($this->id);
             $log   = KunenaLog::LOG_TOPIC_DESTROY;
+
+            if ($this->movedMeanwhile($topic)) {
+                return;
+            }
         }
 
         $category = $topic->getCategory();

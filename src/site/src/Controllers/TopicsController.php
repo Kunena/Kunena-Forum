@@ -208,13 +208,19 @@ class TopicsController extends KunenaController
         $topics  = KunenaTopicHelper::getTopics($ids);
         // The topics on which the action was done, for the moderation log: it had an entry for every topic of the request once one of
         // them was done (also the refused ones and, for the approval, the ones which did not wait for it), as move() had.
-        $done = [];
+        $done    = [];
+        $refused = false;
 
         if (!$topics) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_NO_TOPICS_SELECTED'), 'notice');
             $this->setRedirectBack();
         } else {
             foreach ($topics as $topic) {
+                // What is in the trash already stays as it is: its time in the trash started again, and it was logged again.
+                if ((int) $topic->hold >= KunenaForum::DELETED) {
+                    continue;
+                }
+
                 try {
                     $topic->tryAuthorise('delete');
                     if (!$topic->publish(KunenaForum::TOPIC_DELETED)) {
@@ -225,6 +231,7 @@ class TopicsController extends KunenaController
 
                     $message = Text::_('COM_KUNENA_BULKMSG_DELETED');
                 } catch (Exception $e) {
+                    $refused = true;
                     $this->app->enqueueMessage($e->getMessage(), 'error');
                 }
             }
@@ -245,6 +252,8 @@ class TopicsController extends KunenaController
             }
 
             $this->app->enqueueMessage($message, 'success');
+        } elseif ($topics && !$refused) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_MODERATION_NOTHING_CHANGED'), 'notice');
         }
 
         $this->setRedirectBack();

@@ -34,6 +34,8 @@ class TopicsControllerNothingChangedTest extends ControllerTestCase
     {
         return [
             'approve'    => ['approve', 'COM_KUNENA_MODERATION_NOTHING_CHANGED'],
+            // "Delete selected" in the list of deleted topics.
+            'delete'     => ['delete', 'COM_KUNENA_MODERATION_NOTHING_CHANGED', 3],
             'restore'    => ['restore', 'COM_KUNENA_MODERATION_NOTHING_CHANGED'],
             'status'     => ['status', 'COM_KUNENA_MODERATION_NOTHING_CHANGED'],
             'unfavorite' => ['unfavorite', 'COM_KUNENA_POST_NO_UNFAVORITED_TOPIC'],
@@ -41,14 +43,20 @@ class TopicsControllerNothingChangedTest extends ControllerTestCase
     }
 
     #[DataProvider('actions')]
-    public function testItIsSaid(string $task, string $message): void
+    public function testItIsSaid(string $task, string $message, int $hold = 0): void
     {
         $this->user(10);
         $this->insertRow('#__kunena_user_categories', ['user_id' => 10, 'category_id' => self::CATEGORY, 'role' => 1, 'params' => '']);
-        $this->insertRow('#__kunena_messages', ['id' => 1, 'parent' => 0, 'thread' => 1, 'catid' => self::CATEGORY, 'userid' => 10, 'name' => 'Name', 'subject' => 'Topic', 'time' => 1000, 'hold' => 0, 'ip' => '', 'notified' => 1]);
+
+        // Who sees the deleted topics.
+        if ($hold) {
+            $this->insertRow('#__kunena_user_categories', ['user_id' => 10, 'category_id' => 0, 'role' => 2, 'params' => '']);
+        }
+
+        $this->insertRow('#__kunena_messages', ['id' => 1, 'parent' => 0, 'thread' => 1, 'catid' => self::CATEGORY, 'userid' => 10, 'name' => 'Name', 'subject' => 'Topic', 'time' => 1000, 'hold' => $hold, 'ip' => '', 'notified' => 1]);
         $this->insertRow('#__kunena_messages_text', ['mesid' => 1, 'message' => 'Message']);
         $this->insertRow('#__kunena_topics', [
-            'id'            => 1, 'category_id' => self::CATEGORY, 'subject' => 'Topic', 'hold' => 0, 'posts' => 1, 'language' => '*',
+            'id'            => 1, 'category_id' => self::CATEGORY, 'subject' => 'Topic', 'hold' => $hold, 'posts' => 1, 'language' => '*',
             'first_post_id' => 1, 'first_post_time' => 1000, 'first_post_userid' => 10,
             'last_post_id'  => 1, 'last_post_time' => 1000, 'last_post_userid' => 10,
         ]);

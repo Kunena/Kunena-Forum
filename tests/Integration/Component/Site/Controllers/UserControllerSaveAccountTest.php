@@ -22,6 +22,7 @@ use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Site\Controller\User\Edit\User\UserEditUserDisplay;
 use Kunena\Forum\Site\Controllers\UserController;
 use Kunena\Tests\Integration\Component\ControllerTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use ReflectionClass;
 
 /**
@@ -157,13 +158,19 @@ class UserControllerSaveAccountTest extends ControllerTestCase
             $this->assertSame($message, $this->messages[0][0] ?? null, "after $hours hours");
         }
     }
+    public static function moderatedCategories(): array
+    {
+        return ['of the whole forum' => [0], 'of one category' => [self::CATEGORY]];
+    }
+
     /**
      * The profile of a moderator is his own and of the administrators: another moderator saved it.
      */
-    public function testAModeratorDoesNotChangeTheProfileOfAnotherModerator(): void
+    #[DataProvider('moderatedCategories')]
+    public function testAModeratorDoesNotChangeTheProfileOfAnotherModerator(int $category): void
     {
         $this->getDBDriver()->setQuery('UPDATE #__kunena_user_categories SET role = 1 WHERE user_id = ' . self::MODERATOR)->execute();
-        $this->insertRow('#__kunena_user_categories', ['user_id' => self::OTHER, 'category_id' => 0, 'role' => 1, 'params' => '']);
+        $this->insertRow('#__kunena_user_categories', ['user_id' => self::OTHER, 'category_id' => $category, 'role' => 1, 'params' => '']);
         $this->getDBDriver()->setQuery("UPDATE #__kunena_users SET signature = 'Mine', moderator = 1 WHERE userid IN (" . self::MODERATOR . ', ' . self::OTHER . ')')->execute();
 
         try {

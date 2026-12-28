@@ -70,12 +70,12 @@ class KunenaWarningsOverview
             $users[$user] = [
                 'points'   => $points,
                 'warnings' => \count($warnings),
-                'last'     => max(array_map(static fn ($warning) => (int) $warning->created_time, $warnings)),
+                'last'     => max(array_map(static fn ($warning): int => (int) $warning->created_time, $warnings)),
                 'reaches'  => KunenaUserWarnings::reachesBan($points, $threshold, isset($banned[$user])),
             ];
         }
 
-        uksort($users, static fn ($a, $b) => [$users[$b]['points'], $users[$b]['last']] <=> [$users[$a]['points'], $users[$a]['last']]);
+        uksort($users, static fn ($a, $b): int => [$users[$b]['points'], $users[$b]['last']] <=> [$users[$a]['points'], $users[$a]['last']]);
 
         return $users;
     }
@@ -118,7 +118,7 @@ class KunenaWarningsOverview
         }
 
         $since      = $now - $days * 86400;
-        $recent     = array_values(array_filter($rows, static fn (array $row) => (int) $row['created_time'] >= $since));
+        $recent     = array_values(array_filter($rows, static fn (array $row): bool => (int) $row['created_time'] >= $since));
         $moderators = KunenaReportsOverview::top($recent, 'moderator_id');
         $users      = self::users($rows, $banned, $threshold, $now);
         $names      = [];

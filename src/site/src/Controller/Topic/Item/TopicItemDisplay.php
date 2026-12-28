@@ -293,7 +293,7 @@ class TopicItemDisplay extends KunenaControllerDisplay
 
         // The bans of the authors, for the button "ban" of each message (MessageItemActionsDisplay): in one query, not one for each.
         if (!empty($this->config->quickBan) && $this->me->exists() && $this->me->isModerator($this->category)) {
-            KunenaBan::loadByUserids(array_map(static fn ($message) => (int) $message->userid, $this->messages));
+            KunenaBan::loadByUserids(array_map(static fn ($message): int => (int) $message->userid, $this->messages));
         }
 
         $this->prepareMessages($mesid);
@@ -608,7 +608,7 @@ class TopicItemDisplay extends KunenaControllerDisplay
         if ($category->isAuthorised('admin') || ($category->isAuthorised('moderate') && !$this->config->hideIp)) {
             KunenaMessageHelper::getUsersByIp(
                 Factory::getContainer()->get(DatabaseInterface::class),
-                array_map(static fn ($message) => (string) $message->ip, $batch)
+                array_map(static fn ($message): string => (string) $message->ip, $batch)
             );
         }
 

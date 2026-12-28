@@ -129,7 +129,7 @@ abstract class KunenaDatabaseObject
         // invents) is not a new property of the object, and the internal ones (their names start with _) are not for a request.
         $src = array_filter(
             $src,
-            fn ($key) => \is_string($key) && $key !== '' && $key[0] !== '_' && property_exists($this, $key),
+            fn ($key): bool => \is_string($key) && $key !== '' && $key[0] !== '_' && property_exists($this, $key),
             ARRAY_FILTER_USE_KEY
         );
 

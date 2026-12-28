@@ -20,7 +20,7 @@ use Kunena\Forum\Libraries\Version\KunenaVersion;
 
 $data  = $this->tool;
 $bytes = static fn ($value) => HTMLHelper::_('number.bytes', (int) $value);
-$share = static fn ($value) => $data['bytes'] ? round(100 * (int) $value / $data['bytes']) . ' %' : '—';
+$share = static fn ($value): string => $data['bytes'] ? round(100 * (int) $value / $data['bytes']) . ' %' : '—';
 ?>
 
 <div id="kunena" class="kd">

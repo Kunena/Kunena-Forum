@@ -87,7 +87,7 @@ class KunenaThankyouRings
             }
         }
 
-        usort($pairs, static fn (array $x, array $y) => [$y['ab'] + $y['ba'], $y['share']] <=> [$x['ab'] + $x['ba'], $x['share']]);
+        usort($pairs, static fn (array $x, array $y): int => [$y['ab'] + $y['ba'], $y['share']] <=> [$x['ab'] + $x['ba'], $x['share']]);
 
         return $pairs;
     }

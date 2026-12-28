@@ -167,7 +167,7 @@ class KunenaTokenRestore
      */
     public static function linkedFolders(): array
     {
-        $paths   = array_map(static fn ($root) => JPATH_ROOT . '/' . rtrim($root, '/'), KunenaObsoleteFiles::ROOTS);
+        $paths   = array_map(static fn ($root): string => JPATH_ROOT . '/' . rtrim($root, '/'), KunenaObsoleteFiles::ROOTS);
         $paths[] = JPATH_ROOT . '/api/components/com_kunena';
 
         $db    = Factory::getContainer()->get('DatabaseDriver');
@@ -212,7 +212,7 @@ class KunenaTokenRestore
 
             $filter = new RecursiveCallbackFilterIterator(
                 new RecursiveDirectoryIterator($folder, FilesystemIterator::SKIP_DOTS | FilesystemIterator::UNIX_PATHS),
-                static fn (SplFileInfo $file) => $file->isDir()
+                static fn (SplFileInfo $file): bool => $file->isDir()
                     ? !$file->isLink() && !\in_array($file->getFilename(), self::SKIP_FOLDERS, true)
                     : \in_array(strtolower($file->getExtension()), self::EXTENSIONS, true)
             );

@@ -485,7 +485,7 @@ class KunenaConfig
         /** @var CallbackController $cache */
         $cache ??= self::getConfigCacheController();
         $config  = $cache->get(
-            fn () => self::buildConfig($path),
+            fn (): array => self::buildConfig($path),
             [],
             $id
         );

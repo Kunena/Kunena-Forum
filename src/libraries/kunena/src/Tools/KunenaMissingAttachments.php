@@ -89,7 +89,7 @@ class KunenaMissingAttachments
     public static function findOnSite(): array
     {
         $rows  = self::rows([]);
-        $items = self::missing($rows, static fn (string $path) => is_file(JPATH_ROOT . '/' . $path));
+        $items = self::missing($rows, static fn (string $path): bool => is_file(JPATH_ROOT . '/' . $path));
 
         return ['checked' => \count($rows), 'items' => \array_slice($items, 0, self::LIST_LIMIT)];
     }
@@ -113,7 +113,7 @@ class KunenaMissingAttachments
         }
 
         // Checked again: a file which came back in the meantime keeps its attachment.
-        $missing = array_column(self::missing(self::rows($ids), static fn (string $path) => is_file(JPATH_ROOT . '/' . $path)), 'id');
+        $missing = array_column(self::missing(self::rows($ids), static fn (string $path): bool => is_file(JPATH_ROOT . '/' . $path)), 'id');
 
         foreach ($ids as $id) {
             if (!\in_array($id, array_map(intval(...), $missing), true)) {

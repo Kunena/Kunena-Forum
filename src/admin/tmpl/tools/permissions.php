@@ -136,7 +136,7 @@ $yesNo = static fn (bool $value) => Text::_($value ? 'JYES' : 'JNO');
                 </thead>
                 <tbody>
                     <?php foreach ($data['result'] as $action => $item) :
-                        $failing = array_filter($item['rules'], static fn ($message) => $message !== null); ?>
+                        $failing = array_filter($item['rules'], static fn ($message): bool => $message !== null); ?>
                         <tr>
                             <th scope="row">
                                 <?php echo Text::_(KunenaPermissionCheck::ACTIONS[$action]) ?>

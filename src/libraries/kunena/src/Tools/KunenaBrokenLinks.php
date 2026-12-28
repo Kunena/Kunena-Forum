@@ -266,7 +266,7 @@ abstract class KunenaBrokenLinks extends KunenaLinkPreview
      */
     public static function due(array $links, int $now): array
     {
-        return array_filter($links, static fn (array $link) => $link['checked'] < $now - self::KEEP);
+        return array_filter($links, static fn (array $link): bool => $link['checked'] < $now - self::KEEP);
     }
 
     /**

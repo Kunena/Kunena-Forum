@@ -305,7 +305,7 @@ class KunenaMailPreview
 
         return array_values(array_unique(array_filter(
             array_map(strtoupper(...), $matches[1]),
-            static fn (string $tag) => !\in_array($tag, $known, true)
+            static fn (string $tag): bool => !\in_array($tag, $known, true)
         )));
     }
 

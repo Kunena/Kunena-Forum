@@ -280,7 +280,7 @@ abstract class KunenaMap
         $latSpan = $lonSpan / 2.4;
         $bbox    = [$longitude - $lonSpan / 2, $latitude - $latSpan / 2, $longitude + $lonSpan / 2, $latitude + $latSpan / 2];
 
-        return 'https://www.openstreetmap.org/export/embed.html?bbox=' . implode(',', array_map(static fn ($value) => rtrim(rtrim(number_format($value, 6, '.', ''), '0'), '.'), $bbox))
+        return 'https://www.openstreetmap.org/export/embed.html?bbox=' . implode(',', array_map(static fn ($value): string => rtrim(rtrim(number_format($value, 6, '.', ''), '0'), '.'), $bbox))
             . '&layer=mapnik&marker=' . rtrim(rtrim(number_format($latitude, 6, '.', ''), '0'), '.') . ',' . rtrim(rtrim(number_format($longitude, 6, '.', ''), '0'), '.');
     }
 

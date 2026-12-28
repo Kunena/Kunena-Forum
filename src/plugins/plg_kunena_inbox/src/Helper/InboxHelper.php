@@ -180,7 +180,7 @@ class InboxHelper
         // The newest ones: with more than the limit the page showed the oldest, and never told the ones after them.
         $rows = array_reverse($db->setQuery($query)->loadObjectList());
 
-        return array_map(static fn ($row) => self::toArray($row, $userid, false), $rows);
+        return array_map(static fn ($row): array => self::toArray($row, $userid, false), $rows);
     }
 
     /**
@@ -543,7 +543,7 @@ class InboxHelper
 
         // The names as text: the script of the page escapes every value (escaped here too, "&" read "&amp;").
         return array_map(
-            static fn ($id) => ['id' => (int) $id, 'name' => KunenaUserHelper::get((int) $id)->getName('', false)],
+            static fn ($id): array => ['id' => (int) $id, 'name' => KunenaUserHelper::get((int) $id)->getName('', false)],
             $db->setQuery($query)->loadColumn()
         );
     }
@@ -607,7 +607,7 @@ class InboxHelper
         $query->setLimit($limit, $start);
         $rows = $db->setQuery($query)->loadObjectList();
 
-        return [$total, self::withFiles(array_map(static fn ($row) => self::toArray($row, $userid, $filter === 'sent'), $rows))];
+        return [$total, self::withFiles(array_map(static fn ($row): array => self::toArray($row, $userid, $filter === 'sent'), $rows))];
     }
 
     /**
@@ -660,9 +660,9 @@ class InboxHelper
             throw new RuntimeException(Text::_('PLG_KUNENA_INBOX_ERROR'));
         }
 
-        self::markRead($userid, array_map(static fn ($item) => (int) $item->id, $rows));
+        self::markRead($userid, array_map(static fn ($item): int => (int) $item->id, $rows));
 
-        return self::withFiles(array_map(static fn ($item) => self::toArray($item, $userid, false, true), $rows));
+        return self::withFiles(array_map(static fn ($item): array => self::toArray($item, $userid, false, true), $rows));
     }
 
     /**

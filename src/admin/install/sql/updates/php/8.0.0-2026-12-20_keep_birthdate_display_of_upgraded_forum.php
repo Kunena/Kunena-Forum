@@ -47,8 +47,8 @@ function kunena_800_2026_12_20_keep_birthdate_display_of_upgraded_forum($parent)
         $db->createQuery()->select($db->quoteName('version'))->from($db->quoteName('#__kunena_version'))
     )->loadColumn();
 
-    $versions = array_filter($versions, static fn ($version) => (bool) preg_match('/^\d/', (string) $version));
-    $older    = array_filter($versions, static fn ($version) => version_compare(strtolower((string) $version), '8.0.0-beta2-dev', '<'));
+    $versions = array_filter($versions, static fn ($version): bool => (bool) preg_match('/^\d/', (string) $version));
+    $older    = array_filter($versions, static fn ($version): bool => version_compare(strtolower((string) $version), '8.0.0-beta2-dev', '<'));
 
     if (!$older) {
         return ['action' => '', 'name' => $name, 'success' => true];

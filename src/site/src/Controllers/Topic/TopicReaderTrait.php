@@ -765,14 +765,14 @@ trait TopicReaderTrait
         $handled = (bool) $reportEvent->getArgument('handled', false);
 
         // An inbox stores the report for the moderators, and tells which of them do not want the e-mail as well.
-        $moderatorIds = array_values(array_filter(array_map(static fn ($moderator) => (int) ($moderator->id ?? 0), (array) $emailToList)));
+        $moderatorIds = array_values(array_filter(array_map(static fn ($moderator): int => (int) ($moderator->id ?? 0), (array) $emailToList)));
         $noMail       = [];
 
         if ($moderatorIds) {
             $noMail = KunenaPrivate::getInstance()->notify($message, 'report', $moderatorIds, (int) $this->me->userid);
 
             if ($noMail) {
-                $emailToList = array_values(array_filter((array) $emailToList, static fn ($moderator) => !\in_array((int) ($moderator->id ?? 0), $noMail, true)));
+                $emailToList = array_values(array_filter((array) $emailToList, static fn ($moderator): bool => !\in_array((int) ($moderator->id ?? 0), $noMail, true)));
             }
         }
 

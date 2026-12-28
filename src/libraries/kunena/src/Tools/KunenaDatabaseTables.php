@@ -116,7 +116,7 @@ class KunenaDatabaseTables
                 $last = end($rows) ?: [];
 
                 // The database tells a failure in a row of the type "error"; the last row only says "Operation failed".
-                $errors = array_filter($rows, static fn ($row) => strcasecmp((string) ($row['Msg_type'] ?? ''), 'error') === 0);
+                $errors = array_filter($rows, static fn ($row): bool => strcasecmp((string) ($row['Msg_type'] ?? ''), 'error') === 0);
 
                 $results[$name] = ['ok' => !$errors, 'message' => (string) ((reset($errors) ?: $last)['Msg_text'] ?? 'OK')];
             } catch (Throwable $e) {

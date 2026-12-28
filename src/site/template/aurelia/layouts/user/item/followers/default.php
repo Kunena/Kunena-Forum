@@ -24,7 +24,7 @@ use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
 // $this->followers: the rows (user_id, created_time) of the users who follow the user, the newest first.
 $me    = KunenaUserHelper::getMyself();
-$users = KunenaUserHelper::loadUsers(array_map(static fn ($row) => (int) $row->user_id, (array) $this->followers));
+$users = KunenaUserHelper::loadUsers(array_map(static fn ($row): int => (int) $row->user_id, (array) $this->followers));
 ?>
 <h3><?php echo Text::_('COM_KUNENA_FOLLOWERS_LIST'); ?></h3>
 

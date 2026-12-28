@@ -295,7 +295,7 @@ abstract class KunenaDraftHelper
         }
 
         $fields['poll_options'] = array_map(
-            static fn ($option) => mb_substr(\is_scalar($option) ? (string) $option : '', 0, 255),
+            static fn ($option): string => mb_substr(\is_scalar($option) ? (string) $option : '', 0, 255),
             \array_slice((array) $fields['poll_options'], 0, 100, true)
         );
 

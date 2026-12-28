@@ -96,8 +96,8 @@ class TopicsController extends KunenaController
             // The files of the topics which the user may delete for good, read before they are deleted. They were read for all the
             // ids of the request: the files of a topic whose delete was refused were deleted too (any member could delete the
             // files of the posts of others).
-            $allowed  = array_filter($topics, static fn (KunenaTopic $topic) => !$topic->tryAuthorise('permdelete', null, false));
-            $messages = KunenaMessageHelper::getMessagesByTopics(array_map(static fn (KunenaTopic $topic) => (int) $topic->id, array_values($allowed))) ?: [];
+            $allowed  = array_filter($topics, static fn (KunenaTopic $topic): bool => !$topic->tryAuthorise('permdelete', null, false));
+            $messages = KunenaMessageHelper::getMessagesByTopics(array_map(static fn (KunenaTopic $topic): int => (int) $topic->id, array_values($allowed))) ?: [];
 
             foreach ($topics as $topic) {
                 try {
@@ -127,8 +127,8 @@ class TopicsController extends KunenaController
             }
 
             // The files of the posts of the topics which were deleted.
-            $deleted  = array_map(static fn ($topic) => (int) $topic->id, $done);
-            $messages = array_filter($messages, static fn (array $message) => \in_array((int) $message['thread'], $deleted, true));
+            $deleted  = array_map(static fn ($topic): int => (int) $topic->id, $done);
+            $messages = array_filter($messages, static fn (array $message): bool => \in_array((int) $message['thread'], $deleted, true));
 
             // Delete attachments in each message
             $finder = new KunenaAttachmentFinder();
@@ -181,7 +181,7 @@ class TopicsController extends KunenaController
                     KunenaLog::log(
                         KunenaLog::TYPE_MODERATION,
                         KunenaLog::LOG_TOPIC_DESTROY,
-                        ['topic_ids' => array_map(static fn ($topic) => (int) $topic->id, $done)],
+                        ['topic_ids' => array_map(static fn ($topic): int => (int) $topic->id, $done)],
                         $topic->getCategory(),
                         $topic,
                         null
@@ -252,7 +252,7 @@ class TopicsController extends KunenaController
                     KunenaLog::log(
                         KunenaLog::TYPE_MODERATION,
                         KunenaLog::LOG_TOPIC_DELETE,
-                        ['topic_ids' => array_map(static fn ($topic) => (int) $topic->id, $done)],
+                        ['topic_ids' => array_map(static fn ($topic): int => (int) $topic->id, $done)],
                         $topic->getCategory(),
                         $topic,
                         null
@@ -326,7 +326,7 @@ class TopicsController extends KunenaController
                     KunenaLog::log(
                         KunenaLog::TYPE_MODERATION,
                         KunenaLog::LOG_TOPIC_UNDELETE,
-                        ['topic_ids' => array_map(static fn ($topic) => (int) $topic->id, $done)],
+                        ['topic_ids' => array_map(static fn ($topic): int => (int) $topic->id, $done)],
                         $topic->getCategory(),
                         $topic,
                         null
@@ -414,7 +414,7 @@ class TopicsController extends KunenaController
                     KunenaLog::log(
                         KunenaLog::TYPE_MODERATION,
                         KunenaLog::LOG_TOPIC_APPROVE,
-                        ['topic_ids' => array_map(static fn ($topic) => (int) $topic->id, $done)],
+                        ['topic_ids' => array_map(static fn ($topic): int => (int) $topic->id, $done)],
                         $topic->getCategory(),
                         $topic,
                         null

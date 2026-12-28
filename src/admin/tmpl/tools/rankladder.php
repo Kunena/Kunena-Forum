@@ -22,7 +22,7 @@ use Kunena\Forum\Libraries\Version\KunenaVersion;
 
 $report   = $this->tool;
 $ranks    = $report['ranks'];
-$title    = fn (int $id) => '<a href="' . Route::_('index.php?option=com_kunena&view=rank&layout=edit&id=' . $id) . '">' . $this->escape(Text::_((string) ($ranks[$id]['rankTitle'] ?? '#' . $id))) . '</a>';
+$title    = fn (int $id): string => '<a href="' . Route::_('index.php?option=com_kunena&view=rank&layout=edit&id=' . $id) . '">' . $this->escape(Text::_((string) ($ranks[$id]['rankTitle'] ?? '#' . $id))) . '</a>';
 $problems = \count($report['same']) + (int) $report['noStart'] + \count($report['unused']) + \count($report['images']) + \count($report['unknown']);
 $same     = array_merge(...array_values($report['same']));
 ?>

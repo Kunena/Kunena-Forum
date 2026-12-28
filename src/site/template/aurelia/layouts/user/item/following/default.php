@@ -23,7 +23,7 @@ use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
 // $this->following: the rows (followed_id, created_time) of the follow list of the user, the newest first.
 // $this->feed: the latest topics of these users (already rendered), empty when nobody is followed.
-$users = KunenaUserHelper::loadUsers(array_map(static fn ($row) => (int) $row->followed_id, (array) $this->following));
+$users = KunenaUserHelper::loadUsers(array_map(static fn ($row): int => (int) $row->followed_id, (array) $this->following));
 ?>
 <h2 class="h3"><?php echo Text::_('COM_KUNENA_FOLLOWING_LIST'); ?></h2>
 <p class="text-muted"><?php echo Text::_('COM_KUNENA_FOLLOWING_LIST_DESC'); ?></p>

@@ -26,7 +26,7 @@ use Kunena\Forum\Libraries\Route\KunenaRoute;
 $token = Session::getFormToken() . '=1';
 
 // Topics which the drafts belong to, as far as they still exist and the user may read them.
-$topicIds = array_filter(array_map(static fn ($draft) => (int) $draft->topic_id, (array) $this->drafts));
+$topicIds = array_filter(array_map(static fn ($draft): int => (int) $draft->topic_id, (array) $this->drafts));
 $topics   = $topicIds ? KunenaTopicHelper::getTopics(array_values(array_unique($topicIds))) : [];
 ?>
 

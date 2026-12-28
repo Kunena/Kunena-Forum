@@ -208,7 +208,7 @@ class KunenaCategoryPermissions
      */
     public static function label(string $field, string $value, array $names): string
     {
-        $list = static fn (array $titles): string => implode(', ', array_map(static fn ($id) => (string) ($titles[(int) $id] ?? '#' . $id), (array) json_decode($value, true))) ?: '—';
+        $list = static fn (array $titles): string => implode(', ', array_map(static fn ($id): string => (string) ($titles[(int) $id] ?? '#' . $id), (array) json_decode($value, true))) ?: '—';
 
         return match ($field) {
             'params.access_post', 'params.access_reply', 'params.moderatorGroups' => $list((array) ($names['groups'] ?? [])),
@@ -270,7 +270,7 @@ class KunenaCategoryPermissions
             return [];
         }
 
-        $targets = array_values(array_filter(array_unique(array_map(intval(...), $targets)), static fn ($id) => $id !== $source && isset($rows[$id])));
+        $targets = array_values(array_filter(array_unique(array_map(intval(...), $targets)), static fn ($id): bool => $id !== $source && isset($rows[$id])));
         $mods    = $moderators ? self::moderatorsOnSite(array_merge([$source], $targets)) : [];
         $preview = [];
 

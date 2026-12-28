@@ -22,7 +22,7 @@ use Kunena\Forum\Libraries\Version\KunenaVersion;
 $entries = $this->tool['entries'];
 $setting = $this->tool['setting'];
 $link    = static fn (string $name) => Route::_('index.php?option=com_kunena&view=tools&layout=settingshistory&setting=' . rawurlencode($name));
-$value   = static fn (string $text) => $text === '' ? '—' : (mb_strlen($text) > 120 ? mb_substr($text, 0, 120) . '…' : $text);
+$value   = static fn (string $text): string => $text === '' ? '—' : (mb_strlen($text) > 120 ? mb_substr($text, 0, 120) . '…' : $text);
 ?>
 
 <div id="kunena" class="kd">

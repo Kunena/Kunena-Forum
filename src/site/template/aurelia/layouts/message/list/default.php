@@ -61,7 +61,7 @@ $firstPage = KunenaRoute::firstPageOfList(Uri::getInstance()->toString());
                 $newPosts = 0;
 
                 if (KunenaUserHelper::getMyself()->exists() && $this->messages) {
-                    KunenaTopicUserReadHelper::getTopics(array_values(array_unique(array_map(static fn ($message) => (int) $message->thread, (array) $this->messages))));
+                    KunenaTopicUserReadHelper::getTopics(array_values(array_unique(array_map(static fn ($message): int => (int) $message->thread, (array) $this->messages))));
                     $newPosts = \count(array_filter((array) $this->messages, static fn ($message) => $message->isNew()));
                 }
                 ?>

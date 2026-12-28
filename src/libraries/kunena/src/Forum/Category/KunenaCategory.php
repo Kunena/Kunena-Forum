@@ -1112,7 +1112,7 @@ class KunenaCategory extends KunenaDatabaseObject
     {
         if (isset($src['channels']) && \is_array($src['channels'])) {
             // The forms send an empty value too: a browser sends nothing for a list without a choice, and the old channels stayed.
-            $src['channels'] = implode(',', array_filter($src['channels'], static fn ($channel) => (string) $channel !== ''));
+            $src['channels'] = implode(',', array_filter($src['channels'], static fn ($channel): bool => (string) $channel !== ''));
         }
 
         $result = parent::bind($src, $fields, $include);

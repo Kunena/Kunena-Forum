@@ -95,7 +95,7 @@ class KunenaStorageReport
             $bytes += (int) $row->size;
         }
 
-        uasort($kinds, static fn ($a, $b) => $b['bytes'] <=> $a['bytes']);
+        uasort($kinds, static fn ($a, $b): int => $b['bytes'] <=> $a['bytes']);
 
         $sum   = 'SUM(' . $db->quoteName('a.size') . ') AS ' . $db->quoteName('bytes');
         $count = 'COUNT(*) AS ' . $db->quoteName('files');

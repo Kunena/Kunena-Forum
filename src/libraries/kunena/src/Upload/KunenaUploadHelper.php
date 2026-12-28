@@ -154,7 +154,7 @@ class KunenaUploadHelper
             return null;
         }
 
-        $name = self::uniqueName((string) ($file['name'] ?? ''), static fn (string $name) => file_exists($folder . '/' . $name));
+        $name = self::uniqueName((string) ($file['name'] ?? ''), static fn (string $name): bool => file_exists($folder . '/' . $name));
 
         if ($name === null || !File::upload($file['tmp_name'], Path::clean($folder . '/' . $name))) {
             return null;

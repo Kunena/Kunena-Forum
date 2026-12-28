@@ -76,7 +76,7 @@ class KunenaPermissionCheck
         $property = (new ReflectionClass(KunenaCategory::class))->getProperty('actions');
 
         // Without the ban of an IP address: it is of the address of the visitor himself, which the check of a user does not know.
-        return array_map(static fn ($rules) => array_values(array_diff((array) $rules, ['NotIpBanned'])), (array) $property->getValue());
+        return array_map(static fn ($rules): array => array_values(array_diff((array) $rules, ['NotIpBanned'])), (array) $property->getValue());
     }
 
     /**

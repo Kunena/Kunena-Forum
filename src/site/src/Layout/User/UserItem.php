@@ -466,7 +466,7 @@ class UserItem extends KunenaLayout
      */
     protected function prepareTabs(): void
     {
-        $requests = array_filter($this->tabRequests, static fn ($request) => $request instanceof KunenaControllerDisplay);
+        $requests = array_filter($this->tabRequests, static fn ($request): bool => $request instanceof KunenaControllerDisplay);
 
         KunenaTopicListPreload::start();
         KunenaFinder::remember(true);

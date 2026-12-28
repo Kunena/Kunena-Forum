@@ -367,7 +367,7 @@ trait TopicAttachmentsTrait
         if ($this->me->exists() && !$this->me->isBanned()) {
             $ids = array_map(intval(...), (array) $this->input->post->get('ids', [], 'array'));
             // The uploads of a draft stay: Cancel in the form of a draft leaves the draft as it was saved.
-            $ids = array_diff(array_unique(array_filter($ids, fn (int $id) => $id > 0)), KunenaDraftHelper::getHeldAttachments((int) $this->me->userid));
+            $ids = array_diff(array_unique(array_filter($ids, fn (int $id): bool => $id > 0)), KunenaDraftHelper::getHeldAttachments((int) $this->me->userid));
             $ids = \array_slice(array_values($ids), 0, 100);
 
             foreach ($ids as $id) {

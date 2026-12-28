@@ -191,7 +191,7 @@ class CategoryController extends KunenaController
 
         // The moderator groups are a list of group ids. A form without them (the frontend manage form) keeps those of the category.
         if (\array_key_exists('moderatorGroups', $post['params'])) {
-            $groups = array_filter((array) $post['params']['moderatorGroups'], static fn ($id) => \is_scalar($id) && ctype_digit((string) $id));
+            $groups = array_filter((array) $post['params']['moderatorGroups'], static fn ($id): bool => \is_scalar($id) && ctype_digit((string) $id));
 
             $post['params']['moderatorGroups'] = array_values(array_unique(array_filter(array_map(intval(...), $groups))));
         } elseif ($category->exists() && $category->params->get('moderatorGroups') !== null) {

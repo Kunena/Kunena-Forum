@@ -103,7 +103,7 @@ trait TopicFormDataTrait
             // The words of the subject, without the very short ones (the, a, is, ...).
             $words = array_unique(array_filter(
                 preg_split('/[\s\p{P}]+/u', mb_strtolower($subject), -1, PREG_SPLIT_NO_EMPTY),
-                static fn ($word) => mb_strlen($word) >= 3
+                static fn ($word): bool => mb_strlen($word) >= 3
             ));
             $words = \array_slice($words, 0, 6);
 
@@ -136,7 +136,7 @@ trait TopicFormDataTrait
                 }
 
                 // The most similar first, the most recent first when they are equal.
-                usort($found, static fn (array $a, array $b) => [$b['matches'], $b['time']] <=> [$a['matches'], $a['time']]);
+                usort($found, static fn (array $a, array $b): int => [$b['matches'], $b['time']] <=> [$a['matches'], $a['time']]);
 
                 foreach (\array_slice($found, 0, (int) $params->get('similarTopicsLimit', 5)) as $item) {
                     $topic    = $item['topic'];

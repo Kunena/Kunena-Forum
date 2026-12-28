@@ -103,7 +103,7 @@ class KunenaAccessOverview
 
         $query  = $db->createQuery()->select($db->quoteName(['id', 'title', 'parent_id']))->from($db->quoteName('#__usergroups'));
         $groups = (array) $db->setQuery($query)->loadAssocList('id');
-        $tree   = array_map(static fn (array $g) => (int) $g['parent_id'], $groups);
+        $tree   = array_map(static fn (array $g): int => (int) $g['parent_id'], $groups);
 
         $query  = $db->createQuery()->select($db->quoteName(['id', 'title', 'rules']))->from($db->quoteName('#__viewlevels'));
         $levels = [];
@@ -140,7 +140,7 @@ class KunenaAccessOverview
                 'type'      => (string) $row['accesstype'],
                 'level'     => (string) $row['accesstype'] === 'joomla.level' ? ($titles[(int) $row['access']] ?? '#' . (int) $row['access']) : '',
                 'readers'   => array_map(
-                    static fn ($group, $children) => ['title' => (string) ($groups[$group]['title'] ?? '#' . $group), 'children' => $children],
+                    static fn ($group, $children): array => ['title' => (string) ($groups[$group]['title'] ?? '#' . $group), 'children' => $children],
                     array_keys($readers),
                     array_values($readers)
                 ),

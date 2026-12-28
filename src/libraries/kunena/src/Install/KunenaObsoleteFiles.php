@@ -241,7 +241,7 @@ class KunenaObsoleteFiles
     {
         $root    = rtrim(str_replace('\\', '/', $root), '/');
         $listed  = array_flip($list);
-        $wanted  = array_values(array_filter(array_unique(array_map(strval(...), $paths)), static fn ($path) => isset($listed[$path])));
+        $wanted  = array_values(array_filter(array_unique(array_map(strval(...), $paths)), static fn ($path): bool => isset($listed[$path])));
         $found   = self::find($root, $wanted, $inUse);
         $result  = ['deleted' => [], 'skipped' => []];
         $folders = [];

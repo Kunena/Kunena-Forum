@@ -21,10 +21,10 @@ use Kunena\Forum\Libraries\Version\KunenaVersion;
 
 $checks = $this->tool['checks'];
 $order  = [U::PROBLEM => 0, U::WARNING => 1, U::INFO => 2, U::OK => 3];
-usort($checks, static fn (array $a, array $b) => $order[$a[1]] <=> $order[$b[1]]);
+usort($checks, static fn (array $a, array $b): int => $order[$a[1]] <=> $order[$b[1]]);
 
-$problems = \count(array_filter($checks, static fn (array $c) => $c[1] === U::PROBLEM));
-$warnings = \count(array_filter($checks, static fn (array $c) => $c[1] === U::WARNING));
+$problems = \count(array_filter($checks, static fn (array $c): bool => $c[1] === U::PROBLEM));
+$warnings = \count(array_filter($checks, static fn (array $c): bool => $c[1] === U::WARNING));
 $icons    = [U::OK => 'circle-check', U::WARNING => 'triangle-exclamation', U::PROBLEM => 'circle-xmark', U::INFO => 'circle-info'];
 
 // Where a check is changed.

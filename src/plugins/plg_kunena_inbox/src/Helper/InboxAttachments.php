@@ -83,7 +83,7 @@ class InboxAttachments
     {
         $config = KunenaFactory::getConfig();
         $list   = array_merge(explode(',', (string) $config->imageTypes), explode(',', (string) $config->fileTypes));
-        $list   = array_map(static fn ($type) => strtolower(trim($type)), $list);
+        $list   = array_map(static fn ($type): string => strtolower(trim($type)), $list);
 
         return array_values(array_diff(array_filter(array_unique($list), strlen(...)), self::FORBIDDEN));
     }

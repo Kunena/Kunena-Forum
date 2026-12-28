@@ -46,15 +46,15 @@ class KunenaHighlight
      */
     public static function html(string $html, array $words): string
     {
-        $words = array_values(array_unique(array_filter(array_map(static fn ($word) => trim((string) $word), $words), static fn ($word) => $word !== '')));
+        $words = array_values(array_unique(array_filter(array_map(static fn ($word): string => trim((string) $word), $words), static fn ($word): bool => $word !== '')));
 
         if ($html === '' || !$words) {
             return $html;
         }
 
         // The longest first: "forum" before "for".
-        usort($words, static fn ($a, $b) => mb_strlen($b) <=> mb_strlen($a));
-        $pattern = '/(' . implode('|', array_map(static fn ($word) => preg_quote($word, '/'), $words)) . ')/iu';
+        usort($words, static fn ($a, $b): int => mb_strlen($b) <=> mb_strlen($a));
+        $pattern = '/(' . implode('|', array_map(static fn ($word): string => preg_quote($word, '/'), $words)) . ')/iu';
 
         $document = new DOMDocument();
         $previous = libxml_use_internal_errors(true);
@@ -69,7 +69,7 @@ class KunenaHighlight
         }
 
         // not(a) and not(b), the same as not(a or b): "not(" . $skipped . ")" is not() without an argument to PhpStorm.
-        $skipped = implode(' and ', array_map(static fn (string $name) => 'not(ancestor::' . $name . ')', self::SKIPPED));
+        $skipped = implode(' and ', array_map(static fn (string $name): string => 'not(ancestor::' . $name . ')', self::SKIPPED));
         $texts   = (new DOMXPath($document))->query('.//text()[' . $skipped . ']', $root);
 
         foreach (iterator_to_array($texts) as $text) {

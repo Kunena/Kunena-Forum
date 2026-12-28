@@ -283,7 +283,8 @@ class TopicListingUserDisplay extends ListDisplay
                 break;
             case 'favorites':
                 $this->headerText = Text::_('COM_KUNENA_VIEW_TOPICS_USERS_MODE_FAVORITES');
-                $actions          = ['unfavorite'];
+                // The task changes the favorites of the user himself, not the ones of a member whose list a moderator reads.
+                $actions = (int) $this->user->userid === (int) $this->me->userid ? ['unfavorite'] : [];
                 break;
             case 'subscriptions':
                 $this->headerText = Text::_('COM_KUNENA_VIEW_TOPICS_USERS_MODE_SUBSCRIPTIONS');

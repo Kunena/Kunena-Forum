@@ -239,7 +239,8 @@ if ($this->config->enableForumJump && !$this->embedded && $this->topics) {
           name="ktopicsform"
           id="<?php echo $ids['form']; ?>">
         <?php echo HTMLHelper::_('form.token'); ?>
-        <?php if ($view == 'user') : ?>
+        <?php // The list of a member has actions for his subscriptions too: without his id "Unsubscribe" took the ones of the moderator who opened it. ?>
+        <?php if ($view == 'user' || (isset($this->state) && $this->state->get('list.mode') === 'subscriptions' && !empty($this->user->userid))) : ?>
             <input type="hidden" name="userid" value="<?php echo $this->user->userid; ?>"/>
         <?php endif; ?>
         <?php // The target of the arrow in the foot: not in the head of the table, which a phone and the cards hide (nothing happened then). ?>

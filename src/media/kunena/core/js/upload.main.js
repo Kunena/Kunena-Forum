@@ -133,7 +133,7 @@
 	// The files of the list (the hidden fields kattach-<id>): their ids and names.
 	const listedFiles = () => [...document.querySelectorAll('#kattach-list input')]
 		.filter((input) => !(input.id || '').match('[a-z]{8}'))
-		.map((input) => ({ id: ((input.id || '').match('[0-9]{1,8}') || [])[0], name: input.placeholder }))
+		.map((input) => ({ id: ((input.id || '').match('[0-9]+') || [])[0], name: input.placeholder }))
 		.filter((file) => file.id);
 
 	const deleteAttachment = async (fileId) => {

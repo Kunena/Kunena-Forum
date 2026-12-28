@@ -356,3 +356,13 @@ test('too many files twice is one alert', async () => {
 	assert.equal(page.choose('a.png', 'b.png'), false);
 	assert.equal(page.all('#alert_max_file').length, 1);
 });
+
+test('Insert all takes the whole number of a file, also one of nine digits', async () => {
+	const page = await form();
+
+	page.upload(100000129, 'a.png');
+	await settle();
+	await page.byId('insert-all').click();
+	await settle();
+	assert.equal(page.text, tag(100000129, 'a.png'));
+});

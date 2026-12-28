@@ -225,7 +225,8 @@ $e = static fn (string $text): string => htmlspecialchars($text, ENT_QUOTES, 'UT
     }
 
     function format(text, value) {
-        return String(text).replace(/%[sd]/, value);
+        // A function: "$" is a sign of its own in a text, and a name can have it.
+        return String(text).replace(/%[sd]/, () => value);
     }
 
     // The moments in the language and the time zone of the reader: the hour today, the day of the week this week, else the date.

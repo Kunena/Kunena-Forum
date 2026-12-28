@@ -194,7 +194,7 @@
 
         shown.forEach((item) => {
             if (item.type === 'message') {
-                card('message', (S.message || '%s').replace('%s', item.from), [item.subject, item.text], item.open || options.inbox, S.open || '');
+                card('message', (S.message || '%s').replace('%s', () => item.from), [item.subject, item.text], item.open || options.inbox, S.open || '');
             } else {
                 card('notification', S.notification || '', [item.text], item.open || item.url || options.inbox, S.open || '');
             }

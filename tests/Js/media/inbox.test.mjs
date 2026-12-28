@@ -222,3 +222,11 @@ test('the cards leave the corner of the popups of the forum', () => {
 	assert.match(read('site/template/aurelia/assets/js/notifications.js'), /container\.id = 'kunena-notify'/);
 	assert.match(read('plugins/plg_kunena_inbox/tmpl/toast.css'), /body:has\(#kunena-notify\) \.kinbox-toasts \{\n {2}inset-block: 1rem auto;\n\}/);
 });
+
+test('a name with a dollar sign is shown as it is', () => {
+	const format = new Function(`${source('format')}\nreturn format;`)();
+	const toast = readFileSync(new URL('../../../src/plugins/plg_kunena_inbox/tmpl/toast.js', import.meta.url), 'utf8');
+
+	assert.equal(format('Reply to %s', 'Ca$$h $&'), 'Reply to Ca$$h $&');
+	assert.match(toast, /replace\('%s', \(\) => item\.from\)/);
+});

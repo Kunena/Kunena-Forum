@@ -21,6 +21,8 @@
 #kunena.layout.agora {
   --agora-accent: #3d5afe;
   --agora-accent-strong: color-mix(in srgb, var(--agora-accent) 82%, #000);
+  /* The main button under the pointer: darker in both schemes, its text stays white. */
+  --agora-accent-hover: color-mix(in srgb, var(--agora-accent) 82%, #000);
   --agora-accent-soft: color-mix(in srgb, var(--agora-accent) 10%, transparent);
   --agora-accent-text: #fff;
   --agora-link: var(--agora-accent-strong);

@@ -285,11 +285,11 @@ hr {
   --bs-btn-bg: var(--agora-accent);
   --bs-btn-border-color: var(--agora-accent);
   --bs-btn-hover-color: var(--agora-accent-text);
-  --bs-btn-hover-bg: var(--agora-accent-strong);
-  --bs-btn-hover-border-color: var(--agora-accent-strong);
+  --bs-btn-hover-bg: var(--agora-accent-hover);
+  --bs-btn-hover-border-color: var(--agora-accent-hover);
   --bs-btn-active-color: var(--agora-accent-text);
-  --bs-btn-active-bg: var(--agora-accent-strong);
-  --bs-btn-active-border-color: var(--agora-accent-strong);
+  --bs-btn-active-bg: var(--agora-accent-hover);
+  --bs-btn-active-border-color: var(--agora-accent-hover);
   border-color: var(--agora-accent) !important;
 }
 
@@ -331,6 +331,11 @@ hr {
 .btn-danger {
   --bs-btn-bg: var(--agora-danger);
   --bs-btn-border-color: var(--agora-danger);
+}
+
+/* The red of the dark scheme is light: white on it cannot be read. */
+&[data-bs-theme="dark"] .btn-danger {
+  --bs-btn-color: #1c0b0b;
 }
 
 /* The other filled buttons (a done upload, the warning of a user): one colour of Agora and its text, darker under the pointer. */

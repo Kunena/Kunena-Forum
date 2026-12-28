@@ -66,8 +66,8 @@
     --bs-btn-bg: var(--agora-accent);
     --bs-btn-border-color: var(--agora-accent);
     --bs-btn-hover-color: var(--agora-accent-text);
-    --bs-btn-hover-bg: var(--agora-accent-strong);
-    --bs-btn-hover-border-color: var(--agora-accent-strong);
+    --bs-btn-hover-bg: var(--agora-accent-hover);
+    --bs-btn-hover-border-color: var(--agora-accent-hover);
     --bs-btn-disabled-color: var(--agora-accent-text);
     --bs-btn-disabled-bg: var(--agora-accent);
     --bs-btn-disabled-border-color: var(--agora-accent);
@@ -465,8 +465,8 @@ textarea.span12,
     --bs-btn-bg: var(--agora-accent);
     --bs-btn-border-color: var(--agora-accent);
     --bs-btn-hover-color: var(--agora-accent-text);
-    --bs-btn-hover-bg: var(--agora-accent-strong);
-    --bs-btn-hover-border-color: var(--agora-accent-strong);
+    --bs-btn-hover-bg: var(--agora-accent-hover);
+    --bs-btn-hover-border-color: var(--agora-accent-hover);
     padding-inline: 1.5rem;
   }
 }

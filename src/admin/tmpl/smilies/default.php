@@ -95,7 +95,7 @@ if ($saveOrder) {
                                         </label>
                                     <?php endif; ?>
                                 </td>
-                                <td class="d-none d-md-table-cell center">
+                                <td class="text-center">
                                     <a href="<?php echo Route::_('index.php?option=com_kunena&view=smiley&layout=edit&id=' . (int) $row->id); ?>">
                                         <img loading=lazy src="<?php echo $this->escape($this->ktemplate->getSmileyPath($row->location, true)); ?>" alt="<?php echo $this->escape($row->location); ?>" />
                                     </a>
@@ -106,7 +106,7 @@ if ($saveOrder) {
                                 <td>
                                     <?php echo $this->escape($row->location); ?>
                                 </td>
-                                <td>
+                                <td class="text-center d-none d-lg-table-cell">
                                     <?php echo $this->escape($row->id); ?>
                                 </td>
                             </tr>

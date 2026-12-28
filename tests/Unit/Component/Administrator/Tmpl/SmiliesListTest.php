@@ -37,4 +37,20 @@ class SmiliesListTest extends UnitTestCase
         $this->assertSame(1, preg_match("/\['active' => '(\w+)'\]/", $source, $active));
         $this->assertStringContainsString("'uitab.addTab', 'myTab', '" . $active[1] . "'", $source);
     }
+    /**
+     * The cells are hidden on small screens as their headers are: on a phone the emoticon and its link were hidden, and the code stood under
+     * "Emoticon", the file under "Code" and the id under "URL".
+     */
+    public function testTheCellsAreHiddenWithTheirHeaders(): void
+    {
+        [$head, $body] = explode('</thead>', Files::read('src/admin/tmpl/smilies/default.php'), 2);
+        $body          = substr($body, 0, (int) strpos($body, '</tbody>'));
+        $hidden        = static function (string $html): array {
+            preg_match_all('/<t[dh](?:\s[^>]*)?>/', $html, $cells);
+
+            return array_map(static fn (string $cell): string => preg_match('/d-none d-\w+-table-cell/', $cell, $class) ? $class[0] : '', $cells[0]);
+        };
+
+        $this->assertSame($hidden(substr($head, (int) strrpos($head, '<thead>'))), $hidden($body));
+    }
 }

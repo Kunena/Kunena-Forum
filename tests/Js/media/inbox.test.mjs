@@ -148,7 +148,7 @@ const conversations = () => {
 	const later = (id) => ({ then: (done) => { waiting.push([id, done]); return { catch: () => {} }; } });
 	const thread = {};
 
-	Object.defineProperty(thread, 'innerHTML', { set: () => { fields.replybody = { value: '' }; } });
+	Object.defineProperty(thread, 'innerHTML', { set: () => { fields.replybody = { value: '', scrollIntoView: () => made.scrolled() }; } });
 
 	const names = ['state', 'el', 'call', 'send', 'panes', 'root', 'S', 'I', 'show', 'badge', 'markActive', 'notice', 'load', 'fail', 'esc', 'format', 'avatar', 'message'];
 	const none = () => '';
@@ -163,7 +163,7 @@ const conversations = () => {
 		done(id === 'sent' ? true : { unread: 0, items: [{ id, type: 'message', from: 'Anna', from_id: 5 }] });
 	};
 
-	return { ...made, answer, fields, state, waiting };
+	return Object.assign(made, { answer, fields, state, waiting });
 };
 
 test('a late answer does not replace the conversation which was opened after it', () => {
@@ -199,4 +199,19 @@ test('the answer which is typed stays with its conversation, also while the one 
 	inbox.openItem(1, 'message', '');
 	inbox.answer(1);
 	assert.equal(inbox.fields.replybody.value, '');
+});
+
+test('on a phone the newest message and the field for the answer come into view', () => {
+	const inbox = conversations();
+	const seen = [];
+
+	inbox.fields.listpane = { offsetParent: {} };
+	inbox.scrolled = () => seen.push('answer');
+	inbox.openItem(1, 'message', '');
+	inbox.answer(1);
+	assert.deepEqual(seen, []);
+	inbox.fields.listpane.offsetParent = null;
+	inbox.openItem(2, 'message', '');
+	inbox.answer(2);
+	assert.deepEqual(seen, ['answer']);
 });

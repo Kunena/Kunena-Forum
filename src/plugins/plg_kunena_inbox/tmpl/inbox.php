@@ -558,6 +558,13 @@ $e = static fn (string $text): string => htmlspecialchars($text, ENT_QUOTES, 'UT
 
             var messages = el('messages');
             messages.scrollTop = messages.scrollHeight;
+
+            // On a phone the page scrolls, not the messages: it stayed at the oldest message, also after an answer.
+            var list = el('listpane');
+
+            if (list && list.offsetParent === null) {
+                (el('replybody') || messages).scrollIntoView({block: 'nearest'});
+            }
         }).catch(fail);
     }
 

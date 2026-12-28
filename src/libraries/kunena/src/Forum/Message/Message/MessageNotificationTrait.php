@@ -385,17 +385,9 @@ trait MessageNotificationTrait
                     continue;
                 }
 
-                if (
-                    $this->_config->emailVisibleAddress != $emailTo->email ||
-                    (
-                        \count($emailToList) == 1 &&
-                        ($emailTo->moderator || $emailTo->subscription)
-                    )
-                ) {
-                    // A category subscriber gets the next posts of the topic anyway: his topic subscription is not marked as sent.
-                    if (empty($emailTo->categorySubscriber)) {
-                        $sentusers[] = $emailTo->id;
-                    }
+                // A category subscriber gets the next posts of the topic anyway: his topic subscription is not marked as sent.
+                if (empty($emailTo->categorySubscriber)) {
+                    $sentusers[] = $emailTo->id;
                 }
             }
         }
@@ -1174,21 +1166,8 @@ trait MessageNotificationTrait
         // Send one email per recipient, in their own language.
         $success = true;
 
-        // The e-mail to the author of an approved message does not count for the rule of the visible address.
-        $otherRecipients = \count(array_filter($emailToList, static fn ($emailTo) => empty($emailTo->approvedAuthor)));
-
         foreach ($emailToList as $recipientIndex => $emailTo) {
             if (!$emailTo->email || !MailHelper::isEmailAddress($emailTo->email)) {
-                continue;
-            }
-
-            if (
-                $this->_config->emailVisibleAddress == $emailTo->email &&
-                !(
-                    $otherRecipients == 1 &&
-                    ($emailTo->moderator || $emailTo->subscription)
-                )
-            ) {
                 continue;
             }
 

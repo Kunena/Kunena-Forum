@@ -48,6 +48,7 @@ use Kunena\Tests\Integration\DBTestHelper;
 use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
+use Kunena\Tests\Unit\Support\Files;
 use ReflectionClass;
 use ReflectionMethod;
 use ReflectionProperty;
@@ -991,5 +992,31 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
         } finally {
             $this->replace(ComponentHelper::class, 'components', $old);
         }
+    }
+
+    /**
+     * The member whose address is the "Visible E-mail Recipient" gets his e-mails too. He was left out (that address was the "To" of the e-mail
+     * with all the others in the BCC, which is no more), and got nothing as soon as another member got an e-mail of the same post.
+     */
+    public function testTheMemberWithTheVisibleAddressGetsHisMailToo(): void
+    {
+        $this->seed('A reply');
+        $this->option('allowSubscriptions', 1);
+        $this->option('categorySubscriptions', 'topic');
+        $this->option('topicSubscriptions', 'first');
+        $this->option('mailModerators', -1);
+        $this->option('mailAdministrators', -1);
+        $this->option('emailVisibleAddress', 'user44@forum.example');
+
+        $recipient = static fn (int $id) => (object) ['id' => $id, 'email' => "user$id@forum.example", 'subscription' => 1, 'moderator' => 0, 'admin' => 0];
+        $access    = $this->createStub(KunenaAccess::class);
+        $access->method('getSubscribers')->willReturn([$recipient(self::MENTIONED), $recipient(44)]);
+        $access->method('loadSubscribers')->willReturn([]);
+        $this->replace(KunenaAccess::class, 'instance', $access);
+
+        [, , $sent] = (new ReflectionMethod(KunenaMessageHelper::get(self::REPLY), 'gatherNotificationData'))->invoke(KunenaMessageHelper::get(self::REPLY));
+
+        $this->assertEqualsCanonicalizing([self::MENTIONED, 44], array_map('intval', $sent));
+        $this->assertStringNotContainsString('emailVisibleAddress', Files::read('src/libraries/kunena/src/Forum/Message/Message/MessageNotificationTrait.php'));
     }
 }

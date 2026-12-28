@@ -411,13 +411,16 @@ pre.bbcode_code_body:has(> code.hljs) {
     position: absolute;
     top: var(--agora-pad);
     right: var(--agora-pad);
+    max-width: 17rem;
     margin: 0;
+    text-align: end;
   }
 
-  /* The title line keeps room for them (about 260px): a long title wraps before it reaches them. */
-  .row.message > .message-published .mykmsg-header > span {
-    display: block;
-    padding-right: 18rem;
+  /* The title line and the badge of the accepted answer keep room for them (an edited message has two times, on two lines): a long title
+   * wraps before it reaches them. On the header itself: its span is "inline !important" (d-sm-inline), where the room was only at the end. */
+  .row.message > .message-published .mykmsg-header,
+  .row.message > .message-published .kmsg-answer {
+    padding-right: 18rem !important;
   }
 }
 

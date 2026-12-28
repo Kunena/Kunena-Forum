@@ -403,7 +403,7 @@ class TableKunenaCategories extends KunenaTable
 
         // Get the id to load.
         if ($id !== null) {
-            $this->$k = $id;
+            $this->{$k} = $id;
         }
 
         // Reset the table.
@@ -412,8 +412,8 @@ class TableKunenaCategories extends KunenaTable
         }
 
         // Check for a valid id to load.
-        if ($this->$k === null || \intval($this->$k) < 1) {
-            $this->$k = 0;
+        if ($this->{$k} === null || \intval($this->{$k}) < 1) {
+            $this->{$k} = 0;
 
             return false;
         }
@@ -422,7 +422,7 @@ class TableKunenaCategories extends KunenaTable
         $query = $this->getDatabase()->createQuery()
             ->select('*')
             ->from($this->getDatabase()->quoteName('#__kunena_categories'))
-            ->where($this->getDatabase()->quoteName('id') . ' = ' . $this->getDatabase()->quote($this->$k));
+            ->where($this->getDatabase()->quoteName('id') . ' = ' . $this->getDatabase()->quote($this->{$k}));
         $this->getDatabase()->setQuery($query);
 
         try {
@@ -434,7 +434,7 @@ class TableKunenaCategories extends KunenaTable
         }
 
         if (!$data) {
-            $this->$k = 0;
+            $this->{$k} = 0;
 
             return false;
         }

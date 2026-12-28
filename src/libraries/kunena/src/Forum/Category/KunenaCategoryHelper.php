@@ -198,8 +198,8 @@ abstract class KunenaCategoryHelper
                         $position  = array_flip(array_keys($cats));
 
                         uksort($cats, static function ($a, $b) use ($field, $direction, $position): int {
-                            $first  = (int) (self::$_instances[$a]->$field ?? 0);
-                            $second = (int) (self::$_instances[$b]->$field ?? 0);
+                            $first  = (int) (self::$_instances[$a]->{$field} ?? 0);
+                            $second = (int) (self::$_instances[$b]->{$field} ?? 0);
 
                             return $first !== $second ? $direction * ($first <=> $second) : $position[$a] <=> $position[$b];
                         });

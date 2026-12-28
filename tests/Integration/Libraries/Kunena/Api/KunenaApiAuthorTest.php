@@ -206,7 +206,7 @@ class KunenaApiAuthorTest extends IntegrationTestCase implements DBTestInterface
             ['id' => 1, 'category_id' => 2, 'subject' => 'Topic', 'first_post_id' => 1, 'first_post_userid' => $userid,
             'first_post_guest_name' => $name, 'posts' => 1] as $property => $value
         ) {
-            $topic->$property = $value;
+            $topic->{$property} = $value;
         }
 
         return $topic;
@@ -230,7 +230,7 @@ class KunenaApiAuthorTest extends IntegrationTestCase implements DBTestInterface
             ['id' => 1, 'parent' => 0, 'thread' => 1, 'catid' => 2, 'userid' => $userid, 'name' => $name, 'subject' => 'Topic',
             'message' => '', 'time' => 1000] as $property => $value
         ) {
-            $message->$property = $value;
+            $message->{$property} = $value;
         }
 
         return $message;

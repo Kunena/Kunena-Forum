@@ -181,8 +181,8 @@ class KunenaUserBans extends KunenaTable
     public function loadByIP(string $ip, $mode = self::ACTIVE): bool
     {
         // Reset the table.
-        $k        = $this->_tbl_key;
-        $this->$k = 0;
+        $k          = $this->_tbl_key;
+        $this->{$k} = 0;
         $this->reset();
 
         // Check for a valid id to load.
@@ -240,8 +240,8 @@ class KunenaUserBans extends KunenaTable
     public function loadByUserid(int $userid, $mode = self::ACTIVE): bool
     {
         // Reset the table.
-        $k        = $this->_tbl_key;
-        $this->$k = 0;
+        $k          = $this->_tbl_key;
+        $this->{$k} = 0;
         $this->reset();
 
         // Check for a valid id to load.

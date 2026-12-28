@@ -238,8 +238,8 @@ class TableKunenaMessages extends KunenaTable
         // TINYTEXT columns: 255 bytes. A longer text (also a short one in letters of more bytes) was an error of a strict
         // database, and the post was lost: it is cut at a character.
         foreach (['subject', 'name', 'email', 'modified_reason'] as $field) {
-            if (\is_string($this->$field) && \strlen($this->$field) > 255) {
-                $this->$field = mb_strcut($this->$field, 0, 255, 'UTF-8');
+            if (\is_string($this->{$field}) && \strlen($this->{$field}) > 255) {
+                $this->{$field} = mb_strcut($this->{$field}, 0, 255, 'UTF-8');
             }
         }
 
@@ -277,7 +277,7 @@ class TableKunenaMessages extends KunenaTable
 
         // Get the id to load.
         if ($id !== null) {
-            $this->$k = $id;
+            $this->{$k} = $id;
         }
 
         // Reset the table.
@@ -286,8 +286,8 @@ class TableKunenaMessages extends KunenaTable
         }
 
         // Check for a valid id to load.
-        if ($this->$k === null || \intval($this->$k) < 1) {
-            $this->$k = 0;
+        if ($this->{$k} === null || \intval($this->{$k}) < 1) {
+            $this->{$k} = 0;
 
             return false;
         }
@@ -300,7 +300,7 @@ class TableKunenaMessages extends KunenaTable
                 $this->getDatabase()->quoteName('#__kunena_messages_text', 't') .
                     ' ON ' . $this->getDatabase()->quoteName('m.id') . ' = ' . $this->getDatabase()->quoteName('t.mesid')
             )
-            ->where($this->getDatabase()->quoteName('m.id') . ' = ' . (int) $this->$k);
+            ->where($this->getDatabase()->quoteName('m.id') . ' = ' . (int) $this->{$k});
         $this->getDatabase()->setQuery($query);
 
         try {
@@ -312,7 +312,7 @@ class TableKunenaMessages extends KunenaTable
         }
 
         if (!$data) {
-            $this->$k = 0;
+            $this->{$k} = 0;
 
             return false;
         }
@@ -368,7 +368,7 @@ class TableKunenaMessages extends KunenaTable
         if ($update) {
             $query->update($this->getDatabase()->quoteName('#__kunena_messages_text'))
                 ->set($this->getDatabase()->quoteName('message') . ' = ' . $this->getDatabase()->quote($this->message))
-                ->where($this->getDatabase()->quoteName('mesid') . ' = ' . (int) $this->$k);
+                ->where($this->getDatabase()->quoteName('mesid') . ' = ' . (int) $this->{$k});
         } else {
             $query->insert($this->getDatabase()->quoteName('#__kunena_messages_text'))
                 ->columns(
@@ -377,7 +377,7 @@ class TableKunenaMessages extends KunenaTable
                         $this->getDatabase()->quoteName('message'),
                     ]
                 )
-                ->values((int) $this->$k . ', ' . $this->getDatabase()->quote($this->message));
+                ->values((int) $this->{$k} . ', ' . $this->getDatabase()->quote($this->message));
         }
 
         $this->getDatabase()->setQuery($query);

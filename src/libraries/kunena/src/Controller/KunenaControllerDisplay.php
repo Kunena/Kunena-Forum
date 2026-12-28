@@ -674,7 +674,7 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
         foreach ((array) $properties as $k => $v) {
             // Use the set function which might be overridden.
             if ($k[0] != "\0") {
-                $this->$k = $v;
+                $this->{$k} = $v;
             }
         }
 

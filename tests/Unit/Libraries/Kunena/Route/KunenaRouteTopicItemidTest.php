@@ -56,7 +56,7 @@ class KunenaRouteTopicItemidTest extends UnitTestCase
     protected function tearDown(): void
     {
         foreach ($this->saved as $name => $value) {
-            KunenaRoute::$$name = $value;
+            KunenaRoute::${$name} = $value;
         }
     }
 

@@ -70,7 +70,7 @@ abstract class KunenaTable extends Table
             $pk = [];
 
             foreach ($tbl_keys as $key) {
-                $pk[$key] = $this->$key;
+                $pk[$key] = $this->{$key};
             }
         } elseif (!\is_array($pk)) {
             $key = reset($tbl_keys);
@@ -78,13 +78,13 @@ abstract class KunenaTable extends Table
         }
 
         foreach ($tbl_keys as $key) {
-            $pk[$key] ??= $this->$key;
+            $pk[$key] ??= $this->{$key};
 
             if ($pk[$key] === null) {
                 throw new UnexpectedValueException('Null primary key not allowed.');
             }
 
-            $this->$key = $pk[$key];
+            $this->{$key} = $pk[$key];
         }
 
         // Check for a database error.
@@ -191,8 +191,8 @@ abstract class KunenaTable extends Table
         }
 
         if (\count($tbl_keys) == 1 && $id) {
-            $key        = reset($tbl_keys);
-            $this->$key = $id;
+            $key          = reset($tbl_keys);
+            $this->{$key} = $id;
         }
 
         return true;
@@ -226,8 +226,8 @@ abstract class KunenaTable extends Table
 
             // If empty, use the value of the current key
             foreach ($this->_tbl_keys as $key) {
-                $empty      = $empty && empty($this->$key);
-                $keys[$key] = $this->$key;
+                $empty      = $empty && empty($this->{$key});
+                $keys[$key] = $this->{$key};
             }
 
             // If empty primary key there is no need to load anything

@@ -225,8 +225,8 @@ class TableKunenaTopics extends KunenaTable
 
         // TINYTEXT columns: 255 bytes (see the check of the messages).
         foreach (['subject', 'first_post_guest_name', 'last_post_guest_name'] as $field) {
-            if (\is_string($this->$field) && \strlen($this->$field) > 255) {
-                $this->$field = mb_strcut($this->$field, 0, 255, 'UTF-8');
+            if (\is_string($this->{$field}) && \strlen($this->{$field}) > 255) {
+                $this->{$field} = mb_strcut($this->{$field}, 0, 255, 'UTF-8');
             }
         }
 
@@ -252,7 +252,7 @@ class TableKunenaTopics extends KunenaTable
 
         // Get the id to load.
         if ($id !== null) {
-            $this->$k = $id;
+            $this->{$k} = $id;
         }
 
         // Reset the table.
@@ -261,8 +261,8 @@ class TableKunenaTopics extends KunenaTable
         }
 
         // Check for a valid id to load.
-        if ($this->$k === null || \intval($this->$k) < 1) {
-            $this->$k = 0;
+        if ($this->{$k} === null || \intval($this->{$k}) < 1) {
+            $this->{$k} = 0;
 
             return false;
         }
@@ -271,7 +271,7 @@ class TableKunenaTopics extends KunenaTable
         $query = $this->getDatabase()->createQuery()
             ->select('*')
             ->from($this->getDatabase()->quoteName('#__kunena_topics'))
-            ->where($this->getDatabase()->quoteName('id') . ' = ' . $this->getDatabase()->quote($this->$k));
+            ->where($this->getDatabase()->quoteName('id') . ' = ' . $this->getDatabase()->quote($this->{$k}));
         $this->getDatabase()->setQuery($query);
 
         try {
@@ -283,7 +283,7 @@ class TableKunenaTopics extends KunenaTable
         }
 
         if (!$data) {
-            $this->$k = 0;
+            $this->{$k} = 0;
 
             return false;
         }

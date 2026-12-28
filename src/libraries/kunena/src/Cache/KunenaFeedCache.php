@@ -109,7 +109,7 @@ abstract class KunenaFeedCache
                 $item = new FeedItem();
 
                 foreach ($values as $name => $value) {
-                    $item->$name = $value;
+                    $item->{$name} = $value;
                 }
 
                 $document->addItem($item);

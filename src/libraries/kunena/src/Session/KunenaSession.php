@@ -126,7 +126,7 @@ class KunenaSession
     public function bind(array $properties)
     {
         foreach ((array) $properties as $k => $v) {
-            $this->$k = $v;
+            $this->{$k} = $v;
         }
 
         return true;

@@ -167,7 +167,7 @@ class KunenaDate extends Date
 
         if (preg_match('/^config_/', $mode) == 1) {
             $option = substr($mode, 7);
-            $mode   = KunenaFactory::getConfig()->$option;
+            $mode   = KunenaFactory::getConfig()->{$option};
         }
 
         $modearr    = explode('_', $mode);

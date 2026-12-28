@@ -1361,7 +1361,7 @@ class KunenaAttachment extends KunenaDatabaseObject
                 $authFunction = 'authorise' . $function;
 
                 try {
-                    $exception = $this->$authFunction($user);
+                    $exception = $this->{$authFunction}($user);
 
                     if ($exception) {
                         break;

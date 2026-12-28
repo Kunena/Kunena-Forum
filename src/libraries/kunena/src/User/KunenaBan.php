@@ -260,7 +260,7 @@ class KunenaBan
     {
         foreach ((array) $data as $property => $value) {
             if (!\is_null($value) && !\in_array($property, ['comments', 'params'])) {
-                $this->$property = $value;
+                $this->{$property} = $value;
             }
         }
 

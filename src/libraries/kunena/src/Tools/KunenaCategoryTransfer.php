@@ -416,7 +416,7 @@ class KunenaCategoryTransfer
             $before  = KunenaSettingsHistory::paramsOnSite();
 
             foreach ($changes as $key => $value) {
-                $config->$key = $value;
+                $config->{$key} = $value;
             }
 
             if ($changes && $config->save()) {

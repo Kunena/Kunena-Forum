@@ -56,7 +56,7 @@ class KunenaTemplateDeletedIconSetTest extends UnitTestCase
         $topic->method('getCategory')->willReturn($category);
 
         foreach (['moved_id' => 0, 'hold' => 0, 'ordering' => 0, 'locked' => 0, 'icon_id' => 0] as $name => $value) {
-            $topic->$name = $value;
+            $topic->{$name} = $value;
         }
 
         $template = self::bare(KunenaTemplate::class, [

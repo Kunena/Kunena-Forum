@@ -451,7 +451,7 @@ class KunenaController extends BaseController
         // Record the actual task being fired
         $this->doTask = $doTask;
 
-        return $this->$doTask();
+        return $this->{$doTask}();
     }
 
     /**

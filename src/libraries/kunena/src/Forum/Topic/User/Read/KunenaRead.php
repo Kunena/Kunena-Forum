@@ -128,7 +128,7 @@ class KunenaRead
     {
         $data = array_diff_key($data, array_flip($ignore));
         foreach ((array) $data as $property => $value) {
-            $this->$property = $value;
+            $this->{$property} = $value;
         }
     }
 

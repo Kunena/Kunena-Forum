@@ -703,7 +703,7 @@ JSON;
                     continue;
                 }
 
-                $providers->$key = (object) [
+                $providers->{$key} = (object) [
                     'value'   => '',
                     'url'     => (string) ($row['url'] ?? '##VALUE##'),
                     'title'   => (string) ($row['title'] ?? $key),
@@ -739,7 +739,7 @@ JSON;
      */
     public function isEnabled(string $key): bool
     {
-        $entry = $this->$key ?? null;
+        $entry = $this->{$key} ?? null;
 
         return !\is_object($entry) || !isset($entry->enabled) || !empty($entry->enabled);
     }
@@ -805,8 +805,8 @@ JSON;
 
         // A website which is in the list again has the value of the user again.
         foreach ($this->unlisted as $key => $value) {
-            if (isset($defaults->$key)) {
-                $this->$key = $value;
+            if (isset($defaults->{$key})) {
+                $this->{$key} = $value;
                 unset($this->unlisted[$key]);
             }
         }
@@ -818,26 +818,26 @@ JSON;
 
             // Kept for the save: it wrote only what is shown, so the next save of the profile lost the values of a removed website, which
             // the page Socials says are kept.
-            if ($custom && !isset($defaults->$key) && \is_object($value) && !\in_array($key, self::RETIRED, true)) {
+            if ($custom && !isset($defaults->{$key}) && \is_object($value) && !\in_array($key, self::RETIRED, true)) {
                 $this->unlisted[$key] = $value;
             }
 
-            if ($key !== 'userid' && !isset($defaults->$key) && ($custom || !\is_object($value) || \in_array($key, self::RETIRED, true))) {
-                unset($this->$key);
+            if ($key !== 'userid' && !isset($defaults->{$key}) && ($custom || !\is_object($value) || \in_array($key, self::RETIRED, true))) {
+                unset($this->{$key});
             }
         }
 
         foreach ($defaults as $key => $default) {
-            if (!\is_object($this->$key ?? null)) {
-                $default->value = \is_string($this->$key ?? null) ? $this->$key : '';
-                $this->$key     = $default;
+            if (!\is_object($this->{$key} ?? null)) {
+                $default->value = \is_string($this->{$key} ?? null) ? $this->{$key} : '';
+                $this->{$key}   = $default;
             } else {
                 // The address, the title, the icon and enabled come from the list of the providers, the value is the one of the user.
-                $this->$key->url     = $default->url;
-                $this->$key->title   = $default->title;
-                $this->$key->nourl   = $default->nourl;
-                $this->$key->fa      = $default->fa;
-                $this->$key->enabled = $default->enabled;
+                $this->{$key}->url     = $default->url;
+                $this->{$key}->title   = $default->title;
+                $this->{$key}->nourl   = $default->nourl;
+                $this->{$key}->fa      = $default->fa;
+                $this->{$key}->enabled = $default->enabled;
             }
         }
     }
@@ -924,7 +924,7 @@ JSON;
      */
     public function set($property, $value): bool
     {
-        $this->$property = $value;
+        $this->{$property} = $value;
 
         return true;
     }

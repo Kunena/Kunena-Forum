@@ -715,7 +715,7 @@ class UserController extends KunenaController
         if ($this->config->signature) {
             // The browser sends a line break as two characters, the field counts one: a signature of the full length lost its last
             // characters. The stored one may have either.
-            $signature = str_replace("\r\n", "\n", (string) $input->$method->get('signature', '', 'raw'));
+            $signature = str_replace("\r\n", "\n", (string) $input->{$method}->get('signature', '', 'raw'));
 
             if (!$this->me->checkUserAllowedLinksImages() && $signature != str_replace("\r\n", "\n", (string) $user->signature)) {
                 // Never more than the greatest value of the option maxSig (config.xml) goes through the patterns: the time of some
@@ -757,8 +757,8 @@ class UserController extends KunenaController
                 continue;
             }
 
-            if ($input->$method->get('social' . $key, '', 'string') !== null) {
-                $socials->$key->value = $input->$method->get('social' . $key, '', 'string');
+            if ($input->{$method}->get('social' . $key, '', 'string') !== null) {
+                $socials->{$key}->value = $input->{$method}->get('social' . $key, '', 'string');
             }
         }
 
@@ -777,7 +777,7 @@ class UserController extends KunenaController
             }
         }
 
-        $birthdate          = $input->$method->get('birthdate', '', 'string');
+        $birthdate = $input->{$method}->get('birthdate', '', 'string');
 
         if ($birthdate) {
             if ($birthdate == '11/30/-0001') {
@@ -802,11 +802,11 @@ class UserController extends KunenaController
         $user->birthdate = $birthdate;
         $user->location  = trim($this->postedText('location'));
         // A choice of the form (unknown, male, female): another number was a database error, and the profile was not saved.
-        $gender       = (int) $input->$method->get('gender', 0, 'int');
+        $gender       = (int) $input->{$method}->get('gender', 0, 'int');
         $user->gender = \in_array($gender, [0, 1, 2], true) ? $gender : 0;
 
         $user->websitename = $this->postedText('websitename');
-        $websiteurl        = trim((string) $input->$method->get('websiteurl', '', 'string'));
+        $websiteurl        = trim((string) $input->{$method}->get('websiteurl', '', 'string'));
 
         // The address as the form shows it (getWebsiteURL() puts http:// before a stored address without one) is the stored one:
         // a stored address of 44 to 50 characters was too long with it, and every save of the profile said so.
@@ -822,7 +822,7 @@ class UserController extends KunenaController
         }
 
         // Save avatar from gallery
-        $avatar_gallery = $input->$method->get('avatar_gallery', '', 'string');
+        $avatar_gallery = $input->{$method}->get('avatar_gallery', '', 'string');
 
         // Only an existing picture of the avatar gallery may be used: no other folders, no parent folder segments. And only when
         // the gallery is on (the option "Use Avatars Gallery" left out the form only).
@@ -1613,10 +1613,10 @@ class UserController extends KunenaController
         $input  = $this->app->getInput();
         $method = $input->getMethod();
 
-        $username  = $input->$method->get('username', '', 'USERNAME');
-        $password  = $input->$method->get('password', '', 'RAW');
+        $username  = $input->{$method}->get('username', '', 'USERNAME');
+        $password  = $input->{$method}->get('password', '', 'RAW');
         $remember  = $this->input->getBool('rememberme', false);
-        $secretkey = $input->$method->get('secretkey', '', 'RAW');
+        $secretkey = $input->{$method}->get('secretkey', '', 'RAW');
 
         $login = KunenaLogin::getInstance();
         $error = $login->loginUser($username, $password, $remember, $secretkey);

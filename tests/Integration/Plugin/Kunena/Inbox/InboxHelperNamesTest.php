@@ -145,7 +145,7 @@ class InboxHelperNamesTest extends IntegrationTestCase implements DBTestInterfac
 
         $message = (new ReflectionClass(KunenaMessage::class))->newInstanceWithoutConstructor();
         foreach (['id' => 61, 'thread' => 60, 'catid' => 2, 'userid' => 11, 'subject' => 'Hello'] as $name => $value) {
-            $message->$name = $value;
+            $message->{$name} = $value;
         }
 
         // The e-mail is on by default: only the user who blocked the author is left out of it.

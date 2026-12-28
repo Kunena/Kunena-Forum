@@ -335,7 +335,7 @@ class KunenaSettingsSnapshot
         $changes = self::preview($import, $config->toArray(), self::rangesOf())['changes'];
 
         foreach ($changes as $name => $change) {
-            $config->$name = $change['to'];
+            $config->{$name} = $change['to'];
         }
 
         if ($changes) {

@@ -648,17 +648,17 @@ class KunenaCategory extends KunenaDatabaseObject
     public function applyTranslation(?object $translation): void
     {
         foreach (KunenaCategoryTranslation::FIELDS as $field) {
-            $value = trim((string) ($translation->$field ?? ''));
+            $value = trim((string) ($translation->{$field} ?? ''));
 
             if ($value === '') {
                 continue;
             }
 
             if (!\array_key_exists($field, $this->_translated)) {
-                $this->_translated[$field] = $this->$field;
+                $this->_translated[$field] = $this->{$field};
             }
 
-            $this->$field = $value;
+            $this->{$field} = $value;
         }
     }
 
@@ -681,7 +681,7 @@ class KunenaCategory extends KunenaDatabaseObject
     public function removeTranslation(): void
     {
         foreach ($this->_translated as $field => $original) {
-            $this->$field = $original;
+            $this->{$field} = $original;
         }
 
         $this->_translated = [];
@@ -1681,11 +1681,11 @@ class KunenaCategory extends KunenaDatabaseObject
             case 'icon':
                 return KunenaParser::parseText((string) $this->name, '', 'category_icon');
             case 'description':
-                return KunenaParser::parseBBCode((string) $this->$field, '', '', '', 'category_description');
+                return KunenaParser::parseBBCode((string) $this->{$field}, '', '', '', 'category_description');
             case 'topictemplate':
-                return KunenaParser::parseBBCode((string) $this->$field, '', '', '', 'category_topictemplate');
+                return KunenaParser::parseBBCode((string) $this->{$field}, '', '', '', 'category_topictemplate');
             case 'headerdesc':
-                return KunenaParser::parseBBCode((string) $this->$field, '', '', '', $this->isSection() ? 'section_headerdesc' : 'category_headerdesc');
+                return KunenaParser::parseBBCode((string) $this->{$field}, '', '', '', $this->isSection() ? 'section_headerdesc' : 'category_headerdesc');
         }
 
         return '';
@@ -2758,7 +2758,7 @@ class KunenaCategory extends KunenaDatabaseObject
                 foreach (self::$actions[$action] as $function) {
                     if (!isset($this->_authfcache[$userid][$function])) {
                         $authFunction                          = 'authorise' . $function;
-                        $this->_authfcache[$userid][$function] = $this->$authFunction($user);
+                        $this->_authfcache[$userid][$function] = $this->{$authFunction}($user);
                     }
 
                     $error = $this->_authfcache[$userid][$function];
@@ -2812,7 +2812,7 @@ class KunenaCategory extends KunenaDatabaseObject
 
             foreach ($db->setQuery($query)->loadAssoc() ?: [] as $column => $value) {
                 // The save compares with the numbers of now: one which was the same as the loaded one after the change was not written.
-                $this->$column = $this->_row[$column] = (int) $value;
+                $this->{$column} = $this->_row[$column] = (int) $value;
             }
 
             return $this->updateFrom($topic, (int) $topicdelta, (int) $postdelta);

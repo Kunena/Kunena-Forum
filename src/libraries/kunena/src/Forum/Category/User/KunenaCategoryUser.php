@@ -118,7 +118,7 @@ class KunenaCategoryUser
 
         foreach ((array) $data as $property => $value) {
             if (!\is_null($value)) {
-                $this->$property = $value;
+                $this->{$property} = $value;
             }
         }
     }
@@ -305,7 +305,7 @@ class KunenaCategoryUser
             }
 
             foreach (['role', 'allreadtime', 'subscribed'] as $name) {
-                $table->$name = $data[$name] ?: $table->$name;
+                $table->{$name} = $data[$name] ?: $table->{$name};
             }
 
             $table->exists(true);

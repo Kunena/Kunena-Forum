@@ -69,7 +69,7 @@ class TopicControllerReadOnlyTest extends UnitTestCase
         (new ReflectionProperty(TopicController::class, 'app'))->setValue($controller, $app);
         (new ReflectionProperty(TopicController::class, 'config'))->setValue($controller, (object) ['readOnly' => 1]);
 
-        $controller->$task();
+        $controller->{$task}();
 
         $this->assertSame([['COM_KUNENA_WARNING_READONLY', 'error']], $messages);
     }

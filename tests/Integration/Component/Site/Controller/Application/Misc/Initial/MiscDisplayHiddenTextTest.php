@@ -64,7 +64,7 @@ class MiscDisplayHiddenTextTest extends LibraryTestCase
 
             public function __call(string $name, array $arguments): mixed
             {
-                return $this->application->$name(...$arguments);
+                return $this->application->{$name}(...$arguments);
             }
         };
         Factory::$application = $application;

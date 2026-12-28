@@ -67,7 +67,7 @@ abstract class UnitTestCase extends TestCase
                 $property = $reflection->getProperty($name);
                 $property->setValue($object, $value);
             } else {
-                $object->$name = $value;
+                $object->{$name} = $value;
             }
         }
 

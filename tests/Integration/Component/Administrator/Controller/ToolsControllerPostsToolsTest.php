@@ -174,7 +174,7 @@ class ToolsControllerPostsToolsTest extends IntegrationTestCase implements DBTes
         (new ReflectionProperty(ToolsController::class, 'input'))->setValue($controller, Factory::$application->getInput());
         (new ReflectionProperty(ToolsController::class, 'baseurl'))->setValue($controller, 'administrator/index.php?option=com_kunena&view=tools');
 
-        $controller->$task();
+        $controller->{$task}();
         $this->redirect = (string) (new ReflectionProperty(ToolsController::class, 'redirect'))->getValue($controller);
 
         return array_map(static fn ($message): array => [$message['message'], $message['type']], Factory::$application->getMessageQueue());

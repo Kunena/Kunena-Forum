@@ -654,11 +654,11 @@ JS;
     {
         return usort($array, function ($a, $b) use ($property): int {
 
-            if ($a->$property == $b->$property) {
+            if ($a->{$property} == $b->{$property}) {
                 return 0;
             }
 
-            return $a->$property < $b->$property ? 1 : -1;
+            return $a->{$property} < $b->{$property} ? 1 : -1;
         });
     }
 

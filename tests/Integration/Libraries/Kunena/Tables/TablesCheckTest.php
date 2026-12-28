@@ -43,7 +43,7 @@ class TablesCheckTest extends LibraryTestCase
         $table = new $class($this->getDBDriver());
 
         foreach ($row as $name => $value) {
-            $table->$name = $value;
+            $table->{$name} = $value;
         }
 
         try {

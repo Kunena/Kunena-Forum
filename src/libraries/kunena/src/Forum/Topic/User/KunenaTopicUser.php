@@ -161,7 +161,7 @@ class KunenaTopicUser
     {
         $data = array_diff_key($data, array_flip($ignore));
         foreach ((array) $data as $property => $value) {
-            $this->$property = $value;
+            $this->{$property} = $value;
         }
     }
 
@@ -358,7 +358,7 @@ class KunenaTopicUser
             }
 
             foreach (['posts', 'last_post_id', 'owner', 'favorite', 'subscribed'] as $name) {
-                $table->$name = $properties[$name] ?: $table->$name;
+                $table->{$name} = $properties[$name] ?: $table->{$name};
             }
 
             $table->exists(true);

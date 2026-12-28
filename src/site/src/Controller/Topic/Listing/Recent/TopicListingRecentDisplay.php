@@ -320,6 +320,11 @@ class TopicListingRecentDisplay extends ListDisplay
                 break;
         }
 
+        // Two menu items of the same list, each with its own categories, are two pages: the second named the first one as its original.
+        if ($activeItem && self::isListOfMenuItem($activeItem->query, (string) $this->state->get('list.mode'))) {
+            $canonicalUrl = KunenaRoute::_('index.php?option=com_kunena&view=topics&mode=' . ($activeItem->query['mode'] ?? 'replies') . '&Itemid=' . (int) $activeItem->id);
+        }
+
         $doc = $this->app->getDocument();
 
         foreach ($doc->_links as $key => $value) {
@@ -335,6 +340,25 @@ class TopicListingRecentDisplay extends ListDisplay
         }
 
         $this->actions = $this->getTopicActions($this->topics, $actions);
+    }
+
+    /**
+     * Is the list the one of the menu item (the same view and mode)?
+     *
+     * @param   array   $query  The query of the menu item.
+     * @param   string  $mode   The mode of the list.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    protected static function isListOfMenuItem(array $query, string $mode): bool
+    {
+        $name = static fn (string $value): string => \in_array($value, ['', 'default'], true) ? 'replies' : $value;
+
+        return ($query['view'] ?? '') === 'topics'
+            && \in_array($query['layout'] ?? '', ['', 'default'], true)
+            && $name((string) ($query['mode'] ?? '')) === $name($mode);
     }
 
     /**

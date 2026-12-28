@@ -1,0 +1,39 @@
+<?php
+
+/**
+ * Kunena Component
+ *
+ * @package         Kunena.Tests
+ *
+ * @copyright       Copyright (C) 2008 - @currentyear@ Kunena Team. All rights reserved.
+ * @license         https://www.gnu.org/copyleft/gpl.html GNU/GPL
+ * @link            https://www.kunena.org
+ **/
+
+namespace Kunena\Tests\Unit\Component\Site\Controller\Topic\Listing;
+
+use Kunena\Forum\Site\Controller\Topic\Listing\Recent\TopicListingRecentDisplay;
+use Kunena\Tests\Unit\Support\Files;
+use Kunena\Tests\Unit\UnitTestCase;
+use PHPUnit\Framework\Attributes\TestWith;
+use ReflectionMethod;
+
+/**
+ * Two menu items "Recent topics", each with its own categories: the canonical address of the second was the one of the first, so the search
+ * engines left the second out. (The page itself needs a whole site: its code is read.)
+ */
+class TopicListingRecentCanonicalTest extends UnitTestCase
+{
+    #[TestWith([['view' => 'topics', 'mode' => 'replies'], 'replies', true])]
+    #[TestWith([['view' => 'topics'], 'default', true])]
+    #[TestWith([['view' => 'topics', 'layout' => 'default', 'mode' => 'sticky'], 'sticky', true])]
+    #[TestWith([['view' => 'topics', 'mode' => 'sticky'], 'replies', false])]
+    #[TestWith([['view' => 'topics', 'layout' => 'posts', 'mode' => 'recent'], 'recent', false])]
+    #[TestWith([['view' => 'home'], 'replies', false])]
+    public function testTheListOfTheMenuItemIsItsOwnOriginal(array $query, string $mode, bool $expected): void
+    {
+        $this->requireJoomla();
+        $this->assertStringContainsString('&Itemid=\' . (int) $activeItem->id)', Files::read('src/site/src/Controller/Topic/Listing/Recent/TopicListingRecentDisplay.php'));
+        $this->assertSame($expected, (new ReflectionMethod(TopicListingRecentDisplay::class, 'isListOfMenuItem'))->invoke(null, $query, $mode));
+    }
+}

@@ -379,6 +379,39 @@ class KunenaMessageApproveCountTest extends IntegrationTestCase implements DBTes
         $this->assertTrue($message->check());
     }
 
+    /**
+     * The same text within five minutes is refused as a double post, also while the first one waits for approval, but not when the first one was deleted: a
+     * user who deleted his reply in the wrong topic could not post it in the right one.
+     */
+    public function testTheTextOfADeletedPostCanBePostedAgain(): void
+    {
+        foreach ([[KunenaForum::PUBLISHED, true], [KunenaForum::UNAPPROVED, true], [KunenaForum::DELETED, false], [KunenaForum::TOPIC_DELETED, false]] as $id => [$hold, $refused]) {
+            if (!$id) {
+                $this->seed(KunenaForum::PUBLISHED, 1, 1, 1, [[10, 0, KunenaForum::PUBLISHED, time()]]);
+            }
+
+            $this->getDBDriver()->setQuery('UPDATE #__kunena_messages SET ip = \'\', hold = ' . $hold . ' WHERE id = 10')->execute();
+            $first = $this->fetchAll('SELECT m.ip, t.message FROM #__kunena_messages AS m INNER JOIN #__kunena_messages_text AS t ON t.mesid = m.id WHERE m.id = 10')[0];
+
+            $message          = new KunenaMessage();
+            $message->userid  = self::AUTHOR;
+            $message->ip      = $first['ip'];
+            $message->catid   = self::CATEGORY;
+            $message->thread  = self::TOPIC;
+            $message->parent  = 10;
+            $message->subject = 'Again';
+            $message->message = $first['message'];
+            $message->skipFloodCheck();
+
+            try {
+                $this->assertTrue($message->check());
+                $this->assertFalse($refused, "hold $hold");
+            } catch (\Exception $e) {
+                $this->assertSame([409, true], [$e->getCode(), $refused], "hold $hold: " . $e->getMessage());
+            }
+        }
+    }
+
     private function seedThreeShownPosts(): void
     {
         $this->seed(KunenaForum::PUBLISHED, 3, 3, 7, [

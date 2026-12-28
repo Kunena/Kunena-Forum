@@ -649,7 +649,8 @@ class KunenaMessage extends KunenaDatabaseObject
         }
 
         if (!$this->exists() && !$this->getCategory()->isAuthorised('moderate')) {
-            // Ignore identical messages (posted within 5 minutes)
+            // Ignore identical messages (posted within 5 minutes), not one which was deleted since: a user who deletes his reply in the wrong topic could
+            // not post it in the right one.
             $duplicatetimewindow = Factory::getDate()->toUnix() - 5 * 60;
             $query               = $this->_db->createQuery();
             $query->select('m.id')
@@ -658,6 +659,7 @@ class KunenaMessage extends KunenaDatabaseObject
                 ->where($this->_db->quoteName('m.userid') . ' = ' . $this->_db->quote($this->userid))
                 ->andWhere($this->_db->quoteName('m.ip') . ' = ' . $this->_db->quote($this->ip))
                 ->andWhere($this->_db->quoteName('t.message') . ' = ' . $this->_db->quote($this->message))
+                ->andWhere($this->_db->quoteName('m.hold') . ' < ' . KunenaForum::DELETED)
                 ->andWhere($this->_db->quoteName('m.time') . ' >= ' . $this->_db->quote($duplicatetimewindow));
 
             // Without a user and an address (a visitor without IP tracking, an anonymous post) every poster is the same one: the second

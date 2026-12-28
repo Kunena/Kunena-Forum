@@ -113,6 +113,12 @@
 			input.id = id;
 			input.name = 'topic_emoticon';
 			input.value = value.id;
+
+			// Without the names under the icons a screen reader had a row of buttons without a name.
+			if (value.label) {
+				input.setAttribute('aria-label', value.label);
+			}
+
 			label.className = 'radio inline';
 			label.htmlFor = id;
 			empty.htmlFor = id;

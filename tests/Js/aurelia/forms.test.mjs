@@ -171,6 +171,7 @@ test('edit: the icons of the category, the chosen one stays chosen, and their na
 	await page.category('2');
 	assert.deepEqual(page.all('#iconset_topicList input').map((input) => [input.value, input.checked]), [['1', true], ['5', false]]);
 	assert.deepEqual(page.texts('#iconset_topicList span'), ['A', '<b>']);
+	assert.deepEqual(page.all('#iconset_topicList input').map((input) => input.getAttribute('aria-label')), ['A', '<b>'], 'for the screen readers, also without the names under the icons');
 	page.byId('radio5').checked = true;
 	await page.category('3');
 	assert.equal(page.find('input[name="topic_emoticon"]:checked').value, '5');

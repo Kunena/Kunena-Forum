@@ -162,6 +162,11 @@
     min-width: 0;
     overflow-x: auto;
     scrollbar-width: none;
+
+    /* The bar scrolls sideways, so it would cut a menu which is placed from its entry. */
+    .nav-item.parent:has(> .kmenu-sub) {
+      position: static;
+    }
   }
 
   /* Small screens: the tabs are a bar fixed at the bottom of the screen; the page keeps room for it (agora.scss). */
@@ -179,6 +184,14 @@
       .navbar-nav {
         justify-content: space-around;
         min-width: max-content;
+      }
+
+      /* Above the bar: it opened downwards inside it, under the edge of the screen. */
+      .kmenu-sub {
+        position: fixed;
+        inset: auto 0.5rem calc(5rem + env(safe-area-inset-bottom));
+        max-height: 60vh;
+        overflow-y: auto;
       }
     }
   }

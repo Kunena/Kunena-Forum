@@ -1957,7 +1957,12 @@ button.kreaction:hover {
 /* The menu under an entry of the menu. Without !important: the script of Bootstrap may place it. */
 .dropdown-menu.kmenu-sub {
   top: 40px;
-  left: 0;
+  inset-inline: 0 auto;
+}
+
+/* Its place is counted from the entry: it opened at the start of the bar, under the first entry. */
+.nav-item.parent:has(> .kmenu-sub) {
+  position: relative;
 }
 
 /* A long word (the address of a page as the title) is broken where it does not fit, else the page scrolls sideways. */

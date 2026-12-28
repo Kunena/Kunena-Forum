@@ -823,7 +823,10 @@ trait MessageNotificationTrait
         if ($approved) {
             $author = KunenaUserHelper::get($this->userid);
 
-            if (self::authorGetsApprovalEmail((int) $this->userid, (int) KunenaUserHelper::getMyself()->userid, $author->exists(), $author->isBlocked(), (string) $author->email, $this->isAuthorised('read', $author))) {
+            // "Treat as System Email", as for the e-mails of the subscriptions and of the mentions.
+            $wantsEmail = empty($this->_config->useSystemEmails) || Factory::getContainer()->get(UserFactoryInterface::class)->loadUserById((int) $this->userid)->sendEmail;
+
+            if ($wantsEmail && self::authorGetsApprovalEmail((int) $this->userid, (int) KunenaUserHelper::getMyself()->userid, $author->exists(), $author->isBlocked(), (string) $author->email, $this->isAuthorised('read', $author))) {
                 $emailToList = self::addApprovedAuthor($emailToList, $author);
             }
         }

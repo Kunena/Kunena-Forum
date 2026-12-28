@@ -889,6 +889,23 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
     }
 
     /**
+     * "Treat as System Email": the author of an approved message got the e-mail of the approval without the system e-mails of Joomla.
+     */
+    public function testTheApprovalEmailFollowsTheSystemEmails(): void
+    {
+        $this->seed('A reply');
+        $this->subscribers([]);
+        $this->option('useSystemEmails', 1);
+
+        foreach ([0, 1] as $sendEmail) {
+            Factory::getContainer()->get(UserFactoryInterface::class)->loadUserById(self::AUTHOR)->sendEmail = $sendEmail;
+            KunenaMessageHelper::get(self::REPLY, true)->processNotification(null, true);
+
+            $this->assertSame($sendEmail, (int) $this->fetchAll('SELECT COUNT(*) AS n FROM #__kunena_notifications_mailsqueue')[0]['n']);
+        }
+    }
+
+    /**
      * A subscriber who gets the first new post only, and who is mentioned in it: he is off the list of the subscribers once he was told,
      * and got a second e-mail about the same post, for the mention.
      */

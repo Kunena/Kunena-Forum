@@ -96,7 +96,7 @@ class KunenaImage extends Image
     }
 
     /**
-     * Is a picture animated (GIF, PNG or WebP): saved again it has its first picture only.
+     * Is a picture animated (GIF, PNG, WebP or AVIF): saved again it has its first picture only.
      *
      * @param   string  $path  The file.
      *
@@ -122,6 +122,14 @@ class KunenaImage extends Image
 
             if (str_starts_with($head, 'GIF8')) {
                 return self::hasMorePictures($file, \ord($head[10] ?? "\0"));
+            }
+
+            // An AVIF names its kinds at the start: "avis" is a sequence of pictures.
+            if (substr($head, 4, 4) === 'ftyp') {
+                rewind($file);
+                $kinds = (string) fread($file, min(256, max(8, unpack('N', $head)[1])));
+
+                return \in_array('avis', str_split(substr($kinds, 8), 4), true);
             }
 
             if (!str_starts_with($head, "\x89PNG\r\n\x1a\n")) {

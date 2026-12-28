@@ -60,6 +60,11 @@ class KunenaImageAnimatedTest extends UnitTestCase
         $this->assertFalse($this->animated($png . $part('IDAT', 'acTL')));
         $this->assertTrue($this->animated("RIFF\x20\0\0\0WEBPVP8X\x0A\0\0\0\x02\0\0\0"));
         $this->assertFalse($this->animated("RIFF\x20\0\0\0WEBPVP8X\x0A\0\0\0\x10\0\0\0"));
+
+        // An AVIF: its kind, or one of the others it names. What follows its first part does not count.
+        $this->assertTrue($this->animated("\0\0\0\x18ftypavis\0\0\0\0avifmif1"));
+        $this->assertTrue($this->animated("\0\0\0\x18ftypavif\0\0\0\0mif1avis"));
+        $this->assertFalse($this->animated("\0\0\0\x18ftypavif\0\0\0\0mif1miafavis"));
     }
 
     public function testTheUploadsLeaveItAsItIs(): void

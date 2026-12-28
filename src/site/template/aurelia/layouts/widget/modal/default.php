@@ -36,7 +36,7 @@ $id = $this->escape($this->id);
                 <div class="controls">
                     <label class="visually-hidden" for="<?php echo $id; ?>-text"><?php echo $this->label; ?></label>
                     <textarea name="<?php echo $this->escape($this->name); ?>" id="<?php echo $id; ?>-text" class="input-block-level form-control kdialog-text"
-                              rows="3" maxlength="255" aria-describedby="<?php echo $id; ?>-description" autofocus><?php
+                              rows="3" maxlength="191" aria-describedby="<?php echo $id; ?>-description" autofocus><?php
                                 echo $this->escape((string) $this->data); ?></textarea>
                 </div>
             </div>

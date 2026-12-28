@@ -534,7 +534,8 @@ class TopicController extends KunenaController
             }
         }
 
-        if ($this->config->urlSubjectTopic) {
+        // Not the subject of the message which is answered: nobody could reply in a topic with an address in its title from before the option.
+        if ($this->config->urlSubjectTopic && (!isset($parent) || self::isOtherSubject((string) $message->subject, (string) $parent->subject))) {
             $url_subject = $this->checkURLInSubject($message->subject);
 
             if ($url_subject) {
@@ -1027,7 +1028,8 @@ class TopicController extends KunenaController
             }
         }
 
-        $url_subject = $this->checkURLInSubject($message->subject);
+        // Only a subject which was changed: the author of an older post with an address in its title could not repair his text.
+        $url_subject = self::isOtherSubject((string) $message->subject, $oldSubject) && $this->checkURLInSubject($message->subject);
 
         if ($url_subject && $this->config->urlSubjectTopic) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_TOPIC_MESSAGES_ERROR_URL_IN_SUBJECT'), 'error');

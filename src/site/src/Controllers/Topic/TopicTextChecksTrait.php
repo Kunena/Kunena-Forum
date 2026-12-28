@@ -174,6 +174,23 @@ trait TopicTextChecksTrait
     }
 
     /**
+     * Whether a subject is another one than that of the message it comes from ("Re: " before it makes no other).
+     *
+     * @param   string  $subject  The subject of the post.
+     * @param   string  $from     The subject of the message which is answered or edited.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    private static function isOtherSubject(string $subject, string $from): bool
+    {
+        $plain = static fn (string $text): string => trim((string) preg_replace('/^(\s*re:)+/i', '', $text));
+
+        return $plain($subject) !== $plain($from);
+    }
+
+    /**
      * Remove links in message content
      *
      * @param $text

@@ -391,7 +391,13 @@ class CategoryIndexDisplay extends KunenaControllerDisplay
         $doc = $this->app->getDocument();
 
         if (!$catid && $doc instanceof HtmlDocument) {
-            $this->setCanonicalLink($doc, KunenaRoute::_($this->getCanonicalUri(['option', 'view', 'layout', 'Itemid'], 0)));
+            // Without a menu item of the forum (component/kunena) the current address is the one of the home of the site: the index of the forum
+            // named that page as its original.
+            $uri = $this->app->getMenu()->getActive()?->component === 'com_kunena'
+                ? $this->getCanonicalUri(['option', 'view', 'layout', 'Itemid'], 0)
+                : 'index.php?option=com_kunena&view=category&layout=list';
+
+            $this->setCanonicalLink($doc, KunenaRoute::_($uri));
         }
 
         // The Joomla content plugins of the target index_top (the system plugin of Kunena) run on the modules at the top of the index of the forum (kunena_index_top).

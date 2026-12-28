@@ -50,4 +50,12 @@ class TopicListingRecentCanonicalTest extends UnitTestCase
             $this->assertStringNotContainsString('_links[', Files::read("src/site/src/Controller/$file.php"), $file);
         }
     }
+
+    /**
+     * The index of the forum at an address without a menu item of the forum (component/kunena) named the home page of the site as its original.
+     */
+    public function testTheIndexDoesNotNameTheHomePageOfTheSiteAsItsOriginal(): void
+    {
+        $this->assertMatchesRegularExpression("/getActive\\(\\)\\?->component === 'com_kunena'\\s+\\? .*\\s+: 'index\\.php\\?option=com_kunena&view=category&layout=list';/", Files::read('src/site/src/Controller/Category/Index/CategoryIndexDisplay.php'));
+    }
 }

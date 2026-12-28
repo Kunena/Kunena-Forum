@@ -1217,7 +1217,9 @@ class KunenaCategory extends KunenaDatabaseObject
         }
 
         if ($this->alias != $this->_alias) {
-            $this->alias = KunenaRoute::stringURLSafe($this->alias);
+            // Room in the column (191 characters) for the id and for the number of freeAlias(): a longer alias, also one made from a long name,
+            // was an error of the database, and the form of the category was lost.
+            $this->alias = trim(mb_substr(KunenaRoute::stringURLSafe($this->alias), 0, 175), '-');
 
             // The id makes the alias of a new category unique: it is added after the first save (see saveInternal).
             if ($this->autoAlias && KunenaConfig::getInstance()->categoryAliasId) {

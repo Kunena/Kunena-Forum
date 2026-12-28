@@ -203,4 +203,19 @@ class KunenaCategoryCheckAliasTest extends IntegrationTestCase implements DBTest
 
         return $old;
     }
+
+    /**
+     * The column of the alias has 191 characters: a longer one, typed or made from a long name, was an error of the database.
+     */
+    public function testALongAliasFitsItsColumn(): void
+    {
+        $made       = $this->category(2, '');
+        $made->name = str_repeat('Name ', 50);
+        $typed      = $this->category(2, str_repeat('a', 174) . ' b' . str_repeat('c', 100));
+
+        $this->assertTrue($made->check());
+        $this->assertSame(trim(str_repeat('name-', 35), '-'), $made->alias);
+        $this->assertTrue($typed->check());
+        $this->assertSame(str_repeat('a', 174), $typed->alias);
+    }
 }

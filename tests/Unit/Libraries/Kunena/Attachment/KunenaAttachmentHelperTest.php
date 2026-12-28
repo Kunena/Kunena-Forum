@@ -68,7 +68,8 @@ class KunenaAttachmentHelperTest extends UnitTestCase
             'control characters'     => ["pho\x00to\x1f.png", 'photo.png'],
             'only dots'              => ['..', ''],
             'not a text'             => [['photo.png'], ''],
-            'too long'               => [str_repeat('a', 300) . '.png', str_repeat('a', 190)],
+            'too long'               => [str_repeat('a', 300) . '.png', str_repeat('a', 186) . '.png'],
+            'too long, no extension' => [str_repeat('é', 300), str_repeat('é', 190)],
         ];
     }
 

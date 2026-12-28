@@ -170,7 +170,14 @@ abstract class KunenaAttachmentHelper
             return '';
         }
 
-        return mb_substr($name, 0, $maxLength, 'UTF-8');
+        // A longer name keeps its extension: a file which was downloaded without it did not open.
+        if (mb_strlen($name, 'UTF-8') > $maxLength) {
+            $extension = pathinfo($name, PATHINFO_EXTENSION);
+            $extension = $extension !== '' && mb_strlen($extension, 'UTF-8') < 20 ? '.' . $extension : '';
+            $name      = mb_substr($name, 0, $maxLength - mb_strlen($extension, 'UTF-8'), 'UTF-8') . $extension;
+        }
+
+        return $name;
     }
 
     /**

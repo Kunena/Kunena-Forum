@@ -19,6 +19,7 @@ use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Session\Session;
+use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Forum\Libraries\User\KunenaUserIgnore;
 
@@ -51,7 +52,7 @@ Text::script('COM_KUNENA_CLEARED');
         <?php
         // Only when the template remembers something in the browser (its option loads the script of the button): without it there is
         // nothing to clear, and the button did nothing.
-        if ($this->ktemplate->params->get('localstorage')) : ?>
+        if (KunenaFactory::getTemplate()->params->get('localstorage')) : ?>
             <tr>
                 <td class="col-md-3"><?php echo Text::_('COM_KUNENA_USER_SETTINGS_CLEAR'); ?></td>
                 <td>

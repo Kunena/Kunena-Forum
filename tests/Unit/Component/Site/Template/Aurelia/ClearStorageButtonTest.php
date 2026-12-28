@@ -30,8 +30,8 @@ class ClearStorageButtonTest extends UnitTestCase
         // The script follows the option.
         $this->assertMatchesRegularExpression("/params->get\('localstorage'\);\s+if \(.storage\) \{\s+.this->addScript\('localstorage\.js'\);/", $template);
 
-        // The button too.
-        $start = strpos($layout, "if (\$this->ktemplate->params->get('localstorage')) : ?>");
+        // The button too. Nothing gives the template to this layout: with $this->ktemplate the button was never there.
+        $start = strpos($layout, "if (KunenaFactory::getTemplate()->params->get('localstorage')) : ?>");
         $this->assertNotFalse($start);
         $row = substr($layout, $start, (int) strpos($layout, '<?php endif; ?>', $start) - $start);
 

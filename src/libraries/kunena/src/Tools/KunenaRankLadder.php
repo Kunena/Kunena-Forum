@@ -74,8 +74,8 @@ class KunenaRankLadder
      */
     public static function check(array $ranks, array $given, callable $exists): array
     {
-        $ladder = array_values(array_filter($ranks, static fn ($rank) => !(int) $rank['rankSpecial']));
-        usort($ladder, static fn ($a, $b) => [(int) $a['rankMin'], (int) $a['rankId']] <=> [(int) $b['rankMin'], (int) $b['rankId']]);
+        $ladder = array_values(array_filter($ranks, static fn (array $rank) => !(int) $rank['rankSpecial']));
+        usort($ladder, static fn (array $a, array $b) => [(int) $a['rankMin'], (int) $a['rankId']] <=> [(int) $b['rankMin'], (int) $b['rankId']]);
 
         $byMin = [];
 
@@ -83,7 +83,7 @@ class KunenaRankLadder
             $byMin[(int) $rank['rankMin']][] = (int) $rank['rankId'];
         }
 
-        $known  = array_flip(array_map(static fn ($rank) => (int) $rank['rankId'], $ranks));
+        $known  = array_flip(array_map(static fn (array $rank) => (int) $rank['rankId'], $ranks));
         $unused = [];
         $images = [];
 

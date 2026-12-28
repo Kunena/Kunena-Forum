@@ -249,7 +249,7 @@ abstract class KunenaUserName
         $chose  = static function (int $type) use ($db, $params): string {
             $patterns = ['"' . self::PARAM . '":' . $type . ',', '"' . self::PARAM . '":' . $type . '}', '"' . self::PARAM . '":"' . $type . '"'];
 
-            return '(' . implode(' OR ', array_map(static fn ($pattern) => $params . ' LIKE ' . $db->quote('%' . $pattern . '%'), $patterns)) . ')';
+            return '(' . implode(' OR ', array_map(static fn (string $pattern) => $params . ' LIKE ' . $db->quote('%' . $pattern . '%'), $patterns)) . ')';
         };
         $noChoice   = 'NOT (' . $chose(self::REALNAME) . ' OR ' . $chose(self::USERNAME) . ' OR ' . $chose(self::DISPLAYNAME) . ')';
         $conditions = [];
@@ -449,7 +449,7 @@ abstract class KunenaUserName
     public static function orderSuggestions(array $names, string $search): array
     {
         $search  = mb_strtolower(trim($search));
-        $names   = array_values(array_unique(array_filter(array_map(strval(...), $names), static fn ($name) => $name !== '')));
+        $names   = array_values(array_unique(array_filter(array_map(strval(...), $names), static fn (string $name) => $name !== '')));
         $first   = static fn (string $name): int => $search !== '' && str_starts_with(mb_strtolower($name), $search) ? 0 : 1;
         $compare = class_exists(Collator::class) ? [new Collator('root'), 'compare'] : 'strnatcasecmp';
 

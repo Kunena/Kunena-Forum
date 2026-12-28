@@ -393,7 +393,7 @@ abstract class KunenaParser
             return '';
         }
 
-        $names = implode('|', array_map(static fn ($tag) => preg_quote($tag, '/'), $tags));
+        $names = implode('|', array_map(static fn (string $tag) => preg_quote($tag, '/'), $tags));
         $first = null;
         $txt   = self::removeClosedBlocks($txt, '/^\[(?:(' . $names . ')[\s=\]]|\/(' . $names . ')\s*+\]|\/?(?:' . $names . ')\b)/iu', $first);
 
@@ -407,7 +407,7 @@ abstract class KunenaParser
             return $txt;
         }
 
-        $secret = implode('|', array_map(static fn ($tag) => preg_quote($tag, '/'), $secret));
+        $secret = implode('|', array_map(static fn (string $tag) => preg_quote($tag, '/'), $secret));
 
         // A closing tag which is left behind a block: the block was closed too early, by a closing tag which is text for the parser
         // ([hide]Use [code][/hide][/code] and the password[/hide]), and the rest of its text was given. Only the parser knows which

@@ -118,7 +118,7 @@ class KunenaWarningsOverview
         }
 
         $since      = $now - $days * 86400;
-        $recent     = array_values(array_filter($rows, static fn ($row) => (int) $row['created_time'] >= $since));
+        $recent     = array_values(array_filter($rows, static fn (array $row) => (int) $row['created_time'] >= $since));
         $moderators = KunenaReportsOverview::top($recent, 'moderator_id');
         $users      = self::users($rows, $banned, $threshold, $now);
         $names      = [];

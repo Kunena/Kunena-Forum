@@ -289,7 +289,7 @@ abstract class KunenaRateHelper
      */
     public static function loadCounts(array $ids): void
     {
-        $ids = array_values(array_filter(array_map(intval(...), $ids), static fn ($id): bool => $id > 0 && !isset(self::$_counts[$id])));
+        $ids = array_values(array_filter(array_map(intval(...), $ids), static fn (int $id): bool => $id > 0 && !isset(self::$_counts[$id])));
 
         if (!$ids) {
             return;

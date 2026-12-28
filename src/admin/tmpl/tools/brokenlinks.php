@@ -21,9 +21,9 @@ use Kunena\Forum\Libraries\Tools\KunenaBrokenLinks as B;
 use Kunena\Forum\Libraries\Version\KunenaVersion;
 
 $links   = $this->tool['links'];
-$checked = array_filter($links, static fn ($link) => $link['verdict'] !== null);
-$broken  = array_filter($links, static fn ($link) => $link['verdict'] === B::BROKEN);
-$unsure  = array_filter($links, static fn ($link) => $link['verdict'] === B::UNSURE);
+$checked = array_filter($links, static fn (array $link) => $link['verdict'] !== null);
+$broken  = array_filter($links, static fn (array $link) => $link['verdict'] === B::BROKEN);
+$unsure  = array_filter($links, static fn (array $link) => $link['verdict'] === B::UNSURE);
 // Also the links whose answer is older than a week: once every link had an answer the button was off for good, and the only way to check
 // them again was to throw all the answers away.
 $left    = \count(B::due($links, time()));

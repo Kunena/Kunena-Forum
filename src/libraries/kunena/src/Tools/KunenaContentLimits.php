@@ -125,7 +125,7 @@ class KunenaContentLimits
             }
         }
 
-        usort($result, static fn ($a, $b) => [$b['length'], $a['userid']] <=> [$a['length'], $b['userid']]);
+        usort($result, static fn (array $a, array $b) => [$b['length'], $a['userid']] <=> [$a['length'], $b['userid']]);
 
         return $result;
     }

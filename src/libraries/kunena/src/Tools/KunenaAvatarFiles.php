@@ -76,7 +76,7 @@ class KunenaAvatarFiles
 
         // The worst first: a value which can not be read, then a file which is gone, then the biggest files.
         $order = ['invalid' => 0, 'missing' => 1, 'large' => 2];
-        usort($result, static fn ($a, $b) => [$order[$a['problem']], -$a['size'], $a['userid']] <=> [$order[$b['problem']], -$b['size'], $b['userid']]);
+        usort($result, static fn (array $a, array $b) => [$order[$a['problem']], -$a['size'], $a['userid']] <=> [$order[$b['problem']], -$b['size'], $b['userid']]);
 
         return $result;
     }

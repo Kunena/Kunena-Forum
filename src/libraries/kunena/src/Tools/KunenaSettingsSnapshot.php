@@ -317,7 +317,7 @@ class KunenaSettingsSnapshot
     {
         $changed = self::changed(self::currentOnSite(), self::defaultsOnSite());
 
-        return self::export(array_map(static fn ($c) => $c['value'], $changed), (string) KunenaForum::version(), gmdate('Y-m-d H:i:s'));
+        return self::export(array_map(static fn (array $c) => $c['value'], $changed), (string) KunenaForum::version(), gmdate('Y-m-d H:i:s'));
     }
 
     /**

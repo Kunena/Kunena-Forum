@@ -486,8 +486,8 @@ abstract class KunenaDigest
                 $messages   = KunenaMessageHelper::getMessages(\array_slice($ids, $index, self::MAX_MESSAGES), 'none');
                 $subscribed = self::subscriptions(
                     (int) $user->userid,
-                    array_map(static fn ($message): int => (int) $message->thread, $messages),
-                    array_map(static fn ($message): int => (int) $message->catid, $messages)
+                    array_map(static fn (KunenaMessage $message): int => (int) $message->thread, $messages),
+                    array_map(static fn (KunenaMessage $message): int => (int) $message->catid, $messages)
                 );
             }
 

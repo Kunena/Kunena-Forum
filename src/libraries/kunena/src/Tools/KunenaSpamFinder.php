@@ -174,7 +174,7 @@ class KunenaSpamFinder
             }
         }
 
-        usort($suspects, static fn ($a, $b) => [$b['score'], (int) $b['time']] <=> [$a['score'], (int) $a['time']]);
+        usort($suspects, static fn (array $a, array $b) => [$b['score'], (int) $b['time']] <=> [$a['score'], (int) $a['time']]);
 
         return \array_slice($suspects, 0, $limit);
     }
@@ -217,7 +217,7 @@ class KunenaSpamFinder
             }
         }
 
-        $rows = array_values(array_filter($rows, static fn ($row) => !isset($staff[(int) $row['userid']])));
+        $rows = array_values(array_filter($rows, static fn (array $row) => !isset($staff[(int) $row['userid']])));
 
         foreach ($rows as &$row) {
             $row['registered'] = !empty($row['registerDate']) ? (int) strtotime($row['registerDate'] . ' UTC') : 0;

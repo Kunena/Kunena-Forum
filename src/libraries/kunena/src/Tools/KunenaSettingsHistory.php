@@ -220,7 +220,7 @@ class KunenaSettingsHistory
             }
 
             unset($entry);
-            $entries = array_values(array_filter($entries, static fn ($entry) => $entry['changes']));
+            $entries = array_values(array_filter($entries, static fn (array $entry) => $entry['changes']));
         }
 
         return ['entries' => $entries, 'setting' => $setting];

@@ -70,7 +70,7 @@ trait TopicAttachmentsTrait
         }
 
         // The files which the user may read: the name of a file in a hidden part of the message was given to every reader.
-        $attachments = array_filter(KunenaAttachmentHelper::getByMessage($mes_id), static fn ($attachment) => $attachment->isAuthorised('read'));
+        $attachments = array_filter(KunenaAttachmentHelper::getByMessage($mes_id), static fn (KunenaAttachment $attachment) => $attachment->isAuthorised('read'));
         $list        = [];
 
         foreach ($attachments as $attach) {
@@ -367,7 +367,7 @@ trait TopicAttachmentsTrait
         if ($this->me->exists() && !$this->me->isBanned()) {
             $ids = array_map(intval(...), (array) $this->input->post->get('ids', [], 'array'));
             // The uploads of a draft stay: Cancel in the form of a draft leaves the draft as it was saved.
-            $ids = array_diff(array_unique(array_filter($ids, fn ($id) => $id > 0)), KunenaDraftHelper::getHeldAttachments((int) $this->me->userid));
+            $ids = array_diff(array_unique(array_filter($ids, fn (int $id) => $id > 0)), KunenaDraftHelper::getHeldAttachments((int) $this->me->userid));
             $ids = \array_slice(array_values($ids), 0, 100);
 
             foreach ($ids as $id) {

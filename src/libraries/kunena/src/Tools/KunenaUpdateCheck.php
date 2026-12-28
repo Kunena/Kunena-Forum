@@ -226,7 +226,7 @@ class KunenaUpdateCheck
         $checks[]  = ['database', $db->getServerType() === 'mysql' ? self::versionStatus($dbVersion, $minimum) : self::PROBLEM,
             ($mariadb ? 'MariaDB ' : 'MySQL ') . self::clean($dbVersion), [$minimum]];
 
-        $missing  = array_values(array_filter(self::EXTENSIONS, static fn ($extension) => !\extension_loaded($extension)));
+        $missing  = array_values(array_filter(self::EXTENSIONS, static fn (string $extension) => !\extension_loaded($extension)));
         $checks[] = ['extensions', $missing ? self::PROBLEM : self::OK, (string) \count(self::EXTENSIONS), $missing];
 
         $checks[] = self::updateCheck($db);

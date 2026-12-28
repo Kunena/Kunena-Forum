@@ -29,6 +29,7 @@ use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Forum\Message\Thankyou\KunenaMessageThankyouHelper;
+use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Log\KunenaLog;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
@@ -95,8 +96,8 @@ class TopicsController extends KunenaController
             // The files of the topics which the user may delete for good, read before they are deleted. They were read for all the
             // ids of the request: the files of a topic whose delete was refused were deleted too (any member could delete the
             // files of the posts of others).
-            $allowed  = array_filter($topics, static fn ($topic) => !$topic->tryAuthorise('permdelete', null, false));
-            $messages = KunenaMessageHelper::getMessagesByTopics(array_map(static fn ($topic) => (int) $topic->id, array_values($allowed))) ?: [];
+            $allowed  = array_filter($topics, static fn (KunenaTopic $topic) => !$topic->tryAuthorise('permdelete', null, false));
+            $messages = KunenaMessageHelper::getMessagesByTopics(array_map(static fn (KunenaTopic $topic) => (int) $topic->id, array_values($allowed))) ?: [];
 
             foreach ($topics as $topic) {
                 try {
@@ -127,7 +128,7 @@ class TopicsController extends KunenaController
 
             // The files of the posts of the topics which were deleted.
             $deleted  = array_map(static fn ($topic) => (int) $topic->id, $done);
-            $messages = array_filter($messages, static fn ($message) => \in_array((int) $message['thread'], $deleted, true));
+            $messages = array_filter($messages, static fn (array $message) => \in_array((int) $message['thread'], $deleted, true));
 
             // Delete attachments in each message
             $finder = new KunenaAttachmentFinder();
@@ -738,7 +739,7 @@ class TopicsController extends KunenaController
         $topics = KunenaTopicHelper::getTopics($ids);
 
         if ($userid != $this->me->userid) {
-            $topics = array_filter($topics, fn ($topic) => $this->me->isModerator($topic->getCategory()));
+            $topics = array_filter($topics, fn (KunenaTopic $topic) => $this->me->isModerator($topic->getCategory()));
         }
 
         if ($this->me->exists() && $topics && KunenaTopicHelper::subscribe(array_keys($topics), 0, $userid)) {

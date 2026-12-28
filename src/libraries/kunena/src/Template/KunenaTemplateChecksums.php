@@ -97,7 +97,7 @@ abstract class KunenaTemplateChecksums
         }
 
         // The lists of all the algorithms are no files of the list.
-        $lists     = array_map(static fn ($algo) => self::listName($list, $algo), self::ALGORITHMS);
+        $lists     = array_map(static fn (string $algo) => self::listName($list, $algo), self::ALGORITHMS);
         $folder    = rtrim(str_replace('\\', '/', $folder), '/');
         $checksums = [];
         $files     = new RecursiveIteratorIterator(

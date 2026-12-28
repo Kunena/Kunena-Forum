@@ -95,7 +95,7 @@ class KunenaSecurityAudit
         }
 
         // Uploads for everybody: with guest posting, anybody stores files on the site.
-        $everybody = array_values(array_filter(['imageUpload', 'fileUpload'], static fn ($s) => ($config[$s] ?? '') === 'everybody'));
+        $everybody = array_values(array_filter(['imageUpload', 'fileUpload'], static fn (string $s) => ($config[$s] ?? '') === 'everybody'));
         $checks[]  = ['uploads', $everybody && $guests ? KunenaUpdateCheck::WARNING : KunenaUpdateCheck::OK, implode(', ', $everybody), $everybody, 'kunena'];
 
         // The type of a file is read from its content too: without it a script can be uploaded with the name of a picture.

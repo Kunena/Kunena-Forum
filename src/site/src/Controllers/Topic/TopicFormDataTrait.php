@@ -136,7 +136,7 @@ trait TopicFormDataTrait
                 }
 
                 // The most similar first, the most recent first when they are equal.
-                usort($found, static fn ($a, $b) => [$b['matches'], $b['time']] <=> [$a['matches'], $a['time']]);
+                usort($found, static fn (array $a, array $b) => [$b['matches'], $b['time']] <=> [$a['matches'], $a['time']]);
 
                 foreach (\array_slice($found, 0, (int) $params->get('similarTopicsLimit', 5)) as $item) {
                     $topic    = $item['topic'];

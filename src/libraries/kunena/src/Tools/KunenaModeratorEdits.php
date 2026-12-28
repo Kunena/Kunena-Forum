@@ -98,7 +98,7 @@ class KunenaModeratorEdits
         $editors = self::editors($rows);
 
         if ($noReason) {
-            $rows = array_values(array_filter($rows, static fn ($row) => trim((string) $row['modified_reason']) === ''));
+            $rows = array_values(array_filter($rows, static fn (array $row) => trim((string) $row['modified_reason']) === ''));
         }
 
         $edits = \array_slice($rows, 0, self::LIMIT);

@@ -45,7 +45,7 @@ class KunenaSchemaUpdate
     public static function filesFrom(array $files, string $current): array
     {
         $version = static fn (string $file) => basename(str_replace('\\', '/', $file), '.sql');
-        $files   = array_values(array_filter($files, static fn ($file) => $current === '' || version_compare($version($file), $current, '>=')));
+        $files   = array_values(array_filter($files, static fn (string $file) => $current === '' || version_compare($version($file), $current, '>=')));
 
         usort($files, static fn ($a, $b) => version_compare($version($a), $version($b)));
 

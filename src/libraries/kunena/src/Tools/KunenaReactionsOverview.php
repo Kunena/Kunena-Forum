@@ -63,7 +63,7 @@ class KunenaReactionsOverview
             }
         }
 
-        usort($result, static fn ($a, $b) => [$b['reactions'], $a['user']] <=> [$a['reactions'], $b['user']]);
+        usort($result, static fn (array $a, array $b) => [$b['reactions'], $a['user']] <=> [$a['reactions'], $b['user']]);
 
         return $result;
     }
@@ -102,7 +102,7 @@ class KunenaReactionsOverview
         $users = (array) $db->setQuery($query)->loadAssocList();
 
         return [
-            'total'    => array_sum(array_map(static fn ($row) => (int) $row['reactions'], $users)),
+            'total'    => array_sum(array_map(static fn (array $row) => (int) $row['reactions'], $users)),
             'users'    => \count($users),
             'top'      => $top,
             'suspects' => self::suspects($users),

@@ -358,7 +358,7 @@ class KunenaAccessJoomla extends KunenaAccessAbstract
             $params = json_decode((string) $row->params, true);
             $groups = \is_array($params) ? ($params['moderatorGroups'] ?? null) : null;
             $ids    = \is_array($groups) ? $groups : [];
-            $ids    = array_values(array_unique(array_filter(array_map(intval(...), array_filter($ids, is_numeric(...))), static fn ($id) => $id > 0)));
+            $ids    = array_values(array_unique(array_filter(array_map(intval(...), array_filter($ids, is_numeric(...))), static fn (int $id) => $id > 0)));
 
             if ($ids) {
                 $list[(int) $row->id] = $ids;

@@ -772,7 +772,7 @@ trait MessageNotificationTrait
             }
 
             foreach (array_unique($inboxUsers) as $inboxType) {
-                $noMail = KunenaPrivate::getInstance()->notify($this, $inboxType, array_keys(array_filter($inboxUsers, static fn ($type) => $type === $inboxType)));
+                $noMail = KunenaPrivate::getInstance()->notify($this, $inboxType, array_keys(array_filter($inboxUsers, static fn (string $type) => $type === $inboxType)));
 
                 if ($noMail) {
                     $emailToList = array_values(array_filter($emailToList, static fn ($emailTo) => !\in_array((int) ($emailTo->id ?? 0), $noMail, true)));

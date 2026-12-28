@@ -20,7 +20,7 @@ use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\Version\KunenaVersion;
 
 $files     = $this->obsoleteFiles;
-$deletable = array_filter($files, static fn ($file) => $file['status'] === KunenaObsoleteFiles::OBSOLETE);
+$deletable = array_filter($files, static fn (array $file) => $file['status'] === KunenaObsoleteFiles::OBSOLETE);
 $size      = array_sum(array_column($deletable, 'size'));
 $canDelete = $this->canDeleteFiles && $deletable;
 $statuses  = [

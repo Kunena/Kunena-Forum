@@ -103,7 +103,7 @@ class KunenaAccessOverview
 
         $query  = $db->createQuery()->select($db->quoteName(['id', 'title', 'parent_id']))->from($db->quoteName('#__usergroups'));
         $groups = (array) $db->setQuery($query)->loadAssocList('id');
-        $tree   = array_map(static fn ($g) => (int) $g['parent_id'], $groups);
+        $tree   = array_map(static fn (array $g) => (int) $g['parent_id'], $groups);
 
         $query  = $db->createQuery()->select($db->quoteName(['id', 'title', 'rules']))->from($db->quoteName('#__viewlevels'));
         $levels = [];

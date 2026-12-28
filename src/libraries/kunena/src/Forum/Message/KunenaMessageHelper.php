@@ -195,7 +195,7 @@ abstract class KunenaMessageHelper
      */
     public static function getUsersByIp(DatabaseInterface $db, array $ips): array
     {
-        $ips     = array_unique(array_filter(array_map(strval(...), $ips), static fn ($ip) => $ip !== ''));
+        $ips     = array_unique(array_filter(array_map(strval(...), $ips), static fn (string $ip) => $ip !== ''));
         $missing = array_diff($ips, array_keys(self::$_usersByIp));
 
         if ($missing) {

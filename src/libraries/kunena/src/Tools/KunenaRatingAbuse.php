@@ -84,7 +84,7 @@ class KunenaRatingAbuse
             }
         }
 
-        usort($result, static fn ($a, $b) => [$b['ratings'], $a['user']] <=> [$a['ratings'], $b['user']]);
+        usort($result, static fn (array $a, array $b) => [$b['ratings'], $a['user']] <=> [$a['ratings'], $b['user']]);
 
         return $result;
     }
@@ -118,7 +118,7 @@ class KunenaRatingAbuse
             }
         }
 
-        usort($result, static fn ($a, $b) => [$b['ratings'], $a['user']] <=> [$a['ratings'], $b['user']]);
+        usort($result, static fn (array $a, array $b) => [$b['ratings'], $a['user']] <=> [$a['ratings'], $b['user']]);
 
         return $result;
     }
@@ -140,7 +140,7 @@ class KunenaRatingAbuse
             ->group($db->quoteName(['userid', 'rate']));
         $rows  = (array) $db->setQuery($query)->loadAssocList();
         $same  = self::sameScore($rows);
-        $total = array_sum(array_map(static fn ($row) => (int) $row['count'], $rows));
+        $total = array_sum(array_map(static fn (array $row) => (int) $row['count'], $rows));
 
         $query = $db->createQuery()
             ->select($db->quoteName('r.userid'))

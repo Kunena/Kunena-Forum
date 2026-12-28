@@ -71,7 +71,7 @@ class KunenaHealthSummary
      */
     public static function fromChecks(array $checks): array
     {
-        $statuses = array_map(static fn ($check) => (string) $check[1], $checks);
+        $statuses = array_map(static fn (array $check) => (string) $check[1], $checks);
         $bad      = \count(array_filter($statuses, static fn ($status) => \in_array($status, [KunenaUpdateCheck::PROBLEM, KunenaUpdateCheck::WARNING], true)));
 
         if (\in_array(KunenaUpdateCheck::PROBLEM, $statuses, true)) {
@@ -109,7 +109,7 @@ class KunenaHealthSummary
     public static function summarize(array $entries): array
     {
         $order = array_flip(self::LEVELS);
-        usort($entries, static fn ($a, $b) => [$order[$a['level']] ?? 9, -$a['count']] <=> [$order[$b['level']] ?? 9, -$b['count']]);
+        usort($entries, static fn (array $a, array $b) => [$order[$a['level']] ?? 9, -$a['count']] <=> [$order[$b['level']] ?? 9, -$b['count']]);
 
         $counts = array_fill_keys(self::LEVELS, 0);
 
@@ -144,7 +144,7 @@ class KunenaHealthSummary
             'diagnostics'   => static fn () => [array_sum(array_map([KunenaDiagnostics::class, 'count'], KunenaDiagnostics::getList())), 'warning'],
             'moderation'    => static fn () => [(int) KunenaModerationQueue::unapprovedOnSite()['total'], 'info'],
             'missingfiles'  => static fn () => [\count(KunenaMissingAttachments::findOnSite()['items']), 'warning'],
-            'overrides'     => static fn () => [array_sum(array_map(static fn ($file) => \count($file['problems']), KunenaLanguageOverrides::checkOnSite())), 'warning'],
+            'overrides'     => static fn () => [array_sum(array_map(static fn (array $file) => \count($file['problems']), KunenaLanguageOverrides::checkOnSite())), 'warning'],
             'avatarfiles'   => static fn () => [\count(KunenaAvatarFiles::checkOnSite()['items']), 'info'],
             'contentlimits' => static function () {
                 $limits = KunenaContentLimits::findOnSite();
@@ -152,7 +152,7 @@ class KunenaHealthSummary
                 return [$limits['attachmentsTotal'] + $limits['signaturesTotal'], 'info'];
             },
             'banreview'     => static fn (int $now) => [\count(KunenaBanReview::reviewOnSite($now)['items']), 'warning'],
-            'warnings'      => static fn (int $now) => [\count(array_filter(KunenaWarningsOverview::reportOnSite(KunenaWarningsOverview::PERIODS[0], $now)['users'], static fn ($user) => $user['reaches'])), 'warning'],
+            'warnings'      => static fn (int $now) => [\count(array_filter(KunenaWarningsOverview::reportOnSite(KunenaWarningsOverview::PERIODS[0], $now)['users'], static fn (array $user) => $user['reaches'])), 'warning'],
             'thankyourings' => static fn () => [\count(KunenaThankyouRings::findOnSite()['pairs']), 'warning'],
             'reactions'     => static fn () => [\count(KunenaReactionsOverview::reportOnSite()['suspects']), 'warning'],
             'ratingabuse'   => static function () {
@@ -165,14 +165,14 @@ class KunenaHealthSummary
             'topicicons'     => static function () {
                 $icons = KunenaTopicIcons::checkOnSite();
 
-                return [array_sum(array_map(static fn ($set) => array_sum($set['unknown']), $icons['sets'])) + \count($icons['missing']), 'info'];
+                return [array_sum(array_map(static fn (array $set) => array_sum($set['unknown']), $icons['sets'])) + \count($icons['missing']), 'info'];
             },
             'rankladder' => static function () {
                 $ranks = KunenaRankLadder::checkOnSite();
 
                 return [\count($ranks['same']) + (int) $ranks['noStart'] + \count($ranks['images']) + \count($ranks['unknown']), 'info'];
             },
-            'announcements' => static fn (int $now) => [\count(array_filter(KunenaAnnouncementsReview::reviewOnSite($now)['items'], static fn ($item) => \in_array($item['state'], ['expired', 'old'], true))), 'warning'],
+            'announcements' => static fn (int $now) => [\count(array_filter(KunenaAnnouncementsReview::reviewOnSite($now)['items'], static fn (array $item) => \in_array($item['state'], ['expired', 'old'], true))), 'warning'],
         ];
     }
 

@@ -186,9 +186,11 @@ class KunenaTopicIcons
                 ->where($db->quoteName('moved_id') . ' = 0')
                 ->group($db->quoteName('icon_id'));
             $counts = array_map('intval', (array) $db->setQuery($query)->loadAssocList('icon_id', 'topics'));
-            $icons  = self::icons((string) @file_get_contents(JPATH_ROOT . '/' . self::SETS . '/' . $name . '/topicicons.xml')) ?? [];
+            $icons  = self::icons((string) @file_get_contents(JPATH_ROOT . '/' . self::SETS . '/' . $name . '/topicicons.xml'));
 
-            $result[$name] = ['categories' => \count($categories)] + self::usage($icons, $counts);
+            // A file with a mistake (it cannot be read) has no icons: every topic was in the list of the unknown icons, and "Give them the default icon" took the
+            // icons of all of them, for good.
+            $result[$name] = ['categories' => \count($categories)] + ($icons === null ? self::usage([], []) : self::usage($icons, $counts));
         }
 
         ksort($result);

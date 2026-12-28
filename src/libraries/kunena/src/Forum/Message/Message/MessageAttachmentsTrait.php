@@ -205,31 +205,31 @@ trait MessageAttachmentsTrait
 
         foreach ($attachments as $attach) {
             if ($attach->inline) {
-                $attachs->inline = $attachs->inline + 1;
+                $attachs->inline += 1;
             }
 
             if ($attach->isImage()) {
-                $attachs->image = $attachs->image + 1;
+                $attachs->image += 1;
             } else {
-                $attachs->file = $attachs->file + 1;
+                $attachs->file += 1;
             }
 
             if ($attach->protected == 0) {
-                $attachs->totalNonProtected = $attachs->totalNonProtected + 1;
+                $attachs->totalNonProtected += 1;
             }
 
             if ($attach->isAuthorised('read')) {
                 if (!$attach->inline) {
-                    $attachs->readable = $attachs->readable + 1;
+                    $attachs->readable += 1;
                 }
             }
 
             if ($attach->protected != 32) {
-                $attachs->totalProtected = $attachs->totalProtected + 1;
+                $attachs->totalProtected += 1;
             }
 
             if ($attach->protected == 32) {
-                $attachs->totalPrivate = $attachs->totalPrivate + 1;
+                $attachs->totalPrivate += 1;
             }
         }
 

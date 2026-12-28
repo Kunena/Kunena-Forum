@@ -121,7 +121,8 @@ if (isset($this->message) && (int) $this->message->userid > 0) {
             <input type="radio" 
                    id="radio<?php echo $icon->id; ?>" 
                    name="topic_emoticon"
-                   value="<?php echo $icon->id; ?>" 
+                   value="<?php echo $icon->id; ?>"
+                   aria-label="<?php echo $this->escape(Text::_($icon->title)); ?>"
                                 <?php echo !empty($icon->checked) ? ' checked="checked" ' : ''; ?> 
             />
             
@@ -161,6 +162,7 @@ if (isset($this->message) && (int) $this->message->userid > 0) {
                                                                      id="radio<?php echo $icon->id ?>"
                                                                      name="topic_emoticon"
                                                                      value="<?php echo $icon->id ?>"
+                                                                     aria-label="<?php echo $this->escape(Text::_($icon->title)); ?>"
                    <?php echo !empty($icon->checked) ? ' checked="checked" ' : '' ?> 
             />
             <label class="radio inline" for="radio<?php echo $icon->id; ?>" title="<?php echo Text::_($icon->title); ?>">

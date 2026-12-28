@@ -36,4 +36,13 @@ describe('Kunena moderation: the icon of the topic', () => {
     cy.get('input[name="topic_emoticon"][value="8"]').should('be.checked');
     cy.get('input[name="topic_emoticon"][value="0"]').should('not.be.checked');
   });
+
+  // The radio buttons were "display: none": the focus skipped the icons, and a screen reader did not have them.
+  it('has icons which can be chosen with the keyboard', () => {
+    cy.visit(`${base}&view=topic&layout=moderate&catid=3&id=${ids.topic}`);
+
+    cy.get('.kmoderate-topicIcons input[name="topic_emoticon"][value="8"]').should('have.attr', 'aria-label').and('not.be.empty');
+    cy.get('.kmoderate-topicIcons input[name="topic_emoticon"][value="8"]').focus();
+    cy.focused().should('have.value', '8');
+  });
 });

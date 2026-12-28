@@ -851,6 +851,22 @@ input[type="radio"] {
     display: inline-block;
 }
 
+/* The choice of a topic icon: the radio button is not seen, its icon is, but it is there for the keyboard and the screen readers. */
+#iconset_topicList,
+.kmoderate-topicIcons {
+    input[type="radio"] {
+        display: inline-block;
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    input[type="radio"]:focus-visible + label {
+        outline: 2px solid currentcolor;
+        outline-offset: 2px;
+    }
+}
+
 ul.inline span.kicon {
     height: 24px;
     margin-bottom: -7px;

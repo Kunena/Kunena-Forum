@@ -55,6 +55,9 @@ class TemplateStylesCompileTest extends UnitTestCase
         $this->assertStringContainsString($selector . ' ', $css);
         $this->assertStringNotContainsString('@import "', $css, 'An imported file was not found.');
 
+        // The icons of a topic can be chosen with the keyboard, in the editor and in the moderation of the topic: their radio buttons were "display: none".
+        $this->assertMatchesRegularExpression('/\.kmoderate-topicIcons input\[type="?radio"?\]\{display:inline-block;position:absolute/', $css);
+
         // The quote with the link to its message has a light background in its layout (for the mails): Agora has a dark scheme.
         if ($template === 'agora') {
             $this->assertMatchesRegularExpression('/blockquote\[style\]\{background:var\(--agora-surface-2\) ?!important/', $css);

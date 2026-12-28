@@ -160,7 +160,8 @@ class TopicHistoryDisplay extends KunenaControllerDisplay
             ];
         }
 
-        if ($count) {
+        // With the most versions which are kept, the oldest ones may be deleted: the first one left is not what the author wrote, a moderator may have.
+        if ($count && $count < KunenaMessageHistory::MAX_VERSIONS) {
             $this->original = (object) [
                 'author'  => $this->message->getAuthor(),
                 'time'    => (int) $this->message->time,

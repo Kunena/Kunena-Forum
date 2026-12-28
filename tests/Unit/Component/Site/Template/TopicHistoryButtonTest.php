@@ -27,4 +27,13 @@ class TopicHistoryButtonTest extends UnitTestCase
         $this->assertDoesNotMatchRegularExpression('/<(?:div|span)[^>]*data-bs-toggle/', $source);
         $this->assertMatchesRegularExpression('/<button type="button"[^>]*data-bs-target="#history"\s+aria-controls="history"/', $source);
     }
+
+    /**
+     * After more than 20 edits the oldest versions are deleted: a later text was shown as the "Original version" of the author. (The page needs a site:
+     * its code is read.)
+     */
+    public function testALaterVersionIsNotTheOriginalOne(): void
+    {
+        $this->assertStringContainsString('if ($count && $count < KunenaMessageHistory::MAX_VERSIONS) {', Files::read('src/site/src/Controller/Topic/History/TopicHistoryDisplay.php'));
+    }
 }

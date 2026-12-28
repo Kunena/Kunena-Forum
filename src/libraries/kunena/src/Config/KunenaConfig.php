@@ -340,7 +340,7 @@ class KunenaConfig
      */
     public function __clone()
     {
-        throw new BadMethodCallException('Cloning of ' . __CLASS__ . ' is not allowed.');
+        throw new BadMethodCallException('Cloning of ' . self::class . ' is not allowed.');
     }
 
     /**
@@ -435,7 +435,7 @@ class KunenaConfig
      */
     public function __unserialize(array $data): void
     {
-        throw new BadMethodCallException('Unserialization of ' . __CLASS__ . ' is not allowed.');
+        throw new BadMethodCallException('Unserialization of ' . self::class . ' is not allowed.');
     }
 
     /**

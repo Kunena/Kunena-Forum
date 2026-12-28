@@ -1158,7 +1158,7 @@ class KunenaAttachment extends KunenaDatabaseObject
     public function saveFile(string $source, $basename = null, $extension = null, $unlink = false, $overwrite = false): bool
     {
         if (!is_file($source)) {
-            throw new InvalidArgumentException(__CLASS__ . '::' . __METHOD__ . '(): KunenaAttachment file not found.');
+            throw new InvalidArgumentException(self::class . '::' . __METHOD__ . '(): KunenaAttachment file not found.');
         }
 
         // Hash, size and MIME are set during saving, so let's deal with all other variables.
@@ -1182,7 +1182,7 @@ class KunenaAttachment extends KunenaDatabaseObject
         if (!$this->filename || $this->filename == $this->filename_real) {
             // "0" is a name (0.jpg).
             if ((string) $basename === '' || !$extension) {
-                throw new InvalidArgumentException(__CLASS__ . '::' . __METHOD__ . '(): Parameters $basename or $extension not provided.');
+                throw new InvalidArgumentException(self::class . '::' . __METHOD__ . '(): Parameters $basename or $extension not provided.');
             }
 
             // Find available filename.

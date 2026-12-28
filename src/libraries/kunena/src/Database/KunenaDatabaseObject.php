@@ -242,7 +242,7 @@ abstract class KunenaDatabaseObject
      */
     public static function getInstance($identifier = null, $reload = false)
     {
-        throw new KunenaException(__CLASS__ . '::' . __FUNCTION__ . '(): Not defined.');
+        throw new KunenaException(self::class . '::' . __FUNCTION__ . '(): Not defined.');
     }
 
     /**

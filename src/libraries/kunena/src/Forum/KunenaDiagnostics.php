@@ -56,7 +56,7 @@ abstract class KunenaDiagnostics
     {
         $queryFunction = 'delete_' . $function;
 
-        if (method_exists(__CLASS__, $queryFunction)) {
+        if (method_exists(self::class, $queryFunction)) {
             return true;
         }
 
@@ -72,7 +72,7 @@ abstract class KunenaDiagnostics
     {
         $queryFunction = 'fix_' . $function;
 
-        if (method_exists(__CLASS__, $queryFunction) || method_exists(__CLASS__, 'repair_' . $function)) {
+        if (method_exists(self::class, $queryFunction) || method_exists(self::class, 'repair_' . $function)) {
             return true;
         }
 
@@ -88,7 +88,7 @@ abstract class KunenaDiagnostics
     {
         $queryFunction = 'notice_' . $function;
 
-        if (method_exists(__CLASS__, $queryFunction)) {
+        if (method_exists(self::class, $queryFunction)) {
             return self::$queryFunction();
         }
 
@@ -106,7 +106,7 @@ abstract class KunenaDiagnostics
     {
         $function = 'query_' . $function;
 
-        if (method_exists(__CLASS__, $function)) {
+        if (method_exists(self::class, $function)) {
             $query = self::$function();
 
             $db = Factory::getContainer()->get('DatabaseDriver');
@@ -134,7 +134,7 @@ abstract class KunenaDiagnostics
     {
         $queryFunction = 'delete_' . $function;
 
-        if (method_exists(__CLASS__, $queryFunction)) {
+        if (method_exists(self::class, $queryFunction)) {
             $query = self::$queryFunction();
             $db    = Factory::getContainer()->get('DatabaseDriver');
 
@@ -976,7 +976,7 @@ abstract class KunenaDiagnostics
         // A fix which needs more than one statement (a recount): its own method.
         $repairFunction = 'repair_' . $function;
 
-        if (method_exists(__CLASS__, $repairFunction)) {
+        if (method_exists(self::class, $repairFunction)) {
             try {
                 return self::$repairFunction();
             } catch (ExecutionFailureException $e) {
@@ -988,7 +988,7 @@ abstract class KunenaDiagnostics
 
         $queryFunction = 'fix_' . $function;
 
-        if (method_exists(__CLASS__, $queryFunction)) {
+        if (method_exists(self::class, $queryFunction)) {
             $query = self::$queryFunction();
             $db    = Factory::getContainer()->get('DatabaseDriver');
             $db->setQuery($query);
@@ -1117,7 +1117,7 @@ abstract class KunenaDiagnostics
         if (!isset($fields[$function])) {
             $fieldsFunction = 'fields_' . $function;
 
-            if (!method_exists(__CLASS__, $fieldsFunction)) {
+            if (!method_exists(self::class, $fieldsFunction)) {
                 $fieldsFunction = 'fields';
             }
 
@@ -1139,11 +1139,11 @@ abstract class KunenaDiagnostics
     {
         $queryFunction = 'query_' . $function;
 
-        if (method_exists(__CLASS__, $queryFunction)) {
+        if (method_exists(self::class, $queryFunction)) {
             $query          = self::$queryFunction();
             $fieldsFunction = 'fields_' . $function;
 
-            if (!method_exists(__CLASS__, $fieldsFunction)) {
+            if (!method_exists(self::class, $fieldsFunction)) {
                 $fieldsFunction = 'fields';
             }
 
@@ -2011,7 +2011,7 @@ abstract class KunenaDiagnostics
     {
         $function = 'query_' . $function;
 
-        if (method_exists(__CLASS__, $function)) {
+        if (method_exists(self::class, $function)) {
             $query = self::$function();
 
             $query->select("COUNT(*)");

@@ -592,7 +592,7 @@ class KunenaBase extends KunenaLayoutBase
 
             if (
                 isset($caller['class'], $caller['function'])
-                && $caller['function'] == '__toString' && $caller['class'] == __CLASS__
+                && $caller['function'] == '__toString' && $caller['class'] == self::class
             ) {
                 break;
             }

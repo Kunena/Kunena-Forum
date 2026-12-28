@@ -117,10 +117,10 @@ abstract class KunenaUserHelper
      */
     public static function get($identifier = null, $reload = false): ?KunenaUser
     {
-        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
 
         if ($identifier === null || $identifier === false) {
-            KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+            KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
 
             return self::$_me;
         }
@@ -131,7 +131,7 @@ abstract class KunenaUserHelper
         }
 
         if ($identifier instanceof KunenaUser) {
-            KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+            KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
 
             return $identifier;
         }
@@ -149,7 +149,7 @@ abstract class KunenaUserHelper
 
         // Always return fresh user if id is anonymous/not found
         if ($id === 0) {
-            KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+            KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
 
             $newUser         = new KunenaUser($id);
             $newUser->userid = $id;
@@ -163,7 +163,7 @@ abstract class KunenaUserHelper
             $avatars->load([$id]);
         }
 
-        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
 
         return self::$_instances[$id];
     }
@@ -218,7 +218,7 @@ abstract class KunenaUserHelper
     {
         // Check for bad calls.
         if (\is_null($userIds) && \is_null($groupIds)) {
-            throw new BadMethodCallException(__CLASS__ . '::' . __FUNCTION__ . '(): Cannot load all groups for all users.');
+            throw new BadMethodCallException(self::class . '::' . __FUNCTION__ . '(): Cannot load all groups for all users.');
         }
 
         // Check if there's anything to load.
@@ -595,7 +595,7 @@ abstract class KunenaUserHelper
      */
     public static function loadUsers(array $userids = []): array
     {
-        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
 
         // Make sure that userids are unique and that indexes are correct
         $e_userids = [];
@@ -680,7 +680,7 @@ abstract class KunenaUserHelper
             }
         }
 
-        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
 
         return $list;
     }

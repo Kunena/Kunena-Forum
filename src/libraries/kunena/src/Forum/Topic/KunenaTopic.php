@@ -1086,7 +1086,7 @@ class KunenaTopic extends KunenaDatabaseObject
         try {
             $saved = $usertopic->save();
         } catch (Exception $e) {
-            throw new Exception($e->getMessage());
+            throw new Exception($e->getMessage(), previous: $e);
         }
 
         return $saved;
@@ -1993,7 +1993,7 @@ class KunenaTopic extends KunenaDatabaseObject
                 $oldcount = (int) $this->_db->loadResult();
             } catch (RuntimeException $e) {
                 // Never fall back to moving the whole topic when the count is unknown
-                throw new Exception($e->getMessage());
+                throw new Exception($e->getMessage(), previous: $e);
             }
 
             // So are we moving the whole topic?
@@ -2148,7 +2148,7 @@ class KunenaTopic extends KunenaDatabaseObject
             try {
                 $target->save(false);
             } catch (Exception $e) {
-                throw new Exception($e->getMessage());
+                throw new Exception($e->getMessage(), previous: $e);
             }
 
             // A move with a shadow: the new topic is the one which the readers read, the shadow is hidden in every list. Its tags go
@@ -2199,7 +2199,7 @@ class KunenaTopic extends KunenaDatabaseObject
         try {
             $this->_db->execute();
         } catch (RuntimeException $e) {
-            throw new Exception($e->getMessage());
+            throw new Exception($e->getMessage(), previous: $e);
         }
 
         // The messages of a split (some of the messages, into a new or another topic) are in the search of the site with their new
@@ -2415,7 +2415,7 @@ class KunenaTopic extends KunenaDatabaseObject
             try {
                 $target->save(false);
             } catch (Exception $e) {
-                throw new Exception($e->getMessage());
+                throw new Exception($e->getMessage(), previous: $e);
             }
 
             // Update user topic information (topic, category)
@@ -2871,7 +2871,7 @@ class KunenaTopic extends KunenaDatabaseObject
             try {
                 $category->update($this, $topicDelta, $postDelta);
             } catch (Exception $e) {
-                throw new Exception($e->getMessage());
+                throw new Exception($e->getMessage(), previous: $e);
             }
         }
 
@@ -2951,7 +2951,7 @@ class KunenaTopic extends KunenaDatabaseObject
         try {
             $saved = $usertopic->save();
         } catch (Exception $e) {
-            throw new Exception($e->getMessage());
+            throw new Exception($e->getMessage(), previous: $e);
         }
 
         return $saved;
@@ -3297,7 +3297,7 @@ class KunenaTopic extends KunenaDatabaseObject
             try {
                 $usertopic->update($message, $postdelta);
             } catch (Exception $e) {
-                throw new Exception($e->getMessage());
+                throw new Exception($e->getMessage(), previous: $e);
             }
 
             // Another post is the first one now (the old one went into the trash, waits for approval or came back): its author is the
@@ -3312,7 +3312,7 @@ class KunenaTopic extends KunenaDatabaseObject
             try {
                 $user->addTo('posts', (int) $postdelta);
             } catch (Exception $e) {
-                throw new Exception($e->getMessage());
+                throw new Exception($e->getMessage(), previous: $e);
             }
         } elseif ($exists && !$message->userid && abs($postdelta) <= 1) {
             // The post of a guest is counted for nobody: only the owner of the topic can be another one. All authors of the topic were

@@ -215,7 +215,7 @@ class KunenaPoll
         } catch (ExecutionFailureException $e) {
             KunenaError::displayDatabaseError($e);
 
-            throw new Exception(Text::_('COM_KUNENA_LIB_POLL_VOTE_ERROR_OPTION_SAVE_FAIL'));
+            throw new Exception(Text::_('COM_KUNENA_LIB_POLL_VOTE_ERROR_OPTION_SAVE_FAIL'), previous: $e);
         }
 
         return true;
@@ -243,7 +243,7 @@ class KunenaPoll
         try {
             $table->delete($this->id);
         } catch (Exception $e) {
-            throw new Exception($e->getMessage());
+            throw new Exception($e->getMessage(), previous: $e);
         }
 
         $this->_exists = false;
@@ -285,7 +285,7 @@ class KunenaPoll
             try {
                 $topic->save();
             } catch (Exception $e) {
-                throw new Exception($e->getMessage());
+                throw new Exception($e->getMessage(), previous: $e);
             }
         }
 
@@ -621,7 +621,7 @@ class KunenaPoll
         try {
             $table->store();
         } catch (Exception $e) {
-            throw new Exception($e->getMessage());
+            throw new Exception($e->getMessage(), previous: $e);
         }
 
         // Set the id for the \Kunena\Forum\Libraries\Forum\Topic\Topic object in case we created a new topic.
@@ -789,7 +789,7 @@ class KunenaPoll
                     KunenaError::displayDatabaseError($e);
                 }
 
-                throw new Exception(Text::_('COM_KUNENA_LIB_POLL_VOTE_ERROR_USER_INSERT_FAIL'));
+                throw new Exception(Text::_('COM_KUNENA_LIB_POLL_VOTE_ERROR_USER_INSERT_FAIL'), previous: $e);
             }
 
             $this->changeOptionVotes($option, 1);
@@ -827,7 +827,7 @@ class KunenaPoll
         } catch (ExecutionFailureException $e) {
             KunenaError::displayDatabaseError($e);
 
-            throw new Exception(Text::_('COM_KUNENA_LIB_POLL_VOTE_ERROR_USER_UPDATE_FAIL'));
+            throw new Exception(Text::_('COM_KUNENA_LIB_POLL_VOTE_ERROR_USER_UPDATE_FAIL'), previous: $e);
         }
 
         // Another request changed the votes of the user meanwhile.

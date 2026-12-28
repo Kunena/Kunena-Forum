@@ -108,7 +108,7 @@ abstract class KunenaTable extends Table
             // Catch any database errors.
             $this->getDatabase()->transactionRollback();
 
-            throw new KunenaException($e->getMessage());
+            throw new KunenaException($e->getMessage(), previous: $e);
         }
 
         return true;
@@ -187,7 +187,7 @@ abstract class KunenaTable extends Table
             // Catch any database errors.
             $this->getDatabase()->transactionRollback();
 
-            throw new KunenaException($e->getMessage());
+            throw new KunenaException($e->getMessage(), previous: $e);
         }
 
         if (\count($tbl_keys) == 1 && $id) {
@@ -307,13 +307,13 @@ abstract class KunenaTable extends Table
             try {
                 $result = $this->updateObject($updateNulls);
             } catch (Exception $e) {
-                throw new KunenaException($e->getMessage());
+                throw new KunenaException($e->getMessage(), previous: $e);
             }
         } else {
             try {
                 $result = $this->insertObject();
             } catch (Exception $e) {
-                throw new KunenaException($e->getMessage());
+                throw new KunenaException($e->getMessage(), previous: $e);
             }
         }
 
@@ -416,7 +416,7 @@ abstract class KunenaTable extends Table
             // Catch any database errors.
             $this->getDatabase()->transactionRollback();
 
-            throw new KunenaException($e->getMessage());
+            throw new KunenaException($e->getMessage(), previous: $e);
         }
 
         return true;

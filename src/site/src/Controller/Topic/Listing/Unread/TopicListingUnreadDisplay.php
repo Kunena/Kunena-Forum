@@ -116,7 +116,7 @@ class TopicListingUnreadDisplay extends ListDisplay
                     $this->redirectToMenuItem($params);
                 }
             } catch (Exception $e) {
-                throw new RuntimeException('Failed to create controller: ' . $e->getMessage());
+                throw new RuntimeException('Failed to create controller: ' . $e->getMessage(), previous: $e);
             }
         }
 

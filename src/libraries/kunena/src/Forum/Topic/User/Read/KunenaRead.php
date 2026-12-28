@@ -152,7 +152,7 @@ class KunenaRead
         try {
             $result = $table->delete(['topic_id' => $this->topic_id, 'user_id' => $this->user_id]);
         } catch (Exception $e) {
-            throw new Exception($e->getMessage());
+            throw new Exception($e->getMessage(), previous: $e);
         }
 
         $this->_exists = false;
@@ -319,7 +319,7 @@ class KunenaRead
             // click on the link of the first unread post): the insert was a duplicate of the key, and the page an error page.
             // The mark of this request is the newer one.
             if (!$isnew) {
-                throw new Exception($e->getMessage());
+                throw new Exception($e->getMessage(), previous: $e);
             }
 
             $table->exists(true);

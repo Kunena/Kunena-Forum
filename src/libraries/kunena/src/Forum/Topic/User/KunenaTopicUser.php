@@ -185,7 +185,7 @@ class KunenaTopicUser
         try {
             $result = $table->delete(['topic_id' => $this->topic_id, 'user_id' => $this->user_id]);
         } catch (Exception $e) {
-            throw new Exception($e->getMessage());
+            throw new Exception($e->getMessage(), previous: $e);
         }
 
         $this->_exists = false;
@@ -355,7 +355,7 @@ class KunenaTopicUser
             // The first row of the user, stored by another request in the meantime (a double click on "Subscribe"): it was an error, although
             // the user was subscribed. What this request changed is added to that row.
             if (!$isnew || stripos($e->getMessage(), 'Duplicate') === false || !$table->load(['user_id' => $this->user_id, 'topic_id' => $this->topic_id])) {
-                throw new Exception($e->getMessage());
+                throw new Exception($e->getMessage(), previous: $e);
             }
 
             foreach (['posts', 'last_post_id', 'owner', 'favorite', 'subscribed'] as $name) {

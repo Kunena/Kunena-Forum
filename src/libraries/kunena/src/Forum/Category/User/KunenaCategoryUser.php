@@ -284,7 +284,7 @@ class KunenaCategoryUser
         try {
             $table->check();
         } catch (Exception $e) {
-            throw new Exception($e->getMessage());
+            throw new Exception($e->getMessage(), previous: $e);
         }
 
         // Are we creating a new category
@@ -302,7 +302,7 @@ class KunenaCategoryUser
             // The first row of the user, stored by another request in the meantime (a double click on "Subscribe"): it was an error, although
             // the user was subscribed. What this request changed is added to that row.
             if (!$isnew || stripos($e->getMessage(), 'Duplicate') === false || !$table->load(['user_id' => $this->user_id, 'category_id' => $this->category_id])) {
-                throw new Exception($e->getMessage());
+                throw new Exception($e->getMessage(), previous: $e);
             }
 
             foreach (['role', 'allreadtime', 'subscribed'] as $name) {

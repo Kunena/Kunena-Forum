@@ -390,7 +390,7 @@ class KunenaBan
         try {
             $result = $table->delete($this->id);
         } catch (Exception $e) {
-            throw new KunenaException($e->getMessage());
+            throw new KunenaException($e->getMessage(), previous: $e);
         }
 
         return $result;
@@ -997,7 +997,7 @@ class KunenaBan
         try {
             $this->canBan($byRule);
         } catch (Exception $e) {
-            throw new KunenaException($e->getMessage());
+            throw new KunenaException($e->getMessage(), previous: $e);
         }
 
         if (!$this->id) {
@@ -1038,7 +1038,7 @@ class KunenaBan
         try {
             $table->check();
         } catch (Exception $e) {
-            throw new KunenaException($e->getMessage());
+            throw new KunenaException($e->getMessage(), previous: $e);
         }
 
         // Are we creating a new ban
@@ -1109,7 +1109,7 @@ class KunenaBan
         try {
             $result = $table->store();
         } catch (Exception $e) {
-            throw new KunenaException($e->getMessage());
+            throw new KunenaException($e->getMessage(), previous: $e);
         }
 
         // Set the id for the \Kunena\Forum\Libraries\User\Ban object in case we created a new ban.

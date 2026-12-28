@@ -58,7 +58,7 @@ class KunenaImageHelper
         try {
             $info = KunenaImage::getImageFileProperties($file);
         } catch (Exception $e) {
-            throw new Exception($e->getMessage());
+            throw new Exception($e->getMessage(), previous: $e);
         }
 
         // A picture whose pixels do not fit in the memory of PHP is not decoded (it ended the request in a fatal error).
@@ -108,7 +108,7 @@ class KunenaImageHelper
                 $image->toFile($temp, $info->type, $options);
                 unset($image);
             } catch (Exception $e) {
-                throw new Exception($e->getMessage());
+                throw new Exception($e->getMessage(), previous: $e);
             }
 
             // Move new file to its proper location.

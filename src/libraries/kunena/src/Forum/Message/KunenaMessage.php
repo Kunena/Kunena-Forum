@@ -726,7 +726,7 @@ class KunenaMessage extends KunenaDatabaseObject
             try {
                 $attachment->delete();
             } catch (Exception $e) {
-                throw new Exception($e->getMessage());
+                throw new Exception($e->getMessage(), previous: $e);
             }
         }
 
@@ -1355,7 +1355,7 @@ class KunenaMessage extends KunenaDatabaseObject
             try {
                 $topic->save(false);
             } catch (Exception $e) {
-                throw new Exception($e->getMessage());
+                throw new Exception($e->getMessage(), previous: $e);
             }
 
             $this->_thread = $this->thread = $topic->id;
@@ -1415,7 +1415,7 @@ class KunenaMessage extends KunenaDatabaseObject
                 $table->store();
                 $this->rememberRow();
             } catch (Exception $e) {
-                throw new Exception($e->getMessage());
+                throw new Exception($e->getMessage(), previous: $e);
             }
         }
 
@@ -1571,7 +1571,7 @@ class KunenaMessage extends KunenaDatabaseObject
             try {
                 $topic->update($this, -1);
             } catch (Exception $e) {
-                throw new Exception($e->getMessage());
+                throw new Exception($e->getMessage(), previous: $e);
             }
         }
 
@@ -1593,7 +1593,7 @@ class KunenaMessage extends KunenaDatabaseObject
             try {
                 $topic->update($this, $postDelta);
             } catch (Exception $e) {
-                throw new Exception($e->getMessage());
+                throw new Exception($e->getMessage(), previous: $e);
             }
 
             // The first message of a public topic is approved after an edit: its title is the one of the topic now, it was not while

@@ -45,7 +45,7 @@ function kunena_520_2020_08_20_updaterankstitle($parent)
     try {
         $db->execute();
     } catch (Exception $e) {
-        throw new Exception($e->getMessage(), $e->getCode());
+        throw new Exception($e->getMessage(), $e->getCode(), $e);
     }
 
     $query = $db->createQuery();
@@ -66,7 +66,7 @@ function kunena_520_2020_08_20_updaterankstitle($parent)
     try {
         $db->execute();
     } catch (Exception $e) {
-        throw new Exception($e->getMessage(), $e->getCode());
+        throw new Exception($e->getMessage(), $e->getCode(), $e);
     }
 
     $query = $db->createQuery();
@@ -87,7 +87,7 @@ function kunena_520_2020_08_20_updaterankstitle($parent)
     try {
         $db->execute();
     } catch (Exception $e) {
-        throw new Exception($e->getMessage(), $e->getCode());
+        throw new Exception($e->getMessage(), $e->getCode(), $e);
     }
 
     $query = $db->createQuery();
@@ -108,7 +108,7 @@ function kunena_520_2020_08_20_updaterankstitle($parent)
     try {
         $db->execute();
     } catch (Exception $e) {
-        throw new Exception($e->getMessage(), $e->getCode());
+        throw new Exception($e->getMessage(), $e->getCode(), $e);
     }
 
     $query = $db->createQuery();
@@ -129,7 +129,7 @@ function kunena_520_2020_08_20_updaterankstitle($parent)
     try {
         $db->execute();
     } catch (Exception $e) {
-        throw new Exception($e->getMessage(), $e->getCode());
+        throw new Exception($e->getMessage(), $e->getCode(), $e);
     }
 
     $query = $db->createQuery();
@@ -150,7 +150,7 @@ function kunena_520_2020_08_20_updaterankstitle($parent)
     try {
         $db->execute();
     } catch (Exception $e) {
-        throw new Exception($e->getMessage(), $e->getCode());
+        throw new Exception($e->getMessage(), $e->getCode(), $e);
     }
 
     $query = $db->createQuery();
@@ -171,7 +171,7 @@ function kunena_520_2020_08_20_updaterankstitle($parent)
     try {
         $db->execute();
     } catch (Exception $e) {
-        throw new Exception($e->getMessage(), $e->getCode());
+        throw new Exception($e->getMessage(), $e->getCode(), $e);
     }
 
     $query = $db->createQuery();
@@ -192,7 +192,7 @@ function kunena_520_2020_08_20_updaterankstitle($parent)
     try {
         $db->execute();
     } catch (Exception $e) {
-        throw new Exception($e->getMessage(), $e->getCode());
+        throw new Exception($e->getMessage(), $e->getCode(), $e);
     }
 
     $query = $db->createQuery();
@@ -213,7 +213,7 @@ function kunena_520_2020_08_20_updaterankstitle($parent)
     try {
         $db->execute();
     } catch (Exception $e) {
-        throw new Exception($e->getMessage(), $e->getCode());
+        throw new Exception($e->getMessage(), $e->getCode(), $e);
     }
 
     $query = $db->createQuery();
@@ -234,7 +234,7 @@ function kunena_520_2020_08_20_updaterankstitle($parent)
     try {
         $db->execute();
     } catch (Exception $e) {
-        throw new Exception($e->getMessage(), $e->getCode());
+        throw new Exception($e->getMessage(), $e->getCode(), $e);
     }
 
     return ['action' => '', 'name' => Text::_('COM_KUNENA_INSTALL_520_RANKS_TITLE_VALUE_IN_TABLES'), 'success' => true];

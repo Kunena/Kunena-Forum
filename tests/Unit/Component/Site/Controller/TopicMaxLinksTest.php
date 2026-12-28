@@ -207,4 +207,12 @@ class TopicMaxLinksTest extends UnitTestCase
         $this->assertSame(2, substr_count($source, '$html = KunenaParser::parseBBCode($message->message);'));
         $this->assertStringNotContainsString('$this->checkMaxLinks($text, $topic)', $source);
     }
+
+    public function testTheLinkOfAVideoWhoseButtonIsOffIsNotCounted(): void
+    {
+        $video = '<a data-kunena-media href="https://www.youtube.com/watch?v=abc123DEF45" rel="nofollow">https://www.youtube.com/watch?v=abc123DEF45</a>';
+
+        $this->assertTrue($this->check($video . $video . $video . '<a href="https://spam.example/1">a</a>'));
+        $this->assertFalse($this->check($video . str_repeat('<a href="https://spam.example/1" rel="nofollow">a</a>', 2)));
+    }
 }

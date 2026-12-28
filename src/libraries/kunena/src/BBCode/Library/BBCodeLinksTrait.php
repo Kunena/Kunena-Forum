@@ -455,12 +455,13 @@ trait BBCodeLinksTrait
      * of the stream (and [instagram] too, with an address which parse_url() does not read).
      *
      * @param   string  $content  The content of the tag.
+     * @param   bool    $media    A video or an item which is shown as a link because its button is turned off: not counted for "Max Links".
      *
      * @return  string  HTML.
      *
      * @since   Kunena 8.0
      */
-    public static function minimalLink(string $content): string
+    public static function minimalLink(string $content, bool $media = false): string
     {
         $url  = trim(html_entity_decode(strip_tags($content), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
         $text = htmlspecialchars($url, ENT_COMPAT, 'UTF-8');
@@ -469,6 +470,6 @@ trait BBCodeLinksTrait
             return $text;
         }
 
-        return '<a href="' . $text . '" rel="nofollow noopener noreferrer" target="_blank">' . $text . '</a>';
+        return '<a ' . ($media ? 'data-kunena-media ' : '') . 'href="' . $text . '" rel="nofollow noopener noreferrer" target="_blank">' . $text . '</a>';
     }
 }

@@ -300,8 +300,13 @@ trait TopicTextChecksTrait
         }
 
         // The links of the eBay and X widgets are not counted: the widgets are left out of the text. One widget skipped the whole
-        // count, so a post with a widget could have any number of links.
-        $text = (string) preg_replace(['/<div class=\"kunena_ebay_widget\"(.*?)>(.*?)<\/div>/s', '/<div id=\"kunena_x_widget\"(.*?)>(.*?)<\/div>/s'], '', (string) $text);
+        // count, so a post with a widget could have any number of links. The links in the place of a video, a tweet or an item whose
+        // button is turned off are not counted either: a member could not edit his old post with some videos any more.
+        $text = (string) preg_replace(
+            ['/<div class=\"kunena_ebay_widget\"(.*?)>(.*?)<\/div>/s', '/<div id=\"kunena_x_widget\"(.*?)>(.*?)<\/div>/s', '/<a data-kunena-media [^>]*>[^<]*<\/a>/'],
+            '',
+            (string) $text
+        );
         $read = preg_last_error() === PREG_NO_ERROR;
 
         // The text is the HTML of the message, or its plain text (without images) where a link is "text (url)". The links of the

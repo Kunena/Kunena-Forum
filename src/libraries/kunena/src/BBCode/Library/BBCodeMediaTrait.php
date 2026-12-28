@@ -80,7 +80,7 @@ trait BBCodeMediaTrait
 
         // The option takes the button from the editor: the items which are in posts already were gone too. Not embedded, a link to it.
         if (KunenaFactory::getTemplate()->isHmvc() && !$this->templateParams->get('Ebay')) {
-            return self::minimalLink('https://www.ebay.com/itm/' . $content);
+            return self::minimalLink('https://www.ebay.com/itm/' . $content, true);
         }
 
         // Display tag in activity streams etc..
@@ -270,7 +270,7 @@ trait BBCodeMediaTrait
 
         // Display tag in activity streams etc.. And with the button of the editor turned off: the tweets which are in posts already were gone too.
         if (!empty($bbcode->parent->forceMinimal) || (KunenaFactory::getTemplate()->isHmvc() && !$this->templateParams->get('X_Social'))) {
-            return "<a href=\"https://x.com/kunena/status/" . $tweetid . "\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">" . Text::_('COM_KUNENA_LIB_BBCODE_TWEET_STATUS_LINK') . "</a>";
+            return "<a data-kunena-media href=\"https://x.com/kunena/status/" . $tweetid . "\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">" . Text::_('COM_KUNENA_LIB_BBCODE_TWEET_STATUS_LINK') . "</a>";
         }
 
         // A tweet which was read before is shown at once. Another one is read from X after the page (two requests to X, of up to
@@ -396,11 +396,7 @@ trait BBCodeMediaTrait
             return '';
         }
 
-        // The option takes the button from the editor: the videos which are in posts already were gone too. Not embedded, the address as a link.
-        if (KunenaFactory::getTemplate()->isHmvc() && !$this->templateParams->get('Video')) {
-            return self::minimalLink($content);
-        }
-
+        $address       = (string) $content;
         $vid_minwidth  = 200;
         $vid_minheight = 44; // Min. display size
         $vid_sizemax   = 100; // max. display zoom in percent
@@ -526,6 +522,12 @@ trait BBCodeMediaTrait
             if (isset($params["height"])) {
                 $vid_height = \intval($params["height"]);
             }
+        }
+
+        // The option takes the button from the editor: the videos which are in posts already were gone too. Not embedded, the address as
+        // a link. Only here, where it is a video: its link is not counted for "Max Links", any other address is (youtube.xyz too).
+        if (KunenaFactory::getTemplate()->isHmvc() && !$this->templateParams->get('Video')) {
+            return self::minimalLink($address, (bool) preg_match('#^https?://(?:[\w-]+\.)*(?:(?:youtube|youtube-nocookie|vimeo|dailymotion|myspace)\.com|youtu\.be|dai\.ly)/#i', $address));
         }
 
         return '<div class="embed-responsive embed-responsive-16by9"><iframe src="' . $vid_source . '" width="' . $vid_width . '" height="' . $vid_height . '" allowfullscreen style="border: 0"></iframe></div>';

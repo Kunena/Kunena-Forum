@@ -81,4 +81,23 @@ class KunenaBBCodeMediaButtonOffTest extends UnitTestCase
         $this->assertStringContainsString('href="' . $address . '"', $html);
         $this->assertStringNotContainsString('<iframe', $html);
     }
+
+    /**
+     * An old post with some videos was over "Max Links" when the button was turned off. An address which is no video is still counted.
+     */
+    #[TestWith(['DoVideo', 'https://www.youtube.com/watch?v=abc123DEF45', true])]
+    #[TestWith(['DoVideo', 'https://youtu.be/abc123DEF45', true])]
+    #[TestWith(['DoVideo', 'https://vimeo.com/123456', true])]
+    #[TestWith(['DoVideo', 'https://spam.example/1', false])]
+    #[TestWith(['DoVideo', 'https://youtube.example/watch?v=abc123DEF45', false])]
+    #[TestWith(['DoTweet', '1234567890123456789', true])]
+    #[TestWith(['DoEbay', '123456789012', true])]
+    public function testOnlyTheLinkOfARealVideoOrItemIsMarked(string $method, string $content, bool $marked): void
+    {
+        $library = self::bare(KunenaBBCodeLibrary::class, ['templateParams' => new Registry(['Video' => '0', 'X_Social' => '0', 'Ebay' => '0'])]);
+        $html    = (string) $library->$method((object) ['parent' => (object) []], BBCode::BBCODE_OUTPUT, 'tag', '', [], $content);
+
+        $this->assertStringContainsString('<a ', $html);
+        $this->assertSame($marked, str_contains($html, '<a data-kunena-media href='), $html);
+    }
 }

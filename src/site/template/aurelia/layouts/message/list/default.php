@@ -119,7 +119,7 @@ $firstPage = KunenaRoute::firstPageOfList(Uri::getInstance()->toString());
         <thead>
             <?php if (empty($this->messages)) : ?>
                 <tr>
-                    <td>&nbsp;</td>
+                    <td class="text-center fw-bold"><?php echo Text::_('COM_KUNENA_NO_POSTS'); ?></td>
                 </tr>
             <?php else : ?>
                 <tr>

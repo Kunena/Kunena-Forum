@@ -39,7 +39,7 @@ $pending = $status['pending'];
                 <form action="<?php echo KunenaRoute::_('administrator/index.php?option=com_kunena&view=install') ?>" method="post">
                     <input type="hidden" name="task" value="install.update">
                     <?php echo HTMLHelper::_('form.token') ?>
-                    <button type="submit" class="kd-btn kd-btn--primary" data-kd-confirm="<?php echo $this->escape(Text::_('COM_KUNENA_GIT_INSTALL_CONFIRM')) ?>">
+                    <button type="submit" class="kd-btn kd-btn--primary" data-kunena-confirm="<?php echo $this->escape(Text::_('COM_KUNENA_GIT_INSTALL_CONFIRM')) ?>">
                         <span class="fa-solid fa-database" aria-hidden="true"></span>
                         <?php echo Text::_('COM_KUNENA_GIT_INSTALL_UPDATE') ?>
                     </button>

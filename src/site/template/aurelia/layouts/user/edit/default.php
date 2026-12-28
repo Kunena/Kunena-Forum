@@ -38,6 +38,15 @@ if ($bootstrap) {
     HTMLHelper::_('bootstrap.popover');
 }
 
+// A field which the browser refuses, in a hidden tab: its tab is opened. "Save" did nothing, without a message.
+Factory::getApplication()->getDocument()->getWebAssetManager()->registerAndUseScript(
+    'kunena.profile.tab',
+    Uri::root() . 'media/kunena/core/js/profile-tab.js',
+    ['version' => 'auto'],
+    ['defer' => true],
+    ['bootstrap.tab']
+);
+
 $this->profile = KunenaFactory::getUser($this->user->id);
 $this->me      = KunenaUserHelper::getMyself();
 $tabs          = $this->getTabsEdit();

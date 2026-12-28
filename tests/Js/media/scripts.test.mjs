@@ -1,5 +1,6 @@
 /** The small scripts of src/media/kunena/core/js: each one has a few lines of its own. Run: npm run test:js */
 
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { lateAnswer, openPage, settle } from '../support/page.mjs';
@@ -213,6 +214,21 @@ test('profile-tab: the address opens a tab, another name changes nothing', () =>
 	page.location.hash = '#banuser';
 	page.fire(page.window, 'hashchange');
 	assert.deepEqual(shown, ['t', 't']);
+});
+
+test('profile-tab: a refused field in a hidden tab of the profile form opens its tab', () => {
+	const shown = [];
+	const html = '<form id="kuserform"><ul id="UserEdit"><li><a id="t1" href="#editprofile"></a></li></ul>'
+		+ '<div class="tab-pane active" id="edituser"><input id="email"></div><div class="tab-pane" id="editprofile"><input id="birth"><input id="other"></div></form>';
+	const globals = { bootstrap: { Tab: { getOrCreateInstance: (tab) => ({ show: () => shown.push(tab.id) }) } } };
+	const page = openPage(html, { globals }).run(js('profile-tab'));
+
+	page.fire(page.byId('email'), 'invalid');
+	assert.deepEqual(shown, []);
+	page.fire(page.byId('birth'), 'invalid');
+	page.fire(page.byId('other'), 'invalid');
+	assert.deepEqual(shown, ['t1']);
+	assert.match(readFileSync(new URL('../../../src/site/template/aurelia/layouts/user/edit/profile/default.php', import.meta.url), 'utf8'), /type="text" inputmode="url" name="websiteurl"/);
 });
 
 test('bluesky-embed: the frame gets the height which its own post sends, within limits', () => {

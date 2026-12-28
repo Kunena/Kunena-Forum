@@ -122,7 +122,8 @@ $template = KunenaTemplate::getInstance();
             <td>
                 <span class="hasTooltip"
                     data-bs-toggle="tooltip" title="<?php echo Text::_('COM_KUNENA_MYPROFILE_WEBSITE_URL_DESC'); ?>">
-                    <input id="social-url" type="url" name="websiteurl" class="form-control"
+                    <?php // No type="url": the browser refuses "www.example.com", the example of the help, and the save adds what is missing. ?>
+                    <input id="social-url" type="text" inputmode="url" name="websiteurl" class="form-control"
                         value="<?php echo $this->escape($this->profile->getWebsiteURL()); ?>" />
                 </span>
             </td>

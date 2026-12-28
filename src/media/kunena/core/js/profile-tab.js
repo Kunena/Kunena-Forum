@@ -39,4 +39,24 @@
 	}
 
 	window.addEventListener('hashchange', show);
+
+	// The form of the profile: the browser cannot show its message at a field in a hidden tab, and "Save" did nothing. The tab of the first refused field is
+	// opened, and the message comes once the field is there.
+	let waiting = false;
+
+	document.addEventListener('invalid', (event) => {
+		const pane = event.target.closest('#kuserform .tab-pane:not(.active)');
+		const button = pane && document.querySelector(`#UserEdit [href="#${pane.id}"]`);
+
+		if (!button || waiting || !window.bootstrap || !window.bootstrap.Tab) {
+			return;
+		}
+
+		waiting = true;
+		button.addEventListener('shown.bs.tab', () => {
+			waiting = false;
+			event.target.reportValidity();
+		}, { once: true });
+		window.bootstrap.Tab.getOrCreateInstance(button).show();
+	}, true);
 })();

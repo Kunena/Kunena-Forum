@@ -62,4 +62,11 @@
   }
 }
 
+/* The layout App has its own bar there (_app.scss), on phones only: the end of the footer of the site template was under it. */
+@media (max-width: 767.98px) {
+  body:has(#kunena.layout.agora .agora-tonal-nav) {
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+  }
+}
+
 @import "custom";

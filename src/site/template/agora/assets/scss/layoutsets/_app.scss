@@ -164,10 +164,8 @@
     scrollbar-width: none;
   }
 
-  /* Small screens: the tabs are a bar fixed at the bottom of the screen; the forum keeps room for it. */
+  /* Small screens: the tabs are a bar fixed at the bottom of the screen; the page keeps room for it (agora.scss). */
   @media (max-width: 767.98px) {
-    padding-bottom: 5.5rem;
-
     .agora-tonal-tabs {
       position: fixed;
       inset-inline: 0;

@@ -38,7 +38,7 @@ function kunena_602_2022_07_30_rss_timelimit_configuration_change($parent)
         $config->rssTimeLimit = '1 year';
     }
 
-    if ($rssTimeLimit == 'month' || $rssTimeLimit == 'week' || $rssTimeLimit == 'year') {
+    if (\in_array($rssTimeLimit, ['month', 'week', 'year'])) {
         unset($config->rssTimeLimit);
 
         // Save configuration

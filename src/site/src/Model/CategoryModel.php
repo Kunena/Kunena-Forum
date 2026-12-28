@@ -550,7 +550,7 @@ class CategoryModel extends CategoriesModel
         $this->setState('user', $userid);
 
         // Administrator state
-        if ($layout == 'manage' || $layout == 'create' || $layout == 'edit') {
+        if (\in_array($layout, ['manage', 'create', 'edit'])) {
             parent::populateState();
 
             return;

@@ -377,7 +377,7 @@ class Router extends RouterView
         $pos     = 0;
 
         // Support URIs like: /forum/category
-        if (!empty($query['catid']) && ($view == 'category' || $view == 'topic' || $view == 'home')) {
+        if (!empty($query['catid']) && \in_array($view, ['category', 'topic', 'home'])) {
             // The views which have a category in their path: a category (the segment says the view, view= goes below), a topic (its
             // id follows) and the home page of a category (view=home stays in the address).
             $catid = (int) $query['catid'];

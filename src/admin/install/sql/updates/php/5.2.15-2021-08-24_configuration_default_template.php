@@ -29,7 +29,7 @@ function kunena_5215_2021_08_24_configuration_default_template($parent)
     $config = KunenaFactory::getConfig();
 
     if (isset($config->template)) {
-        if ($config->template == 'crypsis' || $config->template == 'crypsisb3' || $config->template == 'crypsisb4' || $config->template == 'blue_eagle5') {
+        if (\in_array($config->template, ['crypsis', 'crypsisb3', 'crypsisb4', 'blue_eagle5'])) {
             // KunenaConfig has no set(): a value is written as a property (__set()).
             $config->template = 'aurelia';
         }

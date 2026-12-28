@@ -1273,7 +1273,7 @@ abstract class KunenaCategoryHelper
         $db          = Factory::getContainer()->get('DatabaseDriver');
         $categoryIds = [];
 
-        $recountAll = $categories === '' || $categories === null || $categories === [];
+        $recountAll = \in_array($categories, ['', null, []], true);
 
         if (\is_array($categories)) {
             $categoryIds = $categories;

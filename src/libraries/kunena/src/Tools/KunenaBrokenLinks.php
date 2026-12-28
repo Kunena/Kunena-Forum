@@ -137,7 +137,7 @@ abstract class KunenaBrokenLinks extends KunenaLinkPreview
             return self::SKIPPED;
         }
 
-        if ($code === self::NO_HOST || $code === 404 || $code === 410) {
+        if (\in_array($code, [self::NO_HOST, 404, 410], true)) {
             return self::BROKEN;
         }
 

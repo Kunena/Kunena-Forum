@@ -91,13 +91,8 @@ class TopicListingUnreadDisplay extends ListDisplay
 
         if (!$Itemid && $this->config->sefRedirect) {
             try {
-                if ($this->config->moderatorsId) {
-                    $itemid = $this->config->moderatorsId;
-                } else {
-                    $menu      = $this->app->getMenu();
-                    $getid     = $menu->getItem(KunenaRoute::getItemID("index.php?option=com_kunena&view=topics&layout=unread"));
-                    $itemid    = $getid?->id;
-                }
+                // Not the menu item of the moderators (moderatorsId): a member may not have access to it.
+                $itemid = $this->app->getMenu()->getItem(KunenaRoute::getItemID("index.php?option=com_kunena&view=topics&layout=unread"))?->id;
 
                 if (!$itemid) {
                     $itemid = KunenaRoute::fixMissingItemID();

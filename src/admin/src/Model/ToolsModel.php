@@ -671,7 +671,8 @@ class ToolsModel extends AdminModel
                     return false;
                 }
 
-                $fieldTypes = ['tinytext', 'text', 'char', 'varchar'];
+                // The texts of the posts are a mediumtext.
+                $fieldTypes = ['tinytext', 'text', 'mediumtext', 'longtext', 'char', 'varchar'];
 
                 foreach ($fullFields as $row) {
                     $tmp = strpos($row->Type, '(');

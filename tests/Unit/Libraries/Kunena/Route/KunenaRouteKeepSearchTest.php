@@ -101,4 +101,16 @@ class KunenaRouteKeepSearchTest extends UnitTestCase
 
         $this->assertSame(['query' => 'R%26D C%23 C%2B%2B 5%25', 'searchuser' => 'Zoë: x'], KunenaRoute::keepQuery([]));
     }
+
+    /**
+     * The chosen categories of a search as a list (catids[]=3, as the form sends them) were lost: the search went through all of them.
+     */
+    public function testTheCategoriesAsAListAreKept(): void
+    {
+        $application = $this->createStub(CMSApplication::class);
+        $application->method('getInput')->willReturn(new Input(['query' => 'forum', 'catids' => ['3', '4x']]));
+        Factory::$application = $application;
+
+        $this->assertSame(['query' => 'forum', 'catids' => '3 4'], KunenaRoute::keepQuery([]));
+    }
 }

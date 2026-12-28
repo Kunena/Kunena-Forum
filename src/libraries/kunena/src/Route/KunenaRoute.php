@@ -996,6 +996,12 @@ abstract class KunenaRoute
         $get = Factory::getApplication()->getInput()->getArray();
 
         foreach ($names as $name) {
+            // The categories as a list (catids[]=3&catids[]=4, as the form sends them): their ids separated by spaces, which the search reads
+            // too. They were lost, and the search went through every category.
+            if (\in_array($name, ['catids', 'ids'], true) && \is_array($get[$name] ?? null)) {
+                $get[$name] = implode(' ', array_map('intval', array_filter($get[$name], 'is_scalar')));
+            }
+
             if (!isset($params[$name]) && isset($get[$name]) && \is_scalar($get[$name]) && $get[$name] !== '') {
                 // The signs of an address stay encoded: the router writes the query decoded, and a search of "R&D" was redirected to
                 // the one of "R".

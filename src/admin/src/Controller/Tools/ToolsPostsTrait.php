@@ -601,10 +601,12 @@ trait ToolsPostsTrait
             return;
         }
 
-        $deleted = KunenaDraftsSchedule::deleteDraftsOnSite(ArrayHelper::toInteger((array) $this->input->post->get('ids', [], 'array')), $age, time());
+        $ids     = ArrayHelper::toInteger((array) $this->input->post->get('ids', [], 'array'));
+        $deleted = KunenaDraftsSchedule::deleteDraftsOnSite($ids, $age, time());
 
+        // A chosen draft which its user changed or deleted meanwhile is left out: "Choose one or more first" was said when it was the only one.
         $this->app->enqueueMessage(
-            $deleted ? Text::plural('COM_KUNENA_TOOLS_DRAFTS_N_DELETED', $deleted) : Text::_('COM_KUNENA_TOOLS_DRAFTS_NONE_CHOSEN'),
+            $ids ? Text::plural('COM_KUNENA_TOOLS_DRAFTS_N_DELETED', $deleted) : Text::_('COM_KUNENA_TOOLS_DRAFTS_NONE_CHOSEN'),
             $deleted ? 'success' : 'warning'
         );
     }

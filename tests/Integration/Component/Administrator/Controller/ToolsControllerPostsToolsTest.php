@@ -494,4 +494,16 @@ class ToolsControllerPostsToolsTest extends IntegrationTestCase implements DBTes
             $this->assertSame([$text . ': COM_KUNENA_TOOLS_DRAFTS_N_PUBLISHED', 'warning'], end($messages));
         }
     }
+
+    /**
+     * The only chosen draft was changed meanwhile: "Choose one or more first" was the answer.
+     */
+    public function testTheOnlyChosenDraftWasChangedMeanwhile(): void
+    {
+        $this->insertRow('#__kunena_drafts', ['id' => 2, 'user_id' => 5, 'message' => 'Text', 'fields' => '{}', 'created_time' => 1, 'modified_time' => time()]);
+
+        $this->assertSame([['COM_KUNENA_TOOLS_DRAFTS_N_DELETED', 'warning']], $this->postTool('deleteDrafts', ['age' => 90, 'ids' => [2]]));
+        $messages = $this->postTool('deleteDrafts', ['age' => 90, 'ids' => []]);
+        $this->assertSame(['COM_KUNENA_TOOLS_DRAFTS_NONE_CHOSEN', 'warning'], end($messages));
+    }
 }

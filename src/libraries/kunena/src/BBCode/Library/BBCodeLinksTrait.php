@@ -137,7 +137,8 @@ trait BBCodeLinksTrait
         } else {
             $article->slug    = !empty($article->alias) ? ($article->id . ':' . $article->alias) : $article->id;
             $article->catslug = !empty($article->category_alias) ? ($article->catid . ':' . $article->category_alias) : $article->catid;
-            $url              = Route::_(RouteHelper::getArticleRoute($article->slug, $article->catslug));
+            // With the language of the article: Joomla shows an article of another language only on the site of that language, the link was a 404.
+            $url              = Route::_(RouteHelper::getArticleRoute($article->slug, $article->catslug, (string) $article->language));
 
             if (!$default) {
                 $default = $this->config->articleDisplay;

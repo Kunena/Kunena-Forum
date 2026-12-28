@@ -82,4 +82,15 @@ class KunenaBBCodeArticleMailTest extends UnitTestCase
 
         $this->assertMatchesRegularExpression('/public function parse\(\$string\)\s*\{[^}]*\$this->articles\s*= 0;/', $source);
     }
+
+    /**
+     * On a site with several languages the link to an article of another language was one of the language of the page: Joomla answers 404.
+     */
+    public function testTheLinkHasTheLanguageOfTheArticle(): void
+    {
+        $this->assertStringContainsString(
+            'RouteHelper::getArticleRoute($article->slug, $article->catslug, (string) $article->language)',
+            Files::read('src/libraries/kunena/src/BBCode/Library/BBCodeLinksTrait.php')
+        );
+    }
 }

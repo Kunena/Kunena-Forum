@@ -206,7 +206,7 @@ class InstallerScriptVersionTest extends UnitTestCase
         $during = null;
 
         try {
-            self::invoke($script, 'withoutKunenaPlugins', static function () use (&$during): void {
+            self::invoke($script, 'withoutKunenaPlugins', static function () use (&$during): never {
                 $during = [PluginHelper::isEnabled('kunena'), PluginHelper::isEnabled('content', 'loadmodule')];
 
                 throw new Exception('A step failed');

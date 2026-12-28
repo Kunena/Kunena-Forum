@@ -74,7 +74,7 @@ class KunenaUserHelperRecountTest extends IntegrationTestCase implements DBTestI
         $application = $this->createStub(CMSApplicationInterface::class);
         $application->method('getDispatcher')->willReturn($dispatcher);
         $application->method('isClient')->willReturnCallback(static fn ($client): bool => $client === 'administrator');
-        $application->method('enqueueMessage')->willReturnCallback(static function ($message): void {
+        $application->method('enqueueMessage')->willReturnCallback(static function ($message): never {
             throw new RuntimeException($message);
         });
 

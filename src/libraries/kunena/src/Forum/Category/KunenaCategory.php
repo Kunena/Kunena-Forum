@@ -2426,12 +2426,9 @@ class KunenaCategory extends KunenaDatabaseObject
      * @return  boolean
      *
      * @since   Kunena 6.0
-     * @throws  Exception
      */
     public function isSection(): bool
     {
-        $this->buildInfo();
-
         return $this->parentid == 0;
     }
 

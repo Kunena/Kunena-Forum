@@ -106,4 +106,19 @@ class KunenaCategoryLanguageCountsTest extends ControllerTestCase
             Files::read('src/site/template/aurelia/layouts/category/manage/default.php')
         );
     }
+
+    /**
+     * Whether a category is a section needs no numbers: the forms and the modules which ask it had the topics of the forum counted.
+     */
+    public function testTheQuestionForASectionCountsNothing(): void
+    {
+        $this->numbers(self::CATEGORY, null);
+        $section = KunenaCategoryHelper::get(self::SECTION);
+        $counted = new \ReflectionProperty(KunenaCategory::class, '_topics');
+        $counted->setValue($section, false);
+
+        $this->assertTrue($section->isSection());
+        $this->assertFalse(KunenaCategoryHelper::get(self::CATEGORY)->isSection());
+        $this->assertFalse($counted->getValue($section));
+    }
 }

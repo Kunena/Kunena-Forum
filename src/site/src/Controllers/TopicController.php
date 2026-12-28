@@ -1361,6 +1361,12 @@ class TopicController extends KunenaController
             return null;
         }
 
+        // The last year of the database, as a date for "never": its last day ends in the year 10000 (UTC) west of Greenwich, which the database
+        // refuses, and the poll was lost.
+        if (isset($year[1]) && (int) $year[1] === 9999) {
+            return '9999-12-31 00:00:00';
+        }
+
         // The end is a time of the user, as the date of a scheduled reply (else of the site): it was read as UTC, so a poll of a
         // user eight hours behind ended in the afternoon of its last day.
         try {

@@ -57,4 +57,13 @@ class TopicPollEndDateTest extends UnitTestCase
         $this->assertSame('2027-03-11 23:59:59', $this->endDate('2027-03-11', '1000-01-01 00:00:00'));
         $this->assertSame('2027-03-11 23:59:59', $this->endDate('2027-03-11', ''));
     }
+
+    /**
+     * "Never" as the last day which a date field takes: in New York it ends in the year 10000 (UTC), which the database refuses.
+     */
+    public function testTheLastDayOfAllStaysInTheDatabase(): void
+    {
+        $this->assertSame('9999-12-31 00:00:00', $this->endDate('9999-12-31'));
+        $this->assertSame('9998-12-31 23:59:59', $this->endDate('9998-12-31'));
+    }
 }

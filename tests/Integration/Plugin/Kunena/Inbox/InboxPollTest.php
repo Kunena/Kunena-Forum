@@ -24,12 +24,14 @@ use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Integration\KunenaProfile;
 use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
+use Kunena\Forum\Plugin\Kunena\Inbox\Extension\Inbox;
 use Kunena\Forum\Plugin\Kunena\Inbox\Helper\InboxHelper;
 use Kunena\Forum\Plugin\Kunena\Inbox\Helper\InboxToast;
 use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
 use ReflectionClass;
+use ReflectionMethod;
 use ReflectionProperty;
 
 /**
@@ -54,6 +56,7 @@ class InboxPollTest extends IntegrationTestCase implements DBTestInterface
         require_once $root . '/src/plugins/plg_kunena_inbox/src/Helper/InboxAttachments.php';
         require_once $root . '/src/plugins/plg_kunena_inbox/src/Helper/InboxHelper.php';
         require_once $root . '/src/plugins/plg_kunena_inbox/src/Helper/InboxToast.php';
+        require_once $root . '/src/plugins/plg_kunena_inbox/src/Extension/Inbox.php';
 
         $driver    = $this->getDBDriver();
         $container = new Container();
@@ -156,6 +159,23 @@ class InboxPollTest extends IntegrationTestCase implements DBTestInterface
         }
 
         return $user;
+    }
+
+    /**
+     * A name which two members have is nobody's, but not when the other account is blocked: the field suggested the member, and the answer was
+     * that he does not exist.
+     */
+    public function testABlockedAccountWithTheSameNameDoesNotHideTheMember(): void
+    {
+        foreach ([[70, 'Twin', 1], [71, 'Twin', 0], [72, 'Pair', 0], [73, 'Pair', 0]] as [$id, $name, $block]) {
+            $this->insertRow('#__users', ['id' => $id, 'name' => $name . $id, 'username' => $name, 'email' => "u$id@example.org", 'block' => $block, 'params' => '{}']);
+        }
+
+        $inbox = (new ReflectionClass(Inbox::class))->newInstanceWithoutConstructor();
+        $find  = new ReflectionMethod(Inbox::class, 'findByShownName');
+
+        $this->assertSame(71, $find->invoke($inbox, 'Twin'));
+        $this->assertSame(0, $find->invoke($inbox, 'Pair'));
     }
 
     public function testTheNewestEntryIsTheOneOfTheUserReadOrNotDeletedOrNot(): void

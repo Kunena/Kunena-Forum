@@ -269,6 +269,8 @@ class Inbox extends CMSPlugin implements SubscriberInterface, DatabaseAwareInter
         $query = $db->createQuery()
             ->select($db->quoteName('a.id'))
             ->from($db->quoteName('#__users', 'a'))
+            // As the suggestions: a blocked account with the same name made the name of the member nobody's.
+            ->where($db->quoteName('a.block') . ' = 0')
             ->where(KunenaUserName::getSearchCondition($name, 'a', true));
         $ids = (array) $db->setQuery($query, 0, 2)->loadColumn();
 

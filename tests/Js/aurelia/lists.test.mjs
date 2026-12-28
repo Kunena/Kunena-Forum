@@ -453,6 +453,26 @@ test('modlog: the filters, their reset and the pages change the list without a n
 	assert.equal(page.byId('kmodlog-results').style.opacity, '');
 });
 
+test('topiclist, modlog: another page of the list starts at its start, a filter does not move the page', async () => {
+	const lists = topicList([row(1, 10)], () => [row(5, 50)]);
+	const head = lists.find('[data-ktopics-pagination]');
+
+	lists.byId('reset').click();
+	await settle();
+	assert.equal(head.scrolled, undefined);
+	lists.byId('page2').click();
+	await settle();
+	assert.equal(head.scrolled, 1);
+	assert.equal(lists.document.activeElement, head);
+
+	const page = openPage(log('old'), { server: (request) => log(request.url) }).run(js('modlog'));
+
+	page.byId('next').click();
+	await settle();
+	assert.equal(page.byId('kmodlog-results').scrolled, 1);
+	assert.equal(page.document.activeElement, page.byId('kmodlog-results'));
+});
+
 test('modlog: an answer without a list opens its address', async () => {
 	const page = openPage(log('old'), { server: () => '<p>Please log in</p>' }).run(js('modlog'));
 

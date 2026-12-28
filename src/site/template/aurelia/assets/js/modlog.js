@@ -73,6 +73,8 @@
 				if (push) {
 					window.history.pushState({}, '', url);
 				}
+
+				return true;
 			} catch (e) {
 				// An older filter which fails does not matter: the newer one is on its way.
 				if (number === loadNumber) {
@@ -124,7 +126,14 @@
 
 			if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey && link.getAttribute('href').charAt(0) !== '#') {
 				event.preventDefault();
-				load(link.href, true);
+				// Another page is read from its start, the reader stayed at the end of the list.
+				load(link.href, true).then((shown) => {
+					if (shown) {
+						box.setAttribute('tabindex', '-1');
+						box.focus({preventScroll: true});
+						box.scrollIntoView({block: 'start'});
+					}
+				});
 			}
 		});
 

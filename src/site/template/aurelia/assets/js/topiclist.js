@@ -292,6 +292,8 @@
 					window.history.pushState({}, '', url);
 					shownAddress = addressOf(url);
 				}
+
+				return true;
 			} catch (e) {
 				// An older filter which fails does not matter: the newer one is on its way.
 				if (number === loadNumber) {
@@ -303,6 +305,15 @@
 					busy = false;
 				}
 			}
+		};
+
+		// Another page is read from its start: the reader stayed at the end of the list, and the focus was lost with the link.
+		const toStart = () => {
+			const head = document.querySelector('[data-ktopics-pagination]');
+
+			head.setAttribute('tabindex', '-1');
+			head.focus({preventScroll: true});
+			head.scrollIntoView({block: 'nearest'});
 		};
 
 		if (filterForm) {
@@ -365,7 +376,7 @@
 
 				if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey && link.getAttribute('href').charAt(0) !== '#') {
 					event.preventDefault();
-					load(link.href, true);
+					load(link.href, true).then((shown) => shown && toStart());
 				}
 			});
 

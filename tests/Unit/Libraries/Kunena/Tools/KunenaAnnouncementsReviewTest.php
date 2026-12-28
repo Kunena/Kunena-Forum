@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  */
 class KunenaAnnouncementsReviewTest extends UnitTestCase
 {
-    private const NOW = 1_800_000_000;
+    private const int NOW = 1_800_000_000;
 
     private static function row(int $id, int $published, int $created, string $up = '1000-01-01 00:00:00', string $down = '1000-01-01 00:00:00'): array
     {

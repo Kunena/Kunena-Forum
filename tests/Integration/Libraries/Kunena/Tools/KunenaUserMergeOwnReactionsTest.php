@@ -37,9 +37,9 @@ class KunenaUserMergeOwnReactionsTest extends IntegrationTestCase implements DBT
 {
     use DBTestTrait;
 
-    private const FROM = 101;
+    private const int FROM = 101;
 
-    private const INTO = 102;
+    private const int INTO = 102;
 
     private array $saved = [];
 

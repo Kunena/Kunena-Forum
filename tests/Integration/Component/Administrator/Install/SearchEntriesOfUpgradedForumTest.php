@@ -25,7 +25,7 @@ class SearchEntriesOfUpgradedForumTest extends IntegrationTestCase implements DB
 {
     use DBTestTrait;
 
-    private const KEY = 'index.php?option=com_kunena&view=topic&id=';
+    private const string KEY = 'index.php?option=com_kunena&view=topic&id=';
 
     protected function setUp(): void
     {

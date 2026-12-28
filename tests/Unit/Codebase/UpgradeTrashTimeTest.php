@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  */
 class UpgradeTrashTimeTest extends UnitTestCase
 {
-    private const QUERY = 'UPDATE `#__kunena_messages` SET `deleted_time` = UNIX_TIMESTAMP() WHERE `hold` IN (2, 3) AND `deleted_time` = 0';
+    private const string QUERY = 'UPDATE `#__kunena_messages` SET `deleted_time` = UNIX_TIMESTAMP() WHERE `hold` IN (2, 3) AND `deleted_time` = 0';
 
     public function testTheUpdateOfJoomlaStampsTheTrash(): void
     {

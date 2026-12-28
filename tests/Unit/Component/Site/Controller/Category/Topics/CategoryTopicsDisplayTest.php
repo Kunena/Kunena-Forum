@@ -22,13 +22,13 @@ use Kunena\Tests\Unit\UnitTestCase;
  */
 class CategoryTopicsDisplayTest extends UnitTestCase
 {
-    private const FORUM = ['option' => 'com_kunena', 'view' => 'home'];
+    private const array FORUM = ['option' => 'com_kunena', 'view' => 'home'];
 
-    private const CATEGORY = ['option' => 'com_kunena', 'view' => 'category', 'catid' => '5'];
+    private const array CATEGORY = ['option' => 'com_kunena', 'view' => 'category', 'catid' => '5'];
 
-    private const DESCRIPTION = 'We encourage new members to introduce themselves here. Get to know one another and share your interests.';
+    private const string DESCRIPTION = 'We encourage new members to introduce themselves here. Get to know one another and share your interests.';
 
-    private const GENERATED = 'Parent - Category - Board';
+    private const string GENERATED = 'Parent - Category - Board';
 
     protected function setUp(): void
     {

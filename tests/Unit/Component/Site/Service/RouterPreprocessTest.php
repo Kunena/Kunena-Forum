@@ -27,13 +27,13 @@ use ReflectionProperty;
  */
 class RouterPreprocessTest extends UnitTestCase
 {
-    private const HOME = 138;
+    private const int HOME = 138;
 
-    private const INDEX = 139;
+    private const int INDEX = 139;
 
-    private const RECENT = 140;
+    private const int RECENT = 140;
 
-    private const HOME_NL = 150;
+    private const int HOME_NL = 150;
 
     private Router $router;
 

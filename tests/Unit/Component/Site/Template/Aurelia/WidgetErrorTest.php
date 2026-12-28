@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 class WidgetErrorTest extends UnitTestCase
 {
-    private const LAYOUT = 'src/site/template/aurelia/layouts/widget/error/default.php';
+    private const string LAYOUT = 'src/site/template/aurelia/layouts/widget/error/default.php';
 
     /**
      * The html of the whole layout.

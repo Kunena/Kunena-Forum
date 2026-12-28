@@ -26,9 +26,9 @@ use Kunena\Tests\Unit\UnitTestCase;
  */
 class KunenaBBCodeUrlTargetTest extends UnitTestCase
 {
-    private const BBCODE = 'src/libraries/kunena/src/BBCode/KunenaBBCode.php';
+    private const string BBCODE = 'src/libraries/kunena/src/BBCode/KunenaBBCode.php';
 
-    private const LAYOUT = 'src/site/template/aurelia/layouts/bbcode/url/default.php';
+    private const string LAYOUT = 'src/site/template/aurelia/layouts/bbcode/url/default.php';
 
     protected function setUp(): void
     {

@@ -20,7 +20,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
  */
 class KunenaMessageHelperLatestOfSectionTest extends ControllerTestCase
 {
-    private const MODERATOR = 10;
+    private const int MODERATOR = 10;
 
     protected function controller(): string
     {

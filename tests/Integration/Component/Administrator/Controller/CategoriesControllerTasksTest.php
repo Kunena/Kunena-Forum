@@ -24,20 +24,20 @@ use Kunena\Tests\Integration\Component\TaskEnded;
  */
 class CategoriesControllerTasksTest extends ControllerTestCase
 {
-    private const ADMIN = 10;
+    private const int ADMIN = 10;
 
-    private const OTHER_ADMIN = 11;
+    private const int OTHER_ADMIN = 11;
 
-    private const CHILD = 5;
+    private const int CHILD = 5;
 
-    private const SECOND_SECTION = 6;
+    private const int SECOND_SECTION = 6;
 
-    private const UNDER_MINE = 7;
+    private const int UNDER_MINE = 7;
 
     /**
      * The tasks which set a column of the category: the column, the value before and the value after.
      */
-    private const TOGGLES = [
+    private const array TOGGLES = [
         'lock'           => ['locked', 0, 1],
         'unlock'         => ['locked', 1, 0],
         'review'         => ['review', 0, 1],

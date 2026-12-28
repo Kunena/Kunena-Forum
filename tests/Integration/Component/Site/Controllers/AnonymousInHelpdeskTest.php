@@ -24,7 +24,7 @@ use PHPUnit\Framework\Attributes\TestWith;
  */
 class AnonymousInHelpdeskTest extends ControllerTestCase
 {
-    private const AUTHOR = 42;
+    private const int AUTHOR = 42;
 
     protected array $settings = ['pubWrite' => 1, 'userEdit' => 1, 'userEditTime' => 0, 'floodProtection' => 0];
 

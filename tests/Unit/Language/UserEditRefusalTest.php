@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  */
 class UserEditRefusalTest extends UnitTestCase
 {
-    private const KEY = 'COM_KUNENA_VIEW_USER_EDIT_AUTH_FAILED';
+    private const string KEY = 'COM_KUNENA_VIEW_USER_EDIT_AUTH_FAILED';
 
     public function testTextIsInTheFileOfTheLibrary(): void
     {

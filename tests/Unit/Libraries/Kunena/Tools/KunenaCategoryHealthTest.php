@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  */
 class KunenaCategoryHealthTest extends UnitTestCase
 {
-    private const NOW = 1_800_000_000;
+    private const int NOW = 1_800_000_000;
 
     private static function row(int $id, int $parent, string $name, int $published, int $topics, int $last): array
     {

@@ -31,9 +31,9 @@ use ReflectionProperty;
  */
 class UserControllerBanMailTest extends ControllerTestCase
 {
-    private const ADMIN = 10;
+    private const int ADMIN = 10;
 
-    private const MEMBER = 20;
+    private const int MEMBER = 20;
 
     /**
      * The texts of the mails which were sent.

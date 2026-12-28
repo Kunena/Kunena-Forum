@@ -27,7 +27,7 @@ use RecursiveIteratorIterator;
 final class BootstrapScriptsTest extends UnitTestCase
 {
     /** The templates of Kunena: a template of somebody else can be in the folder of a development site. */
-    private const TEMPLATES = ['agora', 'aurelia', 'system'];
+    private const array TEMPLATES = ['agora', 'aurelia', 'system'];
 
     public function testNoLayoutCallsTheDropdownHelperWhichNeedsJquery(): void
     {

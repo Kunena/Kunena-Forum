@@ -38,7 +38,7 @@ use ReflectionProperty;
  */
 class WriteAccessCategoryTest extends LibraryTestCase
 {
-    private const LAYOUTS = 'src/site/template/aurelia/layouts/';
+    private const string LAYOUTS = 'src/site/template/aurelia/layouts/';
 
     protected array $settings = ['template' => 'agora', 'imageUpload' => 'registered', 'fileUpload' => '', 'userEdit' => 1, 'readOnly' => 0];
 

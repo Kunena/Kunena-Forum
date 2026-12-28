@@ -25,11 +25,11 @@ use ReflectionProperty;
  */
 class TopicControllerUnthankyouLogTest extends ControllerTestCase
 {
-    private const MODERATOR = 11;
+    private const int MODERATOR = 11;
 
-    private const AUTHOR = 42;
+    private const int AUTHOR = 42;
 
-    private const MEMBER = 43;
+    private const int MEMBER = 43;
 
     protected array $settings = ['logModeration' => 1, 'showThankYou' => 1];
 

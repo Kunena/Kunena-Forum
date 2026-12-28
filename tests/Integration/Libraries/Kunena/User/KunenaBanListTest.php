@@ -31,7 +31,7 @@ class KunenaBanListTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 
-    private const CACHES = ['_instances', '_instancesByUserid', '_instancesByIP', '_useridcache'];
+    private const array CACHES = ['_instances', '_instancesByUserid', '_instancesByIP', '_useridcache'];
 
     /**
      * The objects of Joomla which the test replaces, put back after the test.

@@ -22,13 +22,13 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 class FormSubmitButtonsTest extends UnitTestCase
 {
-    private const FORUM_JUMPS = [
+    private const array FORUM_JUMPS = [
         'src/site/src/Controller/Category/Index/CategoryIndexDisplay.php',
         'src/site/src/Controller/Topic/Listing/ListDisplay.php',
         'src/site/src/Controller/Topic/Item/TopicItemDisplay.php',
     ];
 
-    private const TIME_FILTERS = [
+    private const array TIME_FILTERS = [
         'src/site/src/Layout/Topic/TopicList.php',
         'src/site/src/Layout/Message/MessageList.php',
     ];

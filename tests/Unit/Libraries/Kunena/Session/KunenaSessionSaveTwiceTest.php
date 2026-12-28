@@ -34,7 +34,7 @@ use ReflectionProperty;
  */
 class KunenaSessionSaveTwiceTest extends UnitTestCase
 {
-    private const USER = 42;
+    private const int USER = 42;
 
     private mixed $categoryUsers = null;
 

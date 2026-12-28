@@ -49,12 +49,12 @@ use RuntimeException;
  */
 class KunenaBBCodeLinksTest extends UnitTestCase
 {
-    private const SITE = '198.51.100.1';
+    private const string SITE = '198.51.100.1';
 
     /**
      * No option which asks another site for something: the tests never look up a name or connect.
      */
-    private const CONFIG = [
+    private const array CONFIG = [
         'autoLink'            => 1,
         'trimLongUrls'        => 0,
         'smartLinking'        => 0,

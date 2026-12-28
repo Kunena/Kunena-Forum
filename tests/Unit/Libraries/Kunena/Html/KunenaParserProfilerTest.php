@@ -35,13 +35,13 @@ use ReflectionProperty;
  */
 class KunenaParserProfilerTest extends UnitTestCase
 {
-    private const HOST = 'https://forum.test';
+    private const string HOST = 'https://forum.test';
 
-    private const PLAIN = 'function Kunena\Forum\Libraries\Html\KunenaParser::plainBBCode()';
+    private const string PLAIN = 'function Kunena\Forum\Libraries\Html\KunenaParser::plainBBCode()';
 
-    private const STRIP = 'function Kunena\Forum\Libraries\Html\KunenaParser::stripBBCode()';
+    private const string STRIP = 'function Kunena\Forum\Libraries\Html\KunenaParser::stripBBCode()';
 
-    private const PREPARE = 'function Kunena\Forum\Libraries\Html\KunenaParser::prepareContent()';
+    private const string PREPARE = 'function Kunena\Forum\Libraries\Html\KunenaParser::prepareContent()';
 
     /**
      * The values of the static properties which the test replaces, to put back afterwards.

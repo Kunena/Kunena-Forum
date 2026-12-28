@@ -25,7 +25,7 @@ class KunenaCategoryIconTest extends UnitTestCase
     /**
      * A category which no forum has.
      */
-    private const CATEGORY = 999999999;
+    private const int CATEGORY = 999999999;
 
     protected function setUp(): void
     {

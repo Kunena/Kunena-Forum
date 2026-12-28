@@ -24,7 +24,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  */
 class KunenaBBCodeEmbedsHttpsTest extends UnitTestCase
 {
-    private const BBCODE = 'src/libraries/kunena/src/BBCode/KunenaBBCode.php';
+    private const string BBCODE = 'src/libraries/kunena/src/BBCode/KunenaBBCode.php';
 
     public function testThePlayerOfYoutubeIsAlwaysLoadedOverHttps(): void
     {

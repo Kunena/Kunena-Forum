@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  */
 class KunenaSchemaUpdateTest extends UnitTestCase
 {
-    private const FILES = ['x/6.0.0-BETA1-DEV.sql', 'x/7.1.0-BETA3-DEV.sql', 'x/8.0.0-DEV.sql', 'x/7.1.0-BETA1-DEV.sql'];
+    private const array FILES = ['x/6.0.0-BETA1-DEV.sql', 'x/7.1.0-BETA3-DEV.sql', 'x/8.0.0-DEV.sql', 'x/7.1.0-BETA1-DEV.sql'];
 
     public function testOnlyTheFilesFromTheVersionOfTheSite(): void
     {

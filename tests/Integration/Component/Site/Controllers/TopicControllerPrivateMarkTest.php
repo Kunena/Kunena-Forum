@@ -24,9 +24,9 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 class TopicControllerPrivateMarkTest extends ControllerTestCase
 {
-    private const AUTHOR = 42;
+    private const int AUTHOR = 42;
 
-    private const MARK = '[PRIVATE=421700000000]';
+    private const string MARK = '[PRIVATE=421700000000]';
 
     protected array $settings = ['pubWrite' => 1, 'userEdit' => 1, 'userEditTime' => 0, 'floodProtection' => 0, 'privateMessage' => 1, 'userDeleteMessage' => 2];
 

@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 class KunenaBBCodeEmoticonUrlTest extends UnitTestCase
 {
-    private const BBCODE = 'src/libraries/kunena/src/BBCode/KunenaBBCode.php';
+    private const string BBCODE = 'src/libraries/kunena/src/BBCode/KunenaBBCode.php';
 
     private string $root = '';
 

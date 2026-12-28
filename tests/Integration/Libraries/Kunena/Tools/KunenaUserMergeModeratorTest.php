@@ -27,9 +27,9 @@ use ReflectionProperty;
  */
 class KunenaUserMergeModeratorTest extends LibraryTestCase
 {
-    private const FROM = 101;
+    private const int FROM = 101;
 
-    private const INTO = 102;
+    private const int INTO = 102;
 
     public static function rows(): array
     {

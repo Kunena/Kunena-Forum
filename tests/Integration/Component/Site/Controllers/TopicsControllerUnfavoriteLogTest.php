@@ -23,9 +23,9 @@ use ReflectionProperty;
  */
 class TopicsControllerUnfavoriteLogTest extends ControllerTestCase
 {
-    private const AUTHOR = 42;
+    private const int AUTHOR = 42;
 
-    private const MEMBER = 43;
+    private const int MEMBER = 43;
 
     protected array $settings = ['logModeration' => 1, 'allowFavorites' => 1];
 

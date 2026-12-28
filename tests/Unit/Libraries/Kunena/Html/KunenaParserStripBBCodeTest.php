@@ -43,7 +43,7 @@ use stdClass;
  */
 class KunenaParserStripBBCodeTest extends UnitTestCase
 {
-    private const HOST = 'https://forum.test';
+    private const string HOST = 'https://forum.test';
 
     /**
      * The values of the properties which the test replaces, to put back afterwards (in the reverse order).

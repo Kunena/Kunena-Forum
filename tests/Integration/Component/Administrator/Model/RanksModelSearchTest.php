@@ -32,7 +32,7 @@ class RanksModelSearchTest extends IntegrationTestCase implements DBTestInterfac
 {
     use DBTestTrait;
 
-    private const TEXTS = [
+    private const array TEXTS = [
         'COM_KUNENA_SAMPLEDATA_RANK1'      => 'New Member',
         'COM_KUNENA_SAMPLEDATA_RANK2'      => 'Junior Member',
         'COM_KUNENA_SAMPLEDATA_RANK_ADMIN' => 'Администратор',

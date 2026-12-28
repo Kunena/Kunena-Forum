@@ -31,7 +31,7 @@ use ReflectionProperty;
  */
 class OptionsPageRedirectTest extends UnitTestCase
 {
-    private const PAGE = ['option' => 'com_config', 'view' => 'component', 'component' => 'com_kunena'];
+    private const array PAGE = ['option' => 'com_config', 'view' => 'component', 'component' => 'com_kunena'];
 
     private mixed $application;
 

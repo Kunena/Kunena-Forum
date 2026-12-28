@@ -40,11 +40,11 @@ class KunenaUserStaffAndBlockedTest extends IntegrationTestCase implements DBTes
 {
     use DBTestTrait;
 
-    private const MEMBER = 101;
+    private const int MEMBER = 101;
 
-    private const MODERATOR = 102;
+    private const int MODERATOR = 102;
 
-    private const OTHER = 103;
+    private const int OTHER = 103;
 
     private array $saved = [];
 

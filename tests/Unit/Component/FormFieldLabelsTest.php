@@ -27,7 +27,7 @@ class FormFieldLabelsTest extends UnitTestCase
      * The names of the fields which a user fills in: a name ends with its quote, or is the start of an array (translations[...]).
      * The checkbox of the icon is in a <label> with its text; the fields of Joomla have their own label.
      */
-    private const FIELDS = 'filecontent"|nourl"|name"|profileurl"|fa"|language"|icon"|icon_image"|class_sfx"|description"|headerdesc"'
+    private const string FIELDS = 'filecontent"|nourl"|name"|profileurl"|fa"|language"|icon"|icon_image"|class_sfx"|description"|headerdesc"'
         . '|topictemplate"|rankTitle"|rankMin"|rankGroup"|smileyCode"|params\[[a-zA-Z]+\]"|translations\[';
 
     public static function forms(): array

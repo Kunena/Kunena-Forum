@@ -42,20 +42,20 @@ use stdClass;
  */
 class KunenaMessageQueuedRecipientTest extends UnitTestCase
 {
-    private const CATEGORY = 5;
+    private const int CATEGORY = 5;
 
-    private const MEMBER = 801;
+    private const int MEMBER = 801;
 
     /**
      * An account of Joomla which never opened the forum: no row in #__kunena_users.
      */
-    private const NO_PROFILE = 802;
+    private const int NO_PROFILE = 802;
 
-    private const BLOCKED = 803;
+    private const int BLOCKED = 803;
 
-    private const DELETED = 804;
+    private const int DELETED = 804;
 
-    private const MODERATOR = 805;
+    private const int MODERATOR = 805;
 
     private array $statics = [];
 

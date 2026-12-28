@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  */
 class KunenaBanReviewTest extends UnitTestCase
 {
-    private const NOW = 1_800_000_000;
+    private const int NOW = 1_800_000_000;
 
     private static function ban(int $id, int $user, string $expiration, string $reason = 'spam'): array
     {

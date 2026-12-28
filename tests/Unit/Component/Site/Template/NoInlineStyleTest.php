@@ -27,11 +27,11 @@ use RecursiveIteratorIterator;
  */
 final class NoInlineStyleTest extends UnitTestCase
 {
-    private const MAIL    = 'An e-mail: the mail programs need the style at the element.';
-    private const MESSAGE = 'A part of a message, which is also in e-mails and in articles, without the style sheet of the forum.';
+    private const string MAIL    = 'An e-mail: the mail programs need the style at the element.';
+    private const string MESSAGE = 'A part of a message, which is also in e-mails and in articles, without the style sheet of the forum.';
 
     /** The files and folders of src/site/template with a style attribute, and the reason. */
-    private const ALLOWED = [
+    private const array ALLOWED = [
         'aurelia/layouts/email/'                        => self::MAIL,
         'system/layouts/email/'                         => self::MAIL,
         'aurelia/layouts/attachment/item/image.php'     => self::MESSAGE,

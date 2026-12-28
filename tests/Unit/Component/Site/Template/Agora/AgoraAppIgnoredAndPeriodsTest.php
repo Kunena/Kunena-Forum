@@ -25,9 +25,9 @@ use Kunena\Tests\Unit\UnitTestCase;
  */
 class AgoraAppIgnoredAndPeriodsTest extends UnitTestCase
 {
-    private const APP = 'src/site/template/agora/layoutsets/app/pages/category/list/default.php';
+    private const string APP = 'src/site/template/agora/layoutsets/app/pages/category/list/default.php';
 
-    private const CHAT = 'src/site/template/agora/layoutsets/chat/layouts/topic/item/default.php';
+    private const string CHAT = 'src/site/template/agora/layoutsets/chat/layouts/topic/item/default.php';
 
     public function testTheTopicsOfIgnoredUsersAreLeftOut(): void
     {

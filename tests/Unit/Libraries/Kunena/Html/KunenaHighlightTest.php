@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  */
 class KunenaHighlightTest extends UnitTestCase
 {
-    private const MARK = '<mark class="kunena-searchword">';
+    private const string MARK = '<mark class="kunena-searchword">';
 
     public function testAWordInTheText(): void
     {

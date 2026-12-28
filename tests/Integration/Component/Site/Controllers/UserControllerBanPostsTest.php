@@ -40,9 +40,9 @@ use RuntimeException;
  */
 class UserControllerBanPostsTest extends ControllerTestCase
 {
-    private const ADMIN = 10;
+    private const int ADMIN = 10;
 
-    private const SPAMMER = 20;
+    private const int SPAMMER = 20;
 
     protected function controller(): string
     {

@@ -27,7 +27,7 @@ use RecursiveIteratorIterator;
 final class NoInlineScriptTest extends UnitTestCase
 {
     /** The page of a fatal error, which has no scripts. */
-    private const ALLOWED = [
+    private const array ALLOWED = [
         'src/libraries/kunena/src/Error/KunenaError.php',
     ];
 

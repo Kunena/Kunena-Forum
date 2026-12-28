@@ -22,7 +22,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
  */
 class KunenaTopicGuestPostCountTest extends ControllerTestCase
 {
-    private const MEMBER = 20;
+    private const int MEMBER = 20;
 
     protected array $settings = ['pubWrite' => 1];
 

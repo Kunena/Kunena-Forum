@@ -189,7 +189,7 @@ class UserDeleteKarmaTest extends IntegrationTestCase implements DBTestInterface
     /**
      * The user of the test: a number no user of a site has (the plugin also removes the avatar files of the user).
      */
-    private const USER = 999001;
+    private const int USER = 999001;
 
     /**
      * The topics which he rated get the rating of the ratings which are left: the rating is stored with the topic, and kept his.

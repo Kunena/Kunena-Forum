@@ -22,9 +22,9 @@ use ReflectionProperty;
  */
 class TopicsControllerMovePostsTest extends ControllerTestCase
 {
-    private const MODERATOR = 11;
+    private const int MODERATOR = 11;
 
-    private const AUTHOR = 20;
+    private const int AUTHOR = 20;
 
     protected array $settings = ['logModeration' => 1];
 

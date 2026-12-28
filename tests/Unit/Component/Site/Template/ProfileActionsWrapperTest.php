@@ -23,7 +23,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 class ProfileActionsWrapperTest extends UnitTestCase
 {
     // Split, so that a grep for the old id over the repository does not find this test.
-    private const OLD_ID = 'mod-search-' . 'searchword';
+    private const string OLD_ID = 'mod-search-' . 'searchword';
 
     public function testAureliaWrapsTheProfileActionsInADiv(): void
     {

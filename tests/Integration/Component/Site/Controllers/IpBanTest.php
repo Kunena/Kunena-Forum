@@ -26,11 +26,11 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 class IpBanTest extends ControllerTestCase
 {
-    private const ADMIN = 10;
+    private const int ADMIN = 10;
 
-    private const MEMBER = 20;
+    private const int MEMBER = 20;
 
-    private const LIFETIME = '9999-12-31 23:59:59';
+    private const string LIFETIME = '9999-12-31 23:59:59';
 
     protected array $settings = ['pubWrite' => 1];
 

@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  */
 class GeoIpPluginPackageTest extends UnitTestCase
 {
-    private const FOLDER = 'src/plugins/plg_kunena_geoip';
+    private const string FOLDER = 'src/plugins/plg_kunena_geoip';
 
     public function testTheManifestIsAKunenaPlugin(): void
     {

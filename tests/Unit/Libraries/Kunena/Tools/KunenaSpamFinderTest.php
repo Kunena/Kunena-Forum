@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  */
 class KunenaSpamFinderTest extends UnitTestCase
 {
-    private const TIME = 1_800_000_000;
+    private const int TIME = 1_800_000_000;
 
     private static function row(array $values): array
     {

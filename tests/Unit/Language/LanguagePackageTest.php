@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 class LanguagePackageTest extends UnitTestCase
 {
-    private const MANIFESTS = 'src/admin/language/all/manifests/com_kunena_';
+    private const string MANIFESTS = 'src/admin/language/all/manifests/com_kunena_';
 
     #[DataProvider('languages')]
     public function testTheManifestNamesEveryFileOfTheLanguage(string $language): void

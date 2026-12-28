@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 class KunenaUserRankImageSizeTest extends UnitTestCase
 {
-    private const NAMES = ['rank0', 'rank1', 'rank2', 'rank3', 'rank4', 'rank5', 'rank6', 'rankadmin', 'rankmod', 'rankbanned', 'rankdisabled', 'rankspammer'];
+    private const array NAMES = ['rank0', 'rank1', 'rank2', 'rank3', 'rank4', 'rank5', 'rank6', 'rankadmin', 'rankmod', 'rankbanned', 'rankdisabled', 'rankspammer'];
 
     private array $temporary = [];
 

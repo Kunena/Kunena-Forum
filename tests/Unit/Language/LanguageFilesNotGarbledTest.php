@@ -28,7 +28,7 @@ class LanguageFilesNotGarbledTest extends UnitTestCase
      * The first byte of a letter of two bytes or of three bytes as a character of Windows-1252, then the bytes which follow it as
      * characters. The letters among those (š, ž, œ, ÿ...) count only after a first byte of three: "Úškrn" is a word.
      */
-    private const GARBLED = '/\x{FFFD}'
+    private const string GARBLED = '/\x{FFFD}'
         . '|[\x{C2}-\x{DF}][\x{80}-\x{BF}\x{2C6}\x{2DC}\x{2013}-\x{203A}\x{20AC}\x{2122}]'
         . '|[\x{E0}-\x{EF}](?:[\x{80}-\x{BF}\x{152}\x{153}\x{160}\x{161}\x{178}\x{17D}\x{17E}\x{192}\x{2C6}\x{2DC}\x{2013}-\x{203A}\x{20AC}\x{2122}]){2}/u';
 

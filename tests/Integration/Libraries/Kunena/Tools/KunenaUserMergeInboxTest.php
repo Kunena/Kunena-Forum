@@ -36,11 +36,11 @@ class KunenaUserMergeInboxTest extends IntegrationTestCase implements DBTestInte
 {
     use DBTestTrait;
 
-    private const FROM = 101;
+    private const int FROM = 101;
 
-    private const INTO = 102;
+    private const int INTO = 102;
 
-    private const TABLES = ['#__kunena_inbox', '#__kunena_inbox_attachments', '#__kunena_inbox_blocks'];
+    private const array TABLES = ['#__kunena_inbox', '#__kunena_inbox_attachments', '#__kunena_inbox_blocks'];
 
     private array $saved = [];
 

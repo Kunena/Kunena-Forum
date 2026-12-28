@@ -24,7 +24,7 @@ use RecursiveIteratorIterator;
  */
 class KunenaOrphanFilesTest extends UnitTestCase
 {
-    private const NOW = 1_800_000_000;
+    private const int NOW = 1_800_000_000;
 
     private string $root = '';
 

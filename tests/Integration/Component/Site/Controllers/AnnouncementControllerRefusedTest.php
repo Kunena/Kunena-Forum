@@ -27,7 +27,7 @@ use ReflectionClass;
  */
 class AnnouncementControllerRefusedTest extends ControllerTestCase
 {
-    private const ADMIN = 10;
+    private const int ADMIN = 10;
 
     protected array $settings = ['showAnnouncement' => 1, 'logModeration' => 0, 'sefRedirect' => 0];
 

@@ -48,7 +48,7 @@ class ToolsControllerSyncUsersTest extends IntegrationTestCase implements DBTest
 {
     use DBTestTrait;
 
-    private const LIFETIME = '9999-12-31 23:59:59';
+    private const string LIFETIME = '9999-12-31 23:59:59';
 
     private array $saved = [];
 

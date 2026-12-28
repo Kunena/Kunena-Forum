@@ -38,14 +38,14 @@ use ReflectionProperty;
  */
 class KunenaBBCodeUrlWithoutDefinitionTest extends UnitTestCase
 {
-    private const BBCODE = 'src/libraries/kunena/src/BBCode/KunenaBBCode.php';
+    private const string BBCODE = 'src/libraries/kunena/src/BBCode/KunenaBBCode.php';
 
-    private const LAYOUTS = 'src/site/template/aurelia/layouts/bbcode/url';
+    private const string LAYOUTS = 'src/site/template/aurelia/layouts/bbcode/url';
 
     /**
      * The configuration of the parser: auto-linking on with the shortening of long addresses, smart linking off.
      */
-    private const CONFIG = [
+    private const array CONFIG = [
         'autoLink'            => 1,
         'trimLongUrls'        => 1,
         'trimLongUrlsFront'   => 10,

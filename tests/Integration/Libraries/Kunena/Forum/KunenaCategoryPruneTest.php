@@ -25,9 +25,9 @@ class KunenaCategoryPruneTest extends IntegrationTestCase implements DBTestInter
 {
     use DBTestTrait;
 
-    private const NOW = 1800000000;
+    private const int NOW = 1800000000;
 
-    private const DAY = 86400;
+    private const int DAY = 86400;
 
     private function topic(int $id, int $category, int $age, int $hold = 0): void
     {

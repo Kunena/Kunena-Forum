@@ -24,7 +24,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 class KunenaMediaEmbedYoutubeTest extends UnitTestCase
 {
-    private const ID = 'dQw4w9WgXcQ';
+    private const string ID = 'dQw4w9WgXcQ';
 
     public static function addresses(): array
     {

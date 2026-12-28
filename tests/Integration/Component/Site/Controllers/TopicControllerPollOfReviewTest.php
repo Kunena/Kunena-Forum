@@ -26,7 +26,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
  */
 class TopicControllerPollOfReviewTest extends ControllerTestCase
 {
-    private const AUTHOR = 42;
+    private const int AUTHOR = 42;
 
     protected array $settings = ['pubWrite' => 1, 'userEdit' => 1, 'userEditTime' => 0, 'floodProtection' => 0, 'pollEnabled' => 1];
 

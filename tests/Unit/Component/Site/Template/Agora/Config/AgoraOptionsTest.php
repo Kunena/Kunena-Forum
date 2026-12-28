@@ -25,9 +25,9 @@ use SimpleXMLElement;
  */
 class AgoraOptionsTest extends UnitTestCase
 {
-    private const AGORA = 'src/site/template/agora';
+    private const string AGORA = 'src/site/template/agora';
 
-    private const AURELIA = 'src/site/template/aurelia';
+    private const string AURELIA = 'src/site/template/aurelia';
 
     /**
      * The fields of a config.xml, by name.

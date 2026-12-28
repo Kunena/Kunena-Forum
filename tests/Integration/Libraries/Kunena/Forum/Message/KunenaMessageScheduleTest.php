@@ -54,20 +54,20 @@ class KunenaMessageScheduleTest extends IntegrationTestCase implements DBTestInt
 {
     use DBTestTrait;
 
-    private const CATEGORY = 2;
+    private const int CATEGORY = 2;
 
-    private const TOPIC = 1;
+    private const int TOPIC = 1;
 
-    private const AUTHOR = 42;
+    private const int AUTHOR = 42;
 
-    private const FIRST = 10;
+    private const int FIRST = 10;
 
-    private const REPLY = 11;
+    private const int REPLY = 11;
 
     /**
      * The time of the run of the task (in the past of the real clock: a message is not saved with a time in the future).
      */
-    private const NOW = 1_700_000_000;
+    private const int NOW = 1_700_000_000;
 
     /**
      * The objects of Joomla and of Kunena which the test replaces, put back after the test.

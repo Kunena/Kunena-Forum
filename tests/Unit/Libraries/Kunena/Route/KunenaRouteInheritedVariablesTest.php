@@ -23,9 +23,9 @@ use PHPUnit\Framework\Attributes\DataProvider;
 #[CoversClass(KunenaRoute::class)]
 class KunenaRouteInheritedVariablesTest extends UnitTestCase
 {
-    private const INDEX = ['option' => 'com_kunena', 'view' => 'category', 'layout' => 'list'];
+    private const array INDEX = ['option' => 'com_kunena', 'view' => 'category', 'layout' => 'list'];
 
-    private const MINE = ['option' => 'com_kunena', 'view' => 'topics', 'layout' => 'user', 'mode' => 'default'];
+    private const array MINE = ['option' => 'com_kunena', 'view' => 'topics', 'layout' => 'user', 'mode' => 'default'];
 
     protected function setUp(): void
     {

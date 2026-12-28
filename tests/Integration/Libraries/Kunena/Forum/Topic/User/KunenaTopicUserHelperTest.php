@@ -25,9 +25,9 @@ class KunenaTopicUserHelperTest extends IntegrationTestCase implements DBTestInt
 {
     use DBTestTrait;
 
-    private const USER_A = 10;
+    private const int USER_A = 10;
 
-    private const USER_B = 20;
+    private const int USER_B = 20;
 
     /**
      * The tables of Kunena, and the users of Joomla (the recount counts only them).

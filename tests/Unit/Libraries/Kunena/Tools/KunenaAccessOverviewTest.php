@@ -21,9 +21,9 @@ use Kunena\Tests\Unit\UnitTestCase;
  */
 class KunenaAccessOverviewTest extends UnitTestCase
 {
-    private const LEVELS = [1 => [1], 2 => [2, 6], 9 => []];
+    private const array LEVELS = [1 => [1], 2 => [2, 6], 9 => []];
 
-    private const TREE = [1 => 0, 2 => 1, 6 => 2, 8 => 6];
+    private const array TREE = [1 => 0, 2 => 1, 6 => 2, 8 => 6];
 
     public function testTheGroupsOfAnAccessLevel(): void
     {

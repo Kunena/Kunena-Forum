@@ -38,7 +38,7 @@ class KunenaSchemaTest extends IntegrationTestCase implements DBTestInterface
      * - kunena_configuration: the table of the configuration of a forum before Kunena 7.0. The upgrade of such a forum reads it
      *   (script.php, the step of 5.2.15) and the uninstall drops it; no installation makes it any more.
      */
-    private const KNOWN_NOT_IN_SCHEMA = ['kunena_keywords', 'kunena_configuration'];
+    private const array KNOWN_NOT_IN_SCHEMA = ['kunena_keywords', 'kunena_configuration'];
 
     /**
      * The schema has the tables and the columns of a new installation (sql/install/mysql/create_tables.utf8.sql). It was behind:

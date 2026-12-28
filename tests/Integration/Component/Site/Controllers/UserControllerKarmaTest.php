@@ -23,9 +23,9 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
  */
 class UserControllerKarmaTest extends ControllerTestCase
 {
-    private const ADMIN = 10;
+    private const int ADMIN = 10;
 
-    private const MEMBER = 20;
+    private const int MEMBER = 20;
 
     protected array $settings = ['showKarma' => 1, 'activity' => 0];
 

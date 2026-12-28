@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  */
 class DisplayTest extends UnitTestCase
 {
-    private const FILE = 'src/libraries/kunena/src/Controller/Application/Display.php';
+    private const string FILE = 'src/libraries/kunena/src/Controller/Application/Display.php';
 
     /**
      * The code of one branch of execute(): from its condition to the next branch.

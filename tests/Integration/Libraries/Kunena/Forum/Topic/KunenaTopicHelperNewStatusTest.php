@@ -45,9 +45,9 @@ class KunenaTopicHelperNewStatusTest extends IntegrationTestCase implements DBTe
 {
     use DBTestTrait;
 
-    private const USER = 42;
+    private const int USER = 42;
 
-    private const OTHER_USER = 43;
+    private const int OTHER_USER = 43;
 
     private mixed $container = null;
 

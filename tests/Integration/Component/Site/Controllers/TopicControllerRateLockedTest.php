@@ -21,7 +21,7 @@ use RuntimeException;
  */
 class TopicControllerRateLockedTest extends ControllerTestCase
 {
-    private const MEMBER = 20;
+    private const int MEMBER = 20;
 
     protected array $settings = ['ratingEnabled' => 1];
 

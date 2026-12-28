@@ -31,48 +31,48 @@ require_once __DIR__ . '/endOfRequest.php';
  */
 class TopicAttachmentsTraitTest extends ControllerTestCase
 {
-    private const FOLDER = 'media/kunena/attachments/no-folder-of-the-tests';
+    private const string FOLDER = 'media/kunena/attachments/no-folder-of-the-tests';
 
-    private const AUTHOR = 20;
+    private const int AUTHOR = 20;
 
-    private const MEMBER = 21;
+    private const int MEMBER = 21;
 
     /**
      * Moderates CATEGORY.
      */
-    private const MODERATOR = 11;
+    private const int MODERATOR = 11;
 
     /**
      * Moderates OTHER_CATEGORY only.
      */
-    private const OTHER_MODERATOR = 12;
+    private const int OTHER_MODERATOR = 12;
 
     /**
      * A banned user with an own upload.
      */
-    private const BANNED = 22;
+    private const int BANNED = 22;
 
     /**
      * Two files of the post of the author, one of the member's post in the same topic.
      */
-    private const IN_POST = 1;
+    private const int IN_POST = 1;
 
-    private const IN_POST_TOO = 2;
+    private const int IN_POST_TOO = 2;
 
-    private const OF_MEMBER = 3;
+    private const int OF_MEMBER = 3;
 
     /**
      * Uploads which wait for a message: two of the author, one of the member, of the banned user and of a guest.
      */
-    private const PENDING = 4;
+    private const int PENDING = 4;
 
-    private const PENDING_TOO = 5;
+    private const int PENDING_TOO = 5;
 
-    private const PENDING_OF_MEMBER = 6;
+    private const int PENDING_OF_MEMBER = 6;
 
-    private const PENDING_OF_BANNED = 7;
+    private const int PENDING_OF_BANNED = 7;
 
-    private const PENDING_OF_GUEST = 8;
+    private const int PENDING_OF_GUEST = 8;
 
     private string $controllerClass = TopicController::class;
 

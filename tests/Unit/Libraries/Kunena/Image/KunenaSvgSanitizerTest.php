@@ -25,7 +25,7 @@ use ReflectionClass;
  */
 class KunenaSvgSanitizerTest extends UnitTestCase
 {
-    private const SVG_OPEN = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100" height="100">';
+    private const string SVG_OPEN = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100" height="100">';
 
     protected function setUp(): void
     {

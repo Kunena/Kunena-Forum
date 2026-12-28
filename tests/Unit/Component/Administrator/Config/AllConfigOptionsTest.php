@@ -29,7 +29,7 @@ class AllConfigOptionsTest extends UnitTestCase
     /**
      * Types of fields which the configuration may use: the standard ones of Joomla and the fields of Kunena.
      */
-    private const TYPES = [
+    private const array TYPES = [
         'hidden', 'text', 'radio', 'textarea', 'number', 'list', 'postDateFormat', 'categoryList', 'sql',
         'protectAttachments', 'fileSize', 'ebayLanguage', 'rules', 'lockReasons',
     ];
@@ -37,12 +37,12 @@ class AllConfigOptionsTest extends UnitTestCase
     /**
      * Options whose label is a text and not a language key (the label of a list of templates and of a list of pages).
      */
-    private const LITERAL_LABELS = ['template', 'defaultPage'];
+    private const array LITERAL_LABELS = ['template', 'defaultPage'];
 
     /**
      * Options whose label is a language key of Joomla.
      */
-    private const JOOMLA_LABELS = ['rules'];
+    private const array JOOMLA_LABELS = ['rules'];
 
     private static ?SimpleXMLElement $xml = null;
 
@@ -375,7 +375,7 @@ class AllConfigOptionsTest extends UnitTestCase
      * Options which the form has and no code reads yet (the ids of two menu items, kept for the menu of the forum).
      * A new option which nothing reads fails the test below; an option which gets its code is taken out of this list.
      */
-    private const NOT_READ_YET = ['homeId', 'mainMenuId'];
+    private const array NOT_READ_YET = ['homeId', 'mainMenuId'];
 
     /** @var string|null */
     private static ?string $code = null;

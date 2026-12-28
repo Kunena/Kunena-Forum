@@ -61,19 +61,19 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
 {
     use DBTestTrait;
 
-    private const CATEGORY = 2;
+    private const int CATEGORY = 2;
 
-    private const TOPIC = 1;
+    private const int TOPIC = 1;
 
-    private const AUTHOR = 42;
+    private const int AUTHOR = 42;
 
-    private const MENTIONED = 43;
+    private const int MENTIONED = 43;
 
-    private const FIRST = 10;
+    private const int FIRST = 10;
 
-    private const REPLY = 11;
+    private const int REPLY = 11;
 
-    private const NOW = 1_700_000_000;
+    private const int NOW = 1_700_000_000;
 
     private array $saved = [];
 

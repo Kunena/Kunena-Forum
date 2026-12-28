@@ -23,9 +23,9 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
  */
 class TopicControllerOldSubjectAddressTest extends ControllerTestCase
 {
-    private const AUTHOR = 42;
+    private const int AUTHOR = 42;
 
-    private const TITLE = 'www.example.com is down';
+    private const string TITLE = 'www.example.com is down';
 
     protected array $settings = ['pubWrite' => 1, 'urlSubjectTopic' => 1, 'allowChangeSubject' => 1, 'userEdit' => 1];
 

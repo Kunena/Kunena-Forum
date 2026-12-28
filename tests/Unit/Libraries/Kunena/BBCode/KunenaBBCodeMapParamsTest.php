@@ -25,7 +25,7 @@ use ReflectionClass;
  */
 class KunenaBBCodeMapParamsTest extends UnitTestCase
 {
-    private const BBCODE = 'src/libraries/kunena/src/BBCode/KunenaBBCode.php';
+    private const string BBCODE = 'src/libraries/kunena/src/BBCode/KunenaBBCode.php';
 
     protected function setUp(): void
     {

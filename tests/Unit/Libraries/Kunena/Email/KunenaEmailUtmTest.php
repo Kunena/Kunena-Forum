@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 class KunenaEmailUtmTest extends UnitTestCase
 {
-    private const UTM = 'utm_source=kunena&utm_medium=email';
+    private const string UTM = 'utm_source=kunena&utm_medium=email';
 
     public static function addresses(): array
     {

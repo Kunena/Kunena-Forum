@@ -25,7 +25,7 @@ class KunenaSearchUserFilterTest extends IntegrationTestCase implements DBTestIn
 {
     use DBTestTrait;
 
-    private const NICKNAME_FIELD = 9;
+    private const int NICKNAME_FIELD = 9;
 
     /**
      * @return  string[]

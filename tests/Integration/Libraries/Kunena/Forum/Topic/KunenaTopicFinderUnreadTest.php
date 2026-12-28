@@ -28,14 +28,14 @@ class KunenaTopicFinderUnreadTest extends IntegrationTestCase implements DBTestI
 {
     use DBTestTrait;
 
-    private const USER = 42;
+    private const int USER = 42;
 
-    private const OTHER_USER = 43;
+    private const int OTHER_USER = 43;
 
     /**
      * The "mark all read" time of the session.
      */
-    private const ALL_READ = 1000;
+    private const int ALL_READ = 1000;
 
     private int $messageId = 0;
 

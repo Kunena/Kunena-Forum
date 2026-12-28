@@ -25,9 +25,9 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 class KunenaBBCodeSubscriptionContextTest extends UnitTestCase
 {
-    private const BBCODE = 'src/libraries/kunena/src/BBCode/KunenaBBCode.php';
+    private const string BBCODE = 'src/libraries/kunena/src/BBCode/KunenaBBCode.php';
 
-    private const LAYOUTS = [
+    private const array LAYOUTS = [
         'src/site/template/aurelia/layouts/email/subscription/default.php',
         'src/site/template/aurelia/layouts/email/subscription/moderator.php',
         'src/site/template/system/layouts/email/subscription/default.php',

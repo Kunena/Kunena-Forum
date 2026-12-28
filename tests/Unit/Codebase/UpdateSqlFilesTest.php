@@ -21,14 +21,14 @@ use Kunena\Tests\Unit\UnitTestCase;
  */
 class UpdateSqlFilesTest extends UnitTestCase
 {
-    private const UPGRADE = 'src/admin/install/kunena.install.upgrade.xml';
+    private const string UPGRADE = 'src/admin/install/kunena.install.upgrade.xml';
 
-    private const UPDATES = 'src/admin/sql/updates/mysql/';
+    private const string UPDATES = 'src/admin/sql/updates/mysql/';
 
     /**
      * The version after which the update file of Kunena 8.0 was named first.
      */
-    private const OLD_VERSION = '7.2.0';
+    private const string OLD_VERSION = '7.2.0';
 
     public function testTheNewestVersionOfTheUpgradeHasAnUpdateFile(): void
     {

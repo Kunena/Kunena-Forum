@@ -23,7 +23,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  */
 class KunenaAttachmentShownNameTest extends UnitTestCase
 {
-    private const RANDOM = '3f9c0a1b2c3d4e5f60718293a4b5c6e1';
+    private const string RANDOM = '3f9c0a1b2c3d4e5f60718293a4b5c6e1';
 
     public function testARandomNameOnTheDiskShowsTheNameOfTheUpload(): void
     {

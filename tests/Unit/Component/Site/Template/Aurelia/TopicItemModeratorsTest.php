@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  */
 class TopicItemModeratorsTest extends UnitTestCase
 {
-    private const LAYOUT = 'src/site/template/aurelia/layouts/topic/item/default.php';
+    private const string LAYOUT = 'src/site/template/aurelia/layouts/topic/item/default.php';
 
     public function testTheOptionIsInTheConfiguration(): void
     {

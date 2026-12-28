@@ -23,7 +23,7 @@ use Kunena\Tests\Integration\LibraryTestCase;
  */
 class KunenaDraftMovedReplyTest extends LibraryTestCase
 {
-    private const USER = 10;
+    private const int USER = 10;
 
     protected function setUp(): void
     {

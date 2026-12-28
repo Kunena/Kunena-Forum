@@ -36,7 +36,7 @@ class KunenaUserCleanupTopicsTest extends IntegrationTestCase implements DBTestI
 {
     use DBTestTrait;
 
-    private const USER = 101;
+    private const int USER = 101;
 
     private array $userColumns = [];
 

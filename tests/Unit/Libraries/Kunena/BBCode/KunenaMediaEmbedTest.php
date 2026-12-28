@@ -119,7 +119,7 @@ class KunenaMediaEmbedTest extends UnitTestCase
         $this->assertNull(KunenaMediaEmbed::deezer('open.spotify.com', '/track/4cOdK2wGLETKBW3PvgPWqT'));
     }
 
-    private const DID = 'did:plc:z72i7hdynmk6r22z27h6tvur';
+    private const string DID = 'did:plc:z72i7hdynmk6r22z27h6tvur';
 
     /**
      * The handles which the resolver of the test was asked for.

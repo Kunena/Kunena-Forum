@@ -42,9 +42,9 @@ class KunenaMailTemplateTest extends IntegrationTestCase implements DBTestInterf
 {
     use DBTestTrait;
 
-    private const HTML = ['subject' => 'A & B', 'message' => '<b>Hello</b>'];
+    private const array HTML = ['subject' => 'A & B', 'message' => '<b>Hello</b>'];
 
-    private const PLAIN = ['subject' => 'A & B', 'message' => "Hello <img src=x onerror=alert(1)>\nSecond line"];
+    private const array PLAIN = ['subject' => 'A & B', 'message' => "Hello <img src=x onerror=alert(1)>\nSecond line"];
 
     private array $saved = [];
 

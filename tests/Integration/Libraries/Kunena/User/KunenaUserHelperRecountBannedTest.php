@@ -36,13 +36,13 @@ class KunenaUserHelperRecountBannedTest extends IntegrationTestCase implements D
 {
     use DBTestTrait;
 
-    private const BANNED_USER = 101;
+    private const int BANNED_USER = 101;
 
-    private const OTHER_USER = 102;
+    private const int OTHER_USER = 102;
 
-    private const OTHER_BANNED = '2001-02-03 04:05:06';
+    private const string OTHER_BANNED = '2001-02-03 04:05:06';
 
-    private const FOREVER_USER = 103;
+    private const int FOREVER_USER = 103;
 
     /**
      * The objects of Joomla which the test replaces, put back after the test.

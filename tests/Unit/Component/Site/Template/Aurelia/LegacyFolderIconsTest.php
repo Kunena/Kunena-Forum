@@ -22,17 +22,17 @@ use Kunena\Tests\Unit\UnitTestCase;
  */
 class LegacyFolderIconsTest extends UnitTestCase
 {
-    private const ICONS = 'src/site/template/aurelia/assets/scss/icons.scss';
+    private const string ICONS = 'src/site/template/aurelia/assets/scss/icons.scss';
 
     /**
      * The folders of the compiled CSS of the templates which import icons.scss.
      */
-    private const CSS_FOLDERS = ['src/media/kunena/cache/aurelia/css', 'src/media/kunena/cache/agora/css'];
+    private const array CSS_FOLDERS = ['src/media/kunena/cache/aurelia/css', 'src/media/kunena/cache/agora/css'];
 
     /**
      * Class => image which it shows.
      */
-    private const IMAGES = [
+    private const array IMAGES = [
         '.kicon-folder'          => 'folder_nonew.png',
         '.kicon-folder.knewchar' => 'folder.png',
         '.kicon-folder-sm'       => 'folder_nonew_sm.png',

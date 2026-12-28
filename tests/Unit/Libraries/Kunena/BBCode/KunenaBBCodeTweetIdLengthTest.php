@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 class KunenaBBCodeTweetIdLengthTest extends UnitTestCase
 {
-    private const FILES = [
+    private const array FILES = [
         'tag'  => ['src/libraries/kunena/src/BBCode/KunenaBBCode.php', '$tweetid'],
         'task' => ['src/site/src/Controllers/MiscController.php', '$id'],
     ];

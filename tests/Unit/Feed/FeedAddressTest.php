@@ -22,7 +22,7 @@ use PHPUnit\Framework\TestCase;
  */
 class FeedAddressTest extends TestCase
 {
-    private const SRC = __DIR__ . '/../../../src/';
+    private const string SRC = __DIR__ . '/../../../src/';
 
     private function source(string $file): string
     {

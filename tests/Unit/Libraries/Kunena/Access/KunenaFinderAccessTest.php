@@ -26,7 +26,7 @@ class KunenaFinderAccessTest extends UnitTestCase
     /**
      * The default view levels of Joomla: id => groups.
      */
-    private const LEVELS = [
+    private const array LEVELS = [
         1 => [1],
         2 => [6, 2, 8],
         3 => [6, 3, 8],
@@ -54,12 +54,12 @@ class KunenaFinderAccessTest extends UnitTestCase
     /**
      * The user groups of a new Joomla site: id => parent. Super Users (8) are the administrators of the site.
      */
-    private const PARENTS = [1 => 0, 9 => 1, 2 => 1, 3 => 2, 4 => 3, 5 => 4, 6 => 2, 7 => 6, 8 => 1];
+    private const array PARENTS = [1 => 0, 9 => 1, 2 => 1, 3 => 2, 4 => 3, 5 => 4, 6 => 2, 7 => 6, 8 => 1];
 
     /**
      * The view levels of a new Joomla site: Public, Registered, Special, Guest and Super Users.
      */
-    private const JOOMLA_LEVELS = [1 => [1], 2 => [6, 2, 8], 3 => [6, 3, 8], 5 => [9], 6 => [8]];
+    private const array JOOMLA_LEVELS = [1 => [1], 2 => [6, 2, 8], 3 => [6, 3, 8], 5 => [9], 6 => [8]];
 
     private static function group(int $group, bool $recurse = true, int $admin = 0, bool $adminRecurse = true): int
     {

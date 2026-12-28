@@ -31,13 +31,13 @@ use ReflectionClass;
  */
 class UserControllerSaveAccountTest extends ControllerTestCase
 {
-    private const ADMIN = 10;
+    private const int ADMIN = 10;
 
-    private const MODERATOR = 11;
+    private const int MODERATOR = 11;
 
-    private const MEMBER = 20;
+    private const int MEMBER = 20;
 
-    private const OTHER = 21;
+    private const int OTHER = 21;
 
     protected function controller(): string
     {

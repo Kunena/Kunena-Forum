@@ -25,7 +25,7 @@ use Kunena\Tests\Unit\Support\Files;
  */
 class TopicControllerRefusedQuickReplyTest extends ControllerTestCase
 {
-    private const AUTHOR = 42;
+    private const int AUTHOR = 42;
 
     protected array $settings = ['pubWrite' => 1, 'quickReply' => 1, 'floodProtection' => 1000];
 

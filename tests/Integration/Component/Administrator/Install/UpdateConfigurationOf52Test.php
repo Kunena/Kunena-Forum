@@ -31,7 +31,7 @@ class UpdateConfigurationOf52Test extends IntegrationTestCase implements DBTestI
     use DBTestTrait;
 
     /** The settings of Kunena 5.2.14, in the order of its KunenaConfig: the order in which they were stored. */
-    private const SETTINGS = '
+    private const string SETTINGS = '
         board_title email board_offline offline_message enablerss threads_per_page messages_per_page messages_per_page_search
         showhistory historylimit shownew disemoticons template showannouncement avataroncat catimagepath showchildcaticon
         rtewidth rteheight enableforumjump reportmsg username askemail showemail showuserstats showkarma useredit useredittime
@@ -65,7 +65,7 @@ class UpdateConfigurationOf52Test extends IntegrationTestCase implements DBTestI
     ';
 
     /** The settings whose new name is another word, not only another way to write the old one. */
-    private const RENAMED = [
+    private const array RENAMED = [
         'disemoticons'            => 'disableEmoticons',
         'avataroncat'             => 'avatarOnCategory',
         'mailmod'                 => 'mailModerators',
@@ -77,7 +77,7 @@ class UpdateConfigurationOf52Test extends IntegrationTestCase implements DBTestI
     ];
 
     /** Names with an underscore after this step: script.php (or a later step) converts them. */
-    private const LATER = [
+    private const array LATER = [
         'legacy_urls', 'email_sender_name', 'display_filename_attachment', 'new_users_prevent_post_url_images', 'minimal_user_posts_add_url_image',
     ];
 

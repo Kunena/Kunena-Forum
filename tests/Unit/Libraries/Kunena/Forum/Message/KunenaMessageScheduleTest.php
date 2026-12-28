@@ -25,7 +25,7 @@ class KunenaMessageScheduleTest extends UnitTestCase
     /**
      * 2026-06-01 12:00:00 UTC.
      */
-    private const NOW = 1780315200;
+    private const int NOW = 1780315200;
 
     public static function values(): array
     {

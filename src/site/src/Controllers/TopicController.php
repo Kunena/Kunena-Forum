@@ -476,7 +476,7 @@ class TopicController extends KunenaController
 
         // Set topic icon if permitted
         if ($this->config->topicIcons && isset($fields['icon_id']) && $topic->isAuthorised('edit', null, false)) {
-            $topic->icon_id = $fields['icon_id'];
+            $topic->setIcon((int) $fields['icon_id']);
         }
 
         // Check for guest user if the IP, username or email are blacklisted
@@ -1111,7 +1111,7 @@ class TopicController extends KunenaController
         }
 
         if ($this->config->topicIcons && isset($fields['icon_id']) && $topic->isAuthorised('edit', null)) {
-            $topic->icon_id = $fields['icon_id'];
+            $topic->setIcon((int) $fields['icon_id']);
         }
 
         // The edit sets the subject of the topic only when the subject of the message was changed, also for the first post: a reply

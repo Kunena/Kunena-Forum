@@ -1188,6 +1188,25 @@ class KunenaTopic extends KunenaDatabaseObject
     }
 
     /**
+     * Give the topic an icon. A topic which is not solved any more has no accepted answer, as with "Mark as not solved": the box "Accepted answer"
+     * stayed on a topic which got another icon in the list, in its form or as it was moved.
+     *
+     * @param   int  $iconId  The icon.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    public function setIcon(int $iconId): void
+    {
+        if ((int) $this->icon_id === self::ICON_SOLVED && $iconId !== self::ICON_SOLVED) {
+            $this->answer_id = 0;
+        }
+
+        $this->icon_id = $iconId;
+    }
+
+    /**
      * @param   string  $category_icon  icon
      *
      * @return  string
@@ -2167,7 +2186,7 @@ class KunenaTopic extends KunenaDatabaseObject
 
             // Did user want to change the topic icon?
             if ($topic_iconid !== null) {
-                $target->icon_id = $topic_iconid;
+                $target->setIcon((int) $topic_iconid);
             }
 
             // Did user want to change category?

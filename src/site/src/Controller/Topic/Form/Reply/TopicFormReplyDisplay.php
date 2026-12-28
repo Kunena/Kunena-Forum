@@ -28,6 +28,7 @@ use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Draft\KunenaDraftHelper;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageQuotes;
+use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicAnswer;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\KunenaPrivate\KunenaPrivateMessage;
 use Kunena\Forum\Libraries\Seo\KunenaSocialMeta;
@@ -237,7 +238,7 @@ class TopicFormReplyDisplay extends KunenaControllerDisplay
         // it the list was looked for in a folder which does not exist, and it was empty (the field was not shown).
         if ($this->config->topicIcons && $this->topic->isAuthorised('edit')) {
             $this->ktemplate->setCategoryIconset($this->topic->getCategory()->iconset ?: 'default');
-            $this->topicIcons = $this->ktemplate->getTopicIcons(false, $saved ? $saved['icon_id'] : $this->topic->icon_id);
+            $this->topicIcons = $this->ktemplate->getTopicIcons(false, KunenaTopicAnswer::iconOfForm($this->topic, $saved));
         }
 
         list($this->topic, $this->message) = $parent->newReply($saved ? $saved : ['quote' => $quote], $parent->userid);

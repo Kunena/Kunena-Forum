@@ -479,7 +479,7 @@ class TopicsController extends KunenaController
                     continue;
                 }
 
-                $topic->icon_id = $iconId;
+                $topic->setIcon($iconId);
                 $topic->saveChange();
                 $count++;
 

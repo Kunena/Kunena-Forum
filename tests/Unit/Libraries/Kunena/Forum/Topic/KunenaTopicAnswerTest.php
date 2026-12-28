@@ -322,4 +322,30 @@ class KunenaTopicAnswerTest extends UnitTestCase
             'The answer is not stored.'
         );
     }
+
+    /**
+     * The form of a reply or an edit does not take the answer away: a draft of the quick reply has no icon, and one from before the answer has
+     * another. The default icon was chosen, and posting it removed the accepted answer.
+     */
+    public function testTheFormOfADraftKeepsTheIconOfASolvedTopic(): void
+    {
+        [$solved] = $this->topic(['icon_id' => KunenaTopic::ICON_SOLVED, 'answer_id' => 101]);
+        [$open]   = $this->topic(['icon_id' => 3]);
+
+        foreach ([null, false, ['icon_id' => null], ['icon_id' => 0], ['icon_id' => 2]] as $saved) {
+            $this->assertSame(KunenaTopic::ICON_SOLVED, KunenaTopicAnswer::iconOfForm($solved, $saved));
+        }
+
+        // Solved without the icon (the topic icons were off): there is no icon to keep, the chosen one stays.
+        [$other] = $this->topic(['icon_id' => 3, 'answer_id' => 101]);
+        $this->assertSame(2, KunenaTopicAnswer::iconOfForm($other, ['icon_id' => 2]));
+
+        $this->assertSame(3, KunenaTopicAnswer::iconOfForm($open, false));
+        $this->assertSame(3, KunenaTopicAnswer::iconOfForm($open, ['icon_id' => null]));
+        $this->assertSame(0, KunenaTopicAnswer::iconOfForm($open, ['icon_id' => 0]));
+
+        foreach (['Reply/TopicFormReplyDisplay', 'Edit/TopicFormEditDisplay'] as $form) {
+            $this->assertStringContainsString('KunenaTopicAnswer::iconOfForm($this->topic, $saved)', Files::read("src/site/src/Controller/Topic/Form/$form.php"));
+        }
+    }
 }

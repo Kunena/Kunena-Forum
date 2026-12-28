@@ -151,4 +151,21 @@ abstract class KunenaTopicAnswer
 
         return $message->exists() && self::canBeAnswer($topic, $message) ? $message : null;
     }
+
+    /**
+     * The icon which is chosen when the form of a reply or an edit opens: the one of the draft or of the refused form, else the one of
+     * the topic. A solved topic keeps its icon: a draft of the quick reply has no icon, and one from before the answer
+     * has another; posting it took the answer away.
+     *
+     * @param   KunenaTopic  $topic  The topic.
+     * @param   mixed        $saved  The fields of the draft or of the refused form (null or false without one).
+     *
+     * @return  integer
+     *
+     * @since   Kunena 8.0
+     */
+    public static function iconOfForm(KunenaTopic $topic, mixed $saved): int
+    {
+        return (int) ($topic->answer_id && (int) $topic->icon_id === KunenaTopic::ICON_SOLVED ? $topic->icon_id : ($saved['icon_id'] ?? $topic->icon_id));
+    }
 }

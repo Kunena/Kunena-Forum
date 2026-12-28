@@ -28,6 +28,7 @@ use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\Draft\KunenaDraftHelper;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
+use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicAnswer;
 use Kunena\Forum\Libraries\KunenaPrivate\Message\KunenaPrivateMessageFinder;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Forum\Site\Controllers\TopicController;
@@ -137,7 +138,7 @@ class TopicFormEditDisplay extends KunenaControllerDisplay
         $this->ktemplate->setCategoryIconset($this->topic->getCategory()->iconset);
 
         if ($this->config->topicIcons && $this->topic->isAuthorised('edit')) {
-            $this->topicIcons = $this->ktemplate->getTopicIcons(false, $saved ? $saved['icon_id'] : $this->topic->icon_id);
+            $this->topicIcons = $this->ktemplate->getTopicIcons(false, KunenaTopicAnswer::iconOfForm($this->topic, $saved));
         }
 
         if ($this->config->readOnly) {

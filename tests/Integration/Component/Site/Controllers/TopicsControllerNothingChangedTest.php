@@ -70,4 +70,33 @@ class TopicsControllerNothingChangedTest extends ControllerTestCase
 
         $this->assertOnlyMessage($message, 'notice');
     }
+
+    /**
+     * Another status for a solved topic takes the accepted answer away, as "Mark as not solved": the topic kept the box "Accepted answer".
+     */
+    public function testATopicWhichIsNotSolvedAnyMoreHasNoAcceptedAnswer(): void
+    {
+        $this->user(10);
+        $this->insertRow('#__kunena_user_categories', ['user_id' => 10, 'category_id' => self::CATEGORY, 'role' => 1, 'params' => '']);
+
+        foreach ([1, 2] as $id) {
+            $this->insertRow('#__kunena_messages', ['id' => $id, 'parent' => $id - 1, 'thread' => 1, 'catid' => self::CATEGORY, 'userid' => 10, 'name' => 'Name', 'subject' => 'Topic', 'time' => 1000 + $id, 'hold' => 0, 'ip' => '', 'notified' => 1]);
+            $this->insertRow('#__kunena_messages_text', ['mesid' => $id, 'message' => 'Message']);
+        }
+
+        $this->insertRow('#__kunena_topics', [
+            'id'            => 1, 'category_id' => self::CATEGORY, 'subject' => 'Topic', 'hold' => 0, 'posts' => 2, 'language' => '*',
+            'first_post_id' => 1, 'first_post_time' => 1001, 'first_post_userid' => 10,
+            'last_post_id'  => 2, 'last_post_time' => 1002, 'last_post_userid' => 10,
+            'icon_id'       => 8, 'answer_id' => 2,
+        ]);
+
+        $template = $this->createStub(KunenaTemplate::class);
+        $template->method('getUserTopicIcons')->willReturn([0 => 'default', 8 => 'solved']);
+        $this->replace(KunenaTemplate::class, '_instances', ['agora' => $template]);
+
+        $this->runTask('status', 10, ['topics' => [1 => '1'], 'status_icon' => 0], 'post', 'site');
+
+        $this->assertSame([0, 0], array_map('intval', array_values($this->fetchAll('SELECT icon_id, answer_id FROM #__kunena_topics WHERE id = 1')[0])));
+    }
 }

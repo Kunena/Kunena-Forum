@@ -8,19 +8,13 @@ use Rector\CodeQuality\Rector\BooleanOr\RepeatedOrEqualToInArrayRector;
 use Rector\CodeQuality\Rector\Catch_\ThrowWithPreviousExceptionRector;
 use Rector\CodeQuality\Rector\ClassMethod\ExplicitReturnNullRector;
 use Rector\CodeQuality\Rector\FuncCall\ChangeArrayPushToArrayAssignRector;
-use Rector\CodeQuality\Rector\FunctionLike\SimplifyUselessVariableRector;
 use Rector\CodeQuality\Rector\Identical\SimplifyArraySearchRector;
 use Rector\CodeQuality\Rector\If_\ArrayExplicitBoolCompareRector;
 use Rector\CodeQuality\Rector\If_\ExplicitNullableObjectInstanceRector;
 use Rector\CodeQuality\Rector\Ternary\UnnecessaryTernaryExpressionRector;
 use Rector\Config\RectorConfig;
-use Rector\DeadCode\Rector\ClassMethod\RemoveUselessParamTagRector;
-use Rector\DeadCode\Rector\ClassMethod\RemoveUselessReturnTagRector;
-use Rector\DeadCode\Rector\Concat\RemoveConcatAutocastRector;
-use Rector\DeadCode\Rector\Foreach_\RemoveUnusedForeachKeyRector;
-use Rector\DeadCode\Rector\PropertyProperty\RemoveNullPropertyInitializationRector;
-use Rector\DeadCode\Rector\Property\RemoveUselessVarTagRector;
-use Rector\DeadCode\Rector\Ternary\TernaryToBooleanOrFalseToBooleanAndRector;
+use Rector\DeadCode\Rector\Assign\RemoveUnusedVariableAssignRector;
+use Rector\DeadCode\Rector\Cast\RecastingRemovalRector;
 use Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertCompareOnCountableWithMethodToAssertCountRector;
 use Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertEmptyNullableObjectToAssertInstanceofRector;
 use Rector\PHPUnit\PHPUnit120\Rector\MethodCall\ExplicitMockExpectsCallRector;
@@ -51,11 +45,22 @@ return RectorConfig::configure()
         ],
         // Each case changes the query, there is no value to match.
         ChangeSwitchToMatchRector::class => [__DIR__ . '/src/libraries/kunena/src/Forum/Topic/KunenaTopicFinder.php'],
+        RecastingRemovalRector::class => [
+            // The start has no native type, the cast makes it a number.
+            __DIR__ . '/src/libraries/kunena/src/Pagination/KunenaPagination.php',
+            // The casts guard values written into the SQL.
+            __DIR__ . '/src/admin/src/Model/LogsModel.php',
+            __DIR__ . '/src/libraries/kunena/src/Tools/KunenaUserMerge.php',
+            __DIR__ . '/src/libraries/kunena/src/User/KunenaBan.php',
+        ],
+        // A comment there refers to the variables of the cache.
+        RemoveUnusedVariableAssignRector::class => [__DIR__ . '/src/site/src/View/Common/HtmlView.php'],
         // The tests name classes in strings on purpose.
         StringClassNameToClassConstantRector::class => [__DIR__ . '/tests'],
     ])
     ->withPhpVersion(PhpVersion::PHP_84)
     ->withPhpSets(php84: true)
+    ->withPreparedSets(deadCode: true)
     ->withRules([
         AddArrayFunctionClosureParamTypeRector::class,
         AddArrowFunctionReturnTypeRector::class,
@@ -72,17 +77,9 @@ return RectorConfig::configure()
         ExplicitReturnNullRector::class,
         OwnClassNameToSelfRector::class,
         OwnClassTypeToSelfRector::class,
-        RemoveConcatAutocastRector::class,
-        RemoveNullPropertyInitializationRector::class,
-        RemoveUnusedForeachKeyRector::class,
-        RemoveUselessParamTagRector::class,
-        RemoveUselessReturnTagRector::class,
-        RemoveUselessVarTagRector::class,
         RepeatedAndNotEqualToNotInArrayRector::class,
         RepeatedOrEqualToInArrayRector::class,
         SimplifyArraySearchRector::class,
-        SimplifyUselessVariableRector::class,
-        TernaryToBooleanOrFalseToBooleanAndRector::class,
         ThrowWithPreviousExceptionRector::class,
         UnnecessaryTernaryExpressionRector::class,
     ]);

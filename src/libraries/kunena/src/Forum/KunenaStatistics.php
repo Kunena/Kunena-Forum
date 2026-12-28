@@ -342,29 +342,34 @@ class KunenaStatistics
             $todaystart     = (new DateTimeImmutable('today', $zone))->getTimestamp();
             $yesterdaystart = (new DateTimeImmutable('yesterday', $zone))->getTimestamp();
 
+            // The first post of a topic, not the post without a parent: when that one was deleted, the topic goes on with its first reply (which keeps
+            // its parent), and was counted as a reply.
+            $isTopic = 'COALESCE(' . $this->_db->quoteName('t.first_post_id') . ' = ' . $this->_db->quoteName('m.id') . ', ' . $this->_db->quoteName('m.parent') . ' = 0)';
+
             $query = $this->_db->createQuery();
             $query->select(
-                'SUM(' . $this->_db->quoteName('time') . ' >= ' .
-                    $this->_db->quote($todaystart) . ' AND ' . $this->_db->quoteName('parent') . ' = 0) AS ' .
+                'SUM(' . $this->_db->quoteName('m.time') . ' >= ' .
+                    $this->_db->quote($todaystart) . ' AND ' . $isTopic . ' = 1) AS ' .
                     $this->_db->quote('todayTopicCount') . ',
-				SUM(' . $this->_db->quoteName('time') . ' >= ' . $this->_db->quote($todaystart) . ' AND ' .
-                    $this->_db->quoteName('parent') . ' > 0) AS ' . $this->_db->quote('todayReplyCount') . ',
-				SUM(' . $this->_db->quoteName('time') . ' >= ' . $this->_db->quote($yesterdaystart) . ' AND ' .
-                    $this->_db->quoteName('time') . ' < ' . $this->_db->quote($todaystart) . '  AND ' .
-                    $this->_db->quoteName('parent') . ' = 0 ) AS ' . $this->_db->quote('yesterdayTopicCount') . ',
-				SUM(' . $this->_db->quoteName('time') . ' >= ' . $this->_db->quote($yesterdaystart) . '  AND ' .
-                    $this->_db->quoteName('time') . '< ' . $this->_db->quote($todaystart) . '  AND ' .
-                    $this->_db->quoteName('parent') . ' > 0) AS ' . $this->_db->quote('yesterdayReplyCount')
+				SUM(' . $this->_db->quoteName('m.time') . ' >= ' . $this->_db->quote($todaystart) . ' AND ' .
+                    $isTopic . ' = 0) AS ' . $this->_db->quote('todayReplyCount') . ',
+				SUM(' . $this->_db->quoteName('m.time') . ' >= ' . $this->_db->quote($yesterdaystart) . ' AND ' .
+                    $this->_db->quoteName('m.time') . ' < ' . $this->_db->quote($todaystart) . '  AND ' .
+                    $isTopic . ' = 1 ) AS ' . $this->_db->quote('yesterdayTopicCount') . ',
+				SUM(' . $this->_db->quoteName('m.time') . ' >= ' . $this->_db->quote($yesterdaystart) . '  AND ' .
+                    $this->_db->quoteName('m.time') . '< ' . $this->_db->quote($todaystart) . '  AND ' .
+                    $isTopic . ' = 0) AS ' . $this->_db->quote('yesterdayReplyCount')
             )
-                ->from($this->_db->quoteName('#__kunena_messages'))
+                ->from($this->_db->quoteName('#__kunena_messages', 'm'))
+                ->leftJoin($this->_db->quoteName('#__kunena_topics', 't') . ' ON ' . $this->_db->quoteName('t.id') . ' = ' . $this->_db->quoteName('m.thread'))
                 ->where(
-                    $this->_db->quoteName('time') . ' >= ' . $this->_db->quote($yesterdaystart) . ' AND ' .
-                        $this->_db->quoteName('hold') . ' = 0'
+                    $this->_db->quoteName('m.time') . ' >= ' . $this->_db->quote($yesterdaystart) . ' AND ' .
+                        $this->_db->quoteName('m.hold') . ' = 0'
                 )
                 // The categories of the totals (loadCategoryCount()): the posts of today in a category which was unpublished were counted
                 // here and not there, so the page had more topics today than topics.
                 ->where(
-                    $this->_db->quoteName('catid') . ' IN (SELECT ' . $this->_db->quoteName('id') . ' FROM ' . $this->_db->quoteName('#__kunena_categories')
+                    $this->_db->quoteName('m.catid') . ' IN (SELECT ' . $this->_db->quoteName('id') . ' FROM ' . $this->_db->quoteName('#__kunena_categories')
                         . ' WHERE ' . $this->_db->quoteName('published') . ' = 1 AND ' . $this->_db->quoteName('parentid') . ' > 0)'
                 );
             $this->_db->setQuery($query);

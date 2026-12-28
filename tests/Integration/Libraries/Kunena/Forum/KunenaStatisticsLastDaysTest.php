@@ -178,4 +178,29 @@ class KunenaStatisticsLastDaysTest extends IntegrationTestCase implements DBTest
 
         return $old;
     }
+
+    /**
+     * The first post of a topic of today was deleted: the topic goes on with its first reply, and was counted as a reply.
+     */
+    public function testATopicWhoseFirstPostWasDeletedIsStillATopic(): void
+    {
+        $application = $this->createStub(CMSApplicationInterface::class);
+        $application->method('get')->willReturnCallback(static fn ($key, $default = null) => $key === 'offset' ? 'UTC' : $default);
+        Factory::$application = $application;
+
+        $this->insertRow('#__kunena_categories', ['id' => 2, 'parentid' => 1, 'name' => 'Open', 'published' => 1]);
+        $this->insertRow('#__kunena_topics', ['id' => 1, 'category_id' => 2, 'subject' => 'S', 'first_post_id' => 2, 'last_post_id' => 3, 'posts' => 2]);
+
+        foreach ([1 => [0, 2], 2 => [1, 0], 3 => [1, 0]] as $id => [$parent, $hold]) {
+            $this->insertRow('#__kunena_messages', [
+                'id' => $id, 'parent' => $parent, 'thread' => 1, 'catid' => 2, 'name' => 'U', 'userid' => 42, 'email' => '', 'subject' => 'S',
+                'time' => time(), 'ip' => '', 'hold' => $hold,
+            ]);
+        }
+
+        $statistics = new KunenaStatistics();
+        $statistics->loadLastDays();
+
+        $this->assertSame([1, 1], [$statistics->todayTopicCount, $statistics->todayReplyCount]);
+    }
 }

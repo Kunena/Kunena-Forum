@@ -145,7 +145,7 @@ bootstrap-datepicker, jQuery File Upload, Tribute, Sisyphus, rating.js) and the 
 
 ## Unchanged
 
-- **Configuration**: no option of 7.1 is removed (8.0 adds 44).
+- **Configuration**: one option of 7.1 is removed, `rssOldTitles`, which did nothing (8.0 adds 44).
 - **Database**: no table and no column is removed. Five tables get a primary key in place of a unique index, on the same columns:
   `#__kunena_aliases` (`alias`), `#__kunena_polls_users` (`pollid`, `userid`), `#__kunena_thankyou` (`postid`, `userid`),
   `#__kunena_user_read` and `#__kunena_user_topics` (`user_id`, `topic_id`). A query which inserts a row twice now fails on the

@@ -18,6 +18,11 @@
   font-family: var(--bs-body-font-family, system-ui, sans-serif);
 }
 
+/* The popups of the forum (notifications.js) are in the same corner: they lay over the cards. The cards go to the top then. */
+body:has(#kunena-notify) .kinbox-toasts {
+  inset-block: 1rem auto;
+}
+
 @media (prefers-color-scheme: dark) {
   :root:not([data-bs-theme="light"]) .kinbox-toasts {
     --kinbox-toast-bg: var(--bs-body-bg, #1e2227);

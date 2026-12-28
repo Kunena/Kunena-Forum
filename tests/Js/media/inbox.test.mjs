@@ -215,3 +215,10 @@ test('on a phone the newest message and the field for the answer come into view'
 	inbox.answer(2);
 	assert.deepEqual(seen, ['answer']);
 });
+
+test('the cards leave the corner of the popups of the forum', () => {
+	const read = (file) => readFileSync(new URL('../../../src/' + file, import.meta.url), 'utf8').replace(/\r/g, '');
+
+	assert.match(read('site/template/aurelia/assets/js/notifications.js'), /container\.id = 'kunena-notify'/);
+	assert.match(read('plugins/plg_kunena_inbox/tmpl/toast.css'), /body:has\(#kunena-notify\) \.kinbox-toasts \{\n {2}inset-block: 1rem auto;\n\}/);
+});

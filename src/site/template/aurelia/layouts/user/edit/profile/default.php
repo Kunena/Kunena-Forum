@@ -68,7 +68,7 @@ $template = KunenaTemplate::getInstance();
                 </label>
             </td>
             <td>
-                <input id="location" type="text" name="location" class="form-control hasTooltip"
+                <input id="location" type="text" name="location" maxlength="50" class="form-control hasTooltip"
                     value="<?php echo $this->escape($this->profile->location); ?>"
                     data-bs-toggle="tooltip" title="<?php echo Text::_('COM_KUNENA_MYPROFILE_LOCATION_DESC') ?>" />
             </td>

@@ -28,4 +28,12 @@ class StatusTextLengthTest extends UnitTestCase
         $this->assertSame('191', $kept[1] ?? null);
         $this->assertSame($kept[1], $field[1] ?? null);
     }
+
+    /**
+     * The place of a member has 50 characters in the database: a longer one was cut without a word.
+     */
+    public function testThePlaceStopsAtItsLength(): void
+    {
+        $this->assertStringContainsString('name="location" maxlength="50"', file_get_contents(\dirname(__DIR__, 5) . '/src/site/template/aurelia/layouts/user/edit/profile/default.php'));
+    }
 }

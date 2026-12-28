@@ -73,8 +73,6 @@ class plgSystemKunenaInstallerScript extends InstallerScript // phpcs:ignore PSR
     }
 
     /**
-     * @param $pluginName
-     *
      * @return boolean|false
      * @since  Kunena 6.0
      */

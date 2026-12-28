@@ -71,8 +71,6 @@ class Gravatar extends CMSPlugin implements SubscriberInterface, DatabaseAwareIn
 
     /**
      * plgKunenaEasyblog constructor.
-     *
-     * @param  array $config
      */
     public function __construct(array $config = [])
     {

@@ -671,8 +671,6 @@ abstract class KunenaMessageHelper
     /**
      * Get the messages from users given
      *
-     * @param   array  $users
-     *
      * @return  array  The topics of the posts of the users (objects with their thread).
      *
      * @since   Kunena 6.0

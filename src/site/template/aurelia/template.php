@@ -281,10 +281,6 @@ EOF;
     }
 
     /**
-     * @param         $link
-     * @param         $name
-     * @param         $scope
-     * @param         $type
      * @param   string|null  $id  id
      *
      * @return  string
@@ -323,7 +319,6 @@ HTML;
     }
 
     /**
-     * @param           $name
      * @param   string  $title  title
      *
      * @return  string
@@ -336,7 +331,6 @@ HTML;
     }
 
     /**
-     * @param           $image
      * @param   string  $alt  alt
      *
      * @return  string

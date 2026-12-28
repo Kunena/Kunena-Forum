@@ -159,7 +159,7 @@ $this->document->addScript(Uri::root() . 'media/kunena/core/js/category-edit.js'
                                                     <tr>
                                                         <td><label for="kcat-icon"><?php echo Text::_('COM_KUNENA_ICON'); ?></label></td>
                                                         <td>
-                                                            <input id="kcat-icon" class="inputbox form-control w-100" type="text" name="icon"
+                                                            <input id="kcat-icon" class="inputbox form-control w-100" type="text" name="icon" maxlength="50"
                                                                        value="<?php echo $this->escape($this->category->icon); ?>"/>
                                                             <p><?php echo Text::_('COM_KUNENA_ICON_DESC'); ?></p>
                                                         </td>

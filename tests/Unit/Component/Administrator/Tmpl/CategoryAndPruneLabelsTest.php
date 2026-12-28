@@ -44,4 +44,12 @@ class CategoryAndPruneLabelsTest extends UnitTestCase
             $this->assertStringContainsString('<label for="' . $id . '"><?php echo Text::_(', $source);
         }
     }
+    /**
+     * The icon of a category has 50 characters in the database: a longer one was an error of the database, and the category was not saved.
+     */
+    public function testTheIconIsNoLongerThanItsColumn(): void
+    {
+        $this->assertMatchesRegularExpression('/`icon`\s+varchar\(50\)/', Files::read('src/admin/sql/install/mysql/create_tables.utf8.sql'));
+        $this->assertStringContainsString('name="icon" maxlength="50"', Files::read('src/admin/tmpl/category/edit.php'));
+    }
 }

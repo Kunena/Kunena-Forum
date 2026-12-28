@@ -340,11 +340,12 @@ trait ToolsPostsTrait
         }
 
         // The log of the moderation keeps the address of each action (KunenaLog): the same range is cleaned there, it kept every
-        // address which the messages lost.
+        // address which the messages lost. An empty text, as an entry without an address has it: the column of a forum from Kunena 5 takes no NULL,
+        // which was the error of the database there, and the addresses of the users below stayed too.
         $query = $db->createQuery()
             ->update($db->quoteName('#__kunena_logs'))
-            ->set('ip=NULL')
-            ->where($db->quoteName('ip') . ' IS NOT NULL');
+            ->set($db->quoteName('ip') . " = ''")
+            ->where($db->quoteName('ip') . " <> ''");
 
         if ($cleanupDays) {
             $query->where($db->quoteName('time') . ' < ' . $cleanDate);

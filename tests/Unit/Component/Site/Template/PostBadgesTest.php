@@ -42,4 +42,14 @@ class PostBadgesTest extends UnitTestCase
             $this->assertStringContainsString("'karmaup'", $source, $file);
         }
     }
+
+    /**
+     * The card of a post in the lists of the layout Profile names who wrote it: a moderator ticks the posts which wait for approval there.
+     */
+    public function testTheCardOfAPostNamesItsAuthor(): void
+    {
+        foreach (['agora/layoutsets/profile/layouts', 'aurelia/layouts'] as $layouts) {
+            $this->assertStringContainsString('$message->getAuthor()->getLink(', Files::read("src/site/template/$layouts/message/row/default.php"), $layouts);
+        }
+    }
 }

@@ -50,6 +50,8 @@ if (!KunenaUserHelper::getMyself()->userid && $category->hidesRepliesForGuests()
         <article class="agora-card agora-post-card<?php echo $topic->unread ? ' topic-item-unread' : ''; ?>">
             <span class="agora-card-time">
                 <?php echo $this->getCategoryLink($category, null, $category->description, $tooltips); ?>
+                <?php // Who wrote it: a moderator ticks the posts which wait for approval here. ?>
+                · <?php echo $message->getAuthor()->getLink(null, null, '', '', null, $category->id); ?>
                 <?php if ($config->postDateFormat != 'none') : ?>
                     · <?php echo $message->getTime()->toKunena('config_postDateFormat'); ?>
                 <?php endif; ?>

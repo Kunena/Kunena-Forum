@@ -65,6 +65,7 @@ describe('Kunena Agora layout Profile: the replies hidden from the guests', () =
       expect(body, 'the layout Profile').to.include('agora-post-card');
       expect(body, 'the first message').to.include(first);
       expect(body, 'the hidden reply').not.to.include(secret);
+      expect(body.split('agora-post-card')[1].split('</span>')[0], 'who wrote it').to.match(/userid=798|ci-user/);
     });
   });
 });

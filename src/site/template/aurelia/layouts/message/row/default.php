@@ -97,6 +97,12 @@ $topicPages      = $topic->getPagination(null, KunenaConfig::getInstance()->mess
         </div>
 
         <div class="started">
+            <?php // Who wrote the post of the row: a moderator ticks the posts which wait for approval here, and saw the names of others only. ?>
+            <?php echo $message->getAuthor()->getLink(null, null, '', '', null, $category->id); ?>
+            <?php if ($config->postDateFormat != 'none') : ?>
+                · <?php echo $message->getTime()->toKunena('config_postDateFormat'); ?>
+            <?php endif; ?>
+            <br />
             <span class="ktopic-category"> <?php echo Text::sprintf('COM_KUNENA_CATEGORY_X', $this->getCategoryLink($topic->getCategory(), null, $topic->getCategory()->description, KunenaTemplate::getInstance()->tooltips())) ?></span>
             <br />
             <?php echo Text::_('COM_KUNENA_TOPIC_STARTED_ON') ?>

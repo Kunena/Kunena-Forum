@@ -54,6 +54,11 @@
 			body: new URLSearchParams(fields)
 		});
 
+		// An error is JSON too: its fields became the topic icons of the form.
+		if (!response.ok) {
+			throw new Error(String(response.status));
+		}
+
 		return response.json();
 	};
 

@@ -178,6 +178,16 @@ test('edit: the icons of the category, the chosen one stays chosen, and their na
 	assert.equal(page.all('#iconset_topicList').length, 1);
 });
 
+test('edit: the icons stay when the server refuses the ones of another category', async () => {
+	const refused = { status: 403, error: true, message: 'Forbidden', data: null };
+	const page = await edit({ server: (request) => (request.path !== '/icons' ? {} : request.fields.some(([, value]) => value === '2') ? ICONS : refused) });
+
+	await page.category('2');
+	await page.category('3');
+	await settle();
+	assert.deepEqual(page.all('#iconset_topicList input').map((input) => input.value), ['1', '5']);
+});
+
 test('edit: a category which the browser brought back has its icons and its anonymous box', async () => {
 	const recovered = (id) => edit({
 		server: (request) => (request.path === '/icons' ? { 5: ICONS[5] } : { data: 'Template' }),

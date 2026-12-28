@@ -16,9 +16,11 @@ use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Menu\AbstractMenu;
 use Joomla\CMS\Menu\MenuItem;
+use Joomla\CMS\Uri\Uri;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Tests\Unit\UnitTestCase;
+use ReflectionMethod;
 use ReflectionProperty;
 
 /**
@@ -141,5 +143,21 @@ class KunenaRouteTopicItemidTest extends UnitTestCase
         $this->menu([$home], $home);
 
         $this->assertSame(142, (int) KunenaRoute::getItemID('index.php?option=com_kunena&view=topic&catid=9103&id=1232'));
+    }
+    /**
+     * The menu item "Profile" is the profile of the visitor, for registered users only: the address of the profile of another member under it brought a guest
+     * to the login page.
+     */
+    public function testAProfileOfAMemberIsNotUnderTheMenuItemOfTheOwnProfile(): void
+    {
+        $check   = new ReflectionMethod(KunenaRoute::class, 'checkItem');
+        $profile = new MenuItem(['id' => 5, 'component' => 'com_kunena', 'link' => 'index.php?option=com_kunena&view=user']);
+        $profile->query = ['option' => 'com_kunena', 'view' => 'user'];
+
+        $this->assertSame(0, $check->invoke(null, $profile, new Uri('index.php?option=com_kunena&view=user&userid=796')));
+        $this->assertSame(2, $check->invoke(null, $profile, new Uri('index.php?option=com_kunena&view=user')));
+
+        $profile->query['userid'] = '796';
+        $this->assertSame(3, $check->invoke(null, $profile, new Uri('index.php?option=com_kunena&view=user&userid=796')));
     }
 }

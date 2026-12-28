@@ -508,6 +508,12 @@ abstract class KunenaRoute
                     $matchcount = self::checkCategory($item, $uri);
                     break;
                 default:
+                    // The menu item "Profile" (or "My Topics") without a user is the page of the visitor himself, mostly for registered users only: the address
+                    // of the profile of a member went under it, and a guest who got that link came to the login page.
+                    if (empty($item->query['userid']) && (int) $uri->getVar('userid')) {
+                        return 0;
+                    }
+
                     $matchcount = self::check($item, $uri);
             }
 

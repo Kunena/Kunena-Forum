@@ -592,12 +592,22 @@ class HtmlView extends BaseHtmlView
                     $language = (string) ComponentHelper::getParams('com_languages')->get('site', 'en-GB');
                 }
 
+                $edit = KunenaMailPreview::editableOnSite(isset(KunenaMailPreview::TEMPLATES[$template]) ? $template : array_key_first(KunenaMailPreview::TEMPLATES), $language);
+
+                // The texts of a save which was refused, once.
+                $typed = Factory::getApplication()->getUserState('com_kunena.tools.mailpreview.typed');
+                Factory::getApplication()->setUserState('com_kunena.tools.mailpreview.typed', null);
+
+                if ($edit && \is_array($typed) && $typed['template'] === $template && $typed['language'] === $language) {
+                    $edit = array_intersect_key($typed, ['subject' => 1, 'body' => 1, 'htmlbody' => 1]) + $edit;
+                }
+
                 return [
                     'template'  => isset(KunenaMailPreview::TEMPLATES[$template]) ? $template : array_key_first(KunenaMailPreview::TEMPLATES),
                     'language'  => $language,
                     'languages' => $languages,
                     'rendered'  => KunenaMailPreview::renderOnSite(isset(KunenaMailPreview::TEMPLATES[$template]) ? $template : array_key_first(KunenaMailPreview::TEMPLATES), $language),
-                    'edit'      => KunenaMailPreview::editableOnSite(isset(KunenaMailPreview::TEMPLATES[$template]) ? $template : array_key_first(KunenaMailPreview::TEMPLATES), $language),
+                    'edit'      => $edit,
                     'html'      => KunenaMailPreview::htmlOnSite(),
                     'me'        => (string) $this->getCurrentUser()->email,
                 ];

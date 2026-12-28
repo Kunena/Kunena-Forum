@@ -210,6 +210,9 @@ trait ToolsTransferTrait
         if ($error !== '') {
             $this->app->enqueueMessage(Text::_($error), 'error');
 
+            // The form shows the refused texts again: it had the stored ones, and everything which was typed was gone.
+            $this->app->setUserState('com_kunena.tools.mailpreview.typed', $texts + ['template' => $template, 'language' => $language]);
+
             return;
         }
 

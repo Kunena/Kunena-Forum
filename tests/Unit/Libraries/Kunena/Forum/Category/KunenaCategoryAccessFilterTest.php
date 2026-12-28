@@ -88,4 +88,16 @@ class KunenaCategoryAccessFilterTest extends UnitTestCase
             $this->assertFalse(KunenaCategoryHelper::matchesAccessFilter($category, $filter, [1, 2]), $filter);
         }
     }
+
+    /**
+     * The secondary group which is the primary one is no group: its "include child groups" let the filter list the category for a child group which
+     * may not read it.
+     */
+    public function testTheSameGroupTwiceIsOneGroup(): void
+    {
+        $category = self::bare(KunenaCategory::class, ['accesstype' => 'joomla.group', 'access' => 2, 'pubAccess' => 2, 'pubRecurse' => 0, 'adminAccess' => 2, 'adminRecurse' => 1]);
+
+        $this->assertTrue(KunenaCategoryHelper::matchesAccessFilter($category, 'joomla.group.2', [1, 2]));
+        $this->assertFalse(KunenaCategoryHelper::matchesAccessFilter($category, 'joomla.group.3', [1, 2, 3]));
+    }
 }

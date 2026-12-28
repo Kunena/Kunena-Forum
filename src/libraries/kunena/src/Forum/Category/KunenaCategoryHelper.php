@@ -928,7 +928,14 @@ abstract class KunenaCategoryHelper
 
         $groupPath = array_map('intval', $groupPath);
 
-        foreach ([[$category->pubAccess, $category->pubRecurse], [$category->adminAccess, $category->adminRecurse]] as [$group, $recurse]) {
+        $groups = [[$category->pubAccess, $category->pubRecurse]];
+
+        // The same group twice means no second group: the access of Kunena leaves its child groups out, the filter listed them.
+        if ((int) $category->adminAccess !== (int) $category->pubAccess) {
+            $groups[] = [$category->adminAccess, $category->adminRecurse];
+        }
+
+        foreach ($groups as [$group, $recurse]) {
             $group = (int) $group;
 
             if ($group > 0 && ($group === $id || ($recurse && \in_array($group, $groupPath, true)))) {

@@ -107,7 +107,7 @@ class KunenaSessionSaveTwiceTest extends UnitTestCase
         $table  = $this->createPartialMock(KunenaSessions::class, ['bind', 'check', 'store']);
         $table->method('bind')->willReturn(true);
         $table->method('check')->willReturn(true);
-        $table->expects($this->exactly(2))->method('store')->willReturnCallback(function () use (&$stores, $table) {
+        $table->expects($this->exactly(2))->method('store')->willReturnCallback(function () use (&$stores, $table): true {
             $stores[] = $table->exists() ? 'update' : 'insert';
 
             return true;

@@ -20,6 +20,7 @@ use Joomla\Component\Plugins\Administrator\Model\PluginModel as JoomlaPluginMode
 use Kunena\Forum\Administrator\Controller\PluginsController;
 use Kunena\Forum\Administrator\Model\PluginModel;
 use Kunena\Tests\Unit\UnitTestCase;
+use PHPUnit\Framework\MockObject\Stub;
 use ReflectionClass;
 use ReflectionMethod;
 use ReflectionProperty;
@@ -43,7 +44,7 @@ class PluginsControllerModelTest extends UnitTestCase
         $booted = [];
         $app    = $this->createStub(CMSApplication::class);
         $app->method('bootComponent')->willReturnCallback(
-            static function (string $name) use ($component, &$booted) {
+            static function (string $name) use ($component, &$booted): Stub {
                 $booted[] = $name;
 
                 return $component;

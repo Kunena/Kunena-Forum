@@ -17,6 +17,7 @@ use Joomla\Database\QueryInterface;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageFinder;
 use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Tests\Unit\UnitTestCase;
+use PHPUnit\Framework\MockObject\Stub;
 
 /**
  * The hold filter of the messages of a topic which waits for approval: its author finds his own unapproved messages too
@@ -42,7 +43,7 @@ class KunenaMessageFinderOwnUnapprovedTest extends UnitTestCase
 
         $where = [];
         $query = $this->createStub(QueryInterface::class);
-        $query->method('where')->willReturnCallback(static function ($condition) use (&$where, $query) {
+        $query->method('where')->willReturnCallback(static function ($condition) use (&$where, $query): Stub {
             $where[] = $condition;
 
             return $query;

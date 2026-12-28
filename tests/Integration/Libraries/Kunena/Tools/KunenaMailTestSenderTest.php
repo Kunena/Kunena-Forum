@@ -32,7 +32,7 @@ class KunenaMailTestSenderTest extends LibraryTestCase
     {
         $senders = [];
         $mail    = $this->createStub(Mail::class);
-        $mail->method('setSender')->willReturnCallback(function ($from) use (&$senders, $mail) {
+        $mail->method('setSender')->willReturnCallback(function ($from) use (&$senders, $mail): Stub {
             $senders[] = $from;
 
             return $mail;

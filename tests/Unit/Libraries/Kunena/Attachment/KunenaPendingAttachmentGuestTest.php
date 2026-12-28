@@ -72,7 +72,7 @@ class KunenaPendingAttachmentGuestTest extends UnitTestCase
         $session->method('get')->willReturnCallback(static function ($name, $default = null) use (&$data) {
             return $data[$name] ?? $default;
         });
-        $session->method('set')->willReturnCallback(static function ($name, $value = null) use (&$data) {
+        $session->method('set')->willReturnCallback(static function ($name, $value = null) use (&$data): null {
             $data[$name] = $value;
 
             return null;

@@ -26,6 +26,7 @@ use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicRedirect;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\Tools\KunenaGoneTopics;
 use Kunena\Tests\Integration\LibraryTestCase;
+use PHPUnit\Framework\MockObject\Stub;
 use RuntimeException;
 
 /**
@@ -179,7 +180,7 @@ class KunenaTopicRedirectTest extends LibraryTestCase
         $answer = '';
         $app    = $this->createStub(CMSApplication::class);
         $app->method('redirect')->willReturnCallback(static fn (string $url, int $status): never => throw new RuntimeException($status . ' ' . $url));
-        $app->method('setHeader')->willReturnCallback(static function (string $name, string $value) use (&$answer, $app) {
+        $app->method('setHeader')->willReturnCallback(static function (string $name, string $value) use (&$answer, $app): Stub {
             $answer = $value;
 
             return $app;

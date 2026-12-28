@@ -47,7 +47,7 @@ class KunenaLinkPreviewFailedFirstTest extends UnitTestCase
 
         $cache = $this->createStub(Cache::class);
         $cache->method('get')->willReturn(false);
-        $cache->method('store')->willReturnCallback(function ($data) {
+        $cache->method('store')->willReturnCallback(function ($data): true {
             $this->stored[] = json_decode((string) $data, true);
 
             return true;

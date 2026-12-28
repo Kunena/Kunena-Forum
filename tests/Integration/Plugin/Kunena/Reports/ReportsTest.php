@@ -33,6 +33,7 @@ use Kunena\Forum\Plugin\Kunena\Reports\Extension\Reports;
 use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
+use PHPUnit\Framework\MockObject\Stub;
 use ReflectionClass;
 use ReflectionProperty;
 
@@ -91,7 +92,7 @@ class ReportsTest extends IntegrationTestCase implements DBTestInterface
         // The category of the reports and the deleted topic of the reports of the post.
         $category = $this->createStub(KunenaCategory::class);
         $category->method('exists')->willReturn(true);
-        $category->method('newTopic')->willReturnCallback(function ($fields) {
+        $category->method('newTopic')->willReturnCallback(function ($fields): array {
             $this->done[]  = 'topic';
             $this->fields = $fields;
             $topic        = $this->createStub(KunenaTopic::class);
@@ -110,7 +111,7 @@ class ReportsTest extends IntegrationTestCase implements DBTestInterface
         $reportTopic->hold = 2;
         $reportTopic->moved_id = 0;
         $reportTopic->method('exists')->willReturn(true);
-        $reportTopic->method('newReply')->willReturnCallback(function () {
+        $reportTopic->method('newReply')->willReturnCallback(function (): Stub {
             $this->done[] = 'reply';
 
             return $this->createStub(KunenaMessage::class);
@@ -264,7 +265,7 @@ class ReportsTest extends IntegrationTestCase implements DBTestInterface
         $message->method('exists')->willReturn(true);
         $message->method('getAuthor')->willReturn($author);
         $message->method('getCategory')->willReturn($this->createStub(KunenaCategory::class));
-        $message->method('publish')->willReturnCallback(static function () use (&$held) {
+        $message->method('publish')->willReturnCallback(static function () use (&$held): true {
             $held = true;
 
             return true;
@@ -310,7 +311,7 @@ class ReportsTest extends IntegrationTestCase implements DBTestInterface
         $target->id   = 50;
         $target->hold = 0;
         $target->method('exists')->willReturn(true);
-        $target->method('newReply')->willReturnCallback(function () {
+        $target->method('newReply')->willReturnCallback(function (): Stub {
             $this->done[] = 'reply in the target';
 
             return $this->createStub(KunenaMessage::class);

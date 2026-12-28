@@ -155,7 +155,7 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
         $language->method('transliterate')->willReturnArgument(0);
         $language->method('getTag')->willReturn('en-GB');
         $language->method('_')->willReturnArgument(0);
-        $language->method('load')->willReturnCallback(function ($file, $path = '', $lang = null) {
+        $language->method('load')->willReturnCallback(function ($file, $path = '', $lang = null): true {
             $this->loaded[] = [$file, $lang];
 
             return true;

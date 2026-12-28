@@ -92,7 +92,7 @@ class KunenaBBCodeMentionTest extends UnitTestCase
         $bbcode = new BBCode();
         $bbcode->addRule('mention', [
             'mode'     => BBCode::BBCODE_MODE_CALLBACK,
-            'method'   => static function ($bbcode, $action, $name, $default, $params, $content) {
+            'method'   => static function ($bbcode, $action, $name, $default, $params, $content): true|string {
                 if ($action == BBCode::BBCODE_CHECK) {
                     return true;
                 }

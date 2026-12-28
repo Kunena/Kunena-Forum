@@ -49,14 +49,14 @@ class TopicStopForumSpamCacheTest extends UnitTestCase
         // A cache which keeps nothing yet and tells what it is given.
         $cache = $this->createStub(OutputController::class);
         $cache->method('get')->willReturn(false);
-        $cache->method('store')->willReturnCallback(function ($data, $id) {
+        $cache->method('store')->willReturnCallback(function ($data, $id): true {
             $this->stored[$id] = $data;
 
             return true;
         });
 
         $factory = $this->createStub(CacheControllerFactoryInterface::class);
-        $factory->method('createCacheController')->willReturnCallback(function ($type, $options) use ($cache) {
+        $factory->method('createCacheController')->willReturnCallback(function ($type, $options) use ($cache): Stub {
             $this->options = $options;
 
             return $cache;

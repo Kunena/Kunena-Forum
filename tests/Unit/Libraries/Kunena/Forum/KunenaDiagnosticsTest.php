@@ -21,6 +21,7 @@ use Kunena\Forum\Libraries\Forum\KunenaDiagnostics;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\MockObject\Stub;
 use ReflectionClass;
 
 /**
@@ -104,7 +105,7 @@ class KunenaDiagnosticsTest extends UnitTestCase
         $db     = $this->createStub(DatabaseDriver::class);
         $db->method('createQuery')->willReturn($query);
         $db->method('setQuery')->willReturnCallback(
-            function ($query, $offset = 0, $limit = 0) use (&$limits, $db) {
+            function ($query, $offset = 0, $limit = 0) use (&$limits, $db): Stub {
                 $limits[] = [$offset, $limit];
 
                 return $db;

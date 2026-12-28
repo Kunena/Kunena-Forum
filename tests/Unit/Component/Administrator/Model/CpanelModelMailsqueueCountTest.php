@@ -16,6 +16,7 @@ use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseQuery;
 use Kunena\Forum\Administrator\Model\CpanelModel;
 use Kunena\Tests\Unit\UnitTestCase;
+use PHPUnit\Framework\MockObject\Stub;
 
 /**
  * The dashboard says how many e-mails wait to be sent: it counted every row of the mail queue, also the ones which were
@@ -35,7 +36,7 @@ class CpanelModelMailsqueueCountTest extends UnitTestCase
         }
 
         $query->method('where')->willReturnCallback(
-            function ($condition) use (&$where, $query) {
+            function ($condition) use (&$where, $query): Stub {
                 $where[] = implode(' AND ', (array) $condition);
 
                 return $query;

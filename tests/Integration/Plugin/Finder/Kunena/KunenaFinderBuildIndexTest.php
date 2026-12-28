@@ -185,7 +185,7 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
         (new ReflectionProperty(Kunena::class, 'viewLevels'))->setValue($plugin, []);
 
         $indexer = $this->createStub(Indexer::class);
-        $indexer->method('index')->willReturnCallback(function ($item) {
+        $indexer->method('index')->willReturnCallback(function ($item): int {
             $this->indexed[] = (int) $item->id;
 
             return 1;
@@ -224,7 +224,7 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
 
         $items   = [];
         $indexer = $this->createStub(Indexer::class);
-        $indexer->method('index')->willReturnCallback(static function ($item) use (&$items, &$dates) {
+        $indexer->method('index')->willReturnCallback(static function ($item) use (&$items, &$dates): int {
             $items[] = [(int) $item->id, $item->language, str_contains((string) $item->route, 'Itemid')];
             $dates[] = $item->start_date ?? null;
 
@@ -268,7 +268,7 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
 
         $items   = [];
         $indexer = $this->createStub(Indexer::class);
-        $indexer->method('index')->willReturnCallback(static function ($item) use (&$items) {
+        $indexer->method('index')->willReturnCallback(static function ($item) use (&$items): int {
             $items[(int) $item->id] = (int) $item->access;
 
             return 1;
@@ -298,7 +298,7 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
         (new ReflectionProperty(Kunena::class, 'viewLevels'))->setValue($plugin, []);
 
         $indexer = $this->createStub(Indexer::class);
-        $indexer->method('index')->willReturnCallback(function ($item) {
+        $indexer->method('index')->willReturnCallback(function ($item): int {
             $this->indexed[] = (int) $item->id;
 
             return 1;
@@ -353,7 +353,7 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
 
             $items   = [];
             $indexer = $this->createStub(Indexer::class);
-            $indexer->method('index')->willReturnCallback(static function ($item) use (&$items) {
+            $indexer->method('index')->willReturnCallback(static function ($item) use (&$items): int {
                 $items[] = [(int) $item->id, (int) $item->access, (int) $item->state];
 
                 return 1;
@@ -445,7 +445,7 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
             $items   = [];
             $hidden  = null;
             $indexer = $this->createStub(Indexer::class);
-            $indexer->method('index')->willReturnCallback(static function ($item) use (&$items, &$hidden, $db) {
+            $indexer->method('index')->willReturnCallback(static function ($item) use (&$items, &$hidden, $db): int {
                 // The entries when the first message is indexed again: the request can end at any one of them.
                 $hidden ??= $db->setQuery("SELECT GROUP_CONCAT(link_id ORDER BY link_id) FROM #__finder_links WHERE state = 0 AND md5sum = ''")->loadResult();
                 $items[] = [(int) $item->id, (int) $item->state];
@@ -618,7 +618,7 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
 
         $routes  = [];
         $indexer = $this->createStub(Indexer::class);
-        $indexer->method('index')->willReturnCallback(static function ($item) use (&$routes) {
+        $indexer->method('index')->willReturnCallback(static function ($item) use (&$routes): int {
             $routes[] = $item->language . (str_contains((string) $item->route, '&Itemid=7') ? ' menu item' : '');
 
             return 1;

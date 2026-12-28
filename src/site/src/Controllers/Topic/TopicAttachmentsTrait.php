@@ -542,9 +542,9 @@ trait TopicAttachmentsTrait
                 $this->checkPendingLimit();
 
                 // We have it all, lets create the attachment.
-                $uploadFile                 = $upload->getProtectedFile();
-                list($basename, $extension) = $upload->splitFilename();
-                $attachment                 = new KunenaAttachment();
+                $uploadFile             = $upload->getProtectedFile();
+                [$basename, $extension] = $upload->splitFilename();
+                $attachment             = new KunenaAttachment();
 
                 // The name which the editor sent is kept as the upload without JavaScript keeps it: no folder, no control character,
                 // and within its column (a longer name was an error of a strict database).

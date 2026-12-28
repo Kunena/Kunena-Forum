@@ -125,8 +125,8 @@ class TopicsModel extends KunenaModel
         }
 
         // Only the deleted posts which the user sees in their topics ("Show deleted messages"), as the page of the list.
-        $params['seeDeleted']               = true;
-        list($this->total, $this->messages) = KunenaMessageHelper::getLatestMessages($this->getState('list.categories'), $start, $limit, $params);
+        $params['seeDeleted']           = true;
+        [$this->total, $this->messages] = KunenaMessageHelper::getLatestMessages($this->getState('list.categories'), $start, $limit, $params);
 
         $topicids = [];
 
@@ -329,7 +329,7 @@ class TopicsModel extends KunenaModel
             'subscribed' => $subscriptions,
         ];
 
-        list($this->total, $this->topics) = KunenaTopicHelper::getLatestTopics($latestCategory, $limitstart, $limit, $params);
+        [$this->total, $this->topics] = KunenaTopicHelper::getLatestTopics($latestCategory, $limitstart, $limit, $params);
 
         $this->_common();
     }
@@ -428,7 +428,7 @@ class TopicsModel extends KunenaModel
             'where'     => $where,
         ];
 
-        list($this->total, $this->topics) = KunenaTopicHelper::getLatestTopics($latestCategory, $limitstart, $limit, $params);
+        [$this->total, $this->topics] = KunenaTopicHelper::getLatestTopics($latestCategory, $limitstart, $limit, $params);
 
         $this->_common();
     }

@@ -480,7 +480,7 @@ class KunenaController extends BaseController
         // Check for a controller.task command.
         if (str_contains($command, '.')) {
             // Explode the controller.task command.
-            list($view, $task) = explode('.', $command);
+            [$view, $task] = explode('.', $command);
 
             // Reset the task without the controller context.
             $input->set('task', $task);

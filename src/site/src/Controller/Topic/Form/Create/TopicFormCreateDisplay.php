@@ -225,7 +225,7 @@ class TopicFormCreateDisplay extends KunenaControllerDisplay
             $this->category = $chosen;
         }
 
-        list($this->topic, $this->message) = $this->category->newTopic($saved);
+        [$this->topic, $this->message] = $this->category->newTopic($saved);
 
         // When no category set, use default icon set
         $iconset = $catid || $this->category === $chosen ? $this->topic->getCategory()->iconset : 'default';

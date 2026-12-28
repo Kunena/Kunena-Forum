@@ -176,9 +176,9 @@ class SearchModel extends KunenaModel
             $params['language'] = 'all';
         }
 
-        $limitstart                         = $this->getState('list.start');
-        $limit                              = $this->getState('list.limit');
-        list($this->total, $this->messages) = KunenaMessageHelper::getLatestMessages($this->getState('query.catids'), $limitstart, $limit, $params);
+        $limitstart                     = $this->getState('list.start');
+        $limit                          = $this->getState('list.limit');
+        [$this->total, $this->messages] = KunenaMessageHelper::getLatestMessages($this->getState('query.catids'), $limitstart, $limit, $params);
 
         if ($limit && $this->total <= $limitstart) {
             $this->setState('list.start', max(0, (int) ceil($this->total / $limit) - 1) * $limit);

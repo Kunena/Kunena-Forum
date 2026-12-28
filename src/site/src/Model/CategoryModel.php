@@ -338,7 +338,7 @@ class CategoryModel extends CategoriesModel
                 }
             }
 
-            list($this->total, $this->topics) = KunenaTopicHelper::getLatestTopics($catid, $limitstart, $limit, $params);
+            [$this->total, $this->topics] = KunenaTopicHelper::getLatestTopics($catid, $limitstart, $limit, $params);
 
             if ($this->total > 0) {
                 // Collect user ids for avatar prefetch when integrated

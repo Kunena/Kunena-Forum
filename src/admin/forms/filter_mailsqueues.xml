@@ -18,6 +18,14 @@
             validate="options"
         >
             <option value="">JGLOBAL_SORT_BY</option>
+            <option value="subject ASC">COM_KUNENA_FILTER_FIELD_TITLE_ASC</option>
+            <option value="subject DESC">COM_KUNENA_FILTER_FIELD_TITLE_DESC</option>
+            <option value="messageId ASC">COM_KUNENA_FILTER_FIELD_POST_ASC</option>
+            <option value="messageId DESC">COM_KUNENA_FILTER_FIELD_POST_DESC</option>
+            <option value="categoryName ASC">COM_KUNENA_FILTER_FIELD_CATEGORY_ASC</option>
+            <option value="categoryName DESC">COM_KUNENA_FILTER_FIELD_CATEGORY_DESC</option>
+            <option value="send ASC">COM_KUNENA_FILTER_FIELD_SEND_ASC</option>
+            <option value="send DESC">COM_KUNENA_FILTER_FIELD_SEND_DESC</option>
             <option value="id ASC">JGRID_HEADING_ID_ASC</option>
             <option value="id DESC">JGRID_HEADING_ID_DESC</option>
         </field>

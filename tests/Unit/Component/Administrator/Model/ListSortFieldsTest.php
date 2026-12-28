@@ -53,6 +53,7 @@ class ListSortFieldsTest extends UnitTestCase
     #[TestWith(['attachments', 'attachments'])]
     #[TestWith(['categories', 'categories'])]
     #[TestWith(['logs', 'logs'])]
+    #[TestWith(['mailsqueues', 'mailsqueues'])]
     #[TestWith(['ranks', 'ranks'])]
     #[TestWith(['smilies', 'smilies'])]
     #[TestWith(['users', 'users'])]

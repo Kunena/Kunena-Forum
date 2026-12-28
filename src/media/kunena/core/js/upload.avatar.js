@@ -38,11 +38,15 @@
 			try {
 				const response = await post(url);
 
-				if (response.ok) {
+				// "false" is an avatar which could not be removed from the profile.
+				if (response.ok && (await response.json()) !== false) {
 					button.parentElement?.remove();
+				} else {
+					removeFailed(button);
 				}
 			} catch {
 				// The avatar stays: the network or the server failed.
+				removeFailed(button);
 			}
 		});
 
@@ -68,12 +72,25 @@
 		});
 	};
 
-	const enableSubmit = () => {
-		const submit = document.getElementById('form_submit_button');
+	// The avatar on its way: "Save" of the profile left the page and stopped the upload, and the old avatar stayed without a word.
+	let uploading = 0;
 
-		if (submit) {
-			submit.disabled = false;
-		}
+	const setSubmit = (change) => {
+		uploading += change;
+		document.getElementById('fileupload')?.form?.querySelectorAll('[type="submit"]').forEach((submit) => {
+			submit.disabled = uploading > 0;
+		});
+	};
+
+	// The avatar is still there: say so.
+	const removeFailed = (button) => {
+		const error = document.createElement('div');
+
+		error.className = 'alert alert-danger';
+		error.setAttribute('role', 'alert');
+		error.textContent = Joomla.Text._('JERROR_AN_ERROR_HAS_OCCURRED');
+		button.parentElement?.querySelector('.alert')?.remove();
+		button.after(error);
 	};
 
 	const init = () => {
@@ -101,6 +118,7 @@
 			accept: (chosen) => chosen.slice(0, max_avatar),
 			add: (file) => {
 				setProgress(0);
+				setSubmit(1);
 				files.replaceChildren();
 
 				const context = item(file.name);
@@ -116,6 +134,8 @@
 				setProgress(total ? Math.floor(loaded / total * 100) : 0);
 			},
 			done: (result, context, file) => {
+				setSubmit(-1);
+
 				const span = context.querySelector('span');
 
 				if (result.location && span) {
@@ -135,11 +155,7 @@
 					context.append(removeButton(userId(), file.name));
 				}
 
-				if (result.success === true) {
-					enableSubmit();
-				} else if (result.message) {
-					enableSubmit();
-
+				if (result.success !== true && result.message) {
 					const error = document.createElement('div');
 
 					error.className = 'alert alert-danger';
@@ -149,6 +165,8 @@
 				}
 			},
 			fail: (message, context) => {
+				setSubmit(-1);
+
 				const error = document.createElement('span');
 
 				error.className = 'text-danger';

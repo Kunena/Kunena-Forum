@@ -228,8 +228,8 @@ test('an image is shown small before it is sent, another file is not', async () 
 });
 
 const avatar = async ({ server = () => ({}), userid = '7' } = {}) => {
-	const page = open(`<input type="file" id="fileupload" name="file"><input id="kunena_userid" value="${userid}"><div id="files"></div><div id="progress"><div class="bar"></div></div>
-		<button id="form_submit_button" disabled></button>`, {
+	const page = open(`<form><input type="file" id="fileupload" name="file"><input id="kunena_userid" value="${userid}"><div id="files"></div><div id="progress"><div class="bar"></div></div>
+		<button id="save" type="submit">Save</button></form>`, {
 		server,
 		options: {
 			'com_kunena.avatar_delete': '<i class="icon"></i>', 'com_kunena.avatar_remove_url': '/remove?x=1', 'com_kunena.avatar_upload_url': '/avatar', 'com_kunena.avatar_preload_url': '/preload',
@@ -262,11 +262,25 @@ test('one new avatar takes the place of the old one; the removal is offered for 
 		await settle();
 		assert.equal(page.sent.length, 1);
 		assert.deepEqual(page.texts('#files span'), ['me.png']);
+		assert.equal(page.byId('save').disabled, true, 'the page would be left while the file is on its way');
 		await page.sent[0].answer({ success, message: success ? '' : '<b>Too large</b>' });
 		assert.equal(page.all('#files button').length, success ? 1 : 0);
-		assert.equal(page.byId('form_submit_button').disabled, false);
+		assert.equal(page.byId('save').disabled, false);
 		assert.deepEqual(page.texts('.alert'), success ? [] : ['<b>Too large</b>']);
 	}
+});
+
+test('Save waits for the last of two avatars', async () => {
+	const page = await avatar();
+
+	page.fire(page.byId('fileupload'), 'change');
+	page.fire(page.byId('fileupload'), 'change');
+	await settle();
+	assert.equal(page.sent.length, 2);
+	await page.sent[0].answer({ success: true });
+	assert.equal(page.byId('save').disabled, true);
+	await page.sent[1].answer({ success: true });
+	assert.equal(page.byId('save').disabled, false);
 });
 
 test('with the gallery only the avatar is shown and can be removed too', async () => {
@@ -285,11 +299,15 @@ test('with the gallery only the avatar is shown and can be removed too', async (
 });
 
 test('an avatar which the server does not remove stays', async () => {
-	const page = await avatar({ server: (request) => (request.path === '/preload' ? { name: 'now.png', path: '/now.png' } : 403) });
+	for (const answer of [403, false]) {
+		const page = await avatar({ server: (request) => (request.path === '/preload' ? { name: 'now.png', path: '/now.png' } : answer) });
 
-	await page.find('#files button').click();
-	await settle();
-	assert.equal(page.byId('files').children.length, 1);
+		await page.find('#files button').click();
+		await settle();
+		await settle();
+		assert.equal(page.byId('files').children.length, 1, String(answer));
+		assert.deepEqual(page.texts('#files .alert'), ['JERROR_AN_ERROR_HAS_OCCURRED']);
+	}
 });
 
 test('the files of an editor go to the uploads of the page', async () => {

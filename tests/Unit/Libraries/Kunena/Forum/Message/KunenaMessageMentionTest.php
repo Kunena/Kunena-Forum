@@ -74,7 +74,7 @@ class KunenaMessageMentionTest extends UnitTestCase
 
     /**
      * The mentions of a post of thousands of nested tags are found in one pass: saving the post, and each request of the popups of
-     * the mentioned user, read the text again for each level. The limit is far above the time of one pass (less than a second).
+     * the mentioned user, read the text again for each level (25 seconds and more). One pass takes less than a second, on a busy server of GitHub once 5.7.
      */
     public function testTheMentionsOfALongTextOfNestedTags(): void
     {
@@ -83,7 +83,7 @@ class KunenaMessageMentionTest extends UnitTestCase
             $start = microtime(true);
             $left  = KunenaMessage::mentionText($text);
 
-            $this->assertLessThan(5, microtime(true) - $start);
+            $this->assertLessThan(15, microtime(true) - $start);
             $this->assertTrue($left === '[mention userid=5]A[/mention] end', 'The blocks are not taken out: ' . $tag);
         }
     }

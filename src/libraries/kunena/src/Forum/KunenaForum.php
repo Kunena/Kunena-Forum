@@ -160,7 +160,7 @@ abstract class KunenaForum
         self::$version_major = substr(self::$version, 0, 3);
 
         // Only set version name to 'Git Repository' if the version contains development indicators
-        if (strpos(self::$version, 'GIT') !== false) {
+        if (str_contains(self::$version, 'GIT')) {
             self::$version_name = ('@kunenaversionname@' == '@' . 'kunenaversionname' . '@') ? 'Git Repository' : '@kunenaversionname@';
         } elseif ((string) self::$version_name === '') {
             // No name: a stable release. (The name was read from the manifest again here: without a manifest every version was

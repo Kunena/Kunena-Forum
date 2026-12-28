@@ -515,7 +515,7 @@ class KunenaTableMap
         // Get the default values for the class from the table.
         foreach ($this->getFields() as $k => $v) {
             // If the property is not the primary key or private, reset it.
-            if ($k != $this->_tbl_key && (strpos($k, '_') !== 0)) {
+            if ($k != $this->_tbl_key && (!str_starts_with($k, '_'))) {
                 $this->{$k} = $v->Default;
             }
         }

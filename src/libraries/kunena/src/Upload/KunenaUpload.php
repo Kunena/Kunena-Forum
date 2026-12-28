@@ -201,7 +201,7 @@ class KunenaUpload
                 throw new RuntimeException(Text::_('COM_KUNENA_UPLOAD_ERROR_EXTRA_CHUNK'), 400);
             }
 
-            if (strpos($contentType, 'multipart') !== false) {
+            if (str_contains($contentType, 'multipart')) {
                 // Older WebKit browsers didn't support multipart in HTML5.
                 $exception = $this->checkUpload($_FILES['file']);
 

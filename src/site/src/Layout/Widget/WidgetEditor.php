@@ -62,7 +62,7 @@ class WidgetEditor extends KunenaLayout
             if (empty($editorbuttons)) {
                 $templatesettings->set('editorButtons', 'Image,Link,Unlink');
             } else {
-                if (strstr($editorbuttons, 'Image') !== false && strstr($editorbuttons, 'Link,Unlink') === false) {
+                if (str_contains($editorbuttons, 'Image') && !str_contains($editorbuttons, 'Link,Unlink')) {
                     $editorbuttons .= ',Link,Unlink';
                     $templatesettings->set('editorButtons', $editorbuttons);
                 } elseif (str_contains($editorbuttons, 'Link,Unlink') && !str_contains($editorbuttons, 'Image')) {

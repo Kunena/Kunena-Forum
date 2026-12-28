@@ -99,7 +99,7 @@ class PluginsController extends AdminController
     public function execute($task)
     {
         $ids  = ArrayHelper::toInteger((array) $this->input->get('cid', [], 'array'));
-        $name = strtolower((string) (strpos((string) $task, '.') !== false ? substr((string) $task, strrpos((string) $task, '.') + 1) : $task));
+        $name = strtolower((string) (str_contains((string) $task, '.') ? substr((string) $task, strrpos((string) $task, '.') + 1) : $task));
 
         // The plugins are extensions of Joomla: also the right to open its plugin manager, as the list of Joomla asks. The model
         // asks only for the right to change the state, which a group can have without that one.

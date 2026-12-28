@@ -324,7 +324,7 @@ class KunenaLayout extends KunenaBase
             $title = Text::sprintf('COM_KUNENA_VIEW_CATEGORY_LIST_CATEGORY_TITLE', $category->name);
 
             if (isset($class)) {
-                if (strpos($class, 'hasTooltip') !== false) {
+                if (str_contains($class, 'hasTooltip')) {
                     // Tooltips will decode HTML and we don't want the HTML to be parsed
                     $filter = InputFilter::getInstance();
                     $title  = $filter->clean($title, 'string');
@@ -407,7 +407,7 @@ class KunenaLayout extends KunenaBase
                 ? $lastTopic->first_post_message : $lastTopic->last_post_message;
             $title   = self::excerpt((string) $message);
 
-            if (strpos($class, 'hasTooltip') !== false) {
+            if (str_contains($class, 'hasTooltip')) {
                 // Tooltips will decode HTML and we don't want the HTML to be parsed
                 $filter = InputFilter::getInstance();
                 $title  = $filter->clean($title, 'string');
@@ -495,7 +495,7 @@ class KunenaLayout extends KunenaBase
             $title = self::excerpt((string) ($last ? $topic->last_post_message : $topic->first_post_message));
 
             if ($class !== null) {
-                if (strpos($class, 'hasTooltip') !== false) {
+                if (str_contains($class, 'hasTooltip')) {
                     // Tooltips will decode HTML and we don't want the HTML to be parsed
                     $filter = InputFilter::getInstance();
                     $title  = $filter->clean($title, 'string');

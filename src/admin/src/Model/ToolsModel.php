@@ -761,9 +761,9 @@ class ToolsModel extends AdminModel
      */
     protected function getExtensionVersion(string $extension, string $name): string
     {
-        if (substr($extension, 0, 4) == 'com_') {
+        if (str_starts_with($extension, 'com_')) {
             $path = JPATH_ADMINISTRATOR . "/components/{$extension}";
-        } elseif (substr($extension, 0, 4) == 'mod_') {
+        } elseif (str_starts_with($extension, 'mod_')) {
             $path = JPATH_SITE . "/modules/{$extension}";
         } else {
             list($folder, $element) = explode('/', $extension, 2);

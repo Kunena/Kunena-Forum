@@ -666,11 +666,11 @@ final class KunenaMarkup
             }
 
             // Table: a row with a pipe, followed by the row with the dashes.
-            if (strpos($line, '|') !== false && $i + 1 < $count && preg_match('/^[ \t]*\|?[ \t]*:?-{3,}:?[ \t]*(\|[ \t]*:?-{3,}:?[ \t]*)*\|?[ \t]*$/', $lines[$i + 1])) {
+            if (str_contains($line, '|') && $i + 1 < $count && preg_match('/^[ \t]*\|?[ \t]*:?-{3,}:?[ \t]*(\|[ \t]*:?-{3,}:?[ \t]*)*\|?[ \t]*$/', $lines[$i + 1])) {
                 $rows = ['[tr]' . $this->tableCells($line, 'th') . '[/tr]'];
                 $i++;
 
-                while ($i + 1 < $count && strpos($lines[$i + 1], '|') !== false) {
+                while ($i + 1 < $count && str_contains($lines[$i + 1], '|')) {
                     $i++;
                     $rows[] = '[tr]' . $this->tableCells($lines[$i], 'td') . '[/tr]';
                 }
@@ -761,7 +761,7 @@ final class KunenaMarkup
     private function restore(string $text): string
     {
         // A protected piece can contain markers of another piece.
-        for ($i = 0; $i < 10 && strpos($text, "\x1A") !== false; $i++) {
+        for ($i = 0; $i < 10 && str_contains($text, "\x1A"); $i++) {
             $text = self::replace('/\x1A(\d+)\x1B/', fn (array $m): string => $this->store[(int) $m[1]] ?? '', $text);
         }
 

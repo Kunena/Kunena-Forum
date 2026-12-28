@@ -358,7 +358,7 @@ class KunenaTemplate
 
             // Generate CSS variables for scss compiler.
             foreach ($this->params->toArray() as $key => $value) {
-                if (substr($key, 0, 5) == 'style' && $value) {
+                if (str_starts_with($key, 'style') && $value) {
                     $this->style_variables[$key] = $value;
                 }
             }
@@ -2145,7 +2145,7 @@ HTML;
             $sef = '/index.php?option=com_kunena';
         }
 
-        if (strpos($_SERVER['REQUEST_URI'], $sef) !== false) {
+        if (str_contains($_SERVER['REQUEST_URI'], $sef)) {
             $isForumActive = true;
         } else {
             $isForumActive = false;

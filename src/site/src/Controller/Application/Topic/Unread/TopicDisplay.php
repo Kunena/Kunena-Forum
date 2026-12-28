@@ -17,10 +17,12 @@ namespace Kunena\Forum\Site\Controller\Application\Topic\Unread;
 
 use Exception;
 use Kunena\Forum\Libraries\Controller\KunenaControllerDisplay;
+use Kunena\Forum\Libraries\Exception\KunenaExceptionAuthorise;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
+use Kunena\Forum\Libraries\Route\KunenaRoute;
 
 /**
  * Class ComponentKunenaControllerApplicationTopicUnreadDisplay
@@ -54,20 +56,28 @@ class TopicDisplay extends KunenaControllerDisplay
         $catid = $this->input->getInt('catid', 0);
         $id    = $this->input->getInt('id', 0);
 
-        $category = KunenaCategoryHelper::get($catid);
-        $category->tryAuthorise();
+        try {
+            $category = KunenaCategoryHelper::get($catid);
+            $category->tryAuthorise();
 
-        $topic = KunenaTopicHelper::get($id);
-        $topic->tryAuthorise();
+            $topic = KunenaTopicHelper::get($id);
+            $topic->tryAuthorise();
 
-        KunenaTopicHelper::fetchNewStatus([$topic->id => $topic]);
-        $message = KunenaMessageHelper::get($topic->lastread ? $topic->lastread : $topic->last_post_id);
-        $message->tryAuthorise();
+            KunenaTopicHelper::fetchNewStatus([$topic->id => $topic]);
+            $message = KunenaMessageHelper::get($topic->lastread ? $topic->lastread : $topic->last_post_id);
+            $message->tryAuthorise();
+
+            $url = $topic->getUrl($category, false, $message);
+        } catch (KunenaExceptionAuthorise) {
+            // The page of the topic tells why it is not shown (not found, a login), or goes to its category: this page has no text of its
+            // own, a link to an unread topic which is gone was an empty page.
+            $url = KunenaRoute::_('index.php?option=com_kunena&view=topic&catid=' . $catid . '&id=' . $id, false);
+        }
 
         while (@ob_end_clean()) {
         }
 
-        $this->app->redirect($topic->getUrl($category, false, $message));
+        $this->app->redirect($url);
     }
 
     /**

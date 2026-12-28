@@ -298,3 +298,8 @@ test('a colour of CSS which the forum refuses is left out, the others stay', () 
 	assert.equal(htmlToBbcode('<p><span style="color:oklch(0.21 0.034 264.665)">x</span></p>'), '[color=oklch(0.21 0.034 264.665)]x[/color]');
 	assert.equal(htmlToBbcode('<p><span style="color:hsl(0, 75%, 60%)">x</span></p>'), '[color=hsl(0, 75%, 60%)]x[/color]');
 });
+
+test('a list without [*] stays as it was written', () => {
+	['[list][li]a[/li][li]b[/li][/list]', '[list=1]\n[li]a[/li]\n[/list]', 'x [list]text[/list] y'].forEach((bbcode) => assert.equal(roundTrip(bbcode), bbcode));
+	assert.equal(roundTrip('[list][*]a[/list]').includes('[list]'), true);
+});

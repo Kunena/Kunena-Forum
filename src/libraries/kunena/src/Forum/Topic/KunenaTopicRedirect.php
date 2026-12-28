@@ -147,7 +147,7 @@ abstract class KunenaTopicRedirect
     {
         $config = KunenaConfig::getInstance();
 
-        return isset($config->redirectDeletedTopics) ? (bool) $config->redirectDeletedTopics : false;
+        return isset($config->redirectDeletedTopics) && (bool) $config->redirectDeletedTopics;
     }
 
     /**

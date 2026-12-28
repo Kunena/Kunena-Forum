@@ -24,7 +24,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 class KunenaAnnouncementDatesTest extends LibraryTestCase
 {
-    private const NONE = '1000-01-01 00:00:00';
+    private const string NONE = '1000-01-01 00:00:00';
 
     protected function setUp(): void
     {

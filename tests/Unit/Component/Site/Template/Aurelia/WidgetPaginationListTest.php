@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  */
 class WidgetPaginationListTest extends UnitTestCase
 {
-    private const LAYOUT = 'src/site/template/aurelia/layouts/widget/pagination/list/default.php';
+    private const string LAYOUT = 'src/site/template/aurelia/layouts/widget/pagination/list/default.php';
 
     public function testOneNavWithOneListAndNoResponsiveClassOnTheNav(): void
     {

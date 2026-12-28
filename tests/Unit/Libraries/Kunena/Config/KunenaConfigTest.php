@@ -29,7 +29,7 @@ use ReflectionProperty;
  */
 class KunenaConfigTest extends UnitTestCase
 {
-    private const XML_OLD = '<?xml version="1.0" encoding="utf-8"?>
+    private const string XML_OLD = '<?xml version="1.0" encoding="utf-8"?>
 <config>
     <fieldset name="basic">
         <field name="boardTitle" type="text" default="Forum"/>
@@ -38,7 +38,7 @@ class KunenaConfigTest extends UnitTestCase
 </config>
 ';
 
-    private const XML_NEW = '<?xml version="1.0" encoding="utf-8"?>
+    private const string XML_NEW = '<?xml version="1.0" encoding="utf-8"?>
 <config>
     <fieldset name="basic">
         <field name="boardTitle" type="text" default="Forum"/>

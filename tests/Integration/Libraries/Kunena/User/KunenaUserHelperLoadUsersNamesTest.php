@@ -37,11 +37,11 @@ class KunenaUserHelperLoadUsersNamesTest extends IntegrationTestCase implements 
 {
     use DBTestTrait;
 
-    private const FIELD = 7;
+    private const int FIELD = 7;
 
-    private const ME = 46;
+    private const int ME = 46;
 
-    private const AUTHOR = 49;
+    private const int AUTHOR = 49;
 
     /**
      * The values of the static properties which the test replaces, put back after the test.

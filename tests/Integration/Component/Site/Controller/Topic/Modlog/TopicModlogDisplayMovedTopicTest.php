@@ -26,7 +26,7 @@ use ReflectionClass;
  */
 class TopicModlogDisplayMovedTopicTest extends ControllerTestCase
 {
-    private const MODERATOR = 11;
+    private const int MODERATOR = 11;
 
     /**
      * The entries of the page which the last task has opened, by the id of their topic.

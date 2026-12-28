@@ -35,9 +35,9 @@ class ExportDataOfOthersTest extends IntegrationTestCase implements DBTestInterf
 {
     use DBTestTrait;
 
-    private const USER = 42;
+    private const int USER = 42;
 
-    private const OTHER = 7;
+    private const int OTHER = 7;
 
     private ?Container $savedContainer = null;
 

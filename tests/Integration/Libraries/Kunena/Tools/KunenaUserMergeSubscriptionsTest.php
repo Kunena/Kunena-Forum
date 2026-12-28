@@ -27,9 +27,9 @@ class KunenaUserMergeSubscriptionsTest extends IntegrationTestCase implements DB
 {
     use DBTestTrait;
 
-    private const FROM = 101;
+    private const int FROM = 101;
 
-    private const INTO = 102;
+    private const int INTO = 102;
 
     private function move(string $table, string $other): void
     {

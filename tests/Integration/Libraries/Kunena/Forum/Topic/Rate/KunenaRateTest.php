@@ -23,9 +23,9 @@ use Kunena\Tests\Integration\LibraryTestCase;
  */
 class KunenaRateTest extends LibraryTestCase
 {
-    private const AUTHOR = 10;
+    private const int AUTHOR = 10;
 
-    private const USER = 20;
+    private const int USER = 20;
 
     protected function setUp(): void
     {

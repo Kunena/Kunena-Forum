@@ -22,9 +22,9 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 class DeleteButtonsConfirmTest extends UnitTestCase
 {
-    private const TOPIC = 'src/site/src/Controller/Topic/Item/Actions/TopicItemActionsDisplay.php';
+    private const string TOPIC = 'src/site/src/Controller/Topic/Item/Actions/TopicItemActionsDisplay.php';
 
-    private const MESSAGE = 'src/site/src/Controller/Message/Item/Actions/MessageItemActionsDisplay.php';
+    private const string MESSAGE = 'src/site/src/Controller/Message/Item/Actions/MessageItemActionsDisplay.php';
 
     public static function files(): array
     {

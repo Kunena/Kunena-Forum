@@ -30,49 +30,49 @@ use ReflectionProperty;
  */
 class TopicModerationTraitTest extends ControllerTestCase
 {
-    private const ADMIN = 10;
+    private const int ADMIN = 10;
 
     /**
      * Moderates CATEGORY and OTHER_CATEGORY.
      */
-    private const MODERATOR = 11;
+    private const int MODERATOR = 11;
 
     /**
      * Moderates OTHER_CATEGORY only.
      */
-    private const OTHER_MODERATOR = 12;
+    private const int OTHER_MODERATOR = 12;
 
     /**
      * Moderates CATEGORY, and is banned.
      */
-    private const BANNED_MODERATOR = 13;
+    private const int BANNED_MODERATOR = 13;
 
-    private const AUTHOR = 20;
+    private const int AUTHOR = 20;
 
-    private const MEMBER = 21;
+    private const int MEMBER = 21;
 
     /**
      * The topic of the author, with three posts (FIRST, REPLY, LAST) and one which waits for approval. It has a poll.
      */
-    private const TOPIC = 1;
+    private const int TOPIC = 1;
 
-    private const FIRST = 1;
+    private const int FIRST = 1;
 
-    private const REPLY = 2;
+    private const int REPLY = 2;
 
-    private const LAST = 3;
+    private const int LAST = 3;
 
-    private const WAITING = 4;
+    private const int WAITING = 4;
 
     /**
      * A topic with two posts (5, 6) in the same category. It has a poll.
      */
-    private const OTHER_TOPIC = 2;
+    private const int OTHER_TOPIC = 2;
 
     /**
      * A topic with one post (7) in the category which only its moderators read.
      */
-    private const CLOSED_TOPIC = 3;
+    private const int CLOSED_TOPIC = 3;
 
     protected array $settings = ['logModeration' => 1];
 

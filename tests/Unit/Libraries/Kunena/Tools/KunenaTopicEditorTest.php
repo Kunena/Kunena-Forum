@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  */
 class KunenaTopicEditorTest extends UnitTestCase
 {
-    private const SAVED = [
+    private const array SAVED = [
         10 => ['subject' => 'Welcome', 'message' => "Hello\nworld"],
         11 => ['subject' => 'Re: Welcome', 'message' => 'Thanks'],
     ];

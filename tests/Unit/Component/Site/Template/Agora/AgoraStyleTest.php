@@ -30,7 +30,7 @@ use RecursiveIteratorIterator;
  */
 class AgoraStyleTest extends UnitTestCase
 {
-    private const AGORA = 'src/site/template/agora';
+    private const string AGORA = 'src/site/template/agora';
 
     protected function setUp(): void
     {

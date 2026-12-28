@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  */
 class KunenaDuplicatePostsTest extends UnitTestCase
 {
-    private const SPAM = 'Buy the best watches in our shop today, cheap and fast.';
+    private const string SPAM = 'Buy the best watches in our shop today, cheap and fast.';
 
     public function testTheTextIsComparedWithoutItsForm(): void
     {

@@ -26,20 +26,20 @@ use SimpleXMLElement;
  */
 class TemplateOptionDetailsTest extends UnitTestCase
 {
-    private const FILE = 'src/site/template/aurelia/config/config.xml';
+    private const string FILE = 'src/site/template/aurelia/config/config.xml';
 
     /**
      * Options which no code reads by their name (found by the first run of this test). They are listed here so that a new option
      * without code fails, and an option which gets code is taken out of the list.
      */
-    private const KNOWN_UNUSED = ['profileIconset', 'editorIconset'];
+    private const array KNOWN_UNUSED = ['profileIconset', 'editorIconset'];
 
     /**
      * Template parameters which the code reads (with a start value of its own, or without one) but which config.xml of the template
      * does not have: they can not be changed in the administration. They are listed so that a new read of an undefined option
      * fails; an option which gets a field in config.xml is taken out of the list.
      */
-    private const KNOWN_UNDEFINED = [
+    private const array KNOWN_UNDEFINED = [
         'maxPersonalText',
         'disableEmoticons',
         'menu_showall',
@@ -50,7 +50,7 @@ class TemplateOptionDetailsTest extends UnitTestCase
     /**
      * Families of options which are read with a name that is made in the code: 'avatarSizeX' . $name.
      */
-    private const FAMILIES = ['/^avatarSize[XY]\w+$/' => ["'avatarSizeX'", "'avatarSizeY'"]];
+    private const array FAMILIES = ['/^avatarSize[XY]\w+$/' => ["'avatarSizeX'", "'avatarSizeY'"]];
 
     /** @var array<string,SimpleXMLElement>|null */
     private static ?array $fields = null;

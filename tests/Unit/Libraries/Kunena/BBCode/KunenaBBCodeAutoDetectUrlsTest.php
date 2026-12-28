@@ -29,18 +29,18 @@ class KunenaBBCodeAutoDetectUrlsTest extends UnitTestCase
      * The steps PCRE may take for one match of a short text (a hundredth of its default): a pattern which doubles its work for each
      * character, or reads the rest again from each character, soon passes it.
      */
-    private const FEW_STEPS = '10000';
+    private const string FEW_STEPS = '10000';
 
     /**
      * The default of PCRE, for a long text: a few steps for each character are fine.
      */
-    private const DEFAULT_STEPS = '1000000';
+    private const string DEFAULT_STEPS = '1000000';
 
     /**
      * The time for a long text, in seconds. The patterns need some milliseconds; with the rest read again from each character it is
      * far more than this. (PCRE does not count every character it reads, so the steps alone do not show that.)
      */
-    private const TIME = 3;
+    private const int TIME = 3;
 
     private string|false $steps = false;
 

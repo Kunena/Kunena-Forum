@@ -23,9 +23,9 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
  */
 class UserControllerWarnTwiceTest extends ControllerTestCase
 {
-    private const ADMIN = 10;
+    private const int ADMIN = 10;
 
-    private const MEMBER = 20;
+    private const int MEMBER = 20;
 
     protected array $settings = ['warnings' => 1, 'warningBanPoints' => 10, 'warningBanDays' => 7, 'warningExpireDays' => 30, 'logModeration' => 0];
 

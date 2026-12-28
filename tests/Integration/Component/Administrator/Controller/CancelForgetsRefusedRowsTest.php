@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 class CancelForgetsRefusedRowsTest extends ControllerTestCase
 {
-    private const ADMIN = 10;
+    private const int ADMIN = 10;
 
     private string $class = BadgesController::class;
 

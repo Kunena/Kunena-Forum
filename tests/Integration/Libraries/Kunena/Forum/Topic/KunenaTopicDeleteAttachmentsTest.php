@@ -42,14 +42,14 @@ class KunenaTopicDeleteAttachmentsTest extends IntegrationTestCase implements DB
 {
     use DBTestTrait;
 
-    private const CATEGORY = 2;
+    private const int CATEGORY = 2;
 
-    private const OTHER_CATEGORY = 3;
+    private const int OTHER_CATEGORY = 3;
 
     /**
      * The topic which the shadows point to, with its messages.
      */
-    private const TARGET = 1;
+    private const int TARGET = 1;
 
     /**
      * The objects of Joomla and of Kunena which the test replaces, put back after the test.
@@ -280,7 +280,7 @@ class KunenaTopicDeleteAttachmentsTest extends IntegrationTestCase implements DB
         ];
     }
 
-    private const ONLY_THE_SECOND = ['private' => [2], 'posts' => [2], 'users' => [2], 'attachments' => [2]];
+    private const array ONLY_THE_SECOND = ['private' => [2], 'posts' => [2], 'users' => [2], 'attachments' => [2]];
 
     /**
      * A topic deleted for good takes the private messages of its posts with it (one topic, and several topics at once). They

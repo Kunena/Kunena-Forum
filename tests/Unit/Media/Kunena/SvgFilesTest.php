@@ -27,12 +27,12 @@ use RecursiveIteratorIterator;
  */
 class SvgFilesTest extends UnitTestCase
 {
-    private const SVG = 'http://www.w3.org/2000/svg';
+    private const string SVG = 'http://www.w3.org/2000/svg';
 
     /**
      * The folders whose icons KunenaSvgIcons writes into the page.
      */
-    private const INLINE = ['src/media/kunena/core/svg', 'src/media/kunena/core/images/social', 'src/media/kunena/topic_icons'];
+    private const array INLINE = ['src/media/kunena/core/svg', 'src/media/kunena/core/images/social', 'src/media/kunena/topic_icons'];
 
     /**
      * @return  string[]  The SVG files under a folder of the checkout, by their path in the checkout.

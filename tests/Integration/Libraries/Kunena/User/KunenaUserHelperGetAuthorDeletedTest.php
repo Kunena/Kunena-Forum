@@ -39,7 +39,7 @@ class KunenaUserHelperGetAuthorDeletedTest extends IntegrationTestCase implement
 {
     use DBTestTrait;
 
-    private const FIELD = 7;
+    private const int FIELD = 7;
 
     /**
      * The values of the static properties which the test replaces, put back after the test.

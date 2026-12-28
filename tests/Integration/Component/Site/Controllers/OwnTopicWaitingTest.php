@@ -25,11 +25,11 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
  */
 class OwnTopicWaitingTest extends ControllerTestCase
 {
-    private const STAFF = 10;
+    private const int STAFF = 10;
 
-    private const STARTER = 20;
+    private const int STARTER = 20;
 
-    private const OTHER = 30;
+    private const int OTHER = 30;
 
     protected function controller(): string
     {

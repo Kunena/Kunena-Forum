@@ -26,9 +26,9 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 class TopicsModelGuestProfileTest extends ControllerTestCase
 {
-    private const MEMBER = 20;
+    private const int MEMBER = 20;
 
-    private const READER = 30;
+    private const int READER = 30;
 
     protected function controller(): string
     {

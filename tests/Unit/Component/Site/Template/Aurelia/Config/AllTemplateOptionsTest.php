@@ -22,7 +22,7 @@ use SimpleXMLElement;
  */
 class AllTemplateOptionsTest extends UnitTestCase
 {
-    private const FILE = 'src/site/template/aurelia/config/config.xml';
+    private const string FILE = 'src/site/template/aurelia/config/config.xml';
 
     /** @var array<string,SimpleXMLElement>|null */
     private static ?array $fields = null;

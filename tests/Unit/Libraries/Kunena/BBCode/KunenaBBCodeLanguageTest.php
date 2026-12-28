@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  */
 class KunenaBBCodeLanguageTest extends UnitTestCase
 {
-    private const BBCODE = 'src/libraries/kunena/src/BBCode/KunenaBBCode.php';
+    private const string BBCODE = 'src/libraries/kunena/src/BBCode/KunenaBBCode.php';
 
     /**
      * The body of KunenaBBCode::__construct(), up to the closing brace of the method.

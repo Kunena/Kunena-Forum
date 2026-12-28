@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  */
 class KunenaScheduledTasksTest extends UnitTestCase
 {
-    private const NOW = 1_800_000_000;
+    private const int NOW = 1_800_000_000;
 
     private static function task(array $values): array
     {

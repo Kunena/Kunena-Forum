@@ -33,7 +33,7 @@ class RouterTest extends UnitTestCase
     public const SEF_VIEWS = ['' => 1, 'home' => 1, 'category' => 1, 'topic' => 1];
 
     // The stock "Category list" menu item
-    private const MENU_LIST = ['view' => 'category', 'layout' => 'list', 'catid' => 0];
+    private const array MENU_LIST = ['view' => 'category', 'layout' => 'list', 'catid' => 0];
 
     private mixed $saved = null;
 

@@ -34,11 +34,11 @@ class KunenaPollRemovedOptionTest extends IntegrationTestCase implements DBTestI
 {
     use DBTestTrait;
 
-    private const POLL = 4;
+    private const int POLL = 4;
 
-    private const REMOVED = 11;
+    private const int REMOVED = 11;
 
-    private const KEPT = 12;
+    private const int KEPT = 12;
 
     protected function setUp(): void
     {

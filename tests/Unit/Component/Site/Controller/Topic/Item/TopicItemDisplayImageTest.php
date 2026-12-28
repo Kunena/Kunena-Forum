@@ -25,9 +25,9 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 class TopicItemDisplayImageTest extends UnitTestCase
 {
-    private const IMAGE = 'https://192.0.2.1/photo.jpg';
+    private const string IMAGE = 'https://192.0.2.1/photo.jpg';
 
-    private const FALLBACK = 'https://192.0.2.2/hero.png';
+    private const string FALLBACK = 'https://192.0.2.2/hero.png';
 
     protected function setUp(): void
     {

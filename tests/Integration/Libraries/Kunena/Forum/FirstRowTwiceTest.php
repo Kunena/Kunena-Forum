@@ -29,7 +29,7 @@ use ReflectionProperty;
  */
 class FirstRowTwiceTest extends LibraryTestCase
 {
-    private const USER = 20;
+    private const int USER = 20;
 
     protected function setUp(): void
     {

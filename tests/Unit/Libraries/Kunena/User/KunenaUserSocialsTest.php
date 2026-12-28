@@ -24,12 +24,12 @@ use ReflectionProperty;
  */
 class KunenaUserSocialsTest extends UnitTestCase
 {
-    private const LINKED = [
+    private const array LINKED = [
         'weibo' => 'https://weibo.com/##VALUE##',
         'qzone' => 'https://user.qzone.qq.com/##VALUE##',
     ];
 
-    private const UNLINKED = ['microsoft', 'qqsocial', 'wechat', 'apple', 'signal'];
+    private const array UNLINKED = ['microsoft', 'qqsocial', 'wechat', 'apple', 'signal'];
 
     public function testWeiboAndQzoneLinkToTheProfile(): void
     {

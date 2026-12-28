@@ -27,11 +27,11 @@ use ReflectionProperty;
  */
 class ApproveNotifiesTest extends ControllerTestCase
 {
-    private const ADMIN = 10;
+    private const int ADMIN = 10;
 
-    private const AUTHOR = 20;
+    private const int AUTHOR = 20;
 
-    private const SUBSCRIBER = 30;
+    private const int SUBSCRIBER = 30;
 
     protected array $settings = ['email' => 'forum@example.org', 'sendEmails' => 1, 'allowSubscriptions' => 1, 'mailSubscribers' => 1, 'digestEmails' => 0, 'logModeration' => 1];
 

@@ -41,7 +41,7 @@ class KunenaCategoryUpdateLastTopicTest extends IntegrationTestCase implements D
 {
     use DBTestTrait;
 
-    private const CATEGORY = 2;
+    private const int CATEGORY = 2;
 
     /**
      * The objects of Joomla and of Kunena which the test replaces, put back after the test.

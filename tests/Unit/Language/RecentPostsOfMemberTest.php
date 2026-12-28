@@ -25,7 +25,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 class RecentPostsOfMemberTest extends UnitTestCase
 {
-    private const KEY = 'COM_KUNENA_VIEW_TOPICS_POSTS_MODE_DEFAULT_NEW';
+    private const string KEY = 'COM_KUNENA_VIEW_TOPICS_POSTS_MODE_DEFAULT_NEW';
 
     private ?Language $language = null;
 

@@ -23,7 +23,7 @@ use ReflectionClassConstant;
  */
 class FeatureWiringTest extends UnitTestCase
 {
-    private const AURELIA = 'src/site/template/aurelia';
+    private const string AURELIA = 'src/site/template/aurelia';
 
     private function assertFileHas(string $file, string ...$needles): void
     {

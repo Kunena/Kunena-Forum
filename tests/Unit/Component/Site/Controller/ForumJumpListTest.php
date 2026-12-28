@@ -25,7 +25,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 class ForumJumpListTest extends UnitTestCase
 {
-    private const HELPER = 'src/site/src/Service/Html/Kunenaforum.php';
+    private const string HELPER = 'src/site/src/Service/Html/Kunenaforum.php';
 
     public static function jumps(): array
     {

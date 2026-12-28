@@ -34,7 +34,7 @@ use ReflectionProperty;
  */
 class KunenaAccessIsAdminBackendTest extends UnitTestCase
 {
-    private const USER = 5;
+    private const int USER = 5;
 
     private mixed $savedApplication = null;
 

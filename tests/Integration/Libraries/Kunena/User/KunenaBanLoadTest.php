@@ -31,9 +31,9 @@ class KunenaBanLoadTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 
-    private const BAN = 5;
+    private const int BAN = 5;
 
-    private const USER = 101;
+    private const int USER = 101;
 
     /**
      * The objects of Joomla which the test replaces, put back after the test.

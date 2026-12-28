@@ -36,7 +36,7 @@ namespace Kunena\Tests\Integration\Component\Administrator\Controller {
      */
     class ToolsControllerEmptyCachesTest extends ControllerTestCase
     {
-        private const ADMIN = 10;
+        private const int ADMIN = 10;
 
         public static bool $noFolders = false;
 

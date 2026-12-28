@@ -30,9 +30,9 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
  */
 class TrashsControllerPurgeTest extends ControllerTestCase
 {
-    private const MANAGER = 10;
+    private const int MANAGER = 10;
 
-    private const AUTHOR = 20;
+    private const int AUTHOR = 20;
 
     protected array $superUsers = [self::MANAGER];
 

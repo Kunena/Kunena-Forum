@@ -25,12 +25,12 @@ use RecursiveIteratorIterator;
  */
 class ScriptDependenciesTest extends UnitTestCase
 {
-    private const TEMPLATE = 'src/site/template/aurelia';
+    private const string TEMPLATE = 'src/site/template/aurelia';
 
     /**
      * Script => the global which it uses => the file which gives it.
      */
-    private const NEEDS = [
+    private const array NEEDS = [
         'assets/js/search.js' => ['KunenaUserAutocomplete', "addScript('user-autocomplete.js')"],
     ];
 

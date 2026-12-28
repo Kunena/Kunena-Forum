@@ -65,7 +65,7 @@ class KunenaObsoleteFilesTest extends UnitTestCase
         parent::tearDown();
     }
 
-    private const LIST = [
+    private const array LIST = [
         'media/kunena/kunena/core/images/spacer.gif',
         'media/kunena/kunena/core/images/icons/top_arrow.gif',
         'media/kunena/ranks/rank1.gif',

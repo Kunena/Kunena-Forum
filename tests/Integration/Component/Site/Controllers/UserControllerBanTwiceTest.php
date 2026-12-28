@@ -23,9 +23,9 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
  */
 class UserControllerBanTwiceTest extends ControllerTestCase
 {
-    private const ADMIN = 10;
+    private const int ADMIN = 10;
 
-    private const MEMBER = 20;
+    private const int MEMBER = 20;
 
     protected function controller(): string
     {

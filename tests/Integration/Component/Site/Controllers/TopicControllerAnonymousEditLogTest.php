@@ -25,7 +25,7 @@ use ReflectionProperty;
  */
 class TopicControllerAnonymousEditLogTest extends ControllerTestCase
 {
-    private const AUTHOR = 42;
+    private const int AUTHOR = 42;
 
     protected array $settings = ['privateMessage' => 1, 'logModeration' => 1, 'pubWrite' => 1, 'userEdit' => 1, 'userEditTime' => 0, 'floodProtection' => 0];
 

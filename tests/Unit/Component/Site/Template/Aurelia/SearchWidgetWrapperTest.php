@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 class SearchWidgetWrapperTest extends UnitTestCase
 {
-    private const SEARCH = '\s*<\?php echo \$this->subLayout\(\'Widget\/Search\'\)';
+    private const string SEARCH = '\s*<\?php echo \$this->subLayout\(\'Widget\/Search\'\)';
 
     public static function layouts(): array
     {

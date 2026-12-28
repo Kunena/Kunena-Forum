@@ -46,9 +46,9 @@ class ReportsTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 
-    private const REPORTS = 3;
+    private const int REPORTS = 3;
 
-    private const REPORT_TOPIC = 5;
+    private const int REPORT_TOPIC = 5;
 
     private array $saved = [];
 

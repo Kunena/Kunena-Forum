@@ -30,7 +30,7 @@ use RuntimeException;
  */
 class AgoraBootstrapCssTest extends UnitTestCase
 {
-    private const SCRIPTS = ['dropdown', 'tooltip', 'collapse', 'offcanvas', 'alert'];
+    private const array SCRIPTS = ['dropdown', 'tooltip', 'collapse', 'offcanvas', 'alert'];
 
     private mixed $application = null;
 

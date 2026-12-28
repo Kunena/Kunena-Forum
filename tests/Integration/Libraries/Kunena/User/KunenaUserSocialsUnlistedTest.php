@@ -28,7 +28,7 @@ use ReflectionProperty;
  */
 class KunenaUserSocialsUnlistedTest extends LibraryTestCase
 {
-    private const USER = 10;
+    private const int USER = 10;
 
     private mixed $components = null;
 

@@ -21,12 +21,12 @@ use Kunena\Tests\Unit\UnitTestCase;
  */
 class KunenaSecurityAuditTest extends UnitTestCase
 {
-    private const SAFE_CONFIG = [
+    private const array SAFE_CONFIG = [
         'fileTypes'   => 'txt,pdf,zip', 'imageTypes' => 'jpg,png', 'avatarTypes' => 'jpg,png', 'pubWrite' => 0, 'captcha' => 0,
         'imageUpload' => 'registered', 'fileUpload' => 'registered', 'showEmail' => 0, 'checkMimeTypes' => 1,
     ];
 
-    private const SAFE_SITE = [
+    private const array SAFE_SITE = [
         'forbidden'      => ['php', 'html', 'svg'], 'protected' => ['media/kunena/attachments' => true], 'apache' => true, 'debug' => false,
         'errorReporting' => 'default', 'registration' => true, 'activation' => 1, 'https' => true, 'forceSsl' => 0,
         'integrity'      => ['lists' => 3, 'modified' => [], 'missing' => []],

@@ -23,9 +23,9 @@ use Throwable;
  */
 class KunenaUserCleanupAccountTest extends ControllerTestCase
 {
-    private const ADMIN = 10;
+    private const int ADMIN = 10;
 
-    private const MEMBER = 20;
+    private const int MEMBER = 20;
 
     protected array $superUsers = [self::ADMIN];
 

@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  */
 class KunenaSvgIconsSpriteTest extends UnitTestCase
 {
-    private const FOLDER = '<svg xmlns="http://www.w3.org/2000/svg" class="bi bi-folder" width="1em" height="1em" viewBox="0 0 20 20" fill="currentColor"><path d="M1 2h3"/></svg>';
+    private const string FOLDER = '<svg xmlns="http://www.w3.org/2000/svg" class="bi bi-folder" width="1em" height="1em" viewBox="0 0 20 20" fill="currentColor"><path d="M1 2h3"/></svg>';
 
     public function testTheCopiesOfAnIconReferToOneSymbol(): void
     {

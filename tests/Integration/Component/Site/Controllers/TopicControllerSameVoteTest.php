@@ -22,9 +22,9 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
  */
 class TopicControllerSameVoteTest extends ControllerTestCase
 {
-    private const AUTHOR = 10;
+    private const int AUTHOR = 10;
 
-    private const VOTER = 20;
+    private const int VOTER = 20;
 
     protected array $settings = ['pollEnabled' => 1, 'pollAllowVoteOne' => 0, 'pollNbVotesByUser' => 3, 'pollTimeBtVotes' => '00:00:00'];
 

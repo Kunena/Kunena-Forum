@@ -24,9 +24,9 @@ class PopupCandidatesTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 
-    private const USER = 42;
+    private const int USER = 42;
 
-    private const NOW = 1800000000;
+    private const int NOW = 1800000000;
 
     private function topic(int $id, int $firstUser): void
     {

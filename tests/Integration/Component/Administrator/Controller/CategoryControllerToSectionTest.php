@@ -20,7 +20,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
  */
 class CategoryControllerToSectionTest extends ControllerTestCase
 {
-    private const ADMIN = 10;
+    private const int ADMIN = 10;
 
     protected function controller(): string
     {

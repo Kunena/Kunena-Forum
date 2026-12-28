@@ -26,13 +26,13 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
  */
 class TopicReaderTraitTest extends ControllerTestCase
 {
-    private const READER = 20;
+    private const int READER = 20;
 
-    private const OTHER = 21;
+    private const int OTHER = 21;
 
-    private const TOPIC = 1;
+    private const int TOPIC = 1;
 
-    private const CLOSED_TOPIC = 2;
+    private const int CLOSED_TOPIC = 2;
 
     protected array $settings = ['allowSubscriptions' => 1, 'allowFavorites' => 1];
 

@@ -25,20 +25,20 @@ class UsersControllerTasksTest extends ControllerTestCase
     /**
      * Who runs the tasks: a user who may manage Kunena (and the users, unless a test takes that right away).
      */
-    private const MANAGER = 10;
+    private const int MANAGER = 10;
 
-    private const SPAMMER = 20;
+    private const int SPAMMER = 20;
 
-    private const MEMBER = 21;
+    private const int MEMBER = 21;
 
-    private const SUPER_USER = 30;
+    private const int SUPER_USER = 30;
 
-    private const LIFETIME = '9999-12-31 23:59:59';
+    private const string LIFETIME = '9999-12-31 23:59:59';
 
     /**
      * Every task which changes something, with a request which does it (see everything()).
      */
-    private const TASKS = [
+    private const array TASKS = [
         'trashusermessages'          => ['cid' => [self::SPAMMER]],
         'move'                       => ['cid' => [self::SPAMMER]],
         'logout'                     => ['cid' => [self::SPAMMER]],

@@ -39,7 +39,7 @@ use ReflectionProperty;
  */
 class KunenaStructuredDataTest extends UnitTestCase
 {
-    private const HOST = 'https://forum.test';
+    private const string HOST = 'https://forum.test';
 
     /**
      * The values of the static properties which the test replaces, to put back afterwards.

@@ -24,7 +24,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 class TopicControllerDuplicateEmojiTest extends ControllerTestCase
 {
-    private const AUTHOR = 42;
+    private const int AUTHOR = 42;
 
     protected array $settings = ['pubWrite' => 1, 'floodProtection' => 0];
 

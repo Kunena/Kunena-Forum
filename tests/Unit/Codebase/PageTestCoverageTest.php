@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 class PageTestCoverageTest extends UnitTestCase
 {
-    private const SPECS = [
+    private const array SPECS = [
         'tests/System/integration/site/components/com_kunena/all-pages.cy.js',
         'tests/System/integration/site/components/com_kunena/all-pages-user.cy.js',
         'tests/System/integration/site/components/com_kunena/all-pages-admin.cy.js',
@@ -32,7 +32,7 @@ class PageTestCoverageTest extends UnitTestCase
     /**
      * Pages which the specs do not open, with the reason. A page which gets a test is taken out of the list.
      */
-    private const KNOWN_UNCOVERED = [
+    private const array KNOWN_UNCOVERED = [
         'statistics/whoisonline' => 'The page has no controller (see PageControllersTest::KNOWN_MISSING).',
         'topic/poll'             => 'The page is only the poll of a topic (it is opened by the vote, with a token).',
         'topic/vote'             => 'The page is only the vote of a poll (it needs a token).',

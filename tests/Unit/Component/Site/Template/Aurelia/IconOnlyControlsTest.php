@@ -23,11 +23,11 @@ use PHPUnit\Framework\Attributes\DataProvider;
 class IconOnlyControlsTest extends UnitTestCase
 {
     /** The link to the top of a list whose ids come from uniqueId(). */
-    private const TOP_OF_LIST = 'href="#<?php echo $ids[\'top\']; ?>"';
+    private const string TOP_OF_LIST = 'href="#<?php echo $ids[\'top\']; ?>"';
 
-    private const AURELIA = 'src/site/template/aurelia/layouts/';
+    private const string AURELIA = 'src/site/template/aurelia/layouts/';
 
-    private const AGORA = 'src/site/template/agora/layouts/';
+    private const string AGORA = 'src/site/template/agora/layouts/';
 
     /**
      * @return  array<string, array{string, string, string}>  The layout, a text inside the control and the expected key.

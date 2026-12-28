@@ -25,7 +25,7 @@ class KunenaTopicHelperSubjectExistsTest extends IntegrationTestCase implements 
 {
     use DBTestTrait;
 
-    private const OWN_TOPICS_ONLY = '(a.category_id NOT IN (2) OR a.first_post_userid = 42)';
+    private const string OWN_TOPICS_ONLY = '(a.category_id NOT IN (2) OR a.first_post_userid = 42)';
 
     private function topic(string $subject = 'I need help', int $hold = 0, int $movedId = 0, int $firstUser = 7): void
     {

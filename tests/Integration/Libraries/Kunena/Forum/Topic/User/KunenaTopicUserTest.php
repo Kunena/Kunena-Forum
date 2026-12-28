@@ -23,9 +23,9 @@ use ReflectionClass;
  */
 class KunenaTopicUserTest extends LibraryTestCase
 {
-    private const USER = 20;
+    private const int USER = 20;
 
-    private const TOPIC = 1;
+    private const int TOPIC = 1;
 
     protected function setUp(): void
     {

@@ -24,9 +24,9 @@ use Kunena\Tests\Unit\UnitTestCase;
  */
 class DatabasePageDevelopmentVersionTest extends UnitTestCase
 {
-    private const ERRORS = 'There are tables not up to date!';
+    private const string ERRORS = 'There are tables not up to date!';
 
-    private const OK = 'All database table structures are up to date.';
+    private const string OK = 'All database table structures are up to date.';
 
     protected function setUp(): void
     {

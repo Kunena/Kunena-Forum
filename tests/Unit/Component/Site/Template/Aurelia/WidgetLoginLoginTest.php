@@ -22,9 +22,9 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 class WidgetLoginLoginTest extends UnitTestCase
 {
-    private const AURELIA = 'src/site/template/aurelia/layouts/widget/login/login/login.php';
+    private const string AURELIA = 'src/site/template/aurelia/layouts/widget/login/login/login.php';
 
-    private const SYSTEM = 'src/site/template/system/layouts/widget/login/login/login.php';
+    private const string SYSTEM = 'src/site/template/system/layouts/widget/login/login/login.php';
 
     public static function layouts(): array
     {

@@ -35,13 +35,13 @@ class KunenaUserNameSearchConditionTest extends IntegrationTestCase implements D
 {
     use DBTestTrait;
 
-    private const FIELD = 7;
+    private const int FIELD = 7;
 
-    private const JOE = 50;
+    private const int JOE = 50;
 
-    private const ANN = 51;
+    private const int ANN = 51;
 
-    private const BOB = 52;
+    private const int BOB = 52;
 
     /**
      * The values of the static properties which the test replaces, put back after the test.

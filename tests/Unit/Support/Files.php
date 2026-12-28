@@ -30,7 +30,7 @@ abstract class Files
     }
 
     /** A class which is split into traits: the tests read it as one file, with the parts of this folder after it. */
-    private const PARTS = [
+    private const array PARTS = [
         'src/admin/src/Controller/ToolsController.php'             => 'src/admin/src/Controller/Tools',
         'src/libraries/kunena/src/BBCode/KunenaBBCode.php'         => 'src/libraries/kunena/src/BBCode/Library',
         'src/libraries/kunena/src/Forum/Message/KunenaMessage.php' => 'src/libraries/kunena/src/Forum/Message/Message',

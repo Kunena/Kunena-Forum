@@ -30,18 +30,18 @@ class AllPhpFilesTest extends UnitTestCase
     /**
      * Folders of other projects which Kunena delivers: they are not checked for the rules of Kunena.
      */
-    private const EXTERNAL = 'src/libraries/kunena/External/';
+    private const string EXTERNAL = 'src/libraries/kunena/External/';
 
     /**
      * Files which are not loaded by Joomla and so have no guard: the file which serves the attachments is a standalone entry
      * point and defines _JEXEC itself.
      */
-    private const NO_GUARD = ['src/site/src/Application/attachment.php'];
+    private const array NO_GUARD = ['src/site/src/Application/attachment.php'];
 
     /**
      * The namespaces of the code of Kunena and the folders they are in.
      */
-    private const ROOTS = [
+    private const array ROOTS = [
         'Kunena\\Forum\\Libraries\\'     => 'src/libraries/kunena/src/',
         'Kunena\\Forum\\Site\\'          => 'src/site/src/',
         'Kunena\\Forum\\Administrator\\' => 'src/admin/src/',
@@ -54,7 +54,7 @@ class AllPhpFilesTest extends UnitTestCase
      * - attachment.php is a standalone entry point, and KunenaInstaller is loaded by the installer;
      * - the other ones differ in the case of a letter (item/Item, ForumJump/Forumjump), which an autoloader on Linux does not accept.
      */
-    private const KNOWN_MISMATCHES = [
+    private const array KNOWN_MISMATCHES = [
         'src/admin/src/View/Categories/HtmlViewRaw.php',
         'src/libraries/kunena/src/Installer/KunenaInstaller.php',
         'src/site/src/Application/attachment.php',
@@ -65,7 +65,7 @@ class AllPhpFilesTest extends UnitTestCase
     /**
      * Classes which two files declare (none since Inbox/HtmlView.php has the namespace of the Inbox view, Kunena 8.0).
      */
-    private const KNOWN_DOUBLES = [];
+    private const array KNOWN_DOUBLES = [];
 
     /** @var string[]|null */
     private static ?array $files = null;

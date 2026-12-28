@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 class WidgetPaginationItemTest extends UnitTestCase
 {
-    private const LAYOUT = 'src/site/template/aurelia/layouts/widget/pagination/item/default.php';
+    private const string LAYOUT = 'src/site/template/aurelia/layouts/widget/pagination/item/default.php';
 
     public static function items(): array
     {

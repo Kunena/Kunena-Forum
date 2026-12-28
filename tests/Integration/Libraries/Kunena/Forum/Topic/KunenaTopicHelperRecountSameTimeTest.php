@@ -31,9 +31,9 @@ class KunenaTopicHelperRecountSameTimeTest extends IntegrationTestCase implement
 {
     use DBTestTrait;
 
-    private const CATEGORY = 2;
+    private const int CATEGORY = 2;
 
-    private const TOPIC = 1;
+    private const int TOPIC = 1;
 
     /**
      * The objects of Joomla which the test replaces, put back after the test.

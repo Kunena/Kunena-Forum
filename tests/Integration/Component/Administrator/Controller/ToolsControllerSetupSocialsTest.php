@@ -54,7 +54,7 @@ class ToolsControllerSetupSocialsTest extends IntegrationTestCase implements DBT
     /**
      * The columns of the social websites of a forum before 6.4 (the tool reads all of them).
      */
-    private const OLD_COLUMNS = [
+    private const array OLD_COLUMNS = [
         'twitter', 'facebook', 'myspace', 'linkedin', 'linkedin_company', 'digg', 'skype', 'yim', 'google', 'github', 'microsoft',
         'blogspot', 'flickr', 'bebo', 'instagram', 'qqsocial', 'qzone', 'weibo', 'wechat', 'vk', 'telegram', 'apple', 'vimeo',
         'whatsapp', 'youtube', 'ok', 'pinterest', 'reddit', 'icq',

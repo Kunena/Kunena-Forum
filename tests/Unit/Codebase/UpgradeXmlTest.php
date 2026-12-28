@@ -27,13 +27,13 @@ use SimpleXMLElement;
  */
 class UpgradeXmlTest extends UnitTestCase
 {
-    private const UPGRADE = 'src/admin/install/kunena.install.upgrade.xml';
+    private const string UPGRADE = 'src/admin/install/kunena.install.upgrade.xml';
 
-    private const UPDATE = 'src/admin/sql/updates/mysql/8.0.0-DEV.sql';
+    private const string UPDATE = 'src/admin/sql/updates/mysql/8.0.0-DEV.sql';
 
-    private const INSTALL = 'src/admin/sql/install/mysql/create_tables.utf8.sql';
+    private const string INSTALL = 'src/admin/sql/install/mysql/create_tables.utf8.sql';
 
-    private const UNINSTALL = 'src/admin/sql/uninstall/mysql/uninstall.mysql.utf8.sql';
+    private const string UNINSTALL = 'src/admin/sql/uninstall/mysql/uninstall.mysql.utf8.sql';
 
     private static function normalise(string $sql): string
     {

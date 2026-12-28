@@ -31,9 +31,9 @@ class KunenaTopicUserReadMergeTest extends IntegrationTestCase implements DBTest
 {
     use DBTestTrait;
 
-    private const OLD = 10;
+    private const int OLD = 10;
 
-    private const TARGET = 20;
+    private const int TARGET = 20;
 
     private ?Container $savedContainer = null;
 

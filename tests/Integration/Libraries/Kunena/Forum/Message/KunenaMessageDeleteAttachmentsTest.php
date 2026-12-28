@@ -51,11 +51,11 @@ class KunenaMessageDeleteAttachmentsTest extends IntegrationTestCase implements 
 {
     use DBTestTrait;
 
-    private const CATEGORY = 2;
+    private const int CATEGORY = 2;
 
-    private const TOPIC = 1;
+    private const int TOPIC = 1;
 
-    private const AUTHOR = 42;
+    private const int AUTHOR = 42;
 
     /**
      * The objects of Joomla and of Kunena which the test replaces, put back after the test.
@@ -320,7 +320,7 @@ class KunenaMessageDeleteAttachmentsTest extends IntegrationTestCase implements 
         ];
     }
 
-    private const ONLY_THE_SECOND = ['private' => [2], 'posts' => [2], 'users' => [2], 'attachments' => [2]];
+    private const array ONLY_THE_SECOND = ['private' => [2], 'posts' => [2], 'users' => [2], 'attachments' => [2]];
 
     /**
      * A post deleted for good takes its private message with it. The private message stayed in the database, with its text, its

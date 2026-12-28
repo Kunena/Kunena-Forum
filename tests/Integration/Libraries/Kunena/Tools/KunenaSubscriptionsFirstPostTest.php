@@ -32,7 +32,7 @@ class KunenaSubscriptionsFirstPostTest extends IntegrationTestCase implements DB
 {
     use DBTestTrait;
 
-    private const USER = 42;
+    private const int USER = 42;
 
     private mixed $container = null;
 

@@ -25,7 +25,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 class KunenaActionLogTest extends UnitTestCase
 {
-    private const KEYS = [
+    private const array KEYS = [
         'id', 'type', 'userid', 'accountlink', 'topicid', 'categoryid', 'targetuserid', 'targetlink', 'username', 'title', 'category',
         'targetusername',
     ];

@@ -27,9 +27,9 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 class TopicControllerTrashStatesTest extends ControllerTestCase
 {
-    private const MODERATOR = 10;
+    private const int MODERATOR = 10;
 
-    private const AUTHOR = 20;
+    private const int AUTHOR = 20;
 
     protected array $superUsers = [self::MODERATOR];
 

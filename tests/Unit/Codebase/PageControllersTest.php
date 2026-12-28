@@ -26,13 +26,13 @@ use RecursiveIteratorIterator;
  */
 class PageControllersTest extends UnitTestCase
 {
-    private const TEMPLATE = 'src/site/template/aurelia';
+    private const string TEMPLATE = 'src/site/template/aurelia';
 
     /**
      * Requests of a template for which there is no controller (found by the first run of this test): the page asks for
      * a controller which does not exist, so the page shows an error. A new one fails; one which gets a controller is taken out.
      */
-    private const KNOWN_MISSING = ['Statistics/WhoIsOnline'];
+    private const array KNOWN_MISSING = ['Statistics/WhoIsOnline'];
 
     /**
      * Requests whose controller is in a folder and a file with another case than the class name which KunenaRequest makes (it
@@ -40,12 +40,12 @@ class PageControllersTest extends UnitTestCase
      * and macOS, but a server with a case sensitive file system does not find the controller. There is none now (the moderation log
      * was one): a new one fails the test.
      */
-    private const KNOWN_CASE = [];
+    private const array KNOWN_CASE = [];
 
     /**
      * The pages of the forum: view/layout of pages/<view>/<layout>/default.php. A new page is added here (and gets its tests).
      */
-    private const PAGES = [
+    private const array PAGES = [
         'announcement/create', 'announcement/default', 'announcement/edit', 'announcement/listing',
         'category/create', 'category/default', 'category/list', 'category/manage', 'category/user',
         'credits/default', 'inbox/default', 'misc/default', 'search/default',

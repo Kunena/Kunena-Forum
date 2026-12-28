@@ -21,9 +21,9 @@ use Kunena\Tests\Unit\UnitTestCase;
  */
 class MiscDisplayTest extends UnitTestCase
 {
-    private const URL = 'https://example.com/help';
+    private const string URL = 'https://example.com/help';
 
-    private const IMAGE = 'https://example.com/media/kunena/email/hero-wide.png';
+    private const string IMAGE = 'https://example.com/media/kunena/email/hero-wide.png';
 
     protected function setUp(): void
     {

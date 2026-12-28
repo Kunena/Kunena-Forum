@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 class WidgetRanksTest extends UnitTestCase
 {
-    private const LAYOUT = 'src/site/template/aurelia/layouts/widget/ranks/default.php';
+    private const string LAYOUT = 'src/site/template/aurelia/layouts/widget/ranks/default.php';
 
     public static function iconSets(): array
     {

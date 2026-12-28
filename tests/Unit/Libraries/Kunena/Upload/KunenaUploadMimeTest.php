@@ -24,9 +24,9 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 class KunenaUploadMimeTest extends UnitTestCase
 {
-    private const ALLOWED = 'image/jpeg,image/jpg,image/gif,image/png,image/webp,image/avif';
+    private const string ALLOWED = 'image/jpeg,image/jpg,image/gif,image/png,image/webp,image/avif';
 
-    private const EXTENSIONS = 'jpg,jpeg,gif,png,webp,avif';
+    private const string EXTENSIONS = 'jpg,jpeg,gif,png,webp,avif';
 
     public static function uploads(): array
     {

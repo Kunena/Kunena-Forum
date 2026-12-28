@@ -40,4 +40,19 @@ class AvatarWrittenBeforeDeleteTest extends UnitTestCase
         $this->assertIsInt($write);
         $this->assertTrue($write < $check && $check < $delete && $delete < $rename, 'Write, check, delete the old one, rename.');
     }
+
+    /**
+     * Kunena 7 left the resized copies of an upload when the user took a picture of the gallery: his next upload has the same name, and
+     * the copies of the old picture were shown for it.
+     */
+    public function testTheCopiesOfAnOlderUploadWithTheSameNameAreDeleted(): void
+    {
+        $source = str_replace("\r\n", "\n", Files::read('src/site/src/Controllers/UserController.php'));
+
+        $this->assertSame(1, preg_match('/\n    protected function storeNewAvatar\(.*?\n    \}\n/s', $source, $store));
+        $this->assertGreaterThan(
+            (int) strpos($store[0], '$written = $write($temp);'),
+            (int) strpos($store[0], "\$this->deleteResizedAvatars('users/' . basename(\$target));")
+        );
+    }
 }

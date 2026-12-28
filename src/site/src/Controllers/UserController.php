@@ -1940,6 +1940,9 @@ class UserController extends KunenaController
         }
 
         $this->deleteOldAvatars($user);
+        // The resized copies of an older upload with this name too: Kunena 7 kept them when the user took a picture of the gallery, and
+        // the old picture was shown for the new one.
+        $this->deleteResizedAvatars('users/' . basename($target));
 
         if (!rename($temp, $target)) {
             @unlink($temp);
@@ -1969,22 +1972,36 @@ class UserController extends KunenaController
         // Only the upload of this user is deleted (Kunena 7.1): "users/" alone let a stored users/../.. delete other files.
         if (!empty($user->avatar) && KunenaAvatarPath::isUploadOf($user->avatar, (int) $user->userid)) {
             // Delete old uploaded avatars:
-            if (is_dir(KPATH_MEDIA . '/avatars/resized')) {
-                $deletelist = Folder::folders(KPATH_MEDIA . '/avatars/resized', '.', false, true);
-
-                foreach ($deletelist as $delete) {
-                    $resized = KunenaAvatarPath::getPath($delete, $user->avatar);
-
-                    if ($resized !== null && is_file($resized)) {
-                        File::delete($resized);
-                    }
-                }
-            }
+            $this->deleteResizedAvatars($user->avatar);
 
             $original = KunenaAvatarPath::getPath(KPATH_MEDIA . '/avatars', $user->avatar);
 
             if ($original !== null && is_file($original)) {
                 File::delete($original);
+            }
+        }
+    }
+
+    /**
+     * Delete the resized copies of an uploaded avatar.
+     *
+     * @param   string  $avatar  The avatar: users/avatar5.jpg.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    private function deleteResizedAvatars(string $avatar): void
+    {
+        if (!is_dir(KPATH_MEDIA . '/avatars/resized')) {
+            return;
+        }
+
+        foreach (Folder::folders(KPATH_MEDIA . '/avatars/resized', '.', false, true) as $folder) {
+            $resized = KunenaAvatarPath::getPath($folder, $avatar);
+
+            if ($resized !== null && is_file($resized)) {
+                File::delete($resized);
             }
         }
     }

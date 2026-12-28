@@ -262,8 +262,6 @@ class TableKunenaCategories extends KunenaTable
      * @param   mixed   $array   array
      * @param   string  $ignore  ignore
      *
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     public function bind($array, $ignore = ''): bool
@@ -289,8 +287,6 @@ class TableKunenaCategories extends KunenaTable
     }
 
     /**
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -397,8 +393,6 @@ class TableKunenaCategories extends KunenaTable
      * @param   mixed  $id     id
      * @param   bool   $reset  reset
      *
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -460,8 +454,6 @@ class TableKunenaCategories extends KunenaTable
      *
      * @param   string|array  $where  where
      *
-     * @return bool
-     *
      * @since   Kunena 6.0
      */
     public function reOrder($where = ''): bool
@@ -494,8 +486,6 @@ class TableKunenaCategories extends KunenaTable
      *
      * @param   string|array  $where  The condition of the categories (those of one parent).
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     private function numberByOrderingAndName($where): void
@@ -522,8 +512,6 @@ class TableKunenaCategories extends KunenaTable
 
     /**
      * @param   bool  $updateNulls  update
-     *
-     * @return  boolean
      *
      * @since   Kunena 6.0
      *

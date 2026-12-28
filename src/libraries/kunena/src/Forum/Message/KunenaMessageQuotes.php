@@ -84,8 +84,6 @@ abstract class KunenaMessageQuotes
      *                           got it (the parser shows a visitor "hidden text" in its place). So did he get the addresses of
      *                           the images and the files which are hidden from the guests.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function block(int $id, int $userid, string $name, string $text, bool $guest = false): string
@@ -103,8 +101,6 @@ abstract class KunenaMessageQuotes
      * quote gave a guest who may reply the text which the topic hides from him (the read right does not know the teaser).
      *
      * @param   KunenaMessage  $message  The quoted message.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -125,8 +121,6 @@ abstract class KunenaMessageQuotes
      *
      * @param   KunenaMessage[]  $messages  The messages (from the ids of the request).
      * @param   int              $topicId   The topic of the reply.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */

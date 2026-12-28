@@ -47,8 +47,6 @@ class KunenaPollsOverview
      *
      * @param   string|null  $date  The date (polltimetolive).
      *
-     * @return  integer
-     *
      * @since   Kunena 8.0
      */
     public static function endsAt(?string $date): int
@@ -66,8 +64,6 @@ class KunenaPollsOverview
      * @param   int     $ends   endsAt().
      * @param   int     $votes  Its votes.
      * @param   int     $now    The current time.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -88,8 +84,6 @@ class KunenaPollsOverview
      *
      * @param   string  $state  The filter.
      * @param   int     $now    The current time.
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */

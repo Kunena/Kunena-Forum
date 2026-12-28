@@ -49,7 +49,6 @@ class Joomla extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
      *  - The method name to call (priority defaults to 0)
      *  - An array composed of the method name to call and the priority
      *
-     * @return  array
      * @since   Kunena 7.0.0
      */
     public static function getSubscribedEvents(): array

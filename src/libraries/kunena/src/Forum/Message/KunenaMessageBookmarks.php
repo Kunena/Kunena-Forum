@@ -43,8 +43,6 @@ abstract class KunenaMessageBookmarks
      * @param   KunenaUser  $user     The user.
      * @param   bool        $enabled  The setting bookmarks.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function mayBookmark(KunenaUser $user, bool $enabled): bool
@@ -57,8 +55,6 @@ abstract class KunenaMessageBookmarks
      *
      * @param   int[]  $ids     The ids of the messages.
      * @param   int    $userid  The user.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */
@@ -92,8 +88,6 @@ abstract class KunenaMessageBookmarks
      *
      * @param   int  $id      The id of the message.
      * @param   int  $userid  The user.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -162,8 +156,6 @@ abstract class KunenaMessageBookmarks
     /**
      * Forget the loaded bookmarks (the tests).
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public static function clearCache(): void
@@ -173,8 +165,6 @@ abstract class KunenaMessageBookmarks
 
     /**
      * The database.
-     *
-     * @return  DatabaseInterface
      *
      * @since   Kunena 8.0
      */

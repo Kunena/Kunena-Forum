@@ -154,8 +154,6 @@ class KunenaObsoleteFiles
      * @param   string  $root       The root of Joomla.
      * @param   string  $component  The component (com_community).
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     private static function hasComponent(string $root, string $component): bool
@@ -167,8 +165,6 @@ class KunenaObsoleteFiles
      * A path of the list can only be a file inside a folder of Kunena, without going up a folder.
      *
      * @param   string  $path  The path, from the root of Joomla.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -332,8 +328,6 @@ class KunenaObsoleteFiles
      *
      * @param   string  $element  The element of a plugin of the group kunena.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     private static function forgetPlugin(string $element): void
@@ -355,8 +349,6 @@ class KunenaObsoleteFiles
 
     /**
      * A file of the folder of the rank images is in use when a rank has it as image.
-     *
-     * @return  callable
      *
      * @since   Kunena 8.0
      */
@@ -390,8 +382,6 @@ class KunenaObsoleteFiles
      * @param   string  $root  The root of Joomla.
      * @param   string  $path  The path, from the root.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     private static function isLinked(string $root, string $path): bool
@@ -414,8 +404,6 @@ class KunenaObsoleteFiles
      *
      * @param   string  $root    The root of Joomla.
      * @param   string  $folder  The folder, from the root.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */

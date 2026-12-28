@@ -54,8 +54,6 @@ class MailsqueuesController extends FormController
     /**
      * Remove selected mail queue entries
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 7.1
      */
@@ -101,8 +99,6 @@ class MailsqueuesController extends FormController
 
     /**
      * Purge all mail queue entries
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 7.1

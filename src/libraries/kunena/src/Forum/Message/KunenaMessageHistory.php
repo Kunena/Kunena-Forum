@@ -79,8 +79,6 @@ abstract class KunenaMessageHistory
      * @param   bool  $moderator  The user is a moderator of the category of the message.
      * @param   bool  $canRead    The user may read the message.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function canSee(int $setting, bool $moderator, bool $canRead): bool
@@ -97,8 +95,6 @@ abstract class KunenaMessageHistory
      *
      * @param   array          $previous  The subject and the text before the edit.
      * @param   KunenaMessage  $message   The message after the edit.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -173,8 +169,6 @@ abstract class KunenaMessageHistory
      * @param   int  $messageId  The message.
      * @param   int  $userId     The user.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public static function anonymize(int $messageId, int $userId): void
@@ -223,8 +217,6 @@ abstract class KunenaMessageHistory
      *
      * @param   int[]  $ids  The ids of the messages.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public static function load(array $ids): void
@@ -256,8 +248,6 @@ abstract class KunenaMessageHistory
      *
      * @param   int  $id  The id of the message.
      *
-     * @return  integer
-     *
      * @since   Kunena 8.0
      */
     public static function getCount(int $id): int
@@ -276,8 +266,6 @@ abstract class KunenaMessageHistory
      *
      * @param   string  $old  The text before.
      * @param   string  $new  The text after.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -380,8 +368,6 @@ abstract class KunenaMessageHistory
     /**
      * Forget the loaded numbers (the tests).
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public static function clearCache(): void
@@ -391,8 +377,6 @@ abstract class KunenaMessageHistory
 
     /**
      * The database.
-     *
-     * @return  DatabaseInterface
      *
      * @since   Kunena 8.0
      */

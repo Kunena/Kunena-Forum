@@ -155,8 +155,6 @@ class KunenaTopicUser
      * @param   array  $data    data
      * @param   array  $ignore  ignore
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function bind(array $data, array $ignore = []): void
@@ -198,8 +196,6 @@ class KunenaTopicUser
     /**
      * @param   null|bool  $exists  exists
      *
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     public function exists($exists = null): bool
@@ -217,8 +213,6 @@ class KunenaTopicUser
      * @param   mixed  $id      id
      * @param   mixed  $user    user
      * @param   bool   $reload  reload
-     *
-     * @return  KunenaTopicUser
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -256,8 +250,6 @@ class KunenaTopicUser
     }
 
     /**
-     * @return  KunenaTopic
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -306,8 +298,6 @@ class KunenaTopicUser
     }
 
     /**
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -389,8 +379,6 @@ class KunenaTopicUser
     /**
      * @param   KunenaMessage|null  $message    message
      * @param   int                 $postDelta  postdelta
-     *
-     * @return bool
      *
      * @throws Exception
      *@since   Kunena 6.0

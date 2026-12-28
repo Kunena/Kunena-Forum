@@ -47,8 +47,6 @@ class KunenaBigTopics
      * @param   int  $posts    The posts of the topic.
      * @param   int  $perPage  The posts per page.
      *
-     * @return  int
-     *
      * @since   Kunena 8.0
      */
     public static function pages(int $posts, int $perPage): int

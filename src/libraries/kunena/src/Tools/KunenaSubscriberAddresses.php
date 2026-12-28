@@ -81,8 +81,6 @@ class KunenaSubscriberAddresses
      *
      * @param   string  $domain  The domain.
      *
-     * @return  string|null
-     *
      * @since   Kunena 8.0
      */
     public static function typo(string $domain): ?string

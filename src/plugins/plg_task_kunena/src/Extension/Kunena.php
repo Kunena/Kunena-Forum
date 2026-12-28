@@ -130,8 +130,6 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
      *
      * @param   ExecuteTaskEvent  $event  The `onExecuteTask` event.
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 8.0
      */

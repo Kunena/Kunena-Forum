@@ -608,8 +608,6 @@ class SearchModel extends KunenaModel
      *
      * @param   string  $value  The value.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     private static function encode(string $value): string
@@ -658,8 +656,6 @@ class SearchModel extends KunenaModel
      *
      * @param   string|null  $ordering
      * @param   string|null  $direction
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      *

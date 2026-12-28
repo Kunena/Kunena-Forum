@@ -51,8 +51,6 @@ trait ToolsRepairTrait
     /**
      * Begin category recount.
      *
-     * @return  void
-     *
      * @since   Kunena 2.0
      *
      * @throws  Exception
@@ -121,8 +119,6 @@ trait ToolsRepairTrait
      * @param   array  $response  response
      * @param   bool   $ajax      ajax
      *
-     * @return  void
-     *
      * @since   Kunena 2.0
      */
     protected function setResponse(array $response, bool $ajax): void
@@ -149,8 +145,6 @@ trait ToolsRepairTrait
 
     /**
      * Perform recount on statistics in smaller chunks.
-     *
-     * @return  void
      *
      * @since   Kunena 2.0
      *
@@ -339,8 +333,6 @@ trait ToolsRepairTrait
      *
      * @param   bool  $stop  stop
      *
-     * @return  boolean
-     *
      * @since   Kunena 2.0
      */
     protected function checkTimeout($stop = false): bool
@@ -368,8 +360,6 @@ trait ToolsRepairTrait
 
     /**
      * Trash Menu
-     *
-     * @return  void
      *
      * @since   Kunena 2.0
      *
@@ -410,8 +400,6 @@ trait ToolsRepairTrait
     /**
      * Repairs the menu items of the forum which still have the link of an old version.
      *
-     * @return  void
-     *
      * @since   Kunena 2.0
      *
      * @throws  Exception
@@ -448,8 +436,6 @@ trait ToolsRepairTrait
 
     /**
      * Set up column language in case the updates has failed
-     *
-     * @return  void
      *
      * @since   Kunena 7.0.2
      *
@@ -501,8 +487,6 @@ trait ToolsRepairTrait
 
     /**
      * Set up socials in case the updates has failed
-     *
-     * @return  void
      *
      * @since   Kunena 7.0.2
      *
@@ -815,8 +799,6 @@ trait ToolsRepairTrait
 
     /**
      * Optimizes or analyzes the chosen tables (tool "Database tables").
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      *

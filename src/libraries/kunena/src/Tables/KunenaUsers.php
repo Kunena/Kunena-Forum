@@ -339,8 +339,6 @@ class KunenaUsers extends KunenaTable
     }
 
     /**
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     public function check(): bool
@@ -357,8 +355,6 @@ class KunenaUsers extends KunenaTable
     /**
      * @param   mixed  $userid  userid
      * @param   bool   $reset   reset
-     *
-     * @return  boolean
      *
      * @since   Kunena 6.0
      *

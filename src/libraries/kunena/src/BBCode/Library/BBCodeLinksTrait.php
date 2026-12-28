@@ -324,8 +324,6 @@ trait BBCodeLinksTrait
      * @param   mixed   $url      The address of the profile (xhtml), or false when there is none to show.
      * @param   string  $content  The parsed content of the tag.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function renderMention($url, string $content): string

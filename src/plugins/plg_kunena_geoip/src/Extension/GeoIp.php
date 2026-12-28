@@ -31,7 +31,6 @@ class GeoIp extends CMSPlugin implements SubscriberInterface
     /**
      * Returns an array of events this subscriber will listen to.
      *
-     * @return  array
      * @since   Kunena 8.0
      */
     public static function getSubscribedEvents(): array
@@ -62,7 +61,6 @@ class GeoIp extends CMSPlugin implements SubscriberInterface
      *
      * @param   GenericEvent  $event  The event instance: the argument ip in, the argument location out.
      *
-     * @return  void
      * @since   Kunena 8.0
      */
     public function onKunenaGetIpLocation(GenericEvent $event): void

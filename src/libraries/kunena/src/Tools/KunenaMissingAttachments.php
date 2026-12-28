@@ -48,8 +48,6 @@ class KunenaMissingAttachments
      *
      * @param   array  $row  folder, filename.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function path(array $row): string
@@ -69,8 +67,6 @@ class KunenaMissingAttachments
      *
      * @param   array     $rows    The attachments.
      * @param   callable  $exists  Is there a file at this path (from the root of the site)?
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */
@@ -142,8 +138,6 @@ class KunenaMissingAttachments
      * The attachments with their post: all of them (the newest first, up to SCAN_LIMIT) or the given ones.
      *
      * @param   int[]  $ids  The attachments (none: all).
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */

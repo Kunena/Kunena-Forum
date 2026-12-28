@@ -395,8 +395,6 @@ class CategoryTopicsDisplay extends KunenaControllerDisplay
      * @param   string  $generatedText        The generated text, which already holds the page number.
      * @param   string  $pagesText            The page number text, added after a description.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     protected static function getMetaDescription(array $menuQuery, string $menuDescription, int $categoryId, string $categoryDescription, string $generatedText, string $pagesText): string

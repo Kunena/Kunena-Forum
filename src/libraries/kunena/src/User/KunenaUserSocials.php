@@ -286,8 +286,6 @@ class KunenaUserSocials
     /**
      * @param   mixed  $properties  properties
      *
-     * @return  void
-     *
      * @since   Kunena 6.4
      */
     public function bind($properties): void
@@ -297,8 +295,6 @@ class KunenaUserSocials
 
     /**
      * Messages per page
-     *
-     * @return  void
      *
      * @since   Kunena 6.4
      */
@@ -317,8 +313,6 @@ class KunenaUserSocials
     /**
      * The rows of the providers which the admin made (view Socials of the backend), empty when the admin made none.
      *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     public static function getCustomProviderRows(): array
@@ -330,8 +324,6 @@ class KunenaUserSocials
 
     /**
      * Default JSON structure of the socials column
-     *
-     * @return  string
      *
      * @since   Kunena 7.1
      */
@@ -535,8 +527,6 @@ JSON;
     /**
      * Email set for the configuration
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 6.4
      */
@@ -605,8 +595,6 @@ JSON;
     /**
      * @param   string  $name  Name of the plugin
      *
-     * @return  Registry
-     *
      * @internal
      *
      * @since   Kunena 6.4
@@ -624,8 +612,6 @@ JSON;
      *
      * @param   string  $template  The address of the website, with ##VALUE##.
      * @param   string  $value     The value of the user.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -741,8 +727,6 @@ JSON;
     /**
      * Did the admin make the list of the providers.
      *
-     * @return  bool
-     *
      * @since   Kunena 8.0
      */
     public static function hasCustomProviders(): bool
@@ -754,8 +738,6 @@ JSON;
      * Is the provider of the entry enabled: an entry without the flag is.
      *
      * @param   string  $key  The key of the provider.
-     *
-     * @return  bool
      *
      * @since   Kunena 8.0
      */
@@ -770,8 +752,6 @@ JSON;
      * Load the socials values from database table.
      *
      * @param   string|null  $json  The socials as JSON when they are known already, null to read them from the database.
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.4
@@ -816,8 +796,6 @@ JSON;
     /**
      * Make sure every social entry is an object, even if the stored JSON is empty, lacks newer
      * networks, holds legacy plain string values or contains leftover keys.
-     *
-     * @return  void
      *
      * @since   Kunena 7.1
      */
@@ -869,8 +847,6 @@ JSON;
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.4
      */
     public function reset(): void
@@ -881,8 +857,6 @@ JSON;
 
     /**
      * Empty the values of all the websites, also of those which are not in the list any more.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */

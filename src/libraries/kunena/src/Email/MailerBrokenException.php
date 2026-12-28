@@ -23,8 +23,6 @@ use ErrorException;
 class MailerBrokenException extends ErrorException
 {
     /**
-     * @return  string
-     *
      * @since   Kunena 5.1.15
      */
     public function errorMessage(): string

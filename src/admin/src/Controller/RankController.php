@@ -216,8 +216,6 @@ class RankController extends AdminController
      * @param   string  $message  The reason.
      * @param   array   $values   The values of the form, with the id of the item (0: a new one).
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 8.0
      */

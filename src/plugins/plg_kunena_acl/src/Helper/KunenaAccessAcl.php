@@ -114,8 +114,6 @@ class KunenaAccessAcl extends KunenaAccessAbstract
      *
      * @param   KunenaCategory  $category  The category.
      *
-     * @return  Registry
-     *
      * @since   Kunena 8.0
      */
     private function getParams(KunenaCategory $category): Registry
@@ -129,8 +127,6 @@ class KunenaAccessAcl extends KunenaAccessAbstract
      * @param   int    $userid   The user.
      * @param   int    $minRank  The minimum rank (0 = every registered user).
      * @param   array  $special  Special ranks which have access whatever the number of posts is.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -173,8 +169,6 @@ class KunenaAccessAcl extends KunenaAccessAbstract
      * @param   int     $selected  Selected rank.
      * @param   string  $zero      Text of the option for zero.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     private function getMinRankSelect(string $name, int $selected, string $zero): string
@@ -204,8 +198,6 @@ class KunenaAccessAcl extends KunenaAccessAbstract
      *
      * @param   string|null     $accesstype  Access type.
      * @param   KunenaCategory  $category    The category.
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */
@@ -273,8 +265,6 @@ class KunenaAccessAcl extends KunenaAccessAbstract
      *
      * @param   KunenaCategory  $category  The category.
      *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     public function getCategoryAccess(KunenaCategory $category): array
@@ -303,8 +293,6 @@ class KunenaAccessAcl extends KunenaAccessAbstract
      *
      * @param   KunenaCategory  $category  The category.
      * @param   int             $userid    The user.
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */

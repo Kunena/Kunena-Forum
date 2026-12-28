@@ -229,8 +229,6 @@ class KunenaBan
     /**
      * @param   string  $comment  comment
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function addComment(string $comment): void
@@ -255,7 +253,6 @@ class KunenaBan
      * @param   string       $reason_public   The public reason
      * @param   string       $comment         Set a comment for others moderators
      *
-     * @return void
      * @since Kunena 1.6
      */
     public function ban($userid = null, $ip = null, $banlevel = 0, $expiration = null, $reason_private = '', $reason_public = '', $comment = ''): void
@@ -275,8 +272,6 @@ class KunenaBan
 
     /**
      * @param   mixed  $data  data
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
@@ -299,8 +294,6 @@ class KunenaBan
     /**
      * @param   int  $userid  userid
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     private static function cacheUserid($userid): void
@@ -315,8 +308,6 @@ class KunenaBan
      *
      * @param   bool  $byRule  The ban follows from a rule (the warnings, which the moderators of the category may give), not from the
      *                         right of the user to ban: the user need not be a global moderator. The checks of the banned user stay.
-     *
-     * @return  boolean
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -356,8 +347,6 @@ class KunenaBan
      * The ban in force of an IP address without a user (a ban of a user is not one of the others who share his address), or null.
      *
      * @param   string  $ip  The address of the visitor.
-     *
-     * @return  KunenaBan|null
      *
      * @since   Kunena 8.0
      */
@@ -427,8 +416,6 @@ class KunenaBan
     }
 
     /**
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     public function exists(): bool
@@ -438,8 +425,6 @@ class KunenaBan
 
     /**
      * The number of the active bans of getBannedUsers().
-     *
-     * @return  integer
      *
      * @since   Kunena 8.0
      */
@@ -458,8 +443,6 @@ class KunenaBan
 
     /**
      * The active bans of the users who exist, the newest first.
-     *
-     * @return  QueryInterface
      *
      * @since   Kunena 8.0
      */
@@ -480,8 +463,6 @@ class KunenaBan
     /**
      * @param   int  $start  start
      * @param   int  $limit  limit
-     *
-     * @return  array
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -518,8 +499,6 @@ class KunenaBan
     /**
      * Return ban creation date.
      *
-     * @return  KunenaDate
-     *
      * @since   Kunena 6.0
      */
     public function getCreationDate(): KunenaDate
@@ -528,8 +507,6 @@ class KunenaBan
     }
 
     /**
-     * @return  KunenaUser
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -540,8 +517,6 @@ class KunenaBan
 
     /**
      * Return ban expiration date.
-     *
-     * @return  KunenaDate
      *
      * @since   Kunena 6.0
      */
@@ -638,8 +613,6 @@ class KunenaBan
     /**
      * Return ban modification date.
      *
-     * @return  KunenaDate
-     *
      * @since   Kunena 6.0
      */
     public function getModificationDate(): KunenaDate
@@ -648,8 +621,6 @@ class KunenaBan
     }
 
     /**
-     * @return  KunenaUser
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -692,8 +663,6 @@ class KunenaBan
     }
 
     /**
-     * @return  KunenaUser
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -704,8 +673,6 @@ class KunenaBan
 
     /**
      * @param   int  $userid  userid
-     *
-     * @return  array
      *
      * @throws Exception
      * @since   Kunena 6.0
@@ -752,8 +719,6 @@ class KunenaBan
      * the ban of the author of each message (the button "ban" of the moderators), one query for each author.
      *
      * @param   int[]  $userids  The users.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */
@@ -815,8 +780,6 @@ class KunenaBan
     }
 
     /**
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     public function isEnabled(): bool
@@ -845,8 +808,6 @@ class KunenaBan
      *
      * @param   mixed  $params  The parameters of the ban (an array, or the JSON text of the table).
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function forumBlocked(mixed $params): bool
@@ -861,8 +822,6 @@ class KunenaBan
     /**
      * Did a ban of the user which ended block the account, and is it not lifted yet (the task marks an ended ban with a change at or
      * after its end)?
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -884,8 +843,6 @@ class KunenaBan
     /**
      * Was the ban, as it is stored now (before the save of the changes), a block which is in force? Then the forum blocked the
      * account of Joomla, and the end of the block unblocks it.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -914,8 +871,6 @@ class KunenaBan
     }
 
     /**
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     public function isLifetime(): bool
@@ -1189,8 +1144,6 @@ class KunenaBan
      * @param   mixed   $expiration  expiration
      * @param   string  $comment     comment
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function setExpiration($expiration, $comment = ''): void
@@ -1221,8 +1174,6 @@ class KunenaBan
      * @param   string|null  $public   public
      * @param   string|null  $private  private
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function setReason($public = null, $private = null): void
@@ -1247,8 +1198,6 @@ class KunenaBan
 
     /**
      * @param   KunenaBan  $instance  instance
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
@@ -1278,8 +1227,6 @@ class KunenaBan
 
     /**
      * @param   string  $comment  comment
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */

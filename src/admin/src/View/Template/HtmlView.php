@@ -45,8 +45,6 @@ class HtmlView extends BaseHtmlView
      * @param   array   $files  The names of the files in the folder.
      * @param   string  $own    The name of the file of the own styles.
      *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     public static function withOwnFile(array $files, string $own): array
@@ -158,8 +156,6 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function setToolBarChooseCss(): void
@@ -174,8 +170,6 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function setToolBarChooseScss(): void
@@ -190,8 +184,6 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function setToolBarEditScss(): void
@@ -208,8 +200,6 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function setToolBarEditCss(): void
@@ -226,8 +216,6 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function setToolBarAddnew(): void
@@ -239,8 +227,6 @@ class HtmlView extends BaseHtmlView
 
     /**
      * Add the page title and toolbar.
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */

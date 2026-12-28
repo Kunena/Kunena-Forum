@@ -144,8 +144,6 @@ class AnnouncementModel extends ListModel
      * @param   string|null  $ordering
      * @param   string|null  $direction
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function populateState($ordering = null, $direction = null): void

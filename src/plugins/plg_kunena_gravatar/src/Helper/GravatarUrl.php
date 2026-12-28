@@ -66,8 +66,6 @@ final class GravatarUrl
      * @param   string  $default  A built-in default image (DEFAULTS), the address of an image, or empty for the one of Gravatar.
      * @param   string  $rating   The highest rating which is shown (RATINGS); an unknown one is g.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function build(string $email, int $size, string $default = '', string $rating = 'g'): string
@@ -98,8 +96,6 @@ final class GravatarUrl
      * The value of d: a built-in default image, the encoded address of an image, or an empty string (the image of Gravatar).
      *
      * @param   string  $default  The setting of the plugin.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */

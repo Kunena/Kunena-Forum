@@ -45,8 +45,6 @@ class KunenaLanguageOverrides
      *
      * @param   string  $key  The key.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function isKunena(string $key): bool
@@ -100,8 +98,6 @@ class KunenaLanguageOverrides
      * The folder of the overrides of a client.
      *
      * @param   string  $client  One of CLIENTS.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */

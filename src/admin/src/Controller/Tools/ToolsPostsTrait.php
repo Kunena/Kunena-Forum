@@ -58,8 +58,6 @@ trait ToolsPostsTrait
     /**
      * Prune
      *
-     * @return  void
-     *
      * @since   Kunena 2.0
      *
      * @throws  Exception
@@ -174,8 +172,6 @@ trait ToolsPostsTrait
     /**
      * Purge restatements
      *
-     * @return  void
-     *
      * @since   Kunena 2.0
      *
      * @throws  Exception
@@ -271,8 +267,6 @@ trait ToolsPostsTrait
 
     /**
      * Clean ip
-     *
-     * @return  void
      *
      * @since   Kunena 2.0
      *
@@ -399,8 +393,6 @@ trait ToolsPostsTrait
     /**
      * Moves the chosen copies of duplicate posts to the trash (tool "Duplicate posts").
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -423,8 +415,6 @@ trait ToolsPostsTrait
     /**
      * Checks the next links of the posts (tool "Broken links in posts").
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -443,8 +433,6 @@ trait ToolsPostsTrait
     /**
      * Forgets the answers of the links: every link is checked again (tool "Broken links in posts").
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -461,8 +449,6 @@ trait ToolsPostsTrait
 
     /**
      * Ends the chosen polls now (tool "Polls overview").
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      *
@@ -481,8 +467,6 @@ trait ToolsPostsTrait
 
     /**
      * Deletes the chosen polls with their votes (tool "Polls overview").
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      *
@@ -536,8 +520,6 @@ trait ToolsPostsTrait
     /**
      * Frees the chosen addresses of deleted topics (tool "Deleted topic addresses").
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -558,8 +540,6 @@ trait ToolsPostsTrait
 
     /**
      * Sends the chosen addresses of deleted topics to another page (tool "Deleted topic addresses").
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      *
@@ -588,8 +568,6 @@ trait ToolsPostsTrait
     /**
      * Deletes the chosen drafts (tool "Drafts and scheduled replies").
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -614,8 +592,6 @@ trait ToolsPostsTrait
 
     /**
      * Publishes the chosen scheduled replies now (tool "Drafts and scheduled replies").
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      *
@@ -659,8 +635,6 @@ trait ToolsPostsTrait
     /**
      * Moves the chosen topics to the trash (tool "Duplicate topic titles").
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -686,8 +660,6 @@ trait ToolsPostsTrait
 
     /**
      * Locks the chosen topics (tool "Big topics").
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      *
@@ -717,8 +689,6 @@ trait ToolsPostsTrait
     /**
      * Gives the topics whose icon is not in their icon set the default icon (tool "Topic icons and labels").
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -734,8 +704,6 @@ trait ToolsPostsTrait
 
     /**
      * Removes all the reactions of the chosen users (tool "Reactions overview").
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      *
@@ -760,8 +728,6 @@ trait ToolsPostsTrait
 
     /**
      * Deletes the rows of a table which are older than an age (tool "Data retention").
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      *
@@ -789,8 +755,6 @@ trait ToolsPostsTrait
     /**
      * Removes all the ratings of the chosen users (tool "Rating abuse").
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -815,8 +779,6 @@ trait ToolsPostsTrait
     /**
      * Unpublishes the chosen announcements (tool "Announcements review").
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -840,8 +802,6 @@ trait ToolsPostsTrait
 
     /**
      * Replaces a text in all the messages, a batch at a time (tool "Find and replace").
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      *
@@ -888,8 +848,6 @@ trait ToolsPostsTrait
     /**
      * Merges a category into another one, a batch of topics at a time (tool "Merge categories").
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -933,8 +891,6 @@ trait ToolsPostsTrait
 
     /**
      * Approves or trashes the chosen messages (tool "Moderation queue").
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      *

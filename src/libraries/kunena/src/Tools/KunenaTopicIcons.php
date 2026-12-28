@@ -44,12 +44,11 @@ class KunenaTopicIcons
     /**
      * The name of an icon set as a category keeps it: "/default", "default" or empty (the default set).
      *
-     * @param   string|null  $iconset  The value of the category.
-     *
-     * @return  string
-     *
      * The name of one folder: letters, digits, "_", "-" and "." (not at the start, so no "." and ".."), nothing which leaves the
      * folder of the sets or ends a text of the HTML (for the taint analysis of Psalm).
+     *
+     * @param   string|null  $iconset  The value of the category.
+     *
      * @noinspection PhpUndefinedClassInspection The taint kinds of Psalm 7 (url_*), which PhpStorm reads as classes.
      * @psalm-taint-escape file
      * @psalm-taint-escape ssrf

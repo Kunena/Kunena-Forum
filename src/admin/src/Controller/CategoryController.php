@@ -115,8 +115,6 @@ class CategoryController extends KunenaController
      *
      * @param   int  $id  The id of the category.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     private function hasTopics(int $id): bool
@@ -416,8 +414,6 @@ class CategoryController extends KunenaController
     /**
      * Apply
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 2.0.0-BETA2
      */
@@ -468,8 +464,6 @@ class CategoryController extends KunenaController
 
     /**
      * Method to save a category like a copy of existing one.
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 2.0.0-BETA2
@@ -525,8 +519,6 @@ class CategoryController extends KunenaController
 
     /**
      * Save2new
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 2.0.0-BETA2
@@ -599,8 +591,6 @@ class CategoryController extends KunenaController
     /**
      * Publish category item
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 2.0.0-BETA2
      */
@@ -615,8 +605,6 @@ class CategoryController extends KunenaController
 
     /**
      * Unpublish category item
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 2.0.0-BETA2
@@ -636,8 +624,6 @@ class CategoryController extends KunenaController
      * @param   array   $cid       id
      * @param   string  $variable  variable
      * @param   string  $value     value
-     *
-     * @return  void
      *
      * @throws Exception
      * @since   Kunena 3.0
@@ -709,8 +695,6 @@ class CategoryController extends KunenaController
 
     /**
      * Check if the alias given is already in use in the categories
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */

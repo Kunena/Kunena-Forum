@@ -117,8 +117,6 @@ class KunenaAvatarFiles
      * @param   mixed  $avatar  The value of the avatar.
      * @param   int    $userid  The user.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public static function deleteUpload(mixed $avatar, int $userid): void

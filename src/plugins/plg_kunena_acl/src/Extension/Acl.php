@@ -43,7 +43,6 @@ class Acl extends CMSPlugin implements SubscriberInterface, DatabaseAwareInterfa
     /**
      * Returns an array of events this subscriber will listen to.
      *
-     * @return  array
      * @since   Kunena 8.0
      */
     public static function getSubscribedEvents(): array

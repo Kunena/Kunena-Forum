@@ -36,8 +36,6 @@ class KunenaUserAccount extends User
      * @param   array   $data      The data (User::bind() may change it: an empty password of a new account).
      * @param   string  $fallback  The text when Joomla gave no reason (it showed its own message).
      *
-     * @return  void
-     *
      * @throws  KunenaException  The account refused the data, with its reason.
      * @since   Kunena 8.0
      */
@@ -55,8 +53,6 @@ class KunenaUserAccount extends User
      *
      * @param   boolean  $updateOnly  Save an existing account only.
      * @param   string   $fallback    The text when Joomla gave no reason (a plugin which refused).
-     *
-     * @return  void
      *
      * @throws  KunenaException  The account was not saved, with the reason.
      * @since   Kunena 8.0

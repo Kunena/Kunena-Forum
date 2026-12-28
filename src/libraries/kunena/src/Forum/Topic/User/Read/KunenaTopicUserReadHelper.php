@@ -49,8 +49,6 @@ abstract class KunenaTopicUserReadHelper
      * @param   mixed  $user    user
      * @param   bool   $reload  reload
      *
-     * @return  KunenaRead
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -130,8 +128,6 @@ abstract class KunenaTopicUserReadHelper
      * @param   array       $ids   ids
      * @param   KunenaUser  $user  user
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -191,8 +187,6 @@ abstract class KunenaTopicUserReadHelper
      * @param   KunenaTopic  $new           The topic which it is merged into.
      * @param   int          $newFirstTime  The time of the first message of $new before the merge (its first post can be one of
      *                                      $old after it); 0 when it is not known.
-     *
-     * @return  boolean
      *
      * @since   Kunena 6.0
      *
@@ -268,8 +262,6 @@ abstract class KunenaTopicUserReadHelper
      * @param   KunenaTopic  $old  old
      * @param   KunenaTopic  $new  new
      *
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      *
      * @throws Exception
@@ -312,8 +304,6 @@ abstract class KunenaTopicUserReadHelper
     /**
      * @param   int  $days  days
      *
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -340,8 +330,6 @@ abstract class KunenaTopicUserReadHelper
     }
 
     /**
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -368,8 +356,6 @@ abstract class KunenaTopicUserReadHelper
 
     /**
      * @param   int  $id  id
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      *

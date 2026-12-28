@@ -124,8 +124,6 @@ class KunenaModerationQueue
     /**
      * The reports of the last REPORT_DAYS days, the newest first, with the state of their message.
      *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     public static function reportsOnSite(): array
@@ -233,8 +231,6 @@ class KunenaModerationQueue
      * and the mentioned users. They were told nothing.
      *
      * @param   KunenaMessage  $message  The approved message.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */

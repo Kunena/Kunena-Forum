@@ -41,8 +41,6 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
     ];
 
     /**
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     public static function getSubscribedEvents(): array
@@ -56,8 +54,6 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
      * The routes: a list and an item for each resource (GET), and the reply (POST). Nothing is changed or deleted.
      *
      * @param   BeforeApiRouteEvent  $event  The event of the router.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */
@@ -81,8 +77,6 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
 
     /**
      * Has the request an API token? In the headers which the plugin "API Authentication - Web Services Joomla Token" reads.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */

@@ -39,8 +39,6 @@ abstract class KunenaFormValidator
      * @param   array        $data   The data of the request.
      * @param   string|null  $group  The group of the fields to validate.
      *
-     * @return  array
-     *
      * @throws  KunenaValidationException  The data is refused (each reason in getMessages()).
      * @since   Kunena 8.0
      */

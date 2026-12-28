@@ -380,8 +380,6 @@ class CategoryModel extends CategoriesModel
      * @param   int    $total   Total number of topics of the list.
      * @param   array  $topics  The topics of the page.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public function setTopics(int $total, array $topics): void
@@ -527,8 +525,6 @@ class CategoryModel extends CategoriesModel
      *
      * @param   string|null  $ordering
      * @param   string|null  $direction
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      *

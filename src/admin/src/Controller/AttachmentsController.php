@@ -55,8 +55,6 @@ class AttachmentsController extends FormController
     /**
      * Delete
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 2.0
      */
@@ -146,8 +144,6 @@ class AttachmentsController extends FormController
      * the route of the forum checks the session of the site, which is not the one of the administration.
      *
      * Only an image is shown, with the headers of the forum (a sandbox: a script in an SVG does not run).
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 8.0

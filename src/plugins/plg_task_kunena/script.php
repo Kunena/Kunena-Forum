@@ -111,8 +111,6 @@ class plgTaskKunenaInstallerScript extends InstallerScript // phpcs:ignore PSR1.
      *
      * @param   string[]  $tasks  The methods which make them.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     protected function addTasks(array $tasks): void
@@ -149,7 +147,6 @@ class plgTaskKunenaInstallerScript extends InstallerScript // phpcs:ignore PSR1.
      *
      * @param   string  $pluginName
      *
-     * @return  boolean
      * @since   7.0.0
      */
     public function enablePlugin(string $pluginName): bool
@@ -177,7 +174,6 @@ class plgTaskKunenaInstallerScript extends InstallerScript // phpcs:ignore PSR1.
     /**
      * Function to enable the purge trash task
      *
-     * @return  void
      * @since   7.1.0
      */
     private function addPurgeTrashTask(): void
@@ -218,7 +214,6 @@ class plgTaskKunenaInstallerScript extends InstallerScript // phpcs:ignore PSR1.
     /**
      * Function to enable the Remove Expired bans task
      *
-     * @return  void
      * @since   7.0.0
      */
     private function addRemoveExpiredBansTask(): void
@@ -259,7 +254,6 @@ class plgTaskKunenaInstallerScript extends InstallerScript // phpcs:ignore PSR1.
     /**
      * Function to enable the mails queue task
      *
-     * @return  void
      * @since   7.1.0
      */
     private function addMailsQueueTask(): void
@@ -300,7 +294,6 @@ class plgTaskKunenaInstallerScript extends InstallerScript // phpcs:ignore PSR1.
     /**
      * Function to enable the clean pending attachments task
      *
-     * @return  void
      * @since   7.1.0
      */
     private function addCleanPendingAttachmentsTask(): void
@@ -341,7 +334,6 @@ class plgTaskKunenaInstallerScript extends InstallerScript // phpcs:ignore PSR1.
     /**
      * Function to enable the unsubscribe inactive users task
      *
-     * @return  void
      * @since   7.1.0
      */
     private function addUnsubscribeInactiveUsersTask(): void
@@ -382,7 +374,6 @@ class plgTaskKunenaInstallerScript extends InstallerScript // phpcs:ignore PSR1.
     /**
      * Function to enable the task which publishes the scheduled replies
      *
-     * @return  void
      * @since   8.0.0
      */
     private function addPublishScheduledRepliesTask(): void
@@ -424,7 +415,6 @@ class plgTaskKunenaInstallerScript extends InstallerScript // phpcs:ignore PSR1.
      * Function to enable the task which sends the daily and weekly digests. Without it, a user who chose a digest got no
      * e-mail of his subscriptions at all: the posts were collected for a digest which was never sent.
      *
-     * @return  void
      * @since   8.0.0
      */
     private function addSendDigestsTask(): void

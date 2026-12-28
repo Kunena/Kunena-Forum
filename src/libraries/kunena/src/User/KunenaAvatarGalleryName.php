@@ -62,8 +62,6 @@ abstract class KunenaAvatarGalleryName
      *
      * @param   mixed  $name  The name of a file.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function isPicture($name): bool
@@ -75,8 +73,6 @@ abstract class KunenaAvatarGalleryName
      * Whether a value is an avatar of the galleries: "gallery/<picture>" or "gallery/<folder>/<picture>".
      *
      * @param   mixed  $value  The value of the avatar.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */

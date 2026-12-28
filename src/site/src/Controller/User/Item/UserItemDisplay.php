@@ -293,8 +293,6 @@ class UserItemDisplay extends KunenaControllerDisplay
     /**
      * Whether a guest may see the profile: the profiles are public, and the user is a user of the site (not a guest profile).
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     protected function isVisibleToGuests(): bool
@@ -305,8 +303,6 @@ class UserItemDisplay extends KunenaControllerDisplay
     /**
      * The avatar which the user gave in the forum (uploaded or chosen in its gallery), as an absolute address, or '': Google takes
      * no default image for a profile.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -337,8 +333,6 @@ class UserItemDisplay extends KunenaControllerDisplay
      *
      * @param   string  $name   The name of the user, as text.
      * @param   string  $title  The title of the page.
-     *
-     * @return  array
      *
      * @throws  Exception
      * @since   Kunena 8.0

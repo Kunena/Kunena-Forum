@@ -106,8 +106,6 @@ abstract class KunenaTopicLockReason
      * @param   bool         $enabled  The setting lockByAuthor.
      * @param   string[]     $reasons  The reasons of the list (see parse).
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function authorMayLock(KunenaTopic $topic, KunenaUser $user, bool $enabled, array $reasons): bool

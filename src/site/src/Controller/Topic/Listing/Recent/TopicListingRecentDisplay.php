@@ -325,8 +325,6 @@ class TopicListingRecentDisplay extends ListDisplay
      * @param   array   $query  The query of the menu item.
      * @param   string  $mode   The mode of the list.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     protected static function isListOfMenuItem(array $query, string $mode): bool

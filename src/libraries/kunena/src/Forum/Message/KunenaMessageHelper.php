@@ -63,8 +63,6 @@ abstract class KunenaMessageHelper
     /**
      * Free up memory by cleaning up all cached items.
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public static function cleanup(): void
@@ -78,8 +76,6 @@ abstract class KunenaMessageHelper
      * Tell the plugins (Smart Search) of messages which were changed in the database directly, not saved one by one.
      *
      * @param   int[]  $ids  The ids of the messages.
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 8.0
@@ -155,8 +151,6 @@ abstract class KunenaMessageHelper
      * Get last IP address used by the user
      *
      * @param   int  $userid  userid
-     *
-     * @return bool
      *
      * @since   Kunena 6.0
      *
@@ -248,8 +242,6 @@ abstract class KunenaMessageHelper
      * @param   int             $limitstart  limitstart
      * @param   int             $limit       limit
      * @param   array           $params      params
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      *
@@ -443,8 +435,6 @@ abstract class KunenaMessageHelper
      * @param   int          $mesid      mesid
      * @param   null|string  $direction  direction
      * @param   null|array   $hold       hold
-     *
-     * @return  integer
      *
      * @since   Kunena 6.0
      *
@@ -727,8 +717,6 @@ abstract class KunenaMessageHelper
     /**
      * @param   array|string  $mesids  mesid
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -814,8 +802,6 @@ abstract class KunenaMessageHelper
      *
      * @param   DatabaseInterface  $db        The database.
      * @param   object[]           $messages  The messages (id, thread, time, hold), by id.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */
@@ -904,8 +890,6 @@ abstract class KunenaMessageHelper
      * @param   int                $thread    The topic.
      * @param   object[]           $messages  The messages (id, time, hold), by id.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     protected static function loadLocationOfTopic(DatabaseInterface $db, int $thread, array $messages): void
@@ -944,8 +928,6 @@ abstract class KunenaMessageHelper
 
     /**
      * @param   array  $ids  ids
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      *
@@ -1002,8 +984,6 @@ abstract class KunenaMessageHelper
      * @param   string  $ordering   ordering
      * @param   int     $hold       hold
      * @param   bool    $orderbyid  orderbyid
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      *

@@ -36,8 +36,6 @@ class KunenaActionLog
      *
      * @param   KunenaEntry[]  $entries  The entries.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public static function write(array $entries): void
@@ -149,8 +147,6 @@ class KunenaActionLog
      *
      * @param   string  $operation  The operation.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     protected static function operationLabel(string $operation): string
@@ -166,8 +162,6 @@ class KunenaActionLog
      * A value written by a user, with its braces made round, so that Joomla can never read it as a placeholder.
      *
      * @param   mixed  $value  The value.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */

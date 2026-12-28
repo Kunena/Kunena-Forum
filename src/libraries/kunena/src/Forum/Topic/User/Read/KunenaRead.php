@@ -122,8 +122,6 @@ class KunenaRead
      * @param   array  $data    data
      * @param   array  $ignore  ignore
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function bind(array $data, array $ignore = []): void
@@ -165,8 +163,6 @@ class KunenaRead
     /**
      * @param   null|bool  $exists  exists
      *
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     public function exists($exists = null): bool
@@ -184,8 +180,6 @@ class KunenaRead
      * @param   mixed  $id      id
      * @param   mixed  $user    user
      * @param   bool   $reload  reload
-     *
-     * @return  KunenaRead
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -223,8 +217,6 @@ class KunenaRead
     }
 
     /**
-     * @return  KunenaRead
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -273,8 +265,6 @@ class KunenaRead
     }
 
     /**
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */

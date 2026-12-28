@@ -49,8 +49,6 @@ class HtmlView extends BaseHtmlView
     /**
      * @param   string|null  $tpl  The template.
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception

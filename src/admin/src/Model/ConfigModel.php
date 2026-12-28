@@ -46,8 +46,6 @@ class ConfigModel extends BaseModel
     /**
      * The model of com_config which edits the options of a component, set on com_kunena.
      *
-     * @return  ComponentModel
-     *
      * @since   Kunena 8.0
      */
     public function getComponentModel(): ComponentModel
@@ -65,8 +63,6 @@ class ConfigModel extends BaseModel
 
     /**
      * The form of the configuration, with the saved options (or what was posted, when the save failed).
-     *
-     * @return  Form
      *
      * @since   Kunena 8.0
      */

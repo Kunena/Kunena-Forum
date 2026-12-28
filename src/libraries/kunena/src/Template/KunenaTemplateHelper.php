@@ -40,8 +40,6 @@ abstract class KunenaTemplateHelper
      * May the user install and remove templates? A template is code (PHP files), like an extension: the user needs the right
      * of Joomla to install extensions, not only the right to manage the forum.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function canInstall(): bool
@@ -54,8 +52,6 @@ abstract class KunenaTemplateHelper
     /**
      * May the user change the files of a template (its SCSS and CSS) or put back its settings? Who may install templates, and the
      * administrators of Kunena: the right to manage the forum is given to people who run it.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -70,8 +66,6 @@ abstract class KunenaTemplateHelper
      * isDefault
      *
      * @param   string  $template  template
-     *
-     * @return  integer
      *
      * @since   Kunena 6.0
      *
@@ -183,8 +177,6 @@ abstract class KunenaTemplateHelper
      *
      * @param   string|null  $templateBaseDir  template
      *
-     * @return  array
-     *
      * @since   Kunena 6.0
      */
     public static function parseXmlFiles($templateBaseDir = null): array
@@ -230,7 +222,6 @@ abstract class KunenaTemplateHelper
      *
      * @param   string $targetversion The versions of Kunena compatible with the template
      *
-     * @return boolean
      * @since Kunena 5.2
      */
     public static function templateIsKunenaCompatible($targetversion = null): bool

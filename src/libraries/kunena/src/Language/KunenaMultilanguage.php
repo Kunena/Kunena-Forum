@@ -39,8 +39,6 @@ abstract class KunenaMultilanguage
     /**
      * The language code of the page.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function getCurrent(): string
@@ -75,8 +73,6 @@ abstract class KunenaMultilanguage
     /**
      * Are there several content languages to choose from (so the language fields are useful in the forms).
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function hasLanguages(): bool
@@ -87,8 +83,6 @@ abstract class KunenaMultilanguage
     /**
      * Does the site filter on the language: the site is multilingual (the plugin System - Language Filter is on and
      * there are several content languages) and the page is on the site. Nothing is hidden in the backend.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -152,8 +146,6 @@ abstract class KunenaMultilanguage
      * it is for all languages or for the language of the page.
      *
      * @param   string|null  $language  The language of the category or topic.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */

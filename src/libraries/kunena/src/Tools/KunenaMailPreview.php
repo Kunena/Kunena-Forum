@@ -176,8 +176,6 @@ class KunenaMailPreview
      * @param   array   $values  name => value.
      * @param   array   $tags    The tags of the template.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function fill(string $text, array $values, array $tags): string
@@ -275,8 +273,6 @@ class KunenaMailPreview
      * @param   array   $values    mailValues().
      * @param   array   $tags      The tags of the template.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function fillHtml(string $htmlbody, string $body, array $values, array $tags): string
@@ -315,8 +311,6 @@ class KunenaMailPreview
 
     /**
      * Does Joomla send the HTML body of the templates (System, Mail Templates, Options: mail format HTML or both)?
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */

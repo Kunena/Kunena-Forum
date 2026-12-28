@@ -56,8 +56,6 @@ trait ToolsUsersTrait
     /**
      * Sync Users
      *
-     * @return  void
-     *
      * @since   Kunena 2.0
      *
      * @throws  Exception
@@ -261,8 +259,6 @@ trait ToolsUsersTrait
     /**
      * Cleans up a user in one step (tool "Clean up a user"): his messages, attachments, profile and account.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -325,8 +321,6 @@ trait ToolsUsersTrait
     /**
      * Moves everything of one user to another one (tool "Merge users").
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -387,8 +381,6 @@ trait ToolsUsersTrait
      * Puts the tokens of the build back in the files of a git clone which an installed package overwrote through the links of
      * the site (tool "Restore the build tokens", for the developers).
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -417,8 +409,6 @@ trait ToolsUsersTrait
     /**
      * The users whose username, name or e-mail contains the text, as JSON: the suggestions of the user fields of the tools.
      * Only the id, the username and the name leave the server.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      *
@@ -453,8 +443,6 @@ trait ToolsUsersTrait
 
     /**
      * Downloads everything a user has in the forum as a ZIP (tool "User data export").
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      *
@@ -497,8 +485,6 @@ trait ToolsUsersTrait
     /**
      * Empties the fields with links of the chosen profiles (tool "Signature and profile spam").
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -520,8 +506,6 @@ trait ToolsUsersTrait
 
     /**
      * Pauses the subscriptions of the chosen users (tool "Subscriber address check").
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      *
@@ -546,8 +530,6 @@ trait ToolsUsersTrait
 
     /**
      * Takes the moderator rights and the subscriptions of the chosen banned users away (tool "Ban review").
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      *
@@ -575,8 +557,6 @@ trait ToolsUsersTrait
     /**
      * Removes the thanks the users of the chosen pairs gave each other (tool "Thank-you rings").
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -600,8 +580,6 @@ trait ToolsUsersTrait
 
     /**
      * Bans the chosen users who reached the points of a ban (tool "Warnings overview").
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      *
@@ -627,8 +605,6 @@ trait ToolsUsersTrait
     /**
      * Takes the ranks which no longer exist away from the users (tool "Rank ladder check").
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -644,8 +620,6 @@ trait ToolsUsersTrait
 
     /**
      * Unsubscribes, blocks or deletes the inactive accounts, a batch at a time (tool "Inactive accounts").
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      *
@@ -688,8 +662,6 @@ trait ToolsUsersTrait
     /**
      * Removes the subscriptions of a user, a category or a topic (tool "Subscriptions").
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -713,8 +685,6 @@ trait ToolsUsersTrait
      *
      * @param   string  $action    The action (KunenaAccountActionPolicy).
      * @param   int     $targetId  The user.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      *
@@ -746,8 +716,6 @@ trait ToolsUsersTrait
      *
      * @param   string  $action    The action (KunenaAccountActionPolicy).
      * @param   int     $targetId  The user.
-     *
-     * @return  string|null
      *
      * @since   Kunena 8.0
      */

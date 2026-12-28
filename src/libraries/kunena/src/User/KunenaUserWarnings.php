@@ -51,8 +51,6 @@ abstract class KunenaUserWarnings
      *
      * @param   mixed  $value  The value of the request.
      *
-     * @return  integer|null
-     *
      * @since   Kunena 8.0
      */
     public static function cleanPoints(mixed $value): ?int
@@ -72,8 +70,6 @@ abstract class KunenaUserWarnings
      * @param   int  $created  The time of the warning.
      * @param   int  $days     The setting warningExpireDays.
      *
-     * @return  integer
-     *
      * @since   Kunena 8.0
      */
     public static function expires(int $created, int $days): int
@@ -86,8 +82,6 @@ abstract class KunenaUserWarnings
      *
      * @param   object[]  $warnings  The warnings (points, expires_time).
      * @param   int       $now       Now.
-     *
-     * @return  integer
      *
      * @since   Kunena 8.0
      */
@@ -113,8 +107,6 @@ abstract class KunenaUserWarnings
      * @param   int   $threshold  The setting warningBanPoints (0: no automatic ban).
      * @param   bool  $banned     He is banned now.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function reachesBan(int $points, int $threshold, bool $banned): bool
@@ -134,8 +126,6 @@ abstract class KunenaUserWarnings
      * @param   bool  $targetIsAdmin  He is an administrator.
      * @param   bool  $targetIsMod    He is a moderator.
      * @param   bool  $meIsAdmin      The user who warns is an administrator.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -215,8 +205,6 @@ abstract class KunenaUserWarnings
      *
      * @param   int  $id  The id of the warning.
      *
-     * @return  object|null
-     *
      * @since   Kunena 8.0
      */
     public static function getWarning(int $id): ?object
@@ -237,8 +225,6 @@ abstract class KunenaUserWarnings
      * @param   object      $warning    The warning.
      * @param   KunenaUser  $moderator  The moderator.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function isModeratorOf(object $warning, KunenaUser $moderator): bool
@@ -256,8 +242,6 @@ abstract class KunenaUserWarnings
      * Remove a warning.
      *
      * @param   int  $id  The id of the warning.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */
@@ -316,8 +300,6 @@ abstract class KunenaUserWarnings
 
     /**
      * The database.
-     *
-     * @return  DatabaseInterface
      *
      * @since   Kunena 8.0
      */

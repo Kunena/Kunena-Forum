@@ -1038,8 +1038,6 @@ class TopicsController extends KunenaController
      * @param   string         $log      The action (KunenaLog::LOG_POST_*).
      * @param   KunenaMessage  $message  The message.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     private function logPost(string $log, KunenaMessage $message): void

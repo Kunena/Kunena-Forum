@@ -31,8 +31,6 @@ use Kunena\Forum\Libraries\User\KunenaUser;
 class KunenaSampleData
 {
     /**
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */

@@ -1271,8 +1271,6 @@ class UserController extends KunenaController
      * @param   int    $userid  The user.
      * @param   array  $modes   The modes.
      *
-     * @return  array
-     *
      * @throws  Exception
      * @since   Kunena 8.0
      */
@@ -1919,8 +1917,6 @@ class UserController extends KunenaController
      * user of the session was changed whatever profile was edited: a moderator who uploaded or removed the avatar of a member
      * changed his own avatar, and the member kept his.
      *
-     * @return  KunenaUser
-     *
      * @throws  Exception
      * @since   Kunena 8.0
      */
@@ -1949,8 +1945,6 @@ class UserController extends KunenaController
      * @param   KunenaUser  $user       The user.
      * @param   string      $extension  The extension of the new avatar.
      * @param   callable    $write      Writes the new avatar into the file it is given, true on success.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      * @throws  RuntimeException
@@ -2019,8 +2013,6 @@ class UserController extends KunenaController
      * Delete the resized copies of an uploaded avatar.
      *
      * @param   string  $avatar  The avatar: users/avatar5.jpg.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */
@@ -2260,8 +2252,6 @@ class UserController extends KunenaController
      *
      * @param   KunenaUser  $me         The user who writes the topic.
      * @param   int[]       $ignoredBy  The users who ignore him.
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */

@@ -217,8 +217,6 @@ class KunenaCategoryMerge
      * @param   int  $from  The category.
      * @param   int  $into  The new parent.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     private static function moveChildren(int $from, int $into): void
@@ -246,8 +244,6 @@ class KunenaCategoryMerge
      *
      * @param   int  $from  The category.
      * @param   int  $into  The other one.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */

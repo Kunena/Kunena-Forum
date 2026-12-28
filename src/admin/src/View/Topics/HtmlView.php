@@ -79,8 +79,6 @@ class HtmlView extends BaseHtmlView
     /**
      * @param   string|null  $tpl  The template.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -112,8 +110,6 @@ class HtmlView extends BaseHtmlView
      *
      * @param   BaseHtmlView  $view  The view.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public static function useScript(BaseHtmlView $view): void
@@ -129,8 +125,6 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     protected function addToolbar(): void

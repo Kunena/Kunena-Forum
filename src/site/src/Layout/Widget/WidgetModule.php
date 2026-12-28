@@ -42,8 +42,6 @@ class WidgetModule extends KunenaLayout
      * @param   string  $position  The module position, or its start with an asterisk.
      * @param   string  $target    The target.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public static function prepareWith(string $position, string $target): void
@@ -53,8 +51,6 @@ class WidgetModule extends KunenaLayout
 
     /**
      * Whether the position has modules (a topic page asks for about seven positions for each message, which are nearly always empty).
-     *
-     * @return  boolean
      *
      * @throws  Exception
      * @since   Kunena 8.0
@@ -69,8 +65,6 @@ class WidgetModule extends KunenaLayout
      * topic page).
      *
      * @param   string|null  $layout  The layout.
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 8.0

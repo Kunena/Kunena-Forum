@@ -152,8 +152,6 @@ class RankModel extends AdminModel
      * @param   string|null  $ordering   ordering
      * @param   string|null  $direction  direction
      *
-     * @return  void
-     *
      * @throws Exception
      * @since   Kunena 6.0
      */

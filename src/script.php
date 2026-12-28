@@ -460,8 +460,6 @@ return new class () implements ServiceProviderInterface {
                  * An add-on which was installed on its own is left alone, but for that: one of Kunena 6 (EasyBlog and EasyProfile never were in the
                  * package) gives the same fatal error.
                  *
-                 * @return  void
-                 *
                  * @since   Kunena 8.0
                  */
                 protected function releaseAddons(): void
@@ -596,7 +594,6 @@ return new class () implements ServiceProviderInterface {
                 /**
                  * The folder for temporary files of the Joomla configuration (the folder tmp of the site when none is set).
                  *
-                 * @return  string
                  * @since   8.0
                  */
                 private function temporaryFolder(): string
@@ -729,8 +726,6 @@ return new class () implements ServiceProviderInterface {
                  * Is a folder of the site a link to a Git repository?
                  *
                  * @param   string  $folder  The folder.
-                 *
-                 * @return  boolean
                  *
                  * @since   Kunena 8.0
                  */
@@ -942,8 +937,6 @@ return new class () implements ServiceProviderInterface {
                  * after 6.4.3 are plain queries, which the install script of the component runs (readOpenUpdates()).
                  *
                  * @param   string  $installed  The installed version.
-                 *
-                 * @return  boolean
                  *
                  * @since   Kunena 8.0
                  */

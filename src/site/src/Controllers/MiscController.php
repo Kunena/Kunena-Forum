@@ -98,8 +98,6 @@ class MiscController extends KunenaController
      * A tweet of a message, read from X after the page (tweet-load.js): the HTML of the tweet as JSON ({"html": "..."}). Only for the
      * key which the page gave with the id (KunenaBBCodeLibrary::tweetKey()), so that nobody makes the forum ask X for other tweets.
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 8.0
      */

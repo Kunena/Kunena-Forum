@@ -40,8 +40,6 @@ abstract class KunenaSocialMeta
      *
      * @param   string  $name  The name of a meta tag.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function isSocialTag(string $name): bool
@@ -55,8 +53,6 @@ abstract class KunenaSocialMeta
      * the home page.
      *
      * @param   string|null  $url  The address of the page, as KunenaRoute::_() gives it (with &amp;).
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -73,8 +69,6 @@ abstract class KunenaSocialMeta
      * topic had the address of the home page.
      *
      * @param   Uri|null  $uri  The address of the request.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -204,12 +198,11 @@ abstract class KunenaSocialMeta
      * The file of an address of the site, or null: an address of another site, a path which leaves the folder of the site, a
      * missing file.
      *
+     * A file under the folder of the site, never an address of another server nor a stream of PHP (for the taint analysis of Psalm).
+     *
      * @param   string  $url   The address.
      * @param   string  $root  The folder of the site.
      *
-     * @return  string|null
-     *
-     * A file under the folder of the site, never an address of another server nor a stream of PHP (for the taint analysis of Psalm).
      * @noinspection PhpUndefinedClassInspection The taint kinds of Psalm 7 (url_*), which PhpStorm reads as classes.
      * @psalm-taint-escape ssrf
      * @psalm-taint-escape url_path
@@ -264,8 +257,6 @@ abstract class KunenaSocialMeta
      *
      * @param   string  $text    The text.
      * @param   int     $length  The most characters (0: all).
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */

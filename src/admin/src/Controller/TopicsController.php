@@ -33,8 +33,6 @@ class TopicsController extends BaseController
     /**
      * Approves the chosen topics which wait for approval.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -46,8 +44,6 @@ class TopicsController extends BaseController
 
     /**
      * Locks the chosen topics.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      *
@@ -61,8 +57,6 @@ class TopicsController extends BaseController
     /**
      * Unlocks the chosen topics.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -74,8 +68,6 @@ class TopicsController extends BaseController
 
     /**
      * Makes the chosen topics sticky.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      *
@@ -89,8 +81,6 @@ class TopicsController extends BaseController
     /**
      * Makes the chosen topics not sticky.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -102,8 +92,6 @@ class TopicsController extends BaseController
 
     /**
      * Moves the chosen topics to the category of the form.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      *
@@ -117,8 +105,6 @@ class TopicsController extends BaseController
     /**
      * Moves the chosen topics to the trash.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -131,8 +117,6 @@ class TopicsController extends BaseController
     /**
      * Publishes again the chosen topics which are in the trash.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -144,8 +128,6 @@ class TopicsController extends BaseController
 
     /**
      * Deletes for good the chosen topics which are in the trash.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      *
@@ -160,8 +142,6 @@ class TopicsController extends BaseController
      * Applies an action to the chosen topics, then shows the same list again.
      *
      * @param   string  $action  One of KunenaTopicManager::ACTIONS.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      *

@@ -66,7 +66,6 @@ class CategoriesController extends KunenaController
     /**
      * Lock
      *
-     * @return  void
      * @throws  Exception
      * @since   Kunena 2.0.0-BETA2
      */
@@ -85,8 +84,6 @@ class CategoriesController extends KunenaController
      * @param   array   $cid       id
      * @param   string  $variable  variable
      * @param   string  $value     value
-     *
-     * @return  void
      *
      * @throws Exception
      * @since   Kunena 3.0
@@ -166,8 +163,6 @@ class CategoriesController extends KunenaController
     /**
      * Unlock
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 2.0.0-BETA2
      */
@@ -182,8 +177,6 @@ class CategoriesController extends KunenaController
 
     /**
      * Review
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 2.0.0-BETA2
@@ -200,8 +193,6 @@ class CategoriesController extends KunenaController
     /**
      * Unreview
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 2.0.0-BETA2
      */
@@ -216,8 +207,6 @@ class CategoriesController extends KunenaController
 
     /**
      * Allow Anonymous
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 2.0.0-BETA2
@@ -235,8 +224,6 @@ class CategoriesController extends KunenaController
     /**
      * Deny Anonymous
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 2.0.0-BETA2
      */
@@ -252,8 +239,6 @@ class CategoriesController extends KunenaController
 
     /**
      * Allow Polls
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 2.0.0-BETA2
@@ -271,8 +256,6 @@ class CategoriesController extends KunenaController
     /**
      * Deny Polls
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 2.0.0-BETA2
      */
@@ -289,8 +272,6 @@ class CategoriesController extends KunenaController
     /**
      * Publish
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 2.0.0-BETA2
      */
@@ -305,8 +286,6 @@ class CategoriesController extends KunenaController
 
     /**
      * Unpublish
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 2.0.0-BETA2
@@ -460,8 +439,6 @@ class CategoriesController extends KunenaController
      *
      * @param   int  $id  The category.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     protected function hasChildren(int $id): bool
@@ -589,8 +566,6 @@ class CategoriesController extends KunenaController
     /**
      * Method to save the submitted ordering values for records via AJAX.
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 3.0
      */
@@ -649,8 +624,6 @@ class CategoriesController extends KunenaController
     /**
      * Order Up
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 3.0
      */
@@ -668,8 +641,6 @@ class CategoriesController extends KunenaController
      *
      * @param   integer  $id         id
      * @param   integer  $direction  direction
-     *
-     * @return  void
      *
      * @since   Kunena 3.0
      */
@@ -713,8 +684,6 @@ class CategoriesController extends KunenaController
     /**
      * Order Down
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 3.0
      */
@@ -729,8 +698,6 @@ class CategoriesController extends KunenaController
 
     /**
      * Method to archive one or multiples categories
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 2.0
@@ -747,8 +714,6 @@ class CategoriesController extends KunenaController
     /**
      * Method to put in trash one or multiple categories
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 4.0
      */
@@ -763,8 +728,6 @@ class CategoriesController extends KunenaController
 
     /**
      * Method to do batch process on selected categories: move them, set their access level, or both.
-     *
-     * @return bool
      *
      * @since   Kunena 5.1.0
      * @throws Exception

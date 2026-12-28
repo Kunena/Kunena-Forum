@@ -111,8 +111,6 @@ class KunenaCategoryTransfer
      *
      * @param   array  $rows  The categories (id, parentid, ordering).
      *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     public static function sortTree(array $rows): array
@@ -162,8 +160,6 @@ class KunenaCategoryTransfer
      * @param   array       $rows    The categories of the site (all their columns).
      * @param   int         $root    The category to export with its children (0: all of them).
      * @param   array|null  $config  The configuration to export with them (null: not exported).
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */
@@ -228,8 +224,6 @@ class KunenaCategoryTransfer
      *
      * @param   array  $config  The options.
      *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     public static function filterConfig(array $config): array
@@ -288,8 +282,6 @@ class KunenaCategoryTransfer
      * @param   string  $channels  The channels of the file.
      * @param   array   $map       Old id => new id.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function mapChannels(string $channels, array $map): string
@@ -312,8 +304,6 @@ class KunenaCategoryTransfer
      * The categories of this site, all their columns.
      *
      * @param   bool  $translations  With their translations (for an export).
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */
@@ -445,8 +435,6 @@ class KunenaCategoryTransfer
      * Saves a new category: with the alias of the file when it is free, else with one made from the name.
      *
      * @param   array  $values  The columns.
-     *
-     * @return  KunenaCategory|null
      *
      * @since   Kunena 8.0
      */

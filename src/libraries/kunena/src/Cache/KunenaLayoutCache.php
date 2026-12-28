@@ -55,8 +55,6 @@ abstract class KunenaLayoutCache
      *
      * @param   KunenaUser  $user  The user.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function userType(KunenaUser $user): string
@@ -74,8 +72,6 @@ abstract class KunenaLayoutCache
 
     /**
      * Is the cache of the parts on: the option of Kunena, a page of the site in HTML, a request which reads (GET).
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -98,8 +94,6 @@ abstract class KunenaLayoutCache
      *
      * @param   string  $name     The part (Widget/Statistics).
      * @param   array   $context  What it depends on.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -144,8 +138,6 @@ abstract class KunenaLayoutCache
      * @param   string    $name     The part.
      * @param   array     $context  What it depends on.
      * @param   callable  $render   Makes the HTML of the part.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -206,8 +198,6 @@ abstract class KunenaLayoutCache
      *
      * @param   bool  $force  Also when they were emptied in this request already.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public static function clear(bool $force = false): void
@@ -229,8 +219,6 @@ abstract class KunenaLayoutCache
 
     /**
      * The cache of the copies, with the cache time of Kunena, also when the cache of Joomla is off (the option of Kunena decides).
-     *
-     * @return  OutputController
      *
      * @since   Kunena 8.0
      */

@@ -74,8 +74,6 @@ class UserController extends FormController
      * @param   string|null  $key     key
      * @param   string|null  $urlVar  url var
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 2.0
      */
@@ -210,8 +208,6 @@ class UserController extends FormController
      * @param   KunenaUser  $user       KunenaUser object
      * @param   array       $modCatids  modCatids
      *
-     * @return  boolean
-     *
      * @throws Exception
      * @since   Kunena 5.1
      */
@@ -240,8 +236,6 @@ class UserController extends FormController
     /**
      * Apply
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 2.0
      */
@@ -261,8 +255,6 @@ class UserController extends FormController
     /**
      * Remove the category subscriptions checked on the edit page of the user
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 8.0
      */
@@ -273,8 +265,6 @@ class UserController extends FormController
 
     /**
      * Remove the topic subscriptions checked on the edit page of the user
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 8.0
@@ -292,8 +282,6 @@ class UserController extends FormController
      * @param   string  $column  The column of the subscribed category or topic
      * @param   string  $field   The form field with the checked ids
      * @param   string  $done    The language key of the success message
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 8.0
@@ -355,8 +343,6 @@ class UserController extends FormController
 
     /**
      * Move Messages
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 2.0

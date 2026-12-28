@@ -47,8 +47,6 @@ class KunenaDraftsSchedule
      *
      * @param   array  $draft  created_time, modified_time.
      *
-     * @return  integer
-     *
      * @since   Kunena 8.0
      */
     public static function lastChange(array $draft): int
@@ -122,8 +120,6 @@ class KunenaDraftsSchedule
 
     /**
      * The scheduled replies of this site, the next first.
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */

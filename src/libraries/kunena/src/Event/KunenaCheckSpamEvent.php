@@ -106,7 +106,6 @@ class KunenaCheckSpamEvent extends AbstractImmutableEvent
      *
      * @param   string  $reason  An optional text for the user.
      *
-     * @return  void
      * @since   Kunena 8.0
      */
     public function reject(string $reason = ''): void
@@ -121,7 +120,6 @@ class KunenaCheckSpamEvent extends AbstractImmutableEvent
     /**
      * The post must wait for a moderator. Never lowers a rejection.
      *
-     * @return  void
      * @since   Kunena 8.0
      */
     public function hold(): void
@@ -134,7 +132,6 @@ class KunenaCheckSpamEvent extends AbstractImmutableEvent
     /**
      * The answer of the listeners: NONE, HOLD or REJECT.
      *
-     * @return  string
      * @since   Kunena 8.0
      */
     public function getVerdict(): string
@@ -145,7 +142,6 @@ class KunenaCheckSpamEvent extends AbstractImmutableEvent
     /**
      * The reason given with the first reject() which had one, or an empty string.
      *
-     * @return  string
      * @since   Kunena 8.0
      */
     public function getReason(): string
@@ -156,7 +152,6 @@ class KunenaCheckSpamEvent extends AbstractImmutableEvent
     /**
      * Getter for the message argument: the message about to be saved.
      *
-     * @return  KunenaMessage
      * @since   Kunena 8.0
      */
     public function getMessage(): KunenaMessage
@@ -167,7 +162,6 @@ class KunenaCheckSpamEvent extends AbstractImmutableEvent
     /**
      * Getter for the topic argument: the new, unsaved topic for a new topic.
      *
-     * @return  KunenaTopic
      * @since   Kunena 8.0
      */
     public function getTopic(): KunenaTopic
@@ -178,7 +172,6 @@ class KunenaCheckSpamEvent extends AbstractImmutableEvent
     /**
      * Getter for the category argument.
      *
-     * @return  KunenaCategory
      * @since   Kunena 8.0
      */
     public function getCategory(): KunenaCategory
@@ -189,7 +182,6 @@ class KunenaCheckSpamEvent extends AbstractImmutableEvent
     /**
      * Getter for the user argument: the poster, a guest user object for a guest.
      *
-     * @return  KunenaUser
      * @since   Kunena 8.0
      */
     public function getUser(): KunenaUser
@@ -200,7 +192,6 @@ class KunenaCheckSpamEvent extends AbstractImmutableEvent
     /**
      * Getter for the isNewTopic argument: true for a new topic, false for a reply.
      *
-     * @return  boolean
      * @since   Kunena 8.0
      */
     public function isNewTopic(): bool
@@ -211,7 +202,6 @@ class KunenaCheckSpamEvent extends AbstractImmutableEvent
     /**
      * Getter for the ip argument: the address of the visitor, even when IP tracking is off.
      *
-     * @return  string
      * @since   Kunena 8.0
      */
     public function getIp(): string
@@ -222,7 +212,6 @@ class KunenaCheckSpamEvent extends AbstractImmutableEvent
     /**
      * Getter for the optional private argument: the text of the private part of the post, which the message does not have.
      *
-     * @return  string
      * @since   Kunena 8.0
      */
     public function getPrivateText(): string

@@ -47,8 +47,6 @@ abstract class KunenaFeedLink
      *
      * @param   string|null  $specification  The option "RSS Specification"; null reads the configuration.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function mime(?string $specification = null): string

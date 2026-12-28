@@ -114,8 +114,6 @@ abstract class ListDisplay extends KunenaControllerDisplay
      * @param   boolean            $category  True if the list does not filter on the category itself.
      * @param   boolean            $work      True for a list of the work of the moderators (approve, restore, topics without an answer).
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     protected function applyFilters(KunenaTopicFinder $finder, bool $category = false, bool $work = false): void
@@ -185,8 +183,6 @@ abstract class ListDisplay extends KunenaControllerDisplay
     /**
      * The links to the other pages keep the filters of the list: the current address keeps only the values made of letters and digits,
      * so a language (en-GB), a subject or a name with another character was lost, and page 2 was a page of the whole list.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */

@@ -65,8 +65,6 @@ class ConfigHelper
      *
      * @param   string  $section  A key of SECTIONS, or empty for the first one.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function link(string $section = ''): string

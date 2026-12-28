@@ -202,8 +202,6 @@ abstract class KunenaRoute
      *
      * @param   string[]  $aliases  The segments.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public static function preloadAliases(array $aliases): void
@@ -315,8 +313,6 @@ abstract class KunenaRoute
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      * @throws  Exception
      */
@@ -372,8 +368,6 @@ abstract class KunenaRoute
     /**
      * @param   mixed  $item  item
      * @param   Uri    $uri   uri
-     *
-     * @return  integer
      *
      * @since   Kunena 6.0
      */
@@ -459,8 +453,6 @@ abstract class KunenaRoute
      * @param   mixed    $item   item
      * @param   integer  $catid  catid
      *
-     * @return  integer
-     *
      * @since   Kunena 6.0
      */
     protected static function checkHome($item, int $catid): int
@@ -526,8 +518,6 @@ abstract class KunenaRoute
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public static function cleanup(): void
@@ -589,8 +579,6 @@ abstract class KunenaRoute
     /**
      * Fix itemid when there is no item id.
      *
-     * @return  integer
-     *
      * @since   Kunena 5.1
      * @throws  Exception
      */
@@ -613,8 +601,6 @@ abstract class KunenaRoute
     }
 
     /**
-     * @return  CacheController
-     *
      * @since   Kunena 6.0
      */
     protected static function getCache(): CacheController
@@ -756,8 +742,6 @@ abstract class KunenaRoute
      *
      * @param   string  $address  The address of the list.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function firstPageOfList(string $address): string
@@ -778,8 +762,6 @@ abstract class KunenaRoute
      *
      * @param   string  $url  The address.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function isInternal(string $url): bool
@@ -799,8 +781,6 @@ abstract class KunenaRoute
      *
      * @param   string  $default  Default page to return into.
      * @param   string  $anchor   Anchor (location in the page).
-     *
-     * @return  string
      *
      * @since   Kunena 6.0
      * @throws  Exception
@@ -885,8 +865,6 @@ abstract class KunenaRoute
      * the request is what the visitor sent: on a server which gives every host name to the site, the link in the e-mails to the
      * subscribers pointed where the author of a post chose. A site on such a server sets its address in the configuration.
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 8.0
      */
@@ -896,8 +874,6 @@ abstract class KunenaRoute
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      * @throws  Exception
      */
@@ -1015,8 +991,6 @@ abstract class KunenaRoute
      * message must still open that page after it.
      *
      * @param   array  $params  The parameters of the new address.
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      * @throws  Exception
@@ -1192,8 +1166,6 @@ abstract class KunenaRoute
     /**
      * @param   string  $alias  alias
      *
-     * @return  array
-     *
      * @since   Kunena 6.0
      * @throws Exception
      */
@@ -1245,8 +1217,6 @@ abstract class KunenaRoute
 
     /**
      * @param   Uri  $uri  uri
-     *
-     * @return  integer
      *
      * @since   Kunena 6.0
      * @throws  Exception

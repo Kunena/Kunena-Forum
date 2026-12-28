@@ -39,8 +39,6 @@ class KunenaLogFinder extends KunenaFinder
     /**
      * @param   QueryInterface|null  $query  query
      *
-     * @return  void
-     *
      * @since   Kunena 5.0
      */
     protected function build(?QueryInterface $query = null): void

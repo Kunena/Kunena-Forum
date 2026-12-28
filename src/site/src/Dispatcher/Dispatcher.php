@@ -258,8 +258,6 @@ class Dispatcher extends ComponentDispatcher
      * file of the component only when the language folder of the site has none, so the pack of an older Kunena hid every new
      * text of the forum (a topic showed COM_KUNENA_TOPIC_NEW_REPLIES).
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     protected function loadLanguage(): void

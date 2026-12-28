@@ -77,8 +77,6 @@ class KunenaAvatar
      * @param   integer     $sizex  sizex
      * @param   integer     $sizey  sizey
      *
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     protected function _getURL(KunenaUser $user, int $sizex, int $sizey): string // phpcs:ignore PSR2.Methods.MethodDeclaration.Underscore
@@ -89,7 +87,6 @@ class KunenaAvatar
     /**
      * Function to get the active KunenaAvatar instance from the integration
      *
-     * @return  KunenaAvatar
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -124,7 +121,6 @@ class KunenaAvatar
      * @param   int         $sizey  sizey
      * @param   string      $online The status of the user (green, yellow, red, grey...), added as the class status-<online> of the icon
      *
-     * @return  string|false
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -224,7 +220,6 @@ class KunenaAvatar
      * @param   string      $topicicontype  fa or svg
      * @param   string      $online         the status of the user
      *
-     * @return  string
      * @throws  Exception
      * @since   Kunena 8.0
      */
@@ -305,8 +300,6 @@ class KunenaAvatar
      *
      * @param   KunenaUser  $user  user
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     protected function usesDefault(KunenaUser $user): bool
@@ -321,8 +314,6 @@ class KunenaAvatar
      * @param   string      $class   class
      * @param   StdClass    $size    the size of the avatar
      * @param   string      $online  the status of the user
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 8.0
@@ -385,7 +376,6 @@ class KunenaAvatar
      * @param   int  $sizex  sizex
      * @param   int  $sizey  sizey
      *
-     * @return  StdClass
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -412,7 +402,6 @@ class KunenaAvatar
      * @param   int         $sizex  sizex
      * @param   int         $sizey  sizey
      *
-     * @return  string
      * @since   Kunena 6.0
      * @throws  Exception
      */
@@ -440,7 +429,6 @@ class KunenaAvatar
      *
      * @param   array  $userlist  userlist
      *
-     * @return  void
      * @since   Kunena 6.0
      */
     public function load(array $userlist): void

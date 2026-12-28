@@ -69,8 +69,6 @@ class ToolsController extends FormController
     /**
      * Diagnostics
      *
-     * @return  void
-     *
      * @since   Kunena 2.0
      *
      * @throws  Exception
@@ -133,8 +131,6 @@ class ToolsController extends FormController
     /**
      * System Report
      *
-     * @return  void
-     *
      * @since   Kunena 2.0
      *
      * @throws  Exception
@@ -146,8 +142,6 @@ class ToolsController extends FormController
 
     /**
      * Runs a scheduled task of Kunena now (tool "Scheduled tasks").
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      *
@@ -175,8 +169,6 @@ class ToolsController extends FormController
      * A text of the database in a message: no markup.
      *
      * @param   string  $text  The text.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */

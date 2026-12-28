@@ -52,7 +52,6 @@ class Reports extends CMSPlugin implements SubscriberInterface, DatabaseAwareInt
     /**
      * Returns an array of events this subscriber will listen to.
      *
-     * @return  array
      * @since   Kunena 8.0
      */
     public static function getSubscribedEvents(): array
@@ -85,8 +84,6 @@ class Reports extends CMSPlugin implements SubscriberInterface, DatabaseAwareInt
      * @param   integer  $after      The number with the user of this report.
      * @param   integer  $threshold  The number of reporters which holds a post (0: never).
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function reachesThreshold(int $before, int $after, int $threshold): bool
@@ -101,8 +98,6 @@ class Reports extends CMSPlugin implements SubscriberInterface, DatabaseAwareInt
      * @param   string   $quoted  The text of the reported post.
      * @param   integer  $length  The number of bytes of the report before the quote.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function cutQuote(string $quoted, int $length): string
@@ -115,7 +110,6 @@ class Reports extends CMSPlugin implements SubscriberInterface, DatabaseAwareInt
      *
      * @param   GenericEvent  $event  The event instance
      *
-     * @return  void
      * @since   Kunena 8.0
      */
     public function onKunenaReportMessage(GenericEvent $event): void
@@ -279,8 +273,6 @@ class Reports extends CMSPlugin implements SubscriberInterface, DatabaseAwareInt
      *
      * @param   DatabaseInterface  $db         The database.
      * @param   int                $messageId  The reported message.
-     *
-     * @return  int
      *
      * @since   Kunena 8.0
      */

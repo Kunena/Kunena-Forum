@@ -83,8 +83,6 @@ abstract class KunenaControllerBase implements Serializable
      * Data which PHP serializes (PHP 7.4+: __serialize() must return an array).
      *
      * @since   Kunena 6.0
-     *
-     * @return array
      */
     public function __serialize(): array
     {
@@ -96,7 +94,6 @@ abstract class KunenaControllerBase implements Serializable
      *
      * @since  Kunena 6.0
      * @param   array  $data  The data returned by __serialize()
-     * @return  void
      */
     public function __unserialize(array $data): void
     {
@@ -159,8 +156,6 @@ abstract class KunenaControllerBase implements Serializable
 
     /**
      * Load the application object.
-     *
-     * @return  CMSApplicationInterface
      *
      * @since   Kunena 6.0
      *
@@ -235,8 +230,6 @@ abstract class KunenaControllerBase implements Serializable
      * Unserialize the controller.
      *
      * @param   string  $input  The serialized controller.
-     *
-     * @return  KunenaControllerBase
      *
      * @since   Kunena 6.0
      *

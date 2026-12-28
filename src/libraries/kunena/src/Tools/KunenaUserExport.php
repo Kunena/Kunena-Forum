@@ -70,8 +70,6 @@ class KunenaUserExport
      * @param   int     $id    The attachment.
      * @param   string  $name  Its name.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function entryName(int $id, string $name): string

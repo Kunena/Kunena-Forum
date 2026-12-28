@@ -408,8 +408,6 @@ abstract class KunenaDatabaseObject
     /**
      * Remember the columns as they are in the database now.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     protected function rememberRow(): void

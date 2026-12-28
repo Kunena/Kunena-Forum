@@ -87,8 +87,6 @@ class KunenaSettingsHistory
     /**
      * The params of Kunena as they are stored now (not the cached configuration).
      *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     public static function paramsOnSite(): array

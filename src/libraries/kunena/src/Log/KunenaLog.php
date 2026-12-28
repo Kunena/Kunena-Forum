@@ -406,8 +406,6 @@ class KunenaLog
      *
      * @param   KunenaEntry  $entry  An instance of an entry to be logged.
      *
-     * @return  void
-     *
      * @since   Kunena 5.0
      */
     public static function addEntry(KunenaEntry $entry): void
@@ -418,8 +416,6 @@ class KunenaLog
 
     /**
      * Clear out the log entries.
-     *
-     * @return  void
      *
      * @since   Kunena 5.0
      */
@@ -432,8 +428,6 @@ class KunenaLog
      * Flush the log entries to the database for storage.
      *
      * Should only be called as a shutdown function in order to make sure all items are logged.
-     *
-     * @return  void
      *
      * @since   Kunena 5.0
      */
@@ -480,8 +474,6 @@ class KunenaLog
      * @param   KunenaTopic|null     $topic      Target topic.
      * @param   KunenaUser|null      $user       Target user.
      *
-     * @return  void
-     *
      * @since   Kunena 5.0
      *
      * @throws Exception
@@ -503,8 +495,6 @@ class KunenaLog
      * (KunenaError::initialize()): it does nothing on a development build (-DEV, -GIT) and a request outside the frontend (the
      * API) never runs it, so their entries (the moderation) were never written. A second write finds no entries.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     protected static function registerFlush(): void
@@ -520,8 +510,6 @@ class KunenaLog
     /**
      * @param   callable  $callback  The function to run at the end of the request.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     protected static function registerShutdown(callable $callback): void
@@ -535,8 +523,6 @@ class KunenaLog
      *
      * @param   int  $messageId  The message.
      * @param   int  $author     The user who wrote it.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */
@@ -581,8 +567,6 @@ class KunenaLog
 
     /**
      * The write at the end of the request: a failure there (the database gone) is not shown to the user, after the page.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */

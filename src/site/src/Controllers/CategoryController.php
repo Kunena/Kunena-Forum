@@ -185,8 +185,6 @@ class CategoryController extends CategoriesController
      * answer of the backend, {"msg": 1} when no other category has it. Only for the users who may manage the categories in the
      * forum, as the form itself.
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 8.0
      */
@@ -224,8 +222,6 @@ class CategoryController extends CategoriesController
 
     /**
      * The options of the forum jump, as JSON (forumjump.js loads them: the page has only "Forum top" and the chosen category).
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 8.0

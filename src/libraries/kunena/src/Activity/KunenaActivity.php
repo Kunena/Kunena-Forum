@@ -31,8 +31,6 @@ class KunenaActivity
      *
      * @param   int  $userid  Users id
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function getUserMedals(int $userid): void
@@ -44,8 +42,6 @@ class KunenaActivity
      *
      * @param   int  $userid  Users id
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function getUserPoints(int $userid): void
@@ -55,8 +51,6 @@ class KunenaActivity
     /**
      * @param   string  $message  Message
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function onAfterDelete(string $message): void
@@ -65,8 +59,6 @@ class KunenaActivity
 
     /**
      * @param   string  $message  Message
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
@@ -79,8 +71,6 @@ class KunenaActivity
      *
      * @param   string  $message  Message
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function onAfterEdit(string $message): void
@@ -92,8 +82,6 @@ class KunenaActivity
      *
      * @param   int  $topicid  Topic Id.
      * @param   int  $action   1 = favorite, 0 = unfavorite.
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
@@ -108,8 +96,6 @@ class KunenaActivity
      * @param   int  $actor   Actor user Id (usually current user).
      * @param   int  $delta   Points added / removed.
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function onAfterKarma(int $target, int $actor, int $delta): void
@@ -121,8 +107,6 @@ class KunenaActivity
      *
      * @param   int  $topicid  Topic Id.
      * @param   int  $action   1 = lock, 0 = unlock.
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
@@ -137,8 +121,6 @@ class KunenaActivity
      * @param   KunenaCategory  $from    The category which it was in.
      * @param   KunenaTopic     $target  The topic which has the messages now (the same one when only its category changed).
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public function onAfterMove(KunenaTopic $topic, KunenaCategory $from, KunenaTopic $target): void
@@ -150,8 +132,6 @@ class KunenaActivity
      *
      * @param   string  $message  Message
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function onAfterPost(string $message): void
@@ -162,8 +142,6 @@ class KunenaActivity
      * Triggered after replying to a topic.
      *
      * @param   string  $message  Message
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
@@ -177,8 +155,6 @@ class KunenaActivity
      * @param   int  $topicid  Topic Id.
      * @param   int  $action   1 = sticky, 0 = unsticky.
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function onAfterSticky(int $topicid, int $action): void
@@ -190,8 +166,6 @@ class KunenaActivity
      *
      * @param   int  $topicid  Topic Id.
      * @param   int  $action   1 = subscribe, 0 = unsubscribe.
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
@@ -206,8 +180,6 @@ class KunenaActivity
      * @param   int            $target   Target user Id.
      * @param   KunenaMessage  $message  Message Id.
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function onAfterThankyou(int $actor, int $target, KunenaMessage $message): void
@@ -216,8 +188,6 @@ class KunenaActivity
 
     /**
      * @param   string  $message  Message
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
@@ -232,8 +202,6 @@ class KunenaActivity
      * @param   int            $target   Target user Id.
      * @param   KunenaMessage  $message  Message Id.
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function onAfterUnThankyou(int $actor, int $target, KunenaMessage $message): void
@@ -244,8 +212,6 @@ class KunenaActivity
      * Triggered before editing a post.
      *
      * @param   string  $message  Message
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
@@ -258,8 +224,6 @@ class KunenaActivity
      *
      * @param   string  $message  Message
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function onBeforeHold(string $message): void
@@ -271,8 +235,6 @@ class KunenaActivity
      *
      * @param   string  $message  Message
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function onBeforePost(string $message): void
@@ -283,8 +245,6 @@ class KunenaActivity
      * Triggered before replying to a topic.
      *
      * @param   string  $message  Message
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */

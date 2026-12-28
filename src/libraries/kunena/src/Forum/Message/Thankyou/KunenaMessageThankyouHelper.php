@@ -48,8 +48,6 @@ abstract class KunenaMessageThankyouHelper
     /**
      * Cleanup
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public static function cleanup(): void
@@ -61,8 +59,6 @@ abstract class KunenaMessageThankyouHelper
     /**
      * @param   int   $identifier  The message to load - Can be only an integer.
      * @param   bool  $reload      reload
-     *
-     * @return KunenaMessageThankyou
      *
      * @since   Kunena 6.0
      *
@@ -136,8 +132,6 @@ abstract class KunenaMessageThankyouHelper
      * @param   int  $limitstart  limitstart
      * @param   int  $limit       limit
      *
-     * @return  array
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -178,8 +172,6 @@ abstract class KunenaMessageThankyouHelper
      * @param   int   $limitstart  limitstart
      * @param   int   $limit       limit
      *
-     * @return  array
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -217,8 +209,6 @@ abstract class KunenaMessageThankyouHelper
      *
      * @param   int  $starttime  Starting time as unix timestamp.
      * @param   int  $endtime    Ending time as unix timestamp.
-     *
-     * @return  integer
      *
      * @since   Kunena 6.0
      *
@@ -259,8 +249,6 @@ abstract class KunenaMessageThankyouHelper
      * @param   bool  $target      target
      * @param   int   $limitstart  limitstart
      * @param   int   $limit       limit
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      *
@@ -304,8 +292,6 @@ abstract class KunenaMessageThankyouHelper
      * Load users who have given thank you to listed messages.
      *
      * @param   array  $ids  ids
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      *

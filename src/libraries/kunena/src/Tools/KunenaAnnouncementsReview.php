@@ -45,8 +45,6 @@ class KunenaAnnouncementsReview
      *
      * @param   string|null  $date  The date (UTC).
      *
-     * @return  int
-     *
      * @since   Kunena 8.0
      */
     public static function time(?string $date): int

@@ -37,8 +37,6 @@ class KunenaUserTabsEvent extends GenericEvent implements ResultAwareInterface
     /**
      * Getter for the argument socials.
      *
-     * @return  array
-     *
      * @since  7.1.0
      */
     public function getUserTabs(): array

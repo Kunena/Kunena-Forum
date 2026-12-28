@@ -89,8 +89,6 @@ class KunenaTokenRestore
      * @param   string  $content    The content.
      * @param   string  $extension  The extension of the file.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function restore(string $content, string $extension): string
@@ -232,8 +230,6 @@ class KunenaTokenRestore
      *
      * @param   string  $before  The content before.
      * @param   string  $after   The content after.
-     *
-     * @return  integer
      *
      * @since   Kunena 8.0
      */

@@ -41,8 +41,6 @@ abstract class KunenaCategoryTranslation
      *
      * @param   int  $categoryId  The category.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public static function delete(int $categoryId): void
@@ -91,8 +89,6 @@ abstract class KunenaCategoryTranslation
      *
      * @param   KunenaCategory  $category  The category.
      * @param   string          $language  The language code.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */
@@ -148,8 +144,6 @@ abstract class KunenaCategoryTranslation
      * @param   int    $categoryId     The category.
      * @param   array  $translations   Posted values, by language code: name, description and headerdesc.
      * @param   array  $languages      The language codes which may be saved (the content languages).
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */

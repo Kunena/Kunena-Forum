@@ -139,8 +139,6 @@ class KunenaFindReplace
      * @param   bool    $case    Is the case taken into account?
      * @param   int     $around  The characters before and after.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function snippet(string $text, string $search, bool $case, int $around = 60): string
@@ -401,8 +399,6 @@ class KunenaFindReplace
      *
      * @param   int  $id  The message.
      *
-     * @return  array|null
-     *
      * @since   Kunena 8.0
      */
     private static function row(int $id): ?array
@@ -424,8 +420,6 @@ class KunenaFindReplace
      *
      * @param   int[]  $ids      The messages whose subject is changed.
      * @param   array  $options  The options.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */

@@ -122,8 +122,6 @@ class UsersController extends KunenaController
     /**
      * Trash menu
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 2.0
      */
@@ -178,8 +176,6 @@ class UsersController extends KunenaController
     /**
      * Move
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 2.0
      */
@@ -210,8 +206,6 @@ class UsersController extends KunenaController
 
     /**
      * Logout the user
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 2.0
@@ -266,8 +260,6 @@ class UsersController extends KunenaController
      *
      * @param   KunenaUser  $user  The user.
      *
-     * @return  KunenaUser
-     *
      * @since   Kunena 8.0
      * @throws  Exception
      */
@@ -288,8 +280,6 @@ class UsersController extends KunenaController
      *
      * @param   string   $action    One of the constants of KunenaAccountActionPolicy.
      * @param   integer  $targetId  The account.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      * @throws  Exception
@@ -328,8 +318,6 @@ class UsersController extends KunenaController
 
     /**
      * Remove the user
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 2.0
@@ -405,8 +393,6 @@ class UsersController extends KunenaController
     /**
      * Ban
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 2.0
      */
@@ -469,8 +455,6 @@ class UsersController extends KunenaController
     /**
      * Unban
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 2.0
      */
@@ -525,8 +509,6 @@ class UsersController extends KunenaController
 
     /**
      * Set a user as global moderator, works only if you are an admin
-     *
-     * @return  void
      *
      * @since   Kunena 5.1
      */
@@ -585,8 +567,6 @@ class UsersController extends KunenaController
      * @param   KunenaUser  $user       user
      * @param   array       $modCatids  modCatids
      *
-     * @return  boolean
-     *
      * @throws Exception
      * @since   Kunena 5.1
      */
@@ -609,8 +589,6 @@ class UsersController extends KunenaController
 
     /**
      * Unmoderate
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 5.1
@@ -733,8 +711,6 @@ class UsersController extends KunenaController
     /**
      * Unblock
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 2.0
      */
@@ -798,8 +774,6 @@ class UsersController extends KunenaController
 
     /**
      * Batch Moderators
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 2.0
@@ -865,8 +839,6 @@ class UsersController extends KunenaController
     /**
      * Method to just redirect to main manager in case of use of cancel button
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 4.0
      */
@@ -877,8 +849,6 @@ class UsersController extends KunenaController
 
     /**
      * Remove categories subscriptions for the users selected
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -928,8 +898,6 @@ class UsersController extends KunenaController
     /**
      * Remove topics subscriptions for the users selected
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -977,8 +945,6 @@ class UsersController extends KunenaController
 
     /**
      * Subscribe the users to the selected categories
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0

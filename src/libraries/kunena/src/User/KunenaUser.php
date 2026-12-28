@@ -511,8 +511,6 @@ class KunenaUser
     }
 
     /**
-     * @return  mixed
-     *
      * @since   Kunena 6.0
      */
     public function bannedDate(): bool
@@ -526,8 +524,6 @@ class KunenaUser
     /**
      * @param   mixed  $data    data
      * @param   array  $ignore  ignore
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
@@ -601,8 +597,6 @@ class KunenaUser
     /**
      * Check if user can see karma.
      *
-     * @return  boolean
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -669,11 +663,10 @@ class KunenaUser
     }
 
     /**
+     * Each call keeps the taints of its own text (the name of a website does not reach the address of the link).
+     *
      * @param   string  $var  var
      *
-     * @return  string
-     *
-     * Each call keeps the taints of its own text (the name of a website does not reach the address of the link).
      * @psalm-taint-specialize
      *
      * @since   Kunena 6.0
@@ -685,8 +678,6 @@ class KunenaUser
 
     /**
      * @param   null|bool  $exists  exists
-     *
-     * @return  boolean
      *
      * @since   Kunena 6.0
      */
@@ -703,8 +694,6 @@ class KunenaUser
     }
 
     /**
-     * @return array|null
-     *
      * @since   Kunena 6.0
      * @throws Exception
      */
@@ -723,8 +712,6 @@ class KunenaUser
      * @param   int         $sizey   sizey
      * @param   string      $online  online
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -738,8 +725,6 @@ class KunenaUser
     /**
      * @param   string|int  $sizex  sizex
      * @param   int         $sizey  sizey
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -840,8 +825,6 @@ class KunenaUser
      *                                 automatically.
      * @param   bool      $reload      Reload user from database.
      *
-     * @return  KunenaUser
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -852,8 +835,6 @@ class KunenaUser
 
     /**
      * Return last visit date.
-     *
-     * @return  KunenaDate
      *
      * @since   Kunena 6.0
      */
@@ -874,8 +855,6 @@ class KunenaUser
      *
      * @param   string  $content  The HTML of the content of the link.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function isImageContent(string $content): bool
@@ -891,8 +870,6 @@ class KunenaUser
      * @param   string       $class       class
      * @param   int          $catid       catid
      * @param   int          $avatarLink  avatar link
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -1016,8 +993,6 @@ class KunenaUser
     }
 
     /**
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -1042,7 +1017,6 @@ class KunenaUser
      * @param   string  $visitorname  visitor name
      * @param   bool    $escape       escape
      *
-     * @return string
      * @throws Exception
      * @since Kunena 1.6
 
@@ -1100,8 +1074,6 @@ class KunenaUser
     /**
      * Get the label for URL to private messages
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -1154,8 +1126,6 @@ class KunenaUser
 
     /**
      * Get the URL to private messages
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -1371,8 +1341,6 @@ class KunenaUser
      *
      * @param   string  $location  The path of the image.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     private static function rankImageSizeAttributes(string $location): string
@@ -1427,8 +1395,6 @@ class KunenaUser
 
     /**
      * Return registration date.
-     *
-     * @return  KunenaDate
      *
      * @since   Kunena 6.0
      */
@@ -1549,8 +1515,6 @@ class KunenaUser
     }
 
     /**
-     * @return  integer
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -1560,8 +1524,6 @@ class KunenaUser
     }
 
     /**
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -1668,8 +1630,6 @@ class KunenaUser
      * @param   int   $catid  Category id or 0 for global.
      * @param   bool  $code   True if we want to return the code, otherwise return translation key.
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -1745,8 +1705,6 @@ class KunenaUser
 
     /**
      * @param   integer  $userid  userid
-     *
-     * @return string
      *
      * @since   Kunena 6.0
      */
@@ -1843,8 +1801,6 @@ class KunenaUser
      *
      * @param   KunenaCategory|null  $category  category
      *
-     * @return  boolean
-     *
      * @throws Exception
      * @since   Kunena 6.0
      */
@@ -1858,8 +1814,6 @@ class KunenaUser
      *
      * @param   string           $action  action
      * @param   KunenaUser|null  $user    user
-     *
-     * @return  boolean
      *
      * @throws Exception
      * @since   Kunena 4.0
@@ -1899,8 +1853,6 @@ class KunenaUser
     }
 
     /**
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     public function isBlocked(): bool
@@ -1919,8 +1871,6 @@ class KunenaUser
      *
      * @param   KunenaCategory|null  $category  category
      *
-     * @return  boolean
-     *
      * @throws Exception
      * @since   Kunena 6.0
      */
@@ -1932,8 +1882,6 @@ class KunenaUser
     /**
      * Is the user an admin or a moderator of the forum or of any of its categories (isModerator() without a category is true only
      * for the admins and the moderators of the whole forum).
-     *
-     * @return  boolean
      *
      * @throws Exception
      * @since   Kunena 8.0
@@ -1948,8 +1896,6 @@ class KunenaUser
     /**
      * Is the user me?
      *
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     public function isMyself(): bool
@@ -1960,8 +1906,6 @@ class KunenaUser
     /**
      * The choice of the user for "Display Age Or Birthdate": 0 the age, 1 the birthdate (also when it is not loaded), 2 the
      * birthday (day and month), 3 hidden. Any other number is hidden too.
-     *
-     * @return  integer
      *
      * @since   Kunena 8.0
      */
@@ -1976,8 +1920,6 @@ class KunenaUser
      * The choice for "Display Age Or Birthdate" of a new profile: the option of the configuration, the birthday (2) when it is not
      * one of the four choices.
      *
-     * @return  integer
-     *
      * @throws  Exception
      * @since   Kunena 8.0
      */
@@ -1990,8 +1932,6 @@ class KunenaUser
 
     /**
      * Is there a birthdate, birthday or age to show? The same for every visitor, the user himself included.
-     *
-     * @return  boolean
      *
      * @since   Kunena 7.1
      */
@@ -2010,8 +1950,6 @@ class KunenaUser
 
     /**
      * The age, the birthdate or the birthday as the user chose to show it (HTML, empty when there is nothing to show).
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 7.1
@@ -2033,8 +1971,6 @@ class KunenaUser
     /**
      * The label of getBirthdateDisplay().
      *
-     * @return  string
-     *
      * @since   Kunena 7.1
      */
     public function getBirthdateLabel(): string
@@ -2046,8 +1982,6 @@ class KunenaUser
      * The age of the user in years, from his birthdate (null without a birthdate).
      *
      * @param   integer|null  $now  The time (now when null).
-     *
-     * @return  integer|null
      *
      * @since   Kunena 8.0
      */
@@ -2110,8 +2044,6 @@ class KunenaUser
     /**
      * The values of the columns. Other requests change them too: a moderator, or the readers of the posts of the user.
      *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     private function shared(): array
@@ -2154,8 +2086,6 @@ class KunenaUser
      * @param   string  $field  posts or karma.
      * @param   int     $delta  What is added.
      *
-     * @return  boolean
-     *
      * @throws  Exception
      * @since   Kunena 8.0
      */
@@ -2191,8 +2121,6 @@ class KunenaUser
 
     /**
      * @param   string  $name  name
-     *
-     * @return string
      *
      * @throws Exception
      * @since   Kunena 6.0
@@ -2284,8 +2212,6 @@ class KunenaUser
      *
      * @param   object   $rank   Rank
      * @param   integer  $catid  Catid
-     *
-     * @return string
      *
      * @throws Exception
      * @since   Kunena 6.0
@@ -2439,8 +2365,6 @@ class KunenaUser
 
     /**
      * @param   string  $layout  layout
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0

@@ -403,8 +403,6 @@ trait TopicAttachmentsTrait
      * The limit of the files which wait for a message (mesid 0): twice the files of a message, 50 when those have no limit (else a
      * user uploads file after file without posting, and fills the disk).
      *
-     * @return  void
-     *
      * @throws  RuntimeException  The user has as many as the limit.
      * @since   Kunena 8.0
      */

@@ -35,8 +35,6 @@ class KunenaMenuTable extends Menu
      *
      * @param   array|null  $data  The data to bind, or null to store the item as it is.
      *
-     * @return  void
-     *
      * @throws  KunenaException  The table refused the item, with its reason.
      * @since   Kunena 8.0
      */

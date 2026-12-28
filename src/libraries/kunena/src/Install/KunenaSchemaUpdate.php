@@ -57,8 +57,6 @@ class KunenaSchemaUpdate
      *
      * @param   string[]  $files  The update files.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function latest(array $files): string
@@ -71,8 +69,6 @@ class KunenaSchemaUpdate
     /**
      * The folder of the update files of this site.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function folderOnSite(): string
@@ -82,8 +78,6 @@ class KunenaSchemaUpdate
 
     /**
      * The version of the schema of Kunena on this site (#__schemas).
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -181,8 +175,6 @@ class KunenaSchemaUpdate
      * Records the version of the schema of Kunena on this site.
      *
      * @param   string  $version  The version.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */

@@ -45,8 +45,6 @@ class HtmlView extends BaseHtmlView
     /**
      * @param   string|null  $tpl  The name of the template file.
      *
-     * @return  void
-     *
      * @throws  NotAllowed
      * @since   Kunena 8.0
      */
@@ -67,8 +65,6 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     protected function addToolbar(): void

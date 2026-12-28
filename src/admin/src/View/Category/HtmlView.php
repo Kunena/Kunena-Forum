@@ -55,8 +55,6 @@ class HtmlView extends BaseHtmlView
     protected mixed $state = null;
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      * @throws Exception
      */
@@ -93,8 +91,6 @@ class HtmlView extends BaseHtmlView
     /**
      * Back to the categories with a message: the model gives no category when the user may not administer it (the page was
      * empty).
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      *
@@ -168,8 +164,6 @@ class HtmlView extends BaseHtmlView
 
     /**
      * Add the page title and toolbar.
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */

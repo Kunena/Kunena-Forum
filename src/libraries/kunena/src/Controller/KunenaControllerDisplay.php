@@ -105,8 +105,6 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
      * Run before() now and make the view later: a page with several lists (the tabs of a profile) prepares all of them, loads
      * what they need together, then makes them. before() runs once; its error waits for the making of the view.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public function prepare(): void
@@ -125,8 +123,6 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
     /**
      * Forget the preparation: the next prepare() (or the making of the view) runs before() again. A page which surveyed its
      * lists (their finders gave nothing) prepares them again for real.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */
@@ -160,8 +156,6 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
     /**
      * Return view as a string.
      *
-     * @return  string
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -184,8 +178,6 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
      * What the HTML of this part of a page depends on, for its copy in the cache (KunenaLayoutCache): null when it is not kept.
      * A part which shows the same to many users gives what tells them apart (KunenaLayoutCache::userType(), the id of the user...).
      *
-     * @return  array|null
-     *
      * @since   Kunena 8.0
      */
     protected function getCacheContext(): ?array
@@ -200,8 +192,6 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
      *
      * @param   Throwable  $e  The error.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     protected static function errorMessage(Throwable $e): string
@@ -211,8 +201,6 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
 
     /**
      * The view as a string, without the cache.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      *
@@ -276,8 +264,6 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
      *
      * @param   array  $params  The variables of the page, with the Itemid.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -319,8 +305,6 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
      * The pages which come out of the forum as a whole (the feeds) have to follow the options which close the forum: the forum is
      * offline, or it is only for registered users. The pages of the forum have this check in the layout of the page.
      *
-     * @return  void
-     *
      * @throws  KunenaExceptionAuthorise
      * @since   Kunena 8.0
      */
@@ -344,8 +328,6 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
      *
      * @param   array  $names       The variables to keep.
      * @param   int    $limitstart  The first item of the page (0 for the first page).
-     *
-     * @return  Uri
      *
      * @since   Kunena 8.0
      */
@@ -372,8 +354,6 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
      * The robots of the page: the ones of the menu item, else the ones of the site ("noindex" of a site which is closed for the search
      * engines). Joomla only gives the value: the component writes the tag.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     protected function setRobots(): void
@@ -390,8 +370,6 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
      *
      * @param   HtmlDocument  $doc  The document.
      * @param   string        $url  The address of the canonical link.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */
@@ -481,8 +459,6 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
     /**
      * Returns an associative array of public object properties.
      *
-     * @return  array
-     *
      * @since   Kunena 6.0
      */
     public function getProperties(): array
@@ -565,8 +541,6 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
     /**
      * @param   string  $description  description
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function setDescription(string $description): void
@@ -602,8 +576,6 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
      * @param   string  $content    content
      * @param   string  $attribute  attribute
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function setMetaData(string $name, $content, $attribute = 'name'): void
@@ -620,8 +592,6 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
      *
      * @param   array  $page  The values of the page.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     protected function setSocialMetaData(array $page): void
@@ -636,8 +606,6 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
      * same data once). Nothing when the option "Structured data for the search engines" of the configuration is off.
      *
      * @param   array  $data  The data (KunenaStructuredData).
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */
@@ -654,8 +622,6 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
      * Keeps a thin page (an empty list, a profile without a post) out of the index of the search engines: its links are still
      * followed, unless the robots of the page (of the site or of the menu item) already say "nofollow".
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     protected function keepOutOfIndex(): void
@@ -667,8 +633,6 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
      * The robots of a page kept out of the index: "noindex", with the "nofollow" of the robots it had.
      *
      * @param   string  $robots  The robots of the page, as "index, follow".
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -723,8 +687,6 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
     /**
      * @param   int  $code  code
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -770,8 +732,6 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
     /**
      * @param   mixed  $title    title
      * @param   bool   $replace  replace
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      *

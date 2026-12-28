@@ -43,8 +43,6 @@ abstract class KunenaRankGroups
      *
      * @param   int  $rankId  The rank id.
      *
-     * @return  int
-     *
      * @since   Kunena 8.0
      */
     public static function getGroup(int $rankId): int
@@ -54,8 +52,6 @@ abstract class KunenaRankGroups
 
     /**
      * The links: the id of the group by the id of the rank.
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */
@@ -127,8 +123,6 @@ abstract class KunenaRankGroups
      *
      * @param   int  $rankId   The rank id.
      * @param   int  $groupId  The id of the Joomla user group.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */

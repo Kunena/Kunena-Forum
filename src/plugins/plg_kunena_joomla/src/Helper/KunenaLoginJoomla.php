@@ -74,8 +74,6 @@ class KunenaLoginJoomla extends KunenaLoginAbstract
     }
 
     /**
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     public function getRememberMe(): bool
@@ -84,8 +82,6 @@ class KunenaLoginJoomla extends KunenaLoginAbstract
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function getLoginURL(): string
@@ -94,8 +90,6 @@ class KunenaLoginJoomla extends KunenaLoginAbstract
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function getLogoutURL(): string
@@ -119,8 +113,6 @@ class KunenaLoginJoomla extends KunenaLoginAbstract
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function getResetURL(): string
@@ -129,8 +121,6 @@ class KunenaLoginJoomla extends KunenaLoginAbstract
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function getRemindURL(): string
@@ -140,8 +130,6 @@ class KunenaLoginJoomla extends KunenaLoginAbstract
 
     /**
      * Return the parameters of the plugin
-     *
-     * @return object|null
      *
      * @since   Kunena 5.1
      */

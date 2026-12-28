@@ -111,8 +111,6 @@ class Com_KunenaInstallerScript extends InstallerScript
      * configuration was converted again). Then the version which Kunena recorded itself is used, and else it is assumed that
      * only the updates of the version in development are needed.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     private function readInstalledVersion(): string
@@ -195,8 +193,6 @@ class Com_KunenaInstallerScript extends InstallerScript
      *
      * @param   callable  $run  What to run.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     private function withoutKunenaPlugins(callable $run): void
@@ -228,8 +224,6 @@ class Com_KunenaInstallerScript extends InstallerScript
 
     /**
      * The steps of the earlier updates have run now: the next update must not run them again.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */
@@ -367,8 +361,6 @@ class Com_KunenaInstallerScript extends InstallerScript
      *
      * @param   ComponentAdapter  $parent  Installer object
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public function uninstall($parent): bool
@@ -405,8 +397,6 @@ class Com_KunenaInstallerScript extends InstallerScript
 
     /**
      * Add Kunena to the extensions of the User Actions Log of Joomla (the choices of its option "Events To Log"), once.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */
@@ -445,8 +435,6 @@ class Com_KunenaInstallerScript extends InstallerScript
      *
      * The row is written here and not through an update element of the manifest: Kunena runs its own SQL and PHP updates
      * (upgradeDatabase()) and Joomla must not run the same files a second time. Joomla removes the row on uninstall.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */
@@ -488,7 +476,6 @@ class Com_KunenaInstallerScript extends InstallerScript
     /**
      * Function to get the Component ID in the #__etensions table
      *
-     * @return integer
      * @since  7.0.0
      */
     private function getComponentId(): int
@@ -520,8 +507,6 @@ class Com_KunenaInstallerScript extends InstallerScript
      *
      * @param   string  $blockVersion  The version of the block in the upgrade file.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     private function isOpenDevelopmentBlock(string $blockVersion): bool
@@ -538,8 +523,6 @@ class Com_KunenaInstallerScript extends InstallerScript
      *
      * @param   string  $blockVersion  The version of the block in the upgrade file.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     private function runsUpgradeBlock(string $blockVersion): bool
@@ -554,8 +537,6 @@ class Com_KunenaInstallerScript extends InstallerScript
      * Is this a block which an earlier update should have run, but left open?
      *
      * @param   string  $blockVersion  The version of the block in the upgrade file.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */

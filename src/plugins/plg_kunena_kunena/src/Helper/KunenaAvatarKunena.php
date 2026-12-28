@@ -53,8 +53,6 @@ class KunenaAvatarKunena extends KunenaAvatar
     /**
      * Function to get the link to the User edit page
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -70,7 +68,6 @@ class KunenaAvatarKunena extends KunenaAvatar
      * @param   int         $sizex  sizex
      * @param   int         $sizey  sizey
      *
-     * @return  string
      * @since   Kunena 6.0
      * @throws  Exception
      */
@@ -161,8 +158,6 @@ class KunenaAvatarKunena extends KunenaAvatar
      *
      * @param   KunenaUser  $user  user
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     protected function usesDefault(KunenaUser $user): bool
@@ -181,8 +176,6 @@ class KunenaAvatarKunena extends KunenaAvatar
      *
      * @param   string  $default  The option "Default avatar".
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function isStockDefault(string $default): bool
@@ -194,8 +187,6 @@ class KunenaAvatarKunena extends KunenaAvatar
      * Whether a file is there, looked up once for each file in a request (a page shows a user many times).
      *
      * @param   string  $file  The path.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -213,8 +204,6 @@ class KunenaAvatarKunena extends KunenaAvatar
      * @param   int  $sizex       The width which is asked for.
      * @param   int  $smallWidth  The width of the small default avatar (0: unknown).
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function usesSmallDefault(int $sizex, int $smallWidth): bool
@@ -226,8 +215,6 @@ class KunenaAvatarKunena extends KunenaAvatar
      * The width of an image file, read once for each file (0 when it cannot be read).
      *
      * @param   string  $file  The path.
-     *
-     * @return  integer
      *
      * @since   Kunena 8.0
      */

@@ -33,8 +33,6 @@ abstract class KunenaCacheHelper
     /**
      * Perform normal cache cleanup.
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public static function clear(): void
@@ -46,8 +44,6 @@ abstract class KunenaCacheHelper
 
     /**
      * Clear Kunena access cache.
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      *
@@ -61,8 +57,6 @@ abstract class KunenaCacheHelper
     /**
      * Clear all cache types. Please avoid using this function except after installation and
      * when user wants to do it manually.
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      *
@@ -83,8 +77,6 @@ abstract class KunenaCacheHelper
     /**
      * Clear cached files from Kunena.
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public static function clearCacheFiles(): void
@@ -102,8 +94,6 @@ abstract class KunenaCacheHelper
     /**
      * Clear Category cache.
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public static function clearCategories(): void
@@ -114,8 +104,6 @@ abstract class KunenaCacheHelper
 
     /**
      * Clear compiled PHP files, handy during installation when PHP files change.
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
@@ -129,8 +117,6 @@ abstract class KunenaCacheHelper
 
     /**
      * Clear Kunena cache.
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
@@ -146,8 +132,6 @@ abstract class KunenaCacheHelper
     /**
      * Clear Joomla menu cache.
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public static function clearMenu(): void
@@ -157,8 +141,6 @@ abstract class KunenaCacheHelper
 
     /**
      * Clear PHP statcache (contains file size etc).
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
@@ -170,8 +152,6 @@ abstract class KunenaCacheHelper
     /**
      * Clear Joomla system cache.
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public static function clearSystem(): void
@@ -182,8 +162,6 @@ abstract class KunenaCacheHelper
 
     /**
      * Clear cached template files.
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */

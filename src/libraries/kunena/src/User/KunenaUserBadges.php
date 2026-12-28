@@ -130,8 +130,6 @@ abstract class KunenaUserBadges
      *
      * @param   string  $color  The background colour, like #336699.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     protected static function getTextColor(string $color): string

@@ -146,7 +146,6 @@ class CategoriesModel extends KunenaModel
     }
 
     /**
-     * @return  Pagination
      * @since   Kunena 6.0
      */
     public function getAdminNavigation(): Pagination
@@ -381,8 +380,6 @@ class CategoriesModel extends KunenaModel
      * @param   array|null             $pks          pks
      * @param   array|null             $order        order
      *
-     * @return  boolean
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -439,8 +436,6 @@ class CategoriesModel extends KunenaModel
 
     /**
      * @param   Table  $table  table
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      */
@@ -583,8 +578,6 @@ class CategoriesModel extends KunenaModel
      * The number of levels of the filter: 0 (all levels) for anything which is not a positive number.
      *
      * @param   mixed  $value  The value of the filter, as the request or the session gave it.
-     *
-     * @return  integer
      *
      * @since   Kunena 8.0
      */

@@ -59,8 +59,6 @@ abstract class KunenaParser
      * @param   string  $html  The HTML text.
      * @param   string  $host  The scheme, the host and the port, without a trailing slash, e.g. https://example.com.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function absoluteUrls(string $html, string $host): string
@@ -75,8 +73,6 @@ abstract class KunenaParser
     /**
      * @param   string  $string  string
      *
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public static function escape(string $string): string
@@ -88,8 +84,6 @@ abstract class KunenaParser
      * @param   bool  $grayscale    grayscale deprecated parameter since K6.4
      * @param   bool  $emoticonbar  emoticonbar
      * @param   bool  $addPath      addPath
-     *
-     * @return  array
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -198,8 +192,6 @@ abstract class KunenaParser
      * @param   string  $text   The text.
      * @param   bool    $title  A title: Joomla takes tags out of it, and "Price <5 euro - by: Tom" was "Price". A "<" with a space stays.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function feedText(string $text, bool $title = false): string
@@ -214,8 +206,6 @@ abstract class KunenaParser
      * has them, with the "?" and the "#" in it, and the page and the post of the link were lost.
      *
      * @param   string  $url  The address.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -318,8 +308,6 @@ abstract class KunenaParser
      *
      * @param   string  $target  The target (body, title, index_top...).
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function isContentTarget(string $target): bool
@@ -335,8 +323,6 @@ abstract class KunenaParser
 
     /**
      * The settings of the system plugin of Kunena. The plugin may be disabled or missing: getPlugin() has no object to give then.
-     *
-     * @return  Registry
      *
      * @since   Kunena 8.0
      */
@@ -355,8 +341,6 @@ abstract class KunenaParser
      * @param   Registry  $params   The parameters for the plugins.
      * @param   string    $context  The context of the event.
      * @param   string[]  $plugins  The names (elements) of the content plugins to run.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -394,8 +378,6 @@ abstract class KunenaParser
      *
      * @param   string    $txt   The text.
      * @param   string[]  $tags  The names of the tags, for example confidential and hide.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -451,8 +433,6 @@ abstract class KunenaParser
      *                        with the character behind the name), group 2 the name of a closing tag (the match ends with its ]).
      *                        No block goes over a tag which matches without a name.
      * @param   int|null  $first  Gives the place in the result where the first block was, null when there was none.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -708,8 +688,6 @@ abstract class KunenaParser
      * the start of a run of its characters (and behind two dots) only: it is found there, or nowhere in the run (a long run was read again from each letter).
      *
      * @param   string  $text  The text.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */

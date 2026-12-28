@@ -80,8 +80,6 @@ class TemplatesModel extends AdminModel
      *
      * @param   bool   $loadData  loadData
      *
-     * @return Form|false
-     *
      * @since   Kunena 6.0
      *
      * @throws Exception
@@ -103,8 +101,6 @@ class TemplatesModel extends AdminModel
     }
 
     /**
-     * @return  array
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -165,8 +161,6 @@ class TemplatesModel extends AdminModel
     }
 
     /**
-     * @return  mixed
-     *
      * @since   Kunena 6.0
      */
     public function getPagination(): Pagination
@@ -192,8 +186,6 @@ class TemplatesModel extends AdminModel
     /**
      * @param   string  $id  id
      *
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     protected function getStoreId($id = ''): string
@@ -208,8 +200,6 @@ class TemplatesModel extends AdminModel
     }
 
     /**
-     * @return  integer
-     *
      * @since   Kunena 6.0
      */
     public function getTotal(): int
@@ -218,8 +208,6 @@ class TemplatesModel extends AdminModel
     }
 
     /**
-     * @return  integer
-     *
      * @since   Kunena 6.0
      */
     public function getStart(): int
@@ -259,8 +247,6 @@ class TemplatesModel extends AdminModel
      *
      * @param   string|null  $ordering   ordering
      * @param   string|null  $direction  direction
-     *
-     * @return  void
      *
      * @throws Exception
      * @since   Kunena 6.0
@@ -334,7 +320,6 @@ class TemplatesModel extends AdminModel
 
     /**
      * @see     FormModel::loadFormData()
-     * @return array
      *
      * @since   Kunena 6.0
      *

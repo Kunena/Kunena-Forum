@@ -27,7 +27,6 @@ return new class () implements ServiceProviderInterface {
      *
      * @param   Container  $container  The DI container.
      *
-     * @return  void
      * @since   Kunena 8.0
      */
     public function register(Container $container): void

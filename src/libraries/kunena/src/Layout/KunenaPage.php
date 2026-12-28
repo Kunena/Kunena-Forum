@@ -65,8 +65,6 @@ class KunenaPage extends KunenaLayout
      *
      * @param   mixed  $uri  The address.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     private function isInMenuPath($uri): bool

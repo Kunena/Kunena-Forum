@@ -54,8 +54,6 @@ abstract class KunenaAttachmentHelper
     protected static array $_messagesLoaded = [];
 
     /**
-     * @return bool
-     *
      * @since   Kunena 6.0
      * @throws Exception
      */
@@ -115,8 +113,6 @@ abstract class KunenaAttachmentHelper
      *
      * @param   KunenaAttachment|int|null  $identifier  The attachment to load - Can be only an integer.
      * @param   bool                       $reload      reloaded
-     *
-     * @return  KunenaAttachment
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -187,8 +183,6 @@ abstract class KunenaAttachmentHelper
      * @param   string     $basename   Filename without extension.
      * @param   string     $extension  File extension.
      * @param   bool|null  $protected  True to randomize the filename. If not given, uses Kunena configuration setting.
-     *
-     * @return  string
      *
      * @throws Exception
      * @since   Kunena 4.0
@@ -676,8 +670,6 @@ abstract class KunenaAttachmentHelper
     /**
      * @param   array  $ids  ids
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -768,8 +760,6 @@ abstract class KunenaAttachmentHelper
 
     /**
      * @param   array  $ids  ids
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -919,8 +909,6 @@ abstract class KunenaAttachmentHelper
      * its topic (the paperclip of the lists stayed), and its tag leaves the text (it showed the bare name of the file).
      *
      * @param   KunenaAttachment  $attachment  The file.
-     *
-     * @return  boolean
      *
      * @throws  Exception
      * @since   Kunena 8.0

@@ -54,8 +54,6 @@ abstract class KunenaStructuredData
      *                                     they are not known: they are loaded with the messages of the page). A number
      *                                     of thank yous of 0 is left out.
      *
-     * @return  array
-     *
      * @throws  Exception
      * @since   Kunena 8.0
      */
@@ -148,8 +146,6 @@ abstract class KunenaStructuredData
      * @param   int            $firstId  The id of the first message of the topic.
      * @param   bool           $likes    Count the thank yous (loaded with the messages of the page).
      *
-     * @return  array|null
-     *
      * @throws  Exception
      * @since   Kunena 8.0
      */
@@ -195,8 +191,6 @@ abstract class KunenaStructuredData
      * @param   array       $options  url: the address of the profile, image: the address of the avatar which the user gave ('' for
      *                                none: no default image), joinDate: the forum shows the date of the registration, posts: the
      *                                forum shows the number of posts.
-     *
-     * @return  array
      *
      * @throws  Exception
      * @since   Kunena 8.0
@@ -259,8 +253,6 @@ abstract class KunenaStructuredData
      *
      * @param   KunenaUser  $author  The author.
      *
-     * @return  array
-     *
      * @throws  Exception
      * @since   Kunena 8.0
      */
@@ -281,8 +273,6 @@ abstract class KunenaStructuredData
      *
      * @param   array  $data  The data.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function encode(array $data): string
@@ -294,8 +284,6 @@ abstract class KunenaStructuredData
      * An address with the scheme and the host of the site: the routes of Joomla are relative.
      *
      * @param   string  $url  An address, relative or absolute.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -314,8 +302,6 @@ abstract class KunenaStructuredData
      *
      * @param   string  $bbcode  The text with its BBCode.
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 8.0
      */
@@ -333,8 +319,6 @@ abstract class KunenaStructuredData
      *
      * @param   KunenaMessage  $message  The message.
      *
-     * @return  string|null
-     *
      * @since   Kunena 8.0
      */
     protected static function modified(KunenaMessage $message): ?string
@@ -347,8 +331,6 @@ abstract class KunenaStructuredData
      *
      * @param   string  $action  The type of the action of schema.org (CommentAction, ViewAction, LikeAction, WriteAction).
      * @param   int     $count   The number.
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */

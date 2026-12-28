@@ -42,8 +42,6 @@ trait ToolsTransferTrait
     /**
      * Downloads the categories (a branch or all) and the configuration when asked, as a JSON file (tool "Export and import").
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -72,8 +70,6 @@ trait ToolsTransferTrait
     /**
      * Imports a JSON file of an export (tool "Export and import"): the categories below the chosen parent, the configuration
      * when asked.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      *
@@ -131,8 +127,6 @@ trait ToolsTransferTrait
     /**
      * Sends a test e-mail with the sender of the forum (tool "Test email").
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -155,8 +149,6 @@ trait ToolsTransferTrait
 
     /**
      * Sends a template of the e-mails of Kunena with sample data to an address (tool "E-mail templates").
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      *
@@ -183,8 +175,6 @@ trait ToolsTransferTrait
 
     /**
      * Saves the texts of a mail template for a language (tool "E-mail templates"), as Joomla does in System, Mail Templates.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      *
@@ -230,8 +220,6 @@ trait ToolsTransferTrait
     /**
      * Downloads the settings which differ from the defaults (tool "Settings snapshot").
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -258,8 +246,6 @@ trait ToolsTransferTrait
 
     /**
      * Reads an uploaded snapshot and shows what it changes (tool "Settings snapshot").
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      *
@@ -288,8 +274,6 @@ trait ToolsTransferTrait
     /**
      * Saves the settings of the uploaded snapshot (tool "Settings snapshot").
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -317,8 +301,6 @@ trait ToolsTransferTrait
     /**
      * Forgets the uploaded snapshot (tool "Settings snapshot").
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -334,8 +316,6 @@ trait ToolsTransferTrait
 
     /**
      * Copies the access of a category to others (tool "Copy category permissions").
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      *
@@ -362,8 +342,6 @@ trait ToolsTransferTrait
 
     /**
      * Gives a mail template the texts of Kunena again for a language (tool "E-mail templates").
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      *

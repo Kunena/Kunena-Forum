@@ -388,8 +388,6 @@ class KunenaTableMap
     /**
      * Returns an associative array of public object properties.
      *
-     * @return  array
-     *
      * @since   Kunena 6.0
      */
     public function getProperties(): array
@@ -512,8 +510,6 @@ class KunenaTableMap
      *
      * @link    http://docs.joomla.org/Joomla\CMS\Table\Table/reset
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function reset(): void
@@ -595,8 +591,6 @@ class KunenaTableMap
      * Method to set the mapped value.
      *
      * @param   array  $list  Set array of mapped objects.
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */

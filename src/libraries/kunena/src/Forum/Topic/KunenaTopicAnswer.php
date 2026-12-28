@@ -34,8 +34,6 @@ abstract class KunenaTopicAnswer
      * @param   KunenaTopic    $topic    The topic.
      * @param   KunenaMessage  $message  The message.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function isAnswer(KunenaTopic $topic, KunenaMessage $message): bool
@@ -49,8 +47,6 @@ abstract class KunenaTopicAnswer
      *
      * @param   KunenaTopic    $topic    The topic.
      * @param   KunenaMessage  $message  The message.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -76,8 +72,6 @@ abstract class KunenaTopicAnswer
      * @param   KunenaUser     $user       The user.
      * @param   bool           $moderator  The user is a moderator of the category of the topic.
      * @param   bool           $enabled    The setting acceptedAnswers.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -137,8 +131,6 @@ abstract class KunenaTopicAnswer
      *
      * @param   KunenaTopic  $topic  The topic.
      *
-     * @return  KunenaMessage|null
-     *
      * @since   Kunena 8.0
      */
     public static function getAnswer(KunenaTopic $topic): ?KunenaMessage
@@ -159,8 +151,6 @@ abstract class KunenaTopicAnswer
      *
      * @param   KunenaTopic  $topic  The topic.
      * @param   mixed        $saved  The fields of the draft or of the refused form (null or false without one).
-     *
-     * @return  integer
      *
      * @since   Kunena 8.0
      */

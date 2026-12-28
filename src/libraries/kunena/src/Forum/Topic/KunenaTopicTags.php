@@ -50,8 +50,6 @@ abstract class KunenaTopicTags
      *
      * @param   int  $topicId  The topic id.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public static function delete(int $topicId): void
@@ -155,8 +153,6 @@ abstract class KunenaTopicTags
      * @param   int  $from  The topic which had the tags.
      * @param   int  $to    The topic which gets them.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public static function moveTo(int $from, int $to): void
@@ -194,8 +190,6 @@ abstract class KunenaTopicTags
      *
      * @param   int  $tagId  The tag id.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function getUrl(int $tagId): string
@@ -207,8 +201,6 @@ abstract class KunenaTopicTags
 
     /**
      * Is tagging of topics on and is the component Tags there.
-     *
-     * @return  bool
      *
      * @since   Kunena 8.0
      */
@@ -223,8 +215,6 @@ abstract class KunenaTopicTags
      * Load the tags of the topics with one query.
      *
      * @param   int[]  $topicIds  The topic ids.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */
@@ -304,8 +294,6 @@ abstract class KunenaTopicTags
      *
      * @param   int    $topicId  The topic id.
      * @param   array  $tagIds   The chosen tag ids.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */

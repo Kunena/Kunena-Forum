@@ -91,8 +91,6 @@ class KunenaHighlight
      * @param   DOMText  $text     The text.
      * @param   string   $pattern  The words.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     private static function mark(DOMText $text, string $pattern): void

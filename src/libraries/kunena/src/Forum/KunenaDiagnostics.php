@@ -50,8 +50,6 @@ abstract class KunenaDiagnostics
     /**
      * @param   string  $function  function
      *
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     public static function canDelete(string $function): bool
@@ -67,8 +65,6 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   string  $function  function
-     *
-     * @return  boolean
      *
      * @since   Kunena 6.0
      */
@@ -86,8 +82,6 @@ abstract class KunenaDiagnostics
     /**
      * @param   string  $function  function
      *
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public static function canNotice(string $function): string
@@ -103,8 +97,6 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   string  $function  function
-     *
-     * @return  integer
      *
      * @since   Kunena 6.0
      *
@@ -133,8 +125,6 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   string  $function  function
-     *
-     * @return  boolean
      *
      * @since   Kunena 6.0
      *
@@ -184,8 +174,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     protected static function delete_aliasMissingCategory(): string
@@ -194,8 +182,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     protected static function delete_attachmentOrphaned(): string
@@ -204,8 +190,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     protected static function delete_categoryOrphaned(): string
@@ -214,8 +198,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     protected static function delete_messageBodyMissingMessage(): string
@@ -224,8 +206,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     protected static function delete_messageMissingMessageBody(): string
@@ -234,8 +214,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     protected static function delete_messageOrphaned(): string
@@ -245,8 +223,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     protected static function delete_movedMissingTopic(): string
@@ -255,8 +231,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     protected static function delete_pollOptionOrphaned(): string
@@ -265,8 +239,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     protected static function delete_pollOrphaned(): string
@@ -277,8 +249,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     protected static function delete_pollTopicMismatch(): string
@@ -291,8 +261,6 @@ abstract class KunenaDiagnostics
     /**
      * A poll which names another topic than the topic which shows it gets that topic (the same repair as fix_topicPollMismatch(),
      * from the side of the poll). A poll which no topic shows is left to the delete.
-     *
-     * @return  QueryInterface
      *
      * @since   Kunena 8.0
      */
@@ -311,8 +279,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     protected static function delete_pollUserOrphaned(): string
@@ -321,8 +287,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     protected static function delete_ratingOrphaned(): string
@@ -331,8 +295,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     protected static function delete_thankyouOrphaned(): string
@@ -341,8 +303,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     protected static function delete_reactionOrphaned(): string
@@ -351,8 +311,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     protected static function delete_historyOrphaned(): string
@@ -361,8 +319,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     protected static function delete_digestOrphaned(): string
@@ -371,8 +327,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     protected static function delete_bookmarkOrphaned(): string
@@ -381,8 +335,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     protected static function delete_topicInSection(): string
@@ -391,8 +343,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     protected static function delete_topicMissingCategory(): string
@@ -401,8 +351,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     protected static function delete_topicMissingMessages(): string
@@ -412,8 +360,6 @@ abstract class KunenaDiagnostics
 
     /**
      * Delete the subscriptions and favorites of users who no longer exist.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -425,8 +371,6 @@ abstract class KunenaDiagnostics
     /**
      * Delete the subscriptions and roles in categories of users who no longer exist.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     protected static function delete_userCategoryUserOrphaned(): string
@@ -436,8 +380,6 @@ abstract class KunenaDiagnostics
 
     /**
      * Delete the follows of or by users who no longer exist.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -449,8 +391,6 @@ abstract class KunenaDiagnostics
     /**
      * Delete the ignores of or by users who no longer exist.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     protected static function delete_ignoreOrphaned(): string
@@ -461,8 +401,6 @@ abstract class KunenaDiagnostics
     /**
      * Delete the forum profiles of Joomla users who no longer exist.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     protected static function delete_profileOrphaned(): string
@@ -471,8 +409,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     protected static function delete_userCategoryOrphaned(): string
@@ -481,8 +417,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     protected static function delete_userReadOrphaned(): string
@@ -491,8 +425,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     protected static function delete_userTopicOrphaned(): string
@@ -502,8 +434,6 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      */
@@ -519,8 +449,6 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
-     * @return  array
-     *
      * @since   Kunena 6.0
      */
     protected static function fields_aliasMissingCategory(?QueryInterface $query = null): array
@@ -534,8 +462,6 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      */
@@ -551,8 +477,6 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
-     * @return  array
-     *
      * @since   Kunena 6.0
      */
     protected static function fields_categoryMissingAlias(?QueryInterface $query = null): array
@@ -566,8 +490,6 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      */
@@ -583,8 +505,6 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
-     * @return  array
-     *
      * @since   Kunena 6.0
      */
     protected static function fields_categoryWrongAlias(?QueryInterface $query = null): array
@@ -598,8 +518,6 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      */
@@ -615,8 +533,6 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
-     * @return  array
-     *
      * @since   Kunena 6.0
      */
     protected static function fields_messageBodyMissingMessage(?QueryInterface $query = null): array
@@ -630,8 +546,6 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      */
@@ -647,8 +561,6 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
-     * @return  array
-     *
      * @since   Kunena 6.0
      */
     protected static function fields_messageOrphaned(?QueryInterface $query = null): array
@@ -662,8 +574,6 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      */
@@ -679,8 +589,6 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
-     * @return  array
-     *
      * @since   Kunena 6.0
      */
     protected static function fields_movedAndMessages(?QueryInterface $query = null): array
@@ -694,8 +602,6 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      */
@@ -711,8 +617,6 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
-     * @return  array
-     *
      * @since   Kunena 6.0
      */
     protected static function fields_pollOptionOrphaned(?QueryInterface $query = null): array
@@ -726,8 +630,6 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      */
@@ -743,8 +645,6 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
-     * @return  array
-     *
      * @since   Kunena 6.0
      */
     protected static function fields_pollTopicMismatch(?QueryInterface $query = null): array
@@ -758,8 +658,6 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      */
@@ -775,8 +673,6 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
-     * @return  array
-     *
      * @since   Kunena 6.0
      */
     protected static function fields_ratingOrphaned(?QueryInterface $query = null): array
@@ -790,8 +686,6 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      */
@@ -807,8 +701,6 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     protected static function fields_reactionOrphaned(?QueryInterface $query = null): array
@@ -822,8 +714,6 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */
@@ -839,8 +729,6 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     protected static function fields_digestOrphaned(?QueryInterface $query = null): array
@@ -854,8 +742,6 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */
@@ -871,8 +757,6 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
-     * @return  array
-     *
      * @since   Kunena 6.0
      */
     protected static function fields_topicInSection(?QueryInterface $query = null): array
@@ -886,8 +770,6 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      */
@@ -903,8 +785,6 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
-     * @return  array
-     *
      * @since   Kunena 6.0
      */
     protected static function fields_topicMissingMessages(?QueryInterface $query = null): array
@@ -918,8 +798,6 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      */
@@ -935,8 +813,6 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
-     * @return  array
-     *
      * @since   Kunena 6.0
      */
     protected static function fields_topicPollMismatch(?QueryInterface $query = null): array
@@ -950,8 +826,6 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */
@@ -967,8 +841,6 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     protected static function fields_userCategoryUserOrphaned(?QueryInterface $query = null): array
@@ -982,8 +854,6 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */
@@ -999,8 +869,6 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     protected static function fields_ignoreOrphaned(?QueryInterface $query = null): array
@@ -1014,8 +882,6 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */
@@ -1031,8 +897,6 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
-     * @return  array
-     *
      * @since   Kunena 6.0
      */
     protected static function fields_userCategoryOrphaned(?QueryInterface $query = null): array
@@ -1046,8 +910,6 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      */
@@ -1063,8 +925,6 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
-     * @return  array
-     *
      * @since   Kunena 6.0
      */
     protected static function fields_userReadWrongCategory(?QueryInterface $query = null): array
@@ -1078,8 +938,6 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      */
@@ -1095,8 +953,6 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
-     * @return  array
-     *
      * @since   Kunena 6.0
      */
     protected static function fields_userTopicWrongCategory(?QueryInterface $query = null): array
@@ -1110,8 +966,6 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   string  $function  function
-     *
-     * @return  boolean
      *
      * @since   Kunena 6.0
      *
@@ -1150,8 +1004,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  QueryInterface
-     *
      * @since   Kunena 6.0
      */
     protected static function fix_channelOrphaned(): QueryInterface
@@ -1160,7 +1012,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  QueryInterface
      * @since   Kunena 6.0
      */
     protected static function fix_messageWrongCategory(): QueryInterface
@@ -1177,8 +1028,6 @@ abstract class KunenaDiagnostics
 
     /**
      * The messages get the category of their topic, and Smart Search is told: it kept the access of the old category for them.
-     *
-     * @return  boolean
      *
      * @throws  Exception
      * @since   Kunena 8.0
@@ -1206,8 +1055,6 @@ abstract class KunenaDiagnostics
     /**
      * A topic whose poll is missing: the topic forgets the poll. The topic was deleted (its messages then were orphans).
      *
-     * @return  QueryInterface
-     *
      * @since   Kunena 8.0
      */
     protected static function fix_topicMissingPoll(): QueryInterface
@@ -1218,8 +1065,6 @@ abstract class KunenaDiagnostics
     /**
      * A topic whose poll belongs to another topic: when that topic does not use the poll (a split gave the poll to the new topic
      * without moving it), the poll goes to this topic; when it does, this topic forgets the poll. The topic was deleted.
-     *
-     * @return  QueryInterface
      *
      * @since   Kunena 8.0
      */
@@ -1238,8 +1083,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  QueryInterface
-     *
      * @since   Kunena 6.0
      */
     protected static function fix_userReadWrongCategory(): QueryInterface
@@ -1254,8 +1097,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  QueryInterface
-     *
      * @since   Kunena 6.0
      */
     protected static function fix_userTopicWrongCategory(): QueryInterface
@@ -1271,8 +1112,6 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   string  $function  function
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      */
@@ -1296,8 +1135,6 @@ abstract class KunenaDiagnostics
     /**
      * @param   string  $function  function
      * @param   int     $limit     The most rows to load (0: all of them)
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      *
@@ -1332,8 +1169,6 @@ abstract class KunenaDiagnostics
     /**
      * Query to find the warnings of users who no longer exist.
      *
-     * @return  QueryInterface
-     *
      * @since   Kunena 8.0
      */
     protected static function query_warningOrphaned(): QueryInterface
@@ -1346,8 +1181,6 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */
@@ -1363,8 +1196,6 @@ abstract class KunenaDiagnostics
     /**
      * Delete the warnings of users who no longer exist.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     protected static function delete_warningOrphaned(): string
@@ -1375,8 +1206,6 @@ abstract class KunenaDiagnostics
     /**
      * Query to find the private posts whose post of the forum no longer exists: every private post is made with its post, and
      * until Kunena 8.0 a post deleted for good left its private post (the text) behind.
-     *
-     * @return  QueryInterface
      *
      * @since   Kunena 8.0
      */
@@ -1392,8 +1221,6 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     protected static function fields_privateOrphaned(?QueryInterface $query = null): array
@@ -1408,8 +1235,6 @@ abstract class KunenaDiagnostics
     /**
      * Delete the private posts whose post of the forum no longer exists (their recipients and links are the next checks).
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     protected static function delete_privateOrphaned(): string
@@ -1420,8 +1245,6 @@ abstract class KunenaDiagnostics
 
     /**
      * Query to find the recipients of private posts whose private post or user no longer exists.
-     *
-     * @return  QueryInterface
      *
      * @since   Kunena 8.0
      */
@@ -1437,8 +1260,6 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     protected static function fields_privateUserOrphaned(?QueryInterface $query = null): array
@@ -1453,8 +1274,6 @@ abstract class KunenaDiagnostics
     /**
      * Delete the recipients of private posts whose private post or user no longer exists.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     protected static function delete_privateUserOrphaned(): string
@@ -1465,8 +1284,6 @@ abstract class KunenaDiagnostics
 
     /**
      * Query to find the links of private posts to posts of the forum when one of the two no longer exists.
-     *
-     * @return  QueryInterface
      *
      * @since   Kunena 8.0
      */
@@ -1482,8 +1299,6 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     protected static function fields_privatePostOrphaned(?QueryInterface $query = null): array
@@ -1498,8 +1313,6 @@ abstract class KunenaDiagnostics
     /**
      * Delete the links of private posts to posts of the forum when one of the two no longer exists.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     protected static function delete_privatePostOrphaned(): string
@@ -1510,8 +1323,6 @@ abstract class KunenaDiagnostics
 
     /**
      * Query to find the links of private posts to attachments when one of the two no longer exists.
-     *
-     * @return  QueryInterface
      *
      * @since   Kunena 8.0
      */
@@ -1527,8 +1338,6 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     protected static function fields_privateAttachmentOrphaned(?QueryInterface $query = null): array
@@ -1543,8 +1352,6 @@ abstract class KunenaDiagnostics
     /**
      * Delete the links of private posts to attachments when one of the two no longer exists.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     protected static function delete_privateAttachmentOrphaned(): string
@@ -1555,8 +1362,6 @@ abstract class KunenaDiagnostics
 
     /**
      * Query to find the drafts of users who no longer exist, or of a reply to a topic which no longer exists.
-     *
-     * @return  QueryInterface
      *
      * @since   Kunena 8.0
      */
@@ -1573,8 +1378,6 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     protected static function fields_draftOrphaned(?QueryInterface $query = null): array
@@ -1590,8 +1393,6 @@ abstract class KunenaDiagnostics
      * Delete the drafts of users who no longer exist, or of a reply to a topic which no longer exists (the topic of a merge is gone, but
      * the post replied to is in the other topic: that draft stays).
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     protected static function delete_draftOrphaned(): string
@@ -1603,8 +1404,6 @@ abstract class KunenaDiagnostics
 
     /**
      * Query to find the bans of users who no longer exist. A ban of an IP address stays: it still bans the address.
-     *
-     * @return  QueryInterface
      *
      * @since   Kunena 8.0
      */
@@ -1620,8 +1419,6 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     protected static function fields_banOrphaned(?QueryInterface $query = null): array
@@ -1636,8 +1433,6 @@ abstract class KunenaDiagnostics
     /**
      * Delete the bans of users who no longer exist (not a ban of an IP address).
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     protected static function delete_banOrphaned(): string
@@ -1647,8 +1442,6 @@ abstract class KunenaDiagnostics
 
     /**
      * Query to find the translations of categories which no longer exist.
-     *
-     * @return  QueryInterface
      *
      * @since   Kunena 8.0
      */
@@ -1662,8 +1455,6 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */
@@ -1679,8 +1470,6 @@ abstract class KunenaDiagnostics
     /**
      * Delete the translations of categories which no longer exist.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     protected static function delete_categoryTranslationOrphaned(): string
@@ -1690,8 +1479,6 @@ abstract class KunenaDiagnostics
 
     /**
      * Query to find the ratings of topics by users who no longer exist (ratingOrphaned: of topics which no longer exist).
-     *
-     * @return  QueryInterface
      *
      * @since   Kunena 8.0
      */
@@ -1705,8 +1492,6 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */
@@ -1722,8 +1507,6 @@ abstract class KunenaDiagnostics
     /**
      * Delete the ratings by users who no longer exist.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     protected static function delete_ratingUserOrphaned(): string
@@ -1733,8 +1516,6 @@ abstract class KunenaDiagnostics
 
     /**
      * Query to find the karma given by or to users who no longer exist.
-     *
-     * @return  QueryInterface
      *
      * @since   Kunena 8.0
      */
@@ -1750,8 +1531,6 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     protected static function fields_karmaOrphaned(?QueryInterface $query = null): array
@@ -1766,8 +1545,6 @@ abstract class KunenaDiagnostics
     /**
      * Delete the karma given by or to users who no longer exist.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     protected static function delete_karmaOrphaned(): string
@@ -1778,8 +1555,6 @@ abstract class KunenaDiagnostics
 
     /**
      * Query to find the sessions of users who no longer exist (a guest has no session row).
-     *
-     * @return  QueryInterface
      *
      * @since   Kunena 8.0
      */
@@ -1793,8 +1568,6 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */
@@ -1810,8 +1583,6 @@ abstract class KunenaDiagnostics
     /**
      * Delete the sessions of users who no longer exist.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     protected static function delete_sessionOrphaned(): string
@@ -1822,8 +1593,6 @@ abstract class KunenaDiagnostics
     /**
      * Query to find the topics whose number of posts or time of the last post differ from their posts, as the recount of the
      * topics counts them (the posts in the state of the topic which were not moved away).
-     *
-     * @return  QueryInterface
      *
      * @since   Kunena 8.0
      */
@@ -1841,8 +1610,6 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     protected static function fields_topicWrongCounts(?QueryInterface $query = null): array
@@ -1857,8 +1624,6 @@ abstract class KunenaDiagnostics
     /**
      * Count the topics again (and their categories).
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -1870,8 +1635,6 @@ abstract class KunenaDiagnostics
 
     /**
      * Query to find the categories whose numbers of topics and posts differ from their published topics.
-     *
-     * @return  QueryInterface
      *
      * @since   Kunena 8.0
      */
@@ -1889,8 +1652,6 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     protected static function fields_categoryWrongCounts(?QueryInterface $query = null): array
@@ -1905,8 +1666,6 @@ abstract class KunenaDiagnostics
     /**
      * Count the categories again.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -1920,8 +1679,6 @@ abstract class KunenaDiagnostics
 
     /**
      * Query to find the users whose number of posts differs from the posts in their topics.
-     *
-     * @return  QueryInterface
      *
      * @since   Kunena 8.0
      */
@@ -1938,8 +1695,6 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     protected static function fields_userWrongPosts(?QueryInterface $query = null): array
@@ -1954,8 +1709,6 @@ abstract class KunenaDiagnostics
     /**
      * Count the posts of the users again.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -1967,8 +1720,6 @@ abstract class KunenaDiagnostics
 
     /**
      * Query to find the categories whose parents lead back to themselves: the tree has a loop and they are shown nowhere.
-     *
-     * @return  QueryInterface
      *
      * @since   Kunena 8.0
      */
@@ -1990,8 +1741,6 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     protected static function fields_categoryLoop(?QueryInterface $query = null): array
@@ -2005,8 +1754,6 @@ abstract class KunenaDiagnostics
 
     /**
      * Query to find the published topics whose posts are all deleted or wait for approval: they are listed and open empty.
-     *
-     * @return  QueryInterface
      *
      * @since   Kunena 8.0
      */
@@ -2023,8 +1770,6 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     protected static function fields_topicShownEmpty(?QueryInterface $query = null): array
@@ -2038,8 +1783,6 @@ abstract class KunenaDiagnostics
 
     /**
      * Count the topics again: the recount gives a topic the state of its posts.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      *
@@ -2064,8 +1807,6 @@ abstract class KunenaDiagnostics
     /**
      * Query to find the posts which reply to a post which no longer exists or is in another topic.
      *
-     * @return  QueryInterface
-     *
      * @since   Kunena 8.0
      */
     protected static function query_messageWrongParent(): QueryInterface
@@ -2081,8 +1822,6 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     protected static function fields_messageWrongParent(?QueryInterface $query = null): array
@@ -2097,8 +1836,6 @@ abstract class KunenaDiagnostics
     /**
      * A post which replies to a post which no longer exists or is in another topic replies to the first post of its topic (the
      * first post itself replies to nothing).
-     *
-     * @return  QueryInterface
      *
      * @since   Kunena 8.0
      */
@@ -2137,8 +1874,6 @@ abstract class KunenaDiagnostics
      * Count topics again, with their categories.
      *
      * @param   int[]  $ids  The topics.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      *
@@ -2201,8 +1936,6 @@ abstract class KunenaDiagnostics
      *
      * @param   string  $function  The name of the check.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function titleKey(string $function): string
@@ -2211,8 +1944,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  array
-     *
      * @since   Kunena 6.0
      */
     public static function getList(): array
@@ -2279,8 +2010,6 @@ abstract class KunenaDiagnostics
     /**
      * @param   string  $function  function
      *
-     * @return string
-     *
      * @since   Kunena 6.0
      */
     public static function getQuery(string $function): string
@@ -2303,8 +2032,6 @@ abstract class KunenaDiagnostics
      *
      * @param   string  $name  The name of the check
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function isCheck(string $name): bool
@@ -2313,8 +2040,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -2345,8 +2070,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  QueryInterface
-     *
      * @since   Kunena 6.0
      */
     protected static function query_aliasMissingCategory(): QueryInterface
@@ -2360,8 +2083,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  QueryInterface
-     *
      * @since   Kunena 6.0
      */
     protected static function query_attachmentOrphaned(): QueryInterface
@@ -2376,8 +2097,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  QueryInterface
-     *
      * @since   Kunena 6.0
      */
     protected static function query_categoryMissingAlias(): QueryInterface
@@ -2391,8 +2110,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  QueryInterface
-     *
      * @since   Kunena 6.0
      */
     protected static function query_categoryOrphaned(): QueryInterface
@@ -2411,8 +2128,6 @@ abstract class KunenaDiagnostics
      *
      * @param   DatabaseInterface  $db  The database.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     private static function wrongAlias(DatabaseInterface $db): string
@@ -2423,8 +2138,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  QueryInterface
-     *
      * @since   Kunena 6.0
      */
     protected static function query_categoryWrongAlias(): QueryInterface
@@ -2438,8 +2151,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  QueryInterface
-     *
      * @since   Kunena 6.0
      */
     protected static function query_channelOrphaned(): QueryInterface
@@ -2453,8 +2164,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  QueryInterface
-     *
      * @since   Kunena 6.0
      */
     protected static function query_messageBodyMissingMessage(): QueryInterface
@@ -2468,8 +2177,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  QueryInterface
-     *
      * @since   Kunena 6.0
      */
     protected static function query_messageMissingMessageBody(): QueryInterface
@@ -2483,8 +2190,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  QueryInterface
-     *
      * @since   Kunena 6.0
      */
     protected static function query_messageOrphaned(): QueryInterface
@@ -2498,7 +2203,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  QueryInterface
      * @since   Kunena 6.0
      */
     protected static function query_messageWrongCategory(): QueryInterface
@@ -2512,7 +2216,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  QueryInterface
      * @since   Kunena 6.0
      */
     protected static function query_movedAndMessages(): QueryInterface
@@ -2526,8 +2229,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  QueryInterface
-     *
      * @since   Kunena 6.0
      */
     protected static function query_movedMissingTopic(): QueryInterface
@@ -2541,8 +2242,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  QueryInterface
-     *
      * @since   Kunena 6.0
      */
     protected static function query_pollOptionOrphaned(): QueryInterface
@@ -2556,8 +2255,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  QueryInterface
-     *
      * @since   Kunena 6.0
      */
     protected static function query_pollOrphaned(): QueryInterface
@@ -2571,8 +2268,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  QueryInterface
-     *
      * @since   Kunena 6.0
      */
     protected static function query_pollTopicMismatch(): QueryInterface
@@ -2586,8 +2281,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  QueryInterface
-     *
      * @since   Kunena 6.0
      */
     protected static function query_pollUserOrphaned(): QueryInterface
@@ -2601,8 +2294,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  QueryInterface
-     *
      * @since   Kunena 6.0
      */
     protected static function query_ratingOrphaned(): QueryInterface
@@ -2617,8 +2308,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  QueryInterface
-     *
      * @since   Kunena 6.0
      */
     protected static function query_thankyouOrphaned(): QueryInterface
@@ -2632,8 +2321,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  QueryInterface
-     *
      * @since   Kunena 8.0
      */
     protected static function query_reactionOrphaned(): QueryInterface
@@ -2647,8 +2334,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  QueryInterface
-     *
      * @since   Kunena 8.0
      */
     protected static function query_historyOrphaned(): QueryInterface
@@ -2662,8 +2347,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  QueryInterface
-     *
      * @since   Kunena 8.0
      */
     protected static function query_digestOrphaned(): QueryInterface
@@ -2677,8 +2360,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  QueryInterface
-     *
      * @since   Kunena 8.0
      */
     protected static function query_bookmarkOrphaned(): QueryInterface
@@ -2692,8 +2373,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  QueryInterface
-     *
      * @since   Kunena 6.0
      */
     protected static function query_topicInSection(): QueryInterface
@@ -2707,8 +2386,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  QueryInterface
-     *
      * @since   Kunena 6.0
      */
     protected static function query_topicMissingCategory(): QueryInterface
@@ -2722,8 +2399,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  QueryInterface
-     *
      * @since   Kunena 6.0
      */
     protected static function query_topicMissingMessages(): QueryInterface
@@ -2737,8 +2412,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  QueryInterface
-     *
      * @since   Kunena 6.0
      */
     protected static function query_topicMissingPoll(): QueryInterface
@@ -2752,8 +2425,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  QueryInterface
-     *
      * @since   Kunena 6.0
      */
     protected static function query_topicPollMismatch(): QueryInterface
@@ -2769,8 +2440,6 @@ abstract class KunenaDiagnostics
     /**
      * Query to find the subscriptions and favorites of users who no longer exist.
      *
-     * @return  QueryInterface
-     *
      * @since   Kunena 8.0
      */
     protected static function query_userTopicUserOrphaned(): QueryInterface
@@ -2784,8 +2453,6 @@ abstract class KunenaDiagnostics
 
     /**
      * Query to find the subscriptions and roles in categories of users who no longer exist.
-     *
-     * @return  QueryInterface
      *
      * @since   Kunena 8.0
      */
@@ -2801,8 +2468,6 @@ abstract class KunenaDiagnostics
     /**
      * Query to find the follows of or by users who no longer exist.
      *
-     * @return  QueryInterface
-     *
      * @since   Kunena 8.0
      */
     protected static function query_followOrphaned(): QueryInterface
@@ -2816,8 +2481,6 @@ abstract class KunenaDiagnostics
 
     /**
      * Query to find the ignores of or by users who no longer exist.
-     *
-     * @return  QueryInterface
      *
      * @since   Kunena 8.0
      */
@@ -2833,8 +2496,6 @@ abstract class KunenaDiagnostics
     /**
      * Query to find the forum profiles of Joomla users who no longer exist.
      *
-     * @return  QueryInterface
-     *
      * @since   Kunena 8.0
      */
     protected static function query_profileOrphaned(): QueryInterface
@@ -2847,8 +2508,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  QueryInterface
-     *
      * @since   Kunena 6.0
      */
     protected static function query_userCategoryOrphaned(): QueryInterface
@@ -2862,8 +2521,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  QueryInterface
-     *
      * @since   Kunena 6.0
      */
     protected static function query_userReadOrphaned(): QueryInterface
@@ -2877,8 +2534,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  QueryInterface
-     *
      * @since   Kunena 6.0
      */
     protected static function query_userReadWrongCategory(): QueryInterface
@@ -2892,8 +2547,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  QueryInterface
-     *
      * @since   Kunena 6.0
      */
     protected static function query_userTopicOrphaned(): QueryInterface
@@ -2907,8 +2560,6 @@ abstract class KunenaDiagnostics
     }
 
     /**
-     * @return  QueryInterface
-     *
      * @since   Kunena 6.0
      */
     protected static function query_userTopicWrongCategory(): QueryInterface
@@ -2924,8 +2575,6 @@ abstract class KunenaDiagnostics
     /**
      * Query to find the topics of a registered author which have no owner (no row of a user of the topic is the owner): the
      * author does not see the topic as his, and cannot edit it as its owner.
-     *
-     * @return  QueryInterface
      *
      * @since   Kunena 8.0
      */
@@ -2945,8 +2594,6 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     protected static function fields_topicsOwnersOrphaned(?QueryInterface $query = null): array
@@ -2962,8 +2609,6 @@ abstract class KunenaDiagnostics
      * The posts in the link of a moved topic (a reply which was sent while the topic was moved) go to that topic. The link was deleted: its posts
      * had no topic then, the next check offered only to delete them, and with the link it was lost where they belong. A link to a topic
      * which is gone stays here: the check of those links has it.
-     *
-     * @return  boolean
      *
      * @throws  Exception
      * @since   Kunena 8.0
@@ -3011,8 +2656,6 @@ abstract class KunenaDiagnostics
 
     /**
      * The author of the first post becomes the owner of the topic (his row of the topic is made, or marked as the owner).
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */

@@ -39,8 +39,6 @@ abstract class KunenaFeedCache
      *
      * @param   KunenaTopic  $topic  The topic.
      *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     public static function topic(KunenaTopic $topic): array
@@ -73,8 +71,6 @@ abstract class KunenaFeedCache
      * @param   FeedDocument  $document  The feed.
      * @param   array         $content   What the items are made of: the kind of the feed and the texts, dates, names... of its posts.
      * @param   callable      $build     Adds the items to the feed.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */

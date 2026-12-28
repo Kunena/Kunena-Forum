@@ -49,7 +49,6 @@ class KunenaAfterAttachmentUploadEvent extends AbstractImmutableEvent
     /**
      * Getter for the subject argument: the saved attachment.
      *
-     * @return  KunenaAttachment
      * @since   Kunena 8.0
      */
     public function getAttachment(): KunenaAttachment

@@ -34,8 +34,6 @@ abstract class GravatarPrivacy
      * @param   mixed  $email      The email address of the member.
      * @param   mixed  $hideEmail  The setting of the member.
      *
-     * @return  string
-     *
      * @since   Kunena 7.1
      */
     public static function emailForHash($email, $hideEmail): string

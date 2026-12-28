@@ -84,8 +84,6 @@ class KunenaMessageFinder extends KunenaFinder
     /**
      * @param   QueryInterface|null  $query  query
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function build(?QueryInterface $query = null): void
@@ -354,8 +352,6 @@ class KunenaMessageFinder extends KunenaFinder
      * Get messages.
      *
      * @param   string  $access  Kunena action access control check.
-     *
-     * @return array
      *
      * @since   Kunena 6.0
      * @throws Exception

@@ -126,8 +126,6 @@ abstract class KunenaPopupNotification
      *
      * @param   DatabaseInterface  $db  The database.
      *
-     * @return  integer
-     *
      * @since   Kunena 8.0
      */
     public static function cursor(DatabaseInterface $db): int
@@ -242,8 +240,6 @@ abstract class KunenaPopupNotification
      * Are the popups on for the user (the forum setting, and the choice of the user)?
      *
      * @param   integer  $userid  The user.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */

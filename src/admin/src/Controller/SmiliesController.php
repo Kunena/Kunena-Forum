@@ -58,8 +58,6 @@ class SmiliesController extends FormController
     /**
      * Add
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 2.0
      */
@@ -80,8 +78,6 @@ class SmiliesController extends FormController
      *
      * @param   string|null  $key     key
      * @param   string|null  $urlVar  url var
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -115,8 +111,6 @@ class SmiliesController extends FormController
      *
      * @param   string|null  $key     key
      * @param   string|null  $urlVar  url var
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 2.0
@@ -220,8 +214,6 @@ class SmiliesController extends FormController
      * @param   string  $message  The reason.
      * @param   array   $values   The values of the form, with the id of the item (0: a new one).
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 8.0
      */
@@ -235,8 +227,6 @@ class SmiliesController extends FormController
 
     /**
      * Smiley upload
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 2.0
@@ -280,8 +270,6 @@ class SmiliesController extends FormController
 
     /**
      * Remove
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 2.0
@@ -334,8 +322,6 @@ class SmiliesController extends FormController
 
     /**
      * Save the order of the smilies which the list sends over AJAX after a drag
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 8.0
@@ -427,8 +413,6 @@ class SmiliesController extends FormController
      * Method to just redirect to main manager in case of use of cancel button
      *
      * @param   string|null  $key  key
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 4.0

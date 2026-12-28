@@ -144,8 +144,6 @@ class Router extends RouterView
      * @param   array  $menuQuery  The variables of the link of the menu item.
      * @param   array  $query      The variables of the address.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function canCarry(array $menuQuery, array $query): bool
@@ -179,8 +177,6 @@ class Router extends RouterView
      *
      * @param   array  $menuQuery  The variables of the link of the menu item.
      * @param   array  $query      The variables of the address.
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */
@@ -242,8 +238,6 @@ class Router extends RouterView
      *
      * @param   object  $object  The category, topic or user.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     private static function mayName(object $object): bool
@@ -264,8 +258,6 @@ class Router extends RouterView
      *
      * @param   int     $itemId  The id of the menu item of the address.
      * @param   string  $alias   The alias of a category.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -606,8 +598,6 @@ class Router extends RouterView
      * @param   array  $segments  segments
      * @param   array  $vars      variables of the active menu item
      *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     protected function parseSegments(array &$segments, array $vars): array
@@ -800,8 +790,6 @@ class Router extends RouterView
      * @param   array   $vars       The variables so far.
      * @param   bool    $inherited  The layout is the one of the menu item.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     private static function isPageOfMenuItemOnly(string $menuView, array $vars, bool $inherited): bool
@@ -812,8 +800,6 @@ class Router extends RouterView
     /**
      * Whether Kunena Forum is installed and the SEF URLs are on.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     protected function isEnabled(): bool
@@ -823,8 +809,6 @@ class Router extends RouterView
 
     /**
      * The views whose URLs may start with the alias of a category.
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */
@@ -837,8 +821,6 @@ class Router extends RouterView
      * Find the variables of a SEF alias (category, view or layout).
      *
      * @param   string  $alias  alias
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */

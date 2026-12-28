@@ -50,8 +50,6 @@ class InboxHelper
     protected static array $unread = [];
 
     /**
-     * @return  DatabaseInterface
-     *
      * @since   Kunena 8.0
      */
     protected static function db(): DatabaseInterface
@@ -62,8 +60,6 @@ class InboxHelper
     /**
      * The address of com_ajax for this plugin. On a multilingual site with the language of the page: Joomla answered in the default language,
      * in which the notifications of the categories of another language are "no longer available".
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -87,8 +83,6 @@ class InboxHelper
      * @param   int       $userid  The user.
      * @param   Registry  $params  The parameters of the plugin.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function wantsEmail(int $userid, Registry $params): bool
@@ -100,8 +94,6 @@ class InboxHelper
      * The number of unread entries of the user.
      *
      * @param   int  $userid  The user.
-     *
-     * @return  int
      *
      * @since   Kunena 8.0
      */
@@ -197,8 +189,6 @@ class InboxHelper
      * @param   int  $userid  The user.
      * @param   int  $after   The id of the last entry which the page knows.
      *
-     * @return  int
-     *
      * @since   Kunena 8.0
      */
     public static function countSince(int $userid, int $after): int
@@ -225,8 +215,6 @@ class InboxHelper
      * @param   int[]          $userids  The users.
      * @param   Registry       $params   The parameters of the plugin.
      * @param   int            $senderId The user who causes the notification (the author of the message by default).
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */
@@ -438,8 +426,6 @@ class InboxHelper
      * @param   int  $userid   The user who may have blocked.
      * @param   int  $blocked  The other user.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function isBlocked(int $userid, int $blocked): bool
@@ -468,8 +454,6 @@ class InboxHelper
      *
      * @param   int  $userid  The user.
      *
-     * @return  KunenaUser
-     *
      * @since   Kunena 8.0
      */
     private static function withProfile(int $userid): KunenaUser
@@ -489,8 +473,6 @@ class InboxHelper
      *
      * @param   int  $userid  The user who blocks.
      * @param   int  $target  The user who is blocked.
-     *
-     * @return  void
      *
      * @throws  RuntimeException
      * @since   Kunena 8.0
@@ -524,8 +506,6 @@ class InboxHelper
     /**
      * @param   int  $userid  The user who blocked.
      * @param   int  $target  The user who is not blocked any more.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */
@@ -570,8 +550,6 @@ class InboxHelper
 
     /**
      * @param   int  $id  The id of the entry.
-     *
-     * @return  object|null
      *
      * @since   Kunena 8.0
      */
@@ -638,8 +616,6 @@ class InboxHelper
      * @param   int  $userid  The user.
      * @param   int  $id      The id of an entry of the conversation.
      *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     public static function getThread(int $userid, int $id): array
@@ -695,8 +671,6 @@ class InboxHelper
      * @param   int    $userid  The user.
      * @param   int[]  $ids     The entries.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public static function markRead(int $userid, array $ids = []): void
@@ -726,8 +700,6 @@ class InboxHelper
      *
      * @param   int    $userid  The user.
      * @param   int[]  $ids     The entries.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */
@@ -805,8 +777,6 @@ class InboxHelper
      * @param   int     $userid  The user who looks at it.
      * @param   bool    $sent    The list of sent messages (the other user is the recipient).
      * @param   bool    $full    With the whole text.
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */

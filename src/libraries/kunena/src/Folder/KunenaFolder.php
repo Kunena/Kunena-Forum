@@ -62,8 +62,6 @@ class KunenaFolder
      *
      * @param   string  $folder  The path of the folder.
      *
-     * @return  void
-     *
      * @throws  FilesystemException
      * @since   Kunena 8.0
      */
@@ -78,8 +76,6 @@ class KunenaFolder
      * Create index.html file into the given folder, if it doesn't exist.
      *
      * @param   string  $folder  folder
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      * @throws Exception

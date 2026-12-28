@@ -49,8 +49,6 @@ abstract class KunenaTemplateChecksums
      * @param   string  $list       The path of the list of SHA-256.
      * @param   string  $algorithm  The algorithm.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function listName(string $list, string $algorithm): string
@@ -234,8 +232,6 @@ abstract class KunenaTemplateChecksums
      * Is a path of the list a relative path inside the folder of the template?
      *
      * @param   string  $path  The path.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */

@@ -147,8 +147,6 @@ class UsersModel extends ListModel
     /**
      * Method to get html list of Kunena categories
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 3.0
      */
@@ -168,8 +166,6 @@ class UsersModel extends ListModel
      * The list of the categories to subscribe the users to: a field of its own. The list of the moderators is in the same form, and
      * both were "catid[]": a choice in one dialog was sent with the other one too (the users became moderators of the categories
      * picked for the subscriptions), and "Global moderator" was offered for a subscription.
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 8.0
@@ -231,8 +227,6 @@ class UsersModel extends ListModel
 
     /**
      * Build an SQL query to load the list data.
-     *
-     * @return  QueryInterface
      *
      * @since   Kunena 6.0
      */

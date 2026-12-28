@@ -132,8 +132,6 @@ class WidgetStatisticsDisplay extends KunenaControllerDisplay
     /**
      * The statistics are the same for all the users of a kind: one copy for each kind (KunenaLayoutCache).
      *
-     * @return  array|null
-     *
      * @since   Kunena 8.0
      */
     protected function getCacheContext(): ?array

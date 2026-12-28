@@ -97,8 +97,6 @@ class KunenaTopicManager
      *
      * @param   array  $filters  The filters (filters()).
      *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     public static function active(array $filters): array

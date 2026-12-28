@@ -227,8 +227,6 @@ class KunenaBBCode extends BBCode
     /**
      * @param   string  $string  string
      *
-     * @return  array
-     *
      * @since   Kunena 6.0
      */
     protected function autoDetectURLs($string): array
@@ -250,8 +248,6 @@ class KunenaBBCode extends BBCode
      * not in the text of a link.
      *
      * @param   string  $text  The text, not encoded.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -292,8 +288,6 @@ class KunenaBBCode extends BBCode
      *
      * @param   string  $string  The text.
      * @param   bool    $links   Make the links (or the embeds, the cards) of the addresses. False: the addresses as written.
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */
@@ -391,8 +385,6 @@ class KunenaBBCode extends BBCode
      * Does the text which is parsed now stand on a line of its own: only blanks and tags in the line ([b], [size]...) between it
      * and the end of the line, the end of the message or a tag which makes a block ([quote], [*]...), on both sides?
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     protected function isAloneOnLine(): bool
@@ -433,8 +425,6 @@ class KunenaBBCode extends BBCode
     /**
      * @param   mixed  $params  params
      *
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     public function canCloakEmail(&$params): bool
@@ -461,8 +451,6 @@ class KunenaBBCode extends BBCode
      *
      * @param   string  $url  url
      *
-     * @return string
-     *
      * @since   Kunena 6.0
      */
     public function get_title(string $url): string
@@ -480,8 +468,6 @@ class KunenaBBCode extends BBCode
      *
      * @param   string  $url   The address of the link.
      * @param   string  $list  The domains, one on each line (blanks, commas and semicolons also separate them).
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -578,8 +564,6 @@ class KunenaBBCode extends BBCode
      *
      * @param   array  $params  The parameters of the tag.
      *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     public static function mapParams(array $params): array
@@ -602,8 +586,6 @@ class KunenaBBCode extends BBCode
      * #6751); a value in quotes without them. Null when the tag has no alt.
      *
      * @param   string  $tag  The opening tag, for example [img alt="my words" size=200].
-     *
-     * @return  string|null
      *
      * @since   Kunena 8.0
      */
@@ -631,8 +613,6 @@ class KunenaBBCode extends BBCode
      * @param   string  $url   The address.
      * @param   string  $root  The root of the site, with or without a trailing slash.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function isSiteUrl(string $url, string $root): bool
@@ -648,8 +628,6 @@ class KunenaBBCode extends BBCode
      * Get global instance from BBCode parser.
      *
      * @param   bool  $relative  relative
-     *
-     * @return  mixed
      *
      * @since   Kunena 6.0
      * @throws  Exception
@@ -681,7 +659,6 @@ class KunenaBBCode extends BBCode
      *
      * @param   string  $email  email
      *
-     * @return  boolean
      * @since   Kunena 6.0
      */
     public function IsValidEmail($email): bool

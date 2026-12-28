@@ -54,8 +54,6 @@ abstract class KunenaCategoryIcon
      *
      * @param   int  $id  The category id.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public static function delete(int $id): void
@@ -77,8 +75,6 @@ abstract class KunenaCategoryIcon
      * @param   int  $from  The category which has the image.
      * @param   int  $to    The new category.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public static function copy(int $from, int $to): void
@@ -96,8 +92,6 @@ abstract class KunenaCategoryIcon
 
     /**
      * The folder of the icons.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -161,8 +155,6 @@ abstract class KunenaCategoryIcon
      *
      * @param   int    $id    The category id.
      * @param   array  $file  The entry of the uploaded file in $_FILES.
-     *
-     * @return  void
      *
      * @throws  RuntimeException  When the file is not an image which can be used.
      * @since   Kunena 8.0

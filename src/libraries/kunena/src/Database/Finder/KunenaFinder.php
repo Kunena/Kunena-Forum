@@ -90,8 +90,6 @@ abstract class KunenaFinder
      *
      * @param   bool  $remember  Remember or not.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public static function remember(bool $remember): void
@@ -104,8 +102,6 @@ abstract class KunenaFinder
      *
      * @param   string    $key     The SQL of the search, with what changes its answer.
      * @param   callable  $search  The search.
-     *
-     * @return  mixed
      *
      * @since   Kunena 8.0
      */
@@ -143,8 +139,6 @@ abstract class KunenaFinder
      *
      * @param   QueryInterface|null  $query  query
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function build(?QueryInterface $query = null): void
@@ -153,8 +147,6 @@ abstract class KunenaFinder
 
     /**
      * Count items.
-     *
-     * @return  integer
      *
      * @since   Kunena 6.0
      *

@@ -84,8 +84,6 @@ class KunenaSessions extends KunenaTable
     }
 
     /**
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -104,8 +102,6 @@ class KunenaSessions extends KunenaTable
     /**
      * @param   mixed  $oid    The user id of the session to load.
      * @param   bool  $reset  reset
-     *
-     * @return  boolean
      *
      * @since   Kunena 6.0
      *

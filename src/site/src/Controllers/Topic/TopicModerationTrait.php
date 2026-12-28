@@ -663,8 +663,6 @@ trait TopicModerationTrait
      *
      * @param   KunenaMessage|KunenaTopic  $target  The deleted message or topic.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception

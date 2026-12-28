@@ -191,8 +191,6 @@ abstract class KunenaMediaEmbed
      *
      * @param   string  $did  The value.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     protected static function isDid(string $did): bool
@@ -205,8 +203,6 @@ abstract class KunenaMediaEmbed
      * so that a post with a wrong link does not ask the API on every view).
      *
      * @param   string  $handle  The handle (name.bsky.social).
-     *
-     * @return  string|null
      *
      * @since   Kunena 8.0
      */

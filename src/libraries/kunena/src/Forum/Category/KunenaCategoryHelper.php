@@ -149,8 +149,6 @@ abstract class KunenaCategoryHelper
      * @param   bool   $optimize  optimize
      * @param   array  $authoriseCache  authorise cache, filled by reference
      *
-     * @return array
-     *
      * @throws Exception
      * @since   Kunena 6.0
      */
@@ -281,8 +279,6 @@ abstract class KunenaCategoryHelper
     /**
      * @param   array  $instances  instances
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected static function buildTree(array $instances): void
@@ -305,8 +301,6 @@ abstract class KunenaCategoryHelper
      * @param   mixed  $a  a
      * @param   mixed  $b  b
      *
-     * @return  integer
-     *
      * @since   Kunena 6.0
      */
     public static function compareByNameAsc($a, $b): int
@@ -321,8 +315,6 @@ abstract class KunenaCategoryHelper
     /**
      * @param   mixed  $a  a
      * @param   mixed  $b  b
-     *
-     * @return  integer
      *
      * @since   Kunena 6.0
      */
@@ -451,8 +443,6 @@ abstract class KunenaCategoryHelper
      * @param   mixed  $categoryId  category
      * @param   mixed  $alias       alias
      *
-     * @return bool
-     *
      * @throws Exception
      * @since   Kunena 6.0
      */
@@ -485,8 +475,6 @@ abstract class KunenaCategoryHelper
      * @param   bool|array  $ids        ids
      * @param   bool        $reverse    reverse
      * @param   string      $authorise  authorise
-     *
-     * @return array
      *
      * @since   Kunena 6.0
      *
@@ -601,8 +589,6 @@ abstract class KunenaCategoryHelper
     /**
      * @param   int  $parent  parent
      *
-     * @return  array
-     *
      * @since   Kunena 6.0
      */
     public static function getCategoryTree($parent = 0): array
@@ -618,8 +604,6 @@ abstract class KunenaCategoryHelper
      * @param   int    $parents  parents
      * @param   int    $levels   levels
      * @param   array  $params   params
-     *
-     * @return array
      *
      * @throws Exception
      * @since   Kunena 6.0
@@ -721,8 +705,6 @@ abstract class KunenaCategoryHelper
 
     /**
      * @param   string|array  $categories  categories
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      */
@@ -838,8 +820,6 @@ abstract class KunenaCategoryHelper
 
     /**
      * @param   int|array  $catids  catids
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      *
@@ -986,8 +966,6 @@ abstract class KunenaCategoryHelper
      * @param   KunenaCategory  $category   The category.
      * @param   string          $filter     The filter value.
      * @param   int[]           $groupPath  The ids from the root user group down to the group of the filter, empty when none.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -1192,8 +1170,6 @@ abstract class KunenaCategoryHelper
 
     /**
      * Initialize class.
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      *
@@ -1434,8 +1410,6 @@ abstract class KunenaCategoryHelper
      * @param   int     $catid  category id of the page
      * @param   string  $uri    the Kunena address of the page, without Itemid
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public static function redirectToForum(int $catid, string $uri): void
@@ -1474,8 +1448,6 @@ abstract class KunenaCategoryHelper
      * @internal
      *
      * @param   KunenaCategory  $instance  instance
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
@@ -1525,8 +1497,6 @@ abstract class KunenaCategoryHelper
      * @param   array  $ids    ids
      * @param   bool   $value  value
      * @param   mixed  $user   user
-     *
-     * @return  integer
      *
      * @since   Kunena 2.0
      *

@@ -58,8 +58,6 @@ abstract class KunenaLightbox
      *                                  address which the forum sends as a file), not escaped; without it, the address of the link.
      * @param   string|null  $filename  The name of the downloaded file (the name of the attachment as it was uploaded).
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function attributes(string $group = 'gallery', ?string $download = null, ?string $filename = null): string
@@ -83,8 +81,6 @@ abstract class KunenaLightbox
     /**
      * Whether the page loads the lightbox of Kunena.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function isKunena(): bool
@@ -94,8 +90,6 @@ abstract class KunenaLightbox
 
     /**
      * The lightbox of the forum: one of the constants of the class.
-     *
-     * @return  integer
      *
      * @since   Kunena 8.0
      */

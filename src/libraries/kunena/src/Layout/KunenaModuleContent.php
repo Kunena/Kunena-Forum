@@ -44,8 +44,6 @@ abstract class KunenaModuleContent
      * @param   string  $position  The position, or its start with an asterisk.
      * @param   string  $target    The target.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public static function prepareWith(string $position, string $target): void
@@ -97,8 +95,6 @@ abstract class KunenaModuleContent
      * @param   string  $position  The position.
      * @param   string  $html      The modules.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -120,8 +116,6 @@ abstract class KunenaModuleContent
 
     /**
      * Forget the targets (a new page, the tests).
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */

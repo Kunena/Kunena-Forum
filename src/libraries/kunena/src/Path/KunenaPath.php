@@ -88,8 +88,6 @@ class KunenaPath extends Path
      *
      * @param   string  $path  paths
      *
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      * @throws Exception
      */

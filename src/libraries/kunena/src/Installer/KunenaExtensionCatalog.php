@@ -150,8 +150,6 @@ final class KunenaExtensionCatalog
      * @param   string  $version         The version of the release, for a release without Kunena versions.
      * @param   string  $series          The series of this Kunena: '8.0' (a longer version is cut to it).
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function fits(string $kunenaVersions, string $version, string $series): bool
@@ -185,8 +183,6 @@ final class KunenaExtensionCatalog
      * @param   string|null  $installed  The version installed here, null when the extension is not installed.
      * @param   string       $latest     The version of the list.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function status(?string $installed, string $latest): string
@@ -205,8 +201,6 @@ final class KunenaExtensionCatalog
      * @param   string  $element  The element.
      * @param   string  $folder   The group of a plugin.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function key(string $type, string $element, string $folder = ''): string
@@ -218,8 +212,6 @@ final class KunenaExtensionCatalog
      * A version as version_compare() orders it: "8.0.0-DEV" is older than "8.0.0-BETA1", and "1.0" the same as "1.0.0".
      *
      * @param   string  $version  The version.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -240,8 +232,6 @@ final class KunenaExtensionCatalog
      * @param   string  $url      The address of the file.
      * @param   string  $feedUrl  The address of the list.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function allowsDownload(string $url, string $feedUrl = self::FEED_URL): bool
@@ -254,8 +244,6 @@ final class KunenaExtensionCatalog
      *
      * @param   string  $url   The address.
      * @param   string  $host  The host of the list.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */

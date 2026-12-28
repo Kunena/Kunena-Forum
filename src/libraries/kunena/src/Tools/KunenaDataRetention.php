@@ -63,8 +63,6 @@ class KunenaDataRetention
      * @param   int     $days  One of AGES.
      * @param   int     $now   The current time.
      *
-     * @return  int
-     *
      * @since   Kunena 8.0
      */
     public static function cutoff(string $key, int $days, int $now): int
@@ -121,8 +119,6 @@ class KunenaDataRetention
      * @param   int     $days  One of AGES.
      * @param   int     $now   The current time.
      *
-     * @return  int
-     *
      * @since   Kunena 8.0
      */
     public static function countOnSite(string $key, int $days, int $now): int
@@ -166,8 +162,6 @@ class KunenaDataRetention
      * @param   int     $days   The age.
      * @param   int     $now    The current time.
      * @param   bool    $count  Count (true) or delete (false).
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */

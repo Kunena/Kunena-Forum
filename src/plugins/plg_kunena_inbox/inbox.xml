@@ -15,6 +15,7 @@
     <description>PLG_KUNENA_INBOX_DESCRIPTION</description>
     <namespace path="src">Kunena\Forum\Plugin\Kunena\Inbox</namespace>
     <changelogurl>@kunenachangelog@</changelogurl>
+    <scriptfile>script.php</scriptfile>
     <install>
         <sql>
             <file driver="mysql" charset="utf8">sql/install.mysql.utf8.sql</file>

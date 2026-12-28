@@ -1079,7 +1079,7 @@ class KunenaBBCodeLibrary extends BBCodeLibrary // phpcs:ignore PSR1.Classes.Cla
         ],
         'font' => [
             'mode'     => BBCode::BBCODE_MODE_LIBRARY,
-            'allow'    => ['_default' => '/^[a-zA-Z0-9._, -]+$/'],
+            'allow'    => ['_default' => '/^[\p{L}\p{M}\p{N}._, -]+$/Du'],
             'method'   => 'doFont',
             'class'    => 'inline',
             'allow_in' => ['listitem', 'block', 'columns', 'inline', 'link'],

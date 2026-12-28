@@ -90,4 +90,18 @@ class KunenaBBCodeColorTest extends UnitTestCase
 
         $this->assertStringNotContainsString('<span', $html);
     }
+
+    /**
+     * A font with a name in another script (Word in Chinese or Japanese): the post showed the tag as text.
+     */
+    public function testAFontMayHaveANameInAnyScript(): void
+    {
+        $bbcode = new BBCode(self::bare(KunenaBBCodeLibrary::class));
+
+        foreach (['微软雅黑', 'ＭＳ 明朝', 'Söhne', 'Comic Sans MS'] as $font) {
+            $this->assertStringNotContainsString('[font', $bbcode->Parse("[font={$font}]x[/font]"));
+        }
+
+        $this->assertStringContainsString('[font', $bbcode->Parse('[font=a;color:red]x[/font]'));
+    }
 }

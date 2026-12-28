@@ -5078,7 +5078,7 @@
 						} 
 
 						if (altxt) {
-							attrs += ' alt="' + altxt + '"';
+							attrs += ' alt="' + entities(altxt) + '"';
 						}
 
 						attrs += ' src="' + entities(url) + '"';

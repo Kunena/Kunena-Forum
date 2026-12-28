@@ -136,3 +136,14 @@ test('the image dialog is empty when no image is selected', () => {
 	assert.deepEqual(seen, ['a.png', '']);
 	assert.equal(selected.alt, '');
 });
+
+test('the text of an image keeps its quotes', () => {
+	const editorCode = readFileSync(new URL('../../../src/media/kunena/core/js/dev/sceditor/sceditor.js', import.meta.url), 'utf8').replace(/\r/g, '');
+	const entities = editorCode.match(/\n\tfunction entities\([\s\S]*?\n\t\}\n/)[0];
+	const source = editorCode.match(/exec: (function \(caller\) \{\s+var\teditor {2}= this;\s+defaultCmds\.image[\s\S]*?\n\t{3}\}),/)[1];
+	const commands = { image: { _dropDown: (editor, caller, selected, use) => use('a.png', '', '', '', 'The "new" one') } };
+	let html = '';
+	new Function('defaultCmds', 'selected', `${entities}\nreturn ${source};`)(commands, []).call({ wysiwygEditorInsertHtml: (text) => { html = text; } }, null);
+
+	assert.match(html, / alt="The &#34;new&#34; one" src="a\.png"/);
+});

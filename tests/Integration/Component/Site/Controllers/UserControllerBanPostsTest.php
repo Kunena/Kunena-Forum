@@ -14,6 +14,8 @@ namespace Kunena\Tests\Integration\Component\Site\Controllers;
 
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Component\ComponentRecord;
+use Joomla\CMS\Factory;
+use Joomla\Event\DispatcherInterface;
 use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
@@ -30,6 +32,7 @@ use Kunena\Forum\Libraries\User\KunenaUserSocials;
 use Kunena\Tests\Integration\Component\ControllerTestCase;
 use Kunena\Tests\Unit\Support\Files;
 use ReflectionProperty;
+use RuntimeException;
 
 /**
  * The box "delete the posts" of a ban on the site: a post which cannot be saved (an imported one without a subject) is named, and the
@@ -210,5 +213,23 @@ class UserControllerBanPostsTest extends ControllerTestCase
         foreach (['level', 'end', 'public', 'private', 'comment'] as $field) {
             $this->assertStringContainsString("\$this->fields['" . $field . "']", $layout);
         }
+    }
+
+    /**
+     * A plugin which refuses the delete of one post: the ban stopped there with an error page, and the other posts stayed.
+     */
+    public function testAPostWhichCannotBeDeletedForGoodDoesNotKeepTheOtherOnes(): void
+    {
+        $refused = 0;
+        Factory::getContainer()->get(DispatcherInterface::class)->addListener('onKunenaBeforeDelete', static function () use (&$refused): void {
+            if (!$refused++) {
+                throw new RuntimeException('Not this one');
+            }
+        });
+        $this->runTask('ban', self::ADMIN, ['userid' => self::SPAMMER, 'bandelpostsperm' => '1'], 'post', 'site');
+
+        $this->assertCount(1, $this->fetchAll('SELECT id FROM #__kunena_messages'), json_encode($this->messages));
+        $this->assertContains(['Not this one', 'error'], $this->messages);
+        $this->assertNotContains('COM_KUNENA_MODERATE_DELETED_PERM_BAD_MESSAGES', array_column($this->messages, 0));
     }
 }

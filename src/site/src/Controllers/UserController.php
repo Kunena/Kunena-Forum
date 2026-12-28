@@ -1245,7 +1245,14 @@ class UserController extends KunenaController
                     continue;
                 }
 
-                $mes->delete();
+                // As the box above: one post which cannot be deleted does not keep the other ones, and is told.
+                try {
+                    if (!$mes->delete()) {
+                        throw new Exception(Text::_('JERROR_AN_ERROR_HAS_OCCURRED'));
+                    }
+                } catch (Exception $e) {
+                    $refused = $e->getMessage();
+                }
             }
 
             if ($refused !== '') {

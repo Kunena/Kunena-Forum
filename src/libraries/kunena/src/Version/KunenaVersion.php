@@ -134,23 +134,23 @@ class KunenaVersion
      */
     public function getVersionWarning($msg = 'COM_KUNENA_VERSION_WARNING'): string
     {
-        if (strpos(KunenaForum::version(), 'GIT') !== false) {
+        if (str_contains(KunenaForum::version(), 'GIT')) {
             $kn_version_type    = Text::_('COM_KUNENA_VERSION_GIT');
             $kn_version_warning = Text::_('COM_KUNENA_VERSION_GIT_WARNING');
         } else {
-            if (strpos(KunenaForum::version(), 'DEV') !== false) {
+            if (str_contains(KunenaForum::version(), 'DEV')) {
                 $kn_version_type    = Text::_('COM_KUNENA_VERSION_DEV');
                 $kn_version_warning = Text::_('COM_KUNENA_VERSION_DEV_WARNING');
             } else {
-                if (strpos(KunenaForum::version(), 'RC') !== false) {
+                if (str_contains(KunenaForum::version(), 'RC')) {
                     $kn_version_type    = Text::_('COM_KUNENA_VERSION_RC');
                     $kn_version_warning = Text::_('COM_KUNENA_VERSION_RC_WARNING');
                 } else {
-                    if (strpos(KunenaForum::version(), 'BETA') !== false) {
+                    if (str_contains(KunenaForum::version(), 'BETA')) {
                         $kn_version_type    = Text::_('COM_KUNENA_VERSION_BETA');
                         $kn_version_warning = Text::_('COM_KUNENA_VERSION_BETA_WARNING');
                     } else {
-                        if (strpos(KunenaForum::version(), 'ALPHA') !== false) {
+                        if (str_contains(KunenaForum::version(), 'ALPHA')) {
                             $kn_version_type    = Text::_('COM_KUNENA_VERSION_ALPHA');
                             $kn_version_warning = Text::_('COM_KUNENA_VERSION_ALPHA_WARNING');
                         }

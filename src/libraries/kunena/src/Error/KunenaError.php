@@ -132,7 +132,7 @@ abstract class KunenaError
         // Not a warning which the code silenced with @: since PHP 8 error_reporting() is not 0 then, but has no warnings and notices. The
         // debug mode printed them in front of the JSON of an upload and of the content of a file.
         if (!(error_reporting() & (int) $errno) || !strstr($errfile, 'kunena')) {
-            if (strpos($errstr, "mail()") !== false) {
+            if (str_contains($errstr, "mail()")) {
                 return KunenaEmail::onMailError($errno, $errstr, $errfile, $errline);
             }
 
@@ -324,7 +324,7 @@ abstract class KunenaError
                 echo "<p>The error was detected in the <b>{$extension}</b>.</p>";
                 echo $errorMsg;
 
-                if (strpos($file, 'kunena') !== false) {
+                if (str_contains($file, 'kunena')) {
                     echo '<p>For support click here: <a href="https://www.kunena.org/forum">Kunena Support</a></p>';
                 }
             } else {

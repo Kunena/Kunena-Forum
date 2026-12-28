@@ -2149,7 +2149,7 @@ HTML;
             $sef = '/index.php?option=com_kunena';
         }
 
-        if (strpos($_SERVER['REQUEST_URI'], $sef) !== false) {
+        if (str_contains($_SERVER['REQUEST_URI'], $sef)) {
             $isForumActive = true;
         } else {
             $isForumActive = false;

@@ -147,7 +147,7 @@ class SocialsModel extends AdminModel
 
             // The address of the profile is a link: http, https or the program of a messenger (never javascript:), with the place
             // for the value of the user.
-            if (!$nourl && (!preg_match('#^(https?://|skype:|tg:|mailto:|tel:)#i', $url) || strpos($url, '##VALUE##') === false)) {
+            if (!$nourl && (!preg_match('#^(https?://|skype:|tg:|mailto:|tel:)#i', $url) || !str_contains($url, '##VALUE##'))) {
                 throw new KunenaValidationException([Text::sprintf('COM_KUNENA_A_SOCIAL_URL_INVALID', $key)]);
             }
 

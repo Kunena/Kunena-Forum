@@ -1483,7 +1483,7 @@ abstract class KunenaCategoryHelper
     {
         $strip = trim($strip);
 
-        if (strpos($original, $strip) !== false) {
+        if (str_contains($original, $strip)) {
             $original = str_replace($strip, '', $original);
         }
 

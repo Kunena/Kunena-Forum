@@ -298,7 +298,7 @@ trait BBCodeFilesTrait
         }
 
         // Legacy attachments support.
-        if (isset($bbcode->parent->attachments) && strpos($fileurl, '/media/kunena/attachments/legacy/images/') !== false) {
+        if (isset($bbcode->parent->attachments) && str_contains($fileurl, '/media/kunena/attachments/legacy/images/')) {
             // Remove attachment from the attachments list and show it if it exists.
             $attachments = &$bbcode->parent->attachments;
 

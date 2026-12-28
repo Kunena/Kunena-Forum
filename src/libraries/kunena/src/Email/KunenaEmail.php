@@ -45,7 +45,7 @@ abstract class KunenaEmail
      */
     public static function onMailError(int $errno, string $errstr, string $errfile, string $errline): bool
     {
-        if (strpos($errstr, "mail(): Failed to connect to mail server") !== false) {
+        if (str_contains($errstr, "mail(): Failed to connect to mail server")) {
             static::$mailer_error_status = new MailerBrokenException(
                 $errstr,
                 $errno,

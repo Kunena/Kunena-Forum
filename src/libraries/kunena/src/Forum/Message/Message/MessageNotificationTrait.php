@@ -668,7 +668,7 @@ trait MessageNotificationTrait
         $host = strtolower(preg_replace('/[^a-z0-9.-]/i', '', $host));
 
         // The Message-ID needs a domain with a dot.
-        return $host !== '' && strpos($host, '.') !== false ? $host : ($host ?: 'localhost') . '.localdomain';
+        return $host !== '' && str_contains($host, '.') ? $host : ($host ?: 'localhost') . '.localdomain';
     }
 
     /**

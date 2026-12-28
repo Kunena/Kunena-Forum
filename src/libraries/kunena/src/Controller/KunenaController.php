@@ -482,7 +482,7 @@ class KunenaController extends BaseController
         $command = $input->getCmd('task', 'display');
 
         // Check for a controller.task command.
-        if (strpos($command, '.') !== false) {
+        if (str_contains($command, '.')) {
             // Explode the controller.task command.
             list($view, $task) = explode('.', $command);
 

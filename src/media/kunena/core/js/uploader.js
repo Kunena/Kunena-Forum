@@ -110,6 +110,14 @@
 			: file;
 	};
 
+	// The words of the page's language, with the status of an answer which is an error page: the words of the browser and of the server
+	// ("Network error", "OK" for a login page) were shown in English in every language.
+	const failure = (detail) => {
+		const words = window.Joomla?.Text?._('COM_KUNENA_UPLOAD_ERROR_NOT_UPLOADED', '');
+
+		return words ? words + (detail.startsWith('HTTP') ? ` (${detail})` : '') : detail;
+	};
+
 	const send = (url, data, onProgress) => new Promise((resolve, reject) => {
 		const request = new XMLHttpRequest();
 
@@ -129,10 +137,10 @@
 			if (answer !== null && typeof answer === 'object') {
 				resolve(answer);
 			} else {
-				reject(new Error(request.statusText || `HTTP ${request.status}`));
+				reject(new Error(failure(`HTTP ${request.status}`)));
 			}
 		});
-		request.addEventListener('error', () => reject(new Error('Network error')));
+		request.addEventListener('error', () => reject(new Error(failure('Network error'))));
 		request.addEventListener('abort', () => reject(new Error('Aborted')));
 		request.send(data);
 	});

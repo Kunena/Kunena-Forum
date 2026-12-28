@@ -305,3 +305,15 @@ test('the files of an editor go to the uploads of the page', async () => {
 	page.byId('fileupload').disabled = true;
 	assert.equal(uploader.add([page.file('b.txt')]), false);
 });
+
+test('a failed upload is told in the language of the page, with the status of an error page', async () => {
+	const page = attached({}, { texts: { COM_KUNENA_UPLOAD_ERROR_NOT_UPLOADED: 'Bestand niet geüpload.' } });
+
+	page.uploader.add([page.file('a.txt'), page.file('b.txt')]);
+	await settle();
+	page.sent[0].statusText = 'Payload Too Large';
+	await page.sent[0].answer('<html>', 413);
+	page.sent[1].on.error();
+	await settle();
+	assert.deepEqual(called(page, 'fail').map(([message]) => message), ['Bestand niet geüpload. (HTTP 413)', 'Bestand niet geüpload.']);
+});

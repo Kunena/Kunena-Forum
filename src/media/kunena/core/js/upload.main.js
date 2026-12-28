@@ -429,7 +429,7 @@
 		close.type = 'button';
 		close.className = 'btn-close';
 		close.dataset.bsDismiss = 'alert';
-		close.setAttribute('aria-label', 'Close');
+		close.setAttribute('aria-label', Joomla.Text._('JCLOSE', 'Close'));
 		alert.append(close);
 		files?.before(alert);
 	};

@@ -48,6 +48,12 @@ class KunenaUserSocialsHrefTest extends UnitTestCase
             'a name in the host, no https'   => ['https://##VALUE##.blogspot.com/', 'joe.blogspot.com', 'https://joe.blogspot.com/'],
             'a name with a dot'              => ['https://www.facebook.com/##VALUE##', 'joe.smith', 'https://www.facebook.com/joe.smith'],
             'another website with this name' => ['https://x.com/##VALUE##', 'https://notx.com/joe', 'https://x.com/joe'],
+            'Twitter without https'          => ['https://x.com/##VALUE##', 'twitter.com/joe', 'https://x.com/joe'],
+            'the mobile Twitter'             => ['https://x.com/##VALUE##', 'https://mobile.twitter.com/joe', 'https://x.com/joe'],
+            'the new address of Threads'     => ['https://www.threads.net/@##VALUE##', 'threads.com/@joe', 'https://www.threads.net/@joe'],
+            'the other address of Telegram'  => ['https://t.me/##VALUE##', 'telegram.me/joe', 'https://t.me/joe'],
+            'the short address of Facebook'  => ['https://www.facebook.com/##VALUE##', 'https://fb.com/profile.php?id=12', 'https://www.facebook.com/profile.php?id=12'],
+            'the short address on Reddit'    => ['https://www.reddit.com/user/##VALUE##', 'https://www.reddit.com/u/joe', 'https://www.reddit.com/user/joe'],
             'a YouTube handle keeps its @'   => ['https://www.youtube.com/##VALUE##', 'https://www.youtube.com/@joe', 'https://www.youtube.com/@joe'],
         ];
     }

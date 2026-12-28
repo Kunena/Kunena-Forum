@@ -650,6 +650,18 @@ JSON;
         $address = rtrim($host($value), '/');
         $address = (string) preg_replace('#^www\.#i', '', $address);
 
+        // The other addresses of a website, with or without https:// (twitter.com/joe gave https://x.com/twitter.com/joe), and the short one of
+        // a user of Reddit (reddit.com/u/joe).
+        foreach (['twitter.com' => 'x.com', 'threads.com' => 'threads.net', 'telegram.me' => 't.me', 'fb.com' => 'facebook.com'] as $other => $name) {
+            if ($site === $name) {
+                $address = (string) preg_replace('#^(?:(?:m|mobile)\.)?' . preg_quote($other, '#') . '/#i', $name . '/', $address);
+            }
+        }
+
+        if ($site === 'reddit.com' && $path === 'user/') {
+            $address = (string) preg_replace('#^((?:[a-z0-9-]+\.)*reddit\.com)/u/#i', '$1/user/', $address);
+        }
+
         if ($site !== '' && preg_match('#^(?:[a-z0-9-]+\.)*' . preg_quote($site, '#') . '/(.+)$#is', $address, $found)) {
             $value = $path !== '' && stripos($found[1], $path) === 0 ? substr($found[1], \strlen($path)) : $found[1];
         } elseif ($site === '' && $after !== '' && str_ends_with(strtolower($address), strtolower($after))) {

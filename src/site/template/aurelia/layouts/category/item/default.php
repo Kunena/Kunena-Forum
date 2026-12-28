@@ -137,7 +137,7 @@ $this->addStyleSheet('rating.css');
                                                 'select.genericlist',
                                                 $this->topicActions,
                                                 'task',
-                                                'class="form-select kchecktask" aria-label="' . Text::_('COM_KUNENA_BULK_ACTIONS_LABEL') . '"',
+                                                'class="form-select kchecktask" data-kunena-confirm-for="permdel" data-kunena-confirm-text="' . $this->escape(Text::_('COM_KUNENA_BULK_DELETE_CONFIRM')) . '" aria-label="' . Text::_('COM_KUNENA_BULK_ACTIONS_LABEL') . '"',
                                                 'value',
                                                 'text',
                                                 0,

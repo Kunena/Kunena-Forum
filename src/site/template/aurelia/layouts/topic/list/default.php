@@ -254,7 +254,7 @@ if ($this->config->enableForumJump && !$this->embedded && $this->topics) {
                                     echo HTMLHelper::_('kunenaforum.link', $this->moreUri, Text::_('COM_KUNENA_MORE'), null, 'btn btn-outline-primary float-start', 'follow');
                                 } ?>
                                 <?php if (!empty($this->actions)) : ?>
-                                    <?php echo HTMLHelper::_('select.genericlist', $this->actions, 'task', 'class="form-select kchecktask" aria-label="' . Text::_('COM_KUNENA_BULK_ACTIONS_LABEL') . '"', 'value', 'text', 0, $ids['task']); ?>
+                                    <?php echo HTMLHelper::_('select.genericlist', $this->actions, 'task', 'class="form-select kchecktask" data-kunena-confirm-for="permdel" data-kunena-confirm-text="' . $this->escape(Text::_('COM_KUNENA_BULK_DELETE_CONFIRM')) . '" aria-label="' . Text::_('COM_KUNENA_BULK_ACTIONS_LABEL') . '"', 'value', 'text', 0, $ids['task']); ?>
                                     <?php if (isset($this->actions['move'])) :
                                         $options = [HTMLHelper::_('select.option', '0', Text::_('COM_KUNENA_BULK_CHOOSE_DESTINATION'))];
                                         echo HTMLHelper::_('kunenaforum.categorylist', 'target', 0, $options, [], 'class="form-select fbs" disabled="disabled" aria-label="' . Text::_('COM_KUNENA_BULK_CHOOSE_DESTINATION') . '"', 'value', 'text', 0, $ids['target']);

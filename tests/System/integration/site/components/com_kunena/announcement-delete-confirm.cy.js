@@ -32,6 +32,27 @@ describe('Kunena announcements: a question before the deletion', () => {
     count().should('eq', 0);
   });
 
+  it('asks before the chosen announcements are deleted with "Go"', () => {
+    let answer = false;
+    const asked = [];
+    cy.on('window:confirm', (text) => {
+      asked.push(text);
+
+      return answer;
+    });
+    cy.visit('/index.php?option=com_kunena&view=announcement&layout=listing');
+    cy.contains('tr', title).find('input[type="checkbox"]').check();
+    cy.get('#kchecktask').select('delete');
+    cy.get('[name="kcheckgo"]').click().then(() => {
+      expect(asked, 'the question').to.have.length(1);
+      answer = true;
+    });
+    count().should('eq', 1);
+    cy.get('[name="kcheckgo"]').click();
+    cy.contains('tr', title).should('not.exist');
+    count().should('eq', 0);
+  });
+
   it('asks on the page of the announcement', () => {
     const asked = [];
     cy.on('window:confirm', (text) => {

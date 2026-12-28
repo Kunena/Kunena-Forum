@@ -10,6 +10,8 @@
  * (onclick="..."), which a Content Security Policy without 'unsafe-inline' stops.
  *
  * - data-kunena-confirm="question" (a button, a link or a form): asks first; nothing happens when the answer is no.
+ * - data-kunena-confirm-for="delete purge" data-kunena-confirm-text="question" (the select with the tasks of a list): its form
+ *   asks first when one of these tasks is chosen.
  * - data-kunena-back: the page before this one.
  * - data-kunena-task="task": sends the form adminForm with this task.
  * - data-kunena-item="cb3" data-kunena-item-task="publish": sends the task for this row of a list.
@@ -43,8 +45,8 @@
 	};
 
 	/** The answer to the question of an element; without a question it is yes. */
-	const confirmed = (element, event) => {
-		if (!element || window.confirm(element.dataset.kunenaConfirm)) {
+	const confirmed = (element, event, question = element?.dataset.kunenaConfirm) => {
+		if (!element || window.confirm(question)) {
 			return true;
 		}
 
@@ -54,7 +56,16 @@
 	};
 
 	listen('submit', (event) => {
-		confirmed(event.target.closest('form[data-kunena-confirm]'), event);
+		if (!confirmed(event.target.closest('form[data-kunena-confirm]'), event)) {
+			return;
+		}
+
+		// The tasks of a list which delete for good: "Go" did it at once, for all the rows.
+		const tasks = event.target.querySelector('select[data-kunena-confirm-for]');
+
+		if (tasks?.dataset.kunenaConfirmFor.split(' ').includes(tasks.value)) {
+			confirmed(tasks, event, tasks.dataset.kunenaConfirmText);
+		}
 	});
 
 	listen('click', (event) => {

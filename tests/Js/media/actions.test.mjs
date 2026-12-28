@@ -67,6 +67,19 @@ test('a form asks when it is sent, once, and a click in it asks nothing', () => 
 	}
 });
 
+test('a list asks before a task which deletes for good, and before no other', () => {
+	for (const [task, yes, sent, questions] of [['permdel', false, false, 1], ['permdel', true, true, 1], ['move', false, true, 0]]) {
+		const page = open(`<form id="f"><select id="s" name="task" data-kunena-confirm-for="permdel permdel_posts" data-kunena-confirm-text="For good?">
+			<option value="none">-</option><option value="move">m</option><option value="permdel">d</option></select><button id="b" type="submit">Go</button></form>`);
+		const asked = answer(page, yes);
+
+		page.byId('s').value = task;
+		page.byId('b').click();
+		assert.deepEqual(asked, Array(questions).fill('For good?'), task);
+		assert.equal(Boolean(page.byId('f').submitted), sent, task);
+	}
+});
+
 test('back goes one page back: a link does not go to #', () => {
 	const page = open('<a id="a" href="#" data-kunena-back>x</a><input id="i" type="button" data-kunena-back>');
 	let back = 0;

@@ -36,7 +36,7 @@ HTMLHelper::_('behavior.core');
             <?php if (!empty($options)) : ?>
                 <div>
                     <div class="input-group flex-nowrap" role="group">
-                        <?php echo HTMLHelper::_('select.genericlist', $options, 'task', 'class="form-select" aria-label="' . Text::_('COM_KUNENA_BULK_ACTIONS_LABEL') . '"', 'value', 'text', 0, 'kchecktask'); ?>
+                        <?php echo HTMLHelper::_('select.genericlist', $options, 'task', 'class="form-select" data-kunena-confirm-for="delete" data-kunena-confirm-text="' . $this->escape(Text::_('COM_KUNENA_BULK_DELETE_CONFIRM')) . '" aria-label="' . Text::_('COM_KUNENA_BULK_ACTIONS_LABEL') . '"', 'value', 'text', 0, 'kchecktask'); ?>
                         <input type="submit" name="kcheckgo" class="btn btn-outline-primary border"
                                 value="<?php echo Text::_('COM_KUNENA_GO') ?>"/>
                         <a class="btn btn-outline-primary border"

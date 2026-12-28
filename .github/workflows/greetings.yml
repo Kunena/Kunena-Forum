@@ -12,5 +12,5 @@ jobs:
     - uses: actions/first-interaction@v3.1.0
       with:
         issue_message: "Thank you for the report, we will looking soon at the issue"
-        pr_message: "Thank you for the pr'' first pr"
+        pr_message: "Thank you for your first PR!"
         repo_token: ${{ secrets.GITHUB_TOKEN }}

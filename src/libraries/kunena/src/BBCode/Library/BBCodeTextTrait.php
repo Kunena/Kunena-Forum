@@ -39,6 +39,35 @@ use Nbbc\BBCodeLibrary;
 trait BBCodeTextTrait
 {
     /**
+     * [acronym=World Health Organization]WHO[/acronym]. Without its text there is no tooltip: it was "false".
+     *
+     * @param   mixed  $bbcode   bbcode
+     * @param   mixed  $action   action
+     * @param   mixed  $name     name
+     * @param   mixed  $default  default
+     * @param   mixed  $params   params
+     * @param   mixed  $content  content
+     *
+     * @return  boolean|string
+     *
+     * @since   Kunena 8.0
+     */
+    public function DoAcronym($bbcode, $action, $name, $default, $params, $content)
+    {
+        if ($action == BBCode::BBCODE_CHECK) {
+            return true;
+        }
+
+        $title = trim((string) $default);
+
+        if ($title === '') {
+            return $content;
+        }
+
+        return '<span class="bbcode_acronym" data-bs-toggle="tooltip" title="' . htmlspecialchars($title, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '">' . $content . '</span>';
+    }
+
+    /**
      * @param   mixed  $bbcode   bbcode
      * @param   mixed  $action   action
      * @param   mixed  $name     name

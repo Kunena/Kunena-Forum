@@ -1253,8 +1253,8 @@ class KunenaBBCodeLibrary extends BBCodeLibrary // phpcs:ignore PSR1.Classes.Cla
             'plain_end'    => "</i>",
         ],
         'acronym' => [
-            'mode'     => BBCode::BBCODE_MODE_ENHANCED,
-            'template' => '<span class="bbcode_acronym" data-bs-toggle="tooltip" title="{$_default/e}">{$_content/v}</span>',
+            'mode'     => BBCode::BBCODE_MODE_LIBRARY,
+            'method'   => 'DoAcronym',
             'class'    => 'inline',
             'allow_in' => ['listitem', 'block', 'columns', 'inline', 'link'],
         ],

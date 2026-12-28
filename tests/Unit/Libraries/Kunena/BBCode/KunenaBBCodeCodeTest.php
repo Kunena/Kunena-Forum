@@ -271,4 +271,12 @@ class KunenaBBCodeCodeTest extends UnitTestCase
         $this->assertSame("    first\n", $this->code($this->parse("[code]\n    first\n\n[/code]"))->textContent);
         $this->assertSame('  first', $this->code($this->parse("[code]  \n  first\n[/code]"))->textContent);
     }
+    /**
+     * An acronym without its text had the tooltip "false".
+     */
+    public function testAnAcronymWithoutItsTextHasNoTooltip(): void
+    {
+        $this->assertSame('WHO', $this->parse('[acronym]WHO[/acronym]'));
+        $this->assertStringContainsString('title="World &quot;Health&quot;">WHO</span>', $this->parse("[acronym='World \"Health\"']WHO[/acronym]"));
+    }
 }

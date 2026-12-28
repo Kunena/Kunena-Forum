@@ -695,8 +695,8 @@ class TopicsModel extends KunenaModel
                     $latestCategoryIn = $this->config->latestCategoryIn;
                 } elseif ($klatestCategorySel && $klatestContext) {
                     if ($klatestCategorySel == 1) {
-                        // Show categories in the category list selected
-                        $latestCategory = $klatestCategory;
+                        // Show categories in the category list selected. None selected: all of them, also for the posts, whose list was empty.
+                        $latestCategory = $klatestCategory ?: false;
                     } elseif ($klatestCategorySel == 2) {
                         // Hide categories in the category list selected
                         $latestCategory   = $klatestCategory;

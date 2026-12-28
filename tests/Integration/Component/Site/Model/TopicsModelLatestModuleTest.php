@@ -116,4 +116,15 @@ class TopicsModelLatestModuleTest extends ControllerTestCase
     {
         $this->assertSame(8760, $this->model(['layout' => 'default', 'mode' => 'topics', 'topics_time' => 8760], ['userListtime' => $own])->getState('list.time'));
     }
+
+    /**
+     * "Show categories" without a category: the topics of all of them, but no post.
+     */
+    #[TestWith(['posts', 'recent', 0])]
+    #[TestWith(['posts', 'recent', []])]
+    #[TestWith(['default', 'topics', []])]
+    public function testNoCategoryChosenIsAllOfThem(string $layout, string $mode, mixed $none): void
+    {
+        $this->assertSame([11, 12], $this->authors($this->model(['layout' => $layout, 'mode' => $mode, 'topics_categories_klatest' => $none])));
+    }
 }

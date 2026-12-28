@@ -254,6 +254,12 @@ test('edit: the users for a mention, searched by the server in a new topic', asy
 	assert.deepEqual([...await (await edit({ server: () => new Error('offline') })).editors.message.settings.mentions('a')], []);
 });
 
+test('edit: a mention in a new topic finds a name with an accent, as the server does', async () => {
+	const page = await edit({ server: () => [{ username: 'José' }], options: { 'com_kunena.kunena_url_topic_get_mentions': '/mentions?x=1', 'com_kunena.mentions_search': 1 } });
+
+	assert.deepEqual((await page.editors.message.settings.mentions('jose')).map((user) => user.username), ['José']);
+});
+
 test('edit: a new topic opened without a category has the poll button of the category which is chosen', async () => {
 	// The form of the index: no category in the address, the first category of the list is chosen (no poll_catid).
 	const html = EDIT.replace('<input id="poll_catid" value="1">', '').replace('id="kcategory_poll" value="1"', 'id="kcategory_poll" value="0"');

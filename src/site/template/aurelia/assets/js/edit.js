@@ -78,9 +78,11 @@
 			}
 
 			const text = String(query || '').toLowerCase();
+			// The users of a new topic were searched by the server, which finds José for "jose" too.
+			const searched = Joomla.getOptions('com_kunena.mentions_search');
 
 			return (Array.isArray(users) ? users : [])
-				.filter((user) => String(user.username || '').toLowerCase().includes(text))
+				.filter((user) => searched || String(user.username || '').toLowerCase().includes(text))
 				.slice(0, 10);
 		} catch (error) {
 			console.error('Request Failed: ' + error);

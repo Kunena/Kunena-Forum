@@ -21,6 +21,7 @@ use Joomla\CMS\Language\Language;
 use Joomla\CMS\Language\LanguageFactoryInterface;
 use Joomla\CMS\Log\Log;
 use Joomla\CMS\Mail\Mail;
+use Joomla\CMS\Mail\MailHelper;
 use Joomla\CMS\Mail\MailTemplate;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
@@ -267,6 +268,21 @@ abstract class KunenaMailTemplate
         } catch (Exception) {
             return false;
         }
+    }
+
+    /**
+     * The sender of the e-mails of the forum: its address with the name of the option "Sender name" (emailSenderName), or the title of the forum.
+     *
+     * @return  array{0: string, 1: string}
+     *
+     * @since   Kunena 8.0
+     */
+    public static function sender(): array
+    {
+        $config = KunenaConfig::getInstance();
+        $name   = !empty($config->emailSenderName) ? $config->emailSenderName : $config->boardTitle;
+
+        return [(string) $config->email, MailHelper::cleanAddress((string) $name)];
     }
 
     /**

@@ -534,12 +534,11 @@ class KunenaMailPreview
             return ['ok' => false, 'error' => 'COM_KUNENA_TOOLS_MAILTEST_ERROR_ADDRESS'];
         }
 
-        $config = KunenaConfig::getInstance();
         $values = self::valuesOnSite($id, KunenaMailTemplate::language($language));
 
         try {
             $mail = Factory::getContainer()->get(MailerFactoryInterface::class)->createMailer();
-            $mail->setSender([$config->email, (string) $config->boardTitle]);
+            $mail->setSender(KunenaMailTemplate::sender());
             $ok = KunenaMailTemplate::send($id, $language, $mail, $values['html'], $values['plain'], $values['unsafe'], $to);
         } catch (Throwable $e) {
             return ['ok' => false, 'error' => $e->getMessage()];

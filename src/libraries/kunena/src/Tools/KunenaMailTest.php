@@ -21,6 +21,7 @@ use Joomla\CMS\Mail\MailerFactoryInterface;
 use Joomla\CMS\Mail\MailHelper;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Email\KunenaDigest;
+use Kunena\Forum\Libraries\Email\KunenaMailTemplate;
 use Throwable;
 
 /**
@@ -133,7 +134,7 @@ class KunenaMailTest
 
         try {
             $mail = Factory::getContainer()->get(MailerFactoryInterface::class)->createMailer();
-            $mail->setSender([$config->email, (string) $config->boardTitle]);
+            $mail->setSender(KunenaMailTemplate::sender());
             $mail->addRecipient($to);
             $mail->setSubject(Text::sprintf('COM_KUNENA_TOOLS_MAILTEST_SUBJECT', (string) $config->boardTitle));
             $mail->setBody(Text::sprintf('COM_KUNENA_TOOLS_MAILTEST_BODY', (string) $config->boardTitle, Factory::getDate()->toSql()));

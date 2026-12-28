@@ -78,6 +78,15 @@ if (!empty($this->spacing)) : ?>
                     <?php endif; ?>
                 </span>
                 <span class="agora-card-marks">
+                    <?php // The colours of the row, which the other layouts show, are not on a card. ?>
+                    <?php if ($topic->hold == 1) : ?>
+                        <span class="badge agora-badge-unapproved"><?php echo Text::_('COM_KUNENA_MESSAGE_ADMINISTRATION'); ?></span>
+                    <?php elseif ($topic->hold) : ?>
+                        <span class="badge agora-badge-deleted"><?php echo Text::_('COM_KUNENA_LABELS_DELETED'); ?></span>
+                    <?php endif; ?>
+                    <?php if ($topic->moved_id > 0) : ?>
+                        <span class="badge agora-badge-moved"><?php echo Text::_('COM_KUNENA_LABELS_MOVED'); ?></span>
+                    <?php endif; ?>
                     <?php if ($topic->ordering) : ?>
                         <span class="badge agora-badge-sticky"><?php echo Text::_('COM_KUNENA_TEMPLATE_AGORA_STATE_STICKY'); ?></span>
                     <?php endif; ?>

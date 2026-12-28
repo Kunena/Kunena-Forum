@@ -165,6 +165,31 @@
     }
   }
 
+  /* A topic which waits for approval, or a deleted one: a moderator saw it as any other. */
+  .agora-row-card.unapproved .agora-card {
+    background: color-mix(in srgb, var(--agora-warning) 8%, var(--agora-surface));
+  }
+
+  .agora-row-card.deleted .agora-card {
+    background: color-mix(in srgb, var(--agora-danger) 8%, var(--agora-surface));
+  }
+
+  .agora-badge-unapproved,
+  .agora-badge-deleted,
+  .agora-badge-moved {
+    color: var(--agora-text);
+    background: var(--agora-surface-2);
+    border: 1px solid var(--agora-border);
+  }
+
+  .agora-badge-unapproved {
+    border-color: var(--agora-warning);
+  }
+
+  .agora-badge-deleted {
+    border-color: var(--agora-danger);
+  }
+
   .agora-card .ktopic-category {
     font-size: 0.8rem;
     color: var(--agora-text-muted);

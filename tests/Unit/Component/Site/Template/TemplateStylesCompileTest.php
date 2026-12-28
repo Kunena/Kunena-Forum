@@ -81,6 +81,10 @@ class TemplateStylesCompileTest extends UnitTestCase
             $this->assertMatchesRegularExpression('/:dir\(rtl\)[^{]*\{background-position:left 1rem center ?!important\}/', $css);
             $this->assertMatchesRegularExpression('/\.kfrontend>\.btn-toolbar\.float-end[^}]*inset-inline-end:\.?0?\.?5rem/', $css);
             $this->assertMatchesRegularExpression('/padding:1rem;padding-inline-end:3\.5rem/', $css);
+            // A held or deleted topic looks like one in the layouts with cards, and in Dense.
+            $this->assertMatchesRegularExpression('/\.agora-row-card\.unapproved \.agora-card\{background:color-mix/', $css);
+            $this->assertMatchesRegularExpression('/\.agora-row-card\.deleted \.agora-card\{background:color-mix/', $css);
+            $this->assertMatchesRegularExpression('/\.agora-state-deleted\{background:var\(--agora-danger\)/', $css);
             $this->assertMatchesRegularExpression('/blockquote\[style\] ?> ?div\[style\]\{background:(transparent|rgba\(0,0,0,0\)) ?!important/', $css);
         }
     }

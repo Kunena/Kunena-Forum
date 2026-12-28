@@ -59,7 +59,13 @@ if ($category->published == 0) {
     $category->class_sfx = '';
 }
 
-if ($topic->unread) {
+if ($topic->hold == 1) {
+    $state = ['unapproved', Text::_('COM_KUNENA_MESSAGE_ADMINISTRATION')];
+} elseif ($topic->hold) {
+    $state = ['deleted', Text::_('COM_KUNENA_LABELS_DELETED')];
+} elseif ($topic->moved_id > 0) {
+    $state = ['moved', Text::_('COM_KUNENA_LABELS_MOVED')];
+} elseif ($topic->unread) {
     $state = ['unread', Text::_('COM_KUNENA_TEMPLATE_AGORA_STATE_UNREAD')];
 } elseif ($topic->locked) {
     $state = ['locked', Text::_('COM_KUNENA_LOCKED_TOPIC')];

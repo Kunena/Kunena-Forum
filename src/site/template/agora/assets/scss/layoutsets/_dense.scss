@@ -49,7 +49,18 @@
     border-color: var(--agora-warning);
   }
 
-  .agora-state-locked {
+  .agora-state-unapproved {
+    background: transparent;
+    border-color: var(--agora-warning);
+  }
+
+  .agora-state-deleted {
+    background: var(--agora-danger);
+    border-color: var(--agora-danger);
+  }
+
+  .agora-state-locked,
+  .agora-state-moved {
     background: var(--agora-text-muted);
     border-color: var(--agora-text-muted);
   }

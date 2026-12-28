@@ -18,7 +18,6 @@ namespace Kunena\Forum\Plugin\Kunena\Inbox\Helper;
 use Joomla\CMS\Document\HtmlDocument;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\Uri\Uri;
 use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Throwable;
@@ -80,7 +79,7 @@ abstract class InboxToast
         $interval = max(20, min(600, (int) $params->get('toastInterval', 60)));
 
         $document->addScriptOptions('plg_kunena_inbox.toast', [
-            'ajax'     => Uri::root(true) . '/index.php?option=com_ajax&plugin=inbox&group=kunena&format=json',
+            'ajax'     => InboxHelper::ajaxUrl(),
             'inbox'    => KunenaRoute::_('index.php?option=com_kunena&view=inbox', false),
             'user'     => $userid,
             'latest'   => InboxHelper::latestId($userid),

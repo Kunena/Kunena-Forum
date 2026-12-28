@@ -17,7 +17,6 @@ namespace Kunena\Forum\Plugin\Kunena\Inbox\Helper;
 
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\Uri\Uri;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
 use Joomla\Registry\Registry;
@@ -252,7 +251,7 @@ class InboxAttachments
                 'id'   => (int) $file->id,
                 'name' => $file->filename,
                 'size' => self::formatSize((int) $file->size),
-                'url'  => Uri::root(true) . '/index.php?option=com_ajax&plugin=inbox&group=kunena&format=json&task=download&id=' . (int) $file->id,
+                'url'  => InboxHelper::ajaxUrl() . '&task=download&id=' . (int) $file->id,
             ];
         }
 

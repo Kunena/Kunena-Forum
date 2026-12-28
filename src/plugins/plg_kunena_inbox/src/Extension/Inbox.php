@@ -23,7 +23,6 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Plugin\CMSPlugin;
 use Joomla\CMS\Session\Session;
-use Joomla\CMS\Uri\Uri;
 use Joomla\Database\DatabaseAwareInterface;
 use Joomla\Database\DatabaseAwareTrait;
 use Joomla\Event\SubscriberInterface;
@@ -191,7 +190,7 @@ class Inbox extends CMSPlugin implements SubscriberInterface, DatabaseAwareInter
         $messages      = (int) $this->params->get('private', 1);
         $notifications = (int) $this->params->get('notifications', 1);
         $token         = Session::getFormToken();
-        $ajax          = Uri::root(true) . '/index.php?option=com_ajax&plugin=inbox&group=kunena&format=json';
+        $ajax          = InboxHelper::ajaxUrl();
         $emailOn       = InboxHelper::wantsEmail($userid, $this->params);
         $attachments   = (int) $this->params->get('attachments', 1);
 

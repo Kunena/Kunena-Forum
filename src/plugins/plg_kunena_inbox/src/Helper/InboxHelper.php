@@ -18,7 +18,9 @@ namespace Kunena\Forum\Plugin\Kunena\Inbox\Helper;
 use Exception;
 use Joomla\CMS\Factory;
 use Joomla\CMS\HTML\HTMLHelper;
+use Joomla\CMS\Language\LanguageHelper;
 use Joomla\CMS\Language\Text;
+use Joomla\CMS\Uri\Uri;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
 use Joomla\Registry\Registry;
@@ -26,6 +28,7 @@ use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
+use Kunena\Forum\Libraries\Language\KunenaMultilanguage;
 use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Forum\Libraries\User\KunenaUserIgnore;
@@ -54,6 +57,28 @@ class InboxHelper
     protected static function db(): DatabaseInterface
     {
         return Factory::getContainer()->get(DatabaseInterface::class);
+    }
+
+    /**
+     * The address of com_ajax for this plugin. On a multilingual site with the language of the page: Joomla answered in the default language,
+     * in which the notifications of the categories of another language are "no longer available".
+     *
+     * @return  string
+     *
+     * @since   Kunena 8.0
+     */
+    public static function ajaxUrl(): string
+    {
+        $url = Uri::root(true) . '/index.php?option=com_ajax&plugin=inbox&group=kunena&format=json';
+
+        if (!KunenaMultilanguage::isEnabled()) {
+            return $url;
+        }
+
+        // The short code ("fr"): the language filter knows the languages of an address by it.
+        $sef = (string) (LanguageHelper::getLanguages('lang_code')[KunenaMultilanguage::getCurrent()]->sef ?? '');
+
+        return $url . ($sef !== '' ? '&lang=' . rawurlencode($sef) : '');
     }
 
     /**

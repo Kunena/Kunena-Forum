@@ -86,19 +86,17 @@ if ($me->canDoCaptcha() && KunenaConfig::getInstance()->quickReply) {
 
                     <?php if (!$me->exists()) : ?>
                         <div class="form-group">
-                            <label class="col-md-12 control-label p-0">
+                            <label for="authorname<?php echo (int) $message->id; ?>" class="col-md-12 control-label p-0">
                                 <?php echo Text::_('COM_KUNENA_GEN_NAME'); ?>:
                             </label>
-                            <label>
-                                <input type="text" name="authorname" class="form-control" maxlength="35" placeholder="<?php echo Text::_('COM_KUNENA_GEN_NAME'); ?>" value="" required />
-                            </label>
+                            <input type="text" id="authorname<?php echo (int) $message->id; ?>" name="authorname" class="form-control" maxlength="35" placeholder="<?php echo Text::_('COM_KUNENA_GEN_NAME'); ?>" value="" required />
                         </div>
                     <?php endif; ?>
 
                     <?php if ($config->askEmail && !$me->exists()) : ?>
                         <div class="form-group">
-                            <?php echo $config->showEmail == '0' ? Text::_('COM_KUNENA_POST_EMAIL_NEVER') : Text::_('COM_KUNENA_POST_EMAIL_REGISTERED'); ?>
-                            <label for="email<?php echo (int) $message->id; ?>"></label><input type="text" id="email<?php echo (int) $message->id; ?>" name="email" placeholder="<?php echo Text::_('COM_KUNENA_TOPIC_EDIT_PLACEHOLDER_EMAIL') ?>" class="inputbox col-md-12 form-control" maxlength="254" value="" required />
+                            <label for="email<?php echo (int) $message->id; ?>"><?php echo $config->showEmail == '0' ? Text::_('COM_KUNENA_POST_EMAIL_NEVER') : Text::_('COM_KUNENA_POST_EMAIL_REGISTERED'); ?></label>
+                            <input type="text" id="email<?php echo (int) $message->id; ?>" name="email" placeholder="<?php echo Text::_('COM_KUNENA_TOPIC_EDIT_PLACEHOLDER_EMAIL') ?>" class="inputbox col-md-12 form-control" maxlength="254" value="" required />
                         </div>
                     <?php endif; ?>
 
@@ -130,7 +128,7 @@ if ($me->canDoCaptcha() && KunenaConfig::getInstance()->quickReply) {
                     <?php if ($me->exists() && $category->allowAnonymous) : ?>
                         <div class="control-group">
                             <div class="controls">
-                                <label for="kanonymous<?php echo $message->displayField('id'); ?>"></label><input class="kanonymous-check" type="checkbox" id="kanonymous<?php echo $message->displayField('id'); ?>" name="anonymous" value="1" <?php echo ($category->postAnonymous) ? 'checked="checked"' : ''; ?> />
+                                <input class="kanonymous-check" type="checkbox" id="kanonymous<?php echo $message->displayField('id'); ?>" name="anonymous" value="1" <?php echo ($category->postAnonymous) ? 'checked="checked"' : ''; ?> />
                                 <label for="kanonymous<?php echo \intval($message->id); ?>">
                                     <?php echo Text::_('COM_KUNENA_POST_AS_ANONYMOUS_DESC'); ?>
                                 </label>
@@ -185,19 +183,17 @@ if ($me->canDoCaptcha() && KunenaConfig::getInstance()->quickReply) {
                     <div class="card-body">
                         <?php if (!$me->exists()) : ?>
                             <div class="form-group">
-                                <label class="col-md-12 control-label p-0">
+                                <label for="authorname<?php echo (int) $message->id; ?>" class="col-md-12 control-label p-0">
                                     <?php echo Text::_('COM_KUNENA_GEN_NAME'); ?>:
                                 </label>
-                                <label>
-                                    <input type="text" name="authorname" class="form-control" maxlength="35" placeholder="<?php echo Text::_('COM_KUNENA_GEN_NAME'); ?>" value="" required />
-                                </label>
+                                <input type="text" id="authorname<?php echo (int) $message->id; ?>" name="authorname" class="form-control" maxlength="35" placeholder="<?php echo Text::_('COM_KUNENA_GEN_NAME'); ?>" value="" required />
                             </div>
                         <?php endif; ?>
 
                         <?php if ($config->askEmail && !$me->exists()) : ?>
                             <div class="form-group">
-                                <?php echo $config->showEmail == '0' ? Text::_('COM_KUNENA_POST_EMAIL_NEVER') : Text::_('COM_KUNENA_POST_EMAIL_REGISTERED'); ?>
-                                <label for="email<?php echo (int) $message->id; ?>"></label><input type="text" id="email<?php echo (int) $message->id; ?>" name="email" placeholder="<?php echo Text::_('COM_KUNENA_TOPIC_EDIT_PLACEHOLDER_EMAIL') ?>" class="inputbox col-md-12 form-control" maxlength="254" value="" required />
+                                <label for="email<?php echo (int) $message->id; ?>"><?php echo $config->showEmail == '0' ? Text::_('COM_KUNENA_POST_EMAIL_NEVER') : Text::_('COM_KUNENA_POST_EMAIL_REGISTERED'); ?></label>
+                                <input type="text" id="email<?php echo (int) $message->id; ?>" name="email" placeholder="<?php echo Text::_('COM_KUNENA_TOPIC_EDIT_PLACEHOLDER_EMAIL') ?>" class="inputbox col-md-12 form-control" maxlength="254" value="" required />
                             </div>
                         <?php endif; ?>
 
@@ -227,7 +223,7 @@ if ($me->canDoCaptcha() && KunenaConfig::getInstance()->quickReply) {
                         <?php if ($me->exists() && $category->allowAnonymous) : ?>
                             <div class="control-group">
                                 <div class="controls">
-                                    <label for="kanonymous<?php echo $message->displayField('id'); ?>"></label><input class="kanonymous-check" type="checkbox" id="kanonymous<?php echo $message->displayField('id'); ?>" name="anonymous" value="1" <?php echo ($category->postAnonymous) ? 'checked="checked"' : ''; ?> />
+                                    <input class="kanonymous-check" type="checkbox" id="kanonymous<?php echo $message->displayField('id'); ?>" name="anonymous" value="1" <?php echo ($category->postAnonymous) ? 'checked="checked"' : ''; ?> />
                                     <label for="kanonymous<?php echo \intval($message->id); ?>">
                                         <?php echo Text::_('COM_KUNENA_POST_AS_ANONYMOUS_DESC'); ?>
                                     </label>

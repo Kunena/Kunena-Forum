@@ -118,4 +118,33 @@ class UserControllerBanPostsTest extends ControllerTestCase
 
         $this->assertSame([['personalText' => '', 'status_text' => '']], $this->fetchAll('SELECT personalText, status_text FROM #__kunena_users WHERE userid = ' . self::SPAMMER), json_encode($this->messages));
     }
+    /**
+     * A category which shows only the topics of others: its posts stayed, and the page said that all of them were deleted.
+     */
+    public function testThePostsOfACategoryWhichShowsOnlyTheTopicsOfOthersAreDeletedToo(): void
+    {
+        $this->getDBDriver()->setQuery("UPDATE #__kunena_categories SET channels = '99999' WHERE id = " . self::CATEGORY)->execute();
+        $this->runTask('ban', self::ADMIN, ['userid' => self::SPAMMER, 'bandelposts' => '1'], 'post', 'site');
+
+        $this->assertSame(KunenaForum::TOPIC_DELETED, $this->column('#__kunena_messages', 'hold')[2], json_encode($this->messages));
+    }
+    /**
+     * Both boxes ticked: also the post which waits, the one which was in the trash already, and the one of a topic in another language than the page.
+     */
+    public function testThePostsOfAllStatesAndLanguagesAreDeletedForGood(): void
+    {
+        $driver = $this->getDBDriver();
+        $driver->setQuery("UPDATE #__kunena_messages SET subject = 'T'")->execute();
+        $driver->setQuery("UPDATE #__kunena_topics SET language = 'nl-NL' WHERE id = 1")->execute();
+
+        foreach ([3 => 1, 4 => KunenaForum::TOPIC_DELETED] as $id => $hold) {
+            $this->insertRow('#__kunena_topics', ['id' => $id, 'category_id' => self::CATEGORY, 'subject' => 'T', 'posts' => 1, 'hold' => $hold, 'first_post_id' => $id, 'first_post_time' => 1000, 'first_post_userid' => self::SPAMMER, 'last_post_id' => $id, 'last_post_time' => 1000, 'last_post_userid' => self::SPAMMER, 'language' => '*']);
+            $this->insertRow('#__kunena_messages', ['id' => $id, 'thread' => $id, 'catid' => self::CATEGORY, 'userid' => self::SPAMMER, 'name' => 'N', 'subject' => 'T', 'time' => 1000, 'hold' => $hold, 'ip' => '']);
+            $this->insertRow('#__kunena_messages_text', ['mesid' => $id, 'message' => 'Spam']);
+        }
+
+        $this->runTask('ban', self::ADMIN, ['userid' => self::SPAMMER, 'bandelposts' => '1', 'bandelpostsperm' => '1'], 'post', 'site');
+
+        $this->assertSame([], $this->fetchAll('SELECT id FROM #__kunena_messages'), json_encode($this->messages));
+    }
 }

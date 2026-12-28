@@ -60,6 +60,7 @@ use Kunena\Forum\Libraries\Notification\KunenaPopupNotification;
 use Kunena\Forum\Libraries\Path\KunenaPath;
 use Kunena\Forum\Libraries\Response\KunenaResponseJson;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
+use Kunena\Forum\Libraries\Tools\KunenaUserCleanup;
 use Kunena\Forum\Libraries\Upload\KunenaUpload;
 use Kunena\Forum\Libraries\User\KunenaAvatarGalleryName;
 use Kunena\Forum\Libraries\User\KunenaAvatarPath;
@@ -1103,6 +1104,8 @@ class UserController extends KunenaController
                             'resetSignature' => (bool) $DelSignature || $DelProfileInfo,
                             'deleteAvatar'   => (bool) $DelAvatar || $DelProfileInfo,
                             'deletePosts'    => (bool) $banDelPosts,
+                            // The log said that no posts were deleted when only this box was ticked.
+                            'deletePostsPerm' => (bool) $banDelPostsPerm,
                         ],
                     ],
                     null,
@@ -1250,14 +1253,9 @@ class UserController extends KunenaController
      */
     protected function messagesOf(int $userid, array $modes): array
     {
-        $messages = [];
-
-        foreach ($modes as $mode) {
-            [, $found] = KunenaMessageHelper::getLatestMessages(false, 0, 0, ['starttime' => '-1', 'nolimit' => -1, 'user' => $userid, 'mode' => $mode, 'language' => 'all']);
-            $messages  = array_merge($messages, $found);
-        }
-
-        return $messages;
+        // Not with getLatestMessages(): it left out the posts of a category which shows only the topics of others, and the page said that
+        // all of them were deleted.
+        return KunenaUserCleanup::messages($userid, $modes);
     }
 
     /**

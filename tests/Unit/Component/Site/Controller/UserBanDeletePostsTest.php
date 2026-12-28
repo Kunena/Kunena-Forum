@@ -31,6 +31,6 @@ class UserBanDeletePostsTest extends UnitTestCase
         $this->assertStringContainsString("\$this->messagesOf((int) \$user->userid, ['recent', 'unapproved', 'deleted']);", $source);
 
         $this->assertSame(1, preg_match('/protected function messagesOf\(int \$userid, array \$modes\): array\n    \{(.*?)\n    \}\n/s', $source, $m));
-        $this->assertStringContainsString("'mode' => \$mode, 'language' => 'all']", $m[1]);
+        $this->assertStringContainsString('KunenaUserCleanup::messages($userid, $modes)', $m[1]);
     }
 }

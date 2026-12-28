@@ -277,7 +277,7 @@ abstract class KunenaTable extends Table
         foreach ($keys as $field => $value) {
             // Check that $field is in the table.
             if (!\in_array($field, $fields)) {
-                throw new UnexpectedValueException(\sprintf('Missing field in database: %s &#160; %s.', $this::class, $field));
+                throw new UnexpectedValueException(\sprintf('Missing field in database: %s &#160; %s.', static::class, $field));
             }
 
             // Add the search tuple to the query.

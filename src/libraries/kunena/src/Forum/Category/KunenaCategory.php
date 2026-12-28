@@ -1183,7 +1183,12 @@ class KunenaCategory extends KunenaDatabaseObject
             $this->_topics += $category->_topics ? $category->_topics : max($category->numTopics, 0);
             $this->_posts += $category->_posts ? $category->_posts : max($category->numPosts, 0);
 
-            if ($lastCategory->last_post_time && $this->_lastcat->last_post_time < $lastCategory->last_post_time) {
+            // A child where the users see only their own topics, and the newest topic is of somebody else: it is not shown (getLastTopic()), and
+            // this category had "No topics" in the place of its own last post.
+            if (
+                $lastCategory->last_post_time && $this->_lastcat->last_post_time < $lastCategory->last_post_time
+                && (!$lastCategory->params->get('ownTopicsOnly') || KunenaTopicHelper::get($lastCategory->last_topic_id)->isAuthorised('read'))
+            ) {
                 $this->_lastcat = $lastCategory;
             }
         }

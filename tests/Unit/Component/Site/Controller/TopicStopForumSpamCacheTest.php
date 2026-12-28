@@ -22,6 +22,7 @@ use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Integration\KunenaAvatar;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Forum\Site\Controllers\TopicController;
+use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use ReflectionClass;
 use ReflectionProperty;
@@ -129,5 +130,25 @@ class TopicStopForumSpamCacheTest extends UnitTestCase
             ['listed' => true, 'kept' => ['1'], 'minutes' => 10],
             ['listed' => $this->check(true), 'kept' => array_values($this->stored), 'minutes' => $this->options['lifetime']]
         );
+    }
+
+    /**
+     * The service reads the fields of a form (it refuses JSON) and an IPv6 address without brackets. The name is not asked: a common one
+     * is on the list too.
+     */
+    public function testTheServiceIsAskedAsAForm(): void
+    {
+        $asked      = '';
+        $controller = $this->createPartialMock(TopicController::class, ['requestStopForumSpam']);
+        $controller->method('requestStopForumSpam')->willReturnCallback(static function (string $url, string $payload) use (&$asked): bool {
+            $asked = $payload;
+
+            return false;
+        });
+        self::invoke($controller, 'checkIfBlacklisted', (object) ['ip' => '2001:db8::1', 'name' => 'test', 'email' => 'spam@example.test']);
+        parse_str($asked, $fields);
+
+        $this->assertSame(['email' => 'spam@example.test', 'ip' => '2001:db8::1', 'json' => '1'], $fields);
+        $this->assertStringContainsString("'Content-Type' => 'application/x-www-form-urlencoded'", Files::read('src/site/src/Controllers/Topic/TopicTextChecksTrait.php'));
     }
 }

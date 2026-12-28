@@ -27,7 +27,6 @@ use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Html\KunenaParser;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
-use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use RuntimeException;
 
 /**
@@ -48,7 +47,8 @@ trait TopicTextChecksTrait
     private const int STOPFORUMSPAM_TIMEOUT = 3;
 
     /**
-     * Check if the IP, username or email address given are blacklisted
+     * Check if the IP or the email address of a post is blacklisted. Not the name: a common one ("test") is on the list too, and every
+     * guest who has it was a spammer.
      *
      * @param   KunenaMessage  $message  message
      *
@@ -59,22 +59,13 @@ trait TopicTextChecksTrait
     protected function checkIfBlacklisted($message)
     {
         $ip    = trim((string) $message->ip);
-        $name  = trim((string) $message->name);
         $email = trim((string) $message->email);
-
-        // Prepare the request to stopforumspam
-        if (KunenaUserHelper::isIPv6($ip)) {
-            $ip = '[' . $ip . ']';
-        }
 
         $url         = 'https://api.stopforumspam.org/api';
         $requestData = [
-            'ip' => $ip,
+            'ip'   => $ip,
+            'json' => 1,
         ];
-
-        if (!empty($name)) {
-            $requestData['username'] = $name;
-        }
 
         if (!empty($email)) {
             $requestData['email'] = $email;
@@ -83,11 +74,8 @@ trait TopicTextChecksTrait
         // Keep a stable field order so identical lookups share the same cache key.
         ksort($requestData);
 
-        $payload = json_encode($requestData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
-
-        if ($payload === false) {
-            return false;
-        }
+        // The service reads the fields of a form: it refused JSON with the status 503, which was "no answer", and nobody was ever listed.
+        $payload = http_build_query($requestData);
 
         $cacheKey = 'stopforumspam.' . sha1($payload);
         $options  = [
@@ -116,10 +104,10 @@ trait TopicTextChecksTrait
     }
 
     /**
-     * Ask StopForumSpam whether the IP, the name or the e-mail of a post is listed.
+     * Ask StopForumSpam whether the IP or the e-mail of a post is listed.
      *
      * @param   string  $url      The address of the API.
-     * @param   string  $payload  The request (JSON).
+     * @param   string  $payload  The fields of the request, as a form sends them.
      *
      * @return  boolean|null  Listed or not, null when the service gave no answer.
      *
@@ -135,7 +123,7 @@ trait TopicTextChecksTrait
         try {
             $response = $http->post($url, $payload, [
                 'Accept'       => 'application/json',
-                'Content-Type' => 'application/json',
+                'Content-Type' => 'application/x-www-form-urlencoded',
             ], self::STOPFORUMSPAM_TIMEOUT);
         } catch (RuntimeException) {
             return null;
@@ -152,7 +140,6 @@ trait TopicTextChecksTrait
         }
 
         return (isset($result['ip']['appears']) && $result['ip']['appears'])
-            || (isset($result['username']['appears']) && $result['username']['appears'])
             || (isset($result['email']['appears']) && $result['email']['appears']);
     }
 

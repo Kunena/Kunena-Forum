@@ -2349,8 +2349,9 @@ class KunenaCategory extends KunenaDatabaseObject
     public function isAuthorised($action = 'read', ?KunenaUser $user = null): bool
     {
         if (KunenaFactory::getConfig()->readOnly) {
-            // Special case to ignore authorisation.
-            if ($action != 'topic.read' && $action != 'read') {
+            // Nothing changes in read-only mode. The rights of a moderator and of an administrator of the category stay what they are: they
+            // also decide what somebody may see, and an administrator manages the categories in the backend (all was refused there).
+            if (!\in_array($action, ['topic.read', 'read', 'moderate', 'admin'], true)) {
                 return false;
             }
         }

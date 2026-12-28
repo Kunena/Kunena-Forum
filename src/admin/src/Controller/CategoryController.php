@@ -312,6 +312,13 @@ class CategoryController extends KunenaController
                 // The own icon image of the category: a new image, or the removal of the image.
                 if ($success && $category->exists()) {
                     try {
+                        // "Save as Copy": the form is the one of another category.
+                        $original = $this->input->post->getInt('catid', 0);
+
+                        if ($original && $original !== (int) $category->id) {
+                            KunenaCategoryIcon::copy($original, (int) $category->id);
+                        }
+
                         if ($this->input->post->getInt('icon_image_remove', 0)) {
                             KunenaCategoryIcon::delete((int) $category->id);
                         }

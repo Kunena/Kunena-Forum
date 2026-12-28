@@ -72,6 +72,29 @@ abstract class KunenaCategoryIcon
     }
 
     /**
+     * Give a category the image of another one ("Save as Copy"): the form of the copy showed the image, and the copy had none.
+     *
+     * @param   int  $from  The category which has the image.
+     * @param   int  $to    The new category.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    public static function copy(int $from, int $to): void
+    {
+        foreach (self::TYPES as $extension) {
+            $path = static::folder() . '/icon_' . $from . '.' . $extension;
+
+            if (is_file($path)) {
+                @copy($path, static::folder() . '/icon_' . $to . '.' . $extension);
+            }
+        }
+
+        self::$files = null;
+    }
+
+    /**
      * The folder of the icons.
      *
      * @return  string

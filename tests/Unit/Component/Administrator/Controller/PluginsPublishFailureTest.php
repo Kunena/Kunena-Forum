@@ -33,4 +33,15 @@ class PluginsPublishFailureTest extends UnitTestCase
         $this->assertMatchesRegularExpression("/\\} catch \\(Exception \\\$e\\) \\{\n.*\n\s*\\\$this->setMessage\\(Text::_\\('JERROR_AN_ERROR_HAS_OCCURRED'\\), 'error'\\);/", $method[0]);
         $this->assertStringContainsString('Text::plural($ntext, \count($cids_exist))', $method[0]);
     }
+
+    /**
+     * A click on the name of a plugin did nothing on a site without the guided tours of Joomla, whose module loads the script of the dialogs.
+     */
+    public function testTheListLoadsTheScriptOfItsDialogs(): void
+    {
+        $code = Files::read('src/admin/tmpl/plugins/default.php');
+
+        $this->assertStringContainsString('data-joomla-dialog', $code);
+        $this->assertStringContainsString("->useScript('joomla.dialog-autocreate')", $code);
+    }
 }

@@ -21,8 +21,10 @@ use Kunena\Forum\Libraries\Version\KunenaVersion;
 
 /** @var WebAssetManager $wa */
 $wa = $this->document->getWebAssetManager();
+// The names open the settings in a dialog: its script came only with the module of the guided tours of Joomla.
 $wa->useScript('table.columns')
-    ->useScript('multiselect');
+    ->useScript('multiselect')
+    ->useScript('joomla.dialog-autocreate');
 $app           = Factory::getApplication();
 $user          = $this->getCurrentUser();
 $userId        = $user->id;

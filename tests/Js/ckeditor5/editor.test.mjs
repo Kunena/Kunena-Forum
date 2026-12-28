@@ -563,3 +563,26 @@ test('the emoticons, the map and the video: the editor gets the focus when the d
 		assert.equal(page.editor.cursor, inserted.length, `${name}: the cursor is after the inserted text`);
 	}
 });
+
+test('an image of the text itself can be moved, a pasted one of another page is taken out', async () => {
+	const page = await start();
+	const { editor } = page;
+	const image = { is: () => true };
+	const removed = [];
+	const alerts = [];
+
+	editor.id = 'e1';
+	editor.editing.view.createRangeIn = () => ({ getItems: () => [image] });
+	editor.editing.view.change = (callback) => callback({ remove: (item) => removed.push(item) });
+	globalThis.window.alert = (message) => alerts.push(message);
+
+	// The first listener of the pasted content is the one of the images.
+	const [paste] = editor.plugins.get('ClipboardPipeline').listeners.inputTransformation;
+	const data = (sourceEditorId) => ({ sourceEditorId, content: {}, dataTransfer: { getData: () => '<p><img src="a.png"></p>' } });
+
+	paste({}, data('e1'));
+	assert.deepEqual([removed.length, alerts.length], [0, 0]);
+	paste({}, data(null));
+	paste({}, data('e2'));
+	assert.deepEqual([removed.length, alerts.length], [2, 2]);
+});

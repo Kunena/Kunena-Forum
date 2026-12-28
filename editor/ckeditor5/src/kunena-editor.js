@@ -310,6 +310,11 @@ class KunenaBlockImagePaste extends Plugin {
 		const clipboard = this.editor.plugins.get('ClipboardPipeline');
 
 		clipboard.on('inputTransformation', (event, data) => {
+			// An image of this text which is moved (dragged, or cut and pasted) is no new one: it was deleted.
+			if (data.sourceEditorId && data.sourceEditorId === this.editor.id) {
+				return;
+			}
+
 			const html = data.dataTransfer.getData('text/html');
 
 			if (html && /<img[\s>]/i.test(html)) {

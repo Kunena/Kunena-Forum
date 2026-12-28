@@ -42,4 +42,24 @@ class PollsWithoutEndOfUpgradedForumTest extends IntegrationTestCase implements 
             array_column($this->fetchAll('SELECT polltimetolive FROM #__kunena_polls ORDER BY id'), 'polltimetolive')
         );
     }
+
+    /**
+     * The title of a poll had 100 characters before Kunena 5.0.13, the forum lets a member type 150.
+     */
+    public function testTheTitleOfAPollGetsItsLength(): void
+    {
+        $this->getDBDriver()->setQuery('ALTER TABLE `#__kunena_polls` MODIFY `title` varchar(100) NOT NULL')->execute();
+
+        try {
+            foreach (simplexml_load_string(Files::read('src/admin/install/kunena.install.upgrade.xml'))->xpath('//query') as $query) {
+                if (str_starts_with(trim((string) $query), 'ALTER TABLE `#__kunena_polls` MODIFY')) {
+                    $this->getDBDriver()->setQuery((string) $query)->execute();
+                }
+            }
+
+            $this->assertSame('varchar(150)', $this->fetchAll("SHOW COLUMNS FROM #__kunena_polls LIKE 'title'")[0]['Type']);
+        } finally {
+            $this->getDBDriver()->setQuery('ALTER TABLE `#__kunena_polls` MODIFY `title` varchar(150) NOT NULL')->execute();
+        }
+    }
 }

@@ -900,6 +900,9 @@
             <!-- The reason of a locked topic: on a forum which began with 5.x the new column took the old character set of the table, an emoji
                  in the reason was an error and the topic was not locked -->
             <query mode="silenterror">ALTER TABLE `#__kunena_topics` MODIFY `lock_reason` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL default ''</query>
+            <!-- The title of a poll had 100 characters before 5.0.13, and the step of that version is gone: on a forum which went from an older one
+                 straight to 6 or later a longer title was an error, and the topic was posted without its poll -->
+            <query mode="silenterror">ALTER TABLE `#__kunena_polls` MODIFY `title` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL</query>
             <!-- The links of a moved topic, which follow its state: every deletion of a topic read the whole table for them -->
             <query mode="silenterror">ALTER TABLE `#__kunena_topics` ADD INDEX `moved_id` (`moved_id`)</query>
             <!-- The posts in Smart Search: the address is the key of an entry, and it was the one of the page with the post (.../12-topic#345)

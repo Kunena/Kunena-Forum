@@ -19,6 +19,7 @@ namespace Kunena\Forum\Libraries\Forum;
 
 use Exception;
 use Joomla\CMS\Factory;
+use Joomla\Database\DatabaseInterface;
 use Joomla\Database\Exception\ExecutionFailureException;
 use Joomla\Database\QueryInterface;
 use Kunena\Forum\Libraries\Error\KunenaError;
@@ -27,6 +28,7 @@ use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Forum\Topic\Rate\KunenaRateHelper;
 use Kunena\Forum\Libraries\Forum\Topic\User\KunenaTopicUserHelper;
+use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Throwable;
 
@@ -2312,7 +2314,7 @@ abstract class KunenaDiagnostics
         $query->select('*')
             ->from($db->quoteName('#__kunena_categories', 'a'))
             ->leftJoin($db->quoteName('#__kunena_aliases', 'c') . ' ON a.alias=c.alias')
-            ->where("c.type!='catid' OR c.item!=a.id");
+            ->where(self::wrongAlias($db));
         $db->setQuery((string) $query);
 
         $list = (array) $db->loadObjectList();
@@ -2392,6 +2394,23 @@ abstract class KunenaDiagnostics
     }
 
     /**
+     * The categories whose address opens something else: the alias belongs to another item, or it is the name of a page or a layout of the
+     * forum. A page which came with a later version (the inbox, the attachments) has the name which a category got before.
+     *
+     * @param   DatabaseInterface  $db  The database.
+     *
+     * @return  string
+     *
+     * @since   Kunena 8.0
+     */
+    private static function wrongAlias(DatabaseInterface $db): string
+    {
+        $names = array_map($db->quote(...), array_keys(KunenaRoute::$views + KunenaRoute::$layouts));
+
+        return "c.type!='catid' OR c.item!=a.id OR LOWER(a.alias) IN (" . implode(',', $names) . ')';
+    }
+
+    /**
      * @return  QueryInterface
      *
      * @since   Kunena 6.0
@@ -2401,7 +2420,7 @@ abstract class KunenaDiagnostics
         // Query to find categories with wrong alias
         $db    = Factory::getContainer()->get('DatabaseDriver');
         $query = $db->createQuery();
-        $query->from("#__kunena_categories AS a")->innerJoin("#__kunena_aliases AS c ON a.alias=c.alias")->where("c.type!='catid' OR c.item!=a.id");
+        $query->from("#__kunena_categories AS a")->leftJoin("#__kunena_aliases AS c ON a.alias=c.alias")->where(self::wrongAlias($db));
 
         return $query;
     }

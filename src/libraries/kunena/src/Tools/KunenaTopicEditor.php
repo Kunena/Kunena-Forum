@@ -240,7 +240,9 @@ class KunenaTopicEditor
 
             $result[$ok ? 'saved' : 'failed']++;
 
-            if ($ok && $mesid === (int) $topic->first_post_id) {
+            // Only a subject which was changed here: a moderator can give the topic another title than its first message, and a corrected
+            // text put the old one back.
+            if ($ok && $mesid === (int) $topic->first_post_id && $change['subject'] !== self::subject((string) $saved[$mesid]['subject'])) {
                 $topic->subject = $change['subject'];
             }
         }

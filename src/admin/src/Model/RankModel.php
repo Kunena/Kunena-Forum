@@ -30,6 +30,8 @@ use RuntimeException;
  */
 class RankModel extends AdminModel
 {
+    use RefusedFormTrait;
+
     /**
      * The component of the model. Joomla reads it from the namespace of the class (what follows "\Component\"), which the namespace
      * of Kunena has not: it made "com_m" of it.
@@ -101,7 +103,7 @@ class RankModel extends AdminModel
             $rankList[] = HTMLHelper::_('select.option', $path, $file);
         }
 
-        return HTMLHelper::_('select.genericlist', $rankList, 'rankImage', 'class="inputbox form-select"', 'value', 'text', isset($selected->rankImage) ? $rankImages[$selected->rankImage] : '');
+        return HTMLHelper::_('select.genericlist', $rankList, 'rankImage', 'class="inputbox form-select"', 'value', 'text', $rankImages[$selected->rankImage ?? ''] ?? '');
     }
 
     /**
@@ -115,6 +117,11 @@ class RankModel extends AdminModel
         $db = $this->getDatabase();
 
         $id = $this->getState($this->getName() . '.id');
+
+        // As typed, after a save which was refused.
+        if ($refused = $this->getRefused('com_kunena.edit.rank.data', (int) $id)) {
+            return $refused;
+        }
 
         if ($id) {
             $query = $db->createQuery();

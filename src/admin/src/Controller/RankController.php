@@ -15,6 +15,7 @@ namespace Kunena\Forum\Administrator\Controller;
 
 \defined('_JEXEC') or die();
 
+use Exception;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Controller\AdminController;
@@ -101,11 +102,20 @@ class RankController extends AdminController
         $rankid      = $this->app->getInput()->getInt('rankid', 0);
         $rankGroup   = $this->app->getInput()->getInt('rankGroup', 0);
 
+        $imageValid = $rankImage === basename((string) $this->app->getInput()->getString('rankImage'));
+        $values     = [
+            'id'          => $rankid,
+            'rankTitle'   => $rankTitle,
+            'rankImage'   => $imageValid ? $rankImage : '',
+            'rankSpecial' => $rankSpecial,
+            'rankMin'     => $rankMin,
+            'rankGroup'   => $rankGroup,
+        ];
+
         // The form asks for the title with a rule of the browser, which a space passes: a rank without a title was saved, and the list of
         // the ranks had no link to repair it.
         if ($rankTitle === '') {
-            $this->app->enqueueMessage(Text::sprintf('JLIB_FORM_VALIDATE_FIELD_REQUIRED', Text::_('COM_KUNENA_RANKS_LABEL_TITLE')), 'error');
-            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+            $this->refuse(Text::sprintf('JLIB_FORM_VALIDATE_FIELD_REQUIRED', Text::_('COM_KUNENA_RANKS_LABEL_TITLE')), $values);
 
             return;
         }
@@ -115,12 +125,11 @@ class RankController extends AdminController
         foreach (
             [
                 'COM_KUNENA_RANKSMIN'   => ctype_digit($rankMin) && \strlen($rankMin) < 9 && (int) $rankMin <= 16777215,
-                'COM_KUNENA_RANKSIMAGE' => $rankImage === basename((string) $this->app->getInput()->getString('rankImage')),
+                'COM_KUNENA_RANKSIMAGE' => $imageValid,
             ] as $label => $valid
         ) {
             if (!$valid) {
-                $this->app->enqueueMessage(Text::sprintf('JLIB_FORM_VALIDATE_FIELD_INVALID', Text::_($label)), 'error');
-                $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+                $this->refuse(Text::sprintf('JLIB_FORM_VALIDATE_FIELD_INVALID', Text::_($label)), $values);
 
                 return;
             }
@@ -162,9 +171,7 @@ class RankController extends AdminController
                 $db->execute();
                 $rankid = (int) $db->insertid();
             } catch (RuntimeException $e) {
-                $this->app->enqueueMessage($e->getMessage(), 'error');
-
-                $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+                $this->refuse($e->getMessage(), $values);
 
                 return;
             }
@@ -182,9 +189,7 @@ class RankController extends AdminController
             try {
                 $db->execute();
             } catch (RuntimeException $e) {
-                $this->app->enqueueMessage($e->getMessage(), 'error');
-
-                $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+                $this->refuse($e->getMessage(), $values);
 
                 return;
             }
@@ -203,5 +208,24 @@ class RankController extends AdminController
 
         $this->app->enqueueMessage(Text::_('COM_KUNENA_RANK_SAVED'), 'success');
         $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+    }
+
+    /**
+     * Opens the form again with the values as typed: it went to the list, and everything had to be typed again.
+     *
+     * @param   string  $message  The reason.
+     * @param   array   $values   The values of the form, with the id of the item (0: a new one).
+     *
+     * @return  void
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    private function refuse(string $message, array $values): void
+    {
+        $this->app->enqueueMessage($message, 'error');
+        $this->app->setUserState('com_kunena.edit.rank.data', $values);
+        $layout = $values['id'] ? 'edit&id=' . (int) $values['id'] : 'add';
+        $this->setRedirect(KunenaRoute::_('administrator/index.php?option=com_kunena&view=rank&layout=' . $layout, false));
     }
 }

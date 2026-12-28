@@ -102,7 +102,7 @@ $wa->useScript('multiselect');
                             </td>
                             <td>
                                 <input id="krank-min" class="form-control" type="text" name="rankMin"
-                                           value="<?php echo isset($this->rankSelected) ? $this->rankSelected->rankMin : '1' ?>"/>
+                                           value="<?php echo $this->escape((string) ($this->rankSelected->rankMin ?? '1')) ?>"/>
                             </td>
                         </tr>
                         <tr>
@@ -110,7 +110,7 @@ $wa->useScript('multiselect');
                                 <label for="krank-group"><?php echo Text::_('COM_KUNENA_RANKS_USERGROUP'); ?></label>
                             </td>
                             <td>
-                                <?php $rankGroup = isset($this->rankSelected->rankId) ? KunenaRankGroups::getGroup((int) $this->rankSelected->rankId) : 0; ?>
+                                <?php $rankGroup = isset($this->rankSelected->rankGroup) ? (int) $this->rankSelected->rankGroup : (isset($this->rankSelected->rankId) ? KunenaRankGroups::getGroup((int) $this->rankSelected->rankId) : 0); ?>
                                 <select id="krank-group" class="form-select" name="rankGroup">
                                     <option value="0"><?php echo Text::_('COM_KUNENA_RANKS_USERGROUP_NONE'); ?></option>
                                     <?php foreach (UserGroupsHelper::getInstance()->getAll() as $group) : ?>

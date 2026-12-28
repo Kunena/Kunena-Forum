@@ -137,10 +137,10 @@ class SmiliesController extends FormController
         $smileyLocation    = basename((string) $this->input->getString('smiley_url'));
         $smileyEmoticonBar = $this->input->getInt('smileyEmoticonBar', 0);
         $smileyId          = $this->input->getInt('smileyId', 0);
+        $values            = ['id' => $smileyId, 'code' => $smileyCode, 'location' => $smileyLocation, 'emoticonbar' => $smileyEmoticonBar];
 
         if (empty($smileyCode)) {
-            $this->app->enqueueMessage(Text::_('COM_KUNENA_SMILEY_SMILEY_CODE_CANNOT_BE_EMPTY'), 'error');
-            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+            $this->refuse(Text::_('COM_KUNENA_SMILEY_SMILEY_CODE_CANNOT_BE_EMPTY'), $values);
 
             return;
         }
@@ -148,8 +148,7 @@ class SmiliesController extends FormController
         // The columns have 12 (code) and 50 (file) characters: a longer value was the error of the database (Joomla runs it in
         // strict mode), shown as it came, and the smiley was not saved.
         if (mb_strlen($smileyCode) > 12 || mb_strlen($smileyLocation) > 50) {
-            $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_SMILEY_TOO_LONG', 12, 50), 'error');
-            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+            $this->refuse(Text::sprintf('COM_KUNENA_SMILEY_TOO_LONG', 12, 50), $values);
 
             return;
         }
@@ -188,9 +187,7 @@ class SmiliesController extends FormController
                 $db->setQuery($query);
                 $db->execute();
             } catch (RuntimeException $e) {
-                $this->app->enqueueMessage($e->getMessage(), 'error');
-
-                $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+                $this->refuse($e->getMessage(), $values);
 
                 return;
             }
@@ -207,9 +204,7 @@ class SmiliesController extends FormController
             try {
                 $db->execute();
             } catch (RuntimeException $e) {
-                $this->app->enqueueMessage($e->getMessage(), 'error');
-
-                $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+                $this->refuse($e->getMessage(), $values);
 
                 return;
             }
@@ -217,6 +212,25 @@ class SmiliesController extends FormController
 
         $this->app->enqueueMessage(Text::_('COM_KUNENA_SMILEY_SAVED'), 'success');
         $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+    }
+
+    /**
+     * Opens the form again with the values as typed: it went to the list, and everything had to be typed again.
+     *
+     * @param   string  $message  The reason.
+     * @param   array   $values   The values of the form, with the id of the item (0: a new one).
+     *
+     * @return  void
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    private function refuse(string $message, array $values): void
+    {
+        $this->app->enqueueMessage($message, 'error');
+        $this->app->setUserState('com_kunena.edit.smiley.data', $values);
+        $layout = $values['id'] ? 'edit&id=' . (int) $values['id'] : 'add';
+        $this->setRedirect(KunenaRoute::_('administrator/index.php?option=com_kunena&view=smiley&layout=' . $layout, false));
     }
 
     /**

@@ -91,7 +91,7 @@ $wa->useScript('multiselect');
                             </td>
                             <td>
                                 <input id="ksmiley-bar" type="checkbox" name="smileyEmoticonBar" value="1"
-                                        <?php echo $this->state->get('item.id') && ($this->smileySelected->emoticonbar ?? 0) == 1 ? 'checked="checked"' : ''; ?> />
+                                        <?php echo ($this->smileySelected->emoticonbar ?? 0) == 1 ? 'checked="checked"' : ''; ?> />
                             </td>
                         </tr>
                     </table>

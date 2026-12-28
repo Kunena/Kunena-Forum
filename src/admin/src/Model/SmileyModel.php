@@ -30,6 +30,8 @@ use RuntimeException;
  */
 class SmileyModel extends AdminModel
 {
+    use RefusedFormTrait;
+
     /**
      * The component of the model. Joomla reads it from the namespace of the class (what follows "\Component\"), which the namespace
      * of Kunena has not: it made "com_m" of it.
@@ -115,6 +117,11 @@ class SmileyModel extends AdminModel
         $db = $this->getDatabase();
 
         $id = $this->getState($this->getName() . '.id');
+
+        // As typed, after a save which was refused.
+        if ($refused = $this->getRefused('com_kunena.edit.smiley.data', (int) $id)) {
+            return $refused;
+        }
 
         if ($id) {
             $query = $db->createQuery();

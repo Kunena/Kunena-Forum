@@ -567,7 +567,7 @@ class HtmlView extends BaseHtmlView
                 return KunenaBBCodeCheck::findOnSite();
 
             case 'optimizeimages':
-                return KunenaImageOptimizer::findOnSite() + ['webp' => KunenaImageOptimizer::canWebp()];
+                return KunenaImageOptimizer::findOnSite((array) Factory::getApplication()->getUserState('com_kunena.tools.optimizeimages.tried', [])) + ['webp' => KunenaImageOptimizer::canWebp()];
 
             case 'accessoverview':
                 return ['categories' => KunenaAccessOverview::listOnSite()];

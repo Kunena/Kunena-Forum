@@ -216,6 +216,10 @@ trait ToolsFilesTrait
 
         $result = KunenaImageOptimizer::optimizeOnSite($ids, (bool) $this->input->post->getInt('webp', 0));
 
+        // The images which stay as they are come last from now on, without their tick.
+        $tried = (array) $this->app->getUserState('com_kunena.tools.optimizeimages.tried', []);
+        $this->app->setUserState('com_kunena.tools.optimizeimages.tried', array_values(array_unique(array_merge($tried, $result['tried']))));
+
         $this->app->enqueueMessage(
             Text::plural('COM_KUNENA_TOOLS_IMAGES_N_DONE', $result['done'], HTMLHelper::_('number.bytes', $result['saved'])),
             $result['done'] ? 'success' : 'info'

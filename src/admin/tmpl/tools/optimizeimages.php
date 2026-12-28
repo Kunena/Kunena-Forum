@@ -70,7 +70,7 @@ $size  = static fn ($value) => HTMLHelper::_('number.bytes', (int) $value);
                             $id = (int) $item['id']; ?>
                             <tr>
                                 <td class="text-center">
-                                    <input type="checkbox" class="form-check-input kd-image" name="ids[]" value="<?php echo $id ?>" id="kd-image-<?php echo $id ?>" checked>
+                                    <input type="checkbox" class="form-check-input kd-image" name="ids[]" value="<?php echo $id ?>" id="kd-image-<?php echo $id ?>"<?php echo $item['tried'] ? '' : ' checked' ?>>
                                 </td>
                                 <th scope="row">
                                     <label for="kd-image-<?php echo $id ?>"><?php echo $this->escape($item['filename_real'] ?: $item['filename']) ?></label>

@@ -152,13 +152,15 @@ class KunenaImageOptimizer
     }
 
     /**
-     * The images of this site which can be optimized, the heaviest first.
+     * The images of this site which can be optimized, the heaviest first; those which were tried before come last.
+     *
+     * @param   int[]  $tried  The images which an earlier run left as they are ("tried" of optimizeOnSite()).
      *
      * @return  array{maxWidth: int, maxHeight: int, items: array}
      *
      * @since   Kunena 8.0
      */
-    public static function findOnSite(): array
+    public static function findOnSite(array $tried = []): array
     {
         $config    = KunenaConfig::getInstance();
         // 0 is no limit, as in the upload: it was 100 here, and every image of the forum was overwritten by one of 100 pixels.
@@ -180,9 +182,12 @@ class KunenaImageOptimizer
             [$newW, $newH]    = self::fit((int) $width, (int) $height, $maxWidth, $maxHeight);
 
             if ($newW < $width || $size >= self::HEAVY) {
-                $items[] = $row + ['width' => (int) $width, 'height' => (int) $height, 'bytes' => $size, 'newWidth' => $newW, 'newHeight' => $newH];
+                $items[] = $row + ['width' => (int) $width, 'height' => (int) $height, 'bytes' => $size, 'newWidth' => $newW, 'newHeight' => $newH, 'tried' => \in_array((int) $row['id'], $tried, true)];
             }
         }
+
+        // Twenty heavy images which do not get smaller were the first ones of every run, and the images behind them were never reached.
+        usort($items, static fn (array $a, array $b): int => $a['tried'] <=> $b['tried']);
 
         return ['maxWidth' => $maxWidth, 'maxHeight' => $maxHeight, 'items' => $items];
     }
@@ -193,7 +198,7 @@ class KunenaImageOptimizer
      * @param   int[]  $ids   The attachments.
      * @param   bool   $webp  Save them as WebP.
      *
-     * @return  array{done: int, kept: int, failed: int, saved: int}
+     * @return  array{done: int, kept: int, failed: int, saved: int, tried: int[]}  tried: the images which stay as they are.
      *
      * @since   Kunena 8.0
      */
@@ -201,7 +206,7 @@ class KunenaImageOptimizer
     {
         $found  = self::findOnSite();
         $byId   = array_column($found['items'], null, 'id');
-        $result = ['done' => 0, 'kept' => 0, 'failed' => 0, 'saved' => 0];
+        $result = ['done' => 0, 'kept' => 0, 'failed' => 0, 'saved' => 0, 'tried' => []];
         $webp   = $webp && self::canWebp();
         $db     = Factory::getContainer()->get('DatabaseDriver');
 
@@ -210,6 +215,7 @@ class KunenaImageOptimizer
 
             if ($row === null) {
                 $result['failed']++;
+                $result['tried'][] = $id;
 
                 continue;
             }
@@ -220,6 +226,7 @@ class KunenaImageOptimizer
             // More pixels than fit in the memory of PHP: a fatal error, which no catch stops, and the other images were not optimized.
             if (!KunenaImage::canDecode((int) $row['width'], (int) $row['height'], $path)) {
                 $result['failed']++;
+                $result['tried'][] = $id;
 
                 continue;
             }
@@ -254,6 +261,7 @@ class KunenaImageOptimizer
             if (!$saved || !is_file($temp)) {
                 @unlink($temp);
                 $result['failed']++;
+                $result['tried'][] = $id;
 
                 continue;
             }
@@ -264,6 +272,7 @@ class KunenaImageOptimizer
             if ($newSize >= $row['bytes']) {
                 @unlink($temp);
                 $result['kept']++;
+                $result['tried'][] = $id;
 
                 continue;
             }
@@ -278,6 +287,7 @@ class KunenaImageOptimizer
                 @unlink($temp);
                 @unlink($target . '.new');
                 $result['failed']++;
+                $result['tried'][] = $id;
 
                 continue;
             }
@@ -310,6 +320,7 @@ class KunenaImageOptimizer
                 }
 
                 $result['failed']++;
+                $result['tried'][] = $id;
 
                 continue;
             }

@@ -312,4 +312,33 @@ class KunenaImageOptimizerNameTest extends IntegrationTestCase implements DBTest
             $this->assertSame('holiday.png', $this->fetchAll('SELECT filename FROM #__kunena_attachments WHERE id = 1')[0]['filename']);
         }
     }
+    /**
+     * An image which does not get smaller was the first one of every run: twenty of them, and the images behind them were never reached.
+     */
+    public function testAnImageWhichStaysAsItIsComesLastTheNextTime(): void
+    {
+        (new ReflectionProperty(KunenaConfig::class, 'config'))->setValue(KunenaConfig::getInstance(), ['imageWidth' => 0, 'imageHeight' => 0]);
+        $files = [];
+
+        foreach ([5 => 700, 6 => 600] as $id => $width) {
+            $path  = JPATH_ROOT . '/' . $this->folder . '/heavy' . $id . '.png';
+            $image = imagecreatetruecolor($width, 400);
+
+            for ($x = 0; $x < $width; $x++) {
+                for ($y = 0; $y < 400; $y++) {
+                    imagesetpixel($image, $x, $y, mt_rand(0, 0xffffff));
+                }
+            }
+
+            imagepng($image, $path, 9);
+            $files[] = ['id' => $id, 'mesid' => 20, 'userid' => 42, 'folder' => $this->folder, 'filetype' => 'image/png', 'filename' => "heavy$id.png", 'filename_real' => "heavy$id.png", 'size' => (int) filesize($path), 'hash' => ''];
+        }
+
+        $this->insertRows('#__kunena_attachments', $files);
+        $this->assertSame([5, 6], array_map('intval', array_column(KunenaImageOptimizer::findOnSite()['items'], 'id')));
+
+        $result = KunenaImageOptimizer::optimizeOnSite([5], false);
+        $this->assertSame(1, $result['kept']);
+        $this->assertSame([6, 5], array_map('intval', array_column(KunenaImageOptimizer::findOnSite($result['tried'] ?? [])['items'], 'id')));
+    }
 }

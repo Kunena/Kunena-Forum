@@ -304,4 +304,16 @@ class KunenaConfigTest extends UnitTestCase
 
         unserialize($serialized);
     }
+
+    /**
+     * "RSS Limit": "Use 0 or leave empty for no limit". The emptied field was the default, 100.
+     */
+    public function testAnEmptiedLimitOfTheFeedsIsNoLimit(): void
+    {
+        $this->seedParams(['rssLimit' => '']);
+        $this->assertSame(0, (int) self::invoke(KunenaConfig::class, 'buildConfig', Files::path('src/admin/config.xml'))['rssLimit']);
+
+        $this->seedParams([]);
+        $this->assertSame(100, (int) self::invoke(KunenaConfig::class, 'buildConfig', Files::path('src/admin/config.xml'))['rssLimit']);
+    }
 }

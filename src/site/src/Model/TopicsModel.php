@@ -97,7 +97,7 @@ class TopicsModel extends KunenaModel
         $this->topics = [];
 
         $start = $this->getState('list.start');
-        $limit = $this->getState('list.limit');
+        $limit = $this->listLimit();
 
         // Time will be calculated inside KunenaForumMessageHelper::getLatestMessages() else if we are displaying RSS it should follow setting rssTimeLimit
         if (Factory::getApplication()->getDocument()->getType() != 'feed') {
@@ -259,7 +259,7 @@ class TopicsModel extends KunenaModel
     protected function getUserTopics()
     {
         $limitstart = $this->getState('list.start');
-        $limit      = $this->getState('list.limit');
+        $limit      = $this->listLimit();
 
         $latestCategory   = $this->getState('list.categories');
         $latestCategoryIn = $this->getState('list.categories.in');
@@ -320,7 +320,7 @@ class TopicsModel extends KunenaModel
     protected function getRecentTopics()
     {
         $limitstart = $this->getState('list.start');
-        $limit      = $this->getState('list.limit');
+        $limit      = $this->listLimit();
         $time       = $this->getState('list.time');
 
         if (Factory::getApplication()->getDocument()->getType() != 'feed') {

@@ -272,7 +272,7 @@ class CategoryModel extends CategoriesModel
         if ($this->topics === false) {
             $catid      = $this->getState('item.id');
             $limitstart = $this->getState('list.start');
-            $limit      = $this->getState('list.limit');
+            $limit      = $this->listLimit();
             $format     = $this->getState('format');
 
             $topicOrdering = $this->getCategory()->topicOrdering;

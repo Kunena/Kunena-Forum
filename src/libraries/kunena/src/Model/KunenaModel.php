@@ -298,6 +298,21 @@ class KunenaModel extends BaseDatabaseModel
     }
 
     /**
+     * The number of rows of the list. "RSS Limit" 0 or empty is no limit: a feed gets the most which the option allows, not a page of the list, and not all the
+     * topics of a large forum, which each request would read.
+     *
+     * @return  integer
+     *
+     * @since   Kunena 8.0
+     */
+    protected function listLimit(): int
+    {
+        $limit = (int) $this->getState('list.limit');
+
+        return $limit < 1 && $this->getState('format') === 'feed' ? 999 : $limit;
+    }
+
+    /**
      * @param   array|Registry  $params    params
      * @param   bool            $embedded  embedded
      *

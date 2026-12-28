@@ -72,4 +72,41 @@ class TopicsModelFeedCategoriesTest extends ControllerTestCase
 
         $this->assertEqualsCanonicalizing($expected, array_map('intval', array_keys($found[1])));
     }
+
+    /**
+     * "RSS Limit" 0 is no limit: the feed had as many topics as a page of the list.
+     */
+    public function testAFeedWithoutALimitHasAllTopics(): void
+    {
+        $this->setting(['rssIncludedCategories' => [0], 'rssExcludedCategories' => [0], 'rssTimeLimit' => '1 year', 'rssLimit' => 0, 'threadsPerPage' => 1]);
+
+        foreach ([1, 2, 3] as $id) {
+            $this->insertRow('#__kunena_topics', ['id' => $id, 'category_id' => self::CATEGORY, 'subject' => 'T', 'posts' => 1, 'hold' => 0, 'first_post_id' => $id, 'first_post_time' => time() - 60, 'last_post_id' => $id, 'last_post_time' => time() - 60, 'language' => '*']);
+        }
+
+        $document = $this->createStub(Document::class);
+        $document->method('getType')->willReturn('feed');
+        $this->runTask('post', 0, [], 'wrong', 'site');
+        $app = Factory::getApplication();
+        $app->method('getDocument')->willReturn($document);
+        $app->method('getMenu')->willReturn($this->createStub(AbstractMenu::class));
+
+        $model = new TopicsModel(['ignore_request' => false]);
+        $model->initialize(['format' => 'feed', 'catid' => self::CATEGORY]);
+
+        $this->assertCount(3, $model->getTopics());
+
+        // Not every topic of a large forum: as many as the option allows, else each request of the feed could use all the memory.
+        $rows = [];
+
+        for ($id = 4; $id <= 1100; $id++) {
+            $rows[] = "($id, " . self::CATEGORY . ", 'T', 1, 0, $id, " . (time() - 60) . ", $id, " . (time() - 60) . ", '*')";
+        }
+
+        $this->getDBDriver()->setQuery('INSERT INTO #__kunena_topics (id, category_id, subject, posts, hold, first_post_id, first_post_time, last_post_id, last_post_time, language) VALUES ' . implode(',', $rows))->execute();
+        $model = new TopicsModel(['ignore_request' => false]);
+        $model->initialize(['format' => 'feed', 'catid' => self::CATEGORY]);
+
+        $this->assertCount(999, $model->getTopics());
+    }
 }

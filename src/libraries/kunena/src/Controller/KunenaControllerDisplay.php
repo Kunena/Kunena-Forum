@@ -379,7 +379,8 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
     protected function setRobots(): void
     {
         $item   = $this->app->getMenu()->getActive();
-        $robots = $item ? (string) $item->getParams()->get('robots', '') : '';
+        // Without a menu item of the forum the active one is the home page of the site, whose choice is not for the forum.
+        $robots = $item && $item->component === 'com_kunena' ? (string) $item->getParams()->get('robots', '') : '';
 
         $this->setMetaData('robots', $robots ?: ((string) $this->app->get('robots') ?: 'index, follow'));
     }

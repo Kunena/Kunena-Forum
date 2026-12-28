@@ -73,6 +73,7 @@ class SiteRobotsTest extends UnitTestCase
 
         foreach ([['', '', 'index, follow'], ['noindex, nofollow', '', 'noindex, nofollow'], ['', 'noindex, follow', 'noindex, follow'], ['noindex, nofollow', 'index, follow', 'index, follow']] as [$site, $menu, $expected]) {
             $item = $this->createStub(MenuItem::class);
+            $item->component = 'com_kunena';
             $item->method('getParams')->willReturn(new Registry(['robots' => $menu]));
             $items = $this->createStub(AbstractMenu::class);
             $items->method('getActive')->willReturn($item);
@@ -84,6 +85,19 @@ class SiteRobotsTest extends UnitTestCase
             (new \ReflectionMethod($class, 'setRobots'))->invoke($page);
 
             $this->assertSame($expected, $document->getMetaData('robots'));
+
+            // The home page of the site is the active item of a forum without a menu item: its choice is not for the forum.
+            $item->component = 'com_content';
+            (new \ReflectionMethod($class, 'setRobots'))->invoke($page);
+            $this->assertSame($site ?: 'index, follow', $document->getMetaData('robots'));
         }
+    }
+
+    /**
+     * The topics follow the menu item as the categories and the lists do: with "noindex" on the menu item of the forum they had "index, follow".
+     */
+    public function testATopicHasTheRobotsOfTheMenuItem(): void
+    {
+        $this->assertStringContainsString('$this->setRobots();', Files::read('src/site/src/Controller/Topic/Item/TopicItemDisplay.php'));
     }
 }

@@ -844,17 +844,8 @@ class TopicItemDisplay extends KunenaControllerDisplay
         $doc         = $this->app->getDocument();
         $this->setSocialMetaData($this->getSocialMetaData());
 
-        $robots = $this->app->get('robots');
-
-        if ($robots == 'noindex, follow') {
-            $this->setMetaData('robots', 'noindex, follow');
-        } elseif ($robots == 'index, nofollow') {
-            $this->setMetaData('robots', 'index, nofollow');
-        } elseif ($robots == 'noindex, nofollow') {
-            $this->setMetaData('robots', 'noindex, nofollow');
-        } else {
-            $this->setMetaData('robots', 'index, follow');
-        }
+        // Those of the menu item too: the topics of a forum whose menu item says "noindex" had "index, follow".
+        $this->setRobots();
 
         $page       = (int) $this->pagination->pagesCurrent;
         $total      = (int) $this->pagination->pagesTotal;

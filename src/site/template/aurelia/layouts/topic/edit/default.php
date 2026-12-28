@@ -631,7 +631,8 @@ if (!$this->message->name) {
         <!-- Placeholder for polls options if inserted in message -->
         <?php // The poll of a post which was refused, or of a draft: the dialog of the editor reads and writes these fields. ?>
         <?php $savedOptions = array_filter((array) ($this->savedFields['poll_options'] ?? []), 'is_string'); ?>
-        <?php if ($savedOptions) : ?>
+        <?php // A title without options: the poll was removed, and the edit was refused. Without these fields the next save kept the poll. ?>
+        <?php if ($savedOptions || ($this->unsentFields && $this->message->exists() && isset($this->savedFields['poll_title']))) : ?>
             <input type="hidden" name="poll_title" value="<?php echo $this->escape((string) ($this->savedFields['poll_title'] ?? '')); ?>" />
             <input type="hidden" name="poll_time_to_live" value="<?php echo $this->escape((string) (($this->savedFields['poll_time_to_live'] ?? '') ?: '')); ?>" />
             <?php foreach ($savedOptions as $key => $option) : ?>

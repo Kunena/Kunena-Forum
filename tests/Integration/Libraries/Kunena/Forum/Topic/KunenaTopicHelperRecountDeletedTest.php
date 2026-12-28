@@ -14,6 +14,7 @@ namespace Kunena\Tests\Integration\Libraries\Kunena\Forum\Topic;
 
 use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Factory;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\Monitor\DebugMonitor;
 use Joomla\DI\Container;
@@ -55,11 +56,11 @@ class KunenaTopicHelperRecountDeletedTest extends IntegrationTestCase implements
         // the database.
         $driver    = $this->getDBDriver();
         $container = new Container();
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(DatabaseInterface::class, static fn () => $driver);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
         $application = $this->createStub(CMSApplicationInterface::class);
-        $application->method('isClient')->willReturnCallback(static fn ($client) => $client === 'administrator');
-        $application->method('enqueueMessage')->willReturnCallback(static function ($message): void {
+        $application->method('isClient')->willReturnCallback(static fn ($client): bool => $client === 'administrator');
+        $application->method('enqueueMessage')->willReturnCallback(static function ($message): never {
             throw new RuntimeException($message);
         });
 
@@ -149,7 +150,7 @@ class KunenaTopicHelperRecountDeletedTest extends IntegrationTestCase implements
             $this->getDBDriver()->setMonitor(null);
         }
 
-        $grouped = array_filter($monitor->getLogs(), static fn ($query) => str_contains($query, 'GROUP BY'));
+        $grouped = array_filter($monitor->getLogs(), static fn ($query): bool => str_contains($query, 'GROUP BY'));
 
         $this->assertNotEmpty($grouped);
 
@@ -165,6 +166,6 @@ class KunenaTopicHelperRecountDeletedTest extends IntegrationTestCase implements
      */
     private function topic(int $id): array
     {
-        return array_map(static fn ($row) => array_map(intval(...), $row), $this->fetchAll('SELECT hold, first_post_id FROM #__kunena_topics WHERE id = ' . $id));
+        return array_map(static fn ($row): array => array_map(intval(...), $row), $this->fetchAll('SELECT hold, first_post_id FROM #__kunena_topics WHERE id = ' . $id));
     }
 }

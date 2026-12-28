@@ -18,6 +18,7 @@ use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Language;
 use Joomla\CMS\Plugin\PluginHelper;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Joomla\Event\Dispatcher;
@@ -31,6 +32,7 @@ use Kunena\Forum\Libraries\Tools\KunenaTopicManager;
 use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
+use PHPUnit\Framework\MockObject\Stub;
 use ReflectionClass;
 use ReflectionProperty;
 
@@ -81,13 +83,13 @@ class KunenaTopicSplitPollTest extends IntegrationTestCase implements DBTestInte
         $dispatcher = new Dispatcher();
         $this->dispatcher = $dispatcher;
         $container  = new Container();
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(DatabaseInterface::class, static fn () => $driver);
-        $container->share(DispatcherInterface::class, static fn () => $dispatcher);
-        $container->share(CacheControllerFactoryInterface::class, fn () => $this->createStub(CacheControllerFactoryInterface::class));
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
+        $container->share(DispatcherInterface::class, static fn (): Dispatcher => $dispatcher);
+        $container->share(CacheControllerFactoryInterface::class, fn (): Stub => $this->createStub(CacheControllerFactoryInterface::class));
         $application = $this->createStub(CMSApplicationInterface::class);
         $application->method('getDispatcher')->willReturn($dispatcher);
-        $application->method('isClient')->willReturnCallback(static fn ($client) => $client === 'cli');
+        $application->method('isClient')->willReturnCallback(static fn ($client): bool => $client === 'cli');
         $language = $this->createStub(Language::class);
         $language->method('transliterate')->willReturnArgument(0);
         $config = (new ReflectionClass(KunenaConfig::class))->newInstanceWithoutConstructor();
@@ -182,7 +184,7 @@ class KunenaTopicSplitPollTest extends IntegrationTestCase implements DBTestInte
         $new = KunenaTopicHelper::get(self::TARGET)->move(KunenaCategoryHelper::get(self::OTHER_CATEGORY), [1]);
 
         $this->assertNotSame(self::TARGET, (int) $new->id);
-        $this->assertSame([['threadid' => (int) $new->id]], array_map(static fn ($row) => ['threadid' => (int) $row['threadid']], $this->fetchAll('SELECT threadid FROM #__kunena_polls')));
+        $this->assertSame([['threadid' => (int) $new->id]], array_map(static fn ($row): array => ['threadid' => (int) $row['threadid']], $this->fetchAll('SELECT threadid FROM #__kunena_polls')));
         $this->assertSame(
             [self::TARGET => 0, (int) $new->id => 4],
             array_map(intval(...), array_column($this->fetchAll('SELECT id, poll_id FROM #__kunena_topics WHERE id IN (' . self::TARGET . ', ' . (int) $new->id . ')'), 'poll_id', 'id'))
@@ -349,7 +351,7 @@ class KunenaTopicSplitPollTest extends IntegrationTestCase implements DBTestInte
             $db->setQuery('DROP TABLE IF EXISTS #__contentitem_tag_map')->execute();
         }
 
-        $this->assertSame([[9, 7], [9, 8]], array_map(static fn ($row) => array_map(intval(...), array_values($row)), $map));
+        $this->assertSame([[9, 7], [9, 8]], array_map(static fn ($row): array => array_map(intval(...), array_values($row)), $map));
     }
 
     /**

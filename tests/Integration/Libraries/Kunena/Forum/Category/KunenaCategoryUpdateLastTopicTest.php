@@ -17,6 +17,7 @@ use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Language;
 use Joomla\CMS\Plugin\PluginHelper;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Joomla\Event\Dispatcher;
@@ -29,6 +30,7 @@ use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
+use PHPUnit\Framework\MockObject\Stub;
 use ReflectionClass;
 use ReflectionProperty;
 
@@ -64,13 +66,13 @@ class KunenaCategoryUpdateLastTopicTest extends IntegrationTestCase implements D
         $driver     = $this->getDBDriver();
         $dispatcher = new Dispatcher();
         $container  = new Container();
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(DatabaseInterface::class, static fn () => $driver);
-        $container->share(DispatcherInterface::class, static fn () => $dispatcher);
-        $container->share(CacheControllerFactoryInterface::class, fn () => $this->createStub(CacheControllerFactoryInterface::class));
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
+        $container->share(DispatcherInterface::class, static fn (): Dispatcher => $dispatcher);
+        $container->share(CacheControllerFactoryInterface::class, fn (): Stub => $this->createStub(CacheControllerFactoryInterface::class));
         $application = $this->createStub(CMSApplicationInterface::class);
         $application->method('getDispatcher')->willReturn($dispatcher);
-        $application->method('isClient')->willReturnCallback(static fn ($client) => $client === 'cli');
+        $application->method('isClient')->willReturnCallback(static fn ($client): bool => $client === 'cli');
         $language = $this->createStub(Language::class);
         $language->method('transliterate')->willReturnArgument(0);
         $language->method('_')->willReturnArgument(0);
@@ -151,7 +153,7 @@ class KunenaCategoryUpdateLastTopicTest extends IntegrationTestCase implements D
 
         $this->assertSame(
             [['last_topic_id' => 3, 'last_post_id' => 10]],
-            array_map(static fn ($row) => array_map(intval(...), $row), $this->fetchAll('SELECT last_topic_id, last_post_id FROM #__kunena_categories WHERE id = ' . self::CATEGORY))
+            array_map(static fn ($row): array => array_map(intval(...), $row), $this->fetchAll('SELECT last_topic_id, last_post_id FROM #__kunena_categories WHERE id = ' . self::CATEGORY))
         );
     }
 

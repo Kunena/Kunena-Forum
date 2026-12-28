@@ -13,6 +13,7 @@
 namespace Kunena\Tests\Integration\Libraries\Kunena\Forum\Message\Thankyou;
 
 use Joomla\CMS\Factory;
+use Joomla\Database\DatabaseDriver;
 use Joomla\DI\Container;
 use Kunena\Forum\Libraries\Forum\Message\Thankyou\KunenaMessageThankyouHelper;
 use Kunena\Tests\Integration\DBTestHelper;
@@ -40,7 +41,7 @@ class KunenaMessageThankyouRewardTest extends IntegrationTestCase implements DBT
 
         $driver    = $this->getDBDriver();
         $container = new Container();
-        $container->share('DatabaseDriver', static fn () => $driver);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
 
         $this->container    = Factory::$container;
         Factory::$container = $container;

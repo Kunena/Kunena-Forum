@@ -39,8 +39,8 @@ class KunenaBBCodeCheckCountTest extends LibraryTestCase
     public function testOnlyTheMessagesWhichWereReadAreCounted(): void
     {
         $ids = range(1, KunenaBBCodeCheck::LIST_LIMIT + 20);
-        $this->insertRows('#__kunena_messages', array_map(static fn ($id) => ['id' => $id, 'parent' => 0, 'thread' => $id, 'catid' => 2, 'subject' => 'a', 'time' => 1000], $ids));
-        $this->insertRows('#__kunena_messages_text', array_map(static fn ($id) => ['mesid' => $id, 'message' => '[b]x'], $ids));
+        $this->insertRows('#__kunena_messages', array_map(static fn ($id): array => ['id' => $id, 'parent' => 0, 'thread' => $id, 'catid' => 2, 'subject' => 'a', 'time' => 1000], $ids));
+        $this->insertRows('#__kunena_messages_text', array_map(static fn ($id): array => ['mesid' => $id, 'message' => '[b]x'], $ids));
 
         $found = KunenaBBCodeCheck::findOnSite();
 

@@ -100,7 +100,7 @@ class KunenaUpdateCheckTest extends UnitTestCase
 
             foreach ($rows as [, $branch, $oldest]) {
                 [$major, $minor, $patch] = array_map(intval(...), explode('.', $oldest . '.0'));
-                $check                   = static fn (string $version) => U::versionStatus($version, \defined(U::class . '::MYSQL_BRANCHES') ? U::databaseMinimum($version, $mariadb) : ($mariadb ? U::MIN_MARIADB : U::MIN_MYSQL));
+                $check                   = static fn (string $version): string => U::versionStatus($version, \defined(U::class . '::MYSQL_BRANCHES') ? U::databaseMinimum($version, $mariadb) : ($mariadb ? U::MIN_MARIADB : U::MIN_MYSQL));
 
                 $this->assertSame(U::OK, $check("$major.$minor.$patch"), "$name $branch");
 

@@ -16,6 +16,7 @@ use DateTimeImmutable;
 use DateTimeZone;
 use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Factory;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
@@ -54,8 +55,8 @@ class KunenaStatisticsLastDaysTest extends IntegrationTestCase implements DBTest
 
         $driver    = $this->getDBDriver();
         $container = new Container();
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(DatabaseInterface::class, static fn () => $driver);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
 
         $config = (new ReflectionClass(KunenaConfig::class))->newInstanceWithoutConstructor();
         (new ReflectionProperty(KunenaConfig::class, 'config'))->setValue($config, ['showStats' => 1, 'showGenStats' => 1, 'showPopUserStats' => 0, 'showPopSubjectStats' => 0, 'showPopPollStats' => 0, 'showPopThankYouStats' => 0]);

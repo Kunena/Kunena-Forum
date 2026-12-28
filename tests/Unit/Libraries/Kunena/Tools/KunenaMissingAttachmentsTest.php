@@ -44,6 +44,6 @@ class KunenaMissingAttachmentsTest extends UnitTestCase
         ];
         $files = ['media/kunena/attachments/1/there.png'];
 
-        $this->assertSame([2, 3], array_column(M::missing($rows, static fn ($path) => \in_array($path, $files, true)), 'id'));
+        $this->assertSame([2, 3], array_column(M::missing($rows, static fn ($path): bool => \in_array($path, $files, true)), 'id'));
     }
 }

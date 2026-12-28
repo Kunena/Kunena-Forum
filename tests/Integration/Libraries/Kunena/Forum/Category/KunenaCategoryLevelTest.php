@@ -14,6 +14,7 @@ namespace Kunena\Tests\Integration\Libraries\Kunena\Forum\Category;
 
 use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Factory;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
@@ -51,10 +52,10 @@ class KunenaCategoryLevelTest extends IntegrationTestCase implements DBTestInter
 
         $driver    = $this->getDBDriver();
         $container = new Container();
-        $container->share(DatabaseInterface::class, static fn () => $driver);
-        $container->share('DatabaseDriver', static fn () => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
         $application = $this->createStub(CMSApplicationInterface::class);
-        $application->method('isClient')->willReturnCallback(static fn ($client) => $client === 'cli');
+        $application->method('isClient')->willReturnCallback(static fn ($client): bool => $client === 'cli');
 
         $tree        = new ReflectionProperty(KunenaCategoryHelper::class, '_tree');
         $this->saved = [
@@ -91,7 +92,7 @@ class KunenaCategoryLevelTest extends IntegrationTestCase implements DBTestInter
             ]);
         }
 
-        $levels = array_map(static fn ($category) => (int) $category->level, KunenaCategoryHelper::loadCategories());
+        $levels = array_map(static fn ($category): int => (int) $category->level, KunenaCategoryHelper::loadCategories());
         ksort($levels);
 
         $this->assertSame([1 => 0, 2 => 1, 3 => 2], $levels);

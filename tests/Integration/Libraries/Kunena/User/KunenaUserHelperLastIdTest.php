@@ -15,6 +15,7 @@ namespace Kunena\Tests\Integration\Libraries\Kunena\User;
 use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Plugin\PluginHelper;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Joomla\Event\Dispatcher;
@@ -53,8 +54,8 @@ class KunenaUserHelperLastIdTest extends IntegrationTestCase implements DBTestIn
 
         $driver    = $this->getDBDriver();
         $container = new Container();
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(DatabaseInterface::class, static fn () => $driver);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
 
         // The count of all the accounts (the test database of Joomla has no column of the activation).
         $config = (new ReflectionClass(KunenaConfig::class))->newInstanceWithoutConstructor();
@@ -65,8 +66,8 @@ class KunenaUserHelperLastIdTest extends IntegrationTestCase implements DBTestIn
         $dispatcher  = new Dispatcher();
         $application = $this->createStub(CMSApplicationInterface::class);
         $application->method('getDispatcher')->willReturn($dispatcher);
-        $application->method('isClient')->willReturnCallback(static fn ($client) => $client === 'cli');
-        $container->share(DispatcherInterface::class, static fn () => $dispatcher);
+        $application->method('isClient')->willReturnCallback(static fn ($client): bool => $client === 'cli');
+        $container->share(DispatcherInterface::class, static fn (): Dispatcher => $dispatcher);
 
         $this->saved = [
             'container'   => Factory::$container,

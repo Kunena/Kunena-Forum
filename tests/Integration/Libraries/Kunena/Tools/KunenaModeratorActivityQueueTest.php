@@ -13,6 +13,7 @@
 namespace Kunena\Tests\Integration\Libraries\Kunena\Tools;
 
 use Joomla\CMS\Factory;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Kunena\Forum\Libraries\Access\KunenaAccess;
@@ -45,8 +46,8 @@ class KunenaModeratorActivityQueueTest extends IntegrationTestCase implements DB
 
         $driver    = $this->getDBDriver();
         $container = new Container();
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(DatabaseInterface::class, static fn () => $driver);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
 
         $config   = (new ReflectionClass(KunenaConfig::class))->newInstanceWithoutConstructor();
         (new ReflectionProperty(KunenaConfig::class, 'config'))->setValue($config, ['logModeration' => 1]);
@@ -59,7 +60,7 @@ class KunenaModeratorActivityQueueTest extends IntegrationTestCase implements DB
         // The user 7 moderates all the categories, the user 8 the categories 2 and 3 as a member of their moderator group (no row of his
         // own in the table).
         $stub = $this->createStub(KunenaAccess::class);
-        $stub->method('getModerators')->willReturnCallback(static fn ($id) => [0 => [7 => 1], 2 => [8 => 1], 3 => [8 => 1]][$id] ?? []);
+        $stub->method('getModerators')->willReturnCallback(static fn ($id): array => [0 => [7 => 1], 2 => [8 => 1], 3 => [8 => 1]][$id] ?? []);
         $access->setValue(null, $stub);
 
         Factory::$container = $container;

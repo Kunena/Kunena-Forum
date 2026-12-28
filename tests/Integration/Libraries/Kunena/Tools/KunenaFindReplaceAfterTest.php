@@ -16,6 +16,7 @@ use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Plugin\PluginHelper;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Joomla\Event\Dispatcher;
@@ -29,6 +30,7 @@ use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
 use Kunena\Tests\Unit\Support\Files;
+use PHPUnit\Framework\MockObject\Stub;
 
 /**
  * Find and replace in batches: the next batch starts after the last message of the one before. A replacement which contains the
@@ -56,10 +58,10 @@ class KunenaFindReplaceAfterTest extends IntegrationTestCase implements DBTestIn
 
         $driver    = $this->getDBDriver();
         $container = new Container();
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(DatabaseInterface::class, static fn () => $driver);
-        $container->share(DispatcherInterface::class, static fn () => new Dispatcher());
-        $container->share(CacheControllerFactoryInterface::class, fn () => $this->createStub(CacheControllerFactoryInterface::class));
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
+        $container->share(DispatcherInterface::class, static fn (): Dispatcher => new Dispatcher());
+        $container->share(CacheControllerFactoryInterface::class, fn (): Stub => $this->createStub(CacheControllerFactoryInterface::class));
         $this->container    = Factory::$container;
         Factory::$container = $container;
 
@@ -136,7 +138,7 @@ class KunenaFindReplaceAfterTest extends IntegrationTestCase implements DBTestIn
 
         $this->assertSame(
             [[5, 'LINKS'], [9, 'Title of a moderator'], [20, 'LINKS of a moderator'], [30, 'Another title']],
-            array_map(static fn ($row) => [(int) $row['id'], $row['subject']], $this->fetchAll('SELECT id, subject FROM #__kunena_topics ORDER BY id'))
+            array_map(static fn ($row): array => [(int) $row['id'], $row['subject']], $this->fetchAll('SELECT id, subject FROM #__kunena_topics ORDER BY id'))
         );
         $this->assertSame('With LINKS', $this->fetchAll('SELECT message FROM #__kunena_messages_text WHERE mesid = 31')[0]['message']);
     }
@@ -186,7 +188,7 @@ class KunenaFindReplaceAfterTest extends IntegrationTestCase implements DBTestIn
         $this->assertSame(
             [[5, 'Links', ' example.com '], [9, 'Links', 'See www. for it'], [12, 'example.com', 'Hello']],
             array_map(
-                static fn ($row) => [(int) $row['id'], $row['subject'], $row['message']],
+                static fn ($row): array => [(int) $row['id'], $row['subject'], $row['message']],
                 $this->fetchAll('SELECT m.id, m.subject, t.message FROM #__kunena_messages AS m INNER JOIN #__kunena_messages_text AS t ON t.mesid = m.id ORDER BY m.id')
             )
         );
@@ -273,7 +275,7 @@ class KunenaFindReplaceAfterTest extends IntegrationTestCase implements DBTestIn
 
         $this->assertSame([9], array_column(KunenaFindReplace::findOnSite(KunenaFindReplace::options($options))['items'], 'id'));
         $this->assertSame(1, $this->apply($options)['changed']);
-        $this->assertSame([5 => 0, 9 => 1], array_column(array_map(static fn ($row) => array_map(intval(...), $row), $this->fetchAll('SELECT id, modified_by FROM #__kunena_messages ORDER BY id')), 'modified_by', 'id'));
+        $this->assertSame([5 => 0, 9 => 1], array_column(array_map(static fn ($row): array => array_map(intval(...), $row), $this->fetchAll('SELECT id, modified_by FROM #__kunena_messages ORDER BY id')), 'modified_by', 'id'));
     }
 
     /**
@@ -282,8 +284,8 @@ class KunenaFindReplaceAfterTest extends IntegrationTestCase implements DBTestIn
     public function testTheMessagesAfterTheFirstThousandAreFound(): void
     {
         $ids = range(101, 1105);
-        $this->insertRows('#__kunena_messages', array_map(static fn ($id) => ['id' => $id, 'parent' => 0, 'thread' => $id, 'catid' => 2, 'subject' => 'Links', 'time' => 1000], $ids));
-        $this->insertRows('#__kunena_messages_text', array_map(static fn ($id) => ['mesid' => $id, 'message' => 'example.com'], $ids));
+        $this->insertRows('#__kunena_messages', array_map(static fn ($id): array => ['id' => $id, 'parent' => 0, 'thread' => $id, 'catid' => 2, 'subject' => 'Links', 'time' => 1000], $ids));
+        $this->insertRows('#__kunena_messages_text', array_map(static fn ($id): array => ['mesid' => $id, 'message' => 'example.com'], $ids));
 
         $this->assertSame(1007, KunenaFindReplace::findOnSite(KunenaFindReplace::options(['search' => 'example.com', 'replace' => 'example.org']))['total']);
     }

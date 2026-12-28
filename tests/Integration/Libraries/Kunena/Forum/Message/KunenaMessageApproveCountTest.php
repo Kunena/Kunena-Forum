@@ -19,6 +19,7 @@ use Joomla\CMS\Language\Language;
 use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\CMS\User\User;
 use Joomla\CMS\User\UserFactoryInterface;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Joomla\Event\Dispatcher;
@@ -41,6 +42,7 @@ use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
 use Kunena\Tests\Unit\Support\Files;
+use PHPUnit\Framework\MockObject\Stub;
 use ReflectionClass;
 use ReflectionProperty;
 
@@ -96,14 +98,14 @@ class KunenaMessageApproveCountTest extends IntegrationTestCase implements DBTes
 
             return $user;
         });
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(DatabaseInterface::class, static fn () => $driver);
-        $container->share(DispatcherInterface::class, static fn () => $dispatcher);
-        $container->share(CacheControllerFactoryInterface::class, fn () => $this->createStub(CacheControllerFactoryInterface::class));
-        $container->share(UserFactoryInterface::class, static fn () => $userFactory);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
+        $container->share(DispatcherInterface::class, static fn (): Dispatcher => $dispatcher);
+        $container->share(CacheControllerFactoryInterface::class, fn (): Stub => $this->createStub(CacheControllerFactoryInterface::class));
+        $container->share(UserFactoryInterface::class, static fn (): Stub => $userFactory);
         $application = $this->createStub(CMSApplicationInterface::class);
         $application->method('getDispatcher')->willReturn($dispatcher);
-        $application->method('isClient')->willReturnCallback(static fn ($client) => $client === 'cli');
+        $application->method('isClient')->willReturnCallback(static fn ($client): bool => $client === 'cli');
         $language = $this->createStub(Language::class);
         // The texts are their keys: a stub gave null, and an exception with a null message is deprecated in PHP 8.4.
         $language->method('_')->willReturnArgument(0);
@@ -205,7 +207,7 @@ class KunenaMessageApproveCountTest extends IntegrationTestCase implements DBTes
     {
         $this->insertRow('#__kunena_users', [
             'userid' => self::AUTHOR,
-            'posts'  => \count(array_filter($messages, static fn ($message) => $message[2] == KunenaForum::PUBLISHED)),
+            'posts'  => \count(array_filter($messages, static fn ($message): bool => $message[2] == KunenaForum::PUBLISHED)),
         ]);
         $this->insertRow('#__kunena_categories', [
             'id'        => self::CATEGORY,
@@ -218,7 +220,7 @@ class KunenaMessageApproveCountTest extends IntegrationTestCase implements DBTes
         ]);
         $this->insertRow('#__kunena_aliases', ['alias' => '2-category', 'type' => 'catid', 'item' => self::CATEGORY]);
 
-        $visible   = array_filter($messages, static fn ($message) => $message[2] == $topicHold);
+        $visible   = array_filter($messages, static fn ($message): bool => $message[2] == $topicHold);
         $first     = reset($visible);
         $last      = end($visible);
 
@@ -322,8 +324,8 @@ class KunenaMessageApproveCountTest extends IntegrationTestCase implements DBTes
         $this->assertTrue(KunenaMessageHelper::get(10)->publish(KunenaForum::DELETED));
 
         $counters = $this->counters();
-        $this->assertSame([['posts' => 0]], array_map(static fn ($row) => ['posts' => (int) $row['posts']], $counters['user']), 'The author.');
-        $this->assertSame([], array_filter($counters['usertopic'], static fn ($row) => (int) $row['posts'] !== 0), 'The row of the topic.');
+        $this->assertSame([['posts' => 0]], array_map(static fn ($row): array => ['posts' => (int) $row['posts']], $counters['user']), 'The author.');
+        $this->assertSame([], array_filter($counters['usertopic'], static fn ($row): bool => (int) $row['posts'] !== 0), 'The row of the topic.');
         $this->assertEquals([['numTopics' => 2, 'numPosts' => 6]], $counters['category']);
     }
 
@@ -927,7 +929,7 @@ class KunenaMessageApproveCountTest extends IntegrationTestCase implements DBTes
 
         $this->assertTrue(KunenaMessageHelper::get(11)->delete());
 
-        $this->assertSame([['thankyou' => 0]], array_map(static fn ($row) => ['thankyou' => (int) $row['thankyou']], $this->fetchAll('SELECT thankyou FROM #__kunena_users')));
+        $this->assertSame([['thankyou' => 0]], array_map(static fn ($row): array => ['thankyou' => (int) $row['thankyou']], $this->fetchAll('SELECT thankyou FROM #__kunena_users')));
         $this->assertSame(0, (int) $author->thankyou, 'The next save of the author writes this number.');
     }
 

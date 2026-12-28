@@ -49,8 +49,8 @@ class KunenaCollectionTest extends UnitTestCase
     {
         $list = new KunenaCollection([7 => 1, 3 => 2]);
 
-        $this->assertSame([3 => 2], $list->filter(static fn (int $value) => $value > 1)->all());
-        $this->assertSame([7 => '7:1', 3 => '3:2'], $list->map(static fn (int $value, int $key) => "$key:$value")->all());
+        $this->assertSame([3 => 2], $list->filter(static fn (int $value): bool => $value > 1)->all());
+        $this->assertSame([7 => '7:1', 3 => '3:2'], $list->map(static fn (int $value, int $key): string => "$key:$value")->all());
         $this->assertSame([7 => 1, 3 => 2], $list->all());
 
         $seen = [];

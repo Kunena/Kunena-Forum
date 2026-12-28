@@ -25,6 +25,7 @@ use Joomla\CMS\Session\Session;
 use Joomla\CMS\Uri\Uri;
 use Joomla\CMS\User\User;
 use Joomla\CMS\User\UserFactoryInterface;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Joomla\Event\Dispatcher;
@@ -37,6 +38,7 @@ use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
 use Kunena\Tests\Integration\SchemaGenerator;
+use PHPUnit\Framework\MockObject\Stub;
 use ReflectionClass;
 use ReflectionProperty;
 use RuntimeException;
@@ -81,12 +83,12 @@ class ToolsControllerSetupSocialsTest extends IntegrationTestCase implements DBT
 
         $driver    = $this->getDBDriver();
         $container = new Container();
-        $container->share(DatabaseInterface::class, static fn () => $driver);
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(CacheControllerFactoryInterface::class, fn () => $this->createStub(CacheControllerFactoryInterface::class));
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(CacheControllerFactoryInterface::class, fn (): Stub => $this->createStub(CacheControllerFactoryInterface::class));
         $userFactory = $this->createStub(UserFactoryInterface::class);
-        $userFactory->method('loadUserById')->willReturnCallback(static fn () => new User());
-        $container->share(UserFactoryInterface::class, static fn () => $userFactory);
+        $userFactory->method('loadUserById')->willReturnCallback(static fn (): User => new User());
+        $container->share(UserFactoryInterface::class, static fn (): Stub => $userFactory);
 
         $language = $this->createStub(Language::class);
         $language->method('_')->willReturnArgument(0);
@@ -112,7 +114,7 @@ class ToolsControllerSetupSocialsTest extends IntegrationTestCase implements DBT
         (new ReflectionProperty(AdministratorApplication::class, 'input'))->setValue($application, new Input([]));
 
         $router = $this->createStub(Router::class);
-        $router->method('build')->willReturnCallback(static fn ($url) => new Uri($url));
+        $router->method('build')->willReturnCallback(static fn ($url): Uri => new Uri($url));
 
         // The socials read the providers of the admin from the parameters of the component: none here.
         $record         = new ComponentRecord(['option' => 'com_kunena', 'enabled' => 1]);

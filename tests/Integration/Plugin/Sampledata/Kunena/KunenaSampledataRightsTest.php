@@ -24,6 +24,7 @@ use Joomla\Event\DispatcherInterface;
 use Joomla\Input\Input;
 use Kunena\Forum\Plugin\Sampledata\Kunena\Extension\Kunena;
 use Kunena\Tests\Integration\LibraryTestCase;
+use PHPUnit\Framework\MockObject\Stub;
 
 /**
  * The sample data replaces the categories and the messages of the forum: com_ajax calls the plugin on the site too, and every visitor
@@ -46,17 +47,17 @@ class KunenaSampledataRightsTest extends LibraryTestCase
     private function apply(string $client, bool $mayManage, bool $token = true): array
     {
         $user = $this->createStub(User::class);
-        $user->method('authorise')->willReturnCallback(static fn ($action, $asset = null) => $mayManage && [$action, $asset] === ['core.manage', 'com_kunena']);
+        $user->method('authorise')->willReturnCallback(static fn ($action, $asset = null): bool => $mayManage && [$action, $asset] === ['core.manage', 'com_kunena']);
         $users = $this->createStub(UserFactoryInterface::class);
         $users->method('loadUserById')->willReturn($user);
-        Factory::getContainer()->share(UserFactoryInterface::class, static fn () => $users);
+        Factory::getContainer()->share(UserFactoryInterface::class, static fn (): Stub => $users);
         $session = $this->createStub(Session::class);
         $session->method('getToken')->willReturn('token');
         $session->method('isNew')->willReturn(false);
 
         $input = new Input([]);
         $app   = $this->createStub(CMSApplication::class);
-        $app->method('isClient')->willReturnCallback(static fn ($name) => $name === $client);
+        $app->method('isClient')->willReturnCallback(static fn ($name): bool => $name === $client);
         $app->method('getIdentity')->willReturn($user);
         $app->method('getDispatcher')->willReturn(Factory::getContainer()->get(DispatcherInterface::class));
         $app->method('getSession')->willReturn($session);

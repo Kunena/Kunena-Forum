@@ -97,7 +97,7 @@ class PageControllersTest extends UnitTestCase
      */
     private static function controllerFile(string $request): string
     {
-        $parts = array_map(static fn ($part) => ucfirst(strtolower($part)), explode('/', $request));
+        $parts = array_map(static fn ($part): string => ucfirst(strtolower($part)), explode('/', $request));
         $class = implode('', $parts) . 'Display';
 
         if (\count($parts) === 1) {
@@ -232,7 +232,7 @@ class PageControllersTest extends UnitTestCase
 
     public function testEveryPageIsAKunenaView(): void
     {
-        $views = array_unique(array_map(static fn ($page) => explode('/', $page)[0], self::PAGES));
+        $views = array_unique(array_map(static fn ($page): string => explode('/', $page)[0], self::PAGES));
 
         foreach ($views as $view) {
             // A view of the forum has a folder with its controllers. The pages of the inbox and of a text of the menu item (misc)

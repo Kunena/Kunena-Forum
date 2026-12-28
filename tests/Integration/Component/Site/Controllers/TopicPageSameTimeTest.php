@@ -43,7 +43,7 @@ class TopicPageSameTimeTest extends ControllerTestCase
         $load = new ReflectionMethod(KunenaMessageHelper::class, 'loadMessagesByTopic');
 
         foreach (['DESC' => [4, 3, 2, 1], 'ASC' => [1, 2, 3, 4]] as $order => $expected) {
-            $this->assertSame($expected, array_map(static fn ($message) => (int) $message->id, array_values($load->invoke(null, 1, 0, 10, $order, '0,1,2'))));
+            $this->assertSame($expected, array_map(static fn ($message): int => (int) $message->id, array_values($load->invoke(null, 1, 0, 10, $order, '0,1,2'))));
         }
     }
 }

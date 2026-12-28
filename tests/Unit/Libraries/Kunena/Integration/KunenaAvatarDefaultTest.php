@@ -28,6 +28,7 @@ use Kunena\Forum\Plugin\Kunena\Kunena\Helper\KunenaAvatarKunena;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\MockObject\Stub;
 use ReflectionMethod;
 use ReflectionProperty;
 
@@ -231,7 +232,7 @@ class KunenaAvatarDefaultTest extends UnitTestCase
         foreach (['the page', 'the part which is cached'] as $part) {
             $styles = 0;
             $assets = $this->createStub(WebAssetManager::class);
-            $assets->method('__call')->willReturnCallback(static function (string $method) use (&$styles, $assets) {
+            $assets->method('__call')->willReturnCallback(static function (string $method) use (&$styles, $assets): Stub {
                 $styles += (int) ($method === 'addInlineStyle');
 
                 return $assets;

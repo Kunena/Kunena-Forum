@@ -17,6 +17,7 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Language;
 use Joomla\CMS\User\User;
 use Joomla\CMS\User\UserFactoryInterface;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Joomla\Event\Dispatcher;
@@ -27,6 +28,7 @@ use Kunena\Forum\Libraries\Tables\TableKunenaCategories;
 use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
+use PHPUnit\Framework\MockObject\Stub;
 use ReflectionClass;
 use ReflectionProperty;
 use RuntimeException;
@@ -58,9 +60,9 @@ class TableKunenaCategoriesNameTest extends IntegrationTestCase implements DBTes
             return $user;
         });
         $container = new Container();
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(DatabaseInterface::class, static fn () => $driver);
-        $container->share(UserFactoryInterface::class, static fn () => $userFactory);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
+        $container->share(UserFactoryInterface::class, static fn (): Stub => $userFactory);
 
         // Loading the helper of the users makes the current user (a guest here), who reads the configuration and the avatars.
         $this->saved = [
@@ -72,7 +74,7 @@ class TableKunenaCategoriesNameTest extends IntegrationTestCase implements DBTes
         ];
 
         $dispatcher  = new Dispatcher();
-        $container->share(DispatcherInterface::class, static fn () => $dispatcher);
+        $container->share(DispatcherInterface::class, static fn (): Dispatcher => $dispatcher);
         $application = $this->createStub(CMSApplicationInterface::class);
         $application->method('getDispatcher')->willReturn($dispatcher);
 

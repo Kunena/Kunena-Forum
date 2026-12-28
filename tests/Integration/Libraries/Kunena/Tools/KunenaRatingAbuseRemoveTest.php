@@ -13,6 +13,7 @@
 namespace Kunena\Tests\Integration\Libraries\Kunena\Tools;
 
 use Joomla\CMS\Factory;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Kunena\Forum\Libraries\Tools\KunenaRatingAbuse;
@@ -41,8 +42,8 @@ class KunenaRatingAbuseRemoveTest extends IntegrationTestCase implements DBTestI
         // The tool reads the database of the container of Joomla: that is the database of the tests here.
         $driver    = $this->getDBDriver();
         $container = new Container();
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(DatabaseInterface::class, static fn () => $driver);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
         $this->savedContainer = Factory::$container;
         Factory::$container   = $container;
 

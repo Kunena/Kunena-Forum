@@ -51,7 +51,7 @@ class MailTemplateRowsTest extends UnitTestCase
 
     public static function templates(): array
     {
-        return array_map(static fn ($id) => [$id], array_keys(self::rows()));
+        return array_map(static fn ($id): array => [$id], array_keys(self::rows()));
     }
 
     public function testTheTemplatesAreAdded(): void
@@ -196,7 +196,7 @@ class MailTemplateRowsTest extends UnitTestCase
     {
         $texts    = ['COM_KUNENA_POPUP_MENTION' => '%s mentioned you', 'COM_KUNENA_MENTION_EMAIL_BODY' => 'In %2$s: %1$s', 'COM_KUNENA_REPORT_RSENDER' => 'Report Sender:'];
         $language = $this->createStub(Language::class);
-        $language->method('_')->willReturnCallback(static fn (string $key) => $texts[$key] ?? $key);
+        $language->method('_')->willReturnCallback(static fn (string $key): string => $texts[$key] ?? $key);
 
         $labels = KunenaMailTemplate::labels('com_kunena.mention', $language, ['author' => 'Anna %s', 'topic' => 'My topic']);
 

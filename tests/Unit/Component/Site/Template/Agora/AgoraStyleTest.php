@@ -65,7 +65,7 @@ class AgoraStyleTest extends UnitTestCase
     {
         $options = simplexml_load_string(Files::read(self::AGORA . '/config/config.xml'))->xpath('//field[@name="' . $name . '"]/option');
 
-        return array_map(static fn ($option) => (string) $option['value'], $options);
+        return array_map(static fn ($option): string => (string) $option['value'], $options);
     }
 
     /**

@@ -15,6 +15,7 @@ namespace Kunena\Tests\Integration\Libraries\Kunena\User;
 use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Language;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Joomla\Event\Dispatcher;
@@ -65,13 +66,13 @@ class KunenaUserStaffAndBlockedTest extends IntegrationTestCase implements DBTes
         $driver     = $this->getDBDriver();
         $dispatcher = new Dispatcher();
         $container  = new Container();
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(DatabaseInterface::class, static fn () => $driver);
-        $container->share(DispatcherInterface::class, static fn () => $dispatcher);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
+        $container->share(DispatcherInterface::class, static fn (): Dispatcher => $dispatcher);
         $application = $this->createStub(CMSApplicationInterface::class);
         $application->method('getDispatcher')->willReturn($dispatcher);
-        $application->method('isClient')->willReturnCallback(static fn ($client) => $client === 'site');
-        $application->method('enqueueMessage')->willReturnCallback(static function ($message): void {
+        $application->method('isClient')->willReturnCallback(static fn ($client): bool => $client === 'site');
+        $application->method('enqueueMessage')->willReturnCallback(static function ($message): never {
             throw new RuntimeException($message);
         });
 
@@ -81,7 +82,7 @@ class KunenaUserStaffAndBlockedTest extends IntegrationTestCase implements DBTes
         // The user 102 is a moderator of the forum.
         $access = $this->createStub(KunenaAccess::class);
         $access->method('isAdmin')->willReturn(false);
-        $access->method('isModerator')->willReturnCallback(static fn ($user = null) => (int) (\is_object($user) ? $user->userid : $user) === self::MODERATOR);
+        $access->method('isModerator')->willReturnCallback(static fn ($user = null): bool => (int) (\is_object($user) ? $user->userid : $user) === self::MODERATOR);
 
         $this->saved = [
             'container'   => Factory::$container,
@@ -148,7 +149,7 @@ class KunenaUserStaffAndBlockedTest extends IntegrationTestCase implements DBTes
 
     public function testABlockedUserIsNoTopPoster(): void
     {
-        $this->assertSame([self::MODERATOR, self::MEMBER], array_map(static fn ($row) => (int) $row->id, KunenaUserHelper::getTopPosters()));
+        $this->assertSame([self::MODERATOR, self::MEMBER], array_map(static fn ($row): int => (int) $row->id, KunenaUserHelper::getTopPosters()));
     }
 
     /**
@@ -197,7 +198,7 @@ class KunenaUserStaffAndBlockedTest extends IntegrationTestCase implements DBTes
             $this->replace(\Kunena\Forum\Libraries\Integration\KunenaProfile::class, 'instance', $savedProfile);
         }
 
-        $this->assertSame([self::MEMBER], array_map(static fn ($row) => (int) $row->targetuserid, $statistics->topThanks));
+        $this->assertSame([self::MEMBER], array_map(static fn ($row): int => (int) $row->targetuserid, $statistics->topThanks));
     }
 
     /**

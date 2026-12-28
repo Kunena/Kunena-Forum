@@ -31,6 +31,7 @@ use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\MockObject\Stub;
 use ReflectionClass;
 use ReflectionProperty;
 
@@ -107,7 +108,7 @@ class KunenaFeedCacheTest extends UnitTestCase
         });
 
         $container = new Container();
-        $container->share(CacheControllerFactoryInterface::class, static fn () => $factory);
+        $container->share(CacheControllerFactoryInterface::class, static fn (): Stub => $factory);
         Factory::$container = $container;
 
         $this->configure();

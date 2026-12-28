@@ -15,6 +15,7 @@ namespace Kunena\Tests\Integration\Libraries\Kunena\Tools;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Language;
 use Joomla\CMS\User\UserFactoryInterface;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Kunena\Forum\Libraries\Access\KunenaAccess;
@@ -22,6 +23,7 @@ use Kunena\Forum\Libraries\Tools\KunenaInactiveUsers;
 use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
+use PHPUnit\Framework\MockObject\Stub;
 use ReflectionProperty;
 use RuntimeException;
 
@@ -54,9 +56,9 @@ class KunenaInactiveUsersBatchTest extends IntegrationTestCase implements DBTest
         // The tool reads the database of the container of Joomla, that of the tests here; no user is a moderator.
         $driver    = $this->getDBDriver();
         $container = new Container();
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(DatabaseInterface::class, static fn () => $driver);
-        $container->share(UserFactoryInterface::class, fn () => $this->createStub(UserFactoryInterface::class));
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
+        $container->share(UserFactoryInterface::class, fn (): Stub => $this->createStub(UserFactoryInterface::class));
         $access = $this->createStub(KunenaAccess::class);
         $access->method('getAdmins')->willReturn([]);
         $access->method('getModerators')->willReturn([]);

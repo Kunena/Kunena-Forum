@@ -202,7 +202,7 @@ class KunenaMessageSpamCheckEventTest extends UnitTestCase
         $called = false;
 
         $this->dispatcher->addListener(self::EVENT, fn (KunenaCheckSpamEvent $event) => $event->hold());
-        $this->dispatcher->addListener(self::EVENT, function () use (&$called): void {
+        $this->dispatcher->addListener(self::EVENT, function () use (&$called): never {
             $called = true;
 
             throw new Exception('The spam service is down.');

@@ -32,7 +32,7 @@ class KunenaLogFinderTest extends LibraryTestCase
 
     private function ids(?int $from, ?int $to): array
     {
-        $date = static fn (?int $time) => $time === null ? null : new Date('@' . $time);
+        $date = static fn (?int $time): ?Date => $time === null ? null : new Date('@' . $time);
 
         return array_keys((new KunenaLogFinder())->filterByTime($date($from), $date($to))->order('id')->find()->all());
     }

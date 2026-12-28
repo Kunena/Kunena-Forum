@@ -24,6 +24,7 @@ use Kunena\Forum\Libraries\Language\KunenaMultilanguage;
 use Kunena\Tests\Unit\UnitTestCase;
 use PHPUnit\Framework\Attributes\PreserveGlobalState;
 use PHPUnit\Framework\Attributes\RunInSeparateProcess;
+use PHPUnit\Framework\MockObject\Stub;
 
 /**
  * The language whose topics the page lists, which the numbers of the categories follow. An address with a list of languages (flang[]=x) gave
@@ -40,7 +41,7 @@ class KunenaMultilanguageListedTest extends UnitTestCase
     {
         $this->requireJoomla();
 
-        $languages = array_map(static fn ($code) => (object) ['lang_code' => $code, 'title' => $code, 'published' => 1, 'ordering' => 1], ['en-GB', 'nl-NL']);
+        $languages = array_map(static fn ($code): \stdClass => (object) ['lang_code' => $code, 'title' => $code, 'published' => 1, 'ordering' => 1], ['en-GB', 'nl-NL']);
         $cache     = new class ($languages) extends OutputController {
             public function __construct(private array $languages)
             {
@@ -59,7 +60,7 @@ class KunenaMultilanguageListedTest extends UnitTestCase
         $caches = $this->createStub(CacheControllerFactoryInterface::class);
         $caches->method('createCacheController')->willReturn($cache);
         Factory::$container = new Container();
-        Factory::$container->share(CacheControllerFactoryInterface::class, static fn () => $caches);
+        Factory::$container->share(CacheControllerFactoryInterface::class, static fn (): Stub => $caches);
 
         $language = $this->createStub(Language::class);
         $language->method('getTag')->willReturn('nl-NL');

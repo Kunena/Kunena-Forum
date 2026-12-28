@@ -27,6 +27,7 @@ use Kunena\Forum\Libraries\Cache\KunenaLayoutCache;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Tests\Unit\UnitTestCase;
+use PHPUnit\Framework\MockObject\Stub;
 use ReflectionProperty;
 
 /**
@@ -75,7 +76,7 @@ class KunenaLayoutCacheHeadTest extends UnitTestCase
         $language->method('getTag')->willReturn('en-GB');
 
         $application = $this->createStub(CMSApplication::class);
-        $application->method('isClient')->willReturnCallback(static fn ($name) => $name === 'site');
+        $application->method('isClient')->willReturnCallback(static fn ($name): bool => $name === 'site');
         $application->method('getDocument')->willReturn($document);
         // A GET request of the site: the cache is used.
         $input = new class ([]) extends Input {
@@ -100,7 +101,7 @@ class KunenaLayoutCacheHeadTest extends UnitTestCase
         $factory = $this->createStub(CacheControllerFactoryInterface::class);
         $factory->method('createCacheController')->willReturn($cache);
         $container = new Container(Factory::getContainer());
-        $container->share(CacheControllerFactoryInterface::class, static fn () => $factory);
+        $container->share(CacheControllerFactoryInterface::class, static fn (): Stub => $factory);
         Factory::$container = $container;
 
         $html = KunenaLayoutCache::render('Widget/Statistics', [], static function () use ($document): string {

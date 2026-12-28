@@ -72,7 +72,7 @@ class InboxSendLinksTest extends IntegrationTestCase implements DBTestInterface
 
         $application = $this->createStub(CMSApplicationInterface::class);
         $application->method('getDispatcher')->willReturn(new Dispatcher());
-        $application->method('isClient')->willReturnCallback(static fn ($client) => $client === 'cli');
+        $application->method('isClient')->willReturnCallback(static fn ($client): bool => $client === 'cli');
 
         $this->saved = [
             'container'   => Factory::$container,
@@ -180,7 +180,7 @@ class InboxSendLinksTest extends IntegrationTestCase implements DBTestInterface
     {
         $access = $this->createStub(KunenaAccess::class);
         $access->method('isModerator')->willReturn(false);
-        $access->method('getModeratorStatus')->willReturnCallback(static fn ($user) => (int) $user->userid === 11 ? [5 => 1] : []);
+        $access->method('getModeratorStatus')->willReturnCallback(static fn ($user): array => (int) $user->userid === 11 ? [5 => 1] : []);
         $access->method('getAdminStatus')->willReturn([]);
         $this->replace(KunenaAccess::class, 'instance', $access);
 

@@ -81,7 +81,7 @@ class TopicsModelLatestModuleTest extends ControllerTestCase
     private function authors(TopicsModel $model): array
     {
         $rows = $model->getState('layout') === 'posts' ? $model->getMessages() : $model->getTopics();
-        $ids  = array_map(static fn ($row) => (int) ($row->first_post_userid ?? $row->userid), $rows);
+        $ids  = array_map(static fn ($row): int => (int) ($row->first_post_userid ?? $row->userid), $rows);
         sort($ids);
 
         return $ids;

@@ -14,6 +14,7 @@ namespace Kunena\Tests\Integration\Libraries\Kunena\Forum\Topic;
 
 use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Factory;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Joomla\Event\Dispatcher;
@@ -59,10 +60,10 @@ class KunenaTopicFinderMovedTest extends IntegrationTestCase implements DBTestIn
 
         $driver    = $this->getDBDriver();
         $container = new Container();
-        $container->share(DatabaseInterface::class, static fn () => $driver);
-        $container->share('DatabaseDriver', static fn () => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
         $dispatcher = new Dispatcher();
-        $container->share(DispatcherInterface::class, static fn () => $dispatcher);
+        $container->share(DispatcherInterface::class, static fn (): Dispatcher => $dispatcher);
         $application = $this->createStub(CMSApplicationInterface::class);
         $application->method('getDispatcher')->willReturn($dispatcher);
 

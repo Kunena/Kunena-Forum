@@ -89,7 +89,7 @@ class KunenaLayoutCacheTest extends UnitTestCase
         $input->requestMethod = $method;
 
         $application = $this->createStub(CMSApplication::class);
-        $application->method('isClient')->willReturnCallback(static fn ($name) => $name === $client);
+        $application->method('isClient')->willReturnCallback(static fn ($name): bool => $name === $client);
         $application->method('getDocument')->willReturn($this->createStub(HtmlDocument::class));
         $application->method('getInput')->willReturn($input);
         $application->method('getLanguage')->willReturn($language);

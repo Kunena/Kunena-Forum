@@ -31,7 +31,7 @@ class KunenaMessageHelperMessagesFromUsersTest extends LibraryTestCase
             ['id' => 4, 'parent' => 0, 'thread' => 4, 'catid' => 2, 'userid' => 6, 'subject' => 'Another user', 'time' => 1000, 'hold' => KunenaForum::PUBLISHED],
         ]);
 
-        $threads = array_map(static fn ($row) => (int) $row->thread, KunenaMessageHelper::getMessagesFromUsers([5]));
+        $threads = array_map(static fn ($row): int => (int) $row->thread, KunenaMessageHelper::getMessagesFromUsers([5]));
 
         $this->assertSame([1], $threads);
     }

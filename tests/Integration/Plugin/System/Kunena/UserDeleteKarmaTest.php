@@ -48,6 +48,7 @@ use Kunena\Tests\Integration\IntegrationTestCase;
 use ReflectionClass;
 use ReflectionMethod;
 use ReflectionProperty;
+use PHPUnit\Framework\MockObject\Stub;
 
 /**
  * A user who is deleted in Joomla loses the karma he gave and the karma he got. The karma which other users gave him stayed, as
@@ -91,7 +92,7 @@ class UserDeleteKarmaTest extends IntegrationTestCase implements DBTestInterface
         $container->share('DatabaseDriver', static fn () => $driver);
         $container->share(DatabaseInterface::class, static fn () => $driver);
         $container->share(DispatcherInterface::class, static fn () => $dispatcher);
-        $container->share(CacheControllerFactoryInterface::class, fn () => $this->createStub(CacheControllerFactoryInterface::class));
+        $container->share(CacheControllerFactoryInterface::class, fn (): Stub => $this->createStub(CacheControllerFactoryInterface::class));
         $container->share(UserFactoryInterface::class, static fn () => $userFactory);
 
         $language = $this->createStub(Language::class);

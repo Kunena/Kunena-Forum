@@ -21,6 +21,7 @@ use Joomla\DI\Container;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Html\KunenaLinkPreview;
 use Kunena\Tests\Unit\UnitTestCase;
+use PHPUnit\Framework\MockObject\Stub;
 use ReflectionClass;
 use ReflectionProperty;
 
@@ -46,7 +47,7 @@ class KunenaLinkPreviewFailedFirstTest extends UnitTestCase
 
         $cache = $this->createStub(Cache::class);
         $cache->method('get')->willReturn(false);
-        $cache->method('store')->willReturnCallback(function ($data) {
+        $cache->method('store')->willReturnCallback(function ($data): true {
             $this->stored[] = json_decode((string) $data, true);
 
             return true;
@@ -59,7 +60,7 @@ class KunenaLinkPreviewFailedFirstTest extends UnitTestCase
         $factory->method('createCacheController')->willReturn($controller);
 
         $container = new Container();
-        $container->share(CacheControllerFactoryInterface::class, static fn () => $factory);
+        $container->share(CacheControllerFactoryInterface::class, static fn (): Stub => $factory);
 
         $config = (new ReflectionClass(KunenaConfig::class))->newInstanceWithoutConstructor();
         (new ReflectionProperty(KunenaConfig::class, 'config'))->setValue($config, ['linkPreviewBlock' => '']);

@@ -15,6 +15,7 @@ namespace Kunena\Tests\Integration\Libraries\Kunena\Forum;
 use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Plugin\PluginHelper;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Joomla\Event\Dispatcher;
@@ -58,8 +59,8 @@ class KunenaDiagnosticsRepairsTest extends IntegrationTestCase implements DBTest
 
         $driver    = $this->getDBDriver();
         $container = new Container();
-        $container->share(DatabaseInterface::class, static fn () => $driver);
-        $container->share('DatabaseDriver', static fn () => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
 
         $this->savedContainer = Factory::$container;
         Factory::$container   = $container;
@@ -118,7 +119,7 @@ class KunenaDiagnosticsRepairsTest extends IntegrationTestCase implements DBTest
         $dispatcher->addListener('onKunenaAfterSave', static function ($event) use (&$told): void {
             $told[] = (int) $event->getArgument(1)->id;
         });
-        Factory::$container->share(DispatcherInterface::class, static fn () => $dispatcher);
+        Factory::$container->share(DispatcherInterface::class, static fn (): Dispatcher => $dispatcher);
         $plugins = new ReflectionProperty(PluginHelper::class, 'plugins');
         $before  = $plugins->getValue();
         $plugins->setValue(null, []);

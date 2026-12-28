@@ -23,6 +23,7 @@ use Joomla\CMS\Session\Session;
 use Joomla\CMS\Uri\Uri;
 use Joomla\CMS\User\User;
 use Joomla\CMS\User\UserFactoryInterface;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Joomla\Event\Dispatcher;
@@ -38,6 +39,7 @@ use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
+use PHPUnit\Framework\MockObject\Stub;
 use ReflectionClass;
 use ReflectionProperty;
 
@@ -72,8 +74,8 @@ class ToolsControllerPostsToolsTest extends IntegrationTestCase implements DBTes
 
         $driver    = $this->getDBDriver();
         $container = new Container();
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(DatabaseInterface::class, static fn () => $driver);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
         $userFactory = $this->createStub(UserFactoryInterface::class);
         $userFactory->method('loadUserById')->willReturnCallback(static function (int $id): User {
             $user     = new User();
@@ -81,7 +83,7 @@ class ToolsControllerPostsToolsTest extends IntegrationTestCase implements DBTes
 
             return $user;
         });
-        $container->share(UserFactoryInterface::class, static fn () => $userFactory);
+        $container->share(UserFactoryInterface::class, static fn (): Stub => $userFactory);
 
         $language = $this->createStub(Language::class);
         $language->method('_')->willReturnArgument(0);
@@ -112,7 +114,7 @@ class ToolsControllerPostsToolsTest extends IntegrationTestCase implements DBTes
 
         // The redirect after the task: the router of the backend gives the address back.
         $router = $this->createStub(Router::class);
-        $router->method('build')->willReturnCallback(static fn ($url) => new Uri($url));
+        $router->method('build')->willReturnCallback(static fn ($url): Uri => new Uri($url));
 
         $this->saved = [
             'container'   => Factory::$container,
@@ -175,7 +177,7 @@ class ToolsControllerPostsToolsTest extends IntegrationTestCase implements DBTes
         $controller->$task();
         $this->redirect = (string) (new ReflectionProperty(ToolsController::class, 'redirect'))->getValue($controller);
 
-        return array_map(static fn ($message) => [$message['message'], $message['type']], Factory::$application->getMessageQueue());
+        return array_map(static fn ($message): array => [$message['message'], $message['type']], Factory::$application->getMessageQueue());
     }
 
     /**
@@ -235,7 +237,7 @@ class ToolsControllerPostsToolsTest extends IntegrationTestCase implements DBTes
         }
 
         $told = [];
-        Factory::$container->share(DispatcherInterface::class, fn () => $this->dispatcher);
+        Factory::$container->share(DispatcherInterface::class, fn (): ?Dispatcher => $this->dispatcher);
         $this->dispatcher->addListener('onKunenaAfterSave', static function ($event) use (&$told): void {
             $table                  = $event->getArgument('subject');
             $told[(int) $table->id] = trim((string) $table->subject);
@@ -272,7 +274,7 @@ class ToolsControllerPostsToolsTest extends IntegrationTestCase implements DBTes
         $this->insertRow('#__kunena_messages', ['id' => 1, 'thread' => 1, 'catid' => 2, 'subject' => 'Spam']);
         $this->insertRow('#__kunena_messages_text', ['mesid' => 1, 'message' => 'spam.example.com']);
 
-        Factory::$container->share(CacheControllerFactoryInterface::class, fn () => $this->createStub(CacheControllerFactoryInterface::class));
+        Factory::$container->share(CacheControllerFactoryInterface::class, fn (): Stub => $this->createStub(CacheControllerFactoryInterface::class));
         // The tool reads its form from the posted values.
         $post  = $_POST;
         $_POST = ['search' => 'spam.example.com', 'replace' => ''];

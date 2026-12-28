@@ -20,6 +20,7 @@ use Kunena\Forum\Site\Controller\Application\Category\Feed\CategoryDisplay;
 use Kunena\Forum\Site\Controller\Application\Topics\Feed\TopicsDisplay;
 use Kunena\Tests\Integration\LibraryTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\MockObject\Stub;
 use ReflectionClass;
 
 /**
@@ -36,7 +37,7 @@ class TopicsDisplayHiddenTextTest extends LibraryTestCase
     {
         $items    = [];
         $document = $this->createStub(FeedDocument::class);
-        $document->method('addItem')->willReturnCallback(static function (FeedItem $item) use (&$items, $document) {
+        $document->method('addItem')->willReturnCallback(static function (FeedItem $item) use (&$items, $document): Stub {
             $items[] = $item;
 
             return $document;

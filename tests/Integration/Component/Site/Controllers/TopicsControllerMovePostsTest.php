@@ -90,7 +90,7 @@ class TopicsControllerMovePostsTest extends ControllerTestCase
         // Every post has its entry in the moderation log, under the category which it left.
         $entries = (new ReflectionProperty(KunenaLog::class, 'entries'))->getValue();
         $this->assertSame(array_fill(0, 4, KunenaLog::LOG_POST_MODERATE), array_map(static fn ($entry) => $entry->getData()['operation'], $entries));
-        $this->assertSame(array_fill(0, 4, self::CATEGORY), array_map(static fn ($entry) => (int) $entry->getData()['category_id'], $entries));
+        $this->assertSame(array_fill(0, 4, self::CATEGORY), array_map(static fn ($entry): int => (int) $entry->getData()['category_id'], $entries));
     }
     /**
      * The ticked link of a topic which was moved: the link was moved, and the page told that the topic was.

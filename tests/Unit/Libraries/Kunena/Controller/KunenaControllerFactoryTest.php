@@ -20,6 +20,7 @@ use Joomla\CMS\MVC\Factory\MVCFactory;
 use Kunena\Forum\Libraries\Controller\KunenaController;
 use Kunena\Forum\Site\Controllers\CreditsController;
 use Kunena\Tests\Unit\UnitTestCase;
+use PHPUnit\Framework\MockObject\Stub;
 use ReflectionProperty;
 use RuntimeException;
 
@@ -45,7 +46,7 @@ class KunenaControllerFactoryTest extends UnitTestCase
 
         $app = $this->createStub(CMSApplicationInterface::class);
         $app->method('bootComponent')->willReturnCallback(
-            fn (string $name) => $name === 'com_kunena' ? $component : throw new RuntimeException("Unexpected component {$name}")
+            fn (string $name): Stub => $name === 'com_kunena' ? $component : throw new RuntimeException("Unexpected component {$name}")
         );
 
         Factory::$application = $app;

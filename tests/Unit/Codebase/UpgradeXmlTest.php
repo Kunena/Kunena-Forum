@@ -47,7 +47,7 @@ class UpgradeXmlTest extends UnitTestCase
 
         $this->assertCount(1, $blocks);
 
-        $queries = array_map(static fn ($query) => self::normalise((string) $query), $blocks[0]->xpath('query'));
+        $queries = array_map(static fn ($query): string => self::normalise((string) $query), $blocks[0]->xpath('query'));
         $missing = [];
 
         // A semicolon in a text (the styles of the HTML of a mail) does not end the statement.
@@ -74,7 +74,7 @@ class UpgradeXmlTest extends UnitTestCase
     public function testTheColumnsOfTheInstallWhichAnUpgradeLackedAreAdded(): void
     {
         $xml     = new SimpleXMLElement(Files::read(self::UPGRADE));
-        $queries = implode("\n", array_map(static fn ($query) => self::normalise((string) $query), $xml->xpath("//upgrade/version[@version='8.0.0-DEV']/query")));
+        $queries = implode("\n", array_map(static fn ($query): string => self::normalise((string) $query), $xml->xpath("//upgrade/version[@version='8.0.0-DEV']/query")));
         $update  = Files::read(self::UPDATE);
         $install = Files::read(self::INSTALL);
 
@@ -96,7 +96,7 @@ class UpgradeXmlTest extends UnitTestCase
     public function testTheMessagesHaveTheKeyOfTheOrderOfATopic(): void
     {
         $xml     = new SimpleXMLElement(Files::read(self::UPGRADE));
-        $queries = implode("\n", array_map(static fn ($query) => self::normalise((string) $query), $xml->xpath("//upgrade/version[@version='8.0.0-DEV']/query")));
+        $queries = implode("\n", array_map(static fn ($query): string => self::normalise((string) $query), $xml->xpath("//upgrade/version[@version='8.0.0-DEV']/query")));
         $update  = Files::read(self::UPDATE);
         $install = Files::read(self::INSTALL);
 
@@ -117,7 +117,7 @@ class UpgradeXmlTest extends UnitTestCase
     public function testTheMessagesHaveTheKeyOfTheAddressAndTheUser(): void
     {
         $xml     = new SimpleXMLElement(Files::read(self::UPGRADE));
-        $queries = implode("\n", array_map(static fn ($query) => self::normalise((string) $query), $xml->xpath("//upgrade/version[@version='8.0.0-DEV']/query")));
+        $queries = implode("\n", array_map(static fn ($query): string => self::normalise((string) $query), $xml->xpath("//upgrade/version[@version='8.0.0-DEV']/query")));
         $update  = Files::read(self::UPDATE);
         $install = Files::read(self::INSTALL);
 
@@ -138,7 +138,7 @@ class UpgradeXmlTest extends UnitTestCase
     public function testTheRecipientsOfAQueuedNotificationFitAMediumtext(): void
     {
         $xml     = new SimpleXMLElement(Files::read(self::UPGRADE));
-        $queries = implode("\n", array_map(static fn ($query) => self::normalise((string) $query), $xml->xpath("//upgrade/version[@version='8.0.0-DEV']/query")));
+        $queries = implode("\n", array_map(static fn ($query): string => self::normalise((string) $query), $xml->xpath("//upgrade/version[@version='8.0.0-DEV']/query")));
         $install = Files::read(self::INSTALL);
 
         $this->assertSame(1, preg_match('/CREATE TABLE IF NOT EXISTS `#__kunena_notifications_mailsqueue`(.*?);/s', $install, $table));
@@ -159,7 +159,7 @@ class UpgradeXmlTest extends UnitTestCase
     public function testTheEndOfAPollIsNeverNullAfterTheUpgrade(): void
     {
         $xml     = new SimpleXMLElement(Files::read(self::UPGRADE));
-        $queries = implode("\n", array_map(static fn ($query) => self::normalise((string) $query) . ';', $xml->xpath("//upgrade/version[@version='8.0.0-DEV']/query")));
+        $queries = implode("\n", array_map(static fn ($query): string => self::normalise((string) $query) . ';', $xml->xpath("//upgrade/version[@version='8.0.0-DEV']/query")));
 
         // Both statements in one text: directly after each other, the UPDATE first.
         $statements = "UPDATE `#__kunena_polls` SET `polltimetolive` = '1000-01-01 00:00:00' WHERE `polltimetolive` IS NULL;\n"
@@ -190,7 +190,7 @@ class UpgradeXmlTest extends UnitTestCase
     {
         $xml = new SimpleXMLElement(Files::read(self::UPGRADE));
 
-        $this->assertSame([], array_map(static fn ($version) => (string) $version['version'], $xml->xpath('//version/version')));
+        $this->assertSame([], array_map(static fn ($version): string => (string) $version['version'], $xml->xpath('//version/version')));
     }
 
     public function testTheUninstallDropsEveryTableOfTheInstall(): void

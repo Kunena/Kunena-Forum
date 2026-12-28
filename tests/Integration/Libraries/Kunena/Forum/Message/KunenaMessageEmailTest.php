@@ -25,6 +25,7 @@ use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\CMS\Uri\Uri;
 use Joomla\CMS\User\User;
 use Joomla\CMS\User\UserFactoryInterface;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Joomla\Event\Dispatcher;
@@ -49,6 +50,7 @@ use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
 use Kunena\Tests\Unit\Support\Files;
+use PHPUnit\Framework\MockObject\Stub;
 use ReflectionClass;
 use ReflectionMethod;
 use ReflectionProperty;
@@ -128,7 +130,7 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
         });
         $test  = $this;
         $mails = $this->createStub(MailerFactoryInterface::class);
-        $mails->method('createMailer')->willReturnCallback(static fn () => new class ($test) extends Mail {
+        $mails->method('createMailer')->willReturnCallback(static fn (): object => new class ($test) extends Mail {
             public function __construct(private $test)
             {
                 parent::__construct();
@@ -142,25 +144,25 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
             }
         });
         $joomlaConfig = new Registry(['live_site' => 'https://forum.example', 'mailonline' => 1, 'sitename' => 'Forum', 'secret' => 'test-secret']);
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(DatabaseInterface::class, static fn () => $driver);
-        $container->share(DispatcherInterface::class, static fn () => $dispatcher);
-        $container->share(CacheControllerFactoryInterface::class, fn () => $this->createStub(CacheControllerFactoryInterface::class));
-        $container->share(UserFactoryInterface::class, static fn () => $userFactory);
-        $container->share(MailerFactoryInterface::class, static fn () => $mails);
-        $container->share('config', static fn () => $joomlaConfig);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
+        $container->share(DispatcherInterface::class, static fn (): Dispatcher => $dispatcher);
+        $container->share(CacheControllerFactoryInterface::class, fn (): Stub => $this->createStub(CacheControllerFactoryInterface::class));
+        $container->share(UserFactoryInterface::class, static fn (): Stub => $userFactory);
+        $container->share(MailerFactoryInterface::class, static fn (): Stub => $mails);
+        $container->share('config', static fn (): Registry => $joomlaConfig);
         $language = $this->createStub(Language::class);
         $language->method('transliterate')->willReturnArgument(0);
         $language->method('getTag')->willReturn('en-GB');
         $language->method('_')->willReturnArgument(0);
-        $language->method('load')->willReturnCallback(function ($file, $path = '', $lang = null) {
+        $language->method('load')->willReturnCallback(function ($file, $path = '', $lang = null): true {
             $this->loaded[] = [$file, $lang];
 
             return true;
         });
         $application = $this->createStub(ConsoleApplication::class);
         $application->method('getDispatcher')->willReturn($dispatcher);
-        $application->method('isClient')->willReturnCallback(static fn ($client) => $client === 'cli');
+        $application->method('isClient')->willReturnCallback(static fn ($client): bool => $client === 'cli');
         $application->method('getConfig')->willReturn($joomlaConfig);
         $application->method('get')->willReturnCallback(static fn ($name, $default = null) => $joomlaConfig->get($name, $default));
         $application->method('getLanguage')->willReturn($language);
@@ -728,7 +730,7 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
         $this->option('emailVisibleAddress', 'forum@forum.example');
 
         // 43 subscribed to the category (and to the topic), 44 to the topic only.
-        $recipient = static fn (int $id) => (object) ['id' => $id, 'email' => "user$id@forum.example", 'subscription' => 1, 'moderator' => 0, 'admin' => 0];
+        $recipient = static fn (int $id): \stdClass => (object) ['id' => $id, 'email' => "user$id@forum.example", 'subscription' => 1, 'moderator' => 0, 'admin' => 0];
         $access    = $this->createStub(KunenaAccess::class);
         $access->method('getSubscribers')->willReturn([$recipient(self::MENTIONED), $recipient(44)]);
         $access->method('loadSubscribers')->willReturn([(string) self::MENTIONED]);
@@ -811,7 +813,7 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
         $this->seed('A reply');
         $this->subscribers([44]);
         $this->insertRow('#__kunena_user_topics', ['user_id' => 44, 'topic_id' => self::TOPIC, 'category_id' => self::CATEGORY, 'subscribed' => 1]);
-        $state = fn () => (int) $this->fetchAll('SELECT subscribed FROM #__kunena_user_topics WHERE user_id = 44')[0]['subscribed'];
+        $state = fn (): int => (int) $this->fetchAll('SELECT subscribed FROM #__kunena_user_topics WHERE user_id = 44')[0]['subscribed'];
 
         $this->assertTrue(KunenaMessageHelper::get(self::REPLY)->sendNotificationNow([], 'Reply', 'http://localhost/', true, [44]));
         $this->assertSame(1, $state());
@@ -875,7 +877,7 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
         $this->option('emailVisibleAddress', 'forum@forum.example');
         DBTestHelper::markDirty('#__kunena_notifications_mailsqueue');
 
-        $lists = array_map(static fn (array $list) => array_map(static fn (int $id) => (object) [
+        $lists = array_map(static fn (array $list): array => array_map(static fn (int $id): \stdClass => (object) [
             'id' => $id, 'email' => $id === self::MENTIONED ? 'anna@forum.example' : "user$id@forum.example", 'subscription' => 1, 'moderator' => 0, 'admin' => 0,
         ], $list), $ids);
         $access = $this->createStub(KunenaAccess::class);
@@ -974,7 +976,7 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
         $this->getDBDriver()->setQuery('UPDATE #__users SET params = ' . $this->getDBDriver()->quote(json_encode([KunenaDigest::PARAM => KunenaDigest::WEEKLY])) . ' WHERE id = ' . self::MENTIONED)->execute();
         $available = $this->replace(KunenaDigest::class, 'available', true);
         $inbox     = $this->createStub(KunenaPrivate::class);
-        $inbox->method('notify')->willReturnCallback(static fn ($message, $type, array $userids) => array_values(array_intersect($userids, [self::MENTIONED])));
+        $inbox->method('notify')->willReturnCallback(static fn ($message, $type, array $userids): array => array_values(array_intersect($userids, [self::MENTIONED])));
         $private = $this->replace(KunenaPrivate::class, 'instance', $inbox);
 
         try {
@@ -1026,7 +1028,7 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
         $this->option('mailAdministrators', -1);
         $this->option('emailVisibleAddress', 'user44@forum.example');
 
-        $recipient = static fn (int $id) => (object) ['id' => $id, 'email' => "user$id@forum.example", 'subscription' => 1, 'moderator' => 0, 'admin' => 0];
+        $recipient = static fn (int $id): \stdClass => (object) ['id' => $id, 'email' => "user$id@forum.example", 'subscription' => 1, 'moderator' => 0, 'admin' => 0];
         $access    = $this->createStub(KunenaAccess::class);
         $access->method('getSubscribers')->willReturn([$recipient(self::MENTIONED), $recipient(44)]);
         $access->method('loadSubscribers')->willReturn([]);

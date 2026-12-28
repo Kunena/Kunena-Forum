@@ -102,11 +102,11 @@ class KunenaAccessIsAdminBackendTest extends UnitTestCase
     {
         $identity = $this->createStub(User::class);
         $identity->method('authorise')->willReturnCallback(
-            static fn ($action, $asset = null) => $manage && $action === 'core.manage' && $asset === 'com_kunena'
+            static fn ($action, $asset = null): bool => $manage && $action === 'core.manage' && $asset === 'com_kunena'
         );
 
         $app = $this->createStub(CMSApplication::class);
-        $app->method('isClient')->willReturnCallback(static fn ($client) => $backend ? $client === 'administrator' : $client === 'site');
+        $app->method('isClient')->willReturnCallback(static fn ($client): bool => $backend ? $client === 'administrator' : $client === 'site');
         $app->method('getIdentity')->willReturn($identity);
         Factory::$application = $app;
 

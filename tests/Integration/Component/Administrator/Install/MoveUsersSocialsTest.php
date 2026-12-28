@@ -24,6 +24,7 @@ use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
 use Kunena\Tests\Unit\Support\Files;
+use PHPUnit\Framework\MockObject\Stub;
 use ReflectionProperty;
 
 /**
@@ -61,7 +62,7 @@ class MoveUsersSocialsTest extends IntegrationTestCase implements DBTestInterfac
         $container->share('DatabaseDriver', static fn () => $driver);
 
         // Saving the socials clears the cache, which does nothing here.
-        $container->share(CacheControllerFactoryInterface::class, fn () => $this->createStub(CacheControllerFactoryInterface::class));
+        $container->share(CacheControllerFactoryInterface::class, fn (): Stub => $this->createStub(CacheControllerFactoryInterface::class));
 
         $language = $this->createStub(Language::class);
         $language->method('_')->willReturnArgument(0);

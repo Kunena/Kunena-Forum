@@ -96,7 +96,7 @@ class KunenaFactoryLoadLanguageTest extends UnitTestCase
         $file  = 'com_kunena.test_' . bin2hex(random_bytes(4));
         $calls = [];
 
-        $this->language()->expects($this->exactly(2))->method('load')->willReturnCallback(static function (...$args) use (&$calls) {
+        $this->language()->expects($this->exactly(2))->method('load')->willReturnCallback(static function (...$args) use (&$calls): true {
             $calls[] = $args;
 
             return true;
@@ -115,7 +115,7 @@ class KunenaFactoryLoadLanguageTest extends UnitTestCase
         $paths = [];
 
         // Only the pack of an older Kunena is found in the folder of Joomla: the file of the component is still read.
-        $this->language()->expects($this->exactly(2))->method('load')->willReturnCallback(static function ($name, $path) use (&$paths) {
+        $this->language()->expects($this->exactly(2))->method('load')->willReturnCallback(static function ($name, $path) use (&$paths): bool {
             $paths[] = $path;
 
             return $path === JPATH_ADMINISTRATOR;
@@ -134,7 +134,7 @@ class KunenaFactoryLoadLanguageTest extends UnitTestCase
         $shown = 'French';
         $files = [JPATH_ADMINISTRATOR . '/components/com_kunena en-GB' => 'English', JPATH_ADMINISTRATOR . ' de-DE' => 'German', JPATH_ADMINISTRATOR . ' fr-FR' => 'French'];
 
-        $this->language()->expects($this->atLeastOnce())->method('load')->willReturnCallback(static function ($file, $folder, $tag) use (&$shown, $files) {
+        $this->language()->expects($this->atLeastOnce())->method('load')->willReturnCallback(static function ($file, $folder, $tag) use (&$shown, $files): bool {
             $shown = $files["$folder $tag"] ?? $shown;
 
             return isset($files["$folder $tag"]);

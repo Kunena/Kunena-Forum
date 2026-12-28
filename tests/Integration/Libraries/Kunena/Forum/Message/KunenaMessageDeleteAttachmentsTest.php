@@ -39,6 +39,8 @@ use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
 use ReflectionClass;
 use ReflectionProperty;
+use Joomla\Database\DatabaseDriver;
+use PHPUnit\Framework\MockObject\Stub;
 
 /**
  * A message deleted for good (TrashsModel::purgeMessages(), the purge task, the frontend) removes its files and everything of it. It
@@ -100,14 +102,14 @@ class KunenaMessageDeleteAttachmentsTest extends IntegrationTestCase implements 
 
             return $user;
         });
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(DatabaseInterface::class, static fn () => $driver);
-        $container->share(DispatcherInterface::class, static fn () => $dispatcher);
-        $container->share(CacheControllerFactoryInterface::class, fn () => $this->createStub(CacheControllerFactoryInterface::class));
-        $container->share(UserFactoryInterface::class, static fn () => $userFactory);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
+        $container->share(DispatcherInterface::class, static fn (): Dispatcher => $dispatcher);
+        $container->share(CacheControllerFactoryInterface::class, fn (): Stub => $this->createStub(CacheControllerFactoryInterface::class));
+        $container->share(UserFactoryInterface::class, static fn (): Stub => $userFactory);
         $application = $this->createStub(CMSApplicationInterface::class);
         $application->method('getDispatcher')->willReturn($dispatcher);
-        $application->method('isClient')->willReturnCallback(static fn ($client) => $client === 'cli');
+        $application->method('isClient')->willReturnCallback(static fn ($client): bool => $client === 'cli');
         $language = $this->createStub(Language::class);
         $language->method('transliterate')->willReturnArgument(0);
         $language->method('getTag')->willReturn('en-GB');
@@ -212,7 +214,7 @@ class KunenaMessageDeleteAttachmentsTest extends IntegrationTestCase implements 
     {
         $this->insertRow('#__kunena_users', [
             'userid' => self::AUTHOR,
-            'posts'  => \count(array_filter($messages, static fn ($message) => $message[2] == KunenaForum::PUBLISHED)),
+            'posts'  => \count(array_filter($messages, static fn ($message): bool => $message[2] == KunenaForum::PUBLISHED)),
         ]);
         $this->insertRow('#__kunena_categories', [
             'id'        => self::CATEGORY,
@@ -225,7 +227,7 @@ class KunenaMessageDeleteAttachmentsTest extends IntegrationTestCase implements 
         ]);
         $this->insertRow('#__kunena_aliases', ['alias' => '2-category', 'type' => 'catid', 'item' => self::CATEGORY]);
 
-        $visible   = array_filter($messages, static fn ($message) => $message[2] == $topicHold);
+        $visible   = array_filter($messages, static fn ($message): bool => $message[2] == $topicHold);
         $first     = reset($visible);
         $last      = end($visible);
 

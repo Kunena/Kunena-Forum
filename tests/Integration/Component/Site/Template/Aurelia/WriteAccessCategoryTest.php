@@ -102,7 +102,7 @@ class WriteAccessCategoryTest extends LibraryTestCase
         $posts->posts = 1;
         $topic        = $this->createStub(KunenaTopic::class);
         $topic->method('getCategory')->willReturn($this->category(7, []));
-        $topic->method('isAuthorised')->willReturnCallback(static fn ($action) => $action === 'post.edit' && !$locked);
+        $topic->method('isAuthorised')->willReturnCallback(static fn ($action): bool => $action === 'post.edit' && !$locked);
         $topic->method('getUserTopic')->willReturn($posts);
         $topic->method('getReplies')->willReturn($replies);
         $topic->method('getLastPostAuthor')->willReturn($user($last));
@@ -122,8 +122,8 @@ class WriteAccessCategoryTest extends LibraryTestCase
     private function category(int $id, array $allowed): KunenaCategory
     {
         $category = $this->createStub(KunenaCategory::class);
-        $category->method('isAuthorised')->willReturnCallback(static fn ($action) => \in_array($action, $allowed, true));
-        $category->method('tryAuthorise')->willReturnCallback(static fn ($action) => \in_array($action, $allowed, true) ? null : new \Exception('no'));
+        $category->method('isAuthorised')->willReturnCallback(static fn ($action): bool => \in_array($action, $allowed, true));
+        $category->method('tryAuthorise')->willReturnCallback(static fn ($action): ?\Exception => \in_array($action, $allowed, true) ? null : new \Exception('no'));
         $category->method('exists')->willReturn(true);
 
         return $category;
@@ -173,6 +173,6 @@ class WriteAccessCategoryTest extends LibraryTestCase
 
         preg_match_all('/<li>(.*?)<\/li>/s', $output, $lines);
 
-        return array_map(static fn ($line) => trim(preg_replace('/\s+/', ' ', strip_tags($line))), $lines[1]);
+        return array_map(static fn ($line): string => trim(preg_replace('/\s+/', ' ', strip_tags($line))), $lines[1]);
     }
 }

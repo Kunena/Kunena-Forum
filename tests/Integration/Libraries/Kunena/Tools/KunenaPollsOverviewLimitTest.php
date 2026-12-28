@@ -13,6 +13,7 @@
 namespace Kunena\Tests\Integration\Libraries\Kunena\Tools;
 
 use Joomla\CMS\Factory;
+use Joomla\Database\DatabaseDriver;
 use Joomla\DI\Container;
 use Kunena\Forum\Libraries\Tools\KunenaPollsOverview;
 use Kunena\Tests\Integration\DBTestInterface;
@@ -39,7 +40,7 @@ class KunenaPollsOverviewLimitTest extends IntegrationTestCase implements DBTest
 
         $driver    = $this->getDBDriver();
         $container = new Container();
-        $container->share('DatabaseDriver', static fn () => $driver);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
 
         $this->saved        = Factory::$container;
         Factory::$container = $container;

@@ -35,7 +35,7 @@ class GuestEmailLengthTest extends UnitTestCase
     public function testTheFieldTakesAWholeAddress(string $file, int $fields): void
     {
         // The lines of the fields (a field is on one line; its PHP has a ">" of its own).
-        $lines = array_values(array_filter(preg_split('/\R/', Files::read($file)), static fn ($line) => str_contains($line, 'name="email"')));
+        $lines = array_values(array_filter(preg_split('/\R/', Files::read($file)), static fn ($line): bool => str_contains($line, 'name="email"')));
 
         $this->assertCount($fields, $lines);
 

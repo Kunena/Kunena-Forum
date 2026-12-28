@@ -80,14 +80,14 @@ class KunenaTemplateLoadLanguageTest extends UnitTestCase
 
     public function testThePackGoesOverTheFileOfKunena(): void
     {
-        $calls = $this->load(static fn () => true);
+        $calls = $this->load(static fn (): true => true);
 
         $this->assertSame([['kunena_tmpl_aurelia', KPATH_SITE, false], ['kunena_tmpl_aurelia', JPATH_SITE, true]], $calls);
     }
 
     public function testTheFileOfTheTemplateFolderWhenTheComponentHasNone(): void
     {
-        $calls = $this->load(static fn ($name, $path) => $path !== KPATH_SITE);
+        $calls = $this->load(static fn ($name, $path): bool => $path !== KPATH_SITE);
 
         $this->assertSame(
             [

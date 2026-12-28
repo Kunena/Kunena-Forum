@@ -84,7 +84,7 @@ class InboxHelperNamesTest extends IntegrationTestCase implements DBTestInterfac
         $application = $this->createStub(CMSApplicationInterface::class);
         $application->method('getDispatcher')->willReturn(new Dispatcher());
         $application->method('getLanguage')->willReturn($language);
-        $application->method('isClient')->willReturnCallback(static fn ($client) => $client === 'cli');
+        $application->method('isClient')->willReturnCallback(static fn ($client): bool => $client === 'cli');
 
         $this->saved = [
             'container'   => Factory::$container,

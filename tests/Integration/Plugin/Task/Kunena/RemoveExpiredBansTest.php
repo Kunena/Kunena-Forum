@@ -45,6 +45,7 @@ use Kunena\Tests\Integration\DBTestHelper;
 use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
+use PHPUnit\Framework\MockObject\Stub;
 use ReflectionClass;
 use ReflectionMethod;
 use ReflectionProperty;
@@ -93,7 +94,7 @@ class RemoveExpiredBansTest extends IntegrationTestCase implements DBTestInterfa
         $container->share('DatabaseDriver', static fn () => $driver);
         $container->share(DatabaseInterface::class, static fn () => $driver);
         $container->share(DispatcherInterface::class, static fn () => $dispatcher);
-        $container->share(CacheControllerFactoryInterface::class, fn () => $this->createStub(CacheControllerFactoryInterface::class));
+        $container->share(CacheControllerFactoryInterface::class, fn (): Stub => $this->createStub(CacheControllerFactoryInterface::class));
         $container->share(UserFactoryInterface::class, static fn () => $userFactory);
 
         $language = $this->createStub(Language::class);
@@ -252,7 +253,7 @@ class RemoveExpiredBansTest extends IntegrationTestCase implements DBTestInterfa
 
             return $user;
         });
-        Factory::$container->share(UserFactoryInterface::class, static fn () => $userFactory);
+        Factory::$container->share(UserFactoryInterface::class, static fn (): Stub => $userFactory);
 
         $plugin = (new ReflectionClass(Kunena::class))->newInstanceWithoutConstructor();
         $plugin->setDatabase($this->getDBDriver());
@@ -372,7 +373,7 @@ class RemoveExpiredBansTest extends IntegrationTestCase implements DBTestInterfa
         $user->block = 1;
         $factory     = $this->createStub(UserFactoryInterface::class);
         $factory->method('loadUserById')->willReturn($user);
-        Factory::$container->share(UserFactoryInterface::class, static fn () => $factory);
+        Factory::$container->share(UserFactoryInterface::class, static fn (): Stub => $factory);
         Factory::$application = $this->createStub(CMSApplication::class);
         Factory::$application->method('getDispatcher')->willReturn(new Dispatcher());
         Factory::$application->method('getIdentity')->willReturn(new User());

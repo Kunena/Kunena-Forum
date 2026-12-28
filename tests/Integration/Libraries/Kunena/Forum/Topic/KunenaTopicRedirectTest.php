@@ -26,6 +26,7 @@ use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicRedirect;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\Tools\KunenaGoneTopics;
 use Kunena\Tests\Integration\LibraryTestCase;
+use PHPUnit\Framework\MockObject\Stub;
 use RuntimeException;
 
 /**
@@ -56,7 +57,7 @@ class KunenaTopicRedirectTest extends LibraryTestCase
 
     private function rows(): array
     {
-        return array_map(static fn (array $row) => array_map(strval(...), array_values($row)), $this->fetchAll('SELECT old_url, new_url, header, published, comment FROM #__redirect_links ORDER BY id'));
+        return array_map(static fn (array $row): array => array_map(strval(...), array_values($row)), $this->fetchAll('SELECT old_url, new_url, header, published, comment FROM #__redirect_links ORDER BY id'));
     }
 
     public function testADeletedTopicIsGoneUntilItIsRestored(): void
@@ -140,7 +141,7 @@ class KunenaTopicRedirectTest extends LibraryTestCase
             $this->insertRow('#__kunena_topics', ['id' => $id, 'category_id' => 3, 'subject' => 'Topic', 'hold' => $hold, 'moved_id' => $moved, 'language' => '*']);
         }
 
-        $gone = fn () => array_map(static fn ($row) => basename($row[0]), $this->rows());
+        $gone = fn (): array => array_map(static fn ($row): string => basename($row[0]), $this->rows());
 
         KunenaTopicHelper::trash([12, 13, 14]);
         $this->assertSame(['12'], $gone());
@@ -178,8 +179,8 @@ class KunenaTopicRedirectTest extends LibraryTestCase
     {
         $answer = '';
         $app    = $this->createStub(CMSApplication::class);
-        $app->method('redirect')->willReturnCallback(static fn (string $url, int $status) => throw new RuntimeException($status . ' ' . $url));
-        $app->method('setHeader')->willReturnCallback(static function (string $name, string $value) use (&$answer, $app) {
+        $app->method('redirect')->willReturnCallback(static fn (string $url, int $status): never => throw new RuntimeException($status . ' ' . $url));
+        $app->method('setHeader')->willReturnCallback(static function (string $name, string $value) use (&$answer, $app): Stub {
             $answer = $value;
 
             return $app;

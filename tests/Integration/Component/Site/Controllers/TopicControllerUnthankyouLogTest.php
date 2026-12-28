@@ -71,7 +71,7 @@ class TopicControllerUnthankyouLogTest extends ControllerTestCase
         $this->runTask('unthankyou', $userid, $request + ['task' => 'unthankyou', 'mesid' => 1], 'get', 'site');
         $this->assertOnlyMessage('COM_KUNENA_THANKYOU_REMOVED_SUCCESS', 'success');
 
-        return array_map(static fn ($entry) => [$entry->getData()['operation'], (int) $entry->getData()['type']], (new ReflectionProperty(KunenaLog::class, 'entries'))->getValue());
+        return array_map(static fn ($entry): array => [$entry->getData()['operation'], (int) $entry->getData()['type']], (new ReflectionProperty(KunenaLog::class, 'entries'))->getValue());
     }
 
     public function testAMemberWhoTakesHisOwnThankYouBackIsNoModerator(): void

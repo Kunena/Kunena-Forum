@@ -52,6 +52,6 @@ class KunenaAccessDisabledPluginTest extends LibraryTestCase
         }
 
         $this->assertSame([], $warnings);
-        $this->assertSame([43], array_map(static fn ($user) => (int) $user->id, $receivers));
+        $this->assertSame([43], array_map(static fn ($user): int => (int) $user->id, $receivers));
     }
 }

@@ -102,7 +102,7 @@ class TemplatesControllerUpdateTest extends UnitTestCase
         // The update ends with the caches of the whole site: the test stops there.
         $done      = new RuntimeException('The files are done');
         $container = new Container();
-        $container->share(CacheControllerFactoryInterface::class, static fn () => throw $done);
+        $container->share(CacheControllerFactoryInterface::class, static fn (): never => throw $done);
         $language = $this->createStub(Language::class);
         $language->method('_')->willReturnArgument(0);
         $app = $this->createStub(CMSApplication::class);

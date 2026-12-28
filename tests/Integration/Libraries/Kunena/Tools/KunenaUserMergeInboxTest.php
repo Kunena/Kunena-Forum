@@ -17,6 +17,7 @@ use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Language;
 use Joomla\CMS\Plugin\PluginHelper;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Joomla\Event\Dispatcher;
@@ -27,6 +28,7 @@ use Kunena\Forum\Libraries\Tools\KunenaUserMerge;
 use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
+use PHPUnit\Framework\MockObject\Stub;
 
 /**
  * The tool "Merge users" and the plugin Inbox: the private messages, the notifications, the files and the blocks of the merged account
@@ -59,16 +61,16 @@ class KunenaUserMergeInboxTest extends IntegrationTestCase implements DBTestInte
 
         $driver    = $this->getDBDriver();
         $container = new Container();
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(DatabaseInterface::class, static fn () => $driver);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
         $dispatcher = new Dispatcher();
-        $container->share(DispatcherInterface::class, static fn () => $dispatcher);
-        $container->share(CacheControllerFactoryInterface::class, fn () => $this->createStub(CacheControllerFactoryInterface::class));
+        $container->share(DispatcherInterface::class, static fn (): Dispatcher => $dispatcher);
+        $container->share(CacheControllerFactoryInterface::class, fn (): Stub => $this->createStub(CacheControllerFactoryInterface::class));
 
         // An application of the command line (the helpers of the users load with it) and a language for the texts.
         $application = $this->createStub(CMSApplicationInterface::class);
         $application->method('getDispatcher')->willReturn($dispatcher);
-        $application->method('isClient')->willReturnCallback(static fn ($client) => $client === 'cli');
+        $application->method('isClient')->willReturnCallback(static fn ($client): bool => $client === 'cli');
         $language = $this->createStub(Language::class);
         $language->method('_')->willReturnArgument(0);
 
@@ -151,7 +153,7 @@ class KunenaUserMergeInboxTest extends IntegrationTestCase implements DBTestInte
 
             $moved = KunenaUserMerge::merge(self::FROM, self::INTO);
 
-            $rows = fn (string $sql): array => array_map(static fn ($row) => array_map(intval(...), array_values($row)), $this->fetchAll($sql));
+            $rows = fn (string $sql): array => array_map(static fn ($row): array => array_map(intval(...), array_values($row)), $this->fetchAll($sql));
 
             $this->assertSame(2, $moved['#__kunena_inbox'] ?? 0);
             $this->assertSame([[1, 102, 103], [2, 103, 102], [3, 103, 104]], $rows('SELECT id, user_id, sender_id FROM #__kunena_inbox ORDER BY id'));

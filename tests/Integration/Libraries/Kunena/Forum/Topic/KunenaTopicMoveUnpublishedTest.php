@@ -17,6 +17,7 @@ use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Language;
 use Joomla\CMS\Plugin\PluginHelper;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Joomla\Event\Dispatcher;
@@ -29,6 +30,7 @@ use Kunena\Forum\Libraries\Integration\KunenaActivity;
 use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
+use PHPUnit\Framework\MockObject\Stub;
 use ReflectionClass;
 use ReflectionProperty;
 
@@ -76,13 +78,13 @@ class KunenaTopicMoveUnpublishedTest extends IntegrationTestCase implements DBTe
         $driver     = $this->getDBDriver();
         $dispatcher = new Dispatcher();
         $container  = new Container();
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(DatabaseInterface::class, static fn () => $driver);
-        $container->share(DispatcherInterface::class, static fn () => $dispatcher);
-        $container->share(CacheControllerFactoryInterface::class, fn () => $this->createStub(CacheControllerFactoryInterface::class));
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
+        $container->share(DispatcherInterface::class, static fn (): Dispatcher => $dispatcher);
+        $container->share(CacheControllerFactoryInterface::class, fn (): Stub => $this->createStub(CacheControllerFactoryInterface::class));
         $application = $this->createStub(CMSApplicationInterface::class);
         $application->method('getDispatcher')->willReturn($dispatcher);
-        $application->method('isClient')->willReturnCallback(static fn ($client) => $client === 'cli');
+        $application->method('isClient')->willReturnCallback(static fn ($client): bool => $client === 'cli');
         $language = $this->createStub(Language::class);
         $language->method('transliterate')->willReturnArgument(0);
         // The refusals of the move are texts with their values (Text::sprintf()).
@@ -177,7 +179,7 @@ class KunenaTopicMoveUnpublishedTest extends IntegrationTestCase implements DBTe
     private function counts(): array
     {
         return array_map(
-            static fn ($row) => array_map(intval(...), array_values($row)),
+            static fn ($row): array => array_map(intval(...), array_values($row)),
             $this->fetchAll('SELECT numTopics, numPosts FROM #__kunena_categories WHERE id IN (2, 3) ORDER BY id')
         );
     }
@@ -216,7 +218,7 @@ class KunenaTopicMoveUnpublishedTest extends IntegrationTestCase implements DBTe
 
         $this->assertSame(
             [['posts' => 2, 'last_post_id' => 2]],
-            array_map(static fn ($row) => array_map(intval(...), $row), $this->fetchAll('SELECT posts, last_post_id FROM #__kunena_topics WHERE id = ' . self::TARGET))
+            array_map(static fn ($row): array => array_map(intval(...), $row), $this->fetchAll('SELECT posts, last_post_id FROM #__kunena_topics WHERE id = ' . self::TARGET))
         );
         $this->assertSame([[1, 2], [0, 0]], $this->counts());
     }
@@ -305,7 +307,7 @@ class KunenaTopicMoveUnpublishedTest extends IntegrationTestCase implements DBTe
 
         $this->assertSame(
             [[self::TARGET, 0], [self::UNAPPROVED, 0]],
-            array_map(static fn ($row) => array_map(intval(...), array_values($row)), $this->fetchAll('SELECT id, moved_id FROM #__kunena_topics ORDER BY id'))
+            array_map(static fn ($row): array => array_map(intval(...), array_values($row)), $this->fetchAll('SELECT id, moved_id FROM #__kunena_topics ORDER BY id'))
         );
     }
 
@@ -466,7 +468,7 @@ class KunenaTopicMoveUnpublishedTest extends IntegrationTestCase implements DBTe
     private function readMarks(bool $all = false): array
     {
         return array_map(
-            static fn ($row) => array_map(intval(...), array_values($row)),
+            static fn ($row): array => array_map(intval(...), array_values($row)),
             $this->fetchAll('SELECT user_id, topic_id, category_id' . ($all ? ', message_id, time' : '') . ' FROM #__kunena_user_read ORDER BY user_id, topic_id')
         );
     }

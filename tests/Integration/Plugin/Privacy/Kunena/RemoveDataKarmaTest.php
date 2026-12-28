@@ -126,7 +126,7 @@ class RemoveDataKarmaTest extends IntegrationTestCase implements DBTestInterface
     {
         $before      = Factory::$application;
         $application = $this->createStub(CMSApplicationInterface::class);
-        $application->method('isClient')->willReturnCallback(static fn ($client) => $client === 'api');
+        $application->method('isClient')->willReturnCallback(static fn ($client): bool => $client === 'api');
         Factory::$application = $application;
 
         try {

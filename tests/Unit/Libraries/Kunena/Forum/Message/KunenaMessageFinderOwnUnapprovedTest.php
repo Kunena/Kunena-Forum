@@ -17,6 +17,7 @@ use Joomla\Database\QueryInterface;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageFinder;
 use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Tests\Unit\UnitTestCase;
+use PHPUnit\Framework\MockObject\Stub;
 
 /**
  * The hold filter of the messages of a topic which waits for approval: its author finds his own unapproved messages too
@@ -35,14 +36,14 @@ class KunenaMessageFinderOwnUnapprovedTest extends UnitTestCase
         $this->requireJoomla();
 
         $db = $this->createStub(DatabaseDriver::class);
-        $db->method('quoteName')->willReturnCallback(static fn ($name) => '`' . str_replace('.', '`.`', $name) . '`');
+        $db->method('quoteName')->willReturnCallback(static fn ($name): string => '`' . str_replace('.', '`.`', $name) . '`');
 
         $finder = self::bare(KunenaMessageFinder::class, ['db' => $db]);
         $filter($finder);
 
         $where = [];
         $query = $this->createStub(QueryInterface::class);
-        $query->method('where')->willReturnCallback(static function ($condition) use (&$where, $query) {
+        $query->method('where')->willReturnCallback(static function ($condition) use (&$where, $query): Stub {
             $where[] = $condition;
 
             return $query;
@@ -60,21 +61,21 @@ class KunenaMessageFinderOwnUnapprovedTest extends UnitTestCase
 
     public function testTheAuthorFindsThePublishedMessagesAndHisOwnUnapprovedOnes(): void
     {
-        $where = $this->where(static fn (KunenaMessageFinder $finder) => $finder->filterByHoldOrOwnUnapproved([0], self::user(42)));
+        $where = $this->where(static fn (KunenaMessageFinder $finder): KunenaMessageFinder => $finder->filterByHoldOrOwnUnapproved([0], self::user(42)));
 
         $this->assertSame(['(`a`.`hold` IN (0) OR (`a`.`hold` = 1 AND `a`.`userid` = 42))'], $where);
     }
 
     public function testAGuestFindsOnlyTheHoldsOfTheList(): void
     {
-        $where = $this->where(static fn (KunenaMessageFinder $finder) => $finder->filterByHoldOrOwnUnapproved([0], self::user(0, false)));
+        $where = $this->where(static fn (KunenaMessageFinder $finder): KunenaMessageFinder => $finder->filterByHoldOrOwnUnapproved([0], self::user(0, false)));
 
         $this->assertSame(['`a`.`hold` IN (0)'], $where);
     }
 
     public function testTheHoldFilterAloneIsUnchanged(): void
     {
-        $where = $this->where(static fn (KunenaMessageFinder $finder) => $finder->filterByHold([0, 1]));
+        $where = $this->where(static fn (KunenaMessageFinder $finder): KunenaMessageFinder => $finder->filterByHold([0, 1]));
 
         $this->assertSame(['`a`.`hold` IN (0,1)'], $where);
     }

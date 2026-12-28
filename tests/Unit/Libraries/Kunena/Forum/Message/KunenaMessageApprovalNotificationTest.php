@@ -71,14 +71,14 @@ class KunenaMessageApprovalNotificationTest extends UnitTestCase
         $this->assertEquals($this->subscriber(7, 'first@example.org'), $list[0]);
         $this->assertEquals($this->subscriber(8, 'second@example.org'), $list[1]);
         $this->assertFlaggedAuthor($list[2]);
-        $this->assertCount(1, array_filter($list, static fn ($emailTo) => !empty($emailTo->approvedAuthor)));
+        $this->assertCount(1, array_filter($list, static fn ($emailTo): bool => !empty($emailTo->approvedAuthor)));
     }
 
     public function testAnAuthorWhoIsASubscriberIsAddedOnce(): void
     {
         $list = KunenaMessage::addApprovedAuthor([$this->subscriber(5, 'author@example.org'), $this->subscriber(7, 'first@example.org')], $this->author());
 
-        $authorEntries = array_values(array_filter($list, static fn ($emailTo) => (int) $emailTo->id === 5));
+        $authorEntries = array_values(array_filter($list, static fn ($emailTo): bool => (int) $emailTo->id === 5));
 
         $this->assertCount(2, $list);
         $this->assertCount(1, $authorEntries);

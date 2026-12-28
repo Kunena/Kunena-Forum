@@ -14,6 +14,7 @@ namespace Kunena\Tests\Integration\Libraries\Kunena\Route;
 
 use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Factory;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
@@ -46,8 +47,8 @@ class KunenaRoutePreloadAliasesTest extends IntegrationTestCase implements DBTes
         // configuration and an application: an empty configuration and an application of the command line (it stops at once).
         $driver    = $this->getDBDriver();
         $container = new Container();
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(DatabaseInterface::class, static fn () => $driver);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
 
         $application = $this->createStub(CMSApplicationInterface::class);
         $application->method('isClient')->willReturn(true);

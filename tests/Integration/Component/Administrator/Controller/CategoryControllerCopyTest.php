@@ -14,6 +14,7 @@ namespace Kunena\Tests\Integration\Component\Administrator\Controller;
 
 use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Factory;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Kunena\Forum\Administrator\Controller\CategoryController;
@@ -49,12 +50,12 @@ class CategoryControllerCopyTest extends IntegrationTestCase implements DBTestIn
         // configuration and an application: an empty configuration and an application of the command line.
         $driver    = $this->getDBDriver();
         $container = new Container();
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(DatabaseInterface::class, static fn () => $driver);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
 
         $application = $this->createStub(CMSApplicationInterface::class);
         // Not the site: the languages of the categories (KunenaMultilanguage) are not read from the language filter of the site.
-        $application->method('isClient')->willReturnCallback(static fn ($client) => $client !== 'site');
+        $application->method('isClient')->willReturnCallback(static fn ($client): bool => $client !== 'site');
 
         // The helper of the categories is loaded first: it loads all the categories when it is loaded, which the replaced
         // application could not do.

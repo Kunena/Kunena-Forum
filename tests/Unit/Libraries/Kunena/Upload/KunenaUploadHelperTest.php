@@ -23,7 +23,7 @@ class KunenaUploadHelperTest extends UnitTestCase
     public function testAFreeName(): void
     {
         $taken  = ['smile.png' => true, 'smile-2.png' => true, 'readme' => true];
-        $exists = static fn (string $name) => isset($taken[$name]);
+        $exists = static fn (string $name): bool => isset($taken[$name]);
 
         $this->assertSame('grin.png', T::uniqueName('Grin.PNG', $exists));
         $this->assertSame('smile-3.png', T::uniqueName('smile.png', $exists));
@@ -32,7 +32,7 @@ class KunenaUploadHelperTest extends UnitTestCase
 
     public function testAnUnsafeName(): void
     {
-        $none = static fn () => false;
+        $none = static fn (): false => false;
 
         // The folders of the name are gone (File::makeSafe()): it stays in the folder of the upload.
         $this->assertSame('etcpasswd', T::uniqueName('../../etc/passwd', $none));
@@ -42,7 +42,7 @@ class KunenaUploadHelperTest extends UnitTestCase
 
     public function testNoFreeNameLeft(): void
     {
-        $this->assertNull(T::uniqueName('smile.png', static fn () => true));
+        $this->assertNull(T::uniqueName('smile.png', static fn (): true => true));
     }
 
     /**
@@ -52,7 +52,7 @@ class KunenaUploadHelperTest extends UnitTestCase
     {
         $long = str_repeat('a', 80) . '.png';
 
-        $this->assertSame(str_repeat('a', 42) . '.png', T::uniqueName($long, static fn () => false));
-        $this->assertSame(str_repeat('a', 42) . '-999.png', T::uniqueName($long, static fn (string $name) => !str_contains($name, '-999')));
+        $this->assertSame(str_repeat('a', 42) . '.png', T::uniqueName($long, static fn (): false => false));
+        $this->assertSame(str_repeat('a', 42) . '-999.png', T::uniqueName($long, static fn (string $name): bool => !str_contains($name, '-999')));
     }
 }

@@ -14,6 +14,7 @@ namespace Kunena\Tests\Integration\Libraries\Kunena\User;
 
 use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Factory;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Joomla\Event\Dispatcher;
@@ -67,13 +68,13 @@ class KunenaUserHelperRecountTest extends IntegrationTestCase implements DBTestI
         $driver     = $this->getDBDriver();
         $dispatcher = new Dispatcher();
         $container  = new Container();
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(DatabaseInterface::class, static fn () => $driver);
-        $container->share(DispatcherInterface::class, static fn () => $dispatcher);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
+        $container->share(DispatcherInterface::class, static fn (): Dispatcher => $dispatcher);
         $application = $this->createStub(CMSApplicationInterface::class);
         $application->method('getDispatcher')->willReturn($dispatcher);
-        $application->method('isClient')->willReturnCallback(static fn ($client) => $client === 'administrator');
-        $application->method('enqueueMessage')->willReturnCallback(static function ($message): void {
+        $application->method('isClient')->willReturnCallback(static fn ($client): bool => $client === 'administrator');
+        $application->method('enqueueMessage')->willReturnCallback(static function ($message): never {
             throw new RuntimeException($message);
         });
 

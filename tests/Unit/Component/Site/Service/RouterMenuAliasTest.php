@@ -64,7 +64,7 @@ class RouterMenuAliasTest extends UnitTestCase
 
         $menu = $this->createStub(AbstractMenu::class);
         $menu->method('getMenu')->willReturn($items);
-        $menu->method('getItem')->willReturnCallback(static fn ($id) => $items[(int) $id] ?? null);
+        $menu->method('getItem')->willReturnCallback(static fn ($id): ?MenuItem => $items[(int) $id] ?? null);
         $this->menu  = $menu;
         $application = $this->createStub(CMSApplication::class);
         $application->method('getMenu')->willReturn($menu);
@@ -149,7 +149,7 @@ class RouterMenuAliasTest extends UnitTestCase
         [$child->parent_id, $child->alias, $child->query] = [7031, 'news', []];
         $this->menu   = $this->createStub(AbstractMenu::class);
         $this->menu->method('getMenu')->willReturn([7031 => $item, 7032 => $child]);
-        $this->menu->method('getItem')->willReturnCallback(static fn ($id) => (int) $id === 7031 ? $item : null);
+        $this->menu->method('getItem')->willReturnCallback(static fn ($id): ?MenuItem => (int) $id === 7031 ? $item : null);
 
         $this->assertSame(['7011-news'], $this->segments(7011, 7031));
     }

@@ -24,6 +24,7 @@ use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Forum\Site\Controllers\TopicController;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
+use PHPUnit\Framework\MockObject\Stub;
 use ReflectionClass;
 use ReflectionProperty;
 
@@ -48,21 +49,21 @@ class TopicStopForumSpamCacheTest extends UnitTestCase
         // A cache which keeps nothing yet and tells what it is given.
         $cache = $this->createStub(OutputController::class);
         $cache->method('get')->willReturn(false);
-        $cache->method('store')->willReturnCallback(function ($data, $id) {
+        $cache->method('store')->willReturnCallback(function ($data, $id): true {
             $this->stored[$id] = $data;
 
             return true;
         });
 
         $factory = $this->createStub(CacheControllerFactoryInterface::class);
-        $factory->method('createCacheController')->willReturnCallback(function ($type, $options) use ($cache) {
+        $factory->method('createCacheController')->willReturnCallback(function ($type, $options) use ($cache): Stub {
             $this->options = $options;
 
             return $cache;
         });
 
         $container = new Container();
-        $container->share(CacheControllerFactoryInterface::class, static fn () => $factory);
+        $container->share(CacheControllerFactoryInterface::class, static fn (): Stub => $factory);
 
         $this->container  = Factory::$container;
         Factory::$container = $container;

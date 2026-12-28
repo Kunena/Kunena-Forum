@@ -35,6 +35,8 @@ use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
 use ReflectionClass;
 use ReflectionProperty;
+use Joomla\Database\DatabaseDriver;
+use PHPUnit\Framework\MockObject\Stub;
 
 /**
  * A deleted category (the categories of the backend) takes the files of its messages with it. KunenaCategory::delete() removed the
@@ -85,10 +87,10 @@ class KunenaCategoryDeleteAttachmentsTest extends IntegrationTestCase implements
         $driver     = $this->getDBDriver();
         $dispatcher = new Dispatcher();
         $container  = new Container();
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(DatabaseInterface::class, static fn () => $driver);
-        $container->share(DispatcherInterface::class, static fn () => $dispatcher);
-        $container->share(CacheControllerFactoryInterface::class, fn () => $this->createStub(CacheControllerFactoryInterface::class));
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
+        $container->share(DispatcherInterface::class, static fn (): Dispatcher => $dispatcher);
+        $container->share(CacheControllerFactoryInterface::class, fn (): Stub => $this->createStub(CacheControllerFactoryInterface::class));
         // The Joomla user of a saved Kunena user (the flag of a moderator is saved after the delete): a user with its id.
         $userFactory = $this->createStub(UserFactoryInterface::class);
         $userFactory->method('loadUserById')->willReturnCallback(static function (int $id): User {
@@ -97,10 +99,10 @@ class KunenaCategoryDeleteAttachmentsTest extends IntegrationTestCase implements
 
             return $user;
         });
-        $container->share(UserFactoryInterface::class, static fn () => $userFactory);
+        $container->share(UserFactoryInterface::class, static fn (): Stub => $userFactory);
         $application = $this->createStub(CMSApplicationInterface::class);
         $application->method('getDispatcher')->willReturn($dispatcher);
-        $application->method('isClient')->willReturnCallback(static fn ($client) => $client === 'cli');
+        $application->method('isClient')->willReturnCallback(static fn ($client): bool => $client === 'cli');
         $language = $this->createStub(Language::class);
         $language->method('transliterate')->willReturnArgument(0);
         $config = (new ReflectionClass(KunenaConfig::class))->newInstanceWithoutConstructor();

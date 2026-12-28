@@ -18,6 +18,7 @@ use Joomla\CMS\Mail\MailerFactoryInterface;
 use Kunena\Forum\Libraries\Tools\KunenaMailTest;
 use Kunena\Tests\Integration\LibraryTestCase;
 use Kunena\Tests\Unit\Support\Files;
+use PHPUnit\Framework\MockObject\Stub;
 
 /**
  * The test e-mails have the sender of the real ones: they had the title of the forum, also when the option "Sender name" had another name, so a mistake in
@@ -31,7 +32,7 @@ class KunenaMailTestSenderTest extends LibraryTestCase
     {
         $senders = [];
         $mail    = $this->createStub(Mail::class);
-        $mail->method('setSender')->willReturnCallback(function ($from) use (&$senders, $mail) {
+        $mail->method('setSender')->willReturnCallback(function ($from) use (&$senders, $mail): Stub {
             $senders[] = $from;
 
             return $mail;
@@ -39,7 +40,7 @@ class KunenaMailTestSenderTest extends LibraryTestCase
         $mail->method('send')->willReturn(true);
         $factory = $this->createStub(MailerFactoryInterface::class);
         $factory->method('createMailer')->willReturn($mail);
-        Factory::getContainer()->share(MailerFactoryInterface::class, static fn () => $factory);
+        Factory::getContainer()->share(MailerFactoryInterface::class, static fn (): Stub => $factory);
 
         $this->assertTrue(KunenaMailTest::send('me@example.com')['ok']);
         $this->assertSame([['forum@example.com', 'The Team']], $senders);

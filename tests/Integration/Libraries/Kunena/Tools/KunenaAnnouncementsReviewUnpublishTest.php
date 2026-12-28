@@ -15,6 +15,7 @@ namespace Kunena\Tests\Integration\Libraries\Kunena\Tools;
 use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Cache\Controller\OutputController;
 use Joomla\CMS\Factory;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Kunena\Forum\Libraries\Cache\KunenaLayoutCache;
@@ -22,6 +23,7 @@ use Kunena\Forum\Libraries\Tools\KunenaAnnouncementsReview;
 use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
+use PHPUnit\Framework\MockObject\Stub;
 use ReflectionProperty;
 
 /**
@@ -74,9 +76,9 @@ class KunenaAnnouncementsReviewUnpublishTest extends IntegrationTestCase impleme
 
         $driver    = $this->getDBDriver();
         $container = new Container();
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(DatabaseInterface::class, static fn () => $driver);
-        $container->share(CacheControllerFactoryInterface::class, static fn () => $factory);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
+        $container->share(CacheControllerFactoryInterface::class, static fn (): Stub => $factory);
 
         $this->container    = Factory::$container;
         Factory::$container = $container;

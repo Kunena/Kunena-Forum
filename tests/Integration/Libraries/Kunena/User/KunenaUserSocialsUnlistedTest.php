@@ -20,6 +20,7 @@ use Joomla\CMS\Factory;
 use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\User\KunenaUserSocials;
 use Kunena\Tests\Integration\LibraryTestCase;
+use PHPUnit\Framework\MockObject\Stub;
 use ReflectionProperty;
 
 /**
@@ -36,7 +37,7 @@ class KunenaUserSocialsUnlistedTest extends LibraryTestCase
     {
         parent::setUp();
 
-        Factory::getContainer()->share(CacheControllerFactoryInterface::class, fn () => $this->createStub(CacheControllerFactoryInterface::class));
+        Factory::getContainer()->share(CacheControllerFactoryInterface::class, fn (): Stub => $this->createStub(CacheControllerFactoryInterface::class));
         $this->components = (new ReflectionProperty(ComponentHelper::class, 'components'))->getValue();
         $this->insertRow('#__kunena_users', ['userid' => self::USER, 'socials' => '{"facebook":{"value":"fbuser"},"github":{"value":"ghuser"}}']);
     }
@@ -56,7 +57,7 @@ class KunenaUserSocialsUnlistedTest extends LibraryTestCase
     {
         $record = new ComponentRecord(['option' => 'com_kunena', 'enabled' => 1]);
         $record->setParams(new Registry(['socials' => array_map(
-            static fn ($key) => ['key' => $key, 'title' => $key, 'url' => '##VALUE##', 'fa' => '', 'nourl' => 1, 'enabled' => 1],
+            static fn ($key): array => ['key' => $key, 'title' => $key, 'url' => '##VALUE##', 'fa' => '', 'nourl' => 1, 'enabled' => 1],
             $keys
         )]));
         (new ReflectionProperty(ComponentHelper::class, 'components'))->setValue(null, ['com_kunena' => $record] + (array) $this->components);

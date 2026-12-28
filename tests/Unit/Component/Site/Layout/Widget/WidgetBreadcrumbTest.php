@@ -45,7 +45,7 @@ class WidgetBreadcrumbTest extends UnitTestCase
         }
 
         $menu = $this->createStub(AbstractMenu::class);
-        $menu->method('getItem')->willReturnCallback(static fn ($id) => $objects[$id] ?? null);
+        $menu->method('getItem')->willReturnCallback(static fn ($id): ?MenuItem => $objects[$id] ?? null);
 
         return $menu;
     }

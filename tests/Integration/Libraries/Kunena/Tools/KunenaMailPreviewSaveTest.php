@@ -38,7 +38,7 @@ class KunenaMailPreviewSaveTest extends LibraryTestCase
         $component->setParams(new Registry(['mail_style' => 'plaintext']));
         $this->replace(ComponentHelper::class, 'components', ['com_mails' => $component]);
 
-        Factory::getContainer()->share(LanguageFactoryInterface::class, static fn () => new LanguageFactory());
+        Factory::getContainer()->share(LanguageFactoryInterface::class, static fn (): LanguageFactory => new LanguageFactory());
 
         try {
             $this->insertRow('#__mail_templates', ['template_id' => $id, 'extension' => 'com_kunena', 'language' => '', 'subject' => 'A', 'body' => 'B',

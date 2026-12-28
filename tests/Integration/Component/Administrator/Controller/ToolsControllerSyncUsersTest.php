@@ -22,6 +22,7 @@ use Joomla\CMS\Session\Session;
 use Joomla\CMS\Uri\Uri;
 use Joomla\CMS\User\User;
 use Joomla\CMS\User\UserFactoryInterface;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Joomla\Event\Dispatcher;
@@ -36,6 +37,7 @@ use Kunena\Forum\Libraries\User\KunenaUserName;
 use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
+use PHPUnit\Framework\MockObject\Stub;
 use ReflectionClass;
 use ReflectionProperty;
 
@@ -79,8 +81,8 @@ class ToolsControllerSyncUsersTest extends IntegrationTestCase implements DBTest
 
         $driver    = $this->getDBDriver();
         $container = new Container();
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(DatabaseInterface::class, static fn () => $driver);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
         $userFactory = $this->createStub(UserFactoryInterface::class);
         // The accounts: their delete of Joomla is recorded (its clean-up is the work of the plugins, tested with them).
         $userFactory->method('loadUserById')->willReturnCallback(function (int $id): User {
@@ -107,7 +109,7 @@ class ToolsControllerSyncUsersTest extends IntegrationTestCase implements DBTest
 
             return $user;
         });
-        $container->share(UserFactoryInterface::class, static fn () => $userFactory);
+        $container->share(UserFactoryInterface::class, static fn (): Stub => $userFactory);
 
         $language = $this->createStub(Language::class);
         $language->method('_')->willReturnArgument(0);
@@ -138,7 +140,7 @@ class ToolsControllerSyncUsersTest extends IntegrationTestCase implements DBTest
 
         // The redirect after the task: the router of the backend gives the address back.
         $router = $this->createStub(Router::class);
-        $router->method('build')->willReturnCallback(static fn ($url) => new Uri($url));
+        $router->method('build')->willReturnCallback(static fn ($url): Uri => new Uri($url));
 
         $this->saved = [
             'container'   => Factory::$container,
@@ -264,7 +266,7 @@ class ToolsControllerSyncUsersTest extends IntegrationTestCase implements DBTest
 
         return [
             'messages' => array_column($this->fetchAll('SELECT name FROM #__kunena_messages ORDER BY id'), 'name'),
-            'topics'   => array_map(static fn ($row) => $row['first_post_guest_name'] . '/' . $row['last_post_guest_name'], $this->fetchAll('SELECT first_post_guest_name, last_post_guest_name FROM #__kunena_topics ORDER BY id')),
+            'topics'   => array_map(static fn ($row): string => $row['first_post_guest_name'] . '/' . $row['last_post_guest_name'], $this->fetchAll('SELECT first_post_guest_name, last_post_guest_name FROM #__kunena_topics ORDER BY id')),
         ];
     }
 

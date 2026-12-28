@@ -47,6 +47,7 @@ use Kunena\Tests\Integration\LibraryTestCase;
 use Kunena\Tests\Integration\SchemaGenerator;
 use Psr\Log\NullLogger;
 use ReflectionProperty;
+use PHPUnit\Framework\MockObject\Stub;
 
 /**
  * A test which runs a task of a controller against the database of the tests: the request, its token and the user of the test are
@@ -144,13 +145,13 @@ abstract class ControllerTestCase extends LibraryTestCase
         Factory::$language = $language;
 
         $container = Factory::getContainer();
-        $container->share(CacheControllerFactoryInterface::class, fn () => $this->createStub(CacheControllerFactoryInterface::class));
+        $container->share(CacheControllerFactoryInterface::class, fn (): Stub => $this->createStub(CacheControllerFactoryInterface::class));
         $users = $this->createStub(UserFactoryInterface::class);
         $users->method('loadUserById')->willReturnCallback(fn (int $id): User => $this->account($id));
-        $container->share(UserFactoryInterface::class, static fn () => $users);
+        $container->share(UserFactoryInterface::class, static fn (): Stub => $users);
 
         $router = $this->createStub(Router::class);
-        $router->method('build')->willReturnCallback(static fn ($url) => new Uri($url));
+        $router->method('build')->willReturnCallback(static fn ($url): Uri => new Uri($url));
         $this->replace(Route::class, '_router', ['administrator' => $router, 'site' => $router]);
         $this->replace(KunenaRoute::class, 'adminApp', true);
 
@@ -341,14 +342,14 @@ abstract class ControllerTestCase extends LibraryTestCase
         $app = $this->createStub(CMSApplication::class);
         $app->method('getDispatcher')->willReturn(Factory::getContainer()->get(DispatcherInterface::class));
         $app->method('getConfig')->willReturn(new Registry($this->siteConfig));
-        $app->method('isClient')->willReturnCallback(static fn ($name) => $name === $client);
+        $app->method('isClient')->willReturnCallback(static fn ($name): bool => $name === $client);
         $app->method('getName')->willReturn($client);
         $app->method('getIdentity')->willReturn($this->account($userid));
         $app->method('getSession')->willReturn($session);
         $app->method('getLogger')->willReturn(new NullLogger());
         $app->method('getLanguage')->willReturn(Factory::$language);
         $app->method('get')->willReturnCallback(fn ($name, $default = null) => $this->siteConfig[$name] ?? ['secret' => 'secret', 'session_metadata' => false][$name] ?? $default);
-        $app->method('getInput')->willReturnCallback(fn () => $this->request);
+        $app->method('getInput')->willReturnCallback(fn (): ?Input => $this->request);
         $app->method('close')->willThrowException(new TaskEnded());
         $app->method('enqueueMessage')->willReturnCallback(function ($message, $type = 'message'): void {
             $this->messages[] = [(string) $message, $type];

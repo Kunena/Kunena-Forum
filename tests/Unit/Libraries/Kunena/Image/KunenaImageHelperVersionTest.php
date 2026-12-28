@@ -68,4 +68,37 @@ class KunenaImageHelperVersionTest extends UnitTestCase
         $this->assertSame([36, 1], $this->smallCopy(800, 10, 36, 36));
         $this->assertSame([1, 36], $this->smallCopy(10, 800, 36, 36));
     }
+
+    /**
+     * The whole picture was enlarged before it was cropped: 6000 x 10 to 259200 x 432 pixels, more than the memory of PHP.
+     */
+    public function testACroppedPictureFillsTheSizeAndNeedsNoMoreMemory(): void
+    {
+        $this->assertSame([100, 100], $this->smallCopy(400, 200, 100, 100, true));
+        $this->assertSame([100, 100], $this->smallCopy(200, 400, 100, 100, true));
+        $this->assertSame([100, 50], $this->smallCopy(300, 300, 100, 50, true), 'A square picture for a size which is not.');
+        $this->assertSame([432, 432], $this->smallCopy(6000, 10, 432, 432, true));
+    }
+
+    /**
+     * The middle of the picture is kept, and its transparent parts stay transparent.
+     */
+    public function testTheMiddleIsKeptWithItsTransparentParts(): void
+    {
+        // 300 x 100: the left third red, the middle transparent, the right third blue.
+        $picture = imagecreatetruecolor(300, 100);
+        imagealphablending($picture, false);
+        imagesavealpha($picture, true);
+        imagefilledrectangle($picture, 0, 0, 99, 99, imagecolorallocatealpha($picture, 255, 0, 0, 0));
+        imagefilledrectangle($picture, 100, 0, 199, 99, imagecolorallocatealpha($picture, 0, 255, 0, 127));
+        imagefilledrectangle($picture, 200, 0, 299, 99, imagecolorallocatealpha($picture, 0, 0, 255, 0));
+        imagepng($picture, $this->folder . '/source.png');
+
+        KunenaImageHelper::version($this->folder . '/source.png', $this->folder, 'size.png', 50, 50, 70, KunenaImage::SCALE_INSIDE, true);
+        $size = imagecreatefrompng($this->folder . '/size.png');
+
+        foreach ([5, 25, 45] as $x) {
+            $this->assertSame(127, (imagecolorat($size, $x, 25) >> 24) & 0x7F);
+        }
+    }
 }

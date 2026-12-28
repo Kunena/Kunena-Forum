@@ -89,12 +89,17 @@ class KunenaImageHelper
                 $width  = $image->getWidth();
                 $height = $image->getHeight();
 
-                if ($crop && $width > $height) {
-                    $image = $image->resize($width * $maxHeight / $height, $maxHeight, false, $scale);
-                    $image = $image->crop($maxWidth, $maxHeight);
-                } elseif ($crop && $width < $height) {
-                    $image = $image->resize($maxWidth, $height * $maxWidth / $width, false, $scale);
-                    $image = $image->crop($maxWidth, $maxHeight);
+                // Cropped to the shape of the size first and resized then: the whole picture was enlarged before the crop, and a long one (1920 x 5)
+                // needed more memory than PHP has, a fatal error on every page with the avatar.
+                if ($crop) {
+                    $cropWidth  = max(1, min($width, (int) round($height * $maxWidth / $maxHeight)));
+                    $cropHeight = max(1, min($height, (int) round($width * $maxHeight / $maxWidth)));
+
+                    if ($cropWidth < $width || $cropHeight < $height) {
+                        $image->crop($cropWidth, $cropHeight, null, null, false);
+                    }
+
+                    $image = $image->resize($maxWidth, $maxHeight, false, KunenaImage::SCALE_FILL);
                 } else {
                     $image = $image->resize($maxWidth, $maxHeight, false, $scale);
                 }

@@ -193,6 +193,12 @@ class KunenaProfileKunena extends KunenaProfile
         } else {
             // The username, the real name or the display name: the configuration, or the choice of the user.
             $name = KunenaUserName::get($user);
+
+            // A user who is deleted has no name: the one which is kept with his post. Without it a moderator who deleted, restored or
+            // approved the post saved it without its name.
+            if ($name === '') {
+                $name = $visitorname;
+            }
         }
 
         if ($escape) {

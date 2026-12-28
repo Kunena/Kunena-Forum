@@ -13,6 +13,7 @@
 namespace Kunena\Tests\Unit\Libraries\Kunena\User;
 
 use Joomla\Registry\Registry;
+use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Integration\KunenaProfile;
 use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Plugin\Kunena\Kunena\Helper\KunenaProfileKunena;
@@ -61,5 +62,26 @@ class KunenaUserNameEscapeTest extends UnitTestCase
         $guest = self::bare(KunenaUser::class, ['userid' => 0, 'name' => '']);
 
         $this->assertSame('Tom &amp; Jerry &lt;3', $guest->getName('Tom & Jerry <3'));
+    }
+
+    /**
+     * A deleted user keeps his number on his posts, and has no name: the one of the post. The profile of the forum gave none, and the post
+     * lost it for good when a moderator approved, deleted or restored it.
+     */
+    public function testADeletedUserHasTheNameOfHisPost(): void
+    {
+        $deleted  = self::bare(KunenaUser::class, ['userid' => 99, 'name' => '', 'username' => '']);
+        $instance = new ReflectionProperty(KunenaConfig::class, 'instance');
+        $saved    = $instance->getValue();
+        $config   = self::bare(KunenaConfig::class, []);
+        (new ReflectionProperty(KunenaConfig::class, 'config'))->setValue($config, ['username' => 1, 'userCanChooseName' => 0, 'displayNameField' => 0]);
+        $instance->setValue(null, $config);
+
+        try {
+            $this->assertSame('Tom & Jerry', $deleted->getName('Tom & Jerry', false));
+            $this->assertSame('Tom &amp; Jerry', $deleted->getName('Tom & Jerry'));
+        } finally {
+            $instance->setValue(null, $saved);
+        }
     }
 }

@@ -269,7 +269,7 @@ class KunenaSampleData
                 try {
                     $db->execute();
                 } catch (ExecutionFailureException $e) {
-                    throw new KunenaException($e->getMessage(), $e->getCode());
+                    throw new KunenaException($e->getMessage(), $e->getCode(), $e);
                 }
             }
         }
@@ -290,7 +290,7 @@ class KunenaSampleData
         try {
             $db->execute();
         } catch (ExecutionFailureException $e) {
-            throw new KunenaException($e->getMessage(), $e->getCode());
+            throw new KunenaException($e->getMessage(), $e->getCode(), $e);
         }
 
         // The welcome message is a post of the user who installs: one more, when it went in (his count was set to 1).
@@ -305,7 +305,7 @@ class KunenaSampleData
             try {
                 $db->execute();
             } catch (ExecutionFailureException $e) {
-                throw new KunenaException($e->getMessage(), $e->getCode());
+                throw new KunenaException($e->getMessage(), $e->getCode(), $e);
             }
         }
 
@@ -318,7 +318,7 @@ class KunenaSampleData
         } catch (Exception $e) {
             // The exception thrown by Kunena, as above. It was KunenaInstallerException, a class which does not exist: a failure of
             // this query ended in "Class not found" instead of its message.
-            throw new KunenaException($e->getMessage(), (int) $e->getCode());
+            throw new KunenaException($e->getMessage(), (int) $e->getCode(), $e);
         }
     }
 }

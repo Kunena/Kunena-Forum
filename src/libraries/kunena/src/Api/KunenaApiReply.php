@@ -346,7 +346,7 @@ abstract class KunenaApiReply
         try {
             $parent->tryAuthorise('reply', $me);
         } catch (Exception $e) {
-            throw new RuntimeException($e->getMessage(), 403);
+            throw new RuntimeException($e->getMessage(), 403, $e);
         }
 
         if ($me->canDoCaptcha() && self::captchaEnabled()) {
@@ -411,7 +411,7 @@ abstract class KunenaApiReply
             $saved = $message->save();
         } catch (Exception $e) {
             // The flood protection and the same text again keep their status: the save checks them once more for requests sent together.
-            throw new RuntimeException($e->getMessage(), \in_array($e->getCode(), [409, 429], true) ? $e->getCode() : 400);
+            throw new RuntimeException($e->getMessage(), \in_array($e->getCode(), [409, 429], true) ? $e->getCode() : 400, $e);
         }
 
         // A save which the database refused (false, no exception): the reply was answered as posted, and the subscribers got the

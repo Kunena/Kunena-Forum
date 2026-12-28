@@ -384,7 +384,7 @@ trait MessageAttachmentsTrait
             try {
                 $attachment->delete();
             } catch (Exception $e) {
-                throw new Exception($e->getMessage());
+                throw new Exception($e->getMessage(), previous: $e);
             }
 
             if ($counted && (int) $this->hold === (int) $this->getTopic()->hold) {

@@ -234,7 +234,7 @@ class KunenaModelInstall extends BaseDatabaseModel
         try {
             $db->execute();
         } catch (Exception $e) {
-            throw new KunenaException($e->getMessage(), $e->getCode());
+            throw new KunenaException($e->getMessage(), $e->getCode(), $e);
         }
 
         $db    = Factory::getContainer()->get(DatabaseInterface::class);
@@ -253,7 +253,7 @@ class KunenaModelInstall extends BaseDatabaseModel
         try {
             $table->store();
         } catch (Exception $e) {
-            throw new KunenaException($e->getMessage(), $e->getCode());
+            throw new KunenaException($e->getMessage(), $e->getCode(), $e);
         }
 
         // The menu items are made for every published content language of a multilingual site, else only for the
@@ -511,7 +511,7 @@ class KunenaModelInstall extends BaseDatabaseModel
         try {
             $table->bind($data);
         } catch (Exception $e) {
-            throw new KunenaException($e->getMessage(), $e->getCode());
+            throw new KunenaException($e->getMessage(), $e->getCode(), $e);
         }
 
         if (!$table->check() || !$table->store()) {

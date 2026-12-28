@@ -1146,7 +1146,7 @@ abstract class KunenaUserHelper
         try {
             $transport = new StreamTransport($options);
         } catch (Exception $e) {
-            throw new Exception($e->getMessage());
+            throw new Exception($e->getMessage(), previous: $e);
         }
 
         // Create a 'stream' transport.

@@ -332,7 +332,7 @@ class KunenaImage extends Image
         try {
             $imgProperties = self::getImageFileProperties($this->getPath());
         } catch (Exception $e) {
-            throw new Exception($e->getMessage());
+            throw new Exception($e->getMessage(), previous: $e);
         }
 
         if ($imgProperties->mime == MIME_GIF) {

@@ -196,7 +196,7 @@ trait MessageNotificationTrait
         try {
             $msg = trim($layout->render($subscription || $approvedAuthor ? 'default' : 'moderator'));
         } catch (Exception $e) {
-            throw new Exception($e->getMessage());
+            throw new Exception($e->getMessage(), previous: $e);
         }
 
         $mail->setBody($msg);
@@ -1195,7 +1195,7 @@ trait MessageNotificationTrait
                     $onRecipientSent($recipientIndex);
                 }
             } catch (Exception $e) {
-                throw new Exception($e->getMessage());
+                throw new Exception($e->getMessage(), previous: $e);
             } finally {
                 // Restore original language regardless of success or failure: from the folders which the switch loaded (the files
                 // of Kunena are not in the language folder of the site, so the load found nothing, the strings stayed in the
@@ -1247,7 +1247,7 @@ trait MessageNotificationTrait
         try {
             $this->_db->execute();
         } catch (ExecutionFailureException $e) {
-            throw new Exception($e->getMessage());
+            throw new Exception($e->getMessage(), previous: $e);
         }
     }
 }

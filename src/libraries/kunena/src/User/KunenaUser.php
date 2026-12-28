@@ -646,7 +646,7 @@ class KunenaUser
         try {
             $result = $table->delete($this->userid);
         } catch (Exception $e) {
-            throw new Exception($e->getMessage());
+            throw new Exception($e->getMessage(), previous: $e);
         }
 
         $access = KunenaAccess::getInstance();
@@ -2295,7 +2295,7 @@ class KunenaUser
         try {
             $table->check();
         } catch (Exception $e) {
-            throw new Exception($e->getMessage());
+            throw new Exception($e->getMessage(), previous: $e);
         }
 
         // Are we creating a new user
@@ -2325,7 +2325,7 @@ class KunenaUser
         try {
             $result = $table->store();
         } catch (Exception $e) {
-            throw new Exception($e->getMessage());
+            throw new Exception($e->getMessage(), previous: $e);
         }
 
         $access = KunenaAccess::getInstance();

@@ -95,7 +95,7 @@ class CategoryDisplay extends KunenaControllerDisplay
         try {
             $this->category->tryAuthorise('read');
         } catch (Exception $e) {
-            throw new KunenaException($e->getMessage(), 404);
+            throw new KunenaException($e->getMessage(), 404, $e);
         }
 
         $this->topics = $model->getTopics();

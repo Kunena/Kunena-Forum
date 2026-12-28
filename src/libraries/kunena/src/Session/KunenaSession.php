@@ -149,7 +149,7 @@ class KunenaSession
         try {
             $result = $table->delete($this->userid);
         } catch (Exception $e) {
-            throw new RuntimeException($e->getMessage());
+            throw new RuntimeException($e->getMessage(), previous: $e);
         }
 
         return $result;
@@ -320,7 +320,7 @@ class KunenaSession
                 return false;
             }
         } catch (Exception $e) {
-            throw new RuntimeException($e->getMessage());
+            throw new RuntimeException($e->getMessage(), previous: $e);
         }
 
         // Are we creating a new user
@@ -335,7 +335,7 @@ class KunenaSession
         try {
             $result = $table->store();
         } catch (Exception $e) {
-            throw new RuntimeException($e->getMessage());
+            throw new RuntimeException($e->getMessage(), previous: $e);
         }
 
         // The row exists now: a second save in the same request ("Mark all forum read" in the first request of a member) inserted it

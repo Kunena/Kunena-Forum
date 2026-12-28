@@ -183,7 +183,7 @@ abstract class KunenaDatabaseObject
             $dispatcher = Factory::getContainer()->get(DispatcherInterface::class);
             $dispatcher->dispatch('onKunenaBeforeDelete', new KunenaBeforeDeleteEvent('onKunenaBeforeDelete', ['com_kunena.' . $this->_name, $table]));
         } catch (Exception $e) {
-            throw new Exception($e->getMessage());
+            throw new Exception($e->getMessage(), previous: $e);
         }
 
         // Table::delete() of Joomla says a refusal with false, not with an exception: the object was counted as deleted all the same
@@ -360,7 +360,7 @@ abstract class KunenaDatabaseObject
             $dispatcher = Factory::getContainer()->get(DispatcherInterface::class);
             $dispatcher->dispatch('onKunenaBeforeSave', new KunenaBeforeSaveEvent('onKunenaBeforeSave', ['com_kunena.' . $this->_name, &$table, $isNew]));
         } catch (Exception $e) {
-            throw new Exception($e->getMessage());
+            throw new Exception($e->getMessage(), previous: $e);
         }
 
         // Only the columns which this request changed: the whole row took back what another request saved since it was loaded (a post which a
@@ -376,7 +376,7 @@ abstract class KunenaDatabaseObject
                 return $this->_saving = false;
             }
         } catch (Exception $e) {
-            throw new KunenaException($e->getMessage());
+            throw new KunenaException($e->getMessage(), previous: $e);
         }
 
         $this->rememberRow();

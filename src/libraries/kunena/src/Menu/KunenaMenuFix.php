@@ -330,7 +330,7 @@ abstract class KunenaMenuFix
         try {
             self::$items = $db->loadObjectList('id');
         } catch (ExecutionFailureException $e) {
-            throw new KunenaException(Text::sprintf('JERROR_LOADING_MENUS', $e->getMessage()), 500);
+            throw new KunenaException(Text::sprintf('JERROR_LOADING_MENUS', $e->getMessage()), 500, $e);
         }
 
         foreach (self::$items as $item) {

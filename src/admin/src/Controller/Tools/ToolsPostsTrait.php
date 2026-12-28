@@ -22,6 +22,7 @@ use Joomla\CMS\MVC\Controller\FormController;
 use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\CMS\Session\Session;
 use Joomla\Utilities\ArrayHelper;
+use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
@@ -627,6 +628,18 @@ trait ToolsPostsTrait
 
         if (!$ids) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_TOOLS_DRAFTS_NONE_CHOSEN'), 'warning');
+
+            return;
+        }
+
+        // Nothing is published then: the message named a closed topic or an author without the right to reply.
+        $config = KunenaConfig::getInstance();
+
+        if ($config->readOnly || $config->boardOffline) {
+            $this->app->enqueueMessage(
+                Text::_($config->boardOffline ? 'COM_KUNENA_A_BOARD_OFFLINE' : 'COM_KUNENA_A_BOARD_READONLY') . ': ' . Text::plural('COM_KUNENA_TOOLS_DRAFTS_N_PUBLISHED', 0),
+                'warning'
+            );
 
             return;
         }

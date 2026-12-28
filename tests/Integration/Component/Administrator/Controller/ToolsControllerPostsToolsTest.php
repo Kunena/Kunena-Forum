@@ -481,4 +481,17 @@ class ToolsControllerPostsToolsTest extends IntegrationTestCase implements DBTes
         $this->assertSame([['COM_KUNENA_TOOLS_DRAFTS_N_DELETED', 'success']], $this->postTool('deleteDrafts', ['age' => 90, 'ids' => [1, 2]]));
         $this->assertSame([2], array_map('intval', array_column($this->fetchAll('SELECT id FROM #__kunena_drafts'), 'id')));
     }
+
+    /**
+     * While the forum is offline or in read-only mode the tool said that the topic was closed or its author might not reply.
+     */
+    public function testPublishNowSaysThatTheForumIsOffline(): void
+    {
+        foreach (['boardOffline' => 'COM_KUNENA_A_BOARD_OFFLINE', 'readOnly' => 'COM_KUNENA_A_BOARD_READONLY'] as $setting => $text) {
+            (new ReflectionProperty(KunenaConfig::class, 'config'))->setValue(KunenaConfig::getInstance(), [$setting => 1] + ['boardOffline' => 0, 'readOnly' => 0]);
+            $messages = $this->postTool('publishScheduled', ['age' => 90, 'ids' => [1]]);
+
+            $this->assertSame([$text . ': COM_KUNENA_TOOLS_DRAFTS_N_PUBLISHED', 'warning'], end($messages));
+        }
+    }
 }

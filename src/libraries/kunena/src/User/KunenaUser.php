@@ -1608,13 +1608,14 @@ class KunenaUser
     public function getTime(): KunenaDate
     {
         if (!isset($this->_time)) {
-            $timezone = Factory::getApplication()->get('offset', null);
+            // In the time zone of the site first: an unknown zone of the member (an offset of an old Joomla, like "5.5") ended his profile page with an
+            // error for everybody, as Joomla's date refuses it too.
+            $timezone    = Factory::getApplication()->get('offset', null);
+            $this->_time = new KunenaDate('now', $timezone);
 
             if ($this->userid) {
                 $timezone = KunenaUserHelper::getTimezone((int) $this->userid, $timezone);
             }
-
-            $this->_time = new KunenaDate('now', $timezone);
 
             try {
                 $offset = new DateTimeZone($timezone);

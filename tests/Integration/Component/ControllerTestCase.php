@@ -342,7 +342,7 @@ abstract class ControllerTestCase extends LibraryTestCase
         $app->method('getSession')->willReturn($session);
         $app->method('getLogger')->willReturn(new NullLogger());
         $app->method('getLanguage')->willReturn(Factory::$language);
-        $app->method('get')->willReturnCallback(static fn ($name, $default = null) => ['secret' => 'secret', 'session_metadata' => false][$name] ?? $default);
+        $app->method('get')->willReturnCallback(fn ($name, $default = null) => $this->siteConfig[$name] ?? ['secret' => 'secret', 'session_metadata' => false][$name] ?? $default);
         $app->method('getInput')->willReturnCallback(fn () => $this->request);
         $app->method('close')->willThrowException(new TaskEnded());
         $app->method('enqueueMessage')->willReturnCallback(function ($message, $type = 'message'): void {

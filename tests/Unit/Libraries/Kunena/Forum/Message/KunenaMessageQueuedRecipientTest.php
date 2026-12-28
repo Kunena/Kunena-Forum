@@ -22,6 +22,7 @@ use Joomla\Event\Dispatcher;
 use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Access\KunenaAccess;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
+use Kunena\Forum\Libraries\Email\KunenaEmail;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
@@ -184,6 +185,26 @@ class KunenaMessageQueuedRecipientTest extends UnitTestCase
         $this->assertSame([self::MODERATOR], $this->mailed(0, [], 1));
         $this->assertSame([self::NO_PROFILE, self::MODERATOR], $this->mailed(0, [self::NO_PROFILE], 1));
         $this->assertSame([], $this->mailed(0, [], 2));
+    }
+
+    /**
+     * An address of an imported account which Joomla takes and the mailer refuses: the e-mails to all who came after it on the list never went.
+     */
+    public function testAnAddressWhichTheMailerRefusesDoesNotStopTheOthers(): void
+    {
+        $mail = new class () extends Mail {
+            public array $sent = [];
+
+            public function send()
+            {
+                $this->sent[] = $this->getToAddresses()[0][0];
+
+                return true;
+            }
+        };
+
+        $this->assertFalse(KunenaEmail::send($mail, ['x@1..1', 'joe@example.org']));
+        $this->assertSame(['joe@example.org'], $mail->sent);
     }
 
     private function config(): KunenaConfig

@@ -137,10 +137,12 @@ abstract class KunenaEmail
         }
 
         foreach ($chunks as $emails) {
-            $mail->ClearAddresses();
-            $mail->addRecipient($emails);
-
             try {
+                // An address which the mailer refuses (it is stricter than Joomla's check) must not stop the e-mails to the others: the queue
+                // ended at it at every run, and nobody behind it on the list got the e-mail.
+                $mail->ClearAddresses();
+                $mail->addRecipient($emails);
+
                 if ($mail->Send()) {
                     $emailsSent += \count($emails);
                 } else {

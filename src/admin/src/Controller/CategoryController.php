@@ -468,7 +468,7 @@ class CategoryController extends KunenaController
         $postAlias = $this->input->post->get('alias', '', 'raw');
         $postName  = $this->input->post->get('name', '', 'raw');
 
-        list($title, $alias) = $this->internalGenerateNewTitle($postCatid, $postAlias, $postName);
+        [$title, $alias] = $this->internalGenerateNewTitle($postCatid, $postAlias, $postName);
 
         $this->app->setUserState('com_kunena.category_title', $title);
         $this->app->setUserState('com_kunena.category_alias', $alias);

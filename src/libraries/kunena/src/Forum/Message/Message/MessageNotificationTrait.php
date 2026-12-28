@@ -757,7 +757,7 @@ trait MessageNotificationTrait
         $this->markNotified();
 
         // Gather data to be able to the handle to send the notification
-        list($emailToList, $once, $sentusers) = $this->gatherNotificationData();
+        [$emailToList, $once, $sentusers] = $this->gatherNotificationData();
 
         self::$toldUsers[(int) $this->id] = array_map(intval(...), array_column((array) $emailToList, 'id'));
 
@@ -940,7 +940,7 @@ trait MessageNotificationTrait
         }
 
         if ($isNew) {
-            list($emailToList) = $this->gatherNotificationData();
+            [$emailToList] = $this->gatherNotificationData();
 
             foreach ((array) $emailToList as $emailTo) {
                 if (!empty($emailTo->id)) {

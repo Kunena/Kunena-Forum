@@ -297,7 +297,7 @@ abstract class KunenaFinder
                 $this->query->where("{$this->db->quoteName($field)} {$operation} {$this->db->quote($value)}");
                 break;
             case 'BETWEEN':
-                list($a, $b) = (array) $value;
+                [$a, $b] = (array) $value;
                 $this->query->where("{$this->db->quoteName($field)} BETWEEN {$this->db->quote($a)} AND {$this->db->quote($b)}");
                 break;
             case 'LIKE':

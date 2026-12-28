@@ -42,6 +42,6 @@ class SearchModelDeletedSeeDeletedTest extends UnitTestCase
     {
         $model = Files::read('src/site/src/Model/TopicsModel.php');
 
-        $this->assertMatchesRegularExpression('/\[\'seeDeleted\'\] += true;\s+list\(\$this->total, \$this->messages\) = KunenaMessageHelper::getLatestMessages\(/', $model);
+        $this->assertMatchesRegularExpression('/\[\'seeDeleted\'\] += true;\s+\[\$this->total, \$this->messages\] = KunenaMessageHelper::getLatestMessages\(/', $model);
     }
 }

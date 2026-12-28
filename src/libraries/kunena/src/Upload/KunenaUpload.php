@@ -703,9 +703,9 @@ class KunenaUpload
     {
         $filename = $filename ?: $this->filename;
 
-        $user             = Factory::getApplication()->getIdentity();
-        $session          = Factory::getApplication()->getSession();
-        list($name, $ext) = $this->splitFilename($filename);
+        $user         = Factory::getApplication()->getIdentity();
+        $session      = Factory::getApplication()->getSession();
+        [$name, $ext] = $this->splitFilename($filename);
 
         $parts = ['kunena-upload'];
 

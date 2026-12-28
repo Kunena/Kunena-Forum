@@ -438,7 +438,7 @@ trait BBCodeTextTrait
         $names = self::tableauNames((string) $content);
 
         if ($names !== null) {
-            list($vizualization, $vizualizationTab) = $names;
+            [$vizualization, $vizualizationTab] = $names;
 
             $layout = KunenaLayout::factory('BBCode/Tableau');
 

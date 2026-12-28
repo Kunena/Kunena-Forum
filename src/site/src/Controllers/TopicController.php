@@ -325,7 +325,7 @@ class TopicController extends KunenaController
                 $fields['icon_id'] = null;
             }
 
-            list($topic, $message) = $category->newTopic($fields);
+            [$topic, $message] = $category->newTopic($fields);
 
             // On a multilingual site a topic has a language: that of its category when the category has one, else the
             // chosen one (or all languages).
@@ -369,8 +369,8 @@ class TopicController extends KunenaController
                 unset($fields['subject']);
             }
 
-            list($topic, $message) = $parent->newReply($fields);
-            $category              = $topic->getCategory();
+            [$topic, $message] = $parent->newReply($fields);
+            $category          = $topic->getCategory();
 
             if (!$this->isTopicIconOfForm($category, $fields['icon_id'])) {
                 $fields['icon_id'] = null;

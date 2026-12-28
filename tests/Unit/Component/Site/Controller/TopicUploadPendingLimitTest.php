@@ -33,7 +33,7 @@ class TopicUploadPendingLimitTest extends UnitTestCase
 
         $completed = strpos($m[1], 'if (!empty($response->completed)) {');
         $check     = strpos($m[1], '$this->checkPendingLimit();', (int) $completed);
-        $create    = strpos($m[1], '$attachment                 = new KunenaAttachment();');
+        $create    = strpos($m[1], '$attachment             = new KunenaAttachment();');
 
         $this->assertNotFalse($completed);
         $this->assertNotFalse($check);

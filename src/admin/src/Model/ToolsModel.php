@@ -766,8 +766,8 @@ class ToolsModel extends AdminModel
         } elseif (str_starts_with($extension, 'mod_')) {
             $path = JPATH_SITE . "/modules/{$extension}";
         } else {
-            list($folder, $element) = explode('/', $extension, 2);
-            $path                   = JPATH_PLUGINS . "/{$folder}/{$element}";
+            [$folder, $element] = explode('/', $extension, 2);
+            $path               = JPATH_PLUGINS . "/{$folder}/{$element}";
         }
 
         $version = $this->findExtensionVersion($path);

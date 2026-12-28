@@ -26,7 +26,7 @@ class RefusedTopicCategoryTest extends UnitTestCase
         $source = Files::read('src/site/src/Controller/Topic/Form/Create/TopicFormCreateDisplay.php');
 
         $this->assertMatchesRegularExpression(
-            '/\$chosen = KunenaCategoryHelper::get\(\(int\) \(\$saved\[\'catid\'\] \?\? 0\)\);\s+if \(\$chosen->exists\(\) && \$chosen->isAuthorised\(\'topic\.create\'\)\) \{\s+\$this->category = \$chosen;\s+\}\s+list\(\$this->topic, \$this->message\) = \$this->category->newTopic\(\$saved\);/',
+            '/\$chosen = KunenaCategoryHelper::get\(\(int\) \(\$saved\[\'catid\'\] \?\? 0\)\);\s+if \(\$chosen->exists\(\) && \$chosen->isAuthorised\(\'topic\.create\'\)\) \{\s+\$this->category = \$chosen;\s+\}\s+\[\$this->topic, \$this->message\] = \$this->category->newTopic\(\$saved\);/',
             $source
         );
     }

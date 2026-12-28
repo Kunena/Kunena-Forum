@@ -78,9 +78,9 @@ class TopicListingModeratorDisplay extends ListDisplay
 
         if (!$Itemid && $this->config->sefRedirect) {
             try {
-                if ($this->config->moderatorsId) {
-                    $itemid = $this->config->moderatorsId;
-                } else {
+                $itemid = KunenaRoute::getItemidOfSetting($this->config->moderatorsId);
+
+                if (!$itemid) {
                     $menu      = $this->app->getMenu();
                     $getid     = $menu->getItem(KunenaRoute::getItemID("index.php?option=com_kunena&view=topics&layout=moderator"));
                     $itemid    = $getid?->id;

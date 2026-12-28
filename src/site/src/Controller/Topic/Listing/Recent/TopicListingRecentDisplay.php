@@ -77,9 +77,9 @@ class TopicListingRecentDisplay extends ListDisplay
 
         if (!$Itemid && $format != 'feed' && $this->config->sefRedirect) {
             try {
-                if ($this->config->topicListId) {
-                    $itemid = $this->config->topicListId;
-                } else {
+                $itemid = KunenaRoute::getItemidOfSetting($this->config->topicListId);
+
+                if (!$itemid) {
                     $menu      = $this->app->getMenu();
                     $getid     = $menu->getItem(KunenaRoute::getItemID("index.php?option=com_kunena&view=topics&mode={$this->state->get('list.mode')}"));
                     $itemid    = $getid?->id;

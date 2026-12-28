@@ -184,9 +184,9 @@ class MiscDisplay extends Display
         if (!$Itemid) {
             try {
                 // The option "MISC ID" (miscId): another name was read, which no option has, so the option did nothing.
-                if ($this->config->miscId) {
-                    $itemid = $this->config->miscId;
-                } else {
+                $itemid = KunenaRoute::getItemidOfSetting($this->config->miscId);
+
+                if (!$itemid) {
                     $menu      = $this->app->getMenu();
                     $getid     = $menu->getItem(KunenaRoute::getItemID("index.php?option=com_kunena&view=misc"));
                     $itemid    = $getid?->id;

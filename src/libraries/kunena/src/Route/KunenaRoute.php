@@ -22,6 +22,7 @@ use Joomla\CMS\Cache\CacheController;
 use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Multilanguage;
 use Joomla\CMS\Menu\MenuItem;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Session\Session;
@@ -560,6 +561,29 @@ abstract class KunenaRoute
         KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
 
         return $result;
+    }
+
+    /**
+     * The menu item which the configuration has for a page ("Index ID", "Search ID"...), when the page can have it. The setting takes one item: on
+     * the pages of another language it gave an address which does not exist there (404), as did an item which is deleted.
+     *
+     * @param   mixed  $id  The value of the setting.
+     *
+     * @return  integer  0 without such a menu item: it is looked for as without the setting.
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    public static function getItemidOfSetting(mixed $id): int
+    {
+        $app  = Factory::getApplication();
+        $item = (int) $id > 0 ? $app->getMenu()->getItem((int) $id) : null;
+
+        if (!$item) {
+            return 0;
+        }
+
+        return Multilanguage::isEnabled() && !\in_array($item->language, ['*', $app->getLanguage()->getTag()], true) ? 0 : (int) $item->id;
     }
 
     /**

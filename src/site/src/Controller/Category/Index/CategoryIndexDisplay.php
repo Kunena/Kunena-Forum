@@ -115,9 +115,9 @@ class CategoryIndexDisplay extends KunenaControllerDisplay
         // The index as a page only: the page of a category has the index of its subcategories in it, and was sent to the index of the forum.
         if ($this->primary && !$Itemid && $this->config->sefRedirect) {
             try {
-                if ($this->config->indexId) {
-                    $itemid = $this->config->indexId;
-                } else {
+                $itemid = KunenaRoute::getItemidOfSetting($this->config->indexId);
+
+                if (!$itemid) {
                     $menu = $this->app->getMenu();
 
                     if ($view == 'home') {

@@ -26,7 +26,7 @@ class MenuItemIdOptionsTest extends UnitTestCase
     {
         $source = Files::read('src/site/src/Controller/Application/Misc/Initial/MiscDisplay.php');
 
-        $this->assertStringContainsString('$itemid = $this->config->miscId;', $source);
+        $this->assertStringContainsString('$itemid = KunenaRoute::getItemidOfSetting($this->config->miscId);', $source);
         $this->assertStringNotContainsString('customId', $source);
         $this->assertStringContainsString('name="miscId"', Files::read('src/admin/config.xml'));
     }

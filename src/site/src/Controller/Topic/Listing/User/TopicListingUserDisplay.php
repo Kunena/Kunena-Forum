@@ -186,9 +186,9 @@ class TopicListingUserDisplay extends ListDisplay
         // an end.
         if (!$this->embedded && !$Itemid && $format != 'feed' && $this->config->sefRedirect) {
             try {
-                if ($this->config->profileId) {
-                    $itemid = $this->config->profileId;
-                } else {
+                $itemid = KunenaRoute::getItemidOfSetting($this->config->profileId);
+
+                if (!$itemid) {
                     $menu = $this->app->getMenu();
 
                     if ($view == 'user' && $layout == 'default') {

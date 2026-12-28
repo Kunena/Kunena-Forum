@@ -156,9 +156,9 @@ class UserItemDisplay extends KunenaControllerDisplay
 
         if (!$Itemid && $format != 'feed' && $this->config->sefRedirect) {
             try {
-                if ($this->config->profileId) {
-                    $itemid = $this->config->profileId;
-                } else {
+                $itemid = KunenaRoute::getItemidOfSetting($this->config->profileId);
+
+                if (!$itemid) {
                     // With the member: the menu item "Profile" is the one of the visitor himself.
                     $menu      = $this->app->getMenu();
                     $getid     = $menu->getItem(KunenaRoute::getItemID("index.php?option=com_kunena&view=user&userid={$userid}"));

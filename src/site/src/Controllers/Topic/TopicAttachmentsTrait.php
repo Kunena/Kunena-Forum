@@ -182,12 +182,11 @@ trait TopicAttachmentsTrait
      * @param   KunenaAttachment|KunenaAttachment[]  $attachments  The attachment, or the attachments.
      * @param   integer                              $inline       1 to show the attachment in the text, 0 not.
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 5.1
      */
-    protected function changeinline($attachments, $inline)
+    protected function changeinline($attachments, $inline): void
     {
         // Only support JSON requests.
         if ($this->input->getWord('format', 'html') != 'json') {
@@ -258,11 +257,10 @@ trait TopicAttachmentsTrait
      *
      * @param   KunenaAttachment  $attachment  The attachment.
      *
-     * @return void
      * @throws Exception
      * @since Kunena 5.1
      */
-    protected function checkpermissions(KunenaAttachment $attachment)
+    protected function checkpermissions(KunenaAttachment $attachment): void
     {
         if (!$attachment->isAuthorised('delete')) {
             throw new RuntimeException(Text::_('Forbidden'), 403);
@@ -657,13 +655,12 @@ trait TopicAttachmentsTrait
     /**
      * Remove orphaned attachments when submit (which have mesid=0).
      *
-     * @return  void
      *
      * @throws  Exception
      *
      * @since   Kunena 6.4
      */
-    protected function removeOrphanedAttachments()
+    protected function removeOrphanedAttachments(): void
     {
         // Not for a guest: user 0 are all the guests, and their pending uploads are all of his kind (the uploads of every guest who
         // was writing were deleted).

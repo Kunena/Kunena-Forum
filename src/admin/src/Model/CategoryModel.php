@@ -131,13 +131,12 @@ class CategoryModel extends CategoriesModel
      * @param   string|null  $ordering   ordering
      * @param   string|null  $direction  direction
      *
-     * @return  void
      *
      * @since   Kunena 6.0
      *
      * @throws  Exception
      */
-    protected function populateState($ordering = null, $direction = null)
+    protected function populateState($ordering = null, $direction = null): void
     {
         $this->context = 'com_kunena.admin.category';
 

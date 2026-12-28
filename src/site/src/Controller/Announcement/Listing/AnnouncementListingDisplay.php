@@ -50,12 +50,11 @@ class AnnouncementListingDisplay extends KunenaControllerDisplay
     /**
      * Prepare announcement list display.
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function before()
+    protected function before(): void
     {
         parent::before();
 
@@ -105,12 +104,11 @@ class AnnouncementListingDisplay extends KunenaControllerDisplay
     }
 
     /**
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function prepareDocument()
+    protected function prepareDocument(): void
     {
         $this->setRobots();
 

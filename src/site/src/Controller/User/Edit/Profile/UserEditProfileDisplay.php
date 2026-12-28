@@ -43,12 +43,11 @@ class UserEditProfileDisplay extends UserEditDisplay
     /**
      * Prepare profile form items.
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function before()
+    protected function before(): void
     {
         parent::before();
 
@@ -70,12 +69,11 @@ class UserEditProfileDisplay extends UserEditDisplay
     }
 
     /**
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function prepareDocument()
+    protected function prepareDocument(): void
     {
         $menu_item = $this->app->getMenu()->getActive();
 

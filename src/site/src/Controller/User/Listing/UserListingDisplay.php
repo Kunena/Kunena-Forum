@@ -73,13 +73,12 @@ class UserListingDisplay extends KunenaControllerDisplay
     /**
      * Load user list.
      *
-     * @return  void
      *
      * @since   Kunena 6.0
      *
      * @throws  Exception
      */
-    protected function before()
+    protected function before(): void
     {
         parent::before();
 
@@ -162,13 +161,12 @@ class UserListingDisplay extends KunenaControllerDisplay
     }
 
     /**
-     * @return  void
      *
      * @since   Kunena 6.0
      *
      * @throws  Exception
      */
-    protected function prepareDocument()
+    protected function prepareDocument(): void
     {
         $this->setRobots();
 

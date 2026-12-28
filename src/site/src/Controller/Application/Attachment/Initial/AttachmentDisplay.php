@@ -201,13 +201,12 @@ class AttachmentDisplay extends KunenaControllerDisplay
     /**
      * Prepare attachment display.
      *
-     * @return  void
      *
      * @since   Kunena 6.0
      *
      * @throws  Exception
      */
-    protected function before()
+    protected function before(): void
     {
         // Load language files.
         KunenaFactory::loadLanguage('com_kunena.sys', 'admin');

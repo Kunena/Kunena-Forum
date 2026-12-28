@@ -102,11 +102,10 @@ class CategoryTopicsDisplay extends KunenaControllerDisplay
     /**
      * Prepare category display.
      *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
-    protected function before()
+    protected function before(): void
     {
         parent::before();
 
@@ -276,12 +275,11 @@ class CategoryTopicsDisplay extends KunenaControllerDisplay
     }
 
     /**
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function prepareDocument()
+    protected function prepareDocument(): void
     {
         $page  = $this->pagination->pagesCurrent;
         $pages = $this->pagination->pagesTotal;

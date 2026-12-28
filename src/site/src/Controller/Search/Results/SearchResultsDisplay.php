@@ -73,12 +73,11 @@ class SearchResultsDisplay extends KunenaControllerDisplay
     /**
      * Prepare search results display.
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function before()
+    protected function before(): void
     {
         parent::before();
 
@@ -136,12 +135,11 @@ class SearchResultsDisplay extends KunenaControllerDisplay
     }
 
     /**
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function prepareDocument()
+    protected function prepareDocument(): void
     {
         $menu_item = $this->app->getMenu()->getActive();
 

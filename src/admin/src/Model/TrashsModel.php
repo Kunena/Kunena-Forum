@@ -139,12 +139,11 @@ class TrashsModel extends ListModel
      * @param   string  $ordering   ordering
      * @param   string  $direction  direction
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function populateState($ordering = 'id', $direction = 'asc')
+    protected function populateState($ordering = 'id', $direction = 'asc'): void
     {
         $app = Factory::getApplication();
 

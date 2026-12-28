@@ -80,12 +80,11 @@ class TopicPollDisplay extends KunenaControllerDisplay
     /**
      * Prepare poll display.
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function before()
+    protected function before(): void
     {
         parent::before();
 
@@ -184,12 +183,11 @@ class TopicPollDisplay extends KunenaControllerDisplay
     }
 
     /**
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function prepareDocument()
+    protected function prepareDocument(): void
     {
         // The question as text: the title and the description are escaped by Joomla (the HTML of the parser showed "Q&amp;A").
         $question = (string) $this->poll->title;

@@ -53,13 +53,12 @@ class TopicListingModeratorDisplay extends ListDisplay
     /**
      * Prepare topic list for moderators.
      *
-     * @return  void
      *
      * @since   Kunena 6.0
      *
      * @throws  Exception
      */
-    protected function before()
+    protected function before(): void
     {
         parent::before();
 

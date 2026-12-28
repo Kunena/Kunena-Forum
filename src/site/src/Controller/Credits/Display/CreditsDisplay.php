@@ -63,12 +63,11 @@ class CreditsDisplay extends KunenaControllerDisplay
     /**
      * Prepare credits display.
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function before()
+    protected function before(): void
     {
         parent::before();
 
@@ -135,12 +134,11 @@ class CreditsDisplay extends KunenaControllerDisplay
     }
 
     /**
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function prepareDocument()
+    protected function prepareDocument(): void
     {
         $this->setRobots();
 

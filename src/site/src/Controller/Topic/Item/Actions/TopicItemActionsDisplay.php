@@ -60,12 +60,11 @@ class TopicItemActionsDisplay extends KunenaControllerDisplay
     /**
      * Prepare topic actions display.
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function before()
+    protected function before(): void
     {
         parent::before();
 

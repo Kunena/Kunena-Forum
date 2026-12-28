@@ -62,11 +62,10 @@ class PluginsModel extends JoomlaPluginsModel
      * @param   string  $ordering   An optional ordering field.
      * @param   string  $direction  An optional direction (asc|desc).
      *
-     * @return  void
      *
      * @since   1.6
      */
-    protected function populateState($ordering = 'folder', $direction = 'asc')
+    protected function populateState($ordering = 'folder', $direction = 'asc'): void
     {
         $this->context = 'com_kunena.admin.plugins';
 

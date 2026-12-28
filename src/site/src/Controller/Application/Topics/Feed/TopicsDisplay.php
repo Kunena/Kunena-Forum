@@ -66,11 +66,10 @@ class TopicsDisplay extends KunenaControllerDisplay
     /**
      * Prepare the content of the feed.
      *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
-    protected function before()
+    protected function before(): void
     {
         $this->config = KunenaFactory::getConfig();
         $this->checkForumIsOpen();
@@ -161,11 +160,10 @@ class TopicsDisplay extends KunenaControllerDisplay
     }
 
     /**
-     * @return void
      *
      * @since   Kunena 6.0
      */
-    protected function prepareDocument()
+    protected function prepareDocument(): void
     {
         // The list of the topics is of the whole forum (it has no category): its title was set by before().
         $metaDesc = KunenaParser::parseText($this->config->boardTitle);

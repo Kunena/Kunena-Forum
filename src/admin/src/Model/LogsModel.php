@@ -123,12 +123,11 @@ class LogsModel extends ListModel
      * @param   string  $ordering   ordering
      * @param   string  $direction  direction
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function populateState($ordering = 'id', $direction = 'desc')
+    protected function populateState($ordering = 'id', $direction = 'desc'): void
     {
         $app = Factory::getApplication();
 

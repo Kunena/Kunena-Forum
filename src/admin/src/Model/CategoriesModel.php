@@ -589,11 +589,10 @@ class CategoriesModel extends KunenaModel
      * @param   string  $ordering   ordering
      * @param   string  $direction  direction
      *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
-    protected function populateState($ordering = 'ordering', $direction = 'asc')
+    protected function populateState($ordering = 'ordering', $direction = 'asc'): void
     {
         $app = Factory::getApplication();
 
@@ -737,11 +736,10 @@ class CategoriesModel extends KunenaModel
      * @param   string  $ordering   An optional ordering field.
      * @param   string  $direction  An optional direction (asc|desc).
      *
-     * @return  void
      *
      * @since   Kunena 6.3.0-BETA3
      */
-    protected function populateStateListModel($ordering = null, $direction = null)
+    protected function populateStateListModel($ordering = null, $direction = null): void
     {
         // If the context is set, assume that stateful lists are used.
         if ($this->context) {

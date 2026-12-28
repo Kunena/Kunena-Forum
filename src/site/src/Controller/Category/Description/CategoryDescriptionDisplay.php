@@ -34,11 +34,10 @@ class CategoryDescriptionDisplay extends KunenaControllerDisplay
     /**
      * Prepare category display.
      *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
-    protected function before()
+    protected function before(): void
     {
         parent::before();
 

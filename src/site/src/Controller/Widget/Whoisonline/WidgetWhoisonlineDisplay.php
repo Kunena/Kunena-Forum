@@ -53,12 +53,11 @@ class WidgetWhoisonlineDisplay extends KunenaControllerDisplay
     /**
      * Prepare Who is online display.
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function before()
+    protected function before(): void
     {
         parent::before();
 
@@ -132,12 +131,11 @@ class WidgetWhoisonlineDisplay extends KunenaControllerDisplay
     }
 
     /**
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function prepareDocument()
+    protected function prepareDocument(): void
     {
         $this->setTitle(Text::_('COM_KUNENA_MENU_STATISTICS_WHOSONLINE'));
     }

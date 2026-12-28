@@ -77,13 +77,12 @@ class InboxDisplay extends Display
     /**
      * Ask the plugin for the inbox of the user.
      *
-     * @return  void
      *
      * @since   Kunena 8.0
      *
      * @throws  Exception
      */
-    protected function before()
+    protected function before(): void
     {
         parent::before();
 

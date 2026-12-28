@@ -192,12 +192,11 @@ trait TopicReaderTrait
     /**
      * @param   string  $type  type
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function setThankyou($type)
+    protected function setThankyou($type): void
     {
         if ($this->refusedInReadOnlyMode()) {
             return;

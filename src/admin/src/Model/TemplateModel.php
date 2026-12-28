@@ -162,12 +162,11 @@ class TemplateModel extends AdminModel
      * @param   string|null  $ordering   ordering
      * @param   string|null  $direction  direction
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function populateState($ordering = null, $direction = null)
+    protected function populateState($ordering = null, $direction = null): void
     {
         // List state information.
         $context = 'com_kunena.admin.templates';

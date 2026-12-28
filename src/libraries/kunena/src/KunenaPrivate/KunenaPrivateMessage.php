@@ -288,13 +288,12 @@ class KunenaPrivateMessage extends KunenaDatabaseObject
     /**
      * Save changes in the relations.
      *
-     * @return void
      *
      * @since   Kunena 6.0
      *
      * @throws Exception
      */
-    protected function saveInternal()
+    protected function saveInternal(): void
     {
         // The finder keeps the messages which it found on this page: a changed one is read again.
         KunenaPrivateMessageFinder::forget();

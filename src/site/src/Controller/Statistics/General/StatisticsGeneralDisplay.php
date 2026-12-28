@@ -88,12 +88,11 @@ class StatisticsGeneralDisplay extends KunenaControllerDisplay
     /**
      * Prepare general statistics display.
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function before()
+    protected function before(): void
     {
         parent::before();
 
@@ -136,12 +135,11 @@ class StatisticsGeneralDisplay extends KunenaControllerDisplay
     }
 
     /**
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function prepareDocument()
+    protected function prepareDocument(): void
     {
         $menu_item = $this->app->getMenu()->getActive();
         $robots    = $this->app->get('robots');

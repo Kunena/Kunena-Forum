@@ -133,12 +133,11 @@ class TopicItemDisplay extends KunenaControllerDisplay
     /**
      * Prepare topic display.
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function before()
+    protected function before(): void
     {
         parent::before();
 
@@ -505,12 +504,11 @@ class TopicItemDisplay extends KunenaControllerDisplay
      *
      * @param   int  $mesid  Selected message Id.
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function prepareMessages($mesid)
+    protected function prepareMessages($mesid): void
     {
         // The first message of the topic, when it is shown on top of the page: it is loaded with the messages of the page.
         $first = $this->getStickyFirst();
@@ -796,12 +794,11 @@ class TopicItemDisplay extends KunenaControllerDisplay
     /**
      * After render update topic data for the user.
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function after()
+    protected function after(): void
     {
         parent::after();
 
@@ -817,12 +814,11 @@ class TopicItemDisplay extends KunenaControllerDisplay
     }
 
     /**
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function prepareDocument()
+    protected function prepareDocument(): void
     {
         $this->image = '';
         $doc         = $this->app->getDocument();

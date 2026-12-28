@@ -80,7 +80,7 @@ class KunenaAvatarPathTest extends UnitTestCase
     {
         $source = Files::read('src/site/src/Controllers/UserController.php');
 
-        $this->assertSame(1, preg_match('/protected function deleteOldAvatars\(KunenaUser \$user\)\s*\{(.*?)\n    \}/s', $source, $m));
+        $this->assertSame(1, preg_match('/protected function deleteOldAvatars\(KunenaUser \$user\): void\s*\{(.*?)\n    \}/s', $source, $m));
         $this->assertStringContainsString('KunenaAvatarPath::isUploadOf($user->avatar, (int) $user->userid)', $m[1]);
         $this->assertStringNotContainsString("preg_match('|^users/|'", $m[1]);
 

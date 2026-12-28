@@ -72,12 +72,11 @@ class MessageListingRecentDisplay extends ListDisplay
     /**
      * Prepare category list display.
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function before()
+    protected function before(): void
     {
         parent::before();
 
@@ -338,12 +337,11 @@ class MessageListingRecentDisplay extends ListDisplay
     }
 
     /**
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function prepareDocument()
+    protected function prepareDocument(): void
     {
         $page  = $this->pagination->pagesCurrent;
         $total = $this->pagination->pagesTotal;

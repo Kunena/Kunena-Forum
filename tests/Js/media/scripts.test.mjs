@@ -41,6 +41,28 @@ test('category-edit: only the answer of the last alias counts', async () => {
 	assert.equal(page.byId('save').disabled, false);
 });
 
+test('category-edit: a check which the server refuses does not call the alias taken', async () => {
+	const page = openPage(ALIAS, { options: PATHS, server: () => ({ status: 403, error: true, message: 'Forbidden' }) }).run(js('category-edit'));
+
+	page.type(page.byId('jform_aliases'), 'mine');
+	await settle();
+	await settle();
+	assert.equal(page.byId('save').disabled, false);
+	assert.notEqual(page.byId('jform_aliases').getAttribute('aria-invalid'), 'true');
+
+	// After a taken alias: the mark was the one of that alias.
+	const second = openPage(ALIAS, { options: PATHS, server: (request) => (request.query.alias === 'taken' ? { msg: 0 } : 403) }).run(js('category-edit'));
+
+	second.type(second.byId('jform_aliases'), 'taken');
+	await settle();
+	assert.equal(second.byId('save').disabled, true);
+	second.type(second.byId('jform_aliases'), 'mine');
+	await settle();
+	await settle();
+	assert.equal(second.byId('save').disabled, false);
+	assert.equal(second.byId('aliasinfo').textContent, '');
+});
+
 /* ---- dialog.js ---- */
 
 const DIALOGS = `<button id="open" type="button" commandfor="d" command="show-modal"></button>

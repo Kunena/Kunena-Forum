@@ -38,6 +38,20 @@
 		];
 		let request = null;
 
+		const show = (free) => {
+			input.classList.add('inputbox');
+			input.classList.toggle('invalid-border', !free);
+			input.setAttribute('aria-invalid', String(!free));
+
+			// A taken alias is not saved: the server refuses it, so the form says so before.
+			buttons().forEach((button) => {
+				button.disabled = !free;
+			});
+
+			info.className = free ? '' : 'invalid text-danger small d-block';
+			info.textContent = free ? '' : Joomla.Text._('COM_KUNENA_CATEGORIES_ERROR_CHOOSE_ANOTHER_ALIAS');
+		};
+
 		input.addEventListener('input', () => {
 			const catid = (document.querySelector('input[name="catid"]') || {}).value || 0;
 			// From the root of the site or of the backend: on a page of the forum with addresses of the router (/forum/category/...),
@@ -52,24 +66,23 @@
 
 			request = new AbortController();
 			fetch(url, { credentials: 'same-origin', headers: { Accept: 'application/json' }, signal: request.signal })
-				.then((response) => response.json())
-				.then((answer) => {
-					const free = Boolean(answer && answer.msg);
+				.then((response) => {
+					// A refused check (the session is over) is no answer: it said that the alias was taken, and nothing could be saved.
+					if (!response.ok) {
+						throw new Error(String(response.status));
+					}
 
-					input.classList.add('inputbox');
-					input.classList.toggle('invalid-border', !free);
-					input.setAttribute('aria-invalid', String(!free));
-
-					// A taken alias is not saved: the server refuses it, so the form says so before.
-					buttons().forEach((button) => {
-						button.disabled = !free;
-					});
-
-					info.className = free ? '' : 'invalid text-danger small d-block';
-					info.textContent = free ? '' : Joomla.Text._('COM_KUNENA_CATEGORIES_ERROR_CHOOSE_ANOTHER_ALIAS');
+					return response.json();
 				})
-				.catch(() => {
-					// An aborted check (a newer alias), or no answer: the form stays as it is.
+				.then((answer) => {
+					show(Boolean(answer && answer.msg));
+				})
+				.catch((error) => {
+					// No answer: the alias is not known to be taken, and the mark can be the one of the alias before. The server checks it at the
+					// save. An aborted check has a newer one after it.
+					if (error.name !== 'AbortError') {
+						show(true);
+					}
 				});
 		});
 	};

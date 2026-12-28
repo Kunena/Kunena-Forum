@@ -54,6 +54,13 @@ $showHeading = isset($this->showHeading) ? $this->showHeading : true;
                     </div>
                 </div>
 
+                <?php if ($login->getRememberMe()) : ?>
+                    <div class="form-check mb-3" id="kform-login-remember">
+                        <input type="checkbox" class="form-check-input" name="rememberme" id="klogin-remember-full" value="1"/>
+                        <label class="form-check-label" for="klogin-remember-full"><?php echo Text::_('JGLOBAL_REMEMBER_ME'); ?></label>
+                    </div>
+                <?php endif; ?>
+
                 <div id="kform-login-submit" class="text-center">
                     <button type="submit" name="submit" class="btn btn-outline-primary mb-3">
                         <?php echo Text::_('JLOGIN'); ?>

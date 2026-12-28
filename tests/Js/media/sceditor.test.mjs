@@ -155,3 +155,20 @@ test('a colour which only the page of a pasted text knows is no tag', () => {
 	assert.equal(colour({ style: { color: 'var(--text)' } }, 'x'), 'x');
 	assert.equal(colour({ style: { color: 'red' } }, 'x'), '[color=red]x[/color]');
 });
+
+test('a bold or italic tag whose style says normal is no bold or italic text', () => {
+	const format = (tag) => new Function(`return ${code.match(new RegExp(`\\n\\t\\t${tag}: \\{\\n[\\s\\S]*?format: ([\\s\\S]*?),\\n\\t\\t\\thtml:`))[1]};`)();
+	const written = (tag, style) => {
+		const use = format(tag);
+
+		return typeof use === 'function' ? use({ style }, 'x') : use.replace('{0}', 'x');
+	};
+
+	// Google Docs puts everything it copies in <b style="font-weight:normal">.
+	assert.equal(written('b', { fontWeight: 'normal' }), 'x');
+	assert.equal(written('b', { fontWeight: '400' }), 'x');
+	assert.equal(written('b', { fontWeight: '' }), '[b]x[/b]');
+	assert.equal(written('b', { fontWeight: '700' }), '[b]x[/b]');
+	assert.equal(written('i', { fontStyle: 'normal' }), 'x');
+	assert.equal(written('i', { fontStyle: '' }), '[i]x[/i]');
+});

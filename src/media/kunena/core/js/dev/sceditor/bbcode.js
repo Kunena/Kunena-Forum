@@ -293,7 +293,10 @@
 				// 401 is for FF 3.5
 				'font-weight': ['bold', 'bolder', '401', '700', '800', '900']
 			},
-			format: '[b]{0}[/b]',
+			// Kunena: Google Docs puts everything it copies in <b style="font-weight:normal">
+			format: function (element, content) {
+				return /^(normal|[1-4]00)$/.test(element.style.fontWeight) ? content : '[b]' + content + '[/b]';
+			},
 			html: '<strong>{0}</strong>'
 		},
 		// END_COMMAND
@@ -307,7 +310,10 @@
 			styles: {
 				'font-style': ['italic', 'oblique']
 			},
-			format: '[i]{0}[/i]',
+			// Kunena: not when its own style says normal
+			format: function (element, content) {
+				return element.style.fontStyle === 'normal' ? content : '[i]' + content + '[/i]';
+			},
 			html: '<em>{0}</em>'
 		},
 		// END_COMMAND

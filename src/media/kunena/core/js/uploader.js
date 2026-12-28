@@ -103,7 +103,11 @@
 
 		const blob = await new Promise((resolve) => canvas.toBlob(resolve, file.type, 0.92));
 
-		return blob ? new File([blob], file.name, { type: blob.type, lastModified: file.lastModified }) : file;
+		// Only what is smaller, and of the same type: a screenshot with few colours gets heavier (all its edges become smooth) and was
+		// refused for its size, and a browser which cannot write WebP gives a PNG.
+		return blob && blob.type === file.type && blob.size < file.size
+			? new File([blob], file.name, { type: blob.type, lastModified: file.lastModified })
+			: file;
 	};
 
 	const send = (url, data, onProgress) => new Promise((resolve, reject) => {

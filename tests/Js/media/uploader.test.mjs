@@ -54,7 +54,7 @@ const open = (html, { image = { width: 100, height: 100 }, ...more } = {}) => {
 
 	page.document.createElement = (tag) => Object.assign(create(tag), tag === 'canvas' ? {
 		getContext: () => ({ drawImage: (bitmap, ...box) => page.drawn.push(box) }),
-		toBlob(done, type) { done({ type, toString: () => 'small' }); },
+		toBlob(done, type) { done({ type, size: 1, toString: () => 'small', ...more.blob }); },
 	} : {});
 	page.file = (name, type = 'text/plain', text = 'text') => new (page.global('File'))([text], name, { type });
 
@@ -163,6 +163,18 @@ test('a large photo is made smaller, a GIF, an SVG and a small photo are sent as
 	small.uploader.add([photo]);
 	await settle();
 	assert.equal(small.sent[0].fields.file, photo);
+});
+
+test('a photo which did not get lighter, or which the browser wrote as another type, is sent as it is', async () => {
+	for (const blob of [{ size: 1e6 }, { type: 'image/png' }]) {
+		const page = attached({ resize: { maxWidth: 800 } }, { image: { width: 1600, height: 400 }, blob });
+		const photo = page.file('a.webp', 'image/webp');
+
+		page.uploader.add([photo]);
+		await settle();
+		await settle();
+		assert.equal(page.sent[0].fields.file, photo);
+	}
 });
 
 test('an animated PNG or WebP is sent as it is, a still one is made smaller', async () => {

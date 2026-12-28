@@ -101,7 +101,7 @@ abstract class KunenaCategoryHelper
                 ->createCacheController('output', ['defaultgroup' => KunenaLayoutCache::GROUP, 'caching' => true, 'lifetime' => 15]);
             $kept  = $cache->get('counts.' . $language);
 
-            if (\is_array($kept) && ($kept['totals'] ?? '') === $totals) {
+            if (\is_array($kept) && hash_equals($totals, (string) ($kept['totals'] ?? ''))) {
                 return self::$languageCounts = $kept['counts'];
             }
 

@@ -37,6 +37,7 @@ use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Forum\Topic\Poll\KunenaPollHelper;
 use Kunena\Forum\Libraries\Forum\Topic\User\KunenaTopicUserHelper;
 use Kunena\Forum\Libraries\KunenaPrivate\Message\KunenaPrivateMessageFinder;
+use Kunena\Forum\Libraries\Language\KunenaMultilanguage;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\User\KunenaBan;
 use Kunena\Forum\Libraries\User\KunenaUser;
@@ -130,6 +131,10 @@ abstract class ControllerTestCase extends LibraryTestCase
         // These classes read the application when they are loaded: the one of the command line of the parent.
         class_exists(KunenaRoute::class);
         class_exists(KunenaCategoryHelper::class);
+        // Kept for the process, a site with one language and one forum: asked first in a task, the test application had no answer (a test
+        // run on its own).
+        KunenaMultilanguage::isEnabled();
+        KunenaCategoryHelper::getForumScope();
 
         // The aliases go through the transliteration of the language.
         $language = $this->createStub(Language::class);

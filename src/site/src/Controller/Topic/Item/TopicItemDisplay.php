@@ -299,9 +299,13 @@ class TopicItemDisplay extends KunenaControllerDisplay
         $this->prepareMessages($mesid);
         $doc = $this->app->getDocument();
 
+        // The messages which the page shows, with the first post which stays at the top of every page (stickyFirst): it lost its private part
+        // on the second page.
+        $shown = $this->messages + ($this->stickyFirst ? [(int) $this->stickyFirst->id => $this->stickyFirst] : []);
+
         if ($this->me->exists()) {
             $pmFinder = new KunenaPrivateMessageFinder();
-            $pmFinder->filterByMessageIds(array_keys($this->messages))->order('id');
+            $pmFinder->filterByMessageIds(array_keys($shown))->order('id');
 
             // The moderators of the category of the topic: the category of the address can be one of which it is a channel.
             if (!$this->me->isModerator($this->topic->getCategory())) {
@@ -316,15 +320,15 @@ class TopicItemDisplay extends KunenaControllerDisplay
 
                 foreach ((array) $posts as $post) {
                     // The private message may be attached to a post on another page.
-                    if (!isset($this->messages[$post])) {
+                    if (!isset($shown[$post])) {
                         continue;
                     }
 
-                    if (!isset($this->messages[$post]->pm)) {
-                        $this->messages[$post]->pm = [];
+                    if (!isset($shown[$post]->pm)) {
+                        $shown[$post]->pm = [];
                     }
 
-                    $this->messages[$post]->pm[$pm->id] = $pm;
+                    $shown[$post]->pm[$pm->id] = $pm;
                 }
             }
         }
@@ -359,7 +363,7 @@ class TopicItemDisplay extends KunenaControllerDisplay
             'page'    => 0,
         ]);
         $this->app->getDispatcher()->dispatch('onKunenaPrepare', $prepareEvent);
-        foreach ($this->messages as $message) {
+        foreach ($shown as $message) {
             $prepareEvent = new KunenaPrepareEvent('onKunenaPrepare', [
                 'context' => 'kunena.messages',
                 'subject' => $message,

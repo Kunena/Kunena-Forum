@@ -30,4 +30,17 @@ class TopicItemOwnUnapprovedReplyTest extends UnitTestCase
         $this->assertStringContainsString('if ($this->me->exists() && (int) $this->me->userid > 0 && !$this->me->isModerator($topicCategory)) {', $source);
         $this->assertStringNotContainsString('if ($this->topic->isUnapprovedOf($this->me) && !$this->me->isModerator($topicCategory)) {', $source);
     }
+
+    /**
+     * The first post which stays at the top of the later pages has its private part there too, and the plugins get it.
+     */
+    public function testTheFirstPostOnALaterPageHasItsPrivatePart(): void
+    {
+        $source = Files::read('src/site/src/Controller/Topic/Item/TopicItemDisplay.php');
+
+        $this->assertStringContainsString('$shown = $this->messages + ($this->stickyFirst ? [(int) $this->stickyFirst->id => $this->stickyFirst] : []);', $source);
+        $this->assertStringContainsString('->filterByMessageIds(array_keys($shown))', $source);
+        $this->assertStringContainsString('$shown[$post]->pm[$pm->id] = $pm;', $source);
+        $this->assertStringContainsString('foreach ($shown as $message) {', $source);
+    }
 }

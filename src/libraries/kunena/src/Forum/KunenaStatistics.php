@@ -214,7 +214,7 @@ class KunenaStatistics
      */
     public static function getInstance(): ?self
     {
-        self::$_instance ??= new KunenaStatistics();
+        self::$_instance ??= new self();
 
         return self::$_instance;
     }

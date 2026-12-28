@@ -613,7 +613,7 @@ class KunenaConfig
     public static function getInstance(): ?self
     {
         if (\null === self::$instance) {
-            $instance         = new KunenaConfig();
+            $instance         = new self();
             $instance->config = self::getCachedConfig();
             self::$instance   = $instance;
         }

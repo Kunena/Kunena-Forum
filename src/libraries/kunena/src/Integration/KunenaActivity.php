@@ -65,7 +65,7 @@ class KunenaActivity
         $classes = $activityEvent->getArgument('result', []);
 
         foreach ($classes as $class) {
-            if ($class instanceof KunenaActivity) {
+            if ($class instanceof self) {
                 $this->instances[] = $class;
             }
         }
@@ -108,7 +108,7 @@ class KunenaActivity
     public static function getInstance()
     {
         if (self::$instance === false) {
-            self::$instance = new KunenaActivity();
+            self::$instance = new self();
         }
 
         return self::$instance;

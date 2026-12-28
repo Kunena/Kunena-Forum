@@ -638,7 +638,7 @@ class KunenaBBCode extends BBCode
 
         if (!isset($instance[\intval($relative)])) {
             $instance                     = [];
-            $instance[\intval($relative)] = new KunenaBBCode($relative);
+            $instance[\intval($relative)] = new self($relative);
         }
 
         $instance[\intval($relative)]->autoLink_disable = 0;

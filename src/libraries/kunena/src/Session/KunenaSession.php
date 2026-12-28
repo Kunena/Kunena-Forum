@@ -179,7 +179,7 @@ class KunenaSession
     {
         if (!self::$_instance) {
             $my              = Factory::getApplication()->getIdentity();
-            self::$_instance = new KunenaSession($userid ?? $my->id);
+            self::$_instance = new self($userid ?? $my->id);
 
             if ($update) {
                 self::$_instance->updateSessionInfo();

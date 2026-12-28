@@ -2030,7 +2030,7 @@ class KunenaCategory extends KunenaDatabaseObject
             }
         }
 
-        return new KunenaCategory();
+        return new self();
     }
 
     /**

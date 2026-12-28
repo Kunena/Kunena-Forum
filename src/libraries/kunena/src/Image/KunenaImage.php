@@ -391,7 +391,7 @@ class KunenaImage extends Image
         // If we are resizing to a new image, create a new KunenaImage object.
         if ($createNew) {
             // @codeCoverageIgnoreStart
-            $new = new KunenaImage($handle);
+            $new = new self($handle);
 
             return $new;
 

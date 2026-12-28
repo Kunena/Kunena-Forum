@@ -78,7 +78,7 @@ class KunenaLogin
     public static function getInstance($integration = null)
     {
         if (self::$instance === false) {
-            self::$instance = new KunenaLogin();
+            self::$instance = new self();
         }
 
         return self::$instance;

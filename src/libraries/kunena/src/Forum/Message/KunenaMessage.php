@@ -1218,7 +1218,7 @@ class KunenaMessage extends KunenaDatabaseObject
         $topic    = $this->getTopic();
         $category = $this->getCategory();
 
-        $message = new KunenaMessage();
+        $message = new self();
         $message->setTopic($topic);
         $message->parent  = $this->id;
         $message->thread  = $topic->id;

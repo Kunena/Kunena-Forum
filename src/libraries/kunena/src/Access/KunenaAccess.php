@@ -594,7 +594,7 @@ document.addEventListener('DOMContentLoaded', function () {
         KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
 
         if (!self::$instance) {
-            self::$instance = new KunenaAccess();
+            self::$instance = new self();
         }
 
         KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;

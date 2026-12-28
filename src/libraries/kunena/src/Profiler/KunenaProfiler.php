@@ -836,7 +836,7 @@ class KunenaProfilerItem // phpcs:ignore PSR1.Classes.ClassDeclaration.MultipleC
     public static function getInstance(string $name): self
     {
         if (empty(self::$_instances[$name])) {
-            self::$_instances[$name] = new KunenaProfilerItem($name);
+            self::$_instances[$name] = new self($name);
         }
 
         return self::$_instances[$name];

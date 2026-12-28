@@ -77,9 +77,9 @@ class KunenaProfile
 
             $profile = $profileEvent->getProfile();
 
-            if ($profile instanceof KunenaProfile) {
+            if ($profile instanceof self) {
                 self::$instance = $profile;
-            } elseif (\is_array($profile) && !empty($profile) && $profile[0] instanceof KunenaProfile) {
+            } elseif (\is_array($profile) && !empty($profile) && $profile[0] instanceof self) {
                 self::$instance = $profile[0];
             } else {
                 // No plugin gives a profile: the profile integration is switched off. The names are the ones of the forum

@@ -986,6 +986,7 @@ class UserController extends KunenaController
         $ip             = $this->app->getInput()->getString('ip', '');
         $banlevel       = $this->app->getInput()->getInt('banlevel', 0);
         $expiration     = $this->app->getInput()->getString('expiration', '');
+        $typedEnd       = $expiration;
 
         // The end is a time of the moderator, as the list of the bans shows it to him (else of the site): it was read as UTC, so a
         // ban of a moderator west of UTC ended hours early, or at once. The end of a ban for life is the same in every time zone.
@@ -1141,6 +1142,17 @@ class UserController extends KunenaController
 
         // Without the ban nothing of the user is deleted: a refused ban (an end which is no date) still took his posts and his profile.
         if (!$success) {
+            // The form opens again with what was typed: both reasons and the comment were gone. Not the boxes which delete something.
+            if (!$this->app->getInput()->getInt('quick', 0)) {
+                $this->app->setUserState('com_kunena.ban.refused', ['userid' => (int) $user->userid, 'fields' => [
+                    'level'   => $banlevel,
+                    'end'     => $typedEnd,
+                    'public'  => $reason_public,
+                    'private' => $reason_private,
+                    'comment' => $comment,
+                ]]);
+            }
+
             return;
         }
 

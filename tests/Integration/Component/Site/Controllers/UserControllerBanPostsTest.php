@@ -28,6 +28,7 @@ use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Forum\Libraries\User\KunenaUserSocials;
 use Kunena\Tests\Integration\Component\ControllerTestCase;
+use Kunena\Tests\Unit\Support\Files;
 use ReflectionProperty;
 
 /**
@@ -182,5 +183,32 @@ class UserControllerBanPostsTest extends ControllerTestCase
         $this->runTask('ban', self::ADMIN, ['userid' => self::SPAMMER, 'bandelposts' => '1', 'bandelpostsperm' => '1'], 'post', 'site');
 
         $this->assertSame([], $this->fetchAll('SELECT id FROM #__kunena_messages'), json_encode($this->messages));
+    }
+
+    /**
+     * A refused ban (an end in the past) gave an empty form: both reasons and the comment had to be typed again.
+     */
+    public function testTheTypedTextOfARefusedBanIsKept(): void
+    {
+        \defined('KPATH_SITE') || \define('KPATH_SITE', \dirname(__DIR__, 5) . '/src/site');
+        $request = ['userid' => self::SPAMMER, 'banlevel' => 1, 'reason_public' => 'Spam <3', 'reason_private' => 'Third time', 'comment' => 'See topic 1'];
+        $this->runTask('ban', self::ADMIN, $request + ['expiration' => '2020-01-01 00:00:00'], 'post', 'site');
+
+        $this->assertSame(
+            ['userid' => self::SPAMMER, 'fields' => ['level' => 1, 'end' => '2020-01-01 00:00:00', 'public' => 'Spam <3', 'private' => 'Third time', 'comment' => 'See topic 1']],
+            $this->userState['com_kunena.ban.refused'] ?? null
+        );
+
+        // The box of a message has no such form.
+        $this->userState = [];
+        $this->runTask('ban', self::ADMIN, $request + ['expiration' => '2020-01-01 00:00:00', 'quick' => 1], 'post', 'site');
+        $this->assertArrayNotHasKey('com_kunena.ban.refused', $this->userState);
+
+        // The form needs a whole site: its code is read.
+        $layout = Files::read('src/site/template/aurelia/layouts/user/ban/form/default.php');
+
+        foreach (['level', 'end', 'public', 'private', 'comment'] as $field) {
+            $this->assertStringContainsString("\$this->fields['" . $field . "']", $layout);
+        }
     }
 }

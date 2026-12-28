@@ -68,7 +68,7 @@ use Kunena\Forum\Libraries\User\KunenaUserHelper;
                     '',
                     'value',
                     'text',
-                    $this->escape($this->banInfo->blocked),
+                    (int) $this->fields['level'],
                     'ban-level'
                 );
                 ?>
@@ -82,7 +82,7 @@ use Kunena\Forum\Libraries\User\KunenaUserHelper;
             <td>
                 <?php echo HTMLHelper::_(
                     'calendar',
-                    $this->escape($this->expiration),
+                    $this->escape($this->fields['end']),
                     'expiration',
                     'ban-expiration',
                     '%Y-%m-%d %H:%M:%S'
@@ -96,7 +96,7 @@ use Kunena\Forum\Libraries\User\KunenaUserHelper;
             </td>
             <td>
                         <textarea id="ban-public" class="required" name="reason_public"
-                        ><?php echo $this->escape($this->banInfo->reason_public) ?></textarea>
+                        ><?php echo $this->escape($this->fields['public']) ?></textarea>
             </td>
         </tr>
         <tr>
@@ -106,7 +106,7 @@ use Kunena\Forum\Libraries\User\KunenaUserHelper;
             </td>
             <td>
                         <textarea id="ban-private" class="required" name="reason_private"
-                        ><?php echo $this->escape($this->banInfo->reason_private) ?></textarea>
+                        ><?php echo $this->escape($this->fields['private']) ?></textarea>
             </td>
         </tr>
         <tr>
@@ -115,7 +115,7 @@ use Kunena\Forum\Libraries\User\KunenaUserHelper;
                 <small><?php echo Text::_('COM_KUNENA_BAN_ADDCOMMENT_DESC'); ?></small>
             </td>
             <td>
-                <textarea id="ban-comment" class="required" name="comment"></textarea>
+                <textarea id="ban-comment" class="required" name="comment"><?php echo $this->escape($this->fields['comment']) ?></textarea>
             </td>
         </tr>
 

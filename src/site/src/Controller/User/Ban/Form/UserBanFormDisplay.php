@@ -51,6 +51,14 @@ class UserBanFormDisplay extends KunenaControllerDisplay
     public mixed $expiration = '';
 
     /**
+     * The values of the form: level, end, public, private and comment. Those of the ban, or as they were typed for one which was refused.
+     *
+     * @var     array
+     * @since   Kunena 8.0
+     */
+    public mixed $fields = [];
+
+    /**
      * @var     string
      * @since   Kunena 6.0
      */
@@ -85,6 +93,22 @@ class UserBanFormDisplay extends KunenaControllerDisplay
         if ($this->expiration !== '' && !str_starts_with($this->expiration, '9999-')) {
             $timezone         = (string) $this->app->getIdentity()->getParam('timezone', $this->app->get('offset', 'UTC'));
             $this->expiration = str_replace('T', ' ', KunenaDate::toDateTimeLocal($this->expiration, $timezone)) . substr($this->expiration, -3);
+        }
+
+        $this->fields = [
+            'level'   => (int) $this->banInfo->blocked,
+            'end'     => $this->expiration,
+            'public'  => (string) $this->banInfo->reason_public,
+            'private' => (string) $this->banInfo->reason_private,
+            'comment' => '',
+        ];
+
+        // Once, and only in the form of the same user.
+        $refused = $this->app->getUserState('com_kunena.ban.refused');
+
+        if (\is_array($refused) && (int) $refused['userid'] === (int) $userid) {
+            $this->app->setUserState('com_kunena.ban.refused', null);
+            $this->fields = $refused['fields'];
         }
 
         $this->headerText = $this->banInfo->exists() ? Text::_('COM_KUNENA_BAN_EDIT') : Text::_('COM_KUNENA_BAN_NEW');

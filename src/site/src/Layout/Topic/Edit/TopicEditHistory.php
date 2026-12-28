@@ -71,7 +71,7 @@ class TopicEditHistory extends KunenaLayout
      */
     public function getNumLink($mesid, $replycnt)
     {
-        if ($this->config->orderingSystem == 'replyid') {
+        if ($this->config->orderingSystem != 'mesid') {
             $this->numLink = $this->getSamePageAnchorLink($mesid, '#' . $replycnt);
         } else {
             $this->numLink = $this->getSamePageAnchorLink($mesid, '#' . $mesid);

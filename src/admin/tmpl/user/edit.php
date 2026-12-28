@@ -157,6 +157,8 @@ $template = KunenaTemplate::getInstance();
                                                         name="deleteSig" id="deleteSig" />
                                                     <label class="form-check-label" for="deleteSig"><?php echo Text::_('COM_KUNENA_DELSIG'); ?></label>
                                                 </div>
+                                                <?php // 0 is no maximum: nothing to count. ?>
+                                                <?php if ((int) $this->config->maxSig > 0) : ?>
                                                 <div class="text-body-secondary">
                                                     <?php
                                                     if (!empty($this->user->signature)) {
@@ -170,6 +172,7 @@ $template = KunenaTemplate::getInstance();
                                                         '<input id="current_count" class="form-control form-control-sm d-inline-block text-center mx-1" style="width: 5rem" readonly="readonly" type="text" name="current_count" value="' . $valueSignature . '" />'
                                                     ); ?>
                                                 </div>
+                                                <?php endif; ?>
                                             </fieldset>
                                         </div>
                                         <div class="tab-pane fade show" id="tab2" role="tabpanel"

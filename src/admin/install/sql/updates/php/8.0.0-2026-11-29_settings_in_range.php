@@ -23,6 +23,7 @@ use Kunena\Forum\Libraries\Tools\KunenaSettingsSnapshot;
  * save checks every field with it: a value saved before (an edit time of an hour, an image size of 80000) blocked every save of
  * the settings, also on the options page of Joomla (the page of Kunena shows such a value at the end of the range). A value above
  * the maximum is the maximum, one below the minimum becomes the minimum, a text in a number field is removed (the default of the field).
+ * And the numbering of the posts of 6.4 gets the name which it has now.
  *
  * @param   mixed  $parent  The installer.
  *
@@ -51,6 +52,12 @@ function kunena_800_2026_11_29_settings_in_range($parent)
     }
 
     $changed = false;
+
+    // The numbers #1, #2, #3 of the posts had another name in 6.4: the settings showed the numbers of the messages, and the next save used them.
+    if (($params['orderingSystem'] ?? '') === 'replyid') {
+        $params['orderingSystem'] = 'lastpost';
+        $changed                  = true;
+    }
 
     foreach ($ranges as $option => [$min, $max]) {
         if (!\array_key_exists($option, $params) || ($min === null && $max === null) || KunenaSettingsSnapshot::inRange($params[$option], [$min, $max])) {

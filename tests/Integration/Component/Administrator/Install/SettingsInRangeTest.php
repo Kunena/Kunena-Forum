@@ -87,7 +87,7 @@ class SettingsInRangeTest extends IntegrationTestCase implements DBTestInterface
         // Not with insertRows(): the tests would empty the table before the next test, after tearDown() dropped it.
         $db = $this->getDBDriver();
         $db->setQuery(
-            'INSERT INTO #__extensions (extension_id, type, element, params) VALUES (10, ' . $db->quote('component') . ', '
+            'REPLACE INTO #__extensions (extension_id, type, element, params) VALUES (10, ' . $db->quote('component') . ', '
             . $db->quote('com_kunena') . ', ' . $db->quote($params) . ')'
         )->execute();
 
@@ -115,5 +115,25 @@ class SettingsInRangeTest extends IntegrationTestCase implements DBTestInterface
     public function testSettingsInTheirRangeAreLeftAlone(): void
     {
         $this->assertSame(['userEditTimeGrace' => '600'], $this->afterStep('{"userEditTimeGrace":"600"}'));
+    }
+
+    /**
+     * No maximum is 0 in these settings: 1 cut every signature to one letter, for good at the next save of a profile, and polls to one option.
+     */
+    public function testNoMaximumStaysNoMaximum(): void
+    {
+        $settings = ['maxSig' => '0', 'pollNbOptions' => '0', 'pollNbVotesByUser' => '0', 'showSessionStartTime' => '0'];
+
+        $this->assertSame($settings, $this->afterStep(json_encode($settings)));
+    }
+
+    /**
+     * The numbers #1, #2, #3 of the posts: the settings had no choice with the name of 6.4, and the first save of any setting changed the numbers.
+     */
+    public function testTheNumbersOfThePostsOf64AreKept(): void
+    {
+        $this->assertSame(['orderingSystem' => 'lastpost'], $this->afterStep('{"orderingSystem":"replyid"}'));
+        $this->assertSame(['orderingSystem' => 'mesid'], $this->afterStep('{"orderingSystem":"mesid"}'));
+        $this->assertStringContainsString('value="lastpost"', Files::read('src/admin/config.xml'));
     }
 }

@@ -92,9 +92,9 @@ class KunenaTopicUserHelperTest extends IntegrationTestCase implements DBTestInt
     {
         $b = $this->rows(self::USER_B);
 
-        $this->assertSame([2], array_keys(array_filter($b, static fn ($row) => (int) $row['posts'] > 0)));
+        $this->assertSame([2], array_keys(array_filter($b, static fn ($row): bool => (int) $row['posts'] > 0)));
         $this->assertSame(1, (int) $b[2]['posts']);
-        $this->assertSame(1, array_sum(array_map(static fn ($row) => (int) $row['posts'], $b)));
+        $this->assertSame(1, array_sum(array_map(static fn ($row): int => (int) $row['posts'], $b)));
 
         $a = $this->rows(self::USER_A);
 

@@ -107,7 +107,7 @@ class AllPhpFilesTest extends UnitTestCase
 
     public static function firstParty(): array
     {
-        return array_filter(self::fileCases(), static fn ($case) => !str_starts_with($case[0], self::EXTERNAL));
+        return array_filter(self::fileCases(), static fn ($case): bool => !str_starts_with($case[0], self::EXTERNAL));
     }
 
     public function testTheSourceHasManyFiles(): void
@@ -195,7 +195,7 @@ class AllPhpFilesTest extends UnitTestCase
     #[DataProvider('firstParty')]
     public function testNoMethodIsCalledWithAnArrowOnAClassName(string $file): void
     {
-        $tokens   = array_values(array_filter(token_get_all(Files::read($file)), static fn ($token) => !\is_array($token) || !\in_array($token[0], [T_WHITESPACE, T_COMMENT, T_DOC_COMMENT], true)));
+        $tokens   = array_values(array_filter(token_get_all(Files::read($file)), static fn ($token): bool => !\is_array($token) || !\in_array($token[0], [T_WHITESPACE, T_COMMENT, T_DOC_COMMENT], true)));
         $names    = [T_STRING, T_NAME_QUALIFIED, T_NAME_FULLY_QUALIFIED];
         $accesses = [T_OBJECT_OPERATOR, T_NULLSAFE_OBJECT_OPERATOR, T_DOUBLE_COLON];
         $found    = [];
@@ -235,7 +235,7 @@ class AllPhpFilesTest extends UnitTestCase
             }
         }
 
-        $doubles = array_keys(array_filter($declared, static fn ($files) => \count($files) > 1));
+        $doubles = array_keys(array_filter($declared, static fn ($files): bool => \count($files) > 1));
         $known   = array_map(strtolower(...), self::KNOWN_DOUBLES);
 
         $this->assertSame([], array_values(array_diff($doubles, $known)), 'These classes are declared in two files: ' . implode(', ', array_diff($doubles, $known)));

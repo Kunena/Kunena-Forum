@@ -40,7 +40,7 @@ class KunenaDatabaseObjectSaveTest extends UnitTestCase
         // The events of the delete, without plugins and without a site.
         $dispatcher = new Dispatcher();
         $container  = new Container();
-        $container->share(DispatcherInterface::class, static fn () => $dispatcher);
+        $container->share(DispatcherInterface::class, static fn (): Dispatcher => $dispatcher);
 
         $application = $this->createStub(CMSApplicationInterface::class);
         $application->method('getDispatcher')->willReturn($dispatcher);

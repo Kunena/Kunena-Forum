@@ -43,7 +43,7 @@ class SubscriptionMailPlainTextTest extends UnitTestCase
         $application = $this->createStub(CMSApplicationInterface::class);
         $application->method('getLanguage')->willReturn($language);
         // KunenaRoute looks for the menu of the site when it is loaded, but not on the command line.
-        $application->method('isClient')->willReturnCallback(static fn ($client) => $client === 'cli');
+        $application->method('isClient')->willReturnCallback(static fn ($client): bool => $client === 'cli');
         $application->method('get')->willReturnCallback(static fn ($name, $default = null) => $name === 'live_site' ? 'https://forum.example' : $default);
 
         $config = new ReflectionProperty(KunenaConfig::class, 'instance');

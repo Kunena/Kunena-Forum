@@ -13,6 +13,7 @@
 namespace Kunena\Tests\Integration\Libraries\Kunena\Forum\Topic;
 
 use Joomla\CMS\Factory;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
@@ -50,8 +51,8 @@ class KunenaTopicFinderAuthorNameTest extends IntegrationTestCase implements DBT
 
         $driver    = $this->getDBDriver();
         $container = new Container();
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(DatabaseInterface::class, static fn () => $driver);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
 
         // The forum shows the real names; the users may not choose another name.
         $config = (new ReflectionClass(KunenaConfig::class))->newInstanceWithoutConstructor();

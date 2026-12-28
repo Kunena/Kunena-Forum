@@ -45,7 +45,7 @@ class RatingReviewCountTest extends UnitTestCase
 
     public function testTheStarsOfAListSayTheNumber(): void
     {
-        $widgets = array_filter(self::layouts(), static fn ($source, $path) => str_contains($path, '/widget/rating/'), ARRAY_FILTER_USE_BOTH);
+        $widgets = array_filter(self::layouts(), static fn ($source, $path): bool => str_contains($path, '/widget/rating/'), ARRAY_FILTER_USE_BOTH);
 
         $this->assertNotEmpty($widgets);
 

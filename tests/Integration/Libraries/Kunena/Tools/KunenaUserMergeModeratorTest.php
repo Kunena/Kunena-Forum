@@ -19,6 +19,7 @@ use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Tools\KunenaUserMerge;
 use Kunena\Tests\Integration\LibraryTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\MockObject\Stub;
 use ReflectionProperty;
 
 /**
@@ -39,7 +40,7 @@ class KunenaUserMergeModeratorTest extends LibraryTestCase
     #[DataProvider('rows')]
     public function testTheProfileFollowsTheRole(bool $both): void
     {
-        Factory::getContainer()->share(CacheControllerFactoryInterface::class, fn () => $this->createStub(CacheControllerFactoryInterface::class));
+        Factory::getContainer()->share(CacheControllerFactoryInterface::class, fn (): Stub => $this->createStub(CacheControllerFactoryInterface::class));
         $this->insertRow('#__kunena_categories', ['id' => 1, 'parentid' => 0, 'name' => 'Section', 'alias' => 'section', 'published' => 1, 'accesstype' => 'joomla.group', 'params' => '{}']);
         $this->insertRow('#__kunena_categories', ['id' => 2, 'parentid' => 1, 'name' => 'Category', 'alias' => 'category', 'published' => 1, 'accesstype' => 'joomla.group', 'params' => '{}']);
         $this->replace(KunenaCategoryHelper::class, '_instances', []);

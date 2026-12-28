@@ -16,6 +16,7 @@ use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Language;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Joomla\Event\Dispatcher;
@@ -62,9 +63,9 @@ class KunenaMessageThankyouDeleteTest extends IntegrationTestCase implements DBT
         $driver     = $this->getDBDriver();
         $dispatcher = new Dispatcher();
         $container  = new Container();
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(DatabaseInterface::class, static fn () => $driver);
-        $container->share(DispatcherInterface::class, static fn () => $dispatcher);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
+        $container->share(DispatcherInterface::class, static fn (): Dispatcher => $dispatcher);
         $application = $this->createStub(CMSApplicationInterface::class);
         $application->method('getDispatcher')->willReturn($dispatcher);
 

@@ -83,7 +83,7 @@ class KunenaMessageLockTest extends UnitTestCase
     public function testTheLockIsReleasedWhenTheSaveThrows(): void
     {
         try {
-            KunenaMessageLock::run($this->database('1'), '42', static fn () => throw new Exception('refused', 409));
+            KunenaMessageLock::run($this->database('1'), '42', static fn (): never => throw new Exception('refused', 409));
             $this->fail('No exception.');
         } catch (Exception $e) {
             $this->assertSame(409, $e->getCode());
@@ -96,7 +96,7 @@ class KunenaMessageLockTest extends UnitTestCase
     {
         $this->expectExceptionCode(429);
 
-        KunenaMessageLock::run($this->database('0'), '42', fn () => $this->fail('Saved.'));
+        KunenaMessageLock::run($this->database('0'), '42', fn (): never => $this->fail('Saved.'));
     }
 
     public function testAServerWithoutLocksSavesAsBefore(): void

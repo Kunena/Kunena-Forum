@@ -63,7 +63,7 @@ class KunenaFinderRelayLoadsTest extends UnitTestCase
         $this->assertFileExists(Files::path('src/plugins/plg_kunena_finder/services/provider.php'));
 
         $container = new Container();
-        $container->share(DispatcherInterface::class, static fn () => new Dispatcher());
+        $container->share(DispatcherInterface::class, static fn (): Dispatcher => new Dispatcher());
         (require Files::path('src/plugins/plg_kunena_finder/services/provider.php'))->register($container);
 
         $this->assertInstanceOf(Finder::class, $container->get(PluginInterface::class));

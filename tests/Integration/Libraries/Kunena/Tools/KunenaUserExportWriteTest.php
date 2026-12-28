@@ -23,6 +23,7 @@ use Joomla\Event\Dispatcher;
 use Joomla\Event\DispatcherInterface;
 use Kunena\Forum\Libraries\Tools\KunenaUserExport;
 use Kunena\Tests\Integration\LibraryTestCase;
+use PHPUnit\Framework\MockObject\Stub;
 use RuntimeException;
 
 /**
@@ -74,7 +75,7 @@ class KunenaUserExportWriteTest extends LibraryTestCase
             return $driver;
         });
         $container->share(DatabaseInterface::class, static fn () => $driver);
-        $container->share(UserFactoryInterface::class, static fn () => $users);
+        $container->share(UserFactoryInterface::class, static fn (): Stub => $users);
         Factory::$container   = $container;
         Factory::$application = $app;
 

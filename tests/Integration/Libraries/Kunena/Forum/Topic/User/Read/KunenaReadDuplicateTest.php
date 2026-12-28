@@ -14,6 +14,7 @@ namespace Kunena\Tests\Integration\Libraries\Kunena\Forum\Topic\User\Read;
 
 use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Factory;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Joomla\Event\Dispatcher;
@@ -49,9 +50,9 @@ class KunenaReadDuplicateTest extends IntegrationTestCase implements DBTestInter
         $driver     = $this->getDBDriver();
         $dispatcher = new Dispatcher();
         $container  = new Container();
-        $container->share(DatabaseInterface::class, static fn () => $driver);
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(DispatcherInterface::class, static fn () => $dispatcher);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(DispatcherInterface::class, static fn (): Dispatcher => $dispatcher);
 
         // The tables take the dispatcher of the application.
         $application = $this->createStub(CMSApplicationInterface::class);

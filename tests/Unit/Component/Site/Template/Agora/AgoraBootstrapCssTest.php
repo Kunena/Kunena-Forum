@@ -226,7 +226,7 @@ class AgoraBootstrapCssTest extends UnitTestCase
 
         foreach ($matches as [, $selectors, $body]) {
             $rules[] = [
-                array_map(static fn ($selector) => str_replace('"', '', trim($selector)), explode(',', $selectors)),
+                array_map(static fn ($selector): string => str_replace('"', '', trim($selector)), explode(',', $selectors)),
                 preg_replace(['~\s*;\s*~', '~^\s+|\s+$~', '~(^|;)([\w-]+):\s+~'], [';', '', '$1$2:'], $body),
             ];
         }

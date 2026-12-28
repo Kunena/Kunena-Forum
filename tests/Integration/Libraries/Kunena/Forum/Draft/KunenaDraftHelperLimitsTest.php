@@ -13,6 +13,7 @@
 namespace Kunena\Tests\Integration\Libraries\Kunena\Forum\Draft;
 
 use Joomla\CMS\Factory;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Kunena\Forum\Libraries\Forum\Draft\KunenaDraftHelper;
@@ -46,8 +47,8 @@ class KunenaDraftHelperLimitsTest extends IntegrationTestCase implements DBTestI
 
         $driver    = $this->getDBDriver();
         $container = new Container();
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(DatabaseInterface::class, static fn () => $driver);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
 
         $this->container    = Factory::$container;
         Factory::$container = $container;

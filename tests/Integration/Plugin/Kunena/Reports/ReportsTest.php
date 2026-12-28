@@ -248,11 +248,11 @@ class ReportsTest extends IntegrationTestCase implements DBTestInterface
         (new ReflectionProperty(Reports::class, 'params'))->setValue($plugin, new Registry(['category' => self::REPORTS, 'holdThreshold' => $holdThreshold]));
         $held   = false;
 
-        $name = static fn (string $name) => static fn ($visitorname = '', $escape = true) => $escape ? htmlspecialchars($name, ENT_COMPAT, 'UTF-8') : $name;
+        $name = static fn (string $name): \Closure => static fn ($visitorname = '', $escape = true): string => $escape ? htmlspecialchars($name, ENT_COMPAT, 'UTF-8') : $name;
 
         $author = $this->createStub(KunenaUser::class);
         $author->method('getName')->willReturnCallback($name($authorName));
-        $author->method('isModerator')->willReturnCallback(static fn ($category = null) => $moderator && $category instanceof KunenaCategory);
+        $author->method('isModerator')->willReturnCallback(static fn ($category = null): bool => $moderator && $category instanceof KunenaCategory);
 
         $message          = $this->createStub(KunenaMessage::class);
         $message->id      = $id;

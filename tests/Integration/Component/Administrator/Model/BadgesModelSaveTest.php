@@ -18,6 +18,7 @@ use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Component\ComponentRecord;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Language;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Joomla\Registry\Registry;
@@ -26,6 +27,7 @@ use Kunena\Forum\Libraries\Exception\KunenaValidationException;
 use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
+use PHPUnit\Framework\MockObject\Stub;
 use ReflectionClass;
 use ReflectionProperty;
 
@@ -89,9 +91,9 @@ class BadgesModelSaveTest extends IntegrationTestCase implements DBTestInterface
         $factory->method('createCacheController')->willReturn($cache);
 
         $container = new Container();
-        $container->share(DatabaseInterface::class, static fn () => $driver);
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(CacheControllerFactoryInterface::class, static fn () => $factory);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(CacheControllerFactoryInterface::class, static fn (): Stub => $factory);
 
         $record         = new ComponentRecord(['option' => 'com_kunena', 'enabled' => 1]);
         $record->params = new Registry(['boardTitle' => 'Forum']);
@@ -125,7 +127,7 @@ class BadgesModelSaveTest extends IntegrationTestCase implements DBTestInterface
 
         // The texts are their keys, with the value.
         $language = $this->createStub(Language::class);
-        $language->method('_')->willReturnCallback(static fn ($key) => $key . ' %s');
+        $language->method('_')->willReturnCallback(static fn ($key): string => $key . ' %s');
         $savedLanguage     = Factory::$language;
         Factory::$language = $language;
 

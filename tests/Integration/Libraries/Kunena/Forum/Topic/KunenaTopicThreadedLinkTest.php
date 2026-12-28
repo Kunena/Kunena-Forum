@@ -40,7 +40,7 @@ class KunenaTopicThreadedLinkTest extends LibraryTestCase
         $this->replace(KunenaCategoryHelper::class, '_instances', false);
 
         $application = $this->createStub(CMSApplication::class);
-        $application->method('isClient')->willReturnCallback(static fn ($name) => $name === $client);
+        $application->method('isClient')->willReturnCallback(static fn ($name): bool => $name === $client);
         $application->method('getDispatcher')->willReturn(new Dispatcher());
         $application->method('getUserState')->willReturn(null);
         Factory::$application = $application;

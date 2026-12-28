@@ -23,6 +23,7 @@ use Joomla\DI\Container;
 use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Menu\KunenaMenuHelper;
 use Kunena\Tests\Unit\UnitTestCase;
+use PHPUnit\Framework\MockObject\Stub;
 
 /**
  * The items of the menu of the forum are copies. The menu of Joomla gives the same objects to every menu module of the page, and
@@ -73,11 +74,11 @@ class KunenaMenuHelperListTest extends UnitTestCase
         Factory::$application = $app;
 
         $cache = $this->createStub(CacheController::class);
-        $cache->method('__call')->willReturnCallback(static fn ($name) => $name === 'contains' ? false : null);
+        $cache->method('__call')->willReturnCallback(static fn ($name): ?false => $name === 'contains' ? false : null);
         $factory = $this->createStub(CacheControllerFactoryInterface::class);
         $factory->method('createCacheController')->willReturn($cache);
         $container = new Container();
-        $container->share(CacheControllerFactoryInterface::class, static fn () => $factory);
+        $container->share(CacheControllerFactoryInterface::class, static fn (): Stub => $factory);
         Factory::$container = $container;
 
         $items = KunenaMenuHelper::getList(new Registry(['menutype' => 'kunenamenu']));

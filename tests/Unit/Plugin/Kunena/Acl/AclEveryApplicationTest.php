@@ -47,7 +47,7 @@ class AclEveryApplicationTest extends UnitTestCase
     {
         foreach (['site', 'administrator', 'cli', 'api'] as $client) {
             $application = $this->createStub(CMSApplicationInterface::class);
-            $application->method('isClient')->willReturnCallback(static fn ($name) => $name === $client);
+            $application->method('isClient')->willReturnCallback(static fn ($name): bool => $name === $client);
             Factory::$application = $application;
 
             $this->assertSame(['onKunenaGetAccessControl' => 'onKunenaGetAccessControl'], Acl::getSubscribedEvents(), $client);

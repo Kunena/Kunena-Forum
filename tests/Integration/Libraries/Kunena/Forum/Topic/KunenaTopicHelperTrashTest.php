@@ -17,6 +17,7 @@ use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Language;
 use Joomla\CMS\Plugin\PluginHelper;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Joomla\Event\Dispatcher;
@@ -29,6 +30,7 @@ use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
+use PHPUnit\Framework\MockObject\Stub;
 use ReflectionClass;
 use ReflectionProperty;
 
@@ -72,13 +74,13 @@ class KunenaTopicHelperTrashTest extends IntegrationTestCase implements DBTestIn
         $driver     = $this->getDBDriver();
         $dispatcher = new Dispatcher();
         $container  = new Container();
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(DatabaseInterface::class, static fn () => $driver);
-        $container->share(DispatcherInterface::class, static fn () => $dispatcher);
-        $container->share(CacheControllerFactoryInterface::class, fn () => $this->createStub(CacheControllerFactoryInterface::class));
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
+        $container->share(DispatcherInterface::class, static fn (): Dispatcher => $dispatcher);
+        $container->share(CacheControllerFactoryInterface::class, fn (): Stub => $this->createStub(CacheControllerFactoryInterface::class));
         $application = $this->createStub(CMSApplicationInterface::class);
         $application->method('getDispatcher')->willReturn($dispatcher);
-        $application->method('isClient')->willReturnCallback(static fn ($client) => $client === 'cli');
+        $application->method('isClient')->willReturnCallback(static fn ($client): bool => $client === 'cli');
         $language = $this->createStub(Language::class);
         $language->method('transliterate')->willReturnArgument(0);
         $config = (new ReflectionClass(KunenaConfig::class))->newInstanceWithoutConstructor();
@@ -176,7 +178,7 @@ class KunenaTopicHelperTrashTest extends IntegrationTestCase implements DBTestIn
 
         $this->assertSame(
             [['id' => 1, 'hold' => 0], ['id' => 2, 'hold' => 1], ['id' => 3, 'hold' => 2]],
-            array_map(static fn ($row) => ['id' => (int) $row['id'], 'hold' => (int) $row['hold']], $this->fetchAll('SELECT id, hold FROM #__kunena_messages WHERE thread = ' . self::TARGET . ' ORDER BY id'))
+            array_map(static fn ($row): array => ['id' => (int) $row['id'], 'hold' => (int) $row['hold']], $this->fetchAll('SELECT id, hold FROM #__kunena_messages WHERE thread = ' . self::TARGET . ' ORDER BY id'))
         );
     }
 }

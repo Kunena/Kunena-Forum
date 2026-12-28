@@ -24,6 +24,7 @@ use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Exception\KunenaException;
 use Kunena\Forum\Libraries\Install\KunenaModelInstall;
 use Kunena\Tests\Integration\LibraryTestCase;
+use PHPUnit\Framework\MockObject\Stub;
 use ReflectionClass;
 use ReflectionMethod;
 
@@ -67,7 +68,7 @@ class KunenaModelInstallMenuAliasTest extends LibraryTestCase
         $application = $this->createStub(AdministratorApplication::class);
         $application->method('getLanguage')->willReturn($language);
         // As in the other tests: the router keeps it.
-        $application->method('isClient')->willReturnCallback(static fn ($client) => $client === 'cli');
+        $application->method('isClient')->willReturnCallback(static fn ($client): bool => $client === 'cli');
         $application->method('getDispatcher')->willReturn(new Dispatcher());
         Factory::$language    = $language;
         Factory::$application = $application;
@@ -76,7 +77,7 @@ class KunenaModelInstallMenuAliasTest extends LibraryTestCase
 
         $menus = $this->createStub(MenuFactoryInterface::class);
         $menus->method('createMenu')->willReturn($this->createStub(AbstractMenu::class));
-        Factory::getContainer()->share(MenuFactoryInterface::class, static fn () => $menus);
+        Factory::getContainer()->share(MenuFactoryInterface::class, static fn (): Stub => $menus);
 
         $install = (new ReflectionClass(KunenaModelInstall::class))->newInstanceWithoutConstructor();
         $forum   = ['name' => 'Forum', 'alias' => 'forum', 'link' => 'index.php?option=com_kunena&view=home', 'access' => 1, 'params' => []];

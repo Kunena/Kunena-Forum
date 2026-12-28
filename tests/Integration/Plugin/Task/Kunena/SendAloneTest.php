@@ -59,7 +59,7 @@ class SendAloneTest extends LibraryTestCase
         // The log of the task, and the address of the site which the API of the forum reads.
         Factory::$application->method('getLanguage')->willReturn(Factory::$language);
         $_SERVER['HTTP_HOST'] ??= 'localhost';
-        Factory::$container->share('config', static fn () => new Registry());
+        Factory::$container->share('config', static fn (): Registry => new Registry());
         $this->replace(ComponentHelper::class, 'components', ['com_kunena' => (object) ['id' => 1, 'enabled' => 1]]);
         $config = (new ReflectionClass(KunenaConfig::class))->newInstanceWithoutConstructor();
         (new \ReflectionProperty(KunenaConfig::class, 'config'))->setValue($config, ['email' => 'forum@example.org', 'emailBatchSize' => 50, 'profiler' => 0, 'fallbackEnglish' => 0, 'debug' => 0]);

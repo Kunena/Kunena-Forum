@@ -13,6 +13,7 @@
 namespace Kunena\Tests\Integration\Libraries\Kunena\User;
 
 use Joomla\CMS\Factory;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
@@ -48,8 +49,8 @@ class KunenaUserFollowRecipientsTest extends IntegrationTestCase implements DBTe
 
         $driver    = $this->getDBDriver();
         $container = new Container();
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(DatabaseInterface::class, static fn () => $driver);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
         $config = (new ReflectionClass(KunenaConfig::class))->newInstanceWithoutConstructor();
         (new ReflectionProperty(KunenaConfig::class, 'config'))->setValue($config, ['enableFollow' => 1, 'useSystemEmails' => 0]);
 
@@ -96,7 +97,7 @@ class KunenaUserFollowRecipientsTest extends IntegrationTestCase implements DBTe
 
     public function testABannedFollowerGetsNoMail(): void
     {
-        $ids = array_map(static fn ($row) => (int) $row->id, KunenaUserFollow::getRecipients(42));
+        $ids = array_map(static fn ($row): int => (int) $row->id, KunenaUserFollow::getRecipients(42));
         sort($ids);
 
         $this->assertSame([101, 103], $ids);

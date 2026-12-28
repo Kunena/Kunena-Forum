@@ -67,7 +67,7 @@ class TopicControllerAnonymousEditLogTest extends ControllerTestCase
         $this->runTask('edit', self::AUTHOR, ['mesid' => 1, 'subject' => 'Topic', 'message' => 'Changed text', 'anonymous' => $anonymous], 'post', 'site');
         $this->assertSame([['message' => 'Changed text']], $this->fetchAll('SELECT message FROM #__kunena_messages_text'), json_encode($this->messages));
 
-        return array_map(static fn ($entry) => [$entry->getData()['operation'], (int) $entry->getData()['type']], (new ReflectionProperty(KunenaLog::class, 'entries'))->getValue());
+        return array_map(static fn ($entry): array => [$entry->getData()['operation'], (int) $entry->getData()['type']], (new ReflectionProperty(KunenaLog::class, 'entries'))->getValue());
     }
 
     public function testTheEditOfAnOwnPostIsAnAction(): void

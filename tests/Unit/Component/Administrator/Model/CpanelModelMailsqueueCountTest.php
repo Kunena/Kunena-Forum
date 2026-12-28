@@ -44,7 +44,7 @@ class CpanelModelMailsqueueCountTest extends UnitTestCase
 
         $db = $this->createStub(DatabaseDriver::class);
         $db->method('createQuery')->willReturn($query);
-        $db->method('quoteName')->willReturnCallback(static fn ($name) => '`' . str_replace('.', '`.`', $name) . '`');
+        $db->method('quoteName')->willReturnCallback(static fn ($name): string => '`' . str_replace('.', '`.`', $name) . '`');
         $db->method('setQuery')->willReturnSelf();
         $db->method('loadResult')->willReturn('3');
 

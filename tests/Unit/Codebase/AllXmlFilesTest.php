@@ -50,7 +50,7 @@ final class AllXmlFilesTest extends UnitTestCase
         try {
             $document = new DOMDocument();
             $document->load($file, LIBXML_NONET);
-            $errors = array_map(static fn ($error) => "line {$error->line}: " . trim($error->message), libxml_get_errors());
+            $errors = array_map(static fn ($error): string => "line {$error->line}: " . trim($error->message), libxml_get_errors());
         } finally {
             libxml_clear_errors();
             libxml_use_internal_errors($before);

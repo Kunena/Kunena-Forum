@@ -14,6 +14,7 @@ namespace Kunena\Tests\Integration\Libraries\Kunena\Html;
 
 use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Factory;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Joomla\Input\Input;
@@ -47,8 +48,8 @@ class KunenaParserEmoticonsTest extends IntegrationTestCase implements DBTestInt
 
         $driver    = $this->getDBDriver();
         $container = new Container();
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(DatabaseInterface::class, static fn () => $driver);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
 
         $application = $this->createStub(CMSApplicationInterface::class);
         $application->method('getInput')->willReturn(new Input([]));
@@ -57,7 +58,7 @@ class KunenaParserEmoticonsTest extends IntegrationTestCase implements DBTestInt
         (new ReflectionProperty(KunenaConfig::class, 'config'))->setValue($config, ['template' => 'emoticonstest']);
 
         $template = $this->createStub(KunenaTemplate::class);
-        $template->method('getSmileyPath')->willReturnCallback(static fn ($file) => sys_get_temp_dir() . '/no-such-folder/' . $file);
+        $template->method('getSmileyPath')->willReturnCallback(static fn ($file): string => sys_get_temp_dir() . '/no-such-folder/' . $file);
 
         $this->saved = [
             'container'   => Factory::$container,

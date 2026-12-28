@@ -44,7 +44,7 @@ class UserModelPageTest extends LibraryTestCase
         $this->replace(KunenaUserHelper::class, '_me', KunenaUserHelper::get(50));
 
         $application = $this->createStub(CMSApplication::class);
-        $application->method('isClient')->willReturnCallback(static fn ($name) => $name === 'site');
+        $application->method('isClient')->willReturnCallback(static fn ($name): bool => $name === 'site');
         $application->method('getDispatcher')->willReturn(new Dispatcher());
         $application->method('getMenu')->willReturn($this->createStub(AbstractMenu::class));
         $application->method('getInput')->willReturn(new Input($request));

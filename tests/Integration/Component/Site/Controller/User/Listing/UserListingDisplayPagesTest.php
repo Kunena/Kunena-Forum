@@ -62,7 +62,7 @@ class UserListingDisplayPagesTest extends LibraryTestCase
 
         $class->getMethod('before')->invoke($display);
 
-        return array_values(array_map(static fn ($user) => (int) $user->userid, $class->getProperty('users')->getValue($display)));
+        return array_values(array_map(static fn ($user): int => (int) $user->userid, $class->getProperty('users')->getValue($display)));
     }
 
     public function testEachMemberIsOnOnePage(): void

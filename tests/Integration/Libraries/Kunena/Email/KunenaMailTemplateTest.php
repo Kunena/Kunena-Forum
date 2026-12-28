@@ -21,6 +21,7 @@ use Joomla\CMS\Language\LanguageFactoryInterface;
 use Joomla\CMS\Mail\Mail;
 use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\CMS\Uri\Uri;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Joomla\Event\Dispatcher;
@@ -31,6 +32,7 @@ use Kunena\Forum\Libraries\Email\KunenaMailTemplate;
 use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
+use PHPUnit\Framework\MockObject\Stub;
 use ReflectionClass;
 use ReflectionProperty;
 
@@ -76,11 +78,11 @@ class KunenaMailTemplateTest extends IntegrationTestCase implements DBTestInterf
         $application->method('getLanguage')->willReturn($language);
 
         $container = new Container();
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(DatabaseInterface::class, static fn () => $driver);
-        $container->share(DispatcherInterface::class, static fn () => $dispatcher);
-        $container->share(LanguageFactoryInterface::class, static fn () => $languages);
-        $container->share('config', static fn () => $settings);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
+        $container->share(DispatcherInterface::class, static fn (): Dispatcher => $dispatcher);
+        $container->share(LanguageFactoryInterface::class, static fn (): Stub => $languages);
+        $container->share('config', static fn (): Registry => $settings);
 
         // Joomla sends HTML, without its layout around it.
         $mails         = new ComponentRecord(['option' => 'com_mails', 'enabled' => 1]);

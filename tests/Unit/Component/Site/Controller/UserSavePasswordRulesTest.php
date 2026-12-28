@@ -40,7 +40,7 @@ class UserSavePasswordRulesTest extends UnitTestCase
         preg_match_all("/Text::(?:_|plural)\\('([A-Z_]+)'/", $this->saveUser(), $keys);
 
         // The keys of Joomla (the keys of Kunena are in its own files).
-        $passwordKeys = array_filter($keys[1], static fn ($key) => str_contains($key, 'PASSWORD') && !str_starts_with($key, 'COM_KUNENA_'));
+        $passwordKeys = array_filter($keys[1], static fn ($key): bool => str_contains($key, 'PASSWORD') && !str_starts_with($key, 'COM_KUNENA_'));
 
         $this->assertNotEmpty($passwordKeys);
 

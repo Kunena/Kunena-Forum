@@ -17,6 +17,7 @@ use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Component\ComponentRecord;
 use Joomla\CMS\Factory;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Joomla\Registry\Registry;
@@ -24,6 +25,7 @@ use Kunena\Forum\Libraries\User\KunenaRankGroups;
 use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
+use PHPUnit\Framework\MockObject\Stub;
 use ReflectionProperty;
 
 /**
@@ -85,9 +87,9 @@ class KunenaRankGroupsSaveTest extends IntegrationTestCase implements DBTestInte
         $factory->method('createCacheController')->willReturn($cache);
 
         $container = new Container();
-        $container->share(DatabaseInterface::class, static fn () => $driver);
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(CacheControllerFactoryInterface::class, static fn () => $factory);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(CacheControllerFactoryInterface::class, static fn (): Stub => $factory);
 
         $record         = new ComponentRecord(['option' => 'com_kunena', 'enabled' => 1]);
         $record->params = new Registry(['boardTitle' => 'Forum']);

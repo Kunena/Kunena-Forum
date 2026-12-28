@@ -13,6 +13,7 @@
 namespace Kunena\Tests\Integration\Libraries\Kunena\KunenaPrivate;
 
 use Joomla\CMS\Factory;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Kunena\Forum\Libraries\KunenaPrivate\KunenaPrivateMessage;
@@ -43,8 +44,8 @@ class KunenaPrivateMessageFinderTest extends IntegrationTestCase implements DBTe
         // The finder reads the database of the container of Joomla.
         $driver    = $this->getDBDriver();
         $container = new Container();
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(DatabaseInterface::class, static fn () => $driver);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
 
         $this->saved        = ['container' => Factory::$container];
         Factory::$container = $container;

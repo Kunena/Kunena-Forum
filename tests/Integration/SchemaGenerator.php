@@ -79,7 +79,7 @@ abstract class SchemaGenerator
     public static function primaryKey(string $table): array
     {
         if (preg_match('/^\s*PRIMARY KEY\s*\(([^\n]*)\)/mi', $table, $match)) {
-            return array_map(static fn ($column) => trim((string) preg_replace('/\(\d+\)/', '', $column), ' `'), explode(',', $match[1]));
+            return array_map(static fn ($column): string => trim((string) preg_replace('/\(\d+\)/', '', $column), ' `'), explode(',', $match[1]));
         }
 
         return preg_match('/^\s*`(\w+)`[^\n]*PRIMARY KEY/mi', $table, $match) ? [$match[1]] : [];

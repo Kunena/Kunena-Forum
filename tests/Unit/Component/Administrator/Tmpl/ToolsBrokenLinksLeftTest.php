@@ -47,7 +47,7 @@ class ToolsBrokenLinksLeftTest extends UnitTestCase
     {
         $this->requireJoomla();
 
-        $link = static fn (int $checked, ?string $verdict) => ['posts' => [], 'code' => 404, 'checked' => $checked, 'verdict' => $verdict];
+        $link = static fn (int $checked, ?string $verdict): array => ['posts' => [], 'code' => 404, 'checked' => $checked, 'verdict' => $verdict];
         $new  = $link(time() - 86400, KunenaBrokenLinks::OK);
         $old  = $link(time() - 8 * 86400, KunenaBrokenLinks::BROKEN);
 

@@ -25,6 +25,7 @@ use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Site\Controller\Application\Misc\Initial\MiscDisplay;
 use Kunena\Tests\Integration\LibraryTestCase;
+use PHPUnit\Framework\MockObject\Stub;
 use ReflectionClass;
 
 /**
@@ -104,9 +105,9 @@ class MiscDisplayHiddenTextTest extends LibraryTestCase
         $cache->method('get')->willReturn('Open SECRET');
         $caches = $this->createStub(CacheControllerFactoryInterface::class);
         $caches->method('createCacheController')->willReturn($cache);
-        Factory::$container->share(CacheControllerFactoryInterface::class, static fn () => $caches);
+        Factory::$container->share(CacheControllerFactoryInterface::class, static fn (): Stub => $caches);
 
-        Factory::$container->share('config', static fn () => new Registry(['live_site' => 'https://forum.example']));
+        Factory::$container->share('config', static fn (): Registry => new Registry(['live_site' => 'https://forum.example']));
         $this->replace(Uri::class, 'base', []);
         $this->replace(Uri::class, 'root', []);
         $this->replace(Uri::class, 'instances', ['SERVER' => new Uri('https://forum.example/index.php')]);

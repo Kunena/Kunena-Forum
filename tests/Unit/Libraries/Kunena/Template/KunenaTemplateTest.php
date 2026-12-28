@@ -198,7 +198,7 @@ class KunenaTemplateTest extends UnitTestCase
 
         $application = $this->createStub(CMSApplication::class);
         $application->method('getTemplate')->willReturn('atum');
-        $application->method('isClient')->willReturnCallback(static fn ($client) => $client === 'administrator');
+        $application->method('isClient')->willReturnCallback(static fn ($client): bool => $client === 'administrator');
 
         $template = self::bare(KunenaTemplate::class, ['app' => $application, 'default' => ['agora', 'aurelia', 'system'], 'paths' => []]);
 
@@ -219,7 +219,7 @@ class KunenaTemplateTest extends UnitTestCase
             }
         };
         $saved              = Factory::$container;
-        Factory::$container = (new Container())->share('DatabaseDriver', static fn () => $db);
+        Factory::$container = (new Container())->share('DatabaseDriver', static fn (): object => $db);
 
         try {
             $paths = implode("\n", $template->getTemplatePaths('layouts/email', true));

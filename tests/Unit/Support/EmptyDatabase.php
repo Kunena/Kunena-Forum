@@ -45,7 +45,7 @@ class EmptyDatabase extends MysqliDriver
         $saved     = Factory::$container;
         $db        = new self();
         $container = new Container();
-        $container->share(DatabaseInterface::class, static fn () => $db);
+        $container->share(DatabaseInterface::class, static fn (): EmptyDatabase => $db);
         $container->alias('DatabaseDriver', DatabaseInterface::class);
         Factory::$container = $container;
 

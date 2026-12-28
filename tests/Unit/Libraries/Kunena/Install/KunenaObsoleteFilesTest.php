@@ -76,7 +76,7 @@ class KunenaObsoleteFilesTest extends UnitTestCase
 
     private static function rankOneInUse(): callable
     {
-        return static fn (string $path) => $path === 'media/kunena/ranks/rank1.gif';
+        return static fn (string $path): bool => $path === 'media/kunena/ranks/rank1.gif';
     }
 
     public function testFindListsTheFilesOfTheListWhichAreThere(): void

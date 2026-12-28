@@ -43,6 +43,7 @@ use Kunena\Tests\Integration\DBTestHelper;
 use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
+use PHPUnit\Framework\MockObject\Stub;
 use ReflectionClass;
 use ReflectionMethod;
 use ReflectionProperty;
@@ -91,7 +92,7 @@ class PurgeTrashTest extends IntegrationTestCase implements DBTestInterface
         $container->share('DatabaseDriver', static fn () => $driver);
         $container->share(DatabaseInterface::class, static fn () => $driver);
         $container->share(DispatcherInterface::class, static fn () => $dispatcher);
-        $container->share(CacheControllerFactoryInterface::class, fn () => $this->createStub(CacheControllerFactoryInterface::class));
+        $container->share(CacheControllerFactoryInterface::class, fn (): Stub => $this->createStub(CacheControllerFactoryInterface::class));
         $container->share(UserFactoryInterface::class, static fn () => $userFactory);
 
         $language = $this->createStub(Language::class);

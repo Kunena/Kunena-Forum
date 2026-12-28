@@ -255,8 +255,8 @@ class TemplateOptionDetailsTest extends UnitTestCase
 
     public function testTheAvatarSizesComeInPairs(): void
     {
-        $x = array_map(static fn ($name) => substr($name, \strlen('avatarSizeX')), array_filter(array_keys(self::fields()), static fn ($name) => str_starts_with($name, 'avatarSizeX')));
-        $y = array_map(static fn ($name) => substr($name, \strlen('avatarSizeY')), array_filter(array_keys(self::fields()), static fn ($name) => str_starts_with($name, 'avatarSizeY')));
+        $x = array_map(static fn ($name): string => substr($name, \strlen('avatarSizeX')), array_filter(array_keys(self::fields()), static fn ($name): bool => str_starts_with($name, 'avatarSizeX')));
+        $y = array_map(static fn ($name): string => substr($name, \strlen('avatarSizeY')), array_filter(array_keys(self::fields()), static fn ($name): bool => str_starts_with($name, 'avatarSizeY')));
 
         $this->assertNotEmpty($x);
         $this->assertEqualsCanonicalizing(array_values($x), array_values($y), 'Each avatar size has a width and a height.');
@@ -266,7 +266,7 @@ class TemplateOptionDetailsTest extends UnitTestCase
     {
         foreach (['Bold', 'Italic', 'Underline', 'Link_Unlink', 'Image', 'Code', 'Spoiler'] as $button) {
             $this->assertArrayHasKey($button, self::fields());
-            $this->assertSame(['0', '1'], array_map(static fn ($option) => (string) $option['value'], iterator_to_array(self::fields()[$button]->option, false)));
+            $this->assertSame(['0', '1'], array_map(static fn ($option): string => (string) $option['value'], iterator_to_array(self::fields()[$button]->option, false)));
         }
     }
 }

@@ -46,7 +46,7 @@ class UserEventsEveryApplicationTest extends UnitTestCase
     private function eventsOf(string $client): array
     {
         $application = $this->createStub(CMSApplicationInterface::class);
-        $application->method('isClient')->willReturnCallback(static fn ($name) => $name === $client);
+        $application->method('isClient')->willReturnCallback(static fn ($name): bool => $name === $client);
         Factory::$application = $application;
 
         return Kunena::getSubscribedEvents();

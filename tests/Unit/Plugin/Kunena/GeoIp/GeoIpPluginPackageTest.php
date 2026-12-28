@@ -86,7 +86,7 @@ class GeoIpPluginPackageTest extends UnitTestCase
         $detail = $xml->xpath('//field[@name="detail"]')[0];
 
         $this->assertSame('city', (string) $detail['default']);
-        $this->assertSame(['country', 'region', 'city'], array_map(static fn ($option) => (string) $option['value'], iterator_to_array($detail->option, false)));
+        $this->assertSame(['country', 'region', 'city'], array_map(static fn ($option): string => (string) $option['value'], iterator_to_array($detail->option, false)));
     }
 
     public function testThePluginIsInThePackage(): void

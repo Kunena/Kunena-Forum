@@ -37,7 +37,7 @@ class KunenaSubscriberAddressesTest extends UnitTestCase
 
     public function testTheProblemsOfAnAddress(): void
     {
-        $mail = static fn (string $domain) => self::mail($domain);
+        $mail = static fn (string $domain): ?bool => self::mail($domain);
 
         $this->assertNull(A::problem('jane@example.org', $mail));
         $this->assertSame([A::SYNTAX, ''], A::problem('jane.example.org', $mail));
@@ -50,7 +50,7 @@ class KunenaSubscriberAddressesTest extends UnitTestCase
      */
     public function testADomainWhichWasNotLookedUp(): void
     {
-        $this->assertNull(A::problem('jane@unknown.example', static fn () => null));
+        $this->assertNull(A::problem('jane@unknown.example', static fn (): null => null));
     }
 
     /**
@@ -72,10 +72,10 @@ class KunenaSubscriberAddressesTest extends UnitTestCase
      */
     public function testADnsWhichDoesNotAnswerIsNoMissingMailServer(): void
     {
-        $this->assertTrue(A::hasMail(static fn (int $type) => $type === DNS_A ? [['ip' => '192.0.2.1']] : false));
-        $this->assertFalse(A::hasMail(static fn () => []));
-        $this->assertNull(A::hasMail(static fn () => false));
-        $this->assertNull(A::hasMail(static fn (int $type) => $type === DNS_MX ? [] : false));
+        $this->assertTrue(A::hasMail(static fn (int $type): array|false => $type === DNS_A ? [['ip' => '192.0.2.1']] : false));
+        $this->assertFalse(A::hasMail(static fn (): array => []));
+        $this->assertNull(A::hasMail(static fn (): false => false));
+        $this->assertNull(A::hasMail(static fn (int $type): array|false => $type === DNS_MX ? [] : false));
         $this->assertStringNotContainsString('checkdnsrr(', Files::read('src/libraries/kunena/src/Tools/KunenaSubscriberAddresses.php'));
     }
 }

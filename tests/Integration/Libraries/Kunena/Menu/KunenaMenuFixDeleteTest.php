@@ -20,6 +20,7 @@ use Joomla\Event\Dispatcher;
 use Kunena\Forum\Libraries\Menu\KunenaMenuFix;
 use Kunena\Tests\Integration\LibraryTestCase;
 use Kunena\Tests\Unit\Support\EmptyDatabase;
+use PHPUnit\Framework\MockObject\Stub;
 use ReflectionClass;
 
 /**
@@ -51,7 +52,7 @@ class KunenaMenuFixDeleteTest extends LibraryTestCase
             $application->method('getIdentity')->willReturn((new ReflectionClass(User::class))->newInstanceWithoutConstructor());
             $application->method('getDispatcher')->willReturn(new Dispatcher());
             Factory::$application = $application;
-            Factory::getContainer()->share(CacheControllerFactoryInterface::class, fn () => $this->createStub(CacheControllerFactoryInterface::class));
+            Factory::getContainer()->share(CacheControllerFactoryInterface::class, fn (): Stub => $this->createStub(CacheControllerFactoryInterface::class));
 
             $this->assertTrue(KunenaMenuFix::delete(10));
             $this->assertTrue(KunenaMenuFix::delete(11));

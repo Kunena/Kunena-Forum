@@ -32,12 +32,12 @@ class KunenaApiSiteUrlTest extends LibraryTestCase
 
         // The router of the site: Joomla puts the host of the request in front of its address.
         $router = $this->createStub(SiteRouter::class);
-        $router->method('build')->willReturnCallback(static fn () => new Uri('https://client.example/forum/topic/1'));
+        $router->method('build')->willReturnCallback(static fn (): Uri => new Uri('https://client.example/forum/topic/1'));
         $this->replace(Route::class, '_router', ['site' => $router]);
 
         foreach (['https://site.example:8443/forum' => 'https://site.example:8443', '' => 'https://client.example'] as $address => $host) {
             $application = $this->createStub(CMSApplicationInterface::class);
-            $application->method('isClient')->willReturnCallback(static fn ($client) => $client === 'api');
+            $application->method('isClient')->willReturnCallback(static fn ($client): bool => $client === 'api');
             $application->method('get')->willReturnCallback(static fn ($key, $default = null) => $key === 'live_site' ? $address : $default);
             Factory::$application = $application;
 

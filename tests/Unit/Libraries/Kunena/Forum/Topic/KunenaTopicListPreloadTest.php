@@ -31,7 +31,7 @@ class KunenaTopicListPreloadTest extends UnitTestCase
     protected function setUp(): void
     {
         $this->loads = [];
-        $this->set('loader', Closure::fromCallable(fn (array $collected) => $this->loads[] = $collected));
+        $this->set('loader', Closure::fromCallable(fn (array $collected): array => $this->loads[] = $collected));
     }
 
     protected function tearDown(): void

@@ -15,6 +15,7 @@ namespace Kunena\Tests\Integration\Libraries\Kunena\Api;
 use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Plugin\PluginHelper;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Joomla\Event\Dispatcher;
@@ -78,15 +79,15 @@ class KunenaApiAuthorTest extends IntegrationTestCase implements DBTestInterface
         $driver     = $this->getDBDriver();
         $dispatcher = new Dispatcher();
         $container  = new Container();
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(DatabaseInterface::class, static fn () => $driver);
-        $container->share(DispatcherInterface::class, static fn () => $dispatcher);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
+        $container->share(DispatcherInterface::class, static fn (): Dispatcher => $dispatcher);
         // No router of the site: the addresses (not checked here) are made from the root of the site.
-        $container->share('SiteRouter', static fn () => throw new RuntimeException('No router in the test'));
-        $container->share('config', static fn () => new Registry(['live_site' => 'http://localhost/forum']));
+        $container->share('SiteRouter', static fn (): never => throw new RuntimeException('No router in the test'));
+        $container->share('config', static fn (): Registry => new Registry(['live_site' => 'http://localhost/forum']));
         $application = $this->createStub(CMSApplicationInterface::class);
         $application->method('getDispatcher')->willReturn($dispatcher);
-        $application->method('isClient')->willReturnCallback(static fn ($client) => $client === 'cli');
+        $application->method('isClient')->willReturnCallback(static fn ($client): bool => $client === 'cli');
 
         // The forum shows the real names.
         $config = (new ReflectionClass(KunenaConfig::class))->newInstanceWithoutConstructor();

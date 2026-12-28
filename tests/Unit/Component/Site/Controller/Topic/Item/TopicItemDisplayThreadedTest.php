@@ -77,7 +77,7 @@ class TopicItemDisplayThreadedTest extends UnitTestCase
     public function testTheDepthOfTheIndentedLayoutIsTheNumberOfEdgesWithoutTheFirstTwo(): void
     {
         $list  = $this->invoke($this->display(), 'getThreadedOrdering');
-        $depth = array_map(static fn ($message) => \count($message->indent) - 2, $list);
+        $depth = array_map(static fn ($message): int => \count($message->indent) - 2, $list);
 
         $this->assertSame([1 => 0, 2 => 1, 3 => 2, 4 => 1], $depth);
     }

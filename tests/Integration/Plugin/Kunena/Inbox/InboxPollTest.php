@@ -75,7 +75,7 @@ class InboxPollTest extends IntegrationTestCase implements DBTestInterface
         // A command line application: no page of the site.
         $application = $this->createStub(CMSApplicationInterface::class);
         $application->method('getDispatcher')->willReturn(new Dispatcher());
-        $application->method('isClient')->willReturnCallback(static fn ($client) => $client === 'cli');
+        $application->method('isClient')->willReturnCallback(static fn ($client): bool => $client === 'cli');
 
         // The dates of the entries are shown in the time zone of the site.
         $application->method('get')->willReturnCallback(static fn ($name, $default = null) => $name === 'offset' ? 'UTC' : $default);

@@ -13,6 +13,7 @@
 namespace Kunena\Tests\Integration\Libraries\Kunena\Forum\Message;
 
 use Joomla\CMS\Factory;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Kunena\Forum\Libraries\Forum\KunenaDiagnostics;
@@ -55,8 +56,8 @@ class KunenaMessageHistoryTest extends IntegrationTestCase implements DBTestInte
 
         $driver    = $this->getDBDriver();
         $container = new Container();
-        $container->share(DatabaseInterface::class, static fn () => $driver);
-        $container->share('DatabaseDriver', static fn () => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
 
         $this->savedContainer = Factory::$container;
         Factory::$container   = $container;
@@ -127,7 +128,7 @@ class KunenaMessageHistoryTest extends IntegrationTestCase implements DBTestInte
 
         KunenaMessageHistory::anonymize(5, 42);
 
-        $this->assertSame([0, 7], array_map(static fn ($version) => (int) $version->edited_by, KunenaMessageHistory::getVersions(5)));
+        $this->assertSame([0, 7], array_map(static fn ($version): int => (int) $version->edited_by, KunenaMessageHistory::getVersions(5)));
 
         $source = str_replace("\r\n", "\n", (string) file_get_contents(\dirname(__DIR__, 6) . '/src/libraries/kunena/src/Forum/Message/KunenaMessage.php'));
         $this->assertStringContainsString('$this->_anonymousAuthor = (int) $this->userid;', $source);

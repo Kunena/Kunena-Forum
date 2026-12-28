@@ -13,6 +13,7 @@
 namespace Kunena\Tests\Integration\Libraries\Kunena\Tools;
 
 use Joomla\CMS\Factory;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicFinder;
@@ -46,8 +47,8 @@ class KunenaSubscriptionsFirstPostTest extends IntegrationTestCase implements DB
 
         $driver    = $this->getDBDriver();
         $container = new Container();
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(DatabaseInterface::class, static fn () => $driver);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
 
         $this->container  = Factory::$container;
         Factory::$container = $container;
@@ -87,6 +88,6 @@ class KunenaSubscriptionsFirstPostTest extends IntegrationTestCase implements DB
     public function testTheToolEndsIt(): void
     {
         $this->assertSame(1, KunenaSubscriptions::unsubscribeOnSite('topic', 7));
-        $this->assertSame([['subscribed' => 0]], array_map(static fn ($row) => ['subscribed' => (int) $row['subscribed']], $this->fetchAll('SELECT subscribed FROM #__kunena_user_topics WHERE topic_id = 7')));
+        $this->assertSame([['subscribed' => 0]], array_map(static fn ($row): array => ['subscribed' => (int) $row['subscribed']], $this->fetchAll('SELECT subscribed FROM #__kunena_user_topics WHERE topic_id = 7')));
     }
 }

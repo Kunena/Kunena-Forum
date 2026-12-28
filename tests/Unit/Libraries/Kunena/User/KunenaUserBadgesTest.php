@@ -49,7 +49,7 @@ class KunenaUserBadgesTest extends UnitTestCase
     {
         (new ReflectionProperty(ComponentHelper::class, 'components'))->setValue(null, ['com_kunena' => new ComponentRecord(['params' => new Registry(['badges' => $badges]), 'enabled' => 1])]);
 
-        return array_map(static fn (object $badge) => array_values((array) $badge), KunenaUserBadges::getDefinitions());
+        return array_map(static fn (object $badge): array => array_values((array) $badge), KunenaUserBadges::getDefinitions());
     }
 
     public function testARowWithoutATitleOrWithoutAGroupAndARankIsNoBadge(): void

@@ -35,7 +35,7 @@ class KunenaRankLadderTest extends UnitTestCase
             self::rank(4, 0, 1),
             self::rank(5, 0, 1),
             self::rank(6, 0, 1, 'rankadmin.png'),
-        ], [5 => 2, 9 => 3, 0 => 7], static fn (string $image) => $image !== 'gone.png');
+        ], [5 => 2, 9 => 3, 0 => 7], static fn (string $image): bool => $image !== 'gone.png');
 
         $this->assertSame([1, 2, 3], array_column($report['ladder'], 'rankId'));
         $this->assertSame([50 => [2, 3]], $report['same']);
@@ -56,7 +56,7 @@ class KunenaRankLadderTest extends UnitTestCase
 
     public function testALadderFromZero(): void
     {
-        $report = T::check([self::rank(1, 0), self::rank(2, 10, 0, '')], [], static fn () => true);
+        $report = T::check([self::rank(1, 0), self::rank(2, 10, 0, '')], [], static fn (): true => true);
 
         $this->assertFalse($report['noStart']);
         $this->assertSame([], $report['same']);

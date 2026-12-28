@@ -24,6 +24,7 @@ use Kunena\Forum\Libraries\Tools\KunenaSettingsHistory;
 use Kunena\Forum\Libraries\Tools\KunenaSettingsSnapshot;
 use Kunena\Tests\Integration\DBTestHelper;
 use Kunena\Tests\Integration\LibraryTestCase;
+use PHPUnit\Framework\MockObject\Stub;
 
 /**
  * The settings of a file of "Export and import" get the checks of the settings snapshot: a value which does not fit the number field
@@ -41,7 +42,7 @@ class KunenaCategoryTransferConfigTest extends LibraryTestCase
         parent::setUp();
 
         $driver = $this->getDBDriver();
-        Factory::$container->share(CacheControllerFactoryInterface::class, fn () => $this->createStub(CacheControllerFactoryInterface::class));
+        Factory::$container->share(CacheControllerFactoryInterface::class, fn (): Stub => $this->createStub(CacheControllerFactoryInterface::class));
 
         $me          = new User();
         $me->id      = 5;

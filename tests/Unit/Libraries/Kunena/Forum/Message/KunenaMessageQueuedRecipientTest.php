@@ -33,6 +33,7 @@ use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Tests\Unit\Support\EmptyDatabase;
 use Kunena\Tests\Unit\UnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\MockObject\Stub;
 use ReflectionProperty;
 use stdClass;
 
@@ -76,7 +77,7 @@ class KunenaMessageQueuedRecipientTest extends UnitTestCase
         // The first use of KunenaUserHelper loads the current user.
         $application->method('getDispatcher')->willReturn(new Dispatcher());
         $application->method('getLanguage')->willReturn($language);
-        $application->method('isClient')->willReturnCallback(static fn ($client) => $client === 'cli');
+        $application->method('isClient')->willReturnCallback(static fn ($client): bool => $client === 'cli');
 
         $this->saved = [Factory::$application, Factory::$language, EmptyDatabase::install()];
 
@@ -84,8 +85,8 @@ class KunenaMessageQueuedRecipientTest extends UnitTestCase
         Factory::$language    = $language;
 
         $mailers = $this->createStub(MailerFactoryInterface::class);
-        $mailers->method('createMailer')->willReturnCallback(static fn () => new Mail());
-        Factory::$container->share(MailerFactoryInterface::class, static fn () => $mailers);
+        $mailers->method('createMailer')->willReturnCallback(static fn (): Mail => new Mail());
+        Factory::$container->share(MailerFactoryInterface::class, static fn (): Stub => $mailers);
 
         $user = fn (int $id, string $username, bool $profile, int $blocked = 0): KunenaUser => $this->bare(
             KunenaUser::class,

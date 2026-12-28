@@ -26,7 +26,7 @@ class KunenaTreeTest extends UnitTestCase
      */
     private function tree(array $parents): KunenaTree
     {
-        return new KunenaTree(array_map(static fn (int $id, int $parent) => (object) ['id' => $id, 'parentid' => $parent], array_keys($parents), $parents));
+        return new KunenaTree(array_map(static fn (int $id, int $parent): \stdClass => (object) ['id' => $id, 'parentid' => $parent], array_keys($parents), $parents));
     }
 
     public function testTheChildrenComeRightAfterTheirParent(): void

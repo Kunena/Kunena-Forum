@@ -102,7 +102,7 @@ class AgoraOptionsTest extends UnitTestCase
 
     public function testEachLayoutOfAgoraReplacesALayoutOfAurelia(): void
     {
-        $layouts = array_filter(self::files('php'), static fn ($file) => str_starts_with($file, 'layouts/') || str_starts_with($file, 'pages/'));
+        $layouts = array_filter(self::files('php'), static fn ($file): bool => str_starts_with($file, 'layouts/') || str_starts_with($file, 'pages/'));
 
         $this->assertNotEmpty($layouts);
 

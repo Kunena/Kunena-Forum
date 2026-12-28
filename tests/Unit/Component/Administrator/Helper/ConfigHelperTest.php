@@ -29,7 +29,7 @@ class ConfigHelperTest extends UnitTestCase
     {
         $xml = simplexml_load_string(Files::read('src/admin/config.xml'));
 
-        return array_map(static fn ($fieldset) => (string) $fieldset['name'], $xml->xpath('/config/fieldset'));
+        return array_map(static fn ($fieldset): string => (string) $fieldset['name'], $xml->xpath('/config/fieldset'));
     }
 
     public function testEveryTabOfTheConfigurationHasASection(): void
@@ -72,7 +72,7 @@ class ConfigHelperTest extends UnitTestCase
         $xml = simplexml_load_string(Files::read('src/admin/config.xml'));
 
         // The fields are two levels down (section, group), the permissions one: no option is left at the top of a section.
-        $this->assertSame([], array_map(static fn ($field) => (string) $field['name'], $xml->xpath('/config/fieldset[@name!="permissions"]/field')));
+        $this->assertSame([], array_map(static fn ($field): string => (string) $field['name'], $xml->xpath('/config/fieldset[@name!="permissions"]/field')));
         $this->assertCount(\count($xml->xpath('//field')) - 1, $xml->xpath('/config/fieldset/fieldset/field'));
     }
 

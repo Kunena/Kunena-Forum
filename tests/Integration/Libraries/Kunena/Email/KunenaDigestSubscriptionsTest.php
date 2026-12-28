@@ -16,6 +16,7 @@ use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Language;
 use Joomla\CMS\Plugin\PluginHelper;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Joomla\Event\Dispatcher;
@@ -56,8 +57,8 @@ class KunenaDigestSubscriptionsTest extends IntegrationTestCase implements DBTes
 
         $driver    = $this->getDBDriver();
         $container = new Container();
-        $container->share(DatabaseInterface::class, static fn () => $driver);
-        $container->share('DatabaseDriver', static fn () => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
 
         $instance    = new ReflectionProperty(KunenaConfig::class, 'instance');
         $this->saved = ['container' => Factory::$container, 'config' => $instance->getValue()];
@@ -119,7 +120,7 @@ class KunenaDigestSubscriptionsTest extends IntegrationTestCase implements DBTes
             return $name === 'mailonline' ? $online : $default;
         });
         Factory::$application = $app;
-        Factory::getContainer()->share(DispatcherInterface::class, static fn () => new Dispatcher());
+        Factory::getContainer()->share(DispatcherInterface::class, static fn (): Dispatcher => new Dispatcher());
         $config               = ['allowSubscriptions' => 1, 'topicSubscriptions' => 'every', 'categorySubscriptions' => 'post', 'fallbackEnglish' => 1];
         $none                 = ['users' => 0, 'sent' => 0];
 

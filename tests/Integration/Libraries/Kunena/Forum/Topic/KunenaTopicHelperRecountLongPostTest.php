@@ -14,6 +14,7 @@ namespace Kunena\Tests\Integration\Libraries\Kunena\Forum\Topic;
 
 use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Factory;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
@@ -58,10 +59,10 @@ class KunenaTopicHelperRecountLongPostTest extends IntegrationTestCase implement
         // the database ("Data too long for column 'first_post_message'").
         $driver    = $this->getDBDriver();
         $container = new Container();
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(DatabaseInterface::class, static fn () => $driver);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
         $application = $this->createStub(CMSApplicationInterface::class);
-        $application->method('isClient')->willReturnCallback(static fn ($client) => $client === 'administrator');
+        $application->method('isClient')->willReturnCallback(static fn ($client): bool => $client === 'administrator');
         $application->method('enqueueMessage')->willReturnCallback(static function ($message): void {
             throw new RuntimeException($message);
         });
@@ -113,7 +114,7 @@ class KunenaTopicHelperRecountLongPostTest extends IntegrationTestCase implement
         $this->assertSame(
             [['mesid' => 1, 'length' => \strlen($this->first)], ['mesid' => 2, 'length' => \strlen($this->last)]],
             array_map(
-                static fn ($row) => ['mesid' => (int) $row['mesid'], 'length' => (int) $row['length']],
+                static fn ($row): array => ['mesid' => (int) $row['mesid'], 'length' => (int) $row['length']],
                 $this->fetchAll('SELECT mesid, LENGTH(message) AS length FROM #__kunena_messages_text ORDER BY mesid')
             )
         );

@@ -19,6 +19,7 @@ use Joomla\CMS\User\User;
 use Joomla\Event\Dispatcher;
 use Kunena\Forum\Libraries\Install\KunenaModelInstall;
 use Kunena\Tests\Integration\LibraryTestCase;
+use PHPUnit\Framework\MockObject\Stub;
 use ReflectionClass;
 
 /**
@@ -48,7 +49,7 @@ class KunenaModelInstallDeleteMenuTest extends LibraryTestCase
                 $messages[] = $type;
             });
             Factory::$application = $application;
-            Factory::getContainer()->share(CacheControllerFactoryInterface::class, fn () => $this->createStub(CacheControllerFactoryInterface::class));
+            Factory::getContainer()->share(CacheControllerFactoryInterface::class, fn (): Stub => $this->createStub(CacheControllerFactoryInterface::class));
 
             $deleted = (new ReflectionClass(KunenaModelInstall::class))->newInstanceWithoutConstructor()->deleteMenu();
 

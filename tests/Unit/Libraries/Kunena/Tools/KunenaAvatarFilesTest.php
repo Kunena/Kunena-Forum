@@ -30,7 +30,7 @@ class KunenaAvatarFilesTest extends UnitTestCase
             ['userid' => 4, 'username' => 'd', 'avatar' => 'users/avatar4.jpg'],
             ['userid' => 5, 'username' => 'e', 'avatar' => '../../configuration.php'],
             ['userid' => 6, 'username' => 'f', 'avatar' => 'gallery/cat.png'],
-        ], static fn (string $avatar) => $sizes[$avatar] ?? null, 1024);
+        ], static fn (string $avatar): ?int => $sizes[$avatar] ?? null, 1024);
 
         // A big picture of the gallery is not an upload: the limit is for uploads.
         $this->assertSame([5 => 'invalid', 4 => 'missing', 3 => 'large'], array_column($items, 'problem', 'userid'));
@@ -39,6 +39,6 @@ class KunenaAvatarFilesTest extends UnitTestCase
 
     public function testNoLimit(): void
     {
-        $this->assertSame([], T::check([['userid' => 3, 'username' => 'c', 'avatar' => 'users/avatar3.png']], static fn () => 99999, 0));
+        $this->assertSame([], T::check([['userid' => 3, 'username' => 'c', 'avatar' => 'users/avatar3.png']], static fn (): int => 99999, 0));
     }
 }

@@ -14,6 +14,7 @@ namespace Kunena\Tests\Integration\Libraries\Kunena\Forum\Topic\Poll;
 
 use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Factory;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Joomla\Event\Dispatcher;
@@ -66,7 +67,7 @@ class KunenaPollRemovedOptionTest extends IntegrationTestCase implements DBTestI
         $this->assertSame(
             [[4, 102, 1, 0], [4, 103, 1, self::KEPT], [5, 101, 1, self::REMOVED]],
             array_map(
-                static fn ($row) => array_map(intval(...), array_values($row)),
+                static fn ($row): array => array_map(intval(...), array_values($row)),
                 $this->fetchAll('SELECT pollid, userid, votes, lastvote FROM #__kunena_polls_users ORDER BY pollid, userid')
             )
         );
@@ -84,8 +85,8 @@ class KunenaPollRemovedOptionTest extends IntegrationTestCase implements DBTestI
         Factory::$container   = $container;
         Factory::$application = $this->createStub(CMSApplicationInterface::class);
         Factory::$application->method('getDispatcher')->willReturn(new Dispatcher());
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(DatabaseInterface::class, static fn () => $driver);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
 
         try {
             $this->insertRow('#__kunena_polls', ['id' => self::POLL, 'title' => 'Poll', 'threadid' => 1]);
@@ -121,8 +122,8 @@ class KunenaPollRemovedOptionTest extends IntegrationTestCase implements DBTestI
         Factory::$container   = $container;
         Factory::$application = $this->createStub(CMSApplicationInterface::class);
         Factory::$application->method('getDispatcher')->willReturn(new Dispatcher());
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(DatabaseInterface::class, static fn () => $driver);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
 
         try {
             $this->insertRow('#__kunena_topics', ['id' => 77, 'category_id' => 2, 'subject' => 'Two polls', 'poll_id' => 8]);

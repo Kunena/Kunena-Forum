@@ -129,6 +129,17 @@ class TopicReaderTraitTest extends ControllerTestCase
     }
 
     /**
+     * Only the moderators of the whole forum did not have to wait: the moderator of the category could not report two posts in a row.
+     */
+    public function testAModeratorOfTheCategoryDoesNotWaitBetweenReports(): void
+    {
+        $this->insertRow('#__kunena_user_categories', ['user_id' => self::READER, 'category_id' => self::CATEGORY, 'role' => 1]);
+        $this->testAReportWhichComesTooSoonKeepsItsText();
+
+        $this->assertNotContains('COM_KUNENA_REPORT_FLOOD', array_column($this->messages, 0));
+    }
+
+    /**
      * A report which nobody gets keeps its text too, and the next try does not wait for the flood protection.
      */
     public function testAReportWhichIsNotSentKeepsItsText(): void

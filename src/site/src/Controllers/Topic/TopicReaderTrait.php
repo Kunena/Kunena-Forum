@@ -729,7 +729,7 @@ trait TopicReaderTrait
         // moderators an e-mail and a notification. The time of the last report of the user is kept in a cache of its own.
         $flood = (int) $this->config->floodProtection;
 
-        if ($flood > 0 && !$this->me->isModerator()) {
+        if ($flood > 0 && !$this->me->isModerator($topic->getCategory())) {
             $reportCache = Factory::getContainer()->get(CacheControllerFactoryInterface::class)->createCacheController(
                 'output',
                 ['defaultgroup' => 'kunena_report_flood', 'caching' => true, 'lifetime' => (int) ceil($flood / 60) + 1]

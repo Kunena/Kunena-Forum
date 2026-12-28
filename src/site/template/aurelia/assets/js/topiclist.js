@@ -211,7 +211,10 @@
 			} catch (e) {
 				// The next time may work: nothing to tell the visitor.
 			} finally {
-				busy = false;
+				// A filter which was chosen meanwhile is still on its way: the next refresh put the whole list in the place of the filtered one.
+				if (asked === loadNumber) {
+					busy = false;
+				}
 			}
 		};
 

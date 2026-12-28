@@ -110,6 +110,23 @@ test('topiclist: another period keeps the filters', async () => {
 	assert.doesNotMatch(page.find('form[name="timeselect"]').getAttribute('action'), /start=/);
 });
 
+test('topiclist: a refresh which ends while a filter is on its way does not let the next one start', async () => {
+	const answers = [lateAnswer(), lateAnswer()];
+	let asked = 0;
+	const page = topicList([row(1, 10)], () => [], { server: () => answers[asked++]?.answer ?? topics([row(1, 10), row(2, 20)]) });
+
+	await page.wait(60000);
+	page.choose(page.byId('catid'), '3');
+	page.byId('catid').blur();
+	answers[0].send(topics([row(1, 10)]));
+	await settle();
+	await page.wait(60000);
+	assert.equal(page.requests.length, 2);
+	answers[1].send(topics([row(7, 70)]));
+	await settle();
+	assert.deepEqual(page.all('tr[data-topic-id]').map((line) => line.dataset.topicId), ['7']);
+});
+
 test('topiclist: another page is not ticked, nor the box for all its topics', async () => {
 	const page = topicList([row(1, 10)], () => [row(5, 50)], { server: () => topics([row(5, 50)]).replace('<table>', '<input type="checkbox" class="kcheckall"><table>') });
 	const all = Object.assign(page.document.createElement('input'), { type: 'checkbox', className: 'kcheckall', checked: true });

@@ -299,7 +299,7 @@ class KunenaAnnouncement extends KunenaDatabaseObject
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    public static function getInstance($identifier = null, $reload = false): KunenaAnnouncement
+    public static function getInstance($identifier = null, $reload = false): self
     {
         return KunenaAnnouncementHelper::get($identifier, $reload);
     }

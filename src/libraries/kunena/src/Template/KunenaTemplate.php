@@ -1454,7 +1454,7 @@ HTML;
             if (class_exists($classname)) {
                 self::$_instances[$name] = new $classname($templatename);
             } else {
-                self::$_instances[$name] = new KunenaTemplate($templatename);
+                self::$_instances[$name] = new self($templatename);
             }
         }
 

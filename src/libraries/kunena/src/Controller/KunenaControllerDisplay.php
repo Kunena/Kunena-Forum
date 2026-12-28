@@ -528,7 +528,7 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
      *
      * @since   Kunena 6.0
      */
-    public function set($key, $value): KunenaControllerDisplay
+    public function set($key, $value): self
     {
         $this->input->set($key, $value);
 
@@ -665,7 +665,7 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
      *
      * @throws  InvalidArgumentException
      */
-    public function setProperties($properties): KunenaControllerDisplay
+    public function setProperties($properties): self
     {
         if (!\is_array($properties) && !\is_object($properties)) {
             throw new InvalidArgumentException('Parameter should be either array or an object.');

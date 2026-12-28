@@ -544,7 +544,7 @@ JSON;
      * @throws  Exception
      * @since   Kunena 6.4
      */
-    public static function getInstance($userid = 0, $useCache = true, ?string $json = null): ?KunenaUserSocials
+    public static function getInstance($userid = 0, $useCache = true, ?string $json = null): ?self
     {
         static $instances = [];
 
@@ -565,14 +565,14 @@ JSON;
             $cacheId = 'usersocials_' . $userid;
             $cached  = $cache->get($cacheId, 'com_kunena');
 
-            if ($cached instanceof KunenaUserSocials && $cached->userid === $userid) {
+            if ($cached instanceof self && $cached->userid === $userid) {
                 $instance = $cached;
                 $instance->normalize();
             }
         }
 
         if (!$instance) {
-            $instance         = new KunenaUserSocials();
+            $instance         = new self();
             $instance->userid = $userid;
             $instance->load($json);
 
@@ -847,7 +847,7 @@ JSON;
      */
     public function reset(): void
     {
-        $instance = new KunenaUserSocials();
+        $instance = new self();
         $this->bind(get_object_vars($instance));
     }
 

@@ -1223,7 +1223,7 @@ class KunenaTopic extends KunenaDatabaseObject
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    public static function getInstance($identifier = null, $reset = false): KunenaTopic
+    public static function getInstance($identifier = null, $reset = false): self
     {
         return KunenaTopicHelper::get($identifier, $reset);
     }
@@ -1471,7 +1471,7 @@ class KunenaTopic extends KunenaDatabaseObject
      * @throws  Exception
      * @since   Kunena 4.0
      */
-    public function getTopic(): KunenaTopic
+    public function getTopic(): self
     {
         $ids   = [];
         $topic = $this;
@@ -2006,7 +2006,7 @@ class KunenaTopic extends KunenaDatabaseObject
         // Find out where we are moving the messages
         if (!$target || !$target->exists()) {
             throw new Exception(Text::sprintf('COM_KUNENA_MODERATION_ERROR_NO_TARGET', $this->id));
-        } elseif ($target instanceof KunenaTopic) {
+        } elseif ($target instanceof self) {
             // Move messages into another topic (original topic will always remain, either as real one or shadow)
 
             // The same topic, also as another object with the same values (=== would only match this very object).
@@ -2457,7 +2457,7 @@ class KunenaTopic extends KunenaDatabaseObject
      *
      * @since   Kunena 8.0
      */
-    private function repairParents(KunenaTopic $topic): void
+    private function repairParents(self $topic): void
     {
         $first = (int) $topic->first_post_id;
 

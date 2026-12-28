@@ -119,7 +119,7 @@ class KunenaMessageFinder extends KunenaFinder
      *
      * @since   Kunena 6.0
      */
-    public function filterByCategories(array $categories): KunenaMessageFinder
+    public function filterByCategories(array $categories): self
     {
         $list = [];
 
@@ -150,7 +150,7 @@ class KunenaMessageFinder extends KunenaFinder
      *
      * @since   Kunena 6.0
      */
-    public function filterByHold(array $hold = [0]): KunenaMessageFinder
+    public function filterByHold(array $hold = [0]): self
     {
         $this->hold = $hold;
 
@@ -168,7 +168,7 @@ class KunenaMessageFinder extends KunenaFinder
      * @throws  Exception
      * @since   Kunena 8.0
      */
-    public function filterBySeenDeleted(KunenaUser $user): KunenaMessageFinder
+    public function filterBySeenDeleted(KunenaUser $user): self
     {
         $this->deletedIn = array_map(intval(...), array_keys(KunenaAccess::getInstance()->filterSeeDeleted(KunenaCategoryHelper::getCategories(false, false, 'read'), $user)));
 
@@ -183,7 +183,7 @@ class KunenaMessageFinder extends KunenaFinder
      *
      * @since   Kunena 8.0
      */
-    public function filterNotScheduled(): KunenaMessageFinder
+    public function filterNotScheduled(): self
     {
         $this->query->where('(' . $this->db->quoteName('a.scheduled_time') . ' = 0 OR ' . $this->db->quoteName('a.scheduled_review') . ' <> 0)');
 
@@ -201,7 +201,7 @@ class KunenaMessageFinder extends KunenaFinder
      *
      * @since   Kunena 8.0
      */
-    public function filterByHoldOrOwnUnapproved(array $hold, KunenaUser $user): KunenaMessageFinder
+    public function filterByHoldOrOwnUnapproved(array $hold, KunenaUser $user): self
     {
         $this->hold         = $hold;
         $this->unapprovedOf = $user->exists() ? max(0, (int) $user->userid) : 0;
@@ -217,7 +217,7 @@ class KunenaMessageFinder extends KunenaFinder
      *
      * @since   Kunena 6.0
      */
-    public function filterByTime(?Date $starting = null, ?Date $ending = null): KunenaMessageFinder
+    public function filterByTime(?Date $starting = null, ?Date $ending = null): self
     {
         if ($starting && $ending) {
             $this->query->where($this->db->quoteName('a.time') . ' BETWEEN ' . $this->db->quote($starting->toUnix()) . ' AND ' . $this->db->quote($ending->toUnix()));
@@ -242,7 +242,7 @@ class KunenaMessageFinder extends KunenaFinder
      *
      * @since   Kunena 6.0
      */
-    public function filterByUser(?KunenaUser $user = null, $action = 'posted'): KunenaMessageFinder
+    public function filterByUser(?KunenaUser $user = null, $action = 'posted'): self
     {
         if (\is_null($user) || \is_null($user->userid)) {
             return $this;
@@ -297,7 +297,7 @@ class KunenaMessageFinder extends KunenaFinder
      *
      * @since   Kunena 8.0
      */
-    public function filterOutAuthors(array $userids): KunenaMessageFinder
+    public function filterOutAuthors(array $userids): self
     {
         $userids = array_filter(ArrayHelper::toInteger($userids));
 
@@ -321,7 +321,7 @@ class KunenaMessageFinder extends KunenaFinder
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    public function filterByUserAccess(KunenaUser $user): KunenaMessageFinder
+    public function filterByUserAccess(KunenaUser $user): self
     {
         $categories = array_map(intval(...), (array) $user->getAllowedCategories());
 

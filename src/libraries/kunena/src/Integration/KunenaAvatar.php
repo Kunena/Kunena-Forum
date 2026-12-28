@@ -44,7 +44,7 @@ class KunenaAvatar
     /**
      * @since   Kunena 6.0
      */
-    protected static ?KunenaAvatar $instance = \null;
+    protected static ?self $instance = \null;
 
     /**
      * @var     boolean
@@ -88,7 +88,7 @@ class KunenaAvatar
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    public static function getInstance(): KunenaAvatar
+    public static function getInstance(): self
     {
         if (\null === self::$instance) {
             PluginHelper::importPlugin('kunena');
@@ -98,9 +98,9 @@ class KunenaAvatar
 
             $avatar = $avatarEvent->getAvatar();
 
-            if ($avatar instanceof KunenaAvatar) {
+            if ($avatar instanceof self) {
                 self::$instance = $avatar;
-            } elseif (\is_array($avatar) && !empty($avatar) && $avatar[0] instanceof KunenaAvatar) {
+            } elseif (\is_array($avatar) && !empty($avatar) && $avatar[0] instanceof self) {
                 self::$instance = $avatar[0];
             } else {
                 self::$instance = new self();

@@ -76,7 +76,7 @@ class Router extends RouterView
         if (!$instance) {
             /** @var SiteApplication $app */
             $app      = Factory::getApplication();
-            $instance = new Router($app, $app->getMenu());
+            $instance = new self($app, $app->getMenu());
         }
 
         return $instance;

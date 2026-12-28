@@ -39,7 +39,7 @@ class KunenaProfile
     /**
      * @since   Kunena 6.0
      */
-    protected static ?KunenaProfile $instance = \null;
+    protected static ?self $instance = \null;
 
     /**
      * @var   boolean
@@ -67,7 +67,7 @@ class KunenaProfile
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    public static function getInstance(): KunenaProfile
+    public static function getInstance(): self
     {
         if (\null === self::$instance) {
             PluginHelper::importPlugin('kunena');
@@ -77,9 +77,9 @@ class KunenaProfile
 
             $profile = $profileEvent->getProfile();
 
-            if ($profile instanceof KunenaProfile) {
+            if ($profile instanceof self) {
                 self::$instance = $profile;
-            } elseif (\is_array($profile) && !empty($profile) && $profile[0] instanceof KunenaProfile) {
+            } elseif (\is_array($profile) && !empty($profile) && $profile[0] instanceof self) {
                 self::$instance = $profile[0];
             } else {
                 // No plugin gives a profile: the profile integration is switched off. The names are the ones of the forum

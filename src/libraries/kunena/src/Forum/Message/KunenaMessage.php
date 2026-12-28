@@ -904,7 +904,7 @@ class KunenaMessage extends KunenaDatabaseObject
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    public static function getInstance($identifier = null, $reload = false): KunenaMessage
+    public static function getInstance($identifier = null, $reload = false): self
     {
         return KunenaMessageHelper::get($identifier, $reload);
     }
@@ -930,7 +930,7 @@ class KunenaMessage extends KunenaDatabaseObject
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    public function getParent(): KunenaMessage
+    public function getParent(): self
     {
         return KunenaMessageHelper::get($this->parent);
     }
@@ -1218,7 +1218,7 @@ class KunenaMessage extends KunenaDatabaseObject
         $topic    = $this->getTopic();
         $category = $this->getCategory();
 
-        $message = new KunenaMessage();
+        $message = new self();
         $message->setTopic($topic);
         $message->parent  = $this->id;
         $message->thread  = $topic->id;

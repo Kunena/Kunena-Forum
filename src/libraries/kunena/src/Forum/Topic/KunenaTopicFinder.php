@@ -115,7 +115,7 @@ class KunenaTopicFinder extends KunenaFinder
      *
      * @since   Kunena 8.0
      */
-    public function filterByAuthorName(string $text): KunenaTopicFinder
+    public function filterByAuthorName(string $text): self
     {
         $text = trim($text);
 
@@ -161,7 +161,7 @@ class KunenaTopicFinder extends KunenaFinder
      *
      * @since   Kunena 8.0
      */
-    public function filterByAuthors(array $userids): KunenaTopicFinder
+    public function filterByAuthors(array $userids): self
     {
         $userids = array_filter(ArrayHelper::toInteger($userids));
 
@@ -184,7 +184,7 @@ class KunenaTopicFinder extends KunenaFinder
      *
      * @since   Kunena 6.0
      */
-    public function filterByCategories(array $categories): KunenaTopicFinder
+    public function filterByCategories(array $categories): self
     {
         $list = [];
 
@@ -217,7 +217,7 @@ class KunenaTopicFinder extends KunenaFinder
      *
      * @since   Kunena 6.0
      */
-    public function filterByHold(array $hold = [0]): KunenaTopicFinder
+    public function filterByHold(array $hold = [0]): self
     {
         $this->hold = $hold;
 
@@ -235,7 +235,7 @@ class KunenaTopicFinder extends KunenaFinder
      * @throws  Exception
      * @since   Kunena 8.0
      */
-    public function filterBySeenDeleted(KunenaUser $user): KunenaTopicFinder
+    public function filterBySeenDeleted(KunenaUser $user): self
     {
         $this->deletedIn = array_map(intval(...), array_keys(KunenaAccess::getInstance()->filterSeeDeleted(KunenaCategoryHelper::getCategories(false, false, 'read'), $user)));
 
@@ -251,7 +251,7 @@ class KunenaTopicFinder extends KunenaFinder
      *
      * @since   Kunena 8.0
      */
-    public function filterByLanguage(string $language): KunenaTopicFinder
+    public function filterByLanguage(string $language): self
     {
         $this->query->where($this->db->quoteName('a.language') . ' IN (' . $this->db->quote('*') . ', ' . $this->db->quote($language) . ')');
 
@@ -267,7 +267,7 @@ class KunenaTopicFinder extends KunenaFinder
      *
      * @since   Kunena 6.0
      */
-    public function filterByMoved($value = true): KunenaTopicFinder
+    public function filterByMoved($value = true): self
     {
         $this->moved = (bool) $value;
 
@@ -283,7 +283,7 @@ class KunenaTopicFinder extends KunenaFinder
      *
      * @since   Kunena 8.0
      */
-    public function filterBySimilarSubject(array $words): KunenaTopicFinder
+    public function filterBySimilarSubject(array $words): self
     {
         $conditions = [];
 
@@ -306,7 +306,7 @@ class KunenaTopicFinder extends KunenaFinder
      *
      * @since   Kunena 8.0
      */
-    public function filterByStatus(string $status): KunenaTopicFinder
+    public function filterByStatus(string $status): self
     {
         switch ($status) {
             case 'noreplies':
@@ -338,7 +338,7 @@ class KunenaTopicFinder extends KunenaFinder
      *
      * @since   Kunena 8.0
      */
-    public function filterBySubject(string $text): KunenaTopicFinder
+    public function filterBySubject(string $text): self
     {
         $text = trim($text);
 
@@ -358,7 +358,7 @@ class KunenaTopicFinder extends KunenaFinder
      *
      * @since   Kunena 8.0
      */
-    public function filterByTag(int $tagId): KunenaTopicFinder
+    public function filterByTag(int $tagId): self
     {
         if ($tagId > 0) {
             $this->query->where(
@@ -382,7 +382,7 @@ class KunenaTopicFinder extends KunenaFinder
      *
      * @since   Kunena 6.0
      */
-    public function filterByTime(?Date $starting = null, ?Date $ending = null, $lastPost = true): KunenaTopicFinder
+    public function filterByTime(?Date $starting = null, ?Date $ending = null, $lastPost = true): self
     {
         $name = $lastPost ? 'last' : 'first';
 
@@ -415,7 +415,7 @@ class KunenaTopicFinder extends KunenaFinder
      *
      * @since   Kunena 6.0
      */
-    public function filterByUser(KunenaUser $user, $action = 'owner'): KunenaTopicFinder
+    public function filterByUser(KunenaUser $user, $action = 'owner'): self
     {
         $this->query->innerJoin($this->db->quoteName('#__kunena_user_topics', 'ut') . ' ON ' . $this->db->quoteName('a.id') . ' = ' . $this->db->quoteName('ut.topic_id'));
         $this->query->where($this->db->quoteName('ut.user_id') . ' = ' . (int) $user->userid);
@@ -489,7 +489,7 @@ class KunenaTopicFinder extends KunenaFinder
      *
      * @throws  Exception
      */
-    public function filterByUserAccess(KunenaUser $user): KunenaTopicFinder
+    public function filterByUserAccess(KunenaUser $user): self
     {
         $categories = array_map(intval(...), (array) $user->getAllowedCategories());
 
@@ -525,7 +525,7 @@ class KunenaTopicFinder extends KunenaFinder
      *
      * @since   Kunena 6.0
      */
-    public function filterByUserUnread(KunenaUser $user, int $allReadTime): KunenaTopicFinder
+    public function filterByUserUnread(KunenaUser $user, int $allReadTime): self
     {
         if (!$user->exists()) {
             $this->query->where('0');
@@ -570,7 +570,7 @@ class KunenaTopicFinder extends KunenaFinder
      *
      * @since   Kunena 8.0
      */
-    public function filterOutAuthors(array $userids): KunenaTopicFinder
+    public function filterOutAuthors(array $userids): self
     {
         $userids = array_filter(ArrayHelper::toInteger($userids));
 
@@ -590,7 +590,7 @@ class KunenaTopicFinder extends KunenaFinder
      *
      * @since   Kunena 6.0
      */
-    public function filterTopicNotIn(string $topicsId): KunenaTopicFinder
+    public function filterTopicNotIn(string $topicsId): self
     {
         // Only integer ids are kept, and an empty list excludes nothing (NOT IN () is a syntax error).
         $ids = array_filter(array_map(intval(...), explode(',', $topicsId)));
@@ -634,7 +634,7 @@ class KunenaTopicFinder extends KunenaFinder
      *
      * @since   Kunena 6.0
      */
-    public function select($columns): KunenaTopicFinder
+    public function select($columns): self
     {
         $this->query->select($columns);
 

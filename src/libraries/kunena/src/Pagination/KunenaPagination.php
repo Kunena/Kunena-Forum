@@ -632,7 +632,7 @@ class KunenaPagination
      *
      * @since   Kunena 6.0
      */
-    public function setDisplayedPages($displayed = 10, $start = 0, $end = 0): KunenaPagination
+    public function setDisplayedPages($displayed = 10, $start = 0, $end = 0): self
     {
         $this->stickyStart = $start;
         $this->stickyStop  = $end;
@@ -671,7 +671,7 @@ class KunenaPagination
      *
      * @since   Kunena 6.0
      */
-    public function setUri(Uri $uri): KunenaPagination
+    public function setUri(Uri $uri): self
     {
         $this->uri = clone $uri;
 

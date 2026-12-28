@@ -49,7 +49,7 @@ class KunenaPrivateMessageFinder extends KunenaFinder
      *
      * @since   Kunena 6.0
      */
-    public function filterByMessage(KunenaMessage $message): KunenaPrivateMessageFinder
+    public function filterByMessage(KunenaMessage $message): self
     {
         if (!$message->id) {
             $this->skip = true;
@@ -70,7 +70,7 @@ class KunenaPrivateMessageFinder extends KunenaFinder
      *
      * @since   Kunena 6.0
      */
-    public function filterByMessageIds(array $ids): KunenaPrivateMessageFinder
+    public function filterByMessageIds(array $ids): self
     {
         if (empty($ids)) {
             $this->skip = true;
@@ -90,7 +90,7 @@ class KunenaPrivateMessageFinder extends KunenaFinder
      *
      * @since   Kunena 6.0
      */
-    public function filterByUser(KunenaUser $user): KunenaPrivateMessageFinder
+    public function filterByUser(KunenaUser $user): self
     {
         if (!$user->userid) {
             $this->skip = true;

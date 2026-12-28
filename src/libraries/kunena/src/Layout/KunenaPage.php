@@ -189,7 +189,7 @@ class KunenaPage extends KunenaLayout
         }
 
         // Create default layout object.
-        return new KunenaPage($path, $templatePaths);
+        return new self($path, $templatePaths);
     }
 
     /**

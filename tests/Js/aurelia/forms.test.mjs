@@ -333,6 +333,15 @@ test('leavewarning: Cancel removes the uploads of the form and goes back, also w
 	}
 });
 
+test('leavewarning: the page does not ask again after Cancel, when the reset empties a subject which was brought back', async () => {
+	const page = await guarded();
+
+	page.byId('f').reset = () => { page.byId('subject').value = ''; };
+	page.byId('form_cancel_button').click();
+	await settle();
+	assert.deepEqual([page.questions.length, page.history, page.warns()], [0, ['back'], false]);
+});
+
 test('leavewarning: Cancel of a changed form asks first', async () => {
 	const page = await guarded();
 

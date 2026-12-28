@@ -135,6 +135,8 @@
 					const url = ids.length && window.Joomla && Joomla.getOptions ? Joomla.getOptions('com_kunena.kunena_upload_files_cancel') : null;
 
 					const leave = function () {
+						// The reset empties what the browser brought back (form-recover.js): that is no reason to ask.
+						guards.get(form).armed = false;
 						form.reset();
 						back();
 					};

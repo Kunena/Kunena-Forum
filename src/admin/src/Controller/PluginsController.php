@@ -218,7 +218,10 @@ class PluginsController extends AdminController
         $cids_exist = [];
 
         foreach ($plg_kunena_exts as $plg) {
-            if ($plg->element == 'community') {
+            // Only to enable it: a plugin whose extension was uninstalled could not be disabled.
+            if ($value !== 1) {
+                $cids_exist[] = $plg->extension_id;
+            } elseif ($plg->element == 'community') {
                 if (file_exists(JPATH_ROOT . '/components/com_community/libraries/core.php')) {
                     $cids_exist[] = $plg->extension_id;
                 }

@@ -44,4 +44,18 @@ class PluginsPublishFailureTest extends UnitTestCase
         $this->assertStringContainsString('data-joomla-dialog', $code);
         $this->assertStringContainsString("->useScript('joomla.dialog-autocreate')", $code);
     }
+
+    /**
+     * The plugin of an extension which was uninstalled could not be disabled: the page said that it cannot be enabled.
+     */
+    public function testAPluginWithoutItsExtensionCanBeDisabled(): void
+    {
+        $code  = str_replace("\r\n", "\n", Files::read('src/admin/src/Controller/PluginsController.php'));
+        $loop  = substr($code, (int) strpos($code, 'foreach ($plg_kunena_exts as $plg) {'));
+        $first = (int) strpos($loop, 'if ($value !== 1) {');
+
+        $this->assertGreaterThan(0, $first);
+        $this->assertLessThan(strpos($loop, 'file_exists('), $first);
+        $this->assertStringStartsWith("if (\$value !== 1) {\n                \$cids_exist[] = \$plg->extension_id;\n            } elseif (", substr($loop, $first));
+    }
 }

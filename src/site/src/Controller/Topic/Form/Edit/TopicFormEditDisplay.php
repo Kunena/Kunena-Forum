@@ -243,6 +243,11 @@ class TopicFormEditDisplay extends KunenaControllerDisplay
             if ($usertopic->subscribed > 0 || $this->category->getSubscribed($this->me->userid)) {
                 $this->subscriptionsChecked = true;
             }
+
+            // An edit which was refused, or a draft: the box as the member left it, as in the other forms.
+            if (isset($saved['subscribe'])) {
+                $this->subscriptionsChecked = (bool) $saved['subscribe'];
+            }
         } else {
             $this->canSubscribe = false;
         }

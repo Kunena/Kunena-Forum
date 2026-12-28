@@ -41,4 +41,17 @@ class TopicFormSubscriptionDefaultTest extends UnitTestCase
         $this->assertStringNotContainsString('$this->config->subscriptionsChecked', $source);
         $this->assertStringContainsString('if ($usertopic->subscribed > 0 || $this->category->getSubscribed($this->me->userid)) {', $source);
     }
+
+    /**
+     * The edit which was refused (or a draft) comes back with the box as the member left it: the next save subscribed him against his choice.
+     */
+    public function testTheRefusedEditKeepsTheBox(): void
+    {
+        $source = str_replace("\r\n", "\n", Files::read('src/site/src/Controller/Topic/Form/Edit/TopicFormEditDisplay.php'));
+
+        $this->assertMatchesRegularExpression(
+            "/subscribed > 0 \\|\\|.*?\\}\\s*(?:\\/\\/[^\\n]*\\s*)?if \\(isset\\(\\\$saved\\['subscribe'\\]\\)\\) \\{\\s*\\\$this->subscriptionsChecked = \\(bool\\) \\\$saved\\['subscribe'\\];/s",
+            $source
+        );
+    }
 }

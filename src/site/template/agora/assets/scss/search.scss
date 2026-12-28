@@ -227,7 +227,8 @@
 
 .agora-search-pair {
   display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr);
+  /* Below each other: beside the first result the text of the list ("Show 15 Search Results") was cut off. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.5rem;
 }
 

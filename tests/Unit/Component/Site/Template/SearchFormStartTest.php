@@ -29,4 +29,13 @@ class SearchFormStartTest extends UnitTestCase
             $this->assertMatchesRegularExpression('/<input id="klimitstart" type="text" name="limitstart"[^>]* value="0"/', $layout, $template);
         }
     }
+
+    /**
+     * The list with the number of results has a line of its own: beside the field its text ("Show 15 Search Results") was cut off at every width.
+     */
+    public function testTheListWithTheNumberOfResultsHasItsOwnLine(): void
+    {
+        $this->assertMatchesRegularExpression('/<div class="col-12">\s*<label for="limit"/', Files::read('src/site/template/aurelia/layouts/search/form/default.php'));
+        $this->assertMatchesRegularExpression('/\.agora-search-pair \{[^}]*grid-template-columns: minmax\(0, 1fr\);/', Files::read('src/site/template/agora/assets/scss/search.scss'));
+    }
 }

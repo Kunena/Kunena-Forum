@@ -130,12 +130,12 @@ KunenaFactory::getTemplate()->addScriptOptions('com_kunena.usersearch_url', Kune
                                                 <?php echo Text::_('COM_KUNENA_SEARCH_START'); ?>
                                             </legend>
                                             <div class="row g-2">
-                                                <div class="col-sm-6">
+                                                <div class="col-12">
                                                     <?php // Always the first result: the field had the start of the page of results shown, so a new search from page 2 left out its best results. ?>
                                                     <label for="klimitstart" class="visually-hidden"><?php echo Text::_('COM_KUNENA_SEARCH_START'); ?></label>
                                                     <input id="klimitstart" type="text" name="limitstart" class="form-control" value="0" size="5" />
                                                 </div>
-                                                <div class="col-sm-6">
+                                                <div class="col-12">
                                                     <label for="limit" class="visually-hidden"><?php echo Text::_('COM_KUNENA_SEARCH_START'); ?></label>
                                                     <?php $this->displayLimitList('limit'); ?>
                                                 </div>

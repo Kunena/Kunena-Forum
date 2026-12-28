@@ -58,6 +58,29 @@ class KunenaUserFinder extends KunenaFinder
     }
 
     /**
+     * Set order for the query. A member without a row in the forum has no number there: the list shows 0, and the database put him behind a
+     * member with karma -5.
+     *
+     * @param   string  $by         by
+     * @param   int     $direction  direction
+     * @param   string  $alias      alias
+     *
+     * @return  $this
+     *
+     * @since   Kunena 8.0
+     */
+    public function order(string $by, $direction = 1, $alias = 'a'): KunenaFinder
+    {
+        if ($alias !== 'ku' || !\in_array($by, ['karma', 'posts', 'uhits'], true)) {
+            return parent::order($by, $direction, $alias);
+        }
+
+        $this->query->order('COALESCE(' . $this->db->quoteName('ku.' . $by) . ', 0) ' . ($direction > 0 ? 'ASC' : 'DESC'));
+
+        return $this;
+    }
+
+    /**
      * @param   array  $ignore  ignore
      *
      * @return  $this

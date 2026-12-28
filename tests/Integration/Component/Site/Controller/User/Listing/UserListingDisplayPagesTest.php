@@ -83,4 +83,18 @@ class UserListingDisplayPagesTest extends LibraryTestCase
         $this->assertSame(range(1, self::MEMBERS), $listed);
         $this->assertSame(self::MEMBERS, \count(KunenaUserHelper::loadUsers($listed)));
     }
+
+    /**
+     * A member without a row in the forum (an imported account) has karma 0, which is more than -5.
+     */
+    public function testAMemberWithoutAForumRowHasZero(): void
+    {
+        foreach ([1 => 3, 2 => -5, 3 => 0] as $id => $karma) {
+            $this->user($id, ['karma' => $karma]);
+        }
+
+        $this->getDBDriver()->setQuery('DELETE FROM #__kunena_users WHERE userid = 3')->execute();
+
+        $this->assertSame([1, 3, 2], $this->page(0, 'karma'));
+    }
 }

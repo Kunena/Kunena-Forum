@@ -7,6 +7,12 @@
 * $link https://www.kunena.org
 **/
 
+@keyframes agora-card-blink {
+  50% {
+    background-color: color-mix(in srgb, var(--agora-warning) 45%, var(--agora-surface));
+  }
+}
+
 /*
  * The topics and the posts as cards (the rows of layoutsets/cards and layoutsets/profile), for the layouts which use them: Cards in
  * every list, Profile in the lists of a profile. Included inside the selector of the layout; only tokens, so for every style.
@@ -102,6 +108,19 @@
 
     &.topic-item-unread {
       box-shadow: 0 0 0 2px var(--agora-accent-soft), var(--agora-shadow);
+    }
+  }
+
+  /* A topic which the script of the lists has just added or changed (topiclist.js): the script lets the cells of the row blink, which the card
+     covers. */
+  .kunena-topic-blink .agora-card {
+    animation: agora-card-blink 1s ease-in-out 5;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kunena-topic-blink .agora-card {
+      background: color-mix(in srgb, var(--agora-warning) 25%, var(--agora-surface));
+      animation: none;
     }
   }
 

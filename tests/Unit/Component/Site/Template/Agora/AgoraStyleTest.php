@@ -206,4 +206,16 @@ class AgoraStyleTest extends UnitTestCase
             $this->assertDoesNotMatchRegularExpression('/#[0-9a-f]{3,8}\b|\brgba?\(/i', $rules, "The layout $layout has its own colours: use the tokens.");
         }
     }
+
+    /**
+     * A new or changed topic of a list which is loaded again blinks: the cards covered the cells which the script lets blink.
+     */
+    public function testTheCardOfAChangedTopicBlinks(): void
+    {
+        $cards = Files::read('src/site/template/agora/assets/scss/layoutsets/_card-grid.scss');
+
+        $this->assertStringContainsString("classList.add('kunena-topic-blink')", Files::read('src/site/template/aurelia/assets/js/topiclist.js'));
+        $this->assertMatchesRegularExpression('/\.kunena-topic-blink \.agora-card \{\s*animation: agora-card-blink /', $cards);
+        $this->assertStringContainsString('@keyframes agora-card-blink {', $cards);
+    }
 }

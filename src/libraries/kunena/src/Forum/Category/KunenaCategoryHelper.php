@@ -987,7 +987,7 @@ abstract class KunenaCategoryHelper
      *
      * @param   KunenaUser|null  $user        user
      * @param   string           $catField    quoted name of the category column
-     * @param   string           $ownerField  quoted name of the column with the user who started the topic, or of the
+     * @param   string           $ownerField  quoted name of the column with the user who started the topic (first_post_userid), or of the
      *                                        topic id (messages) when $byTopic is set
      * @param   bool             $byTopic     the owner column is the id of the topic: look up who started the topic
      *
@@ -1007,12 +1007,17 @@ abstract class KunenaCategoryHelper
         // A guest has no topics of his own.
         if (!$user->exists()) {
             $owner = '0';
-        } elseif ($byTopic) {
-            $db    = Factory::getContainer()->get('DatabaseDriver');
-            $owner = $ownerField . ' IN (SELECT ' . $db->quoteName('id') . ' FROM ' . $db->quoteName('#__kunena_topics')
-                . ' WHERE ' . $db->quoteName('first_post_userid') . ' = ' . (int) $user->userid . ')';
         } else {
-            $owner = $ownerField . ' = ' . (int) $user->userid;
+            $db    = Factory::getContainer()->get('DatabaseDriver');
+            $topic = $byTopic ? $ownerField : str_replace('first_post_userid', 'id', $ownerField);
+            $owner = $byTopic
+                ? $ownerField . ' IN (SELECT ' . $db->quoteName('id') . ' FROM ' . $db->quoteName('#__kunena_topics')
+                    . ' WHERE ' . $db->quoteName('first_post_userid') . ' = ' . (int) $user->userid . ')'
+                : $ownerField . ' = ' . (int) $user->userid;
+
+            // Also while his first post waits for approval again (KunenaTopic::authoriseRead()).
+            $owner .= ' OR ' . $topic . ' IN (SELECT ' . $db->quoteName('thread') . ' FROM ' . $db->quoteName('#__kunena_messages')
+                . ' WHERE ' . $db->quoteName('userid') . ' = ' . (int) $user->userid . ' AND ' . $db->quoteName('hold') . ' = 1)';
         }
 
         return '(' . $catField . ' NOT IN (' . implode(',', $ids) . ') OR ' . $owner . ')';

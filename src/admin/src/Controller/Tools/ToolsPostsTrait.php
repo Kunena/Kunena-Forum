@@ -754,7 +754,8 @@ trait ToolsPostsTrait
         $table = $this->input->post->getCmd('table', '');
         $days  = $this->input->post->getInt('days', 0);
 
-        if (!$this->toolAllowed('dataretention')) {
+        // The page keeps the chosen age: it came back with one year, and the next "Delete" took more than was chosen.
+        if (!$this->toolAllowed('dataretention' . (\in_array($days, KunenaDataRetention::AGES, true) ? '&days=' . $days : ''))) {
             return;
         }
 

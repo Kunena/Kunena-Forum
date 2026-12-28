@@ -50,6 +50,8 @@ class ToolsControllerPostsToolsTest extends IntegrationTestCase implements DBTes
 
     private array $saved = [];
 
+    private string $redirect = '';
+
     private mixed $savedServer = null;
 
     private ?Dispatcher $dispatcher = null;
@@ -170,6 +172,7 @@ class ToolsControllerPostsToolsTest extends IntegrationTestCase implements DBTes
         (new ReflectionProperty(ToolsController::class, 'baseurl'))->setValue($controller, 'administrator/index.php?option=com_kunena&view=tools');
 
         $controller->$task();
+        $this->redirect = (string) (new ReflectionProperty(ToolsController::class, 'redirect'))->getValue($controller);
 
         return array_map(static fn ($message) => [$message['message'], $message['type']], Factory::$application->getMessageQueue());
     }
@@ -368,5 +371,23 @@ class ToolsControllerPostsToolsTest extends IntegrationTestCase implements DBTes
         $this->runTool('purgeReStatements', ['reString' => 'R%s']);
         $this->assertSame(['Hello', 'Hello', 'Results'], array_column($this->fetchAll('SELECT subject FROM #__kunena_messages ORDER BY id'), 'subject'));
         $this->assertSame('Hello', $this->fetchAll('SELECT subject FROM #__kunena_topics WHERE id = 1')[0]['subject']);
+    }
+
+    /**
+     * Data retention: the page came back with the age of one year, and the next "Delete" removed more than the administrator had chosen.
+     */
+    public function testTheDataRetentionKeepsTheChosenAge(): void
+    {
+        $post = $_POST;
+
+        try {
+            foreach (['1825' => '&layout=dataretention&days=1825', '7' => '&layout=dataretention'] as $days => $address) {
+                $_POST = ['table' => 'none', 'days' => (string) $days];
+                $this->runTool('pruneData', []);
+                $this->assertStringEndsWith($address, $this->redirect);
+            }
+        } finally {
+            $_POST = $post;
+        }
     }
 }

@@ -1369,10 +1369,18 @@ class KunenaBBCodeLibrary extends BBCodeLibrary // phpcs:ignore PSR1.Classes.Cla
             'plain_start'   => "\n",
             'plain_end'     => "\n",
         ],
+        // A block, so that a list may be in it (the list ended the tag, and was left to right again).
         'rtl' => [
             'simple_start' => '<div style="direction: rtl;">',
             'simple_end'   => '</div>',
-            'class'        => 'inline',
+            'class'        => 'block',
+            'allow_in'     => ['listitem', 'block', 'columns', 'inline', 'link'],
+        ],
+        // SCEditor writes it for text pasted from Word and PowerPoint: the post showed the tag as text.
+        'ltr' => [
+            'simple_start' => '<div style="direction: ltr;">',
+            'simple_end'   => '</div>',
+            'class'        => 'block',
             'allow_in'     => ['listitem', 'block', 'columns', 'inline', 'link'],
         ],
         'indent' => [

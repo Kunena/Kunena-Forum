@@ -104,4 +104,21 @@ class KunenaBBCodeColorTest extends UnitTestCase
 
         $this->assertStringContainsString('[font', $bbcode->Parse('[font=a;color:red]x[/font]'));
     }
+
+    /**
+     * SCEditor writes [ltr] for text pasted from Word and PowerPoint: the forum did not know it. And a list ended [rtl].
+     */
+    public function testBothDirectionsAreKnownAndMayHoldAList(): void
+    {
+        $bbcode = new BBCode(self::bare(KunenaBBCodeLibrary::class));
+
+        foreach (['ltr', 'rtl'] as $direction) {
+            $html = $bbcode->Parse("[{$direction}]a\n[list][*]x[/list][/{$direction}]");
+
+            $this->assertStringStartsWith('<div style="direction: ' . $direction, $html);
+            $this->assertMatchesRegularExpression('~</ul>\s*</div>$~', $html);
+        }
+
+        $this->assertMatchesRegularExpression('~^<b>.*</b>$~s', $bbcode->Parse('[b]a [rtl]b[/rtl] c[/b]'));
+    }
 }

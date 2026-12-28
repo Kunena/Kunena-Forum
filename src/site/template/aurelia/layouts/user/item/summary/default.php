@@ -149,7 +149,7 @@ use Kunena\Forum\Libraries\User\KunenaUserBadges;
                 </li>
             <?php endif; ?>
 
-            <?php if (!empty($this->profile->thankyou) && $this->config->showThankYou) :
+            <?php if ($this->config->showUserStats && !empty($this->profile->thankyou) && $this->config->showThankYou) :
                 ?>
                 <li class="list-group-item">
                     <strong><?php echo Text::_('COM_KUNENA_THANK_YOU_RECEIVED'); ?>:</strong>
@@ -160,7 +160,7 @@ use Kunena\Forum\Libraries\User\KunenaUserBadges;
     </div>
     <div class="col-md-3">
         <ul class="list-group list-group-flush">
-            <?php if (!empty($this->points)) :
+            <?php if ($this->config->showUserStats && !empty($this->points)) :
                 ?>
                 <li class="list-group-item">
                     <strong><?php echo Text::_('COM_KUNENA_AUP_POINTS'); ?></strong>

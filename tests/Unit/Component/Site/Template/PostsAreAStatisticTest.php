@@ -36,4 +36,16 @@ class PostsAreAStatisticTest extends UnitTestCase
             $this->assertStringContainsString('if ($this->config->showUserStats && !empty($this->profile->posts))', $code, $template);
         }
     }
+    /**
+     * Beside a message the thank yous and the points go with the option too (KunenaUser::getSideProfile()): the profile page showed them.
+     */
+    public function testTheThankYousAndThePointsFollowTheOption(): void
+    {
+        foreach (['agora', 'aurelia'] as $template) {
+            $code = Files::read("src/site/template/$template/layouts/user/item/summary/default.php");
+
+            $this->assertStringContainsString('if ($this->config->showUserStats && !empty($this->profile->thankyou) && $this->config->showThankYou)', $code, $template);
+            $this->assertStringContainsString('if ($this->config->showUserStats && !empty($this->points))', $code, $template);
+        }
+    }
 }

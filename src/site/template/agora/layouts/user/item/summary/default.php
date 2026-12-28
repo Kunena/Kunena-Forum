@@ -38,11 +38,12 @@ if (!empty($this->profile->uhits)) {
     $stats[] = [(int) $this->profile->uhits, Text::_('COM_KUNENA_PROFILE_VIEWS')];
 }
 
-if (!empty($this->profile->thankyou) && $this->config->showThankYou) {
+// A statistic too, as beside a message (KunenaUser::getSideProfile()).
+if ($this->config->showUserStats && !empty($this->profile->thankyou) && $this->config->showThankYou) {
     $stats[] = [(int) $this->profile->thankyou, Text::_('COM_KUNENA_THANK_YOU_RECEIVED')];
 }
 
-if (!empty($this->points)) {
+if ($this->config->showUserStats && !empty($this->points)) {
     $stats[] = [$this->points, Text::_('COM_KUNENA_AUP_POINTS')];
 }
 

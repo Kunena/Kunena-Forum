@@ -14,6 +14,7 @@ namespace Kunena\Tests\Unit\Libraries\Kunena\Install;
 
 use Joomla\Database\DatabaseDriver;
 use Kunena\Forum\Libraries\Install\KunenaModelInstall;
+use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use PDOException;
 use RuntimeException;
@@ -80,5 +81,14 @@ class KunenaModelInstallTest extends UnitTestCase
 
             $this->assertSame($told, $result['action'] ?? null);
         }
+    }
+
+    /**
+     * A site in German whose only published content language is English: the items of the menu got English titles. (The tool needs a site: its code
+     * is read.)
+     */
+    public function testTheMenuIsInTheLanguageOfTheSite(): void
+    {
+        $this->assertMatchesRegularExpression("/\\\$langCode = ComponentHelper::getParams\\('com_languages'\\)->get\\('site', 'en-GB'\\);/", Files::read('src/libraries/kunena/src/Install/KunenaModelInstall.php'));
     }
 }

@@ -225,8 +225,9 @@ class KunenaModelInstall extends BaseDatabaseModel
         $component_id = (int) ComponentHelper::getComponent('com_kunena')->id;
 
         KunenaFactory::loadLanguage('com_kunena.install', 'admin');
-        $languages = LanguageHelper::getLanguages('default');
-        $langCode  = $languages[0]->lang_code;
+        // The language of the site: the first content language was taken, which on a German site can be English (Joomla does not publish the content
+        // language of a new language pack), and the items of the menu got English titles.
+        $langCode = ComponentHelper::getParams('com_languages')->get('site', 'en-GB');
 
         // First fix all broken menu items
         $db    = Factory::getContainer()->get('DatabaseDriver');

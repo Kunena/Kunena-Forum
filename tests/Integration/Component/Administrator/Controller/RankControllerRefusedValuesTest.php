@@ -53,6 +53,6 @@ class RankControllerRefusedValuesTest extends ControllerTestCase
 
         $this->runTask('save', 10, ['rankid' => $id, 'rankTitle' => 'Fresh', 'rankImage' => $image, 'rankMin' => $min], 'post', 'administrator');
 
-        return array_map(static fn (array $row): array => array_map('strval', $row), $this->fetchAll('SELECT rankMin, rankImage FROM #__kunena_ranks'));
+        return array_map(static fn (array $row): array => array_map(strval(...), $row), $this->fetchAll('SELECT rankMin, rankImage FROM #__kunena_ranks'));
     }
 }

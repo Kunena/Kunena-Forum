@@ -87,7 +87,7 @@ class KunenaTopicUserReadMergeTest extends IntegrationTestCase implements DBTest
         $this->assertTrue(KunenaTopicUserReadHelper::merge(self::topic(self::OLD, 3000), self::topic(self::TARGET, 2000), 2000));
 
         $marks = array_map(
-            'intval',
+            intval(...),
             array_column($this->fetchAll('SELECT user_id, time FROM #__kunena_user_read WHERE topic_id = ' . self::TARGET . ' ORDER BY user_id'), 'time', 'user_id')
         );
 

@@ -35,7 +35,7 @@ class LanguagePackageTest extends UnitTestCase
         $named = [];
 
         foreach (simplexml_load_file($path)->fileset->files as $files) {
-            $names = array_map('strval', iterator_to_array($files->filename, false));
+            $names = array_map(strval(...), iterator_to_array($files->filename, false));
             sort($names);
 
             $named[(string) $files['folder'] . ' to ' . $files['target']] = $names;
@@ -52,7 +52,7 @@ class LanguagePackageTest extends UnitTestCase
 
     public static function languages(): array
     {
-        $languages = array_map('basename', glob(Files::path('src/admin/language') . '/*-*', GLOB_ONLYDIR));
+        $languages = array_map(basename(...), glob(Files::path('src/admin/language') . '/*-*', GLOB_ONLYDIR));
 
         return array_combine($languages, array_map(static fn (string $language): array => [$language], $languages));
     }
@@ -74,7 +74,7 @@ class LanguagePackageTest extends UnitTestCase
      */
     private function files(string $folder): array
     {
-        $files = array_map('basename', glob(Files::path($folder) . '/*.ini'));
+        $files = array_map(basename(...), glob(Files::path($folder) . '/*.ini'));
         $files = array_values(array_filter($files, static fn (string $file): bool => !str_starts_with($file, 'mod_')));
         sort($files);
 

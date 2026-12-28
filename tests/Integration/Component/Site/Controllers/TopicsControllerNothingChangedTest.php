@@ -97,6 +97,6 @@ class TopicsControllerNothingChangedTest extends ControllerTestCase
 
         $this->runTask('status', 10, ['topics' => [1 => '1'], 'status_icon' => 0], 'post', 'site');
 
-        $this->assertSame([0, 0], array_map('intval', array_values($this->fetchAll('SELECT icon_id, answer_id FROM #__kunena_topics WHERE id = 1')[0])));
+        $this->assertSame([0, 0], array_map(intval(...), array_values($this->fetchAll('SELECT icon_id, answer_id FROM #__kunena_topics WHERE id = 1')[0])));
     }
 }

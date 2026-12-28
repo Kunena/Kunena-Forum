@@ -419,6 +419,6 @@ abstract class ControllerTestCase extends LibraryTestCase
     {
         $rows = $this->fetchAll("SELECT $key AS k, $column AS v FROM $table WHERE $where ORDER BY $key");
 
-        return array_combine(array_map('intval', array_column($rows, 'k')), array_map('intval', array_column($rows, 'v')));
+        return array_combine(array_map(intval(...), array_column($rows, 'k')), array_map(intval(...), array_column($rows, 'v')));
     }
 }

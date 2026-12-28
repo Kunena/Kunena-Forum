@@ -31,7 +31,7 @@ class UpgradePrivateOrphansTest extends UnitTestCase
 
         $xml     = simplexml_load_string(Files::read('src/admin/install/kunena.install.upgrade.xml'));
         $upgrade = array_values(array_filter(
-            array_map('strval', $xml->xpath('//version[@version="8.0.0-DEV"]/query')),
+            array_map(strval(...), $xml->xpath('//version[@version="8.0.0-DEV"]/query')),
             static fn (string $query): bool => str_starts_with($query, 'DELETE a FROM `#__kunena_private')
         ));
 

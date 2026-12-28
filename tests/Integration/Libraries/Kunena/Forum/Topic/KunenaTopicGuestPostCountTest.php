@@ -59,7 +59,7 @@ class KunenaTopicGuestPostCountTest extends ControllerTestCase
 
     private function row(): array
     {
-        return array_map('intval', $this->fetchAll('SELECT posts, owner FROM #__kunena_user_topics WHERE user_id = ' . self::MEMBER)[0]);
+        return array_map(intval(...), $this->fetchAll('SELECT posts, owner FROM #__kunena_user_topics WHERE user_id = ' . self::MEMBER)[0]);
     }
 
     public function testTheReplyOfAGuestCountsNoMemberAgain(): void

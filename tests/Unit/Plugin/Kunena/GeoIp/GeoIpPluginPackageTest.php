@@ -31,7 +31,7 @@ class GeoIpPluginPackageTest extends UnitTestCase
         $this->assertSame('kunena', (string) $xml['group']);
         $this->assertSame('Kunena\\Forum\\Plugin\\Kunena\\Geoip', (string) $xml->namespace);
         $this->assertSame('src', (string) $xml->namespace['path']);
-        $this->assertSame(['geoip'], array_map('strval', $xml->xpath('//files/folder[@plugin]/@plugin')));
+        $this->assertSame(['geoip'], array_map(strval(...), $xml->xpath('//files/folder[@plugin]/@plugin')));
     }
 
     public function testTheFilesOfTheManifestAreThere(): void

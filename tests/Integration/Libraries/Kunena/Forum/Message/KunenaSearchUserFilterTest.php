@@ -62,7 +62,7 @@ class KunenaSearchUserFilterTest extends IntegrationTestCase implements DBTestIn
         $ids = $db->setQuery('SELECT m.id FROM #__kunena_messages AS m WHERE ' . KunenaSearchUserFilter::condition($like, $field) . ' ORDER BY m.id')
             ->loadColumn();
 
-        return array_map('intval', $ids);
+        return array_map(intval(...), $ids);
     }
 
     public function testAMemberIsFoundByHisAccountAndNotByAGuestWhoTookHisName(): void

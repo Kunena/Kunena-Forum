@@ -115,7 +115,7 @@ class RanksModelSearchTest extends IntegrationTestCase implements DBTestInterfac
 
         $query = (new ReflectionMethod(RanksModel::class, 'getListQuery'))->invoke($model);
 
-        return array_map('intval', $this->getDBDriver()->setQuery($query)->loadColumn());
+        return array_map(intval(...), $this->getDBDriver()->setQuery($query)->loadColumn());
     }
 
     /**

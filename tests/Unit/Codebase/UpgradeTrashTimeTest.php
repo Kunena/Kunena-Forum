@@ -33,7 +33,7 @@ class UpgradeTrashTimeTest extends UnitTestCase
     {
         $xml = simplexml_load_string(Files::read('src/admin/install/kunena.install.upgrade.xml'));
 
-        $queries = array_map('strval', $xml->xpath('//version[@version="8.0.0-DEV"]/query'));
+        $queries = array_map(strval(...), $xml->xpath('//version[@version="8.0.0-DEV"]/query'));
 
         $this->assertContains(self::QUERY, $queries);
     }

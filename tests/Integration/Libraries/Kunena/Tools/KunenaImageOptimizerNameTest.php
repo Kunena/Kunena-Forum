@@ -336,11 +336,11 @@ class KunenaImageOptimizerNameTest extends IntegrationTestCase implements DBTest
         }
 
         $this->insertRows('#__kunena_attachments', $files);
-        $this->assertSame([5, 6], array_map('intval', array_column(KunenaImageOptimizer::findOnSite()['items'], 'id')));
+        $this->assertSame([5, 6], array_map(intval(...), array_column(KunenaImageOptimizer::findOnSite()['items'], 'id')));
 
         $result = KunenaImageOptimizer::optimizeOnSite([5], false);
         $this->assertSame(1, $result['kept']);
-        $this->assertSame([6, 5], array_map('intval', array_column(KunenaImageOptimizer::findOnSite($result['tried'] ?? [])['items'], 'id')));
+        $this->assertSame([6, 5], array_map(intval(...), array_column(KunenaImageOptimizer::findOnSite($result['tried'] ?? [])['items'], 'id')));
     }
 
     /**

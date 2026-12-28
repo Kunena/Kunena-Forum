@@ -55,7 +55,7 @@ class PackageScriptTextsTest extends UnitTestCase
             return $found[0];
         };
         $english   = Files::language('src/language/en-GB/pkg_kunena.sys.ini');
-        $languages = array_map('basename', (array) glob(Files::path('src/admin/language') . '/*-*', GLOB_ONLYDIR));
+        $languages = array_map(basename(...), (array) glob(Files::path('src/admin/language') . '/*-*', GLOB_ONLYDIR));
 
         $this->assertGreaterThan(60, \count($languages));
 

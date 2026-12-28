@@ -310,7 +310,7 @@ class KunenaMessageDeleteAttachmentsTest extends IntegrationTestCase implements 
      */
     private function privateLeft(): array
     {
-        $ids = fn (string $table, string $column): array => array_map('intval', array_column($this->fetchAll("SELECT $column FROM $table ORDER BY $column"), $column));
+        $ids = fn (string $table, string $column): array => array_map(intval(...), array_column($this->fetchAll("SELECT $column FROM $table ORDER BY $column"), $column));
 
         return [
             'private'     => $ids('#__kunena_private', 'id'),

@@ -60,6 +60,6 @@ class SearchModelBackslashTest extends LibraryTestCase
 
         $where = (new ReflectionMethod($model, 'buildWhere'))->invoke($model);
 
-        return array_map('intval', (array) $this->getDBDriver()->setQuery("SELECT m.id FROM #__kunena_messages AS m WHERE {$where} ORDER BY m.id")->loadColumn());
+        return array_map(intval(...), (array) $this->getDBDriver()->setQuery("SELECT m.id FROM #__kunena_messages AS m WHERE {$where} ORDER BY m.id")->loadColumn());
     }
 }

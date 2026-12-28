@@ -33,8 +33,8 @@ class ToolsReportsReasonTest extends UnitTestCase
         $this->assertStringContainsString("implode(' — ', array_filter([\$item['reason'], \$item['text']], strlen(...)))", $source);
 
         // The parts as the page joins them now.
-        $this->assertSame('Spam — мусор', implode(' — ', array_filter(['Spam', 'мусор'], 'strlen')));
-        $this->assertSame('“мусор', implode(' — ', array_filter(['', '“мусор'], 'strlen')));
+        $this->assertSame('Spam — мусор', implode(' — ', array_filter(['Spam', 'мусор'], strlen(...))));
+        $this->assertSame('“мусор', implode(' — ', array_filter(['', '“мусор'], strlen(...))));
     }
 
     /**

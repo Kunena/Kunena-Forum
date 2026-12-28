@@ -216,7 +216,7 @@ class KunenaCategoryDeleteAttachmentsTest extends IntegrationTestCase implements
             $this->getDBDriver()->setQuery('DROP TABLE IF EXISTS #__contentitem_tag_map')->execute();
         }
 
-        $this->assertSame([9, 10], array_map('intval', array_column($this->fetchAll('SELECT id FROM #__kunena_attachments ORDER BY id'), 'id')));
+        $this->assertSame([9, 10], array_map(intval(...), array_column($this->fetchAll('SELECT id FROM #__kunena_attachments ORDER BY id'), 'id')));
     }
 
     /**
@@ -302,7 +302,7 @@ class KunenaCategoryDeleteAttachmentsTest extends IntegrationTestCase implements
 
         $this->deleteCategory();
 
-        $ids = fn (string $table, string $column): array => array_map('intval', array_column($this->fetchAll("SELECT $column FROM $table ORDER BY $column"), $column));
+        $ids = fn (string $table, string $column): array => array_map(intval(...), array_column($this->fetchAll("SELECT $column FROM $table ORDER BY $column"), $column));
 
         $this->assertSame([2], $ids('#__kunena_private', 'id'));
         $this->assertSame([2], $ids('#__kunena_private_post_map', 'private_id'));
@@ -390,7 +390,7 @@ class KunenaCategoryDeleteAttachmentsTest extends IntegrationTestCase implements
 
         $this->deleteCategory();
 
-        $this->assertSame([62, 63], array_map('intval', array_column($this->fetchAll('SELECT id FROM #__kunena_topics WHERE id >= 60 ORDER BY id'), 'id')));
+        $this->assertSame([62, 63], array_map(intval(...), array_column($this->fetchAll('SELECT id FROM #__kunena_topics WHERE id >= 60 ORDER BY id'), 'id')));
     }
 
     /**

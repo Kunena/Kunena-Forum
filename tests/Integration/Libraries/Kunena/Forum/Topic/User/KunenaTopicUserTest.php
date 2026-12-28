@@ -53,7 +53,7 @@ class KunenaTopicUserTest extends LibraryTestCase
     {
         $row = $this->fetchAll('SELECT posts, last_post_id, owner, favorite, subscribed, category_id FROM #__kunena_user_topics')[0] ?? [];
 
-        return array_map('intval', array_values($row));
+        return array_map(intval(...), array_values($row));
     }
 
     public function testTheFirstPostMakesTheOwnerAndAReplyCounts(): void
@@ -127,6 +127,6 @@ class KunenaTopicUserTest extends LibraryTestCase
 
         $this->assertTrue($mine->delete());
         $this->assertFalse($mine->exists());
-        $this->assertSame(['21'], array_map('strval', array_column($this->fetchAll('SELECT user_id FROM #__kunena_user_topics'), 'user_id')));
+        $this->assertSame(['21'], array_map(strval(...), array_column($this->fetchAll('SELECT user_id FROM #__kunena_user_topics'), 'user_id')));
     }
 }

@@ -180,7 +180,7 @@ class ReleaseAddonsTest extends IntegrationTestCase implements DBTestInterface
         new ReflectionProperty($this->script, 'installedVersion')->setValue($this->script, '6.4.21');
         new ReflectionMethod($this->script, 'releaseAddons')->invoke($this->script);
 
-        $this->assertSame([1 => 0, 2 => 0, 3 => 0, 4 => 0, 5 => 1], array_map('intval', array_column($this->fetchAll('SELECT extension_id, enabled FROM #__extensions'), 'enabled', 'extension_id')));
+        $this->assertSame([1 => 0, 2 => 0, 3 => 0, 4 => 0, 5 => 1], array_map(intval(...), array_column($this->fetchAll('SELECT extension_id, enabled FROM #__extensions'), 'enabled', 'extension_id')));
         $this->assertSame(
             [
                 ['PLG_KUNENA_COMPROFILER: COM_PLUGINS_N_ITEMS_UNPUBLISHED_1', 'warning'], ['PKG_KUNENA_ADDON', 'notice'],
@@ -205,7 +205,7 @@ class ReleaseAddonsTest extends IntegrationTestCase implements DBTestInterface
         new ReflectionProperty($this->script, 'installedVersion')->setValue($this->script, '6.4.21');
         new ReflectionMethod($this->script, 'releaseAddons')->invoke($this->script);
 
-        $this->assertSame([1 => 0, 2 => 0, 3 => 0, 4 => 1, 5 => 0], array_map('intval', array_column($this->fetchAll('SELECT extension_id, enabled FROM #__extensions'), 'enabled', 'extension_id')));
+        $this->assertSame([1 => 0, 2 => 0, 3 => 0, 4 => 1, 5 => 0], array_map(intval(...), array_column($this->fetchAll('SELECT extension_id, enabled FROM #__extensions'), 'enabled', 'extension_id')));
         $this->assertSame(
             [['PLG_KUNENA_EASYBLOG: COM_PLUGINS_N_ITEMS_UNPUBLISHED_1', 'warning'], ['PLG_KUNENA_EASYPROFILE: COM_PLUGINS_N_ITEMS_UNPUBLISHED_1', 'warning']],
             $this->app->messages

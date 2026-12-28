@@ -83,9 +83,9 @@ class KunenaCategoryIconTest extends UnitTestCase
         try {
             $icons::copy(3, 7);
             $icons::copy(4, 8);
-            $this->assertSame(['icon_3.webp', 'icon_7.webp'], array_map('basename', glob($icons::$path . '/*')));
+            $this->assertSame(['icon_3.webp', 'icon_7.webp'], array_map(basename(...), glob($icons::$path . '/*')));
         } finally {
-            array_map('unlink', glob($icons::$path . '/*'));
+            array_map(unlink(...), glob($icons::$path . '/*'));
             rmdir($icons::$path);
         }
 

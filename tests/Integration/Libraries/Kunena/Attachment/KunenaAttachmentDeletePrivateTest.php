@@ -98,7 +98,7 @@ class KunenaAttachmentDeletePrivateTest extends IntegrationTestCase implements D
     {
         $this->assertTrue(KunenaAttachmentHelper::get(1)->delete());
 
-        $this->assertSame([2], array_map('intval', array_column($this->fetchAll('SELECT attachment_id FROM #__kunena_private_attachment_map ORDER BY attachment_id'), 'attachment_id')));
+        $this->assertSame([2], array_map(intval(...), array_column($this->fetchAll('SELECT attachment_id FROM #__kunena_private_attachment_map ORDER BY attachment_id'), 'attachment_id')));
         $this->assertSame(1, (int) $this->fetchAll('SELECT attachments FROM #__kunena_private WHERE id = 7')[0]['attachments']);
     }
 }

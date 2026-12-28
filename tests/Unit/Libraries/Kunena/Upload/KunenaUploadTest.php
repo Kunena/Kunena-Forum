@@ -124,7 +124,7 @@ class KunenaUploadTest extends UnitTestCase
         $extensions = self::validExtensions($upload);
 
         $this->assertContains('.png', $extensions);
-        $this->assertNotContains('.svg', array_map('strtolower', $extensions));
+        $this->assertNotContains('.svg', array_map(strtolower(...), $extensions));
     }
 
     public function testAllowSvgAvatarAllowsSvg(): void
@@ -210,7 +210,7 @@ class KunenaUploadTest extends UnitTestCase
             $this->assertSame(1, KunenaUpload::unfinished($folder, 'guest', $now));
             $this->assertSame(0, KunenaUpload::unfinished($folder . '/none', 'uabc', $now));
         } finally {
-            array_map('unlink', glob($folder . '/*') ?: []);
+            array_map(unlink(...), glob($folder . '/*') ?: []);
             rmdir($folder);
         }
     }
@@ -233,7 +233,7 @@ class KunenaUploadTest extends UnitTestCase
     {
         $upload = self::bare(KunenaUpload::class);
         $upload->addExtensions(['php.txt', 'phtml.zip', 'tar.php', 'tar.gz', 'png', 'PHP.jpg']);
-        $types = array_map('strtolower', self::validExtensions($upload));
+        $types = array_map(strtolower(...), self::validExtensions($upload));
 
         $this->assertNotContains('.php.txt', $types);
         $this->assertNotContains('.phtml.zip', $types);

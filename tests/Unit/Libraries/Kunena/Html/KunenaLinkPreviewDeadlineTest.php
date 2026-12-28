@@ -87,7 +87,7 @@ class KunenaLinkPreviewDeadlineTest extends UnitTestCase
         }
 
         if ($this->folder !== '' && is_dir($this->folder)) {
-            array_map('unlink', glob($this->folder . '/*') ?: []);
+            array_map(unlink(...), glob($this->folder . '/*') ?: []);
             rmdir($this->folder);
         }
 

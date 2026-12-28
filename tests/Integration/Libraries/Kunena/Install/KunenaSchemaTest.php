@@ -102,7 +102,7 @@ class KunenaSchemaTest extends IntegrationTestCase implements DBTestInterface
     public function testEveryTableOfTheSchemaIsMade(): void
     {
         $db     = $this->getDBDriver();
-        $tables = array_map('strtolower', $db->getTableList());
+        $tables = array_map(strtolower(...), $db->getTableList());
 
         foreach (array_keys(SchemaGenerator::tables()) as $name) {
             $this->assertContains(strtolower($db->getPrefix() . $name), $tables, "The table $name is not made.");

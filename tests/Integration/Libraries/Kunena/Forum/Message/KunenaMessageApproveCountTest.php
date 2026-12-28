@@ -509,7 +509,7 @@ class KunenaMessageApproveCountTest extends IntegrationTestCase implements DBTes
         $this->getDBDriver()->setQuery("UPDATE #__kunena_messages SET scheduled_time = $later, scheduled_review = 0 WHERE id = 11")->execute();
         $this->getDBDriver()->setQuery("UPDATE #__kunena_messages SET scheduled_time = $later, scheduled_review = 1 WHERE id = 12")->execute();
 
-        $this->assertSame([12], array_map('intval', array_column(KunenaModerationQueue::unapprovedOnSite()['items'], 'id')));
+        $this->assertSame([12], array_map(intval(...), array_column(KunenaModerationQueue::unapprovedOnSite()['items'], 'id')));
         $this->assertSame(['done' => 0, 'failed' => 1], KunenaModerationQueue::apply([11], KunenaModerationQueue::APPROVE));
         $this->assertEquals([['hold' => 1]], $this->fetchAll('SELECT hold FROM #__kunena_messages WHERE id = 11'));
     }
@@ -638,7 +638,7 @@ class KunenaMessageApproveCountTest extends IntegrationTestCase implements DBTes
             $this->assertSame('COM_KUNENA_POST_DUPLICATE_IGNORED', $e->getMessage());
         }
 
-        $this->assertSame([self::TOPIC], array_map('intval', array_column($this->fetchAll('SELECT id FROM #__kunena_topics ORDER BY id'), 'id')));
+        $this->assertSame([self::TOPIC], array_map(intval(...), array_column($this->fetchAll('SELECT id FROM #__kunena_topics ORDER BY id'), 'id')));
     }
 
     /**
@@ -945,7 +945,7 @@ class KunenaMessageApproveCountTest extends IntegrationTestCase implements DBTes
             $this->replace(KunenaMessageHelper::class, '_instances', []);
             KunenaMessageHelper::get(11)->publish(KunenaForum::PUBLISHED);
         }));
-        $this->assertSame(['0', '1'], array_map('strval', array_column($this->fetchAll('SELECT notified FROM #__kunena_messages ORDER BY id'), 'notified')), 'The mail of the new topic is still to be sent.');
+        $this->assertSame(['0', '1'], array_map(strval(...), array_column($this->fetchAll('SELECT notified FROM #__kunena_messages ORDER BY id'), 'notified')), 'The mail of the new topic is still to be sent.');
     }
     /**
      * The post of a guest whose name was registered later keeps it when a moderator saves the post: its author was "Anonymous" for good.

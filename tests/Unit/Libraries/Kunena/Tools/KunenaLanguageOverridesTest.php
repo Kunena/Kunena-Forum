@@ -100,7 +100,7 @@ class KunenaLanguageOverridesTest extends UnitTestCase
             $this->assertSame('Title', T::englishOnSite()['COM_KUNENATEST_TITLE'] ?? '');
         } finally {
             unlink($folder . '/language/en-GB/com_kunenatest.ini');
-            array_map('rmdir', [$folder . '/language/en-GB', $folder . '/language', $folder]);
+            array_map(rmdir(...), [$folder . '/language/en-GB', $folder . '/language', $folder]);
         }
     }
 }

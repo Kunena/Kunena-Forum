@@ -37,7 +37,7 @@ class KunenaAttachmentFilenameTest extends UnitTestCase
     protected function tearDown(): void
     {
         if ($this->folder !== '') {
-            array_map('unlink', glob(JPATH_ROOT . '/' . $this->folder . '/*') ?: []);
+            array_map(unlink(...), glob(JPATH_ROOT . '/' . $this->folder . '/*') ?: []);
             rmdir(JPATH_ROOT . '/' . $this->folder);
         }
 

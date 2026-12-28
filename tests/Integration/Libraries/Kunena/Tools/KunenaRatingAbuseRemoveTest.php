@@ -78,7 +78,7 @@ class KunenaRatingAbuseRemoveTest extends IntegrationTestCase implements DBTestI
 
         $this->assertSame(
             ['1' => 0, '2' => 5, '3' => 2],
-            array_map('intval', array_column($this->fetchAll('SELECT id, rating FROM #__kunena_topics ORDER BY id'), 'rating', 'id'))
+            array_map(intval(...), array_column($this->fetchAll('SELECT id, rating FROM #__kunena_topics ORDER BY id'), 'rating', 'id'))
         );
     }
 }

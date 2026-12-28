@@ -744,7 +744,7 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
 
         $this->assertTrue($once);
         $this->assertSame([self::MENTIONED => true, 44 => false], $marks);
-        $this->assertSame([44], array_map('intval', $sent), 'Only the topic subscription of the topic subscriber is marked as sent.');
+        $this->assertSame([44], array_map(intval(...), $sent), 'Only the topic subscription of the topic subscriber is marked as sent.');
     }
 
     /**
@@ -1034,7 +1034,7 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
 
         [, , $sent] = (new ReflectionMethod(KunenaMessageHelper::get(self::REPLY), 'gatherNotificationData'))->invoke(KunenaMessageHelper::get(self::REPLY));
 
-        $this->assertEqualsCanonicalizing([self::MENTIONED, 44], array_map('intval', $sent));
+        $this->assertEqualsCanonicalizing([self::MENTIONED, 44], array_map(intval(...), $sent));
         $this->assertStringNotContainsString('emailVisibleAddress', Files::read('src/libraries/kunena/src/Forum/Message/Message/MessageNotificationTrait.php'));
     }
 

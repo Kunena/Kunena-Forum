@@ -74,6 +74,6 @@ class CleanPendingAttachmentsDraftTest extends ControllerTestCase
         }
 
         $this->assertSame(Status::OK, $result);
-        $this->assertSame([1, 2], array_map('intval', array_column($this->fetchAll('SELECT id FROM #__kunena_attachments ORDER BY id'), 'id')));
+        $this->assertSame([1, 2], array_map(intval(...), array_column($this->fetchAll('SELECT id FROM #__kunena_attachments ORDER BY id'), 'id')));
     }
 }

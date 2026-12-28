@@ -454,6 +454,6 @@ class TopicAttachmentsTraitTest extends ControllerTestCase
         $fields = KunenaDraftHelper::getFormFields((int) $this->fetchAll('SELECT id FROM #__kunena_drafts')[0]['id'], self::AUTHOR);
         $files  = KunenaPendingAttachment::getFormFiles($fields['files'], $fields['private_files'] ?? []);
 
-        $this->assertSame([self::PENDING => 32, self::PENDING_TOO => 0], array_map('intval', array_column($files, 'protected', 'id')));
+        $this->assertSame([self::PENDING => 32, self::PENDING_TOO => 0], array_map(intval(...), array_column($files, 'protected', 'id')));
     }
 }

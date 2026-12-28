@@ -43,7 +43,7 @@ class KunenaImageHelperVersionTest extends UnitTestCase
     protected function tearDown(): void
     {
         if ($this->folder !== '') {
-            array_map('unlink', glob($this->folder . '/*') ?: []);
+            array_map(unlink(...), glob($this->folder . '/*') ?: []);
             rmdir($this->folder);
             (new ReflectionProperty(KunenaPath::class, 'tmpdir'))->setValue(null, $this->tmpdir);
         }

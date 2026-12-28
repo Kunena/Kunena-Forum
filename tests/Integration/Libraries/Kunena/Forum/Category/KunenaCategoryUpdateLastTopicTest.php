@@ -151,7 +151,7 @@ class KunenaCategoryUpdateLastTopicTest extends IntegrationTestCase implements D
 
         $this->assertSame(
             [['last_topic_id' => 3, 'last_post_id' => 10]],
-            array_map(static fn ($row) => array_map('intval', $row), $this->fetchAll('SELECT last_topic_id, last_post_id FROM #__kunena_categories WHERE id = ' . self::CATEGORY))
+            array_map(static fn ($row) => array_map(intval(...), $row), $this->fetchAll('SELECT last_topic_id, last_post_id FROM #__kunena_categories WHERE id = ' . self::CATEGORY))
         );
     }
 

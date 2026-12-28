@@ -79,7 +79,7 @@ class ApproveNotifiesTest extends ControllerTestCase
     private function assertTold(int ...$messages): void
     {
         $mails = $this->fetchAll('SELECT messageId, url, emailListJson FROM #__kunena_notifications_mailsqueue ORDER BY id');
-        $this->assertSame($messages, array_map('intval', array_column($mails, 'messageId')));
+        $this->assertSame($messages, array_map(intval(...), array_column($mails, 'messageId')));
 
         foreach ($messages as $i => $message) {
             $this->assertSame(1, (int) $this->column('#__kunena_messages', 'notified')[$message]);
@@ -95,7 +95,7 @@ class ApproveNotifiesTest extends ControllerTestCase
 
         $this->runTask('moderateQueue', self::ADMIN, ['queue_action' => 'approve', 'ids' => [2]], 'post', 'administrator');
 
-        $this->assertSame([1 => 0, 2 => 0], array_map('intval', $this->column('#__kunena_messages', 'hold')), json_encode($this->messages));
+        $this->assertSame([1 => 0, 2 => 0], array_map(intval(...), $this->column('#__kunena_messages', 'hold')), json_encode($this->messages));
         $this->assertTold(2);
     }
 
@@ -124,6 +124,6 @@ class ApproveNotifiesTest extends ControllerTestCase
         $entries = array_values(array_filter($entries, static fn (array $entry): bool => $entry['type'] === KunenaLog::TYPE_MODERATION));
 
         $this->assertSame([KunenaLog::LOG_POST_APPROVE, KunenaLog::LOG_POST_DELETE], array_column($entries, 'operation'), json_encode($this->messages));
-        $this->assertSame([self::ADMIN, self::ADMIN], array_map('intval', array_column($entries, 'user_id')));
+        $this->assertSame([self::ADMIN, self::ADMIN], array_map(intval(...), array_column($entries, 'user_id')));
     }
 }

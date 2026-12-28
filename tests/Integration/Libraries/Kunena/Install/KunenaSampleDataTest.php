@@ -111,7 +111,7 @@ class KunenaSampleDataTest extends IntegrationTestCase implements DBTestInterfac
 
         $this->assertSame(
             [1, 2, 3],
-            array_map('intval', array_column($this->fetchAll('SELECT id FROM #__kunena_categories ORDER BY id'), 'id'))
+            array_map(intval(...), array_column($this->fetchAll('SELECT id FROM #__kunena_categories ORDER BY id'), 'id'))
         );
     }
 
@@ -141,7 +141,7 @@ class KunenaSampleDataTest extends IntegrationTestCase implements DBTestInterfac
 
         KunenaSampleData::installSampleData();
 
-        $this->assertSame([5], array_map('intval', array_column($this->fetchAll('SELECT id FROM #__kunena_categories ORDER BY id'), 'id')));
+        $this->assertSame([5], array_map(intval(...), array_column($this->fetchAll('SELECT id FROM #__kunena_categories ORDER BY id'), 'id')));
         $this->assertSame(0, (int) $this->fetchAll('SELECT COUNT(*) AS n FROM #__kunena_messages')[0]['n']);
         $this->assertSame(0, (int) $this->fetchAll('SELECT COUNT(*) AS n FROM #__kunena_topics')[0]['n']);
         $this->assertSame(0, (int) $this->fetchAll('SELECT COUNT(*) AS n FROM #__kunena_user_topics')[0]['n']);

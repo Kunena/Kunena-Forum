@@ -181,7 +181,7 @@ class RouterAttachmentTest extends UnitTestCase
             [$segments] = $this->build($query);
 
             // The segments come back from the address as strings.
-            $vars = $this->parse(array_map('strval', $segments));
+            $vars = $this->parse(array_map(strval(...), $segments));
 
             $this->assertSame('attachment', $vars['view']);
             $this->assertSame(12, $vars['id']);

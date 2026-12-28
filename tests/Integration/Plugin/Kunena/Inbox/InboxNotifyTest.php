@@ -33,7 +33,7 @@ class InboxNotifyTest extends LibraryTestCase
         require_once $plugin . '/src/Helper/InboxHelper.php';
         require_once $plugin . '/src/Helper/KunenaPrivateInbox.php';
 
-        foreach (array_filter(array_map('trim', explode(';', (string) file_get_contents($plugin . '/sql/install.mysql.utf8.sql')))) as $sql) {
+        foreach (array_filter(array_map(trim(...), explode(';', (string) file_get_contents($plugin . '/sql/install.mysql.utf8.sql')))) as $sql) {
             $this->getDBDriver()->setQuery($sql)->execute();
         }
     }

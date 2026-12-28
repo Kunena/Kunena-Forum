@@ -89,6 +89,6 @@ class RemoveWithoutSelectionTest extends ControllerTestCase
         $this->runTask('remove', 10, ['cid' => [901]], 'post', 'administrator');
 
         $this->assertOnlyMessage($message, 'success');
-        $this->assertSame([902], array_map('intval', array_column($this->fetchAll("SELECT $key FROM $table WHERE $key IN (901, 902)"), $key)));
+        $this->assertSame([902], array_map(intval(...), array_column($this->fetchAll("SELECT $key FROM $table WHERE $key IN (901, 902)"), $key)));
     }
 }

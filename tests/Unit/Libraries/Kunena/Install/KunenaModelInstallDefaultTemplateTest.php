@@ -25,7 +25,7 @@ class KunenaModelInstallDefaultTemplateTest extends UnitTestCase
     {
         $xml = simplexml_load_file(Files::path('src/admin/config.xml'));
 
-        $this->assertSame(['agora'], array_map('strval', $xml->xpath('//field[@name="template"]/@default')));
+        $this->assertSame(['agora'], array_map(strval(...), $xml->xpath('//field[@name="template"]/@default')));
         $this->assertDirectoryExists(Files::path('src/site/template/agora'));
     }
 

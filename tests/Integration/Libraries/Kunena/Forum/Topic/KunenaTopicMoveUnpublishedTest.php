@@ -177,7 +177,7 @@ class KunenaTopicMoveUnpublishedTest extends IntegrationTestCase implements DBTe
     private function counts(): array
     {
         return array_map(
-            static fn ($row) => array_map('intval', array_values($row)),
+            static fn ($row) => array_map(intval(...), array_values($row)),
             $this->fetchAll('SELECT numTopics, numPosts FROM #__kunena_categories WHERE id IN (2, 3) ORDER BY id')
         );
     }
@@ -216,7 +216,7 @@ class KunenaTopicMoveUnpublishedTest extends IntegrationTestCase implements DBTe
 
         $this->assertSame(
             [['posts' => 2, 'last_post_id' => 2]],
-            array_map(static fn ($row) => array_map('intval', $row), $this->fetchAll('SELECT posts, last_post_id FROM #__kunena_topics WHERE id = ' . self::TARGET))
+            array_map(static fn ($row) => array_map(intval(...), $row), $this->fetchAll('SELECT posts, last_post_id FROM #__kunena_topics WHERE id = ' . self::TARGET))
         );
         $this->assertSame([[1, 2], [0, 0]], $this->counts());
     }
@@ -250,7 +250,7 @@ class KunenaTopicMoveUnpublishedTest extends IntegrationTestCase implements DBTe
 
         $this->assertSame(
             ['refused' => true, 'threads' => [self::TARGET, self::TARGET]],
-            ['refused' => $refused, 'threads' => array_map('intval', array_column($this->fetchAll('SELECT thread FROM #__kunena_messages WHERE id IN (1, 2) ORDER BY id'), 'thread'))]
+            ['refused' => $refused, 'threads' => array_map(intval(...), array_column($this->fetchAll('SELECT thread FROM #__kunena_messages WHERE id IN (1, 2) ORDER BY id'), 'thread'))]
         );
         $this->assertSame([[1, 2], [0, 0]], $this->counts());
     }
@@ -305,7 +305,7 @@ class KunenaTopicMoveUnpublishedTest extends IntegrationTestCase implements DBTe
 
         $this->assertSame(
             [[self::TARGET, 0], [self::UNAPPROVED, 0]],
-            array_map(static fn ($row) => array_map('intval', array_values($row)), $this->fetchAll('SELECT id, moved_id FROM #__kunena_topics ORDER BY id'))
+            array_map(static fn ($row) => array_map(intval(...), array_values($row)), $this->fetchAll('SELECT id, moved_id FROM #__kunena_topics ORDER BY id'))
         );
     }
 
@@ -323,7 +323,7 @@ class KunenaTopicMoveUnpublishedTest extends IntegrationTestCase implements DBTe
 
         $this->assertNotSame(self::TARGET, $id, 'The topic is a new one (the old one is the shadow).');
         $this->assertSame(15, (int) $this->fetchAll('SELECT hits FROM #__kunena_topics WHERE id = ' . $id)[0]['hits']);
-        $this->assertSame([$id], array_map('intval', array_column($this->fetchAll('SELECT topic_id FROM #__kunena_rate'), 'topic_id')));
+        $this->assertSame([$id], array_map(intval(...), array_column($this->fetchAll('SELECT topic_id FROM #__kunena_rate'), 'topic_id')));
     }
 
     /**
@@ -408,7 +408,7 @@ class KunenaTopicMoveUnpublishedTest extends IntegrationTestCase implements DBTe
     {
         $rows = $this->fetchAll('SELECT id, parent FROM #__kunena_messages ORDER BY id');
 
-        return array_combine(array_map('intval', array_column($rows, 'id')), array_map('intval', array_column($rows, 'parent')));
+        return array_combine(array_map(intval(...), array_column($rows, 'id')), array_map(intval(...), array_column($rows, 'parent')));
     }
 
     /**
@@ -466,7 +466,7 @@ class KunenaTopicMoveUnpublishedTest extends IntegrationTestCase implements DBTe
     private function readMarks(bool $all = false): array
     {
         return array_map(
-            static fn ($row) => array_map('intval', array_values($row)),
+            static fn ($row) => array_map(intval(...), array_values($row)),
             $this->fetchAll('SELECT user_id, topic_id, category_id' . ($all ? ', message_id, time' : '') . ' FROM #__kunena_user_read ORDER BY user_id, topic_id')
         );
     }

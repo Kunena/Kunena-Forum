@@ -48,7 +48,7 @@ class KunenaUserMergeSubscriptionsTest extends IntegrationTestCase implements DB
 
         $this->assertSame(
             [['user_id' => self::INTO, 'posts' => 1, 'favorite' => 1, 'subscribed' => 1]],
-            array_map(static fn ($row) => array_map('intval', $row), $this->fetchAll('SELECT user_id, posts, favorite, subscribed FROM #__kunena_user_topics'))
+            array_map(static fn ($row) => array_map(intval(...), $row), $this->fetchAll('SELECT user_id, posts, favorite, subscribed FROM #__kunena_user_topics'))
         );
     }
 
@@ -66,7 +66,7 @@ class KunenaUserMergeSubscriptionsTest extends IntegrationTestCase implements DB
 
         $this->move('#__kunena_user_topics', 'topic_id');
 
-        $this->assertSame([1, 2], array_map('intval', array_column($this->fetchAll('SELECT subscribed FROM #__kunena_user_topics ORDER BY topic_id'), 'subscribed')));
+        $this->assertSame([1, 2], array_map(intval(...), array_column($this->fetchAll('SELECT subscribed FROM #__kunena_user_topics ORDER BY topic_id'), 'subscribed')));
     }
 
     public function testTheSubscriptionOfACategoryIsKept(): void
@@ -80,7 +80,7 @@ class KunenaUserMergeSubscriptionsTest extends IntegrationTestCase implements DB
 
         $this->assertSame(
             [['user_id' => self::INTO, 'allreadtime' => 1000, 'subscribed' => 1]],
-            array_map(static fn ($row) => array_map('intval', $row), $this->fetchAll('SELECT user_id, allreadtime, subscribed FROM #__kunena_user_categories'))
+            array_map(static fn ($row) => array_map(intval(...), $row), $this->fetchAll('SELECT user_id, allreadtime, subscribed FROM #__kunena_user_categories'))
         );
     }
 }

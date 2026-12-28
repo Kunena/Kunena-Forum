@@ -279,7 +279,7 @@ class ExportDataOfOthersTest extends IntegrationTestCase implements DBTestInterf
 
         $items = $this->export()['items'];
 
-        $this->assertSame([self::OTHER], array_map('intval', array_column($items['kunena_user_inbox_blocks'] ?? [], 'blocked_id')));
+        $this->assertSame([self::OTHER], array_map(intval(...), array_column($items['kunena_user_inbox_blocks'] ?? [], 'blocked_id')));
         $this->assertSame(['mine.pdf'], array_column($items['kunena_user_inbox_attachments'] ?? [], 'filename'));
         $this->assertArrayNotHasKey('stored', $items['kunena_user_inbox_attachments'][0]);
     }

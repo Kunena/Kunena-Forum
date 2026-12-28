@@ -70,7 +70,7 @@ class KunenaDiagnosticsPollTopicTest extends IntegrationTestCase implements DBTe
 
     private function polls(): array
     {
-        return array_map('intval', array_column($this->fetchAll('SELECT id, threadid FROM #__kunena_polls ORDER BY id'), 'threadid', 'id'));
+        return array_map(intval(...), array_column($this->fetchAll('SELECT id, threadid FROM #__kunena_polls ORDER BY id'), 'threadid', 'id'));
     }
 
     public function testTheDeleteKeepsAPollWhichATopicShows(): void

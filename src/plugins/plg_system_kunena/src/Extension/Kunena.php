@@ -197,6 +197,9 @@ class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
             return;
         }
 
+        // Another name, or blocked: the statistics kept the old name (or the link to a blocked spammer) as the latest member until their time ended.
+        KunenaLayoutCache::clear();
+
         // The language which the user (or an administrator) chose in Joomla: the forum stored it only at the login, so the mails of
         // the subscriptions stayed in the old language until the next login (and for ever for a user who does not log in again).
         $params   = json_decode((string) ($user['params'] ?? ''));

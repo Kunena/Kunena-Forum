@@ -255,8 +255,8 @@ class TemplateOptionDetailsTest extends UnitTestCase
 
     public function testTheAvatarSizesComeInPairs(): void
     {
-        $x = array_map(static fn ($name): string => substr($name, \strlen('avatarSizeX')), array_filter(array_keys(self::fields()), static fn ($name): bool => str_starts_with($name, 'avatarSizeX')));
-        $y = array_map(static fn ($name): string => substr($name, \strlen('avatarSizeY')), array_filter(array_keys(self::fields()), static fn ($name): bool => str_starts_with($name, 'avatarSizeY')));
+        $x = array_map(static fn (int|string $name): string => substr($name, \strlen('avatarSizeX')), array_filter(array_keys(self::fields()), static fn (string $name): bool => str_starts_with($name, 'avatarSizeX')));
+        $y = array_map(static fn (int|string $name): string => substr($name, \strlen('avatarSizeY')), array_filter(array_keys(self::fields()), static fn (string $name): bool => str_starts_with($name, 'avatarSizeY')));
 
         $this->assertNotEmpty($x);
         $this->assertEqualsCanonicalizing(array_values($x), array_values($y), 'Each avatar size has a width and a height.');

@@ -60,7 +60,7 @@ trait DBTestTrait
         DBTestHelper::markDirty($table);
 
         $db      = $this->getDBDriver();
-        $columns = array_map(static fn ($column) => $db->quoteName($column), array_keys($row));
+        $columns = array_map(static fn (int|string $column) => $db->quoteName($column), array_keys($row));
         $values  = array_map(static fn ($value) => $value === null ? 'NULL' : $db->quote((string) $value), array_values($row));
 
         // A test gives the columns which it needs: one without a start value is no error here only.

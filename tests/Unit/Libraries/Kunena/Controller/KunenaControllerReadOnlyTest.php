@@ -45,7 +45,7 @@ class KunenaControllerReadOnlyTest extends UnitTestCase
 
         $reflection = new ReflectionClass($class);
         $tasks      = $reflection->getProperty('readOnlyRefusedTasks')->getDefaultValue();
-        $methods    = array_map(strtolower(...), array_map(static fn ($method) => $method->getName(), $reflection->getMethods()));
+        $methods    = array_map(strtolower(...), array_map(static fn (\ReflectionMethod $method): string => $method->getName(), $reflection->getMethods()));
 
         foreach ($tasks as $task) {
             $this->assertContains($task, $methods, "$task is a task of $class");

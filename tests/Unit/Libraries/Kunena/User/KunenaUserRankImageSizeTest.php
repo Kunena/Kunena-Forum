@@ -47,7 +47,7 @@ class KunenaUserRankImageSizeTest extends UnitTestCase
 
     public static function images(): array
     {
-        return array_combine(self::NAMES, array_map(static fn ($name): array => [$name . '.svg'], self::NAMES));
+        return array_combine(self::NAMES, array_map(static fn (string $name): array => [$name . '.svg'], self::NAMES));
     }
 
     #[DataProvider('images')]

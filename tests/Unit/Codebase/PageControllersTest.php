@@ -232,7 +232,7 @@ class PageControllersTest extends UnitTestCase
 
     public function testEveryPageIsAKunenaView(): void
     {
-        $views = array_unique(array_map(static fn ($page): string => explode('/', $page)[0], self::PAGES));
+        $views = array_unique(array_map(static fn (string $page): string => explode('/', $page)[0], self::PAGES));
 
         foreach ($views as $view) {
             // A view of the forum has a folder with its controllers. The pages of the inbox and of a text of the menu item (misc)

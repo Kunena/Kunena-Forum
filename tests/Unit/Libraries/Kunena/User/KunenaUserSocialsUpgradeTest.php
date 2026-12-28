@@ -55,7 +55,7 @@ class KunenaUserSocialsUpgradeTest extends UnitTestCase
             }
         }
 
-        $cleaning = array_values(array_filter($queries, static fn ($query): bool => str_contains($query, 'JSON_REMOVE')));
+        $cleaning = array_values(array_filter($queries, static fn (string $query): bool => str_contains($query, 'JSON_REMOVE')));
 
         $this->assertCount(1, $cleaning, 'The block 8.0.0-DEV has no query which cleans the stored socials.');
 

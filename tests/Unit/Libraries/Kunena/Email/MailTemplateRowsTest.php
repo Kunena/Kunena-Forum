@@ -51,7 +51,7 @@ class MailTemplateRowsTest extends UnitTestCase
 
     public static function templates(): array
     {
-        return array_map(static fn ($id): array => [$id], array_keys(self::rows()));
+        return array_map(static fn (string $id): array => [$id], array_keys(self::rows()));
     }
 
     public function testTheTemplatesAreAdded(): void

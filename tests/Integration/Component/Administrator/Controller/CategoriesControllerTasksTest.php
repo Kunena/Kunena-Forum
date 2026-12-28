@@ -103,7 +103,7 @@ class CategoriesControllerTasksTest extends ControllerTestCase
      */
     private function state(): array
     {
-        return array_map(fn ($table) => $this->fetchAll("SELECT * FROM #__kunena_$table ORDER BY 1, 2"), ['categories', 'aliases', 'user_categories', 'topics', 'messages']);
+        return array_map(fn (string $table) => $this->fetchAll("SELECT * FROM #__kunena_$table ORDER BY 1, 2"), ['categories', 'aliases', 'user_categories', 'topics', 'messages']);
     }
 
     /**

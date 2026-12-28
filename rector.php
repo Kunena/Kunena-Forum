@@ -47,6 +47,7 @@ use Rector\TypeDeclaration\Rector\ClassLike\OwnClassTypeToSelfRector;
 use Rector\TypeDeclaration\Rector\Closure\AddClosureNeverReturnTypeRector;
 use Rector\TypeDeclaration\Rector\Closure\AddClosureVoidReturnTypeWhereNoReturnRector;
 use Rector\TypeDeclaration\Rector\Closure\ClosureReturnTypeRector;
+use Rector\TypeDeclaration\Rector\FuncCall\AddArrayFunctionClosureParamTypeRector;
 use Rector\ValueObject\PhpVersion;
 
 return RectorConfig::configure()
@@ -54,6 +55,8 @@ return RectorConfig::configure()
     ->withSkip([
         // Code of other projects, kept as they wrote it.
         __DIR__ . '/src/libraries/kunena/External',
+        // The closure checks the type of the value itself.
+        AddArrayFunctionClosureParamTypeRector::class => [__DIR__ . '/src/libraries/kunena/src/Forum/Message/KunenaMessageQuotes.php'],
         ArrayToFirstClassCallableRector::class => [
             // Nbbc takes an array as a callback and any other value as a template.
             __DIR__ . '/src/libraries/kunena/src/BBCode/KunenaBBCode.php',
@@ -65,6 +68,7 @@ return RectorConfig::configure()
     ])
     ->withPhpVersion(PhpVersion::PHP_84)
     ->withRules([
+        AddArrayFunctionClosureParamTypeRector::class,
         AddArrowFunctionReturnTypeRector::class,
         AddClosureNeverReturnTypeRector::class,
         AddClosureVoidReturnTypeWhereNoReturnRector::class,

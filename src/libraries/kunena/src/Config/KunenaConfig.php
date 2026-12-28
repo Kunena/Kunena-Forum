@@ -335,8 +335,6 @@ class KunenaConfig
      * Public clone method to prevent cloning of this utility class.
      * Throw an exception to make it explicit that cloning is not allowed.
      *
-     * @return  void
-     *
      * @since  7.0.0
      */
     public function __clone()

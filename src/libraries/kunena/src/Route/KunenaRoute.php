@@ -628,8 +628,6 @@ abstract class KunenaRoute
     /**
      * @param   mixed  $item  item
      *
-     * @return  null
-     *
      * @since   Kunena 6.0
      */
     public static function getHome($item)

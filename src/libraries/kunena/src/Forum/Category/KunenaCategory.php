@@ -1189,7 +1189,6 @@ class KunenaCategory extends KunenaDatabaseObject
 
     /**
      * @see     KunenaDatabaseObject::check()
-     * @return  mixed
      *
      * @since   Kunena 6.0
      *

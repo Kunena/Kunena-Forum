@@ -139,10 +139,11 @@ abstract class ListDisplay extends KunenaControllerDisplay
             }
         }
 
-        // Only a tag which the user can see filters: a filter by another tag would show which topics have it.
+        // Only a tag which the user can see filters: a filter by another tag would show which topics have it. The tag may be of another language: its
+        // badge is at the topic, and the click on it gave the topics without the tag too.
         $tag = KunenaTopicTags::isEnabled() ? $this->input->getInt('ftag', 0) : 0;
 
-        if ($tag && !isset(KunenaTopicTags::getAvailable()[$tag])) {
+        if ($tag && !isset(KunenaTopicTags::getAvailable(true)[$tag])) {
             $tag = 0;
         }
 

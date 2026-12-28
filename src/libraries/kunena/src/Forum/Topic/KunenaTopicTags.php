@@ -111,11 +111,13 @@ abstract class KunenaTopicTags
     /**
      * The tags a user can choose from: published and with an access level of the user.
      *
+     * @param   bool  $everyLanguage  The tags of the other languages too (their badges are at the topics).
+     *
      * @return  array  Objects with id and title, by title.
      *
      * @since   Kunena 8.0
      */
-    public static function getAvailable(): array
+    public static function getAvailable(bool $everyLanguage = false): array
     {
         $levels = array_map('intval', Factory::getApplication()->getIdentity()->getAuthorisedViewLevels());
 
@@ -133,7 +135,7 @@ abstract class KunenaTopicTags
             ->order($db->quoteName('title'));
 
         // On a multilingual site the tags of the language of the page and the ones for all languages.
-        if (KunenaMultilanguage::isEnabled()) {
+        if (!$everyLanguage && KunenaMultilanguage::isEnabled()) {
             $query->where($db->quoteName('language') . ' IN (' . $db->quote('*') . ',' . $db->quote(KunenaMultilanguage::getCurrent()) . ')');
         }
 

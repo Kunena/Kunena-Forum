@@ -29,4 +29,13 @@ class KunenaTopicTagsUrlTest extends UnitTestCase
 
         $this->assertStringContainsString("'index.php?option=com_kunena&view=topics&layout=default&ftag=' . \$tagId . '&sel=-1'", $source);
     }
+
+    /**
+     * A multilingual site: the badge of a tag in another language gave the topics without the tag too, its filter was dropped.
+     */
+    public function testATagOfAnotherLanguageFilters(): void
+    {
+        $this->assertStringContainsString('if (!$everyLanguage && KunenaMultilanguage::isEnabled())', Files::read('src/libraries/kunena/src/Forum/Topic/KunenaTopicTags.php'));
+        $this->assertStringContainsString('!isset(KunenaTopicTags::getAvailable(true)[$tag])', Files::read('src/site/src/Controller/Topic/Listing/ListDisplay.php'));
+    }
 }

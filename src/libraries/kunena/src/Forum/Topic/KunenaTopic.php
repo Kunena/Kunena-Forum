@@ -2586,6 +2586,38 @@ class KunenaTopic extends KunenaDatabaseObject
     }
 
     /**
+     * The replies which publish() approved with the topic: nobody was told about them yet.
+     *
+     * @var    int[]
+     * @since  Kunena 8.0
+     */
+    private array $_approvedReplies = [];
+
+    /**
+     * Tell the subscribers, the authors and the mentioned users about the replies which were approved with the topic, after the
+     * notification of its first message. They were published in silence, and never told about later either.
+     *
+     * @param   bool  $backend  Approved in the backend: the links of the e-mails are made for the site.
+     *
+     * @return  void
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    public function notifyApprovedReplies(bool $backend = false): void
+    {
+        $ids                    = $this->_approvedReplies;
+        $this->_approvedReplies = [];
+
+        foreach ($ids as $id) {
+            $message = KunenaMessageHelper::get($id);
+            $url     = $backend ? Uri::root() . $message->getPermaUri()->toString() : null;
+            $message->processNotification($url, true);
+            $message->sendApprovalMentionNotifications(false, (string) $url);
+        }
+    }
+
+    /**
      * @param   int  $value  value
      *
      * @return  boolean
@@ -2706,7 +2738,8 @@ class KunenaTopic extends KunenaDatabaseObject
             // A reply is published once now: its next approval (after an edit) is no new reply. Not the first post, whose mark is set with
             // the e-mail of the new topic.
             if ($message->parent != 0) {
-                $message->notified = 1;
+                $this->_approvedReplies[] = (int) $id;
+                $message->notified        = 1;
                 $this->_db->setQuery(
                     $this->_db->createQuery()
                         ->update($this->_db->quoteName('#__kunena_messages'))

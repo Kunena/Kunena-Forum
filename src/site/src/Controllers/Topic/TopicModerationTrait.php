@@ -895,6 +895,10 @@ trait TopicModerationTrait
         // The users mentioned in the message: a message which waits for approval tells none of them (sendMentionNotifications()).
         KunenaMessageHelper::get($message->id, true)->sendApprovalMentionNotifications($publishedBefore);
 
+        if ($target instanceof KunenaTopic) {
+            $target->notifyApprovedReplies();
+        }
+
         $this->setRedirect($target->getUrl($this->return, false));
     }
 

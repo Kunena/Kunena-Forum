@@ -376,6 +376,7 @@ class TopicsController extends KunenaController
 
                     // The users mentioned in its first post: a message which waits for approval tells none of them.
                     KunenaMessageHelper::get($topic->first_post_id, true)->sendApprovalMentionNotifications($publishedBefore);
+                    $topic->notifyApprovedReplies();
                 } catch (Exception $e) {
                     $this->app->enqueueMessage($e->getMessage(), 'error');
                 }

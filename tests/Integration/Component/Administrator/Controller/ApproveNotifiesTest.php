@@ -71,13 +71,16 @@ class ApproveNotifiesTest extends ControllerTestCase
         ]);
     }
 
-    private function assertTold(int $message): void
+    private function assertTold(int ...$messages): void
     {
-        $this->assertSame(1, (int) $this->column('#__kunena_messages', 'notified')[$message]);
-        $mails = $this->fetchAll('SELECT messageId, url, emailListJson FROM #__kunena_notifications_mailsqueue');
-        $this->assertSame([$message], array_map('intval', array_column($mails, 'messageId')));
-        $this->assertStringContainsString('user' . self::SUBSCRIBER . '@example.org', $mails[0]['emailListJson']);
-        $this->assertStringNotContainsString('administrator', $mails[0]['url']);
+        $mails = $this->fetchAll('SELECT messageId, url, emailListJson FROM #__kunena_notifications_mailsqueue ORDER BY id');
+        $this->assertSame($messages, array_map('intval', array_column($mails, 'messageId')));
+
+        foreach ($messages as $i => $message) {
+            $this->assertSame(1, (int) $this->column('#__kunena_messages', 'notified')[$message]);
+            $this->assertStringContainsString('user' . self::SUBSCRIBER . '@example.org', $mails[$i]['emailListJson']);
+            $this->assertStringNotContainsString('administrator', $mails[$i]['url']);
+        }
     }
 
     public function testAMessageOfTheModerationQueue(): void
@@ -98,6 +101,7 @@ class ApproveNotifiesTest extends ControllerTestCase
         $this->runTask('moderateQueue', self::ADMIN, ['ids' => []], 'post', 'administrator');
 
         $this->assertSame(['done' => 1, 'failed' => 0], KunenaTopicManager::apply([1], 'approve'));
-        $this->assertTold(1);
+        // The reply which waited too, after the first message: it was published in silence.
+        $this->assertTold(1, 2);
     }
 }

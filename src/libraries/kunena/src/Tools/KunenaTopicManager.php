@@ -312,6 +312,7 @@ class KunenaTopicManager
 
                     if ($ok && $action === 'approve' && $hold === KunenaForum::UNAPPROVED) {
                         KunenaModerationQueue::notifyApproved(KunenaMessageHelper::get((int) $topic->first_post_id, true));
+                        $topic->notifyApprovedReplies(true);
                     }
                 }
             } catch (Throwable) {

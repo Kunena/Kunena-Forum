@@ -51,6 +51,7 @@ use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageLock;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Forum\Topic\User\KunenaTopicUserHelper;
+use Kunena\Forum\Libraries\Html\KunenaParser;
 use Kunena\Forum\Libraries\Image\KunenaImage;
 use Kunena\Forum\Libraries\Image\KunenaSvgSanitizer;
 use Kunena\Forum\Libraries\Log\KunenaLog;
@@ -701,6 +702,7 @@ class UserController extends KunenaController
                 // Never more than the greatest value of the option maxSig (config.xml) goes through the patterns: the time of some
                 // of them grows with the square of the length, and a request can send a text of any length.
                 $signature = mb_substr($signature, 0, 9999);
+                $before    = $signature;
 
                 // Every tag of a link, an image or an e-mail address, in any case and also without a value, then every address
                 // with a scheme (as for a post): an image of an IP address or of a domain in other letters stayed.
@@ -709,11 +711,12 @@ class UserController extends KunenaController
                 $signature = preg_replace('/\[url=([^\]]*)\](.*?)\[\/url\]/su', '', $signature);
                 $signature = preg_replace('/\[img=([^\]]*)\](.*?)\[\/img\]/su', '', $signature);
 
-                // When the bbcode urls and images are removed just remove the others links. An address without a scheme is looked for
-                // at the start of a run of its characters only: it is found there, or nowhere in the run.
-                $signature = preg_replace('/(https?:\/\/|(?<![\da-z\.-]))([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w \.-]*)(#?[\w \.-]*)(\??[\w \.-]*)(\=?[\w \.-]*)/i', '', $signature);
+                // And the addresses without a scheme.
+                $signature = KunenaParser::removeAddresses((string) $signature);
 
-                $this->app->enqueueMessage(Text::_('COM_KUNENA_PROFILE_SAVED_WITHOUT_LINKS_IMAGES'), 'success');
+                if ($signature !== $before) {
+                    $this->app->enqueueMessage(Text::_('COM_KUNENA_PROFILE_SAVED_WITHOUT_LINKS_IMAGES'), 'success');
+                }
             }
 
             // The maximum length of the option (the form only stops typing, a request can send more).

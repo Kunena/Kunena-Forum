@@ -133,4 +133,32 @@ class TopicNewUserLinksTest extends UnitTestCase
         $this->assertStringContainsString("\$signature = preg_replace('/\\[(url|img|email)\\b[^\\]]*\\].*?\\[\\/\\1\\s*\\]/isu', '', \$signature);", $source);
         $this->assertStringContainsString("\$signature = preg_replace('#(?:https?|ftp)://\\S+#iu', '', \$signature);", $source);
     }
+
+    public static function ordinaryTexts(): array
+    {
+        return [
+            'dots'                    => ['Thanks... that solved it for me', 'Thanks... that solved it for me', false],
+            'an abbreviation'         => ['I use some tools, e.g. the backup and it stops', 'I use some tools, e.g. the backup and it stops', false],
+            'a number'                => ['Version 8.0.1 is out.Now', 'Version 8.0.1 is ', true],
+            'the text behind a link'  => ['See www.example.org/a?b=c#d for more', 'See  for more', true],
+            'a link behind dots'      => ['Look here...spam.com/x now', 'Look here... now', true],
+            'dots without a space'    => ['Thanks...that solved it', 'Thanks...that solved it', false],
+            'a long name of a domain' => ['See spam.photography now', 'See  now', true],
+        ];
+    }
+
+    /**
+     * The pattern of the addresses without a scheme took dots for an address, and all the words behind it: "Thanks... that solved it for
+     * me" was refused as an empty post. The user was told that links were removed for each post, also for one without any.
+     */
+    #[DataProvider('ordinaryTexts')]
+    public function testOrdinaryTextStays(string $text, string $expected, bool $told): void
+    {
+        $application = $this->createMock(CMSApplicationInterface::class);
+        $application->expects($told ? $this->once() : $this->never())->method('enqueueMessage');
+        $controller = (new \ReflectionClass(TopicController::class))->newInstanceWithoutConstructor();
+        (new \ReflectionProperty(TopicController::class, 'app'))->setValue($controller, $application);
+
+        $this->assertSame($expected, (new \ReflectionMethod(TopicController::class, 'removeLinksInMessage'))->invoke($controller, $text));
+    }
 }

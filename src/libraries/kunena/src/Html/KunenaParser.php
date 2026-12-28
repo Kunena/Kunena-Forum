@@ -681,4 +681,21 @@ abstract class KunenaParser
 
         return $txt;
     }
+
+    /**
+     * Take the web addresses (also those without a scheme) out of a text (www.example.org, example.org/page), for the users who may not post links.
+     *
+     * Only the address goes: dots alone are no address ("Thanks... it works"), and the words behind it stay. The address is looked for at
+     * the start of a run of its characters (and behind two dots) only: it is found there, or nowhere in the run (a long run was read again from each letter).
+     *
+     * @param   string  $text  The text.
+     *
+     * @return  string
+     *
+     * @since   Kunena 8.0
+     */
+    public static function removeAddresses(string $text): string
+    {
+        return (string) preg_replace('~(?:https?://|(?<![\da-z.-])\.*|(?<=\.\.))(?:[\da-z-]+\.)+[a-z]{2,24}(?![\da-z-])(?:[/?#:][^\s()\[\]<>"]*)?~i', '', $text);
+    }
 }

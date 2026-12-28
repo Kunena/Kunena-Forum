@@ -25,6 +25,7 @@ use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Controller\KunenaController;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
+use Kunena\Forum\Libraries\Html\KunenaParser;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use RuntimeException;
@@ -198,17 +199,19 @@ trait TopicTextChecksTrait
         // Every tag of a link, an image or an e-mail address, in any case and also without a value ([img]http://93.184.216.34/a[/img],
         // [URL=...]): only [url=...] and [img=...] in lower case went, and the pattern below finds no address of an IP or of a
         // domain in other letters, so those links and images were posted. Then every address with a scheme.
-        $text = self::removeLinkTags((string) $text);
-        $text = (string) preg_replace('#(?:https?|ftp)://\S+#iu', '', $text);
+        $before = (string) $text;
+        $text   = self::removeLinkTags($before);
+        $text   = (string) preg_replace('#(?:https?|ftp)://\S+#iu', '', $text);
 
         // Once more: what was around a tag can be a tag now.
         $text = self::removeLinkTags($text);
 
-        // When the bbcode urls and images are removed just remove the others links. An address without a scheme is looked for at the
-        // start of a run of its characters only: it is found there, or nowhere in the run (a long run was read again from each letter).
-        $text = (string) preg_replace('/(https?:\/\/|(?<![\da-z\.-]))([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w \.-]*)(#?[\w \.-]*)(\??[\w \.-]*)(\=?[\w \.-]*)/i', '', $text);
+        // And the addresses without a scheme.
+        $text = KunenaParser::removeAddresses($text);
 
-        $this->app->enqueueMessage(Text::_('COM_KUNENA_POST_SAVED_WITHOUT_LINKS_AND_IMAGES'), 'success');
+        if ($text !== $before) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_POST_SAVED_WITHOUT_LINKS_AND_IMAGES'), 'success');
+        }
 
         return $text;
     }

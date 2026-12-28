@@ -215,10 +215,9 @@ class KunenaSession
         }
 
         // Create the KunenaSessions table object
-        $db          = Factory::getContainer()->get(DatabaseInterface::class);
-        $tableObject = new KunenaSessions($db);
+        $db = Factory::getContainer()->get(DatabaseInterface::class);
 
-        return $tableObject;
+        return new KunenaSessions($db);
     }
 
     /**

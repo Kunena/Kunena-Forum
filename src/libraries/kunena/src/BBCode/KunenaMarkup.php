@@ -525,9 +525,8 @@ final class KunenaMarkup
         $text = self::marks($text, '/(?<![\w])__(?=\S)/u', '/(?<=\S)__(?![\w])/u', 2, 'b');
         $text = self::marks($text, '/(?<![\w*])\*(?=[^\s*])/', '/(?<=[^\s*])\*(?![\w*])/', 1, 'i');
         $text = self::marks($text, '/(?<![\w])_(?=[^\s_])/u', '/(?<=[^\s_])_(?![\w])/u', 1, 'i');
-        $text = self::marks($text, '/~~(?=\S)/', '/(?<=\S)~~/', 2, 's');
 
-        return $text;
+        return self::marks($text, '/~~(?=\S)/', '/(?<=\S)~~/', 2, 's');
     }
 
     /**

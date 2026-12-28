@@ -210,10 +210,9 @@ class KunenaRead
         }
 
         // Create the KunenaUserRead table object
-        $db          = Factory::getContainer()->get(DatabaseInterface::class);
-        $tableObject = new KunenaUserRead($db);
+        $db = Factory::getContainer()->get(DatabaseInterface::class);
 
-        return $tableObject;
+        return new KunenaUserRead($db);
     }
 
     /**

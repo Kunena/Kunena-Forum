@@ -276,11 +276,9 @@ abstract class KunenaDatabaseObject
      */
     protected function getTableProperties(): array
     {
-        $properties = [
+        return [
             'id' => $this->id,
         ];
-
-        return $properties;
     }
 
     /**

@@ -1538,10 +1538,9 @@ class KunenaUser
         }
 
         // Create the user table object
-        $db          = Factory::getContainer()->get(DatabaseInterface::class);
-        $tableObject = new KunenaUsers($db);
+        $db = Factory::getContainer()->get(DatabaseInterface::class);
 
-        return $tableObject;
+        return new KunenaUsers($db);
     }
 
     /**

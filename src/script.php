@@ -827,9 +827,7 @@ return new class () implements ServiceProviderInterface {
                  */
                 protected function getCleanPhpVersion()
                 {
-                    $version = PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION . '.' . PHP_RELEASE_VERSION;
-
-                    return $version;
+                    return PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION . '.' . PHP_RELEASE_VERSION;
                 }
 
                 /**

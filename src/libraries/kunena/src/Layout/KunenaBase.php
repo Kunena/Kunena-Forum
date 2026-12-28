@@ -425,17 +425,13 @@ class KunenaBase extends KunenaLayoutBase
             $classnamespaced = 'Kunena\Forum\Site\Layout\\' . $ex[0] . '\\' . $subpart . $class;
 
             if (class_exists($classnamespaced)) {
-                $classLoaded = new $classnamespaced($path, $templatePaths);
-
                 // Create layout object.
-                return $classLoaded;
+                return new $classnamespaced($path, $templatePaths);
             }
         }
 
-        $layout = new KunenaLayout($path, $templatePaths);
-
         // Create default layout object.
-        return $layout;
+        return new KunenaLayout($path, $templatePaths);
     }
 
     /**

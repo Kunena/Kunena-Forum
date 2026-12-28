@@ -260,7 +260,7 @@ class KunenaPrivateMessage extends KunenaDatabaseObject
      */
     protected function getTableProperties(): array
     {
-        $properties = [
+        return [
             'id'          => $this->id,
             'parent_id'   => $this->parent_id,
             'author_id'   => $this->author_id,
@@ -270,8 +270,6 @@ class KunenaPrivateMessage extends KunenaDatabaseObject
             'body'        => $this->body,
             'params'      => $this->params,
         ];
-
-        return $properties;
     }
 
     /**

@@ -237,9 +237,8 @@ abstract class KunenaParser
 
         $txt = self::escape($txt);
         $txt = preg_replace('/(\S{30})/u', '\1', $txt);
-        $txt = self::prepareContent($txt, $target);
 
-        return $txt;
+        return self::prepareContent($txt, $target);
     }
 
     /**

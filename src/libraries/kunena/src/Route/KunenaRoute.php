@@ -594,9 +594,8 @@ abstract class KunenaRoute
     protected static function getCache(): CacheController
     {
         $options = ['defaultgroup' => 'mod_menu'];
-        $cache   = Factory::getContainer()->get(CacheControllerFactoryInterface::class)->createCacheController('output', $options);
 
-        return $cache;
+        return Factory::getContainer()->get(CacheControllerFactoryInterface::class)->createCacheController('output', $options);
     }
 
     /**

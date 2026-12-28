@@ -458,10 +458,9 @@ class KunenaPoll
         }
 
         // Create the TableKunenaPolls table object
-        $db          = Factory::getContainer()->get(DatabaseInterface::class);
-        $tableObject = new TableKunenaPolls($db);
+        $db = Factory::getContainer()->get(DatabaseInterface::class);
 
-        return $tableObject;
+        return new TableKunenaPolls($db);
     }
 
     /**

@@ -1547,13 +1547,7 @@ class UserController extends KunenaController
                 return true;
             }
             // Report failed or refused
-            $reasons = [];
-            preg_match('/<p\b[^>]*>(.*?)<\/p>/is', $result ? (string) $result->getBody() : '', $reasons);
-
-            // StopForumSpam gives one reason in a paragraph (which may have attributes or span lines). It is text of
-            // another site, so it is shown without its tags and escaped.
-            $reason = isset($reasons[1]) ? trim(strip_tags($reasons[1])) : '';
-            $reason = $reason !== '' ? htmlspecialchars($reason, ENT_QUOTES, 'UTF-8') : ($result ? 'HTTP ' . $result->getStatusCode() : 'no answer');
+            $reason = KunenaUserHelper::getStopForumSpamReason($result ? (string) $result->getBody() : '', $result ? $result->getStatusCode() : 0);
             $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_STOPFORUMSPAM_REPORT_FAILED', $reason), 'error');
 
             return false;

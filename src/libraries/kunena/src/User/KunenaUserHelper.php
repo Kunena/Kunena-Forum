@@ -1149,6 +1149,26 @@ abstract class KunenaUserHelper
     }
 
     /**
+     * The reason why StopForumSpam refused a report. It gives one reason in a paragraph (which may have attributes or span lines). It is
+     * text of another site, so it is shown without its tags and escaped.
+     *
+     * @param   string  $body    The answer.
+     * @param   int     $status  Its HTTP status, 0 without an answer.
+     *
+     * @return  string  HTML.
+     *
+     * @since   Kunena 8.0
+     */
+    public static function getStopForumSpamReason(string $body, int $status): string
+    {
+        $reasons = [];
+        preg_match('/<p\b[^>]*>(.*?)<\/p>/is', $body, $reasons);
+        $reason = isset($reasons[1]) ? trim(strip_tags($reasons[1])) : '';
+
+        return $reason !== '' ? htmlspecialchars($reason, ENT_QUOTES, 'UTF-8') : ($status ? 'HTTP ' . $status : 'no answer');
+    }
+
+    /**
      * Method to send data about spammer or to check if user is blacklisted in stopforumspam database
      *
      * @param   array   $data  With username, ip, email, api key, evidence

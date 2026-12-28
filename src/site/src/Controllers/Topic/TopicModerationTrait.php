@@ -123,9 +123,7 @@ trait TopicModerationTrait
             $this->app->enqueueMessage(Text::_('COM_KUNENA_STOPFORUMSPAM_REPORT_SUCCESS'), 'success');
         } else {
             // The reason of a refusal is in the answer of the service.
-            $reasons = [];
-            preg_match('/<p>.*<\/p>/', $result ? (string) $result->getBody() : '', $reasons);
-            $reason = isset($reasons[0]) ? strip_tags($reasons[0]) : ($result ? 'HTTP ' . $result->getStatusCode() : 'no answer');
+            $reason = KunenaUserHelper::getStopForumSpamReason($result ? (string) $result->getBody() : '', $result ? $result->getStatusCode() : 0);
             $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_STOPFORUMSPAM_REPORT_FAILED', $reason), 'error');
         }
 

@@ -23,6 +23,7 @@ use Joomla\Event\Dispatcher;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Integration\KunenaAvatar;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
+use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use ReflectionProperty;
@@ -124,5 +125,19 @@ class KunenaUserHelperStopForumSpamIpTest extends UnitTestCase
             ['username' => 'spammer', 'ip' => $ip, 'email' => 'spammer@example.com', 'stopForumSpamKey' => 'key', 'evidence' => 'Spam'],
             'add'
         );
+    }
+    /**
+     * The reason of a refusal, the same for a report from a profile and from a message: the one of a message showed "HTTP 400" when the
+     * paragraph of the reason had an attribute or more lines, and did not escape the text of the other site.
+     */
+    public function testTheReasonOfARefusalIsShown(): void
+    {
+        $this->assertSame('no answer', KunenaUserHelper::getStopForumSpamReason('', 0));
+        $this->assertSame('HTTP 503', KunenaUserHelper::getStopForumSpamReason('<h1>Busy</h1>', 503));
+        $this->assertSame('data &amp; key &quot;x&quot;', KunenaUserHelper::getStopForumSpamReason("<p class=\"error\">\ndata & <b>key</b> \"x\"\n</p>", 400));
+
+        foreach (['Topic/TopicModerationTrait', 'UserController'] as $file) {
+            $this->assertStringContainsString('KunenaUserHelper::getStopForumSpamReason(', Files::read("src/site/src/Controllers/{$file}.php"));
+        }
     }
 }

@@ -54,6 +54,15 @@ $rank         = $this->profile->exists() && $this->config->showUserStats ? (stri
                 <span class="agora-chat-rank"><?php echo $this->escape($rank); ?></span>
             <?php endif; ?>
             <?php echo KunenaUserBadges::render($this->profile); ?>
+            <?php // The buttons of the karma are nowhere else in this layout: the page of the profile has only the number. ?>
+            <?php if ($this->config->showUserStats && $this->config->showKarma && $this->profile->canSeeKarma()) : ?>
+                <span class="agora-chat-rank">
+                    <?php echo Text::_('COM_KUNENA_KARMA') . ': ' . ((int) $this->profile->karma ?: ''); ?>
+                    <?php foreach (['karmadown', 'karmaup'] as $karmaType) : ?>
+                        <?php echo $this->subLayout('Widget/Karma')->set('userid', $this->profile->userid)->set('karmatype', $karmaType); ?>
+                    <?php endforeach; ?>
+                </span>
+            <?php endif; ?>
         </div>
         <?php echo $this->subLayout('Message/Item')->setProperties($this->getProperties()); ?>
         <?php echo $this->subRequest('Message/Item/Actions')->set('mesid', $this->message->id); ?>

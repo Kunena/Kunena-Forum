@@ -28,4 +28,18 @@ class PostBadgesTest extends UnitTestCase
             $this->assertStringContainsString('use Kunena\Forum\Libraries\User\KunenaUserBadges;', $source, $file);
         }
     }
+
+    /**
+     * And the buttons of the karma: with the layout Chat nobody could give karma, as the page of the profile has only the number.
+     */
+    public function testEveryProfileOfAPostHasTheKarma(): void
+    {
+        foreach (['aurelia/layouts/user/profile/default.php', 'aurelia/layouts/user/profile/horizontal.php', 'agora/layoutsets/chat/layouts/topic/item/message/default.php'] as $file) {
+            $source = Files::read('src/site/template/' . $file);
+            $this->assertStringContainsString("\$this->subLayout('Widget/Karma')", $source, $file);
+            $this->assertStringContainsString('canSeeKarma()', $source, $file);
+            $this->assertStringContainsString("'karmadown'", $source, $file);
+            $this->assertStringContainsString("'karmaup'", $source, $file);
+        }
+    }
 }

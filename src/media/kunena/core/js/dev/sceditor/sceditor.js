@@ -6831,8 +6831,9 @@
 				// whitespace will be collapsed.
 				// Ignore sceditor-ignore elements unless wrapping siblings
 				// Should still wrap both if wrapping siblings.
-				if (wrapper || node.nodeType === TEXT_NODE ?
-					/\S/.test(node.nodeValue) : !is(node, '.sceditor-ignore')) {
+				// Kunena: the brackets, a space between two formatted words stayed outside of the paragraph
+				if (wrapper || (node.nodeType === TEXT_NODE ?
+					/\S/.test(node.nodeValue) : !is(node, '.sceditor-ignore'))) {
 					if (!wrapper) {
 						wrapper = createElement('p', {}, doc);
 						insertBefore(wrapper, node);

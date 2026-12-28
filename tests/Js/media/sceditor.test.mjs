@@ -172,3 +172,18 @@ test('a bold or italic tag whose style says normal is no bold or italic text', (
 	assert.equal(written('i', { fontStyle: 'normal' }), 'x');
 	assert.equal(written('i', { fontStyle: '' }), '[i]x[/i]');
 });
+
+test('the space between two formatted words stays with them', () => {
+	const editorCode = readFileSync(new URL('../../../src/media/kunena/core/js/dev/sceditor/sceditor.js', import.meta.url), 'utf8').replace(/\r/g, '');
+	const source = editorCode.match(/\n\tfunction wrapInlines\([\s\S]*?\n\t\}\n/)[0];
+	const text = (nodeValue) => ({ nodeType: 3, nodeValue });
+	const bold = (nodeValue) => ({ nodeType: 1, nodeValue: null, text: nodeValue });
+	const wrapped = [];
+	const wrap = new Function('traverse', 'isInline', 'is', 'createElement', 'insertBefore', 'appendChild', 'TEXT_NODE', `${source}\nreturn wrapInlines;`)(
+		(body, use) => body.forEach(use), () => true, () => false, () => ({}), () => {}, (wrapper, node) => wrapped.push(node.nodeValue ?? node.text), 3,
+	);
+
+	wrap([text(' '), bold('two'), text(' '), bold('three')], {});
+
+	assert.deepEqual(wrapped, ['two', ' ', 'three']);
+});

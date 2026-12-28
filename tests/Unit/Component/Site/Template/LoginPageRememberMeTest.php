@@ -49,4 +49,15 @@ class LoginPageRememberMeTest extends UnitTestCase
             $this->assertGreaterThan($after, strpos($code, $part), $part);
         }
     }
+
+    /**
+     * The box holds text, links and a form: as a "menu" without one menu item a screen reader told of an empty menu.
+     */
+    public function testTheUserMenuIsNoMenuOfAnApplication(): void
+    {
+        $code = Files::read('src/site/template/aurelia/layouts/widget/login/logout/default.php');
+
+        $this->assertStringContainsString('id="nav-menu"', $code);
+        $this->assertStringNotContainsString('role="menu"', $code);
+    }
 }

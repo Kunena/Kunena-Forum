@@ -156,7 +156,7 @@ class ToolsControllerSetupSocialsTest extends IntegrationTestCase implements DBT
             // The table of the schema again, for the next tests.
             $driver = $this->getDBDriver();
             $driver->setQuery('DROP TABLE IF EXISTS #__kunena_users')->execute();
-            $driver->setQuery(SchemaGenerator::createStatement(SchemaGenerator::tables()['kunena_users']))->execute();
+            $driver->setQuery(SchemaGenerator::tables()['kunena_users'])->execute();
         }
 
         if ($this->saved) {

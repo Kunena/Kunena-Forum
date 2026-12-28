@@ -16,6 +16,7 @@ use Joomla\CMS\Factory;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryTranslation;
+use Kunena\Tests\Integration\DBTestHelper;
 use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
@@ -55,7 +56,7 @@ class KunenaCategoryTranslationLengthTest extends IntegrationTestCase implements
     {
         if ($this->savedContainer !== null) {
             Factory::$container = $this->savedContainer;
-            $this->getDBDriver()->setQuery("SET SESSION sql_mode = ''")->execute();
+            $this->getDBDriver()->setQuery("SET SESSION sql_mode = '" . DBTestHelper::SQL_MODE . "'")->execute();
         }
 
         parent::tearDown();

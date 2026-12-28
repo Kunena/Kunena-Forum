@@ -14,6 +14,7 @@ namespace Kunena\Tests\Integration\Libraries\Kunena\Install;
 
 use Exception;
 use FilesystemIterator;
+use Joomla\Database\Exception\ExecutionFailureException;
 use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
@@ -23,8 +24,8 @@ use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 
 /**
- * The tables of the schema of the installer of Kunena (src/admin/sql/install/schema/install.xml) made in a real database: the tables
- * and the columns are what the schema says, and the code only asks for tables which the schema has.
+ * The tables of the installer of Kunena (src/admin/sql/install/mysql/create_tables.utf8.sql) made in a real database: the tables and the
+ * columns are what the file says, and the code only asks for tables which it has.
  */
 class KunenaSchemaTest extends IntegrationTestCase implements DBTestInterface
 {
@@ -43,7 +44,7 @@ class KunenaSchemaTest extends IntegrationTestCase implements DBTestInterface
      * The schema has the tables and the columns of a new installation (sql/install/mysql/create_tables.utf8.sql). It was behind:
      * no table of the karma, no deleted_time of the messages, status of the attachments, language and displayAgeBirthdate of the
      * users, sentusers of the mail queue, and still the table of the configuration, which no installation has since Kunena 7.0.
-     * The tables of these tests are made from the schema, so the tests ran on other tables than a forum has.
+     * The tables of these tests were made from the schema, so the tests ran on other tables than a forum has.
      */
     public function testTheSchemaHasTheTablesAndColumnsOfANewInstallation(): void
     {
@@ -60,8 +61,10 @@ class KunenaSchemaTest extends IntegrationTestCase implements DBTestInterface
 
         $schema = [];
 
-        foreach (SchemaGenerator::tables() as $name => $table) {
-            $schema[$name] = SchemaGenerator::columns($table);
+        foreach (simplexml_load_string((string) file_get_contents(\dirname(__DIR__, 5) . '/src/admin/sql/install/schema/install.xml'))->table as $table) {
+            foreach ($table->field as $field) {
+                $schema[(string) $table['name']][] = (string) $field['name'];
+            }
         }
 
         $this->assertSame(array_keys($install), array_values(array_intersect(array_keys($install), array_keys($schema))), 'A table of the installation is not in the schema.');
@@ -219,5 +222,20 @@ class KunenaSchemaTest extends IntegrationTestCase implements DBTestInterface
             $this->assertArrayNotHasKey($table, SchemaGenerator::tables(), "$table is in the schema now: take it out of KNOWN_NOT_IN_SCHEMA.");
             $this->assertNotContains($table, self::pluginTables());
         }
+    }
+
+    /**
+     * The database of the tests is as strict as Joomla makes the one of a site, also after a row of a test: a value which is too long is an error,
+     * it was cut without a word.
+     */
+    public function testTheDatabaseIsAsStrictAsTheOneOfASite(): void
+    {
+        $this->insertRow('#__kunena_topics', ['id' => 1, 'category_id' => 2, 'subject' => 'Topic']);
+
+        $mode = explode(',', (string) $this->getDBDriver()->setQuery('SELECT @@SESSION.sql_mode')->loadResult());
+        $this->assertSame([], array_diff(['STRICT_TRANS_TABLES', 'ERROR_FOR_DIVISION_BY_ZERO', 'NO_ENGINE_SUBSTITUTION'], $mode));
+
+        $this->expectException(ExecutionFailureException::class);
+        $this->getDBDriver()->setQuery("UPDATE #__kunena_topics SET subject = REPEAT('x', 300)")->execute();
     }
 }

@@ -17,6 +17,7 @@ use Joomla\CMS\Factory;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
+use Kunena\Tests\Integration\DBTestHelper;
 use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
@@ -93,7 +94,7 @@ class KunenaTopicHelperRecountLongPostTest extends IntegrationTestCase implement
     protected function tearDown(): void
     {
         if ($this->saved) {
-            $this->getDBDriver()->setQuery("SET SESSION sql_mode = ''")->execute();
+            $this->getDBDriver()->setQuery("SET SESSION sql_mode = '" . DBTestHelper::SQL_MODE . "'")->execute();
 
             Factory::$container   = $this->saved['container'];
             Factory::$application = $this->saved['application'];

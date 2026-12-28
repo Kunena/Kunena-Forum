@@ -508,20 +508,20 @@ class ToolsControllerPostsToolsTest extends IntegrationTestCase implements DBTes
     }
 
     /**
-     * The table of the log of a forum from Kunena 5 takes no NULL as an address: in the mode of Joomla (the tests run without one) the tool ended
-     * with the error of the database, and the addresses of the log and of the users stayed.
+     * The table of the log of a forum from Kunena 5 takes no NULL as an address: the tool ended with the error
+     * of the database, and the addresses of the log and of the users stayed.
      */
     public function testTheCleanUpOfTheAddressesOfAForumFromKunena5(): void
     {
         $this->insertRow('#__kunena_logs', ['type' => 1, 'user_id' => 1, 'ip' => '192.0.2.7', 'time' => 1000, 'operation' => 'X', 'data' => '']);
         $this->insertRow('#__kunena_logs', ['type' => 1, 'user_id' => 1, 'ip' => '', 'time' => 1000, 'operation' => 'X', 'data' => '']);
         $this->getDBDriver()->setQuery("ALTER TABLE #__kunena_logs MODIFY `ip` varchar(40) NOT NULL DEFAULT ''")->execute();
-        $this->getDBDriver()->setQuery("SET SESSION sql_mode = 'STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'")->execute();
 
         try {
             $messages = $this->runTool('cleanupIP', ['cleanup_ip_days' => '1']);
         } finally {
-            $this->getDBDriver()->setQuery("SET SESSION sql_mode = ''")->execute();
+            // The tables are made once for all tests.
+            $this->getDBDriver()->setQuery('ALTER TABLE #__kunena_logs MODIFY `ip` varchar(40) NULL')->execute();
         }
 
         $this->assertSame(['', ''], array_column($this->fetchAll('SELECT ip FROM #__kunena_logs ORDER BY id'), 'ip'), json_encode($messages));

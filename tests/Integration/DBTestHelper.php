@@ -35,6 +35,12 @@ use Throwable;
 class DBTestHelper
 {
     /**
+     * The mode of the database in which Joomla runs its queries (MysqliDriver): a value which does not fit its column is an error. The tests ran
+     * without one, and a value was cut or changed without a word.
+     */
+    public const SQL_MODE = 'STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION';
+
+    /**
      * The prefix of the tables of the tests.
      */
     public const PREFIX = 'ktest_';
@@ -250,8 +256,7 @@ class DBTestHelper
                 'port'     => $settings['port'],
             ]);
 
-            // The tests put rows in with the columns they need: a column without a start value is not an error.
-            self::$driver->setQuery("SET SESSION sql_mode = ''")->execute();
+            self::$driver->setQuery("SET SESSION sql_mode = '" . self::SQL_MODE . "'")->execute();
         } catch (Throwable $e) {
             self::$driver = null;
 
@@ -279,7 +284,7 @@ class DBTestHelper
             // are made again from the schema of the code which is tested, and dropped at the end so the next run makes its own.
             foreach (SchemaGenerator::tables() as $name => $table) {
                 $statements[] = 'DROP TABLE IF EXISTS `#__' . $name . '`';
-                $statements[] = SchemaGenerator::createStatement($table);
+                $statements[] = $table;
             }
 
             register_shutdown_function(static function () use ($driver): void {

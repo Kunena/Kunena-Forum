@@ -843,7 +843,7 @@ class KunenaMessageApproveCountTest extends IntegrationTestCase implements DBTes
     public function testTheApprovalOfATopicKeepsItsScheduledReplies(): void
     {
         $this->seed(KunenaForum::UNAPPROVED, 3, 3, 7, [[10, 0, KunenaForum::UNAPPROVED, 1000], [11, 10, KunenaForum::UNAPPROVED, 1100], [12, 10, KunenaForum::UNAPPROVED, 1200]]);
-        $this->getDBDriver()->setQuery('UPDATE #__kunena_messages SET scheduled_time = 4000000000 WHERE id = 11')->execute();
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_messages SET scheduled_time = 2000000000 WHERE id = 11')->execute();
 
         KunenaTopicHelper::get(self::TOPIC)->publish(KunenaForum::PUBLISHED);
 

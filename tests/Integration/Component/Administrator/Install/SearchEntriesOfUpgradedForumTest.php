@@ -45,21 +45,15 @@ class SearchEntriesOfUpgradedForumTest extends IntegrationTestCase implements DB
     }
 
     /**
-     * In the mode of Joomla: the older entries ("old2") are no number, and the last step ended with an error there, which the upgrade does not
-     * tell. The deleted posts stayed in the search.
+     * The older entries ("old2") are no number, and the last step ended with an error in the mode of Joomla, which the upgrade
+     * does not tell. The deleted posts stayed in the search.
      */
     private function upgrade(): void
     {
-        $this->getDBDriver()->setQuery("SET SESSION sql_mode = 'STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'")->execute();
-
-        try {
-            foreach (simplexml_load_string(Files::read('src/admin/install/kunena.install.upgrade.xml'))->xpath('//query') as $query) {
-                if (str_contains((string) $query, '#__finder_links')) {
-                    $this->getDBDriver()->setQuery((string) $query)->execute();
-                }
+        foreach (simplexml_load_string(Files::read('src/admin/install/kunena.install.upgrade.xml'))->xpath('//query') as $query) {
+            if (str_contains((string) $query, '#__finder_links')) {
+                $this->getDBDriver()->setQuery((string) $query)->execute();
             }
-        } finally {
-            $this->getDBDriver()->setQuery("SET SESSION sql_mode = ''")->execute();
         }
     }
 

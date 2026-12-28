@@ -100,10 +100,10 @@ class TopicsModelFeedCategoriesTest extends ControllerTestCase
         $rows = [];
 
         for ($id = 4; $id <= 1100; $id++) {
-            $rows[] = "($id, " . self::CATEGORY . ", 'T', 1, 0, $id, " . (time() - 60) . ", $id, " . (time() - 60) . ", '*')";
+            $rows[] = "($id, " . self::CATEGORY . ", 'T', 1, 0, $id, " . (time() - 60) . ", $id, " . (time() - 60) . ", '*', '')";
         }
 
-        $this->getDBDriver()->setQuery('INSERT INTO #__kunena_topics (id, category_id, subject, posts, hold, first_post_id, first_post_time, last_post_id, last_post_time, language) VALUES ' . implode(',', $rows))->execute();
+        $this->getDBDriver()->setQuery('INSERT INTO #__kunena_topics (id, category_id, subject, posts, hold, first_post_id, first_post_time, last_post_id, last_post_time, language, params) VALUES ' . implode(',', $rows))->execute();
         $model = new TopicsModel(['ignore_request' => false]);
         $model->initialize(['format' => 'feed', 'catid' => self::CATEGORY]);
 

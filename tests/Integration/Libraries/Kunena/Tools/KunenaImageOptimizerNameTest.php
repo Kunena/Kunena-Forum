@@ -17,6 +17,7 @@ use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Tools\KunenaImageOptimizer;
+use Kunena\Tests\Integration\DBTestHelper;
 use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
@@ -223,7 +224,7 @@ class KunenaImageOptimizerNameTest extends IntegrationTestCase implements DBTest
         try {
             $result = KunenaImageOptimizer::optimizeOnSite([3], true);
         } finally {
-            $this->getDBDriver()->setQuery("SET SESSION sql_mode = ''")->execute();
+            $this->getDBDriver()->setQuery("SET SESSION sql_mode = '" . DBTestHelper::SQL_MODE . "'")->execute();
             $this->getDBDriver()->setQuery('ALTER TABLE #__kunena_attachments MODIFY filename varchar(255) NOT NULL')->execute();
         }
 

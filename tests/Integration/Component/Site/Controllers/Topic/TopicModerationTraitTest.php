@@ -685,18 +685,12 @@ class TopicModerationTraitTest extends ControllerTestCase
      */
     public function testAMoveWithALongSubjectForAllTheMessages(): void
     {
-        // The mode of Joomla: the tests run without one, and a value which is too long is cut there without a word.
-        $this->getDBDriver()->setQuery("SET SESSION sql_mode = 'STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'")->execute();
         $long = str_repeat('主', 90);
 
-        try {
-            $this->runTask('move', self::ADMIN, [
-                'id'           => self::TOPIC, 'mesid' => 0, 'targetcategory' => self::OTHER_CATEGORY, 'targettopic' => 0, 'mode' => 'move', 'subject' => $long,
-                'changesubject' => 1, 'shadow' => 1,
-            ], 'post', 'site');
-        } finally {
-            $this->getDBDriver()->setQuery("SET SESSION sql_mode = ''")->execute();
-        }
+        $this->runTask('move', self::ADMIN, [
+            'id'           => self::TOPIC, 'mesid' => 0, 'targetcategory' => self::OTHER_CATEGORY, 'targettopic' => 0, 'mode' => 'move', 'subject' => $long,
+            'changesubject' => 1, 'shadow' => 1,
+        ], 'post', 'site');
 
         $rows = $this->fetchAll('SELECT DISTINCT m.catid, m.subject FROM #__kunena_messages AS m WHERE m.id IN (1, 2, 3)');
         $this->assertSame([[(string) self::OTHER_CATEGORY, str_repeat('主', 85)]], array_map(static fn (array $row): array => array_map('strval', array_values($row)), $rows), json_encode($this->messages));

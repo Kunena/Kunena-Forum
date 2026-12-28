@@ -68,7 +68,14 @@ trait DBTestTrait
         $columns = array_map(static fn ($column) => $db->quoteName($column), array_keys($row));
         $values  = array_map(static fn ($value) => $value === null ? 'NULL' : $db->quote((string) $value), array_values($row));
 
-        $db->setQuery('INSERT INTO ' . $db->quoteName($table) . ' (' . implode(', ', $columns) . ') VALUES (' . implode(', ', $values) . ')')->execute();
+        // A test gives the columns which it needs: one without a start value is no error here only.
+        $db->setQuery("SET SESSION sql_mode = ''")->execute();
+
+        try {
+            $db->setQuery('INSERT INTO ' . $db->quoteName($table) . ' (' . implode(', ', $columns) . ') VALUES (' . implode(', ', $values) . ')')->execute();
+        } finally {
+            $db->setQuery("SET SESSION sql_mode = '" . DBTestHelper::SQL_MODE . "'")->execute();
+        }
     }
 
     /**

@@ -12,37 +12,44 @@
 
 namespace Kunena\Tests\Integration;
 
-use SimpleXMLElement;
+use RuntimeException;
 
 /**
- * The tables of Kunena for the tests of the database: they are made from the schema which the installer of Kunena uses
- * (src/admin/sql/install/schema/install.xml), so the tests always have the tables of the code which they test.
+ * The tables of Kunena for the tests of the database: the statements which the installer runs (src/admin/sql/install/mysql/create_tables.utf8.sql),
+ * so the tests have the tables of a new forum, with the same types and lengths. They were made from schema/install.xml, which no installer
+ * reads since Kunena 6: 32 columns had another type there.
  */
 abstract class SchemaGenerator
 {
     /**
-     * The file of the schema, relative to the root of the project.
+     * The file of the tables, relative to the root of the project.
      */
-    public const SCHEMA = 'src/admin/sql/install/schema/install.xml';
+    public const SCHEMA = 'src/admin/sql/install/mysql/create_tables.utf8.sql';
 
     /**
-     * Types without a start value in MySQL (a text can not have a default).
-     */
-    private const NO_DEFAULT = ['text', 'tinytext', 'mediumtext', 'longtext', 'blob', 'tinyblob', 'mediumblob', 'longblob', 'json'];
-
-    /**
-     * The definition of the tables.
+     * The statements of the tables.
      *
-     * @return  array<string,SimpleXMLElement>  The element of each table, by the name of the table without the prefix
-     *                                          (kunena_messages).
+     * @return  array<string,string>  The statement of each table (with the prefix #__), by the name of the table without the prefix
+     *                                (kunena_messages).
      */
     public static function tables(): array
     {
-        $xml    = simplexml_load_string((string) file_get_contents(\dirname(__DIR__, 2) . '/' . self::SCHEMA));
-        $tables = [];
+        static $tables = null;
 
-        foreach ($xml->table as $table) {
-            $tables[(string) $table['name']] = $table;
+        if ($tables === null) {
+            $sql    = str_replace("\r\n", "\n", (string) file_get_contents(\dirname(__DIR__, 2) . '/' . self::SCHEMA));
+            $tables = [];
+
+            preg_match_all('/^CREATE TABLE IF NOT EXISTS `#__(\w+)`\s*\(.*?^\)[^;]*;/ms', $sql, $matches, PREG_SET_ORDER);
+
+            foreach ($matches as [$statement, $name]) {
+                $tables[$name] = rtrim($statement, ';');
+            }
+
+            // A table which is written in another way would be left out without a word.
+            if (!$tables || \count($tables) !== preg_match_all('/^\s*CREATE\s+TABLE\b/mi', $sql)) {
+                throw new RuntimeException('Not every table of ' . self::SCHEMA . ' is read.');
+            }
         }
 
         return $tables;
@@ -51,111 +58,30 @@ abstract class SchemaGenerator
     /**
      * The columns of a table.
      *
-     * @param   SimpleXMLElement  $table  The table of the schema.
+     * @param   string  $table  The statement of the table.
      *
      * @return  string[]
      */
-    public static function columns(SimpleXMLElement $table): array
+    public static function columns(string $table): array
     {
-        $columns = [];
+        preg_match_all('/^\s*`(\w+)`\s/m', substr($table, (int) strpos($table, '(')), $columns);
 
-        foreach ($table->field as $field) {
-            $columns[] = (string) $field['name'];
-        }
-
-        return $columns;
+        return $columns[1];
     }
 
     /**
      * The columns of the primary key of a table.
      *
-     * @param   SimpleXMLElement  $table  The table of the schema.
+     * @param   string  $table  The statement of the table.
      *
      * @return  string[]
      */
-    public static function primaryKey(SimpleXMLElement $table): array
+    public static function primaryKey(string $table): array
     {
-        foreach ($table->key as $key) {
-            if (strtoupper((string) $key['name']) === 'PRIMARY') {
-                return array_map(static fn ($column) => (string) preg_replace('/\(.*$/', '', trim($column)), explode(',', (string) $key['columns']));
-            }
+        if (preg_match('/^\s*PRIMARY KEY\s*\(([^\n]*)\)/mi', $table, $match)) {
+            return array_map(static fn ($column) => trim((string) preg_replace('/\(\d+\)/', '', $column), ' `'), explode(',', $match[1]));
         }
 
-        $primary = [];
-
-        foreach ($table->field as $field) {
-            if ((string) $field['primary_key'] === 'yes') {
-                $primary[] = (string) $field['name'];
-            }
-        }
-
-        return $primary;
-    }
-
-    /**
-     * The statement which makes a table (with the prefix #__ of Joomla in front of the name).
-     *
-     * @param   SimpleXMLElement  $table  The table of the schema.
-     *
-     * @return  string
-     */
-    public static function createStatement(SimpleXMLElement $table): string
-    {
-        $lines = [];
-
-        foreach ($table->field as $field) {
-            $lines[] = '  ' . self::column($field);
-        }
-
-        $primary = self::primaryKey($table);
-
-        if ($primary) {
-            $lines[] = '  PRIMARY KEY (' . implode(', ', array_map(static fn ($column) => '`' . $column . '`', $primary)) . ')';
-        }
-
-        foreach ($table->key as $key) {
-            if (strtoupper((string) $key['name']) === 'PRIMARY') {
-                continue;
-            }
-
-            $columns = [];
-
-            foreach (explode(',', (string) $key['columns']) as $column) {
-                $columns[] = (string) preg_replace('/^(\w+)(\(\d+\))?$/', '`$1`$2', trim($column));
-            }
-
-            $lines[] = '  ' . ((string) $key['unique'] === '1' ? 'UNIQUE KEY' : 'KEY') . ' `' . $key['name'] . '` (' . implode(', ', $columns) . ')';
-        }
-
-        return 'CREATE TABLE IF NOT EXISTS `#__' . $table['name'] . "` (\n" . implode(",\n", $lines) . "\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci";
-    }
-
-    /**
-     * The definition of a column.
-     */
-    private static function column(SimpleXMLElement $field): string
-    {
-        $type = (string) $field['type'];
-        $sql  = '`' . $field['name'] . '` ' . $type . ((string) $field['null'] === '0' ? ' NOT NULL' : ' NULL');
-
-        $base = strtolower((string) preg_replace('/\(.*$/', '', $type));
-
-        if (isset($field['default']) && !\in_array($base, self::NO_DEFAULT, true)) {
-            $default = (string) $field['default'];
-
-            // A zero date is refused by MySQL in its strict modes. The date which Kunena uses for "no date" is 1000-01-01, but a
-            // timestamp starts in 1970 (in the time zone of the session: a year later is valid everywhere).
-            if (str_starts_with($default, '0000-00-00')) {
-                $default = $base === 'timestamp' ? '1971-01-01 00:00:00' : str_replace('0000-00-00', '1000-01-01', $default);
-            }
-
-            $sql .= is_numeric($default) || strtoupper($default) === 'CURRENT_TIMESTAMP' ? ' DEFAULT ' . $default : " DEFAULT '" . str_replace("'", "''", $default) . "'";
-        }
-
-        if ((string) $field['extra'] !== '') {
-            $sql .= ' ' . strtoupper((string) $field['extra']);
-        }
-
-        return $sql;
+        return preg_match('/^\s*`(\w+)`[^\n]*PRIMARY KEY/mi', $table, $match) ? [$match[1]] : [];
     }
 }

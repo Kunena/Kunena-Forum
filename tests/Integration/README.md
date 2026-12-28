@@ -5,8 +5,12 @@ MySQL, on the oldest MariaDB which Kunena takes and on the newest one with long-
 
 ## The database
 
-The tables are made from `src/admin/sql/install/schema/install.xml` (see `SchemaGenerator.php`), so the tests always have the
+The tables are made from `src/admin/sql/install/mysql/create_tables.utf8.sql` (see `SchemaGenerator.php`), so the tests always have the
 tables of the code they test. The prefix is `ktest_`. Before a test only the tables which an earlier test put rows in are emptied.
+
+The database is as strict as Joomla makes the one of a site (`DBTestHelper::SQL_MODE`): a value which is too long, out of range or NULL
+where none is allowed is an error. Only `insertRow()` is not: it takes a row with just the columns which the test needs. A test which
+changes a table (`ALTER TABLE`) puts it back: the tables are made once for all tests.
 
 Where the database comes from, first match wins:
 

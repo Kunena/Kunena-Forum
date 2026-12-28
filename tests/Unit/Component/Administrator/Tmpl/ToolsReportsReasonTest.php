@@ -30,7 +30,7 @@ class ToolsReportsReasonTest extends UnitTestCase
         $source = Files::read('src/admin/tmpl/tools/reports.php');
 
         $this->assertStringNotContainsString("' —')", $source);
-        $this->assertStringContainsString("implode(' — ', array_filter([\$item['reason'], \$item['text']], 'strlen'))", $source);
+        $this->assertStringContainsString("implode(' — ', array_filter([\$item['reason'], \$item['text']], strlen(...)))", $source);
 
         // The parts as the page joins them now.
         $this->assertSame('Spam — мусор', implode(' — ', array_filter(['Spam', 'мусор'], 'strlen')));

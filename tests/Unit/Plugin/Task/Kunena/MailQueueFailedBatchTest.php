@@ -30,6 +30,6 @@ class MailQueueFailedBatchTest extends UnitTestCase
         $this->assertStringContainsString('if (\count($mailsToSend) >= $batchSize && !empty($processedIds)) {', $source);
 
         // The failed rows are left out of the next batches of the run.
-        $this->assertStringContainsString("\$query->where(\$db->quoteName('id') . ' NOT IN (' . implode(',', array_map('intval', \$failedIds)) . ')');", $source);
+        $this->assertStringContainsString("\$query->where(\$db->quoteName('id') . ' NOT IN (' . implode(',', array_map(intval(...), \$failedIds)) . ')');", $source);
     }
 }

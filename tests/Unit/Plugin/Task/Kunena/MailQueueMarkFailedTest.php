@@ -27,7 +27,7 @@ class MailQueueMarkFailedTest extends UnitTestCase
         $source = str_replace("\r\n", "\n", Files::read('src/plugins/plg_task_kunena/src/Extension/Kunena.php'));
 
         $this->assertMatchesRegularExpression(
-            '/PLG_TASK_SENDNOTIFICATIONSKUNENA_ERROR_UPDATING[^\n]*\n(\s*\n|\s*\/\/[^\n]*\n)*\s*\$failedIds\s*= array_merge\(\$failedIds, array_map\(\'intval\', \$processedIds\)\);\s*\$processedIds\s*= \[\];/',
+            '/PLG_TASK_SENDNOTIFICATIONSKUNENA_ERROR_UPDATING[^\n]*\n(\s*\n|\s*\/\/[^\n]*\n)*\s*\$failedIds\s*= array_merge\(\$failedIds, array_map\(intval\(\.\.\.\), \$processedIds\)\);\s*\$processedIds\s*= \[\];/',
             $source
         );
     }

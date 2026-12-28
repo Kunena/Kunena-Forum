@@ -29,7 +29,7 @@ class CategoryModelFeedExcludedTest extends UnitTestCase
 
         $this->assertSame(1, preg_match("/if \(\\\$format == 'feed'\) \{.*?KunenaTopicHelper::getLatestTopics/s", $source, $feed));
         $this->assertStringContainsString('$this->config->rssExcludedCategories', $feed[0]);
-        $this->assertStringContainsString('$catid    = array_values(array_diff(array_map(\'intval\', $catid), $excluded));', $feed[0]);
+        $this->assertStringContainsString('$catid    = array_values(array_diff(array_map(intval(...), $catid), $excluded));', $feed[0]);
         $this->assertMatchesRegularExpression("/if \(!\\\$catid\) \{\n\s*\\\$this->total  = 0;\n\s*\\\$this->topics = \[\];/", $feed[0]);
     }
 }

@@ -172,7 +172,7 @@ class KunenaProfiler extends Profiler
     public static function instance($prefix = 'Kunena'): self
     {
         if (empty(self::$_instances[$prefix])) {
-            $c                         = __CLASS__;
+            $c                         = self::class;
             self::$_instances[$prefix] = new $c($prefix);
         }
 
@@ -695,7 +695,7 @@ JS;
         }
 
         if ($found === null) {
-            trigger_error(__CLASS__ . '::' . __FUNCTION__ . "('$name') is missing start()");
+            trigger_error(self::class . '::' . __FUNCTION__ . "('$name') is missing start()");
 
             return KunenaProfilerItem::getInstance($name);
         }

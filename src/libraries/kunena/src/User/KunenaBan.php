@@ -450,7 +450,7 @@ class KunenaBan
      */
     public static function getBannedUsers($start = 0, $limit = 50): array
     {
-        $c     = __CLASS__;
+        $c     = self::class;
         $db    = Factory::getContainer()->get('DatabaseDriver');
         $query = self::bannedUsersQuery();
         $query->setLimit($limit, $start);
@@ -519,7 +519,7 @@ class KunenaBan
      */
     public static function getInstance($identifier = null): ?self
     {
-        $c = __CLASS__;
+        $c = self::class;
 
         if (\intval($identifier) < 1) {
             return new $c();
@@ -547,7 +547,7 @@ class KunenaBan
      */
     public static function getInstanceByIP($identifier = null, $create = false): ?self
     {
-        $c = __CLASS__;
+        $c = self::class;
 
         if (empty($identifier)) {
             return new $c();
@@ -576,7 +576,7 @@ class KunenaBan
      */
     public static function getInstanceByUserid($identifier = null, $create = false): ?self
     {
-        $c = __CLASS__;
+        $c = self::class;
 
         if (\intval($identifier) < 1) {
             return new $c();
@@ -663,7 +663,7 @@ class KunenaBan
             return [];
         }
 
-        $c  = __CLASS__;
+        $c  = self::class;
         $db = Factory::getContainer()->get('DatabaseDriver');
 
         $query = $db->createQuery();
@@ -737,7 +737,7 @@ class KunenaBan
             return;
         }
 
-        $c = __CLASS__;
+        $c = self::class;
 
         foreach ($results as $ban) {
             if (!isset($ids[(int) $ban['userid']])) {

@@ -222,7 +222,7 @@ class KunenaView extends HtmlView
     public function displayAll()
     {
         if ($this->inLayout) {
-            throw new LogicException(\sprintf('HMVC template should not call %s::%s()', __CLASS__, __FUNCTION__));
+            throw new LogicException(\sprintf('HMVC template should not call %s::%s()', self::class, __FUNCTION__));
         }
 
         $this->displayLayout();
@@ -238,7 +238,7 @@ class KunenaView extends HtmlView
     public function displayError($messages = [], $code = 404): void
     {
         if ($this->inLayout) {
-            throw new LogicException(\sprintf('HMVC template should not call %s::%s()', __CLASS__, __FUNCTION__));
+            throw new LogicException(\sprintf('HMVC template should not call %s::%s()', self::class, __FUNCTION__));
         }
 
         $title = Text::_('COM_KUNENA_ACCESS_DENIED');
@@ -284,7 +284,7 @@ class KunenaView extends HtmlView
     public function displayLayout($layout = null, $tpl = null)
     {
         if ($this->inLayout) {
-            throw new LogicException(\sprintf('HMVC template should not call %s::%s()', __CLASS__, __FUNCTION__));
+            throw new LogicException(\sprintf('HMVC template should not call %s::%s()', self::class, __FUNCTION__));
         }
 
         if ($layout) {
@@ -379,7 +379,7 @@ class KunenaView extends HtmlView
     public function displayNoAccess($errors = []): void
     {
         if ($this->inLayout) {
-            throw new LogicException(\sprintf('HMVC template should not call %s::%s()', __CLASS__, __FUNCTION__));
+            throw new LogicException(\sprintf('HMVC template should not call %s::%s()', self::class, __FUNCTION__));
         }
 
         // Backward compatibility
@@ -594,7 +594,7 @@ class KunenaView extends HtmlView
      */
     public function loadTemplateFile(?string $tpl = null, ?array $hmvcParams = null): string
     {
-        KunenaProfiler::enabled() ? $this->profiler->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? $this->profiler->start('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
 
         $layout = $this->getLayout();
 
@@ -645,7 +645,7 @@ class KunenaView extends HtmlView
             return $output;
         }
 
-        KunenaProfiler::enabled() ? $this->profiler->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? $this->profiler->stop('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
 
         if ($this->app->scope == 'com_kunena') {
             throw new Exception(Text::sprintf('JLIB_APPLICATION_ERROR_LAYOUTFILE_NOT_FOUND', $this->getName() . '/' . $file), 500);
@@ -691,7 +691,7 @@ class KunenaView extends HtmlView
     public function render(string $layout, $tpl, array $hmvcParams = []): void
     {
         if ($this->inLayout) {
-            throw new LogicException(\sprintf('HMVC template should not call %s::%s()', __CLASS__, __FUNCTION__));
+            throw new LogicException(\sprintf('HMVC template should not call %s::%s()', self::class, __FUNCTION__));
         }
 
         if (isset($tpl) && $tpl == 'default') {
@@ -743,7 +743,7 @@ class KunenaView extends HtmlView
     public function setTitle(string $title): void
     {
         if ($this->inLayout) {
-            throw new LogicException(\sprintf('HMVC template should not call %s::%s()', __CLASS__, __FUNCTION__));
+            throw new LogicException(\sprintf('HMVC template should not call %s::%s()', self::class, __FUNCTION__));
         }
 
         if (!$this->state->get('embedded')) {

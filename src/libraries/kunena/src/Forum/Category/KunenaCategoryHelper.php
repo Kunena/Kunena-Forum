@@ -280,7 +280,7 @@ abstract class KunenaCategoryHelper
      */
     protected static function buildTree(array $instances): void
     {
-        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
         self::$_tree = [];
 
         foreach ($instances as $instance) {
@@ -291,7 +291,7 @@ abstract class KunenaCategoryHelper
             self::$_tree [$instance->parentid][$instance->id] = &self::$_tree [(int) $instance->id];
         }
 
-        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
     }
 
     /**
@@ -404,16 +404,16 @@ abstract class KunenaCategoryHelper
      */
     public static function get($identifier = null, $reload = false): KunenaCategory
     {
-        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
 
         if ($identifier instanceof KunenaCategory) {
-            KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+            KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
 
             return $identifier;
         }
 
         if (!is_numeric($identifier)) {
-            KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+            KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
             $category = new KunenaCategory();
             $category->load();
 
@@ -429,7 +429,7 @@ abstract class KunenaCategoryHelper
             self::$_instances [$id]->load();
         }
 
-        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
 
         return self::$_instances [$id];
     }
@@ -479,11 +479,11 @@ abstract class KunenaCategoryHelper
      */
     public static function getCategories($ids = false, $reverse = false, $authorise = 'read'): array
     {
-        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
 
         if ($ids === false) {
             if ($authorise == 'none') {
-                KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+                KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
 
                 return self::$_instances;
             }
@@ -519,7 +519,7 @@ abstract class KunenaCategoryHelper
             }
         }
 
-        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
 
         return $list;
     }
@@ -607,10 +607,10 @@ abstract class KunenaCategoryHelper
      */
     public static function getChildren($parents = 0, $levels = 0, $params = []): array
     {
-        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
 
         if (!\is_array($parents) && !isset(self::$_tree[$parents])) {
-            KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+            KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
 
             return [];
         }
@@ -637,7 +637,7 @@ abstract class KunenaCategoryHelper
         $authoriseCache = [];
         $list           = self::_getChildren($parents, $levels, $params, $optimize, $authoriseCache);
 
-        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
 
         return $list;
     }
@@ -728,7 +728,7 @@ abstract class KunenaCategoryHelper
      */
     public static function getLatestSubscriptions($user, $limitstart = 0, $limit = 0, $params = []): array
     {
-        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
         $db     = Factory::getContainer()->get('DatabaseDriver');
         $config = KunenaFactory::getConfig();
 
@@ -771,7 +771,7 @@ abstract class KunenaCategoryHelper
         }
 
         if (!$total) {
-            KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+            KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
 
             return [0, []];
         }
@@ -1097,13 +1097,13 @@ abstract class KunenaCategoryHelper
      */
     public static function getParents($id = 0, $levels = 100, $params = []): array
     {
-        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
 
         $unpublished = isset($params['unpublished']) ? (bool) $params['unpublished'] : 0;
         $action      = isset($params['action']) ? (string) $params['action'] : 'read';
 
         if (!isset(self::$_instances [$id]) || !self::$_instances [$id]->isAuthorised($action, null)) {
-            KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+            KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
 
             return [];
         }
@@ -1113,13 +1113,13 @@ abstract class KunenaCategoryHelper
 
         while ($parent && $levels--) {
             if (!isset(self::$_instances [$parent])) {
-                KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+                KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
 
                 return [];
             }
 
             if (!$unpublished && self::$_instances[$parent]->published != 1) {
-                KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+                KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
 
                 return [];
             }
@@ -1129,7 +1129,7 @@ abstract class KunenaCategoryHelper
             $parent = self::$_instances [$parent]->parentid;
         }
 
-        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
 
         return array_reverse($list, true);
     }
@@ -1174,7 +1174,7 @@ abstract class KunenaCategoryHelper
      */
     public static function initialize(): void
     {
-        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
 
         self::$_instances = self::loadCategories();
 
@@ -1183,7 +1183,7 @@ abstract class KunenaCategoryHelper
         }
 
         self::$allowed = KunenaAccess::getInstance()->getAllowedCategories();
-        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
     }
 
     /**
@@ -1195,7 +1195,7 @@ abstract class KunenaCategoryHelper
      */
     public static function loadCategories()
     {
-        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
 
         $db    = Factory::getContainer()->get('DatabaseDriver');
         $query = $db->createQuery();
@@ -1251,7 +1251,7 @@ abstract class KunenaCategoryHelper
             }
         }
 
-        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
 
         return $cat_instances;
     }

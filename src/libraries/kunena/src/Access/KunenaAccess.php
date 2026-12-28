@@ -118,7 +118,7 @@ class KunenaAccess
      */
     public function __construct()
     {
-        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
         // Every plugin of Kunena which gives an access type (the ranks of plg_kunena_acl, a community), not only the one of Joomla: the
         // site imports the group only on its pages, so on the console (the scheduled tasks), in the API, in the backend and before the
         // import of a page the categories of the ranks had no access, and nobody but the moderators could read them (the e-mails
@@ -147,7 +147,7 @@ class KunenaAccess
             $this->clearCache();
         }
 
-        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
     }
 
     /**
@@ -390,7 +390,7 @@ document.addEventListener('DOMContentLoaded', function () {
         // read back in the same request only, and each visitor, a guest or a bot without a session too, had it written to his session.
         $read = &$this->allowedCategories;
 
-        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
 
         if (!($user instanceof KunenaUser)) {
             $user = KunenaFactory::getUser($user);
@@ -448,7 +448,7 @@ document.addEventListener('DOMContentLoaded', function () {
             unset($read[$id][0]);
         }
 
-        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
 
         $allowed = $read[$user->userid];
 
@@ -591,13 +591,13 @@ document.addEventListener('DOMContentLoaded', function () {
      */
     public static function getInstance(): ?self
     {
-        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
 
         if (!self::$instance) {
             self::$instance = new self();
         }
 
-        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
 
         return self::$instance;
     }

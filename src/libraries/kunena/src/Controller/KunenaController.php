@@ -141,7 +141,7 @@ class KunenaController extends BaseController
     public function display($cachable = false, $urlparams = false)
     {
         KunenaProfiler::enabled() ? $this->profiler->mark('beforeDisplay') : null;
-        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
 
         // Get the document object.
         $document = Factory::getApplication()->getDocument();
@@ -239,7 +239,7 @@ class KunenaController extends BaseController
             }
         }
 
-        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
 
         return $this;
     }

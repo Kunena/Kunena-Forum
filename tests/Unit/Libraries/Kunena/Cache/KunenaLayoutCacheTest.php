@@ -16,6 +16,7 @@ use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Document\HtmlDocument;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Language;
+use Joomla\CMS\User\User;
 use Joomla\Input\Input;
 use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Cache\KunenaLayoutCache;
@@ -200,5 +201,24 @@ class KunenaLayoutCacheTest extends UnitTestCase
         // And a save of the configuration (the backend saves it through the component model, not KunenaConfig::save()).
         $this->assertStringContainsString('KunenaLayoutCache::clear(true);', Files::read('src/admin/src/Controller/ConfigController.php'));
         $this->assertStringContainsString('KunenaLayoutCache::clear(true);', Files::read('src/libraries/kunena/src/Config/KunenaConfig.php'));
+    }
+
+    /**
+     * The links of a part lead through the menu items of the access levels of the visitor: a member got the link of another member, through
+     * a menu item which he may not open.
+     */
+    public function testTheKeyHasTheAccessLevelsOfTheVisitor(): void
+    {
+        $key = function (array $levels): string {
+            $this->page();
+            $user = $this->createStub(User::class);
+            $user->method('getAuthorisedViewLevels')->willReturn($levels);
+            Factory::$application->method('getIdentity')->willReturn($user);
+
+            return KunenaLayoutCache::key('Widget/Statistics', ['user' => 'member']);
+        };
+
+        $this->assertSame($key([1, 2]), $key([2, 1, 1]));
+        $this->assertNotSame($key([1, 2]), $key([1, 2, 6]));
     }
 }

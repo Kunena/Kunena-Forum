@@ -111,6 +111,15 @@ test('multiquote: the choice stays on the other pages of the topic until the rep
 	assert.equal(blocked.find('.kmultiquote-bar').hidden, false);
 });
 
+test('multiquote: a page which the browser gives back has the choice of the other pages', () => {
+	const page = quotes({ stored: { 'kunena.multiquote.3': '[11]' } });
+
+	page.sessionStorage.setItem('kunena.multiquote.3', '[12]');
+	page.fire(page.window, 'pageshow', { persisted: true });
+	page.byId('q13').click();
+	assert.equal(page.find('.kmultiquote-reply').href, 'http://localhost/reply?id=3&quotes=12,13');
+});
+
 /* ---- topicnew.js ---- */
 
 test('topicnew: new replies are told in the page and in the title, once', async () => {

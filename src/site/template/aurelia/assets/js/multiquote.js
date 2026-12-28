@@ -120,5 +120,14 @@ document.addEventListener('DOMContentLoaded', () => {
 	// The reply form gets the quotes: the choice starts again.
 	reply.addEventListener('click', () => write([]));
 
+	// The browser gives the page back as it was left (the button "Back"): the choice was changed on the other pages of the topic since, and the
+	// next click wrote the old one over it.
+	window.addEventListener('pageshow', (event) => {
+		if (event.persisted) {
+			ids = read();
+			render(false);
+		}
+	});
+
 	render(false);
 });

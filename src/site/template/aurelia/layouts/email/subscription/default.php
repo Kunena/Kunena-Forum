@@ -213,10 +213,11 @@ if (!$config->plainEmail) :
                                                               src="<?php echo htmlspecialchars($headerBase . '/' . ltrim($config->emailHeader, '/'), ENT_QUOTES, 'UTF-8'); ?>"
                                                               alt="Please enable images to view this content"
                                                               title="Forum"
-                                                              width="<?php echo $config->emailHeaderSizeX; ?>"
-                                                              height="<?php echo $config->emailHeaderSizeY; ?>"
+                                                              width="<?php echo (int) $config->emailHeaderSizeX; ?>"
+                                                              height="<?php echo (int) $config->emailHeaderSizeY; ?>"
                                                               style="width: 100%;
-            max-width: <?php echo $config->emailHeaderSizeX; ?>px;
+            max-width: <?php echo (int) $config->emailHeaderSizeX; ?>px;
+            height: auto;
             color: #000000; font-size: 13px; margin: 0; padding: 0; outline: none; text-decoration: none; -ms-interpolation-mode: bicubic; border: none; display: block;"/></a>
                             </td>
                         </tr>

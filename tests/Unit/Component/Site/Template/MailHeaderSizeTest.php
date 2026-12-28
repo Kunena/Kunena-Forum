@@ -29,6 +29,8 @@ class MailHeaderSizeTest extends UnitTestCase
                 $image = substr($code, (int) strpos($code, 'ltrim($config->emailHeader,'), 900);
 
                 $this->assertMatchesRegularExpression('/ width="<\?php echo (\(int\) )?\$config->emailHeaderSizeX/', $image, $template . '/' . $layout);
+                // A height only for a mail program which does not know styles: the picture was stretched where the width of a phone is smaller.
+                $this->assertSame(str_contains($image, ' height="'), str_contains($image, 'height: auto;'), $template . '/' . $layout);
                 $this->assertMatchesRegularExpression('/max-width: <\?php echo (\(int\) )?\$config->emailHeaderSizeX/', $image, $template . '/' . $layout);
             }
         }

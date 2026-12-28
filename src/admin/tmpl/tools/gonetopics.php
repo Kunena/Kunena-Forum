@@ -15,7 +15,6 @@ defined('_JEXEC') or die();
 
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\Router\Route;
 use Kunena\Forum\Administrator\Helper\ConfigHelper;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\Version\KunenaVersion;
@@ -38,13 +37,6 @@ $items = $this->tool['items'];
         <div class="alert alert-info">
             <?php echo Text::_('COM_KUNENA_TOOLS_GONE_DISABLED') ?>
             <a href="<?php echo $this->escape(ConfigHelper::link()) ?>"><?php echo Text::_('COM_KUNENA_TOOLS_SECURITY_OPEN_KUNENA') ?> ›</a>
-        </div>
-    <?php endif ?>
-
-    <?php if (!$this->tool['plugin']) : ?>
-        <div class="alert alert-warning">
-            <?php echo Text::_('COM_KUNENA_TOOLS_GONE_NO_PLUGIN') ?>
-            <a href="<?php echo Route::_('index.php?option=com_plugins&view=plugins&filter[folder]=system&filter[search]=redirect') ?>"><?php echo Text::_('COM_KUNENA_TOOLS_GONE_OPEN_PLUGIN') ?> ›</a>
         </div>
     <?php endif ?>
 

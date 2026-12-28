@@ -166,56 +166,82 @@ abstract class KunenaTopicRedirect
      */
     public static function isGone(): bool
     {
-        static $gone = null;
+        return self::isEnabled() && (int) (self::entry()['header'] ?? 0) === 410;
+    }
 
-        if ($gone !== null) {
-            return $gone;
+    /**
+     * The page to which the administrator sends the address of this page (the tool "Deleted topic addresses").
+     *
+     * The redirect plugin of Joomla does not do it: it waits for an error, and Kunena shows its own error page.
+     *
+     * @return  string  The address, or an empty string when there is none.
+     *
+     * @since   Kunena 8.0
+     */
+    public static function getTarget(): string
+    {
+        $entry = self::entry();
+
+        return $entry && (int) $entry['header'] !== 410 ? (string) $entry['new_url'] : '';
+    }
+
+    /**
+     * The entry of the address of this page in the redirects of Joomla: gone (410), or sent to another page by the tool.
+     *
+     * @return  array|null
+     *
+     * @since   Kunena 8.0
+     */
+    private static function entry(): ?array
+    {
+        static $entries = [];
+
+        $uri = Uri::getInstance();
+
+        // The addresses the redirect plugin of Joomla looks for: with and without the query.
+        $urls = array_values(array_unique([
+            strtolower(rawurldecode($uri->toString(['scheme', 'host', 'port', 'path', 'query']))),
+            strtolower(rawurldecode($uri->toString(['scheme', 'host', 'port', 'path']))),
+        ]));
+
+        if (\array_key_exists($urls[0], $entries)) {
+            return $entries[$urls[0]];
         }
 
-        $gone = false;
-
-        if (!self::isEnabled()) {
-            return false;
-        }
+        $entries[$urls[0]] = null;
 
         try {
-            $uri = Uri::getInstance();
-
-            // The addresses the redirect plugin of Joomla looks for: with and without the query.
-            $urls = array_unique([
-                strtolower(rawurldecode($uri->toString(['scheme', 'host', 'port', 'path', 'query']))),
-                strtolower(rawurldecode($uri->toString(['scheme', 'host', 'port', 'path']))),
-            ]);
-
-            $db     = Factory::getContainer()->get(DatabaseInterface::class);
-            $header = 410;
-            $query  = $db->createQuery()
-                ->select($db->quoteName('id'))
+            $db      = Factory::getContainer()->get(DatabaseInterface::class);
+            $comment = self::COMMENT;
+            $query   = $db->createQuery()
+                ->select($db->quoteName(['id', 'new_url', 'header']))
                 ->from($db->quoteName('#__redirect_links'))
                 ->where('LOWER(' . $db->quoteName('old_url') . ') IN (' . implode(',', $db->quote($urls)) . ')')
-                ->where($db->quoteName('header') . ' = :header')
+                ->where('(' . $db->quoteName('header') . ' = 410 OR (' . $db->quoteName('comment') . ' = :comment AND '
+                    . $db->quoteName('header') . ' BETWEEN 300 AND 399 AND ' . $db->quoteName('new_url') . ' <> ' . $db->quote('') . '))')
                 ->where($db->quoteName('published') . ' = 1')
-                ->bind(':header', $header, ParameterType::INTEGER);
+                ->bind(':comment', $comment);
             $query->setLimit(1);
             $db->setQuery($query);
 
-            $id = (int) $db->loadResult();
+            $entry = $db->loadAssoc();
 
-            if ($id) {
+            // A target which is the address itself would go round for ever.
+            if ($entry && !\in_array(strtolower(rawurldecode((string) $entry['new_url'])), [...$urls, strtolower(rawurldecode($uri->toString(['path', 'query'])))], true)) {
                 $db->setQuery(
                     $db->createQuery()
                         ->update($db->quoteName('#__redirect_links'))
                         ->set($db->quoteName('hits') . ' = ' . $db->quoteName('hits') . ' + 1')
-                        ->where($db->quoteName('id') . ' = ' . $id)
+                        ->where($db->quoteName('id') . ' = ' . (int) $entry['id'])
                 )->execute();
 
-                $gone = true;
+                $entries[$urls[0]] = $entry;
             }
         } catch (Exception) {
-            $gone = false;
+            // Without the entry the page answers as it did.
         }
 
-        return $gone;
+        return $entries[$urls[0]];
     }
 
     /**

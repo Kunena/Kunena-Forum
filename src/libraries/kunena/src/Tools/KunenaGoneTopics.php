@@ -17,7 +17,6 @@ namespace Kunena\Forum\Libraries\Tools;
 
 use Joomla\CMS\Date\Date;
 use Joomla\CMS\Factory;
-use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\Database\ParameterType;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicRedirect;
 
@@ -63,9 +62,9 @@ class KunenaGoneTopics
     }
 
     /**
-     * The addresses of the deleted topics of this site, with whether Kunena makes them and the plugin Redirect is on.
+     * The addresses of the deleted topics of this site, with whether Kunena makes them.
      *
-     * @return  array{enabled: bool, plugin: bool, items: array}
+     * @return  array{enabled: bool, items: array}
      *
      * @since   Kunena 8.0
      */
@@ -82,7 +81,6 @@ class KunenaGoneTopics
 
         return [
             'enabled' => KunenaTopicRedirect::isEnabled(),
-            'plugin'  => PluginHelper::isEnabled('system', 'redirect'),
             'items'   => (array) $db->setQuery($query, 0, self::LIST_LIMIT)->loadAssocList(),
         ];
     }

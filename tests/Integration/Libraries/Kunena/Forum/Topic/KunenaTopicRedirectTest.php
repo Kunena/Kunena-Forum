@@ -13,14 +13,18 @@
 namespace Kunena\Tests\Integration\Libraries\Kunena\Forum\Topic;
 
 use Error;
+use Joomla\CMS\Application\CMSApplication;
+use Joomla\CMS\Factory;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Router\SiteRouter;
 use Joomla\CMS\Uri\Uri;
+use Kunena\Forum\Libraries\Controller\KunenaControllerDisplay;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicRedirect;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Tests\Integration\LibraryTestCase;
+use RuntimeException;
 
 /**
  * The address of a deleted topic is kept in com_redirect as gone (410), and taken away when the topic is restored.
@@ -149,5 +153,48 @@ class KunenaTopicRedirectTest extends LibraryTestCase
         }
 
         $this->assertSame(['12', '15'], $gone());
+    }
+
+    /**
+     * The tool "Deleted topic addresses" sends an address to another page: nothing did it, the visitor got the error page (without 410).
+     */
+    public function testAnAddressSentToAnotherPageGoesThere(): void
+    {
+        KunenaTopicRedirect::add('https://example.org/forum/20-sent');
+        KunenaTopicRedirect::add('https://example.org/forum/21-itself');
+        $this->getDBDriver()->setQuery("UPDATE #__redirect_links SET header = 301, new_url = IF(old_url LIKE '%20-sent', '/forum/new-page', old_url)")->execute();
+
+        $this->assertSame('301 /forum/new-page', $this->answer('https://example.org/forum/20-sent'));
+        $this->assertSame('404 Not Found', $this->answer('https://example.org/forum/21-itself'));
+        $this->assertSame('404 Not Found', $this->answer('https://example.org/forum/22-other'));
+    }
+
+    /**
+     * How a page of the forum which does not exist answers.
+     */
+    private function answer(string $address): string
+    {
+        $answer = '';
+        $app    = $this->createStub(CMSApplication::class);
+        $app->method('redirect')->willReturnCallback(static fn (string $url, int $status) => throw new RuntimeException($status . ' ' . $url));
+        $app->method('setHeader')->willReturnCallback(static function (string $name, string $value) use (&$answer, $app) {
+            $answer = $value;
+
+            return $app;
+        });
+        $this->replace(Factory::class, 'application', $app);
+        $this->replace(Uri::class, 'instances', ['SERVER' => new Uri($address)]);
+
+        try {
+            (new class () extends KunenaControllerDisplay {
+                public function __construct()
+                {
+                }
+            })->setResponseStatus(404);
+        } catch (RuntimeException $e) {
+            return $e->getMessage();
+        }
+
+        return $answer;
     }
 }

@@ -729,6 +729,11 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
      */
     public function setResponseStatus($code = 404): void
     {
+        // The address of a deleted topic which the administrator sends to another page.
+        if (\in_array((int) $code, [401, 403, 404], true) && ($target = KunenaTopicRedirect::getTarget()) !== '') {
+            Factory::getApplication()->redirect($target, 301);
+        }
+
         // A topic which was deleted is gone for the search engines (a redirect with the status 410 Gone), not just missing.
         if (\in_array((int) $code, [401, 403, 404], true) && KunenaTopicRedirect::isGone()) {
             $code = 410;

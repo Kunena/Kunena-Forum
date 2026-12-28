@@ -84,4 +84,44 @@ class BackendFieldNamesTest extends UnitTestCase
 
         $this->assertSame($names, array_unique($names));
     }
+
+    /**
+     * The form of a user and the page "Move messages": their lists were announced without a name. The ids are the ones of the lists.
+     */
+    public function testTheListsOfAUserHaveAName(): void
+    {
+        $form = Files::read('src/admin/tmpl/user/edit.php');
+
+        foreach (['moderator', 'kforums', 'newOrder', 'newRank', 'k<?php echo $field->name; ?>'] as $id) {
+            $this->assertStringContainsString('<label for="' . $id . '"><?php echo', $form);
+        }
+
+        // The other settings have the id k + name.
+        preg_match_all("/->name\s+= '(\w+)';.*?'(\w+)'\n\s+\);/s", Files::read('src/admin/src/View/User/HtmlView.php'), $lists, PREG_SET_ORDER);
+        $this->assertCount(5, $lists);
+
+        foreach ($lists as [, $name, $id]) {
+            $this->assertSame('k' . $name, $id);
+        }
+
+        $this->assertStringContainsString('<label for="catid"><?php echo', Files::read('src/admin/tmpl/user/move.php'));
+    }
+
+    /**
+     * The star of a template: a link without a name, and nothing said which template is the default.
+     */
+    public function testTheStarsOfTheTemplatesAreNamed(): void
+    {
+        $list = Files::read('src/admin/tmpl/templates/default.php');
+
+        $this->assertMatchesRegularExpression('/data-kunena-item-task="template\.publish" aria-label="/', $list);
+        $this->assertMatchesRegularExpression('/\$img_yes; \?>\s+<span class="visually-hidden">/', $list);
+    }
+
+    public function testTheColumnsOfTheTrashHaveHeaders(): void
+    {
+        foreach (['messages', 'topics'] as $list) {
+            $this->assertDoesNotMatchRegularExpression("/<td[^>]*>\s*<\?php echo HTMLHelper::_\('searchtools\.sort'/", Files::read("src/admin/tmpl/trashs/$list.php"));
+        }
+    }
 }

@@ -47,12 +47,12 @@ $listDirn  = $this->escape($this->state->get('list.direction'));
                             <td class="w-1 text-center">
                                 <?php echo HTMLHelper::_('grid.checkall'); ?>
                             </td>
-                            <td class="w-1">
+                            <th scope="col" class="w-1">
                                 <?php echo HTMLHelper::_('searchtools.sort', 'COM_KUNENA_TRASH_ID', 'id', $listDirn, $listOrder); ?>
-                            </td>
-                            <td class="w-40">
+                            </th>
+                            <th scope="col" class="w-40">
                                 <?php echo HTMLHelper::_('searchtools.sort', 'COM_KUNENA_TRASH_TITLE', 'title', $listDirn, $listOrder); ?>
-                            </td>
+                            </th>
                             <th scope="col" class="w-20">
                                 <?php echo HTMLHelper::_('searchtools.sort', 'COM_KUNENA_TRASH_CATEGORY', 'category', $listDirn, $listOrder); ?>
                             </th>

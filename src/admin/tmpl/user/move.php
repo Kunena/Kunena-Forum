@@ -43,7 +43,7 @@ use Kunena\Forum\Libraries\Version\KunenaVersion;
                         <tbody>
                         <tr>
                             <td>
-                                <?php echo Text::_('COM_KUNENA_CATEGORY_TARGET'); ?>
+                                <label for="catid"><?php echo Text::_('COM_KUNENA_CATEGORY_TARGET'); ?></label>
                             </td>
                             <td>
                                 <?php

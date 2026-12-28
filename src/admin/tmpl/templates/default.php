@@ -92,8 +92,9 @@ $userId    = $user->id;
                                     // controller does not have, and the click gave an error page). ?>
                                     <?php if ($row->published) : ?>
                                         <?php echo $img_yes; ?>
+                                        <span class="visually-hidden"><?php echo Text::_('COM_KUNENA_A_TEMPLATE_MANAGER_DEFAULT'); ?></span>
                                     <?php else : ?>
-                                        <a href="#" data-kunena-item="cb<?php echo $i; ?>" data-kunena-item-task="template.publish">
+                                        <a href="#" data-kunena-item="cb<?php echo $i; ?>" data-kunena-item-task="template.publish" aria-label="<?php echo $this->escape(Text::_('COM_KUNENA_A_TEMPLATE_MANAGER_DEFAULT') . ': ' . $row->name); ?>">
                                             <?php echo $img_no; ?>
                                         </a>
                                     <?php endif; ?>

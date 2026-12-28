@@ -285,8 +285,8 @@ $template = KunenaTemplate::getInstance();
                                                 <legend class="fs-6 fw-semibold"><?php echo Text::_('COM_KUNENA_MODCHANGE'); ?></legend>
                                                 <table class="table table-striped">
                                                     <tr>
-                                                        <td class="w-25"><?php echo Text::_('COM_KUNENA_ISMOD'); ?></td>
-                                                        <td><?php echo Text::_('COM_KUNENA_MODCATS'); ?></td>
+                                                        <td class="w-25"><label for="moderator"><?php echo Text::_('COM_KUNENA_ISMOD'); ?></label></td>
+                                                        <td><label for="kforums"><?php echo Text::_('COM_KUNENA_MODCATS'); ?></label></td>
                                                     </tr>
                                                     <tr>
                                                         <td><?php echo $this->selectMod; ?></td>
@@ -423,13 +423,13 @@ $template = KunenaTemplate::getInstance();
                                             <fieldset>
                                                 <table class="table table-striped">
                                                     <tr>
-                                                        <td class="w-25"><?php echo Text::_('COM_KUNENA_PREFOR'); ?></td>
+                                                        <td class="w-25"><label for="newOrder"><?php echo Text::_('COM_KUNENA_PREFOR'); ?></label></td>
                                                         <td><?php echo $this->selectOrder; ?></td>
                                                     </tr>
                                                     <?php foreach ($this->settings as $field) : ?>
                                                         <tr>
                                                             <td class="w-25">
-                                                                <?php echo $field->label; ?>
+                                                                <label for="k<?php echo $field->name; ?>"><?php echo $field->label; ?></label>
                                                             </td>
                                                             <td>
                                                                 <?php echo $field->field; ?>
@@ -437,7 +437,7 @@ $template = KunenaTemplate::getInstance();
                                                         </tr>
                                                     <?php endforeach ?>
                                                     <tr>
-                                                        <td><?php echo Text::_('COM_KUNENA_RANKS'); ?></td>
+                                                        <td><label for="newRank"><?php echo Text::_('COM_KUNENA_RANKS'); ?></label></td>
                                                         <td><?php echo $this->selectRank; ?></td>
                                                     </tr>
                                                 </table>

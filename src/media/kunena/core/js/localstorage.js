@@ -56,7 +56,8 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!targetId) return;
 
         const collapseElement = document.querySelector(targetId);
-        if (!collapseElement || ignoredCollapseIds.has(collapseElement.id)) {
+        // Nor the filters of a list: the server opens them for a filtered address, which was shown with its filters hidden.
+        if (!collapseElement || ignoredCollapseIds.has(collapseElement.id) || collapseElement.id.startsWith("ktopicsfilter-panel")) {
             return;
         }
 

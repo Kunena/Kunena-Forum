@@ -153,6 +153,13 @@ test('localstorage: a closed poll does not close the polls of the other topics',
 	assert.deepEqual(page.localStorage.values(), {});
 });
 
+test('localstorage: the filters of a list are open for a filtered address, whatever was done with them before', () => {
+	const page = openPage('<div id="kunena"><button data-bs-toggle="collapse" data-bs-target="#ktopicsfilter-panel"></button><div id="ktopicsfilter-panel" class="collapse show"></div></div>',
+		{ stored: { 'kunena-collapse-state-#ktopicsfilter-panel': 'hide' } }).run(js('localstorage')).loaded();
+
+	assert.equal(page.byId('ktopicsfilter-panel').classList.contains('show'), true);
+});
+
 test('localstorage: the menu of the site template is not a part of the forum', () => {
 	const page = openPage('<button data-bs-toggle="collapse" data-bs-target="#navbar1"></button><div id="navbar1" class="collapse"></div><div id="kunena"></div>').run(js('localstorage')).loaded();
 

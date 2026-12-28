@@ -17,6 +17,7 @@ namespace Kunena\Forum\Administrator\View\Topic;
 
 use Exception;
 use Joomla\CMS\Factory;
+use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Router\Route;
@@ -136,6 +137,9 @@ class HtmlView extends BaseHtmlView
         $document = $this->getDocument();
         $wa       = $document->getWebAssetManager();
         $base     = Uri::root() . 'media/kunena/core/js/ckeditor5/';
+
+        // The dialogs of the editor (emoticons, map, video) are modals of Bootstrap, which the administration does not load by itself: the buttons did nothing.
+        HTMLHelper::_('bootstrap.modal');
 
         // The texts of the buttons and dialogs are in the language files of the site.
         foreach (['com_kunena', 'com_kunena.templates'] as $file) {

@@ -28,4 +28,11 @@ class TopicEditorButtonsTest extends UnitTestCase
             Files::read('src/admin/src/View/Topic/HtmlView.php')
         );
     }
+    /**
+     * The dialogs of the editor need the modals of Bootstrap: the buttons Emoticons, Map and Video did nothing, the script was not on the page.
+     */
+    public function testTheModalsOfTheDialogsAreLoaded(): void
+    {
+        $this->assertStringContainsString("HTMLHelper::_('bootstrap.modal');", Files::read('src/admin/src/View/Topic/HtmlView.php'));
+    }
 }

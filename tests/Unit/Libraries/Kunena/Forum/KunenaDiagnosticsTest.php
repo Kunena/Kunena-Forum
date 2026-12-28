@@ -133,7 +133,7 @@ class KunenaDiagnosticsTest extends UnitTestCase
 
         $this->assertSame([], array_values(array_diff(KunenaDiagnostics::getList(), $grouped)), 'A check without a group.');
         $this->assertSame([], array_values(array_diff($grouped, KunenaDiagnostics::getList())), 'A group names a check which is not in the list.');
-        $this->assertSame(\count($grouped), \count(array_unique($grouped)), 'A check is in two groups.');
+        $this->assertCount(\count($grouped), array_unique($grouped), 'A check is in two groups.');
     }
 
     public static function titleKeys(): array

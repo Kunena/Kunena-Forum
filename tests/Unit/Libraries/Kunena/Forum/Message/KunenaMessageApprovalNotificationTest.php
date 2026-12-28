@@ -100,7 +100,7 @@ class KunenaMessageApprovalNotificationTest extends UnitTestCase
         $queued = json_decode(json_encode($list));
 
         $this->assertCount(2, $queued);
-        $this->assertTrue(empty($queued[0]->approvedAuthor));
+        $this->assertObjectNotHasProperty('approvedAuthor', $queued[0]);
         $this->assertFlaggedAuthor($queued[1]);
     }
 

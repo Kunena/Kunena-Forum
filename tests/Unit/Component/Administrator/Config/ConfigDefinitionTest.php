@@ -69,7 +69,7 @@ class ConfigDefinitionTest extends UnitTestCase
     {
         $field = self::field($name);
 
-        $this->assertNotNull($field, "The option $name is not in config.xml.");
+        $this->assertInstanceOf(SimpleXMLElement::class, $field, "The option $name is not in config.xml.");
         $this->assertSame($type, (string) $field['type']);
         $this->assertSame($default, (string) $field['default']);
     }

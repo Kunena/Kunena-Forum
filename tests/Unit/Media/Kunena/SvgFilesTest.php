@@ -72,7 +72,7 @@ class SvgFilesTest extends UnitTestCase
         foreach ($files as $file) {
             $document = self::load($file);
 
-            $this->assertNotNull($document, $file . ' is XML');
+            $this->assertInstanceOf(DOMDocument::class, $document, $file . ' is XML');
             $this->assertSame('svg', $document->documentElement->localName, $file);
             $this->assertSame(self::SVG, $document->documentElement->namespaceURI, $file);
             $this->assertTrue($document->documentElement->hasAttribute('viewBox'), $file . ' has a viewBox (it can be sized)');

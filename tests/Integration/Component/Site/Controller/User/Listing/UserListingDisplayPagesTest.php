@@ -81,7 +81,7 @@ class UserListingDisplayPagesTest extends LibraryTestCase
         $this->assertSame(7, $listed[0]);
         sort($listed);
         $this->assertSame(range(1, self::MEMBERS), $listed);
-        $this->assertSame(self::MEMBERS, \count(KunenaUserHelper::loadUsers($listed)));
+        $this->assertCount(self::MEMBERS, KunenaUserHelper::loadUsers($listed));
     }
 
     /**

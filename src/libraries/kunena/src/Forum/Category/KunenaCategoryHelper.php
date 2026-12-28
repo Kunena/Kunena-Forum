@@ -180,9 +180,9 @@ abstract class KunenaCategoryHelper
                     case 'name':
                     case 'p.title':
                         if ($params['direction'] > 0) {
-                            uksort($cats, [__CLASS__, 'compareByNameAsc']);
+                            uksort($cats, self::compareByNameAsc(...));
                         } else {
-                            uksort($cats, [__CLASS__, 'compareByNameDesc']);
+                            uksort($cats, self::compareByNameDesc(...));
                         }
                         break;
                     case 'p.published':

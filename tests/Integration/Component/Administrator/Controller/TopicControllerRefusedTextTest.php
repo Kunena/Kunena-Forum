@@ -49,20 +49,26 @@ class TopicControllerRefusedTextTest extends ControllerTestCase
     public function testTheTypedTextOfARefusedMessageIsKept(): void
     {
         $changed = KunenaTopicEditor::hash('Topic', 'The text before the edit of another');
-        $this->runTask('save', 4545, ['id' => 90, 'topic' => [], 'messages' => [
+        $this->runTask('save', 4545, ['id' => 90, 'topic' => [], 'reason' => 'Typo', 'messages' => [
             900 => ['subject' => '', 'message' => 'A long new text', 'opened' => KunenaTopicEditor::hash('Topic', 'Text 900')],
             901 => ['subject' => 'Topic', 'message' => 'My edit', 'opened' => $changed],
         ]], 'post', 'administrator');
 
         $this->assertStringContainsString('view=topic&layout=edit&id=90', (string) $this->redirect, 'The form does not close.');
         $this->assertSame(
-            ['topic' => 90, 'messages' => [
+            ['topic' => 90, 'reason' => 'Typo', 'messages' => [
                 900 => ['subject' => '', 'message' => 'A long new text', 'opened' => KunenaTopicEditor::hash('Topic', 'Text 900')],
                 901 => ['subject' => 'Topic', 'message' => 'My edit', 'opened' => $changed],
             ]],
             $this->userState[TopicController::REFUSED]
         );
         $this->assertSame([['message' => 'Text 900'], ['message' => 'Text 901']], $this->fetchAll('SELECT message FROM #__kunena_messages_text ORDER BY mesid'));
+
+        // The next save refuses the message of another again: the user is told which one it is and what to do, not only that it failed.
+        $shown = array_column($this->messages, 0);
+        $this->assertContains('COM_KUNENA_TOPIC_EDIT_CHANGED_MEANWHILE', $shown);
+        $this->assertNotContains('COM_KUNENA_TOPIC_EDIT_N_FAILED', $shown);
+        $this->assertStringContainsString('value="<?php echo $this->escape($this->reason) ?>"', Files::read('src/admin/tmpl/topic/edit.php'));
 
         // The form: the typed text, and the rest of the row.
         $this->assertSame(

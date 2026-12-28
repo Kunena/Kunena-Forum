@@ -84,6 +84,13 @@ class HtmlView extends BaseHtmlView
     public bool $canAdmin = false;
 
     /**
+     * The reason of the edit, as it was typed for a save which refused a message.
+     *
+     * @since   Kunena 8.0
+     */
+    public string $reason = '';
+
+    /**
      * @param   string|null  $tpl  The template.
      *
      * @return  void
@@ -114,6 +121,7 @@ class HtmlView extends BaseHtmlView
 
         if ((int) ($refused['topic'] ?? 0) === (int) $this->data['topic']['id']) {
             $this->data['messages'] = KunenaTopicEditor::withRefused($this->data['messages'], (array) $refused['messages']);
+            $this->reason           = (string) ($refused['reason'] ?? '');
         }
 
         // No other page of the administration while the form is open (the menu on the left).

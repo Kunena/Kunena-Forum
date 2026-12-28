@@ -92,7 +92,7 @@ $walk(0, 0);
                 </div>
                 <div class="kd-form__field">
                     <label for="kd-topic-reason"><?php echo Text::_('COM_KUNENA_TOPIC_EDIT_REASON') ?></label>
-                    <input type="text" class="form-control" id="kd-topic-reason" name="reason" maxlength="200"<?php echo $readonly ?>
+                    <input type="text" class="form-control" id="kd-topic-reason" name="reason" maxlength="200" value="<?php echo $this->escape($this->reason) ?>"<?php echo $readonly ?>
                            placeholder="<?php echo $this->escape(Text::_('COM_KUNENA_TOPIC_EDIT_REASON_HINT')) ?>">
                 </div>
             </div>

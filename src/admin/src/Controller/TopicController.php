@@ -111,10 +111,16 @@ class TopicController extends BaseController
         $fields = (array) $this->input->post->get('topic', [], 'array');
         // The text of a message is BBCode: kept as it is typed (it is escaped when it is shown, as on the site).
         $posted = (array) $this->input->post->get('messages', [], 'raw');
-        $result = KunenaTopicEditor::saveOnSite($id, $fields, $posted, (string) $this->input->post->get('reason', '', 'raw'));
+        $reason = (string) $this->input->post->get('reason', '', 'raw');
+        $result = KunenaTopicEditor::saveOnSite($id, $fields, $posted, $reason);
 
         // The form opens again with what was typed: it came from the database, and a long text was gone.
-        $this->app->setUserState(self::REFUSED, $result['refused'] ? ['topic' => $id, 'messages' => $result['refused']] : null);
+        $this->app->setUserState(self::REFUSED, $result['refused'] ? ['topic' => $id, 'reason' => $reason, 'messages' => $result['refused']] : null);
+
+        // Each save refuses them again, so it says what to do.
+        if ($result['changed']) {
+            $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_TOPIC_EDIT_CHANGED_MEANWHILE', implode(', ', $result['changed'])), 'warning');
+        }
 
         if (!$result['topic'] && !$result['saved']) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_TOPIC_EDIT_ERROR'), 'error');

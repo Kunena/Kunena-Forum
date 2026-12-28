@@ -219,14 +219,14 @@ class KunenaTopicEditor
      * @param   array   $posted   The messages of the form: id => ['subject' => ..., 'message' => ..., 'opened' => ...].
      * @param   string  $reason   The reason of the edit, shown under the edited messages.
      *
-     * @return  array{saved: int, empty: int, failed: int, moved: bool|null, topic: bool, refused: array<int, array{subject: string, message: string, opened: string}>}
-     *          moved: null when it stays; refused: the messages which were not saved, as they were typed.
+     * @return  array{saved: int, empty: int, failed: int, changed: int[], moved: bool|null, topic: bool, refused: array<int, array{subject: string, message: string, opened: string}>}
+     *          changed: the messages which somebody else changed meanwhile; moved: null when it stays; refused: the messages which were not saved, as they were typed.
      *
      * @since   Kunena 8.0
      */
     public static function saveOnSite(int $id, array $fields, array $posted, string $reason): array
     {
-        $result = ['saved' => 0, 'empty' => 0, 'failed' => 0, 'moved' => null, 'topic' => false, 'refused' => []];
+        $result = ['saved' => 0, 'empty' => 0, 'failed' => 0, 'changed' => [], 'moved' => null, 'topic' => false, 'refused' => []];
         $topic  = KunenaTopicHelper::get($id);
 
         if (!$topic->exists() || (int) $topic->moved_id) {
@@ -243,12 +243,15 @@ class KunenaTopicEditor
             }
         }
 
-        $found            = self::changes($saved, $posted);
-        $result['empty']  = \count($found['empty']);
-        $result['failed'] = \count($found['unknown']);
-        $me               = KunenaUserHelper::getMyself();
-        $reason           = mb_substr(trim($reason), 0, 200);
-        $refused          = array_merge($found['empty'], array_intersect($found['unknown'], array_keys($saved)));
+        $found           = self::changes($saved, $posted);
+        $result['empty'] = \count($found['empty']);
+
+        // Of this topic, so changed by somebody else since the form was opened: the others were deleted or moved.
+        $result['changed'] = array_values(array_intersect($found['unknown'], array_keys($saved)));
+        $result['failed']  = \count($found['unknown']) - \count($result['changed']);
+        $me                = KunenaUserHelper::getMyself();
+        $reason            = mb_substr(trim($reason), 0, 200);
+        $refused           = array_merge($found['empty'], $result['changed']);
 
         foreach ($found['changes'] as $mesid => $change) {
             $message = $saved[$mesid]['object'];

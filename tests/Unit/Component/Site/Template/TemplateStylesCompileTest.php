@@ -70,6 +70,8 @@ class TemplateStylesCompileTest extends UnitTestCase
             $this->assertMatchesRegularExpression('/\[data-bs-theme="?dark"?\]\{[^}]*--agora-link-hover: ?var\(--agora-text\)/', $css);
             $this->assertMatchesRegularExpression('/ a:hover,[^{]*a:focus-visible\{color:var\(--agora-link-hover\)/', $css);
             $this->assertMatchesRegularExpression('/\.topictitle:hover\{color:var\(--agora-link-hover\)/', $css);
+            // The bar of the multi-quote is above the tab bar of small screens.
+            $this->assertMatchesRegularExpression('/@media ?\(max-width: ?991\.98px\)\{[^@]*\.kmultiquote-bar\{bottom:calc\(5\.5rem \+ env/', $css);
             $this->assertMatchesRegularExpression('/blockquote\[style\] ?> ?div\[style\]\{background:(transparent|rgba\(0,0,0,0\)) ?!important/', $css);
         }
     }

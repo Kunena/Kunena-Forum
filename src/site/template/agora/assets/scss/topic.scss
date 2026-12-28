@@ -748,6 +748,11 @@ form[id^="kpoll"] {
   border-color: var(--agora-border);
   border-radius: var(--agora-radius);
   box-shadow: var(--agora-shadow-raised);
+
+  /* Above the tab bar of small screens, which is fixed at the bottom: the bar was under it, with its link to the reply. */
+  @media (max-width: 991.98px) {
+    bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
 }
 
 /* The edit history: the removed and the added words on a tint of the colours of Agora (light and dark). */

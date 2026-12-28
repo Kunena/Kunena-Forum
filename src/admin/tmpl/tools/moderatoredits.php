@@ -99,7 +99,7 @@ $name   = fn (int $id) => $this->escape($report['names'][$id] ?? '#' . $id);
                                     <span class="kd-pill kd-pill--warn"><?php echo Text::_('COM_KUNENA_TOOLS_EDITS_NOREASON') ?></span>
                                 <?php endif ?>
                             </th>
-                            <td><?php echo (int) $edit['userid'] ? $name((int) $edit['userid']) : $this->escape((string) $edit['name']) ?></td>
+                            <td><?php // An account which is deleted has its name in the post. ?><?php echo $this->escape((string) (($report['names'][(int) $edit['userid']] ?? '') ?: $edit['name'] ?: '#' . (int) $edit['userid'])) ?></td>
                             <td><?php echo $name((int) $edit['modified_by']) ?></td>
                         </tr>
                     <?php endforeach ?>

@@ -36,4 +36,22 @@ class ToolsReportsReasonTest extends UnitTestCase
         $this->assertSame('Spam — мусор', implode(' — ', array_filter(['Spam', 'мусор'], 'strlen')));
         $this->assertSame('“мусор', implode(' — ', array_filter(['', '“мусор'], 'strlen')));
     }
+
+    /**
+     * The list of the edits by moderators names the author of a post whose account is deleted: it showed "#57", and the name is in the post.
+     * (The layout needs a whole site: its expression is run alone.)
+     */
+    public function testTheAuthorWithoutAnAccountHasTheNameOfThePost(): void
+    {
+        preg_match('/<td>.*?\$this->escape\((\(string\) \(\(.*\$edit\[\'name\'\].*)\) \?><\/td>/', Files::read('src/admin/tmpl/tools/moderatoredits.php'), $code);
+        $this->assertNotEmpty($code, 'The name of the post comes after the one of the account.');
+
+        // phpcs:ignore Squiz.PHP.Eval.Discouraged
+        $name = eval('return static fn (array $report, array $edit): string => ' . $code[1] . ';');
+
+        $this->assertSame('ann', $name(['names' => [57 => 'ann']], ['userid' => 57, 'name' => 'Old']));
+        $this->assertSame('Old', $name(['names' => []], ['userid' => 57, 'name' => 'Old']));
+        $this->assertSame('#57', $name(['names' => []], ['userid' => 57, 'name' => '']));
+        $this->assertSame('Guest', $name(['names' => []], ['userid' => 0, 'name' => 'Guest']));
+    }
 }

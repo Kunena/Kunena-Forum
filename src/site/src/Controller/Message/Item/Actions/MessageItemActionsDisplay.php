@@ -140,10 +140,10 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
         $this->messageButtons = new Registry();
         $this->message_closed = null;
 
-        $ktemplate     = KunenaFactory::getTemplate();
-        $fullactions   = $ktemplate->params->get('fullactions');
+        $ktemplate   = KunenaFactory::getTemplate();
+        $fullactions = $ktemplate->params->get('fullactions');
 
-        $button = $fullactions ? true : false;
+        $button = (bool) $fullactions;
 
         $this->quickReply = null;
 

@@ -202,10 +202,11 @@ trait ToolsPostsTrait
         if ($reString != null) {
             $db = Factory::getContainer()->get('DatabaseDriver');
 
-            $starts = $db->quote($reString . '%');
+            $starts = $db->quote($db->escape(str_replace('\\', '\\\\', $reString), true) . '%', false);
             // Not a subject which is only the text: it was left empty, and the forum refuses to save a message without a subject, so
             // nobody could approve it or move it to the trash any more.
-            $purged = "TRIM(TRIM(LEADING {$db->quote($reString)} FROM subject))";
+            // By its length: LIKE finds "Re:" for "RE:" too, and TRIM(LEADING ...) alone left it, so the tool said that nothing was found.
+            $purged = "TRIM(TRIM(LEADING {$db->quote($reString)} FROM SUBSTRING(subject, " . (mb_strlen($reString) + 1) . ')))';
             $query  = $db->createQuery()
                 ->update($db->quoteName('#__kunena_messages'))
                 ->set("subject={$purged}")

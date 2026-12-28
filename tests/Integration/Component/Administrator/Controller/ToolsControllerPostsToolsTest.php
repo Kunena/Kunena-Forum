@@ -350,4 +350,23 @@ class ToolsControllerPostsToolsTest extends IntegrationTestCase implements DBTes
         $new = $states->get('com_kunena.admin.recount');
         $this->assertSame([false, false, false, true, 0], [$new->topics, $new->usertopics, $new->categories, $new->users, $new->step]);
     }
+
+    /**
+     * "RE:", as the page and the manual write it: "Re: Hello" was found and left as it is, and the tool said that there is none. A percent
+     * sign is one, not any text.
+     */
+    public function testPurgeRestatementsFindsThePrefixInAnySpelling(): void
+    {
+        $this->insertRow('#__kunena_topics', ['id' => 1, 'category_id' => 2, 'subject' => 'Re: Hello']);
+        $this->insertRows('#__kunena_messages', [
+            ['id' => 1, 'thread' => 1, 'catid' => 2, 'subject' => 'Re: Hello'],
+            ['id' => 2, 'thread' => 1, 'catid' => 2, 'subject' => 'RE: Hello'],
+            ['id' => 3, 'thread' => 1, 'catid' => 2, 'subject' => 'Results'],
+        ]);
+
+        $this->assertSame([['COM_KUNENA_MENU_RE_PURGED', 'success']], $this->runTool('purgeReStatements', ['reString' => 'RE:']));
+        $this->runTool('purgeReStatements', ['reString' => 'R%s']);
+        $this->assertSame(['Hello', 'Hello', 'Results'], array_column($this->fetchAll('SELECT subject FROM #__kunena_messages ORDER BY id'), 'subject'));
+        $this->assertSame('Hello', $this->fetchAll('SELECT subject FROM #__kunena_topics WHERE id = 1')[0]['subject']);
+    }
 }

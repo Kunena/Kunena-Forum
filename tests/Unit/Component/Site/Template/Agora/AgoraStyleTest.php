@@ -218,4 +218,17 @@ class AgoraStyleTest extends UnitTestCase
         $this->assertMatchesRegularExpression('/\.kunena-topic-blink \.agora-card \{\s*animation: agora-card-blink /', $cards);
         $this->assertStringContainsString('@keyframes agora-card-blink {', $cards);
     }
+
+    /**
+     * The popup notifications lay over the tab bar of phones and tablets for ten seconds: a tap on a tab opened the topic of the notice.
+     */
+    public function testThePopupsAreAboveTheTabBar(): void
+    {
+        $code = Files::read('src/site/template/agora/assets/scss/navigation.scss');
+
+        foreach (['body #kunena-notify', 'body:not(:has(#kunena-notify)) .kinbox-toasts'] as $selector) {
+            // At the level of the page: the popups are no part of the forum.
+            $this->assertMatchesRegularExpression('/\n@media \(max-width: 991\.98px\) \{(?:(?!\n\}).)*\n  ' . preg_quote($selector, '/') . ' \{\s*(?:bottom|inset-block-end): calc\(5\.5rem/s', $code);
+        }
+    }
 }

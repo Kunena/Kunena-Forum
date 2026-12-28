@@ -826,3 +826,14 @@
     display: none;
   }
 }
+
+/* The popup notifications and the cards of the inbox plugin are at the bottom of the page (outside of the forum): they lay over the tab bar of small screens. */
+@media (max-width: 991.98px) {
+  body #kunena-notify {
+    bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+
+  body:not(:has(#kunena-notify)) .kinbox-toasts {
+    inset-block-end: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+}

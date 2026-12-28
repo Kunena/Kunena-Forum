@@ -36,11 +36,18 @@
 		};
 
 		if (goResults) {
-			goResults.addEventListener('click', () => showResults(!visible(results)));
+			goResults.addEventListener('click', () => {
+				showResults(!visible(results));
+				// The pressed button is gone: the keyboard goes on from the one in its place.
+				hideResults?.focus();
+			});
 		}
 
 		if (hideResults) {
-			hideResults.addEventListener('click', () => showResults(!visible(results)));
+			hideResults.addEventListener('click', () => {
+				showResults(!visible(results));
+				goResults?.focus();
+			});
 		}
 
 		/* Under a poll: all the users who voted, or fewer of them. */

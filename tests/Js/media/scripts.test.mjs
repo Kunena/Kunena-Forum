@@ -113,8 +113,10 @@ test('poll: the results open and close, with one of the two buttons', () => {
 
 	page.byId('kpoll_go_results').click();
 	assert.deepEqual(state(), [true, false, true]);
+	assert.equal(page.document.activeElement, page.byId('kpoll_hide_results'), 'the focus goes to the button in its place');
 	page.byId('kpoll_hide_results').click();
 	assert.deepEqual(state(), [false, true, false]);
+	assert.equal(page.document.activeElement, page.byId('kpoll_go_results'));
 });
 
 test('poll: all the voters take the place of the first ones', () => {

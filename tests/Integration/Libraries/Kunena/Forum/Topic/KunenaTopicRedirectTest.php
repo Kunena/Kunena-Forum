@@ -18,6 +18,7 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Router\SiteRouter;
 use Joomla\CMS\Uri\Uri;
+use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Controller\KunenaControllerDisplay;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
@@ -196,5 +197,16 @@ class KunenaTopicRedirectTest extends LibraryTestCase
         }
 
         return $answer;
+    }
+
+    /**
+     * The option off: no new addresses, those in the list of the tool ("410 Gone") answered 404.
+     */
+    public function testTheAddressesOfTheListStayGoneWithoutTheOption(): void
+    {
+        KunenaTopicRedirect::add('https://example.org/forum/30-gone');
+        KunenaConfig::getInstance()->redirectDeletedTopics = 0;
+
+        $this->assertSame('410 Gone', $this->answer('https://example.org/forum/30-gone'));
     }
 }

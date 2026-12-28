@@ -166,7 +166,8 @@ abstract class KunenaTopicRedirect
      */
     public static function isGone(): bool
     {
-        return self::isEnabled() && (int) (self::entry()['header'] ?? 0) === 410;
+        // Also when the option is off: it is for the topics which are deleted from now on, the addresses in the list stay gone.
+        return (int) (self::entry()['header'] ?? 0) === 410;
     }
 
     /**
@@ -216,6 +217,8 @@ abstract class KunenaTopicRedirect
             $query   = $db->createQuery()
                 ->select($db->quoteName(['id', 'new_url', 'header']))
                 ->from($db->quoteName('#__redirect_links'))
+                // The first condition is for the index of the column: this is asked for every page which is not found.
+                ->where($db->quoteName('old_url') . ' IN (' . implode(',', $db->quote($urls)) . ')')
                 ->where('LOWER(' . $db->quoteName('old_url') . ') IN (' . implode(',', $db->quote($urls)) . ')')
                 ->where('(' . $db->quoteName('header') . ' = 410 OR (' . $db->quoteName('comment') . ' = :comment AND '
                     . $db->quoteName('header') . ' BETWEEN 300 AND 399 AND ' . $db->quoteName('new_url') . ' <> ' . $db->quote('') . '))')

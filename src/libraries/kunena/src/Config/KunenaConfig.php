@@ -552,7 +552,7 @@ class KunenaConfig
      */
     public function getConfigReport(): array
     {
-        return $this->buildConfig();
+        return self::buildConfig();
     }
 
     /**

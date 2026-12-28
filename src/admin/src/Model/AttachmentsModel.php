@@ -260,10 +260,18 @@ class AttachmentsModel extends ListModel
         $direction = strtoupper((string) $this->state->get('list.direction'));
         $direction = \in_array($direction, ['ASC', 'DESC'], true) ? $direction : 'ASC';
 
+        // The name which the list shows (KunenaAttachment::getFilename()): a protected file and the one of an anonymous message have a random name on the
+        // disk, and were in the order of that name.
+        if ($this->state->get('list.ordering') === 'filename') {
+            $query->order(
+                'CASE WHEN ' . $db->quoteName('a.protected') . ' > 0 OR (' . $db->quoteName('a.filename_real') . " <> '' AND " . $db->quoteName('a.filename') . " REGEXP '^[0-9a-f]{32}$')"
+                . ' THEN ' . $db->quoteName('a.filename_real') . ' ELSE ' . $db->quoteName('a.filename') . ' END ' . $direction
+            );
+        }
+
         // The column of the ordering, else the id. The clause is given through escape(), as in the components of Joomla: a text of
         // SQL with the direction in it ('a.size ' . $direction) is "ORDER BY a.size ?" to PhpStorm, an error.
         $columns = [
-            'filename' => 'a.filename',
             'filetype' => 'a.filetype',
             'size'     => 'a.size',
             'username' => KunenaFactory::getConfig()->username ? 'COALESCE(u.username, m.name)' : 'COALESCE(u.name, m.name)',

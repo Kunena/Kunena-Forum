@@ -20,7 +20,6 @@ use Exception;
 use Joomla\CMS\Captcha\Captcha;
 use Joomla\CMS\Date\Date;
 use Joomla\CMS\Factory;
-use Joomla\CMS\Filter\OutputFilter;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\CMS\Session\Session;
@@ -567,14 +566,8 @@ class TopicController extends KunenaController
 
         // Make sure that message has visible content (text, images or objects) to be shown.
         $html = KunenaParser::parseBBCode($message->message);
-        $text = $html;
 
-        if (!preg_match('!(<img |<object |<iframe )!', $text)) {
-            $text = trim(OutputFilter::cleanText($text));
-        }
-
-        // Not !$text: "0" is an answer.
-        if ($text === '') {
+        if (!self::isVisible($html)) {
             if (trim($private) !== '') {
                 // Allow empty message if private message part has been filled up by setting a timestamp to avoid the identical message error.
                 $date             = new Date();
@@ -1059,25 +1052,21 @@ class TopicController extends KunenaController
 
         // If user removed all the text and message doesn't contain images or objects, delete the message instead.
         $html = KunenaParser::parseBBCode($message->message);
-        $text = $html;
 
-        if (!preg_match('!(<img |<object |<iframe )!', $text)) {
-            $text = trim(OutputFilter::cleanText($text));
-        }
+        $visible = self::isVisible($html);
 
         // Emptying the text deletes the message: only for a user who may delete it (userDeleteMessage, or a moderator). Only the
         // setting "when there are no replies" refused here, so with "never" or "all except the first message" a user deleted his
         // message, or the first message of his topic, by emptying its text.
-        // Not !$text: the edit which left the text "0" deleted the message.
         // A private file is something too: the private part stays without its text.
         $hasPrivate = trim((string) $fields['private']) !== '' || $this->postedPrivateFiles();
 
-        if ($text === '' && !$hasPrivate && !$message->isAuthorised('delete')) {
+        if (!$visible && !$hasPrivate && !$message->isAuthorised('delete')) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_LIB_TABLE_MESSAGES_ERROR_NO_MESSAGE'), 'error');
             $this->setRedirectBack();
 
             return;
-        } elseif ($text === '') {
+        } elseif (!$visible) {
             if ($hasPrivate) {
                 // Allow empty message if private message part has been filled up.
                 $message->message = trim((string) $message->message) !== '' ? $message->message : "[PRIVATE={$message->userid}]";

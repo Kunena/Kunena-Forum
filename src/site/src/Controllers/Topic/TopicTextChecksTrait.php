@@ -343,4 +343,26 @@ trait TopicTextChecksTrait
 
         return true;
     }
+
+    /**
+     * Does a message show something: a text, an image or an object. Joomla's OutputFilter::cleanText() also takes out {...}, "&" and
+     * quotes, so a post with only {"id": 5} was refused as empty, and an edit to such a text deleted the post.
+     *
+     * @param   string  $html  The message as HTML.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    protected static function isVisible(string $html): bool
+    {
+        if (preg_match('!(<img |<object |<iframe )!', $html)) {
+            return true;
+        }
+
+        $text = strip_tags((string) preg_replace('#<(script|style)\b[^>]*>.*?</\1>#is', '', $html));
+
+        // With the no-break spaces and the characters without a width: they show nothing.
+        return preg_replace('/[\s\x{A0}\x{200B}-\x{200D}\x{FEFF}]+/u', '', html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8')) !== '';
+    }
 }

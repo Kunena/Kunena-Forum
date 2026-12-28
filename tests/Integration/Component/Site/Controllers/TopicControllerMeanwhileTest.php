@@ -20,6 +20,7 @@ use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Site\Controllers\TopicController;
 use Kunena\Tests\Integration\Component\ControllerTestCase;
+use ReflectionMethod;
 
 /**
  * What others do while a reply is being sent (its uploads, the spam check): another reply was not counted, and the lock or the move of a
@@ -226,5 +227,30 @@ class TopicControllerMeanwhileTest extends ControllerTestCase
         $this->replyWhile('UPDATE #__kunena_topics SET hold = 2 WHERE id = 1', 'UPDATE #__kunena_messages SET hold = 2 WHERE id = 1');
 
         $this->assertSame(2, (int) $this->column('#__kunena_topics', 'hold')[1]);
+    }
+
+    /**
+     * A text of braces, a quote or an ampersand is a text: the edit to it deleted the post.
+     */
+    public function testAnEditToATextInBracesKeepsThePost(): void
+    {
+        $this->sql('UPDATE #__kunena_users SET moderator = 1 WHERE userid = ' . self::AUTHOR);
+
+        foreach (['{"id": 5}', "{hello}\n{again}", '&', '"', '0'] as $text) {
+            $this->runTask('edit', self::AUTHOR, ['catid' => self::CATEGORY, 'id' => 1, 'mesid' => 1, 'subject' => 'Topic', 'message' => $text], 'post', 'site');
+
+            $this->assertEquals(
+                ['hold' => 0, 'message' => $text],
+                $this->fetchAll('SELECT m.hold, t.message FROM #__kunena_messages AS m INNER JOIN #__kunena_messages_text AS t ON t.mesid = m.id WHERE m.id = 1')[0],
+                json_encode($this->messages)
+            );
+        }
+    }
+
+    public function testWhatShowsNothingIsNoText(): void
+    {
+        foreach (['', '&nbsp;', '<b> </b>', "\u{A0}<br />", "<script>alert(1)</script>"] as $html) {
+            $this->assertFalse((new ReflectionMethod(TopicController::class, 'isVisible'))->invoke(null, $html), $html);
+        }
     }
 }

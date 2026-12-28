@@ -284,7 +284,10 @@ if ($this->config->enableForumJump && !$this->embedded && $this->topics) {
             <tbody class="topic-list">
             <?php if (empty($this->topics) && empty($this->subcategories)) : ?>
                 <tr>
-                    <td colspan="4" class="text-center fw-bold"><?php echo Text::_('COM_KUNENA_VIEW_NO_TOPICS') ?></td>
+                    <td colspan="4" class="text-center fw-bold">
+                        <?php echo Text::_('COM_KUNENA_VIEW_NO_TOPICS') ?>
+                        <?php echo $this->subLayout('Topic/List')->setLayout('languages'); ?>
+                    </td>
                 </tr>
             <?php else : ?>
                 <?php $counter = 2; ?>

@@ -18,6 +18,7 @@ namespace Kunena\Forum\Libraries\Language;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\LanguageHelper;
 use Joomla\CMS\Language\Multilanguage;
+use Joomla\CMS\Uri\Uri;
 
 /**
  * Multilanguage support: the language of categories and topics follows the content languages of Joomla.
@@ -96,6 +97,30 @@ abstract class KunenaMultilanguage
         static $enabled = null;
 
         return $enabled ??= Factory::getApplication()->isClient('site') && Multilanguage::isEnabled();
+    }
+
+    /**
+     * The address of a list of topics with the topics of all languages, from its first page. The other filters of the list stay.
+     *
+     * @param   string  $address  The address of the list.
+     *
+     * @return  string  Empty when the list has the topics of all languages already.
+     *
+     * @since   Kunena 8.0
+     */
+    public static function getAllLanguagesUrl(string $address): string
+    {
+        $uri = new Uri($address);
+
+        if ($uri->getVar('flang') === 'all') {
+            return '';
+        }
+
+        $uri->setVar('flang', 'all');
+        $uri->delVar('start');
+        $uri->delVar('limitstart');
+
+        return $uri->toString();
     }
 
     /**

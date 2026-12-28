@@ -69,6 +69,7 @@ class KunenaAccessAclGroupRankTest extends UnitTestCase
         $this->assertTrue($this->hasVip(self::VIP, 0), 'The rank given to him is VIP.');
         $this->assertFalse($this->hasVip(0, 0), 'No rank.');
         $this->assertFalse($this->hasVip(3, self::VIP), 'The rank given to him goes before the rank of his group, as it is shown.');
+        $this->assertTrue($this->hasVip(99, self::VIP), 'The rank given to him was deleted: he has the rank of his group, as it is shown.');
     }
 
     /**
@@ -86,7 +87,7 @@ class KunenaAccessAclGroupRankTest extends UnitTestCase
         (new ReflectionProperty(KunenaRankGroups::class, 'userRanks'))->setValue(null, [5000 => $groupRank]);
 
         $acl = (new ReflectionClass(KunenaAccessAcl::class))->newInstanceWithoutConstructor();
-        (new ReflectionProperty(KunenaAccessAcl::class, 'ranks'))->setValue(null, []);
+        (new ReflectionProperty(KunenaAccessAcl::class, 'ranks'))->setValue(null, [3 => (object) ['rankId' => 3, 'rankMin' => 0, 'rankSpecial' => 1], self::VIP => (object) ['rankId' => self::VIP, 'rankMin' => 0, 'rankSpecial' => 1]]);
 
         return self::invoke($acl, 'hasRank', 5000, 1, [self::VIP]);
     }

@@ -145,7 +145,8 @@ class KunenaAccessAcl extends KunenaAccessAbstract
 
         // A special rank which was given to the user, or else the rank of his Joomla user group (KunenaUser::getRank() shows that one):
         // a member of the group "VIP" whose rank is VIP was refused the categories of the special rank VIP.
-        $given = (int) $user->rank ?: KunenaRankGroups::getRankIdForUser($userid);
+        // (A rank which was deleted is none, as there: it went before the rank of his group.)
+        $given = isset($this->getRanks()[(int) $user->rank]) ? (int) $user->rank : KunenaRankGroups::getRankIdForUser($userid);
 
         if ($given && \in_array($given, array_map('intval', $special), true)) {
             return true;

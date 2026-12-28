@@ -20,7 +20,7 @@ use Kunena\Forum\Libraries\Route\KunenaRoute;
 
 ?>
     <div class="btn-group ">
-        <button class="btn btn-light dropdown-toggle" id="klogin-desktop" type="button" data-bs-toggle="dropdown" data-bs-auto-close="true" aria-expanded="false">
+        <button class="btn btn-light dropdown-toggle" id="klogin-desktop" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
             <?php echo KunenaIcons::user(); ?>
             <span class="login-text"><?php echo Text::_('JLOGIN'); ?></span>
         </button>

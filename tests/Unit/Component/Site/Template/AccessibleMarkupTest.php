@@ -108,4 +108,16 @@ class AccessibleMarkupTest extends UnitTestCase
             $this->assertStringContainsString('<h5 class="offcanvas-title" id="offcanvasKunenaLabel">', $code, $template);
         }
     }
+
+    /**
+     * A click on "Remember me", on an icon or between the fields closed the login menu: Bootstrap keeps a menu open for a click on a field only.
+     */
+    public function testAClickInTheLoginMenuKeepsItOpen(): void
+    {
+        foreach (['desktop', 'mobile'] as $layout) {
+            $code = (string) file_get_contents(\dirname(__DIR__, 5) . "/src/site/template/aurelia/layouts/widget/login/login/$layout.php");
+
+            $this->assertStringContainsString('data-bs-auto-close="outside"', $code, $layout);
+        }
+    }
 }

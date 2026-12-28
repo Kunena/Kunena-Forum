@@ -2007,6 +2007,25 @@ HTML;
     }
 
     /**
+     * The image of an icon in its set. Not getTopicIconPath(): without the option "Topic icons" that leaves out the folder of the set, and the
+     * list of the icons is kept for weeks, also after the option is on again.
+     *
+     * @param   string  $filename  The image, in the folder of the set.
+     *
+     * @return  string
+     *
+     * @since   Kunena 8.0
+     *
+     * @throws  Exception
+     */
+    protected function getTopicIconOfSetPath(string $filename): string
+    {
+        $folder = $this->getPathStatCached('images/topic_icons')['exists'] ? 'images/topic_icons' : 'media/kunena/topic_icons' . $this->categoryIconset;
+
+        return $this->getFile($filename, false, $this->pathTypes['topicIcons'], $folder);
+    }
+
+    /**
      * @param   bool  $all      all
      * @param   int   $checked  checked
      *
@@ -2023,7 +2042,7 @@ HTML;
             $xmlfile = JPATH_ROOT . '/media/kunena/topic_icons' . $categoryIconset . '/topicicons.xml';
 
             if (is_file($xmlfile)) {
-                $cacheId = $this->getTemplateCacheId('topicicons', $xmlfile);
+                $cacheId = $this->getTemplateCacheId('topicicons.paths', $xmlfile);
                 $cached  = $this->getPersistentTemplateCache()->get($cacheId);
 
                 if (
@@ -2058,7 +2077,7 @@ HTML;
                                 $icon->filename              = (string) $attributes->src;
                                 $icon->width                 = (int) $attributes->width ? (int) $attributes->width : $width;
                                 $icon->height                = (int) $attributes->height ? (int) $attributes->height : $height;
-                                $icon->relpath               = $this->getTopicIconPath("{$icon->filename}", false);
+                                $icon->relpath               = $this->getTopicIconOfSetPath($icon->filename);
                                 $this->topicIcons[$icon->id] = $icon;
                             }
                         }
@@ -2077,7 +2096,7 @@ HTML;
                 $icon->filename      = 'default.png';
                 $icon->width         = 48;
                 $icon->height        = 48;
-                $icon->relpath       = $this->getTopicIconPath("user/{$icon->filename}", false);
+                $icon->relpath       = $this->getTopicIconOfSetPath("user/{$icon->filename}");
                 $this->topicIcons[0] = $icon;
             }
 

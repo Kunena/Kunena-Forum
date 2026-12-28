@@ -66,4 +66,48 @@ class KunenaTemplateDeletedIconSetTest extends UnitTestCase
 
         $this->assertMatchesRegularExpression('#src="https://forum\.test/media/kunena/topic_icons/default/[^"]+"#', $template->getTopicIcon($topic));
     }
+
+    /**
+     * The list of the icons, which the moderators get also without the option "Topic icons": its images had no folder of the set, and the
+     * list is kept, so the forms had broken images after the option was on again.
+     */
+    public function testTheListHasTheImagesOfTheSetWithoutTheOption(): void
+    {
+        \defined('KPATH_SITE') || \define('KPATH_SITE', \dirname(__DIR__, 5) . '/src/site');
+        $cache = new class () {
+            public array $kept = [];
+
+            public function get(string $id): mixed
+            {
+                return $this->kept[$id] ?? false;
+            }
+
+            public function store(mixed $data, string $id): void
+            {
+                $this->kept[$id] = $data;
+            }
+        };
+        $property = new ReflectionProperty(KunenaTemplate::class, 'persistentTemplateCache');
+        $saved    = $property->getValue();
+        $property->setValue(null, $cache);
+
+        try {
+            foreach ([0, 1] as $option) {
+                $template = self::bare(KunenaTemplate::class, [
+                    'params'          => new Registry(['topicicontype' => 'image']),
+                    'config'          => self::bare(KunenaConfig::class, ['config' => ['topicIcons' => $option]]),
+                    'categoryIconset' => '/default',
+                    'pathTypes'       => ['topicIcons' => 'images/topicicons'],
+                ]);
+
+                foreach ($template->getTopicIcons(true) as $icon) {
+                    $this->assertStringStartsWith('media/kunena/topic_icons/default/', $icon->relpath);
+                }
+            }
+        } finally {
+            $property->setValue(null, $saved);
+        }
+
+        $this->assertCount(1, $cache->kept);
+    }
 }

@@ -25,7 +25,9 @@ use Joomla\Database\QueryInterface;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
+use Kunena\Forum\Libraries\Forum\Message\Thankyou\KunenaMessageThankyouHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
+use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
 /**
  * Trash Model for Kunena
@@ -284,7 +286,8 @@ class TrashsModel extends ListModel
 
             // One which cannot be deleted does not stop the others, and what was deleted is counted below.
             try {
-                if (!$topic->delete()) {
+                // The posts and the thanks of the users are counted once, below: for each topic it read all users of the forum.
+                if (!$topic->delete(false)) {
                     throw new Exception(Text::_('JERROR_AN_ERROR_HAS_OCCURRED'));
                 }
             } catch (Exception $e) {
@@ -296,6 +299,8 @@ class TrashsModel extends ListModel
         if ($topicIds) {
             KunenaTopicHelper::recount($topicIds);
             KunenaCategoryHelper::recountBatch(array_values($categories));
+            KunenaUserHelper::recount();
+            KunenaMessageThankyouHelper::recount();
         }
 
         return $success;

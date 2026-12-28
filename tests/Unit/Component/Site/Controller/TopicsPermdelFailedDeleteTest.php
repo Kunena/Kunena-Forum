@@ -27,7 +27,7 @@ class TopicsPermdelFailedDeleteTest extends UnitTestCase
         $source = str_replace("\r\n", "\n", Files::read('src/site/src/Controllers/TopicsController.php'));
 
         $this->assertSame(1, preg_match('/public function permdel\(\).*?\n    \}\n/s', $source, $method));
-        $this->assertMatchesRegularExpression("/if \\(!\\\$topic->delete\\(\\)\\) \\{\n.*?\n\n\s*continue;\n\s*\\}\n\n\s*\\\$done\\[\\] = \\\$topic;/s", $method[0]);
+        $this->assertMatchesRegularExpression("/if \\(!\\\$topic->delete\\(false\\)\\) \\{\n.*?\n\n\s*continue;\n\s*\\}\n\n\s*\\\$done\\[\\] = \\\$topic;/s", $method[0]);
 
         $filter = strpos($method[0], "\\in_array((int) \$message['thread'], \$deleted, true)");
         $files  = strpos($method[0], '$finder = new KunenaAttachmentFinder();');

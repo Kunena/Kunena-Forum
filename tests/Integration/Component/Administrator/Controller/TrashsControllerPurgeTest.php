@@ -105,6 +105,9 @@ class TrashsControllerPurgeTest extends ControllerTestCase
 
     public function testTheTopicsAfterARefusedOneAreDeleted(): void
     {
+        // A wrong number of posts: the author is counted again after the last topic.
+        Factory::getContainer()->get('DatabaseDriver')->setQuery('UPDATE #__kunena_users SET posts = 9 WHERE userid = ' . self::AUTHOR)->execute();
+
         foreach ([1, 2, 3] as $id) {
             $this->topic($id, 2, $id);
             $this->message($id, $id, 2);
@@ -116,6 +119,7 @@ class TrashsControllerPurgeTest extends ControllerTestCase
 
         $this->assertSame([2], array_keys($this->column('#__kunena_topics', 'hold')));
         $this->assertOnlyMessage('Refused', 'error');
+        $this->assertSame(0, (int) $this->fetchAll('SELECT posts FROM #__kunena_users WHERE userid = ' . self::AUTHOR)[0]['posts']);
     }
 
     public function testAPurgeWithoutARefusalSaysThatItIsDone(): void

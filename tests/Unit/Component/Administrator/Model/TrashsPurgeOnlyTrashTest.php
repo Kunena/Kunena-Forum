@@ -29,11 +29,25 @@ class TrashsPurgeOnlyTrashTest extends UnitTestCase
             $this->assertSame(1, preg_match('/public function ' . $method . '\(.*?\n    \}\n/s', $source, $m), $method);
 
             $check  = strpos($m[0], "if ((int) {$item}->hold < KunenaForum::DELETED) {");
-            $delete = strpos($m[0], "{$item}->delete()");
+            $delete = strpos($m[0], "{$item}->delete(");
 
             $this->assertNotFalse($check, $method);
             $this->assertNotFalse($delete, $method);
             $this->assertLessThan($delete, $check, $method);
+        }
+    }
+
+    /**
+     * Each deleted topic counted the posts and the thanks of all users of the forum again: once after the last one is enough.
+     */
+    public function testTheUsersAreCountedOnceForAllTopics(): void
+    {
+        foreach (['src/admin/src/Model/TrashsModel.php', 'src/site/src/Controllers/TopicsController.php'] as $file) {
+            $source = Files::read($file);
+
+            $this->assertStringNotContainsString('$topic->delete()', $source, $file);
+            $this->assertGreaterThan(strpos($source, '$topic->delete(false)'), strpos($source, 'KunenaUserHelper::recount();'), $file);
+            $this->assertGreaterThan(strpos($source, '$topic->delete(false)'), strpos($source, 'KunenaMessageThankyouHelper::recount();'), $file);
         }
     }
 }

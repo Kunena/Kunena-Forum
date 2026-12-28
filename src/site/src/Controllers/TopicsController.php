@@ -28,8 +28,10 @@ use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
+use Kunena\Forum\Libraries\Forum\Message\Thankyou\KunenaMessageThankyouHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Log\KunenaLog;
+use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
 /**
  * Kunena Topics Controller
@@ -102,7 +104,8 @@ class TopicsController extends KunenaController
 
                     // A delete which fails (a database error) keeps the topic: it was counted as deleted, and the files of its posts
                     // were deleted below.
-                    if (!$topic->delete()) {
+                    // The posts and the thanks of the users are counted once, below: for each topic it read all users of the forum.
+                    if (!$topic->delete(false)) {
                         $this->app->enqueueMessage(Text::_('JERROR_AN_ERROR_HAS_OCCURRED'), 'error');
 
                         continue;
@@ -115,6 +118,11 @@ class TopicsController extends KunenaController
                 } catch (Exception $e) {
                     $this->app->enqueueMessage($e->getMessage(), 'error');
                 }
+            }
+
+            if ($done) {
+                KunenaUserHelper::recount();
+                KunenaMessageThankyouHelper::recount();
             }
 
             // The files of the posts of the topics which were deleted.

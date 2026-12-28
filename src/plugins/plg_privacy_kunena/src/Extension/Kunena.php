@@ -170,11 +170,12 @@ class Kunena extends PrivacyPlugin implements SubscriberInterface, DatabaseAware
         $domains[] = $reports;
 
         try {
-            $domains[] = $this->createKunenaTableDomain('inbox_received', '#__kunena_inbox', 'user_id', $user->id);
+            $domains[] = $this->createKunenaTableDomain('inbox_received', '#__kunena_inbox', 'user_id', $user->id, null, ['deleted_sender']);
             // Only the private messages which he sent. A notification (a subscription, a follow, a thank you, a report) has the
             // user who caused it as its sender: his export had the notifications of the subscribers of his topics, of his followers
-            // and of the moderators, with their ids and when they read them.
-            $domains[] = $this->createKunenaTableDomain('inbox_sent', '#__kunena_inbox', 'sender_id', $user->id, static fn (array $item): bool => ($item['type'] ?? '') === 'message');
+            // and of the moderators, with their ids and when they read them. Nor when the recipient read or deleted a message: the inbox does
+            // not tell him.
+            $domains[] = $this->createKunenaTableDomain('inbox_sent', '#__kunena_inbox', 'sender_id', $user->id, static fn (array $item): bool => ($item['type'] ?? '') === 'message', ['read_time', 'deleted_recipient']);
             // The files which he sent (not the name under which the server keeps a file), and the users whom he blocked.
             $domains[] = $this->createKunenaTableDomain('inbox_attachments', '#__kunena_inbox_attachments', 'user_id', $user->id, null, ['stored']);
             $domains[] = $this->createKunenaTableDomain('inbox_blocks', '#__kunena_inbox_blocks', 'user_id', $user->id);

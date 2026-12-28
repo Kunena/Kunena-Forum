@@ -155,6 +155,8 @@ class ExportDataOfOthersTest extends IntegrationTestCase implements DBTestInterf
         $sent = $this->export()['items']['kunena_user_inbox_sent'] ?? [];
 
         $this->assertSame(['message'], array_column($sent, 'type'));
+        // Nor what 7 did with the message.
+        $this->assertSame([[], []], [array_column($sent, 'read_time'), array_column($sent, 'deleted_recipient')]);
     }
 
     /**

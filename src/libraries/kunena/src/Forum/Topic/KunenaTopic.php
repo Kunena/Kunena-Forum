@@ -2039,7 +2039,9 @@ class KunenaTopic extends KunenaDatabaseObject
             $ids = implode(',', $mesids);
         }
 
-        $subject = (string) $subject;
+        // As long as the tables take it: they cut the subject of the new topic, but the one of all its messages below was refused by the database,
+        // which left an empty topic in the target category (with the tags and the ratings of this one).
+        $subject = mb_strcut((string) $subject, 0, 255, 'UTF-8');
 
         // First we need to check if there will be messages left in the old topic
         if ($ids) {

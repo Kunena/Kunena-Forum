@@ -26,7 +26,7 @@ if ($data->pages && count($data->pages) <= 1) {
     <?php echo $template->paginationItem($data->start); ?>
     <?php echo $template->paginationItem($data->previous); ?>
 
-    <?php foreach ($data->pages as $k => $page) {
+    <?php foreach ($data->pages as $page) {
         echo $template->paginationItem($page);
     } ?>
 

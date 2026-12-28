@@ -73,7 +73,7 @@ if ($saveOrder) {
                            endif; ?>>
                         <?php
                         $i = 0;
-                        foreach ($this->items as $id => $row) :
+                        foreach ($this->items as $row) :
                             ?>
                             <tr data-draggable-group="0" data-item-id="<?php echo (int) $row->id; ?>">
                                 <td class="text-center">

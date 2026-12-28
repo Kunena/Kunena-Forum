@@ -606,7 +606,7 @@ form[id^="kpoll"] {
   margin-bottom: var(--agora-gap);
 }
 
-/* The time of a message of the history in the header bar of its card, at the right (it floated beside the card and made it
+/* The time of a message of the history in the header bar of its card, at its end (at the left in a right-to-left language; it floated beside the card and made it
    narrower). */
 .col-md-10:has(> .khistory) {
   position: relative;
@@ -614,7 +614,7 @@ form[id^="kpoll"] {
   > small.float-end {
     position: absolute;
     top: calc(0.5rem + 1px);
-    right: 1rem;
+    inset-inline-end: 1rem;
     z-index: 1;
     float: none;
     margin: 0 !important;

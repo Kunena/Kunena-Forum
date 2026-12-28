@@ -61,6 +61,10 @@ class TemplateStylesCompileTest extends UnitTestCase
         // The quote with the link to its message has a light background in its layout (for the mails): Agora has a dark scheme.
         if ($template === 'agora') {
             $this->assertMatchesRegularExpression('/blockquote\[style\]\{background:var\(--agora-surface-2\) ?!important/', $css);
+            // In a right-to-left language the time in the history of the topic does not lie on the subject, and the folded bar of the tabs not under the
+            // button "Back to top" of the site template.
+            $this->assertMatchesRegularExpression('/\.khistory\)>small\.float-end\{position:absolute;top:calc\([^)]*\);inset-inline-end:1rem/', $css);
+            $this->assertMatchesRegularExpression('/\.agora-tabbar\.is-folded\{bottom:0?\.75rem;inset-inline-start:1rem/', $css);
             // A held or deleted post looks like one in the layout Chat too.
             $this->assertMatchesRegularExpression('/\[data-agora-layout="?chat"?\] \.agora-chat \.agora-chat-bubble\.message-unapproved\{background:color-mix/', $css);
             $this->assertMatchesRegularExpression('/\[data-agora-layout="?chat"?\] \.agora-chat \.agora-chat-bubble\.message-deleted\{background:color-mix/', $css);

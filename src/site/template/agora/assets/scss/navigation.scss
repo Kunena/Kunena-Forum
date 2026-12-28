@@ -624,7 +624,7 @@
      the screen readers), the current tab on a grey pill of its own. */
   .agora-tabbar {
     position: fixed;
-    left: max(0.75rem, 50vw - 13rem);
+    inset-inline-start: max(0.75rem, 50vw - 13rem);
     bottom: calc(0.75rem + env(safe-area-inset-bottom));
     z-index: 1030;
     display: block;
@@ -638,7 +638,7 @@
     overflow: hidden;
     transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
     transition-duration: 0.3s;
-    transition-property: width, padding, left, bottom;
+    transition-property: width, padding, inset-inline-start, bottom;
 
     /* The width of the tabs stays the same while the bar folds (agora.js): it then shows the first one only. */
     ul {
@@ -710,7 +710,7 @@
        the same height whatever the size of the text of the device. The first tab is moved to its middle. */
     &.is-folded {
       bottom: 0.75rem;
-      left: 1rem;
+      inset-inline-start: 1rem;
       width: 3.25rem;
       padding: 0;
 

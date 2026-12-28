@@ -413,4 +413,42 @@ class ToolsControllerPostsToolsTest extends IntegrationTestCase implements DBTes
         $this->assertSame([['posts' => 1]], $this->fetchAll('SELECT posts FROM #__kunena_user_topics WHERE user_id = 4545'));
         $this->assertSame([['posts' => 1, 'thankyou' => 0]], $this->fetchAll('SELECT posts, thankyou FROM #__kunena_users WHERE userid = 4545'));
     }
+
+    /**
+     * A post in the link of a topic which is in the trash, or which waits for approval, does not bring that topic back; and its author has it
+     * once: the row of the link kept the post too.
+     */
+    public function testThePostsInALinkTakeTheStateOfTheirTopic(): void
+    {
+        $this->insertRow('#__users', ['id' => 4545, 'name' => 'Ann', 'username' => 'ann', 'email' => 'ann@example.org', 'params' => '']);
+
+        $this->insertRow('#__kunena_users', ['userid' => 4545, 'posts' => 3]);
+
+        foreach ([90 => 2, 80 => 1, 70 => 0] as $topic => $hold) {
+            $this->insertRow('#__kunena_topics', ['id' => $topic, 'category_id' => 3, 'subject' => 'Moved', 'hold' => $hold, 'first_post_id' => $topic * 10]);
+            $this->insertRow('#__kunena_topics', ['id' => $topic + 1, 'category_id' => 2, 'subject' => 'Moved', 'moved_id' => $topic]);
+
+            foreach ([$topic * 10 => [$topic, 3, $hold], $topic * 10 + 1 => [$topic + 1, 2, 0], $topic * 10 + 2 => [$topic + 1, 2, 1]] as $id => [$thread, $category, $state]) {
+                $this->insertRow('#__kunena_messages', ['id' => $id, 'parent' => 0, 'thread' => $thread, 'catid' => $category, 'userid' => 4545, 'subject' => 'Moved', 'time' => $id, 'hold' => $state]);
+                $this->insertRow('#__kunena_messages_text', ['mesid' => $id, 'message' => "Text $id"]);
+            }
+
+            $this->insertRow('#__kunena_user_topics', ['user_id' => 4545, 'topic_id' => $topic + 1, 'category_id' => 2, 'posts' => 1, 'last_post_id' => $topic * 10 + 1]);
+        }
+
+        $this->assertTrue(KunenaDiagnostics::fix('movedAndMessages'));
+        $this->assertSame(
+            [['id' => 70, 'hold' => 0], ['id' => 80, 'hold' => 1], ['id' => 90, 'hold' => 2]],
+            $this->fetchAll('SELECT id, hold FROM #__kunena_topics WHERE moved_id = 0 ORDER BY id')
+        );
+        // The replies which wait for approval stay so; the visible ones are as their topic, with the time of the delete for the clean-up of the trash.
+        $this->assertSame(
+            [['id' => 701, 'hold' => 0, 'timed' => 0], ['id' => 702, 'hold' => 1, 'timed' => 0], ['id' => 801, 'hold' => 1, 'timed' => 0],
+                ['id' => 802, 'hold' => 1, 'timed' => 0], ['id' => 901, 'hold' => 2, 'timed' => 1], ['id' => 902, 'hold' => 1, 'timed' => 0]],
+            $this->fetchAll('SELECT id, hold, deleted_time > 0 AS timed FROM #__kunena_messages WHERE id % 10 > 0 ORDER BY id')
+        );
+        // Two visible posts, both in topic 70.
+        $this->assertSame([['posts' => 2]], $this->fetchAll('SELECT CAST(SUM(posts) AS SIGNED) AS posts FROM #__kunena_user_topics WHERE user_id = 4545'));
+        $this->assertSame([['posts' => 2]], $this->fetchAll('SELECT posts FROM #__kunena_users WHERE userid = 4545'));
+    }
 }

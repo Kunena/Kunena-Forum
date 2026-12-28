@@ -2979,7 +2979,8 @@ abstract class KunenaDiagnostics
             return true;
         }
 
-        $links = array_map('intval', (array) $db->setQuery('SELECT DISTINCT a.id FROM ' . $from . $where)->loadColumn());
+        $links   = array_map('intval', (array) $db->setQuery('SELECT DISTINCT a.id FROM ' . $from . $where)->loadColumn());
+        $authors = array_filter(array_map('intval', (array) $db->setQuery('SELECT DISTINCT m.userid FROM ' . $from . $where)->loadColumn()));
 
         // A visible post is deleted, or waits for approval, as its topic: the recount publishes a topic which has a visible post. The time of the
         // delete: without one the clean-up of the trash removes the post at its next run.
@@ -2993,6 +2994,11 @@ abstract class KunenaDiagnostics
         $topics = array_values(array_unique($posts));
         self::recountTopics($topics);
         KunenaTopicUserHelper::recount(array_merge($topics, $links));
+
+        // The number of posts in the profile: a post which is no longer visible does not count. (Without a user it counts for all of them.)
+        if ($authors) {
+            KunenaUserHelper::recount($authors);
+        }
 
         try {
             KunenaMessageHelper::indexAgain(array_keys($posts));

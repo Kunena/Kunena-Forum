@@ -336,4 +336,21 @@ class KunenaFindReplaceAfterTest extends IntegrationTestCase implements DBTestIn
         $this->assertSame([0, 2], [$result['changed'], $result['failed'] ?? 0]);
         $this->assertStringContainsString("Text::plural('COM_KUNENA_TOPIC_EDIT_N_FAILED', \$result['failed'])", Files::read('src/admin/src/Controller/Tools/ToolsPostsTrait.php'));
     }
+
+    /**
+     * A title which becomes longer than its column is cut: it was refused, and the topics after it kept their old title without a word.
+     */
+    public function testATitleWhichBecomesTooLongDoesNotStopTheOthers(): void
+    {
+        foreach ([5 => 'Links ' . str_repeat('x', 245), 9 => 'Links'] as $id => $title) {
+            $this->insertRow('#__kunena_topics', ['id' => $id, 'category_id' => 2, 'subject' => $title, 'first_post_id' => $id, 'last_post_id' => $id]);
+        }
+
+        $this->apply(['search' => 'Links', 'replace' => 'Addresses here', 'subjects' => 1]);
+
+        $this->assertSame(
+            ['Addresses here ' . str_repeat('x', 240), 'Addresses here'],
+            array_column($this->fetchAll('SELECT subject FROM #__kunena_topics ORDER BY id'), 'subject')
+        );
+    }
 }

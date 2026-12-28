@@ -451,6 +451,8 @@ class KunenaFindReplace
                     continue;
                 }
 
+                // A title which became longer than its column was refused, and the titles of all topics after it stayed the old ones.
+                $title = mb_strcut($title, 0, 255, 'UTF-8');
                 $id    = (int) $topic->id;
                 $query = $db->createQuery()
                     ->update($db->quoteName('#__kunena_topics'))

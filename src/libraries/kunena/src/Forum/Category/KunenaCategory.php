@@ -547,7 +547,7 @@ class KunenaCategory extends KunenaDatabaseObject
         $this->params = $registry;
 
         if (!$this->_name) {
-            $this->_name = \get_class($this);
+            $this->_name = $this::class;
         }
 
         $this->_alias = $this->alias ?? '';

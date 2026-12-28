@@ -131,6 +131,32 @@ class KunenaSubscriberAddresses
     }
 
     /**
+     * Can a domain get mail? It needs a mail server, or an address of its own.
+     *
+     * @param   callable  $records  The records of a type of the DNS (dns_get_record()): a list, or false when the DNS did not answer.
+     *
+     * @return  boolean|null  Null when the DNS did not answer: it said "no mail server" of every subscriber, whose subscriptions could be paused.
+     *
+     * @since   Kunena 8.0
+     */
+    public static function hasMail(callable $records): ?bool
+    {
+        $answered = true;
+
+        foreach ([DNS_MX, DNS_A, DNS_AAAA] as $type) {
+            $found = $records($type);
+
+            if ($found) {
+                return true;
+            }
+
+            $answered = $answered && $found !== false;
+        }
+
+        return $answered ? false : null;
+    }
+
+    /**
      * The subscribers of this site whose address has a problem.
      *
      * @return  array{subscribers: int, checked: int, items: array}  checked: the domains looked up.
@@ -161,7 +187,7 @@ class KunenaSubscriberAddresses
                     return null;
                 }
 
-                $domains[$domain] = checkdnsrr($domain, 'MX') || checkdnsrr($domain, 'A') || checkdnsrr($domain, 'AAAA');
+                $domains[$domain] = self::hasMail(static fn (int $type) => @dns_get_record($domain, $type));
             }
 
             return $domains[$domain];

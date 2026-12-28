@@ -66,4 +66,16 @@ class KunenaSubscriberAddressesTest extends UnitTestCase
         $this->assertStringContainsString("->from(\$db->quoteName('#__kunena_user_topics'))->where(\$db->quoteName('subscribed') . ' > 0')", $tool);
         $this->assertStringNotContainsString('checked when the page is opened again', $text);
     }
+
+    /**
+     * A DNS which does not answer says nothing about the domain: every subscriber was listed as "has no mail server".
+     */
+    public function testADnsWhichDoesNotAnswerIsNoMissingMailServer(): void
+    {
+        $this->assertTrue(A::hasMail(static fn (int $type) => $type === DNS_A ? [['ip' => '192.0.2.1']] : false));
+        $this->assertFalse(A::hasMail(static fn () => []));
+        $this->assertNull(A::hasMail(static fn () => false));
+        $this->assertNull(A::hasMail(static fn (int $type) => $type === DNS_MX ? [] : false));
+        $this->assertStringNotContainsString('checkdnsrr(', Files::read('src/libraries/kunena/src/Tools/KunenaSubscriberAddresses.php'));
+    }
 }

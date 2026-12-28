@@ -196,7 +196,7 @@ class RanksModel extends ListModel
         $filter = $this->getState('filter.rankMin');
 
         if (is_numeric($filter)) {
-            $query->where('a.rankMin > ' . (int) $filter);
+            $query->where('a.rankMin >= ' . (int) $filter);
         }
 
         // Add the list ordering clause.

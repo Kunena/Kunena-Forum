@@ -117,4 +117,12 @@ class RanksModelSearchTest extends IntegrationTestCase implements DBTestInterfac
 
         return array_map('intval', $this->getDBDriver()->setQuery($query)->loadColumn());
     }
+
+    /**
+     * "Minimum post count" 20 left out the rank which begins at 20.
+     */
+    public function testTheFilterOfTheMinimumHasTheRankOfThatNumber(): void
+    {
+        $this->assertSame([2], $this->find(['filter.rankMin' => '20']));
+    }
 }

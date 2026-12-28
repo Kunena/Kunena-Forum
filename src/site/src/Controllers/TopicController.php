@@ -577,7 +577,7 @@ class TopicController extends KunenaController
             if (trim($private) !== '') {
                 // Allow empty message if private message part has been filled up by setting a timestamp to avoid the identical message error.
                 $date             = new Date();
-                $message->message = trim($message->message) ? $message->message : "[PRIVATE={$message->userid}{$date->getTimestamp()}]";
+                $message->message = trim((string) $message->message) !== '' ? $message->message : "[PRIVATE={$message->userid}{$date->getTimestamp()}]";
             } else {
                 $this->app->enqueueMessage(Text::_('COM_KUNENA_LIB_TABLE_MESSAGES_ERROR_NO_MESSAGE'), 'error');
                 $this->setRedirectBack();
@@ -1062,15 +1062,15 @@ class TopicController extends KunenaController
         // setting "when there are no replies" refused here, so with "never" or "all except the first message" a user deleted his
         // message, or the first message of his topic, by emptying its text.
         // Not !$text: the edit which left the text "0" deleted the message.
-        if ($text === '' && !trim((string) $fields['private']) && !$message->isAuthorised('delete')) {
+        if ($text === '' && trim((string) $fields['private']) === '' && !$message->isAuthorised('delete')) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_LIB_TABLE_MESSAGES_ERROR_NO_MESSAGE'), 'error');
             $this->setRedirectBack();
 
             return;
         } elseif ($text === '') {
-            if (trim($fields['private'])) {
+            if (trim((string) $fields['private']) !== '') {
                 // Allow empty message if private message part has been filled up.
-                $message->message = trim($message->message) ? $message->message : "[PRIVATE={$message->userid}]";
+                $message->message = trim((string) $message->message) !== '' ? $message->message : "[PRIVATE={$message->userid}]";
             } else {
                 // Reload message (we don't want to change it).
                 $message->load();

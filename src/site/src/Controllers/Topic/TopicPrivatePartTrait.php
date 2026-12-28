@@ -94,7 +94,7 @@ trait TopicPrivatePartTrait
 
         $attachIds = $this->input->get('attachment_private', [], 'array');
 
-        if (!trim($body) && !$attachIds) {
+        if (trim($body) === '' && !$attachIds) {
             return;
         }
 
@@ -103,7 +103,7 @@ trait TopicPrivatePartTrait
 
         // The form still names a private file which was removed again: a private part without a text and without a file was made of it,
         // and the message told that it has private attachments.
-        if (!trim($body) && !$attachIds) {
+        if (trim($body) === '' && !$attachIds) {
             return;
         }
 
@@ -114,7 +114,7 @@ trait TopicPrivatePartTrait
         $private->author_id = $author->userid;
         $private->subject   = $message->subject;
 
-        if (!trim($body)) {
+        if (trim($body) === '') {
             $private->body      = Text::_('COM_KUNENA_POST_WITH_PRIVATE_ATTACHMENTS_SAVED');
         } else {
             $private->body      = $body;
@@ -207,7 +207,7 @@ trait TopicPrivatePartTrait
 
         $attachIds = $this->input->get('attachment_private', [], 'array');
 
-        if (!$message->message && !trim($body) && !$attachIds) {
+        if ((string) $message->message === '' && trim($body) === '' && !$attachIds) {
             return;
         }
 
@@ -224,7 +224,8 @@ trait TopicPrivatePartTrait
 
         $private->subject = $message->subject;
 
-        if ($message->message && trim($body)) {
+        // Not as a condition: the text "0" of the message deleted the private part, and a private text "0" was lost.
+        if ((string) $message->message !== '' && trim($body) !== '') {
             $private->body      = $body;
         } else {
             $private->body      = '';
@@ -236,7 +237,7 @@ trait TopicPrivatePartTrait
 
         // The files as they are after this edit: "attachments" is the number of the last save, so a private part whose text was
         // removed and which got its first file was deleted, and the new file with it.
-        if (!$private->body && !$private->attachments()->getMapped()) {
+        if ((string) $private->body === '' && !$private->attachments()->getMapped()) {
             try {
                 $private->delete();
             } catch (Exception $e) {

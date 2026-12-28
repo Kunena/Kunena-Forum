@@ -55,12 +55,13 @@ class TopicPrivatePartTraitTest extends LibraryTestCase
      *
      * @param   string  $body   The text of the private part.
      * @param   string  $files  The private files, as the form sends them.
+     * @param   string  $text   The text of the message.
      */
-    private function edit(string $body, string $files): void
+    private function edit(string $body, string $files, string $text = 'Public'): void
     {
         $message = (new ReflectionClass(KunenaMessage::class))->newInstanceWithoutConstructor();
 
-        foreach (['id' => 5, 'thread' => 1, 'catid' => 2, 'userid' => 42, 'subject' => 'Topic', 'message' => 'Public'] as $name => $value) {
+        foreach (['id' => 5, 'thread' => 1, 'catid' => 2, 'userid' => 42, 'subject' => 'Topic', 'message' => $text] as $name => $value) {
             $message->$name = $value;
         }
 
@@ -113,5 +114,17 @@ class TopicPrivatePartTraitTest extends LibraryTestCase
         $this->edit('', '404');
 
         $this->assertSame([], $this->fetchAll('SELECT id FROM #__kunena_private'));
+    }
+
+    /**
+     * The text "0" is a text: an edit of a message with it deleted the private part, and a private text "0" was not saved.
+     */
+    public function testTheTextZeroIsAText(): void
+    {
+        $this->edit('Secret', '', '0');
+        $this->assertSame(['Secret'], array_column($this->fetchAll('SELECT body FROM #__kunena_private'), 'body'));
+
+        $this->edit('0', '');
+        $this->assertSame(['0'], array_column($this->fetchAll('SELECT body FROM #__kunena_private'), 'body'));
     }
 }

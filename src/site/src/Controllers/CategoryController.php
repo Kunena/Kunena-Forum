@@ -165,7 +165,10 @@ class CategoryController extends CategoriesController
         $parent = (int) $category->parentid;
 
         try {
-            $category->delete();
+            // A delete which the database refused (another request holds the row) is a false: the category was "deleted", and still there.
+            if (!$category->delete()) {
+                throw new Exception(Text::_('JERROR_AN_ERROR_HAS_OCCURRED'));
+            }
         } catch (Exception $e) {
             $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_A_CATEGORY_DELETE_FAILED', htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8')), 'error');
             $this->setRedirect($list);

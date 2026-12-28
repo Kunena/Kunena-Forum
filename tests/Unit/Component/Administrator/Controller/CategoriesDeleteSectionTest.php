@@ -27,7 +27,7 @@ class CategoriesDeleteSectionTest extends UnitTestCase
         $source = str_replace("\r\n", "\n", Files::read('src/admin/src/Controller/CategoriesController.php'));
 
         $check  = strpos($source, '} elseif ($category->isSection() && $this->hasChildren((int) $category->id)) {');
-        $delete = strpos($source, '$category->delete();', (int) $check);
+        $delete = strpos($source, 'if (!$category->delete()) {', (int) $check);
 
         $this->assertNotFalse($check);
         $this->assertNotFalse($delete);

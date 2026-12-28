@@ -483,4 +483,23 @@ class CategoriesControllerTasksTest extends ControllerTestCase
             ob_end_clean();
         }
     }
+
+    /**
+     * The database refuses to delete a category, as when another request holds its row for too long: the list said that it was deleted.
+     */
+    public function testADeleteWhichTheDatabaseRefusesIsNotTold(): void
+    {
+        $db    = $this->getDBDriver();
+        $table = $db->replacePrefix('#__kunena_categories');
+        $db->getConnection()->query("CREATE TRIGGER kunena_test_refuse BEFORE DELETE ON `$table` FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Refused'");
+
+        try {
+            $this->task('delete', ['cid' => [self::CATEGORY]]);
+        } finally {
+            $db->getConnection()->query('DROP TRIGGER kunena_test_refuse');
+        }
+
+        $this->assertContains(self::CATEGORY, array_map('intval', $this->values('id')));
+        $this->assertSame(['error'], array_column($this->messages, 1), print_r($this->messages, true));
+    }
 }

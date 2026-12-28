@@ -426,7 +426,10 @@ class CategoriesController extends KunenaController
                 $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_A_CATEGORY_SECTION_NOT_EMPTY', $this->escape($category->name)), 'error');
             } elseif (!$category->isCheckedOut($this->me->userid)) {
                 try {
-                    $category->delete();
+                    // A delete which the database refused (another request holds the row) is a false: the category was "deleted", and still there.
+                    if (!$category->delete()) {
+                        throw new Exception(Text::_('JERROR_AN_ERROR_HAS_OCCURRED'));
+                    }
                 } catch (Exception $e) {
                     $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_A_CATEGORY_DELETE_FAILED', $this->escape($e->getMessage())), 'error');
 

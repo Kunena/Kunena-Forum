@@ -142,6 +142,10 @@ class HomeDisplay extends KunenaControllerDisplay
         // Set active menu item to point the real page.
         $this->input->set('Itemid', $default->id);
         $menu->setActive($default->id);
+
+        // Its options too: Joomla keeps those of the first active item, the home menu item, for the whole request. The page had none of its own: a custom
+        // page was empty, and the recent topics had the categories and the time of the configuration.
+        $this->app->getParams('com_kunena')->merge($default->getParams());
     }
 
     /**

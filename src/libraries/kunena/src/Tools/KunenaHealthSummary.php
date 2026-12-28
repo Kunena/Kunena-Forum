@@ -141,7 +141,7 @@ class KunenaHealthSummary
         return [
             'security'      => static fn (): array => self::fromChecks(KunenaSecurityAudit::checksOnSite()),
             'beforeupdate'  => static fn (): array => self::fromChecks(KunenaUpdateCheck::checksOnSite()),
-            'diagnostics'   => static fn (): array => [array_sum(array_map([KunenaDiagnostics::class, 'count'], KunenaDiagnostics::getList())), 'warning'],
+            'diagnostics'   => static fn (): array => [array_sum(array_map(KunenaDiagnostics::count(...), KunenaDiagnostics::getList())), 'warning'],
             'moderation'    => static fn (): array => [(int) KunenaModerationQueue::unapprovedOnSite()['total'], 'info'],
             'missingfiles'  => static fn (): array => [\count(KunenaMissingAttachments::findOnSite()['items']), 'warning'],
             'overrides'     => static fn (): array => [array_sum(array_map(static fn (array $file): int => \count($file['problems']), KunenaLanguageOverrides::checkOnSite())), 'warning'],

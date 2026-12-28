@@ -122,7 +122,7 @@ class KunenaReportsOverview
             ->bind(':since', $since, ParameterType::INTEGER)
             ->order($db->quoteName('id') . ' DESC');
         $rows      = (array) $db->setQuery($query)->loadAssocList();
-        $reports   = array_map([self::class, 'entry'], \array_slice($rows, 0, self::LIMIT));
+        $reports   = array_map(self::entry(...), \array_slice($rows, 0, self::LIMIT));
         $reporters = self::top($rows, 'user_id');
         $authors   = self::top($rows, 'target_user');
 

@@ -664,7 +664,7 @@ class HtmlView extends KunenaView
             $contents = $this->loadTemplateFile($tpl);
         }
 
-        $contents = preg_replace_callback('|\[K=(\w+)(?:\:([\w_-]+))?\]|', [$this, 'fillLoginBoxInfo'], $contents);
+        $contents = preg_replace_callback('|\[K=(\w+)(?:\:([\w_-]+))?\]|', $this->fillLoginBoxInfo(...), $contents);
 
         echo $contents;
     }

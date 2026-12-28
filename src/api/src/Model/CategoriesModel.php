@@ -45,6 +45,6 @@ class CategoriesModel extends ApiListModel
         // Only the categories which are published.
         $categories = array_values(array_filter($categories, static fn ($category): bool => (int) $category->published === 1));
 
-        return [array_map([KunenaApi::class, 'category'], \array_slice($categories, $start, $limit)), \count($categories)];
+        return [array_map(KunenaApi::category(...), \array_slice($categories, $start, $limit)), \count($categories)];
     }
 }

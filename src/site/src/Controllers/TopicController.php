@@ -982,6 +982,11 @@ class TopicController extends KunenaController
         // Update message contents (the old text: a user who was mentioned before does not get a second e-mail)
         $oldMessageText = (string) $message->message;
         $oldSubject     = (string) $message->subject;
+        // The mark comes back below when only a private text is left. A form without the field of the private part keeps it.
+        if ($this->input->getRaw('message_private') !== null) {
+            $fields['message'] = self::withoutPrivateMark((string) $fields['message']);
+        }
+
         $message->edit($fields);
 
         // If requested by its author: make the message anonymous. A moderator who edited the post of a member made it anonymous.
@@ -1062,13 +1067,16 @@ class TopicController extends KunenaController
         // setting "when there are no replies" refused here, so with "never" or "all except the first message" a user deleted his
         // message, or the first message of his topic, by emptying its text.
         // Not !$text: the edit which left the text "0" deleted the message.
-        if ($text === '' && trim((string) $fields['private']) === '' && !$message->isAuthorised('delete')) {
+        // A private file is something too: the private part stays without its text.
+        $hasPrivate = trim((string) $fields['private']) !== '' || $this->postedPrivateFiles();
+
+        if ($text === '' && !$hasPrivate && !$message->isAuthorised('delete')) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_LIB_TABLE_MESSAGES_ERROR_NO_MESSAGE'), 'error');
             $this->setRedirectBack();
 
             return;
         } elseif ($text === '') {
-            if (trim((string) $fields['private']) !== '') {
+            if ($hasPrivate) {
                 // Allow empty message if private message part has been filled up.
                 $message->message = trim((string) $message->message) !== '' ? $message->message : "[PRIVATE={$message->userid}]";
             } else {

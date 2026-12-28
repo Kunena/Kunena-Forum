@@ -30,6 +30,7 @@ use Kunena\Forum\Libraries\Forum\Draft\KunenaDraftHelper;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\KunenaPrivate\Message\KunenaPrivateMessageFinder;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
+use Kunena\Forum\Site\Controllers\TopicController;
 
 /**
  * Class ComponentTopicControllerFormEditDisplay
@@ -213,6 +214,11 @@ class TopicFormEditDisplay extends KunenaControllerDisplay
         if ($saved) {
             // Update message contents.
             $this->message->edit($saved);
+        }
+
+        // The mark of a post with only a private part is no text of the author. (Without the tab of the private part it stays: the text would be empty.)
+        if ($this->config->privateMessage) {
+            $this->message->message = TopicController::withoutPrivateMark((string) $this->message->message);
         }
 
         // The private part of the message, as the save finds it (TopicController::editPrivate()): also of a message which was made

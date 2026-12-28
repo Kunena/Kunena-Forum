@@ -49,6 +49,22 @@ trait TopicPrivatePartTrait
     }
 
     /**
+     * The public text without the mark of a post which has only a private part ("[PRIVATE=<id>]"). The mark is an opening tag: the text which was typed behind it at
+     * an edit was never shown, and a post whose private part was removed kept saying that it has one.
+     *
+     * @param   string  $text  The text of the message.
+     *
+     * @return  string
+     *
+     * @since   Kunena 8.0
+     */
+    public static function withoutPrivateMark(string $text): string
+    {
+        // Not a block of the old private tag, which has an end: its text is hidden.
+        return stripos($text, '[/private]') === false ? (string) preg_replace('/^\s*\[PRIVATE=\d+\]\s*/i', '', $text) : $text;
+    }
+
+    /**
      * The private part which a message has.
      *
      * @param   KunenaMessage  $message  The message.

@@ -43,4 +43,24 @@ class CategoriesListLabelsTest extends UnitTestCase
         $this->assertStringContainsString('for="' . $list[1] . '"', $batch);
         $this->assertDoesNotMatchRegularExpression('/<label>\s*<input[^>]*>\s*<\/label>/', $batch);
     }
+    /**
+     * Every row has a cell for every header: the button "Columns" of Joomla hides the cells by their number, and stopped with an error at the
+     * first section, whose cell was three columns wide.
+     */
+    public function testEveryRowHasACellForEveryHeader(): void
+    {
+        $source         = Files::read('src/admin/tmpl/categories/default.php');
+        [$head, $body]  = explode('</thead>', $source, 2);
+        $head           = substr($head, (int) strrpos($head, '<thead>'));
+        $body           = substr($body, 0, (int) strpos($body, '</tbody>'));
+        [$before, $row] = explode('<?php if ($item->isSection()) :', $body, 2);
+        [$section, $rest]  = explode('<?php else :', $row, 2);
+        [$category, $last] = explode('<?php endif; ?>' . "\n" . '                                <td class="d-none', str_replace("\r\n", "\n", $rest), 2);
+        $cells          = static fn (string $html): int => preg_match_all('/<t[dh][\s>]/', $html);
+
+        $this->assertStringNotContainsString('colspan', $body);
+        $this->assertSame($cells($category), $cells($section));
+        $this->assertSame($cells($head), $cells($before) + $cells($section) + $cells($last) + 1);
+        $this->assertStringContainsString('class="w-1 d-none d-md-table-cell"', $head, 'The header of the id is hidden with its cells.');
+    }
 }

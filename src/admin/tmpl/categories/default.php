@@ -79,7 +79,7 @@ if ($saveOrder) {
                             <th scope="col" class="w-5">
                                 <?php echo HTMLHelper::_('searchtools.sort', 'COM_KUNENA_CATEGORY_ANONYMOUS', 'p.anonymous', $listDirn, $listOrder); ?>
                             </th>
-                            <th scope="col" class="w-1">
+                            <th scope="col" class="w-1 d-none d-md-table-cell">
                                 <?php echo HTMLHelper::_('searchtools.sort', 'JGRID_HEADING_ID', 'id', $listDirn, $listOrder); ?>
                             </th>
                         </tr>
@@ -184,9 +184,12 @@ if ($saveOrder) {
                                 </td>
                                 <?php if ($item->isSection()) :
                                     ?>
-                                    <td class="text-center " colspan="3">
+                                    <?php // Three cells, not one over three columns: the button "Columns" of Joomla hides a cell by its number. ?>
+                                    <td></td>
+                                    <td class="text-center">
                                         <?php echo Text::_('COM_KUNENA_SECTION'); ?>
                                     </td>
+                                    <td></td>
                                 <?php else :
                                     ?>
                                     <td class="text-center">

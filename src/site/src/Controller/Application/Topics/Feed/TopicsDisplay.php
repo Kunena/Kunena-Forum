@@ -19,6 +19,7 @@ use Exception;
 use Joomla\CMS\Date\Date;
 use Joomla\CMS\Document\Feed\FeedImage;
 use Joomla\CMS\Document\Feed\FeedItem;
+use Joomla\CMS\Document\FeedDocument;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Uri\Uri;
@@ -82,6 +83,11 @@ class TopicsDisplay extends KunenaControllerDisplay
         // The feed is not rendered through a view, which would load the language file of the title and of the message below (it was
         // loaded after that message, so a feed which is turned off answered "COM_KUNENA_RSS_DISABLED").
         KunenaFactory::loadLanguage('com_kunena.views');
+
+        // The address of a feed without "format=feed" (a crawler which drops the query of an address): a page is no feed, and that was an error.
+        if (!$this->document instanceof FeedDocument) {
+            throw new Exception(Text::_('COM_KUNENA_NO_ACCESS'), 404);
+        }
 
         if (!$this->config->enableRss) {
             throw new Exception(Text::_('COM_KUNENA_RSS_DISABLED'), 404);

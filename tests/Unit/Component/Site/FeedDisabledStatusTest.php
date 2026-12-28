@@ -37,4 +37,12 @@ class FeedDisabledStatusTest extends UnitTestCase
         $this->assertStringContainsString("Text::_('COM_KUNENA_RSS_DISABLED'), 404)", $source);
         $this->assertStringNotContainsString("Text::_('COM_KUNENA_RSS_DISABLED'), 500)", $source);
     }
+    /**
+     * The address of a feed without "format=feed" answers 404: the page has no items of a feed, a PHP error.
+     */
+    #[DataProvider('feedFiles')]
+    public function testTheAddressWithoutTheFormatAnswersNotFound(string $file): void
+    {
+        $this->assertMatchesRegularExpression('/if \(!\$this->document instanceof FeedDocument\) \{\s+throw new Exception\(.+, 404\);/', Files::read($file));
+    }
 }

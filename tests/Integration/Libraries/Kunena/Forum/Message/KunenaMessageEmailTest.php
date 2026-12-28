@@ -1019,4 +1019,37 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
         $this->assertEqualsCanonicalizing([self::MENTIONED, 44], array_map('intval', $sent));
         $this->assertStringNotContainsString('emailVisibleAddress', Files::read('src/libraries/kunena/src/Forum/Message/Message/MessageNotificationTrait.php'));
     }
+
+    /**
+     * The post was deleted before the task sent its e-mail: the subscriber got none, but stayed marked as told, and was not told of any later
+     * post until he opened the topic by himself.
+     */
+    public function testWhoDoesNotGetTheQueuedMailOfADeletedPostIsToldOfTheNext(): void
+    {
+        $this->seed('A reply');
+        $this->option('allowSubscriptions', 1);
+        $this->option('sendEmails', 1);
+        $this->option('digestEmails', 0);
+        $this->option('categorySubscriptions', 'topic');
+        $this->option('topicSubscriptions', 'first');
+        $this->option('mailModerators', -1);
+        $this->option('mailAdministrators', -1);
+        DBTestHelper::markDirty('#__kunena_notifications_mailsqueue');
+        $this->insertRow('#__kunena_user_topics', ['user_id' => 44, 'topic_id' => self::TOPIC, 'category_id' => self::CATEGORY, 'subscribed' => 1]);
+
+        $access = $this->createStub(KunenaAccess::class);
+        $access->method('getSubscribers')->willReturn([(object) ['id' => 44, 'email' => 'user44@forum.example', 'subscription' => 1, 'moderator' => 0, 'admin' => 0]]);
+        $access->method('loadSubscribers')->willReturn([]);
+        $this->replace(KunenaAccess::class, 'instance', $access);
+
+        $reply = KunenaMessageHelper::get(self::REPLY);
+        $this->assertTrue($reply->processNotification());
+        $this->assertSame([['subscribed' => 2]], $this->fetchAll('SELECT subscribed FROM #__kunena_user_topics WHERE user_id = 44'));
+
+        $mail        = $this->fetchAll('SELECT * FROM #__kunena_notifications_mailsqueue')[0];
+        $reply->hold = 2;
+        $reply->sendNotificationNow(json_decode($mail['emailListJson']), $mail['subject'], $mail['url'], $mail['once'], json_decode($mail['sentusers']));
+
+        $this->assertSame([['subscribed' => 1]], $this->fetchAll('SELECT subscribed FROM #__kunena_user_topics WHERE user_id = 44'));
+    }
 }

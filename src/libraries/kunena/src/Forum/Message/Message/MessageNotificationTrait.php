@@ -1165,6 +1165,7 @@ trait MessageNotificationTrait
 
         // Send one email per recipient, in their own language.
         $success = true;
+        $untold  = [];
 
         foreach ($emailToList as $recipientIndex => $emailTo) {
             if (!$emailTo->email || !MailHelper::isEmailAddress($emailTo->email)) {
@@ -1179,6 +1180,8 @@ trait MessageNotificationTrait
                 if ($onRecipientSent !== null) {
                     $onRecipientSent($recipientIndex);
                 }
+
+                $untold[] = (int) $emailTo->id;
 
                 continue;
             }
@@ -1240,6 +1243,14 @@ trait MessageNotificationTrait
             }
         }
 
+        // Who was marked as told when this e-mail was queued and does not get it (the post was deleted or waits for approval again) is told of the
+        // next post: he got no e-mail any more until he opened the topic by himself.
+        $untold = $once ? array_intersect($untold, array_map('intval', (array) $sentusers)) : [];
+
+        if ($untold) {
+            $this->markFirstPostSent($untold, false);
+        }
+
         // The subscriptions are marked by processNotification(), not here: when the task sends the queue, a subscriber may have read the
         // topic since the post. He was marked again, and got no e-mail of the next replies.
         return $success;
@@ -1249,21 +1260,22 @@ trait MessageNotificationTrait
      * The topic subscribers who get the first new post only are marked as told: no e-mail until they read the topic again.
      *
      * @param   array  $sentusers  The ids of the users.
+     * @param   bool   $sent       False to take the mark away again.
      *
      * @return  void
      *
      * @throws  Exception
      * @since   Kunena 8.0
      */
-    protected function markFirstPostSent(array $sentusers): void
+    protected function markFirstPostSent(array $sentusers, bool $sent = true): void
     {
         $sentusers = implode(',', array_map('intval', $sentusers));
         $query     = $this->_db->createQuery()
             ->update('#__kunena_user_topics')
-            ->set('subscribed=2')
+            ->set('subscribed=' . ($sent ? 2 : 1))
             ->where('topic_id=' . (int) $this->thread)
             ->where("user_id IN ({$sentusers})")
-            ->where('subscribed=1');
+            ->where('subscribed=' . ($sent ? 1 : 2));
 
         $this->_db->setQuery($query);
 

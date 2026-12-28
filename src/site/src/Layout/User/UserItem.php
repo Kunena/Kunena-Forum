@@ -462,8 +462,6 @@ class UserItem extends KunenaLayout
      * are loaded together; the lists which found something are prepared again, for real (their searches are remembered, they do
      * not run again). Then what the lists need (users, tags, places, ...) is loaded together.
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 8.0
      */
@@ -506,8 +504,6 @@ class UserItem extends KunenaLayout
      * other tabs are prepared).
      *
      * @param   array  $parts  The lists.
-     *
-     * @return  Stringable
      *
      * @since   Kunena 8.0
      */

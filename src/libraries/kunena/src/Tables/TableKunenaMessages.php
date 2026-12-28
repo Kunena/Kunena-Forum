@@ -195,8 +195,6 @@ class TableKunenaMessages extends KunenaTable
     }
 
     /**
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -251,8 +249,6 @@ class TableKunenaMessages extends KunenaTable
     /**
      * The number of bytes of the text which the message has in the database.
      *
-     * @return  integer
-     *
      * @since   Kunena 8.0
      */
     protected function getSavedLength(): int
@@ -269,8 +265,6 @@ class TableKunenaMessages extends KunenaTable
     /**
      * @param   mixed  $id     id
      * @param   bool   $reset  reset
-     *
-     * @return  boolean
      *
      * @since   Kunena 6.0
      *
@@ -346,8 +340,6 @@ class TableKunenaMessages extends KunenaTable
      * @see     KunenaTable::store()
      *
      * @param   boolean  $updateNulls  has no effect.
-     *
-     * @return  boolean
      *
      * @since   Kunena 6.0
      *

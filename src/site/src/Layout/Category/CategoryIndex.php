@@ -166,8 +166,6 @@ class CategoryIndex extends KunenaLayout
      * @param   bool    $member    The user is logged in.
      * @param   int     $newCount  The new posts of the category for the user.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function categoryIconTitle(string $name, bool $member, int $newCount): string

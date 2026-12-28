@@ -179,8 +179,6 @@ trait TopicTextChecksTrait
      * @param   string  $subject  The subject of the post.
      * @param   string  $from     The subject of the message which is answered or edited.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     private static function isOtherSubject(string $subject, string $from): bool
@@ -354,8 +352,6 @@ trait TopicTextChecksTrait
      * quotes, so a post with only {"id": 5} was refused as empty, and an edit to such a text deleted the post.
      *
      * @param   string  $html  The message as HTML.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */

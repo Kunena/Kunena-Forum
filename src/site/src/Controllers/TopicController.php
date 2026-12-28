@@ -158,8 +158,6 @@ class TopicController extends KunenaController
     /**
      * The tags and the language of the topic, as the form sends them. The tags are null for a form without them.
      *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     private function postedTopicFields(): array
@@ -185,8 +183,6 @@ class TopicController extends KunenaController
      *
      * @param   string|null  $default  The address without a page to go back to.
      * @param   string|null  $anchor   The anchor.
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 8.0
@@ -822,8 +818,6 @@ class TopicController extends KunenaController
      * The times of the last post of the poster, from every place where it is known (KunenaFloodPolicy takes the latest): the
      * messages of the user (of the IP address for a guest), and the session, for a post which keeps no user and no address.
      *
-     * @return  array
-     *
      * @since   Kunena 7.1
      */
     protected function getLastPostTimes(): array
@@ -863,8 +857,6 @@ class TopicController extends KunenaController
      *
      * @param   string  $text   A text.
      * @param   string  $other  The other text.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -1495,8 +1487,6 @@ class TopicController extends KunenaController
      *
      * @param   KunenaCategory  $category  The category of the topic.
      * @param   int|null        $iconId    The posted icon (null: none).
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */

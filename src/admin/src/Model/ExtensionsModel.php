@@ -145,8 +145,6 @@ class ExtensionsModel extends BaseDatabaseModel
     /**
      * Why the list could not be read, '' when it was.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public function getFailure(): string

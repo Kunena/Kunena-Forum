@@ -43,8 +43,6 @@ trait MessageAttachmentsTrait
      *
      * @param   array  $ids  ids
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 4.0
      */
@@ -74,8 +72,6 @@ trait MessageAttachmentsTrait
      * example because the browser restored only the text after going back and forward.
      *
      * @param   array  $skip  The ids which the form lists (checked or not): the form decides about them.
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 8.0
@@ -245,8 +241,6 @@ trait MessageAttachmentsTrait
      *
      * @param   array  $ids  ids
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 4.0
      */
@@ -256,8 +250,6 @@ trait MessageAttachmentsTrait
     }
 
     /**
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     protected function updateAttachments(): bool
@@ -416,8 +408,6 @@ trait MessageAttachmentsTrait
      * @param   int         $tmpid    tmpid
      * @param   string      $postvar  postvar
      * @param   int|null    $catid    catid
-     *
-     * @return  boolean
      *
      * @throws Exception
      * @since   Kunena 6.0

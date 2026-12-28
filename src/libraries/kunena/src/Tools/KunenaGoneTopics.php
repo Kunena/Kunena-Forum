@@ -42,8 +42,6 @@ class KunenaGoneTopics
      *
      * @param   string  $url  The address.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function validTarget(string $url): bool

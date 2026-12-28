@@ -173,8 +173,6 @@ class TrashsModel extends ListModel
     /**
      * Build an SQL query to load the list data.
      *
-     * @return  QueryInterface
-     *
      * @since   Kunena 6.0
      */
     protected function getListQuery(): QueryInterface
@@ -264,7 +262,6 @@ class TrashsModel extends ListModel
      *
      * @param   array $cid  The topics to purge
      *
-     * @return boolean
      * @since  Kunena 7.0.0
      */
     public function purgeTopics(array $cid): bool
@@ -312,7 +309,6 @@ class TrashsModel extends ListModel
      * @param   array $cid  The messages to purge
      * @param   int   $age  The minimum age to delete the messages for
      *
-     * @return boolean
      * @since  Kunena 7.0.0
      */
     public function purgeMessages(array $cid, $age = 0): bool

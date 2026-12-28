@@ -87,8 +87,6 @@ class KunenaCategoryHealth
      * @param   array  $byId  The rows by id.
      * @param   int    $id    The category.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function path(array $byId, int $id): string

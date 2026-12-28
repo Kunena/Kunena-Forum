@@ -77,8 +77,6 @@ class KunenaTopicFinder extends KunenaFinder
     /**
      * @param   QueryInterface|null  $query  query
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function build(?QueryInterface $query = null): void
@@ -610,8 +608,6 @@ class KunenaTopicFinder extends KunenaFinder
      * Get topics.
      *
      * @param   string  $access  Kunena action access control check.
-     *
-     * @return array
      *
      * @since   Kunena 6.0
      *

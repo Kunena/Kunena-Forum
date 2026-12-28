@@ -42,8 +42,6 @@ class KunenacategorylistField extends ListField
     protected $type = 'KunenacategoryList';
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception

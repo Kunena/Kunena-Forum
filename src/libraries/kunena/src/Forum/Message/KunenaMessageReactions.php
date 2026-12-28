@@ -109,8 +109,6 @@ abstract class KunenaMessageReactions
      * @param   mixed     $value      The value of the request.
      * @param   string[]  $reactions  The reactions of the list (see parse).
      *
-     * @return  string|null
-     *
      * @since   Kunena 8.0
      */
     public static function clean(mixed $value, array $reactions): ?string
@@ -132,8 +130,6 @@ abstract class KunenaMessageReactions
      * @param   KunenaMessage  $message    The message.
      * @param   KunenaUser     $user       The user.
      * @param   string[]       $reactions  The reactions of the list (see parse).
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -185,8 +181,6 @@ abstract class KunenaMessageReactions
      *
      * @param   int[]  $ids     The ids of the messages.
      * @param   int    $userid  The user (0: no reactions of a user).
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */
@@ -337,8 +331,6 @@ abstract class KunenaMessageReactions
     /**
      * Forget the loaded reactions (the tests, and a page which loads them again).
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public static function clearCache(): void
@@ -349,8 +341,6 @@ abstract class KunenaMessageReactions
 
     /**
      * The database.
-     *
-     * @return  DatabaseInterface
      *
      * @since   Kunena 8.0
      */

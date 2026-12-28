@@ -52,8 +52,6 @@ abstract class KunenaTopicUserHelper
     /**
      * Free up memory by cleaning up all cached items.
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public static function cleanup(): void
@@ -68,8 +66,6 @@ abstract class KunenaTopicUserHelper
      * @param   KunenaTopic|int|null  $topic   topic
      * @param   mixed                 $user    user
      * @param   bool                  $reload  reload
-     *
-     * @return  KunenaTopicUser
      *
      * @since   Kunena 6.0
      * @throws  Exception
@@ -200,8 +196,6 @@ abstract class KunenaTopicUserHelper
      * @param   array       $ids   ids
      * @param   KunenaUser  $user  user
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      * @throws  Exception
      */
@@ -257,8 +251,6 @@ abstract class KunenaTopicUserHelper
     /**
      * @param   KunenaTopic  $old  old
      * @param   KunenaTopic  $new  new
-     *
-     * @return  boolean
      *
      * @since   Kunena 6.0
      * @throws Exception
@@ -329,8 +321,6 @@ abstract class KunenaTopicUserHelper
     /**
      * @param   KunenaTopic  $old  old
      * @param   KunenaTopic  $new  new
-     *
-     * @return  boolean
      *
      * @since   Kunena 6.0
      * @throws Exception
@@ -502,8 +492,6 @@ abstract class KunenaTopicUserHelper
 
     /**
      * @param   int  $id  id
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      * @throws Exception

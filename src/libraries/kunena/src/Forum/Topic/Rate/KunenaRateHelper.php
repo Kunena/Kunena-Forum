@@ -105,8 +105,6 @@ abstract class KunenaRateHelper
      *
      * @param   int[]  $ids  The topics.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public static function recountTopics(array $ids): void
@@ -142,8 +140,6 @@ abstract class KunenaRateHelper
      *
      * @param   int[]  $ids  Topic ids.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public static function deferCounts(array $ids): void
@@ -161,8 +157,6 @@ abstract class KunenaRateHelper
      * Forget the loaded number of ratings of a topic (after a new rating).
      *
      * @param   int  $id  Topic id.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */
@@ -212,8 +206,6 @@ abstract class KunenaRateHelper
      *
      * @param   integer  $id  id
      *
-     * @return  float
-     *
      * @since   Kunena 6.0
      */
     public static function getCount(int $id): float
@@ -249,8 +241,6 @@ abstract class KunenaRateHelper
      * @param   integer  $id      id
      * @param   integer  $userid  userid
      *
-     * @return  int
-     *
      * @since   Kunena 6.0
      */
     public static function getRate(int $id, int $userid): int
@@ -271,8 +261,6 @@ abstract class KunenaRateHelper
      * Return sum of all rates given to a topics by all users
      *
      * @param   integer  $id  id
-     *
-     * @return  float
      *
      * @since   Kunena 6.0
      */
@@ -296,8 +284,6 @@ abstract class KunenaRateHelper
      * Load the number of ratings of many topics with one query (a list of topics shows the rating of each).
      *
      * @param   array  $ids  Topic ids.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */

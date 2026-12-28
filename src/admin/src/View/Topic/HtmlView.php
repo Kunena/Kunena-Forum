@@ -93,8 +93,6 @@ class HtmlView extends BaseHtmlView
     /**
      * @param   string|null  $tpl  The template.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -142,8 +140,6 @@ class HtmlView extends BaseHtmlView
      * The editor of the site (CKEditor 5 with the BBCode of Kunena) on the text of each message: the same buttons, emoticons
      * and language as in the forum. The textarea keeps the BBCode which is saved; a text which is not changed in the editor
      * is saved as it was.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      *
@@ -233,8 +229,6 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     protected function addToolbar(): void

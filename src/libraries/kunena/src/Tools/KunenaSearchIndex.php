@@ -135,8 +135,6 @@ class KunenaSearchIndex
      *
      * @param   string  $element  The component.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     private static function componentEnabled(string $element): bool

@@ -55,8 +55,6 @@ abstract class KunenaLinkPreview
      * @param   string  $image  The address in the page.
      * @param   string  $page   The address of the page.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     protected static function absolute(string $image, string $page): string
@@ -106,8 +104,6 @@ abstract class KunenaLinkPreview
      *
      * @param   string   $text    The text.
      * @param   integer  $length  The most characters.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -261,8 +257,6 @@ abstract class KunenaLinkPreview
      *
      * @param   string  $host  The name in an address.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     protected static function asciiHost(string $host): string
@@ -286,8 +280,6 @@ abstract class KunenaLinkPreview
      *
      * @param   array|false  $parts  The parts of the address.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     protected static function isWebAddress(array|false $parts): bool
@@ -308,8 +300,6 @@ abstract class KunenaLinkPreview
      * address which leads to IPv4 (mapped, NAT64, 6to4, Teredo), where the IPv4 address could be one of the own network.
      *
      * @param   string  $ip  The address.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -433,8 +423,6 @@ abstract class KunenaLinkPreview
      *
      * @param   string  $url  The address.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function isBlocked(string $url): bool
@@ -469,8 +457,6 @@ abstract class KunenaLinkPreview
      *
      * @param   string  $html  The page as UTF-8 text.
      * @param   string  $url   The address of the page.
-     *
-     * @return  array|null
      *
      * @since   Kunena 8.0
      */

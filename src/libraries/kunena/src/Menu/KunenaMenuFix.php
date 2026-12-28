@@ -89,8 +89,6 @@ abstract class KunenaMenuFix
     public mixed $parentid = null;
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected static function build(): void
@@ -137,8 +135,6 @@ abstract class KunenaMenuFix
     /**
      * @param   integer  $itemid  itemid
      *
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     public static function delete(int $itemid): bool
@@ -177,8 +173,6 @@ abstract class KunenaMenuFix
     }
 
     /**
-     * @return  array|null
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -210,8 +204,6 @@ abstract class KunenaMenuFix
     }
 
     /**
-     * @return  array
-     *
      * @since   Kunena 6.0
      */
     public static function getAliases(): array
@@ -226,8 +218,6 @@ abstract class KunenaMenuFix
     }
 
     /**
-     * @return  array
-     *
      * @since   Kunena 6.0
      */
     public static function getAll(): array
@@ -244,8 +234,6 @@ abstract class KunenaMenuFix
     }
 
     /**
-     * @return  array
-     *
      * @since   Kunena 6.0
      */
     public static function getConflicts(): array
@@ -281,8 +269,6 @@ abstract class KunenaMenuFix
     }
 
     /**
-     * @return  array
-     *
      * @since   Kunena 6.0
      */
     public static function getInvalid(): array
@@ -297,8 +283,6 @@ abstract class KunenaMenuFix
     }
 
     /**
-     * @return  array
-     *
      * @since   Kunena 6.0
      */
     public static function getLegacy(): array
@@ -313,8 +297,6 @@ abstract class KunenaMenuFix
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -327,8 +309,6 @@ abstract class KunenaMenuFix
 
     /**
      * Loads the entire menu table into memory (taken from Joomla 1.7.3).
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      *

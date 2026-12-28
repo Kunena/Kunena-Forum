@@ -100,8 +100,6 @@ trait BBCodeMediaTrait
      *
      * @param   string  $id  The text.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function isEbayItemId(string $id): bool
@@ -287,8 +285,6 @@ trait BBCodeMediaTrait
      *
      * @param   int  $tweetid  The id of the tweet.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public function isTweetCached(int $tweetid): bool
@@ -302,8 +298,6 @@ trait BBCodeMediaTrait
      *
      * @param   string  $tweetid  The id of the tweet.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function tweetKey(string $tweetid): string
@@ -315,8 +309,6 @@ trait BBCodeMediaTrait
      * The link to a tweet in the page, which tweet-load.js replaces with the tweet.
      *
      * @param   string  $tweetid  The id of the tweet (digits only).
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -597,8 +589,6 @@ trait BBCodeMediaTrait
      * @param   int           $ItemID  The eBay ID of object to query.
      * @param   KunenaConfig  $config  Kunena configuration object
      *
-     * @return  stdClass
-     *
      * @since   Kunena 6.0
      * @throws Exception  eBay does not give the item.
      */
@@ -639,8 +629,6 @@ trait BBCodeMediaTrait
      * links of X are), escaped for the attribute. A check of "http" at the start let any other text of the answer of X through.
      *
      * @param   string  $url  The address of the answer of X.
-     *
-     * @return  string
      *
      * @noinspection PhpUndefinedClassInspection The taint kinds of Psalm 7 (url_*), which PhpStorm reads as classes.
      * @psalm-taint-escape url_scheme
@@ -907,8 +895,6 @@ trait BBCodeMediaTrait
      * Render the tweet by loading the right layout
      *
      * @param   int  $tweetid  The tweet id to render in layout
-     *
-     * @return string
      *
      * @since   Kunena 6.0
      * @throws Exception

@@ -169,8 +169,6 @@ final class Kunena extends Adapter implements SubscriberInterface
     /**
      * Returns an array of events this subscriber will listen to.
      *
-     * @return  array
-     *
      * @since   5.0.0
      */
     public static function getSubscribedEvents(): array
@@ -193,8 +191,6 @@ final class Kunena extends Adapter implements SubscriberInterface
      *
      * @param   Indexer  $indexer  Debug indexer instance.
      *
-     * @return  void
-     *
      * @since   Kunena 7.0.12
      */
     public function setIndexer(Indexer $indexer): void
@@ -206,8 +202,6 @@ final class Kunena extends Adapter implements SubscriberInterface
      * Build one Finder result for the Smart Search debug view.
      *
      * @param   mixed  $id  Kunena message ID.
-     *
-     * @return  void
      *
      * @since   Kunena 7.0.12
      */
@@ -223,8 +217,6 @@ final class Kunena extends Adapter implements SubscriberInterface
      * to queue the item to be indexed later.
      *
      * @param   BeforeSaveEvent   $event  The event instance.
-     *
-     * @return  void
      *
      * @since   2.5
      * @throws  Exception on database error.
@@ -256,8 +248,6 @@ final class Kunena extends Adapter implements SubscriberInterface
      * Method to determine if the access level of an item changed.
      *
      * @param   AfterSaveEvent   $event  The event instance.
-     *
-     * @return  void
      *
      * @since   2.5
      * @throws  Exception on database error.
@@ -351,8 +341,6 @@ final class Kunena extends Adapter implements SubscriberInterface
      *
      * @param   KunenaBeforeDeleteEvent   $event  The event instance.
      *
-     * @return  void
-     *
      * @since   2.5
      * @throws  Exception on database error.
      */
@@ -379,8 +367,6 @@ final class Kunena extends Adapter implements SubscriberInterface
      * Method to remove the link information for items that have been deleted.
      *
      * @param   AfterDeleteEvent   $event  The event instance.
-     *
-     * @return  void
      *
      * @since   2.5
      * @throws  Exception on database error.
@@ -505,8 +491,6 @@ final class Kunena extends Adapter implements SubscriberInterface
      * Method to index an item. The item must be a FinderIndexerResult object.
      *
      * @param   Result  $item  The item to index as an FinderIndexerResult object.
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      * @throws  Exception on database error.
@@ -680,7 +664,6 @@ final class Kunena extends Adapter implements SubscriberInterface
      *
      * @param   KunenaMessage $message  The KunenaMessage object
      *
-     * @return  Result
      * @since   Kunena 6.0
      * @throws  Exception
      *
@@ -785,7 +768,6 @@ final class Kunena extends Adapter implements SubscriberInterface
      *
      * @param   int  $threadId  The id of the thread (head message id).
      *
-     * @return  string
      * @since   Kunena 6.0
      */
     protected function getThreadSubject($threadId): string
@@ -881,8 +863,6 @@ final class Kunena extends Adapter implements SubscriberInterface
      *
      * @param   TableKunenaCategories  $table  The table of the category.
      *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     protected function categoryIndexState(TableKunenaCategories $table): array
@@ -913,8 +893,6 @@ final class Kunena extends Adapter implements SubscriberInterface
      *
      * @param   array  $old  The state of before (categoryIndexState()).
      * @param   array  $new  The state of now.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -967,8 +945,6 @@ final class Kunena extends Adapter implements SubscriberInterface
      * differs.
      *
      * @param   int[]  $catids  The ids of the categories.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */
@@ -1034,8 +1010,6 @@ final class Kunena extends Adapter implements SubscriberInterface
     /**
      * Is the forum for its registered users only (the setting "Registered Users Only")?
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     private static function forRegisteredOnly(): bool
@@ -1050,7 +1024,6 @@ final class Kunena extends Adapter implements SubscriberInterface
      *
      * @param   int $catid The id of the category
      *
-     * @return  integer
      * @since   Kunena 6.0
      * @throws  Exception
      */

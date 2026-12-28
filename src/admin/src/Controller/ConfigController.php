@@ -38,8 +38,6 @@ class ConfigController extends BaseController
     /**
      * Save and stay on the configuration, on the same section.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public function apply(): void
@@ -49,8 +47,6 @@ class ConfigController extends BaseController
 
     /**
      * Save and go back to the dashboard.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */
@@ -62,8 +58,6 @@ class ConfigController extends BaseController
     /**
      * Leave the configuration without saving.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public function cancel(): void
@@ -74,8 +68,6 @@ class ConfigController extends BaseController
 
     /**
      * @param   bool  $stay  Stay on the configuration after the save.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */

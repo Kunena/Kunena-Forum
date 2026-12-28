@@ -148,8 +148,6 @@ trait MessageAuthoriseTrait
     /**
      * A scheduled reply of which the date has not come: only its author and the moderators see it.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     private function waitsForItsDate(): bool
@@ -160,8 +158,6 @@ trait MessageAuthoriseTrait
     /**
      * Is this the last message of the topic, for the right to edit or delete only that one. A reply which waits for a moderator is never the
      * last post of the topic, so its author could not correct or withdraw it: it is when no later post is published.
-     *
-     * @return  boolean
      *
      * @throws  Exception
      * @since   Kunena 8.0

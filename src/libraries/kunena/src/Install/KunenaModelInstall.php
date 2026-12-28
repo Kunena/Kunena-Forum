@@ -98,8 +98,6 @@ class KunenaModelInstall extends BaseDatabaseModel
      *
      * @param   Exception  $e  The exception of the database driver.
      *
-     * @return  integer
-     *
      * @since   Kunena 8.0
      */
     private function databaseErrorNumber(Exception $e): int
@@ -112,8 +110,6 @@ class KunenaModelInstall extends BaseDatabaseModel
 
     /**
      * @param   object  $action  action
-     *
-     * @return array|null
      *
      * @since   Kunena 6.0
      */
@@ -187,8 +183,6 @@ class KunenaModelInstall extends BaseDatabaseModel
      * navigation tab and publish it in the Kunena module position kunena_menu.
      * In addition, it checks if there is a link to Kunena in any of the menus
      * and if not, adds a forum link in the mainmenu.
-     *
-     * @return  void
      *
      * @throws  Exception
      * @throws  KunenaException
@@ -290,8 +284,6 @@ class KunenaModelInstall extends BaseDatabaseModel
      * @param   string  $langCode        The language of the titles and aliases, like en-GB.
      * @param   string  $parentLanguage  The language of the forum item and of its sub items: * on a single language site, else the language.
      * @param   bool    $multilingual    Are the items made for several languages.
-     *
-     * @return  boolean
      *
      * @throws  KunenaException
      * @throws  Exception

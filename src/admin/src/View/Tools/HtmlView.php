@@ -370,8 +370,6 @@ class HtmlView extends BaseHtmlView
     /**
      * The confirmations, the "select all" boxes, the dialog and the suggestions of the tools (kunena-tools.js).
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     private function useToolsScript(): void
@@ -392,8 +390,6 @@ class HtmlView extends BaseHtmlView
      * The toolbar of a tool of Kunena 8.0: Close is a link back to the tools (the pages have no form adminForm to submit the
      * cancel task of the tools).
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     protected function setToolBarTool(): void
@@ -409,8 +405,6 @@ class HtmlView extends BaseHtmlView
      * The data of a tool of Kunena 8.0.
      *
      * @param   string  $layout  The layout (TOOLS).
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      *
@@ -774,8 +768,6 @@ class HtmlView extends BaseHtmlView
     /**
      * Add the page title and toolbar.
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function setToolBar(): void
@@ -793,8 +785,6 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function setToolBarCleanupIP(): void
@@ -810,8 +800,6 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function setToolBarDiagnostics(): void
@@ -825,8 +813,6 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function setToolBarMenu(): void
@@ -856,8 +842,6 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function setToolBarPrune(): void
@@ -873,8 +857,6 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function setToolBarPurgeReStatements(): void
@@ -890,8 +872,6 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     protected function setToolBarPruneFiles(): void
@@ -904,8 +884,6 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function setToolBarRecount(): void
@@ -921,8 +899,6 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function setToolBarReport(): void
@@ -936,8 +912,6 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function setToolBarSubscriptions(): void
@@ -951,8 +925,6 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected function setToolBarSyncUsers(): void
@@ -968,8 +940,6 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 7.0.2
      */
     protected function setToolBarSetupsocials(): void
@@ -985,8 +955,6 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 7.1.0
      */
     protected function setToolBarModifysocials(): void
@@ -1002,8 +970,6 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 7.1.0
      */
     protected function setToolBarDeletesocials(): void

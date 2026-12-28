@@ -115,8 +115,6 @@ abstract class KunenaTopicListPreload
      * Survey the lists of a page: their finders note the topics and the messages which they find and give nothing, so the lists
      * prepare nothing; the page loads all of them together (stopSurvey) and then prepares the lists for real.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public static function startSurvey(): void
@@ -128,8 +126,6 @@ abstract class KunenaTopicListPreload
 
     /**
      * Is the page surveying its lists?
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -143,8 +139,6 @@ abstract class KunenaTopicListPreload
      *
      * @param   string  $kind  topics or messages.
      * @param   array   $ids   The ids.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */
@@ -160,8 +154,6 @@ abstract class KunenaTopicListPreload
     /**
      * Did a finder note something since the last question? The list which was prepared then must be prepared again.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function takeFound(): bool
@@ -175,8 +167,6 @@ abstract class KunenaTopicListPreload
     /**
      * End the survey: load the topics and the messages which the finders found, the messages (with their topics) with one query
      * and the topics with one more.
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 8.0
@@ -205,8 +195,6 @@ abstract class KunenaTopicListPreload
      *
      * @param   array  $surveyed  topics and messages (ids by id).
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 8.0
      */
@@ -226,8 +214,6 @@ abstract class KunenaTopicListPreload
     /**
      * Open a collection: until it is closed, the lists add what they need instead of loading it.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public static function start(): void
@@ -237,8 +223,6 @@ abstract class KunenaTopicListPreload
 
     /**
      * Do the lists add what they need here (a collection is open)?
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -254,8 +238,6 @@ abstract class KunenaTopicListPreload
      * @param   int[]          $users      The users which it shows.
      * @param   int[]          $messages   The last messages of its topics.
      * @param   int[]          $locations  The messages whose place it needs (besides the first new message of each topic).
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */
@@ -313,8 +295,6 @@ abstract class KunenaTopicListPreload
     /**
      * Close a collection: when it is the last one, load what the lists added, with one query per kind.
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 8.0
      */
@@ -348,8 +328,6 @@ abstract class KunenaTopicListPreload
      * Load a collection: what ListDisplay::prepareTopics() loads for one list, for all the lists.
      *
      * @param   array  $collected  users, topics, messages and locations.
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 8.0

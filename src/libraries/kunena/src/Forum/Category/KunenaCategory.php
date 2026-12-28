@@ -605,8 +605,6 @@ class KunenaCategory extends KunenaDatabaseObject
      *
      * @param   mixed  $user  user
      *
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -622,8 +620,6 @@ class KunenaCategory extends KunenaDatabaseObject
      * @example if ($category->isAuthorised('admin')) $category->addModerators(array($user1, $user2, $user3));
      *
      * @param   array  $users  users
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      *
@@ -647,8 +643,6 @@ class KunenaCategory extends KunenaDatabaseObject
      *
      * @param   object|null  $translation  Row with name, description and headerdesc, null for no translation.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public function applyTranslation(?object $translation): void
@@ -671,8 +665,6 @@ class KunenaCategory extends KunenaDatabaseObject
     /**
      * The name which the category was saved with, also while its translation is shown.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public function getOriginalName(): string
@@ -683,8 +675,6 @@ class KunenaCategory extends KunenaDatabaseObject
     /**
      * Put back the values which the translation of the page replaced (name, description, header): for a form which edits the
      * category, which saves what it shows.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */
@@ -1157,8 +1147,6 @@ class KunenaCategory extends KunenaDatabaseObject
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      * @throws  Exception
      */
@@ -1257,8 +1245,6 @@ class KunenaCategory extends KunenaDatabaseObject
      * The first free alias after the one given (general-2, general-3...), for an alias made from the name which is taken.
      *
      * @param   string  $alias  The alias which is taken.
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 8.0
@@ -1649,8 +1635,6 @@ class KunenaCategory extends KunenaDatabaseObject
     /**
      * @param   string  $alias  alias
      *
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      * @throws Exception
      */
@@ -1744,8 +1728,6 @@ class KunenaCategory extends KunenaDatabaseObject
      * Get users, who can administrate this category.
      *
      * @param   bool  $includeGlobal  include global
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      * @throws  Exception
@@ -1894,8 +1876,6 @@ class KunenaCategory extends KunenaDatabaseObject
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      * @throws  Exception
      */
@@ -1936,8 +1916,6 @@ class KunenaCategory extends KunenaDatabaseObject
     }
 
     /**
-     * @return  KunenaTopic
-     *
      * @since   Kunena 6.0
      * @throws  Exception
      */
@@ -1957,8 +1935,6 @@ class KunenaCategory extends KunenaDatabaseObject
     /**
      * @param   bool  $children  children
      * @param   bool  $xhtml     xhtml
-     *
-     * @return string
      *
      * @since   Kunena 6.0
      * @throws Exception
@@ -1981,8 +1957,6 @@ class KunenaCategory extends KunenaDatabaseObject
      *
      * @param   bool  $includeGlobal  include global
      * @param   bool  $objects        objects
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      * @throws  Exception
@@ -2037,8 +2011,6 @@ class KunenaCategory extends KunenaDatabaseObject
 
     /**
      * @param   mixed  $user  user
-     *
-     * @return  KunenaCategory
      *
      * @since   Kunena 6.0
      */
@@ -2123,8 +2095,6 @@ class KunenaCategory extends KunenaDatabaseObject
     }
 
     /**
-     * @return  KunenaCategory
-     *
      * @since   Kunena 6.0
      * @throws  Exception
      */
@@ -2134,8 +2104,6 @@ class KunenaCategory extends KunenaDatabaseObject
     }
 
     /**
-     * @return  integer
-     *
      * @since   Kunena 6.0
      * @throws  Exception
      */
@@ -2147,8 +2115,6 @@ class KunenaCategory extends KunenaDatabaseObject
     }
 
     /**
-     * @return  integer
-     *
      * @since   Kunena 6.0
      * @throws  Exception
      */
@@ -2187,8 +2153,6 @@ class KunenaCategory extends KunenaDatabaseObject
     /**
      * Get published state in text.
      *
-     * @return  string
-     *
      * @since   Kunena 4.0
      */
     public function getState(): string
@@ -2210,8 +2174,6 @@ class KunenaCategory extends KunenaDatabaseObject
      * Get if the user has subscribed on this category.
      *
      * @param   mixed  $userid  userid
-     *
-     * @return  boolean
      *
      * @since   Kunena 2.0
      * @throws  Exception
@@ -2289,8 +2251,6 @@ class KunenaCategory extends KunenaDatabaseObject
     }
 
     /**
-     * @return  integer
-     *
      * @since   Kunena 6.0
      * @throws  Exception
      */
@@ -2304,8 +2264,6 @@ class KunenaCategory extends KunenaDatabaseObject
     /**
      * @param   mixed     $category  Fake category (or null).
      * @param   int|null  $action    Limitstart.
-     *
-     * @return  Uri
      *
      * @since   Kunena 6.0
      * @throws  Exception
@@ -2348,8 +2306,6 @@ class KunenaCategory extends KunenaDatabaseObject
      *
      * @param   mixed  $user  user
      *
-     * @return  KunenaCategoryUser
-     *
      * @since   Kunena 6.0
      * @throws  Exception
      */
@@ -2361,8 +2317,6 @@ class KunenaCategory extends KunenaDatabaseObject
     /**
      * Are the replies hidden for guests (they are asked to log in to see the answers): the setting of the category, or when the category
      * has none (empty), the global setting of the forum.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -2382,8 +2336,6 @@ class KunenaCategory extends KunenaDatabaseObject
      *
      * @param   string           $action  action
      * @param   KunenaUser|null  $user    user
-     *
-     * @return  boolean
      *
      * @throws Exception
      *@since   Kunena 4.0
@@ -2406,8 +2358,6 @@ class KunenaCategory extends KunenaDatabaseObject
      *
      * @param   int  $userid  userid
      *
-     * @return  boolean
-     *
      * @since   Kunena 1.6
      */
     public function isCheckedOut(int $userid): bool
@@ -2428,8 +2378,6 @@ class KunenaCategory extends KunenaDatabaseObject
      * May the members post anonymously in the category. Not where the users see only their own topics: an anonymous topic has no author, so its
      * starter could never open it again nor read the answers.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public function allowsAnonymous(): bool
@@ -2438,8 +2386,6 @@ class KunenaCategory extends KunenaDatabaseObject
     }
 
     /**
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     public function isSection(): bool
@@ -2451,8 +2397,6 @@ class KunenaCategory extends KunenaDatabaseObject
      * @see     KunenaDatabaseObject::load()
      *
      * @param   int|null  $id  id
-     *
-     * @return  boolean
      *
      * @since   Kunena 6.0
      *
@@ -2486,8 +2430,6 @@ class KunenaCategory extends KunenaDatabaseObject
      * @param   array|null  $fields      fields
      * @param   mixed       $user        user
      * @param   array|null  $safefields  safefields
-     *
-     * @return  array
      *
      * @throws Exception
      *@since   Kunena 6.0
@@ -2585,8 +2527,6 @@ class KunenaCategory extends KunenaDatabaseObject
      *
      * @param   mixed  $user  user
      *
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -2657,8 +2597,6 @@ class KunenaCategory extends KunenaDatabaseObject
      *
      * @param   bool   $value  value
      *
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -2673,8 +2611,6 @@ class KunenaCategory extends KunenaDatabaseObject
      *
      * @param   boolean  $value  True for subscribe, false for unsubscribe.
      * @param   mixed    $user   user
-     *
-     * @return  boolean
      *
      * @since   Kunena 6.0
      * @throws  Exception
@@ -2854,8 +2790,6 @@ class KunenaCategory extends KunenaDatabaseObject
      * @param   int          $topicdelta  topicdelta
      * @param   int          $postdelta   postdelta
      *
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      * @throws Exception
      */
@@ -2893,8 +2827,6 @@ class KunenaCategory extends KunenaDatabaseObject
      * @param   KunenaTopic  $topic       topic
      * @param   int          $topicdelta  topicdelta
      * @param   int          $postdelta   postdelta
-     *
-     * @return  boolean
      *
      * @throws  Exception
      * @since   Kunena 8.0
@@ -2976,8 +2908,6 @@ class KunenaCategory extends KunenaDatabaseObject
      * The alias with the id of the category in front of it (12-general); the alias made of the id only when the name gives none.
      *
      * @param   string  $alias  The alias, made from the name.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */

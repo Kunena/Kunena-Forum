@@ -99,8 +99,6 @@ abstract class KunenaApiReply
      *
      * @param   string  $message  The text of the request.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     private static function storedText(string $message): string
@@ -115,8 +113,6 @@ abstract class KunenaApiReply
      * Whether a message has text which is shown: something else than BBCode tags and spaces.
      *
      * @param   string  $message  The BBCode of the message.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -142,8 +138,6 @@ abstract class KunenaApiReply
      * @param   int   $seconds       The option flood protection (0: off).
      * @param   bool  $moderator     The user moderates the category.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function isFlood(int $lastPostTime, int $now, int $seconds, bool $moderator): bool
@@ -163,8 +157,6 @@ abstract class KunenaApiReply
      * @param   string  $message      The text of the reply.
      * @param   int     $now          The time now.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function isDuplicate(int $lastUserid, string $lastMessage, int $lastTime, int $userid, string $message, int $now): bool
@@ -179,8 +171,6 @@ abstract class KunenaApiReply
      * @param   int   $posts      The number of messages of the user.
      * @param   int   $holdPosts  The option (0: off).
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function holdsNewUser(bool $moderator, int $posts, int $holdPosts): bool
@@ -193,8 +183,6 @@ abstract class KunenaApiReply
      * the API refuses the reply, so that the client knows that its text would not be posted as it is.
      *
      * @param   string  $message  The BBCode of the message.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -209,8 +197,6 @@ abstract class KunenaApiReply
      *
      * @param   string  $message  The BBCode of the message.
      * @param   string  $host     The host of the site.
-     *
-     * @return  integer
      *
      * @since   Kunena 8.0
      */
@@ -261,8 +247,6 @@ abstract class KunenaApiReply
      * @param   string[]  $addresses  The addresses: with a scheme, //host/path or a path of the site.
      * @param   string    $host       The host of the site.
      *
-     * @return  integer
-     *
      * @since   Kunena 8.0
      */
     public static function otherSites(array $addresses, string $host): int
@@ -300,8 +284,6 @@ abstract class KunenaApiReply
      * @param   bool                    $noLinks   The user may not post links and images (the option for the new users).
      * @param   int|null                $maxLinks  The most links to other sites, null: any number.
      * @param   KunenaBBCodeLinks|null  $parser    The parser, null: a new one.
-     *
-     * @return  void
      *
      * @throws  RuntimeException  403 for a link or an image of a new user, 400 for too many links.
      * @throws  Exception
@@ -468,8 +450,6 @@ abstract class KunenaApiReply
     /**
      * Whether the site has a captcha which the form would show.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     protected static function captchaEnabled(): bool
@@ -504,8 +484,6 @@ abstract class KunenaApiReply
      * A positive id, or 0.
      *
      * @param   mixed  $value  The value of the body.
-     *
-     * @return  integer
      *
      * @since   Kunena 8.0
      */

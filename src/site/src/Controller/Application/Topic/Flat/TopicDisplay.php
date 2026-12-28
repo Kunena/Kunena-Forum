@@ -30,8 +30,6 @@ class TopicDisplay extends Display
     /**
      * Return true if layout exists: the flat layout uses the page of the topic.
      *
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception

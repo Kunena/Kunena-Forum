@@ -36,8 +36,6 @@ class Kunenagrid
      * @param   string       $new_direction  An optional direction for the new column
      * @param   string|null  $form           form
      *
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public static function sort(string $title, string $order, $direction = 'asc', $selected = 0, $task = null, $new_direction = 'asc', $form = null): string
@@ -67,8 +65,6 @@ class Kunenagrid
      * @param   integer  $recId       The record id
      * @param   boolean  $checkedOut  checkout
      * @param   string   $name        The name of the form element
-     *
-     * @return  string
      *
      * @since   Kunena 6.0
      */

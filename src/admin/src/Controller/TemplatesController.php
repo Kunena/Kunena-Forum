@@ -67,8 +67,6 @@ class TemplatesController extends KunenaController
     /**
      * Install a template from a package which is uploaded.
      *
-     * @return bool
-     *
      * @since   Kunena 2.0
      * @throws Exception
      */
@@ -105,8 +103,6 @@ class TemplatesController extends KunenaController
     /**
      * Install a template of kunena.org, from the address of its file (the list of kunena.org under the installed templates).
      * Only a file of the host of that list, over https: the address comes from the form.
-     *
-     * @return bool
      *
      * @since   Kunena 8.0
      * @throws Exception
@@ -164,8 +160,6 @@ class TemplatesController extends KunenaController
     /**
      * The token of the form and the right to install templates; without them, the user goes back to the templates.
      *
-     * @return bool
-     *
      * @since   Kunena 8.0
      * @throws Exception
      */
@@ -189,8 +183,6 @@ class TemplatesController extends KunenaController
      *
      * @param   string  $package  The package, in the folder of the temporary files.
      * @param   string  $name     Its name for the messages: the name of the uploaded file, or the address of kunena.org.
-     *
-     * @return bool
      *
      * @since   Kunena 8.0
      * @throws Exception

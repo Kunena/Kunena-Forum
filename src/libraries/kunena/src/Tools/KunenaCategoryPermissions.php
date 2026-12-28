@@ -93,8 +93,6 @@ class KunenaCategoryPermissions
      * @param   array      $target   The row of the category to copy to.
      * @param   int[]|int  $default  The value of a category without one.
      *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     private static function paramChange(string $name, array $source, array $target, array|int $default): array
@@ -122,8 +120,6 @@ class KunenaCategoryPermissions
      * The title of a field on the page.
      *
      * @param   string  $field  A field of FIELDS, or params.<name>.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -207,8 +203,6 @@ class KunenaCategoryPermissions
      * @param   string  $field  The field (FIELDS).
      * @param   string  $value  The value.
      * @param   array   $names  namesOnSite().
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */

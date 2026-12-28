@@ -36,8 +36,6 @@ class KunenaDatabaseTables
     /**
      * Is the database one whose tables this tool knows (MySQL, MariaDB)?
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function isSupported(): bool

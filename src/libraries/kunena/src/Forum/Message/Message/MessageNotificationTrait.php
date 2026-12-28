@@ -70,8 +70,6 @@ trait MessageNotificationTrait
      *
      * @param   Mail  $mail  The mail.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     protected function addForumHeaders(Mail $mail): void
@@ -174,8 +172,6 @@ trait MessageNotificationTrait
      * @param   bool    $follower      The recipient follows the author.
      * @param   bool    $approvedAuthor  The recipient is the author of the message which a moderator approved.
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -220,8 +216,6 @@ trait MessageNotificationTrait
      * @param   string  $email         The address.
      * @param   string  $language      The language of the recipient.
      * @param   bool    $approvedAuthor  The recipient is the author of the message which a moderator approved.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -403,8 +397,6 @@ trait MessageNotificationTrait
      * @param   int   $topicId      The topic id.
      * @param   int   $firstPostId  The id of the first message of the topic.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     protected function getEmailMessageId(int $messageId, int $topicId, int $firstPostId): string
@@ -485,8 +477,6 @@ trait MessageNotificationTrait
      * @param   string  $description  The text before the link (COM_KUNENA_EMAIL_UNSUBSCRIBE_DESC).
      * @param   string  $label        The text of the link (COM_KUNENA_EMAIL_UNSUBSCRIBE).
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function unsubscribeHtml(string $url, string $description, string $label): string
@@ -507,8 +497,6 @@ trait MessageNotificationTrait
      * @param   string  $url          The address to unsubscribe.
      * @param   string  $description  The text before the address.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function unsubscribePlain(string $url, string $description): string
@@ -523,8 +511,6 @@ trait MessageNotificationTrait
      * @param   string  $text        The translated text.
      * @param   string  $boardTitle  The name of the forum.
      * @param   string  $author      The name of the author of the message.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -566,8 +552,6 @@ trait MessageNotificationTrait
      *
      * @param   string  $text  The text of a message.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function mentionText(string $text): string
@@ -585,8 +569,6 @@ trait MessageNotificationTrait
      * A text without its [quote] blocks (also the nested ones): what the author wrote himself.
      *
      * @param   string  $text  The text of a message.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -616,8 +598,6 @@ trait MessageNotificationTrait
      * @param   bool  $isReply         The message is a reply (not the first message of a topic).
      * @param   bool  $approvedAuthor  The recipient is the author of the message which a moderator approved.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function subscriptionHeadingKey(bool $isReply, bool $approvedAuthor): string
@@ -639,8 +619,6 @@ trait MessageNotificationTrait
      * @param   string  $authorEmail    The address of the author.
      * @param   bool    $authorMayRead  The author may read the message.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function authorGetsApprovalEmail(int $authorId, int $approverId, bool $authorExists, bool $authorBlocked, string $authorEmail, bool $authorMayRead): bool
@@ -658,8 +636,6 @@ trait MessageNotificationTrait
      *
      * @param   array   $emailToList  The recipients.
      * @param   object  $author       The author (userid and email).
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */
@@ -684,8 +660,6 @@ trait MessageNotificationTrait
     /**
      * The address part of the Message-ID of the e-mails of the forum: the domain of the site.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     protected function getMessageIdDomain(): string
@@ -703,8 +677,6 @@ trait MessageNotificationTrait
      * @param   string   $string  string
      * @param   integer  $start   start
      * @param   integer  $length  length
-     *
-     * @return  string
      *
      * @since   Kunena 5.0.2
      */
@@ -731,8 +703,6 @@ trait MessageNotificationTrait
     }
 
     /**
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -744,8 +714,6 @@ trait MessageNotificationTrait
 
     /**
      * Mark a published message as told to its subscribers (the column notified), once.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */
@@ -1106,8 +1074,6 @@ trait MessageNotificationTrait
      * @param   KunenaUser  $user       The user of the list.
      * @param   bool        $moderates  He is on the list as a moderator or an administrator.
      *
-     * @return  bool
-     *
      * @throws  Exception
      * @since   Kunena 8.0
      */
@@ -1149,8 +1115,6 @@ trait MessageNotificationTrait
      * @param   boolean  $once
      * @param   array    $sentusers
      * @param   callable|null  $onRecipientSent  Callback for each successfully sent recipient
-     *
-     * @return  boolean
      *
      * @throws  Exception
      * @since   Kunena 7.1
@@ -1264,8 +1228,6 @@ trait MessageNotificationTrait
      *
      * @param   array  $sentusers  The ids of the users.
      * @param   bool   $sent       False to take the mark away again.
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 8.0

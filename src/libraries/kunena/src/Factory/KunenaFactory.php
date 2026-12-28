@@ -50,8 +50,6 @@ abstract class KunenaFactory
      *
      * Returns the global {@link Activity} object, only creating it if it doesn't already exist.
      *
-     * @return  KunenaActivity
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -129,8 +127,6 @@ abstract class KunenaFactory
      * Returns the global {@link KunenaAvatar} object, only creating it if it doesn't
      * already exist.
      *
-     * @return  KunenaAvatar
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -143,8 +139,6 @@ abstract class KunenaFactory
      * Get a Kunena configuration object
      *
      * Returns the global {@link KunenaConfig} object, only creating it if it doesn't already exist.
-     *
-     * @return  KunenaConfig
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -159,8 +153,6 @@ abstract class KunenaFactory
      *
      * Returns the global {@link KunenaPrivate} object, only creating it if it doesn't already exist.
      *
-     * @return   KunenaPrivate
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -173,8 +165,6 @@ abstract class KunenaFactory
      * Get Kunena profile integration object
      *
      * Returns the global {@link KunenaProfile} object, only creating it if it doesn't already exist.
-     *
-     * @return  KunenaProfile
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -190,8 +180,6 @@ abstract class KunenaFactory
      * Returns the global {@link Session} object, only creating it if it doesn't already exist.
      *
      * @param   array|bool  $update  An array containing session options
-     *
-     * @return KunenaSession|null
      *
      * @since   Kunena 6.0
      * @throws Exception
@@ -212,8 +200,6 @@ abstract class KunenaFactory
      *
      * @param   string  $name  name
      *
-     * @return  KunenaTemplate
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -232,8 +218,6 @@ abstract class KunenaFactory
      *                         automatically.
      * @param   bool  $reload  reload
      *
-     * @return  KunenaUser
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -249,8 +233,6 @@ abstract class KunenaFactory
      *
      * @param   string  $file    file
      * @param   string  $client  client
-     *
-     * @return  mixed
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -307,8 +289,6 @@ abstract class KunenaFactory
      * @param   string  $client  client
      * @param   string  $langToLoad  lang to load
      *
-     * @return  mixed
-     *
      * @throws  Exception
      * @since   Kunena 7.1
      */
@@ -337,8 +317,6 @@ abstract class KunenaFactory
      * @param   object  $lang      language
      * @param   string  $filename  filename
      *
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     protected static function parseLanguage(object $lang, string $filename): bool
@@ -362,8 +340,6 @@ abstract class KunenaFactory
 
     /**
      * @param   boolean  $session  null
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */

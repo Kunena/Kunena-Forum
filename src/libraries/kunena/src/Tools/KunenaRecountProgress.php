@@ -50,8 +50,6 @@ class KunenaRecountProgress
      *
      * @param   int  $maxId  The highest id of a topic.
      *
-     * @return  int
-     *
      * @since   Kunena 8.0
      */
     public static function oneGo(int $maxId): int
@@ -64,8 +62,6 @@ class KunenaRecountProgress
      *
      * @param   string  $step   A name of STEPS.
      * @param   int     $maxId  The highest id of a topic.
-     *
-     * @return  int
      *
      * @since   Kunena 8.0
      */
@@ -114,8 +110,6 @@ class KunenaRecountProgress
      * The last topic of the batch which starts at a topic: the next batch starts right after it (BETWEEN includes both ends).
      *
      * @param   int  $start  The first topic of the batch.
-     *
-     * @return  int
      *
      * @since   Kunena 8.0
      */

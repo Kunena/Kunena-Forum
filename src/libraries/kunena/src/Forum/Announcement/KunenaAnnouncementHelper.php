@@ -47,8 +47,6 @@ abstract class KunenaAnnouncementHelper
     /**
      * Free up memory by cleaning up all cached items.
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public static function cleanup(): void
@@ -164,8 +162,6 @@ abstract class KunenaAnnouncementHelper
     /**
      * The announcement of the banner: the one the admin chose in the list, when it can be seen, else the newest.
      *
-     * @return  KunenaAnnouncement|null
-     *
      * @throws  Exception
      * @since   Kunena 8.0
      */
@@ -191,8 +187,6 @@ abstract class KunenaAnnouncementHelper
      * Get Count
      *
      * @param   bool  $filter  filter
-     *
-     * @return  integer
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -236,8 +230,6 @@ abstract class KunenaAnnouncementHelper
      *
      * @param   string  $layout  layout
      *
-     * @return  Uri
-     *
      * @since   Kunena 6.0
      */
     public static function getUri($layout = null): Uri
@@ -257,8 +249,6 @@ abstract class KunenaAnnouncementHelper
      * @param   string|null  $layout  layout
      * @param   bool         $xhtml   xhtml
      *
-     * @return string
-     *
      * @throws Exception
      * @since   Kunena 6.0
      */
@@ -273,8 +263,6 @@ abstract class KunenaAnnouncementHelper
      * Can the announcement be seen now (it is published and inside its dates)?
      *
      * @param   int  $id  The id of the announcement.
-     *
-     * @return  boolean
      *
      * @throws  Exception
      * @since   Kunena 8.0

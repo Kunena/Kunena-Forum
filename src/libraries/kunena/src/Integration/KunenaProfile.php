@@ -57,7 +57,6 @@ class KunenaProfile
      * @param   int   $userid  userid
      * @param   bool  $xhtml   xhtml
      *
-     * @return  string|false
      * @since   Kunena 5.0
      * @throws  Exception
      */
@@ -69,7 +68,6 @@ class KunenaProfile
     /**
      * Function to get the active KunenaProfile instance from the integration
      *
-     * @return  KunenaProfile
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -105,7 +103,6 @@ class KunenaProfile
      * @param   string      $visitorname  Name of the visitor
      * @param   bool        $escape       In case of the escapement is done in the method
      *
-     * @return  string
      * @since   Kunena 7.0
      */
     public function getProfileName(KunenaUser $user, string $visitorname = '', bool $escape = true): string
@@ -121,7 +118,6 @@ class KunenaProfile
      * @param   bool    $xhtml      xhtml
      * @param   string  $avatarTab  avatarTab
      *
-     * @return  string|false
      * @since   Kunena 5.0
      * @throws  Exception
      */
@@ -136,7 +132,6 @@ class KunenaProfile
      * @param   string  $action  action
      * @param   bool    $xhtml   xhtml
      *
-     * @return  string
      * @since   Kunena 5.0
      * @throws  Exception
      */
@@ -157,7 +152,6 @@ class KunenaProfile
      *
      * @param   int  $limit  limit
      *
-     * @return  array
      * @since   Kunena 6.0
      * @throws  Exception
      */
@@ -175,7 +169,6 @@ class KunenaProfile
      *
      * @param   int  $limit  limit
      *
-     * @return  array
      * @since   Kunena 6.0
      */
     protected function getTopHitsArray(int $limit = 0): array
@@ -189,7 +182,6 @@ class KunenaProfile
      * @param   string  $action  action
      * @param   bool    $xhtml   xhtml
      *
-     * @return  string|false
      * @since   Kunena 5.0
      */
     public function getUserListURL(string $action = '', bool $xhtml = \true): string|false
@@ -203,7 +195,6 @@ class KunenaProfile
      * @param   KunenaLayout  $view    view
      * @param   Registry      $params  params
      *
-     * @return  string
      * @since   Kunena 5.0
      */
     public function showProfile(KunenaLayout $view, Registry $params): string
@@ -218,8 +209,6 @@ class KunenaProfile
      *
      * @param   int  $userid    The user (the author of the file).
      * @param   int  $friendid  The other user.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */

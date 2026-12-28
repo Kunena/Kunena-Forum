@@ -47,8 +47,6 @@ final class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwa
     /**
      * Returns an array of events this subscriber will listen to.
      *
-     * @return  array
-     *
      * @since   7.0.0
      */
     public static function getSubscribedEvents(): array
@@ -63,7 +61,6 @@ final class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwa
      *
      * @param   QuickIconsEvent  $event  event
      *
-     * @return  void
      * @since   Kunena 6.0
      *
      * @throws Exception

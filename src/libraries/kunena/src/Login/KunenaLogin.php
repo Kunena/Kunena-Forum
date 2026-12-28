@@ -61,8 +61,6 @@ class KunenaLogin
     }
 
     /**
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     public function enabled(): bool
@@ -157,8 +155,6 @@ class KunenaLogin
     }
 
     /**
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     public function getRememberMe(): bool

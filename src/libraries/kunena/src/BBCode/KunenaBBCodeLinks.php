@@ -189,8 +189,6 @@ class KunenaBBCodeLinks extends KunenaBBCode
      * @param   string  $type     links, images or emails.
      * @param   string  $address  The address.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     private function mark(string $type, string $address): string

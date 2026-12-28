@@ -177,8 +177,6 @@ class KunenaCacheFolders
      * @param   string  $dir   The folder.
      * @param   int     $mode  The mode of RecursiveIteratorIterator.
      *
-     * @return  RecursiveIteratorIterator
-     *
      * @since   Kunena 8.0
      */
     private static function items(string $dir, int $mode): RecursiveIteratorIterator
@@ -194,8 +192,6 @@ class KunenaCacheFolders
      *
      * @param   string  $dir   The folder.
      * @param   string  $path  The path.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */

@@ -41,8 +41,6 @@ class WidgetRating extends KunenaLayout
      * The number of reviews of the topic, asked only when the stars are shown: the rows gave it to the widget, and each row of a
      * list asked the database for it (one query for each topic) also when the ratings are off and the widget shows nothing.
      *
-     * @return  int
-     *
      * @since   Kunena 8.0
      */
     public function getReviewCount(): int

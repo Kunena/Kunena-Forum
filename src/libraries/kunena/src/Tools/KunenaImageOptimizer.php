@@ -99,8 +99,6 @@ class KunenaImageOptimizer
      * @param   string  $filename   The name.
      * @param   string  $extension  The new extension.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function rename(string $filename, string $extension): string
@@ -115,8 +113,6 @@ class KunenaImageOptimizer
      *
      * @param   string  $folder    The folder.
      * @param   string  $filename  The name.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -141,8 +137,6 @@ class KunenaImageOptimizer
 
     /**
      * Can this site write WebP?
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -350,8 +344,6 @@ class KunenaImageOptimizer
      *
      * @param   array  $row  The row of the attachment.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     private static function isNamedInText(array $row): bool
@@ -376,8 +368,6 @@ class KunenaImageOptimizer
 
     /**
      * The attachments which are images of a type which is optimized, the heaviest first.
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */

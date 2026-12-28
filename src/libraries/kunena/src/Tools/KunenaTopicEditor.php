@@ -112,8 +112,6 @@ class KunenaTopicEditor
      * @param   string  $subject  The subject.
      * @param   string  $message  The text.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function hash(string $subject, string $message): string
@@ -125,8 +123,6 @@ class KunenaTopicEditor
      * A subject as it is saved: one line, no space around it, not longer than the column.
      *
      * @param   string  $subject  The subject.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -197,8 +193,6 @@ class KunenaTopicEditor
      *
      * @param   array  $messages  The messages of the page: id => row.
      * @param   array  $refused   The refused ones of saveOnSite().
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */

@@ -124,8 +124,6 @@ abstract class KunenaForum
      * row. The first row was read (the oldest: the version of the first installation), so an upgraded forum gave the version it
      * once started with.
      *
-     * @return  object|null
-     *
      * @since   Kunena 8.0
      */
     protected static function installedVersion(): ?object
@@ -139,8 +137,6 @@ abstract class KunenaForum
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     protected static function buildVersion(): void
@@ -194,8 +190,6 @@ abstract class KunenaForum
      * @param   string          $layout    Name of the layout.
      * @param   null|string     $template  Name of the template file.
      * @param   array|Registry  $params    Extra parameters to control the model.
-     *
-     * @return  void
      *
      * @throws Exception
      * @since   Kunena 6.0
@@ -398,8 +392,6 @@ abstract class KunenaForum
      * Is this an internal version (the version name INTERNAL of the package)? The tools for the developers of Kunena (Git
      * Install, the restore of the build tokens) are only offered there.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function isInternal(): bool
@@ -411,8 +403,6 @@ abstract class KunenaForum
     /**
      * May the current user see what the debug mode and the profiler of Kunena show: the administrators and the global moderators. Every
      * visitor saw the paths of the files of the site, the errors of PHP and the queries of the page.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -429,8 +419,6 @@ abstract class KunenaForum
     /**
      * Is the debug mode of Kunena, or the one of Joomla, on for the current user (see isDebugViewer()).
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function showsDebug(): bool
@@ -440,8 +428,6 @@ abstract class KunenaForum
 
     /**
      * Is the profiler of Kunena on for the current user (see isDebugViewer()).
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -508,8 +494,6 @@ abstract class KunenaForum
      *        \Kunena\Forum\Libraries\Factory\KunenaFactory::loadLanguage();
      *    }
      * </code>
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 2.0.0-BETA2

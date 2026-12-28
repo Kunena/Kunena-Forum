@@ -56,8 +56,6 @@ class KunenaSettingsSnapshot
      *
      * @param   string  $name  The setting.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function isPrivate(string $name): bool
@@ -69,8 +67,6 @@ class KunenaSettingsSnapshot
      * A value as it is compared: the settings keep "1", 1 and true for the same.
      *
      * @param   mixed  $value  The value.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -174,8 +170,6 @@ class KunenaSettingsSnapshot
      *
      * @param   mixed  $value  The value.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function isList(mixed $value): bool
@@ -227,8 +221,6 @@ class KunenaSettingsSnapshot
      * @param   string  $name   The setting.
      * @param   mixed   $value  The value of the file.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function isMissingTemplate(string $name, mixed $value): bool
@@ -244,8 +236,6 @@ class KunenaSettingsSnapshot
      *
      * @param   mixed       $value  The value of the snapshot.
      * @param   array|null  $range  [min, max] of the field (null when it has none).
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -311,8 +301,6 @@ class KunenaSettingsSnapshot
     /**
      * The settings of this site.
      *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     public static function currentOnSite(): array
@@ -322,8 +310,6 @@ class KunenaSettingsSnapshot
 
     /**
      * The file of the settings of this site which differ from the defaults.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */

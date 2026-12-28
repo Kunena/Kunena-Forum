@@ -66,8 +66,6 @@ abstract class KunenaTopicHelper
      *
      * @param   int[]  $ids  Topic ids.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public static function loadAlso(array $ids): void
@@ -84,8 +82,6 @@ abstract class KunenaTopicHelper
     /**
      * Free up memory by cleaning up all cached items.
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public static function cleanup(): void
@@ -100,8 +96,6 @@ abstract class KunenaTopicHelper
      *
      * @param   int  $topicId  The topic.
      * @param   int  $userid   The user.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -366,8 +360,6 @@ abstract class KunenaTopicHelper
      *
      * @param   integer[]  $ids  The ids of the topics.
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 8.0
      */
@@ -386,8 +378,6 @@ abstract class KunenaTopicHelper
      * @param   mixed  $ids    ids
      * @param   bool   $value  value
      * @param   mixed  $user   user
-     *
-     * @return  integer
      *
      * @since   Kunena 6.0
      *
@@ -629,8 +619,6 @@ abstract class KunenaTopicHelper
      * @param   int    $limit       limit
      * @param   array  $params      params
      *
-     * @return array
-     *
      * @since   Kunena 6.0
      *
      * @throws Exception
@@ -868,8 +856,6 @@ abstract class KunenaTopicHelper
 
     /**
      * @param   array  $ids  ids
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      *
@@ -1124,8 +1110,6 @@ abstract class KunenaTopicHelper
      * @param   bool   $value  value
      * @param   mixed  $user   user
      *
-     * @return  integer
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -1160,8 +1144,6 @@ abstract class KunenaTopicHelper
      * @param   int[]              $categoryIds     The categories the user may read.
      * @param   string             $ownTopicsWhere  The condition of the categories where the user only sees his own topics
      *                                              (on a.category_id and a.first_post_userid), or ''.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -1202,8 +1184,6 @@ abstract class KunenaTopicHelper
      * topic which is restored is indexed again by its save.
      *
      * @param   string  $idlist  The ids of the topics, separated by commas.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */

@@ -35,8 +35,6 @@ abstract class KunenaHelper
      * @param   int     $userid  The User ID
      * @param   bool    $single  Get single item or multiple / all items
      *
-     * @return array
-     *
      * @since   6.1.0
      */
     public static function getUserItems(string $table, string $field, int $userid, bool $single = false): array
@@ -66,8 +64,6 @@ abstract class KunenaHelper
      * @param   array  $excluded  The fields to exclude / remove
      * @param   array  $redacted  The fields to redact / replace values
      *
-     * @return array
-     *
      * @since   6.1.0
      */
     public static function processUserData(array $item, array $excluded, array $redacted): array
@@ -96,8 +92,6 @@ abstract class KunenaHelper
      * @param   string  $setField  The Table Field to set the new value for
      * @param   string  $setValue  The new value to set
      *
-     * @return bool
-     *
      * @since   6.1.0
      */
     public static function anomynizeUserData(string $table, string $field, int $userid, string $setField, string $setValue): bool
@@ -120,8 +114,6 @@ abstract class KunenaHelper
      * @param   string  $table     The Database Table to get the data from
      * @param   string  $field     The Table Field to match the User ID with
      * @param   int     $userid    The User ID
-     *
-     * @return bool
      *
      * @since   6.1.0
      */

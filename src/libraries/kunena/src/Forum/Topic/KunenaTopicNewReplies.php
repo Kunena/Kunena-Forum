@@ -39,8 +39,6 @@ abstract class KunenaTopicNewReplies
      *
      * @param   mixed  $interval  The setting of the template (seconds).
      *
-     * @return  integer
-     *
      * @since   Kunena 8.0
      */
     public static function interval(mixed $interval): int

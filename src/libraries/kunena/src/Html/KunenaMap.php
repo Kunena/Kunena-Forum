@@ -97,8 +97,6 @@ abstract class KunenaMap
      * @param   float  $latitude   The latitude.
      * @param   float  $longitude  The longitude.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function coordinatesUrl(float $latitude, float $longitude): string
@@ -170,8 +168,6 @@ abstract class KunenaMap
      * @param   array  $row  The row of the cache: coords, time and, for a service which did not answer, failed.
      * @param   int    $now  The time now.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function answersFromCache(array $row, int $now): bool
@@ -195,8 +191,6 @@ abstract class KunenaMap
      *
      * @param   string  $reason  The reason.
      *
-     * @return  false
-     *
      * @since   Kunena 8.0
      */
     protected static function failed(string $reason): false
@@ -210,8 +204,6 @@ abstract class KunenaMap
      * The address of a page with the location on a map.
      *
      * @param   string  $address  The address or the place.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -279,8 +271,6 @@ abstract class KunenaMap
      * @param   float  $longitude  The longitude.
      * @param   int    $zoom       The zoom level (1 to 18).
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function osmEmbedUrl(float $latitude, float $longitude, int $zoom = 10): string
@@ -301,8 +291,6 @@ abstract class KunenaMap
      * @param   float  $longitude  The longitude.
      * @param   int    $zoom       The zoom level.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function osmPageUrl(float $latitude, float $longitude, int $zoom = 10): string
@@ -312,8 +300,6 @@ abstract class KunenaMap
 
     /**
      * The provider of the maps: google or osm. Automatic uses Google Maps when an API key is filled in.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */

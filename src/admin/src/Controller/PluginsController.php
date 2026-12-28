@@ -127,8 +127,6 @@ class PluginsController extends AdminController
      *
      * @param   User|null  $user  The user.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function mayManagePlugins(?User $user): bool
@@ -141,8 +139,6 @@ class PluginsController extends AdminController
      *
      * @param   int[]  $ids     The ids of the request.
      * @param   int[]  $kunena  Those of them which are plugins of Kunena.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */

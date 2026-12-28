@@ -76,8 +76,6 @@ class KunenaMailTest
     /**
      * The settings of this site.
      *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     public static function settings(): array

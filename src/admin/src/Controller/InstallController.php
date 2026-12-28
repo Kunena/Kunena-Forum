@@ -33,8 +33,6 @@ class InstallController extends BaseController
     /**
      * Applies the statements of the update files which the database does not have yet.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception

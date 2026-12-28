@@ -115,8 +115,6 @@ abstract class KunenaDigest
      * @param   bool   $pluginEnabled  Is the plugin plg_task_kunena enabled?
      * @param   int[]  $taskStates     The states of the tasks of the routine (1: enabled, 0: disabled, -2: trashed).
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function canSend(bool $pluginEnabled, array $taskStates): bool
@@ -126,8 +124,6 @@ abstract class KunenaDigest
 
     /**
      * Can the digests be sent on this site (canSend())? Checked once in a request.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -157,8 +153,6 @@ abstract class KunenaDigest
      *
      * @param   int  $frequency  The choice (EACH, DAILY or WEEKLY).
      *
-     * @return  integer
-     *
      * @since   Kunena 8.0
      */
     public static function interval(int $frequency): int
@@ -174,8 +168,6 @@ abstract class KunenaDigest
      * The choice which a request sends, or the default.
      *
      * @param   mixed  $value  The value.
-     *
-     * @return  integer
      *
      * @since   Kunena 8.0
      */
@@ -228,8 +220,6 @@ abstract class KunenaDigest
      * @param   int  $lastSent      The time of his last digest (0: none).
      * @param   int  $firstPending  The time of his oldest collected reply.
      * @param   int  $now           Now.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -298,8 +288,6 @@ abstract class KunenaDigest
      * @param   int[]  $userIds    The users.
      * @param   int    $time       The time of the post (0: now).
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public static function collect(int $messageId, array $userIds, int $time = 0): void
@@ -322,8 +310,6 @@ abstract class KunenaDigest
 
     /**
      * The collected posts, by user: [user id => ['first' => time of the oldest, 'ids' => message ids, the newest first]].
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */
@@ -350,8 +336,6 @@ abstract class KunenaDigest
 
     /**
      * Can the forum send e-mails now?
-     *
-     * @return  boolean
      *
      * @throws  Exception
      * @since   Kunena 8.0
@@ -687,11 +671,10 @@ abstract class KunenaDigest
     /**
      * A text for the HTML of the e-mail, the quotes too (in an attribute).
      *
+     * Each call keeps the taints of its own text (the subject of a topic does not reach the addresses of the links).
+     *
      * @param   string  $text  The text.
      *
-     * @return  string
-     *
-     * Each call keeps the taints of its own text (the subject of a topic does not reach the addresses of the links).
      * @psalm-taint-specialize
      *
      * @since   Kunena 8.0
@@ -703,8 +686,6 @@ abstract class KunenaDigest
 
     /**
      * The database.
-     *
-     * @return  DatabaseInterface
      *
      * @since   Kunena 8.0
      */

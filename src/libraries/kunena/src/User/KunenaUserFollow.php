@@ -43,8 +43,6 @@ abstract class KunenaUserFollow
      * @param   KunenaUser  $user    The user who wants to follow.
      * @param   KunenaUser  $target  The user who would be followed.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function canFollow(KunenaUser $user, KunenaUser $target): bool
@@ -59,8 +57,6 @@ abstract class KunenaUserFollow
      * The number of users which follow the user.
      *
      * @param   int  $followedid  The followed user.
-     *
-     * @return  int
      *
      * @since   Kunena 8.0
      */
@@ -248,8 +244,6 @@ abstract class KunenaUserFollow
     /**
      * Is the feature switched on in the configuration (it is by default).
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function isEnabled(): bool
@@ -264,8 +258,6 @@ abstract class KunenaUserFollow
      *
      * @param   int  $userid      The user.
      * @param   int  $followedid  The possibly followed user.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */

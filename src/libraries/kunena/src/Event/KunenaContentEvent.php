@@ -53,8 +53,6 @@ abstract class KunenaContentEvent extends AbstractImmutableEvent
     /**
      * Getter for the context argument.
      *
-     * @return  string
-     *
      * @since  7.1.0
      */
     public function getContext(): string
@@ -66,8 +64,6 @@ abstract class KunenaContentEvent extends AbstractImmutableEvent
      * Setter for the context argument.
      *
      * @param   string  $value  The value to set
-     *
-     * @return  string
      *
      * @since  7.1.0
      */

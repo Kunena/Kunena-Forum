@@ -211,8 +211,6 @@ class TableKunenaTopics extends KunenaTable
     }
 
     /**
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -245,8 +243,6 @@ class TableKunenaTopics extends KunenaTable
     /**
      * @param   mixed  $id     id
      * @param   bool   $reset  reset
-     *
-     * @return  boolean
      *
      * @since   Kunena 6.0
      *

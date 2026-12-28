@@ -86,8 +86,6 @@ class HtmlView extends BaseHtmlView
     /**
      * The title and the toolbar.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     protected function addToolbar(): void

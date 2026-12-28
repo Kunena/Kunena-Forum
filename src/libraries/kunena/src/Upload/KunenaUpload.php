@@ -378,8 +378,6 @@ class KunenaUpload
      * @param   string   $allowed     The option "Legal MIME Types" (comma separated; empty: every type).
      * @param   string   $extensions  The option "Allowed image types", the extensions of the images (comma separated).
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function mimeRefused(string $filename, string $mime, bool $check, string $allowed, string $extensions): bool
@@ -403,8 +401,6 @@ class KunenaUpload
      * @param   string|null  $force_unit  a definitive unit
      * @param   string|null  $format      the return string format
      * @param   boolean      $si          whether to use SI prefixes or IEC
-     *
-     * @return  string
      *
      * @since   Kunena 6.0
      */
@@ -524,8 +520,6 @@ class KunenaUpload
      *
      * @param   array  $file  Entry from $_FILES array.
      *
-     * @return RuntimeException|null
-     *
      * @since   Kunena 6.0
      */
     protected function checkUpload(array $file): ?RuntimeException
@@ -574,8 +568,6 @@ class KunenaUpload
 
     /**
      * Clean up temporary file if it exists.
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
@@ -646,8 +638,6 @@ class KunenaUpload
      * Get new instance of upload class.
      *
      * @param   array  $extensions  List of allowed file extensions.
-     *
-     * @return  KunenaUpload
      *
      * @since   Kunena 6.0
      */
@@ -763,8 +753,6 @@ class KunenaUpload
      * @param   string   $folder  The folder of the temporary files.
      * @param   string   $owner   The start of the names of the files of the owner (see temporaryOwner()).
      * @param   integer  $now     The time (a UNIX time stamp).
-     *
-     * @return  integer
      *
      * @since   Kunena 8.0
      */

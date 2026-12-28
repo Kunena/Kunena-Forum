@@ -81,8 +81,6 @@ abstract class KunenaUserName
      *
      * @param   KunenaUser  $user  The user.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function get(KunenaUser $user): string
@@ -116,8 +114,6 @@ abstract class KunenaUserName
      *
      * @param   int  $userid  The user id.
      *
-     * @return  int|null
-     *
      * @since   Kunena 8.0
      */
     public static function getChoice(int $userid): ?int
@@ -136,8 +132,6 @@ abstract class KunenaUserName
      *
      * @param   int  $userid  The user id.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function getDisplayName(int $userid): string
@@ -155,8 +149,6 @@ abstract class KunenaUserName
 
     /**
      * The id of the Joomla custom field with the nickname (0 when there is none).
-     *
-     * @return  int
      *
      * @since   Kunena 8.0
      */
@@ -276,8 +268,6 @@ abstract class KunenaUserName
      *
      * @param   int[]  $userids  The user ids.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public static function preload(array $userids): void
@@ -322,8 +312,6 @@ abstract class KunenaUserName
      * @param   int       $userid  The user id.
      * @param   int|null  $choice  REALNAME, USERNAME, DISPLAYNAME or null.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public static function setChoice(int $userid, ?int $choice): void
@@ -337,8 +325,6 @@ abstract class KunenaUserName
      *
      * @param   string  $nickname  The nickname.
      * @param   int     $userid    The user who wants it.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -441,8 +427,6 @@ abstract class KunenaUserName
     /**
      * May the users choose the name which others see.
      *
-     * @return  bool
-     *
      * @since   Kunena 8.0
      */
     public static function userCanChoose(): bool
@@ -483,8 +467,6 @@ abstract class KunenaUserName
      * The column of the users by which a list of the names which the forum shows can be ordered: the username or the real name, or
      * none when the shown name is the display name or a choice of each user (no column has it, and the order by the username gave
      * away the order of the usernames which the forum hides).
-     *
-     * @return  string|null
      *
      * @since   Kunena 8.0
      */

@@ -315,8 +315,6 @@ class MessageListingRecentDisplay extends ListDisplay
      *
      * @param   string  $name  The name of the member, as text
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     protected function getMemberHeader(string $name): string
@@ -327,8 +325,6 @@ class MessageListingRecentDisplay extends ListDisplay
 
     /**
      * The URI of the page links of an embedded list, with the time selection of the list.
-     *
-     * @return  Uri
      *
      * @since   Kunena 8.0
      */

@@ -142,8 +142,6 @@ class KunenaPoll
      * @param   array  $data   data
      * @param   array  $allow  allow
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function bind(array $data, array $allow = []): void
@@ -163,8 +161,6 @@ class KunenaPoll
      * The votes of a user for the options before his last one are not stored, so only his last vote can be taken back.
      *
      * @param   int  $option  The removed option.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */
@@ -193,8 +189,6 @@ class KunenaPoll
     /**
      * @param   int  $option  option
      * @param   int  $delta   delta
-     *
-     * @return  boolean
      *
      * @throws Exception
      * @since   Kunena 6.0
@@ -301,8 +295,6 @@ class KunenaPoll
     /**
      * @param   null|bool  $exists  exists
      *
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     public function exists($exists = null): bool
@@ -321,8 +313,6 @@ class KunenaPoll
      *
      * @param   mixed  $identifier  Poll to load - Can be only an integer.
      * @param   bool   $reset       reset
-     *
-     * @return  KunenaPoll
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -477,8 +467,6 @@ class KunenaPoll
     /**
      * Method to get the poll time to live.
      *
-     * @return integer
-     *
      * @since 3.0
      */
     public function getTimeToLive(): int
@@ -491,8 +479,6 @@ class KunenaPoll
     }
 
     /**
-     * @return int|null
-     *
      * @since   Kunena 6.0
      * @throws Exception
      */
@@ -745,8 +731,6 @@ class KunenaPoll
      * @param   bool           $change   change
      * @param   mixed          $user     user
      *
-     * @return  boolean
-     *
      * @throws Exception
      * @since   Kunena 7.0.6
      */
@@ -868,8 +852,6 @@ class KunenaPoll
      * @param   boolean  $voteOne  "Single Vote Only".
      * @param   integer  $max      "Maximum Number of Votes Per User".
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function isOutOfVotes(int $votes, bool $voteOne, int $max): bool
@@ -881,8 +863,6 @@ class KunenaPoll
      * Filters and sets poll options.
      *
      * @param   array  $options  array(id=>name, id=>name)
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */

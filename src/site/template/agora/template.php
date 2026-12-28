@@ -96,8 +96,6 @@ class KunenaTemplateAgora extends KunenaTemplateAurelia // phpcs:ignore PSR1.Cla
     /**
      * The style chosen in the options of the template, default when the value is unknown.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public function getStyle(): string
@@ -109,8 +107,6 @@ class KunenaTemplateAgora extends KunenaTemplateAurelia // phpcs:ignore PSR1.Cla
 
     /**
      * The layout chosen in the options of the template, default when the value is unknown.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -128,8 +124,6 @@ class KunenaTemplateAgora extends KunenaTemplateAurelia // phpcs:ignore PSR1.Cla
      *
      * @param   string  $path      path inside the template
      * @param   bool    $fullpath  full paths
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */
@@ -174,8 +168,6 @@ class KunenaTemplateAgora extends KunenaTemplateAurelia // phpcs:ignore PSR1.Cla
      * The colour scheme chosen in the options of the template: auto (the colours of the site template around the forum), light or
      * dark. The style Midnight is always dark.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public function getColorScheme(): string
@@ -193,8 +185,6 @@ class KunenaTemplateAgora extends KunenaTemplateAurelia // phpcs:ignore PSR1.Cla
      * The attributes of the element #kunena for the style, the layout and the colour scheme of the options: the scheme of
      * Bootstrap, light without JavaScript when the scheme follows the site template.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public function getSchemeAttributes(): string
@@ -211,8 +201,6 @@ class KunenaTemplateAgora extends KunenaTemplateAurelia // phpcs:ignore PSR1.Cla
      * The rule which gives the forum the accent colour of the options, stronger than the accent of a style. Empty when the option
      * is not a colour, or when a style other than default is chosen and the accent is still the one of before (the style keeps its
      * own accent then).
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -236,8 +224,6 @@ class KunenaTemplateAgora extends KunenaTemplateAurelia // phpcs:ignore PSR1.Cla
      * page is shown when the scheme of the options is auto: the nearest data-bs-theme (light or dark) of an ancestor, else the first
      * background of an ancestor which is not transparent (dark when its relative luminance is below 0.5), else light. The choice is
      * kept as window.kunenaAgoraTheme(), which agora.js calls again when the colours of the page change.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -268,8 +254,6 @@ class KunenaTemplateAgora extends KunenaTemplateAurelia // phpcs:ignore PSR1.Cla
      * Agora sets the variables of Bootstrap which it uses, with and without the prefix bs-, and its own rules for the dark scheme: on
      * Cassiopeia (or a child of it) the style sheet of Bootstrap of the site template is enough.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     protected function bootstrapOfSiteTemplateIsEnough(): bool
@@ -279,8 +263,6 @@ class KunenaTemplateAgora extends KunenaTemplateAurelia // phpcs:ignore PSR1.Cla
 
     /**
      * Template initialization: the style sheet of Agora is compiled when one of its sources (or one of Aurelia) changed.
-     *
-     * @return  void
      *
      * @throws  Exception
      * @throws  SassException
@@ -311,8 +293,6 @@ class KunenaTemplateAgora extends KunenaTemplateAurelia // phpcs:ignore PSR1.Cla
     /**
      * The language strings of Aurelia and of Agora.
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 8.0
      */
@@ -328,8 +308,6 @@ class KunenaTemplateAgora extends KunenaTemplateAurelia // phpcs:ignore PSR1.Cla
      *
      * @param   string  $inputFile   input
      * @param   string  $outputPath  output
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */

@@ -43,8 +43,6 @@ abstract class KunenaPendingAttachment
      * @param   integer       $now       The current time.
      * @param   integer       $grace     Seconds to leave the upload alone.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function mayRemove(?int $fileTime, int $now, int $grace = self::GRACE): bool
@@ -88,8 +86,6 @@ abstract class KunenaPendingAttachment
      *
      * @param   int  $id  The attachment.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public static function rememberGuestUpload(int $id): void
@@ -112,8 +108,6 @@ abstract class KunenaPendingAttachment
      * @param   int    $uploaderId    The user who uploaded it, 0 for a guest.
      * @param   int    $userId        The current user, 0 for a guest.
      * @param   int[]  $guestUploads  The uploads of the session of the guest.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -174,8 +168,6 @@ abstract class KunenaPendingAttachment
      * @param   int   $limit    The limit of one user.
      * @param   bool  $guest    The user is a guest.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function overLimit(int $own, int $all, int $limit, bool $guest): bool
@@ -193,8 +185,6 @@ abstract class KunenaPendingAttachment
      * @param   integer  $mesid       The message of the attachment, 0 while it is pending.
      * @param   integer  $uploaderId  The user who uploaded the attachment, 0 for a guest.
      * @param   integer  $userId      The current user, 0 for a guest.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */

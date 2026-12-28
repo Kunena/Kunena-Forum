@@ -115,8 +115,6 @@ class MailsqueuesModel extends ListModel
     /**
      * @param   string  $id  id
      *
-     * @return  string
-     *
      * @since   Kunena 7.1
      */
     protected function getStoreId($id = ''): string
@@ -129,8 +127,6 @@ class MailsqueuesModel extends ListModel
 
     /**
      * Build an SQL query to load the list data.
-     *
-     * @return  QueryInterface
      *
      * @since   Kunena 7.1
      */

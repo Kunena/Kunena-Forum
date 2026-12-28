@@ -352,8 +352,6 @@ class Display extends KunenaControllerDisplay
     }
 
     /**
-     * @return  boolean
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -370,8 +368,6 @@ class Display extends KunenaControllerDisplay
     }
 
     /**
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */

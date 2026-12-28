@@ -37,8 +37,6 @@ abstract class KunenaPollHelper
      * @param   KunenaPoll|int|null  $identifier  The poll to load - Can be only an integer.
      * @param   bool                 $reload      reload
      *
-     * @return  KunenaPoll
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -63,8 +61,6 @@ abstract class KunenaPollHelper
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public static function recount(): void
@@ -85,8 +81,6 @@ abstract class KunenaPollHelper
      * users does it: his row has his last vote.
      *
      * @param   int  $userid  The user.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */

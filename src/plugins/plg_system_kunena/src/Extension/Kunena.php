@@ -67,7 +67,6 @@ class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
      *  - The method name to call (priority defaults to 0)
      *  - An array composed of the method name to call and the priority
      *
-     * @return  array
      * @since   Kunena 7.0.0
      */
     public static function getSubscribedEvents(): array
@@ -102,8 +101,6 @@ class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
      * Method is called before user data is stored in the database
      *
      * @param   BeforeSaveEvent  $event  The event, carrying the old user data, the new user data and whether the user is new.
-     *
-     * @return  void
      *
      * @since   7.0.0
      * @throws  Exception when listed on stopforumspam
@@ -168,7 +165,6 @@ class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
      *
      * @param   AfterSaveEvent  $event  The event instance
      *
-     * @return  void
      * @since   2.2.0
      */
     public function onUserAfterSave(AfterSaveEvent $event): void
@@ -221,7 +217,6 @@ class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
      * Save the language of the user in the table users of Kunena
      *
      * @param   AfterLoginEvent  $event  The event instance
-     * @return  void
      * @since   Kunena 7.0.0
      */
     public function onUserAfterLogin(AfterLoginEvent $event): void
@@ -251,8 +246,6 @@ class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
      * stayed behind (only a deletion through the users page of Kunena removed the profile row).
      *
      * @param   AfterDeleteEvent  $event  The event.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */
@@ -405,8 +398,6 @@ class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
      *
      * @param   AfterRouteEvent  $event  The event.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public function onAfterRoute(AfterRouteEvent $event): void
@@ -437,8 +428,6 @@ class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
      * The configuration form saves only its own fields: the badges (they have their own view) are kept.
      *
      * @param   ModelBeforeSaveEvent  $event  The event, carrying the table of the extension.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */
@@ -471,8 +460,6 @@ class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
      *
      * @param   ModelAfterSaveEvent $event  The event instance.
      *
-     * @return  void
-     *
      * @since   3.9.0
      */
     public function onExtensionAfterSave(ModelAfterSaveEvent $event): void
@@ -490,8 +477,6 @@ class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
      * On the Database page of the Joomla installer a development site (a git checkout) shows a warning that the version of
      * Kunena does not match the version of its manifest, because the manifest has the placeholder of the source. The placeholder
      * is only in a development site, and Kunena ignores it, so that warning is taken out of the page.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */
@@ -521,8 +506,6 @@ class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
     /**
      * The placeholder of the version in the source, written in two parts so that the build does not replace it.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     private static function placeholder(): string
@@ -538,8 +521,6 @@ class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
      * @param   callable  $plural     Gives the text of the badge for a number of problems (the strings of Joomla).
      * @param   string    $errorsText The message above the page when there are problems.
      * @param   string    $okText     The message above the page when there are none.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */

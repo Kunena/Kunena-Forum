@@ -69,8 +69,6 @@ class KunenaSpamFinder
      *
      * @param   string  $text  The text.
      *
-     * @return  integer
-     *
      * @since   Kunena 8.0
      */
     public static function countLinks(string $text): int
@@ -148,8 +146,6 @@ class KunenaSpamFinder
      *
      * @param   string  $ip  The address.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function isPublicIp(string $ip): bool
@@ -163,8 +159,6 @@ class KunenaSpamFinder
      * @param   array               $rows     The messages (score()), each with an id.
      * @param   array<string, int>  $ipUsers  By address, the number of users who posted from it.
      * @param   int                 $limit    At most this many.
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */
@@ -189,8 +183,6 @@ class KunenaSpamFinder
      * The suspects among the messages of the last days on this site (published and unapproved).
      *
      * @param   int  $days  The number of days.
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */

@@ -128,8 +128,6 @@ class CategoryDisplay extends KunenaControllerDisplay
     /**
      * Adds the topics to the feed.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception

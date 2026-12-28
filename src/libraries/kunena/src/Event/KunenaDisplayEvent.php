@@ -49,7 +49,6 @@ class KunenaDisplayEvent extends AbstractImmutableEvent
     /**
      * Getter for the params argument.
      *
-     * @return  Registry
      * @since   7.0.0
      */
     public function getParams(): Registry
@@ -60,7 +59,6 @@ class KunenaDisplayEvent extends AbstractImmutableEvent
     /**
      * Getter for the type argument.
      *
-     * @return  string
      * @since   7.0.0
      */
     public function getType(): string
@@ -71,7 +69,6 @@ class KunenaDisplayEvent extends AbstractImmutableEvent
     /**
      * Getter for the view argument.
      *
-     * @return  Object
      * @since   7.0.0
      */
     public function getView(): object
@@ -84,7 +81,6 @@ class KunenaDisplayEvent extends AbstractImmutableEvent
      *
      * @param   Registry  $value  The value to set
      *
-     * @return  Registry
      * @since   7.0.0
      */
     protected function onSetParams(Registry $value): Registry
@@ -97,7 +93,6 @@ class KunenaDisplayEvent extends AbstractImmutableEvent
      *
      * @param   string  $value  The value to set
      *
-     * @return  string
      * @since   7.0.0
      */
     protected function onSetType(string $value): string
@@ -110,7 +105,6 @@ class KunenaDisplayEvent extends AbstractImmutableEvent
      *
      * @param   Object  $value  The value to set
      *
-     * @return  Object
      * @since   7.0.0
      */
     protected function onSetView(object $value): object

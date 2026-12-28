@@ -39,8 +39,6 @@ trait TopicPrivatePartTrait
      *
      * @param   string  $text  The text of the form.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     protected function privatePart(string $text): string
@@ -53,8 +51,6 @@ trait TopicPrivatePartTrait
      * an edit was never shown, and a post whose private part was removed kept saying that it has one.
      *
      * @param   string  $text  The text of the message.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -179,8 +175,6 @@ trait TopicPrivatePartTrait
      *
      * @param   array          $ids      The numbers of the files from the form.
      * @param   KunenaMessage  $message  The message.
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */

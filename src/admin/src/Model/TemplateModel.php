@@ -143,8 +143,6 @@ class TemplateModel extends AdminModel
      *
      * @param   string  $content  The content of the file.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     private static function fieldText(string $content): string

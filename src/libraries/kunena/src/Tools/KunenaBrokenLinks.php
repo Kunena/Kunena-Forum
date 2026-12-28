@@ -262,8 +262,6 @@ abstract class KunenaBrokenLinks extends KunenaLinkPreview
      * @param   array  $links  The links of findOnSite().
      * @param   int    $now    The current time.
      *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     public static function due(array $links, int $now): array
@@ -306,8 +304,6 @@ abstract class KunenaBrokenLinks extends KunenaLinkPreview
 
     /**
      * Forgets all the answers: every link is checked again.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */
@@ -352,8 +348,6 @@ abstract class KunenaBrokenLinks extends KunenaLinkPreview
     /**
      * The file of the answers, in the temporary folder of Joomla.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     private static function file(): string
@@ -363,8 +357,6 @@ abstract class KunenaBrokenLinks extends KunenaLinkPreview
 
     /**
      * The answers kept: url => [code, checked].
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */
@@ -379,8 +371,6 @@ abstract class KunenaBrokenLinks extends KunenaLinkPreview
      * Keeps the answers.
      *
      * @param   array  $results  url => [code, checked].
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */

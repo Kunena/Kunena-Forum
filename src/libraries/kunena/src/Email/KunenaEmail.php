@@ -41,8 +41,6 @@ abstract class KunenaEmail
      * @param   string   $errfile  error file
      * @param   string   $errline  error line
      *
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     public static function onMailError(int $errno, string $errstr, string $errfile, string $errline): bool
@@ -69,8 +67,6 @@ abstract class KunenaEmail
      * @param   string     $url      The address.
      * @param   bool|null  $enabled  The option; null reads the configuration.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function utm(string $url, ?bool $enabled = null): string
@@ -95,8 +91,6 @@ abstract class KunenaEmail
      * @param   string     $html   The HTML.
      * @param   string     $text   The plain text.
      * @param   bool|null  $plain  The option; null reads the configuration.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */

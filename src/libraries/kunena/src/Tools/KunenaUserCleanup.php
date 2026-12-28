@@ -112,8 +112,6 @@ class KunenaUserCleanup
      *
      * @param   array  $options  The options (options()).
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function hasAction(array $options): bool
@@ -382,8 +380,6 @@ class KunenaUserCleanup
      * @param   string[]  $modes   The modes of KunenaMessageHelper::getLatestMessages(): recent (the published ones), unapproved,
      *                             deleted.
      *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     public static function messages(int $userid, array $modes = ['recent', 'unapproved', 'deleted']): array
@@ -455,8 +451,6 @@ class KunenaUserCleanup
      * Empties the profile: the avatar (and its upload), the signature, the personal text, the website, the place, the socials.
      *
      * @param   int  $userid  The user.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */

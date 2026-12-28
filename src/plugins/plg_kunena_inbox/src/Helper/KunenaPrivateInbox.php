@@ -44,8 +44,6 @@ class KunenaPrivateInbox extends KunenaPrivate
      *
      * @param   int  $userid  The user.
      *
-     * @return  int
-     *
      * @since   Kunena 8.0
      */
     public function getUnreadCount(int $userid): int
@@ -85,8 +83,6 @@ class KunenaPrivateInbox extends KunenaPrivate
      * The link of the message button: the form for a new message in the inbox of the user.
      *
      * @param   int  $userid  The recipient.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -134,8 +130,6 @@ class KunenaPrivateInbox extends KunenaPrivate
      * @param   integer  $userid  The user who gets the notification.
      * @param   integer  $author  The user who wrote the mention.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public function isBlocked(int $userid, int $author): bool
@@ -144,8 +138,6 @@ class KunenaPrivateInbox extends KunenaPrivate
     }
 
     /**
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public function keepsNotifications(): bool

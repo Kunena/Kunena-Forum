@@ -95,8 +95,6 @@ abstract class KunenaUserHelper
     protected static mixed $_me = null;
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public static function cleanup(): void
@@ -112,8 +110,6 @@ abstract class KunenaUserHelper
      * @param   mixed  $identifier  The user to load - Can be an integer or string - If string, it is converted to ID
      *                              automatically.
      * @param   bool   $reload      Reload user from database.
-     *
-     * @return KunenaUser|null
      *
      * @throws Exception
      * @since   Kunena 6.0
@@ -177,8 +173,6 @@ abstract class KunenaUserHelper
      *                              automatically.
      * @param   string  $name       Optionnal name of user if it doesn't exist
      *
-     * @return KunenaUser|null
-     *
      * @since   Kunena 6.0
      *
      * @throws Exception
@@ -217,8 +211,6 @@ abstract class KunenaUserHelper
      * @param   array|null  $groupIds   List of Group Ids (null for all).
      * @param   array|null  $userIds    List of User Ids (null for all).
      * @param   boolean     $recursive  Recursively include all child groups (optional)
-     *
-     * @return  array
      *
      * @since   Kunena 5.0
      */
@@ -276,8 +268,6 @@ abstract class KunenaUserHelper
     }
 
     /**
-     * @return  integer
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -310,8 +300,6 @@ abstract class KunenaUserHelper
 
     /**
      * Get the number of users online
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      *
@@ -362,8 +350,6 @@ abstract class KunenaUserHelper
     /**
      * Get the list of users online by giving list of userid
      * The current user is always included: they are on the forum right now, whatever their session says.
-     *
-     * @return array|null
      *
      * @throws Exception
      * @since   Kunena 6.0
@@ -469,8 +455,6 @@ abstract class KunenaUserHelper
     /**
      * @param   int  $limit  limit
      *
-     * @return array|null
-     *
      * @throws Exception
      * @since   Kunena 6.0
      */
@@ -513,8 +497,6 @@ abstract class KunenaUserHelper
      *
      * @param   bool  $asList  As the user list shows them: without the Super Users when the forum hides them in the list ("Total
      *                         members" of the statistics said one more than its list). The dashboard of the backend counts them.
-     *
-     * @return  integer
      *
      * @since   Kunena 6.0
      *
@@ -566,8 +548,6 @@ abstract class KunenaUserHelper
     }
 
     /**
-     * @return  integer
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -591,8 +571,6 @@ abstract class KunenaUserHelper
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception
@@ -610,8 +588,6 @@ abstract class KunenaUserHelper
 
     /**
      * @param   array  $userids  userids
-     *
-     * @return  array
      *
      * @since   Kunena 6.0
      *
@@ -723,8 +699,6 @@ abstract class KunenaUserHelper
      * @param   int          $id      The user.
      * @param   string|null  $params  The parameters (json).
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public static function cacheJoomlaParams(int $id, ?string $params): void
@@ -806,8 +780,6 @@ abstract class KunenaUserHelper
      *
      * @param   int  $id  Joomla user id.
      *
-     * @return  User
-     *
      * @since   Kunena 8.0
      */
     public static function getJoomlaUser(int $id): User
@@ -824,8 +796,6 @@ abstract class KunenaUserHelper
     }
 
     /**
-     * @return KunenaUser|null
-     *
      * @since   Kunena 6.0
      */
     public static function getMyself(): ?KunenaUser
@@ -858,8 +828,6 @@ abstract class KunenaUserHelper
      * @param   int          $id       The user.
      * @param   string|null  $default  The timezone if the user has not chosen one.
      *
-     * @return  string|null
-     *
      * @since   Kunena 8.0
      */
     public static function getTimezone(int $id, ?string $default = null): ?string
@@ -889,8 +857,6 @@ abstract class KunenaUserHelper
     /**
      * Return the IP used by the user
      *
-     * @return  string
-     *
      * @since   Kunena 6
      */
     public static function getUserIp(): string
@@ -906,8 +872,6 @@ abstract class KunenaUserHelper
      * Return is the user IP is ipv6 or not
      *
      * @param   string  $ip  ip
-     *
-     * @return  boolean
      *
      * @since   Kunena 6
      */
@@ -1040,8 +1004,6 @@ abstract class KunenaUserHelper
      * The users which this request has loaded get the number of thank yous which is stored now: a later save of one of them wrote the
      * old number back (the clean-up of a user deletes his posts for good, then empties his profile or bans him).
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -1114,8 +1076,6 @@ abstract class KunenaUserHelper
      * @param   int     $id     The user.
      * @param   string  $key    The key of the parameter.
      * @param   mixed   $value  The value.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */

@@ -55,8 +55,6 @@ class KunenaDuplicatePosts
      *
      * @param   string  $text  The message.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function normalize(string $text): string
@@ -72,8 +70,6 @@ class KunenaDuplicatePosts
      * A text without its BBCode tags and its case, the spaces folded.
      *
      * @param   string  $text  The text.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -146,8 +142,6 @@ class KunenaDuplicatePosts
 
     /**
      * The groups among the recent published and unapproved messages of this site.
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */

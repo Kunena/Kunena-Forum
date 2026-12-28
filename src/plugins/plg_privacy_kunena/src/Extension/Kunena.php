@@ -55,7 +55,6 @@ class Kunena extends PrivacyPlugin implements SubscriberInterface, DatabaseAware
      *  - The method name to call (priority defaults to 0)
      *  - An array composed of the method name to call and the priority
      *
-     * @return  array
      * @since   Kunena 7.0.0
      */
     public static function getSubscribedEvents(): array
@@ -316,8 +315,6 @@ class Kunena extends PrivacyPlugin implements SubscriberInterface, DatabaseAware
      *
      * @param   CollectCapabilitiesEvent  $event  Event instance
      *
-     * @return  void
-     *
      * @since   6.1.0
      */
     public function onPrivacyCollectAdminCapabilities(CollectCapabilitiesEvent $event): void
@@ -450,8 +447,6 @@ class Kunena extends PrivacyPlugin implements SubscriberInterface, DatabaseAware
      *
      * @param   string  $email  His e-mail address (of the request: the one of the account may be gone already).
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     private function deleteReportsToStopForumSpam(string $email): void
@@ -579,8 +574,6 @@ class Kunena extends PrivacyPlugin implements SubscriberInterface, DatabaseAware
      * @param   callable|null  $keep    Which rows are exported (a row as an array gives true), all when null.
      * @param   string[]       $excluded  The columns which are not exported.
      *
-     * @return  Domain
-     *
      * @since   7.2
      */
     private function createKunenaTableDomain(string $name, string $table, string $field, int $userid, ?callable $keep = null, array $excluded = []): Domain
@@ -607,8 +600,6 @@ class Kunena extends PrivacyPlugin implements SubscriberInterface, DatabaseAware
      * them), and the export of a user lacked the former versions of his posts which a moderator edited.
      *
      * @param   int  $userid  The User ID
-     *
-     * @return  Domain
      *
      * @since   8.0
      */

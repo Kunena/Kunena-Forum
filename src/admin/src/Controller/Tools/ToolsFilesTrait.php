@@ -45,8 +45,6 @@ trait ToolsFilesTrait
      * Deletes the chosen files which Kunena no longer ships (tool "Prune old files"). Only an administrator of Kunena, and only
      * the files of the list which can be deleted (KunenaObsoleteFiles): the paths of the request are checked against it.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -95,8 +93,6 @@ trait ToolsFilesTrait
      * Deletes the orphaned files of a folder (tool "Orphaned files"): the attachments or the avatars which no row names. The
      * list is made again on the server: no path of the request is trusted.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -123,8 +119,6 @@ trait ToolsFilesTrait
     /**
      * Deletes the attachments whose file is missing (tool "Orphaned files"): only the chosen ids which are missing now.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -143,8 +137,6 @@ trait ToolsFilesTrait
 
     /**
      * Empties the caches of Kunena (tool "Empty the caches").
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      *
@@ -176,8 +168,6 @@ trait ToolsFilesTrait
     /**
      * Removes the Kunena items from the index of Smart Search (tool "Search index"); the indexer adds them again.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -193,8 +183,6 @@ trait ToolsFilesTrait
 
     /**
      * Resizes and saves again the chosen images, a batch at a time (tool "Optimize images").
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      *
@@ -241,8 +229,6 @@ trait ToolsFilesTrait
     /**
      * Deletes the records of the chosen attachments whose file is gone (tool "Missing attachment files").
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -264,8 +250,6 @@ trait ToolsFilesTrait
 
     /**
      * Removes the chosen language overrides (tool "Language overrides check").
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      *
@@ -291,8 +275,6 @@ trait ToolsFilesTrait
     /**
      * Removes the avatars of the chosen users (tool "Avatar files").
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -316,8 +298,6 @@ trait ToolsFilesTrait
 
     /**
      * Deletes the chosen attachments or shortens the chosen signatures (tool "Content over the limits").
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      *

@@ -293,8 +293,6 @@ class KunenaAttachment extends KunenaDatabaseObject
      * Deletes the attachment, and its place in the private parts of the messages: the row of the map stayed (with the number of
      * the files of the private part), so a private part whose text was emptied later was not deleted, it still "had" its file.
      *
-     * @return  boolean
-     *
      * @throws  Exception
      * @since   Kunena 8.0
      */
@@ -433,8 +431,6 @@ class KunenaAttachment extends KunenaDatabaseObject
      * Is this a file which the guest uploaded in this session, and which waits for its message.
      *
      * @param   KunenaUser  $user  The user.
-     *
-     * @return  boolean
      *
      * @throws  Exception
      * @since   Kunena 8.0
@@ -578,8 +574,6 @@ class KunenaAttachment extends KunenaDatabaseObject
     /**
      * The file for the list of the posting form (upload.main.js).
      *
-     * @return  stdClass
-     *
      * @throws  Exception
      * @since   Kunena 8.0
      */
@@ -609,8 +603,6 @@ class KunenaAttachment extends KunenaDatabaseObject
      *
      * @param   KunenaUser  $user  The user.
      *
-     * @return  boolean
-     *
      * @throws  Exception
      * @since   Kunena 8.0
      */
@@ -635,8 +627,6 @@ class KunenaAttachment extends KunenaDatabaseObject
     }
 
     /**
-     * @return  void
-     *
      * @internal
      *
      * @since   Kunena 4.0
@@ -671,8 +661,6 @@ class KunenaAttachment extends KunenaDatabaseObject
     /**
      * Get author of the KunenaAttachment.
      *
-     * @return  KunenaUser
-     *
      * @throws  Exception
      * @since   Kunena 4.0
      */
@@ -685,8 +673,6 @@ class KunenaAttachment extends KunenaDatabaseObject
      * Get extension of file for output.
      *
      * @param   bool  $escape  escape
-     *
-     * @return  string
      *
      * @since   Kunena 4.0
      */
@@ -703,8 +689,6 @@ class KunenaAttachment extends KunenaDatabaseObject
      *
      * @param   bool  $escape  escape
      *
-     * @return  string
-     *
      * @since   Kunena 4.0
      */
     public function getFilename($escape = true): string
@@ -719,8 +703,6 @@ class KunenaAttachment extends KunenaDatabaseObject
      * disk (the file of an anonymous message, see save()). The forum showed that random name without protection (the default):
      * 32 hexadecimal characters, and the download had no extension.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     protected function shownName(): string
@@ -733,8 +715,6 @@ class KunenaAttachment extends KunenaDatabaseObject
     }
 
     /**
-     * @return string|null
-     *
      * @since   Kunena 4.0
      * @throws Exception
      */
@@ -761,8 +741,6 @@ class KunenaAttachment extends KunenaDatabaseObject
     /**
      * Get KunenaAttachment layout.
      *
-     * @return  KunenaLayout
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -775,8 +753,6 @@ class KunenaAttachment extends KunenaDatabaseObject
      * Get message to which KunenaAttachment has been attached into.
      *
      * NOTE: Returns message object even if there isn't one. Please call $message->exists() to check if it exists.
-     *
-     * @return  KunenaMessage
      *
      * @throws  Exception
      * @since   Kunena 4.0
@@ -861,8 +837,6 @@ class KunenaAttachment extends KunenaDatabaseObject
     }
 
     /**
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 4.0
      */
@@ -872,8 +846,6 @@ class KunenaAttachment extends KunenaDatabaseObject
     }
 
     /**
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 4.0
      */
@@ -888,8 +860,6 @@ class KunenaAttachment extends KunenaDatabaseObject
      * @param   bool  $thumb   thumb
      * @param   bool  $inline  inline
      * @param   bool  $escape  escape
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 4.0
@@ -933,8 +903,6 @@ class KunenaAttachment extends KunenaDatabaseObject
     }
 
     /**
-     * @return  void
-     *
      * @internal
      *
      * @since   Kunena 4.0
@@ -1012,8 +980,6 @@ class KunenaAttachment extends KunenaDatabaseObject
      * Is the file in the text of its message? "Insert" of the editor marks it (inline) at once: with the edit cancelled, or the tag taken out
      * again, it is not, and belongs in the list of the files.
      *
-     * @return  boolean
-     *
      * @throws  Exception
      * @since   Kunena 8.0
      */
@@ -1086,8 +1052,6 @@ class KunenaAttachment extends KunenaDatabaseObject
      *
      * @param   string|null  $editor_text  editor text
      *
-     * @return string
-     *
      * @since   Kunena 6.0
      */
     public function removeBBCodeInMessage(?string $editor_text = null): string
@@ -1109,8 +1073,6 @@ class KunenaAttachment extends KunenaDatabaseObject
     /**
      * Is the attachment a file of an anonymous message: the message has no user, the file keeps the user who uploaded it. Its
      * folder (media/kunena/attachments/<user>) and the name of the upload would tell who wrote the message.
-     *
-     * @return  boolean
      *
      * @throws  Exception
      * @since   Kunena 8.0
@@ -1196,8 +1158,6 @@ class KunenaAttachment extends KunenaDatabaseObject
      * @param   string|null     $extension  File extension.
      * @param   bool            $unlink     Whether to delete the original file or not.
      * @param   bool            $overwrite  If not allowed, throw exception if the file exists.
-     *
-     * @return  boolean
      *
      * @throws Exception
      * @since   Kunena 4.0
@@ -1288,8 +1248,6 @@ class KunenaAttachment extends KunenaDatabaseObject
      *
      * Nothing is read back, and an exception or error of a listener is logged, never thrown: a listener cannot fail the upload.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public function dispatchAfterUpload(): void
@@ -1312,8 +1270,6 @@ class KunenaAttachment extends KunenaDatabaseObject
      * Set inline to the KunenaAttachment object
      *
      * @param   int  $inline  inline
-     *
-     * @return  boolean
      *
      * @throws Exception
      * @since   Kunena 6.0
@@ -1439,8 +1395,6 @@ class KunenaAttachment extends KunenaDatabaseObject
     /**
      * @param   string    $key    key
      * @param   int|null  $catid  catid
-     *
-     * @return bool
      *
      * @throws Exception
      * @since   Kunena 4.0

@@ -136,8 +136,6 @@ class KunenaContentLimits
      * @param   string  $signature  The signature.
      * @param   int     $max        The limit in characters.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function shorten(string $signature, int $max): string

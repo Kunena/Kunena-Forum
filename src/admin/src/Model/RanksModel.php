@@ -100,8 +100,6 @@ class RanksModel extends ListModel
     /**
      * @param   string  $id  id
      *
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     protected function getStoreId($id = ''): string
@@ -175,8 +173,6 @@ class RanksModel extends ListModel
     }
 
     /**
-     * @return  QueryInterface
-     *
      * @since   Kunena 6.0
      */
     protected function getListQuery(): QueryInterface

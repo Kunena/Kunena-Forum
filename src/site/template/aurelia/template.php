@@ -83,8 +83,6 @@ class KunenaTemplateAurelia extends KunenaTemplate // phpcs:ignore PSR1.Classes.
      *
      * By default language files are also loaded from the parent templates.
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -106,8 +104,6 @@ class KunenaTemplateAurelia extends KunenaTemplate // phpcs:ignore PSR1.Classes.
      *
      * @param   mixed  $value  The value of the setting.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function cssColor(mixed $value): string
@@ -122,8 +118,6 @@ class KunenaTemplateAurelia extends KunenaTemplate // phpcs:ignore PSR1.Classes.
      * child template of Cassiopeia uses that sheet (its parent).
      *
      * @param   mixed  $template  The site template, as CMSApplication::getTemplate(true) gives it (template, parent).
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -147,8 +141,6 @@ class KunenaTemplateAurelia extends KunenaTemplate // phpcs:ignore PSR1.Classes.
      * without the prefix bs- (--primary, not --bs-primary) and no rules for the dark scheme, and Aurelia uses the --bs-* variables.
      * A child template which sets them itself (Agora) says yes, when the site template has Bootstrap.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     protected function bootstrapOfSiteTemplateIsEnough(): bool
@@ -158,8 +150,6 @@ class KunenaTemplateAurelia extends KunenaTemplate // phpcs:ignore PSR1.Classes.
 
     /**
      * Template initialization.
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      * @throws SassException
@@ -287,8 +277,6 @@ EOF;
      * @param         $type
      * @param   string|null  $id  id
      *
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function getButton($link, $name, $scope, $type, $id = null): string
@@ -326,8 +314,6 @@ HTML;
      * @param           $name
      * @param   string  $title  title
      *
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function getIcon($name, $title = ''): string
@@ -338,8 +324,6 @@ HTML;
     /**
      * @param           $image
      * @param   string  $alt  alt
-     *
-     * @return  string
      *
      * @since   Kunena 6.0
      */

@@ -37,8 +37,6 @@ trait RefusedFormTrait
      * @param   string  $context  The key of the session.
      * @param   int     $id       The id of the item of the form (0: a new one).
      *
-     * @return  object|null
-     *
      * @throws  Exception
      * @since   Kunena 8.0
      */

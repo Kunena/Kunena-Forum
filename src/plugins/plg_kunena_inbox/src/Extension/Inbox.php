@@ -58,7 +58,6 @@ class Inbox extends CMSPlugin implements SubscriberInterface, DatabaseAwareInter
     /**
      * Returns an array of events this subscriber will listen to.
      *
-     * @return  array
      * @since   Kunena 8.0
      */
     public static function getSubscribedEvents(): array
@@ -94,7 +93,6 @@ class Inbox extends CMSPlugin implements SubscriberInterface, DatabaseAwareInter
      *
      * @param   KunenaGetPrivateEvent  $event  The event instance
      *
-     * @return  void
      * @since   Kunena 8.0
      */
     public function onKunenaGetPrivate(KunenaGetPrivateEvent $event): void
@@ -112,7 +110,6 @@ class Inbox extends CMSPlugin implements SubscriberInterface, DatabaseAwareInter
      *
      * @param   KunenaUserTabsEvent  $event  The event instance
      *
-     * @return  void
      * @since   Kunena 8.0
      */
     public function onKunenaUserTabs(KunenaUserTabsEvent $event): void
@@ -153,7 +150,6 @@ class Inbox extends CMSPlugin implements SubscriberInterface, DatabaseAwareInter
      *
      * @param   GenericEvent  $event  The event instance
      *
-     * @return  void
      * @since   Kunena 8.0
      */
     public function onKunenaInboxView(GenericEvent $event): void
@@ -173,8 +169,6 @@ class Inbox extends CMSPlugin implements SubscriberInterface, DatabaseAwareInter
      *
      * @param   int  $userid  The user.
      * @param   int  $toId    The user who is the recipient of a new message (the form is opened).
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -220,8 +214,6 @@ class Inbox extends CMSPlugin implements SubscriberInterface, DatabaseAwareInter
      * once). An address is empty when the forum has no picture for the user: the page shows his first letter.
      *
      * @param   array  $items  The entries (InboxHelper::toArray()).
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */
@@ -281,7 +273,6 @@ class Inbox extends CMSPlugin implements SubscriberInterface, DatabaseAwareInter
      *
      * @param   AjaxEvent  $event  The event instance
      *
-     * @return  void
      * @throws  Exception
      * @since   Kunena 8.0
      */
@@ -436,8 +427,6 @@ class Inbox extends CMSPlugin implements SubscriberInterface, DatabaseAwareInter
      *
      * @param   Input   $input  The request.
      * @param   string  $name   Name of the field.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */

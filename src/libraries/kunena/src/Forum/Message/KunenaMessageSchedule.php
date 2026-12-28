@@ -256,8 +256,6 @@ abstract class KunenaMessageSchedule
      * @param   integer  $scheduled  The time for which it was scheduled.
      * @param   integer  $now        The current time.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     protected static function again(int $id, int $scheduled, int $now): void
@@ -285,8 +283,6 @@ abstract class KunenaMessageSchedule
      * Clear the schedule of a reply: it stays an unapproved message, which the task does not try again.
      *
      * @param   integer  $id  The id of the reply.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */

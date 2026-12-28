@@ -258,8 +258,6 @@ class AttachmentDisplay extends KunenaControllerDisplay
      * @param   int     $start  The first byte.
      * @param   int     $end    The last byte.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     private static function sendPart(string $path, int $start, int $end): void

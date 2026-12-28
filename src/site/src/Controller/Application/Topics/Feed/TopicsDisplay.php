@@ -132,8 +132,6 @@ class TopicsDisplay extends KunenaControllerDisplay
      * @param   string    $mode   The kind of the feed: topics, posts or replies.
      * @param   callable  $build  Adds the items.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     private function cachedItems(string $mode, callable $build): void

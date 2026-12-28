@@ -240,8 +240,6 @@ class UserModel extends KunenaModel
      * @param   string|null  $ordering
      * @param   string|null  $direction
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      *
      * @throws Exception

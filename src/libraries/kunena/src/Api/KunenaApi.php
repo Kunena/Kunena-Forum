@@ -69,8 +69,6 @@ abstract class KunenaApi
      * @param   string  $message  The text of the message (BBCode).
      * @param   bool    $hidden   The text is hidden from the user.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function safeMessage(string $message, bool $hidden): string
@@ -86,8 +84,6 @@ abstract class KunenaApi
      * @param   bool  $isFirstMessage    The message is the first one of its topic.
      * @param   bool  $hidesForGuests    The category hides the replies from the guests.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function hidesText(bool $isGuest, bool $isFirstMessage, bool $hidesForGuests): bool
@@ -99,8 +95,6 @@ abstract class KunenaApi
      * A date of the forum (a time of Unix) as the API gives it (ISO 8601, UTC), or null.
      *
      * @param   mixed  $time  The time.
-     *
-     * @return  string|null
      *
      * @since   Kunena 8.0
      */
@@ -115,8 +109,6 @@ abstract class KunenaApi
      * A category.
      *
      * @param   KunenaCategory  $category  The category.
-     *
-     * @return  object
      *
      * @since   Kunena 8.0
      */
@@ -146,8 +138,6 @@ abstract class KunenaApi
      * A topic.
      *
      * @param   KunenaTopic  $topic  The topic.
-     *
-     * @return  object
      *
      * @since   Kunena 8.0
      */
@@ -180,8 +170,6 @@ abstract class KunenaApi
      *
      * @param   KunenaMessage  $message  The message.
      * @param   KunenaUser     $user     The user who reads.
-     *
-     * @return  object
      *
      * @since   Kunena 8.0
      */
@@ -224,8 +212,6 @@ abstract class KunenaApi
      * @param   string      $name    The name stored with the message.
      * @param   KunenaUser  $author  The author of the message.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     private static function author(int $userid, string $name, KunenaUser $author): string
@@ -245,8 +231,6 @@ abstract class KunenaApi
      * The address of a page of the forum on the site (the API is another application).
      *
      * @param   string  $query  The address of Joomla (index.php?option=com_kunena&...).
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */

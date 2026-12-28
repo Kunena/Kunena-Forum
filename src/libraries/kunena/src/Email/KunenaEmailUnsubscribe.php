@@ -48,8 +48,6 @@ abstract class KunenaEmailUnsubscribe
      * @param   int     $id      Id of the topic or category.
      * @param   int     $userid  Subscriber.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function getPostUrl(string $type, int $id, int $userid): string
@@ -64,8 +62,6 @@ abstract class KunenaEmailUnsubscribe
      * @param   int     $id      Id of the topic or category.
      * @param   int     $userid  Subscriber.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function getUrl(string $type, int $id, int $userid): string
@@ -77,8 +73,6 @@ abstract class KunenaEmailUnsubscribe
      * @param   string  $type    Topic or category.
      * @param   int     $id      Id of the topic or category.
      * @param   int     $userid  Subscriber.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -99,8 +93,6 @@ abstract class KunenaEmailUnsubscribe
      * @param   int     $id      Id of the topic or category.
      * @param   int     $userid  Subscriber.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function sign(string $type, int $id, int $userid): string
@@ -115,8 +107,6 @@ abstract class KunenaEmailUnsubscribe
      * recipient of the e-mail opens it without a menu item of the forum and without a login.
      *
      * @param   Input  $input  The request.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -202,8 +192,6 @@ abstract class KunenaEmailUnsubscribe
      * @param   int     $id         Id of the topic or category.
      * @param   int     $userid     Subscriber.
      * @param   string  $signature  Signature from the link.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */

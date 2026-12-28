@@ -40,8 +40,6 @@ class TopicController extends BaseController
     /**
      * Saves the topic and shows it again.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -53,8 +51,6 @@ class TopicController extends BaseController
 
     /**
      * Saves the topic and goes back to the list.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      *
@@ -68,8 +64,6 @@ class TopicController extends BaseController
     /**
      * Back to the list, without saving.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public function cancel(): void
@@ -81,8 +75,6 @@ class TopicController extends BaseController
      * Saves the topic of the form.
      *
      * @param   bool  $close  Go back to the list (else the same page of the topic again).
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      *

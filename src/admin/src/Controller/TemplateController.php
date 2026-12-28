@@ -127,8 +127,6 @@ class TemplateController extends FormController
      *
      * @param   string  $template  The name of the template.
      *
-     * @return  void
-     *
      * @throws Exception
      * @since   Kunena 3.0
      */
@@ -474,8 +472,6 @@ class TemplateController extends FormController
     /**
      * Apply
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 2.0
      */
@@ -510,8 +506,6 @@ class TemplateController extends FormController
 
     /**
      * Method to restore the default settings of the template selected
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 5.1
@@ -597,8 +591,6 @@ class TemplateController extends FormController
     /**
      * Choose scss
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 2.0
      */
@@ -631,8 +623,6 @@ class TemplateController extends FormController
     /**
      * Edit Scss
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 2.0
      */
@@ -662,8 +652,6 @@ class TemplateController extends FormController
     /**
      * Choose Css
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 2.0
      */
@@ -686,8 +674,6 @@ class TemplateController extends FormController
 
     /**
      * Edit Css
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 2.0
@@ -720,8 +706,6 @@ class TemplateController extends FormController
      *
      * @param   mixed  $templatename  The template name from the request.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     protected function isSafeTemplateName($templatename): bool
@@ -734,8 +718,6 @@ class TemplateController extends FormController
      *
      * @param   mixed   $filename   The file name from the request.
      * @param   string  $extension  The wanted extension, for example scss or css.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -750,8 +732,6 @@ class TemplateController extends FormController
     /**
      * Apply scss
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 2.0
      */
@@ -763,8 +743,6 @@ class TemplateController extends FormController
     /**
      * Save Scss
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 2.0
      */
@@ -775,8 +753,6 @@ class TemplateController extends FormController
 
     /**
      * Internal method to save Scss or apply changes
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
@@ -858,8 +834,6 @@ class TemplateController extends FormController
     /**
      * Apply Css
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 2.0
      */
@@ -871,8 +845,6 @@ class TemplateController extends FormController
     /**
      * Save Css
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 2.0
      */
@@ -883,8 +855,6 @@ class TemplateController extends FormController
 
     /**
      * Internal method to save Css or apply changes
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
@@ -965,8 +935,6 @@ class TemplateController extends FormController
     /**
      * Publish
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 2.0
      */
@@ -1005,8 +973,6 @@ class TemplateController extends FormController
 
     /**
      * Uninstall Kunena template
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 2.0

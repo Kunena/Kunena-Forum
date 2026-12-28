@@ -39,8 +39,6 @@ class KunenaAvatarGravatar extends KunenaAvatar
     }
 
     /**
-     * @return string
-     *
      * @since   Kunena 6.0
      */
     public function getEditURL(): string
@@ -52,8 +50,6 @@ class KunenaAvatarGravatar extends KunenaAvatar
      * @param   KunenaUser  $user   user
      * @param   int         $sizex  sizex
      * @param   int         $sizey  sizey
-     *
-     * @return  string
      *
      * @since   Kunena 6.0
      */

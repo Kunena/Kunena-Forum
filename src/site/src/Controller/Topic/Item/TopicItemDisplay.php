@@ -393,8 +393,6 @@ class TopicItemDisplay extends KunenaControllerDisplay
      *
      * @param   KunenaMessage  $first  The first message of the topic.
      *
-     * @return  array
-     *
      * @throws  Exception
      * @since   Kunena 8.0
      */
@@ -418,8 +416,6 @@ class TopicItemDisplay extends KunenaControllerDisplay
      * Whether a guest may read the topic: the metadata of the page (the structured data, the description and the image of the
      * shares) is only given for what a guest may read.
      *
-     * @return  boolean
-     *
      * @throws  Exception
      * @since   Kunena 8.0
      */
@@ -432,8 +428,6 @@ class TopicItemDisplay extends KunenaControllerDisplay
      * An address with the scheme and the host of the site: the routes of Joomla are relative.
      *
      * @param   string  $url  An address, relative or absolute.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -624,8 +618,6 @@ class TopicItemDisplay extends KunenaControllerDisplay
     /**
      * The first message of the topic, to be shown on top of the pages which do not have it themselves.
      *
-     * @return  KunenaMessage|null
-     *
      * @throws  Exception
      * @since   Kunena 8.0
      */
@@ -644,8 +636,6 @@ class TopicItemDisplay extends KunenaControllerDisplay
 
     /**
      * The address of the page links: the current address without the message, which would open the page of that message again.
-     *
-     * @return  Uri
      *
      * @since   Kunena 8.0
      */
@@ -741,8 +731,6 @@ class TopicItemDisplay extends KunenaControllerDisplay
     /**
      * The values of the Open Graph and X card tags of the topic (KunenaSocialMeta::tags()). A topic which a guest may not read
      * gets its title and its address only: the sites which read the tags of a shared link read them as a guest.
-     *
-     * @return  array
      *
      * @throws  Exception
      * @since   Kunena 8.0

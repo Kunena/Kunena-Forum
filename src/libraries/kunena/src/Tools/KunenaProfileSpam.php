@@ -62,8 +62,6 @@ class KunenaProfileSpam
      *
      * @param   string  $text  The text.
      *
-     * @return  integer
-     *
      * @since   Kunena 8.0
      */
     public static function links(string $text): int
@@ -109,8 +107,6 @@ class KunenaProfileSpam
      * forum is left out.
      *
      * @param   int  $maxPosts  The most posts of a user (MAX_POSTS).
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */
@@ -201,8 +197,6 @@ class KunenaProfileSpam
      * Is the user an administrator or a moderator of the forum?
      *
      * @param   int  $userid  The user.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */

@@ -117,8 +117,6 @@ class HomeDisplay extends KunenaControllerDisplay
      * @param   AbstractMenu  $menu     Joomla menu.
      * @param   ?object       $default  The default menu item.
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 8.0
      */

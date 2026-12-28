@@ -218,8 +218,6 @@ class KunenaAnnouncement extends KunenaDatabaseObject
     }
 
     /**
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     public function check(): bool
@@ -271,8 +269,6 @@ class KunenaAnnouncement extends KunenaDatabaseObject
     }
 
     /**
-     * @return KunenaUser|null
-     *
      * @since   Kunena 6.0
      * @throws Exception
      */
@@ -286,8 +282,6 @@ class KunenaAnnouncement extends KunenaDatabaseObject
     }
 
     /**
-     * @return KunenaDate|null
-     *
      * @since   Kunena 6.0
      */
     public function getCreationDate(): ?KunenaDate
@@ -347,8 +341,6 @@ class KunenaAnnouncement extends KunenaDatabaseObject
      *
      * @param   string  $task  task
      *
-     * @return  Uri
-     *
      * @since   Kunena 6.0
      */
     public function getTaskUri($task = null): Uri
@@ -376,8 +368,6 @@ class KunenaAnnouncement extends KunenaDatabaseObject
      * @param   string  $task   task
      * @param   bool    $xhtml  xhtml
      *
-     * @return  boolean|string
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -392,8 +382,6 @@ class KunenaAnnouncement extends KunenaDatabaseObject
      * return Joomla\CMS\Uri\Uri object pointing to the Announcement layout.
      *
      * @param   string  $layout  layout
-     *
-     * @return  Uri
      *
      * @since   Kunena 6.0
      */
@@ -436,8 +424,6 @@ class KunenaAnnouncement extends KunenaDatabaseObject
      * @param   string           $action  action
      * @param   KunenaUser|null  $user    user
      *
-     * @return  boolean
-     *
      * @since   Kunena 4.0
      */
     public function isAuthorised($action = 'read', ?KunenaUser $user = null): bool
@@ -447,8 +433,6 @@ class KunenaAnnouncement extends KunenaDatabaseObject
 
     /**
      * Is the announcement inside its dates (the date to start and the date to end, which can be empty)?
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */

@@ -316,8 +316,6 @@ class ToolsModel extends AdminModel
     /**
      * Method to generate the report configuration with anonymous data
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 5.0
      */
@@ -384,8 +382,6 @@ class ToolsModel extends AdminModel
 
     /**
      * Initialize data to generate configuration report
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -532,8 +528,6 @@ class ToolsModel extends AdminModel
      *
      * @param   object  $params  params
      *
-     * @return  string
-     *
      * @since   Kunena 5.1.1
      */
     protected function getKunenaTemplateParams(object $params): string
@@ -613,8 +607,6 @@ class ToolsModel extends AdminModel
     /**
      * Method to get all joomla menu details about kunena.
      *
-     * @return  string
-     *
      * @since   Kunena 1.6
      */
     protected function internalGetJoomlaMenuDetails(): string
@@ -645,8 +637,6 @@ class ToolsModel extends AdminModel
 
     /**
      * Method to check the tables' collation.
-     *
-     * @return string
      *
      * @since   Kunena 1.6
      * @throws Exception
@@ -704,8 +694,6 @@ class ToolsModel extends AdminModel
     /**
      * Method to get all the kunena configuration settings.
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 1.6
      */
@@ -747,8 +735,6 @@ class ToolsModel extends AdminModel
     /**
      * Method to get all languages installed into Joomla! and the default one
      *
-     * @return  string
-     *
      * @since   Kunena 2.0
      */
     protected function internalGetJoomlaLanguagesInstalled(): string
@@ -771,8 +757,6 @@ class ToolsModel extends AdminModel
      *
      * @param   string  $extension  extension
      * @param   string  $name       name
-     *
-     * @return  string
      *
      * @since   Kunena 1.6
      */
@@ -830,8 +814,6 @@ class ToolsModel extends AdminModel
     }
 
     /**
-     * @return  array
-     *
      * @since   Kunena 6.0
      */
     public function getIntegrationSettings(): array
@@ -868,8 +850,6 @@ class ToolsModel extends AdminModel
     /**
      * Method to generate all the report configuration.
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 1.6
      */
@@ -893,8 +873,6 @@ class ToolsModel extends AdminModel
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 7.0.2
      */
     public function getSocialsIsPresent(): string
@@ -914,8 +892,6 @@ class ToolsModel extends AdminModel
 
     /**
      * Get configured socials keys.
-     *
-     * @return  array
      *
      * @since   Kunena 7.1.0
      */

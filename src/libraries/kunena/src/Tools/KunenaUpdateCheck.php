@@ -134,8 +134,6 @@ class KunenaUpdateCheck
      * @param   string  $version  The version of the database.
      * @param   bool    $mariadb  MariaDB, not MySQL.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function databaseMinimum(string $version, bool $mariadb): string
@@ -149,8 +147,6 @@ class KunenaUpdateCheck
      * A version without its suffix of the distribution ("8.4.3-1+ubuntu" => "8.4.3", "10.11.6-MariaDB" => "10.11.6").
      *
      * @param   string  $version  The version.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -248,8 +244,6 @@ class KunenaUpdateCheck
      *
      * @param   object  $db  The database.
      *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     private static function updateCheck($db): array
@@ -273,8 +267,6 @@ class KunenaUpdateCheck
      * The version of the database of Kunena against its newest update file.
      *
      * @param   object  $db  The database.
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */
@@ -300,8 +292,6 @@ class KunenaUpdateCheck
     /**
      * The overrides of the layouts of Kunena in the templates of the site.
      *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     private static function overridesCheck(): array
@@ -321,8 +311,6 @@ class KunenaUpdateCheck
 
     /**
      * The templates of Kunena which do not come with it (an update does not update them).
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */
@@ -348,8 +336,6 @@ class KunenaUpdateCheck
      * The plugins for Kunena of other developers (an update of Kunena can need an update of them).
      *
      * @param   object  $db  The database.
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */
@@ -384,8 +370,6 @@ class KunenaUpdateCheck
      * The last backup of Akeeba Backup, when it is installed.
      *
      * @param   object  $db  The database.
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */

@@ -91,8 +91,6 @@ abstract class KunenaMailTemplate
      *
      * @param   string  $templateId  The id of the mail template, like com_kunena.mention.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function isUsed(string $templateId): bool
@@ -186,8 +184,6 @@ abstract class KunenaMailTemplate
      *
      * @param   string  $language  The language tag.
      *
-     * @return  Language
-     *
      * @since   Kunena 8.0
      */
     public static function language(string $language): Language
@@ -218,8 +214,6 @@ abstract class KunenaMailTemplate
      * @param   int       $number    The number, the first value of the text.
      * @param   mixed     ...$values The other values of the text.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function plural(Language $language, string $key, int $number, mixed ...$values): string
@@ -247,8 +241,6 @@ abstract class KunenaMailTemplate
      *
      * @param   string  $templateId  The id of the mail template.
      * @param   string  $language    The language of the mail.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -296,8 +288,6 @@ abstract class KunenaMailTemplate
      * @param   array   $unsafe      The tags with text of a user: they are escaped in the html body (all of them when the template
      *                               has no html body).
      * @param   string  $to          The address.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */

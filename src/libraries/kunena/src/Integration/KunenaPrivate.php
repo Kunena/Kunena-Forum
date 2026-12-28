@@ -69,7 +69,6 @@ class KunenaPrivate
     /**
      * Function to get the active KunenaPrivate instance from the integration
      *
-     * @return  KunenaPrivate
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -98,8 +97,6 @@ class KunenaPrivate
     /**
      * @param   integer  $userid  userid
      *
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     protected function getOnClick(int $userid): string
@@ -112,8 +109,6 @@ class KunenaPrivate
      *
      * @param   integer  $userid  userid
      *
-     * @return  integer
-     *
      * @since   Kunena 6.0
      */
     public function getUnreadCount(int $userid): int
@@ -123,8 +118,6 @@ class KunenaPrivate
 
     /**
      * @param   integer  $userid  userid
-     *
-     * @return  string
      *
      * @since   Kunena 6.0
      */
@@ -157,8 +150,6 @@ class KunenaPrivate
      * @param   integer  $userid  The user who gets the notification.
      * @param   integer  $author  The user who wrote the mention.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public function isBlocked(int $userid, int $author): bool
@@ -168,8 +159,6 @@ class KunenaPrivate
 
     /**
      * Does the integration keep the notifications which it gets with notify() for the users (an inbox)?
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -182,8 +171,6 @@ class KunenaPrivate
      * Show the icon of the link for private
      *
      * @param   integer  $userid  userid
-     *
-     * @return  string
      *
      * @throws Exception
      * @since   Kunena 6.0
@@ -227,8 +214,6 @@ class KunenaPrivate
      * @param   integer  $userid  userid
      * @param   string   $class   class
      * @param   string   $icon    icon
-     *
-     * @return  string
      *
      * @throws Exception
      * @since    Kunena 6.0

@@ -74,8 +74,6 @@ abstract class KunenaMessageReporters
      *
      * @param   int  $userid  The user.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public static function forget(int $userid): void
@@ -93,8 +91,6 @@ abstract class KunenaMessageReporters
      * @param   int  $from  The user who is merged.
      * @param   int  $into  The user who stays.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public static function merge(int $from, int $into): void
@@ -109,8 +105,6 @@ abstract class KunenaMessageReporters
      *
      * @param   int    $id         The message.
      * @param   int[]  $reporters  The ids of the users.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */

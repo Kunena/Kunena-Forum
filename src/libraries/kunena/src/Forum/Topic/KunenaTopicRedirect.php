@@ -50,8 +50,6 @@ abstract class KunenaTopicRedirect
      *
      * @param   string  $url  The address of the topic (see getOldUrl, get it before the topic is deleted).
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public static function add(string $url): void
@@ -143,8 +141,6 @@ abstract class KunenaTopicRedirect
     /**
      * Is the option on.
      *
-     * @return  bool
-     *
      * @since   Kunena 8.0
      */
     public static function isEnabled(): bool
@@ -159,8 +155,6 @@ abstract class KunenaTopicRedirect
      *
      * Kunena shows its own error page, so the redirect plugin of Joomla does not get the error: Kunena looks for
      * the entry itself and answers with 410 Gone.
-     *
-     * @return  bool
      *
      * @since   Kunena 8.0
      */
@@ -188,8 +182,6 @@ abstract class KunenaTopicRedirect
 
     /**
      * The entry of the address of this page in the redirects of Joomla: gone (410), or sent to another page by the tool.
-     *
-     * @return  array|null
      *
      * @since   Kunena 8.0
      */
@@ -251,8 +243,6 @@ abstract class KunenaTopicRedirect
      * Remove the redirect of a topic which is restored (only the ones made here).
      *
      * @param   string  $url  The address of the topic.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */

@@ -80,16 +80,12 @@ abstract class KunenaModule
     /**
      * Internal module function to display module contents.
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     abstract protected function _display(): void;
 
     /**
      * Display module contents.
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      *
@@ -126,8 +122,6 @@ abstract class KunenaModule
      * login form) is not kept: the token is the one of the session of the visitor, the form of the copy failed for everybody else.
      *
      * @param   OutputController  $cache  The cache of Kunena.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      *
@@ -180,8 +174,6 @@ abstract class KunenaModule
 
     /**
      * Echoes the module, without its cache.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      *

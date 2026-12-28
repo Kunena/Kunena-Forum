@@ -37,7 +37,6 @@ class KunenaGetProfileEvent extends AbstractImmutableEvent implements ResultAwar
     /**
      * Getter for the data argument.
      *
-     * @return  KunenaProfile|array
      * @since   7.0.0
      */
     public function getProfile(): KunenaProfile|array
@@ -54,7 +53,6 @@ class KunenaGetProfileEvent extends AbstractImmutableEvent implements ResultAwar
      *
      * @param   KunenaProfile  $profile  The value to set
      *
-     * @return  KunenaProfile
      * @since   7.0.0
      * @throws  BadMethodCallException
      */

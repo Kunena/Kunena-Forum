@@ -43,8 +43,6 @@ abstract class KunenaUserIgnore
      * @param   KunenaUser  $user    The user who wants to ignore.
      * @param   KunenaUser  $target  The user who would be ignored.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function canIgnore(KunenaUser $user, KunenaUser $target): bool
@@ -102,8 +100,6 @@ abstract class KunenaUserIgnore
      * Is the user a moderator or an administrator of the forum (they can not be ignored).
      *
      * @param   int  $userid  The user.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -217,8 +213,6 @@ abstract class KunenaUserIgnore
     /**
      * Is the feature switched on in the configuration (it is by default).
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function isEnabled(): bool
@@ -233,8 +227,6 @@ abstract class KunenaUserIgnore
      *
      * @param   int  $userid    The user.
      * @param   int  $targetid  The possibly ignored user.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */

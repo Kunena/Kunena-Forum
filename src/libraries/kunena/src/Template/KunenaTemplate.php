@@ -427,8 +427,6 @@ class KunenaTemplate
      * Get the name of the Joomla site template; console applications (cron tasks) have no getTemplate(), and the administrator gives its own
      * template (the test run of the task which sends the e-mails did not find the overrides of their layouts).
      *
-     * @return  string
-     *
      * @since   Kunena 7.1
      */
     protected function getSiteTemplateName(): string
@@ -457,8 +455,6 @@ class KunenaTemplate
      * @param   string  $filename   filename
      * @param   string  $condition  condition
      *
-     * @return  void
-     *
      * @throws Exception
      * @since   Kunena 6.0
      */
@@ -474,8 +470,6 @@ class KunenaTemplate
 
     /**
      * @param   string  $path  path
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
@@ -538,8 +532,6 @@ class KunenaTemplate
      * inline scripts of the page only set variables or wait for it too.
      *
      * @param   array  $attribs  The attributes which the caller gave.
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */
@@ -688,8 +680,6 @@ class KunenaTemplate
     }
 
     /**
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -705,8 +695,6 @@ class KunenaTemplate
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function clearCache(): void
@@ -721,8 +709,6 @@ class KunenaTemplate
     /**
      * @param   string  $inputFile   input
      * @param   string  $outputFile  output
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      * @throws SassException
@@ -776,8 +762,6 @@ class KunenaTemplate
     /**
      * The error of the last SCSS source which did not compile, else an empty string.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public function getScssError(): string
@@ -808,8 +792,6 @@ class KunenaTemplate
 
     /**
      * @param   mixed  $matches  matches
-     *
-     * @return  string
      *
      * @since   Kunena 6.0
      */
@@ -877,8 +859,6 @@ class KunenaTemplate
      * @param   int     $id     id
      * @param   string  $style  style
      *
-     * @return StdClass
-     *
      * @since   Kunena 6.0
      */
     // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps -- public, called by the layouts of the templates and their overrides
@@ -914,8 +894,6 @@ class KunenaTemplate
      * @param   int     $id     id
      * @param   string  $style  style
      *
-     * @return StdClass
-     *
      * @since      Kunena 5.0.0-Beta4
      */
     // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps -- public, called by the layouts of the templates and their overrides
@@ -941,8 +919,6 @@ class KunenaTemplate
      * @param   string  $filename  filename
      * @param   bool    $url       url
      *
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function getAvatarPath($filename = '', $url = false): string
@@ -956,8 +932,6 @@ class KunenaTemplate
      * @param   string       $scope  scope
      * @param   string       $type   type
      * @param   string|null  $id     id
-     *
-     * @return  string
      *
      * @since   Kunena 6.0
      */
@@ -1008,8 +982,6 @@ HTML;
     /**
      * @param   string  $filename  filename
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -1030,8 +1002,6 @@ HTML;
 
     /**
      * Function to get the Global Configured Captcha
-     *
-     * @return string
      *
      * @throws Exception
      * @since   Kunena 6.3
@@ -1064,8 +1034,6 @@ HTML;
     /**
      * @param   KunenaCategory  $category  category
      *
-     * @return  string
-     *
      * @throws Exception
      * @since   Kunena 6.0
      */
@@ -1085,8 +1053,6 @@ HTML;
     /**
      * @param   mixed  $index  index
      * @param   bool   $url    url
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -1110,8 +1076,6 @@ HTML;
      * @param   string  $filename         filename
      * @param   bool    $url              url
      * @param   mixed   $categoryIconset  category
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -1222,8 +1186,6 @@ HTML;
      * @param   string  $class      class
      * @param   string  $class_sfx  class_sfx
      *
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function getClass(string $class, $class_sfx = ''): string
@@ -1264,7 +1226,6 @@ HTML;
     /**
      * A label without any data, returned when the labels cannot be read or are off
      *
-     * @return StdClass
      * @since Kunena 8.0
      */
     private function getEmptyLabel(): StdClass
@@ -1301,8 +1262,6 @@ HTML;
      * @param   string|null  $default   default
      * @param   string|null  $ignore    ignore
      *
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function getFile(string $file, $url = false, $basepath = '', $default = null, $ignore = null): string
@@ -1336,8 +1295,6 @@ HTML;
     /**
      * @param   string  $name   name
      * @param   string  $title  title
-     *
-     * @return  string
      *
      * @since   Kunena 6.0
      */
@@ -1396,8 +1353,6 @@ HTML;
      * @param   string  $image  image
      * @param   string  $alt    alt
      *
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function getImage(string $image, $alt = ''): string
@@ -1409,8 +1364,6 @@ HTML;
      * @param   string  $filename  filename
      * @param   bool    $url       url
      *
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function getImagePath($filename = '', $url = true): string
@@ -1421,8 +1374,6 @@ HTML;
     /**
      * The heading of a page which has no heading of its own (the index of the forum, in a heading h1): the page heading of the active menu
      * item, else the title of that menu item, else the name of the board.
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 8.0
@@ -1444,8 +1395,6 @@ HTML;
      * @param   string  $pageHeading  The page heading of the menu item.
      * @param   string  $menuTitle    The title of the menu item.
      * @param   string  $boardTitle   The name of the board.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -1534,8 +1483,6 @@ HTML;
      *
      * @param   string  $inputDir  SCSS source directory.
      *
-     * @return  int
-     *
      * @since   Kunena 7.1
      */
     protected function getMaxScssMtimeCached(string $inputDir): int
@@ -1561,8 +1508,6 @@ HTML;
     /**
      * @param   object  $item  item
      *
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function getPaginationItemActive(object $item): string
@@ -1573,8 +1518,6 @@ HTML;
     /**
      * @param   object  $item  item
      *
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function getPaginationItemInactive(object $item): string
@@ -1584,8 +1527,6 @@ HTML;
 
     /**
      * @param   mixed  $list  list
-     *
-     * @return  string
      *
      * @since   Kunena 6.0
      */
@@ -1603,8 +1544,6 @@ HTML;
 
     /**
      * @param   mixed  $list  list
-     *
-     * @return  string
      *
      * @since   Kunena 6.0
      */
@@ -1689,8 +1628,6 @@ HTML;
      * @param   string  $filename  filename
      * @param   bool    $url       url
      *
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function getRankPath($filename = '', $url = false): string
@@ -1701,8 +1638,6 @@ HTML;
     /**
      * @param   string  $filename  filename
      * @param   bool    $url       url
-     *
-     * @return  string
      *
      * @since   Kunena 6.0
      */
@@ -1715,8 +1650,6 @@ HTML;
      * @param   string  $name     name
      * @param   string  $default  default
      *
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function getStyleVariable(string $name, $default = ''): string
@@ -1725,8 +1658,6 @@ HTML;
     }
 
     /**
-     * @return  array
-     *
      * @since   Kunena 6.0
      */
     public function getStyleVariables(): array
@@ -1740,8 +1671,6 @@ HTML;
      * @param   string  $prefix   Cache domain prefix.
      * @param   string  $xmlfile  XML source file.
      *
-     * @return  string
-     *
      * @since   Kunena 7.1
      */
     protected function getTemplateCacheId(string $prefix, string $xmlfile): string
@@ -1754,8 +1683,6 @@ HTML;
     }
 
     /**
-     * @return  SimpleXMLElement
-     *
      * @since   Kunena 6.0
      */
     public function getTemplateDetails(): SimpleXMLElement
@@ -1766,8 +1693,6 @@ HTML;
     /**
      * @param   string  $path      path
      * @param   bool    $fullpath  fullpath
-     *
-     * @return  array
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -1801,8 +1726,6 @@ HTML;
 
     /**
      * @param   KunenaTopic  $topic  topic
-     *
-     * @return  string
      *
      * @throws Exception
      * @since    Kunena 6.0
@@ -1883,8 +1806,6 @@ HTML;
      *
      * @param   KunenaTopic  $topic  topic
      *
-     * @return  int
-     *
      * @since   Kunena 8.0
      */
     protected function getUserTopicIconId(KunenaTopic $topic): int
@@ -1917,8 +1838,6 @@ HTML;
      * sticky and locked, locked, sticky, unanswered and normal.
      *
      * @param   KunenaTopic  $topic  topic
-     *
-     * @return  int
      *
      * @since   Kunena 8.0
      */
@@ -1959,8 +1878,6 @@ HTML;
      * @param   mixed  $index  index
      * @param   bool   $url    url
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -1982,8 +1899,6 @@ HTML;
     /**
      * @param   string  $filename  filename
      * @param   bool    $url       url
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -2011,8 +1926,6 @@ HTML;
      * list of the icons is kept for weeks, also after the option is on again.
      *
      * @param   string  $filename  The image, in the folder of the set.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      *
@@ -2124,8 +2037,6 @@ HTML;
     /**
      * @param   mixed  $topic  topic
      *
-     * @return StdClass
-     *
      * @since   Kunena 6.0
      */
     public function getTopicLabel($topic): StdClass
@@ -2193,8 +2104,6 @@ HTML;
      * @param   mixed  $topic        topic
      * @param   mixed  $topiclabels  the labels param of the template
      *
-     * @return  int
-     *
      * @since   Kunena 8.0
      */
     protected function getTopicLabelId($topic, $topiclabels): int
@@ -2209,8 +2118,6 @@ HTML;
     }
 
     /**
-     * @return  array
-     *
      * @since   Kunena 6.0
      */
     public function getUserClasses(): array
@@ -2238,8 +2145,6 @@ HTML;
     }
 
     /**
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -2285,8 +2190,6 @@ HTML;
     }
 
     /**
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -2299,8 +2202,6 @@ HTML;
      * Cached wrapper for is_file() to reduce repeated filesystem checks.
      *
      * @param   string  $path  Absolute file path.
-     *
-     * @return  bool
      *
      * @since   Kunena 7.1
      */
@@ -2357,8 +2258,6 @@ HTML;
     }
 
     /**
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -2381,8 +2280,6 @@ HTML;
      * Load XML files once per request and invalidate when file mtime changes.
      *
      * @param   string  $xmlfile  XML file path.
-     *
-     * @return  null|SimpleXMLElement
      *
      * @since   Kunena 7.1
      */
@@ -2424,8 +2321,6 @@ HTML;
      *
      * @param   string  $iconset  iconset
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function setCategoryIconset($iconset = '/default'): void
@@ -2436,8 +2331,6 @@ HTML;
     /**
      * @param   string   $name   name
      * @param   integer  $value  value
-     *
-     * @return  mixed
      *
      * @since   Kunena 6.0
      */
@@ -2453,8 +2346,6 @@ HTML;
      *
      * @param   string  $inputFile   SCSS entry file.
      * @param   string  $outputPath  Compiled CSS output path.
-     *
-     * @return  bool
      *
      * @since   Kunena 7.1
      */
@@ -2481,8 +2372,6 @@ HTML;
 
     /**
      * @param   bool  $class  class
-     *
-     * @return string
      *
      * @since   Kunena 6.0
      */

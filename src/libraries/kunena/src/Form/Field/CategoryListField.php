@@ -80,8 +80,6 @@ class CategoryListField extends ListField
      *
      * @param   KunenaCategory  $category  The category.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function hiddenChoice(KunenaCategory $category): string

@@ -40,8 +40,6 @@ class InboxAttachments
     protected const array FORBIDDEN = ['php', 'php3', 'php4', 'php5', 'php7', 'php8', 'phtml', 'phar', 'pht', 'inc', 'cgi', 'pl', 'py', 'sh', 'exe', 'bat', 'cmd', 'com', 'js', 'html', 'htm', 'xhtml', 'svg', 'htaccess', 'ini'];
 
     /**
-     * @return  DatabaseInterface
-     *
      * @since   Kunena 8.0
      */
     protected static function db(): DatabaseInterface
@@ -126,8 +124,6 @@ class InboxAttachments
      * @param   array[]   $uploads  The files.
      * @param   Registry  $params   The parameters of the plugin.
      *
-     * @return  void
-     *
      * @throws  RuntimeException
      * @since   Kunena 8.0
      */
@@ -185,8 +181,6 @@ class InboxAttachments
      * @param   int      $inboxId  The id of the message.
      * @param   int      $userId   The sender.
      * @param   array[]  $uploads  The files.
-     *
-     * @return  void
      *
      * @throws  RuntimeException
      * @since   Kunena 8.0
@@ -261,8 +255,6 @@ class InboxAttachments
     /**
      * @param   int  $bytes  The size.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     protected static function formatSize(int $bytes): string
@@ -275,8 +267,6 @@ class InboxAttachments
      *
      * @param   int  $userid  The user.
      * @param   int  $id      The id of the file.
-     *
-     * @return  void
      *
      * @throws  RuntimeException
      * @since   Kunena 8.0
@@ -319,8 +309,6 @@ class InboxAttachments
      * Delete the files of messages which are removed.
      *
      * @param   int[]  $inboxIds  The ids of the messages.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */

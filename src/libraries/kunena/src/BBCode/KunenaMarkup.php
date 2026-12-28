@@ -73,8 +73,6 @@ final class KunenaMarkup
      * @param   callable       $replace  Gives the new text of the block, its opening tag, its content and its place in the text.
      * @param   callable|null  $accept   Tells for an opening tag whether it is replaced, null: each one is.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     private static function blocks(string $text, string $start, string $end, string $close, callable $replace, ?callable $accept = null): string
@@ -160,8 +158,6 @@ final class KunenaMarkup
      * @param   string  $code      The code.
      * @param   string  $language  The language of the code, only letters and digits are kept.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     private function codeBlock(string $code, string $language = ''): string
@@ -177,8 +173,6 @@ final class KunenaMarkup
      * Code in a line. With a bracket in it the tag [icode], in which a tag is text: `$row[0]` lost its brackets, and `[hide]` hid the rest.
      *
      * @param   string  $code  The code.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -220,8 +214,6 @@ final class KunenaMarkup
      * @param   string  $text      The message.
      * @param   bool    $markdown  Understand Markdown.
      * @param   bool    $html      Understand a safe subset of HTML.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -295,8 +287,6 @@ final class KunenaMarkup
      *
      * @param   string  $text  The message.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     private function fencedCode(string $text): string
@@ -366,8 +356,6 @@ final class KunenaMarkup
      * @param   string  $text    The text of the block.
      * @param   int     $levels  The number of quotes in which the block starts.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     private function hiddenText(string $text, int $levels): string
@@ -383,8 +371,6 @@ final class KunenaMarkup
      * The safe subset of HTML.
      *
      * @param   string  $text  The message.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -492,8 +478,6 @@ final class KunenaMarkup
      *
      * @param   string  $text  The text.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     private function inline(string $text): string
@@ -556,8 +540,6 @@ final class KunenaMarkup
      * @param   int     $indent  The indent of the item.
      * @param   string  $type    ol or ul.
      *
-     * @return  bool
-     *
      * @since   Kunena 8.0
      */
     private function continuesList(array $stack, int $indent, string $type): bool
@@ -597,8 +579,6 @@ final class KunenaMarkup
      *
      * @param   string  $text   The message.
      * @param   int     $depth  The number of quotes around the text.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -721,8 +701,6 @@ final class KunenaMarkup
      * @param   int     $size   The number of characters of a mark.
      * @param   string  $tag    The tag of BBCode.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     private static function marks(string $text, string $open, string $close, int $size, string $tag): string
@@ -751,8 +729,6 @@ final class KunenaMarkup
      * @param   string  $text   The text.
      * @param   int     $place  The place.
      *
-     * @return  int
-     *
      * @since   Kunena 8.0
      */
     private static function quoteLevels(string $text, int $place): int
@@ -770,8 +746,6 @@ final class KunenaMarkup
      * @param   string           $pattern      The expression.
      * @param   string|callable  $replacement  The new text, or the function which gives it.
      * @param   string           $text         The text.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -841,8 +815,6 @@ final class KunenaMarkup
     /**
      * @param   string  $row  A row of a Markdown table.
      * @param   string  $tag  th or td.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */

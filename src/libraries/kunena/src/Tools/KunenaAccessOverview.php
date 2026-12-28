@@ -79,8 +79,6 @@ class KunenaAccessOverview
      * @param   array<int, bool>  $readers  The groups (readers()).
      * @param   array             $tree     The groups: id => parent id.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function everybody(array $readers, array $tree): bool
@@ -96,8 +94,6 @@ class KunenaAccessOverview
 
     /**
      * The categories of this site with their readers, in the order of the tree.
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */

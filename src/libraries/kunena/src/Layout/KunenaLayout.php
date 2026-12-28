@@ -220,8 +220,6 @@ class KunenaLayout extends KunenaBase
      *
      * @param   string  $content  content
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function appendAfter(string $content): void
@@ -243,8 +241,6 @@ class KunenaLayout extends KunenaBase
      * next ones get a number (ktopicsform, ktopicsform-2, ktopicsform-3).
      *
      * @param   string  $id  The id of the element.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -296,8 +292,6 @@ class KunenaLayout extends KunenaBase
      * @param   string       $scope  scope
      * @param   string       $type   type
      * @param   string|null  $id     id
-     *
-     * @return  string
      *
      * @throws Exception
      * @since   Kunena 6.0
@@ -366,8 +360,6 @@ class KunenaLayout extends KunenaBase
     /**
      * @param   string  $name   name
      * @param   string  $title  title
-     *
-     * @return  string
      *
      * @throws Exception
      * @since   Kunena 6.0
@@ -457,8 +449,6 @@ class KunenaLayout extends KunenaBase
      * once in a request for each text (stripBBCode() parses the whole text, a topic list asked for it about four times a row).
      *
      * @param   string  $text  The BBCode of the post.
-     *
-     * @return  string
      *
      * @throws  Exception
      * @since   Kunena 8.0
@@ -570,8 +560,6 @@ class KunenaLayout extends KunenaBase
 
     /**
      * @param   mixed  $key  key
-     *
-     * @return  string
      *
      * @since   Kunena 6.0
      */

@@ -43,8 +43,6 @@ class DisplayController extends BaseController
      * @param   array    $urlparams  An array of safe URL parameters and their variable types, for valid values see
      *                               {@link \JFilterInput::clean()}.
      *
-     * @return  BaseController
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */

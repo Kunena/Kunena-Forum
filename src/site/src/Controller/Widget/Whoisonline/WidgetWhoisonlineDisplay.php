@@ -148,8 +148,6 @@ class WidgetWhoisonlineDisplay extends KunenaControllerDisplay
      * Who is online: a copy for each member (he is in the list himself, a moderator sees the hidden users) and one for all the
      * guests (KunenaLayoutCache), for the cache time.
      *
-     * @return  array|null
-     *
      * @since   Kunena 8.0
      */
     protected function getCacheContext(): ?array

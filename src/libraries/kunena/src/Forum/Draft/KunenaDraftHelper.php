@@ -80,8 +80,6 @@ abstract class KunenaDraftHelper
      *
      * @param   int  $userid  Owner of the drafts.
      *
-     * @return  int
-     *
      * @since   Kunena 8.0
      */
     public static function count(int $userid): int
@@ -238,8 +236,6 @@ abstract class KunenaDraftHelper
      * Get the drafts of the user, the most recently changed first.
      *
      * @param   int  $userid  Owner of the drafts.
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */

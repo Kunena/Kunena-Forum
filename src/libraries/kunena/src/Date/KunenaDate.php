@@ -118,8 +118,6 @@ class KunenaDate extends Date
      * @param   string  $date  String in a format accepted by strtotime(), defaults to "now".
      * @param   mixed   $tz    Time zone to be used for the date. Might be a string or a DateTimeZone object.
      *
-     * @return  KunenaDate
-     *
      * @since   Kunena 6.0
      */
     public static function getInstance($date = 'now', $tz = null): KunenaDate
@@ -131,8 +129,6 @@ class KunenaDate extends Date
      * The format of the date picker (bootstrap-datepicker: dd/mm/yyyy) as a format of PHP (d/m/Y).
      *
      * @param   string  $format  The format of the date picker.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -161,8 +157,6 @@ class KunenaDate extends Date
     /**
      * @param   string  $mode    mode
      * @param   bool    $offset  offset
-     *
-     * @return  string
      *
      * @since   Kunena 6.0
      * @throws  Exception
@@ -252,8 +246,6 @@ class KunenaDate extends Date
      * @param   string  $date    The date as Y-m-d (the value which means "no date" gives an empty text).
      * @param   string  $format  The format of the date picker (empty: the option of the forum).
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function toPicker(string $date, string $format = ''): string
@@ -281,8 +273,6 @@ class KunenaDate extends Date
      *
      * @param   string|null  $datetime  The date and time of the database (the value which means "no date" gives an empty text).
      * @param   string       $timezone  The time zone of the user: the database keeps UTC, the field shows his own time.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -347,8 +337,6 @@ class KunenaDate extends Date
      *
      * @param   string  $timezone  The name of the time zone.
      *
-     * @return  DateTimeZone
-     *
      * @since   Kunena 8.0
      */
     protected static function zone(string $timezone): DateTimeZone
@@ -366,8 +354,6 @@ class KunenaDate extends Date
      * @param   bool    $offset  offset
      * @param   string  $class   class
      *
-     * @return  string
-     *
      * @since   Kunena 6.0
      * @throws  Exception
      */
@@ -377,8 +363,6 @@ class KunenaDate extends Date
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function toTimeAgo(): string
@@ -436,8 +420,6 @@ class KunenaDate extends Date
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function toTimezone(): string

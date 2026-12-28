@@ -86,8 +86,6 @@ trait KunenaRefusalTrait
     /**
      * Forgets the reason of an earlier refusal, before a call which may give a new one.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     protected function resetRefusal(): void
@@ -99,8 +97,6 @@ trait KunenaRefusalTrait
      * Throws the reason of the last refusal.
      *
      * @param   string  $fallback  The text when Joomla gave no reason (a plugin which refused, for example).
-     *
-     * @return  never
      *
      * @throws  KunenaException
      * @since   Kunena 8.0

@@ -90,8 +90,6 @@ class KunenaEntry
     /**
      * Get all the data.
      *
-     * @return  array
-     *
      * @since   Kunena 5.0
      */
     public function getData(): array
@@ -101,8 +99,6 @@ class KunenaEntry
 
     /**
      * Get the names of the actor, the topic, the category and the target user, as they were when the entry was made.
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */

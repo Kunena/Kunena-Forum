@@ -241,8 +241,6 @@ class LogsModel extends ListModel
      *
      * @param   mixed  $value  The value of the filter, as the request or the session gave it.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      */
     public static function filterTime(mixed $value): string
@@ -264,8 +262,6 @@ class LogsModel extends ListModel
 
     /**
      * Build an SQL query to load the list data.
-     *
-     * @return  QueryInterface
      *
      * @since   Kunena 6.3.0-BETA3
      */

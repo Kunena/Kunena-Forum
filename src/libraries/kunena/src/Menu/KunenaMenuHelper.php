@@ -34,8 +34,6 @@ use Joomla\Registry\Registry;
 abstract class KunenaMenuHelper
 {
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public static function cleanCache(): void
@@ -48,8 +46,6 @@ abstract class KunenaMenuHelper
      * Get active menu item.
      *
      * @param   Registry  $params  The module options.
-     *
-     * @return  object
      *
      * @throws Exception
      * @since    3.0.2
@@ -91,8 +87,6 @@ abstract class KunenaMenuHelper
     /**
      * Get default menu item (home page) for current language.
      *
-     * @return  object
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -114,8 +108,6 @@ abstract class KunenaMenuHelper
      * This only method need to be used only in frontend part
      *
      * @param   Registry  $params  The module options.
-     *
-     * @return   array
      *
      * @throws Exception
      * @since    Kunena 6.0

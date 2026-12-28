@@ -398,8 +398,6 @@ class KunenaController extends BaseController
      *
      * @param   string  $task  Task to be run.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     protected function isRegOnlyGuestTask(string $task): bool
@@ -413,8 +411,6 @@ class KunenaController extends BaseController
      *
      * @param   string  $a  An address (/forum/topic?start=10, or a full one).
      * @param   string  $b  The other address.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -521,8 +517,6 @@ class KunenaController extends BaseController
      *
      * @param   BaseController  $controller  The controller.
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 8.0
      */
@@ -532,8 +526,6 @@ class KunenaController extends BaseController
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function getMessage(): string
@@ -542,8 +534,6 @@ class KunenaController extends BaseController
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function getMessageType(): string
@@ -552,8 +542,6 @@ class KunenaController extends BaseController
     }
 
     /**
-     * @return  string
-     *
      * @since   Kunena 6.0
      */
     public function getRedirect(): string
@@ -570,8 +558,6 @@ class KunenaController extends BaseController
      * @param   string  $default  default
      * @param   string  $anchor   anchor
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -585,8 +571,6 @@ class KunenaController extends BaseController
      * which takes a "<" for a tag: "I <3 cats" was saved as "I cats". It is escaped where it is shown.
      *
      * @param   string  $name  Name of the field.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */

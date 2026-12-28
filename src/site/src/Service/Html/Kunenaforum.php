@@ -201,8 +201,6 @@ class Kunenaforum
      * @param   int     $selected  The chosen category (0: none).
      * @param   string  $attribs   The attributes of the list.
      *
-     * @return  string
-     *
      * @since   Kunena 8.0
      *
      * @throws  Exception
@@ -251,8 +249,6 @@ class Kunenaforum
      * @param   string  $rel         Link relationship, see: http://www.w3.org/TR/html401/types.html#type-links
      * @param   mixed   $attributes  Tag attributes as: 'accesskey="a" lang="en"' or array('accesskey'=>'a',
      *                               'lang'=>'en')
-     *
-     * @return  string
      *
      * @since   Kunena 6.0
      *
@@ -307,8 +303,6 @@ class Kunenaforum
      * @param   mixed        $options      options
      * @param   array        $selected     selected
      * @param   string|null  $class_input  input
-     *
-     * @return  string
      *
      * @since   Kunena 6.0
      */

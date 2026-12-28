@@ -175,7 +175,6 @@ class KunenaSession
      * @param   bool  $update  update
      * @param   int|null  $userid  userid
      *
-     * @return  KunenaSession
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -226,8 +225,6 @@ class KunenaSession
     }
 
     /**
-     * @return  boolean
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -244,8 +241,6 @@ class KunenaSession
     }
 
     /**
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     public function isNewUser(): bool
@@ -281,8 +276,6 @@ class KunenaSession
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function markAllCategoriesRead(): void
@@ -374,8 +367,6 @@ class KunenaSession
     }
 
     /**
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */

@@ -38,8 +38,6 @@ class KunenaImage extends Image
      * @param   integer  $width   The width in pixels.
      * @param   integer  $height  The height in pixels.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function canDecode(int $width, int $height, ?string $file = null): bool
@@ -80,8 +78,6 @@ class KunenaImage extends Image
      *
      * @param   string  $file  The path of the picture.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function isTurned(string $file): bool
@@ -99,8 +95,6 @@ class KunenaImage extends Image
      * Is a picture animated (GIF, PNG, WebP or AVIF): saved again it has its first picture only.
      *
      * @param   string  $path  The file.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */
@@ -162,8 +156,6 @@ class KunenaImage extends Image
      *
      * @param   resource  $file   The open file.
      * @param   integer   $flags  The flags of its header.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */

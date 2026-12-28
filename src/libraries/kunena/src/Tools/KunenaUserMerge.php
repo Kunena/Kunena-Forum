@@ -328,8 +328,6 @@ class KunenaUserMerge
      *
      * @param   int[]  $userids  The users.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     private static function updateModerators(array $userids): void
@@ -350,8 +348,6 @@ class KunenaUserMerge
 
     /**
      * All the columns which name a user: [table, column].
-     *
-     * @return  array
      *
      * @since   Kunena 8.0
      */

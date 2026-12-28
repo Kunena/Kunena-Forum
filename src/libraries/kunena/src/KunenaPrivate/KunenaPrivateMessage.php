@@ -138,8 +138,6 @@ class KunenaPrivateMessage extends KunenaDatabaseObject
     }
 
     /**
-     * @return KunenaTableMap|null
-     *
      * @since   Kunena 6.0
      */
     public function attachments(): ?KunenaTableMap
@@ -153,8 +151,6 @@ class KunenaPrivateMessage extends KunenaDatabaseObject
     }
 
     /**
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     public function check(): bool
@@ -194,8 +190,6 @@ class KunenaPrivateMessage extends KunenaDatabaseObject
      * and their attachments (the files are attachments of the posts and go with them).
      *
      * @param   string  $messageIds  The ids of the posts: a list of integers or a query which selects them.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -283,8 +277,6 @@ class KunenaPrivateMessage extends KunenaDatabaseObject
     }
 
     /**
-     * @return KunenaTableMap|null
-     *
      * @since   Kunena 6.0
      */
     public function posts(): ?KunenaTableMap
@@ -332,8 +324,6 @@ class KunenaPrivateMessage extends KunenaDatabaseObject
     }
 
     /**
-     * @return KunenaTableMap|null
-     *
      * @since   Kunena 6.0
      */
     public function users(): ?KunenaTableMap

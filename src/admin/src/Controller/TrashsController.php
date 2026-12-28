@@ -74,8 +74,6 @@ class TrashsController extends AdminController
     /**
      * Purge
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 2.0
      */
@@ -118,8 +116,6 @@ class TrashsController extends AdminController
 
     /**
      * Restore
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 2.0

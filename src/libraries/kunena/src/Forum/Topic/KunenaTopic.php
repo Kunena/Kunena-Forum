@@ -693,8 +693,6 @@ class KunenaTopic extends KunenaDatabaseObject
      *
      * @param   KunenaUser  $user  user
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public function isUnapprovedOf(KunenaUser $user): bool
@@ -1019,8 +1017,6 @@ class KunenaTopic extends KunenaDatabaseObject
     }
 
     /**
-     * @return  integer
-     *
      * @since   Kunena 6.0
      */
     protected function delta(): int
@@ -1061,8 +1057,6 @@ class KunenaTopic extends KunenaDatabaseObject
     /**
      * @param   null|bool  $exists  exists
      *
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     public function exists($exists = null): bool
@@ -1082,8 +1076,6 @@ class KunenaTopic extends KunenaDatabaseObject
      * @param   bool   $value  True for favorite, false for unfavorite.
      * @param   mixed  $user   user
      *
-     * @return  boolean
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -1102,8 +1094,6 @@ class KunenaTopic extends KunenaDatabaseObject
     }
 
     /**
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -1135,8 +1125,6 @@ class KunenaTopic extends KunenaDatabaseObject
     }
 
     /**
-     * @return  KunenaUser
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -1146,8 +1134,6 @@ class KunenaTopic extends KunenaDatabaseObject
     }
 
     /**
-     * @return  KunenaCategory
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -1157,8 +1143,6 @@ class KunenaTopic extends KunenaDatabaseObject
     }
 
     /**
-     * @return  KunenaUser
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -1168,8 +1152,6 @@ class KunenaTopic extends KunenaDatabaseObject
     }
 
     /**
-     * @return  KunenaDate
-     *
      * @since   Kunena 6.0
      */
     public function getFirstPostTime(): KunenaDate
@@ -1178,8 +1160,6 @@ class KunenaTopic extends KunenaDatabaseObject
     }
 
     /**
-     * @return  integer
-     *
      * @since   Kunena 6.0
      */
     public function getHits(): int
@@ -1192,8 +1172,6 @@ class KunenaTopic extends KunenaDatabaseObject
      * stayed on a topic which got another icon in the list, in its form or as it was moved.
      *
      * @param   int  $iconId  The icon.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */
@@ -1209,8 +1187,6 @@ class KunenaTopic extends KunenaDatabaseObject
     /**
      * @param   string  $category_icon  icon
      *
-     * @return  string
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -1222,8 +1198,6 @@ class KunenaTopic extends KunenaDatabaseObject
     /**
      * The number of days without a new message after which the topic gets closed for replies: the setting of the
      * category, else the global one (0 is never).
-     *
-     * @return  int
      *
      * @since   Kunena 8.0
      */
@@ -1261,8 +1235,6 @@ class KunenaTopic extends KunenaDatabaseObject
      * @param   mixed        $user  user
      * @param   bool|string  $glue  glue
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function getKeywords($user = null, $glue = false): void
@@ -1270,8 +1242,6 @@ class KunenaTopic extends KunenaDatabaseObject
     }
 
     /**
-     * @return  KunenaUser
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -1281,8 +1251,6 @@ class KunenaTopic extends KunenaDatabaseObject
     }
 
     /**
-     * @return  KunenaDate
-     *
      * @since   Kunena 6.0
      */
     public function getLastPostTime(): KunenaDate
@@ -1295,8 +1263,6 @@ class KunenaTopic extends KunenaDatabaseObject
      * @param   int     $limit       limit
      * @param   int     $display     display
      * @param   string  $prefix      prefix
-     *
-     * @return KunenaPagination|null
      *
      * @since   Kunena 6.0
      * @throws Exception
@@ -1358,8 +1324,6 @@ class KunenaTopic extends KunenaDatabaseObject
      * @param   string|null     $direction  direction
      * @param   mixed           $hold       hold
      *
-     * @return  integer
-     *
      * @throws Exception
      * @since   Kunena 6.0
      */
@@ -1411,8 +1375,6 @@ class KunenaTopic extends KunenaDatabaseObject
      *
      * @param   int  $userid  The user.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public function hasUnapprovedOf(int $userid): bool
@@ -1427,8 +1389,6 @@ class KunenaTopic extends KunenaDatabaseObject
     /**
      * @param   mixed  $hold  hold
      *
-     * @return  integer
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -1440,8 +1400,6 @@ class KunenaTopic extends KunenaDatabaseObject
     /**
      * Return the number of rating given to the topic
      *
-     * @return  integer
-     *
      * @since   Kunena 5.1.3
      */
     public function getReviewCount(): int
@@ -1451,8 +1409,6 @@ class KunenaTopic extends KunenaDatabaseObject
 
     /**
      * Get published state in text.
-     *
-     * @return  string
      *
      * @since   Kunena 4.0
      */
@@ -1543,8 +1499,6 @@ class KunenaTopic extends KunenaDatabaseObject
     /**
      * @param   mixed  $hold  hold
      *
-     * @return  integer
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -1561,8 +1515,6 @@ class KunenaTopic extends KunenaDatabaseObject
      * @param   mixed                       $category  category
      * @param   KunenaMessage|string|null   $action    action
      * @param   int                         $Itemid    itemid
-     *
-     * @return Uri
      *
      * @throws Exception
      * @since   Kunena 6.0
@@ -1668,8 +1620,6 @@ class KunenaTopic extends KunenaDatabaseObject
     /**
      * @param   mixed  $user  user
      *
-     * @return  KunenaTopicUser
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -1681,8 +1631,6 @@ class KunenaTopic extends KunenaDatabaseObject
     /**
      * @param   mixed  $user  user
      *
-     * @return  KunenaTopicUser
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -1693,8 +1641,6 @@ class KunenaTopic extends KunenaDatabaseObject
 
     /**
      * @param   mixed  $user  user
-     *
-     * @return  boolean
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -1731,8 +1677,6 @@ class KunenaTopic extends KunenaDatabaseObject
     /**
      * Increase hit counter for this topic.
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -1761,8 +1705,6 @@ class KunenaTopic extends KunenaDatabaseObject
      * @param   string           $action  action
      * @param   KunenaUser|null  $user    user
      *
-     * @return  boolean
-     *
      * @throws Exception
      * @since   Kunena 4.0
      */
@@ -1780,8 +1722,6 @@ class KunenaTopic extends KunenaDatabaseObject
 
     /**
      * Is the last message of the topic older than the days after which a topic is closed for replies.
-     *
-     * @return  bool
      *
      * @since   Kunena 8.0
      */
@@ -1875,8 +1815,6 @@ class KunenaTopic extends KunenaDatabaseObject
      * @param   int     $value   value
      * @param   string  $reason  The reason of the lock, cleared when the topic is unlocked
      *
-     * @return  boolean
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -1890,8 +1828,6 @@ class KunenaTopic extends KunenaDatabaseObject
 
     /**
      * @param   mixed  $user  user
-     *
-     * @return  boolean
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -1960,8 +1896,6 @@ class KunenaTopic extends KunenaDatabaseObject
      * a second topic without a message was made.
      *
      * @param   mixed  $ids  The messages of the move, as for move().
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 8.0
@@ -2528,8 +2462,6 @@ class KunenaTopic extends KunenaDatabaseObject
      *
      * @param   KunenaTopic  $topic  The topic, with its first post after the move.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     private function repairParents(KunenaTopic $topic): void
@@ -2564,8 +2496,6 @@ class KunenaTopic extends KunenaDatabaseObject
      * @param   array|bool  $fields      fields
      * @param   mixed       $user        user
      * @param   array|void  $safefields  safefields
-     *
-     * @return  KunenaMessage
      *
      * @since   Kunena 6.0
      */
@@ -2630,8 +2560,6 @@ class KunenaTopic extends KunenaDatabaseObject
      *
      * @param   bool  $backend  Approved in the backend: the links of the e-mails are made for the site.
      *
-     * @return  void
-     *
      * @throws  Exception
      * @since   Kunena 8.0
      */
@@ -2650,8 +2578,6 @@ class KunenaTopic extends KunenaDatabaseObject
 
     /**
      * @param   int  $value  value
-     *
-     * @return  boolean
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -2789,8 +2715,6 @@ class KunenaTopic extends KunenaDatabaseObject
     }
 
     /**
-     * @return  boolean
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -2863,8 +2787,6 @@ class KunenaTopic extends KunenaDatabaseObject
     }
 
     /**
-     * @return  boolean
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -2968,8 +2890,6 @@ class KunenaTopic extends KunenaDatabaseObject
      * @param   int  $before  The state of the topic before.
      * @param   int  $after   Its state now.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     private function updateShadows(int $before, int $after): void
@@ -2997,8 +2917,6 @@ class KunenaTopic extends KunenaDatabaseObject
      * @param   bool         $approved
      * @param   boolean      $type  Default on false mean to store the notification in queue (in database)
      *
-     * @return  void
-     *
      * @throws Exception
      * @since   Kunena 6.0
      */
@@ -3010,8 +2928,6 @@ class KunenaTopic extends KunenaDatabaseObject
 
     /**
      * @param   int  $value  values
-     *
-     * @return  boolean
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -3028,8 +2944,6 @@ class KunenaTopic extends KunenaDatabaseObject
      *
      * @param   int    $value  True for subscribe, false for unsubscribe.
      * @param   mixed  $user   user
-     *
-     * @return  boolean
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -3166,8 +3080,6 @@ class KunenaTopic extends KunenaDatabaseObject
      * @param   KunenaMessage  $message    message
      * @param   int            $postdelta  postdelta
      *
-     * @return  boolean
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -3190,8 +3102,6 @@ class KunenaTopic extends KunenaDatabaseObject
      * Save what a moderator or the author changed in the topic itself (the lock, the status...): a save writes all columns, so it also took
      * the count and the last post back to the ones from before a reply which was posted meanwhile.
      *
-     * @return  boolean
-     *
      * @throws  Exception
      * @since   Kunena 8.0
      */
@@ -3211,8 +3121,6 @@ class KunenaTopic extends KunenaDatabaseObject
     /**
      * The columns which a moderator changes while somebody writes a reply.
      *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     private function moderated(): array
@@ -3225,8 +3133,6 @@ class KunenaTopic extends KunenaDatabaseObject
      * which a moderator made while the reply was being sent. What this request changed itself stays.
      *
      * @param   KunenaMessage|null  $message  The message which changes the counts.
-     *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 8.0
@@ -3285,8 +3191,6 @@ class KunenaTopic extends KunenaDatabaseObject
     /**
      * @param   KunenaMessage|null  $message    message
      * @param   int                 $postdelta  postdelta
-     *
-     * @return  boolean
      *
      * @throws  Exception
      * @since   Kunena 8.0
@@ -3443,8 +3347,6 @@ class KunenaTopic extends KunenaDatabaseObject
     /**
      * The number of the files of the posts which have the state of the topic, as recount() counts them.
      *
-     * @return  integer
-     *
      * @since   Kunena 8.0
      */
     private function countAttachments(): int
@@ -3504,8 +3406,6 @@ class KunenaTopic extends KunenaDatabaseObject
      * @param   int     $userid   userid
      * @param   string  $message  message
      * @param   string  $name     name
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */

@@ -610,8 +610,6 @@ class KunenaPagination
     }
 
     /**
-     * @return  void
-     *
      * @since   Kunena 6.0
      *
      * @throws  Exception

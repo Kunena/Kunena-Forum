@@ -244,8 +244,6 @@ class KunenaAccess
     /**
      * @param   KunenaCategory  $category  category
      *
-     * @return  array
-     *
      * @since   Kunena 6.0
      */
     public function getAccessOptions(KunenaCategory $category): array
@@ -276,8 +274,6 @@ class KunenaAccess
 
     /**
      * @param   KunenaCategory  $category  category
-     *
-     * @return  string
      *
      * @throws Exception
      * @since   Kunena 6.0
@@ -356,8 +352,6 @@ document.addEventListener('DOMContentLoaded', function () {
      * @param   int   $catid  Category Id
      * @param   bool  $all    all
      *
-     * @return  array
-     *
      * @since   Kunena 6.0
      */
     public function getAdmins($catid = 0, $all = false): array
@@ -373,8 +367,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
     /**
      * @param   mixed  $user  user
-     *
-     * @return  array
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -564,8 +556,6 @@ document.addEventListener('DOMContentLoaded', function () {
      *
      * @param   KunenaCategory  $category  Category
      *
-     * @return  array|null
-     *
      * @since   Kunena 6.0
      */
     public function getCategoryAccess(KunenaCategory $category): ?array
@@ -593,8 +583,6 @@ document.addEventListener('DOMContentLoaded', function () {
      *
      * @param   string  $type  The access type of a category (joomla.level, joomla.group, ...).
      *
-     * @return  bool
-     *
      * @since   Kunena 8.0
      */
     public function hasAccessType(string $type): bool
@@ -603,8 +591,6 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     /**
-     * @return  KunenaAccess|null
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -627,8 +613,6 @@ document.addEventListener('DOMContentLoaded', function () {
      * @param   int   $catid  Category Id
      * @param   bool  $all    all
      *
-     * @return  array
-     *
      * @since   Kunena 6.0
      */
     public function getModerators($catid = 0, $all = false): array
@@ -646,8 +630,6 @@ document.addEventListener('DOMContentLoaded', function () {
      * The users of a list (by user id) who are not banned in the forum.
      *
      * @param   array  $list  The list, by user id.
-     *
-     * @return  array
      *
      * @throws  Exception
      * @since   Kunena 8.0
@@ -672,8 +654,6 @@ document.addEventListener('DOMContentLoaded', function () {
      *
      * @param   array  $list  The list, by user id.
      *
-     * @return  array
-     *
      * @throws  Exception
      * @since   Kunena 8.0
      */
@@ -695,8 +675,6 @@ document.addEventListener('DOMContentLoaded', function () {
     /**
      * @param   mixed  $user  user
      *
-     * @return  array
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -716,8 +694,6 @@ document.addEventListener('DOMContentLoaded', function () {
      * @param   bool   $moderators   moderators
      * @param   bool   $admins       admins
      * @param   mixed  $excludeList  exclude list
-     *
-     * @return  array
      *
      * @throws Exception
      * @since   Kunena 6.0
@@ -886,8 +862,6 @@ document.addEventListener('DOMContentLoaded', function () {
      * @param   mixed  $user   user
      * @param   int    $catid  catid
      *
-     * @return  boolean
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -932,8 +906,6 @@ document.addEventListener('DOMContentLoaded', function () {
     /**
      * @param   mixed  $user   user
      * @param   int    $catid  catid
-     *
-     * @return  boolean
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -1037,8 +1009,6 @@ document.addEventListener('DOMContentLoaded', function () {
      * @param   KunenaCategory|int|null  $category  The category or its id: 0 or null for all of them (a global moderator)
      * @param   mixed               $user      KunenaUser object
      * @param   bool                $status    status
-     *
-     * @return  boolean
      *
      * @throws Exception
      * @since   Kunena 6.0

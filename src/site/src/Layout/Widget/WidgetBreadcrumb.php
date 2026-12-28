@@ -33,8 +33,6 @@ class WidgetBreadcrumb extends KunenaLayout
      *
      * @param   array  $headers  The headers of the response (each with a name and a value), as getHeaders() of the application.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function isErrorPage(array $headers): bool
@@ -94,8 +92,6 @@ class WidgetBreadcrumb extends KunenaLayout
      * @param   object  $crumb  The item of the pathway.
      * @param   object  $item   The menu item.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     private static function isMenuItemCrumb(object $crumb, object $item): bool
@@ -127,8 +123,6 @@ class WidgetBreadcrumb extends KunenaLayout
      * Is the menu item a Kunena home menu item?
      *
      * @param   mixed  $item  The menu item or null.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */

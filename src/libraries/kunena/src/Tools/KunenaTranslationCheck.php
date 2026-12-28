@@ -170,8 +170,6 @@ class KunenaTranslationCheck
      * @param   string  $english  The text of English.
      * @param   string  $other    The translation.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function glued(string $english, string $other): bool
@@ -183,8 +181,6 @@ class KunenaTranslationCheck
      * The placeholders of a text which follow a letter, a digit or a colon right away: the word and the value run together.
      *
      * @param   string  $text  The text.
-     *
-     * @return  integer
      *
      * @since   Kunena 8.0
      */

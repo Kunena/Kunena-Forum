@@ -332,8 +332,6 @@ class KunenaOrphanFiles
     /**
      * The rows of the attachments.
      *
-     * @return  array
-     *
      * @since   Kunena 8.0
      */
     private static function attachmentRows(): array
@@ -351,8 +349,6 @@ class KunenaOrphanFiles
      *
      * @param   string  $root  The root.
      * @param   string  $path  The path, from the root.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */

@@ -53,8 +53,6 @@ class KunenaProfiler extends Profiler
      * method of the profiler of Joomla, which always gives an object, so every request timed its functions and layouts with the
      * profiler off too.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function enabled(): bool
@@ -67,8 +65,6 @@ class KunenaProfiler extends Profiler
      * staff), so the other visitors do not pay for it. Null goes back to the option alone.
      *
      * @param   boolean|null  $enabled  Records or not.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */
@@ -146,8 +142,6 @@ class KunenaProfiler extends Profiler
     }
 
     /**
-     * @return array
-     *
      * @since   Kunena 6.0
      */
     public function getAll(): array
@@ -160,8 +154,6 @@ class KunenaProfiler extends Profiler
 
     /**
      * @param   string  $name  name
-     *
-     * @return  float
      *
      * @since   Kunena 6.0
      */
@@ -177,8 +169,6 @@ class KunenaProfiler extends Profiler
      *
      * @param   string  $prefix  string
      *
-     * @return  KunenaProfiler
-     *
      * @since   Kunena 6.0
      */
     public static function instance($prefix = 'Kunena'): KunenaProfiler
@@ -193,8 +183,6 @@ class KunenaProfiler extends Profiler
 
     /**
      * Css of the profiler panel.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -272,8 +260,6 @@ CSS;
 
     /**
      * Script of the profiler panel: tabs, sorting, filtering, call details, queries, timeline, copy buttons and the state.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -431,8 +417,6 @@ JS;
      * Find the code which ran a query: the first frame of the call stack outside the database package.
      *
      * @param   array  $stack  Frames of debug_backtrace().
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -666,8 +650,6 @@ JS;
      * @param   array   $array     array
      * @param   string  $property  property
      *
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     public function sort(array &$array, $property = 'total'): bool
@@ -684,8 +666,6 @@ JS;
 
     /**
      * @param   string  $name  name
-     *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
@@ -736,8 +716,6 @@ JS;
 
     /**
      * Make sure that the database queries of the page are recorded (Joomla debug mode records them already).
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */
@@ -840,8 +818,6 @@ class KunenaProfilerItem // phpcs:ignore PSR1.Classes.ClassDeclaration.MultipleC
     /**
      * @param   float  $delta  delta
      *
-     * @return  void
-     *
      * @since   Kunena 6.0
      */
     public function external(float $delta): void
@@ -850,8 +826,6 @@ class KunenaProfilerItem // phpcs:ignore PSR1.Classes.ClassDeclaration.MultipleC
     }
 
     /**
-     * @return array
-     *
      * @since   Kunena 6.0
      */
     public static function getAll(): array
@@ -861,8 +835,6 @@ class KunenaProfilerItem // phpcs:ignore PSR1.Classes.ClassDeclaration.MultipleC
 
     /**
      * @param   string  $name  name
-     *
-     * @return  KunenaProfilerItem
      *
      * @since   Kunena 6.0
      */
@@ -876,8 +848,6 @@ class KunenaProfilerItem // phpcs:ignore PSR1.Classes.ClassDeclaration.MultipleC
     }
 
     /**
-     * @return  float
-     *
      * @since   Kunena 6.0
      */
     public function getInternalTime(): float
@@ -896,8 +866,6 @@ class KunenaProfilerItem // phpcs:ignore PSR1.Classes.ClassDeclaration.MultipleC
     }
 
     /**
-     * @return  float
-     *
      * @since   Kunena 6.0
      */
     public function getTotalTime(): float
@@ -908,8 +876,6 @@ class KunenaProfilerItem // phpcs:ignore PSR1.Classes.ClassDeclaration.MultipleC
     /**
      * @param   float   $starttime  start time
      * @param   string  $parent     The caller, for the call counts.
-     *
-     * @return  float
      *
      * @since   Kunena 6.0
      */
@@ -926,8 +892,6 @@ class KunenaProfilerItem // phpcs:ignore PSR1.Classes.ClassDeclaration.MultipleC
 
     /**
      * @param   float  $stoptime  stop time
-     *
-     * @return float
      *
      * @since   Kunena 6.0
      */

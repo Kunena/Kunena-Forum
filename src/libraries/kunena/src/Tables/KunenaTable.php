@@ -61,8 +61,6 @@ abstract class KunenaTable extends Table
     /**
      * @param   array|null  $pk  pk
      *
-     * @return  boolean
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -120,8 +118,6 @@ abstract class KunenaTable extends Table
 
     /**
      * @param   bool|null  $exists  Set whether the row exists (null: only read it).
-     *
-     * @return  boolean
      *
      * @since   Kunena 6.0
      */
@@ -304,8 +300,6 @@ abstract class KunenaTable extends Table
     /**
      * @param   bool  $updateNulls  update
      *
-     * @return  boolean
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -346,8 +340,6 @@ abstract class KunenaTable extends Table
      * Leave columns out of the update of the row: what another request saved in them stays.
      *
      * @param   string[]  $columns  The names of the columns.
-     *
-     * @return  void
      *
      * @since   Kunena 8.0
      */

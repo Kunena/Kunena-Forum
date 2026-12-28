@@ -47,8 +47,6 @@ class KunenaRankLadder
      *
      * @param   string  $image  The image of the rank.
      *
-     * @return  boolean
-     *
      * @since   Kunena 8.0
      */
     public static function isAutomatic(string $image): bool

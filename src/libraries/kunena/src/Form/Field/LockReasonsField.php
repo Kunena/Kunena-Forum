@@ -42,8 +42,6 @@ class LockReasonsField extends TextareaField
      *
      * @param   string[]  $reasons  The reasons of the list.
      *
-     * @return  integer
-     *
      * @since   Kunena 8.0
      */
     public static function rowsFor(array $reasons): int

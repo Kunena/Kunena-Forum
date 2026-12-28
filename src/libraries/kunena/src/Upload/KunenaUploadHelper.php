@@ -44,8 +44,6 @@ class KunenaUploadHelper
      * @param   string  $uploadfolder  upload
      * @param   string  $format        format
      *
-     * @return bool
-     *
      * @since   Kunena 6.0
      */
     public static function upload($file, string $uploadfolder, string $format): bool

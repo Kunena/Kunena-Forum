@@ -41,8 +41,6 @@ class KunenaSvgIcons
      * @param   string  $group    Load the svg location
      * @param   string  $iconset  Load iconset when topicIcons
      *
-     * @return string
-     *
      * @since   Kunena 6.0
      */
     public static function loadsvg(string $svgname, string $group = 'default', string $iconset = 'default'): string
@@ -66,8 +64,6 @@ class KunenaSvgIcons
      * <use> draws the symbol from 0,0 of the copy, so such an icon moved, or fell outside the picture.
      *
      * @param   string  $html  The HTML of the page of the forum.
-     *
-     * @return  string
      *
      * @since   Kunena 8.0
      */
@@ -120,8 +116,6 @@ class KunenaSvgIcons
      *
      * @param   string  $documentType   The type of the document of the request.
      * @param   string  $requestedWith  The header X-Requested-With of the request.
-     *
-     * @return  boolean
      *
      * @since   Kunena 8.0
      */

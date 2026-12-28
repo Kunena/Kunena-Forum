@@ -32,7 +32,6 @@ abstract class KunenaMessageBookmarks
     /**
      * The bookmarks of the users on the messages which are loaded: [user id => [message id => true or false]].
      *
-     * @var    array
      * @since  Kunena 8.0
      */
     protected static array $loaded = [];

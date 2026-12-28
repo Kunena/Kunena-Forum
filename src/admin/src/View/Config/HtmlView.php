@@ -29,7 +29,6 @@ use Joomla\CMS\Toolbar\ToolbarHelper;
 class HtmlView extends BaseHtmlView
 {
     /**
-     * @var  Form
      * @since   Kunena 8.0
      */
     public Form $form;
@@ -37,7 +36,6 @@ class HtmlView extends BaseHtmlView
     /**
      * Who may change the permissions (core.admin); the others see the rest of the options.
      *
-     * @var  bool
      * @since   Kunena 8.0
      */
     public bool $canAdmin = false;

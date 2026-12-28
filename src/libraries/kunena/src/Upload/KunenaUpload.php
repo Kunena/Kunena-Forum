@@ -63,7 +63,6 @@ class KunenaUpload
     protected const array FORBIDDEN = ['php', 'php3', 'php4', 'php5', 'php7', 'php8', 'phtml', 'phar', 'pht', 'inc', 'cgi', 'pl', 'py', 'sh', 'shtml', 'exe', 'bat', 'cmd', 'com', 'js', 'html', 'htm', 'xhtml', 'svg', 'htaccess', 'ini', 'xht', 'xml', 'xsl', 'svgz', 'shtm', 'asp', 'aspx', 'jsp', 'jspx', 'mjs', 'htc'];
 
     /**
-     * @var     array
      * @since   Kunena 6.0
      */
     protected array $validExtensions = [];
@@ -77,7 +76,6 @@ class KunenaUpload
     /**
      * What tells this upload from another one of the same name at the same moment (sent by the uploader of the page), empty without it.
      *
-     * @var     string
      * @since   Kunena 8.0
      */
     protected string $uploadId = '';

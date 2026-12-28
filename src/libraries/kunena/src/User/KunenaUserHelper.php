@@ -688,7 +688,6 @@ abstract class KunenaUserHelper
     /**
      * The Joomla parameters (JSON) of the users, as far as they were loaded together with the users.
      *
-     * @var     array
      * @since   Kunena 8.0
      */
     protected static array $joomlaParams = [];

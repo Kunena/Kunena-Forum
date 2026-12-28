@@ -81,7 +81,6 @@ class CategoryManageDisplay extends KunenaControllerDisplay
     protected mixed $name = 'Category/Manage';
 
     /**
-     * @var     mixed
      * @since   Kunena 6.0
      */
     protected mixed $state = null;

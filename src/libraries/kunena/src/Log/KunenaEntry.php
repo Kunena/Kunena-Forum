@@ -39,7 +39,6 @@ class KunenaEntry
     /**
      * The names of the actor, the topic, the category and the target user when the entry was made.
      *
-     * @var     array
      * @since   Kunena 8.0
      */
     protected array $names = [];

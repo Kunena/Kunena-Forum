@@ -44,13 +44,11 @@ class TemplatesModel extends AdminModel
     protected $option = 'com_kunena';
 
     /**
-     * @var CMSApplicationInterface|null
      * @since Kunena 2.0
      */
     private ?CMSApplicationInterface $app = null;
 
     /**
-     * @var string
      * @since Kunena 2.0
      */
     private ?string $context = null;

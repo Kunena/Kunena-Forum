@@ -57,7 +57,6 @@ class TopicHistoryDisplay extends KunenaControllerDisplay
     /**
      * The edits, the newest first: objects with editor (KunenaUser), time, reason, subject and text (the changes, HTML).
      *
-     * @var    array
      * @since  Kunena 8.0
      */
     public array $edits = [];
@@ -65,13 +64,11 @@ class TopicHistoryDisplay extends KunenaControllerDisplay
     /**
      * The original version: object with author (KunenaUser), time, subject and text (escaped), or null without history.
      *
-     * @var    object|null
      * @since  Kunena 8.0
      */
     public ?object $original = null;
 
     /**
-     * @var    string
      * @since  Kunena 8.0
      */
     public string $uri = '';

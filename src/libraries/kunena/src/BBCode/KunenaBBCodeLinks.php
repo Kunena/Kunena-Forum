@@ -34,7 +34,6 @@ class KunenaBBCodeLinks extends KunenaBBCode
     /**
      * What the parser found: the type (links, images or emails) and the address. The output has their numbers (see mark()).
      *
-     * @var     array
      * @since   Kunena 8.0
      */
     private array $marks = [];

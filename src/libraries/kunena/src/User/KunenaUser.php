@@ -338,13 +338,11 @@ class KunenaUser
     protected mixed $_link = [];
 
     /**
-     * @var     mixed
      * @since   Kunena 6.0
      */
     protected mixed $_time = null;
 
     /**
-     * @var     mixed
      * @since   Kunena 6.0
      */
     protected mixed $_pm = null;
@@ -382,7 +380,6 @@ class KunenaUser
     /**
      * The columns as they were loaded: other requests change them too (a ban, a thank you, a rank).
      *
-     * @var     array
      * @since   Kunena 8.0
      */
     protected array $_loaded = [];
@@ -394,13 +391,11 @@ class KunenaUser
     protected mixed $_db = null;
 
     /**
-     * @var KunenaConfig
      * @since Kunena 6.0
      */
     private ?KunenaConfig $_config = null;
 
     /**
-     * @var CMSApplicationInterface|null
      * @since Kunena 6.0
      */
     private ?CMSApplicationInterface $_app = null;

@@ -84,7 +84,6 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
     /**
      * The reactions of the message which were given, in the order of the list: [reaction => number].
      *
-     * @var     array
      * @since   Kunena 8.0
      */
     public array $reactionCounts = [];
@@ -92,7 +91,6 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
     /**
      * The reaction of the user on the message, null when he has none.
      *
-     * @var     string|null
      * @since   Kunena 8.0
      */
     public ?string $reactionMine = null;
@@ -108,7 +106,6 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
     /**
      * The address of the task react of the message, without the reaction.
      *
-     * @var     string
      * @since   Kunena 8.0
      */
     public string $reactionUrl = '';

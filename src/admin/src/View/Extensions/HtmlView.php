@@ -42,7 +42,6 @@ class HtmlView extends BaseHtmlView
     /**
      * Why the list could not be read, '' when it was.
      *
-     * @var    string
      * @since  Kunena 8.0
      */
     protected string $failure = '';
@@ -50,7 +49,6 @@ class HtmlView extends BaseHtmlView
     /**
      * The series of this Kunena: 8.0.
      *
-     * @var    string
      * @since  Kunena 8.0
      */
     protected string $series = '';

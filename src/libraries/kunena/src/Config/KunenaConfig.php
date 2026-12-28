@@ -306,9 +306,6 @@ use SimpleXMLElement;
  */
 class KunenaConfig
 {
-    /**
-     * @var string
-     */
     private const string COMPONENT = 'com_kunena';
 
     /**
@@ -318,14 +315,8 @@ class KunenaConfig
      */
     private const array EMPTY_IS_OFF = ['reactions', 'emailHeader', 'imageUpload', 'fileUpload', 'rssLimit'];
 
-    /**
-     * @var KunenaConfig|null
-     */
     private static ?KunenaConfig $instance = \null;
 
-    /**
-     * @var array
-     */
     private array $config = [];
 
     /**

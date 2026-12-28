@@ -103,7 +103,6 @@ class UserItem extends KunenaLayout
     /**
      * The controllers of the lists of the tabs, prepared together.
      *
-     * @var     array
      * @since   Kunena 8.0
      */
     protected array $tabRequests = [];

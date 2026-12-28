@@ -126,7 +126,6 @@ class KunenaTemplate
     ];
 
     /**
-     * @var     array
      * @since   Kunena 6.0
      */
     protected array $pathTypeDefaults = [
@@ -142,7 +141,6 @@ class KunenaTemplate
     ];
 
     /**
-     * @var     array
      * @since   Kunena 6.0
      */
     protected array $pathTypeOld = [
@@ -163,7 +161,6 @@ class KunenaTemplate
     protected mixed $default = ['aurelia'];
 
     /**
-     * @var     array
      * @since   Kunena 6.0
      */
     protected array $paths = [];
@@ -175,7 +172,6 @@ class KunenaTemplate
     protected bool $css_compile = true;
 
     /**
-     * @var     array
      * @since   Kunena 6.0
      */
     protected array $filecache = [];
@@ -183,7 +179,6 @@ class KunenaTemplate
     /**
      * Cached XML documents keyed by file path and mtime.
      *
-     * @var     array
      * @since   Kunena 7.1
      */
     protected static array $xmlFileCache = [];
@@ -191,7 +186,6 @@ class KunenaTemplate
     /**
      * Cache controller instance for persistent template cache.
      *
-     * @var     mixed
      * @since   Kunena 7.1
      */
     protected static mixed $persistentTemplateCache = null;
@@ -199,7 +193,6 @@ class KunenaTemplate
     /**
      * Cached filesystem metadata keyed by original path.
      *
-     * @var     array
      * @since   Kunena 7.1
      */
     protected static array $pathStatCache = [];
@@ -207,7 +200,6 @@ class KunenaTemplate
     /**
      * Cached file existence checks keyed by absolute file path.
      *
-     * @var     array
      * @since   Kunena 7.1
      */
     protected static array $fileExistsCache = [];
@@ -215,7 +207,6 @@ class KunenaTemplate
     /**
      * Cached maximum SCSS mtime per source directory.
      *
-     * @var     array
      * @since   Kunena 7.1
      */
     protected static array $scssDirectoryMtimeCache = [];
@@ -233,7 +224,6 @@ class KunenaTemplate
     protected mixed $rankPath = [];
 
     /**
-     * @var     array
      * @since   Kunena 6.0
      */
     protected array $userClasses = [
@@ -248,13 +238,11 @@ class KunenaTemplate
     ];
 
     /**
-     * @var     array
      * @since   Kunena 6.0
      */
     protected array $stylesheets = [];
 
     /**
-     * @var     array
      * @since   Kunena 6.0
      */
     protected array $style_variables = [];
@@ -272,7 +260,6 @@ class KunenaTemplate
     protected string $scssError = '';
 
     /**
-     * @var     array
      * @since   Kunena 6.0
      */
     protected array $scripts = [];

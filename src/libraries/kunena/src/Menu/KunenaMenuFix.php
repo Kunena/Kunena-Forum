@@ -41,13 +41,11 @@ abstract class KunenaMenuFix
     public static $items = [];
 
     /**
-     * @var     array
      * @since   Kunena 6.0
      */
     public static array $filtered = [];
 
     /**
-     * @var     array
      * @since   Kunena 6.0
      */
     public static array $aliases = [];
@@ -65,7 +63,6 @@ abstract class KunenaMenuFix
     public static mixed $legacy = [];
 
     /**
-     * @var     array
      * @since   Kunena 6.0
      */
     public static array $same = [];

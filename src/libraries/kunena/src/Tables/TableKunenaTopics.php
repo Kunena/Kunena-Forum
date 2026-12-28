@@ -183,19 +183,16 @@ class TableKunenaTopics extends KunenaTable
     public mixed $params = null;
 
     /**
-     * @var     mixed
      * @since   Kunena 8.0
      */
     public mixed $category_id = null;
 
     /**
-     * @var     mixed
      * @since   Kunena 8.0
      */
     public mixed $label_id = null;
 
     /**
-     * @var     mixed
      * @since   Kunena 8.0
      */
     public mixed $rating = null;

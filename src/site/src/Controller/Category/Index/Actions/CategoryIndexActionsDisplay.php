@@ -37,7 +37,6 @@ use Kunena\Forum\Libraries\User\KunenaUserHelper;
 class CategoryIndexActionsDisplay extends KunenaControllerDisplay
 {
     /**
-     * @var     mixed
      * @since   Kunena 6.0
      */
     public mixed $template = null;

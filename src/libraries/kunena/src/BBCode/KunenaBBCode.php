@@ -1003,7 +1003,6 @@ class KunenaBBCodeLibrary extends BBCodeLibrary // phpcs:ignore PSR1.Classes.Cla
      * The codes of the emoticons of the forum (code => true), without the built-in ones of the parser. Empty when the template has
      * the emoticons turned off.
      *
-     * @var     array
      * @since   Kunena 8.0
      */
     public array $emoticons = [];

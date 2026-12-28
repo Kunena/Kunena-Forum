@@ -32,7 +32,6 @@ use Kunena\Forum\Libraries\Forum\KunenaForum;
 class HtmlView extends BaseHtmlView
 {
     /**
-     * @var mixed
      * @since Kunena 6.0
      */
     public mixed $templates = [];
@@ -48,7 +47,6 @@ class HtmlView extends BaseHtmlView
     /**
      * Why the list of kunena.org could not be read, '' when it was.
      *
-     * @var    string
      * @since  Kunena 8.0
      */
     public string $kunenaOrgFailure = '';
@@ -56,7 +54,6 @@ class HtmlView extends BaseHtmlView
     /**
      * The series of this Kunena: 8.0.
      *
-     * @var    string
      * @since  Kunena 8.0
      */
     public string $kunenaOrgSeries = '';

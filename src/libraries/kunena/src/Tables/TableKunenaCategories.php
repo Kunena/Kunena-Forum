@@ -243,7 +243,6 @@ class TableKunenaCategories extends KunenaTable
     public mixed $topictemplate = null;
 
     /**
-     * @var     mixed
      * @since   Kunena 8.0
      */
     public mixed $allowRatings = null;

@@ -28,8 +28,6 @@ class WidgetRating extends KunenaLayout
 
     /**
      * The number of reviews, when the caller has it; else getReviewCount() asks the topic.
-     *
-     * @var mixed
      */
     public mixed $reviewCount = null;
 

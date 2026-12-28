@@ -34,7 +34,6 @@ use Kunena\Forum\Libraries\User\KunenaUserHelper;
 class AjaxDisplay extends KunenaControllerDisplay
 {
     /**
-     * @var KunenaUser|null
      * @since Kunena 4.0
      */
     private ?KunenaUser $me = null;

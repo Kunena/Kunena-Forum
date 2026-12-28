@@ -37,13 +37,11 @@ use StdClass;
 class KunenaAvatar
 {
     /**
-     * @var     ?Registry
      * @since   Kunena 7.0
      */
     protected ?Registry $params = \null;
 
     /**
-     * @var     ?KunenaAvatar
      * @since   Kunena 6.0
      */
     protected static ?KunenaAvatar $instance = \null;

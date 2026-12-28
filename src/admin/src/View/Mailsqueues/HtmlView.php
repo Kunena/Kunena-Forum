@@ -30,13 +30,11 @@ use Kunena\Forum\Administrator\Helper\ConfigHelper;
 class HtmlView extends BaseHtmlView
 {
     /**
-     * @var mixed
      * @since   Kunena 7.1
      */
     protected mixed $pagination = null;
 
     /**
-     * @var mixed
      * @since   Kunena 7.1
      */
     protected mixed $state = null;

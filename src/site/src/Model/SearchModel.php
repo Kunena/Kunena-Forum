@@ -71,7 +71,6 @@ class SearchModel extends KunenaModel
     protected const int MAX_BRACKETS = 5000;
 
     /**
-     * @var     mixed
      * @since   Kunena 6.0
      */
     protected mixed $error = null;

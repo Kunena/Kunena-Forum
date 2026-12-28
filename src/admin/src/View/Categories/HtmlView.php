@@ -59,7 +59,6 @@ class HtmlView extends BaseHtmlView
     protected mixed $state = null;
 
     /**
-     * @var mixed
      * @since Kunena 6.0
      */
     protected mixed $pagination = null;

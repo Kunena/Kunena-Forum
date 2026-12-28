@@ -33,7 +33,6 @@ abstract class KunenaRankGroups
     /**
      * The rank of a user by the groups of the user, by user id.
      *
-     * @var     array
      * @since   Kunena 8.0
      */
     protected static array $userRanks = [];

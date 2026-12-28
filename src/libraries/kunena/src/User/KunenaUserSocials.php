@@ -236,7 +236,6 @@ class KunenaUserSocials
     /**
      * The entries of the user for websites which the admin removed from the list: not shown, but kept in the database.
      *
-     * @var    array
      * @since  Kunena 8.0
      */
     private array $unlisted = [];
@@ -244,7 +243,6 @@ class KunenaUserSocials
     /**
      * The providers of the request, null until they are read.
      *
-     * @var    object|null
      * @since  Kunena 8.0
      */
     private static ?object $providers = null;

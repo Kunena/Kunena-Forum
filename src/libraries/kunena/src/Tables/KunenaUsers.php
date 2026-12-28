@@ -289,13 +289,11 @@ class KunenaUsers extends KunenaTable
     public mixed $language = null;
 
     /**
-     * @var     mixed
      * @since   Kunena 8.0
      */
     public mixed $timestamp = null;
 
     /**
-     * @var     mixed
      * @since   Kunena 8.0
      */
     public mixed $ip = null;

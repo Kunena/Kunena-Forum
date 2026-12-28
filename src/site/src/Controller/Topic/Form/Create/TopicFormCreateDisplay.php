@@ -41,7 +41,6 @@ class TopicFormCreateDisplay extends KunenaControllerDisplay
      * The categories of a new topic which allow anonymous posts (category id => anonymous by default): the box of the form is there, hidden,
      * when another category than the chosen one allows it.
      *
-     * @var     array
      * @since   Kunena 8.0
      */
     public array $anonymousCategories = [];

@@ -99,13 +99,11 @@ class TableKunenaAttachments extends KunenaTable
     public mixed $inline = null;
 
     /**
-     * @var     mixed
      * @since   Kunena 8.0
      */
     public mixed $caption = null;
 
     /**
-     * @var     mixed
      * @since   Kunena 8.0
      */
     public mixed $status = null;

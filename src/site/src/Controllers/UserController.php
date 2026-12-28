@@ -105,7 +105,6 @@ class UserController extends KunenaController
     /**
      * The login form of the "registered users only" page posts the login task.
      *
-     * @var     array
      * @since   Kunena 8.0
      */
     protected array $regOnlyGuestTasks = ['login'];

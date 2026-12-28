@@ -48,7 +48,6 @@ KunenaRoute::initialize();
 abstract class KunenaRoute
 {
     /**
-     * @var     array
      * @since   Kunena 6.0
      */
     public static array $views = [
@@ -68,19 +67,16 @@ abstract class KunenaRoute
     ];
 
     /**
-     * @var     array
      * @since   Kunena 6.0
      */
     public static array $layouts = ['create' => 1, 'default' => 1, 'edit' => 1, 'manage' => 1, 'moderate' => 1, 'user' => 1];
 
     /**
-     * @var     array
      * @since   Kunena 6.0
      */
     public static array $sefviews = ['' => 1, 'home' => 1, 'category' => 1, 'topic' => 1];
 
     /**
-     * @var     array
      * @since   Kunena 6.0
      */
     public static array $parsevars = ['do' => 1, 'task' => 1, 'mode' => 1, 'catid' => 1, 'id' => 1, 'mesid' => 1, 'userid' => 1, 'page' => 1, 'sel' => 1];
@@ -122,7 +118,6 @@ abstract class KunenaRoute
     public static mixed $default = false;
 
     /**
-     * @var     mixed
      * @since   Kunena 6.0
      */
     public static mixed $active = null;
@@ -152,7 +147,6 @@ abstract class KunenaRoute
     public static bool $childlist = false;
 
     /**
-     * @var     array
      * @since   Kunena 6.0
      */
     public static array $subtree = [];
@@ -164,7 +158,6 @@ abstract class KunenaRoute
     public static mixed $parent = [];
 
     /**
-     * @var     array
      * @since   Kunena 6.0
      */
     public static array $uris = [];
@@ -176,7 +169,6 @@ abstract class KunenaRoute
     public static mixed $urisSave = false;
 
     /**
-     * @var     array
      * @since   Kunena 6.0
      */
     protected static array $filtered = [];
@@ -185,13 +177,11 @@ abstract class KunenaRoute
      * The rows of the aliases which were read for the segments of the address (preloadAliases), and the segments, in lower
      * case, which they answer.
      *
-     * @var     array
      * @since   Kunena 8.0
      */
     protected static array $aliasRows = [];
 
     /**
-     * @var     array
      * @since   Kunena 8.0
      */
     protected static array $aliasesRead = [];

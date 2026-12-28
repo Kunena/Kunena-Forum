@@ -32,7 +32,6 @@ use StdClass;
 class CategoryDisplay extends KunenaControllerDisplay
 {
     /**
-     * @var     mixed
      * @since   Kunena 6.0
      */
     public mixed $me = null;

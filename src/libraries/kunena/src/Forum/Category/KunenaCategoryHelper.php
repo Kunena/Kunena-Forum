@@ -53,13 +53,11 @@ abstract class KunenaCategoryHelper
     public static mixed $_instances = null;
 
     /**
-     * @var     mixed
      * @since   Kunena 6.0
      */
     protected static mixed $_tree = null;
 
     /**
-     * @var     mixed
      * @since   Kunena 6.0
      */
     protected static mixed $allowed = null;
@@ -68,7 +66,6 @@ abstract class KunenaCategoryHelper
      * The numbers of the topics and posts of each category in the language of the page: null when all the languages count, false before
      * they are read.
      *
-     * @var     array|null|false
      * @since   Kunena 8.0
      */
     protected static array|null|false $languageCounts = false;

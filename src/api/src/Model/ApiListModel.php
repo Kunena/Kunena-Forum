@@ -28,7 +28,6 @@ abstract class ApiListModel extends ListModel
     /**
      * The items of the page, once they are loaded.
      *
-     * @var    array|null
      * @since  Kunena 8.0
      */
     protected ?array $apiItems = null;

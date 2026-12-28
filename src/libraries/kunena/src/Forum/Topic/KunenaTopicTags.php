@@ -40,7 +40,6 @@ abstract class KunenaTopicTags
     /**
      * The tags of the topics which were loaded, by topic id.
      *
-     * @var     array
      * @since   Kunena 8.0
      */
     protected static array $topicTags = [];

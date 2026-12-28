@@ -244,7 +244,7 @@ class KunenaAvatar
         // The SVG is 1em wide and high: give it the size of the avatar.
         $svg = preg_replace_callback(
             '/<svg\b[^>]*>/',
-            function ($tag) use ($size) {
+            function ($tag) use ($size): string {
                 $tag = preg_replace('/\s(width|height)="[^"]*"/', '', $tag[0]);
 
                 if (preg_match('/\sclass="/', $tag)) {

@@ -161,7 +161,7 @@ abstract class KunenaFinder
             $query->clear('select')->select('COUNT(*)');
         }
 
-        return (int) self::rememberedAnswer('count:' . $query, function () use ($query) {
+        return (int) self::rememberedAnswer('count:' . $query, function () use ($query): int {
             $this->db->setQuery($query);
 
             $count = 0;
@@ -198,7 +198,7 @@ abstract class KunenaFinder
         $query->select('a.' . $this->primaryKey);
         $query->setLimit($this->limit, $this->start);
 
-        return self::rememberedAnswer('find:' . $query . '|' . (int) $this->limit . '|' . (int) $this->start, function () use ($query) {
+        return self::rememberedAnswer('find:' . $query . '|' . (int) $this->limit . '|' . (int) $this->start, function () use ($query): array {
             $this->db->setQuery($query);
 
             $results = [];
@@ -318,7 +318,7 @@ abstract class KunenaFinder
                     $db = $this->db;
                     array_walk(
                         $value,
-                        function (&$item) use ($db) {
+                        function (&$item) use ($db): void {
                             $item = $db->quote($item);
                         }
                     );

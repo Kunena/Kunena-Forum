@@ -146,7 +146,7 @@ class KunenaHealthSummary
             'missingfiles'  => static fn () => [\count(KunenaMissingAttachments::findOnSite()['items']), 'warning'],
             'overrides'     => static fn () => [array_sum(array_map(static fn (array $file) => \count($file['problems']), KunenaLanguageOverrides::checkOnSite())), 'warning'],
             'avatarfiles'   => static fn () => [\count(KunenaAvatarFiles::checkOnSite()['items']), 'info'],
-            'contentlimits' => static function () {
+            'contentlimits' => static function (): array {
                 $limits = KunenaContentLimits::findOnSite();
 
                 return [$limits['attachmentsTotal'] + $limits['signaturesTotal'], 'info'];
@@ -155,19 +155,19 @@ class KunenaHealthSummary
             'warnings'      => static fn (int $now) => [\count(array_filter(KunenaWarningsOverview::reportOnSite(KunenaWarningsOverview::PERIODS[0], $now)['users'], static fn (array $user) => $user['reaches'])), 'warning'],
             'thankyourings' => static fn () => [\count(KunenaThankyouRings::findOnSite()['pairs']), 'warning'],
             'reactions'     => static fn () => [\count(KunenaReactionsOverview::reportOnSite()['suspects']), 'warning'],
-            'ratingabuse'   => static function () {
+            'ratingabuse'   => static function (): array {
                 $found = KunenaRatingAbuse::findOnSite();
 
                 return [\count($found['sameScore']) + \count($found['targeted']), 'warning'];
             },
             'unanswered'     => static fn (int $now) => [(int) KunenaUnansweredTopics::reportOnSite(KunenaUnansweredTopics::AGES[0], $now)['total'], 'info'],
             'categoryhealth' => static fn (int $now) => [\count(KunenaCategoryHealth::checkOnSite(KunenaCategoryHealth::PERIODS[1], $now)['items']), 'info'],
-            'topicicons'     => static function () {
+            'topicicons'     => static function (): array {
                 $icons = KunenaTopicIcons::checkOnSite();
 
                 return [array_sum(array_map(static fn (array $set) => array_sum($set['unknown']), $icons['sets'])) + \count($icons['missing']), 'info'];
             },
-            'rankladder' => static function () {
+            'rankladder' => static function (): array {
                 $ranks = KunenaRankLadder::checkOnSite();
 
                 return [\count($ranks['same']) + (int) $ranks['noStart'] + \count($ranks['images']) + \count($ranks['unknown']), 'info'];

@@ -422,7 +422,7 @@ abstract class ListDisplay extends KunenaControllerDisplay
             }
         }
 
-        $actions = array_filter($actions, function ($item) {
+        $actions = array_filter($actions, function ($item): bool {
             return !empty($item);
         });
 
@@ -471,7 +471,7 @@ abstract class ListDisplay extends KunenaControllerDisplay
             }
         }
 
-        $actions = array_filter($actions, function ($item) {
+        $actions = array_filter($actions, function ($item): bool {
             return !empty($item);
         });
 

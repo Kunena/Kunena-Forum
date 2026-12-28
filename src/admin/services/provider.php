@@ -47,7 +47,7 @@ return new class () implements ServiceProviderInterface {
         $container->registerServiceProvider(new RouterFactory('\\Kunena\\Forum'));
         $container->set(
             ComponentInterface::class,
-            function (Container $container) {
+            function (Container $container): ForumComponent {
                 $component = new ForumComponent($container->get(ComponentDispatcherFactoryInterface::class));
 
                 $component->setRegistry($container->get(Registry::class));

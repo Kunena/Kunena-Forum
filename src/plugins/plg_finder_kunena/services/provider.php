@@ -34,7 +34,7 @@ return new class () implements ServiceProviderInterface {
     {
         $container->set(
             PluginInterface::class,
-            function (Container $container) {
+            function (Container $container): Kunena {
                 $plugin     = new Kunena(
                     (array) PluginHelper::getPlugin('finder', 'kunena')
                 );

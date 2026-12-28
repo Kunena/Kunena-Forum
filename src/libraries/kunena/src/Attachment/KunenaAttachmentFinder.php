@@ -67,7 +67,7 @@ class KunenaAttachmentFinder extends KunenaFinder
         $query->setLimit($this->limit, $this->start);
 
         // A page which prepares its lists twice (the tabs of a profile) searches once.
-        $results = self::rememberedAnswer('attachments:' . $query . '|' . (int) $this->limit . '|' . (int) $this->start, function () use ($query) {
+        $results = self::rememberedAnswer('attachments:' . $query . '|' . (int) $this->limit . '|' . (int) $this->start, function () use ($query): array {
             $this->db->setQuery($query);
 
             $results = [];

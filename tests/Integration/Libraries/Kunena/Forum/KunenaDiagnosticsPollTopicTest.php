@@ -90,4 +90,35 @@ class KunenaDiagnosticsPollTopicTest extends IntegrationTestCase implements DBTe
 
         $this->assertSame([1 => 11, 2 => 12], $this->polls());
     }
+
+    /**
+     * The link which a move leaves behind keeps the number of the poll: it is not the topic of the poll.
+     */
+    public function testTheFixDoesNotGiveThePollToAMovedLink(): void
+    {
+        $this->insertRow('#__kunena_topics', ['id' => 5, 'category_id' => 3, 'subject' => 'Split', 'poll_id' => 1, 'moved_id' => 11]);
+
+        KunenaDiagnostics::fix('pollTopicMismatch');
+
+        $this->assertSame([1 => 11, 2 => 12], $this->polls());
+    }
+
+    /**
+     * A poll which names the link of a moved topic goes to the topic, which keeps it; a poll which only a link still has is deleted.
+     */
+    public function testALinkIsNotTheTopicOfAPoll(): void
+    {
+        $this->insertRows('#__kunena_topics', [
+            ['id' => 5, 'category_id' => 3, 'subject' => 'Split', 'poll_id' => 1, 'moved_id' => 11],
+            ['id' => 6, 'category_id' => 3, 'subject' => 'Link', 'poll_id' => 2, 'moved_id' => 12],
+        ]);
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_polls SET threadid = 5 WHERE id = 1')->execute();
+
+        KunenaDiagnostics::fix('topicPollMismatch');
+        $this->assertSame([1 => 11, 2 => 12], $this->polls());
+        $this->assertSame([['poll_id' => 1]], array_map(static fn (array $row): array => ['poll_id' => (int) $row['poll_id']], $this->fetchAll('SELECT poll_id FROM #__kunena_topics WHERE id = 11')));
+
+        KunenaDiagnostics::delete('pollTopicMismatch');
+        $this->assertSame([1 => 11], $this->polls());
+    }
 }

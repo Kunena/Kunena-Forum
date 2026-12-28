@@ -275,8 +275,8 @@ abstract class KunenaDiagnostics
     protected static function delete_pollTopicMismatch(): string
     {
         // Only a poll which no topic uses: a poll which another topic shows (an old split gave the poll to the new topic and left
-        // its topic as it was) was deleted, and that topic lost its poll (fix_pollTopicMismatch() gives it its topic).
-        return "DELETE a FROM #__kunena_polls AS a INNER JOIN #__kunena_topics AS t ON t.id=a.threadid LEFT JOIN #__kunena_topics AS tt ON tt.poll_id=a.id WHERE t.poll_id!=a.id AND tt.id IS NULL";
+        // its topic as it was) was deleted, and that topic lost its poll (fix_pollTopicMismatch() gives it its topic). A "moved" link does not show it.
+        return "DELETE a FROM #__kunena_polls AS a INNER JOIN #__kunena_topics AS t ON t.id=a.threadid LEFT JOIN #__kunena_topics AS tt ON tt.poll_id=a.id AND tt.moved_id=0 WHERE t.poll_id!=a.id AND tt.id IS NULL";
     }
 
     /**
@@ -296,6 +296,8 @@ abstract class KunenaDiagnostics
             ->innerJoin('#__kunena_topics AS t ON t.id=a.threadid')
             ->innerJoin('#__kunena_topics AS tt ON tt.poll_id=a.id')
             ->set('a.threadid=tt.id')
+            // Not a "moved" link, which keeps the number of the poll of its topic: the next repair took the poll from the real topic then.
+            ->where('tt.moved_id=0')
             ->where('t.poll_id!=a.id');
     }
 
@@ -1220,8 +1222,9 @@ abstract class KunenaDiagnostics
             ->update('#__kunena_topics AS a')
             ->innerJoin('#__kunena_polls AS p ON p.id=a.poll_id')
             ->leftJoin('#__kunena_topics AS t ON p.threadid=t.id')
-            ->set('p.threadid=IF(t.id IS NULL OR t.poll_id!=p.id, a.id, p.threadid)')
-            ->set('a.poll_id=IF(t.id IS NOT NULL AND t.poll_id=p.id, 0, a.poll_id)')
+            // A "moved" link is not the topic of a poll, although it keeps the number: the real topic lost its poll.
+            ->set('p.threadid=IF(t.id IS NULL OR t.moved_id>0 OR t.poll_id!=p.id, a.id, p.threadid)')
+            ->set('a.poll_id=IF(t.id IS NOT NULL AND t.moved_id=0 AND t.poll_id=p.id, 0, a.poll_id)')
             ->where('a.moved_id=0 AND a.poll_id>0 AND p.threadid!=a.id');
     }
 

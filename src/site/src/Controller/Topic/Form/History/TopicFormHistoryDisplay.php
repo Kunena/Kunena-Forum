@@ -109,9 +109,7 @@ class TopicFormHistoryDisplay extends KunenaControllerDisplay
                         continue;
                     }
 
-                    if (!isset($messages[$post]->pm)) {
-                        $messages[$post]->pm = [];
-                    }
+                    $messages[$post]->pm ??= [];
 
                     $messages[$post]->pm[$pm->id] = $pm;
                 }

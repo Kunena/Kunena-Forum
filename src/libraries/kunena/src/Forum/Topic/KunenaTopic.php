@@ -1208,7 +1208,7 @@ class KunenaTopic extends KunenaDatabaseObject
         if ($days === '' || $days === null) {
             // The option is not in the stored configuration until it has been saved once.
             $config = KunenaConfig::getInstance();
-            $days   = isset($config->inactiveLockDays) ? $config->inactiveLockDays : 0;
+            $days   = $config->inactiveLockDays ?? 0;
         }
 
         return max(0, (int) $days);
@@ -1326,9 +1326,7 @@ class KunenaTopic extends KunenaDatabaseObject
      */
     public function getPostLocation(int $mesid, $direction = null, $hold = null): int
     {
-        if (\is_null($direction)) {
-            $direction = KunenaUserHelper::getMyself()->getMessageOrdering();
-        }
+        $direction ??= KunenaUserHelper::getMyself()->getMessageOrdering();
 
         if (!isset($this->lastread)) {
             $this->lastread = $this->last_post_id;
@@ -1742,7 +1740,7 @@ class KunenaTopic extends KunenaDatabaseObject
     public function load($id = null): bool
     {
         $exists        = parent::load($id);
-        $this->_hold   = $this->hold === null ? 1 : $this->hold;
+        $this->_hold   = $this->hold ?? 1;
         $this->_posts  = $this->posts;
         $this->_loaded = $this->moderated();
 
@@ -3026,9 +3024,7 @@ class KunenaTopic extends KunenaDatabaseObject
         }
 
         // Load user if not given.
-        if ($user === null) {
-            $user = KunenaUserHelper::getMyself();
-        }
+        $user ??= KunenaUserHelper::getMyself();
 
         // A user without an id (null) is a guest in the caches.
         $userid = $user->userid ?? 0;
@@ -3223,9 +3219,7 @@ class KunenaTopic extends KunenaDatabaseObject
             // If message belongs into this topic and has same state, we may need to update cache
             $this->updatePostInfo($message->id, $message->time, $message->userid, $message->message, $message->name);
         } elseif (!$this->moved_id) {
-            if (!isset($this->hold)) {
-                $this->hold = KunenaForum::TOPIC_DELETED;
-            }
+            $this->hold ??= KunenaForum::TOPIC_DELETED;
 
             // If message isn't visible anymore, check if we need to update cache
             if (!$exists || $this->first_post_id == $message->id) {

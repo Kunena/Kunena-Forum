@@ -1112,7 +1112,7 @@ HTML;
                                 $attributes = $icon->attributes();
                                 $icon       = new StdClass();
                                 $icon->id   = (int) $attributes->id;
-                                $icon->type = (string) $attributes->type ? (string) $attributes->type : $type;
+                                $icon->type = (string) $attributes->type ?: $type;
                                 $icon->name = (string) $attributes->name;
 
                                 if ($icon->type != 'user') {
@@ -1122,8 +1122,8 @@ HTML;
                                 $icon->published                = (int) $attributes->published;
                                 $icon->title                    = (string) $attributes->title;
                                 $icon->filename                 = (string) $attributes->src;
-                                $icon->width                    = (int) $attributes->width ? (int) $attributes->width : $width;
-                                $icon->height                   = (int) $attributes->height ? (int) $attributes->height : $height;
+                                $icon->width                    = (int) $attributes->width ?: $width;
+                                $icon->height                   = (int) $attributes->height ?: $height;
                                 $this->categoryIcons[$icon->id] = $icon;
                             }
                         }
@@ -1637,7 +1637,7 @@ HTML;
      */
     public function getStyleVariable(string $name, $default = ''): string
     {
-        return isset($this->style_variables[$name]) ? $this->style_variables[$name] : $default;
+        return $this->style_variables[$name] ?? $default;
     }
 
     /**
@@ -1959,7 +1959,7 @@ HTML;
                                 $attributes = $icon->attributes();
                                 $icon       = new StdClass();
                                 $icon->id   = (int) $attributes->id;
-                                $icon->type = (string) $attributes->type ? (string) $attributes->type : $type;
+                                $icon->type = (string) $attributes->type ?: $type;
                                 $icon->name = (string) $attributes->name;
 
                                 if ($icon->type != 'user') {
@@ -1971,8 +1971,8 @@ HTML;
                                 $icon->svg                   = (string) $attributes->svg;
                                 $icon->fa                    = (string) $attributes->fa;
                                 $icon->filename              = (string) $attributes->src;
-                                $icon->width                 = (int) $attributes->width ? (int) $attributes->width : $width;
-                                $icon->height                = (int) $attributes->height ? (int) $attributes->height : $height;
+                                $icon->width                 = (int) $attributes->width ?: $width;
+                                $icon->height                = (int) $attributes->height ?: $height;
                                 $icon->relpath               = $this->getTopicIconOfSetPath($icon->filename);
                                 $this->topicIcons[$icon->id] = $icon;
                             }

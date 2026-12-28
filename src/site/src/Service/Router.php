@@ -222,9 +222,7 @@ class Router extends RouterView
 
             $rank = $item->language === $language ? 0 : ($item->language === '*' ? 1 : 2);
 
-            if (!isset($best[$rank])) {
-                $best[$rank] = (int) $item->id;
-            }
+            $best[$rank] ??= (int) $item->id;
         }
 
         ksort($best);
@@ -571,7 +569,7 @@ class Router extends RouterView
 
         // Get current menu item and get query variables from it
         $active = Factory::getApplication()->getMenu()->getActive();
-        $vars   = isset($active->query) ? $active->query : ['view' => 'home'];
+        $vars   = $active->query ?? ['view' => 'home'];
 
         if (empty($vars['view']) || $vars['view'] == 'home' || $vars['view'] == 'entrypage') {
             $vars['view'] = '';

@@ -480,9 +480,7 @@ class KunenaAnnouncement extends KunenaDatabaseObject
         }
 
         // Load user if not given.
-        if ($user === null) {
-            $user = KunenaUserHelper::getMyself();
-        }
+        $user ??= KunenaUserHelper::getMyself();
 
         // A user without an id (null) is a guest in the caches.
         $userid = $user->userid ?? 0;

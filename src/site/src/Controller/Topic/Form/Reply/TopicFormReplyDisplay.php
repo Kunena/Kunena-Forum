@@ -241,7 +241,7 @@ class TopicFormReplyDisplay extends KunenaControllerDisplay
             $this->topicIcons = $this->ktemplate->getTopicIcons(false, KunenaTopicAnswer::iconOfForm($this->topic, $saved));
         }
 
-        list($this->topic, $this->message) = $parent->newReply($saved ? $saved : ['quote' => $quote], $parent->userid);
+        list($this->topic, $this->message) = $parent->newReply($saved ?: ['quote' => $quote], $parent->userid);
         $this->action                      = 'post';
 
         // Multi-quote: the messages of the topic which the user chose (quotes=12,15,18) are quoted in the new reply.

@@ -265,7 +265,7 @@ class KunenaSettingsSnapshot
      */
     public static function rangesOf(?string $path = null): array
     {
-        $path   = $path ?? JPATH_ADMINISTRATOR . '/components/com_kunena/config.xml';
+        $path   ??= JPATH_ADMINISTRATOR . '/components/com_kunena/config.xml';
         $xml    = is_file($path) ? simplexml_load_string((string) file_get_contents($path)) : false;
         $ranges = [];
 

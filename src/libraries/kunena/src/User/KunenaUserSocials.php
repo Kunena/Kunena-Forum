@@ -597,7 +597,7 @@ JSON;
      */
     public function getPlugin(string $name): Registry
     {
-        return isset($this->plugins[$name]) ? $this->plugins[$name] : new Registry();
+        return $this->plugins[$name] ?? new Registry();
     }
 
     /**

@@ -377,7 +377,7 @@ trait BBCodeLinksTrait
             $bbcode->urlWithoutDefinition--;
         }
 
-        $url      = $default ? $default : trim(strip_tags($bbcode->UnHTMLEncode($content)));
+        $url      = $default ?: trim(strip_tags($bbcode->UnHTMLEncode($content)));
         $url      = preg_replace('# #u', '%20', $url);
         $internal = false;
 

@@ -228,7 +228,7 @@ class KunenaTree implements Iterator
      */
     public function getLevel($id): int|false
     {
-        return isset($this->_levels [$id]) ? $this->_levels [$id] : false;
+        return $this->_levels [$id] ?? false;
     }
 
     /**
@@ -242,7 +242,7 @@ class KunenaTree implements Iterator
             return $this->_tree;
         }
 
-        return isset($this->_tree[$parent]) ? $this->_tree[$parent] : [];
+        return $this->_tree[$parent] ?? [];
     }
 
     /**

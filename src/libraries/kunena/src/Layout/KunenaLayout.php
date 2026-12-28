@@ -479,7 +479,7 @@ class KunenaLayout extends KunenaBase
     {
         KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . __CLASS__ . '::' . __FUNCTION__ . '()') : null;
 
-        $url = $topic->getUrl($category ?: (isset($this->category) ? $this->category : $topic->getCategory()), true, $action);
+        $url = $topic->getUrl($category ?: ($this->category ?? $topic->getCategory()), true, $action);
 
         if (!$content) {
             $content = KunenaParser::parseText($topic->subject);

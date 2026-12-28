@@ -403,9 +403,7 @@ class KunenaView extends HtmlView
             $content = $this->escape($category->name);
         }
 
-        if ($title === null) {
-            $title = Text::sprintf('COM_KUNENA_VIEW_CATEGORY_LIST_CATEGORY_TITLE', $this->escape($category->name));
-        }
+        $title ??= Text::sprintf('COM_KUNENA_VIEW_CATEGORY_LIST_CATEGORY_TITLE', $this->escape($category->name));
 
         return HTMLHelper::_('kunenaforum.link', $category->getUri(), $content, $title, $class, '');
     }
@@ -455,7 +453,7 @@ class KunenaView extends HtmlView
      */
     public function getTopicLink(KunenaTopic $topic, $action = null, $content = null, $title = null, $class = null, ?KunenaCategory $category = null)
     {
-        $uri = $topic->getUri($category ? $category : (isset($this->category) ? $this->category : $topic->category_id), $action);
+        $uri = $topic->getUri($category ?: ($this->category ?? $topic->category_id), $action);
 
         if (!$content) {
             $content = KunenaParser::parseText($topic->subject);

@@ -93,9 +93,8 @@ class UserEditAvatarDisplay extends UserEditDisplay
         $this->gallery        = $this->input->getString('gallery', '');
         $this->galleries      = $this->getGalleries($path);
         $this->galleryOptions = $this->getGalleryOptions();
-        $this->galleryImages  = isset($this->galleries[$this->gallery])
-            ? $this->galleries[$this->gallery]
-            : reset($this->galleries);
+        $this->galleryImages  = $this->galleries[$this->gallery]
+            ?? reset($this->galleries);
         $this->galleryUri     = Uri::root(true) . '/media/kunena/avatars/gallery';
 
         $this->headerText = Text::_('COM_KUNENA_PROFILE_EDIT_AVATAR_TITLE');

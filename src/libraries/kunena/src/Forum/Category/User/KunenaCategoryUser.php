@@ -235,13 +235,9 @@ class KunenaCategoryUser
      */
     public function load($categoryId = null, $user = null): bool
     {
-        if ($categoryId === null) {
-            $categoryId = $this->category_id;
-        }
+        $categoryId ??= $this->category_id;
 
-        if ($user === null) {
-            $user = $this->user_id;
-        }
+        $user ??= $this->user_id;
 
         $user = KunenaUserHelper::get($user);
 

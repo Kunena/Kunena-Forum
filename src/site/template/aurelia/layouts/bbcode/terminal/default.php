@@ -19,6 +19,6 @@ namespace Kunena\Forum\Site;
 
 // Display text in terminal window.
 
-$colortext = isset($this->params['colortext']) ? $this->params['colortext'] : '#ffffff';
+$colortext = $this->params['colortext'] ?? '#ffffff';
 ?>
 <pre style="font-family:monospace;background-color:#444444;color:<?php echo $colortext; ?>;"><?php echo $this->content; ?></pre>

@@ -18,7 +18,7 @@ namespace Kunena\Forum\Site;
 use Joomla\CMS\Language\Text;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
-$user        = isset($this->user) ? $this->user : KunenaUserHelper::getMyself();
+$user        = $this->user ?? KunenaUserHelper::getMyself();
 $status      = $user->getStatus();
 $status_text = $user->getStatusText();
 $link        = $user->getURL();

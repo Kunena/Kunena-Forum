@@ -29,15 +29,15 @@ if (!$message->isAuthorised('reply')) {
     return;
 }
 
-$author = isset($this->author) ? $this->author : $message->getAuthor();
+$author = $this->author ?? $message->getAuthor();
 
-$topic = isset($this->topic) ? $this->topic : $message->getTopic();
+$topic = $this->topic ?? $message->getTopic();
 
-$category = isset($this->category) ? $this->category : $message->getCategory();
+$category = $this->category ?? $message->getCategory();
 
-$config = isset($this->config) ? $this->config : KunenaFactory::getConfig();
+$config = $this->config ?? KunenaFactory::getConfig();
 
-$me = isset($this->me) ? $this->me : KunenaUserHelper::getMyself();
+$me = $this->me ?? KunenaUserHelper::getMyself();
 
 // The session stays while a reply is written: without it the reply was refused after a pause, and its text was gone.
 HTMLHelper::_('behavior.keepalive');

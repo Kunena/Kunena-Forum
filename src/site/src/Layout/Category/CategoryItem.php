@@ -221,9 +221,7 @@ class CategoryItem extends KunenaLayout
             }
         }
 
-        if ($title === null) {
-            $title = Text::sprintf('COM_KUNENA_TOPIC_LAST_LINK_TITLE', $category->getLastTopic()->subject);
-        }
+        $title ??= Text::sprintf('COM_KUNENA_TOPIC_LAST_LINK_TITLE', $category->getLastTopic()->subject);
 
         // The title and the class as attributes, escaped (kunenaforum.link, as KunenaLayout::getLastPostLink()): Joomla's link() takes a
         // text of attributes as it is, so the title went into the tag without quotes (a subject "x onmouseover=..." was an attribute),

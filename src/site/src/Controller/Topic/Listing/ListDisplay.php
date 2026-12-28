@@ -414,7 +414,7 @@ abstract class ListDisplay extends KunenaControllerDisplay
                 switch ($action) {
                     case 'unsubscribe':
                     case 'unfavorite':
-                        $actions[$action] = isset($options[$action]) ? $options[$action] : false;
+                        $actions[$action] = $options[$action] ?? false;
                         break;
                     default:
                         $actions[$action] = isset($options[$action]) && $topic->isAuthorised($action) ? $options[$action] : false;

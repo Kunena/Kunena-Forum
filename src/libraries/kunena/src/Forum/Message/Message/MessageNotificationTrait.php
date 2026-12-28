@@ -830,7 +830,7 @@ trait MessageNotificationTrait
 
         $topic = $this->getTopic();
 
-        $subject     = $this->subject ? $this->subject : $topic->subject;
+        $subject     = $this->subject ?: $topic->subject;
 
         if ($type) {
             // Send the notification now

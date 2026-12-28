@@ -269,7 +269,7 @@ trait TopicFormDataTrait
                     $attributes = $icon->attributes();
                     $icon       = new stdClass();
                     $icon->id   = (int) $attributes->id;
-                    $icon->type = (string) $attributes->type ? (string) $attributes->type : $type;
+                    $icon->type = (string) $attributes->type ?: $type;
                     $icon->name = (string) $attributes->name;
 
                     $icon->published = (int) $attributes->published;
@@ -285,8 +285,8 @@ trait TopicFormDataTrait
                     $icon->fa        = (string) $attributes->fa;
                     $icon->svg       = (string) KunenaSvgIcons::loadsvg((string) $attributes->svg, 'usertopicIcons', $categoryIconset);
                     $icon->filename  = (string) $attributes->src;
-                    $icon->width     = (int) $attributes->width ? (int) $attributes->width : $width;
-                    $icon->height    = (int) $attributes->height ? (int) $attributes->height : $height;
+                    $icon->width     = (int) $attributes->width ?: $width;
+                    $icon->height    = (int) $attributes->height ?: $height;
                     $icon->path      = Uri::root() . 'media/kunena/topic_icons/' . $categoryIconset . '/' . $icon->filename;
                     $icon->relpath   = $template->getTopicIconPath("{$icon->filename}", false);
                     $topicIcons[]    = $icon;

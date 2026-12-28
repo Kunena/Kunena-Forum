@@ -34,7 +34,7 @@ if ($direction === "left") : ?>
     <div class="row message">
         <div class="col-md-2 shadow rounded d-none d-sm-block">
             <?php
-            echo $sideProfile ? $sideProfile : $this->subLayout('User/Profile')
+            echo $sideProfile ?: $this->subLayout('User/Profile')
                 ->set('user', $this->profile)
                 ->set('candisplaymail', $this->candisplaymail)
                 ->set('config', $this->config)
@@ -66,7 +66,7 @@ if ($direction === "left") : ?>
         </div>
         <div class="col-md-2 shadow rounded d-none d-sm-block">
             <?php
-            echo $sideProfile ? $sideProfile : $this->subLayout('User/Profile')
+            echo $sideProfile ?: $this->subLayout('User/Profile')
                 ->set('user', $this->profile)
                 ->set('candisplaymail', $this->candisplaymail)
                 ->set('config', $this->config)

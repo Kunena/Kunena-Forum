@@ -1862,7 +1862,7 @@ class KunenaCategory extends KunenaDatabaseObject
      */
     public function getSubscribableChildren(?KunenaUser $user = null): array
     {
-        $user     = $user ?? KunenaUserHelper::getMyself();
+        $user     ??= KunenaUserHelper::getMyself();
         $children = [];
 
         // Every descendant is checked on its own rights: a category which fails the check does not hide its subcategories.
@@ -2438,7 +2438,7 @@ class KunenaCategory extends KunenaDatabaseObject
         // and the caller can name one). The review of that category decides whether the first post waits for approval: it was the
         // review of this category, so a topic sent into a moderated category through a category without review was published.
         $target          = isset($safefields['category_id']) ? KunenaCategoryHelper::get((int) $safefields['category_id']) : $this->getNewTopicCategory($user);
-        $catid           = isset($safefields['category_id']) ? $safefields['category_id'] : $target->id;
+        $catid           = $safefields['category_id'] ?? $target->id;
         $target          = $target->exists() ? $target : $this;
         $user            = KunenaUserHelper::get($user);
         $message         = new KunenaMessage();
@@ -2715,9 +2715,7 @@ class KunenaCategory extends KunenaDatabaseObject
         }
 
         // Load user if not given.
-        if ($user === null) {
-            $user = KunenaUserHelper::getMyself();
-        }
+        $user ??= KunenaUserHelper::getMyself();
 
         // Optimise read access check.
         if ($action == 'read') {

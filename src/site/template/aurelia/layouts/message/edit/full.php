@@ -27,7 +27,7 @@ use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
 $message  = $this->message;
 $template = KunenaTemplate::getInstance();
-$topic    = isset($this->topic) ? $this->topic : $message->getTopic();
+$topic    = $this->topic ?? $message->getTopic();
 
 // The form replies to the last post of the topic (parentid below): its right to be replied to, not the one of the message of the
 // page (the first one of the page: a moderator with a message waiting for approval first on the page had no quick reply).
@@ -37,10 +37,10 @@ if (!$replyTo->isAuthorised('reply')) {
     return;
 }
 
-$author   = isset($this->author) ? $this->author : $message->getAuthor();
-$category = isset($this->category) ? $this->category : $message->getCategory();
-$config   = isset($this->config) ? $this->config : KunenaFactory::getConfig();
-$me       = isset($this->me) ? $this->me : KunenaUserHelper::getMyself();
+$author   = $this->author ?? $message->getAuthor();
+$category = $this->category ?? $message->getCategory();
+$config   = $this->config ?? KunenaFactory::getConfig();
+$me       = $this->me ?? KunenaUserHelper::getMyself();
 
 // The session stays while a reply is written: without it the reply was refused after a pause, and its text was gone.
 HTMLHelper::_('behavior.keepalive');

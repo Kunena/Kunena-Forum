@@ -214,9 +214,7 @@ class KunenaStatistics
      */
     public static function getInstance(): ?KunenaStatistics
     {
-        if (self::$_instance === null) {
-            self::$_instance = new KunenaStatistics();
-        }
+        self::$_instance ??= new KunenaStatistics();
 
         return self::$_instance;
     }
@@ -387,9 +385,7 @@ class KunenaStatistics
      */
     public function loadLastUserId(): void
     {
-        if ($this->lastUserId === null) {
-            $this->lastUserId = KunenaUserHelper::getLastId();
-        }
+        $this->lastUserId ??= KunenaUserHelper::getLastId();
     }
 
     /**
@@ -399,9 +395,7 @@ class KunenaStatistics
      */
     public function loadMemberCount(): void
     {
-        if ($this->memberCount === null) {
-            $this->memberCount = KunenaUserHelper::getTotalCount(true);
-        }
+        $this->memberCount ??= KunenaUserHelper::getTotalCount(true);
     }
 
     /**
@@ -439,7 +433,7 @@ class KunenaStatistics
      */
     public function loadTopPolls($limit = 0): array
     {
-        $limit = $limit ? $limit : $this->_config->popPollsCount;
+        $limit = $limit ?: $this->_config->popPollsCount;
 
         if ($this->topPolls === null || \count($this->topPolls) < $limit) {
             // Only the polls of the published topics which the visitor may read: the list was cut to its length before the topics
@@ -524,7 +518,7 @@ class KunenaStatistics
      */
     public function loadTopPosters($limit = 0): array
     {
-        $limit = $limit ? $limit : $this->_config->popUserCount;
+        $limit = $limit ?: $this->_config->popUserCount;
 
         if ($this->topPosters === null || \count($this->topPosters) < $limit) {
             $this->topPosters = KunenaUserHelper::getTopPosters($limit);
@@ -562,7 +556,7 @@ class KunenaStatistics
      */
     public function loadTopProfiles($limit = 0): array
     {
-        $limit = $limit ? $limit : $this->_config->popUserCount;
+        $limit = $limit ?: $this->_config->popUserCount;
 
         if ($this->topProfiles === null || \count($this->topProfiles) < $limit) {
             $this->topProfiles = KunenaFactory::getProfile()->getTopHits($limit);
@@ -600,7 +594,7 @@ class KunenaStatistics
      */
     public function loadTopThankyous($limit = 0): array
     {
-        $limit = $limit ? $limit : $this->_config->popThanksCount;
+        $limit = $limit ?: $this->_config->popThanksCount;
 
         if ($this->topThanks === null || \count($this->topThanks) < $limit) {
             $query = $this->_db->createQuery();
@@ -669,7 +663,7 @@ class KunenaStatistics
      */
     public function loadTopTopics($limit = 0): array
     {
-        $limit           = $limit ? $limit : $this->_config->popSubjectCount;
+        $limit           = $limit ?: $this->_config->popSubjectCount;
 
         if ($this->topTopics === null || \count($this->topTopics) < $limit) {
             $params              = ['orderby' => 'posts DESC'];

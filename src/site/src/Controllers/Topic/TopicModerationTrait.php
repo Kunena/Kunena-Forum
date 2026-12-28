@@ -1116,7 +1116,7 @@ trait TopicModerationTrait
                 KunenaLog::TYPE_MODERATION,
                 $messageId ? KunenaLog::LOG_POST_MODERATE : KunenaLog::LOG_TOPIC_MODERATE,
                 [
-                    'move'    => ['id' => $topicId, 'mesid' => $messageId, 'mode' => isset($mode) ? $mode : 'topic'],
+                    'move'    => ['id' => $topicId, 'mesid' => $messageId, 'mode' => $mode ?? 'topic'],
                     'target'  => ['category_id' => $targetCategory, 'topic_id' => $targetTopic],
                     'options' => ['emo' => $topic_emoticon, 'subject' => $subject, 'changeAll' => $changesubject, 'shadow' => $shadow],
                 ],

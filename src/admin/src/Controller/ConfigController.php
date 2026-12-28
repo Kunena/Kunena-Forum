@@ -135,6 +135,14 @@ class ConfigController extends BaseController
             }
         }
 
+        // The default template and the announcement of the banner are chosen elsewhere: the form has them only as hidden fields, and a form
+        // which was open meanwhile put the old ones back.
+        foreach (['template', 'bannerAnnouncement'] as $elsewhere) {
+            if ($current->exists($elsewhere)) {
+                $valid[$elsewhere] = $current->get($elsewhere);
+            }
+        }
+
         // The settings before the save, for the history of the settings.
         $before = KunenaSettingsHistory::paramsOnSite();
 

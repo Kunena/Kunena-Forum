@@ -49,4 +49,17 @@ class ConfigSaveWithoutSystemPluginTest extends UnitTestCase
         $this->assertNotFalse($reset);
         $this->assertGreaterThan(strpos($source, '$model->save(['), $reset);
     }
+
+    /**
+     * The hidden fields of the form: a form which was open while another template became the default put the old one back.
+     */
+    public function testTheTemplateAndTheBannerAreNotTheOnesOfTheForm(): void
+    {
+        $source = self::store();
+        $keep   = strpos($source, "foreach (['template', 'bannerAnnouncement'] as \$elsewhere) {");
+
+        $this->assertNotFalse($keep);
+        $this->assertLessThan(strpos($source, '$model->save(['), $keep);
+        $this->assertStringContainsString('$valid[$elsewhere] = $current->get($elsewhere);', $source);
+    }
 }

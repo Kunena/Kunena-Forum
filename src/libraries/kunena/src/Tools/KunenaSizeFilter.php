@@ -28,7 +28,7 @@ class KunenaSizeFilter
      *
      * @since   Kunena 8.0
      */
-    private const UNITS = ['' => 1, 'b' => 1, 'k' => 1024, 'kb' => 1024, 'm' => 1048576, 'mb' => 1048576, 'g' => 1073741824, 'gb' => 1073741824];
+    private const array UNITS = ['' => 1, 'b' => 1, 'k' => 1024, 'kb' => 1024, 'm' => 1048576, 'mb' => 1048576, 'g' => 1073741824, 'gb' => 1073741824];
 
     /**
      * A size in bytes: "500", "1.5 MB".

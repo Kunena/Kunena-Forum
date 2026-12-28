@@ -52,7 +52,7 @@ class KunenaTokenRestore
      *
      * @since   Kunena 8.0
      */
-    private const PATTERNS = [
+    private const array PATTERNS = [
         '#(\(C\) \d{4} - )\d{4}( Kunena Team)#' => '$1@currentyear@$2',
     ];
 
@@ -61,7 +61,7 @@ class KunenaTokenRestore
      *
      * @since   Kunena 8.0
      */
-    private const XML_PATTERNS = [
+    private const array XML_PATTERNS = [
         '#<version>[^<@]+</version>#'           => '<version>@kunenaversion@</version>',
         '#<creationDate>[^<@]+</creationDate>#' => '<creationDate>@kunenaversiondate@</creationDate>',
         '#<build>[^<@]+</build>#'               => '<build>@kunenaversionbuild@</build>',
@@ -76,7 +76,7 @@ class KunenaTokenRestore
      *
      * @since   Kunena 8.0
      */
-    private const PHP_PATTERNS = [
+    private const array PHP_PATTERNS = [
         "#\('[^'@]*' == '@' \. 'kunenaversionname' \. '@'\) \? 'Git Repository' : '[^'@]*'#"
                                                                     => "('@kunenaversionname@' == '@' . 'kunenaversionname' . '@') ? 'Git Repository' : '@kunenaversionname@'",
         "#(\\\$data->version == ')\d+\.\d+\.\d+[0-9A-Za-z.\-]*(')#" => '$1@kunenaversion@$2',

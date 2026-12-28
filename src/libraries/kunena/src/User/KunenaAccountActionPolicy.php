@@ -41,7 +41,7 @@ abstract class KunenaAccountActionPolicy
     /**
      * The right of com_users that the task needs.
      */
-    private const RIGHTS = [
+    private const array RIGHTS = [
         self::BAN     => 'core.edit.state',
         self::UNBAN   => 'core.edit.state',
         self::BLOCK   => 'core.edit.state',

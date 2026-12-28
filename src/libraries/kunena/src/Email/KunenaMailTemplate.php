@@ -66,7 +66,7 @@ abstract class KunenaMailTemplate
     /**
      * @since   Kunena 8.0
      */
-    private const NOTIFICATION_LABELS = [
+    private const array NOTIFICATION_LABELS = [
         'label_subject'  => 'COM_KUNENA_GEN_SUBJECT',
         'label_category' => 'COM_KUNENA_CATEGORY',
         'label_author'   => 'COM_KUNENA_GEN_AUTHOR',

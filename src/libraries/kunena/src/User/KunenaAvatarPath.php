@@ -39,7 +39,7 @@ abstract class KunenaAvatarPath
     /**
      * A part of a path: a name without slash, which does not start with a dot.
      */
-    private const SEGMENT = '[\p{L}\p{N}_][\p{L}\p{N}_ .()\-]*';
+    private const string SEGMENT = '[\p{L}\p{N}_][\p{L}\p{N}_ .()\-]*';
 
     /**
      * Is this a value which Kunena makes for an avatar.

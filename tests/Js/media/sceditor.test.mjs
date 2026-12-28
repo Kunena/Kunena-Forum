@@ -15,6 +15,9 @@ test('a mail link with a subject stays a link', () => {
 
 	assert.equal(format({ href: 'mailto:a@example.org' }, 'a'), '[email="a@example.org"]a[/email]');
 	assert.equal(format({ href: 'mailto:a@example.org?subject=Hello' }, 'Write'), '[url=mailto:a@example.org?subject=Hello]Write[/url]');
+	assert.equal(format({ href: '#chapter' }, 'Chapter'), 'Chapter');
+	assert.equal(format({ href: 'tel:+3112345' }, 'Call'), 'Call');
+	assert.equal(format({ href: 'sms:+3112345' }, 'Text us'), 'Text us');
 });
 
 test('a tab is four spaces, but not in code', () => {

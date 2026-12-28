@@ -282,6 +282,11 @@ test('a mail link with a subject stays a link, a telephone number is text', () =
 	assert.equal(htmlToBbcode('<p>Call <a href="tel:+3112345">12345</a></p>'), 'Call 12345');
 });
 
+test('an anchor and a link to a place in the pasted page are text', () => {
+	assert.equal(htmlToBbcode('<p>Text <a id="n1">noted</a> <a href="#c">more</a> <a href="javascript:void(0)">x</a></p>'), 'Text noted more x');
+	assert.equal(htmlToBbcode('<p><a href="/forum#c">here</a></p>'), '[url=/forum#c]here[/url]');
+});
+
 test('a tab at the start of a line keeps the indent', () => {
 	assert.equal(htmlToBbcode(collapsed(bbcodeToHtml('- a\n\t- b\n\t\t- c'))), '- a\n    - b\n        - c');
 	assert.equal(htmlToBbcode(collapsed(bbcodeToHtml('[code]\n\ta\n[/code]'))), '[code]\n\ta\n[/code]');

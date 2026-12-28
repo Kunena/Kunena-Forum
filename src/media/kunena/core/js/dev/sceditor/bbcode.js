@@ -714,6 +714,11 @@
 						content + '[/email]';
 				}
 
+				// Kunena: a place in the pasted page (#chapter) or a telephone number is no link in the forum
+				if (/^(#|javascript:|tel:|sms:)/i.test(url)) {
+					return content;
+				}
+
 				var encodedUrl = encodeUrlBrackets(url);
 
 				if (content === url) {

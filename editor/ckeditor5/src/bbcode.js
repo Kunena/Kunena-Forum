@@ -624,8 +624,8 @@ function linkBbcode(node) {
 	const href = node.attrs.href ?? '';
 	const text = inlineBbcode(node.children);
 
-	// A telephone number is no link in the forum: the post showed the tag as text.
-	if (/^(?:tel|sms):/i.test(href)) {
+	// A telephone number is no link in the forum: the post showed the tag as text. Nor is a place in the pasted page (#chapter, or an anchor without an address).
+	if (href === '' || /^(?:tel:|sms:|javascript:|#)/i.test(href)) {
 		return text;
 	}
 

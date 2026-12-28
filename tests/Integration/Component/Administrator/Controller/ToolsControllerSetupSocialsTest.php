@@ -96,7 +96,6 @@ class ToolsControllerSetupSocialsTest extends IntegrationTestCase implements DBT
         $session = $this->createStub(Session::class);
         $session->method('getToken')->willReturn('token');
         $application = $this->getMockBuilder(AdministratorApplication::class)->disableOriginalConstructor()->onlyMethods(['redirect'])->getMock();
-        $application->method('redirect')->willThrowException(new RuntimeException('redirect'));
         $application->setDispatcher(new Dispatcher());
         $application->setSession($session);
         $application->setContainer($container);
@@ -180,6 +179,8 @@ class ToolsControllerSetupSocialsTest extends IntegrationTestCase implements DBT
 
     public function testTheSocialsOfEveryUserAreMovedIntoTheColumnSocials(): void
     {
+        Factory::$application->expects($this->once())->method('redirect')->willThrowException(new RuntimeException('redirect'));
+
         // 70: never banned. 71: banned once (his ban is over). 72: his X account in the column twitter, a quote in a value.
         $this->insertRows('#__kunena_users', [
             ['userid' => 70, 'banned' => '1000-01-01 00:00:00', 'facebook' => 'fb70'],
@@ -257,6 +258,8 @@ class ToolsControllerSetupSocialsTest extends IntegrationTestCase implements DBT
      */
     public function testTheOldColumnsStayWhenTheNewOneCannotBeMade(): void
     {
+        Factory::$application->expects($this->never())->method('redirect');
+
         $this->insertRow('#__kunena_users', ['userid' => 70, 'facebook' => 'fb70']);
         $this->getDBDriver()->setQuery('ALTER TABLE #__kunena_users DROP ip')->execute();
 
@@ -272,6 +275,8 @@ class ToolsControllerSetupSocialsTest extends IntegrationTestCase implements DBT
      */
     public function testAMissingOldColumnDoesNotStopTheImport(): void
     {
+        Factory::$application->expects($this->once())->method('redirect')->willThrowException(new RuntimeException('redirect'));
+
         $this->insertRow('#__kunena_users', ['userid' => 70, 'facebook' => 'fb70']);
         $this->getDBDriver()->setQuery('ALTER TABLE #__kunena_users DROP bebo')->execute();
 
@@ -285,6 +290,8 @@ class ToolsControllerSetupSocialsTest extends IntegrationTestCase implements DBT
      */
     public function testTheOldColumnsStayWhenAUserCannotBeSaved(): void
     {
+        Factory::$application->expects($this->once())->method('redirect')->willThrowException(new RuntimeException('redirect'));
+
         $this->insertRow('#__kunena_users', ['userid' => 70, 'facebook' => 'fb70']);
         $this->insertRow('#__kunena_users', ['userid' => 71, 'facebook' => 'fb71']);
         $db = $this->getDBDriver();

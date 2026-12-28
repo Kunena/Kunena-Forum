@@ -1058,6 +1058,16 @@ class TemplateController extends FormController
 
         $tpl = KPATH_SITE . '/template/' . $template;
 
+        // A folder which is a link (a checkout of the sources, a shared folder): the files which it points to would be deleted.
+        $real = realpath($tpl);
+
+        if (is_link($tpl) || ($real !== false && $real !== realpath(KPATH_SITE . '/template') . DIRECTORY_SEPARATOR . basename($real))) {
+            $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_A_CTRL_TEMPLATES_ERROR_UNINSTALL_SYSTEM_TEMPLATE', $otemplate->name), 'error');
+            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+
+            return;
+        }
+
         // Delete the template directory
         if (is_dir($tpl)) {
             $retval = Folder::delete($tpl);

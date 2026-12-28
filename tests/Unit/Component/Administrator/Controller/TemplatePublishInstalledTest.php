@@ -33,4 +33,18 @@ class TemplatePublishInstalledTest extends UnitTestCase
         $this->assertNotFalse($check, 'The template has the file of a Kunena template.');
         $this->assertLessThan(strpos($m[1], '$this->config->template = $id;'), $check, 'Checked before it is saved.');
     }
+    /**
+     * A template whose folder is a link to a checkout: "Uninstall" deleted the files of the checkout.
+     */
+    public function testTheFilesBehindALinkAreNotDeleted(): void
+    {
+        $source = str_replace("\r\n", "\n", Files::read('src/admin/src/Controller/TemplateController.php'));
+
+        $this->assertSame(1, preg_match('/public function uninstall\(\): void\n    \{(.*?)\n    \}\n/s', $source, $m));
+
+        $check = strpos($m[1], 'is_link($tpl)');
+
+        $this->assertNotFalse($check);
+        $this->assertLessThan(strpos($m[1], 'Folder::delete($tpl)'), $check);
+    }
 }

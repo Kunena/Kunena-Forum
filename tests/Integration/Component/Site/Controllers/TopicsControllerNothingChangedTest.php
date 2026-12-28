@@ -12,6 +12,7 @@
 
 namespace Kunena\Tests\Integration\Component\Site\Controllers;
 
+use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Site\Controllers\TopicsController;
 use Kunena\Tests\Integration\Component\ControllerTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -34,6 +35,7 @@ class TopicsControllerNothingChangedTest extends ControllerTestCase
         return [
             'approve'    => ['approve', 'COM_KUNENA_MODERATION_NOTHING_CHANGED'],
             'restore'    => ['restore', 'COM_KUNENA_MODERATION_NOTHING_CHANGED'],
+            'status'     => ['status', 'COM_KUNENA_MODERATION_NOTHING_CHANGED'],
             'unfavorite' => ['unfavorite', 'COM_KUNENA_POST_NO_UNFAVORITED_TOPIC'],
         ];
     }
@@ -51,7 +53,12 @@ class TopicsControllerNothingChangedTest extends ControllerTestCase
             'last_post_id'  => 1, 'last_post_time' => 1000, 'last_post_userid' => 10,
         ]);
 
-        $this->runTask($task, 10, ['topics' => [1 => '1']], 'post', 'site');
+        // The template "agora" with one status.
+        $template = $this->createStub(KunenaTemplate::class);
+        $template->method('getUserTopicIcons')->willReturn([0 => 'default']);
+        $this->replace(KunenaTemplate::class, '_instances', ['agora' => $template]);
+
+        $this->runTask($task, 10, ['topics' => [1 => '1'], 'status_icon' => 0], 'post', 'site');
 
         $this->assertOnlyMessage($message, 'notice');
     }

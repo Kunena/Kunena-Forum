@@ -450,11 +450,18 @@ class TopicsController extends KunenaController
             return;
         }
 
-        $count = 0;
+        $count   = 0;
+        $refused = false;
 
         foreach ($topics as $topic) {
             try {
                 $topic->tryAuthorise('status');
+
+                // It has this status already: not counted as changed, and not in the moderation log.
+                if ((int) $topic->icon_id === $iconId) {
+                    continue;
+                }
+
                 $topic->icon_id = $iconId;
                 $topic->saveChange();
                 $count++;
@@ -469,12 +476,15 @@ class TopicsController extends KunenaController
                     );
                 }
             } catch (Exception $e) {
+                $refused = true;
                 $this->app->enqueueMessage($e->getMessage(), 'error');
             }
         }
 
         if ($count) {
             $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_BULK_STATUS_CHANGED', $count), 'success');
+        } elseif (!$refused) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_MODERATION_NOTHING_CHANGED'), 'notice');
         }
 
         $this->setRedirectBack();

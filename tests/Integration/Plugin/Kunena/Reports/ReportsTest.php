@@ -21,11 +21,13 @@ use Joomla\Database\DatabaseInterface;
 use Joomla\Database\QueryMonitorInterface;
 use Joomla\DI\Container;
 use Joomla\Registry\Registry;
+use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
+use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Plugin\Kunena\Reports\Extension\Reports;
 use Kunena\Tests\Integration\DBTestInterface;
@@ -126,6 +128,15 @@ class ReportsTest extends IntegrationTestCase implements DBTestInterface
         Factory::$container   = $container;
         Factory::$application = $application;
         Factory::$language    = $language;
+
+        // Loading KunenaRoute runs its initialize(), which stops at once for an application of the command line.
+        $config = $this->replace(KunenaConfig::class, 'instance', (new ReflectionClass(KunenaConfig::class))->newInstanceWithoutConstructor());
+        $cli    = $this->createStub(CMSApplicationInterface::class);
+        $cli->method('isClient')->willReturn(true);
+        Factory::$application = $cli;
+        class_exists(KunenaRoute::class);
+        Factory::$application = $application;
+        $this->replace(KunenaConfig::class, 'instance', $config);
 
         $driver->setQuery(str_replace(';', '', (string) file_get_contents($root . '/src/plugins/plg_kunena_reports/sql/install.mysql.utf8.sql')))->execute();
         // The table of the plugin is dropped after the test: its row is not one which the helper of the tests empties.

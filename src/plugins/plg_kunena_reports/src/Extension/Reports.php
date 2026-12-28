@@ -21,7 +21,6 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Log\Log;
 use Joomla\CMS\Plugin\CMSPlugin;
-use Joomla\CMS\Uri\Uri;
 use Joomla\Database\DatabaseAwareInterface;
 use Joomla\Database\DatabaseAwareTrait;
 use Joomla\Database\DatabaseInterface;
@@ -33,6 +32,7 @@ use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageLock;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Html\KunenaParser;
+use Kunena\Forum\Libraries\Route\KunenaRoute;
 
 /**
  * The reports of posts become topics in a category for the moderators.
@@ -151,7 +151,7 @@ class Reports extends CMSPlugin implements SubscriberInterface, DatabaseAwareInt
             // read "&amp;"), without the characters which end a tag or the name of a quote (as KunenaMessageQuotes::block()).
             $plain      = static fn (string $name): string => trim(str_replace(['"', '[', ']'], '', $name));
             $name       = $plain($reporter->getName('', false));
-            $profile    = Uri::getInstance()->toString(['scheme', 'host', 'port']) . $reporter->getURL(false);
+            $profile    = KunenaRoute::siteHost() . $reporter->getURL(false);
             $author     = $message->getAuthor();
             $authorName = $plain($author->getName((string) $message->name, false));
 

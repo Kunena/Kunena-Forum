@@ -50,4 +50,16 @@ class TopicControllerReportAndFilesTest extends UnitTestCase
         $this->assertStringContainsString("if (\$editable && \$instance->isAuthorised('delete')) {", $body);
         $this->assertSame(1, substr_count($body, '$instance->delete()'), 'One place deletes the file.');
     }
+    /**
+     * The mail template of a report: one mailer went to every moderator, and Joomla adds the logo and the attachments of the template to it at each send. Its
+     * links had the host of the request, not the address of the site.
+     */
+    public function testEveryModeratorGetsAMailOfHisOwnWithTheAddressOfTheSite(): void
+    {
+        $code = Files::read('src/site/src/Controllers/Topic/TopicReaderTrait.php');
+
+        $this->assertStringContainsString("KunenaMailTemplate::send('com_kunena.reportmessage', \$language, clone \$mail, ", $code);
+        $this->assertStringContainsString('KunenaRoute::siteHost() . $target->getPermaUrl(null, false)', $code);
+        $this->assertStringNotContainsString("Uri::getInstance()->toString(['scheme', 'host', 'port'])", $code . Files::read('src/plugins/plg_kunena_reports/src/Extension/Reports.php'));
+    }
 }

@@ -24,7 +24,6 @@ use Joomla\CMS\Mail\MailerFactoryInterface;
 use Joomla\CMS\Mail\MailHelper;
 use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\CMS\Session\Session;
-use Joomla\CMS\Uri\Uri;
 use Kunena\Forum\Libraries\Access\KunenaAccess;
 use Kunena\Forum\Libraries\Controller\KunenaController;
 use Kunena\Forum\Libraries\Email\KunenaEmail;
@@ -749,7 +748,7 @@ trait TopicReaderTrait
 
         $acl         = KunenaAccess::getInstance();
         $emailToList = $acl->getSubscribers($topic->category_id, $topic->id, false, true, false);
-        $msglink     = Uri::getInstance()->toString(['scheme', 'host', 'port']) . $target->getPermaUrl(null, false);
+        $msglink     = KunenaRoute::siteHost() . $target->getPermaUrl(null, false);
 
         // A plugin can handle the report (a topic in a category of the moderators, a message to them, ...).
         PluginHelper::importPlugin('kunena');
@@ -823,7 +822,7 @@ trait TopicReaderTrait
                     'url'        => $msglink,
                 ];
                 // The addresses of the site with their host (emoticons, mentions): root-relative, they were broken in a mail program.
-                $html   = $common + ['message' => '<div style="border-left:3px solid #dddddd;padding:4px 14px;margin:14px 0">' . KunenaParser::absoluteUrls((string) $message->displayField('message'), Uri::getInstance()->toString(['scheme', 'host', 'port'])) . '</div>'];
+                $html   = $common + ['message' => '<div style="border-left:3px solid #dddddd;padding:4px 14px;margin:14px 0">' . KunenaParser::absoluteUrls((string) $message->displayField('message'), KunenaRoute::siteHost()) . '</div>'];
                 $plain  = $common + ['message' => $message->displayField('message', false)];
 
                 foreach ($emailToList as $emailTo) {
@@ -833,7 +832,8 @@ trait TopicReaderTrait
 
                     $language = !empty($emailTo->id) ? KunenaUserHelper::getMailLanguage(KunenaUserHelper::get((int) $emailTo->id)) : '';
 
-                    if (KunenaMailTemplate::send('com_kunena.reportmessage', $language, $mail, $html, $plain, ['sitename', 'boardtitle', 'title', 'sender', 'reason', 'report', 'poster', 'subject', 'url'], (string) $emailTo->email)) {
+                    // A mail of its own: Joomla adds the logo and the attachments of the template at every send, the third moderator got them three times.
+                    if (KunenaMailTemplate::send('com_kunena.reportmessage', $language, clone $mail, $html, $plain, ['sitename', 'boardtitle', 'title', 'sender', 'reason', 'report', 'poster', 'subject', 'url'], (string) $emailTo->email)) {
                         $mailSent = true;
                     }
                 }

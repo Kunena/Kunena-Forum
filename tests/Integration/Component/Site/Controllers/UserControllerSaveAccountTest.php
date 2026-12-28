@@ -151,4 +151,22 @@ class UserControllerSaveAccountTest extends ControllerTestCase
             $this->assertSame($message, $this->messages[0][0] ?? null, "after $hours hours");
         }
     }
+    /**
+     * The profile of a moderator is his own and of the administrators: another moderator saved it.
+     */
+    public function testAModeratorDoesNotChangeTheProfileOfAnotherModerator(): void
+    {
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_user_categories SET role = 1 WHERE user_id = ' . self::MODERATOR)->execute();
+        $this->insertRow('#__kunena_user_categories', ['user_id' => self::OTHER, 'category_id' => 0, 'role' => 1, 'params' => '']);
+        $this->getDBDriver()->setQuery("UPDATE #__kunena_users SET signature = 'Mine', moderator = 1 WHERE userid IN (" . self::MODERATOR . ', ' . self::OTHER . ')')->execute();
+
+        try {
+            $this->runTask('save', self::MODERATOR, ['userid' => self::OTHER, 'signature' => 'Changed'], 'post', 'site');
+            $this->fail('The profile of another moderator was saved.');
+        } catch (KunenaExceptionAuthorise $e) {
+            $this->assertSame(403, $e->getCode());
+        }
+
+        $this->assertSame([['signature' => 'Mine']], $this->fetchAll('SELECT signature FROM #__kunena_users WHERE userid = ' . self::OTHER));
+    }
 }

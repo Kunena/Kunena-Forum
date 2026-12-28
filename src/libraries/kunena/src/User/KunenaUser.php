@@ -2496,7 +2496,9 @@ class KunenaUser
                     $exception = new KunenaExceptionAuthorise(Text::sprintf('COM_KUNENA_VIEW_USER_EDIT_AUTH_FAILED', $this->getName()), $user->exists() ? 403 : 401);
                 }
 
-                if ($user->isModerator() && $this->isAdmin() && !$user->isAdmin()) {
+                // Only an administrator changes the profile of an administrator or of another moderator (the rule of the bans): a moderator
+                // saved the signature, the avatar and the settings of the other moderators.
+                if ($user->isModerator() && ($this->isAdmin() || ($this->isModerator() && !$this->isMyself())) && !$user->isAdmin()) {
                     $exception = new KunenaExceptionAuthorise(Text::sprintf('COM_KUNENA_VIEW_USER_EDIT_AUTH_FAILED', $this->getName()), $user->exists() ? 403 : 401);
                 }
 

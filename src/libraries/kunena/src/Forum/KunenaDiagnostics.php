@@ -1798,7 +1798,7 @@ abstract class KunenaDiagnostics
 
         // The state of its posts first (deleted, or waiting for approval): the recount counts a topic from the posts in its own
         // state, and gave a topic without any the state 4, which nothing knows (it was in no list and not in the trash).
-        if ($ids) {
+        if ($ids !== []) {
             Factory::getContainer()->get('DatabaseDriver')->setQuery(
                 'UPDATE #__kunena_topics AS a INNER JOIN (SELECT thread, MIN(hold) AS hold FROM #__kunena_messages WHERE moved=0 GROUP BY thread) AS c'
                 . ' ON c.thread=a.id SET a.hold=c.hold WHERE a.id IN (' . implode(',', $ids) . ')'
@@ -1885,7 +1885,7 @@ abstract class KunenaDiagnostics
      */
     protected static function recountTopics(array $ids): bool
     {
-        if (!$ids) {
+        if ($ids === []) {
             return true;
         }
 
@@ -2624,7 +2624,7 @@ abstract class KunenaDiagnostics
         $where = ' WHERE a.moved_id>0 AND t.moved_id=0';
         $posts = array_map(intval(...), (array) $db->setQuery('SELECT m.id, t.id AS topic FROM ' . $from . $where)->loadAssocList('id', 'topic'));
 
-        if (!$posts) {
+        if ($posts === []) {
             return true;
         }
 
@@ -2645,7 +2645,7 @@ abstract class KunenaDiagnostics
         KunenaTopicUserHelper::recount(array_merge($topics, $links));
 
         // The number of posts in the profile: a post which is no longer visible does not count. (Without a user it counts for all of them.)
-        if ($authors) {
+        if ($authors !== []) {
             KunenaUserHelper::recount($authors);
         }
 

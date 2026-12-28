@@ -39,7 +39,7 @@ class AgoraAppIgnoredAndPeriodsTest extends UnitTestCase
         $chat = Files::read(self::CHAT);
 
         $this->assertStringContainsString('KunenaUserIgnore::getIgnored(', $chat);
-        $this->assertStringContainsString("['where' => \$paneIgnored ?", $chat);
+        $this->assertStringContainsString("['where' => \$paneIgnored !== [] ?", $chat);
     }
 
     public function testTheTilesLinkToTheListsOfWhatTheyCount(): void

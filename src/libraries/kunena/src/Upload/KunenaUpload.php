@@ -643,7 +643,7 @@ class KunenaUpload
     {
         $instance = new self();
 
-        if ($extensions) {
+        if ($extensions !== []) {
             $instance->addExtensions($extensions);
         }
 
@@ -670,7 +670,7 @@ class KunenaUpload
             }
         }
 
-        return $limits ? (int) min($limits) : PHP_INT_MAX;
+        return $limits !== [] ? (int) min($limits) : PHP_INT_MAX;
     }
 
     /**

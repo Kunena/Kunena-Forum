@@ -442,7 +442,7 @@ class KunenaStatistics
             // he may not read were left out, so a poll of a hidden category took a place (fewer polls, or none).
             $categories = array_map(intval(...), array_keys(KunenaAccess::getInstance()->getAllowedCategories()));
 
-            if (!$categories) {
+            if ($categories === []) {
                 return [];
             }
 

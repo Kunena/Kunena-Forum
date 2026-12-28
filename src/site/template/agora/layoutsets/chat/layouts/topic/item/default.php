@@ -89,7 +89,7 @@ $txt             = '';
 // The left pane: the latest topics of the category which the user may read (KunenaTopicHelper checks it).
 // Not the topics of the users whom the visitor ignores, which the list of the category leaves out.
 $paneIgnored    = array_filter(array_map(intval(...), KunenaUserIgnore::getIgnored((int) KunenaUserHelper::getMyself()->userid)));
-[, $paneTopics] = KunenaTopicHelper::getLatestTopics([(int) $this->category->id], 0, 8, ['where' => $paneIgnored ? ' AND tt.first_post_userid NOT IN (' . implode(',', $paneIgnored) . ')' : '']);
+[, $paneTopics] = KunenaTopicHelper::getLatestTopics([(int) $this->category->id], 0, 8, ['where' => $paneIgnored !== [] ? ' AND tt.first_post_userid NOT IN (' . implode(',', $paneIgnored) . ')' : '']);
 
 // Their unread messages, which the pane shows (the query of the list does not know them: the number was never shown).
 KunenaTopicHelper::fetchNewStatus($paneTopics);
@@ -320,7 +320,7 @@ if ($this->topic->locked) {
         </nav>
     <?php endif; ?>
 
-    <?php if ($people) : ?>
+    <?php if ($people !== []) : ?>
         <aside class="agora-chat-people" aria-label="<?php echo Text::_('COM_KUNENA_TEMPLATE_AGORA_IN_THIS_TOPIC'); ?>">
             <h2 class="agora-chat-pane-title"><?php echo Text::_('COM_KUNENA_TEMPLATE_AGORA_IN_THIS_TOPIC'); ?></h2>
             <ul>

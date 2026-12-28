@@ -212,7 +212,7 @@ trait ToolsTransferTrait
         $edit    = KunenaMailPreview::editableOnSite($template, $language);
         $unknown = KunenaMailPreview::unknownTags(implode(' ', $texts), $edit['tags'] ?? []);
 
-        if ($unknown) {
+        if ($unknown !== []) {
             $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_TOOLS_MAILS_UNKNOWN_TAGS', '{' . implode('}, {', $unknown) . '}'), 'warning');
         }
     }

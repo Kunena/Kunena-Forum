@@ -337,7 +337,7 @@ abstract class KunenaTopicListPreload
 
         $topicIds = array_keys($collected['topics']);
 
-        if ($topicIds) {
+        if ($topicIds !== []) {
             KunenaTopicHelper::getUserTopics($topicIds);
             KunenaTopicTags::preload($topicIds);
         }

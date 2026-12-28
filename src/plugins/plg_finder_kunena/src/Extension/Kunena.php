@@ -304,7 +304,7 @@ final class Kunena extends Adapter implements SubscriberInterface
             $catids              = array_keys(array_diff_assoc($this->oldViewLevels, $this->levelsOfCategories()));
             $this->oldViewLevels = \null;
 
-            if ($catids) {
+            if ($catids !== []) {
                 $this->hideMessagesOfCategories($catids);
 
                 foreach ($this->getMessageIdsByCategories($catids) as $number => $id) {

@@ -73,12 +73,12 @@ class KunenaSecurityAudit
             }
         }
 
-        $checks[] = ['types', $listed ? KunenaUpdateCheck::WARNING : KunenaUpdateCheck::OK, implode(', ', $listed), array_values($listed), 'kunena'];
+        $checks[] = ['types', $listed !== [] ? KunenaUpdateCheck::WARNING : KunenaUpdateCheck::OK, implode(', ', $listed), array_values($listed), 'kunena'];
 
         // The .htaccess of the upload folders: on Apache it keeps a script which got there from running.
         $missing = array_keys(array_filter((array) ($env['protected'] ?? []), static fn ($has): bool => !$has));
 
-        if (!$missing) {
+        if ($missing === []) {
             $checks[] = ['folders', KunenaUpdateCheck::OK, '', [], ''];
         } else {
             $checks[] = ['folders', !empty($env['apache']) ? KunenaUpdateCheck::PROBLEM : KunenaUpdateCheck::INFO, implode(', ', $missing), $missing, ''];
@@ -128,7 +128,7 @@ class KunenaSecurityAudit
             );
             // The value: the number of the files which differ, or the algorithms which were checked ("SHA-256, SHA-512").
             $algorithms = implode(', ', array_map(static fn ($a): string => strtoupper(substr($a, 0, 3)) . '-' . substr($a, 3), (array) ($integrity['algorithms'] ?? ['sha256'])));
-            $checks[]   = ['integrity', $changed ? KunenaUpdateCheck::WARNING : KunenaUpdateCheck::OK, $changed ? (string) \count($changed) : $algorithms, $changed, ''];
+            $checks[]   = ['integrity', $changed !== [] ? KunenaUpdateCheck::WARNING : KunenaUpdateCheck::OK, $changed !== [] ? (string) \count($changed) : $algorithms, $changed, ''];
         }
 
         // Passwords and session cookies over http can be read on the way.

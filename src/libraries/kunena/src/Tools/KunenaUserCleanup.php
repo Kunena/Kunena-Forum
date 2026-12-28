@@ -235,7 +235,7 @@ class KunenaUserCleanup
 
         $others = [];
 
-        if ($ips) {
+        if ($ips !== []) {
             // GROUP BY instead of SELECT DISTINCT (the same rows): the query of Joomla has no distinct(), and "DISTINCT x" in select() is no column.
             $query = $db->createQuery()
                 ->select($db->quoteName(['u.id', 'u.username']))

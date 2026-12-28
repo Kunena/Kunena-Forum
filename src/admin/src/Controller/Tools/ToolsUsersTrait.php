@@ -231,7 +231,7 @@ trait ToolsUsersTrait
                 }
             }
 
-            if (!$names) {
+            if ($names === []) {
                 continue;
             }
 
@@ -567,7 +567,7 @@ trait ToolsUsersTrait
 
         $pairs = KunenaThankyouRings::parse((array) $this->input->post->get('pairs', [], 'array'));
 
-        if (!$pairs) {
+        if ($pairs === []) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_TOOLS_RINGS_NONE_CHOSEN'), 'warning');
 
             return;

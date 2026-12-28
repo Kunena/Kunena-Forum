@@ -313,7 +313,7 @@ class KunenaUserMerge
 
         // The counters: the posts of the users, the thank-yous, the users of the topics.
         try {
-            if ($topics) {
+            if ($topics !== []) {
                 KunenaTopicUserHelper::recount($topics);
             }
 

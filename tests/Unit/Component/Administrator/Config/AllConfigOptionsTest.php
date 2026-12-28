@@ -250,7 +250,7 @@ class AllConfigOptionsTest extends UnitTestCase
 
             $choices = self::values(self::fields()[$target]);
 
-            if ($choices) {
+            if ($choices !== []) {
                 foreach (explode(',', $value) as $one) {
                     $this->assertContains($one, $choices, "The option $name is shown for $target=$one, which is no choice of $target.");
                 }

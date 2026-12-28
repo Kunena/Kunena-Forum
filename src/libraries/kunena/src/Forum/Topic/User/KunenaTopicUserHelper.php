@@ -402,7 +402,7 @@ abstract class KunenaTopicUserHelper
             // An empty list means that there is nothing to recount (not "everything", and not an empty IN () clause).
             $topicids = array_values(array_filter(array_map(intval(...), $topicids)));
 
-            if (!$topicids) {
+            if ($topicids === []) {
                 return 0;
             }
 

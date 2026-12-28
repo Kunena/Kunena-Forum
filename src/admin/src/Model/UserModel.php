@@ -124,7 +124,7 @@ class UserModel extends KunenaModel
 
         $list = [];
 
-        if ($ipList) {
+        if ($ipList !== []) {
             $ipList = implode(',', array_map([$db, 'quote'], $ipList));
             $query  = $db->createQuery();
             $query->select('m.ip,m.userid,u.username,COUNT(*) as mescnt')
@@ -253,7 +253,7 @@ class UserModel extends KunenaModel
 
         $userids = (array) $this->app->getUserState('kunena.usermove.userids');
 
-        if (!$userids) {
+        if ($userids === []) {
             return $userids;
         }
 

@@ -116,7 +116,7 @@ class KunenaInactiveUsers
             $query->where('COALESCE(' . $db->quoteName('u.lastvisitDate') . ', ' . $db->quoteName('u.registerDate') . ') < :before');
         }
 
-        if ($staff) {
+        if ($staff !== []) {
             $query->whereNotIn($db->quoteName('u.id'), $staff);
         }
 

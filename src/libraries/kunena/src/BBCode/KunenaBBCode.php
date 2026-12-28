@@ -265,7 +265,7 @@ class KunenaBBCode extends BBCode
         $chunks = $this->splitAddresses($text, false);
 
         // The text could not be split.
-        if (!$chunks) {
+        if ($chunks === []) {
             return $text;
         }
 

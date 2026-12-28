@@ -118,7 +118,7 @@ class KunenaSettingsHistory
         $defaults = KunenaSettingsSnapshot::defaultsOnSite();
         $changes  = self::diff($before + $defaults, self::paramsOnSite() + $defaults);
 
-        if (!$changes) {
+        if ($changes === []) {
             return 0;
         }
 

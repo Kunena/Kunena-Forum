@@ -231,7 +231,7 @@ class KunenaTopicEditor
         $ids   = array_values(array_filter(array_map(intval(...), array_keys($posted))));
         $saved = [];
 
-        foreach ($ids ? KunenaMessageHelper::getMessages($ids, 'none') : [] as $message) {
+        foreach ($ids !== [] ? KunenaMessageHelper::getMessages($ids, 'none') : [] as $message) {
             if ((int) $message->thread === $id) {
                 $saved[(int) $message->id] = ['subject' => (string) $message->subject, 'message' => (string) $message->message, 'object' => $message];
             }

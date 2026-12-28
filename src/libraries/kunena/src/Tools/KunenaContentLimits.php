@@ -189,7 +189,7 @@ class KunenaContentLimits
             $found = self::attachments($rows, $limits['imageTypes'], $limits['fileTypes'], $limits['imageBytes'], $limits['fileBytes']);
             $total += \count($found);
             $attachments = \array_slice([...$attachments, ...$found], 0, self::LIMIT);
-            $last        = $rows ? (int) end($rows)['id'] : 0;
+            $last        = $rows !== [] ? (int) end($rows)['id'] : 0;
         } while (\count($rows) === self::BLOCK);
 
         $signatures = [];

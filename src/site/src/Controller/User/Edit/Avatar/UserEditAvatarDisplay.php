@@ -116,7 +116,7 @@ class UserEditAvatarDisplay extends UserEditDisplay
         $files  = [];
         $images = KunenaAvatarGalleryName::pictures($path, '');
 
-        if ($images) {
+        if ($images !== []) {
             $files[''] = $images;
         }
 
@@ -132,7 +132,7 @@ class UserEditAvatarDisplay extends UserEditDisplay
 
             $images = KunenaAvatarGalleryName::pictures($path, $folder);
 
-            if ($images) {
+            if ($images !== []) {
                 $files[$folder] = $images;
             }
         }

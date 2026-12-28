@@ -86,7 +86,7 @@ class TopicsController extends KunenaController
         // them was done (also the refused ones and, for the approval, the ones which did not wait for it), as move() had.
         $done = [];
 
-        if (!$topics) {
+        if ($topics === []) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_NO_TOPICS_SELECTED'), 'notice');
             $this->setRedirectBack();
         } else {
@@ -113,7 +113,7 @@ class TopicsController extends KunenaController
                 }
             }
 
-            if ($done) {
+            if ($done !== []) {
                 KunenaUserHelper::recount();
                 KunenaMessageThankyouHelper::recount();
             }
@@ -166,7 +166,7 @@ class TopicsController extends KunenaController
         $done    = [];
         $refused = false;
 
-        if (!$topics) {
+        if ($topics === []) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_NO_TOPICS_SELECTED'), 'notice');
             $this->setRedirectBack();
         } else {
@@ -239,7 +239,7 @@ class TopicsController extends KunenaController
         $done    = [];
         $refused = false;
 
-        if (!$topics) {
+        if ($topics === []) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_NO_TOPICS_SELECTED'), 'notice');
             $this->setRedirectBack();
         } else {
@@ -314,7 +314,7 @@ class TopicsController extends KunenaController
         $done    = [];
         $refused = false;
 
-        if (!$topics) {
+        if ($topics === []) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_NO_TOPICS_SELECTED'), 'error');
             $this->setRedirectBack();
         } else {
@@ -408,7 +408,7 @@ class TopicsController extends KunenaController
 
         $topics = KunenaTopicHelper::getTopics($ids);
 
-        if (!$topics) {
+        if ($topics === []) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_NO_TOPICS_SELECTED'), 'error');
             $this->setRedirectBack();
 
@@ -523,7 +523,7 @@ class TopicsController extends KunenaController
         // every topic of the request once one of them was moved (also the refused ones), with the category after the move.
         $moved = [];
 
-        if ($topics) {
+        if ($topics !== []) {
             foreach ($topics as $topic) {
                 try {
                     $source = $topic->getCategory();
@@ -720,7 +720,7 @@ class TopicsController extends KunenaController
         $success  = 0;
         $messages = KunenaMessageHelper::getMessages($ids);
 
-        if (!$messages) {
+        if ($messages === []) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_NO_MESSAGES_SELECTED'), 'notice');
         } else {
             // The first message of a topic before its replies.
@@ -811,7 +811,7 @@ class TopicsController extends KunenaController
         $deleted  = false;
         $messages = KunenaMessageHelper::getMessages($ids);
 
-        if (!$messages) {
+        if ($messages === []) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_NO_MESSAGES_SELECTED'), 'notice');
         } else {
             foreach ($messages as $message) {
@@ -869,7 +869,7 @@ class TopicsController extends KunenaController
         $success  = 0;
         $messages = KunenaMessageHelper::getMessages($ids);
 
-        if (!$messages) {
+        if ($messages === []) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_NO_MESSAGES_SELECTED'), 'notice');
         } else {
             foreach ($messages as $message) {
@@ -951,7 +951,7 @@ class TopicsController extends KunenaController
         $success  = 0;
         $messages = KunenaMessageHelper::getMessages($ids);
 
-        if (!$messages) {
+        if ($messages === []) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_NO_MESSAGES_SELECTED'), 'notice');
         } else {
             foreach ($messages as $message) {

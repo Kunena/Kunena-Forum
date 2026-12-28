@@ -129,7 +129,7 @@ class TopicHistoryDisplay extends KunenaControllerDisplay
 
         // A guest does not get the images and the files either which the message hides from him.
         $text = static function (string $message) use ($hidden, $me): string {
-            $message = $hidden ? KunenaParser::removeBlocks($message, $hidden) : $message;
+            $message = $hidden !== [] ? KunenaParser::removeBlocks($message, $hidden) : $message;
 
             return $me->exists() ? $message : KunenaGuestMedia::remove($message);
         };

@@ -205,7 +205,7 @@ abstract class KunenaRoute
             }
         }
 
-        if (!$wanted) {
+        if ($wanted === []) {
             return;
         }
 
@@ -456,7 +456,7 @@ abstract class KunenaRoute
 
             // The categories of this forum and their subcategories (the option says so): without them a subcategory had the menu item of
             // another forum, or none, and its links led out of this forum.
-            $cache[$item->id] = $catids ? KunenaCategoryHelper::getCategoriesWithChildren($catids) : [];
+            $cache[$item->id] = $catids !== [] ? KunenaCategoryHelper::getCategoriesWithChildren($catids) : [];
         }
 
         return \intval(empty($cache[$item->id]) || isset($cache[$item->id][$catid]));

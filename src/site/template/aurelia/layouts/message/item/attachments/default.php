@@ -31,7 +31,7 @@ $listed = array_filter(
         : $attachment->protected < 32 && !$attachment->isInText()
 );
 
-if (!$listed) {
+if ($listed === []) {
     return;
 }
 ?>

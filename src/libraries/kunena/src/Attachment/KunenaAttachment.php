@@ -309,7 +309,7 @@ class KunenaAttachment extends KunenaDatabaseObject
                 ->where($db->quoteName('attachment_id') . ' = ' . $id);
             $privates = array_map(intval(...), (array) $db->setQuery($query)->loadColumn());
 
-            if ($privates) {
+            if ($privates !== []) {
                 $db->setQuery(
                     $db->createQuery()
                         ->delete($db->quoteName('#__kunena_private_attachment_map'))

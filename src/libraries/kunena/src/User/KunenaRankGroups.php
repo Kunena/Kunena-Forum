@@ -91,7 +91,7 @@ abstract class KunenaRankGroups
         self::$userRanks[$userid] = 0;
         $links                    = self::getLinks();
 
-        if (!$links) {
+        if ($links === []) {
             return 0;
         }
 
@@ -103,7 +103,7 @@ abstract class KunenaRankGroups
             foreach ([$direct, array_diff($inherited, $direct)] as $groups) {
                 $found = array_keys(array_filter($links, static fn ($group): bool => \in_array($group, $groups, true)));
 
-                if ($found) {
+                if ($found !== []) {
                     sort($found);
                     self::$userRanks[$userid] = (int) $found[0];
 

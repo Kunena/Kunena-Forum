@@ -288,7 +288,7 @@ class TopicFormCreateDisplay extends KunenaControllerDisplay
         // A moderator of another category than the one of the address may choose his own: the form had no uploads for it.
         $this->allowedExtensions = KunenaAttachmentHelper::getExtensionsForNewTopic($this->category);
 
-        if ($arraypollcatid) {
+        if ($arraypollcatid !== []) {
             $this->poll = $this->topic->getPoll();
         }
 

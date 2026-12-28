@@ -330,7 +330,7 @@ class UserController extends FormController
 
         $changed = 0;
 
-        if ($ids) {
+        if ($ids !== []) {
             $db    = Factory::getContainer()->get('DatabaseDriver');
             $query = $db->createQuery()
                 ->update($db->quoteName($table))
@@ -376,7 +376,7 @@ class UserController extends FormController
 
         $error = false;
 
-        if ($uids) {
+        if ($uids !== []) {
             $target = KunenaCategoryHelper::get($catid);
 
             foreach ($uids as $id) {

@@ -167,7 +167,7 @@ abstract class KunenaAnnouncementHelper
         $chosen = (int) KunenaConfig::getInstance()->bannerAnnouncement;
         $items  = self::getAnnouncements(0, $chosen ? 100 : 1);
 
-        if (!$items) {
+        if ($items === []) {
             return null;
         }
 

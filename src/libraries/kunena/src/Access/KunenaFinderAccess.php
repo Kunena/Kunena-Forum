@@ -121,7 +121,7 @@ abstract class KunenaFinderAccess
         foreach ($levels as $id => $levelGroups) {
             $levelGroups = array_map(intval(...), (array) $levelGroups);
 
-            if (!$levelGroups) {
+            if ($levelGroups === []) {
                 continue;
             }
 

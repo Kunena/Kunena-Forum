@@ -322,7 +322,7 @@ class TrashsModel extends ListModel
             }
         }
 
-        if ($topicIds) {
+        if ($topicIds !== []) {
             KunenaTopicHelper::recount($topicIds);
             KunenaCategoryHelper::recountBatch(array_values($categories));
             KunenaUserHelper::recount();

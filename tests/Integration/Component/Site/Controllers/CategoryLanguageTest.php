@@ -78,7 +78,7 @@ class CategoryLanguageTest extends ControllerTestCase
         Factory::$language = $language;
         $this->replace(KunenaCategoryHelper::class, 'languageCounts', false);
         self::$do = $do;
-        $this->runTask('go', $userid, $request, $request ? 'post' : '', 'site');
+        $this->runTask('go', $userid, $request, $request !== [] ? 'post' : '', 'site');
     }
 
     private function topic(int $id, int $category, string $language, int $posts = 1, array $more = []): void

@@ -101,7 +101,7 @@ class KunenaFindReplaceAfterTest extends IntegrationTestCase implements DBTestIn
         $controller = Files::read('src/admin/src/Controller/ToolsController.php');
         $form       = Files::read('src/admin/tmpl/tools/findreplace.php');
 
-        $this->assertStringContainsString("'last' => \$batch ? (int) end(\$batch) : (int) \$options['after']", $tool);
+        $this->assertStringContainsString("'last' => \$batch !== [] ? (int) end(\$batch) : (int) \$options['after']", $tool);
         $this->assertStringContainsString("'&after=' . (int) \$result['last']", $controller);
         $this->assertStringContainsString('name="after" value="<?php echo (int) $options[\'after\'] ?>"', $form);
     }

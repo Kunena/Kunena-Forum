@@ -87,7 +87,7 @@ trait MessageAttachmentsTrait
         $skip = array_map(intval(...), $skip);
         $ids  = array_diff(self::getAttachmentIdsInText((string) $this->message), $skip, array_keys($this->_attachments_add));
 
-        if (!$ids) {
+        if ($ids === []) {
             return;
         }
 

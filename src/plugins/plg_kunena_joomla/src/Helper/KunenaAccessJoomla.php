@@ -360,7 +360,7 @@ class KunenaAccessJoomla extends KunenaAccessAbstract
             $ids    = \is_array($groups) ? $groups : [];
             $ids    = array_values(array_unique(array_filter(array_map(intval(...), array_filter($ids, is_numeric(...))), static fn (int $id): bool => $id > 0)));
 
-            if ($ids) {
+            if ($ids !== []) {
                 $list[(int) $row->id] = $ids;
             }
         }
@@ -517,7 +517,7 @@ class KunenaAccessJoomla extends KunenaAccessAbstract
             }
         }
 
-        if (!$missing) {
+        if ($missing === []) {
             return;
         }
 

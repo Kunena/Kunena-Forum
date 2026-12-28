@@ -152,7 +152,7 @@ class KunenaCacheFolders
     {
         $result  = ['files' => 0, 'bytes' => 0];
         $folders = self::folders();
-        $names   = $names ? array_values(array_intersect($names, array_keys($folders))) : array_keys($folders);
+        $names   = $names !== [] ? array_values(array_intersect($names, array_keys($folders))) : array_keys($folders);
 
         foreach ($names as $name) {
             $deleted = self::emptyFolder(JPATH_ROOT . '/' . $folders[$name]);

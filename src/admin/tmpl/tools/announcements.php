@@ -27,7 +27,7 @@ $listing = Route::link('site', 'index.php?option=com_kunena&view=announcement&la
 ?>
 
 <div id="kunena" class="kd">
-    <section class="kd-hero kd-diag__hero<?php echo $shown ? ' is-problem' : '' ?>">
+    <section class="kd-hero kd-diag__hero<?php echo $shown !== [] ? ' is-problem' : '' ?>">
         <div class="kd-hero__brand">
             <span class="kd-diag__heroicon fa-solid fa-bullhorn" aria-hidden="true"></span>
             <div>

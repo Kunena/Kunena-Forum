@@ -299,7 +299,7 @@ class KunenaFindReplace
         // The topics of the changed messages keep the text of their first and last post, and the title (see replaceTitles): the
         // lists, the feeds and the topic page showed the old text (a spam link which was replaced), and the subjects were compared
         // without the case and the accents ("kunena" was "Kunena"), in every topic of the forum.
-        if ($topics) {
+        if ($topics !== []) {
             $list    = implode(',', $topics);
             $queries = [
                 'UPDATE #__kunena_topics AS t INNER JOIN #__kunena_messages_text AS x ON x.mesid = t.first_post_id SET t.first_post_message = x.message WHERE t.id IN (' . $list . ')',
@@ -328,7 +328,7 @@ class KunenaFindReplace
 
         // The messages after this batch: a replacement which contains the text still matches ("example.com" by
         // "www.example.com"), so the next batch took the same messages again (www.www.) and never reached the others.
-        return ['changed' => $changed, 'empty' => $empty, 'failed' => $failed, 'left' => \count($ids) - \count($batch), 'last' => $batch ? (int) end($batch) : (int) $options['after']];
+        return ['changed' => $changed, 'empty' => $empty, 'failed' => $failed, 'left' => \count($ids) - \count($batch), 'last' => $batch !== [] ? (int) end($batch) : (int) $options['after']];
     }
 
     /**
@@ -425,7 +425,7 @@ class KunenaFindReplace
      */
     private static function replaceTitles(array $ids, array $options): void
     {
-        if (!$ids) {
+        if ($ids === []) {
             return;
         }
 

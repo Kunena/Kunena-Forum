@@ -184,7 +184,7 @@ class KunenaCategoryPermissions
         $names  = [];
         $users  = array_values(array_filter(array_map(intval(...), $users)));
 
-        if ($users) {
+        if ($users !== []) {
             $query = $db->createQuery()->select($db->quoteName(['id', 'username']))->from($db->quoteName('#__users'))->whereIn($db->quoteName('id'), $users);
             $names = (array) $db->setQuery($query)->loadAssocList('id', 'username');
         }
@@ -233,7 +233,7 @@ class KunenaCategoryPermissions
     {
         $ids = array_values(array_filter(array_map(intval(...), $ids)));
 
-        if (!$ids) {
+        if ($ids === []) {
             return [];
         }
 

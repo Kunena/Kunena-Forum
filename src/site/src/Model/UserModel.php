@@ -78,7 +78,7 @@ class UserModel extends KunenaModel
             $db->setQuery($query);
             $superadmins = (array) $db->loadColumn();
 
-            if (!$superadmins) {
+            if ($superadmins === []) {
                 $superadmins = [0];
             }
 

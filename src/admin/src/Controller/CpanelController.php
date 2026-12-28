@@ -76,7 +76,7 @@ class CpanelController extends FormController
             $db->setQuery($query);
             $list = (array) $db->loadObjectList();
 
-            if ($list) {
+            if ($list !== []) {
                 $updateInfo          = new stdClass();
                 $updateInfo->addons  = 0;
                 $updateInfo->version = 0;

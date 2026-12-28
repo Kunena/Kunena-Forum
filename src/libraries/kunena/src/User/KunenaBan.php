@@ -714,7 +714,7 @@ class KunenaBan
             }
         }
 
-        if (!$ids) {
+        if ($ids === []) {
             return;
         }
 

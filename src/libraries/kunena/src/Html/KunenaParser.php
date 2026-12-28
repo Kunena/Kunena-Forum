@@ -290,7 +290,7 @@ abstract class KunenaParser
             // The Joomla content plugins which were chosen: an empty list means all the enabled content plugins.
             $chosen = array_values(array_filter((array) $params->get('jcontentevent_plugins', [])));
 
-            if ($chosen) {
+            if ($chosen !== []) {
                 $content = self::prepareContentWithPlugins($content, $params, 'kunena.contentprepare.' . $target, $chosen);
             } else {
                 $content = HTMLHelper::_('content.prepare', $content, $params, 'kunena.contentprepare.' . $target);
@@ -406,7 +406,7 @@ abstract class KunenaParser
         // a tag of the media ([attachment] alone) is no block which hides the text after it.
         $secret = array_intersect($tags, ['confidential', 'hide', 'hidetext', 'private']);
 
-        if (!$secret) {
+        if ($secret === []) {
             return $txt;
         }
 

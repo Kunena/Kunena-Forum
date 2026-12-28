@@ -424,7 +424,7 @@ trait TopicAttachmentsTrait
             $mine = KunenaPendingAttachment::guestUploads();
             $own  = 0;
 
-            if ($mine) {
+            if ($mine !== []) {
                 $query = $db->createQuery()
                     ->select('COUNT(*)')
                     ->from($db->quoteName('#__kunena_attachments'))

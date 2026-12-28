@@ -126,7 +126,7 @@ $actions = static function (string $check, bool $show) use ($base): string {
         $groups = KunenaDiagnostics::getGroups();
         $other  = array_values(array_diff(KunenaDiagnostics::getList(), array_merge(...array_values($groups))));
 
-        if ($other) {
+        if ($other !== []) {
             $groups['COM_KUNENA_DIAGNOSTICS_GROUP_OTHER'] = $other;
         }
 
@@ -138,12 +138,12 @@ $actions = static function (string $check, bool $show) use ($base): string {
 
         $failed = array_filter($counts);
         ?>
-        <section class="kd-hero kd-diag__hero<?php echo $failed ? ' is-problem' : '' ?>">
+        <section class="kd-hero kd-diag__hero<?php echo $failed !== [] ? ' is-problem' : '' ?>">
             <div class="kd-hero__brand">
-                <span class="kd-diag__heroicon fa-solid fa-<?php echo $failed ? 'triangle-exclamation' : 'stethoscope' ?>" aria-hidden="true"></span>
+                <span class="kd-diag__heroicon fa-solid fa-<?php echo $failed !== [] ? 'triangle-exclamation' : 'stethoscope' ?>" aria-hidden="true"></span>
                 <div>
                     <h2 class="kd-hero__title">
-                        <?php echo $failed
+                        <?php echo $failed !== []
                             ? Text::sprintf('COM_KUNENA_DIAGNOSTICS_SUMMARY_PROBLEMS', \count($failed), \count($counts))
                             : Text::sprintf('COM_KUNENA_DIAGNOSTICS_SUMMARY_OK', \count($counts)) ?>
                     </h2>
@@ -151,9 +151,9 @@ $actions = static function (string $check, bool $show) use ($base): string {
                 </div>
             </div>
             <div class="kd-hero__status">
-                <span class="kd-pill kd-pill--<?php echo $failed ? 'warn' : 'ok' ?>">
-                    <span class="fa-solid fa-<?php echo $failed ? 'circle-exclamation' : 'circle-check' ?>" aria-hidden="true"></span>
-                    <?php echo Text::_($failed ? 'COM_KUNENA_DIAGNOSTICS_STATUS_PROBLEMS' : 'COM_KUNENA_DIAGNOSTICS_STATUS_OK') ?>
+                <span class="kd-pill kd-pill--<?php echo $failed !== [] ? 'warn' : 'ok' ?>">
+                    <span class="fa-solid fa-<?php echo $failed !== [] ? 'circle-exclamation' : 'circle-check' ?>" aria-hidden="true"></span>
+                    <?php echo Text::_($failed !== [] ? 'COM_KUNENA_DIAGNOSTICS_STATUS_PROBLEMS' : 'COM_KUNENA_DIAGNOSTICS_STATUS_OK') ?>
                 </span>
             </div>
             <div class="kd-hero__actions">
@@ -164,7 +164,7 @@ $actions = static function (string $check, bool $show) use ($base): string {
             </div>
         </section>
 
-        <?php if ($failed) : ?>
+        <?php if ($failed !== []) : ?>
             <section class="kd-section" aria-labelledby="kd-diag-problems">
                 <h3 id="kd-diag-problems" class="kd-section__title"><?php echo Text::_('COM_KUNENA_DIAGNOSTICS_SECTION_PROBLEMS') ?></h3>
                 <div class="kd-checks">

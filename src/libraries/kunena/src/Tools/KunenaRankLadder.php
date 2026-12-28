@@ -146,7 +146,7 @@ class KunenaRankLadder
         $result['unused'] = array_values(array_filter($result['unused'], static fn (int $id): bool => !isset($linked[$id])));
         $groups           = [];
 
-        if ($linked) {
+        if ($linked !== []) {
             $query  = $db->createQuery()->select($db->quoteName(['id', 'title']))->from($db->quoteName('#__usergroups'))->whereIn($db->quoteName('id'), array_values($linked));
             $titles = (array) $db->setQuery($query)->loadAssocList('id', 'title');
             $groups = array_map(static fn (int $group): string => (string) ($titles[$group] ?? '#' . $group), $linked);
@@ -166,7 +166,7 @@ class KunenaRankLadder
     {
         $ids = array_keys(self::checkOnSite()['unknown']);
 
-        if (!$ids) {
+        if ($ids === []) {
             return 0;
         }
 

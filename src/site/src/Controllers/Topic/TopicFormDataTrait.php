@@ -107,7 +107,7 @@ trait TopicFormDataTrait
             ));
             $words = \array_slice($words, 0, 6);
 
-            if ($words) {
+            if ($words !== []) {
                 $finder = new KunenaTopicFinder();
                 $finder->filterByUserAccess($this->me)
                     ->filterByHold([0])

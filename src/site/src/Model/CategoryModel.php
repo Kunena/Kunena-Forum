@@ -311,7 +311,7 @@ class CategoryModel extends CategoriesModel
                 $catid    = array_values(array_diff(array_map(intval(...), $catid), $excluded));
 
                 // None left: no topic (an empty list is every category).
-                if (!$catid) {
+                if ($catid === []) {
                     $this->total  = 0;
                     $this->topics = [];
 
@@ -333,7 +333,7 @@ class CategoryModel extends CategoriesModel
                     $holds[] = '(tt.category_id = ' . (int) $channel->id . ' AND tt.hold IN (' . $access->getAllowedHold($this->me, (int) $channel->id) . '))';
                 }
 
-                if ($holds) {
+                if ($holds !== []) {
                     $params['where'] = ($params['where'] ?? '') . ' AND (' . implode(' OR ', $holds) . ')';
                 }
             }

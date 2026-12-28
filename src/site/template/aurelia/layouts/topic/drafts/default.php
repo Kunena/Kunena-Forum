@@ -27,7 +27,7 @@ $token = Session::getFormToken() . '=1';
 
 // Topics which the drafts belong to, as far as they still exist and the user may read them.
 $topicIds = array_filter(array_map(static fn ($draft): int => (int) $draft->topic_id, (array) $this->drafts));
-$topics   = $topicIds ? KunenaTopicHelper::getTopics(array_values(array_unique($topicIds))) : [];
+$topics   = $topicIds !== [] ? KunenaTopicHelper::getTopics(array_values(array_unique($topicIds))) : [];
 ?>
 
 <h1><?php echo Text::_('COM_KUNENA_DRAFTS'); ?></h1>

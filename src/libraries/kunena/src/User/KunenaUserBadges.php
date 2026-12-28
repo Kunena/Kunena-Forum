@@ -61,7 +61,7 @@ abstract class KunenaUserBadges
         $definitions          = self::getDefinitions();
         self::$cache[$userid] = [];
 
-        if (!$definitions) {
+        if ($definitions === []) {
             return [];
         }
 
@@ -160,7 +160,7 @@ abstract class KunenaUserBadges
 
         $badges = self::get($user);
 
-        if (!$badges) {
+        if ($badges === []) {
             return '';
         }
 

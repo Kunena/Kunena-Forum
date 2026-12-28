@@ -298,7 +298,7 @@ class KunenaCategoryTransfer
             }
         }
 
-        return $out ? implode(',', $out) : 'THIS';
+        return $out !== [] ? implode(',', $out) : 'THIS';
     }
 
     /**
@@ -410,7 +410,7 @@ class KunenaCategoryTransfer
                 ARRAY_FILTER_USE_BOTH
             );
 
-            if ($translations) {
+            if ($translations !== []) {
                 try {
                     KunenaCategoryTranslation::save((int) $category->id, $translations, array_keys($translations));
                 } catch (Throwable) {

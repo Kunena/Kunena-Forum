@@ -132,7 +132,7 @@ class KunenaMessageFinder extends KunenaFinder
         }
 
         // Handle an empty list as an impossible filter value: no category means no message.
-        if (!$list) {
+        if ($list === []) {
             $list[] = -1;
         }
 
@@ -301,7 +301,7 @@ class KunenaMessageFinder extends KunenaFinder
     {
         $userids = array_filter(ArrayHelper::toInteger($userids));
 
-        if ($userids) {
+        if ($userids !== []) {
             $this->query->where($this->db->quoteName('a.userid') . ' NOT IN (' . implode(',', $userids) . ')');
         }
 

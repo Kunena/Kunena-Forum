@@ -129,7 +129,7 @@ class InboxAttachments
      */
     public static function check(array $uploads, Registry $params): void
     {
-        if (!$uploads) {
+        if ($uploads === []) {
             return;
         }
 
@@ -231,7 +231,7 @@ class InboxAttachments
     {
         $inboxIds = array_filter(array_map(intval(...), $inboxIds));
 
-        if (!$inboxIds) {
+        if ($inboxIds === []) {
             return [];
         }
 
@@ -320,7 +320,7 @@ class InboxAttachments
     {
         $inboxIds = array_filter(array_map(intval(...), $inboxIds));
 
-        if (!$inboxIds) {
+        if ($inboxIds === []) {
             return;
         }
 

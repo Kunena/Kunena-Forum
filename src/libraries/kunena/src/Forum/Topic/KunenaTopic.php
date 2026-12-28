@@ -3398,6 +3398,12 @@ class KunenaTopic extends KunenaDatabaseObject
             } catch (Exception $e) {
                 throw new Exception($e->getMessage());
             }
+        } elseif ($exists && !$message->userid && abs($postdelta) <= 1) {
+            // The post of a guest is counted for nobody: only the owner of the topic can be another one. All authors of the topic were
+            // counted again for each of them, over all their topics.
+            if ($firstPostId && (int) $this->first_post_id !== $firstPostId) {
+                KunenaTopicUserHelper::recount($this->id);
+            }
         } else {
             // The users whose posts are in the topic, also those whose last post in it is gone (their row of the topic is still
             // there): only their counts change. The posts of every user of the forum were counted again, for each post of a guest.

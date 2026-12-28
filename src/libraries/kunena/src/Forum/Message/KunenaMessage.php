@@ -47,6 +47,7 @@ use Kunena\Forum\Libraries\Forum\Message\Thankyou\KunenaMessageThankyouHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Forum\Topic\User\KunenaTopicUser;
+use Kunena\Forum\Libraries\Forum\Topic\User\KunenaTopicUserHelper;
 use Kunena\Forum\Libraries\Forum\Topic\User\Read\KunenaTopicUserReadHelper;
 use Kunena\Forum\Libraries\Html\KunenaParser;
 use Kunena\Forum\Libraries\KunenaPrivate\KunenaPrivateMessage;
@@ -1490,6 +1491,11 @@ class KunenaMessage extends KunenaDatabaseObject
             KunenaMessageHistory::anonymize((int) $this->id, $this->_anonymousAuthor);
             // Nor do the entries of before in the log: his post, his earlier edits, and the edits and thanks of others which name him.
             KunenaLog::anonymize((int) $this->id, $this->_anonymousAuthor);
+
+            // Nor do the lists of his topics (started, posted in) and his number of posts: the topic counts nobody again for a post without
+            // a user.
+            KunenaTopicUserHelper::recount((int) $this->thread);
+            KunenaUserHelper::recount([$this->_anonymousAuthor]);
 
             // Nor does a warning which he got for it: it stays, without the link to the post.
             $this->_db->setQuery(

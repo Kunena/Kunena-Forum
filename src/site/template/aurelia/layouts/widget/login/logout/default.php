@@ -173,6 +173,8 @@ $tmpParams      = KunenaFactory::getTemplate()->params;
                             </a>
                         </div>
                         <?php endif ?>
+                    <?php endif ?>
+                    <?php // "Show dropdown content" off hides the content for the modules of the site: they were hidden with it, and so was the logout. ?>
                         <?php if ($this->plglogin) :
                             ?>
                         <div class="dropdown-divider"></div>
@@ -191,7 +193,6 @@ $tmpParams      = KunenaFactory::getTemplate()->params;
                         </form>
                         <?php endif ?>
                         <?php echo $this->subLayout('Widget/Module')->set('position', 'kunena_logout_bottom'); ?>
-                    <?php endif ?>
                 </div>
             </div>
         <?php

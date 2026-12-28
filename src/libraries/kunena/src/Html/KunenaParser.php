@@ -210,6 +210,21 @@ abstract class KunenaParser
     }
 
     /**
+     * An address for a feed. The letters of other languages (the option "Unicode Aliases") encoded: Joomla encodes each part of an address which
+     * has them, with the "?" and the "#" in it, and the page and the post of the link were lost.
+     *
+     * @param   string  $url  The address.
+     *
+     * @return  string
+     *
+     * @since   Kunena 8.0
+     */
+    public static function feedLink(string $url): string
+    {
+        return preg_replace_callback('/[\x80-\xFF]+/', static fn (array $letters): string => rawurlencode($letters[0]), $url);
+    }
+
+    /**
      * @param   string  $txt     text
      * @param   int     $len     len
      * @param   string  $target  target

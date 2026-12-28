@@ -12,6 +12,7 @@
 
 namespace Kunena\Tests\Unit\Feed;
 
+use Kunena\Forum\Libraries\Html\KunenaParser;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -60,5 +61,25 @@ class FeedAddressTest extends TestCase
         // "...&mode=topics?format=feed" inside the address: the format was part of the last value, the page was HTML.
         $this->assertDoesNotMatchRegularExpression('/KunenaRoute::_\("[^"]*\?format=feed/', $code);
         $this->assertStringNotContainsString('layout=default&{$rssType}") . \'?format=feed', $code);
+    }
+
+    public static function itemFeeds(): array
+    {
+        return [['site/src/Controller/Application/Topics/Feed/TopicsDisplay.php'], ['site/src/Controller/Application/Category/Feed/CategoryDisplay.php']];
+    }
+
+    /**
+     * Joomla encodes each part of an address which has letters of another language ("Unicode Aliases"), with the "?" and the "#" in it: the link
+     * lost its page and its post. (The feeds need a whole site: their code is read, and the line of the link is run.)
+     */
+    #[DataProvider('itemFeeds')]
+    public function testTheLinkOfAnItemKeepsItsPageAndItsPost(string $file): void
+    {
+        $this->assertStringContainsString('$item->link        = KunenaParser::feedLink((string) $url);', $this->source($file));
+
+        $link = KunenaParser::feedLink('/forum/кухня/12-тема?start=20#345');
+
+        $this->assertSame('/forum/' . rawurlencode('кухня') . '/12-' . rawurlencode('тема') . '?start=20#345', $link);
+        $this->assertSame('/forum/a%20b?x=1&y=2#3', KunenaParser::feedLink('/forum/a%20b?x=1&y=2#3'));
     }
 }

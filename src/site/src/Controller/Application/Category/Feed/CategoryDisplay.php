@@ -248,7 +248,7 @@ class CategoryDisplay extends KunenaControllerDisplay
         // Assign values to feed item
         $item              = new FeedItem();
         $item->title       = KunenaParser::feedText($title, true);
-        $item->link        = $url;
+        $item->link        = KunenaParser::feedLink((string) $url);
         $item->description = KunenaParser::feedText((string) $description);
         $item->date        = $date->toSql();
         $item->author      = KunenaParser::feedText((string) $username);

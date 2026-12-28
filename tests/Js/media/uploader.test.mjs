@@ -269,6 +269,21 @@ test('one new avatar takes the place of the old one; the removal is offered for 
 	}
 });
 
+test('with the gallery only the avatar is shown and can be removed too', async () => {
+	const page = open('<input id="kunena_userid" value="7"><div id="files"></div>', {
+		server: (request) => (request.path === '/preload' ? { name: 'gallery/a.png', path: '/a.png' } : {}),
+		options: { 'com_kunena.avatar_delete': '', 'com_kunena.avatar_remove_url': '/remove?x=1', 'com_kunena.avatar_preload_url': '/preload' },
+	});
+
+	page.run('src/media/kunena/core/js/upload.avatar.js');
+	await settle();
+	assert.equal(page.find('#files img').src, 'http://localhost/a.png');
+	await page.find('#files button').click();
+	await settle();
+	assert.equal(page.requests[1].path, '/remove');
+	assert.equal(page.byId('files').children.length, 0);
+});
+
 test('an avatar which the server does not remove stays', async () => {
 	const page = await avatar({ server: (request) => (request.path === '/preload' ? { name: 'now.png', path: '/now.png' } : 403) });
 

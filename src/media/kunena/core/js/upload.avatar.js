@@ -80,12 +80,13 @@
 		const files = document.getElementById('files');
 		const input = document.getElementById('fileupload');
 
-		if (!files || !input) {
+		if (!files) {
 			return;
 		}
 
-		// The upload of the avatar (uploader.js): the file is sent as soon as it is chosen or dropped; one avatar, so one file.
-		KunenaUploader.attach(input, {
+		// The upload of the avatar (uploader.js): the file is sent as soon as it is chosen or dropped; one avatar, so one file. Not with
+		// the gallery only: the avatar is shown and removed there too.
+		input && KunenaUploader.attach(input, {
 			url: Joomla.getOptions('com_kunena.avatar_upload_url'),
 			params: (file) => ({
 				userid: userId(),

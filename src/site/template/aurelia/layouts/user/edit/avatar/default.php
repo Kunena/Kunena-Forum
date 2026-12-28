@@ -45,6 +45,14 @@ $this->doc->addScriptOptions('com_kunena.avatar_delete', KunenaIcons::delete());
 
 <table class="table table-bordered table-striped" role="presentation">
 
+    <?php // The avatar which the member has, with its button "Remove avatar" (upload.avatar.js): with the gallery only it was not there. ?>
+    <tr>
+        <td colspan="2">
+            <div id="files" class="files"></div>
+            <input id="kunena_userid" type="hidden" value="<?php echo (int) $this->user->id; ?>"/>
+        </td>
+    </tr>
+
     <?php if ($this->config->allowAvatarUpload) : ?>
         <tr>
             <td>
@@ -58,7 +66,6 @@ $this->doc->addScriptOptions('com_kunena.avatar_delete', KunenaIcons::delete());
                         <input id="fileupload" type="file" name="file" accept="image/*">
                         </span>
 
-                <div id="files" class="files"></div>
                 <div id="dropzone">
                     <div class="dropzone">
                         <div class="default message">
@@ -69,7 +76,6 @@ $this->doc->addScriptOptions('com_kunena.avatar_delete', KunenaIcons::delete());
                     </div>
                 </div>
                 <div id="kattach-list"></div>
-                <input id="kunena_userid" type="hidden" value="<?php echo $this->user->id; ?>"/>
             </td>
         </tr>
     <?php endif; ?>

@@ -1417,7 +1417,15 @@ class UserController extends KunenaController
             return;
         }
 
-        $mayWarn = $warning && KunenaUserWarnings::mayWarn(
+        // Removed already (a double click, another moderator): it said "no access" and went to the index of the forum.
+        if (!$warning) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_WARNING_REMOVED'), 'success');
+            $this->setRedirectBack();
+
+            return;
+        }
+
+        $mayWarn = KunenaUserWarnings::mayWarn(
             !isset($this->config->warnings) || (bool) $this->config->warnings,
             // Of the category of the message, as warn(): who moderates one category could not take back his own warning.
             KunenaUserWarnings::isModeratorOf($warning, $this->me),

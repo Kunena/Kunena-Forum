@@ -85,4 +85,19 @@ class UserControllerWarnTwiceTest extends ControllerTestCase
 
         $this->assertEquals([['id' => 2], ['id' => 3]], $this->fetchAll('SELECT id FROM #__kunena_warnings ORDER BY id'));
     }
+
+    /**
+     * A second click on "Remove" said "no access", although the warning was removed.
+     */
+    public function testRemovingAWarningWhichIsGoneIsNoError(): void
+    {
+        $this->insertRow('#__kunena_warnings', ['id' => 3, 'user_id' => self::MEMBER, 'moderator_id' => self::ADMIN, 'message_id' => 99, 'points' => 1, 'reason' => 'Rude', 'created_time' => 1000, 'expires_time' => 0]);
+
+        foreach ([1, 2] as $click) {
+            $this->runTask('unwarn', self::ADMIN, ['id' => 3], 'post', 'site');
+            $this->assertSame([], $this->fetchAll('SELECT id FROM #__kunena_warnings'), "Click $click");
+        }
+
+        $this->assertContains(['COM_KUNENA_WARNING_REMOVED', 'success'], $this->messages);
+    }
 }

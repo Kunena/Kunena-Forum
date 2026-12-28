@@ -684,9 +684,7 @@ class TopicItemDisplay extends KunenaControllerDisplay
                 // Last sibling edge
                 $indent[] = 'lastedge';
             }
-
-            end($indent);
-            $key = key($indent);
+            $key = array_key_last($indent);
 
             if ($skip) {
                 $indent[] = 'gap';

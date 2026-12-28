@@ -208,4 +208,14 @@ class KunenaUserHelperLoadUsersNamesTest extends IntegrationTestCase implements 
 
         return $old;
     }
+
+    /**
+     * The column has text: ids as numbers cannot use its index, and every page read the nicknames of all the members.
+     */
+    public function testTheNicknamesAreLookedUpByText(): void
+    {
+        KunenaUserName::preload([self::AUTHOR]);
+
+        $this->assertStringContainsString("IN ('" . self::AUTHOR . "')", (string) $this->getDBDriver()->getQuery());
+    }
 }

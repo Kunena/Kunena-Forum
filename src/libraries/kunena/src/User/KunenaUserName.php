@@ -304,7 +304,8 @@ abstract class KunenaUserName
                 ->select($db->quoteName(['item_id', 'value']))
                 ->from($db->quoteName('#__fields_values'))
                 ->where($db->quoteName('field_id') . ' = ' . $field)
-                ->where($db->quoteName('item_id') . ' IN (' . implode(',', $userids) . ')');
+                // Text, as the column: with numbers the database cannot use its index, and it read the nicknames of all the members.
+                ->where($db->quoteName('item_id') . ' IN (' . implode(',', array_map(static fn (int $id): string => $db->quote((string) $id), $userids)) . ')');
             $db->setQuery($query);
 
             foreach ((array) $db->loadObjectList() as $row) {

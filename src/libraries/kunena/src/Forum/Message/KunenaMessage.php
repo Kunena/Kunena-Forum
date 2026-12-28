@@ -659,7 +659,9 @@ class KunenaMessage extends KunenaDatabaseObject
                 ->innerJoin($this->_db->quoteName('#__kunena_messages_text', 't') . ' ON m.id = t.mesid')
                 ->where($this->_db->quoteName('m.userid') . ' = ' . $this->_db->quote($this->userid))
                 ->andWhere($this->_db->quoteName('m.ip') . ' = ' . $this->_db->quote($this->ip))
-                ->andWhere($this->_db->quoteName('t.message') . ' = ' . $this->_db->quote($this->message))
+                // The same bytes: for the collation of the column all the emoji are the same letter, and "schon" is "schön". A second post which
+                // was only another emoji was refused.
+                ->andWhere('CAST(' . $this->_db->quoteName('t.message') . ' AS BINARY) = CAST(' . $this->_db->quote($this->message) . ' AS BINARY)')
                 ->andWhere($this->_db->quoteName('m.hold') . ' < ' . KunenaForum::DELETED)
                 ->andWhere($this->_db->quoteName('m.time') . ' >= ' . $this->_db->quote($duplicatetimewindow));
 

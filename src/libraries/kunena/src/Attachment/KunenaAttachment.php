@@ -1212,7 +1212,8 @@ class KunenaAttachment extends KunenaDatabaseObject
         }
 
         if (!$this->filename || $this->filename == $this->filename_real) {
-            if (!$basename || !$extension) {
+            // "0" is a name (0.jpg).
+            if ((string) $basename === '' || !$extension) {
                 throw new InvalidArgumentException(__CLASS__ . '::' . __METHOD__ . '(): Parameters $basename or $extension not provided.');
             }
 

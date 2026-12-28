@@ -12,12 +12,14 @@
 
 namespace Kunena\Tests\Unit\Libraries\Kunena\Attachment;
 
+use InvalidArgumentException;
 use Kunena\Forum\Libraries\Attachment\KunenaAttachment;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Tests\Unit\UnitTestCase;
 use ReflectionClass;
 use ReflectionProperty;
 use RuntimeException;
+use Throwable;
 
 /**
  * An upload which ends at the name of a file which is there already (two photos named image.jpg uploaded together, as the photos of
@@ -83,5 +85,26 @@ class KunenaAttachmentSaveFileExistsTest extends UnitTestCase
         gc_collect_cycles();
 
         $this->assertFileExists(JPATH_ROOT . '/' . self::FOLDER . '/image.jpg', 'The file of the other attachment stays.');
+    }
+
+    /**
+     * A picture named "0.jpg": PHP takes "0" for empty, and the upload was refused as one without a name.
+     */
+    public function testAFileNamedZeroHasAName(): void
+    {
+        $attachment                = (new ReflectionClass(KunenaAttachment::class))->newInstanceWithoutConstructor();
+        $attachment->userid        = 99999999;
+        $attachment->folder        = self::FOLDER;
+        $attachment->filename_real = '0.jpg';
+
+        try {
+            $attachment->saveFile($this->source, '0', 'jpg');
+        } catch (InvalidArgumentException $e) {
+            $this->fail($e->getMessage());
+        } catch (Throwable) {
+            // The row is not stored: the test has no database.
+        }
+
+        $this->assertMatchesRegularExpression('/^\w+\.jpg$/', (string) $attachment->filename);
     }
 }

@@ -108,4 +108,16 @@ class KunenaPrivateMessageFinderTest extends IntegrationTestCase implements DBTe
         $this->assertSame([], (new KunenaPrivateMessageFinder())->where('id', '=', 5)->find());
         $this->assertArrayNotHasKey(5, (new ReflectionProperty(KunenaPrivateMessageFinder::class, 'instances'))->getValue());
     }
+
+    public function testAllThePrivatePartsOfAPageAreFound(): void
+    {
+        for ($id = 101; $id <= 125; $id++) {
+            $this->insertRow('#__kunena_private', [
+                'id' => $id, 'parent_id' => 0, 'author_id' => 46, 'created_at' => '2026-01-01 00:00:00', 'attachments' => 0, 'subject' => 'Private', 'body' => 'Text', 'params' => '{}',
+            ]);
+            $this->insertRow('#__kunena_private_post_map', ['private_id' => $id, 'message_id' => $id]);
+        }
+
+        $this->assertCount(25, (new KunenaPrivateMessageFinder())->filterByMessageIds(range(101, 125))->order('id')->find());
+    }
 }

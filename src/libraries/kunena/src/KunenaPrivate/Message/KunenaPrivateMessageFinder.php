@@ -62,6 +62,8 @@ class KunenaPrivateMessageFinder extends KunenaFinder
     }
 
     /**
+     * The private parts of these messages, all of them: a page with more than twenty (the limit of a finder) lost the others.
+     *
      * @param   array  $ids  ids
      *
      * @return  $this
@@ -75,6 +77,7 @@ class KunenaPrivateMessageFinder extends KunenaFinder
         } else {
             $this->query->innerJoin('#__kunena_private_post_map AS pm ON a.id=pm.private_id');
             $this->query->where("pm.message_id IN (" . implode(',', array_map('intval', $ids)) . ")");
+            $this->limit(0);
         }
 
         return $this;

@@ -1714,22 +1714,15 @@ class KunenaCategory extends KunenaDatabaseObject
      */
     public function displayField(string $field)
     {
-        switch ($field) {
-            case 'id':
-                return \intval($this->id);
-            case 'name':
-                return KunenaParser::parseText((string) $this->name, '', 'category_name');
-            case 'icon':
-                return KunenaParser::parseText((string) $this->name, '', 'category_icon');
-            case 'description':
-                return KunenaParser::parseBBCode((string) $this->{$field}, '', '', '', 'category_description');
-            case 'topictemplate':
-                return KunenaParser::parseBBCode((string) $this->{$field}, '', '', '', 'category_topictemplate');
-            case 'headerdesc':
-                return KunenaParser::parseBBCode((string) $this->{$field}, '', '', '', $this->isSection() ? 'section_headerdesc' : 'category_headerdesc');
-        }
-
-        return '';
+        return match ($field) {
+            'id'            => \intval($this->id),
+            'name'          => KunenaParser::parseText((string) $this->name, '', 'category_name'),
+            'icon'          => KunenaParser::parseText((string) $this->name, '', 'category_icon'),
+            'description'   => KunenaParser::parseBBCode((string) $this->{$field}, '', '', '', 'category_description'),
+            'topictemplate' => KunenaParser::parseBBCode((string) $this->{$field}, '', '', '', 'category_topictemplate'),
+            'headerdesc'    => KunenaParser::parseBBCode((string) $this->{$field}, '', '', '', $this->isSection() ? 'section_headerdesc' : 'category_headerdesc'),
+            default         => '',
+        };
     }
 
     /**

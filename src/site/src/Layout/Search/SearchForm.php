@@ -241,13 +241,11 @@ class SearchForm extends KunenaLayout
      */
     public function displayInput(string $name, string $attributes = '')
     {
-        switch ($name) {
-            case 'searchatdate':
-                // The date field of the browser: it shows its calendar and sends yyyy-mm-dd.
-                return '<input type="date" class="form-control" name="searchatdate" value="'
-                    . htmlspecialchars(KunenaDate::toPicker((string) $this->state->get('query.searchatdate'), 'yyyy-mm-dd'), ENT_QUOTES, 'UTF-8') . '">' . $attributes;
-        }
-
-        return '';
+        return match ($name) {
+            // The date field of the browser: it shows its calendar and sends yyyy-mm-dd.
+            'searchatdate' => '<input type="date" class="form-control" name="searchatdate" value="'
+                . htmlspecialchars(KunenaDate::toPicker((string) $this->state->get('query.searchatdate'), 'yyyy-mm-dd'), ENT_QUOTES, 'UTF-8') . '">' . $attributes,
+            default => '',
+        };
     }
 }

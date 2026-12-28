@@ -849,16 +849,12 @@ class KunenaMessage extends KunenaDatabaseObject
      */
     public function displayField(string $field, $html = true, $context = '')
     {
-        switch ($field) {
-            case 'id':
-                return \intval($this->id);
-            case 'subject':
-                return KunenaParser::parseText($this->subject);
-            case 'message':
-                return $html ? KunenaParser::parseBBCode($this->message, $this, 0, $context) : KunenaParser::stripBBCode($this->message, 0, $html);
-        }
-
-        return '';
+        return match ($field) {
+            'id'      => \intval($this->id),
+            'subject' => KunenaParser::parseText($this->subject),
+            'message' => $html ? KunenaParser::parseBBCode($this->message, $this, 0, $context) : KunenaParser::stripBBCode($this->message, 0, $html),
+            default   => '',
+        };
     }
 
     /**

@@ -61,4 +61,25 @@ class SearchModelStateTest extends UnitTestCase
     {
         $this->assertMatchesRegularExpression('/setState\(\'list\.start\', \$start - \$start % max\(1, \(int\) \$value\)\)/', $this->source());
     }
+
+    /**
+     * "I <3 this", "List<String>": the filter for a text took the "<" away, with what stood behind it. The layouts escape the words.
+     */
+    public function testTheWordsAreSearchedAsTheyWereTyped(): void
+    {
+        $this->assertStringContainsString("getInput()->get('query', '', 'raw')", $this->source());
+
+        foreach (['agora', 'aurelia'] as $template) {
+            foreach (['form', 'results'] as $layout) {
+                $code = Files::read("src/site/template/$template/layouts/search/$layout/default.php");
+                preg_match_all('/<\\?php echo [^?]*state->get\\(\'searchwords\'\\)[^?]*\\?>/', $code, $shown);
+
+                $this->assertNotEmpty($shown[0], "$template $layout");
+
+                foreach ($shown[0] as $echo) {
+                    $this->assertStringContainsString("\$this->escape(\$this->state->get('searchwords'))", $echo);
+                }
+            }
+        }
+    }
 }

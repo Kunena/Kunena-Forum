@@ -113,4 +113,16 @@ class KunenaRouteKeepSearchTest extends UnitTestCase
 
         $this->assertSame(['query' => 'forum', 'catids' => '3 4'], KunenaRoute::keepQuery([]));
     }
+
+    /**
+     * A search for code: the "<" was taken away with the text behind it.
+     */
+    public function testTheWordsAreKeptAsTheyWereTyped(): void
+    {
+        $application = $this->createStub(CMSApplication::class);
+        $application->method('getInput')->willReturn(new Input(['query' => 'if (a <b) List<String>']));
+        Factory::$application = $application;
+
+        $this->assertSame(['query' => 'if (a %3Cb) List%3CString%3E'], KunenaRoute::keepQuery([]));
+    }
 }

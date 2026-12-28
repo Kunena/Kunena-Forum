@@ -668,7 +668,9 @@ class SearchModel extends KunenaModel
     protected function populateState($ordering = null, $direction = null): void
     {
         // Get search word list
-        $value = StringHelper::trim($this->app->getInput()->get('query', '', 'string'));
+        // The words as they were typed (the layouts escape them), without control characters: the filter for a text took "<" away with what
+        // stood behind it, so a search for "I <3 this" or "List<String>" looked for something else, and "<div>" for nothing.
+        $value = StringHelper::trim((string) preg_replace('/[\x00-\x08\x0B-\x1F\x7F]/u', ' ', (string) $this->app->getInput()->get('query', '', 'raw')));
 
         if ($value == Text::_('COM_KUNENA_GEN_SEARCH_BOX')) {
             $value = '';

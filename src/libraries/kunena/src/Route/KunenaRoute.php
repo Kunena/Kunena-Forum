@@ -1005,7 +1005,14 @@ abstract class KunenaRoute
             'beforeafter', 'searchatdate', 'show', 'ids', 'fq', 'fauthor', 'fstatus', 'ftag', 'flang'];
 
         // The input has the parameters of the query and those which the router read from the path (a message number, for example).
-        $get = Factory::getApplication()->getInput()->getArray();
+        $input = Factory::getApplication()->getInput();
+        $get   = $input->getArray();
+        // The words of a search as they were typed, as SearchModel reads them: getArray() takes "<" away, with what stands behind it.
+        $query = $input->get('query', '', 'raw');
+
+        if (\is_string($query) && $query !== '') {
+            $get['query'] = $query;
+        }
 
         foreach ($names as $name) {
             // The categories as a list (catids[]=3&catids[]=4, as the form sends them): their ids separated by spaces, which the search reads
@@ -1017,7 +1024,7 @@ abstract class KunenaRoute
             if (!isset($params[$name]) && isset($get[$name]) && \is_scalar($get[$name]) && $get[$name] !== '') {
                 // The signs of an address stay encoded: the router writes the query decoded, and a search of "R&D" was redirected to
                 // the one of "R".
-                $params[$name] = \is_string($get[$name]) ? strtr($get[$name], ['%' => '%25', '&' => '%26', '#' => '%23', '+' => '%2B']) : $get[$name];
+                $params[$name] = \is_string($get[$name]) ? strtr($get[$name], ['%' => '%25', '&' => '%26', '#' => '%23', '+' => '%2B', '<' => '%3C', '>' => '%3E']) : $get[$name];
             }
         }
 

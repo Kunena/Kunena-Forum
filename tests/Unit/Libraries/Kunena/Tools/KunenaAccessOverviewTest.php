@@ -38,7 +38,7 @@ class KunenaAccessOverviewTest extends UnitTestCase
             [6 => true, 8 => false],
             A::readers(['accesstype' => 'joomla.group', 'pubAccess' => 6, 'pubRecurse' => 1, 'adminAccess' => 8, 'adminRecurse' => 0], self::LEVELS)
         );
-        $this->assertSame([6 => true], A::readers(['accesstype' => 'joomla.group', 'pubAccess' => 6, 'pubRecurse' => 0, 'adminAccess' => 6, 'adminRecurse' => 1], self::LEVELS));
+        $this->assertSame([6 => false], A::readers(['accesstype' => 'joomla.group', 'pubAccess' => 6, 'pubRecurse' => 0, 'adminAccess' => 6, 'adminRecurse' => 1], self::LEVELS));
         $this->assertSame([], A::readers(['accesstype' => 'communitybuilder', 'access' => 1], self::LEVELS));
     }
 

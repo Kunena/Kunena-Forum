@@ -59,8 +59,10 @@ class KunenaAccessOverview
             foreach ([['pubAccess', 'pubRecurse'], ['adminAccess', 'adminRecurse']] as [$field, $recurse]) {
                 $group = (int) ($category[$field] ?? 0);
 
-                if ($group > 0) {
-                    $groups[$group] = ($groups[$group] ?? false) || !empty($category[$recurse]);
+                // The same group twice counts once, with the setting of the first one (KunenaAccessJoomla): the overview said that the child
+                // groups can read a category which refuses them.
+                if ($group > 0 && !isset($groups[$group])) {
+                    $groups[$group] = !empty($category[$recurse]);
                 }
             }
 

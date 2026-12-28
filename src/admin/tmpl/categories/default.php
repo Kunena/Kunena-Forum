@@ -80,7 +80,7 @@ if ($saveOrder) {
                                 <?php echo HTMLHelper::_('searchtools.sort', 'COM_KUNENA_CATEGORY_ANONYMOUS', 'p.anonymous', $listDirn, $listOrder); ?>
                             </th>
                             <th scope="col" class="w-1 d-none d-md-table-cell">
-                                <?php echo HTMLHelper::_('searchtools.sort', 'JGRID_HEADING_ID', 'id', $listDirn, $listOrder); ?>
+                                <?php echo HTMLHelper::_('searchtools.sort', 'JGRID_HEADING_ID', 'p.id', $listDirn, $listOrder); ?>
                             </th>
                         </tr>
                     </thead>

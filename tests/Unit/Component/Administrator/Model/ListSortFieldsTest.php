@@ -45,4 +45,31 @@ class ListSortFieldsTest extends UnitTestCase
 
         $this->assertSame([], array_values(array_diff(array_filter($choices), $fields[1])));
     }
+
+    /**
+     * And the other way: every heading which sorts a list is a choice of "Sort by". A page further, a search or another limit sends that choice: a
+     * heading without one left it empty, and the list was back in its normal order (page 2 of another list).
+     */
+    #[TestWith(['attachments', 'attachments'])]
+    #[TestWith(['categories', 'categories'])]
+    #[TestWith(['logs', 'logs'])]
+    #[TestWith(['ranks', 'ranks'])]
+    #[TestWith(['smilies', 'smilies'])]
+    #[TestWith(['users', 'users'])]
+    public function testEveryHeadingIsAChoice(string $form, string $layout): void
+    {
+        $choices = [];
+
+        foreach (simplexml_load_string(Files::read("src/admin/forms/filter_$form.xml"))->xpath('//field[@name="fullordering"]/option') as $option) {
+            $choices[] = (string) $option['value'];
+        }
+
+        preg_match_all("/'searchtools\\.sort',\\s*'[^']*',\\s*'([^']+)'/", Files::read("src/admin/tmpl/$layout/default.php"), $headings);
+        $this->assertNotEmpty($headings[1]);
+
+        foreach (array_unique($headings[1]) as $column) {
+            $this->assertContains("$column ASC", $choices);
+            $this->assertContains("$column DESC", $choices);
+        }
+    }
 }

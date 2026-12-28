@@ -272,7 +272,8 @@ class TopicsController extends KunenaController
         $topics  = KunenaTopicHelper::getTopics($ids);
         // The topics on which the action was done, for the moderation log: it had an entry for every topic of the request once one of
         // them was done (also the refused ones and, for the approval, the ones which did not wait for it), as move() had.
-        $done = [];
+        $done    = [];
+        $refused = false;
 
         if (!$topics) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_NO_TOPICS_SELECTED'), 'notice');
@@ -295,6 +296,7 @@ class TopicsController extends KunenaController
 
                     $message = Text::_('COM_KUNENA_POST_SUCCESS_UNDELETE');
                 } catch (Exception $e) {
+                    $refused = true;
                     $this->app->enqueueMessage($e->getMessage(), 'error');
                 }
             }
@@ -315,6 +317,9 @@ class TopicsController extends KunenaController
             }
 
             $this->app->enqueueMessage($message, 'success');
+        } elseif ($topics && !$refused) {
+            // Another moderator was first: the page came back without a word.
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_MODERATION_NOTHING_CHANGED'), 'notice');
         }
 
         $this->setRedirectBack();
@@ -342,7 +347,8 @@ class TopicsController extends KunenaController
         $topics  = KunenaTopicHelper::getTopics($ids);
         // The topics on which the action was done, for the moderation log: it had an entry for every topic of the request once one of
         // them was done (also the refused ones and, for the approval, the ones which did not wait for it), as move() had.
-        $done = [];
+        $done    = [];
+        $refused = false;
 
         if (!$topics) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_NO_TOPICS_SELECTED'), 'error');
@@ -378,6 +384,7 @@ class TopicsController extends KunenaController
                     KunenaMessageHelper::get($topic->first_post_id, true)->sendApprovalMentionNotifications($publishedBefore);
                     $topic->notifyApprovedReplies();
                 } catch (Exception $e) {
+                    $refused = true;
                     $this->app->enqueueMessage($e->getMessage(), 'error');
                 }
             }
@@ -398,6 +405,9 @@ class TopicsController extends KunenaController
             }
 
             $this->app->enqueueMessage($message, 'success');
+        } elseif ($topics && !$refused) {
+            // Another moderator was first: the page came back without a word.
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_MODERATION_NOTHING_CHANGED'), 'notice');
         }
 
         $this->setRedirectBack();
@@ -671,7 +681,7 @@ class TopicsController extends KunenaController
 
             $this->app->enqueueMessage(Text::_('COM_KUNENA_USER_UNFAVORITE_YES'), 'success');
         } else {
-            $this->app->enqueueMessage(Text::_('COM_KUNENA_POST_NO_UNFAVORITED_TOPIC'), 'success');
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_POST_NO_UNFAVORITED_TOPIC'), 'notice');
         }
 
         $this->setRedirectBack();

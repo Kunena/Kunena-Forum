@@ -22,7 +22,7 @@ $title    = $this->title;
 $url      = $this->url;
 $size     = $this->size;
 $alt      = $this->alt;
-$canLink = isset($this->canLink) ? $this->canLink : true;
+$canLink = $this->canLink ?? true;
 
 echo $this->subLayout('Widget/Lightbox');
 

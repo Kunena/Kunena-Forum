@@ -240,7 +240,7 @@ trait BBCodeFilesTrait
         }
 
         $layout->set('filename', $filename);
-        $layout->set('size', isset($params['size']) ? $params['size'] : 0);
+        $layout->set('size', $params['size'] ?? 0);
 
         if (!is_file($filepath)) {
             // File does not exist (or URL was pointing somewhere else).
@@ -318,8 +318,8 @@ trait BBCodeFilesTrait
             ->set('title', Text::_('COM_KUNENA_FILEATTACH'))
             ->set('url', null)
             ->set('filename', null)
-            ->set('size', isset($params['size']) ? $params['size'] : 0)
-            ->set('float', isset($params['float']) ? $params['float'] : 0)
+            ->set('size', $params['size'] ?? 0)
+            ->set('float', $params['float'] ?? 0)
             ->set('alt', $altText ?? 0)
             ->set('canLink', $bbcode->autoLink_disable == 0);
 

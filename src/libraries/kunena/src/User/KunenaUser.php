@@ -1665,7 +1665,7 @@ class KunenaUser
         if ($code === 'class') {
             $userClasses = KunenaFactory::getTemplate()->getUserClasses();
 
-            return isset($userClasses[$type]) ? $userClasses[$type] : $userClasses[0] . $type;
+            return $userClasses[$type] ?? $userClasses[0] . $type;
         }
 
         return $code ? $type : $types[$type];

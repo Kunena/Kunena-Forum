@@ -1637,7 +1637,7 @@ HTML;
      */
     public function getStyleVariable(string $name, $default = ''): string
     {
-        return isset($this->style_variables[$name]) ? $this->style_variables[$name] : $default;
+        return $this->style_variables[$name] ?? $default;
     }
 
     /**

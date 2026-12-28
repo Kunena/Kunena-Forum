@@ -71,8 +71,8 @@ abstract class KunenaControllerBase implements Serializable
     public function __construct(?Input $input = null, $app = null, $options = null)
     {
         // Setup dependencies.
-        $this->app   = isset($app) ? $app : $this->loadApplication();
-        $this->input = isset($input) ? $input : $this->loadInput();
+        $this->app   = $app ?? $this->loadApplication();
+        $this->input = $input ?? $this->loadInput();
 
         if ($options) {
             $this->setOptions($options);

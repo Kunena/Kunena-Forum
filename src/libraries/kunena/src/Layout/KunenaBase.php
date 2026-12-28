@@ -145,7 +145,7 @@ class KunenaBase extends KunenaLayoutBase
     {
         // Setup dependencies.
         $this->_name        = $name;
-        $this->includePaths = isset($paths) ? $paths : $this->loadPaths();
+        $this->includePaths = $paths ?? $this->loadPaths();
         // The paths of the files and the errors of the layouts: for the staff only (KunenaForum::isDebugViewer()).
         $this->debug        = KunenaForum::showsDebug();
     }

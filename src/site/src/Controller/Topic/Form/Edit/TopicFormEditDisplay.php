@@ -234,7 +234,7 @@ class TopicFormEditDisplay extends KunenaControllerDisplay
         $this->privateMessage->body = $saved ? $saved['private'] : $this->privateMessage->body;
 
         // The post exists: "anonymous by default" is for a new post, the edit of a post of a member does not tick the box.
-        $this->postAnonymous        = isset($saved['anonymous']) ? $saved['anonymous'] : false;
+        $this->postAnonymous        = $saved['anonymous'] ?? false;
         $this->subscriptionsChecked = false;
         $this->canSubscribe         = false;
         $usertopic                  = $this->topic->getUserTopic();
@@ -259,7 +259,7 @@ class TopicFormEditDisplay extends KunenaControllerDisplay
             $this->canSubscribe = false;
         }
 
-        $this->modified_reason = isset($saved['modified_reason']) ? $saved['modified_reason'] : '';
+        $this->modified_reason = $saved['modified_reason'] ?? '';
 
         // The poll and the uploads of the fields, for the dialog of the editor and the list of files (they were lost with a refused post).
         $this->savedFields = $saved ?: [];

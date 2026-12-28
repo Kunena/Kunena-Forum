@@ -253,8 +253,8 @@ abstract class KunenaMessageHelper
         $reverse     = isset($params['reverse']) ? (int) $params['reverse'] : 0;
         $orderby     = isset($params['orderby']) ? (string) $params['orderby'] : $db->quoteName('m.time') . ' DESC';
         $starttime   = isset($params['starttime']) ? (int) $params['starttime'] : 0;
-        $mode        = isset($params['mode']) ? $params['mode'] : 'recent';
-        $user        = isset($params['user']) ? $params['user'] : false;
+        $mode        = $params['mode'] ?? 'recent';
+        $user        = $params['user'] ?? false;
         $where       = isset($params['where']) ? (string) $params['where'] : '';
         $childforums = isset($params['childforums']) ? (bool) $params['childforums'] : false;
 

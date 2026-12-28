@@ -1166,9 +1166,9 @@ class KunenaAttachment extends KunenaDatabaseObject
         // Hash, size and MIME are set during saving, so let's deal with all other variables.
         // The id of the user (a KunenaUser is no text: the folder below would fail on it).
         $this->userid    = \is_null($this->userid) ? (int) KunenaUserHelper::getMyself()->userid : (int) $this->userid;
-        $this->folder    = \is_null($this->folder) ? "media/kunena/attachments/{$this->userid}" : $this->folder;
+        $this->folder    = $this->folder ?? "media/kunena/attachments/{$this->userid}";
         $this->protected = KunenaConfig::getInstance()->attachmentProtection ? 1 : 0;
-        $this->status    = \is_null($this->status) ? 0 : $this->status;
+        $this->status    = $this->status ?? 0;
 
         if (!$this->filename_real) {
             $this->filename_real = $this->filename;

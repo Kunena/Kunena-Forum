@@ -98,7 +98,7 @@ class HtmlView extends BaseHtmlView
         // 0: a change of the settings (KunenaSettingsHistory), which was "???" in the list.
         static $types = [0 => 'ADM', 1 => 'MOD', 2 => 'ACT', 3 => 'ERR', 4 => 'REP'];
 
-        return isset($types[$id]) ? $types[$id] : '???';
+        return $types[$id] ?? '???';
     }
 
     /**

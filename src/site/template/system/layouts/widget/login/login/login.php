@@ -21,7 +21,7 @@ use Kunena\Forum\Libraries\Icons\KunenaIcons;
 use Kunena\Forum\Libraries\Login\KunenaLogin;
 
 $login       = KunenaLogin::getInstance();
-$showHeading = isset($this->showHeading) ? $this->showHeading : true;
+$showHeading = $this->showHeading ?? true;
 ?>
 <div class="kloginform center">
     <?php if ($showHeading) :

@@ -24,7 +24,7 @@ $topic                = $message->getTopic();
 $category             = $topic->getCategory();
 $author               = $message->getAuthor();
 $isReply              = $message->id != $topic->first_post_id;
-$me                   = isset($this->me) ? $this->me : KunenaUserHelper::getMyself();
+$me                   = $this->me ?? KunenaUserHelper::getMyself();
 $subjectlengthmessage = $this->ktemplate->params->get('SubjectLengthMessage', 20);
 // The words of the search, marked in the text of the message.
 $searchwords          = (array) ($this->searchwords ?? []);

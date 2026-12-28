@@ -571,7 +571,7 @@ class Router extends RouterView
 
         // Get current menu item and get query variables from it
         $active = Factory::getApplication()->getMenu()->getActive();
-        $vars   = isset($active->query) ? $active->query : ['view' => 'home'];
+        $vars   = $active->query ?? ['view' => 'home'];
 
         if (empty($vars['view']) || $vars['view'] == 'home' || $vars['view'] == 'entrypage') {
             $vars['view'] = '';

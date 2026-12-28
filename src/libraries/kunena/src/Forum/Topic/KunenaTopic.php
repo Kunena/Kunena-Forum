@@ -1208,7 +1208,7 @@ class KunenaTopic extends KunenaDatabaseObject
         if ($days === '' || $days === null) {
             // The option is not in the stored configuration until it has been saved once.
             $config = KunenaConfig::getInstance();
-            $days   = isset($config->inactiveLockDays) ? $config->inactiveLockDays : 0;
+            $days   = $config->inactiveLockDays ?? 0;
         }
 
         return max(0, (int) $days);
@@ -1742,7 +1742,7 @@ class KunenaTopic extends KunenaDatabaseObject
     public function load($id = null): bool
     {
         $exists        = parent::load($id);
-        $this->_hold   = $this->hold === null ? 1 : $this->hold;
+        $this->_hold   = $this->hold ?? 1;
         $this->_posts  = $this->posts;
         $this->_loaded = $this->moderated();
 

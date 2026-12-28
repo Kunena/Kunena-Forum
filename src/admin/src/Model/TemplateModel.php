@@ -205,7 +205,7 @@ class TemplateModel extends AdminModel
         $app      = Factory::getApplication();
         $input    = $app->getInput();
         $oldState = $app->getUserState($key);
-        $curState = ($oldState !== null) ? $oldState : $default;
+        $curState = $oldState ?? $default;
         $newState = $input->get($request, null, $type);
 
         // Another filter starts at the first page. One which is not in the request did not change: the next page never opened.

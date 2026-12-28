@@ -19,7 +19,7 @@ use Kunena\Forum\Libraries\Exception\KunenaExceptionAuthorise;
 
 $attachment = $this->attachment;
 
-$user = isset($this->user) ? $this->user : null;
+$user = $this->user ?? null;
 
 // Get authorisation message.
 $exception = $attachment->tryAuthorise('read', $user, false);

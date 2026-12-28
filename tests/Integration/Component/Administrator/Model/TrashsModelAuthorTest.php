@@ -71,6 +71,26 @@ class TrashsModelAuthorTest extends IntegrationTestCase implements DBTestInterfa
         $this->assertSame([], $this->authors($layout, 'nobody'));
     }
 
+    /**
+     * The link of a moved topic goes into the trash with its topic, and when the topic is moved back: the trash had the topic twice, or a topic which is public.
+     */
+    public function testTheLinkOfAMovedTopicIsNotATopicOfTheTrash(): void
+    {
+        if (!\defined('JVERSION')) {
+            $this->markTestSkipped('The framework of Joomla is not loaded: set KUNENA_TEST_JOOMLA to a Joomla installation.');
+        }
+
+        // 1 is deleted with its link 2; 3 is public, 4 its link which was replaced when it was moved back, 5 a link which was deleted on its own.
+        foreach ([1 => [3, 0], 2 => [3, 1], 3 => [0, 0], 4 => [2, 3], 5 => [3, 3]] as $id => [$hold, $moved]) {
+            $this->insertRow('#__kunena_topics', ['id' => $id, 'category_id' => 2, 'subject' => "Topic $id", 'hold' => $hold, 'moved_id' => $moved, 'first_post_id' => $id, 'first_post_userid' => 0]);
+            $this->insertRow('#__kunena_messages', ['id' => $id, 'parent' => 0, 'thread' => $id, 'catid' => 2, 'userid' => 0, 'name' => "Name $id", 'subject' => "Topic $id", 'time' => $id, 'hold' => $hold]);
+        }
+
+        $names = $this->authors('topics', '');
+        sort($names);
+        $this->assertSame(['Name 1', 'Name 5'], $names);
+    }
+
     public static function layouts(): array
     {
         return ['the messages' => ['messages'], 'the topics' => ['topics']];

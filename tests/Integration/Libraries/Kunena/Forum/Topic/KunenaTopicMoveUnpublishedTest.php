@@ -470,4 +470,21 @@ class KunenaTopicMoveUnpublishedTest extends IntegrationTestCase implements DBTe
             $this->fetchAll('SELECT user_id, topic_id, category_id' . ($all ? ', message_id, time' : '') . ' FROM #__kunena_user_read ORDER BY user_id, topic_id')
         );
     }
+    /**
+     * A topic which comes back to a category where it left a link: the link stood beside the topic in the list.
+     */
+    public function testTheLinkOfTheFirstMoveIsNotBesideTheTopicWhichCameBack(): void
+    {
+        $this->insertRows('#__kunena_topics', [
+            ['id' => 7, 'category_id' => self::OTHER_CATEGORY, 'subject' => 'Target', 'hold' => 0, 'moved_id' => self::TARGET],
+            ['id' => 8, 'category_id' => 1, 'subject' => 'Target', 'hold' => 0, 'moved_id' => self::TARGET],
+        ]);
+
+        KunenaTopicHelper::get(self::TARGET)->move(KunenaCategoryHelper::get(self::OTHER_CATEGORY));
+
+        $this->assertEquals(
+            [['id' => self::TARGET, 'hold' => 0], ['id' => 7, 'hold' => 2], ['id' => 8, 'hold' => 0]],
+            $this->fetchAll('SELECT id, hold FROM #__kunena_topics WHERE id IN (1, 7, 8) ORDER BY id')
+        );
+    }
 }

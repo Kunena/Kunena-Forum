@@ -2392,6 +2392,15 @@ class KunenaTopic extends KunenaDatabaseObject
         if (!$ids && !empty($categoryTarget)) {
             // Move topic into another category
 
+            // Moved back: the "moved" link which it left there before stood beside the topic. Hidden, not gone: its address still leads here.
+            $this->_db->setQuery(
+                $this->_db->createQuery()
+                    ->update($this->_db->quoteName('#__kunena_topics'))
+                    ->set($this->_db->quoteName('hold') . ' = ' . KunenaForum::DELETED)
+                    ->where($this->_db->quoteName('moved_id') . ' = ' . (int) $target->id)
+                    ->where($this->_db->quoteName('category_id') . ' = ' . (int) $categoryTarget->id)
+            )->execute();
+
             // Update user topic information (topic, category)
             KunenaTopicUserHelper::move($this, $target);
 

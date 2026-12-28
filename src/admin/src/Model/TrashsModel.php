@@ -228,6 +228,11 @@ class TrashsModel extends ListModel
 
             // Only deleted messages
             $query->where($db->quoteName('kt.hold') . ' IN (2,3)');
+
+            // The link of a moved topic only when it was deleted on its own: the one of a deleted topic goes with it, and the one which was replaced
+            // when the topic was moved back (state 2) showed a public topic in the trash.
+            $query->join('LEFT', $db->quoteName('#__kunena_topics', 'target') . ' ON ' . $db->quoteName('target.id') . ' = ' . $db->quoteName('kt.moved_id'))
+                ->where('(' . $db->quoteName('kt.moved_id') . ' = 0 OR (' . $db->quoteName('kt.hold') . ' = 3 AND ' . $db->quoteName('target.hold') . ' < 2))');
         }
 
         // Filter by search.

@@ -152,7 +152,10 @@
 	// The answers of Kunena are a JsonResponse of Joomla: {success, message, data}.
 	const getJson = (url) => fetch(url, { credentials: 'same-origin', headers: { Accept: 'application/json' } }).then((response) => {
 		if (!response.ok) {
-			throw new Error(response.statusText || String(response.status));
+			// The reason is in the answer ("Topic has been locked"); the text of the status is only "Forbidden", or empty.
+			return response.json().catch(() => null).then((answer) => {
+				throw new Error((answer && answer.message) || response.statusText || String(response.status));
+			});
 		}
 
 		return response.json();

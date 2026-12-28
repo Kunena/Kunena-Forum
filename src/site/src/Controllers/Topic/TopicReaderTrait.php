@@ -48,6 +48,7 @@ use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Forum\Libraries\User\KunenaUserIgnore;
 use RuntimeException;
+use Throwable;
 
 /**
  * What a reader does with a topic or a message: thanks, reactions, ratings, votes, bookmarks, subscriptions and reports. A part
@@ -136,7 +137,10 @@ trait TopicReaderTrait
 
         // The rule of the rating of a topic: the topic can be read and is not locked.
         if (!$ratedTopic->isAuthorised('rate')) {
-            throw new RuntimeException(Text::_('Forbidden'), 403);
+            // With the reason ("Topic has been locked"): the message of the stars was "Forbidden". Without one in the read-only mode.
+            $refusal = $ratedTopic->tryAuthorise('rate', null, false);
+
+            throw new RuntimeException($refusal instanceof Throwable ? $refusal->getMessage() : Text::_('Forbidden'), 403);
         }
 
         $catid = $ratedTopic->category_id;

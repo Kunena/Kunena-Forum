@@ -106,3 +106,15 @@ test('the rating of the topic which comes late does not replace the one just giv
 		assert.equal(page.lit(), 5, String(loadFirst));
 	}
 });
+
+test('a refused rating tells the reason of the answer, not only the status', async () => {
+	for (const [answer, message] of [[{ status: 403, error: true, message: 'Topic has been locked.' }, 'Topic has been locked.'], [403, '403']]) {
+		const page = await open((request) => (request.path === '/rate' ? answer : { success: true, data: 2 }));
+
+		await page.stars[4].click();
+		await settle();
+		await settle();
+		assert.equal(page.lit(), 2);
+		assert.ok(page.find('.alert-danger').textContent.includes(message), page.find('.alert-danger').textContent);
+	}
+});

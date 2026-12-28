@@ -33,4 +33,22 @@ describe('Kunena Agora cards: the box "check all"', () => {
     });
     cy.screenshot('agora-cards-check-all', { capture: 'viewport' });
   });
+
+  // The target of the arrow was in the head of the table, which the cards and a phone do not show: nothing happened.
+  it('goes to the top of the list with the arrow in its foot', () => {
+    cy.visit('/index.php?option=com_kunena&view=category&catid=3');
+    cy.scrollTo('bottom', { ensureScrollable: false });
+    cy.get('a[href^="#forumtop"]').should('have.length', 1).then(($arrow) => {
+      const target = $arrow.attr('href').slice(1);
+
+      cy.get(`[id="${target}"]`).should('have.length', 1).then(($target) => {
+        expect($target[0].getClientRects().length, 'the target has a place on the page').to.be.greaterThan(0);
+      });
+    });
+    cy.get('a[href^="#forumtop"]').click();
+    cy.location('hash').should('match', /^#forumtop/);
+    cy.get('[id^="forumtop"]').then(($target) => {
+      expect($target[0].getBoundingClientRect().top, 'the top of the list is in the window').to.be.within(-5, Cypress.config('viewportHeight'));
+    });
+  });
 });

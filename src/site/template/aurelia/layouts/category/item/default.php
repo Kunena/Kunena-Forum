@@ -68,11 +68,12 @@ $this->addStyleSheet('rating.css');
             </ul>
         </div>
         <?php if ($this->topics) : ?>
+            <?php // The target of the arrow in the foot: not in the head of the table, which a phone and the cards hide (nothing happened then). ?>
+            <a id="forumtop"></a>
             <table class="table<?php echo KunenaTemplate::getInstance()->borderless(); ?>">
                 <thead>
                     <tr>
                         <th scope="col" class="center d-none d-md-table-cell">
-                            <a id="forumtop"> </a>
                             <a href="#forumbottom" rel="nofollow" aria-label="<?php echo Text::_('COM_KUNENA_GEN_GOTOBOTTOM'); ?>">
                                 <?php echo KunenaIcons::arrowdown(); ?>
                             </a>

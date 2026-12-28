@@ -51,7 +51,7 @@ class ListColumnsTest extends UnitTestCase
     {
         $source = Files::read('src/site/template/aurelia/layouts/user/list/default.php');
 
-        $this->assertMatchesRegularExpression('/<th scope="col" class="[^"]*d-none d-md-table-cell">\s*<a id="forumtop">/', $source);
+        $this->assertMatchesRegularExpression('/<th scope="col" class="[^"]*d-none d-md-table-cell">\s*<a href="#forumbottom"/', $source);
         $this->assertMatchesRegularExpression('/<td class="[^"]*d-none d-md-table-cell">\s*<\?php echo \+\+\$i;/', $source);
     }
 
@@ -68,6 +68,17 @@ class ListColumnsTest extends UnitTestCase
                 $source,
                 $layout
             );
+        }
+    }
+
+    /**
+     * The arrow "Go to top" in the foot of a list: its target was in the head of the table, which a phone and the cards of Agora do not show, so
+     * nothing happened.
+     */
+    public function testTheTargetOfTheArrowToTheTopIsNotInTheTable(): void
+    {
+        foreach (['agora/layouts/topic/list', 'aurelia/layouts/topic/list', 'aurelia/layouts/category/item', 'aurelia/layouts/message/list', 'aurelia/layouts/user/list'] as $layout) {
+            $this->assertMatchesRegularExpression('~<a id="(?:forumtop|<\?php echo \$ids\[\'top\'\]; \?>)"></a>\s*<table ~', Files::read("src/site/template/$layout/default.php"), $layout);
         }
     }
 }

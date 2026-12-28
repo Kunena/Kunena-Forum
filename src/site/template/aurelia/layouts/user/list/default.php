@@ -53,12 +53,13 @@ KunenaFactory::getTemplate()->addScriptOptions('com_kunena.usersearch_url', Kune
     <input type="hidden" name="search" value="<?php echo $this->escape((string) $this->state->get('list.search')); ?>"/>
     <?php echo HTMLHelper::_('form.token'); ?>
 
+    <?php // The target of the arrow in the foot: not in the head of the table, which a phone and the cards hide (nothing happened then). ?>
+    <a id="forumtop"></a>
     <table class="table table-bordered table-striped">
         <caption class="visually-hidden"><?php echo Text::_('COM_KUNENA_MEMBERS'); ?></caption>
         <thead>
         <tr>
             <th scope="col" class="col-md-1 center d-none d-md-table-cell">
-                <a id="forumtop"> </a>
                 <a href="#forumbottom" rel="nofollow" aria-label="<?php echo Text::_('COM_KUNENA_GEN_GOTOBOTTOM'); ?>">
                     <?php echo KunenaIcons::arrowdown(); ?>
                 </a>

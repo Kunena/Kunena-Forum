@@ -172,6 +172,8 @@ class UserListingDisplay extends KunenaControllerDisplay
      */
     protected function prepareDocument()
     {
+        $this->setRobots();
+
         $page      = $this->pagination->pagesCurrent;
         $pagesText = ($page > 1 ? " - " . Text::_('COM_KUNENA_PAGES') . " {$page}" : '');
 

@@ -12,8 +12,14 @@
 
 namespace Kunena\Tests\Unit\Codebase;
 
+use Joomla\CMS\Application\CMSApplication;
+use Joomla\CMS\Document\HtmlDocument;
+use Joomla\CMS\Menu\AbstractMenu;
+use Joomla\CMS\Menu\MenuItem;
+use Joomla\Registry\Registry;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
+use PHPUnit\Framework\Attributes\TestWith;
 
 /**
  * The option "Robots" of the site is in the global configuration, which the application gives. The component com_config has no such
@@ -50,5 +56,34 @@ class SiteRobotsTest extends UnitTestCase
         }
 
         $this->assertSame([], $wrong);
+    }
+
+    /**
+     * The list of the members, the announcements and the credits had no robots at all: with "noindex" on the site or on their menu item
+     * the search engines kept them.
+     */
+    #[TestWith(['User/Listing/UserListingDisplay', 'Kunena\\Forum\\Site\\Controller\\User\\Listing\\UserListingDisplay'])]
+    #[TestWith(['Announcement/Item/AnnouncementItemDisplay', 'Kunena\\Forum\\Site\\Controller\\Announcement\\Item\\AnnouncementItemDisplay'])]
+    #[TestWith(['Announcement/Listing/AnnouncementListingDisplay', 'Kunena\\Forum\\Site\\Controller\\Announcement\\Listing\\AnnouncementListingDisplay'])]
+    #[TestWith(['Credits/Display/CreditsDisplay', 'Kunena\\Forum\\Site\\Controller\\Credits\\Display\\CreditsDisplay'])]
+    public function testThePagesWithoutRobotsOfTheirOwnHaveThoseOfTheSiteOrOfTheMenuItem(string $file, string $class): void
+    {
+        $this->requireJoomla();
+        $this->assertMatchesRegularExpression('/function prepareDocument\(\)\s*\{\s*\$this->setRobots\(\);/', Files::read('src/site/src/Controller/' . $file . '.php'));
+
+        foreach ([['', '', 'index, follow'], ['noindex, nofollow', '', 'noindex, nofollow'], ['', 'noindex, follow', 'noindex, follow'], ['noindex, nofollow', 'index, follow', 'index, follow']] as [$site, $menu, $expected]) {
+            $item = $this->createStub(MenuItem::class);
+            $item->method('getParams')->willReturn(new Registry(['robots' => $menu]));
+            $items = $this->createStub(AbstractMenu::class);
+            $items->method('getActive')->willReturn($item);
+            $app = $this->createStub(CMSApplication::class);
+            $app->method('getMenu')->willReturn($items);
+            $app->method('get')->willReturn($site);
+            $document = new HtmlDocument();
+            $page     = self::bare($class, ['app' => $app, 'document' => $document]);
+            (new \ReflectionMethod($class, 'setRobots'))->invoke($page);
+
+            $this->assertSame($expected, $document->getMetaData('robots'));
+        }
     }
 }

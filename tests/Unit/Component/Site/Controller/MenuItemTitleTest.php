@@ -59,6 +59,10 @@ class MenuItemTitleTest extends UnitTestCase
             {
             }
 
+            protected function setRobots(): void
+            {
+            }
+
             public function prepareTitle(): string
             {
                 $this->prepareDocument();

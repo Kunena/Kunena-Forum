@@ -144,6 +144,8 @@ class CreditsDisplay extends KunenaControllerDisplay
      */
     protected function prepareDocument()
     {
+        $this->setRobots();
+
         $menu_item = $this->app->getMenu()->getActive();
 
         if ($menu_item) {

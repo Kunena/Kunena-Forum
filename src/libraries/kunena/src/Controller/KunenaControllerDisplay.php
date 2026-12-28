@@ -369,6 +369,22 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
     }
 
     /**
+     * The robots of the page: the ones of the menu item, else the ones of the site ("noindex" of a site which is closed for the search
+     * engines). Joomla only gives the value: the component writes the tag.
+     *
+     * @return  void
+     *
+     * @since   Kunena 8.0
+     */
+    protected function setRobots(): void
+    {
+        $item   = $this->app->getMenu()->getActive();
+        $robots = $item ? (string) $item->getParams()->get('robots', '') : '';
+
+        $this->setMetaData('robots', $robots ?: ((string) $this->app->get('robots') ?: 'index, follow'));
+    }
+
+    /**
      * Set the canonical link of the page: the canonical links added before are removed, so that only one is left.
      *
      * @param   HtmlDocument  $doc  The document.

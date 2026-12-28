@@ -40,7 +40,7 @@ $topicPages      = $topic->getPagination(null, KunenaConfig::getInstance()->mess
     if ($topic->unread) :
         ?>
         <th scope="row" class="d-none d-md-table-cell topic-item-unread">
-            <?php echo $this->getTopicLink($topic, 'unread', $topic->getIcon($topic->getCategory()->iconset), $topic->subject, null, $category, true, true); ?>
+            <?php echo $this->getTopicLink($topic, $this->message, $topic->getIcon($topic->getCategory()->iconset), $topic->subject, null, $category, true, false); ?>
         </th>
     <?php else :
         ?>
@@ -55,17 +55,18 @@ $topicPages      = $topic->getPagination(null, KunenaConfig::getInstance()->mess
                 echo $this->subLayout('Widget/Label')->set('topic', $topic)->setLayout('default');
             }
 
+            // The link opens the post of the row, also with unread posts in its topic: a bookmark opened another post.
             if ($topic->unread) {
                 echo $this->getTopicLink(
                     $topic,
-                    'unread',
+                    $this->message,
                     $this->escape($topic->subject) .
                         '<sup class="knewchar" dir="ltr">(' . (int) $topic->unread . ' ' . Text::_('COM_KUNENA_A_GEN_NEWCHAR') . ')</sup>',
                     null,
                     KunenaTemplate::getInstance()->tooltips() . ' topictitle',
                     $category,
                     true,
-                    true
+                    false
                 );
             } else {
                 echo $this->getTopicLink($topic, $this->message, null, null, KunenaTemplate::getInstance()->tooltips() . ' topictitle', $category, true, false);

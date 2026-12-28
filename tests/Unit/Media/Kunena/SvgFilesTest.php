@@ -128,4 +128,20 @@ class SvgFilesTest extends UnitTestCase
             $this->assertCount(1, $files, $name . ' is in ' . implode(', ', $files));
         }
     }
+
+    /**
+     * An icon has the colour of the text beside it: these were black in every theme, so nobody saw them on a dark page.
+     */
+    public function testAnIconOfTheProfileHasTheColourOfTheText(): void
+    {
+        foreach (['minus', 'plus', 'birthday-cake', 'male', 'female'] as $name) {
+            $svg = Files::read('src/media/kunena/core/svg/' . $name . '.svg');
+
+            $this->assertMatchesRegularExpression('/<svg[^>]* fill="currentColor"/', $svg, $name);
+            $this->assertStringNotContainsString('#000', $svg, $name);
+        }
+
+        // The buttons of the karma are icons: their title is the only name they have.
+        $this->assertStringContainsString("\$url, \$karmaIcon, \$title)", Files::read('src/site/template/aurelia/layouts/widget/karma/default.php'));
+    }
 }

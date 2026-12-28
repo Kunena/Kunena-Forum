@@ -22,12 +22,14 @@ $karma = '';
 
 if ($this->karmatype == 'karmadown') {
     $url       = 'index.php?option=com_kunena&view=user&task=karmadown&userid=' . $this->userid . '&' . Session::getFormToken() . '=1';
-    $karmaIcon = KunenaIcons::minus(Text::_('COM_KUNENA_KARMA_SMITE'));
+    $title     = Text::_('COM_KUNENA_KARMA_SMITE');
+    $karmaIcon = KunenaIcons::minus($title);
 } else {
     $url       = 'index.php?option=com_kunena&view=user&task=karmaup&userid=' . $this->userid . '&' . Session::getFormToken() . '=1';
-    $karmaIcon = KunenaIcons::plus(Text::_('COM_KUNENA_KARMA_APPLAUD'));
+    $title     = Text::_('COM_KUNENA_KARMA_APPLAUD');
+    $karmaIcon = KunenaIcons::plus($title);
 }
 
-$karma .= ' ' . HTMLHelper::_('kunenaforum.link', $url, $karmaIcon);
+$karma .= ' ' . HTMLHelper::_('kunenaforum.link', $url, $karmaIcon, $title);
 
 echo $karma;

@@ -27,7 +27,7 @@ class KunenaBBCodeJustifyTest extends UnitTestCase
     {
         // As in KunenaBBCodeTableauTest: the parser is in the folder External of the library.
         spl_autoload_register(static function ($class): void {
-            if (strpos($class, 'Nbbc\\') === 0) {
+            if (str_starts_with($class, 'Nbbc\\')) {
                 $file = Files::path('src/libraries/kunena/External/Nbbc/src/' . substr($class, 5) . '.php');
 
                 if (is_file($file)) {

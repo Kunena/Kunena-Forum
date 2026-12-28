@@ -914,4 +914,24 @@ class KunenaMessageApproveCountTest extends IntegrationTestCase implements DBTes
         }));
         $this->assertSame(['0', '1'], array_map('strval', array_column($this->fetchAll('SELECT notified FROM #__kunena_messages ORDER BY id'), 'notified')), 'The mail of the new topic is still to be sent.');
     }
+    /**
+     * The post of a guest whose name was registered later keeps it when a moderator saves the post: its author was "Anonymous" for good.
+     */
+    public function testThePostOfAGuestKeepsItsNameWhenTheNameIsRegisteredLater(): void
+    {
+        $this->seed(KunenaForum::PUBLISHED, 1, 3, 7, [[10, 0, KunenaForum::PUBLISHED, 1000]]);
+        $this->getDBDriver()->setQuery("UPDATE #__kunena_messages SET userid = 0, name = 'Author' WHERE id = 10")->execute();
+        KunenaMessageHelper::cleanup();
+
+        $message = KunenaMessageHelper::get(10);
+        $message->check();
+        $this->assertSame('Author', $message->name);
+
+        // Another name of a member is refused as before.
+        $this->getDBDriver()->setQuery("UPDATE #__kunena_messages SET name = 'Visitor' WHERE id = 10")->execute();
+        $message->load();
+        $message->name = 'Author';
+        $message->check();
+        $this->assertNotSame('Author', $message->name);
+    }
 }

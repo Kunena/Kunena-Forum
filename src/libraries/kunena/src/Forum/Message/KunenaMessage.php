@@ -539,7 +539,11 @@ class KunenaMessage extends KunenaDatabaseObject
                 $nicktaken = (int) $this->_db->loadResult();
             }
 
-            if (empty($this->name) || $nicktaken) {
+            // The post of a guest keeps its name when somebody (often he himself) registers it later: a moderator who approved, edited, deleted
+            // or restored the post made him "Anonymous" for good. Not the post of a member which is made anonymous now.
+            $kept = $this->_exists && isset($this->_row['name'], $this->_row['userid']) && !(int) $this->_row['userid'] && $this->name === $this->_row['name'];
+
+            if (empty($this->name) || ($nicktaken && !$kept)) {
                 $this->name = Text::_('COM_KUNENA_USERNAME_ANONYMOUS');
             }
         } else {

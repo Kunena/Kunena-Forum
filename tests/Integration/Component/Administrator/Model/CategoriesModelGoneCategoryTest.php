@@ -35,7 +35,7 @@ class CategoriesModelGoneCategoryTest extends ControllerTestCase
     /**
      * The ids of the list, and the filter afterwards.
      */
-    private function listOf(int $category, int $start = 0, int $limit = 0): array
+    private function listOf(int $category, int $start = 0, int $limit = 0, ?string $direction = 'asc'): array
     {
         $this->user(10);
         $this->runTask('publish', 10, [], 'wrong', 'administrator');
@@ -45,7 +45,7 @@ class CategoriesModelGoneCategoryTest extends ControllerTestCase
         (new ReflectionProperty($model, 'me'))->setValue($model, KunenaUserHelper::getMyself());
         (new ReflectionProperty($model, '__state_set'))->setValue($model, true);
         $model->setState('list.ordering', 'ordering');
-        $model->setState('list.direction', 'asc');
+        $model->setState('list.direction', $direction);
         $model->setState('filter.category', (string) $category);
         $model->setState('list.start', $start);
         $model->setState('list.limit', $limit);
@@ -73,5 +73,16 @@ class CategoriesModelGoneCategoryTest extends ControllerTestCase
     public function testTheFilterOfACategoryStays(): void
     {
         $this->assertSame([[self::SECTION, self::OTHER_CATEGORY], '3'], $this->listOf(self::OTHER_CATEGORY));
+    }
+    /**
+     * A request with only the length of the list (list[limit]=20) has no direction: the categories were in the opposite order.
+     */
+    public function testWithoutADirectionTheOrderIsAscending(): void
+    {
+        $this->assertSame([self::SECTION, self::CATEGORY, self::OTHER_CATEGORY, self::CLOSED_CATEGORY], $this->listOf(0, 0, 0, null)[0]);
+    }
+    public function testDescendingTurnsTheListAround(): void
+    {
+        $this->assertSame([self::SECTION, self::CLOSED_CATEGORY, self::OTHER_CATEGORY, self::CATEGORY], $this->listOf(0, 0, 0, 'desc')[0]);
     }
 }

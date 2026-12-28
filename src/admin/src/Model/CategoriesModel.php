@@ -476,9 +476,11 @@ class CategoriesModel extends KunenaModel
     public function getAdminCategories()
     {
         if ($this->internalAdminCategories === false) {
+            // The direction is ascending unless descending was asked for: a request with only the length of the list has no direction, and turned the list
+            // around while its sort said "Ascending".
             $params = [
                 'ordering'         => $this->getState('list.ordering'),
-                'direction'        => strtolower($this->getState('list.direction')) == 'asc' ? 1 : -1,
+                'direction'        => strtolower((string) $this->getState('list.direction')) === 'desc' ? -1 : 1,
                 'search'           => $this->getState('filter.search'),
                 'unpublished'      => 1,
                 'published'        => $this->getState('filter.published', '') === '' ? null : $this->getState('filter.published', ''),

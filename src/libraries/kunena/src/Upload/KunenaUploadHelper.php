@@ -124,7 +124,9 @@ class KunenaUploadHelper
 
         $ext       = pathinfo($name, PATHINFO_EXTENSION);
         $base      = $ext === '' ? $name : substr($name, 0, -\strlen($ext) - 1);
-        $candidate = $name;
+        // The database keeps 50 characters of the picture of a smiley, also with a number behind the name: a longer one was stored and could not be used.
+        $base      = substr($base, 0, 45 - \strlen($ext));
+        $candidate = $base . ($ext === '' ? '' : '.' . $ext);
 
         for ($i = 2; $exists($candidate); $i++) {
             if ($i > 999) {

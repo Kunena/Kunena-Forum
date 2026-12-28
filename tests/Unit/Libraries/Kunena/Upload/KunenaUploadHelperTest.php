@@ -44,4 +44,15 @@ class KunenaUploadHelperTest extends UnitTestCase
     {
         $this->assertNull(T::uniqueName('smile.png', static fn () => true));
     }
+
+    /**
+     * The database keeps 50 characters of the picture of a smiley: one with a longer name was uploaded, and no smiley could use it.
+     */
+    public function testALongNameIsShortened(): void
+    {
+        $long = str_repeat('a', 80) . '.png';
+
+        $this->assertSame(str_repeat('a', 42) . '.png', T::uniqueName($long, static fn () => false));
+        $this->assertSame(str_repeat('a', 42) . '-999.png', T::uniqueName($long, static fn (string $name) => !str_contains($name, '-999')));
+    }
 }

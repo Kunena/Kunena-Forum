@@ -20,6 +20,8 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\User\User;
 use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Tools\KunenaCategoryTransfer;
+use Kunena\Forum\Libraries\Tools\KunenaSettingsHistory;
+use Kunena\Forum\Libraries\Tools\KunenaSettingsSnapshot;
 use Kunena\Tests\Integration\DBTestHelper;
 use Kunena\Tests\Integration\LibraryTestCase;
 
@@ -96,5 +98,20 @@ class KunenaCategoryTransferConfigTest extends LibraryTestCase
         $data = json_decode($rows[0]['data'], true);
         $this->assertSame('import', $data['source']);
         $this->assertSame(['boardTitle'], array_keys($data['changes']));
+    }
+
+    /**
+     * A new forum stores no settings, and its first save stores all: only the one which is not the default is a change.
+     */
+    public function testTheFirstSaveOfASettingIsTheOnlyChange(): void
+    {
+        $defaults = KunenaSettingsSnapshot::defaultsOnSite();
+        $this->assertGreaterThan(50, \count($defaults));
+        $params = $this->getDBDriver()->quote((string) json_encode(['boardTitle' => 'New'] + $defaults));
+        $this->getDBDriver()->setQuery("UPDATE #__extensions SET params = $params")->execute();
+
+        $this->assertSame(1, KunenaSettingsHistory::recordOnSite([]));
+        $data = json_decode($this->fetchAll('SELECT data FROM #__kunena_logs')[0]['data'], true);
+        $this->assertSame(['boardTitle' => [$defaults['boardTitle'], 'New']], $data['changes']);
     }
 }

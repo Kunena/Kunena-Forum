@@ -116,7 +116,9 @@ class KunenaSettingsHistory
      */
     public static function recordOnSite(array $before, string $source = 'config'): int
     {
-        $changes = self::diff($before, self::paramsOnSite());
+        // An option which is not stored has its default: a new forum stores none, and its first save listed all of them as changed.
+        $defaults = KunenaSettingsSnapshot::defaultsOnSite();
+        $changes  = self::diff($before + $defaults, self::paramsOnSite() + $defaults);
 
         if (!$changes) {
             return 0;

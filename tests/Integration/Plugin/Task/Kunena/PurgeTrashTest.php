@@ -235,6 +235,20 @@ class PurgeTrashTest extends IntegrationTestCase implements DBTestInterface
     }
 
     /**
+     * 500 messages without a text (of an import), which Kunena cannot load, were the first ones of every run: nothing else was ever purged.
+     */
+    public function testMessagesWithoutATextDoNotStopThePurge(): void
+    {
+        for ($id = 101; $id <= 600; $id++) {
+            $this->insertRow('#__kunena_messages', ['id' => $id, 'parent' => 1, 'thread' => 1, 'catid' => 2, 'userid' => 42, 'subject' => 'Topic', 'time' => 100, 'hold' => 2, 'deleted_time' => 0]);
+        }
+
+        $this->purge();
+
+        $this->assertEquals([1, 5], array_column($this->fetchAll('SELECT id FROM #__kunena_messages WHERE id < 100 ORDER BY id'), 'id'));
+    }
+
+    /**
      * Set a static property of a class and give back the value it had.
      */
     private function replace(string $class, string $name, mixed $value): mixed

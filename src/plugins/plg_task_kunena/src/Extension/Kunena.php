@@ -353,6 +353,9 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
         $query = $db->createQuery()
             ->select($db->quoteName('id'))
             ->from($db->quoteName('#__kunena_messages'))
+            // Not a message without a text (of an import, a crash): Kunena does not load it, so it is not deleted, and 500 of them, the first ones of every
+            // run, kept the rest of the trash for good. Diagnostics deletes them.
+            ->innerJoin($db->quoteName('#__kunena_messages_text'), $db->quoteName('mesid') . ' = ' . $db->quoteName('id'))
             ->whereIn($db->quoteName('hold'), [KunenaForum::DELETED, KunenaForum::TOPIC_DELETED])
             ->where($db->quoteName('deleted_time') . ' < :date')
             ->order($db->quoteName('deleted_time') . ' ASC, ' . $db->quoteName('id') . ' ASC')

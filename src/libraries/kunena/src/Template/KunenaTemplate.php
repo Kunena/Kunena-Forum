@@ -2312,12 +2312,12 @@ HTML;
     }
 
     /**
-     * @param   string   $name   name
-     * @param   integer  $value  value
+     * @param   string            $name   name
+     * @param   string|int|float  $value  Any value of a style setting of the template: a colour, a size, a number.
      *
      * @since   Kunena 6.0
      */
-    public function setStyleVariable(string $name, int $value): int
+    public function setStyleVariable(string $name, string|int|float $value): string|int|float
     {
         $this->compiled_style_variables = null;
 

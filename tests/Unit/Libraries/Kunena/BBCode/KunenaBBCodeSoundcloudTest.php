@@ -123,12 +123,19 @@ class KunenaBBCodeSoundcloudTest extends UnitTestCase
     {
         $parser = $this->parser(['autoEmbedInstagram' => 1]);
 
-        foreach (['https://help.instagram.com/123', 'https://www.instagram.com/p/a.b'] as $address) {
+        $links = [
+            'https://help.instagram.com/123', 'https://www.instagram.com/p/a.b', 'https://www.instagram.com/stories/kunena/123',
+            'https://www.instagram.com/explore/tags/kunena', 'https://www.instagram.com/share/p/abc', 'https://www.instagram.com/explore/',
+        ];
+
+        foreach ($links as $address) {
             $url = self::link($address);
 
             $this->assertSame($this->parser([])->parseUrl($url), $parser->parseUrl($url), 'As without the embed: ' . $address);
         }
 
         $this->assertStringContainsString('<iframe src="https://www.instagram.com/p/Cx1/embed/"', (string) $parser->parseUrl(self::link('https://www.instagram.com/p/Cx1')));
+        $this->assertStringContainsString('<iframe src="https://www.instagram.com/reel/Cx1/embed/"', (string) $parser->parseUrl(self::link('https://www.instagram.com/some.body/reels/Cx1/')));
+        $this->assertStringContainsString('<iframe src="https://www.instagram.com/kunena/embed/"', (string) $parser->parseUrl(self::link('https://www.instagram.com/kunena/')));
     }
 }

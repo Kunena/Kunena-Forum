@@ -877,8 +877,10 @@ trait BBCodeMediaTrait
 
         // The address must start with an Instagram host: a text that only contains "instagram.com/..." somewhere
         // (for example evil.example/instagram.com/x) must not become the source of the frame.
-        if (preg_match('#^(?:www\.)?(?:instagram\.com|instagr\.am)/[A-Za-z0-9_\-]+(?:/[A-Za-z0-9_\-]+)*/?$#i', $content)) {
-            $url = 'https://' . rtrim($content, '/');
+        // Only what Instagram shows in a frame, a post (also with the name of its author before it) and a profile: a story, a tag and a link of
+        // the button "Share" were an empty frame.
+        if (preg_match('#^((?:www\.)?(?:instagram\.com|instagr\.am))/(?:(?:(?!share/)[\w.\-]+/)?(p|reel|reels|tv)/([\w\-]+)|(?!(?:p|reels?|tv|explore|stories|share|accounts|direct|about|legal)/?$)([\w\-]+))/?$#iD', $content, $parts)) {
+            $url = 'https://' . $parts[1] . '/' . ($parts[3] !== '' ? str_replace('reels', 'reel', strtolower($parts[2])) . '/' . $parts[3] : $parts[4]);
 
             return '<div class="embed-container"><iframe src="' . htmlspecialchars($url, ENT_COMPAT, 'UTF-8') . '/embed/" style="border: 0"></iframe></div>';
         }

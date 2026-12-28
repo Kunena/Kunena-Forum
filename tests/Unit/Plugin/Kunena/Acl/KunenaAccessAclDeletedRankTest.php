@@ -15,6 +15,7 @@ namespace Kunena\Tests\Unit\Plugin\Kunena\Acl;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Language;
 use Kunena\Forum\Plugin\Kunena\Acl\Helper\KunenaAccessAcl;
+use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use PHPUnit\Framework\Attributes\TestWith;
 use ReflectionClass;
@@ -36,6 +37,9 @@ class KunenaAccessAclDeletedRankTest extends UnitTestCase
         if (!\defined('JVERSION')) {
             $this->markTestSkipped('The framework of Joomla is not loaded: set KUNENA_TEST_JOOMLA to a Joomla installation.');
         }
+
+        // The class of this checkout: the Joomla of the tests can be linked to another one.
+        require_once Files::path('src/plugins/plg_kunena_acl/src/Helper/KunenaAccessAcl.php');
 
         $this->language = Factory::$language;
         $language       = $this->createStub(Language::class);

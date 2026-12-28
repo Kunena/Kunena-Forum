@@ -236,8 +236,9 @@ class KunenaCategoryTransfer
     {
         $filtered = [];
 
+        // The e-mail address of the forum stays on its site too, as with the settings snapshot: the other forum sent its e-mails from it.
         foreach ($config as $key => $value) {
-            if (\is_string($key) && !\in_array($key, self::SECRETS, true) && (\is_scalar($value) || $value === null)) {
+            if (\is_string($key) && !\in_array($key, self::SECRETS, true) && !KunenaSettingsSnapshot::isPrivate($key) && (\is_scalar($value) || $value === null)) {
                 $filtered[$key] = $value;
             }
         }

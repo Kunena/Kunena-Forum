@@ -66,7 +66,7 @@ class KunenaCategoryTransferTest extends UnitTestCase
 
     public function testTheConfigurationLeavesWithoutItsSecrets(): void
     {
-        $data = T::export(self::rows(), 0, ['boardTitle' => 'Forum', 'stopForumSpamKey' => 'secret', 'XConsumerSecret' => 'secret', 'list' => [1, 2]]);
+        $data = T::export(self::rows(), 0, ['boardTitle' => 'Forum', 'email' => 'forum@one.example', 'stopForumSpamKey' => 'secret', 'XConsumerSecret' => 'secret', 'list' => [1, 2]]);
 
         $this->assertSame(['boardTitle' => 'Forum'], $data['config']);
     }
@@ -84,8 +84,8 @@ class KunenaCategoryTransferTest extends UnitTestCase
     public function testAnImportChangesOnlyTheKnownOptionsAndNoSecret(): void
     {
         $changes = T::configChanges(
-            ['boardTitle' => 'Old', 'threadsPerPage' => 20, 'stopForumSpamKey' => 'mine'],
-            ['boardTitle' => 'New', 'threadsPerPage' => '20', 'stopForumSpamKey' => 'theirs', 'unknown' => 1, 'boardOffline' => ['x']]
+            ['boardTitle' => 'Old', 'email' => 'forum@two.example', 'threadsPerPage' => 20, 'stopForumSpamKey' => 'mine'],
+            ['boardTitle' => 'New', 'email' => 'forum@one.example', 'threadsPerPage' => '20', 'stopForumSpamKey' => 'theirs', 'unknown' => 1, 'boardOffline' => ['x']]
         );
 
         $this->assertSame(['boardTitle' => 'New'], $changes);

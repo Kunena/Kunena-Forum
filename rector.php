@@ -15,11 +15,15 @@ use Rector\CodingStyle\Rector\FuncCall\ConsistentImplodeRector;
 use Rector\CodingStyle\Rector\FuncCall\FunctionFirstClassCallableRector;
 use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\ClassMethod\RemoveUselessParamTagRector;
+use Rector\DeadCode\Rector\ClassMethod\RemoveUselessReturnTagRector;
 use Rector\DeadCode\Rector\Concat\RemoveConcatAutocastRector;
 use Rector\DeadCode\Rector\Foreach_\RemoveUnusedForeachKeyRector;
 use Rector\DeadCode\Rector\PropertyProperty\RemoveNullPropertyInitializationRector;
 use Rector\DeadCode\Rector\Property\RemoveUselessVarTagRector;
 use Rector\DeadCode\Rector\Ternary\TernaryToBooleanOrFalseToBooleanAndRector;
+use Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertCompareOnCountableWithMethodToAssertCountRector;
+use Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertEmptyNullableObjectToAssertInstanceofRector;
+use Rector\PHPUnit\PHPUnit120\Rector\MethodCall\ExplicitMockExpectsCallRector;
 use Rector\Php53\Rector\Ternary\TernaryToElvisRector;
 use Rector\Php55\Rector\Class_\ClassConstantToSelfClassRector;
 use Rector\Php55\Rector\FuncCall\GetCalledClassToStaticClassRector;
@@ -39,10 +43,12 @@ use Rector\Php81\Rector\Array_\ArrayToFirstClassCallableRector;
 use Rector\Php81\Rector\Property\ReadOnlyPropertyRector;
 use Rector\Php83\Rector\ClassConst\AddTypeToConstRector;
 use Rector\TypeDeclaration\Rector\ArrowFunction\AddArrowFunctionReturnTypeRector;
+use Rector\TypeDeclaration\Rector\ClassLike\OwnClassNameToSelfRector;
 use Rector\TypeDeclaration\Rector\ClassLike\OwnClassTypeToSelfRector;
 use Rector\TypeDeclaration\Rector\Closure\AddClosureNeverReturnTypeRector;
 use Rector\TypeDeclaration\Rector\Closure\AddClosureVoidReturnTypeWhereNoReturnRector;
 use Rector\TypeDeclaration\Rector\Closure\ClosureReturnTypeRector;
+use Rector\TypeDeclaration\Rector\FuncCall\AddArrayFunctionClosureParamTypeRector;
 use Rector\ValueObject\PhpVersion;
 
 return RectorConfig::configure()
@@ -50,6 +56,8 @@ return RectorConfig::configure()
     ->withSkip([
         // Code of other projects, kept as they wrote it.
         __DIR__ . '/src/libraries/kunena/External',
+        // The closure checks the type of the value itself.
+        AddArrayFunctionClosureParamTypeRector::class => [__DIR__ . '/src/libraries/kunena/src/Forum/Message/KunenaMessageQuotes.php'],
         ArrayToFirstClassCallableRector::class => [
             // Nbbc takes an array as a callback and any other value as a template.
             __DIR__ . '/src/libraries/kunena/src/BBCode/KunenaBBCode.php',
@@ -61,23 +69,28 @@ return RectorConfig::configure()
     ])
     ->withPhpVersion(PhpVersion::PHP_84)
     ->withRules([
+        AddArrayFunctionClosureParamTypeRector::class,
         AddArrowFunctionReturnTypeRector::class,
         AddClosureNeverReturnTypeRector::class,
         AddClosureVoidReturnTypeWhereNoReturnRector::class,
         AddTypeToConstRector::class,
         ArrayKeyFirstLastRector::class,
         ArrayToFirstClassCallableRector::class,
+        AssertCompareOnCountableWithMethodToAssertCountRector::class,
+        AssertEmptyNullableObjectToAssertInstanceofRector::class,
         ChangeArrayPushToArrayAssignRector::class,
         ClassConstantToSelfClassRector::class,
         ClassOnObjectRector::class,
         ClosureReturnTypeRector::class,
         CombinedAssignRector::class,
         ConsistentImplodeRector::class,
+        ExplicitMockExpectsCallRector::class,
         ExplicitReturnNullRector::class,
         FunctionFirstClassCallableRector::class,
         GetCalledClassToStaticClassRector::class,
         ListToArrayDestructRector::class,
         NullCoalescingOperatorRector::class,
+        OwnClassNameToSelfRector::class,
         OwnClassTypeToSelfRector::class,
         PowToExpRector::class,
         ReadOnlyPropertyRector::class,
@@ -86,6 +99,7 @@ return RectorConfig::configure()
         RemoveUnusedForeachKeyRector::class,
         RemoveUnusedVariableInCatchRector::class,
         RemoveUselessParamTagRector::class,
+        RemoveUselessReturnTagRector::class,
         RemoveUselessVarTagRector::class,
         RepeatedAndNotEqualToNotInArrayRector::class,
         RepeatedOrEqualToInArrayRector::class,

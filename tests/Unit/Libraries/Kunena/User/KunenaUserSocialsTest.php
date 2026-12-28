@@ -134,8 +134,6 @@ class KunenaUserSocialsTest extends UnitTestCase
      * server took any length, so a value of thousands of characters was stored and shown as a link, and the socials of all the
      * networks, one text of the database, could pass its size and were then not saved at all.
      *
-     * @return  void
-     *
      * @since   Kunena 8.0
      */
     public function testTheValueOfANetworkIsNotLongerThanTheFieldOfTheForm(): void

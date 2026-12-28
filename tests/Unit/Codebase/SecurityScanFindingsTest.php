@@ -194,7 +194,7 @@ class SecurityScanFindingsTest extends UnitTestCase
     /** F6: every word of a search is a condition of the query; a request with thousands of words kept the database busy. */
     public function testASearchLooksForALimitedNumberOfDifferentWords(): void
     {
-        $many = array_map(static fn ($i): string => '-q' . $i, range(1, 3000));
+        $many = array_map(static fn (int $i): string => '-q' . $i, range(1, 3000));
 
         $this->assertCount(SearchModel::MAX_SEARCH_WORDS, SearchModel::limitWords($many));
         $this->assertSame(['one', 'two'], SearchModel::limitWords(['one', 'a', 'ONE', 'two', 'One']), 'Each word once, none of one letter.');

@@ -99,7 +99,7 @@ function kunena_640_2025_02_11_clean_configuration($parent)
     // We are deleting the remaining config params which have been dropped in previous versions
     foreach ($config as $param => $val) {
         if ($param != 'id') {
-            if (array_search($param, $listConfigParams) === false) {
+            if (!\in_array($param, $listConfigParams)) {
                 unset($config->{$param});
             }
         }

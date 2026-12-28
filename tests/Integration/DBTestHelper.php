@@ -70,8 +70,6 @@ class DBTestHelper
      *
      * @param   IntegrationTestCase  $test  The test.
      *
-     * @return  void
-     *
      * @throws  DBUnavailableException  When there is no database for the tests.
      */
     public static function setupTest(IntegrationTestCase $test): void
@@ -101,8 +99,6 @@ class DBTestHelper
      * A test has put rows in a table: it is emptied before the next test.
      *
      * @param   string  $table  The table, with the prefix #__.
-     *
-     * @return  void
      */
     public static function markDirty(string $table): void
     {
@@ -114,8 +110,6 @@ class DBTestHelper
      *
      * @param   DatabaseDriver  $driver  The driver.
      * @param   string[]        $tables  The tables, with the prefix #__.
-     *
-     * @return  void
      */
     protected static function truncate(DatabaseDriver $driver, array $tables): void
     {
@@ -179,8 +173,6 @@ class DBTestHelper
 
     /**
      * The configuration of the Joomla installation of the tests (its configuration.php).
-     *
-     * @return  object|null
      */
     protected static function joomlaConfiguration(): ?object
     {
@@ -200,8 +192,6 @@ class DBTestHelper
 
     /**
      * The driver of the database of the tests (made once).
-     *
-     * @return  DatabaseDriver
      *
      * @throws  DBUnavailableException
      */

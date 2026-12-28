@@ -153,8 +153,6 @@ class KunenaTopicHelperNewStatusTest extends IntegrationTestCase implements DBTe
      *
      * @param   int    $id        The topic.
      * @param   array  $messages  offset => [hold, moved].
-     *
-     * @return  KunenaTopic
      */
     private function topic(int $id, array $messages): KunenaTopic
     {
@@ -199,8 +197,6 @@ class KunenaTopicHelperNewStatusTest extends IntegrationTestCase implements DBTe
      * The new messages of each topic: [first new message, number of new messages].
      *
      * @param   KunenaTopic[]  $topics  The topics.
-     *
-     * @return  array
      */
     private function newStatus(array $topics): array
     {

@@ -72,7 +72,7 @@ class KunenaHealthSummary
     public static function fromChecks(array $checks): array
     {
         $statuses = array_map(static fn (array $check): string => (string) $check[1], $checks);
-        $bad      = \count(array_filter($statuses, static fn ($status): bool => \in_array($status, [KunenaUpdateCheck::PROBLEM, KunenaUpdateCheck::WARNING], true)));
+        $bad      = \count(array_filter($statuses, static fn (string $status): bool => \in_array($status, [KunenaUpdateCheck::PROBLEM, KunenaUpdateCheck::WARNING], true)));
 
         if (\in_array(KunenaUpdateCheck::PROBLEM, $statuses, true)) {
             return [$bad, 'problem'];

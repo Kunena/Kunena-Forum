@@ -34,9 +34,6 @@ trait DBTestTrait
         $this->driver = $driver;
     }
 
-    /**
-     * @return  DatabaseDriver
-     */
     public function getDBDriver(): DatabaseDriver
     {
         return $this->driver;
@@ -57,15 +54,13 @@ trait DBTestTrait
      *
      * @param   string  $table  The table, with the prefix #__ (#__kunena_messages).
      * @param   array   $row    column => value.
-     *
-     * @return  void
      */
     protected function insertRow(string $table, array $row): void
     {
         DBTestHelper::markDirty($table);
 
         $db      = $this->getDBDriver();
-        $columns = array_map(static fn ($column) => $db->quoteName($column), array_keys($row));
+        $columns = array_map(static fn (int|string $column) => $db->quoteName($column), array_keys($row));
         $values  = array_map(static fn ($value) => $value === null ? 'NULL' : $db->quote((string) $value), array_values($row));
 
         // A test gives the columns which it needs: one without a start value is no error here only.
@@ -83,8 +78,6 @@ trait DBTestTrait
      *
      * @param   string  $table  The table, with the prefix #__.
      * @param   array   $rows   A list of rows (column => value).
-     *
-     * @return  void
      */
     protected function insertRows(string $table, array $rows): void
     {
@@ -97,8 +90,6 @@ trait DBTestTrait
      * The number of rows of a table.
      *
      * @param   string  $table  The table, with the prefix #__.
-     *
-     * @return  integer
      */
     protected function countRows(string $table): int
     {
@@ -111,8 +102,6 @@ trait DBTestTrait
      * The rows of a query.
      *
      * @param   string  $sql  The query (with the prefix #__).
-     *
-     * @return  array
      */
     protected function fetchAll(string $sql): array
     {

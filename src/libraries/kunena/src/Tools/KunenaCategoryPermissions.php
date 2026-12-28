@@ -270,7 +270,7 @@ class KunenaCategoryPermissions
             return [];
         }
 
-        $targets = array_values(array_filter(array_unique(array_map(intval(...), $targets)), static fn ($id): bool => $id !== $source && isset($rows[$id])));
+        $targets = array_values(array_filter(array_unique(array_map(intval(...), $targets)), static fn (int $id): bool => $id !== $source && isset($rows[$id])));
         $mods    = $moderators ? self::moderatorsOnSite(array_merge([$source], $targets)) : [];
         $preview = [];
 

@@ -32,8 +32,6 @@ class WidgetBreadcrumbTest extends UnitTestCase
      * A menu whose getItem() returns the given items by id.
      *
      * @param   array  $items  The menu items as id => [component, query].
-     *
-     * @return  AbstractMenu
      */
     private function menu(array $items): AbstractMenu
     {
@@ -54,8 +52,6 @@ class WidgetBreadcrumbTest extends UnitTestCase
      * The standard menu of Kunena: Forum (101, default = Index), Index (102), Recent Topics (103), and an article (104).
      *
      * @param   mixed  $default  The defaultmenu of Forum.
-     *
-     * @return  AbstractMenu
      */
     private function standardMenu(mixed $default = 102): AbstractMenu
     {
@@ -96,8 +92,6 @@ class WidgetBreadcrumbTest extends UnitTestCase
      * The names of the crumbs, after checking that they are a list.
      *
      * @param   array  $pathway  The crumbs.
-     *
-     * @return  array
      */
     private function names(array $pathway): array
     {

@@ -71,8 +71,6 @@ class KunenaTopicHelperUnapprovedOfTest extends IntegrationTestCase implements D
      * The topics which the request has loaded (only their ids matter here).
      *
      * @param   int[]  $ids  The topics.
-     *
-     * @return  void
      */
     private function loaded(array $ids): void
     {

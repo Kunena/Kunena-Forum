@@ -55,8 +55,6 @@ class KunenaTopicFinderUnreadTest extends IntegrationTestCase implements DBTestI
      * @param   int    $id        The topic.
      * @param   array  $messages  time => [hold, moved].
      * @param   int    $category  The category.
-     *
-     * @return  void
      */
     private function topic(int $id, array $messages, int $category = 2): void
     {

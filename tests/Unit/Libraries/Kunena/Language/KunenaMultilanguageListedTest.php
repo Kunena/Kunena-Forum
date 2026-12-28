@@ -41,7 +41,7 @@ class KunenaMultilanguageListedTest extends UnitTestCase
     {
         $this->requireJoomla();
 
-        $languages = array_map(static fn ($code): \stdClass => (object) ['lang_code' => $code, 'title' => $code, 'published' => 1, 'ordering' => 1], ['en-GB', 'nl-NL']);
+        $languages = array_map(static fn (string $code): \stdClass => (object) ['lang_code' => $code, 'title' => $code, 'published' => 1, 'ordering' => 1], ['en-GB', 'nl-NL']);
         $cache     = new class ($languages) extends OutputController {
             public function __construct(private readonly array $languages)
             {

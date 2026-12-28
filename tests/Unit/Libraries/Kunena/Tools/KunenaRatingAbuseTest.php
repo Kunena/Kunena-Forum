@@ -46,6 +46,6 @@ class KunenaRatingAbuseTest extends UnitTestCase
             ['userid' => 9, 'author' => 9, 'ratings' => 9, 'low' => 0, 'high' => 9],
         ]);
 
-        $this->assertSame([[3, 'up'], [2, 'down']], array_map(static fn ($row): array => [$row['user'], $row['kind']], $result));
+        $this->assertSame([[3, 'up'], [2, 'down']], array_map(static fn (array $row): array => [$row['user'], $row['kind']], $result));
     }
 }

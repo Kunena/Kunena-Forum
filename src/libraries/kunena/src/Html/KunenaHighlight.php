@@ -46,7 +46,7 @@ class KunenaHighlight
      */
     public static function html(string $html, array $words): string
     {
-        $words = array_values(array_unique(array_filter(array_map(static fn ($word): string => trim((string) $word), $words), static fn ($word): bool => $word !== '')));
+        $words = array_values(array_unique(array_filter(array_map(static fn ($word): string => trim((string) $word), $words), static fn (string $word): bool => $word !== '')));
 
         if ($html === '' || !$words) {
             return $html;

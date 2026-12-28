@@ -853,6 +853,21 @@ class TopicController extends KunenaController
     }
 
     /**
+     * Whether two texts are the same: the browser sends the ends of the lines its own way.
+     *
+     * @param   string  $text   A text.
+     * @param   string  $other  The other text.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 8.0
+     */
+    protected static function isSameText(string $text, string $other): bool
+    {
+        return trim(str_replace("\r\n", "\n", $text)) === trim(str_replace("\r\n", "\n", $other));
+    }
+
+    /**
      * @return  void
      *
      * @throws  Exception
@@ -1053,7 +1068,9 @@ class TopicController extends KunenaController
         // If user removed all the text and message doesn't contain images or objects, delete the message instead.
         $html = KunenaParser::parseBBCode($message->message);
 
-        $visible = self::isVisible($html);
+        // A text which was not changed is not emptied: a video shows nothing with "Video" off in the template, and a new subject deleted the post.
+        $visible = self::isVisible($html)
+            || (!$removeList && trim($oldMessageText) !== '' && self::isSameText((string) $message->message, $oldMessageText));
 
         // Emptying the text deletes the message: only for a user who may delete it (userDeleteMessage, or a moderator). Only the
         // setting "when there are no replies" refused here, so with "never" or "all except the first message" a user deleted his

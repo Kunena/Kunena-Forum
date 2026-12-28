@@ -272,4 +272,17 @@ class TopicControllerMeanwhileTest extends ControllerTestCase
         $this->assertSame(['LOG_POST_DELETE'], array_map(static fn ($entry) => $entry->getData()['operation'], (new ReflectionProperty(KunenaLog::class, 'entries'))->getValue()));
         $this->assertStringContainsString('view=category', (string) $this->redirect);
     }
+
+    /**
+     * A post with only a video, which shows nothing with "Video" off in the template: an edit of its subject deleted the post.
+     */
+    public function testAnEditOfTheSubjectKeepsAPostWhichShowsNothing(): void
+    {
+        $this->setting(['userDeleteMessage' => 2]);
+        $text = "[b]\n[/b]";
+        $this->sql("UPDATE #__kunena_messages_text SET message = '$text' WHERE mesid = 1");
+        $this->runTask('edit', self::AUTHOR, ['catid' => self::CATEGORY, 'id' => 1, 'mesid' => 1, 'subject' => 'Better', 'message' => str_replace("\n", "\r\n", $text)], 'post', 'site');
+
+        $this->assertEquals(['hold' => 0, 'subject' => 'Better'], $this->fetchAll('SELECT hold, subject FROM #__kunena_messages WHERE id = 1')[0], json_encode($this->messages));
+    }
 }

@@ -146,7 +146,7 @@ $type       = $this->profile->getType(0, true);
     <?php if ($this->config->userlistJoinDate || $this->me->isModerator()) : ?>
         <div>
             <dt><?php echo KunenaIcons::calendar(); ?> <?php echo Text::_('COM_KUNENA_MYPROFILE_REGISTERDATE'); ?></dt>
-            <dd data-bs-toggle="tooltip" title="<?php echo $this->profile->getRegisterDate()->toKunena('ago'); ?>"><?php echo $this->profile->getRegisterDate()->toKunena('date_today', 'utc'); ?></dd>
+            <dd data-bs-toggle="tooltip" title="<?php echo $this->profile->getRegisterDate()->toKunena('ago'); ?>"><?php echo $this->profile->getRegisterDate()->toKunena('date_today'); ?></dd>
         </div>
     <?php endif; ?>
 

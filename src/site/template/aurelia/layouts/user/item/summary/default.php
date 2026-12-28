@@ -100,7 +100,7 @@ use Kunena\Forum\Libraries\User\KunenaUserBadges;
                 <li class="list-group-item">
                     <strong><?php echo Text::_('COM_KUNENA_MYPROFILE_REGISTERDATE'); ?>:</strong>
                     <span
-                            data-bs-toggle="tooltip" title="<?php echo $this->profile->getRegisterDate()->toKunena('ago'); ?>"><?php echo $this->profile->getRegisterDate()->toKunena('date_today', 'utc'); ?></span>
+                            data-bs-toggle="tooltip" title="<?php echo $this->profile->getRegisterDate()->toKunena('ago'); ?>"><?php echo $this->profile->getRegisterDate()->toKunena('date_today'); ?></span>
                 </li>
             <?php endif; ?>
 

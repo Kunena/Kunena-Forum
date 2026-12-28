@@ -900,6 +900,10 @@
             <!-- The reason of a locked topic: on a forum which began with 5.x the new column took the old character set of the table, an emoji
                  in the reason was an error and the topic was not locked -->
             <query mode="silenterror">ALTER TABLE `#__kunena_topics` MODIFY `lock_reason` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL default ''</query>
+            <!-- The params of a topic: the step of 6.2.4 took their NOT NULL away, and the Database page of Joomla reported the column as wrong.
+                 First the values which are NULL, then the column -->
+            <query mode="silenterror">UPDATE `#__kunena_topics` SET `params` = '' WHERE `params` IS NULL</query>
+            <query mode="silenterror">ALTER TABLE `#__kunena_topics` MODIFY `params` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL</query>
             <!-- The title of a poll had 100 characters before 5.0.13, and the step of that version is gone: on a forum which went from an older one
                  straight to 6 or later a longer title was an error, and the topic was posted without its poll -->
             <query mode="silenterror">ALTER TABLE `#__kunena_polls` MODIFY `title` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL</query>

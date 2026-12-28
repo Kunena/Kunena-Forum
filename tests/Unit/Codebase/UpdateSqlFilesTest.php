@@ -151,6 +151,45 @@ class UpdateSqlFilesTest extends UnitTestCase
     }
 
     /**
+     * MariaDB does not know the collations utf8mb4_0900 of MySQL 8 before 11.4.5: the Fix button of the Database page of Joomla could
+     * not repair the params of the topics there.
+     */
+    public function testNoUpdateFileUsesACollationWhichMariaDbDoesNotKnow(): void
+    {
+        $wrong = [];
+
+        foreach (glob(Files::path(self::UPDATES) . '*.sql') ?: [] as $file) {
+            if (stripos((string) file_get_contents($file), 'utf8mb4_0900') !== false) {
+                $wrong[] = basename($file);
+            }
+        }
+
+        $this->assertSame([], $wrong, 'A collation utf8mb4_0900 is used in: ' . implode(', ', $wrong));
+        $this->assertStringContainsString(
+            'ALTER TABLE `#__kunena_topics` CHANGE `params` `params` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL;',
+            Files::read(self::UPDATES . '6.0.0-BETA1-DEV.sql')
+        );
+    }
+
+    /**
+     * The step of 6.2.4 took the NOT NULL of the params of a topic away. First the values which are NULL, then the column: the other
+     * way round the ALTER TABLE is an error.
+     */
+    public function testTheParamsOfATopicAreRepairedByTheUpgrade(): void
+    {
+        $statements = [
+            "UPDATE `#__kunena_topics` SET `params` = '' WHERE `params` IS NULL",
+            'ALTER TABLE `#__kunena_topics` MODIFY `params` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL',
+        ];
+
+        $block   = simplexml_load_string(Files::read(self::UPGRADE))->xpath('//version[@version="8.0.0-RC2-DEV"]/query');
+        $queries = array_map(static fn ($query): string => trim((string) $query), $block);
+
+        $this->assertSame($statements, array_values(array_intersect($queries, $statements)));
+        $this->assertStringContainsString(implode(";\n", $statements) . ';', Files::read(self::UPDATES . '8.0.0-RC2-DEV.sql'));
+    }
+
+    /**
      * Kunena runs its own updates: the manifest must not make Joomla run the update files as well. Joomla lists Kunena on its Database
      * page through the row of #__schemas which the installer script writes.
      */

@@ -30,7 +30,7 @@ ALTER TABLE `#__kunena_users` ADD `reddit` VARCHAR(75) NULL AFTER `pinterest`;
 ALTER TABLE `#__kunena_users_banned` CHANGE `expiration` `expiration` datetime NULL DEFAULT NULL;
 ALTER TABLE `#__kunena_users_banned` CHANGE `created_time` `created_time` datetime NOT NULL;
 ALTER TABLE `#__kunena_users_banned` CHANGE `modified_time` `modified_time` datetime NULL DEFAULT NULL;
-ALTER TABLE `#__kunena_topics` CHANGE `params` `params` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL;
+ALTER TABLE `#__kunena_topics` CHANGE `params` `params` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL;
 ALTER TABLE `#__kunena_user_topics` CHANGE `params` `params` text NULL;
 INSERT IGNORE INTO `#__mail_templates` (`template_id`, `language`, `subject`, `body`, `htmlbody`, `attachments`, `params`)
 VALUES ('com_kunena.reply', '', 'COM_KUNENA_SENDMAIL_REPLY_SUBJECT', 'COM_KUNENA_SENDMAIL_BODY', '', '',

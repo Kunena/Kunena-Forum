@@ -66,9 +66,9 @@ function kunena_640_2025_02_11_clean_configuration($parent)
         if ($param != 'id') {
             $keyFound = array_search($param, $listOldConfigParams);
             if ($keyFound !== false) {
-                $configParam          = $listNewConfigParams[$keyFound];
-                $config->$configParam = $val;
-                unset($config->$param);
+                $configParam            = $listNewConfigParams[$keyFound];
+                $config->{$configParam} = $val;
+                unset($config->{$param});
             }
         }
     }
@@ -100,7 +100,7 @@ function kunena_640_2025_02_11_clean_configuration($parent)
     foreach ($config as $param => $val) {
         if ($param != 'id') {
             if (array_search($param, $listConfigParams) === false) {
-                unset($config->$param);
+                unset($config->{$param});
             }
         }
     }

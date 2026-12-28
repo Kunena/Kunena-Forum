@@ -115,7 +115,7 @@ class plgTaskKunenaInstallerScript extends InstallerScript // phpcs:ignore PSR1.
     protected function addTasks(array $tasks): void
     {
         foreach ($tasks as $task) {
-            $this->$task();
+            $this->{$task}();
         }
     }
 

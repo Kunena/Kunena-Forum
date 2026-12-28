@@ -100,8 +100,8 @@ function kunena_640_2024_11_02_move_users_socials($parent)
                 // Not the websites which are shut down (Skype, Yahoo, Google+, Bebo): Kunena has no provider for them any more, and the
                 // error stopped the loop at the first user who had one. The next step removes the columns, so all the users after him
                 // lost their social websites.
-                if (!empty($result->$socialColumn) && \is_object($socials->$socialColumn ?? null)) {
-                    $socials->$socialColumn->value = $result->$socialColumn;
+                if (!empty($result->{$socialColumn}) && \is_object($socials->{$socialColumn} ?? null)) {
+                    $socials->{$socialColumn}->value = $result->{$socialColumn};
                 }
             }
 

@@ -207,10 +207,10 @@ class KunenaView extends HtmlView
         $method = 'get' . ucfirst($property);
 
         if ($model && method_exists($model, $method)) {
-            return $model->$method();
+            return $model->{$method}();
         }
 
-        return $this->$property ?? null;
+        return $this->{$property} ?? null;
     }
 
     /**
@@ -335,7 +335,7 @@ class KunenaView extends HtmlView
         $this->state = $model->getState();
 
         if (method_exists($this, $layoutFunction)) {
-            $contents = $this->$layoutFunction($tpl);
+            $contents = $this->{$layoutFunction}($tpl);
         } elseif (method_exists($this, 'displayDefault')) {
             try {
                 $contents = $this->displayDefault($tpl);

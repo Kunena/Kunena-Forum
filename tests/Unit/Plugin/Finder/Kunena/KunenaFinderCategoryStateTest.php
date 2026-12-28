@@ -40,7 +40,7 @@ class KunenaFinderCategoryStateTest extends UnitTestCase
         $table = (new ReflectionClass(TableKunenaCategories::class))->newInstanceWithoutConstructor();
 
         foreach ($values + ['accesstype' => 'joomla.group', 'access' => 1, 'pubAccess' => 2, 'pubRecurse' => 1, 'adminAccess' => 0, 'adminRecurse' => 1, 'published' => 1, 'parentid' => 1, 'language' => '*', 'params' => '{}'] as $name => $value) {
-            $table->$name = $value;
+            $table->{$name} = $value;
         }
 
         return $table;

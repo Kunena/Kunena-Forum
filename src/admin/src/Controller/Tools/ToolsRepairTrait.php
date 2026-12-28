@@ -602,11 +602,11 @@ trait ToolsRepairTrait
                     foreach (get_object_vars($row) as $column => $value) {
                         $key = $renamed[$column] ?? $column;
 
-                        if ($column === 'userid' || (string) $value === '' || !isset($socials->$key) || (isset($renamed[$column]) && !empty($row->$key))) {
+                        if ($column === 'userid' || (string) $value === '' || !isset($socials->{$key}) || (isset($renamed[$column]) && !empty($row->{$key}))) {
                             continue;
                         }
 
-                        $socials->$key->value = (string) $value;
+                        $socials->{$key}->value = (string) $value;
                     }
 
                     if (!$socials->save()) {

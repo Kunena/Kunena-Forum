@@ -247,7 +247,7 @@ class KunenaAnnouncement extends KunenaDatabaseObject
             case 'publish_up':
             case 'publish_down':
                 // The start or the end of the announcement, nothing when it has none. Both gave the date of the creation.
-                $date = (string) $this->$field;
+                $date = (string) $this->{$field};
 
                 if ($date === '' || str_starts_with($date, '0000-00-00')) {
                     return '';
@@ -498,7 +498,7 @@ class KunenaAnnouncement extends KunenaDatabaseObject
             foreach (self::$actions[$action] as $function) {
                 if (!isset($this->_authfcache[$userid][$function])) {
                     $authFunction                          = 'authorise' . $function;
-                    $this->_authfcache[$userid][$function] = $this->$authFunction($user);
+                    $this->_authfcache[$userid][$function] = $this->{$authFunction}($user);
                 }
 
                 $error = $this->_authfcache[$userid][$function];

@@ -311,7 +311,7 @@ class KunenaUsers extends KunenaTable
 
         foreach ($fields as $field) {
             if (isset($data[$field]) && !\in_array($field, $ignore)) {
-                $this->$field = $data[$field];
+                $this->{$field} = $data[$field];
             }
         }
     }
@@ -345,7 +345,7 @@ class KunenaUsers extends KunenaTable
 
         // Get the id to load.
         if ($userid !== null) {
-            $this->$k = $userid;
+            $this->{$k} = $userid;
         }
 
         // Reset the table.
@@ -354,8 +354,8 @@ class KunenaUsers extends KunenaTable
         }
 
         // Check for a valid id to load.
-        if ($this->$k === null || \intval($this->$k) < 1) {
-            $this->$k = 0;
+        if ($this->{$k} === null || \intval($this->{$k}) < 1) {
+            $this->{$k} = 0;
 
             return false;
         }
@@ -366,7 +366,7 @@ class KunenaUsers extends KunenaTable
         $query->select('u.name, u.username, u.email, u.block as blocked, u.registerDate, u.lastvisitDate, u.params AS joomlaParams, ku.*')
             ->from($db->quoteName('#__users', 'u'))
             ->leftJoin($db->quoteName($this->_tbl, 'ku') . ' ON ' . $db->quoteName('u.id') . ' = ' . $db->quoteName('ku.userid'))
-            ->where($db->quoteName('u.id') . ' = ' . $db->quote($this->$k));
+            ->where($db->quoteName('u.id') . ' = ' . $db->quote($this->{$k}));
         $db->setQuery($query);
 
         try {
@@ -379,14 +379,14 @@ class KunenaUsers extends KunenaTable
 
         // User does not exist (may exist in #__kunena_users, though)
         if (!$data) {
-            $this->$k = 0;
+            $this->{$k} = 0;
 
             return false;
         }
 
         // The Joomla parameters are kept apart, they are no part of the Kunena user (and are not asked for again). The id is the one
         // which was asked for: a user without a profile has none in the row (ku.userid), his parameters were read again.
-        KunenaUserHelper::cacheJoomlaParams((int) $this->$k, $data['joomlaParams'] ?? null);
+        KunenaUserHelper::cacheJoomlaParams((int) $this->{$k}, $data['joomlaParams'] ?? null);
         unset($data['joomlaParams']);
 
         if ($data['posts'] !== null) {
@@ -410,7 +410,7 @@ class KunenaUsers extends KunenaTable
         $fields = ['name', 'username', 'email', 'blocked', 'registerDate', 'lastvisitDate'];
 
         foreach ($fields as $field) {
-            $this->$field = null;
+            $this->{$field} = null;
         }
     }
 }

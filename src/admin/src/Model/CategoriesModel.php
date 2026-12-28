@@ -412,7 +412,7 @@ class CategoriesModel extends KunenaModel
 
                 if (!$found) {
                     $key          = $tableObject->getKeyName();
-                    $conditions[] = [$tableObject->$key, $condition];
+                    $conditions[] = [$tableObject->{$key}, $condition];
                 }
             }
         }

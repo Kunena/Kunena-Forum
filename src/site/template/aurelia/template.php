@@ -128,7 +128,7 @@ class KunenaTemplateAurelia extends KunenaTemplate // phpcs:ignore PSR1.Classes.
         }
 
         foreach (['template', 'parent'] as $name) {
-            if (strtolower((string) ($template->$name ?? '')) === 'cassiopeia') {
+            if (strtolower((string) ($template->{$name} ?? '')) === 'cassiopeia') {
                 return true;
             }
         }

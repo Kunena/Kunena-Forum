@@ -76,7 +76,7 @@ class KunenaBBCodeMediaButtonOffTest extends UnitTestCase
     public function testThePostKeepsALink(string $method, string $content, string $address): void
     {
         $library = self::bare(KunenaBBCodeLibrary::class, ['templateParams' => new Registry(['Video' => '0', 'X_Social' => '0', 'Ebay' => '0'])]);
-        $html    = (string) $library->$method((object) ['parent' => (object) []], BBCode::BBCODE_OUTPUT, 'tag', '', [], $content);
+        $html    = (string) $library->{$method}((object) ['parent' => (object) []], BBCode::BBCODE_OUTPUT, 'tag', '', [], $content);
 
         $this->assertStringContainsString('href="' . $address . '"', $html);
         $this->assertStringNotContainsString('<iframe', $html);
@@ -95,7 +95,7 @@ class KunenaBBCodeMediaButtonOffTest extends UnitTestCase
     public function testOnlyTheLinkOfARealVideoOrItemIsMarked(string $method, string $content, bool $marked): void
     {
         $library = self::bare(KunenaBBCodeLibrary::class, ['templateParams' => new Registry(['Video' => '0', 'X_Social' => '0', 'Ebay' => '0'])]);
-        $html    = (string) $library->$method((object) ['parent' => (object) []], BBCode::BBCODE_OUTPUT, 'tag', '', [], $content);
+        $html    = (string) $library->{$method}((object) ['parent' => (object) []], BBCode::BBCODE_OUTPUT, 'tag', '', [], $content);
 
         $this->assertStringContainsString('<a ', $html);
         $this->assertSame($marked, str_contains($html, '<a data-kunena-media href='), $html);

@@ -82,7 +82,7 @@ class KunenaLoginTest extends UnitTestCase
         $this->assertFalse($login->enabled());
 
         foreach (['getLoginURL', 'getLogoutURL', 'getParams', 'getRegistrationURL', 'getRememberMe', 'getRemindURL', 'getResetURL', 'logoutUser'] as $method) {
-            $this->assertFalse($login->$method(), $method);
+            $this->assertFalse($login->{$method}(), $method);
         }
 
         $this->assertFalse($login->loginUser('anna', 'secret'));

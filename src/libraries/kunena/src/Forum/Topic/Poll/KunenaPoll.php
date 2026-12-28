@@ -151,7 +151,7 @@ class KunenaPoll
         }
 
         foreach ((array) $data as $property => $value) {
-            $this->$property = $value;
+            $this->{$property} = $value;
         }
     }
 

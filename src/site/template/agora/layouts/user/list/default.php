@@ -49,7 +49,7 @@ foreach (
 ) {
     // The order by the e-mail addresses is for the moderators (UserModel): for the others the chip ordered the list by the id.
     // The karma only when the forum has it (with the karma turned off the list showed and ordered by the old values).
-    if ($config->$option && ($sort[1] !== 'email' || $this->me->isModerator()) && ($sort[1] !== 'karma' || $config->showKarma)) {
+    if ($config->{$option} && ($sort[1] !== 'email' || $this->me->isModerator()) && ($sort[1] !== 'karma' || $config->showKarma)) {
         $sorts[] = $sort;
     }
 }

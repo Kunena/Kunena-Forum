@@ -1531,7 +1531,7 @@ class KunenaMessage extends KunenaDatabaseObject
                 foreach (self::$actions[$action] as $function) {
                     if (!isset($this->_authfcache[$userid][$function])) {
                         $authFunction                          = 'authorise' . $function;
-                        $this->_authfcache[$userid][$function] = $this->$authFunction($user);
+                        $this->_authfcache[$userid][$function] = $this->{$authFunction}($user);
                     }
 
                     $error = $this->_authfcache[$userid][$function];

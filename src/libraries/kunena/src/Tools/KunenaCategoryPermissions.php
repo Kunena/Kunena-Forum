@@ -323,7 +323,7 @@ class KunenaCategoryPermissions
                         continue;
                     }
 
-                    $category->$field = $values['to'];
+                    $category->{$field} = $values['to'];
                 }
 
                 $ok = !$change['fields'] || $category->save();

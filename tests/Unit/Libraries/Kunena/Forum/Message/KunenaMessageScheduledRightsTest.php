@@ -90,7 +90,7 @@ class KunenaMessageScheduledRightsTest extends UnitTestCase
         $message->method('getCategory')->willReturn($this->createStub(KunenaCategory::class));
 
         foreach ($reply + ['id' => 5, 'userid' => 42, 'time' => 1000, 'modified_time' => 0, 'modified_by' => 0] as $name => $value) {
-            $message->$name = $value;
+            $message->{$name} = $value;
         }
 
         (new \ReflectionProperty(KunenaMessage::class, '_config'))->setValue($message, $config);

@@ -79,7 +79,7 @@ class KunenaBBCodeLostHiddenTagTest extends UnitTestCase
     public function testAHiddenBlockAfterALostOneStaysHidden(string $handler, string $name): void
     {
         $html = self::bare(KunenaBBCodeLibrary::class)
-            ->$handler($this->mailAfterALostTag($name), BBCode::BBCODE_OUTPUT, $name, '', [], 'SECRETTEXT');
+            ->{$handler}($this->mailAfterALostTag($name), BBCode::BBCODE_OUTPUT, $name, '', [], 'SECRETTEXT');
 
         $this->assertStringNotContainsString('SECRETTEXT', (string) $html);
     }

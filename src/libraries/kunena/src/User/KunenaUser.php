@@ -527,7 +527,7 @@ class KunenaUser
         $data = array_diff_key($data, array_flip($ignore));
 
         foreach ((array) $data as $property => $value) {
-            $this->$property = $value;
+            $this->{$property} = $value;
         }
     }
 
@@ -2080,7 +2080,7 @@ class KunenaUser
         }
 
         if (!$this->_exists) {
-            $this->$field = (int) $this->$field + $delta;
+            $this->{$field} = (int) $this->{$field} + $delta;
 
             return $this->save();
         }
@@ -2094,8 +2094,8 @@ class KunenaUser
                 ->where($where)
         )->execute();
 
-        $this->$field          = (int) $db->setQuery($db->createQuery()->select($db->quoteName($field))->from($db->quoteName('#__kunena_users'))->where($where))->loadResult();
-        $this->_loaded[$field] = $this->$field;
+        $this->{$field}        = (int) $db->setQuery($db->createQuery()->select($db->quoteName($field))->from($db->quoteName('#__kunena_users'))->where($where))->loadResult();
+        $this->_loaded[$field] = $this->{$field};
 
         KunenaAccess::getInstance()->clearCache();
         KunenaLayoutCache::clear();

@@ -652,7 +652,7 @@ class TopicModerationTraitTest extends ControllerTestCase
             $select = "SELECT posts, last_post_id, $column AS changed FROM #__kunena_topics WHERE id = " . self::OTHER_TOPIC;
             $row    = $this->fetchAll($select)[0];
 
-            $this->assertTrue($topic->$change(1));
+            $this->assertTrue($topic->{$change}(1));
             $this->assertEquals(['changed' => 1] + $row, $this->fetchAll($select)[0], $change);
         }
     }

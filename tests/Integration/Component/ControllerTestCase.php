@@ -294,7 +294,7 @@ abstract class ControllerTestCase extends LibraryTestCase
         $row = $this->fetchAll('SELECT id, name, username, email, block FROM #__users WHERE id = ' . $id)[0] ?? [];
 
         foreach ($row as $name => $value) {
-            $user->$name = \in_array($name, ['id', 'block'], true) ? (int) $value : $value;
+            $user->{$name} = \in_array($name, ['id', 'block'], true) ? (int) $value : $value;
         }
 
         $user->may = function (int $id, string $action, ?string $asset): bool {
@@ -397,7 +397,7 @@ abstract class ControllerTestCase extends LibraryTestCase
         $controller = new ($this->controller())(['base_path' => JPATH_ROOT . ($client === 'site' ? '' : '/administrator') . '/components/com_kunena']);
 
         try {
-            $controller->$task();
+            $controller->{$task}();
         } finally {
             $this->redirect = (new ReflectionProperty($controller, 'redirect'))->getValue($controller);
         }

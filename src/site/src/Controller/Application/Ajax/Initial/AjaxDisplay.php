@@ -91,7 +91,7 @@ class AjaxDisplay extends KunenaControllerDisplay
             }
         }
 
-        return $this->$function($content);
+        return $this->{$function}($content);
     }
 
     /**

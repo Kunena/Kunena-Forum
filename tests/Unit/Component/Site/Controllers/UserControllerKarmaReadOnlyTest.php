@@ -68,7 +68,7 @@ class UserControllerKarmaReadOnlyTest extends UnitTestCase
         (new ReflectionProperty(UserController::class, 'app'))->setValue($controller, $app);
         (new ReflectionProperty(UserController::class, 'config'))->setValue($controller, (object) ['readOnly' => 1]);
 
-        $controller->$task();
+        $controller->{$task}();
 
         $this->assertSame([['COM_KUNENA_WARNING_READONLY', 'error']], $messages);
     }

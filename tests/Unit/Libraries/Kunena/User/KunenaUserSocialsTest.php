@@ -38,9 +38,9 @@ class KunenaUserSocialsTest extends UnitTestCase
         $this->assertIsObject($providers, 'The default providers are not valid JSON.');
 
         foreach (self::LINKED as $key => $url) {
-            $this->assertSame($url, $providers->$key->url);
-            $this->assertStringContainsString('##VALUE##', $providers->$key->url);
-            $this->assertSame(0, $providers->$key->nourl, "$key is not linked.");
+            $this->assertSame($url, $providers->{$key}->url);
+            $this->assertStringContainsString('##VALUE##', $providers->{$key}->url);
+            $this->assertSame(0, $providers->{$key}->nourl, "$key is not linked.");
         }
     }
 
@@ -49,8 +49,8 @@ class KunenaUserSocialsTest extends UnitTestCase
         $providers = json_decode(KunenaUserSocials::getDefaultSocialsJson());
 
         foreach (self::UNLINKED as $key) {
-            $this->assertSame('##VALUE##', $providers->$key->url);
-            $this->assertSame(1, $providers->$key->nourl, "$key is linked.");
+            $this->assertSame('##VALUE##', $providers->{$key}->url);
+            $this->assertSame(1, $providers->{$key}->nourl, "$key is linked.");
         }
     }
 

@@ -43,7 +43,7 @@ class KunenaTopicUserTest extends LibraryTestCase
         $message = (new ReflectionClass(KunenaMessage::class))->newInstanceWithoutConstructor();
 
         foreach ($row + ['id' => $id, 'thread' => self::TOPIC, 'hold' => 0] as $name => $value) {
-            $message->$name = $value;
+            $message->{$name} = $value;
         }
 
         return $message;

@@ -3044,7 +3044,7 @@ class KunenaTopic extends KunenaDatabaseObject
                 foreach (self::$actions[$action] as $function) {
                     if (!isset($this->_authfcache[$userid][$function])) {
                         $authFunction                          = 'authorise' . $function;
-                        $this->_authfcache[$userid][$function] = $this->$authFunction($user);
+                        $this->_authfcache[$userid][$function] = $this->{$authFunction}($user);
                     }
 
                     $error = $this->_authfcache[$userid][$function];
@@ -3155,14 +3155,14 @@ class KunenaTopic extends KunenaDatabaseObject
 
         // The save compares with these: a reply and a delete of the same moment gave the number which was loaded, and it was not written.
         foreach ($counts as $column) {
-            $this->$column = $this->_row[$column] = $row[$column];
+            $this->{$column} = $this->_row[$column] = $row[$column];
         }
 
         $this->_posts = $this->posts;
 
         foreach ($this->_loaded as $column => $value) {
-            if ((int) $this->$column === $value) {
-                $this->$column = (int) $row[$column];
+            if ((int) $this->{$column} === $value) {
+                $this->{$column} = (int) $row[$column];
             }
 
             $this->_row[$column] = $row[$column];

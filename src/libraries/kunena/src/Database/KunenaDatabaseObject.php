@@ -424,7 +424,7 @@ abstract class KunenaDatabaseObject
         $same = [];
 
         foreach ($this->_row as $column => $value) {
-            $new = $table->$column ?? null;
+            $new = $table->{$column} ?? null;
 
             if ($column === 'id' || $new === null || !\is_scalar($value) || !\is_scalar($new)) {
                 continue;
@@ -465,7 +465,7 @@ abstract class KunenaDatabaseObject
         if (\is_array($properties) || \is_object($properties)) {
             foreach ((array) $properties as $k => $v) {
                 // Use the set function which might be overridden.
-                $this->$k = $v;
+                $this->{$k} = $v;
             }
 
             return true;

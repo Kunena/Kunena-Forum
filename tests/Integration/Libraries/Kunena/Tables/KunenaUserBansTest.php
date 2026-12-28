@@ -39,19 +39,19 @@ class KunenaUserBansTest extends LibraryTestCase
         $table = new KunenaUserBans($this->getDBDriver());
         $later = (new Date('+1 day'))->toSql();
 
-        $this->assertFalse($table->$method($value));
-        $this->assertSame((string) $value, (string) $table->$column);
+        $this->assertFalse($table->{$method}($value));
+        $this->assertSame((string) $value, (string) $table->{$column});
 
         $this->ban(1, $column, $value, $later);
         $this->ban(2, $column, $value, (new Date('-1 day'))->toSql());
 
-        $this->assertTrue($table->$method($value));
+        $this->assertTrue($table->{$method}($value));
         $this->assertSame(1, (int) $table->id);
-        $this->assertTrue($table->$method($value, KunenaUserBans::ANY));
+        $this->assertTrue($table->{$method}($value, KunenaUserBans::ANY));
         $this->assertSame(2, (int) $table->id, 'the last one, ended or not');
 
         $this->ban(3, $column, $value, '9999-12-31 23:59:59');
-        $this->assertTrue($table->$method($value));
+        $this->assertTrue($table->{$method}($value));
         $this->assertSame(3, (int) $table->id);
     }
 

@@ -221,7 +221,7 @@ class KunenaSecurityAudit
         $settings = [];
 
         foreach (['fileTypes', 'imageTypes', 'avatarTypes', 'pubWrite', 'captcha', 'imageUpload', 'fileUpload', 'showEmail', 'checkMimeTypes'] as $key) {
-            $settings[$key] = $config->$key ?? null;
+            $settings[$key] = $config->{$key} ?? null;
         }
 
         $captcha = (string) $app->get('captcha', '0');

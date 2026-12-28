@@ -226,7 +226,7 @@ class KunenaBBCodeMediaAddressTest extends UnitTestCase
         $stream->parent->forceMinimal = true;
 
         foreach ([$mail, $stream] as $parser) {
-            $html = (string) $this->library()->$tag($parser, BBCode::BBCODE_OUTPUT, '', '', [], $content);
+            $html = (string) $this->library()->{$tag}($parser, BBCode::BBCODE_OUTPUT, '', '', [], $content);
 
             $this->assertStringNotContainsString('<iframe', $html);
             $this->assertStringContainsString($text, $html);

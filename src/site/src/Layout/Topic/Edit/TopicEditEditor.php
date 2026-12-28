@@ -94,7 +94,7 @@ class TopicEditEditor extends KunenaLayout
             if ($item == 'video' || $item == 'ebay') {
                 $tag = "show" . $item . "tag";
 
-                if ($this->config->$tag && $templatesettings->get($item)) {
+                if ($this->config->{$tag} && $templatesettings->get($item)) {
                     $option = 1;
                 }
             } elseif ($item == 'emoticons') {

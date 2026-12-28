@@ -73,7 +73,7 @@ class KunenaBBCodeStreamOutputTest extends UnitTestCase
         };
 
         foreach ($properties as $name => $value) {
-            $view->$name = $value;
+            $view->{$name} = $value;
         }
 
         $path = Files::path($file);

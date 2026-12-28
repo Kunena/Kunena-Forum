@@ -62,7 +62,7 @@ class TopicPrivatePartTraitTest extends LibraryTestCase
         $message = (new ReflectionClass(KunenaMessage::class))->newInstanceWithoutConstructor();
 
         foreach (['id' => 5, 'thread' => 1, 'catid' => 2, 'userid' => 42, 'subject' => 'Topic', 'message' => $text] as $name => $value) {
-            $message->$name = $value;
+            $message->{$name} = $value;
         }
 
         $controller = new class () {

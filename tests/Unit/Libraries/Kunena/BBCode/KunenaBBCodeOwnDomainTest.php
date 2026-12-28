@@ -83,7 +83,7 @@ class KunenaBBCodeOwnDomainTest extends UnitTestCase
         $properties += ['target' => '_blank', 'url' => 'https://example.com/page', 'content' => 'link'];
 
         foreach ($properties as $name => $value) {
-            $view->$name = $value;
+            $view->{$name} = $value;
         }
 
         $path = Files::path($layout);

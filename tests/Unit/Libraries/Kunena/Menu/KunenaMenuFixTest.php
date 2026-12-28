@@ -44,7 +44,7 @@ class KunenaMenuFixTest extends UnitTestCase
     protected function tearDown(): void
     {
         foreach ($this->saved as $name => $value) {
-            KunenaMenuFix::$$name = $value;
+            KunenaMenuFix::${$name} = $value;
         }
 
         parent::tearDown();
@@ -59,7 +59,7 @@ class KunenaMenuFixTest extends UnitTestCase
         }
 
         foreach (['filtered', 'aliases', 'invalid', 'legacy', 'same'] as $name) {
-            KunenaMenuFix::$$name = [];
+            KunenaMenuFix::${$name} = [];
         }
 
         KunenaMenuFix::$items     = $items;

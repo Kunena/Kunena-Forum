@@ -15,6 +15,7 @@ namespace Kunena\Forum\Administrator\Model;
 
 \defined('_JEXEC') or die();
 
+use Collator;
 use Exception;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
@@ -149,6 +150,31 @@ class RanksModel extends ListModel
     }
 
     /**
+     * The ranks by the title which the list shows. The ranks of a new forum have a language key as their title: they were sorted by the key.
+     *
+     * @return  int[]  Their ids.
+     *
+     * @since   Kunena 8.0
+     */
+    private function sortTranslatedTitles(): array
+    {
+        $db     = $this->getDatabase();
+        $query  = $db->createQuery()
+            ->select($db->quoteName(['rankId', 'rankTitle']))
+            ->from($db->quoteName('#__kunena_ranks'))
+            ->order($db->quoteName('rankId'));
+        $titles = [];
+
+        foreach ($db->setQuery($query)->loadObjectList() as $rank) {
+            $titles[(int) $rank->rankId] = Text::_($rank->rankTitle);
+        }
+
+        uasort($titles, class_exists(Collator::class) ? [new Collator('root'), 'compare'] : 'strnatcasecmp');
+
+        return array_keys($titles);
+    }
+
+    /**
      * @return  QueryInterface
      *
      * @since   Kunena 6.0
@@ -203,7 +229,9 @@ class RanksModel extends ListModel
         $orderCol  = $this->state->get('list.ordering', 'rankId');
         $orderDirn = $this->state->get('list.direction', 'ASC');
 
-        if ($orderCol && $orderDirn) {
+        if ($orderCol === 'rankTitle' && ($ids = $this->sortTranslatedTitles())) {
+            $query->order('FIELD(a.rankId, ' . implode(',', $ids) . ') ' . (strtoupper((string) $orderDirn) === 'DESC' ? 'DESC' : 'ASC'));
+        } elseif ($orderCol && $orderDirn) {
             // The id last: all the special ranks are equal, and one could be on two pages of the list and another on none.
             $query->order($db->escape($orderCol . ' ' . $orderDirn . ', a.rankId ' . $orderDirn));
         }

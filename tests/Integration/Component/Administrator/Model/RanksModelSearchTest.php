@@ -125,4 +125,12 @@ class RanksModelSearchTest extends IntegrationTestCase implements DBTestInterfac
     {
         $this->assertSame([2], $this->find(['filter.rankMin' => '20']));
     }
+    /**
+     * The order of the titles as they are shown: the ranks of a new forum were in the order of their language keys.
+     */
+    public function testTheTitlesAreSortedAsTheListShowsThem(): void
+    {
+        $this->assertSame([11, 2, 1, 7], $this->find(['list.ordering' => 'rankTitle', 'list.direction' => 'asc']));
+        $this->assertSame([7, 1, 2, 11], $this->find(['list.ordering' => 'rankTitle', 'list.direction' => 'desc']));
+    }
 }

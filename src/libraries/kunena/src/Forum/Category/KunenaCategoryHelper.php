@@ -1244,7 +1244,7 @@ abstract class KunenaCategoryHelper
         while (($parent = array_shift($heap)) !== null) {
             foreach (self::$_tree [$parent] ?? [] as $id => $children) {
                 if (!empty($children)) {
-                    array_push($heap, $id);
+                    $heap[] = $id;
                 }
 
                 $cat_instances[$id]->level = $parent ? $cat_instances[$parent]->level + 1 : 0;

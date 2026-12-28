@@ -56,4 +56,16 @@ class LongTitlesWrapTest extends UnitTestCase
 
         $this->assertMatchesRegularExpression('/#kunena\.layout \{[^{}]*overflow-wrap:\s*break-word/', $css);
     }
+
+    /**
+     * The results of a poll on a tablet: the bar took two thirds of the table, so a short answer was broken inside its word ("Gree/n") and "0 %" had
+     * two lines.
+     */
+    public function testTheAnswersOfAPollHaveRoomBesideTheBar(): void
+    {
+        $layout = (string) file_get_contents(\dirname(__DIR__, 5) . '/src/site/template/aurelia/layouts/topic/poll/results/default.php');
+
+        $this->assertStringContainsString('<td class="col-md-5">', $layout);
+        $this->assertMatchesRegularExpression('/<td class="text-nowrap">\s*<\?php echo \$percentage; \?>%/', $layout);
+    }
 }

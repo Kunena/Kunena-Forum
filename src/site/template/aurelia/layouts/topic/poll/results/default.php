@@ -70,7 +70,7 @@ if ($this->show_title && $this->poll->polltimetolive != '1000-01-01 00:00:00') {
                 <td>
                     <?php echo KunenaParser::parseText($option->text); ?>
                 </td>
-                <td class="col-md-8">
+                <td class="col-md-5">
                     <div class="progress progress-striped">
                         <div class="progress-bar kpoll-bar <?php echo $bar; ?>" role="progressbar" aria-valuenow="<?php echo $percentage; ?>"
                              aria-valuemin="0" aria-valuemax="100"></div>
@@ -85,7 +85,7 @@ if ($this->show_title && $this->poll->polltimetolive != '1000-01-01 00:00:00') {
                     }
                     ?>
                 </td>
-                <td>
+                <td class="text-nowrap">
                     <?php echo $percentage; ?>%
                 </td>
             </tr>

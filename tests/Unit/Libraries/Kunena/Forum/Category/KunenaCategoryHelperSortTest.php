@@ -86,4 +86,22 @@ class KunenaCategoryHelperSortTest extends UnitTestCase
         $this->assertStringContainsString("'p.id',", Files::read('src/admin/src/Model/CategoriesModel.php'));
         $this->assertStringContainsString('default="ordering ASC"', Files::read('src/admin/forms/filter_categories.xml'));
     }
+
+    /**
+     * A search for a number finds the category with that id; a text which starts with a number ("10 wheels") found it too.
+     */
+    public function testOnlyANumberIsSearchedAsTheId(): void
+    {
+        $search = static fn (string $text): array => array_keys((new ReflectionMethod(KunenaCategoryHelper::class, '_getChildren'))->invoke(
+            null,
+            [1],
+            0,
+            ['ordering' => 'id', 'direction' => 1, 'selected' => 0, 'action' => 'none', 'search' => $text, 'parents' => true],
+            false
+        ));
+
+        $this->assertSame([], $search('10 wheels'));
+        $this->assertSame([10], $search(' 10 '));
+        $this->assertSame([20], $search('Category 20'));
+    }
 }

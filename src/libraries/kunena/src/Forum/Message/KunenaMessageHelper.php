@@ -1019,14 +1019,12 @@ abstract class KunenaMessageHelper
         $order    = ($ordering == 'ASC') ? 1 : -1;
         $list     = [];
 
-        if (!empty($results)) {
-            foreach ($results as $id => $result) {
-                $instance = new KunenaMessage($result);
-                $instance->exists(true);
-                self::$_instances[$id]              = $instance;
-                $list[$orderbyid ? $id : $location] = $instance;
-                $location += $order;
-            }
+        foreach ($results as $id => $result) {
+            $instance = new KunenaMessage($result);
+            $instance->exists(true);
+            self::$_instances[$id]              = $instance;
+            $list[$orderbyid ? $id : $location] = $instance;
+            $location += $order;
         }
 
         unset($results);

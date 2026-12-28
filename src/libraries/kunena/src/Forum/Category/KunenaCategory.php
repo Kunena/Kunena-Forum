@@ -2060,11 +2060,9 @@ class KunenaCategory extends KunenaDatabaseObject
 
         $categories = KunenaCategoryHelper::getChildren(\intval($this->id), -1, ['action' => 'topic.create']);
 
-        if ($categories !== []) {
-            foreach ($categories as $category) {
-                if ($category->isAuthorised('topic.create', null)) {
-                    return $category;
-                }
+        foreach ($categories as $category) {
+            if ($category->isAuthorised('topic.create', null)) {
+                return $category;
             }
         }
 

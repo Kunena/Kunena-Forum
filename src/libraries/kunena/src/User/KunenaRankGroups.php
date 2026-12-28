@@ -141,7 +141,7 @@ abstract class KunenaRankGroups
 
         // The keys are the ids of the ranks (they have to stay text in the JSON of the parameters).
         $params = ComponentHelper::getParams('com_kunena');
-        $params->set('rankgroups', array_combine(array_map(strval(...), array_keys($links)), array_values($links)) ?: []);
+        $params->set('rankgroups', array_combine(array_map(strval(...), array_keys($links)), array_values($links)));
         $json = $params->toString();
 
         $db    = Factory::getContainer()->get(DatabaseInterface::class);

@@ -88,9 +88,6 @@ class UserEdit extends KunenaLayout
             $tab->content    = $this->subRequest('User/Edit/Profile');
             $tab->active     = !isset($tabs['User']);
             $tabs['profile'] = $tab;
-        }
-
-        if ($myProfile) {
             if (KunenaConfig::getInstance()->allowAvatarUpload || KunenaConfig::getInstance()->allowAvatarGallery) {
                 $tab            = new stdClass();
                 $tab->title     = Text::_('COM_KUNENA_PROFILE_EDIT_AVATAR');

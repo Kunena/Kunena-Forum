@@ -152,7 +152,9 @@
  */
 @media (max-width: 991.98px) {
   .knav-offcanvas.offcanvas-start {
-    inset: auto auto calc(4.875rem + 0.5rem + env(safe-area-inset-bottom)) max(0.75rem, 50vw - 13rem);
+    inset: auto auto calc(4.875rem + 0.5rem + env(safe-area-inset-bottom));
+    /* The start of the line, as its tab: on the right in a language from right to left. */
+    inset-inline: max(0.75rem, 50vw - 13rem) auto;
     width: min(18rem, calc(100vw - 1rem));
     height: auto;
     max-height: calc(100dvh - 5rem - 1.5rem - env(safe-area-inset-bottom));
@@ -730,7 +732,8 @@
 
   /* The menu of a guest's tab (a popover, in the top layer): above the bar, at its right end, as the menu of a signed-in user. */
   .agora-tabbar-account {
-    inset: auto max(0.75rem, 50vw - 13rem) calc(4.875rem + 0.5rem + env(safe-area-inset-bottom)) auto;
+    inset: auto auto calc(4.875rem + 0.5rem + env(safe-area-inset-bottom));
+    inset-inline: auto max(0.75rem, 50vw - 13rem);
     width: min(18rem, calc(100vw - 1.5rem));
     margin: 0;
     padding: 1rem;

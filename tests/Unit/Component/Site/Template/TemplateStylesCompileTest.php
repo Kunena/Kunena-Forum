@@ -85,6 +85,9 @@ class TemplateStylesCompileTest extends UnitTestCase
             $this->assertMatchesRegularExpression('/\.agora-row-card\.unapproved \.agora-card\{background:color-mix/', $css);
             $this->assertMatchesRegularExpression('/\.agora-row-card\.deleted \.agora-card\{background:color-mix/', $css);
             $this->assertMatchesRegularExpression('/\.agora-state-deleted\{background:var\(--agora-danger\)/', $css);
+            // The menus of the tab bar open over their tab in a language from right to left too.
+            $this->assertMatchesRegularExpression('/\.knav-offcanvas\.offcanvas-start ?\{[^}]*inset-inline: ?max\(/', $css);
+            $this->assertMatchesRegularExpression('/\.agora-tabbar-account ?\{[^}]*inset-inline: ?auto max\(/', $css);
             $this->assertMatchesRegularExpression('/blockquote\[style\] ?> ?div\[style\]\{background:(transparent|rgba\(0,0,0,0\)) ?!important/', $css);
         }
     }

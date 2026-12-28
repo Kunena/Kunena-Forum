@@ -112,8 +112,8 @@ class KunenaCategory extends KunenaDatabaseObject
         'moderate'                          => ['Read', 'NotBanned', 'Moderate'],
         'admin'                             => ['NotBanned', 'Admin'],
         'topic.read'                        => ['Read'],
-        'topic.create'                      => ['Read', 'GuestWrite', 'NotBanned', 'NotSection', 'Unlocked', 'Channel'],
-        'topic.reply'                       => ['Read', 'GuestWrite', 'NotBanned', 'NotSection', 'Unlocked'],
+        'topic.create'                      => ['Read', 'GuestWrite', 'NotBanned', 'NotIpBanned', 'NotSection', 'Unlocked', 'Channel'],
+        'topic.reply'                       => ['Read', 'GuestWrite', 'NotBanned', 'NotIpBanned', 'NotSection', 'Unlocked'],
         'topic.edit'                        => ['Read', 'NotBanned', 'Unlocked'],
         'topic.move'                        => ['Read', 'NotBanned', 'Moderate', 'Channel'],
         'topic.approve'                     => ['Read', 'NotBanned', 'Moderate'],
@@ -132,7 +132,7 @@ class KunenaCategory extends KunenaDatabaseObject
         'topic.poll.delete'                 => ['Read', 'NotBanned', 'Unlocked', 'Poll', 'Vote'],
         'topic.poll.vote'                   => ['Read', 'NotBanned', 'Unlocked', 'Poll', 'Vote'],
         'topic.post.read'                   => ['Read'],
-        'topic.post.reply'                  => ['Read', 'GuestWrite', 'NotBanned', 'NotSection', 'Unlocked'],
+        'topic.post.reply'                  => ['Read', 'GuestWrite', 'NotBanned', 'NotIpBanned', 'NotSection', 'Unlocked'],
         'topic.post.thankyou'               => ['Read', 'NotBanned', 'Unlocked'],
         'topic.post.unthankyou'             => ['Read', 'NotBanned', 'Unlocked'],
         'topic.post.edit'                   => ['Read', 'NotBanned', 'Unlocked'],
@@ -870,6 +870,38 @@ class KunenaCategory extends KunenaDatabaseObject
         }
 
         return null;
+    }
+
+    /**
+     * A banned IP address writes nothing (such a ban was in the list of the bans only, and a guest of the address went on writing). Only
+     * the visitor himself has the address of the request, and a moderator does not lock himself out.
+     *
+     * @param   KunenaUser  $user  user
+     *
+     * @return  KunenaExceptionAuthorise|null
+     *
+     * @since   Kunena 8.0
+     * @throws  Exception
+     */
+    protected function authoriseNotIpBanned(KunenaUser $user)
+    {
+        // Only the guests: such a ban comes from an old version, is not in the list of the banned users, and would stop all the members
+        // behind the address of a provider.
+        if ($user->userid || KunenaUserHelper::getMyself()->userid) {
+            return null;
+        }
+
+        $ban = KunenaBan::getBanOfIp(KunenaUserHelper::getUserIp());
+
+        if (!$ban) {
+            return null;
+        }
+
+        if (!$ban->isLifetime()) {
+            return new KunenaExceptionAuthorise(Text::sprintf('COM_KUNENA_POST_ERROR_USER_BANNED_NOACCESS_EXPIRY', KunenaDate::getInstance($ban->expiration)->toKunena()), 403);
+        }
+
+        return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_POST_ERROR_USER_BANNED_NOACCESS'), 403);
     }
 
     /**

@@ -170,6 +170,14 @@ class KunenaBan
     protected static mixed $_useridcache = [];
 
     /**
+     * The bans in force of IP addresses without a user, by address, null when they are not read.
+     *
+     * @var     KunenaBan[]|null
+     * @since   Kunena 8.0
+     */
+    private static ?array $ipBans = null;
+
+    /**
      * @var     Date|null
      * @since   Kunena 6.0
      */
@@ -342,6 +350,57 @@ class KunenaBan
         }
 
         return true;
+    }
+
+    /**
+     * The ban in force of an IP address without a user (a ban of a user is not one of the others who share his address), or null.
+     *
+     * @param   string  $ip  The address of the visitor.
+     *
+     * @return  KunenaBan|null
+     *
+     * @since   Kunena 8.0
+     */
+    public static function getBanOfIp(string $ip): ?KunenaBan
+    {
+        $packed = filter_var($ip, FILTER_VALIDATE_IP) !== false ? (string) inet_pton($ip) : '';
+
+        if ($packed === '') {
+            return null;
+        }
+
+        // Asked for every category of a page: the list of the banned addresses is read once.
+        if (self::$ipBans === null) {
+            $db    = Factory::getContainer()->get('DatabaseDriver');
+            $query = $db->createQuery()
+                ->select('*')
+                ->from($db->quoteName('#__kunena_users_banned'))
+                ->where($db->quoteName('ip') . ' <> ' . $db->quote(''))
+                ->where('(' . $db->quoteName('userid') . ' IS NULL OR ' . $db->quoteName('userid') . ' = 0)')
+                ->order($db->quoteName('id') . ' ASC');
+
+            self::$ipBans = [];
+
+            foreach ($db->setQuery($query)->loadAssocList() as $row) {
+                $address = trim((string) $row['ip']);
+
+                if (filter_var($address, FILTER_VALIDATE_IP) === false) {
+                    continue;
+                }
+
+                // Without a user the property of the class, a number, is 0.
+                $ban = new self();
+                $ban->bind(['userid' => 0] + $row);
+                $ban->_exists = true;
+
+                if ($ban->isEnabled()) {
+                    // An IPv6 address has more than one way to write it.
+                    self::$ipBans[(string) inet_pton($address)] = $ban;
+                }
+            }
+        }
+
+        return self::$ipBans[$packed] ?? null;
     }
 
     /**

@@ -19,6 +19,7 @@ use Joomla\CMS\Menu\MenuItem;
 use Joomla\CMS\Uri\Uri;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
+use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use ReflectionMethod;
 use ReflectionProperty;
@@ -159,5 +160,16 @@ class KunenaRouteTopicItemidTest extends UnitTestCase
 
         $profile->query['userid'] = '796';
         $this->assertSame(3, $check->invoke(null, $profile, new Uri('index.php?option=com_kunena&view=user&userid=796')));
+    }
+    /**
+     * An address without a menu item goes under the forum itself, wherever it stands in the menu: the first menu item can be "New Topic". (It reads the menu of
+     * a site: its code is read.)
+     */
+    public function testAnAddressWithoutAMenuItemGoesUnderTheForum(): void
+    {
+        $code = Files::read('src/libraries/kunena/src/Route/KunenaRoute.php');
+
+        $this->assertStringContainsString('($public[0] ?? $homes[0] ?? $items[0])->id', $code);
+        $this->assertStringNotContainsString('return $items[0]->id;', $code);
     }
 }

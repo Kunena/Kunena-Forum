@@ -104,6 +104,8 @@ class RouterPreprocessTest extends UnitTestCase
     public static function notCarried(): array
     {
         return [
+            'a topic under "New Topic"'          => [['view' => 'topic', 'layout' => 'create'], ['view' => 'topic', 'catid' => 3, 'id' => 9]],
+            'a profile under the user list'      => [['view' => 'user', 'layout' => 'list'], ['view' => 'user', 'userid' => 797]],
             'the recent topics under the index'  => [['view' => 'category', 'layout' => 'list'], ['view' => 'topics', 'mode' => 'replies']],
             'a profile under the index'          => [['view' => 'category', 'layout' => 'list'], ['view' => 'user', 'userid' => 797]],
             'the search under the recent topics' => [['view' => 'topics'], ['view' => 'search']],

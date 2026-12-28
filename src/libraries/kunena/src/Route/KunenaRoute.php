@@ -16,6 +16,7 @@ namespace Kunena\Forum\Libraries\Route;
 \defined('_JEXEC') or die();
 
 use Exception;
+use Joomla\CMS\Access\Access;
 use Joomla\CMS\Application\ApplicationHelper;
 use Joomla\CMS\Cache\CacheController;
 use Joomla\CMS\Cache\CacheControllerFactoryInterface;
@@ -575,11 +576,16 @@ abstract class KunenaRoute
         $app       = KunenaFactory::getApplication();
         $items     = $app->getMenu('site')->getItems('component_id', $component->id);
 
-        if ($items) {
-            return $items[0]->id;
+        if (!$items) {
+            return 0;
         }
 
-        return 0;
+        // The forum itself carries every page: "New Topic" or "User List" before it in the menu gave its own page instead of the topic or the profile of the
+        // address. The administrator and the scheduler get the menu items of every access level: one for everybody comes first there.
+        $homes  = array_values(array_filter($items, static fn ($item): bool => ($item->query['view'] ?? '') === 'home'));
+        $public = $app->isClient('site') ? $homes : array_values(array_filter($homes, static fn ($item): bool => \in_array((int) $item->access, Access::getAuthorisedViewLevels(0), true)));
+
+        return (int) ($public[0] ?? $homes[0] ?? $items[0])->id;
     }
 
     /**

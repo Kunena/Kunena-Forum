@@ -153,6 +153,12 @@ class Router extends RouterView
         $menuView = (string) ($menuQuery['view'] ?? '');
         $view     = (string) ($query['view'] ?? '');
 
+        // One topic under "New Topic" (layout=create), one profile under "User List" (layout=list): parse() gives the layout of the menu item, so the page was the
+        // form or the list.
+        if ($view === $menuView && !\in_array($menuQuery['layout'] ?? '', ['', 'default'], true) && empty($query['layout']) && (!empty($query['id']) || !empty($query['userid']))) {
+            return false;
+        }
+
         if ($view === '' || \in_array($menuView, ['', 'home', 'entrypage'], true) || $view === $menuView) {
             return true;
         }

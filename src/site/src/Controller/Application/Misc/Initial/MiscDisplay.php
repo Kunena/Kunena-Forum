@@ -225,7 +225,8 @@ class MiscDisplay extends Display
         if ($format == 'html') {
             $this->body = trim($body);
         } elseif ($format == 'text') {
-            $this->body = htmlspecialchars($body, ENT_COMPAT, 'UTF-8');
+            // The lines of the text area stay lines: the whole text was one paragraph.
+            $this->body = nl2br(htmlspecialchars((string) $body, ENT_COMPAT, 'UTF-8'));
         } else {
             // Not from the cache: the text depends on the reader ([hide], the guest texts of links and images). The copy had only the
             // text as its key, so with the cache of Joomla on, a guest got the hidden text of the member who had opened the page before.

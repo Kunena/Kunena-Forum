@@ -51,7 +51,7 @@ class MiscDisplayHiddenTextTest extends LibraryTestCase
         $application->method('getDocument')->willReturn($this->createStub(HtmlDocument::class));
         $application->method('getDispatcher')->willReturn(Factory::getApplication()->getDispatcher());
         // SiteApplication::getParams() is not in CMSApplication, and SiteApplication is final.
-        $page = new class ($application, new Registry(['body' => 'Open [hide]SECRET[/hide]', 'body_format' => $format])) {
+        $page = new class ($application, new Registry(['body' => 'Open [hide]SECRET[/hide]' . "\n<b>", 'body_format' => $format])) {
             public function __construct(private readonly CMSApplication $application, private readonly Registry $params)
             {
             }
@@ -123,5 +123,10 @@ class MiscDisplayHiddenTextTest extends LibraryTestCase
         $this->assertStringContainsString('Open', $body);
         $this->assertStringContainsString('COM_KUNENA_BBCODE_HIDDENTEXT', $body);
         $this->assertStringNotContainsString('SECRET', $body);
+    }
+
+    public function testAPlainTextKeepsItsLines(): void
+    {
+        $this->assertSame("Open [hide]SECRET[/hide]<br />\n&lt;b&gt;", $this->body('text'));
     }
 }

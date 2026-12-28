@@ -111,21 +111,21 @@
   gap: 0.5rem;
 }
 
-/* A search with its icon inside the field, on the left. */
+/* A search with its icon inside the field, at its start. */
 .agora-filter-field {
   position: relative;
   display: block;
   margin: 0;
 
   .form-control {
-    padding-left: 2.25rem;
+    padding-inline-start: 2.25rem;
   }
 }
 
 .agora-filter-icon {
   position: absolute;
   top: 50%;
-  left: 0.75rem;
+  inset-inline-start: 0.75rem;
   display: inline-grid;
   color: var(--agora-text-muted);
   pointer-events: none;

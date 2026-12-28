@@ -334,7 +334,7 @@
     }
 
     .offset-sm-2 {
-      margin-left: 0;
+      margin-inline-start: 0;
     }
 
     .col-md-10.center > .btn {
@@ -343,11 +343,11 @@
   }
 
   .form-horizontal .controls {
-    margin-left: 0;
+    margin-inline-start: 0;
   }
 
   .ktxtarea {
-    margin-left: 0;
+    margin-inline-start: 0;
   }
 
   /* Modals use the whole width. */

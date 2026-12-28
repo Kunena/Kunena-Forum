@@ -323,7 +323,7 @@ textarea.span12,
   blockquote {
     padding: 0.25rem 0.75rem;
     margin: 0.5rem 0;
-    border-left: 3px solid var(--agora-border-strong);
+    border-inline-start: 3px solid var(--agora-border-strong);
   }
 
   pre {
@@ -484,11 +484,11 @@ textarea.span12,
   }
 
   > :not(caption) > * > :first-child {
-    padding-left: 1rem;
+    padding-inline-start: 1rem;
   }
 
   > :not(caption) > * > :last-child {
-    padding-right: 1rem;
+    padding-inline-end: 1rem;
   }
 
   td.nowrap:has(> .overflow) {

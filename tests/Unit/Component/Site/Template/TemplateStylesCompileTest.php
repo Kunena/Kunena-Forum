@@ -110,7 +110,7 @@ class TemplateStylesCompileTest extends UnitTestCase
             $this->assertDoesNotMatchRegularExpression('/\.agora-cat-stats dt\{[^}]*uppercase/', $css);
             $this->assertMatchesRegularExpression('/\.topic-starter,[^{]*\.topic-moderator\{[^}]*max-width:100%[^}]*white-space:normal/', $css);
             // The date of a message is not printed over its title or the badge of the accepted answer.
-            $this->assertMatchesRegularExpression('/\.message-published \.mykmsg-header,[^{]*\.message-published \.kmsg-answer\{padding-right:18rem ?!important\}/', $css);
+            $this->assertMatchesRegularExpression('/\.message-published \.mykmsg-header,[^{]*\.message-published \.kmsg-answer\{padding-inline-end:18rem ?!important\}/', $css);
             $this->assertMatchesRegularExpression('/blockquote\[style\] ?> ?div\[style\]\{background:(transparent|rgba\(0,0,0,0\)) ?!important/', $css);
         }
     }

@@ -401,9 +401,9 @@ pre.bbcode_code_body:has(> code.hljs) {
   }
 }
 
-/* The time and the IP: on a narrow screen a line of their own, at the right, above the message; on a wide screen on the line of
- * the title of the message (shown from 576px), at its right (as the float was). The selector is as precise as the one of the
- * column of the message. */
+/* The time and the IP: on a narrow screen a line of their own, at its end, above the message; on a wide screen on the line of
+ * the title of the message (shown from 576px), at its end (as the float was; the left in a language from right to left). The
+ * selector is as precise as the one of the column of the message. */
 .row.message > .message-published > small.float-end {
   align-self: flex-end;
   margin: 0 0 0.25rem;
@@ -413,7 +413,7 @@ pre.bbcode_code_body:has(> code.hljs) {
   .row.message > .message-published > small.float-end {
     position: absolute;
     top: var(--agora-pad);
-    right: var(--agora-pad);
+    inset-inline-end: var(--agora-pad);
     max-width: 17rem;
     margin: 0;
     text-align: end;
@@ -423,7 +423,7 @@ pre.bbcode_code_body:has(> code.hljs) {
    * wraps before it reaches them. On the header itself: its span is "inline !important" (d-sm-inline), where the room was only at the end. */
   .row.message > .message-published .mykmsg-header,
   .row.message > .message-published .kmsg-answer {
-    padding-right: 18rem !important;
+    padding-inline-end: 18rem !important;
   }
 }
 
@@ -432,13 +432,13 @@ pre.bbcode_code_body:has(> code.hljs) {
 .message-published:has(> .report.pb-5 ~ .clearfix + .btn-toolbar) {
   > .report.pb-5 {
     position: absolute;
-    right: var(--agora-pad);
+    inset-inline-end: var(--agora-pad);
     bottom: calc(var(--agora-pad) + 6px);
     margin: 0;
   }
 
   > .btn-toolbar {
-    padding-right: 8rem;
+    padding-inline-end: 8rem;
   }
 }
 

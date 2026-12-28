@@ -109,9 +109,11 @@
 .agora-cat-stats {
   width: 9.5rem;
 
+  /* As wide as the words are, in capitals and in two equal columns the longer words of other languages ("Onderwerpen") were broken. */
   dl {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, auto);
+    justify-content: space-evenly;
     gap: 0.5rem;
     margin: 0;
     text-align: center;
@@ -121,8 +123,6 @@
     font-size: 0.68rem;
     font-weight: 600;
     color: var(--agora-text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
   }
 
   dd {

@@ -177,10 +177,11 @@
   .topic-moderator {
     display: inline-block;
     width: auto;
+    max-width: 100%;
     padding: 0.25rem 0.5rem;
     line-height: 1.4;
     text-transform: none;
-    white-space: nowrap;
+    white-space: normal;
     border: 0;
     margin-top: 0.25rem;
     font-size: 0.72rem;
@@ -197,7 +198,9 @@
   text-align: center;
 
   .heading {
+    max-width: 100%;
     min-height: 30px;
+    padding-inline: 0.5rem;
     font-size: 0.78rem;
   }
 

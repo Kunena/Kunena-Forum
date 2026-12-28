@@ -105,6 +105,10 @@ class TemplateStylesCompileTest extends UnitTestCase
             // The menus of the tab bar open over their tab in a language from right to left too.
             $this->assertMatchesRegularExpression('/\.knav-offcanvas\.offcanvas-start ?\{[^}]*inset-inline: ?max\(/', $css);
             $this->assertMatchesRegularExpression('/\.agora-tabbar-account ?\{[^}]*inset-inline: ?auto max\(/', $css);
+            // "Onderwerpen" and "Berichten" fit in the index, and the badge of the author of the topic stays in its column.
+            $this->assertMatchesRegularExpression('/\.agora-cat-stats dl\{display:grid;grid-template-columns:repeat\(2, ?auto\)/', $css);
+            $this->assertDoesNotMatchRegularExpression('/\.agora-cat-stats dt\{[^}]*uppercase/', $css);
+            $this->assertMatchesRegularExpression('/\.topic-starter,[^{]*\.topic-moderator\{[^}]*max-width:100%[^}]*white-space:normal/', $css);
             // The date of a message is not printed over its title or the badge of the accepted answer.
             $this->assertMatchesRegularExpression('/\.message-published \.mykmsg-header,[^{]*\.message-published \.kmsg-answer\{padding-right:18rem ?!important\}/', $css);
             $this->assertMatchesRegularExpression('/blockquote\[style\] ?> ?div\[style\]\{background:(transparent|rgba\(0,0,0,0\)) ?!important/', $css);

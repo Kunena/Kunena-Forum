@@ -73,7 +73,7 @@ $wa->useScript('multiselect');
                                 <label for="krank-title"><?php echo Text::_('COM_KUNENA_RANKS'); ?></label>
                             </td>
                             <td style="width: 80%">
-                                <input id="krank-title" class="form-control" type="text" name="rankTitle"
+                                <input id="krank-title" class="form-control" type="text" name="rankTitle" maxlength="255"
                                            value="<?php echo $this->escape((string) ($this->rankSelected->rankTitle ?? '')) ?>"/>
                             </td>
                         </tr>

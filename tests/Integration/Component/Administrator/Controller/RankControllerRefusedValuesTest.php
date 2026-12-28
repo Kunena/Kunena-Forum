@@ -55,4 +55,22 @@ class RankControllerRefusedValuesTest extends ControllerTestCase
 
         return array_map(static fn (array $row): array => array_map(strval(...), $row), $this->fetchAll('SELECT rankMin, rankImage FROM #__kunena_ranks'));
     }
+    /**
+     * The column has 255 characters: the error of the database was the message, and the form of a new rank was empty.
+     */
+    #[TestWith([0])]
+    #[TestWith([5])]
+    public function testATooLongTitleIsRefusedAndStaysInTheForm(int $id): void
+    {
+        $this->user(10);
+        $this->insertRow('#__kunena_ranks', ['rankId' => 5, 'rankTitle' => 'Fresh', 'rankMin' => 3, 'rankSpecial' => 0, 'rankImage' => 'rank1.gif']);
+
+        $title = str_repeat('é', 256);
+        $this->runTask('save', 10, ['rankid' => $id, 'rankTitle' => $title, 'rankImage' => 'rank2.gif', 'rankMin' => '7'], 'post', 'administrator');
+
+        $this->assertSame(['error'], array_column($this->messages, 1));
+        $this->assertStringNotContainsString('Data too long', $this->messages[0][0]);
+        $this->assertSame($title, $this->userState['com_kunena.edit.rank.data']['rankTitle'] ?? null);
+        $this->assertCount(1, $this->fetchAll("SELECT rankId FROM #__kunena_ranks WHERE rankTitle = 'Fresh'"));
+    }
 }

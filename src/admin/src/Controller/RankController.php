@@ -117,9 +117,11 @@ class RankController extends AdminController
         }
 
         // A whole number which fits the column: "1.000" was saved as 1, so everybody had the rank from the first post. And the image as it was
-        // chosen: a name with other characters was changed without a word, to a file which is not there.
+        // chosen: a name with other characters was changed without a word, to a file which is not there. The title in the 255 characters of its
+        // column: a longer one was the error of the database.
         foreach (
             [
+                'COM_KUNENA_RANKS'      => mb_strlen($rankTitle) <= 255,
                 'COM_KUNENA_RANKSMIN'   => ctype_digit($rankMin) && \strlen($rankMin) < 9 && (int) $rankMin <= 16777215,
                 'COM_KUNENA_RANKSIMAGE' => $imageValid,
             ] as $label => $valid
@@ -152,14 +154,14 @@ class RankController extends AdminController
             // Insert columns.
             $columns = ['rankTitle', 'rankImage', 'rankSpecial', 'rankMin'];
 
-            // Insert values.
-            $values = [$db->quote($rankTitle), $db->quote($rankImage), $db->quote($rankSpecial), $db->quote($rankMin)];
+            // Insert values (not in $values: a refused save shows the form with those, and the one of a new rank was empty).
+            $row = [$db->quote($rankTitle), $db->quote($rankImage), $db->quote($rankSpecial), $db->quote($rankMin)];
 
             // Prepare the insert query.
             $query
                 ->insert($db->quoteName('#__kunena_ranks'))
                 ->columns($db->quoteName($columns))
-                ->values(implode(',', $values));
+                ->values(implode(',', $row));
 
             $db->setQuery($query);
 

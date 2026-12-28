@@ -487,6 +487,11 @@ trait BBCodeMediaTrait
 
         $vid_source = str_replace('%vcode%', htmlspecialchars($content, ENT_QUOTES, 'UTF-8'), $vid_source);
 
+        // A link to a moment of a video of YouTube starts there.
+        if ($vid["type"] === 'youtube' && ($vid_start = KunenaMediaEmbed::youtubeStart((string) ($vid_parts['query'] ?? '')))) {
+            $vid_source .= '?start=' . $vid_start;
+        }
+
         // An unlisted video of Vimeo plays with its key only, which is behind the number (vimeo.com/123/abc) or in the address of the player.
         if ($vid["type"] === 'vimeo' && preg_match('#/\d+(?:/|\?(?:[^\#]*[&;])?h=)([0-9a-f]{6,64})(?:[/?&\#]|$)#', $vid_address, $vid_regs)) {
             $vid_source .= '&amp;h=' . $vid_regs[1];

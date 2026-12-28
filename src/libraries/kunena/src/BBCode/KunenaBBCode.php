@@ -862,9 +862,11 @@ class KunenaBBCode extends BBCode
             $video = KunenaMediaEmbed::youtube((string) $params['host'], (string) $params['path'], (string) $params['query']);
 
             if ($video !== null) {
+                $start = KunenaMediaEmbed::youtubeStart((string) $params['query']);
+
                 // Always https: behind a proxy which ends the https Joomla sees http, and the browser blocks a player over HTTP in a
                 // page over HTTPS. A player over HTTPS works in a page over HTTP too.
-                return '<div class="embed-responsive embed-responsive-16by9"><iframe width="425" height="344" src="https://www.youtube-nocookie.com/embed/' . urlencode($video) . '" allowfullscreen style="border: 0"></iframe></div>';
+                return '<div class="embed-responsive embed-responsive-16by9"><iframe width="425" height="344" src="https://www.youtube-nocookie.com/embed/' . urlencode($video) . ($start ? '?start=' . $start : '') . '" allowfullscreen style="border: 0"></iframe></div>';
             }
         }
 

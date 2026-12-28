@@ -68,7 +68,29 @@ abstract class KunenaMediaEmbed
             }
         }
 
-        return $video !== null && preg_match('/^[\w\-]{6,32}$/D', $video) ? $video : null;
+        // "embed/videoseries" is the player of a playlist, not a video with that id.
+        return $video !== null && $video !== 'videoseries' && preg_match('/^[\w\-]{6,32}$/D', $video) ? $video : null;
+    }
+
+    /**
+     * The second at which the video of an address of YouTube starts, as its button "Share" writes it (t=90, t=90s, t=1h2m3s, start=90).
+     *
+     * @param   string  $query  The query of the address.
+     *
+     * @return  integer  0: at its start.
+     *
+     * @since   Kunena 8.0
+     */
+    public static function youtubeStart(string $query): int
+    {
+        parse_str($query, $values);
+        $time = $values['t'] ?? $values['start'] ?? '';
+
+        if (!\is_string($time) || !preg_match('/^(?:(\d{1,2})h)?(?:(\d{1,4})m)?(?:(\d{1,6})s?)?$/D', $time, $parts)) {
+            return 0;
+        }
+
+        return (int) ($parts[1] ?? 0) * 3600 + (int) ($parts[2] ?? 0) * 60 + (int) ($parts[3] ?? 0);
     }
 
     public static function deezer(string $host, string $path): ?string

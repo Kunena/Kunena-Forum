@@ -37,6 +37,7 @@ class KunenaMediaEmbedYoutubeTest extends UnitTestCase
             'live stream'            => ['https://youtube.com/live/' . self::ID, true],
             'player'                 => ['https://www.youtube-nocookie.com/embed/' . self::ID, true],
             'mobile site'            => ['https://m.youtube.com/watch?v=' . self::ID, true],
+            'player of a playlist'   => ['https://www.youtube.com/embed/videoseries?list=PL1', false],
             'a channel'              => ['https://www.youtube.com/@somebody', false],
             'the home page'          => ['https://www.youtube.com/', false],
             'an id with a quote'     => ['https://youtu.be/abc"onload="x', false],
@@ -66,5 +67,17 @@ class KunenaMediaEmbedYoutubeTest extends UnitTestCase
         $this->assertSame(2, substr_count($source, 'KunenaMediaEmbed::youtube('));
         $this->assertStringContainsString("case 'youtu':", $source, 'The short link (youtu.be) is a video of YouTube.');
         $this->assertStringContainsString('$content     = $vid_code;', $source, 'The tag shows the video which was read.');
+    }
+    /**
+     * A link to a moment of a video played it from its start.
+     */
+    public function testTheVideoStartsAtTheMomentOfTheAddress(): void
+    {
+        foreach (['v=a&t=90' => 90, 't=90s' => 90, 't=1h2m3s' => 3723, 't=2m' => 120, 'start=5' => 5, '' => 0, 't=x' => 0, 't[]=9' => 0] as $query => $start) {
+            $this->assertSame($start, KunenaMediaEmbed::youtubeStart($query), $query);
+        }
+
+        $this->assertStringContainsString("(\$start ? '?start=' . \$start : '')", Files::read('src/libraries/kunena/src/BBCode/KunenaBBCode.php'));
+        $this->assertStringContainsString('?start=', Files::read('src/libraries/kunena/src/BBCode/Library/BBCodeMediaTrait.php'));
     }
 }

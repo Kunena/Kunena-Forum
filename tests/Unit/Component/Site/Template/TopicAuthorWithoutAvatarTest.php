@@ -36,4 +36,13 @@ class TopicAuthorWithoutAvatarTest extends UnitTestCase
             $this->assertSame(preg_match_all('/\bif \(/', $between) - 1, preg_match_all('/\bendif;/', $between), $layout);
         }
     }
+    /**
+     * A guest, an anonymous poster and a deleted user have no second name: with the option "Optional username" the box showed "[]".
+     */
+    public function testAnAuthorWithoutAnAccountHasNoSecondName(): void
+    {
+        foreach (['default', 'horizontal'] as $layout) {
+            $this->assertStringContainsString('if ($optional_username && $user->userid) :', Files::read('src/site/template/aurelia/layouts/user/profile/' . $layout . '.php'), $layout);
+        }
+    }
 }

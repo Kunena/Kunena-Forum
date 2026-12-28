@@ -45,7 +45,8 @@ $medals   = $activity?->getUserMedals((int) $user->userid);
     <li>
         <strong><?php echo $user->getLink(null, null, '', '', null, $this->category_id); ?></strong>
     </li>
-    <?php if ($optional_username) :
+    <?php // A guest or a deleted user has no second name: "[]" stood there.
+    if ($optional_username && $user->userid) :
         ?>
         <li>
             [<?php echo $user->getLinkNoStyle('', '', 'kpost-username-optional') ?>]

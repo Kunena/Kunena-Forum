@@ -213,7 +213,7 @@ $template = KunenaTemplate::getInstance();
                                                                 </label>
                                                             </td>
                                                             <td>
-                                                                <input id="location" type="text" name="location"
+                                                                <input id="location" type="text" name="location" maxlength="50"
                                                                     class="inputbox form-control w-100"
                                                                     value="<?php echo $this->escape($this->user->location); ?>" />
                                                             </td>
@@ -253,7 +253,7 @@ $template = KunenaTemplate::getInstance();
                                                             <td>
                                                                 <span class="hasTooltip d-block"
                                                                     title="<?php echo Text::_('COM_KUNENA_MYPROFILE_WEBSITE_NAME_DESC'); ?>">
-                                                                    <input id="social-site" type="text" name="websitename"
+                                                                    <input id="social-site" type="text" name="websitename" maxlength="50"
                                                                         class="inputbox form-control w-100"
                                                                         value="<?php echo $this->escape($this->user->websitename); ?>" />
                                                                 </span>

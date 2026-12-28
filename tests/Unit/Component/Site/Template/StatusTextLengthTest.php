@@ -36,4 +36,16 @@ class StatusTextLengthTest extends UnitTestCase
     {
         $this->assertStringContainsString('name="location" maxlength="50"', file_get_contents(\dirname(__DIR__, 5) . '/src/site/template/aurelia/layouts/user/edit/profile/default.php'));
     }
+
+    /**
+     * And in the form of the backend, with the name of the website, which has 50 too (KunenaUser::save()).
+     */
+    public function testTheFormOfTheBackendStopsAtTheLengths(): void
+    {
+        $form = Files::read('src/admin/tmpl/user/edit.php');
+
+        $this->assertStringContainsString('name="location" maxlength="50"', $form);
+        $this->assertStringContainsString('name="websitename" maxlength="50"', $form);
+        $this->assertStringContainsString('maxlength="50" name="websitename"', Files::read('src/site/template/aurelia/layouts/user/edit/profile/default.php'));
+    }
 }

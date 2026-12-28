@@ -108,7 +108,7 @@ $template = KunenaTemplate::getInstance();
             </td>
             <td>
                 <span class="hasTooltip" data-bs-toggle="tooltip" title="<?php echo Text::_('COM_KUNENA_MYPROFILE_WEBSITE_NAME_DESC'); ?>">
-                    <input id="social-site" type="text" maxlength="25" name="websitename" class="form-control"
+                    <input id="social-site" type="text" maxlength="50" name="websitename" class="form-control"
                         value="<?php echo $this->escape($this->profile->websitename); ?>" />
                 </span>
             </td>

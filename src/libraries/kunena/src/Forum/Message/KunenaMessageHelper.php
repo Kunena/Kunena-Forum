@@ -1017,7 +1017,8 @@ abstract class KunenaMessageHelper
             ->innerJoin($db->quoteName('#__kunena_messages_text', 't') . ' ON ' . $db->quoteName('m.id') . ' = ' . $db->quoteName('t.mesid'))
             ->where($db->quoteName('m.thread') . ' = ' . $db->quote($topic_id))
             ->andWhere($db->quoteName('m.hold') . ' IN (' . $hold . ')')
-            ->order($db->escape('m.time ' . $ordering));
+            // The id too, as getLocation() counts: messages of the same second (an import) came in any order, one on two pages and another on none.
+            ->order($db->escape('m.time ' . $ordering . ', m.id ' . $ordering));
         $query->setLimit($limit, $start);
         $db->setQuery($query);
 

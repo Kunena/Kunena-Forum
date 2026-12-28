@@ -230,3 +230,9 @@ test('a name with a dollar sign is shown as it is', () => {
 	assert.equal(format('Reply to %s', 'Ca$$h $&'), 'Reply to Ca$$h $&');
 	assert.match(toast, /replace\('%s', \(\) => item\.from\)/);
 });
+
+test('an old conversation has no field for an answer when the private messages are off', () => {
+	assert.match(code, /data-messages="<\?php echo \$messages \? 1 : 0; \?>"/);
+	assert.match(code, /canSend = root\.dataset\.messages === '1'/);
+	assert.match(code, /\(otherId > 0 && canSend \? '<div class="kinbox-replybox">'/);
+});

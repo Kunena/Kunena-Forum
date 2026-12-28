@@ -71,6 +71,7 @@ $e = static fn (string $text): string => htmlspecialchars($text, ENT_QUOTES, 'UT
      data-toid="<?php echo (int) $toId; ?>"
      data-openid="<?php echo (int) $openId; ?>"
      data-usersearch="<?php echo $e($userSearch); ?>"
+     data-messages="<?php echo $messages ? 1 : 0; ?>"
      data-attach="<?php echo $attachments ? 1 : 0; ?>"
      data-strings="<?php echo $e(json_encode($strings)); ?>">
     <div class="kinbox-bar">
@@ -524,6 +525,7 @@ $e = static fn (string $text): string => htmlspecialchars($text, ENT_QUOTES, 'UT
             var otherName = other ? other.from : first.to;
             var otherAvatar = other ? other.avatar : first.to_avatar;
             var attach = root.dataset.attach === '1';
+            var canSend = root.dataset.messages === '1';
 
             // The answer which is not sent yet comes back with its conversation: it was gone when another one was opened.
             var typed = el('replybody');
@@ -544,8 +546,8 @@ $e = static fn (string $text): string => htmlspecialchars($text, ENT_QUOTES, 'UT
                 + '<div class="kinbox-messages" role="log" data-role="messages">'
                 + data.items.map(function (m, index) { return message(m, data.items[index + 1], data.items[index - 1]); }).join('')
                 + '</div>'
-                // Nobody is there to answer when the account of the other user was deleted.
-                + (otherId > 0 ? '<div class="kinbox-replybox">'
+                // Nobody is there to answer when the account of the other user was deleted, and no answer is sent when the private messages were switched off.
+                + (otherId > 0 && canSend ? '<div class="kinbox-replybox">'
                 + '<textarea class="form-control" rows="1" maxlength="10000" data-role="replybody" placeholder="' + esc(format(S.replyTo, otherName)) + '" aria-label="' + esc(format(S.replyTo, otherName)) + '"></textarea>'
                 + '<div class="kinbox-replyactions">'
                 + (attach ? '<label class="kinbox-icon m-0" for="kinbox-replyfiles" title="' + esc(S.attachTo) + '">' + I.clip + '<span class="visually-hidden">' + esc(S.attachTo) + '</span></label>'

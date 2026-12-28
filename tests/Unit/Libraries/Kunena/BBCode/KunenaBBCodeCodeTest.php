@@ -262,4 +262,13 @@ class KunenaBBCodeCodeTest extends UnitTestCase
         $this->assertSame("\n", $rule['plain_end']);
         $this->assertArrayNotHasKey('template', $rule);
     }
+    /**
+     * SCEditor writes the code right behind the tag: the first line lost its indent, and copied YAML or Python was broken.
+     */
+    public function testTheFirstLineKeepsItsIndent(): void
+    {
+        $this->assertSame("    first\n      second", $this->code($this->parse("[code]    first\n      second[/code]"))->textContent);
+        $this->assertSame("    first\n", $this->code($this->parse("[code]\n    first\n\n[/code]"))->textContent);
+        $this->assertSame('  first', $this->code($this->parse("[code]  \n  first\n[/code]"))->textContent);
+    }
 }

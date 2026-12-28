@@ -1481,7 +1481,7 @@ class KunenaBBCodeLibrary extends BBCodeLibrary // phpcs:ignore PSR1.Classes.Cla
             'allow_in'      => ['listitem', 'block', 'columns'],
             'content'       => BBCode::BBCODE_VERBATIM,
             'before_tag'    => "sns",
-            'after_tag'     => "sn",
+            'after_tag'     => "n",
             'before_endtag' => "sn",
             'after_endtag'  => "sns",
             'plain_start'   => "\n<b>Code:</b>\n",

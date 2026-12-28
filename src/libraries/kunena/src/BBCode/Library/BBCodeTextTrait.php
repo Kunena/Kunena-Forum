@@ -77,6 +77,9 @@ trait BBCodeTextTrait
 
         // The content of a verbatim tag is already encoded by the parser: htmlspecialchars(..., ENT_QUOTES) in
         // BBCode::processVerbatimTag(). It is inserted as it is, neither decoded nor encoded a second time.
+        // Blanks behind the tag belong to the code (the indent of its first line), but not when the line ends there.
+        $content = preg_replace('/^[ \t]+\n/', '', (string) $content);
+
         return "\n<div class=\"bbcode_code\">\n<div class=\"bbcode_code_head\">Code:</div>\n<pre class=\"bbcode_code_body\"><code"
             . $class . '>' . $content . "</code></pre>\n</div>\n";
     }

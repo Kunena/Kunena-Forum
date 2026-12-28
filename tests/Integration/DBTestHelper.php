@@ -260,7 +260,7 @@ class DBTestHelper
         } catch (Throwable $e) {
             self::$driver = null;
 
-            throw new DBUnavailableException('The database of the tests can not be opened: ' . $e->getMessage());
+            throw new DBUnavailableException('The database of the tests can not be opened: ' . $e->getMessage(), previous: $e);
         }
 
         return self::$driver;

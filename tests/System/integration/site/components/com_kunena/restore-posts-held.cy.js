@@ -13,7 +13,8 @@ describe('Kunena moderation: the restore of chosen posts', () => {
       `INSERT INTO #__kunena_topics (category_id, subject, icon_id, label_id, locked, hold, ordering, posts, hits, attachments, poll_id, moved_id, first_post_id, first_post_time, first_post_userid, first_post_message, first_post_guest_name, last_post_id, last_post_time, last_post_userid, last_post_message, last_post_guest_name, rating, params) VALUES (3, 'Cypress restore ${stamp}', 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, UNIX_TIMESTAMP() - 60, 798, 'x', '', 0, UNIX_TIMESTAMP() - 60, 798, 'x', '', 0, '')`,
     ).then((topic) => {
       ids.topic = topic.insertId;
-      const message = (parent, held, time) => `INSERT INTO #__kunena_messages (parent, thread, catid, name, userid, email, subject, time, ip, topic_emoticon, locked, hold, ordering, hits, moved, modified_by, modified_time, modified_reason) VALUES (${parent}, ${topic.insertId}, 3, 'ci-user', 798, '', 'Cypress restore ${stamp}', UNIX_TIMESTAMP() - ${time}, '127.0.0.2', 0, 0, ${held}, 0, 0, 0, 0, 0, '')`;
+      // With the time of the trash: the scheduled task which empties the trash deletes a post without one, also in the middle of this test.
+      const message = (parent, held, time) => `INSERT INTO #__kunena_messages (parent, thread, catid, name, userid, email, subject, time, ip, topic_emoticon, locked, hold, ordering, hits, moved, modified_by, modified_time, modified_reason, deleted_time) VALUES (${parent}, ${topic.insertId}, 3, 'ci-user', 798, '', 'Cypress restore ${stamp}', UNIX_TIMESTAMP() - ${time}, '127.0.0.2', 0, 0, ${held}, 0, 0, 0, 0, 0, '', ${held === 2 ? 'UNIX_TIMESTAMP()' : 0})`;
 
       const text = (id) => cy.task('queryDB', `INSERT INTO #__kunena_messages_text (mesid, message) VALUES (${id}, 'A post.')`);
 

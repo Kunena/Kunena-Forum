@@ -78,7 +78,7 @@ class AccessibleMarkupTest extends UnitTestCase
         $this->assertSame(1, preg_match("/preg_match\('(.+?)', \(string\) \\\$accessinput\['input'\]/", $source, $found));
         $this->assertSame(1, preg_match($found[1], '<div id="wrapper"><select name="access" id="access_1" class="x">', $field));
         $this->assertSame('access_1', $field[1]);
-        $this->assertSame(0, preg_match($found[1], '<select name="access" data-id="no">'));
+        $this->assertDoesNotMatchRegularExpression($found[1], '<select name="access" data-id="no">');
     }
 
     public function testTheTableOfTheIndexNamesItsColumns(): void

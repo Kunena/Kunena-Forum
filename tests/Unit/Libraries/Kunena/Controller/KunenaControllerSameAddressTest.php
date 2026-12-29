@@ -65,6 +65,6 @@ class KunenaControllerSameAddressTest extends UnitTestCase
     {
         $source = Files::read('src/libraries/kunena/src/Controller/KunenaController.php');
 
-        $this->assertSame(1, preg_match('/if \(!self::isSameAddress\(\$route, \$current\)\) \{.*?\$this->app->redirect\(\$route, 301\);/s', $source));
+        $this->assertMatchesRegularExpression('/if \(!self::isSameAddress\(\$route, \$current\)\) \{.*?\$this->app->redirect\(\$route, 301\);/s', $source);
     }
 }

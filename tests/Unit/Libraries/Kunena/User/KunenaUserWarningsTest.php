@@ -146,7 +146,7 @@ class KunenaUserWarningsTest extends UnitTestCase
 
         // save() waits for a second request with the same ban, store() checks and stores it.
         $this->assertSame(1, preg_match('/public function save\(\$updateOnly = false, bool \$byRule = false\): bool\s*\{(.*?)\n    \}\n/s', $ban, $m));
-        $this->assertSame(0, preg_match('/->store\((?!\$updateOnly, \$byRule\)|false, \$byRule\))/', $m[1]));
+        $this->assertDoesNotMatchRegularExpression('/->store\((?!\$updateOnly, \$byRule\)|false, \$byRule\))/', $m[1]);
         $this->assertSame(1, preg_match('/private function store\([^)]*\): bool\s*\{(.*?)\n    \}\n/s', $ban, $m));
         $this->assertStringContainsString('$this->canBan($byRule);', $m[1]);
     }

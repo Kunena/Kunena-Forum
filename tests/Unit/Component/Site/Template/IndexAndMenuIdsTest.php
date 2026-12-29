@@ -55,6 +55,6 @@ class IndexAndMenuIdsTest extends UnitTestCase
 
         $this->assertSame(1, preg_match('/<button class="navbar-toggler"[^>]* aria-controls="([^"]+)"/', $layout, $button));
         $this->assertStringContainsString(' id="' . $button[1] . '"', $layout);
-        $this->assertSame(0, preg_match('/aria-label="[A-Za-z]/', $layout), 'The texts for screen readers are language keys.');
+        $this->assertDoesNotMatchRegularExpression('/aria-label="[A-Za-z]/', $layout, 'The texts for screen readers are language keys.');
     }
 }

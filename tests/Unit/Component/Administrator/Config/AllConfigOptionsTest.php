@@ -414,12 +414,12 @@ class AllConfigOptionsTest extends UnitTestCase
     public function testTheOptionIsReadByTheCode(string $name): void
     {
         if (\in_array($name, self::NOT_READ_YET, true)) {
-            $this->assertSame(0, preg_match('/(?:->|[\'"_])' . $name . '\b/', self::code()), "$name is read now: take it out of NOT_READ_YET.");
+            $this->assertDoesNotMatchRegularExpression('/(?:->|[\'"_])' . $name . '\b/', self::code(), "$name is read now: take it out of NOT_READ_YET.");
 
             return;
         }
 
-        $this->assertSame(1, preg_match('/(?:->|[\'"_])' . $name . '\b/', self::code()), "No code reads the option $name.");
+        $this->assertMatchesRegularExpression('/(?:->|[\'"_])' . $name . '\b/', self::code(), "No code reads the option $name.");
     }
 
     /**

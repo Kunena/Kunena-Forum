@@ -41,7 +41,7 @@ class RankAndSmileyEditFormTest extends UnitTestCase
         $encoded = preg_match_all('/\$this->escape\((?:Text::_\()?\(string\) \(' . preg_quote($value, '/') . ' \?\?/', $source);
 
         $this->assertSame($places, $encoded, 'Every one of them is encoded.');
-        $this->assertSame(0, preg_match('/echo isset\([^)]*\) \? ' . preg_quote($value, '/') . ' :/', $source), 'None prints the value as it is stored.');
+        $this->assertDoesNotMatchRegularExpression('/echo isset\([^)]*\) \? ' . preg_quote($value, '/') . ' :/', $source, 'None prints the value as it is stored.');
     }
 
     /**

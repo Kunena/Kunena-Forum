@@ -111,7 +111,7 @@ abstract class KunenaRateHelper
     {
         $ids = array_values(array_unique(array_filter(array_map(intval(...), $ids))));
 
-        if (!$ids) {
+        if ($ids === []) {
             return;
         }
 
@@ -291,7 +291,7 @@ abstract class KunenaRateHelper
     {
         $ids = array_values(array_filter(array_map(intval(...), $ids), static fn (int $id): bool => $id > 0 && !isset(self::$_counts[$id])));
 
-        if (!$ids) {
+        if ($ids === []) {
             return;
         }
 

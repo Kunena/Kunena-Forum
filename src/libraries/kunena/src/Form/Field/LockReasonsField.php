@@ -60,7 +60,7 @@ class LockReasonsField extends TextareaField
      */
     public static function preview(array $reasons): string
     {
-        if (!$reasons) {
+        if ($reasons === []) {
             return '';
         }
 

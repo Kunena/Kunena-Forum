@@ -191,7 +191,7 @@ class CategoryTopicsDisplay extends KunenaControllerDisplay
         // The topics of the users whom the logged in user ignores are left out, as in the other lists of topics.
         $ignored = KunenaUserIgnore::getIgnored((int) $this->me->userid);
 
-        if ($ignored) {
+        if ($ignored !== []) {
             $params['where'] = ' AND tt.first_post_userid NOT IN (' . implode(',', array_map(intval(...), $ignored)) . ')';
         }
 
@@ -203,7 +203,7 @@ class CategoryTopicsDisplay extends KunenaControllerDisplay
             $holds[] = '(tt.category_id = ' . (int) $channel->id . ' AND tt.hold IN (' . $access->getAllowedHold($this->me, (int) $channel->id) . '))';
         }
 
-        if ($holds) {
+        if ($holds !== []) {
             $params['where'] = ($params['where'] ?? '') . ' AND (' . implode(' OR ', $holds) . ')';
         }
 

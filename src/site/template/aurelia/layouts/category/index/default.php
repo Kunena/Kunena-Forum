@@ -224,7 +224,7 @@ foreach ($this->sections as $section) :
 
                                 <?php // Not a banned moderator, as the other lists of moderators (the index named them). ?>
                                 <?php $moderators = $this->config->listCatShowModerators ? KunenaAccess::withoutBanned($category->getModerators()) : []; ?>
-                                <?php if ($moderators) : ?>
+                                <?php if ($moderators !== []) : ?>
                                     <br/>
                                     <div class="moderators">
                                         <?php

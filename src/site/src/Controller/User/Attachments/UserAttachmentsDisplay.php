@@ -157,7 +157,7 @@ class UserAttachmentsDisplay extends KunenaControllerDisplay
 
             // Each file links to its message in the topic: the places of the messages come with one query, not one per link (with
             // the places which the other lists of the page need, when the page prepares several lists: the tabs of a profile).
-            if ($messages) {
+            if ($messages !== []) {
                 if (KunenaTopicListPreload::isCollecting()) {
                     KunenaTopicListPreload::add([], [], [], array_keys($messages));
                 } else {

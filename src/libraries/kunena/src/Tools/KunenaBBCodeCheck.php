@@ -245,7 +245,7 @@ class KunenaBBCodeCheck
             $text     = (string) $row['message'];
             $problems = self::check($markdown || $html ? KunenaMarkup::toBBCode($text, $markdown, $html) : $text, $tags);
 
-            if ($problems) {
+            if ($problems !== []) {
                 $items[] = $row + ['problems' => $problems];
 
                 if (\count($items) >= self::LIST_LIMIT) {

@@ -341,7 +341,7 @@ trait MessageNotificationTrait
         // still get the e-mails they get because of their task).
         $ignoredBy = $emailToList ? KunenaUserIgnore::getIgnoredBy((int) $this->userid) : [];
 
-        if ($ignoredBy) {
+        if ($ignoredBy !== []) {
             foreach ($emailToList as $key => $emailTo) {
                 if (!\in_array((int) $emailTo->id, $ignoredBy, true)) {
                     continue;
@@ -770,7 +770,7 @@ trait MessageNotificationTrait
             foreach (array_unique($inboxUsers) as $inboxType) {
                 $noMail = KunenaPrivate::getInstance()->notify($this, $inboxType, array_keys(array_filter($inboxUsers, static fn (string $type): bool => $type === $inboxType)));
 
-                if ($noMail) {
+                if ($noMail !== []) {
                     $emailToList = array_values(array_filter($emailToList, static fn ($emailTo): bool => !\in_array((int) ($emailTo->id ?? 0), $noMail, true)));
                 }
             }
@@ -887,7 +887,7 @@ trait MessageNotificationTrait
 
         if ($publishedBefore) {
             $versions = KunenaMessageHistory::getVersions((int) $this->id);
-            $old      = $versions ? (string) end($versions)->message : (string) $this->message;
+            $old      = $versions !== [] ? (string) end($versions)->message : (string) $this->message;
         }
 
         // As a new message only at its first approval: nobody gets the e-mail of a message which was published before, so a subscriber whom
@@ -918,7 +918,7 @@ trait MessageNotificationTrait
         $userids = array_diff(self::getMentionedUserIds(self::mentionText((string) $this->message)), self::getMentionedUserIds(self::mentionText($oldText)));
         $userids = \array_slice($userids, 0, 10);
 
-        if (!$userids) {
+        if ($userids === []) {
             return 0;
         }
 
@@ -931,7 +931,7 @@ trait MessageNotificationTrait
         $private = KunenaPrivate::getInstance();
         $userids = array_filter($userids, static fn (int $userid): bool => !$private->isBlocked($userid, $author));
 
-        if (!$userids) {
+        if ($userids === []) {
             return 0;
         }
 
@@ -982,7 +982,7 @@ trait MessageNotificationTrait
         // An inbox stores the notification for them, and tells which of them do not want the e-mail as well.
         // The subscribers with a digest are asked too: one who wants no e-mail, or blocked the author, got the e-mail of the mention.
         $told   = array_values(array_unique([...$recipients, ...array_intersect(array_map(intval(...), $userids), $digest)]));
-        $noMail = $told ? KunenaPrivate::getInstance()->notify($this, 'mention', $told) : [];
+        $noMail = $told !== [] ? KunenaPrivate::getInstance()->notify($this, 'mention', $told) : [];
 
         if (empty($this->_config->mentionEmail) || !$this->_config->sendEmails || !Factory::getApplication()->getConfig()->get('mailonline')) {
             return 0;
@@ -1229,7 +1229,7 @@ trait MessageNotificationTrait
         // next post: he got no e-mail any more until he opened the topic by himself.
         $untold = $once ? array_intersect($untold, array_map(intval(...), (array) $sentusers)) : [];
 
-        if ($untold) {
+        if ($untold !== []) {
             $this->markFirstPostSent($untold, false);
         }
 

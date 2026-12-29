@@ -329,7 +329,7 @@ class KunenaTopicManager
         }
 
         // The counters of the categories without the deleted topics.
-        if ($deleted) {
+        if ($deleted !== []) {
             KunenaCategoryHelper::recountBatch(array_values($deleted));
         }
 

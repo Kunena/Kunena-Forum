@@ -767,12 +767,12 @@ trait TopicReaderTrait
         $moderatorIds = array_values(array_filter(array_map(static fn ($moderator): int => (int) ($moderator->id ?? 0), (array) $emailToList)));
         $noMail       = [];
 
-        if ($moderatorIds) {
+        if ($moderatorIds !== []) {
             // With what he wrote: without the e-mail the inbox is the only place where a moderator reads it, and it said only that a post was reported.
             $written = trim(implode("\n", array_filter([(string) $reason, (string) $text], strlen(...))));
             $noMail  = KunenaPrivate::getInstance()->notify($message, 'report', $moderatorIds, (int) $this->me->userid, $written);
 
-            if ($noMail) {
+            if ($noMail !== []) {
                 $emailToList = array_values(array_filter((array) $emailToList, static fn ($moderator): bool => !\in_array((int) ($moderator->id ?? 0), $noMail, true)));
             }
         }

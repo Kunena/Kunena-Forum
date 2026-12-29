@@ -73,7 +73,7 @@ Text::script('COM_KUNENA_CLEARED');
                     <small class="text-muted"><?php echo Text::_('COM_KUNENA_IGNORE_LIST_DESC'); ?></small>
                 </td>
                 <td class="col-md-5">
-                    <?php if (!$ignoredUsers) : ?>
+                    <?php if ($ignoredUsers === []) : ?>
                         <?php echo Text::_('COM_KUNENA_IGNORE_LIST_EMPTY'); ?>
                     <?php else : ?>
                         <ul class="list-unstyled mb-0">

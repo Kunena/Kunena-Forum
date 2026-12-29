@@ -44,7 +44,7 @@ $config   = KunenaFactory::getConfig();
 // The time of the first post: with the default order the time is the one of the last post, and an old topic with a new reply counted.
 // Not the topics of the users whom the visitor ignores, which the lists leave out (the tile counted them, the activity showed them).
 $ignored    = array_filter(array_map(intval(...), KunenaUserIgnore::getIgnored((int) $me->userid)));
-$ignoredOut = $ignored ? ' AND tt.first_post_userid NOT IN (' . implode(',', $ignored) . ')' : '';
+$ignoredOut = $ignored !== [] ? ' AND tt.first_post_userid NOT IN (' . implode(',', $ignored) . ')' : '';
 // The categories of the recent topics of the settings, as the list which the tile opens ("Categories in recent topics"): the tile
 // and the activity had the topics of the categories which the list leaves out (the tile counted 5, the list showed 3).
 // Without the categories which were deleted, as in that list: with only a deleted one both were empty.

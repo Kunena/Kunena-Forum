@@ -27,7 +27,7 @@ if ($item) :
     ?>
     <nav class="pagination-container-links pt-4" aria-label="breadcrumbs">
         <ol class="mod-kunena-breadcrumbs breadcrumb"<?php echo $schema ? ' itemtype="https://schema.org/BreadcrumbList" itemscope=""' : ''; ?>>
-            <li class="mod-kunena-breadcrumbs__item breadcrumb-item active"<?php echo $pathway ? '' : ' aria-current="page"', $schema
+            <li class="mod-kunena-breadcrumbs__item breadcrumb-item active"<?php echo $pathway !== [] ? '' : ' aria-current="page"', $schema
                 ? ' itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"' : ''; ?>>
                 <?php echo KunenaIcons::home(); ?>
                 <a<?php echo $schema ? ' itemprop="item"' : ''; ?> href="<?php echo $item->link; ?>"><span<?php echo $schema ? ' itemprop="name"' : ''; ?>><?php

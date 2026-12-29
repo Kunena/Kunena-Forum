@@ -104,7 +104,7 @@ class KunenaUnansweredTopics
         $names = [];
         $ids   = array_map(intval(...), array_column($rows, 'category_id'));
 
-        if ($ids) {
+        if ($ids !== []) {
             $query = $db->createQuery()->select($db->quoteName(['id', 'name']))->from($db->quoteName('#__kunena_categories'))->whereIn($db->quoteName('id'), $ids);
             $names = array_map(strval(...), (array) $db->setQuery($query)->loadAssocList('id', 'name'));
         }

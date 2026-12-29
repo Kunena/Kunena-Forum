@@ -83,7 +83,7 @@ abstract class KunenaUserIgnore
             $ids = array_map(intval(...), (array) $db->setQuery($query)->loadColumn());
 
             // The users of the list in one query (each one was read on his own).
-            if ($ids) {
+            if ($ids !== []) {
                 KunenaUserHelper::loadUsers($ids);
             }
 

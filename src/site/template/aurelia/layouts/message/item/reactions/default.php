@@ -54,7 +54,7 @@ $link = function (string $reaction): string {
         <?php endif; ?>
     <?php endforeach; ?>
 
-    <?php if ($list) : ?>
+    <?php if ($list !== []) : ?>
         <div class="dropdown kreaction-add">
             <button type="button" class="kreaction kreaction-add-button" data-bs-toggle="dropdown" aria-expanded="false"
                     title="<?php echo Text::_('COM_KUNENA_REACTION_ADD'); ?>">

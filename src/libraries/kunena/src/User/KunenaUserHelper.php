@@ -507,7 +507,7 @@ abstract class KunenaUserHelper
     public static function getTotalCount(bool $asList = false): int
     {
         $hidden = $asList && KunenaFactory::getConfig()->superAdminUserlist ? array_map(intval(...), Access::getUsersByGroup(8)) : [];
-        $key    = $hidden ? 'list' : 'all';
+        $key    = $hidden !== [] ? 'list' : 'all';
 
         if (!\is_array(self::$_total)) {
             self::$_total = [];
@@ -532,7 +532,7 @@ abstract class KunenaUserHelper
                 ->from($db->quoteName('#__users'))
                 ->where($where);
 
-            if ($hidden) {
+            if ($hidden !== []) {
                 $query->where($db->quoteName('id') . ' NOT IN (' . implode(',', $hidden) . ')');
             }
 
@@ -666,7 +666,7 @@ abstract class KunenaUserHelper
         // The display names (a custom field of the Joomla users) of all the users come with one query, also of the users which
         // were loaded before without their name (the current user): else each of them costs a query of its own later. The name
         // of the current user is on every page (the menu, the links to his profile): it comes with the first batch too.
-        if ($members) {
+        if ($members !== []) {
             if (self::$_me instanceof KunenaUser && self::$_me->userid > 0) {
                 $members[(int) self::$_me->userid] = (int) self::$_me->userid;
             }
@@ -908,7 +908,7 @@ abstract class KunenaUserHelper
             ->innerJoin($db->quoteName('#__users', 'u') . ' ON ' . $db->quoteName('u.id') . ' = ' . $db->quoteName('user_id'))
             ->group($db->quoteName('user_id'));
 
-        if ($userids) {
+        if ($userids !== []) {
             $selectQuery->where($db->quoteName('user_id') . ' IN (' . implode(',', $userids) . ')');
         }
 
@@ -938,11 +938,11 @@ abstract class KunenaUserHelper
         // of one of them wrote it back: the clean-up of a user (his posts deleted for good, then his profile emptied or a ban)
         // left him with all the posts he no longer had.
         $cached = array_filter(
-            $userids ? array_intersect_key(self::$_instances, array_flip($userids)) : self::$_instances,
+            $userids !== [] ? array_intersect_key(self::$_instances, array_flip($userids)) : self::$_instances,
             static fn ($user): bool => $user instanceof KunenaUser && (int) $user->userid > 0
         );
 
-        if ($cached) {
+        if ($cached !== []) {
             $query = $db->createQuery()
                 ->select($db->quoteName(['userid', 'posts']))
                 ->from($db->quoteName('#__kunena_users'))
@@ -1013,7 +1013,7 @@ abstract class KunenaUserHelper
     {
         $cached = array_filter(self::$_instances, static fn ($user): bool => $user instanceof KunenaUser && (int) $user->userid > 0);
 
-        if (!$cached) {
+        if ($cached === []) {
             return;
         }
 
@@ -1055,7 +1055,7 @@ abstract class KunenaUserHelper
             ->set($db->quoteName('u.posts') . ' = 0')
             ->where($db->quoteName('ut.user_id') . ' IS NULL');
 
-        if ($userids) {
+        if ($userids !== []) {
             $query->where($db->quoteName('u.userid') . ' IN (' . implode(',', $userids) . ')');
         }
         $db->setQuery($query);

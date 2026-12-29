@@ -98,7 +98,7 @@ class KunenaSvgIcons
             $uses[$svg]   = '<svg' . $attributes . '><use href="#' . $id . '"></use></svg>';
         }
 
-        if (!$uses) {
+        if ($uses === []) {
             return $html;
         }
 

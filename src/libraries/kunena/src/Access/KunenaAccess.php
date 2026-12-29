@@ -631,7 +631,7 @@ document.addEventListener('DOMContentLoaded', function () {
      */
     public static function withoutBanned(array $list): array
     {
-        if (!$list) {
+        if ($list === []) {
             return $list;
         }
 
@@ -654,7 +654,7 @@ document.addEventListener('DOMContentLoaded', function () {
      */
     public static function withoutBlocked(array $list): array
     {
-        if (!$list) {
+        if ($list === []) {
             return $list;
         }
 

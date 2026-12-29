@@ -113,7 +113,7 @@ class DBTestHelper
      */
     protected static function truncate(DatabaseDriver $driver, array $tables): void
     {
-        if (!$tables) {
+        if ($tables === []) {
             return;
         }
 

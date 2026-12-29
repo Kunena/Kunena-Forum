@@ -63,7 +63,7 @@ class KunenaSchemaUpdate
     {
         $sorted = self::filesFrom($files, '');
 
-        return $sorted ? basename(str_replace('\\', '/', (string) end($sorted)), '.sql') : '';
+        return $sorted !== [] ? basename(str_replace('\\', '/', (string) end($sorted)), '.sql') : '';
     }
 
     /**

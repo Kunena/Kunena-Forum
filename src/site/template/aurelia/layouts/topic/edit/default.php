@@ -363,7 +363,7 @@ if (!$this->message->name) {
                     && (KunenaUserHelper::getMyself()->userid == $this->topic->first_post_userid || KunenaUserHelper::getMyself()->isModerator($this->message->getCategory()))));
         $topicTagsList    = $topicTagsAllowed ? KunenaTopicTags::getAvailable() : [];
         ?>
-        <?php if ($topicTagsList) : ?>
+        <?php if ($topicTagsList !== []) : ?>
             <?php
             // Those of a post which was refused, or of a draft; else those of the topic.
             $topicTagsChosen = isset($this->savedFields['topic_tags'])

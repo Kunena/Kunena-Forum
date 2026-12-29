@@ -140,7 +140,7 @@ class UsersController extends KunenaController
 
         $failed = false;
 
-        if ($cid) {
+        if ($cid !== []) {
             foreach ($cid as $id) {
                 // All the messages of the user, the ones which wait for approval too (only the published ones were trashed: one
                 // approval of the queue published the others of a spammer).

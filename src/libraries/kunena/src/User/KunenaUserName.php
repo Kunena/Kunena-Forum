@@ -279,7 +279,7 @@ abstract class KunenaUserName
 
         $userids = array_diff(array_map(intval(...), $userids), array_keys(self::$displayNames));
 
-        if (!$userids) {
+        if ($userids === []) {
             return;
         }
 

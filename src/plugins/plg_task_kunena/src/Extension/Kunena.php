@@ -625,7 +625,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
             // The uploads of the drafts wait for the post of the draft: a draft which was continued after a day had lost its files.
             $held = KunenaDraftHelper::getHeldAttachments();
 
-            if ($held) {
+            if ($held !== []) {
                 $query->where($db->quoteName('id') . ' NOT IN (' . implode(',', $held) . ')');
             }
 

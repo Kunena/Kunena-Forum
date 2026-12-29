@@ -237,7 +237,7 @@ class UserItem extends KunenaLayout
             $following = KunenaUserFollow::getFollowingList($this->profile->userid);
             $feed      = '';
 
-            if ($following) {
+            if ($following !== []) {
                 $params = [
                     'embedded'            => 1,
                     'topics_categories'   => 0,

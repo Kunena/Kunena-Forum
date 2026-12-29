@@ -145,7 +145,7 @@ class KunenaPrivateMessageFinder extends KunenaFinder
         // look for the same message): only the others are read, and each row becomes its message (a load() would read it again).
         $missing = array_values(array_diff($ids, array_keys(self::$instances)));
 
-        if ($missing) {
+        if ($missing !== []) {
             $query = $this->db->createQuery();
             $query->select('*')->from('#__kunena_private')->where('id IN(' . implode(',', $missing) . ')');
             $this->db->setQuery($query);

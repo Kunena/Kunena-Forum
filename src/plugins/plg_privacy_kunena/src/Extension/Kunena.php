@@ -367,7 +367,7 @@ class Kunena extends PrivacyPlugin implements SubscriberInterface, DatabaseAware
         $item     = KunenaHelper::getUserItems('#__kunena_users', 'userid', $userid, true);
 
         // A user who never used the forum has no profile of the forum: the domain is empty.
-        if (!$item) {
+        if ($item === []) {
             return $domain;
         }
 

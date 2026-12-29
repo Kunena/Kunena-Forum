@@ -74,7 +74,7 @@ trait ToolsPostsTrait
 
         $categories = KunenaCategoryHelper::getCategories($ids, false, 'admin');
 
-        if (!$categories) {
+        if ($categories === []) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_CHOOSEFORUMTOPRUNE'), 'error');
             $this->setRedirect(KunenaRoute::_($this->baseurl, false));
 

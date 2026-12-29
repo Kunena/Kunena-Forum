@@ -631,7 +631,7 @@ class KunenaTableMap
             $deleted = array_diff($filtered, $items);
 
             // Create all added items.
-            if ($added) {
+            if ($added !== []) {
                 $values = [];
 
                 foreach ($added as $var) {
@@ -647,7 +647,7 @@ class KunenaTableMap
             }
 
             // Remove all deleted items.
-            if ($deleted) {
+            if ($deleted !== []) {
                 $query = $this->_db->createQuery()
                     ->delete($this->_db->quoteName($this->_tbl))
                     ->where($this->_db->quoteName($this->_tbl_key) . ' = ' . $this->_db->quote((int) $id))

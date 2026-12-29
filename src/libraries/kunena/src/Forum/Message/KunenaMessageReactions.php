@@ -186,7 +186,7 @@ abstract class KunenaMessageReactions
     {
         $ids = array_values(array_unique(array_filter(array_map(intval(...), $ids), static fn (int $id): bool => $id > 0)));
 
-        if (!$ids) {
+        if ($ids === []) {
             return;
         }
 

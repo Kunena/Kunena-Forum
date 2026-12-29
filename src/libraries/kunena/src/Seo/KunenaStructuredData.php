@@ -131,7 +131,7 @@ abstract class KunenaStructuredData
             }
         }
 
-        if ($comments) {
+        if ($comments !== []) {
             $data['comment'] = $comments;
         }
 

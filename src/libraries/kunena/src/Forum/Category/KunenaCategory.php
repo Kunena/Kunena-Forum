@@ -1294,7 +1294,7 @@ class KunenaCategory extends KunenaDatabaseObject
         $item = KunenaRoute::resolveAlias($alias);
 
         // Is alias free to be used?
-        if (!$item) {
+        if ($item === []) {
             // The database takes "schon" and "schön" (Unicode aliases) for the same key, which PHP does not: the alias was free here, and the
             // save replaced the one of the other category, whose page was gone.
             $db    = Factory::getContainer()->get('DatabaseDriver');
@@ -1653,7 +1653,7 @@ class KunenaCategory extends KunenaDatabaseObject
         KunenaCategoryHelper::register($this);
 
         // Smart Search did not have the messages of the subcategories which are shown again, until its whole index was made again.
-        if ($shown) {
+        if ($shown !== []) {
             foreach ($shown as $id) {
                 KunenaCategoryHelper::get($id, true);
             }
@@ -2061,7 +2061,7 @@ class KunenaCategory extends KunenaDatabaseObject
 
         $categories = KunenaCategoryHelper::getChildren(\intval($this->id), -1, ['action' => 'topic.create']);
 
-        if ($categories) {
+        if ($categories !== []) {
             foreach ($categories as $category) {
                 if ($category->isAuthorised('topic.create', null)) {
                     return $category;

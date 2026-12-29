@@ -172,7 +172,7 @@ abstract class KunenaPopupNotification
             return $result;
         }
 
-        if (!$rows) {
+        if ($rows === []) {
             return $result;
         }
 

@@ -25,7 +25,7 @@ class BreadcrumbCurrentPageTest extends UnitTestCase
         $code = Files::read('src/site/template/aurelia/layouts/widget/breadcrumb/default.php');
 
         $this->assertStringNotContainsString('active" aria-current="page"', $code);
-        $this->assertStringContainsString('$pathway ? \'\' : \' aria-current="page"\'', $code);
+        $this->assertStringContainsString('$pathway !== [] ? \'\' : \' aria-current="page"\'', $code);
         $this->assertStringContainsString('$key === array_key_last($pathway) ? \' aria-current="page"\'', $code);
     }
 }

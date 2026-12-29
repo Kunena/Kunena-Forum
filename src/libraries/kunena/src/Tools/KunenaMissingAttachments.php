@@ -108,7 +108,7 @@ class KunenaMissingAttachments
         $ids    = array_values(array_unique(array_filter(array_map(intval(...), $ids))));
         $result = ['deleted' => 0, 'skipped' => 0];
 
-        if (!$ids) {
+        if ($ids === []) {
             return $result;
         }
 
@@ -151,10 +151,10 @@ class KunenaMissingAttachments
             ->leftJoin($db->quoteName('#__kunena_messages', 'm') . ' ON ' . $db->quoteName('m.id') . ' = ' . $db->quoteName('a.mesid'))
             ->order($db->quoteName('a.id') . ' DESC');
 
-        if ($ids) {
+        if ($ids !== []) {
             $query->whereIn($db->quoteName('a.id'), $ids);
         }
 
-        return (array) $db->setQuery($query, 0, $ids ? 0 : self::SCAN_LIMIT)->loadAssocList();
+        return (array) $db->setQuery($query, 0, $ids !== [] ? 0 : self::SCAN_LIMIT)->loadAssocList();
     }
 }

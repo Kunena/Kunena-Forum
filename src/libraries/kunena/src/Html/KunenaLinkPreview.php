@@ -151,7 +151,7 @@ abstract class KunenaLinkPreview
             }
         }
 
-        if (!$ips) {
+        if ($ips === []) {
             return null;
         }
 

@@ -105,7 +105,7 @@ class KunenaModeratorEdits
         $users = array_values(array_unique(array_filter(array_merge(array_keys($editors), array_map(intval(...), array_column($edits, 'userid'))))));
         $names = [];
 
-        if ($users) {
+        if ($users !== []) {
             $query = $db->createQuery()->select($db->quoteName(['id', 'username']))->from($db->quoteName('#__users'))->whereIn($db->quoteName('id'), $users);
             $names = array_map(strval(...), (array) $db->setQuery($query)->loadAssocList('id', 'username'));
         }

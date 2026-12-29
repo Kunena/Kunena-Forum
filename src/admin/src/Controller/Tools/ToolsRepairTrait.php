@@ -809,7 +809,7 @@ trait ToolsRepairTrait
         $operation = $this->input->post->getCmd('operation') === 'analyze' ? 'analyze' : 'optimize';
         $results   = KunenaDatabaseTables::runOnSite($operation, (array) $this->input->post->get('tables', [], 'array'));
 
-        if (!$results) {
+        if ($results === []) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_TOOLS_TABLES_NONE_CHOSEN'), 'warning');
 
             return;

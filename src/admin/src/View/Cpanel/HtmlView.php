@@ -166,7 +166,7 @@ class HtmlView extends BaseHtmlView
         $db->setQuery($query);
         $list = (array) $db->loadObjectList();
 
-        if ($list) {
+        if ($list !== []) {
             $lang = true;
         }
 

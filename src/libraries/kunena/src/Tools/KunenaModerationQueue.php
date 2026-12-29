@@ -152,7 +152,7 @@ class KunenaModerationQueue
         $messages = [];
         $ids      = array_values(array_unique(array_filter($ids)));
 
-        if ($ids) {
+        if ($ids !== []) {
             $query = $db->createQuery()
                 ->select($db->quoteName(['id', 'thread', 'catid', 'subject', 'hold', 'userid', 'name']))
                 ->from($db->quoteName('#__kunena_messages'))

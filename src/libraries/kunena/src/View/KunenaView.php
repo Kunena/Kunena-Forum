@@ -719,7 +719,7 @@ class KunenaView extends HtmlView
         if ($hmvc->getPath()) {
             $this->inLayout++;
 
-            if ($hmvcParams) {
+            if ($hmvcParams !== []) {
                 $hmvc->setProperties($hmvcParams);
             }
 

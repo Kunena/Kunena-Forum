@@ -35,12 +35,12 @@ $statuses  = [
     <?php echo HTMLHelper::_('form.token'); ?>
 
     <div id="kunena" class="kd kd-prune">
-        <section class="kd-hero kd-diag__hero<?php echo $deletable ? ' is-problem' : '' ?>">
+        <section class="kd-hero kd-diag__hero<?php echo $deletable !== [] ? ' is-problem' : '' ?>">
             <div class="kd-hero__brand">
-                <span class="kd-diag__heroicon fa-solid fa-<?php echo $deletable ? 'broom' : 'circle-check' ?>" aria-hidden="true"></span>
+                <span class="kd-diag__heroicon fa-solid fa-<?php echo $deletable !== [] ? 'broom' : 'circle-check' ?>" aria-hidden="true"></span>
                 <div>
                     <h2 class="kd-hero__title">
-                        <?php echo $deletable
+                        <?php echo $deletable !== []
                             ? Text::plural('COM_KUNENA_TOOLS_PRUNE_FILES_FOUND', \count($deletable), HTMLHelper::_('number.bytes', $size))
                             : Text::_('COM_KUNENA_TOOLS_PRUNE_FILES_NONE') ?>
                     </h2>

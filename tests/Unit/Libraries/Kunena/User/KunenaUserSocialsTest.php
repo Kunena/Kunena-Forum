@@ -162,7 +162,7 @@ class KunenaUserSocialsTest extends UnitTestCase
         $cache      = new ReflectionProperty(KunenaUserSocials::class, 'providers');
         $saved      = $components->getValue();
         $record     = new ComponentRecord(['option' => 'com_kunena', 'enabled' => 1]);
-        $record->setParams(new Registry($rows ? ['socials' => $rows] : []));
+        $record->setParams(new Registry($rows !== [] ? ['socials' => $rows] : []));
         $components->setValue(null, ['com_kunena' => $record] + $saved);
         $cache->setValue(null, null);
 

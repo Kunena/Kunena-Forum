@@ -122,7 +122,7 @@ abstract class KunenaFeedCache
         $build();
         $items = \array_slice($document->items, $before);
 
-        if ($items) {
+        if ($items !== []) {
             $cache->store(array_map(get_object_vars(...), $items), $key);
         }
     }

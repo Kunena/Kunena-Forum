@@ -148,6 +148,6 @@ abstract class KunenaMessageQuotes
             $quoted
         );
 
-        return $blocks ? implode("\n\n", $blocks) . "\n\n" : '';
+        return $blocks !== [] ? implode("\n\n", $blocks) . "\n\n" : '';
     }
 }

@@ -262,7 +262,7 @@ class KunenaCategoryMerge
             ->bind(':id', $from, ParameterType::INTEGER);
         $users = array_map(intval(...), (array) $db->setQuery($query)->loadColumn());
 
-        if (!$users) {
+        if ($users === []) {
             return;
         }
 

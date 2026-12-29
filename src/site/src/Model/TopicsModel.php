@@ -170,7 +170,7 @@ class TopicsModel extends KunenaModel
     {
         $ignored = array_filter(array_map(intval(...), KunenaUserIgnore::getIgnored((int) $this->me->userid)));
 
-        return $ignored ? Factory::getContainer()->get('DatabaseDriver')->quoteName($column) . ' NOT IN (' . implode(',', $ignored) . ')' : '';
+        return $ignored !== [] ? Factory::getContainer()->get('DatabaseDriver')->quoteName($column) . ' NOT IN (' . implode(',', $ignored) . ')' : '';
     }
 
     /**
@@ -737,7 +737,7 @@ class TopicsModel extends KunenaModel
                 $excluded = $positive($this->config->rssExcludedCategories);
                 $included = $positive($this->config->rssIncludedCategories);
 
-                if ($included) {
+                if ($included !== []) {
                     // Only these, without the excluded ones: with an excluded category the included ones were not looked at, and the
                     // feeds had the topics of all the other categories. None left: no topic (-1 is no category).
                     $latestCategory   = array_values(array_diff($included, $excluded)) ?: [-1];

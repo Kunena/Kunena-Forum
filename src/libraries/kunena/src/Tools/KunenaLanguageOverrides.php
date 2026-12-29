@@ -163,7 +163,7 @@ class KunenaLanguageOverrides
             foreach (glob(self::folder($client) . '/*.override.ini') ?: [] as $file) {
                 $problems = self::check(KunenaTranslationCheck::read($file), $english);
 
-                if ($problems) {
+                if ($problems !== []) {
                     $result[] = ['client' => $client, 'tag' => basename($file, '.override.ini'), 'problems' => $problems];
                 }
             }

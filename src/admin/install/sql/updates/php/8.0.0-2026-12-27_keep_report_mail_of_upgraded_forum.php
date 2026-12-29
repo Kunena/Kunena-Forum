@@ -45,7 +45,7 @@ function kunena_800_2026_12_27_keep_report_mail_of_upgraded_forum($parent)
     $versions = array_filter($versions, static fn ($version): bool => (bool) preg_match('/^\d/', (string) $version));
     $older    = array_filter($versions, static fn ($version): bool => version_compare(strtolower((string) $version), '7.2.0-dev', '<'));
 
-    if (!$older) {
+    if ($older === []) {
         return ['action' => '', 'name' => $name, 'success' => true];
     }
 

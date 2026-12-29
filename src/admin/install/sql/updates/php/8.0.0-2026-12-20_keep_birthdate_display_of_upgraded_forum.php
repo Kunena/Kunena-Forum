@@ -50,7 +50,7 @@ function kunena_800_2026_12_20_keep_birthdate_display_of_upgraded_forum($parent)
     $versions = array_filter($versions, static fn ($version): bool => (bool) preg_match('/^\d/', (string) $version));
     $older    = array_filter($versions, static fn ($version): bool => version_compare(strtolower((string) $version), '8.0.0-beta2-dev', '<'));
 
-    if (!$older) {
+    if ($older === []) {
         return ['action' => '', 'name' => $name, 'success' => true];
     }
 

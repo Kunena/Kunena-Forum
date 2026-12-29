@@ -150,8 +150,8 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
         // The reactions: the ones which were given (also for the guests and in a locked topic), and the list to choose from when
         // the user may react.
         $reactions            = KunenaMessageReactions::parse(isset($this->config->reactions) ? (string) $this->config->reactions : '');
-        $this->reactionCounts = $reactions ? KunenaMessageReactions::sort(KunenaMessageReactions::getCounts((int) $this->message->id), $reactions) : [];
-        $this->reactionMine   = $reactions ? KunenaMessageReactions::getMine((int) $this->message->id, (int) $me->userid) : null;
+        $this->reactionCounts = $reactions !== [] ? KunenaMessageReactions::sort(KunenaMessageReactions::getCounts((int) $this->message->id), $reactions) : [];
+        $this->reactionMine   = $reactions !== [] ? KunenaMessageReactions::getMine((int) $this->message->id, (int) $me->userid) : null;
         $this->reactionList   = !$this->config->readOnly && KunenaMessageReactions::mayReact($this->topic, $this->message, $me, $reactions) ? $reactions : [];
         $this->reactionUrl    = \sprintf($task, 'react');
 

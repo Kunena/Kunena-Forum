@@ -28,7 +28,7 @@ $user    = fn (int $id): string => '<a href="' . Route::_('index.php?option=com_
 ?>
 
 <div id="kunena" class="kd">
-    <section class="kd-hero kd-diag__hero<?php echo $reached ? ' is-problem' : '' ?>">
+    <section class="kd-hero kd-diag__hero<?php echo $reached !== [] ? ' is-problem' : '' ?>">
         <div class="kd-hero__brand">
             <span class="kd-diag__heroicon fa-solid fa-triangle-exclamation" aria-hidden="true"></span>
             <div>

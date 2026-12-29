@@ -165,7 +165,7 @@ class KunenaTopicFinder extends KunenaFinder
     {
         $userids = array_filter(ArrayHelper::toInteger($userids));
 
-        $this->query->where($this->db->quoteName('a.first_post_userid') . ' IN (' . ($userids ? implode(',', $userids) : '-1') . ')');
+        $this->query->where($this->db->quoteName('a.first_post_userid') . ' IN (' . ($userids !== [] ? implode(',', $userids) : '-1') . ')');
 
         return $this;
     }
@@ -292,7 +292,7 @@ class KunenaTopicFinder extends KunenaFinder
         }
 
         // Without words nothing is similar.
-        $this->query->where($conditions ? '(' . implode(' OR ', $conditions) . ')' : '0');
+        $this->query->where($conditions !== [] ? '(' . implode(' OR ', $conditions) . ')' : '0');
 
         return $this;
     }
@@ -574,7 +574,7 @@ class KunenaTopicFinder extends KunenaFinder
     {
         $userids = array_filter(ArrayHelper::toInteger($userids));
 
-        if ($userids) {
+        if ($userids !== []) {
             $this->query->where($this->db->quoteName('a.first_post_userid') . ' NOT IN (' . implode(',', $userids) . ')');
         }
 
@@ -595,7 +595,7 @@ class KunenaTopicFinder extends KunenaFinder
         // Only integer ids are kept, and an empty list excludes nothing (NOT IN () is a syntax error).
         $ids = array_filter(array_map(intval(...), explode(',', $topicsId)));
 
-        if ($ids) {
+        if ($ids !== []) {
             $this->query->where($this->db->quoteName('a.id') . ' NOT IN (' . implode(',', $ids) . ')');
         }
 

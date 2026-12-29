@@ -3476,7 +3476,7 @@ class KunenaTopic extends KunenaDatabaseObject
 
             KunenaTopicUserHelper::recount($this->id);
 
-            if ($userids) {
+            if ($userids !== []) {
                 KunenaUserHelper::recount($userids);
             }
         }

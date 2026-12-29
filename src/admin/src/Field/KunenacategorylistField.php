@@ -103,7 +103,7 @@ class KunenacategorylistField extends ListField
     {
         $chosen = array_filter(array_map(intval(...), (array) $this->value));
 
-        if (!$chosen) {
+        if ($chosen === []) {
             return [];
         }
 

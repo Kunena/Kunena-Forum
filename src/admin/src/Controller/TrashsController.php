@@ -237,7 +237,7 @@ class TrashsController extends AdminController
 
         // The counts of what was restored, not of the whole forum: every restore (also of one message) counted all the users, the
         // topics and the categories again, which takes long on a big forum.
-        if ($topicIds) {
+        if ($topicIds !== []) {
             // The authors of the messages of the restored topics.
             $db      = Factory::getContainer()->get('DatabaseDriver');
             $authors = array_map(intval(...), (array) $db->setQuery(

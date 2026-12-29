@@ -117,7 +117,7 @@ class KunenaDuplicateTitles
         $names  = [];
         $ids    = array_values(array_unique(array_map(static fn (array $group): int => (int) $group[0]['category_id'], $groups)));
 
-        if ($ids) {
+        if ($ids !== []) {
             $query = $db->createQuery()->select($db->quoteName(['id', 'name']))->from($db->quoteName('#__kunena_categories'))->whereIn($db->quoteName('id'), $ids);
             $names = array_map(strval(...), (array) $db->setQuery($query)->loadAssocList('id', 'name'));
         }

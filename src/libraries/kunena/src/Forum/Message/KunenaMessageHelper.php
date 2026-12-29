@@ -206,7 +206,7 @@ abstract class KunenaMessageHelper
         $ips     = array_unique(array_filter(array_map(strval(...), $ips), static fn (string $ip): bool => $ip !== ''));
         $missing = array_diff($ips, array_keys(self::$_usersByIp));
 
-        if ($missing) {
+        if ($missing !== []) {
             foreach ($missing as $ip) {
                 self::$_usersByIp[$ip] = [];
             }
@@ -864,7 +864,7 @@ abstract class KunenaMessageHelper
             }
         }
 
-        if (!$columns) {
+        if ($columns === []) {
             return;
         }
 
@@ -1051,7 +1051,7 @@ abstract class KunenaMessageHelper
             // An empty list means that there is nothing to recount (not "everything", and not an empty IN () clause).
             $topicids = array_values(array_filter(array_map(intval(...), $topicids)));
 
-            if (!$topicids) {
+            if ($topicids === []) {
                 return 0;
             }
 

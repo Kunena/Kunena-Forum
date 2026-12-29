@@ -122,7 +122,7 @@ class KunenaModeratorActivity
         $ids   = array_map(intval(...), array_unique(array_merge(array_keys($users), array_keys($moderators))));
         $names = [];
 
-        if ($ids) {
+        if ($ids !== []) {
             $query = $db->createQuery()->select($db->quoteName(['id', 'username']))->from($db->quoteName('#__users'))->whereIn($db->quoteName('id'), $ids);
             $names = array_map(strval(...), (array) $db->setQuery($query)->loadAssocList('id', 'username'));
         }

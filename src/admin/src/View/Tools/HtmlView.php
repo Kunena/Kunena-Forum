@@ -460,7 +460,7 @@ class HtmlView extends BaseHtmlView
             case 'restoretokens':
                 $folders = KunenaForum::isDev() ? KunenaTokenRestore::linkedFolders() : [];
 
-                return ['dev' => KunenaForum::isDev(), 'folders' => $folders, 'files' => $folders ? KunenaTokenRestore::find($folders) : []];
+                return ['dev' => KunenaForum::isDev(), 'folders' => $folders, 'files' => $folders !== [] ? KunenaTokenRestore::find($folders) : []];
 
             case 'scheduledtasks':
                 Factory::getApplication()->getLanguage()->load('plg_task_kunena', JPATH_ADMINISTRATOR)

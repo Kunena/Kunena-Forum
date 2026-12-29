@@ -688,7 +688,7 @@ abstract class KunenaCategoryHelper
             $roots = $item->getParams()->get('catids', []);
             $roots = array_filter(array_map(intval(...), \is_array($roots) ? $roots : explode(',', (string) $roots)));
 
-            if (!$roots) {
+            if ($roots === []) {
                 return $scope;
             }
 
@@ -888,7 +888,7 @@ abstract class KunenaCategoryHelper
         // "mark all read" made it go.
         $ignored = array_filter(array_map(intval(...), KunenaUserIgnore::getIgnored((int) $user->userid)));
 
-        if ($ignored) {
+        if ($ignored !== []) {
             $query->where($db->quoteName('t.first_post_userid') . ' NOT IN (' . implode(',', $ignored) . ')');
         }
 
@@ -1063,7 +1063,7 @@ abstract class KunenaCategoryHelper
         $user = $user ?: KunenaUserHelper::getMyself();
         $ids  = self::getOwnTopicsOnlyIds($user);
 
-        if (!$ids) {
+        if ($ids === []) {
             return '';
         }
 
@@ -1212,7 +1212,7 @@ abstract class KunenaCategoryHelper
             return false;
         }
 
-        if (!$instances) {
+        if ($instances === []) {
             return [];
         }
 

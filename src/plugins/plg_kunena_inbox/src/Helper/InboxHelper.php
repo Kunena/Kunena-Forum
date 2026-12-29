@@ -744,7 +744,7 @@ class InboxHelper
             ->bind(':now', $now, ParameterType::INTEGER)
             ->bind(':user', $userid, ParameterType::INTEGER);
 
-        if ($ids) {
+        if ($ids !== []) {
             $ids = array_map(intval(...), $ids);
             $query->whereIn($db->quoteName('id'), $ids);
         }
@@ -764,7 +764,7 @@ class InboxHelper
     {
         $ids = array_map(intval(...), $ids);
 
-        if (!$ids) {
+        if ($ids === []) {
             return;
         }
 

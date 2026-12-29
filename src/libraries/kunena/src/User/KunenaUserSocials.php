@@ -687,7 +687,7 @@ JSON;
 
         $rows = self::getCustomProviderRows();
 
-        if (!$rows) {
+        if ($rows === []) {
             $providers = json_decode(self::getDefaultSocialsJson());
 
             foreach ($providers as $provider) {

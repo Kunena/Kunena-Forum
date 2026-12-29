@@ -247,7 +247,7 @@ class TopicModlogDisplay extends KunenaControllerDisplay
         }
 
         KunenaUserHelper::loadUsers(array_filter($userIds));
-        $this->topics = $topicIds ? KunenaTopicHelper::getTopics(array_values(array_unique(array_filter($topicIds)))) : [];
+        $this->topics = $topicIds !== [] ? KunenaTopicHelper::getTopics(array_values(array_unique(array_filter($topicIds)))) : [];
     }
 
     /**

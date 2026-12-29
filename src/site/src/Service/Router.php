@@ -645,7 +645,7 @@ class Router extends RouterView
 
                 $chain = 0;
 
-                if ($variables) {
+                if ($variables !== []) {
                     $sefcats = false;
                     $chain   = (int) ($variables['catid'] ?? 0);
 

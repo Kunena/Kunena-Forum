@@ -176,7 +176,7 @@ class KunenaUpdateCheck
 
         usort($versions, version_compare(...));
 
-        return $versions ? (string) end($versions) : '';
+        return $versions !== [] ? (string) end($versions) : '';
     }
 
     /**
@@ -227,7 +227,7 @@ class KunenaUpdateCheck
             ($mariadb ? 'MariaDB ' : 'MySQL ') . self::clean($dbVersion), [$minimum]];
 
         $missing  = array_values(array_filter(self::EXTENSIONS, static fn (string $extension): bool => !\extension_loaded($extension)));
-        $checks[] = ['extensions', $missing ? self::PROBLEM : self::OK, (string) \count(self::EXTENSIONS), $missing];
+        $checks[] = ['extensions', $missing !== [] ? self::PROBLEM : self::OK, (string) \count(self::EXTENSIONS), $missing];
 
         $checks[] = self::updateCheck($db);
         $checks[] = self::schemaCheck($db);
@@ -306,7 +306,7 @@ class KunenaUpdateCheck
             }
         }
 
-        return ['overrides', $found ? self::WARNING : self::OK, (string) \count($found), $found];
+        return ['overrides', $found !== [] ? self::WARNING : self::OK, (string) \count($found), $found];
     }
 
     /**
@@ -329,7 +329,7 @@ class KunenaUpdateCheck
             }
         }
 
-        return ['templates', $found ? self::WARNING : self::OK, (string) \count($found), $found];
+        return ['templates', $found !== [] ? self::WARNING : self::OK, (string) \count($found), $found];
     }
 
     /**
@@ -363,7 +363,7 @@ class KunenaUpdateCheck
             }
         }
 
-        return ['plugins', $found ? self::WARNING : self::OK, (string) \count($found), $found];
+        return ['plugins', $found !== [] ? self::WARNING : self::OK, (string) \count($found), $found];
     }
 
     /**

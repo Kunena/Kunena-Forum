@@ -260,7 +260,7 @@ trait TopicPrivatePartTrait
     {
         $ids = array_filter(array_map(intval(...), $ids));
 
-        if (!$ids) {
+        if ($ids === []) {
             return [];
         }
 

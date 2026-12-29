@@ -322,4 +322,19 @@ class TopicControllerMeanwhileTest extends ControllerTestCase
 
         $this->assertSame([], (new ReflectionProperty(KunenaLog::class, 'entries'))->getValue());
     }
+    /**
+     * A plugin fails after a reply was stored (a deadlock in the index of Smart Search): the reply was in the topic but not in its counts, and
+     * its author read an error.
+     */
+    public function testAReplyIsWholeWhenAPluginFailsAfterItsSave(): void
+    {
+        Factory::getContainer()->get(DispatcherInterface::class)->addListener('onKunenaAfterSave', static function (): void {
+            throw new \RuntimeException('Deadlock found when trying to get lock');
+        });
+        $this->runTask('post', self::AUTHOR, ['catid' => self::CATEGORY, 'parentid' => 1, 'subject' => 'Re: Topic', 'message' => 'My answer'], 'post', 'site');
+
+        $this->assertCount(2, $this->fetchAll('SELECT id FROM #__kunena_messages WHERE hold = 0'), json_encode($this->messages));
+        $this->assertSame(2, (int) $this->column('#__kunena_topics', 'posts')[1]);
+        $this->assertSame([], array_filter($this->messages, static fn (array $message): bool => $message[1] === 'error'));
+    }
 }

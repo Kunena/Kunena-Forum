@@ -17,6 +17,7 @@ namespace Kunena\Forum\Libraries\Database;
 
 use Exception;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Log\Log;
 use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Event\DispatcherInterface;
@@ -27,6 +28,7 @@ use Kunena\Forum\Libraries\Event\KunenaBeforeDeleteEvent;
 use Kunena\Forum\Libraries\Event\KunenaBeforeSaveEvent;
 use Kunena\Forum\Libraries\Exception\KunenaException;
 use Kunena\Forum\Libraries\Tables\KunenaTable;
+use Throwable;
 
 /**
  * @since   Kunena 6.0
@@ -388,7 +390,14 @@ abstract class KunenaDatabaseObject
 
         // Trigger the onKunenaAfterSave event.
         $dispatcher = Factory::getContainer()->get(DispatcherInterface::class);
-        $dispatcher->dispatch('onKunenaAfterSave', new KunenaAfterSaveEvent('onKunenaAfterSave', ['com_kunena.' . $this->_name, &$table, $isNew]));
+
+        // The item is stored: a plugin which fails now (a deadlock in the index of Smart Search) does not stop the rest of the save. A reply was
+        // in the topic then, but not in its counts and last post, and its author read an error and posted it again.
+        try {
+            $dispatcher->dispatch('onKunenaAfterSave', new KunenaAfterSaveEvent('onKunenaAfterSave', ['com_kunena.' . $this->_name, &$table, $isNew]));
+        } catch (Throwable $e) {
+            Log::add('onKunenaAfterSave: ' . $e->getMessage(), Log::ERROR, 'kunena');
+        }
 
         $this->_saving = false;
 

@@ -14,6 +14,8 @@ namespace Kunena\Tests\Integration\Component\Site\Controllers;
 
 use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
+use Kunena\Forum\Libraries\Forum\KunenaForum;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Tests\Integration\Component\ControllerTestCase;
@@ -33,6 +35,16 @@ class TopicStatesMoveTest extends ControllerTestCase
             public function split(): void
             {
                 KunenaTopicHelper::get(1)->move(KunenaCategoryHelper::get(3), '2');
+            }
+
+            public function merge(): void
+            {
+                KunenaTopicHelper::get(1)->move(KunenaTopicHelper::get(2));
+            }
+
+            public function delete(): void
+            {
+                KunenaMessageHelper::get(1)->publish(KunenaForum::DELETED);
             }
         })::class;
     }
@@ -84,5 +96,27 @@ class TopicStatesMoveTest extends ControllerTestCase
             ['category_id' => self::OTHER_CATEGORY, 'hold' => 1, 'posts' => 1, 'first_post_id' => 2, 'poll_id' => 0],
         ], $this->fetchAll('SELECT category_id, hold, posts, first_post_id, poll_id FROM #__kunena_topics ORDER BY id'));
         $this->assertSame(0, array_sum(array_map(intval(...), $this->column('#__kunena_categories', 'numTopics'))));
+    }
+    public function testTwoWaitingTopicsMergedCountTheirPosts(): void
+    {
+        $this->topic(1, 1, 1, [1 => 1]);
+        $this->topic(2, 1, 1, [2 => 1]);
+
+        $this->runTask('merge', self::MODERATOR, [], '', 'site');
+
+        $this->assertEquals(
+            [['hold' => 1, 'posts' => 2, 'first_post_id' => 1, 'last_post_id' => 2]],
+            $this->fetchAll('SELECT hold, posts, first_post_id, last_post_id FROM #__kunena_topics WHERE id = 2')
+        );
+        $this->assertSame(0, array_sum(array_map(intval(...), $this->column('#__kunena_categories', 'numPosts'))));
+    }
+
+    public function testADeletedPostOfAWaitingTopicIsNotCounted(): void
+    {
+        $this->topic(1, 1, 3, [1 => 1, 2 => 1, 3 => 1]);
+
+        $this->runTask('delete', self::MODERATOR, [], '', 'site');
+
+        $this->assertEquals([['hold' => 1, 'posts' => 2]], $this->fetchAll('SELECT hold, posts FROM #__kunena_topics'));
     }
 }

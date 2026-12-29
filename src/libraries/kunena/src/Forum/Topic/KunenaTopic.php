@@ -1951,6 +1951,7 @@ class KunenaTopic extends KunenaDatabaseObject
         // The categories count the topics which are published only (see save()): a topic which waits for approval or is deleted
         // changes no count when it is moved. It took its topic and posts from the old category and gave them to the new one.
         $published = (int) $this->hold === KunenaForum::PUBLISHED;
+        $sameState = (int) $this->hold === (int) ($target->hold ?? -1);
 
         // Cleanup input
         if (!($ids instanceof Date)) {
@@ -2402,8 +2403,9 @@ class KunenaTopic extends KunenaDatabaseObject
             $targetFirstTime = (int) $target->first_post_time;
 
             // The messages of a topic which waits for approval or is deleted keep their state in the target topic: they are not
-            // its posts and none of them is its first or last post (the last post of the topic showed a message waiting for approval).
-            if ($published) {
+            // its posts and none of them is its first or last post (the last post of the topic showed a message waiting for approval). When the
+            // target waits too they are: two waiting topics merged into one kept the number of posts and the first and last post of one of them.
+            if ($published || $sameState) {
                 // Add new posts and attachments into the target topic
                 $target->posts += $this->posts;
                 $target->attachments += $this->attachments;
@@ -3217,8 +3219,8 @@ class KunenaTopic extends KunenaDatabaseObject
         $firstPostId = (int) $this->first_post_id;
 
         // The topics of the trash and those which wait count their posts of the same state, but the delete of such a post for good is no change
-        // of the visible ones: the count kept it.
-        if ($message && !$exists && !$postdelta && (int) $this->hold !== KunenaForum::PUBLISHED && !$this->moved_id && $this->exists()) {
+        // of the visible ones: the count kept it. Nor is the move of such a post to the trash.
+        if ($message && !$postdelta && (int) $this->hold !== KunenaForum::PUBLISHED && !$this->moved_id && $this->exists()) {
             $this->posts = (int) $this->_db->setQuery(
                 $this->_db->createQuery()
                     ->select('COUNT(*)')

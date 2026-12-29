@@ -137,4 +137,17 @@ class AttachmentFilesTest extends ControllerTestCase
         $this->assertFileExists(JPATH_ROOT . "/$this->folder/$private");
         $this->assertFileExists(JPATH_ROOT . "/$this->folder/a.txt");
     }
+    /**
+     * Old versions kept a raw copy of an image, with the same name.
+     */
+    public function testTheRawCopyOfAPrivateFileLeavesItsAddress(): void
+    {
+        $this->attachment(1, 2, 'secret.txt');
+        copy(JPATH_ROOT . "/$this->folder/secret.txt", JPATH_ROOT . "/$this->folder/raw/secret.txt");
+        $this->runTask('edit', 20, ['catid' => 2, 'mesid' => 2, 'subject' => 'T', 'message' => 'Message 2', 'message_private' => 'p', 'attachments' => [1 => 1], 'attachment' => [1 => 1], 'attachment_private' => ['1']], 'post', 'site');
+        $name = $this->fetchAll('SELECT filename FROM #__kunena_attachments')[0]['filename'];
+
+        $this->assertFileDoesNotExist(JPATH_ROOT . "/$this->folder/raw/secret.txt");
+        $this->assertFileExists(JPATH_ROOT . "/$this->folder/raw/$name");
+    }
 }

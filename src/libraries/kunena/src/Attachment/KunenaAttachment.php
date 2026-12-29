@@ -1141,11 +1141,24 @@ class KunenaAttachment extends KunenaDatabaseObject
             $new = KunenaAttachmentHelper::getAvailableFilename((string) $this->folder, '', '', true);
 
             // A copy when it is the file of another attachment too.
-            $move = self::isFileShared((string) $this->folder, (string) $this->filename, (int) $this->id) ? File::copy(...) : rename(...);
+            $move = self::isFileShared((string) $this->folder, (string) $this->filename, (int) $this->id)
+                ? static function (string $from, string $to): bool {
+                    try {
+                        return File::copy($from, $to);
+                    } catch (Exception $e) {
+                        Log::add($e->getMessage(), Log::WARNING, 'kunena');
+
+                        return false;
+                    }
+                }
+            : rename(...);
 
             if ($move($folder . '/' . $this->filename, $folder . '/' . $new)) {
-                if (is_file($folder . '/thumb/' . $this->filename)) {
-                    $move($folder . '/thumb/' . $this->filename, $folder . '/thumb/' . $new);
+                // The raw copy of an old version too: a private file could still be read at its old address there.
+                foreach (['thumb', 'raw'] as $copy) {
+                    if (is_file("$folder/$copy/$this->filename")) {
+                        $move("$folder/$copy/$this->filename", "$folder/$copy/$new");
+                    }
                 }
 
                 $old = (string) $this->filename;
@@ -1171,8 +1184,10 @@ class KunenaAttachment extends KunenaDatabaseObject
         if (!$saved && $old !== null) {
             rename($folder . '/' . $this->filename, $folder . '/' . $old);
 
-            if (is_file($folder . '/thumb/' . $this->filename)) {
-                rename($folder . '/thumb/' . $this->filename, $folder . '/thumb/' . $old);
+            foreach (['thumb', 'raw'] as $copy) {
+                if (is_file("$folder/$copy/$this->filename")) {
+                    rename("$folder/$copy/$this->filename", "$folder/$copy/$old");
+                }
             }
 
             $this->filename = $old;

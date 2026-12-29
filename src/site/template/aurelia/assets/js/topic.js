@@ -31,7 +31,8 @@
 		/* Button to show more info on profilebox: "more" opens the details, "less" closes them, each button replaces the other */
 		const heading = e.target.closest('.heading');
 
-		if (heading) {
+		// Only in the forum: a heading of the site template or of a module went away at a click.
+		if (heading && (heading.closest('#kunena') || !document.getElementById('kunena'))) {
 			const less = heading.classList.contains('heading-less');
 			const other = less ? sibling(heading, '.heading', true) : sibling(heading, '.heading', false);
 			const content = sibling(less ? other || heading : heading, '.content', true);

@@ -315,3 +315,13 @@ test('profile, offcanvas: Bootstrap opens the tab of the avatar when it is asked
 	openPage(html, { globals, options: { 'com_kunena.avatartab': 'true' } }).run(js('profile')).run(js('offcanvas')).loaded();
 	assert.deepEqual(calls, [['tab', 't'], ['offcanvas', 'o']]);
 });
+
+test('topic: a heading of the site template beside the forum stays', () => {
+	const page = openPage('<div class="heading" id="site">News</div><div class="content" id="text">t</div><div id="kunena"><div><button class="heading heading-less" id="less" hidden>less</button><button class="heading" id="more">more</button><div class="content" hidden>c</div></div></div>').run(js('topic'));
+
+	page.byId('site').click();
+	assert.equal(page.visible(page.byId('site')), true);
+	assert.equal(page.visible(page.byId('text')), true);
+	page.byId('more').click();
+	assert.equal(page.visible(page.byId('less')), true);
+});

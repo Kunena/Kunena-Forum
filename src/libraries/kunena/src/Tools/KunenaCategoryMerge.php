@@ -171,6 +171,7 @@ class KunenaCategoryMerge
         if ($result['left'] === 0) {
             self::moveChildren($from, $into);
             self::moveSubscribers($from, $into);
+            self::moveChannels($from, $into);
 
             $category = KunenaCategoryHelper::get($from);
 
@@ -291,6 +292,33 @@ class KunenaCategoryMerge
             }
 
             $db->setQuery($query)->execute();
+        }
+    }
+
+    /**
+     * The categories which show the topics of the merged category (their channels) show those of the other one.
+     *
+     * @param   int  $from  The merged category.
+     * @param   int  $into  The category it is merged into.
+     *
+     * @since   Kunena 8.0
+     */
+    private static function moveChannels(int $from, int $into): void
+    {
+        foreach (KunenaCategoryHelper::getCategories(false, false, 'none') as $category) {
+            $channels = explode(',', (string) $category->channels);
+
+            if ((int) $category->id === $from || !\in_array((string) $from, $channels, true)) {
+                continue;
+            }
+
+            $category->channels = implode(',', array_unique(array_map(static fn (string $id): string => $id === (string) $from ? (string) $into : $id, $channels)));
+
+            try {
+                $category->save();
+            } catch (Throwable) {
+                // The others still change.
+            }
         }
     }
 }

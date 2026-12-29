@@ -18,7 +18,9 @@ use Kunena\Forum\Administrator\Controller\CategoriesController;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
+use Kunena\Forum\Libraries\Tools\KunenaCategoryMerge;
 use Kunena\Tests\Integration\Component\ControllerTestCase;
+use PHPUnit\Framework\Attributes\TestWith;
 
 /**
  * What the members see after a change of the categories.
@@ -107,6 +109,43 @@ class CategoryChangesTest extends ControllerTestCase
         $this->assertOnlyMessage('COM_KUNENA_A_CATEGORY_DELETED', 'success');
 
         $this->assertSame(['listed' => 1, 'mayPost' => true, 'button' => true], $this->sees(20, 2));
+    }
+
+    public function testACategoryWhichShowsAMergedOneShowsTheOtherOne(): void
+    {
+        // Category 4 shows category 2; 2 is merged into 3.
+        $this->set("access = 1, channels = '2' WHERE id = 4");
+        $this->assertSame(1, $this->sees(20, 4)['listed']);
+        $this->as(10, fn () => KunenaCategoryMerge::mergeOnSite(2, 3, 'delete'));
+
+        $this->assertSame(1, $this->sees(20, 4)['listed']);
+    }
+
+    /**
+     * The first post of the topic waits again after an edit, and the answer of the moderator is the first one which is shown: a split or a move
+     * made the post of the starter a reply, and the topic was closed for him.
+     */
+    #[TestWith([2, [3], false])]
+    #[TestWith([3, false, true])]
+    public function testTheStarterStillReadsHisTopicAfterASplitOrAMove(int $category, array|bool $ids, bool $shadow): void
+    {
+        $this->insertRow('#__kunena_messages', ['id' => 2, 'parent' => 1, 'thread' => 1, 'catid' => 2, 'userid' => 10, 'name' => 'y', 'subject' => 'Topic', 'time' => 1100, 'hold' => 0]);
+        $this->insertRow('#__kunena_messages', ['id' => 3, 'parent' => 1, 'thread' => 1, 'catid' => 2, 'userid' => 10, 'name' => 'y', 'subject' => 'Topic', 'time' => 1200, 'hold' => 0]);
+        $this->insertRow('#__kunena_messages_text', ['mesid' => 2, 'message' => 'Answer']);
+        $this->insertRow('#__kunena_messages_text', ['mesid' => 3, 'message' => 'Other']);
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_messages SET hold = 1 WHERE id = 1')->execute();
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_topics SET posts = 2, first_post_id = 2, first_post_time = 1100, first_post_userid = 10, last_post_id = 3, last_post_time = 1200, last_post_userid = 10')->execute();
+        $this->set("params = '{\"ownTopicsOnly\":\"1\"}' WHERE id IN (2, 3)");
+        $reads = function (int $topic): bool {
+            // The next request.
+            $this->replace(KunenaTopicHelper::class, '_unapprovedOf', []);
+
+            return $this->as(20, fn () => KunenaTopicHelper::get($topic)->isAuthorised('read'));
+        };
+
+        $this->assertTrue($reads(1));
+        $this->assertTrue($this->as(10, fn () => (bool) KunenaTopicHelper::get(1)->move(KunenaCategoryHelper::get($category), $ids, $shadow)));
+        $this->assertTrue($reads((int) $this->fetchAll('SELECT thread FROM #__kunena_messages WHERE id = 1')[0]['thread']));
     }
 }
 

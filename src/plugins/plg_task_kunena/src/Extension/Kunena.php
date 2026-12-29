@@ -400,6 +400,12 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
 
         $config = KunenaFactory::getConfig();
 
+        // The forum sends no e-mail now ("Send E-mails to Users"): the queue waits, as the digests do. The option was read only when a post
+        // was written, so what was in the queue (a copy of a live site) still went to the members.
+        if (!$config->sendEmails) {
+            return Status::OK;
+        }
+
         // The reason in the log of the task: the warning of the forum is shown in its debug mode only (and its text is not loaded
         // here), so the failure of the task (the mail to the Super Users, every run) did not say why.
         if (!$config->email) {

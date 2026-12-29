@@ -54,7 +54,10 @@ class SendAloneTest extends LibraryTestCase
         return (int) $this->fetchAll('SELECT send FROM #__kunena_notifications_mailsqueue')[0]['send'];
     }
 
-    public function testASecondRunLeavesTheQueueToTheFirst(): void
+    /**
+     * The forum with one entry in the queue whose message is gone: a run marks it as done and sends nothing.
+     */
+    private function queue(int $sendEmails): void
     {
         // The log of the task, and the address of the site which the API of the forum reads.
         Factory::$application->method('getLanguage')->willReturn(Factory::$language);
@@ -62,13 +65,28 @@ class SendAloneTest extends LibraryTestCase
         Factory::$container->share('config', static fn (): Registry => new Registry());
         $this->replace(ComponentHelper::class, 'components', ['com_kunena' => (object) ['id' => 1, 'enabled' => 1]]);
         $config = (new ReflectionClass(KunenaConfig::class))->newInstanceWithoutConstructor();
-        (new \ReflectionProperty(KunenaConfig::class, 'config'))->setValue($config, ['email' => 'forum@example.org', 'emailBatchSize' => 50, 'profiler' => 0, 'fallbackEnglish' => 0, 'debug' => 0]);
+        (new \ReflectionProperty(KunenaConfig::class, 'config'))->setValue($config, ['email' => 'forum@example.org', 'sendEmails' => $sendEmails, 'emailBatchSize' => 50, 'profiler' => 0, 'fallbackEnglish' => 0, 'debug' => 0]);
         $this->replace(KunenaConfig::class, 'instance', $config);
 
-        // The message of the entry is gone: a run marks it as done and sends nothing.
         $this->insertRow('#__kunena_notifications_mailsqueue', [
             'subject' => 'Topic', 'messageId' => 999, 'url' => '', 'emailListJson' => '[]', 'categoryName' => '', 'once' => '0', 'sentusers' => '[]', 'send' => 0,
         ]);
+    }
+
+    /**
+     * "Send E-mails to Users: No" was read only when a post was written: the task still sent what was in the queue.
+     */
+    public function testTheQueueWaitsWhileTheForumSendsNoEmails(): void
+    {
+        $this->queue(0);
+
+        $this->assertSame(Status::OK, $this->runTask('add.mailsqueue'));
+        $this->assertSame(0, $this->sent());
+    }
+
+    public function testASecondRunLeavesTheQueueToTheFirst(): void
+    {
+        $this->queue(1);
 
         // The first run is still busy: it has the lock on its own connection.
         $settings = DBTestHelper::settings();

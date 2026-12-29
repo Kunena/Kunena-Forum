@@ -277,3 +277,10 @@ test('tweet-load: the tweet takes the place of its link, which stays when it can
 	assert.deepEqual(page.texts('div'), ['tweet', 'link', 'link']);
 	assert.equal(page.byId('a').className, '');
 });
+
+test('dialog: a panel whose first field is disabled opens on the next one', () => {
+	const page = openPage('<button id="t" data-kunena-dialog-toggle="p"></button><dialog id="p"><input type="text" id="subject" disabled><textarea id="text"></textarea></dialog>').run(js('dialog'));
+
+	page.byId('t').click();
+	assert.equal(page.document.activeElement?.id, 'text');
+});

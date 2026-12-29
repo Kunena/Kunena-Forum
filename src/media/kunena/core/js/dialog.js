@@ -73,8 +73,8 @@
 					dialog.close();
 				} else {
 					dialog.show();
-					// The first field of the panel, as the quick reply had it with Bootstrap.
-					dialog.querySelector('[autofocus], textarea, input:not([type="hidden"])')?.focus();
+					// The first field of the panel, as the quick reply had it with Bootstrap. Not the subject which the member may not change.
+					dialog.querySelector('[autofocus], textarea, input:not([type="hidden"], [disabled])')?.focus();
 				}
 
 				syncToggles(dialog);

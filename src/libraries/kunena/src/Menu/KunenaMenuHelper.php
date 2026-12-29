@@ -125,10 +125,10 @@ abstract class KunenaMenuHelper
         $key     = 'menuinternalItems' . $params . implode(',', $levels) . '.' . $base->id;
         $options = ['defaultgroup' => 'mod_menu'];
         $cache   = Factory::getContainer()->get(CacheControllerFactoryInterface::class)->createCacheController('', $options);
+        $items   = $cache->contains($key) ? $cache->get($key) : false;
 
-        if ($cache->contains($key)) {
-            $items = $cache->get($key);
-        } else {
+        // Also when the file of the cache was cut off (a full disk): every page with the menu failed until it expired.
+        if (!\is_array($items)) {
             $path           = $base->tree;
             $start          = (int) $params->get('startLevel');
             $showAll        = 1;

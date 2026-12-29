@@ -358,4 +358,21 @@ class KunenaUserBirthdateTest extends UnitTestCase
             $this->assertArrayNotHasKey('COM_KUNENA_BIRTHDATE', $views, $tag);
         }
     }
+    /**
+     * On 15 June at 02:00 in Auckland it is still 14 June in UTC.
+     */
+    public function testTheAgeChangesAtMidnightOfTheSite(): void
+    {
+        $saved = Factory::$application;
+        $site  = $this->createStub(CMSApplicationInterface::class);
+        $site->method('get')->willReturnCallback(static fn (string $name, mixed $default = null): mixed => $name === 'offset' ? 'Pacific/Auckland' : $default);
+        Factory::$application = $site;
+
+        try {
+            $this->assertSame(25, $this->member(0)->getAge(gmmktime(10, 0, 0, 6, 14, 2026)));
+            $this->assertSame(26, $this->member(0)->getAge(gmmktime(14, 0, 0, 6, 14, 2026)));
+        } finally {
+            Factory::$application = $saved;
+        }
+    }
 }

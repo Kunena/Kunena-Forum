@@ -1975,13 +1975,15 @@ class KunenaUser
             return null;
         }
 
+        // The day of the site: in Auckland the member got his age in the afternoon of his birthday, in New York the evening before.
         $birthdate = date_create_immutable((string) $this->birthdate, new DateTimeZone('UTC'));
+        $today     = date_create_immutable('@' . ($now ?? time()))->setTimezone(new DateTimeZone((string) (Factory::getApplication()->get('offset') ?: 'UTC')));
 
         if (!$birthdate) {
             return null;
         }
 
-        $age = $birthdate->diff(date_create_immutable('@' . ($now ?? time())));
+        $age = $birthdate->diff(date_create_immutable($today->format('Y-m-d'), new DateTimeZone('UTC')));
 
         // A birthdate after today is no age (the difference counted it as one).
         return $age->invert ? null : $age->y;

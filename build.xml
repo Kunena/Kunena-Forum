@@ -363,9 +363,11 @@
 			todir="${tmp_dir}/packages/kunena_media"
 			overwrite="true">
 			<filterchain refid="filter" />
+			<!-- Not the style sheets which the forum of a linked test site compiled: each forum compiles its own. -->
 			<fileset dir="${kunena.media}">
 				<exclude name="core/js/dev/sceditor/sceditor.js" />
 				<exclude name="core/js/dev/sceditor/bbcode.js" />
+				<exclude name="kunena/cache/**" />
 			</fileset>
 		</copy>
 		<!-- Add version information to all xml files and forum.php -->

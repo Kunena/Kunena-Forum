@@ -174,11 +174,7 @@ trait BBCodeTextTrait
                 return true;
             }
 
-            if (isset($ci_list_styles[strtolower($default)])) {
-                return true;
-            }
-
-            return false;
+            return isset($ci_list_styles[strtolower($default)]);
         }
 
         // Choose a list element (<ul> or <ol>) and a style.

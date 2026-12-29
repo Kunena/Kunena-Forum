@@ -892,11 +892,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         // Is user a category administrator?
-        if (!empty($this->adminsByUserid[$user->userid][$catid])) {
-            return true;
-        }
-
-        return false;
+        return !empty($this->adminsByUserid[$user->userid][$catid]);
     }
 
     /**

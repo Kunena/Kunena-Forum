@@ -57,11 +57,7 @@ abstract class KunenaDiagnostics
     {
         $queryFunction = 'delete_' . $function;
 
-        if (method_exists(self::class, $queryFunction)) {
-            return true;
-        }
-
-        return false;
+        return method_exists(self::class, $queryFunction);
     }
 
     /**
@@ -73,11 +69,7 @@ abstract class KunenaDiagnostics
     {
         $queryFunction = 'fix_' . $function;
 
-        if (method_exists(self::class, $queryFunction) || method_exists(self::class, 'repair_' . $function)) {
-            return true;
-        }
-
-        return false;
+        return method_exists(self::class, $queryFunction) || method_exists(self::class, 'repair_' . $function);
     }
 
     /**

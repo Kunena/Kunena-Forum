@@ -1663,11 +1663,7 @@ class KunenaTopic extends KunenaDatabaseObject
 
         $read = KunenaTopicUserReadHelper::get($this, $user);
 
-        if ($this->last_post_time <= $read->time) {
-            return false;
-        }
-
-        return true;
+        return $this->last_post_time > $read->time;
     }
 
     /**

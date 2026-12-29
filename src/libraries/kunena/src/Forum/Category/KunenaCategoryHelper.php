@@ -461,11 +461,7 @@ abstract class KunenaCategoryHelper
             return false;
         }
 
-        if (\is_array($categoryinternalItems)) {
-            return true;
-        }
-
-        return false;
+        return \is_array($categoryinternalItems);
     }
 
     /**

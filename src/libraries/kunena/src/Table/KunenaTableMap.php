@@ -544,11 +544,7 @@ class KunenaTableMap
         }
 
         // Attempt to store the properties to the database table.
-        if (!$this->store($filter)) {
-            return false;
-        }
-
-        return true;
+        return $this->store($filter);
     }
 
     /**

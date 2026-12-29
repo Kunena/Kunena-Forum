@@ -379,11 +379,7 @@ abstract class KunenaForum
         }
 
         // Check if future version is needed (remove GIT and DEVn from the current version)
-        if (version_compare($version, preg_replace('/(-DEV\d*)?(-GIT)?/i', '', self::version()), '>')) {
-            return false;
-        }
-
-        return true;
+        return !version_compare($version, preg_replace('/(-DEV\d*)?(-GIT)?/i', '', self::version()), '>');
     }
 
     /**
@@ -453,11 +449,7 @@ abstract class KunenaForum
         $match = [];
         preg_match('/(-DEV)|(-GIT)/i', self::$version, $match);
 
-        if (!empty($match)) {
-            return true;
-        }
-
-        return false;
+        return !empty($match);
     }
 
     /**

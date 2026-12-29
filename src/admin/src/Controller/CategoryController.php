@@ -266,15 +266,18 @@ class CategoryController extends KunenaController
 
         // The plugin of the access type is switched off: its fields are not in the form. Its settings (who may post and reply) stay, they were
         // gone when the plugin was switched on again.
-        if (
-            $category->exists() && strtr((string) $category->accesstype, '.', '-') === $accesstype
-            && !\in_array($category->accesstype, ['joomla.level', 'joomla.group'], true) && !$this->input->exists("params-{$accesstype}")
-        ) {
+        $ofPlugin = $category->exists() && strtr((string) $category->accesstype, '.', '-') === $accesstype
+            && !\in_array($category->accesstype, ['joomla.level', 'joomla.group'], true);
+
+        if ($ofPlugin && !$this->input->exists("params-{$accesstype}")) {
             $post['params'] += $category->params->toArray();
         }
 
-        // A request without an access level keeps the level of the category (a new category is for everybody).
-        $post['access'] = $this->input->getInt("access-{$accesstype}", $this->input->getInt('access', $category->exists() ? (int) $category->access : 1));
+        // A request without an access level keeps the level of the category (a new category is for everybody). The field "access" is the hidden list of
+        // the access levels of Joomla, which every form has: for a category of a plugin which is switched off it was saved as the rank who may read (the
+        // first one), and the category was open to all the members when the plugin was switched on again.
+        $access         = $category->exists() ? (int) $category->access : 1;
+        $post['access'] = $this->input->getInt("access-{$accesstype}", $ofPlugin ? $access : $this->input->getInt('access', $access));
 
         unset($post['params-joomla-level'], $post['params-joomla-group']);
 

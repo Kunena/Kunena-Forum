@@ -61,4 +61,14 @@ class CategoryControllerAccessPluginOffTest extends ControllerTestCase
     {
         $this->assertSame(3, (int) ($this->params(['params-kunena-rank' => ['post_rank' => '3']])['post_rank'] ?? 0));
     }
+    /**
+     * The form has the hidden list of the access levels of Joomla too, with the first level chosen.
+     */
+    public function testTheRankWhichMayReadStays(): void
+    {
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_categories SET access = 5 WHERE id = ' . self::CATEGORY)->execute();
+        $this->params(['access' => '1']);
+
+        $this->assertSame(5, (int) $this->fetchAll('SELECT access FROM #__kunena_categories WHERE id = ' . self::CATEGORY)[0]['access']);
+    }
 }

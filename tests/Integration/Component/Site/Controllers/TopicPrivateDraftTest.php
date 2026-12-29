@@ -78,4 +78,16 @@ class TopicPrivateDraftTest extends ControllerTestCase
         $this->runTask('savedraft', 21, ['message' => 'Other text', 'draftid' => 1] + $edit, 'post', 'site');
         $this->assertSame(0, $removed(1), json_encode($this->messages));
     }
+    /**
+     * The server refuses one file of the private part (its file is gone from the disk): the private text is lost.
+     */
+    public function testAFileWhichIsGoneDoesNotTakeThePrivateText(): void
+    {
+        $this->runTask('post', 20, ['catid' => 2, 'subject' => 'Topic', 'message' => 'Answer', 'parentid' => 2], 'post', 'site');
+        $this->insertRow('#__kunena_attachments', ['id' => 9, 'mesid' => 3, 'userid' => 20, 'hash' => '', 'size' => 1, 'folder' => 'media/kunena/attachments/none', 'protected' => 0, 'filetype' => 'application/zip', 'filename' => 'gone.zip', 'filename_real' => 'gone.zip', 'caption' => '']);
+        $this->runTask('edit', 20, ['catid' => 2, 'mesid' => 3, 'subject' => 'Topic', 'message' => 'Answer', 'message_private' => 'Secret', 'attachment_private' => ['9'], 'attachments' => [9 => 1], 'attachment' => [9 => 1]], 'post', 'site');
+
+        $this->assertEquals([['body' => 'Secret', 'message_id' => 3]], $this->fetchAll('SELECT p.body, m.message_id FROM #__kunena_private p LEFT JOIN #__kunena_private_post_map m ON m.private_id = p.id'), json_encode($this->messages));
+        $this->assertEquals([['user_id' => 20], ['user_id' => 21]], $this->fetchAll('SELECT user_id FROM #__kunena_private_user_map ORDER BY user_id'));
+    }
 }

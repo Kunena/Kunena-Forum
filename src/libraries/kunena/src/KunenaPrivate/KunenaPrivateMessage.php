@@ -299,6 +299,15 @@ class KunenaPrivateMessage extends KunenaDatabaseObject
         // The finder keeps the messages which it found on this page: a changed one is read again.
         KunenaPrivateMessageFinder::forget();
 
+        // Before the files: one which cannot be saved (it is gone from the disk) left a private text without its post and its readers, which nobody saw.
+        if (!\is_null($this->_posts)) {
+            $this->_posts->setKey($this->id)->save();
+        }
+
+        if (!\is_null($this->_users)) {
+            $this->_users->setKey($this->id)->save();
+        }
+
         if (!\is_null($this->_attachments)) {
             $this->_attachments->setKey($this->id)->save();
             $ids         = $this->_attachments->getMapped();
@@ -306,16 +315,18 @@ class KunenaPrivateMessage extends KunenaDatabaseObject
 
             foreach ($attachments as $attachment) {
                 $attachment->protected = KunenaAttachment::PROTECTION_PRIVATE;
-                $attachment->save();
+
+                // The files after one which cannot be saved are made private too: everybody who reads the topic could open them.
+                try {
+                    $attachment->save();
+                } catch (Exception $e) {
+                    $error = $e;
+                }
             }
-        }
 
-        if (!\is_null($this->_posts)) {
-            $this->_posts->setKey($this->id)->save();
-        }
-
-        if (!\is_null($this->_users)) {
-            $this->_users->setKey($this->id)->save();
+            if (isset($error)) {
+                throw $error;
+            }
         }
     }
 

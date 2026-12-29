@@ -46,6 +46,9 @@ class KunenaBBCodeAttachmentGuestTest extends UnitTestCase
             \define('KPATH_FRAMEWORK', Files::path('src/libraries/kunena'));
         }
 
+        \defined('KPATH_MEDIA') || \define('KPATH_MEDIA', JPATH_ROOT . '/media/kunena');
+        \defined('KURL_MEDIA') || \define('KURL_MEDIA', '/media/kunena');
+
         class_exists(KunenaBBCode::class);
 
         foreach ([[KunenaConfig::class, 'instance'], [KunenaAttachmentHelper::class, '_instances'], [KunenaTemplate::class, '_instances'], [Factory::class, 'application'], [Factory::class, 'language']] as [$class, $name]) {
@@ -66,7 +69,7 @@ class KunenaBBCodeAttachmentGuestTest extends UnitTestCase
         }
     }
 
-    private function show(string $tag, string $content, bool $guest, int $images, int $files, array|int $attachments = [], array $parent = []): string
+    private function show(string $tag, string $content, bool $guest, int $images, int $files, array|int $attachments = [], array $parent = [], string $method = 'DoAttachment'): string
     {
         $config = self::bare(KunenaConfig::class, ['config' => ['showImgForGuest' => $images, 'showFileForGuest' => $files, 'template' => 'aurelia', 'debug' => 0]]);
         (new ReflectionProperty(KunenaConfig::class, 'instance'))->setValue(null, $config);
@@ -98,7 +101,7 @@ class KunenaBBCodeAttachmentGuestTest extends UnitTestCase
         }
 
         return (string) self::bare(KunenaBBCodeLibrary::class, ['config' => $config])
-            ->DoAttachment($parser, BBCode::BBCODE_OUTPUT, 'attachment', $tag, [], $content);
+            ->{$method}($parser, BBCode::BBCODE_OUTPUT, 'attachment', $tag, [], $content);
     }
 
     public static function hidden(): array
@@ -173,5 +176,26 @@ class KunenaBBCodeAttachmentGuestTest extends UnitTestCase
 
         $this->assertSame($name, $this->show('6', $name, false, 1, 1));
         $this->assertSame($name, $this->show('', $name, false, 1, 1, [9 => $this->createStub(KunenaAttachment::class)]));
+    }
+    /**
+     * The private part of a message has the number of its files, not a list: a [file] of an old message in it went through that number
+     * (a warning of PHP on the page).
+     */
+    public function testAnOldFileInAPrivatePartGivesNoWarning(): void
+    {
+        $warnings = [];
+        set_error_handler(static function (int $code, string $text) use (&$warnings): bool {
+            $warnings[] = $text;
+
+            return true;
+        }, E_WARNING);
+
+        try {
+            $this->show('', 'old.pdf', false, 1, 1, 2, [], 'DoFile');
+        } finally {
+            restore_error_handler();
+        }
+
+        $this->assertSame([], $warnings);
     }
 }

@@ -213,8 +213,8 @@ trait BBCodeFilesTrait
         $filepath = KPATH_MEDIA . '/' . $path;
         $fileurl  = KURL_MEDIA . '/' . $path;
 
-        // Legacy attachments support.
-        if (isset($bbcode->parent->attachments)) {
+        // Legacy attachments support. A list only: the attachments of a private part are the number of its files (see DoAttachment()).
+        if (isset($bbcode->parent->attachments) && \is_array($bbcode->parent->attachments)) {
             $attachments = &$bbcode->parent->attachments;
 
             foreach ($attachments as $id => $attachment) {
@@ -297,8 +297,8 @@ trait BBCodeFilesTrait
             return "<a href=\"" . $bbcode->HTMLEncode($fileurl) . "\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">" . $bbcode->HTMLEncode($filename) . '</a>';
         }
 
-        // Legacy attachments support.
-        if (isset($bbcode->parent->attachments) && str_contains($fileurl, '/media/kunena/attachments/legacy/images/')) {
+        // Legacy attachments support (a list only, see DoAttachment()).
+        if (isset($bbcode->parent->attachments) && \is_array($bbcode->parent->attachments) && str_contains($fileurl, '/media/kunena/attachments/legacy/images/')) {
             // Remove attachment from the attachments list and show it if it exists.
             $attachments = &$bbcode->parent->attachments;
 

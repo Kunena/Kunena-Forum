@@ -17,6 +17,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 use Nbbc\BBCode;
 use Nbbc\BBCodeLexer;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\TestWith;
 
 /**
  * The limit of the length of the parser Nbbc, which makes the excerpts of the posts (the tooltips of the links, the description
@@ -94,11 +95,10 @@ class NbbcLimitTest extends UnitTestCase
     public function testATextWithoutASpaceIsCutAtTheLimit(): void
     {
         $text    = str_repeat('这是一个很长的中文消息没有空格', 10);
-        $excerpt = self::plain($text, 200);
+        $excerpt = self::plain($text, 100);
 
-        $this->assertSame(mb_strcut($text, 0, 200, 'UTF-8') . '...', $excerpt);
+        $this->assertSame(mb_substr($text, 0, 100) . '...', $excerpt);
         $this->assertTrue(mb_check_encoding($excerpt, 'UTF-8'));
-        $this->assertSame(198, \strlen($excerpt) - 3, 'The cut is on a whole character: 66 characters of 3 bytes.');
     }
 
     public function testALongWordIsCutAtTheLimit(): void
@@ -143,5 +143,20 @@ class NbbcLimitTest extends UnitTestCase
 
         $this->assertSame('Hello...', $parser->Parse('Hello [pic]https://example.org/abc/def/ghi/jkl/a.png[/pic] and more'));
         $this->assertStringContainsString('<img src="a.png">', $parser->Parse('Hello [pic]a.png[/pic] and more words than the limit allows'));
+    }
+    /**
+     * The limit is a number of characters, as the check of a signature when it is saved counts: a text in Cyrillic, two bytes a character, was
+     * cut at half of it.
+     */
+    #[TestWith(['слово ', 'word1 '])]
+    #[TestWith(['[b]слово[/b] ', '[b]word1[/b] '])]
+    #[TestWith(['文字文字文文', 'abcdefabcdef'], 'without a space')]
+    public function testTheLimitCountsCharacters(string $word, string $latin): void
+    {
+        $this->assertStringEndsNotWith('...', self::plain(str_repeat($word, 40), 250));
+
+        $length = static fn (string $text): int => mb_strlen(self::plain(str_repeat($text, 40), 60));
+
+        $this->assertEqualsWithDelta($length($latin), $length($word), 5);
     }
 }

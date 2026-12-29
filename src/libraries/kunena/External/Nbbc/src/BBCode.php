@@ -1933,16 +1933,15 @@ REGEX;
         $chunks = preg_split("/([\\x00-\\x20]+)/", $string, -1, PREG_SPLIT_DELIM_CAPTURE);
         $output = "";
         foreach ($chunks as $chunk) {
-            if (strlen($output) + strlen($chunk) > $limit)
+            if (mb_strlen($output, 'UTF-8') + mb_strlen($chunk, 'UTF-8') > $limit)
                 break;
             $output .= $chunk;
         }
         $output = rtrim($output);
         // Change made by Kunena: chop at $limit when there is nowhere to break, as said above (the output was empty, so a text
-        // without a space, in Chinese or Japanese or a long address, became "..." only). mb_strcut() does not cut a character
-        // of UTF-8 in two.
+        // without a space, in Chinese or Japanese or a long address, became "..." only). The limit counts characters.
         if ($output === '') {
-            $output = rtrim(mb_strcut($string, 0, $limit, 'UTF-8'));
+            $output = rtrim(mb_substr($string, 0, $limit, 'UTF-8'));
         }
         // End of change made by Kunena
         if ($this->debug)
@@ -2349,7 +2348,7 @@ REGEX;
 
             // If this token pushes us past the output limit, split it up on a whitespace
             // boundary, add as much as we can, and then abort.
-            if ($this->output_limit > 0 && $this->text_length + strlen($this->lexer->text) >= $this->output_limit) {
+            if ($this->output_limit > 0 && $this->text_length + mb_strlen($this->lexer->text, 'UTF-8') >= $this->output_limit) {
                 // Change made by Kunena: half an address of an image or a video is another address: the whole tag is left out.
                 if (($tag_rule['class'] ?? '') !== 'code') {
                     array_splice($this->stack, $start);
@@ -2360,7 +2359,7 @@ REGEX;
                 // End of change made by Kunena
                 $text = $this->limitText($this->lexer->text, $this->output_limit - $this->text_length);
                 if (strlen($text) > 0) {
-                    $this->text_length += strlen($text);
+                    $this->text_length += mb_strlen($text, 'UTF-8');
                     $this->stack[] = Array(
                         self::BBCODE_STACK_TOKEN => self::BBCODE_TEXT,
                         self::BBCODE_STACK_TEXT => $this->fixupOutput($text),
@@ -2371,7 +2370,7 @@ REGEX;
                 $this->doLimit();
                 break;
             }
-            $this->text_length += strlen($this->lexer->text);
+            $this->text_length += mb_strlen($this->lexer->text, 'UTF-8');
 
             $this->stack[] = Array(
                 self::BBCODE_STACK_TOKEN => $token_type,
@@ -2713,7 +2712,7 @@ REGEX;
         if ($this->output_limit > 0) {
             if ($this->debug)
                 Debugger::debug("<b>Parse:</b> Limiting text length to {$this->output_limit}.<br>\n");
-            if (strlen($string) < $this->output_limit) {
+            if (mb_strlen($string, 'UTF-8') < $this->output_limit) {
                 // Easy case:  A short string can't possibly be longer than the output
                 // limit, so just turn off the output limit.
                 $this->output_limit = 0;
@@ -2785,10 +2784,10 @@ REGEX;
 
                     // If this token pushes us past the output limit, split it up on a whitespace
                     // boundary, add as much as we can, and then abort.
-                    if ($this->output_limit > 0 && $this->text_length + strlen($this->lexer->text) >= $this->output_limit) {
+                    if ($this->output_limit > 0 && $this->text_length + mb_strlen($this->lexer->text, 'UTF-8') >= $this->output_limit) {
                         $text = $this->limitText($this->lexer->text, $this->output_limit - $this->text_length);
                         if (strlen($text) > 0) {
-                            $this->text_length += strlen($text);
+                            $this->text_length += mb_strlen($text, 'UTF-8');
                             $this->stack[] = Array(
                                 self::BBCODE_STACK_TOKEN => self::BBCODE_TEXT,
                                 self::BBCODE_STACK_TEXT => $this->fixupOutput($text),
@@ -2799,7 +2798,7 @@ REGEX;
                         $this->doLimit();
                         break 2;
                     }
-                    $this->text_length += strlen($this->lexer->text);
+                    $this->text_length += mb_strlen($this->lexer->text, 'UTF-8');
 
                     // Push this text token onto the stack.
                     $this->stack[] = Array(
@@ -2817,11 +2816,11 @@ REGEX;
                         Debugger::debug("<hr />\n<b>Internal_ParseWhitespaceToken:</b> fixup and push whitespace<br>\n");
 
                     // If this token pushes us past the output limit, don't process anything further.
-                    if ($this->output_limit > 0 && $this->text_length + strlen($this->lexer->text) >= $this->output_limit) {
+                    if ($this->output_limit > 0 && $this->text_length + mb_strlen($this->lexer->text, 'UTF-8') >= $this->output_limit) {
                         $this->doLimit();
                         break 2;
                     }
-                    $this->text_length += strlen($this->lexer->text);
+                    $this->text_length += mb_strlen($this->lexer->text, 'UTF-8');
 
                     // Push this whitespace onto the stack.
                     $this->stack[] = Array(

@@ -217,7 +217,9 @@ class BBCodeLexer {
 
             if ($state == self::BBCODE_LEXSTATE_TEXT) {
                 $state = self::BBCODE_LEXSTATE_TAG;
-                $length += strlen($text);
+                // Change made by Kunena: characters, not bytes, here and in BBCode: a signature or an excerpt in Cyrillic or Greek was cut at half
+                // of the limit.
+                $length += mb_strlen($text, 'UTF-8');
             } else {
                 // Change made by Kunena: the first character of the delimiter ($text), not of $this->text, which is empty before
                 // the lexing (ord('') is deprecated in PHP 8.5, and a check of the empty $this->text, made for that, left the
@@ -231,7 +233,7 @@ class BBCodeLexer {
                         $length++;
                         break;
                     default:
-                        $length += strlen($text);
+                        $length += mb_strlen($text, 'UTF-8');
                         break;
                     case 40:
                     case 60:

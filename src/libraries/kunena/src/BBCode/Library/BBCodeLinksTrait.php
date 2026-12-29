@@ -189,7 +189,7 @@ trait BBCodeLinksTrait
                     )
                 );
                 $article->text       = HTMLHelper::_('string.truncate', $article->text, $bbcode->output_limit - $bbcode->text_length);
-                $bbcode->text_length += \strlen($article->text);
+                $bbcode->text_length += mb_strlen($article->text, 'UTF-8');
                 $html                = $article->text;
             }
 

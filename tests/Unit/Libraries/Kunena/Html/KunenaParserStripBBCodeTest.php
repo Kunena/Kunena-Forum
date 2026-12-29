@@ -322,9 +322,9 @@ class KunenaParserStripBBCodeTest extends UnitTestCase
     public function testAnExcerptOfATextWithoutSpacesIsNotEmpty(): void
     {
         $text    = str_repeat('这是一个很长的中文消息没有空格', 10);
-        $excerpt = KunenaParser::stripBBCode($text, 200, false);
+        $excerpt = KunenaParser::stripBBCode($text, 100, false);
 
-        $this->assertSame(mb_strcut($text, 0, 200, 'UTF-8') . '...', $excerpt);
+        $this->assertSame(mb_substr($text, 0, 100) . '...', $excerpt);
     }
 
     /**

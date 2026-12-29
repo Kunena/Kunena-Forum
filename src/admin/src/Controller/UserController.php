@@ -190,6 +190,11 @@ class UserController extends FormController
             // list of the page has no sections).
             $this->setModerate($user, $modCatids);
 
+            // "Moderator: No" is nowhere: a right in a section stayed, which the page does not show.
+            if (!$moderator) {
+                $this->takeSections($user);
+            }
+
             if ($type !== 'save') {
                 $this->setRedirect(KunenaRoute::_("administrator/index.php?option=com_kunena&view=user&layout=edit&userid={$uid}", false));
             }
@@ -229,6 +234,21 @@ class UserController extends FormController
         }
 
         return true;
+    }
+
+    /**
+     * Take the rights of a moderator in the sections.
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    private function takeSections(KunenaUser $user): void
+    {
+        foreach (KunenaCategoryHelper::getCategories(false, false, 'admin') as $category) {
+            if ($category->isSection()) {
+                $category->setModerator($user, false);
+            }
+        }
     }
 
     /**

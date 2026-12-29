@@ -24,12 +24,13 @@ use Joomla\CMS\Menu\MenuFactoryInterface;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Toolbar\ToolbarHelper;
 use Joomla\CMS\Uri\Uri;
+use Joomla\Database\DatabaseInterface;
 use Kunena\Forum\Administrator\Helper\ConfigHelper;
+use Kunena\Forum\Administrator\Model\TrashsModel;
 use Kunena\Forum\Libraries\Date\KunenaDate;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\KunenaStatistics;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageFinder;
-use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicFinder;
 use Kunena\Forum\Libraries\Log\KunenaLogFinder;
 use Kunena\Forum\Libraries\Menu\KunenaMenuHelper;
 use Kunena\Forum\Libraries\User\KunenaUser;
@@ -112,10 +113,8 @@ class HtmlView extends BaseHtmlView
         $messageFinder->filterByHold([2, 3]);
         $messagesTrashedCount = $messageFinder->count();
 
-        // Get the number of topics in trashbin
-        $topicFinder = new KunenaTopicFinder();
-        $topicFinder->filterByHold([2, 3]);
-        $topicTrashedCount = $topicFinder->count();
+        // As the trash shows them: with the links of moved topics which it leaves out, the number was too high, and nothing in the trash changed it.
+        $topicTrashedCount = TrashsModel::countTopics(Factory::getContainer()->get(DatabaseInterface::class));
 
         $this->messagesTopicsInTrashBin = $messagesTrashedCount + $topicTrashedCount;
 

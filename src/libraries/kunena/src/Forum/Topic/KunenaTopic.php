@@ -2365,10 +2365,12 @@ class KunenaTopic extends KunenaDatabaseObject
             // Move topic into another category
 
             // Moved back: the "moved" link which it left there before stood beside the topic. Hidden, not gone: its address still leads here.
+            // Without the mark of publish(), as nobody deleted it: the trash does not show it.
             $this->_db->setQuery(
                 $this->_db->createQuery()
                     ->update($this->_db->quoteName('#__kunena_topics'))
                     ->set($this->_db->quoteName('hold') . ' = ' . KunenaForum::DELETED)
+                    ->set($this->_db->quoteName('params') . ' = ' . $this->_db->quote(''))
                     ->where($this->_db->quoteName('moved_id') . ' = ' . (int) $target->id)
                     ->where($this->_db->quoteName('category_id') . ' = ' . (int) $categoryTarget->id)
             )->execute();
@@ -2659,6 +2661,11 @@ class KunenaTopic extends KunenaDatabaseObject
         $wasDeleted = $this->_hold >= 2;
 
         $this->hold = $value;
+
+        // For the trash: a link which was deleted, not one which a move or a merge hid.
+        if ($this->moved_id) {
+            $this->params = $value >= KunenaForum::DELETED ? '{"deletedLink":1}' : '';
+        }
 
         // A deleted topic is gone for the search engines, a restored topic is there again.
         if ($this->exists() && $this->moved_id == 0) {

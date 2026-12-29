@@ -21,6 +21,7 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Factory\MVCFactoryInterface;
 use Joomla\CMS\MVC\Model\ListModel;
+use Joomla\Database\DatabaseInterface;
 use Joomla\Database\QueryInterface;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
@@ -225,12 +226,7 @@ class TrashsModel extends ListModel
             $query->join('LEFT', $db->quoteName('#__kunena_categories', 'kc') . ' ON kt.category_id = kc.id');
 
             // Only deleted messages
-            $query->where($db->quoteName('kt.hold') . ' IN (2,3)');
-
-            // The link of a moved topic only when it was deleted on its own: the one of a deleted topic goes with it, and the one which was replaced
-            // when the topic was moved back (state 2) showed a public topic in the trash.
-            $query->join('LEFT', $db->quoteName('#__kunena_topics', 'target') . ' ON ' . $db->quoteName('target.id') . ' = ' . $db->quoteName('kt.moved_id'))
-                ->where('(' . $db->quoteName('kt.moved_id') . ' = 0 OR (' . $db->quoteName('kt.hold') . ' = 3 AND ' . $db->quoteName('target.hold') . ' < 2))');
+            self::onlyTopicsOfTheTrash($query, $db);
         }
 
         // Filter by search.
@@ -253,6 +249,42 @@ class TrashsModel extends ListModel
         $query->order($db->escape('ID ' . $direction));
 
         return $query;
+    }
+
+    /**
+     * The topics which the trash shows.
+     *
+     * @param   QueryInterface     $query  A query on the topics (kt).
+     * @param   DatabaseInterface  $db     The database.
+     *
+     * @since   Kunena 8.0
+     */
+    private static function onlyTopicsOfTheTrash(QueryInterface $query, DatabaseInterface $db): void
+    {
+        $query->where($db->quoteName('kt.hold') . ' IN (2,3)');
+
+        // The link of a moved topic only when it was deleted on its own (state 2 with the mark of KunenaTopic::publish(), or 3 before): the one of a deleted
+        // topic goes with it, and a move back, a merge of topics and one of categories hide links (state 2 too) of topics which nobody deleted.
+        $query->join('LEFT', $db->quoteName('#__kunena_topics', 'target') . ' ON ' . $db->quoteName('target.id') . ' = ' . $db->quoteName('kt.moved_id'))
+            ->where('(' . $db->quoteName('kt.moved_id') . ' = 0 OR (' . $db->quoteName('target.hold') . ' < 2 AND ('
+                . $db->quoteName('kt.hold') . ' = 3 OR ' . $db->quoteName('kt.params') . ' LIKE ' . $db->quote('%deletedLink%') . ')))');
+    }
+
+    /**
+     * The number of topics which the trash shows, for the dashboard.
+     *
+     * @param   DatabaseInterface  $db  The database.
+     *
+     * @since   Kunena 8.0
+     */
+    public static function countTopics(DatabaseInterface $db): int
+    {
+        $query = $db->createQuery()
+            ->select('COUNT(*)')
+            ->from($db->quoteName('#__kunena_topics', 'kt'));
+        self::onlyTopicsOfTheTrash($query, $db);
+
+        return (int) $db->setQuery($query)->loadResult();
     }
 
     /**

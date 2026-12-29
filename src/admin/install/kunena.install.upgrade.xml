@@ -907,6 +907,15 @@
             <!-- The title of a poll had 100 characters before 5.0.13, and the step of that version is gone: on a forum which went from an older one
                  straight to 6 or later a longer title was an error, and the topic was posted without its poll -->
             <query mode="silenterror">ALTER TABLE `#__kunena_polls` MODIFY `title` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL</query>
+            <!-- The status message had the default "0" in 5.1 and 5.2: the profile and the status dialog showed "0" for every member of such a forum
+                 who never wrote one, and for the new ones. First the values, then the column -->
+            <query mode="silenterror">UPDATE `#__kunena_users` SET `status_text` = '' WHERE `status_text` = '0' OR `status_text` IS NULL</query>
+            <query mode="silenterror">UPDATE `#__kunena_users` SET `status_text` = LEFT(`status_text`, 191) WHERE CHAR_LENGTH(`status_text`) &gt; 191</query>
+            <query mode="silenterror">ALTER TABLE `#__kunena_users` MODIFY `status_text` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT ''</query>
+            <!-- The time of the lock of a category: a forum which began with 5.1 or 5.2 skipped the step for its default, and the Database page of
+                 Joomla reported the column as wrong -->
+            <query mode="silenterror">UPDATE `#__kunena_categories` SET `checked_out_time` = '1000-01-01 00:00:00' WHERE `checked_out_time` = '0000-00-00 00:00:00'</query>
+            <query mode="silenterror">ALTER TABLE `#__kunena_categories` MODIFY `checked_out_time` datetime NOT NULL DEFAULT '1000-01-01 00:00:00'</query>
             <!-- The links of a moved topic, which follow its state: every deletion of a topic read the whole table for them -->
             <query mode="silenterror">ALTER TABLE `#__kunena_topics` ADD INDEX `moved_id` (`moved_id`)</query>
             <!-- The posts in Smart Search: the address is the key of an entry, and it was the one of the page with the post (.../12-topic#345)

@@ -59,6 +59,7 @@ class KunenaBBCodeMailTest extends UnitTestCase
         return [
             'an address' => ['[email]joe@example.com[/email]', '<a href="mailto:joe@example.com">joe@example.com</a>'],
             'a name'     => ['[email=joe@example.com]Joe & Jane[/email]', '<a href="mailto:joe@example.com">Joe &amp; Jane</a>'],
+            'formatting' => ['[email=joe@example.com][b]Mail[/b] me & <Jane>[/email]', '<a href="mailto:joe@example.com">Mail me &amp; &lt;Jane&gt;</a>'],
         ];
     }
 

@@ -244,7 +244,9 @@ trait BBCodeLinksTrait
             return $tag . $content . htmlspecialchars($params['_endtag'], ENT_COMPAT, 'UTF-8');
         }
 
-        $text      = \is_string($default) ? $bbcode->UnHTMLEncode($content) : $default;
+        // The text of the link without its formatting: the content is HTML already ([b], an emoticon) and it is escaped below, so the reader saw
+        // the tags.
+        $text      = \is_string($default) ? $bbcode->UnHTMLEncode(strip_tags((string) $content)) : $default;
         $text      = trim($text && $email != $text ? $text : '');
         $mailto    = $bbcode->IsValidEmail($email);
         $result    = filter_var($email, FILTER_VALIDATE_EMAIL);

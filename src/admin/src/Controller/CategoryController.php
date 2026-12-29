@@ -17,6 +17,7 @@ namespace Kunena\Forum\Administrator\Controller;
 
 use Exception;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Filter\InputFilter;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Controller\FormController;
 use Joomla\CMS\Session\Session;
@@ -153,12 +154,32 @@ class CategoryController extends KunenaController
 
         $post       = $this->input->post->getArray();
 
+        // getArray() takes each value as the name of its own filter: the name "Array" was no text, "Int" became 0, and the other texts lost
+        // all between a "<" and the next ">" ("Prices < 100 euro" was stored as "Prices ro"). The texts with BBCode stay as they were
+        // typed, as those of the posts: they are escaped where they are shown.
+        $texts = array_fill_keys(['description', 'headerdesc', 'topictemplate'], 'raw') + array_fill_keys(['name', 'alias', 'icon', 'class_sfx'], 'string');
+
+        foreach (array_intersect_key($texts, $post) as $field => $filter) {
+            $text = $this->input->post->get($field, '', 'raw');
+
+            if (\is_string($text)) {
+                $post[$field] = InputFilter::getInstance()->clean($text, $filter);
+            }
+        }
+
+        foreach ((array) $this->input->post->get('translations', [], 'raw') as $language => $row) {
+            foreach (array_intersect_key($texts, (array) $row) as $field => $filter) {
+                $post['translations'][$language][$field] = \is_string($row[$field]) ? InputFilter::getInstance()->clean($row[$field], $filter) : '';
+            }
+        }
+
         // The fields of one value are no lists (name[]=x): a list is no name, and it can not be a text of the table.
         foreach (['catid', 'parentid', 'name', 'alias', 'icon', 'description', 'headerdesc', 'class_sfx', 'topictemplate', 'accesstype', 'language', 'iconset'] as $field) {
             if (isset($post[$field]) && \is_array($post[$field])) {
                 unset($post[$field]);
             }
         }
+
         $accesstype = strtr($this->input->getCmd('accesstype', 'joomla.level'), '.', '-');
 
         if (empty($post['name'])) {

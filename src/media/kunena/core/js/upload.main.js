@@ -521,6 +521,9 @@
 
 		byId('alert_max_file')?.remove();
 
+		// The items of now: a file which is chosen during the removals stays in the list (it was gone there, and went out with the message).
+		const old = [...(byId('files')?.children ?? [])];
+
 		// One after the other: a refused removal stops the others.
 		for (const attachment of attachments) {
 			if (!await removeFile(attachment.id)) {
@@ -529,8 +532,12 @@
 		}
 
 		// Also the files which the server refused: they have nothing to remove there, and stayed in the list with their error.
-		byId('files')?.replaceChildren();
-		fileCount = 0;
+		old.forEach((item) => item.remove());
+
+		if (!byId('files')?.children.length) {
+			fileCount = 0;
+		}
+
 		fileeditinline = 0;
 	};
 

@@ -7,7 +7,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { openPage, settle } from '../support/page.mjs';
+import { lateAnswer, openPage, settle } from '../support/page.mjs';
 
 const tag = (id, name) => `[attachment=${id}]${name}[/attachment]`;
 
@@ -380,4 +380,29 @@ test('a user who may not upload can still remove the files of the message', asyn
 	assert.equal(page.requests.filter((request) => request.url === '/remove').length, 1);
 	assert.equal(page.buttons('remove').length, 0);
 	assert.equal(page.text, '');
+});
+
+test('a file which is chosen while "Remove all" removes the others stays in the list', async () => {
+	const late = lateAnswer();
+	const page = await form();
+	const { fetch } = page.window;
+
+	page.upload(1, 'a.png');
+	page.window.fetch = async (...args) => {
+		await late.answer;
+
+		return fetch(...args);
+	};
+	page.byId('remove-all').click();
+	await settle();
+
+	const [item] = page.choose('new.png');
+
+	late.send();
+	await settle();
+	await settle();
+	page.done(item, 2, 'new.png');
+	assert.deepEqual(page.names(), ['attachments[2]', 'attachment[2]']);
+	assert.match(page.byId('files').textContent, /new\.png/);
+	assert.equal(page.shown('remove-all'), true);
 });

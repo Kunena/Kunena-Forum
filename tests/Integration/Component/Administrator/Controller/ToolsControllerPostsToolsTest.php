@@ -177,7 +177,7 @@ class ToolsControllerPostsToolsTest extends IntegrationTestCase implements DBTes
         $controller->{$task}();
         $this->redirect = (string) (new ReflectionProperty(ToolsController::class, 'redirect'))->getValue($controller);
 
-        return array_map(static fn ($message): array => [$message['message'], $message['type']], Factory::$application->getMessageQueue());
+        return array_map(static fn (array $message): array => [$message['message'], $message['type']], Factory::$application->getMessageQueue());
     }
 
     /**

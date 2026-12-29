@@ -107,7 +107,7 @@ class AllPhpFilesTest extends UnitTestCase
 
     public static function firstParty(): array
     {
-        return array_filter(self::fileCases(), static fn ($case): bool => !str_starts_with($case[0], self::EXTERNAL));
+        return array_filter(self::fileCases(), static fn (array $case): bool => !str_starts_with($case[0], self::EXTERNAL));
     }
 
     public function testTheSourceHasManyFiles(): void

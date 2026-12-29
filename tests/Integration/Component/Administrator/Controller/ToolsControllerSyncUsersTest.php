@@ -266,7 +266,7 @@ class ToolsControllerSyncUsersTest extends IntegrationTestCase implements DBTest
 
         return [
             'messages' => array_column($this->fetchAll('SELECT name FROM #__kunena_messages ORDER BY id'), 'name'),
-            'topics'   => array_map(static fn ($row): string => $row['first_post_guest_name'] . '/' . $row['last_post_guest_name'], $this->fetchAll('SELECT first_post_guest_name, last_post_guest_name FROM #__kunena_topics ORDER BY id')),
+            'topics'   => array_map(static fn (array $row): string => $row['first_post_guest_name'] . '/' . $row['last_post_guest_name'], $this->fetchAll('SELECT first_post_guest_name, last_post_guest_name FROM #__kunena_topics ORDER BY id')),
         ];
     }
 

@@ -184,7 +184,7 @@ class KunenaTopicSplitPollTest extends IntegrationTestCase implements DBTestInte
         $new = KunenaTopicHelper::get(self::TARGET)->move(KunenaCategoryHelper::get(self::OTHER_CATEGORY), [1]);
 
         $this->assertNotSame(self::TARGET, (int) $new->id);
-        $this->assertSame([['threadid' => (int) $new->id]], array_map(static fn ($row): array => ['threadid' => (int) $row['threadid']], $this->fetchAll('SELECT threadid FROM #__kunena_polls')));
+        $this->assertSame([['threadid' => (int) $new->id]], array_map(static fn (array $row): array => ['threadid' => (int) $row['threadid']], $this->fetchAll('SELECT threadid FROM #__kunena_polls')));
         $this->assertSame(
             [self::TARGET => 0, (int) $new->id => 4],
             array_map(intval(...), array_column($this->fetchAll('SELECT id, poll_id FROM #__kunena_topics WHERE id IN (' . self::TARGET . ', ' . (int) $new->id . ')'), 'poll_id', 'id'))

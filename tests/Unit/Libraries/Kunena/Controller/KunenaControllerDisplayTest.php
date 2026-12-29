@@ -126,7 +126,7 @@ class KunenaControllerDisplayTest extends UnitTestCase
 
         $this->invoke($this->controller(), 'setCanonicalLink', $doc, '/forum/topic?limitstart=20');
 
-        $canonical = array_filter($doc->_links, static fn ($link): bool => $link['relation'] === 'canonical');
+        $canonical = array_filter($doc->_links, static fn (array $link): bool => $link['relation'] === 'canonical');
 
         $this->assertSame(['/forum/topic?limitstart=20'], array_keys($canonical));
         $this->assertSame('prev', $doc->_links['/forum/topic?limitstart=10']['relation']);

@@ -1779,30 +1779,25 @@ class KunenaTopic extends KunenaDatabaseObject
             ->order($db->quoteName('m.id') . ($last ? ' DESC' : ' ASC'))
             ->setLimit(1);
 
-        try {
+        // An error of the database is no "topic without posts": the caller deleted the whole topic for good then.
+        $post = $db->setQuery($query)->loadObject();
+
+        if (!$post) {
+            // No message at that time has a text (a message whose text is missing): the first or last message which has one,
+            // as before.
+            $query = $db->createQuery()
+                ->select('*')
+                ->from($db->quoteName('#__kunena_messages', 'm'))
+                ->innerJoin($db->quoteName('#__kunena_messages_text', 't') . ' ON ' . $db->quoteName('t.mesid') . ' = ' . $db->quoteName('m.id'))
+                ->where($db->quoteName('m.thread') . ' = ' . (int) $this->id)
+                ->where($db->quoteName('m.hold') . ' = ' . (int) $this->hold)
+                ->order($db->quoteName('m.time') . ($last ? ' DESC' : ' ASC') . ', ' . $db->quoteName('m.id') . ($last ? ' DESC' : ' ASC'))
+                ->setLimit(1);
+
             $post = $db->setQuery($query)->loadObject();
-
-            if (!$post) {
-                // No message at that time has a text (a message whose text is missing): the first or last message which has one,
-                // as before.
-                $query = $db->createQuery()
-                    ->select('*')
-                    ->from($db->quoteName('#__kunena_messages', 'm'))
-                    ->innerJoin($db->quoteName('#__kunena_messages_text', 't') . ' ON ' . $db->quoteName('t.mesid') . ' = ' . $db->quoteName('m.id'))
-                    ->where($db->quoteName('m.thread') . ' = ' . (int) $this->id)
-                    ->where($db->quoteName('m.hold') . ' = ' . (int) $this->hold)
-                    ->order($db->quoteName('m.time') . ($last ? ' DESC' : ' ASC') . ', ' . $db->quoteName('m.id') . ($last ? ' DESC' : ' ASC'))
-                    ->setLimit(1);
-
-                $post = $db->setQuery($query)->loadObject();
-            }
-
-            return $post ?: null;
-        } catch (ExecutionFailureException $e) {
-            KunenaError::displayDatabaseError($e);
         }
 
-        return null;
+        return $post ?: null;
     }
 
     /**
@@ -3302,6 +3297,22 @@ class KunenaTopic extends KunenaDatabaseObject
     }
 
     /**
+     * The first or last post (see loadEdgePost()). A read which fails once (a deadlock) is done again: the split of a topic and the delete of
+     * a post stopped halfway.
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    private function edgePost(bool $last): ?object
+    {
+        try {
+            return $this->loadEdgePost($last);
+        } catch (ExecutionFailureException) {
+            return $this->loadEdgePost($last);
+        }
+    }
+
+    /**
      * @param   KunenaMessage|null  $message    message
      * @param   int                 $postdelta  postdelta
      *
@@ -3344,7 +3355,7 @@ class KunenaTopic extends KunenaDatabaseObject
             // If message isn't visible anymore, check if we need to update cache
             if (!$exists || $this->first_post_id == $message->id) {
                 // If message got deleted and was cached, we need to find new first post
-                $first = $this->loadEdgePost(false);
+                $first = $this->edgePost(false);
 
                 if ($first) {
                     $this->first_post_time = 0;
@@ -3356,7 +3367,7 @@ class KunenaTopic extends KunenaDatabaseObject
 
             if (!$exists || $this->last_post_id == $message->id) {
                 // If topic got deleted and was cached, we need to find new last post
-                $last = $this->loadEdgePost(true);
+                $last = $this->edgePost(true);
 
                 if ($last) {
                     $this->last_post_time = 0;

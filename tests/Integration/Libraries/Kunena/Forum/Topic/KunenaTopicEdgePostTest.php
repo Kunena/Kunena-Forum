@@ -15,6 +15,7 @@ namespace Kunena\Tests\Integration\Libraries\Kunena\Forum\Topic;
 use Joomla\CMS\Factory;
 use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
+use Joomla\Database\Exception\ExecutionFailureException;
 use Joomla\DI\Container;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Tests\Integration\DBTestInterface;
@@ -120,5 +121,23 @@ class KunenaTopicEdgePostTest extends IntegrationTestCase implements DBTestInter
     {
         $this->assertNull(self::edge(1, 3, false));
         $this->assertNull(self::edge(2, 1, true));
+    }
+    /**
+     * A query which fails is no topic without posts: the restore of a topic deleted it with all its posts.
+     */
+    public function testAFailedQueryIsNoTopicWithoutPosts(): void
+    {
+        $driver = $this->getDBDriver();
+        $db     = $this->createStub(DatabaseDriver::class);
+        $db->method('createQuery')->willReturnCallback(static fn (): object => $driver->createQuery());
+        $db->method('quoteName')->willReturnCallback(static fn (string|array $name, mixed $as = null): string|array => $driver->quoteName($name, $as));
+        $db->method('setQuery')->willThrowException(new ExecutionFailureException('SELECT', 'Deadlock found when trying to get lock', 1213));
+        $container = new Container();
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $db);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $db);
+        Factory::$container = $container;
+
+        $this->expectException(ExecutionFailureException::class);
+        self::edge(1, 0, false);
     }
 }

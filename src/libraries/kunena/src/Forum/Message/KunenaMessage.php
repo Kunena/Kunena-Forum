@@ -779,15 +779,18 @@ class KunenaMessage extends KunenaDatabaseObject
         $queries[] = $query;
 
         // Cascade changes into other tables
-        $this->update();
+        try {
+            $this->update();
+        } finally {
+            // Also when the topic could not be updated: the message is gone, and its text and its private text stayed for good.
+            foreach ($queries as $query) {
+                $this->_db->setQuery($query);
 
-        foreach ($queries as $query) {
-            $this->_db->setQuery($query);
-
-            try {
-                $this->_db->execute();
-            } catch (ExecutionFailureException $e) {
-                KunenaError::displayDatabaseError($e);
+                try {
+                    $this->_db->execute();
+                } catch (ExecutionFailureException $e) {
+                    KunenaError::displayDatabaseError($e);
+                }
             }
         }
 

@@ -798,13 +798,13 @@ class KunenaAttachment extends KunenaDatabaseObject
     {
         if ($thumb) {
             $path = JPATH_ROOT . "/{$this->folder}/thumb/{$this->filename}";
-            $path = is_file($path) ? $path : false;
-        } else {
-            $path = JPATH_ROOT . "/{$this->folder}/{$this->filename}";
-            $path = is_file($path) ? $path : false;
+
+            return is_file($path) ? $path : false;
         }
 
-        return $path;
+        $path = JPATH_ROOT . "/{$this->folder}/{$this->filename}";
+
+        return is_file($path) ? $path : false;
     }
 
     /**

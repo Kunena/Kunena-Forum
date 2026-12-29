@@ -268,13 +268,12 @@ abstract class KunenaDatabaseObject
         $db        = Factory::getContainer()->get(DatabaseInterface::class);
 
         if (class_exists($className)) {
-            $table = new $className($db);
-        } else {
-            $className = 'Kunena\Forum\Libraries\Tables\Table' . $this->_table;
-            $table     = new $className($db);
+            return new $className($db);
         }
 
-        return $table;
+        $className = 'Kunena\Forum\Libraries\Tables\Table' . $this->_table;
+
+        return new $className($db);
     }
 
     /**

@@ -193,4 +193,13 @@ class KunenaParserRemoveBlocksTest extends UnitTestCase
     {
         $this->assertSame('a [hide]b[/hide] ', KunenaParser::removeBlocks('a [hide]b[/hide] [confidential]c[/confidential]', ['confidential']));
     }
+    /**
+     * The parser reads "hi\x01de" as "hide" (it drops the control characters): the page hid the text, the API and the feeds gave it.
+     */
+    public function testAControlCharacterInTheNameOfATagHidesNothingLess(): void
+    {
+        $this->assertSame('ab', KunenaParser::removeBlocks("a[hi\x01de]SECRET[/hide]b", ['hide']));
+        $this->assertSame('ab', KunenaParser::removeBlocks("a[hide]SECRET[/\x02hide]b", ['hide']));
+        $this->assertSame("a\tb\nc", KunenaParser::removeBlocks("a\tb\nc", ['hide']));
+    }
 }

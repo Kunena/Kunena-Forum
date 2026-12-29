@@ -392,6 +392,10 @@ abstract class KunenaParser
             return '';
         }
 
+        // The parser drops the control characters, also in the name of a tag: the page hid the text of such a [hide], and the API and
+        // the feeds gave it.
+        $txt = (string) preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F]/', '', $txt);
+
         $names = implode('|', array_map(static fn (string $tag): string => preg_quote($tag, '/'), $tags));
         $first = null;
         $txt   = self::removeClosedBlocks($txt, '/^\[(?:(' . $names . ')[\s=\]]|\/(' . $names . ')\s*+\]|\/?(?:' . $names . ')\b)/iu', $first);

@@ -159,8 +159,17 @@ abstract class KunenaModule
             $stored = Cache::setWorkarounds($output, ['modulemode' => 1, 'headerbefore' => $before, 'nopathway' => 1, 'nohead' => 0, 'nomodules' => 1]);
             $module = $document->getHeadData();
             $document->resetHeadData();
-            $document->mergeHeadData($before);
+            // As KunenaLayoutCache: set, not merged. The merge forgets the type of the meta tags of the page (property="og:title" became name="og:title").
+            $document->setHeadData($before);
+            $tags = (array) ($module['metaTags'] ?? []);
+            unset($module['metaTags']);
             $document->mergeHeadData($module);
+
+            foreach ($tags as $type => $values) {
+                foreach ((array) $values as $name => $content) {
+                    $document->setMetaData($name, $content, $type === 'http-equiv' ? true : $type);
+                }
+            }
         }
 
         if (!str_contains($output, Session::getFormToken())) {

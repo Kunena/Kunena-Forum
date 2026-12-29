@@ -335,3 +335,21 @@ test('a failed upload is told in the language of the page, with the status of an
 	await settle();
 	assert.deepEqual(called(page, 'fail').map(([message]) => message), ['Bestand niet geüpload. (HTTP 413)', 'Bestand niet geüpload.']);
 });
+
+test('a new avatar takes the place of the picture of the gallery which was chosen before it', async () => {
+	const page = open(`<form><input type="file" id="fileupload" name="file"><input id="kunena_userid" value="7"><div id="files"></div>
+		<input type="radio" name="avatar_gallery" id="g" value="gallery/a.png"></form>`, {
+		server: () => ({}),
+		options: { 'com_kunena.avatar_delete': '', 'com_kunena.avatar_remove_url': '/remove?x=1', 'com_kunena.avatar_upload_url': '/avatar', 'com_kunena.avatar_preload_url': '/preload' },
+	});
+
+	page.run('src/media/kunena/core/js/upload.avatar.js');
+	await settle();
+	page.byId('g').checked = true;
+	page.byId('fileupload').files = [page.file('me.png', 'image/png')];
+	page.fire(page.byId('fileupload'), 'change');
+	await settle();
+	await page.sent[0].answer({ success: true });
+	assert.equal(page.all('#files button').length, 1);
+	assert.equal(page.byId('g').checked, false, 'Save sends the picture of the gallery, which deletes the upload');
+});

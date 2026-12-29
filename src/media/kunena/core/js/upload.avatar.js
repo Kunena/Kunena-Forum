@@ -155,6 +155,12 @@
 					context.append(removeButton(userId(), file.name));
 				}
 
+				// A picture of the gallery which was chosen before: Save sent it (a radio button can not be unticked), and the new avatar was replaced and
+				// deleted.
+				if (result.success === true) {
+					document.querySelectorAll('input[name="avatar_gallery"]').forEach((picture) => { picture.checked = false; });
+				}
+
 				if (result.success !== true && result.message) {
 					const error = document.createElement('div');
 

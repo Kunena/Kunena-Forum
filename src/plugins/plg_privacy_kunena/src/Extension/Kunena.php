@@ -36,6 +36,7 @@ use Kunena\Forum\Libraries\Forum\Message\Thankyou\KunenaMessageThankyouHelper;
 use Kunena\Forum\Libraries\Forum\Topic\Poll\KunenaPollHelper;
 use Kunena\Forum\Libraries\Forum\Topic\Rate\KunenaRateHelper;
 use Kunena\Forum\Libraries\Log\KunenaLog;
+use Kunena\Forum\Libraries\User\KunenaUserName;
 use Kunena\Forum\Plugin\Kunena\Inbox\Helper\InboxHelper;
 use Kunena\Forum\Plugin\Privacy\Kunena\Helper\KunenaHelper;
 
@@ -306,6 +307,9 @@ class Kunena extends PrivacyPlugin implements SubscriberInterface, DatabaseAware
                 // The inbox is not installed.
             }
         }
+
+        // His nickname (the custom field which the forum shows as his name): his posts still had it.
+        KunenaUserName::setDisplayName((int) $user->id, '');
 
         // The copies of the widgets showed his name until their time ended (as the plugin System - Kunena, when a user is deleted).
         KunenaLayoutCache::clear();

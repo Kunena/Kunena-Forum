@@ -2224,6 +2224,18 @@ class KunenaTopic extends KunenaDatabaseObject
             throw new Exception($e->getMessage(), previous: $e);
         }
 
+        // "Deleted with the topic" (3) is about the topic which they left. In a topic which is not deleted they are deleted posts: with 3, a later
+        // delete and restore of that topic made all of them public again.
+        if ($target !== $this && (int) $target->hold < KunenaForum::DELETED) {
+            $this->_db->setQuery(
+                $this->_db->createQuery()
+                    ->update($this->_db->quoteName('#__kunena_messages'))
+                    ->set($this->_db->quoteName('hold') . ' = ' . KunenaForum::DELETED)
+                    ->where($this->_db->quoteName('thread') . ' = ' . (int) $target->id)
+                    ->where($this->_db->quoteName('hold') . ' = ' . KunenaForum::TOPIC_DELETED)
+            )->execute();
+        }
+
         // The messages of a split (some of the messages, into a new or another topic) are in the search of the site with their new
         // topic and category: the update above is SQL, and only the move of a whole topic (a change of its category) indexed its
         // messages again, so a reply split into a closed category stayed in the results of the search of everybody. The same for a topic

@@ -390,12 +390,15 @@ abstract class KunenaDigest
                 $result['sent']++;
             }
 
-            // The collected posts go, sent or not readable any more: a failed e-mail is not sent again and again.
+            // The collected posts go, sent or not readable any more: a failed e-mail is not sent again and again. A post which waits for approval again
+            // stays for the next digest: the approval does not tell about a post which was told before, so nobody ever read of it.
             $db    = self::getDatabase();
             $query = $db->createQuery()
                 ->delete($db->quoteName('#__kunena_digest'))
                 ->where($db->quoteName('user_id') . ' = :userid')
                 ->whereIn($db->quoteName('message_id'), $collected['ids'])
+                ->where($db->quoteName('message_id') . ' NOT IN (SELECT m.id FROM ' . $db->quoteName('#__kunena_messages', 'm')
+                    . ' INNER JOIN ' . $db->quoteName('#__kunena_topics', 't') . ' ON t.id = m.thread WHERE GREATEST(m.hold, t.hold) = 1)')
                 ->bind(':userid', $userid, ParameterType::INTEGER);
             $db->setQuery($query)->execute();
 

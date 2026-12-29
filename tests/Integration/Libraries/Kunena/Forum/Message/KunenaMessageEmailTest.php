@@ -18,6 +18,7 @@ use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Component\ComponentRecord;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Language;
+use Joomla\CMS\Language\LanguageFactoryInterface;
 use Joomla\CMS\Language\Multilanguage;
 use Joomla\CMS\Mail\Mail;
 use Joomla\CMS\Mail\MailerFactoryInterface;
@@ -1156,5 +1157,29 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
         $this->getDBDriver()->setQuery("UPDATE #__kunena_messages SET subject = 'Cleaned' WHERE id = " . self::REPLY)->execute();
 
         $this->assertSame(['Cleaned (Category)'], array_column($this->runQueue(), 1));
+    }
+    /**
+     * A collected post which waits for approval when the digest is sent is in the next one; a deleted one is not.
+     */
+    public function testTheDigestKeepsAPostWhichWaitsForApproval(): void
+    {
+        $this->seed('A reply');
+        $this->subscribers([self::MENTIONED]);
+        DBTestHelper::markDirty('#__kunena_digest');
+        $factory = $this->createStub(LanguageFactoryInterface::class);
+        $factory->method('createLanguage')->willReturn(Factory::$language);
+        Factory::$container->share(LanguageFactoryInterface::class, static fn (): Stub => $factory);
+        KunenaDigest::collect(self::REPLY, [self::MENTIONED], 1100);
+        $left = [];
+
+        foreach ([KunenaForum::UNAPPROVED, KunenaForum::DELETED] as $hold) {
+            $this->getDBDriver()->setQuery("UPDATE #__kunena_messages SET hold = $hold WHERE id = " . self::REPLY)->execute();
+            $this->replace(KunenaMessageHelper::class, '_instances', []);
+            KunenaDigest::sendDue(1100 + 90000 * ($hold + 1));
+            $left[] = \count($this->fetchAll('SELECT message_id FROM #__kunena_digest'));
+        }
+
+        $this->assertSame([], $this->mails);
+        $this->assertSame([1, 0], $left);
     }
 }

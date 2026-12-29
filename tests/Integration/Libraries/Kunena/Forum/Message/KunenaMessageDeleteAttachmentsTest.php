@@ -214,7 +214,7 @@ class KunenaMessageDeleteAttachmentsTest extends IntegrationTestCase implements 
     {
         $this->insertRow('#__kunena_users', [
             'userid' => self::AUTHOR,
-            'posts'  => \count(array_filter($messages, static fn ($message): bool => $message[2] == KunenaForum::PUBLISHED)),
+            'posts'  => \count(array_filter($messages, static fn (array $message): bool => $message[2] == KunenaForum::PUBLISHED)),
         ]);
         $this->insertRow('#__kunena_categories', [
             'id'        => self::CATEGORY,
@@ -227,7 +227,7 @@ class KunenaMessageDeleteAttachmentsTest extends IntegrationTestCase implements 
         ]);
         $this->insertRow('#__kunena_aliases', ['alias' => '2-category', 'type' => 'catid', 'item' => self::CATEGORY]);
 
-        $visible   = array_filter($messages, static fn ($message): bool => $message[2] == $topicHold);
+        $visible   = array_filter($messages, static fn (array $message): bool => $message[2] == $topicHold);
         $first     = reset($visible);
         $last      = end($visible);
 

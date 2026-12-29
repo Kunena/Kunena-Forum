@@ -245,7 +245,7 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
 
         $this->assertSame([[1, 'fr-FR', false], [4, 'fr-FR', false], [9, 'fr-FR', false]], $items);
         // And the date of the post, for the filters and the order by date of Smart Search.
-        $this->assertSame(array_map(static fn ($row): string => gmdate('Y-m-d H:i:s', (int) $row['time']), $this->fetchAll('SELECT time FROM #__kunena_messages WHERE id IN (1, 4, 9) ORDER BY id')), $dates);
+        $this->assertSame(array_map(static fn (array $row): string => gmdate('Y-m-d H:i:s', (int) $row['time']), $this->fetchAll('SELECT time FROM #__kunena_messages WHERE id IN (1, 4, 9) ORDER BY id')), $dates);
     }
 
     /**

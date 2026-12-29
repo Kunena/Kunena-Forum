@@ -41,7 +41,7 @@ class TemplateViewOwnFileTest extends UnitTestCase
         $source = Files::read('src/admin/src/View/Template/HtmlView.php');
 
         // (The page of the template settings still makes its params.ini: another file, not the own styles.)
-        $this->assertSame(0, preg_match('/custom\.s?css.{0,300}fopen\(/s', $source));
+        $this->assertDoesNotMatchRegularExpression('/custom\.s?css.{0,300}fopen\(/s', $source);
         $this->assertStringNotContainsString('fwrite(', $source);
         $this->assertStringNotContainsString('Folder::create(', $source);
         $this->assertStringContainsString("'custom.css')", $source);

@@ -36,11 +36,11 @@ class SecurityScanOutputFindingsTest extends UnitTestCase
         $this->assertStringContainsString("if (empty(\$this->iconset) || preg_match('/^[\\w\\-]+\$/D', (string) \$this->iconset) !== 1) {", $category);
 
         foreach (['default', 'my-set_2'] as $name) {
-            $this->assertSame(1, preg_match('/^[\w\-]+$/D', $name), $name);
+            $this->assertMatchesRegularExpression('/^[\w\-]+$/D', $name, $name);
         }
 
         foreach (['x" onerror="alert(1)', '../../x', "default\n", 'a/b', ''] as $name) {
-            $this->assertSame(0, preg_match('/^[\w\-]+$/D', $name), $name);
+            $this->assertDoesNotMatchRegularExpression('/^[\w\-]+$/D', $name, $name);
         }
 
         $template = Files::read('src/libraries/kunena/src/Template/KunenaTemplate.php');
@@ -56,7 +56,7 @@ class SecurityScanOutputFindingsTest extends UnitTestCase
         $this->assertStringContainsString("\$safeLink = preg_match('#^https?://#i', trim(\$templateLink)) === 1 ? trim(\$templateLink) : '#';", $source);
         $this->assertStringContainsString("htmlspecialchars(\$templateText . ' ' . \$templateName, ENT_QUOTES, 'UTF-8')", $source);
         $this->assertStringNotContainsString("<a href =\"' . \$templateLink . '\"", $source);
-        $this->assertSame(0, preg_match('#^https?://#i', 'javascript:alert(1)'));
+        $this->assertDoesNotMatchRegularExpression('#^https?://#i', 'javascript:alert(1)');
     }
 
     /** F9: the icon colours stand in a style block of every page; only a colour is put there. */
@@ -72,11 +72,11 @@ class SecurityScanOutputFindingsTest extends UnitTestCase
         $pattern = str_replace('\\\\', '\\', $m[1]);
 
         foreach (['red', '#fff', '#12ab34', 'rgb(1, 2, 3)', 'rgba(1,2,3,0.5)', 'hsl(120 50% 50%)', 'var(--bs-primary)'] as $colour) {
-            $this->assertSame(1, preg_match($pattern, $colour), $colour);
+            $this->assertMatchesRegularExpression($pattern, $colour, $colour);
         }
 
         foreach (['red}</style><script>alert(1)</script>', 'red;} body{display:none', 'url(javascript:alert(1))', "red\n", 'expression(alert(1))', '#ggg'] as $value) {
-            $this->assertSame(0, preg_match($pattern, $value), $value);
+            $this->assertDoesNotMatchRegularExpression($pattern, $value, $value);
         }
     }
 

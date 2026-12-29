@@ -207,7 +207,7 @@ class KunenaMessageApproveCountTest extends IntegrationTestCase implements DBTes
     {
         $this->insertRow('#__kunena_users', [
             'userid' => self::AUTHOR,
-            'posts'  => \count(array_filter($messages, static fn ($message): bool => $message[2] == KunenaForum::PUBLISHED)),
+            'posts'  => \count(array_filter($messages, static fn (array $message): bool => $message[2] == KunenaForum::PUBLISHED)),
         ]);
         $this->insertRow('#__kunena_categories', [
             'id'        => self::CATEGORY,
@@ -220,7 +220,7 @@ class KunenaMessageApproveCountTest extends IntegrationTestCase implements DBTes
         ]);
         $this->insertRow('#__kunena_aliases', ['alias' => '2-category', 'type' => 'catid', 'item' => self::CATEGORY]);
 
-        $visible   = array_filter($messages, static fn ($message): bool => $message[2] == $topicHold);
+        $visible   = array_filter($messages, static fn (array $message): bool => $message[2] == $topicHold);
         $first     = reset($visible);
         $last      = end($visible);
 
@@ -324,8 +324,8 @@ class KunenaMessageApproveCountTest extends IntegrationTestCase implements DBTes
         $this->assertTrue(KunenaMessageHelper::get(10)->publish(KunenaForum::DELETED));
 
         $counters = $this->counters();
-        $this->assertSame([['posts' => 0]], array_map(static fn ($row): array => ['posts' => (int) $row['posts']], $counters['user']), 'The author.');
-        $this->assertSame([], array_filter($counters['usertopic'], static fn ($row): bool => (int) $row['posts'] !== 0), 'The row of the topic.');
+        $this->assertSame([['posts' => 0]], array_map(static fn (array $row): array => ['posts' => (int) $row['posts']], $counters['user']), 'The author.');
+        $this->assertSame([], array_filter($counters['usertopic'], static fn (array $row): bool => (int) $row['posts'] !== 0), 'The row of the topic.');
         $this->assertEquals([['numTopics' => 2, 'numPosts' => 6]], $counters['category']);
     }
 
@@ -929,7 +929,7 @@ class KunenaMessageApproveCountTest extends IntegrationTestCase implements DBTes
 
         $this->assertTrue(KunenaMessageHelper::get(11)->delete());
 
-        $this->assertSame([['thankyou' => 0]], array_map(static fn ($row): array => ['thankyou' => (int) $row['thankyou']], $this->fetchAll('SELECT thankyou FROM #__kunena_users')));
+        $this->assertSame([['thankyou' => 0]], array_map(static fn (array $row): array => ['thankyou' => (int) $row['thankyou']], $this->fetchAll('SELECT thankyou FROM #__kunena_users')));
         $this->assertSame(0, (int) $author->thankyou, 'The next save of the author writes this number.');
     }
 

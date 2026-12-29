@@ -114,7 +114,7 @@ class KunenaTopicHelperRecountLongPostTest extends IntegrationTestCase implement
         $this->assertSame(
             [['mesid' => 1, 'length' => \strlen($this->first)], ['mesid' => 2, 'length' => \strlen($this->last)]],
             array_map(
-                static fn ($row): array => ['mesid' => (int) $row['mesid'], 'length' => (int) $row['length']],
+                static fn (array $row): array => ['mesid' => (int) $row['mesid'], 'length' => (int) $row['length']],
                 $this->fetchAll('SELECT mesid, LENGTH(message) AS length FROM #__kunena_messages_text ORDER BY mesid')
             )
         );

@@ -15,6 +15,7 @@ use Rector\CodeQuality\Rector\If_\ArrayExplicitBoolCompareRector;
 use Rector\CodeQuality\Rector\If_\ExplicitNullableObjectInstanceRector;
 use Rector\CodeQuality\Rector\Ternary\UnnecessaryTernaryExpressionRector;
 use Rector\CodingStyle\Rector\Assign\SplitDoubleAssignRector;
+use Rector\CodingStyle\Rector\FuncCall\StrictInArrayRector;
 use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\Assign\RemoveUnusedVariableAssignRector;
 use Rector\DeadCode\Rector\Cast\RecastingRemovalRector;
@@ -89,6 +90,7 @@ return RectorConfig::configure()
         SimplifyArraySearchRector::class,
         SimplifyEmptyCheckOnEmptyArrayRector::class,
         SplitDoubleAssignRector::class,
+        StrictInArrayRector::class,
         ThrowWithPreviousExceptionRector::class,
         UnnecessaryTernaryExpressionRector::class,
         UseIdenticalOverEqualWithSameTypeRector::class,

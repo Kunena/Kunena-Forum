@@ -1163,9 +1163,9 @@ class KunenaUser
 
         // The rank of a Joomla user group of the user (it goes before the ranks of the administrators and the moderators, but after
         // a rank which was given to the user himself).
-        $groupRankId = !\in_array($userType, ['guest', 'blocked', 'banned', 'count']) && $this->userid ? KunenaRankGroups::getRankIdForUser((int) $this->userid) : 0;
+        $groupRankId = !\in_array($userType, ['guest', 'blocked', 'banned', 'count'], true) && $this->userid ? KunenaRankGroups::getRankIdForUser((int) $this->userid) : 0;
 
-        if (isset(self::$_ranks[$this->rank]) && !\in_array($userType, ['guest', 'blocked', 'banned', 'count'])) {
+        if (isset(self::$_ranks[$this->rank]) && !\in_array($userType, ['guest', 'blocked', 'banned', 'count'], true)) {
             // Use rank specified to the user.
             $rank = self::$_ranks[$this->rank];
         } elseif ($groupRankId && isset(self::$_ranks[$groupRankId])) {

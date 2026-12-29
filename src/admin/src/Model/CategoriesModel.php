@@ -772,7 +772,7 @@ class CategoriesModel extends KunenaModel
                                     // Latest part will be considered the direction
                                     $fullDirection = end($orderingParts);
 
-                                    if (\in_array(strtoupper($fullDirection), ['ASC', 'DESC', ''])) {
+                                    if (\in_array(strtoupper($fullDirection), ['ASC', 'DESC', ''], true)) {
                                         $this->setState('list.direction', $fullDirection);
                                     } else {
                                         $this->setState('list.direction', $direction);
@@ -810,7 +810,7 @@ class CategoriesModel extends KunenaModel
                                 break;
 
                             case 'direction':
-                                if ($value && (!\in_array(strtoupper($value), ['ASC', 'DESC', '']))) {
+                                if ($value && (!\in_array(strtoupper($value), ['ASC', 'DESC', ''], true))) {
                                     $value = $direction;
                                 }
                                 break;
@@ -854,7 +854,7 @@ class CategoriesModel extends KunenaModel
                 // Check if the ordering direction is valid, otherwise use the incoming value.
                 $value = $app->getUserStateFromRequest($this->context . '.orderdirn', 'filter_order_Dir', $direction);
 
-                if (!$value || !\in_array(strtoupper($value), ['ASC', 'DESC', ''])) {
+                if (!$value || !\in_array(strtoupper($value), ['ASC', 'DESC', ''], true)) {
                     $value = $direction;
                     $app->setUserState($this->context . '.orderdirn', $value);
                 }
@@ -872,7 +872,7 @@ class CategoriesModel extends KunenaModel
             // Support old direction field
             $oldDirection = $app->getInput()->get('filter_order_Dir');
 
-            if (!empty($oldDirection) && \in_array(strtoupper($oldDirection), ['ASC', 'DESC', ''])) {
+            if (!empty($oldDirection) && \in_array(strtoupper($oldDirection), ['ASC', 'DESC', ''], true)) {
                 $this->setState('list.direction', $oldDirection);
             }
 

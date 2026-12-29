@@ -355,14 +355,14 @@ class KunenaConfig
         // Check if the key exists in the protected array
         if (\array_key_exists($key, $this->config)) {
             // Ensure array when nothing using default value
-            if (\in_array($key, ['latestCategory', 'rssExcludedCategories', 'rssIncludedCategories'])) {
+            if (\in_array($key, ['latestCategory', 'rssExcludedCategories', 'rssIncludedCategories'], true)) {
                 if (!\is_array($this->config[$key])) {
                     $this->config[$key] = [$this->config[$key]];
                 }
             }
 
             // Ensure minimum value
-            if (\in_array($key, ['messagesPerPage', 'messagesPerPageSearch', 'threadsPerPage'])) {
+            if (\in_array($key, ['messagesPerPage', 'messagesPerPageSearch', 'threadsPerPage'], true)) {
                 $this->config[$key] = max($this->config[$key], 1);
             }
 

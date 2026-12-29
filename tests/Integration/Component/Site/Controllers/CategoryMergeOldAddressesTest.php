@@ -62,4 +62,24 @@ class CategoryMergeOldAddressesTest extends ControllerTestCase
         $this->replace(KunenaTopicHelper::class, '_instances', []);
         $this->assertSame(2, (int) KunenaTopicHelper::get(1)->getTopic()->id);
     }
+    /**
+     * The subcategories of the merged category come after those of the other one, in the order they had.
+     */
+    public function testTheSubcategoriesComeAfterTheOthers(): void
+    {
+        $this->user(10);
+
+        foreach ([[70, self::CATEGORY, 1], [71, self::CATEGORY, 2], [80, 71, 1], [81, 71, 2], [82, 70, 2], [83, 70, 1]] as [$id, $parent, $ordering]) {
+            $this->insertRow('#__kunena_categories', [
+                'id'         => $id, 'parentid' => $parent, 'name' => "Forum $id", 'alias' => "forum-$id", 'published' => 1, 'ordering' => $ordering,
+                'accesstype' => 'joomla.level', 'access' => 1, 'params' => '{}', 'channels' => 'THIS',
+            ]);
+        }
+
+        $this->getDBDriver()->setQuery("CREATE TABLE IF NOT EXISTS #__contentitem_tag_map (type_alias varchar(255) NOT NULL DEFAULT '', content_item_id int NOT NULL DEFAULT 0, tag_id int NOT NULL DEFAULT 0)")->execute();
+        $this->runTask('post', 10, [], 'wrong', 'site');
+
+        $this->assertTrue(KunenaCategoryMerge::mergeOnSite(70, 71, KunenaCategoryMerge::AFTER_DELETE)['closed']);
+        $this->assertSame([80, 81, 83, 82], array_map(intval(...), array_column($this->fetchAll('SELECT id FROM #__kunena_categories WHERE parentid = 71 ORDER BY ordering, id'), 'id')));
+    }
 }

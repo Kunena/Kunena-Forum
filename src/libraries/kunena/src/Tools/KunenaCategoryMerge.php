@@ -226,12 +226,15 @@ class KunenaCategoryMerge
             ->select($db->quoteName('id'))
             ->from($db->quoteName('#__kunena_categories'))
             ->where($db->quoteName('parentid') . ' = :id')
+            ->order($db->quoteName(['ordering', 'id']))
             ->bind(':id', $from, ParameterType::INTEGER);
 
         foreach (array_map(intval(...), (array) $db->setQuery($query)->loadColumn()) as $id) {
             try {
+                // After the subcategories which are there, in their own order (as the batch move does): with their old numbers the two lists were mixed.
                 $child           = KunenaCategoryHelper::get($id);
                 $child->parentid = $into;
+                $child->ordering = 99999;
                 $child->save();
             } catch (Throwable) {
                 // The others still move.

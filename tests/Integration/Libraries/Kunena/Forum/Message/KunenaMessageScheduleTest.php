@@ -585,4 +585,47 @@ class KunenaMessageScheduleTest extends IntegrationTestCase implements DBTestInt
             }
         });
     }
+    private function another(int $id, int $scheduled, int $hold, int $time): void
+    {
+        $this->insertRow('#__kunena_messages', [
+            'id'      => $id, 'parent' => self::FIRST, 'thread' => self::TOPIC, 'catid' => self::CATEGORY, 'userid' => self::AUTHOR,
+            'subject' => 'Topic', 'time' => $time, 'hold' => $hold, 'scheduled_time' => $scheduled, 'scheduled_review' => 0,
+        ]);
+        $this->insertRow('#__kunena_messages_text', ['mesid' => $id, 'message' => "Message $id"]);
+    }
+
+    private function order(): array
+    {
+        return array_map(static fn (array $row): int => (int) $row['id'], $this->fetchAll('SELECT id FROM #__kunena_messages WHERE hold = 0 ORDER BY time, id'));
+    }
+
+    /**
+     * The reply which was written last is planned first, and one run of the task publishes both.
+     */
+    public function testTwoRepliesOfOneRunKeepThePlannedOrder(): void
+    {
+        $now = time();
+        $this->seed($now - 60);
+        $this->another(12, $now - 3600, KunenaForum::UNAPPROVED, 1200);
+
+        $this->assertSame(['published' => 2, 'skipped' => 0], KunenaMessageSchedule::publishDue($now));
+        $this->assertSame([self::FIRST, 12, self::REPLY], $this->order());
+    }
+
+    /**
+     * The command line runs all the due tasks in one process, and Joomla keeps the time of its start: somebody replied during the tasks before.
+     */
+    public function testAReplyPublishedAfterALongTaskIsTheLastOne(): void
+    {
+        $this->seed(time() - 60);
+        Factory::getDate();
+        sleep(2);
+        $posted = time() - 1;
+        $this->another(12, 0, KunenaForum::PUBLISHED, $posted);
+        $this->getDBDriver()->setQuery("UPDATE #__kunena_topics SET posts = 2, last_post_id = 12, last_post_time = $posted")->execute();
+
+        $this->assertSame(['published' => 1, 'skipped' => 0], KunenaMessageSchedule::publishDue(time()));
+        $this->assertSame([self::FIRST, 12, self::REPLY], $this->order());
+        $this->assertSame(self::REPLY, (int) $this->fetchAll('SELECT last_post_id FROM #__kunena_topics')[0]['last_post_id']);
+    }
 }

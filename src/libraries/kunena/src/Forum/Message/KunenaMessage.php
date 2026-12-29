@@ -555,8 +555,9 @@ class KunenaMessage extends KunenaDatabaseObject
             throw new Exception(Text::_('COM_KUNENA_LIB_MESSAGE_ERROR_EMAIL_EMPTY'));
         }
 
-        // Do not allow no posting date or dates from the future
-        $now = Factory::getDate()->toUnix();
+        // Do not allow no posting date or dates from the future. The clock itself: Joomla keeps the time of its first question for the whole process,
+        // and on the command line the tasks before it (the e-mails) took minutes. A scheduled reply went above the replies of those minutes.
+        $now = time();
 
         if (!$this->time || $this->time > $now) {
             $this->time = $now;
@@ -565,7 +566,9 @@ class KunenaMessage extends KunenaDatabaseObject
         // Do not allow identical posting times inside topic (simplifies logic)
         $topic = $this->getTopic();
 
-        if (!$this->exists() && $topic->exists() && $this->time <= $topic->last_post_time) {
+        // A scheduled reply exists already: two of them which one run of the task publishes had the same time, and were in the order in which they
+        // were written, not the planned one.
+        if ((!$this->exists() || $this->_authorAbsent) && $topic->exists() && $this->time <= $topic->last_post_time) {
             $this->time = $topic->last_post_time + 1;
         }
 

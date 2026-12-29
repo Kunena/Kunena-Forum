@@ -284,3 +284,24 @@ test('dialog: a panel whose first field is disabled opens on the next one', () =
 	page.byId('t').click();
 	assert.equal(page.document.activeElement?.id, 'text');
 });
+
+test('forumjump: a list which could not be loaded is loaded again when it is used', async () => {
+	let answer = 503;
+	const page = openPage('<select data-kunena-jump="/jump"><option value="0">Forum top</option></select>', {
+		server: () => answer,
+		globals: { IntersectionObserver: class { constructor(seen) { this.seen = seen; } observe(target) { this.seen([{ isIntersecting: true, target }]); } unobserve() {} } },
+	});
+	const list = page.find('select');
+
+	page.context({ IntersectionObserver: page.window.IntersectionObserver });
+	page.document.createDocumentFragment = () => page.document.createElement('optgroup');
+	page.context({ Option: function (text, value) { const option = page.document.createElement('option'); option.textContent = text; option.setAttribute('value', value); return option; } });
+	page.run(js('forumjump')).loaded();
+	await page.wait(10);
+	assert.equal(page.requests.length, 1);
+	answer = [['3', 'Cats', false]];
+	page.fire(list, 'focus');
+	await page.wait(10);
+	assert.equal(page.requests.length, 2);
+	assert.deepEqual(page.texts('option'), ['Forum top', 'Cats']);
+});

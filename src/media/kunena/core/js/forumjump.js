@@ -22,7 +22,7 @@
 		select.dataset.kunenaJumpLoaded = '1';
 
 		fetch(select.dataset.kunenaJump, { headers: { Accept: 'application/json' }, credentials: 'same-origin' })
-			.then((response) => (response.ok ? response.json() : []))
+			.then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
 			.then((options) => {
 				if (!Array.isArray(options) || !options.length) {
 					return;
@@ -44,7 +44,8 @@
 				select.value = chosen;
 			})
 			.catch(() => {
-				// The list keeps "Forum top" and the chosen category: "Go" still opens the index of the forum.
+				// The list keeps "Forum top" and the chosen category: "Go" still opens the index of the forum. It is asked again when the list is used.
+				select.removeAttribute('data-kunena-jump-loaded');
 			});
 	};
 

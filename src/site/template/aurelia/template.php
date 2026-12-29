@@ -189,10 +189,11 @@ class KunenaTemplateAurelia extends KunenaTemplate // phpcs:ignore PSR1.Classes.
 
         if (KunenaPopupNotification::isEnabledFor((int) $me->userid)) {
             $doc->addScriptOptions('com_kunena.notifications', [
-                'url'      => Route::_('index.php?option=com_kunena&view=user&task=notifications&format=json', false),
-                'interval' => (int) KunenaConfig::getInstance()->popupNotificationsInterval,
-                'userid'   => (int) $me->userid,
-                'labels'   => [
+                'url'       => Route::_('index.php?option=com_kunena&view=user&task=notifications&format=json', false),
+                'interval'  => (int) KunenaConfig::getInstance()->popupNotificationsInterval,
+                'hideAfter' => (int) KunenaConfig::getInstance()->popupNotificationsHideAfter,
+                'userid'    => (int) $me->userid,
+                'labels'    => [
                     'open'  => Text::_('COM_KUNENA_POPUP_OPEN'),
                     'close' => Text::_('COM_KUNENA_POPUP_CLOSE'),
                     'more'  => Text::_('COM_KUNENA_POPUP_MORE'),

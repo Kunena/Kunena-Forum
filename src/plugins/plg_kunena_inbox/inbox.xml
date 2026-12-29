@@ -115,6 +115,17 @@
                     label="PLG_KUNENA_INBOX_TOAST_INTERVAL"
                     description="PLG_KUNENA_INBOX_TOAST_INTERVAL_DESC"
                     class="inputbox"/>
+                <field
+                    name="toastHideAfter"
+                    type="number"
+                    default="9"
+                    min="0"
+                    max="300"
+                    step="1"
+                    showon="toast:1"
+                    label="PLG_KUNENA_INBOX_TOAST_HIDE_AFTER"
+                    description="PLG_KUNENA_INBOX_TOAST_HIDE_AFTER_DESC"
+                    class="inputbox"/>
             </fieldset>
         </fields>
     </config>

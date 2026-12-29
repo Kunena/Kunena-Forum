@@ -1357,6 +1357,18 @@ class KunenaMessage extends KunenaDatabaseObject
             }
 
             $this->_thread = $this->thread = $topic->id;
+        } elseif ($isNew) {
+            // A moderator deleted the topic or merged it into another one while the reply was sent (its uploads, the spam check): the reply was
+            // stored where nobody sees it, counted in the category, and its author read that it was posted.
+            $query = $this->_db->createQuery()
+                ->select($this->_db->quoteName(['hold', 'moved_id']))
+                ->from($this->_db->quoteName('#__kunena_topics'))
+                ->where($this->_db->quoteName('id') . ' = ' . (int) $topic->id);
+            $now   = $this->_db->setQuery($query)->loadObject();
+
+            if (!$now || (int) $now->moved_id !== (int) $topic->moved_id || ((int) $now->hold >= KunenaForum::DELETED && (int) $topic->hold < KunenaForum::DELETED)) {
+                throw new Exception(Text::_('COM_KUNENA_LIB_TOPIC_NOT_EXISTS'));
+            }
         }
 
         // Create message. If we created a new topic, remember to delete it too: also when the check refuses the message with an

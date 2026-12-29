@@ -21,6 +21,7 @@ use Kunena\Forum\Libraries\Log\KunenaLog;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Site\Controllers\TopicController;
 use Kunena\Tests\Integration\Component\ControllerTestCase;
+use PHPUnit\Framework\Attributes\TestWith;
 use ReflectionMethod;
 use ReflectionProperty;
 
@@ -222,13 +223,26 @@ class TopicControllerMeanwhileTest extends ControllerTestCase
     }
 
     /**
-     * The topic which a moderator deletes while a reply is sent stays deleted.
+     * A moderator deletes the topic, for good or not, or merges it into another one while a reply is sent: the reply was stored where nobody
+     * sees it, and counted, and its author read that it was posted.
      */
-    public function testAReplyDoesNotBringBackADeletedTopic(): void
+    #[TestWith(['UPDATE #__kunena_topics SET hold = 2 WHERE id = 1', 2])]
+    #[TestWith(['UPDATE #__kunena_topics SET hold = 3 WHERE id = 1', 3])]
+    #[TestWith(['UPDATE #__kunena_topics SET moved_id = 7 WHERE id = 1', 0])]
+    #[TestWith(['DELETE FROM #__kunena_topics WHERE id = 1', null])]
+    public function testNoReplyIsStoredInATopicWhichIsGone(string $query, ?int $hold): void
     {
-        $this->replyWhile('UPDATE #__kunena_topics SET hold = 2 WHERE id = 1', 'UPDATE #__kunena_messages SET hold = 2 WHERE id = 1');
+        Factory::getContainer()->get(DispatcherInterface::class)->addListener('onKunenaCheckSpam', function () use ($query): void {
+            $this->sql($query);
+        });
+        $this->runTask('post', self::AUTHOR, ['catid' => self::CATEGORY, 'parentid' => 1, 'subject' => 'Re: Topic', 'message' => 'My answer'], 'post', 'site');
 
-        $this->assertSame(2, (int) $this->column('#__kunena_topics', 'hold')[1]);
+        $this->assertContains(['COM_KUNENA_LIB_TOPIC_NOT_EXISTS', 'error'], $this->messages);
+        $this->assertCount(1, $this->fetchAll('SELECT id FROM #__kunena_messages'));
+        $this->assertSame(1, (int) $this->column('#__kunena_categories', 'numPosts')[self::CATEGORY]);
+        $this->assertEquals($hold, $this->column('#__kunena_topics', 'hold')[1] ?? null);
+        // The text is back in the form.
+        $this->assertSame('My answer', $this->userState['com_kunena.postfields']['message'] ?? null);
     }
 
     /**

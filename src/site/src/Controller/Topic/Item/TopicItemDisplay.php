@@ -514,7 +514,7 @@ class TopicItemDisplay extends KunenaControllerDisplay
     {
         // The first message of the topic, when it is shown on top of the page: it is loaded with the messages of the page.
         $first = $this->getStickyFirst();
-        $batch = $first ? $this->messages + [(int) $first->id => $first] : $this->messages;
+        $batch = $first instanceof KunenaMessage ? $this->messages + [(int) $first->id => $first] : $this->messages;
 
         // Get thank yous for all messages in the page
         $thankyous = KunenaMessageThankyouHelper::getByMessage($batch);
@@ -588,7 +588,7 @@ class TopicItemDisplay extends KunenaControllerDisplay
             }
         }
 
-        if ($first) {
+        if ($first instanceof KunenaMessage) {
             $firstId                             = (int) $first->id;
             $first->replynum                     = 1;
             $first->thankyou                     = isset($thankyous[$firstId]) ? (array) $thankyous[$firstId]->getList() : [];

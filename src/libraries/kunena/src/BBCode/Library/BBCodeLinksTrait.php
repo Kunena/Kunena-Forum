@@ -33,6 +33,7 @@ use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\BBCode\KunenaBBCode;
 use Kunena\Forum\Libraries\Layout\KunenaLayout;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
+use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Nbbc\BBCode;
 use Nbbc\BBCodeLibrary;
@@ -311,7 +312,7 @@ trait BBCodeLinksTrait
         $userid = (int) ($params['userid'] ?? 0);
         $user   = $userid > 0 ? KunenaUserHelper::get($userid) : null;
 
-        if (!$user || !$user->exists()) {
+        if (!$user instanceof KunenaUser || !$user->exists()) {
             return '@' . $content;
         }
 

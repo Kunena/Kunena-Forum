@@ -10,6 +10,7 @@ use Rector\CodeQuality\Rector\ClassMethod\ExplicitReturnNullRector;
 use Rector\CodeQuality\Rector\FuncCall\ChangeArrayPushToArrayAssignRector;
 use Rector\CodeQuality\Rector\FunctionLike\SimplifyUselessVariableRector;
 use Rector\CodeQuality\Rector\Identical\SimplifyArraySearchRector;
+use Rector\CodeQuality\Rector\If_\ExplicitNullableObjectInstanceRector;
 use Rector\CodeQuality\Rector\Ternary\UnnecessaryTernaryExpressionRector;
 use Rector\CodingStyle\Rector\FuncCall\ConsistentImplodeRector;
 use Rector\CodingStyle\Rector\FuncCall\FunctionFirstClassCallableRector;
@@ -85,6 +86,7 @@ return RectorConfig::configure()
         CombinedAssignRector::class,
         ConsistentImplodeRector::class,
         ExplicitMockExpectsCallRector::class,
+        ExplicitNullableObjectInstanceRector::class,
         ExplicitReturnNullRector::class,
         FunctionFirstClassCallableRector::class,
         GetCalledClassToStaticClassRector::class,

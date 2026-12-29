@@ -397,7 +397,7 @@ class KunenaCategoryTransfer
 
             $category = self::saveCategory($values);
 
-            if ($category === null) {
+            if (!$category instanceof KunenaCategory) {
                 $result['failed']++;
 
                 continue;

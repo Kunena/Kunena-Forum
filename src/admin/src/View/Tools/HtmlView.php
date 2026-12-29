@@ -28,6 +28,7 @@ use Joomla\CMS\Toolbar\ToolbarHelper;
 use Joomla\CMS\Uri\Uri;
 use Kunena\Forum\Administrator\Helper\ConfigHelper;
 use Kunena\Forum\Libraries\Access\KunenaAccess;
+use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\KunenaDiagnostics;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
@@ -529,7 +530,7 @@ class HtmlView extends BaseHtmlView
                 $category   = $catid ? KunenaCategoryHelper::get($catid) : null;
 
                 // A guest is user 0: the checker answers for him too.
-                if ($category && $category->exists() && ($userid === 0 || KunenaUserCleanup::summary($userid))) {
+                if ($category instanceof KunenaCategory && $category->exists() && ($userid === 0 || KunenaUserCleanup::summary($userid))) {
                     $user               = KunenaUserHelper::get($userid);
                     // As text: the layout escapes it ("Tom & Jerry" was "Tom &amp; Jerry").
                     $data['userName']   = $userid ? $user->getName('', false) : Text::_('COM_KUNENA_TOOLS_PERMS_GUEST');

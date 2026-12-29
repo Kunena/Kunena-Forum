@@ -78,6 +78,7 @@ use Kunena\Forum\Plugin\Kunena\Kunena\Helper\KunenaProfileKunena;
 use RuntimeException;
 use SimpleXMLElement;
 use stdClass;
+use Throwable;
 use UnexpectedValueException;
 
 /**
@@ -1236,7 +1237,7 @@ class UserController extends KunenaController
                 // moderator deleted all the posts of a user for ever here.
                 $refusal = KunenaUserCleanup::refusalAnywhere($mes, 'permdelete');
 
-                if ($refusal !== null) {
+                if ($refusal instanceof Throwable) {
                     $refused = $refusal->getMessage();
 
                     continue;

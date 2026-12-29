@@ -101,7 +101,7 @@ class UserBanManagerDisplay extends KunenaControllerDisplay
         $this->pagination = new KunenaPagination(KunenaBan::countBannedUsers(), $start, $limit);
         $this->userBans   = KunenaBan::getBannedUsers($this->pagination->limitstart, $this->pagination->limit);
 
-        if ($this->moreUri) {
+        if ($this->moreUri instanceof Uri) {
             $this->pagination->setUri($this->moreUri);
         }
 

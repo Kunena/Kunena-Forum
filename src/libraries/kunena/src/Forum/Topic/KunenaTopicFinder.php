@@ -386,11 +386,11 @@ class KunenaTopicFinder extends KunenaFinder
     {
         $name = $lastPost ? 'last' : 'first';
 
-        if ($starting && $ending) {
+        if ($starting instanceof Date && $ending instanceof Date) {
             $this->query->where($this->db->quoteName('a.' . $name . '_post_time') . ' BETWEEN ' . $this->db->quote($starting->toUnix()) . ' AND ' . $this->db->quote($ending->toUnix()));
-        } elseif ($starting) {
+        } elseif ($starting instanceof Date) {
             $this->query->where($this->db->quoteName('a.' . $name . '_post_time') . ' > ' . $this->db->quote($starting->toUnix()));
-        } elseif ($ending) {
+        } elseif ($ending instanceof Date) {
             $this->query->where($this->db->quoteName('a.' . $name . '_post_time') . ' <= ' . $this->db->quote($ending->toUnix()));
         }
 

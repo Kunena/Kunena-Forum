@@ -448,7 +448,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select("a.*");
         }
 
@@ -462,7 +462,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_aliasMissingCategory(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.*');
         }
 
@@ -476,7 +476,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_attachmentOrphaned(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.id, a.mesid, a.userid, a.folder, a.filename');
         }
 
@@ -490,7 +490,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_categoryMissingAlias(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.id, a.parentid, a.name, a.alias, a.description');
         }
 
@@ -504,7 +504,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_categoryOrphaned(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.id, a.parentid, a.name, a.alias, a.description');
         }
 
@@ -518,7 +518,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_categoryWrongAlias(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.id, a.parentid, a.name, a.alias, a.description');
         }
 
@@ -532,7 +532,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_channelOrphaned(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('*');
         }
 
@@ -546,7 +546,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_messageBodyMissingMessage(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.*');
         }
 
@@ -560,7 +560,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_messageMissingMessageBody(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select("a.id, a.parent, a.thread, a.catid, a.hold, a.name, a.userid, a.subject, FROM_UNIXTIME(a.time) AS time, 'MISSING' AS message");
         }
 
@@ -574,7 +574,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_messageOrphaned(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select("a.id, a.parent, a.thread, a.catid, a.hold, a.name, a.userid, a.subject, FROM_UNIXTIME(a.time) AS time, mt.message");
         }
 
@@ -588,7 +588,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_messageWrongCategory(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select("a.id, a.parent, a.thread, CONCAT(a.catid, ' != ', t.category_id) AS catid, a.hold, a.name, a.userid, a.subject, FROM_UNIXTIME(a.time) AS time, mt.message");
         }
 
@@ -602,7 +602,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_movedAndMessages(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.id, a.category_id, a.hold, a.subject, m.id AS mesid, m.subject AS message_subject, t.message');
         }
 
@@ -616,7 +616,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_movedMissingTopic(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.id, a.category_id, a.hold, a.subject, a.moved_id');
         }
 
@@ -630,7 +630,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_pollOptionOrphaned(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.*');
         }
 
@@ -644,7 +644,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_pollOrphaned(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.*');
         }
 
@@ -658,7 +658,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_pollTopicMismatch(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select("a.id, a.title, CONCAT(a.threadid, ' != ', IF(tt.id,tt.id,'0')) AS threadid, t.subject AS topic1_subject, tt.subject AS topic2_subject");
         }
 
@@ -672,7 +672,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_pollUserOrphaned(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.*');
         }
 
@@ -686,7 +686,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_ratingOrphaned(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('r.*');
         }
 
@@ -700,7 +700,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_thankyouOrphaned(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.*');
         }
 
@@ -714,7 +714,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_reactionOrphaned(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.*');
         }
 
@@ -728,7 +728,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_historyOrphaned(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.id, a.message_id, a.edited_by, a.edited_time');
         }
 
@@ -742,7 +742,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_digestOrphaned(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.*');
         }
 
@@ -756,7 +756,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_bookmarkOrphaned(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.*');
         }
 
@@ -770,7 +770,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_topicInSection(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.id, a.category_id, a.hold, a.subject');
         }
 
@@ -784,7 +784,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_topicMissingCategory(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.id, a.category_id, a.hold, a.subject');
         }
 
@@ -798,7 +798,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_topicMissingMessages(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select("a.id, a.category_id, a.hold, a.subject, 'MISSING' AS messages");
         }
 
@@ -812,7 +812,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_topicMissingPoll(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select("a.id, a.category_id, a.hold, a.subject, poll_id");
         }
 
@@ -826,7 +826,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_topicPollMismatch(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select("a.id, a.category_id, a.hold, a.subject, p.title AS poll_title, CONCAT(a.poll_id, ' != ', p.threadid) AS poll_id, t.subject AS real_topic_subject");
         }
 
@@ -840,7 +840,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_userTopicUserOrphaned(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.*');
         }
 
@@ -854,7 +854,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_userCategoryUserOrphaned(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.*');
         }
 
@@ -868,7 +868,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_followOrphaned(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.*');
         }
 
@@ -882,7 +882,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_ignoreOrphaned(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.*');
         }
 
@@ -896,7 +896,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_profileOrphaned(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.*');
         }
 
@@ -910,7 +910,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_userCategoryOrphaned(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.*');
         }
 
@@ -924,7 +924,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_userReadOrphaned(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.*');
         }
 
@@ -938,7 +938,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_userReadWrongCategory(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select("a.user_id, a.topic_id, CONCAT(a.category_id, ' != ', t.category_id) AS category_id, a.message_id, FROM_UNIXTIME(a.time) AS time");
         }
 
@@ -952,7 +952,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_userTopicOrphaned(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.user_id, a.topic_id, a.category_id, a.posts, a.last_post_id, a.owner, a.favorite, a.subscribed');
         }
 
@@ -966,7 +966,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_userTopicWrongCategory(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select("a.user_id, a.topic_id, CONCAT(a.category_id, ' != ', t.category_id) AS category_id, a.posts, a.last_post_id, a.owner, a.favorite, a.subscribed");
         }
 
@@ -1190,7 +1190,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_warningOrphaned(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.id, a.user_id, a.points, a.reason, a.created_time');
         }
 
@@ -1229,7 +1229,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_privateOrphaned(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.id, a.author_id, a.created_at');
         }
 
@@ -1268,7 +1268,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_privateUserOrphaned(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.private_id, a.user_id');
         }
 
@@ -1307,7 +1307,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_privatePostOrphaned(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.private_id, a.message_id');
         }
 
@@ -1346,7 +1346,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_privateAttachmentOrphaned(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.private_id, a.attachment_id');
         }
 
@@ -1386,7 +1386,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_draftOrphaned(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.id, a.user_id, a.topic_id, a.subject, a.modified_time');
         }
 
@@ -1427,7 +1427,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_banOrphaned(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.id, a.userid, a.expiration, a.reason_private');
         }
 
@@ -1464,7 +1464,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_categoryTranslationOrphaned(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.category_id, a.language, a.name');
         }
 
@@ -1501,7 +1501,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_ratingUserOrphaned(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.id, a.topic_id, a.userid, a.rate');
         }
 
@@ -1539,7 +1539,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_karmaOrphaned(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.id, a.userid, a.target_userid, a.time');
         }
 
@@ -1577,7 +1577,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_sessionOrphaned(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.userid, a.lasttime, a.currvisit');
         }
 
@@ -1618,7 +1618,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_topicWrongCounts(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.id, a.category_id, a.subject, a.posts, c.posts AS counted, a.last_post_time, c.maxtime AS counted_time');
         }
 
@@ -1660,7 +1660,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_categoryWrongCounts(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.id, a.name, a.numTopics, COALESCE(c.topics, 0) AS counted_topics, a.numPosts, COALESCE(c.posts, 0) AS counted_posts');
         }
 
@@ -1703,7 +1703,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_userWrongPosts(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.userid, a.posts, COALESCE(c.posts, 0) AS counted');
         }
 
@@ -1749,7 +1749,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_categoryLoop(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.id, a.name, a.parentid');
         }
 
@@ -1778,7 +1778,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_topicShownEmpty(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.id, a.category_id, a.subject, a.hold, c.hold AS posts_hold');
         }
 
@@ -1830,7 +1830,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_messageWrongParent(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.id, a.thread, a.subject, a.parent, p.thread AS parent_thread');
         }
 
@@ -2602,7 +2602,7 @@ abstract class KunenaDiagnostics
      */
     protected static function fields_topicsOwnersOrphaned(?QueryInterface $query = null): array
     {
-        if ($query) {
+        if ($query instanceof QueryInterface) {
             $query->select('a.id, a.category_id, a.subject, a.first_post_userid');
         }
 

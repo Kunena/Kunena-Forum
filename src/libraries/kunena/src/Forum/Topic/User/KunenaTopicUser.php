@@ -388,7 +388,7 @@ class KunenaTopicUser
         // The owner wrote the first post of the topic (a merged topic brings a message without a parent).
         $firstPostId = (int) $this->getTopic()->first_post_id;
 
-        if ($message && !$message->hold && $message->thread == $this->topic_id) {
+        if ($message instanceof KunenaMessage && !$message->hold && $message->thread == $this->topic_id) {
             if ((int) $message->id === $firstPostId) {
                 $this->owner = 1;
             }
@@ -396,7 +396,7 @@ class KunenaTopicUser
             if ($this->last_post_id < $message->id) {
                 $this->last_post_id = $message->id;
             }
-        } elseif (!$message || (($message->hold || $message->thread != $this->topic_id) && $this->last_post_id == $message->id)) {
+        } elseif (!$message instanceof KunenaMessage || (($message->hold || $message->thread != $this->topic_id) && $this->last_post_id == $message->id)) {
             $query = $this->_db->createQuery();
             $query->select('COUNT(*) AS posts, MAX(id) AS last_post_id, MAX(IF(id=' . $firstPostId . ',1,0)) AS owner')
                 ->from($this->_db->quoteName('#__kunena_messages'))

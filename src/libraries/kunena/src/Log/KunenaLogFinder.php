@@ -53,11 +53,11 @@ class KunenaLogFinder extends KunenaFinder
      */
     public function filterByTime(?Date $starting = null, ?Date $ending = null): KunenaFinder
     {
-        if ($starting && $ending) {
+        if ($starting instanceof Date && $ending instanceof Date) {
             $this->query->where($this->db->quoteName('a.time') . ' BETWEEN ' . $this->db->quote($starting->toUnix()) . ' AND ' . $this->db->quote($ending->toUnix()));
-        } elseif ($starting) {
+        } elseif ($starting instanceof Date) {
             $this->query->where($this->db->quoteName('a.time') . ' > ' . $this->db->quote($starting->toUnix()));
-        } elseif ($ending) {
+        } elseif ($ending instanceof Date) {
             $this->query->where($this->db->quoteName('a.time') . ' <= ' . $this->db->quote($ending->toUnix()));
         }
 

@@ -24,6 +24,7 @@ use Joomla\CMS\Session\Session;
 use Kunena\Forum\Libraries\Access\KunenaAccess;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageQuotes;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicAnswer;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicNewReplies;
@@ -108,7 +109,7 @@ if ($this->topic->locked) {
     // user may read. It was shown with the setting off (an answer accepted before, the box and the actions hidden).
     $config        = KunenaConfig::getInstance();
     $answer        = (!isset($config->acceptedAnswers) || $config->acceptedAnswers) ? KunenaTopicAnswer::getAnswer($this->topic) : null;
-    $solved        = $answer !== null && $answer->isAuthorised('read');
+    $solved        = $answer instanceof KunenaMessage && $answer->isAuthorised('read');
     ?>
     <header class="agora-topic-head">
         <?php if ($solved || $this->topic->locked || $topicTagsHtml !== '') : ?>

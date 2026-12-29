@@ -1180,7 +1180,7 @@ class KunenaAttachment extends KunenaDatabaseObject
             $this->filename = $old;
         }
 
-        if ($error) {
+        if ($error instanceof Exception) {
             throw $error;
         }
 
@@ -1354,7 +1354,7 @@ class KunenaAttachment extends KunenaDatabaseObject
         // A public file and a file of the access of the message: who may read the message may read the file.
         // The levels are bits: "&", not "&&" (with "&&" every protected file, also a private one, was given to every reader of
         // the message).
-        if ($exception && $this->mesid && ((int) $this->protected & (self::PROTECTION_PUBLIC | self::PROTECTION_ACL))) {
+        if ($exception instanceof KunenaExceptionAuthorise && $this->mesid && ((int) $this->protected & (self::PROTECTION_PUBLIC | self::PROTECTION_ACL))) {
             // Load message authorisation.
             $exception = $this->getMessage()->tryAuthorise('attachment.' . $action, $user, false);
         }

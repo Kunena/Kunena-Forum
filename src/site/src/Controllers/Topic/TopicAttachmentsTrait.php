@@ -25,6 +25,7 @@ use Kunena\Forum\Libraries\Attachment\KunenaPendingAttachment;
 use Kunena\Forum\Libraries\Controller\KunenaController;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\Draft\KunenaDraftHelper;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Image\KunenaImage;
 use Kunena\Forum\Libraries\Response\KunenaResponseJson;
@@ -272,7 +273,7 @@ trait TopicAttachmentsTrait
         // after the edit time, in a locked topic, in read only mode. An upload which waits for its message has none.
         $message = (int) $attachment->mesid ? $attachment->getMessage() : null;
 
-        if ($message && $message->exists() && !$message->isAuthorised('edit')) {
+        if ($message instanceof KunenaMessage && $message->exists() && !$message->isAuthorised('edit')) {
             throw new RuntimeException(Text::_('Forbidden'), 403);
         }
     }
@@ -304,7 +305,7 @@ trait TopicAttachmentsTrait
         // alone (its uploader) let the author take the files out of a post which he may edit no more: after the edit time, in a
         // locked topic, in read only mode. An upload which waits for its message has no message to ask.
         $message  = (int) $instance->mesid ? $instance->getMessage() : null;
-        $editable = !$message || !$message->exists() || $message->isAuthorised('edit');
+        $editable = !$message instanceof KunenaMessage || !$message->exists() || $message->isAuthorised('edit');
 
         // The rule of the attachment itself: its uploader (not banned) or a moderator of the category of its message.
         if ($editable && $instance->isAuthorised('delete')) {
@@ -316,7 +317,7 @@ trait TopicAttachmentsTrait
 
             // The file of a saved message is in the count of its topic (the paperclip of the lists): the count went down only when the
             // message was saved with the removal, and the save after this one finds the file no more.
-            if ($success['result'] && $message && $message->exists() && (int) $message->hold === (int) $message->getTopic()->hold) {
+            if ($success['result'] && $message instanceof KunenaMessage && $message->exists() && (int) $message->hold === (int) $message->getTopic()->hold) {
                 $topic              = $message->getTopic();
                 $topic->attachments = max(0, (int) $topic->attachments - 1);
                 $topic->save(false);

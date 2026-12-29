@@ -17,6 +17,7 @@ namespace Kunena\Forum\Site;
 
 use Joomla\CMS\Language\Text;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicAnswer;
 use Kunena\Forum\Libraries\Html\KunenaParser;
 use Kunena\Forum\Libraries\Icons\KunenaIcons;
@@ -32,7 +33,7 @@ if (isset($config->acceptedAnswers) && !$config->acceptedAnswers) {
 
 $answer = KunenaTopicAnswer::getAnswer($this->topic);
 
-if (!$answer || !$answer->isAuthorised('read')) {
+if (!$answer instanceof KunenaMessage || !$answer->isAuthorised('read')) {
     return;
 }
 

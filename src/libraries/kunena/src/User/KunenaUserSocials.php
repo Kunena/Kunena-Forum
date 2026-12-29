@@ -571,7 +571,7 @@ JSON;
             }
         }
 
-        if (!$instance) {
+        if (!$instance instanceof self) {
             $instance         = new self();
             $instance->userid = $userid;
             $instance->load($json);

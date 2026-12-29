@@ -710,11 +710,11 @@ abstract class KunenaRoute
      */
     public static function getMessageUrl(KunenaMessage $message, $xhtml = true, ?KunenaTopic $topic = null, ?KunenaCategory $category = null)
     {
-        if (!$category) {
+        if (!$category instanceof KunenaCategory) {
             $category = $message->getCategory();
         }
 
-        if (!$topic) {
+        if (!$topic instanceof KunenaTopic) {
             $topic = $message->getTopic();
         }
 
@@ -825,7 +825,7 @@ abstract class KunenaRoute
      */
     public static function getTopicUrl(KunenaTopic $topic, bool $xhtml = true, $action = null, ?KunenaCategory $category = null, $Itemid = 0)
     {
-        if (!$category) {
+        if (!$category instanceof KunenaCategory) {
             $category = $topic->getCategory();
         }
 

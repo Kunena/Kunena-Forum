@@ -70,7 +70,7 @@ class KunenaResponseJson extends JsonResponse
 
                 $exceptions[] = $exception;
                 $e            = $e->getPrevious();
-            } while (\defined('JDEBUG') && JDEBUG && $e);
+            } while (\defined('JDEBUG') && JDEBUG && $e instanceof Throwable);
 
             $this->data = ['exceptions' => $exceptions];
         }

@@ -25,6 +25,7 @@ use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Access\KunenaAccess;
 use Kunena\Forum\Libraries\Exception\KunenaExceptionAuthorise;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
+use Kunena\Forum\Libraries\Forum\Announcement\KunenaAnnouncement;
 use Kunena\Forum\Libraries\Forum\Announcement\KunenaAnnouncementHelper;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\KunenaStatistics;
@@ -146,7 +147,7 @@ class HtmlView extends KunenaView
         if ($this->config->showAnnouncement > 0) {
             $announcement = KunenaAnnouncementHelper::getBanner();
 
-            if (!$announcement) {
+            if (!$announcement instanceof KunenaAnnouncement) {
                 echo ' ';
 
                 return;

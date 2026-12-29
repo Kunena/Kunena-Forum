@@ -69,9 +69,9 @@ class KunenaEntry
         $this->data = [
             'type'        => (int) $type,
             'user_id'     => $myself->userid,
-            'category_id' => $category ? $category->id : 0,
-            'topic_id'    => $topic ? $topic->id : 0,
-            'target_user' => $user ? $user->userid : 0,
+            'category_id' => $category instanceof KunenaCategory ? $category->id : 0,
+            'topic_id'    => $topic instanceof KunenaTopic ? $topic->id : 0,
+            'target_user' => $user instanceof KunenaUser ? $user->userid : 0,
             'ip'          => Factory::getApplication()->isClient('site') && KunenaUserHelper::getUserIp() !== null ? KunenaUserHelper::getUserIp() : '',
             'time'        => $now->toUnix(),
             'operation'   => $operation,
@@ -80,9 +80,9 @@ class KunenaEntry
 
         $this->names = [
             'user'        => (string) $myself->username,
-            'topic'       => $topic ? (string) $topic->subject : '',
-            'category'    => $category ? (string) $category->name : '',
-            'target_user' => $user ? (string) $user->username : '',
+            'topic'       => $topic instanceof KunenaTopic ? (string) $topic->subject : '',
+            'category'    => $category instanceof KunenaCategory ? (string) $category->name : '',
+            'target_user' => $user instanceof KunenaUser ? (string) $user->username : '',
         ];
     }
 

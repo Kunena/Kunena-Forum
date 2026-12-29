@@ -177,7 +177,7 @@ class KunenaSession
      */
     public static function getInstance($update = false, $userid = null): self
     {
-        if (!self::$_instance) {
+        if (!self::$_instance instanceof self) {
             $my              = Factory::getApplication()->getIdentity();
             self::$_instance = new self($userid ?? $my->id);
 

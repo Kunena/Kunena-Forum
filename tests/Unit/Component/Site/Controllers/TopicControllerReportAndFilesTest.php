@@ -46,7 +46,7 @@ class TopicControllerReportAndFilesTest extends UnitTestCase
         $body = $this->task('removeattachments');
 
         $this->assertStringContainsString('$message  = (int) $instance->mesid ? $instance->getMessage() : null;', $body);
-        $this->assertStringContainsString("\$editable = !\$message || !\$message->exists() || \$message->isAuthorised('edit');", $body);
+        $this->assertStringContainsString("\$editable = !\$message instanceof KunenaMessage || !\$message->exists() || \$message->isAuthorised('edit');", $body);
         $this->assertStringContainsString("if (\$editable && \$instance->isAuthorised('delete')) {", $body);
         $this->assertSame(1, substr_count($body, '$instance->delete()'), 'One place deletes the file.');
     }

@@ -205,7 +205,7 @@ class KunenaUpload
                 // Older WebKit browsers didn't support multipart in HTML5.
                 $exception = $this->checkUpload($_FILES['file']);
 
-                if ($exception) {
+                if ($exception instanceof RuntimeException) {
                     throw $exception;
                 }
 
@@ -913,7 +913,7 @@ class KunenaUpload
         if (!is_uploaded_file($file->tmp_name)) {
             $exception = $this->checkUpload($fileInput);
 
-            if ($exception) {
+            if ($exception instanceof RuntimeException) {
                 throw $exception;
             }
         } elseif ($file->error != 0) {

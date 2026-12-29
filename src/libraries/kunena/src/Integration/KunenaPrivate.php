@@ -70,7 +70,7 @@ class KunenaPrivate
      */
     public static function getInstance(): self
     {
-        if (\null === self::$instance) {
+        if (!self::$instance instanceof self) {
             PluginHelper::importPlugin('kunena');
 
             $privateEvent = new KunenaGetPrivateEvent('onKunenaGetPrivate');

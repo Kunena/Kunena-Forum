@@ -119,7 +119,7 @@ class UserAttachmentsDisplay extends KunenaControllerDisplay
             throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_ATTACHMENT_NO_ACCESS'), 403);
         }
 
-        if ($this->moreUri) {
+        if ($this->moreUri instanceof Uri) {
             $this->pagination->setUri($this->moreUri);
         }
 

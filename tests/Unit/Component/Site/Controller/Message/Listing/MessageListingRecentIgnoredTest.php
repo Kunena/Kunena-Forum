@@ -27,7 +27,7 @@ class MessageListingRecentIgnoredTest extends UnitTestCase
         $source = str_replace("\r\n", "\n", Files::read('src/site/src/Controller/Message/Listing/Recent/MessageListingRecentDisplay.php'));
 
         $this->assertMatchesRegularExpression(
-            '/default:\n\s*\$finder\n\s*->filterByUser\(\$user, \'author\'\)\n\s*->filterByHold\(\[0\]\);\n(?:\s*\/\/[^\n]*\n)*\s*if \(!\$user\) \{\n\s*\$finder->filterOutAuthors\(KunenaUserIgnore::getIgnored\(/',
+            '/default:\n\s*\$finder\n\s*->filterByUser\(\$user, \'author\'\)\n\s*->filterByHold\(\[0\]\);\n(?:\s*\/\/[^\n]*\n)*\s*if \(!\$user instanceof KunenaUser\) \{\n\s*\$finder->filterOutAuthors\(KunenaUserIgnore::getIgnored\(/',
             $source
         );
         // Before the count of the pages.

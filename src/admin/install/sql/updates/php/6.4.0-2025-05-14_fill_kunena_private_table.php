@@ -21,11 +21,10 @@ use Kunena\Forum\Libraries\KunenaPrivate\KunenaPrivateMessage;
 /**
  * Populate the private tables for attachments because since 6.4.3 it's populate when post new attachments
  *
- * @return array
  * @throws Exception
  * @since Kunena 6.4.0
  */
-function kunena_640_2025_05_14_fill_kunena_private_table($parent)
+function kunena_640_2025_05_14_fill_kunena_private_table($parent): array
 {
     $db     = Factory::getContainer()->get('DatabaseDriver');
     $query  = $db->createQuery();

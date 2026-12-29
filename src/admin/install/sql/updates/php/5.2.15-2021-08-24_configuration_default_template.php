@@ -19,12 +19,10 @@ use Kunena\Forum\Libraries\Factory\KunenaFactory;
 /**
  * @param   string  $parent  parent
  *
- * @return  array
- *
  * @throws  Exception
  * @since   Kunena 6.0
  */
-function kunena_5215_2021_08_24_configuration_default_template($parent)
+function kunena_5215_2021_08_24_configuration_default_template($parent): array
 {
     $config = KunenaFactory::getConfig();
 

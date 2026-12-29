@@ -31,12 +31,10 @@ use Kunena\Forum\Libraries\Config\KunenaConfig;
  *
  * @param   mixed  $parent  The installer.
  *
- * @return  array
- *
  * @throws  Exception
  * @since   Kunena 8.0
  */
-function kunena_800_2026_12_20_keep_birthdate_display_of_upgraded_forum($parent)
+function kunena_800_2026_12_20_keep_birthdate_display_of_upgraded_forum($parent): array
 {
     $name = Text::_('COM_KUNENA_INSTALL_800_KEEP_BIRTHDATE_DISPLAY');
     $db   = Factory::getContainer()->get('DatabaseDriver');

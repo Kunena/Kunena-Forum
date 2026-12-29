@@ -20,11 +20,10 @@ use Kunena\Forum\Libraries\Error\KunenaError;
 /**
  * Gives the settings of Kunena 5.2 the names which Kunena 6.0 reads (board_title is boardTitle).
  *
- * @return array
  * @throws Exception
  * @since Kunena 5.2.4
  */
-function kunena_5215_2021_07_24_update_configuration($parent)
+function kunena_5215_2021_07_24_update_configuration($parent): array
 {
     $db    = Factory::getContainer()->get('DatabaseDriver');
 

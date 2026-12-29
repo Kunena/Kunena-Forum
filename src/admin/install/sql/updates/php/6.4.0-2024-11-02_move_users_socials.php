@@ -41,12 +41,10 @@ function chunk($array, $numRows, $size)
 /**
  * @param   mixed  $parent  The installer.
  *
- * @return  array
- *
  * @throws  Exception
  * @since   Kunena 6.4.0
  */
-function kunena_640_2024_11_02_move_users_socials($parent)
+function kunena_640_2024_11_02_move_users_socials($parent): array
 {
     $db     = Factory::getContainer()->get('DatabaseDriver');
 

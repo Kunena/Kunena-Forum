@@ -4,10 +4,12 @@
  * @copyright  Copyright (C) 2008 - @currentyear@ Kunena Team. All rights reserved.
  * @license    https://www.gnu.org/copyleft/gpl.html GNU/GPL
  *
- * The page asks the inbox for what arrived after the newest entry which it knows, every few seconds while it is visible (a hidden
- * tab does not ask, and asks at once when it is shown again). Each new entry gets a card in the corner; several at once give the
- * first ones and a card with the number of the others. The open tabs of the user share the last entry which a card showed (the
- * local storage), so a message gives one card, not one per tab. The number of unread entries is written in the elements with
+ * The page asks the inbox for what arrived after the last entry which this browser knows: soon after its load, then every few
+ * seconds while it is visible (a hidden tab does not ask, and asks soon after it is shown). Each new entry gets a card in the
+ * corner; several at once give the newest ones and a card with the number of the others. The position (the last known entry) is
+ * kept across the pages and shared by the open tabs of the user (the local storage): an entry which arrived just before another
+ * page was opened gets its card there, and a message gives one card, not one per tab. Only the first page in a browser takes the
+ * newest entry as known. The number of unread entries is written in the elements with
  * data-kunena-inbox-unread (the number) or data-kunena-inbox-label (data-label-none, data-label-some with %d), and in the title of
  * the page.
  */
@@ -25,30 +27,42 @@
     const S = options.strings || {};
     const MAX_CARDS = 3;
     const SHOW_MS = 9000;
+    // The wait before the first check of a page, and of a tab which is shown again.
+    const SOON_MS = 1000;
     const storageKey = 'kunena.inbox.seen.' + options.user;
     // As the server sends it: a number in it is of the subject, "(2024) Report".
     const baseTitle = document.title;
     // The number in the title.
     let titled = null;
-    let latest = Number(options.latest) || 0;
+    // The position of this page: all there is when the storage is blocked.
+    let position = 0;
     let unread = Number(options.unread) || 0;
     let timer = 0;
     let busy = false;
     let failures = 0;
     let region = null;
 
-    const seen = () => {
+    // The position in the storage; null when there is none yet (0 is the position of an empty inbox) or the storage is blocked.
+    const stored = () => {
         try {
-            return Number(window.localStorage.getItem(storageKey)) || 0;
+            const value = window.localStorage.getItem(storageKey);
+
+            return value === null ? null : Number(value) || 0;
         } catch (e) {
-            return 0;
+            return null;
         }
     };
 
+    // Another tab can have raised the position in the storage.
+    const seen = () => Math.max(position, stored() ?? 0);
+
+    // The position never goes down.
     const remember = (id) => {
+        position = Math.max(seen(), id);
+
         try {
-            if (id > seen()) {
-                window.localStorage.setItem(storageKey, String(id));
+            if (position !== stored()) {
+                window.localStorage.setItem(storageKey, String(position));
             }
         } catch (e) {
             // A browser without storage shows the cards of each tab.
@@ -190,8 +204,6 @@
             return;
         }
 
-        remember(fresh[fresh.length - 1].id);
-
         const total = fresh.length === items.length ? Math.max(fresh.length, Number(number) || 0) : fresh.length;
         const shown = total > MAX_CARDS ? fresh.slice(-(MAX_CARDS - 1)) : fresh;
 
@@ -207,6 +219,8 @@
             card('notification', (S.more || '%d').replace('%d', String(total - shown.length)), [], options.inbox, S.openInbox || '');
         }
 
+        // The last entry can be newer than the "latest" of the answer, which the server asked first.
+        remember(fresh[fresh.length - 1].id);
         document.dispatchEvent(new CustomEvent('kunena-inbox:new', {detail: {items: fresh}}));
     };
 
@@ -242,7 +256,7 @@
 
         busy = true;
 
-        fetch(options.ajax + '&task=poll&after=' + encodeURIComponent(String(latest)), {
+        fetch(options.ajax + '&task=poll&after=' + encodeURIComponent(String(seen())), {
             credentials: 'same-origin',
             headers: {Accept: 'application/json'},
         })
@@ -256,7 +270,7 @@
 
                 failures = 0;
                 show(data.items || [], data.new);
-                latest = Math.max(latest, Number(data.latest) || 0);
+                remember(Number(data.latest) || 0);
                 count(data.unread);
             })
             .catch(() => {
@@ -268,8 +282,9 @@
             });
     };
 
-    // A page opened from a card (or shown before) does not show its entries again in another tab.
-    remember(latest);
+    // A stored position stays as it is: what arrived after it gets its card on this page, unless it was read meanwhile (the server
+    // gives only unread entries). Without one, the entries which are already there are known.
+    remember(stored() ?? (Number(options.latest) || 0));
     count(unread);
 
     // The inbox page tells the number after it read or deleted entries.
@@ -277,11 +292,11 @@
 
     document.addEventListener('visibilitychange', () => {
         if (!document.hidden) {
-            schedule(1000);
+            schedule(SOON_MS);
         } else {
             window.clearTimeout(timer);
         }
     });
 
-    schedule(options.interval);
+    schedule(SOON_MS);
 })();

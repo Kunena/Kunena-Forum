@@ -1299,6 +1299,22 @@ class KunenaMessage extends KunenaDatabaseObject
             return $this->save();
         }
 
+        // Another moderator has deleted the post, or its topic, since it was loaded (a ban with "delete the posts" loads all of them first):
+        // the category was counted down twice, and the post of a deleted topic did not come back with the topic.
+        if ($value === KunenaForum::DELETED && (int) $this->_hold < KunenaForum::DELETED) {
+            $query = $this->_db->createQuery()
+                ->select($this->_db->quoteName('hold'))
+                ->from($this->_db->quoteName('#__kunena_messages'))
+                ->where($this->_db->quoteName('id') . ' = ' . (int) $this->id);
+            $now   = (int) $this->_db->setQuery($query)->loadResult();
+
+            if ($now >= KunenaForum::DELETED) {
+                $this->hold = $this->_hold = $now;
+
+                return true;
+            }
+        }
+
         $before      = KunenaMessageLock::takeHold($this->_db, '#__kunena_messages', (int) $this->id, (int) $this->_hold, $value);
         $approved    = (int) $this->_hold === KunenaForum::UNAPPROVED && $value === KunenaForum::PUBLISHED;
         $this->_hold = $before;

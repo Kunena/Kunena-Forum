@@ -104,10 +104,9 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * @return  void
      * @since Kunena 6.0
      */
-    protected function setToolBarEdit()
+    protected function setToolBarEdit(): void
     {
         $model          = $this->getModel();
         $this->category = $model->getAdminCategory();

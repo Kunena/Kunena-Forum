@@ -1060,11 +1060,10 @@ document.addEventListener('DOMContentLoaded', function () {
     /**
      * @param   array|null  $list  list
      *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
-    protected function storeRoles(?array $list = null)
+    protected function storeRoles(?array $list = null): void
     {
         if (empty($list)) {
             return;

@@ -87,13 +87,12 @@ class TopicsModel extends KunenaModel
     }
 
     /**
-     * @return  void
      *
      * @since   Kunena 6.0
      *
      * @throws  Exception
      */
-    protected function getPosts()
+    protected function getPosts(): void
     {
         $this->topics = [];
 
@@ -178,13 +177,12 @@ class TopicsModel extends KunenaModel
      * @param   array  $userlist  userlist
      * @param   array  $postlist  postlist
      *
-     * @return  void
      *
      * @since   Kunena 6.0
      *
      * @throws  Exception
      */
-    protected function _common(array $userlist = [], array $postlist = [])
+    protected function _common(array $userlist = [], array $postlist = []): void
     {
         if ($this->total > 0) {
             // Collect user ids for avatar prefetch when integrated
@@ -274,13 +272,12 @@ class TopicsModel extends KunenaModel
     }
 
     /**
-     * @return  void
      *
      * @since   Kunena 6.0
      *
      * @throws  Exception
      */
-    protected function getUserTopics()
+    protected function getUserTopics(): void
     {
         $limitstart = $this->getState('list.start');
         $limit      = $this->listLimit();
@@ -335,13 +332,12 @@ class TopicsModel extends KunenaModel
     }
 
     /**
-     * @return  void
      *
      * @since   Kunena 6.0
      *
      * @throws  Exception
      */
-    protected function getRecentTopics()
+    protected function getRecentTopics(): void
     {
         $limitstart = $this->getState('list.start');
         $limit      = $this->listLimit();
@@ -591,13 +587,12 @@ class TopicsModel extends KunenaModel
      * @param   string|null  $ordering
      * @param   string|null  $direction
      *
-     * @return  void
      *
      * @since   Kunena 6.0
      *
      * @throws Exception
      */
-    protected function populateState($ordering = null, $direction = null)
+    protected function populateState($ordering = null, $direction = null): void
     {
         $params = $this->getParameters();
         $this->setState('params', $params);

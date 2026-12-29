@@ -207,13 +207,12 @@ abstract class ListDisplay extends KunenaControllerDisplay
      * @param   array  $userIds  List of additional user Ids to be loaded.
      * @param   array  $mesIds   List of additional message Ids to be loaded.
      *
-     * @return  void
      *
      * @since   Kunena 6.0
      *
      * @throws  Exception
      */
-    protected function prepareTopics(array $userIds = [], array $mesIds = [])
+    protected function prepareTopics(array $userIds = [], array $mesIds = []): void
     {
         // Collect user Ids for avatar prefetch when integrated.
         $lastIds = [];
@@ -320,13 +319,12 @@ abstract class ListDisplay extends KunenaControllerDisplay
     }
 
     /**
-     * @return  void
      *
      * @since   Kunena 6.0
      *
      * @throws  Exception
      */
-    protected function prepareDocument()
+    protected function prepareDocument(): void
     {
         $page       = $this->pagination->pagesCurrent;
         $total      = $this->pagination->pagesTotal;

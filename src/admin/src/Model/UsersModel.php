@@ -181,12 +181,11 @@ class UsersModel extends ListModel
      * @param   string  $ordering   ordering
      * @param   string  $direction  direction
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function populateState($ordering = 'username', $direction = 'asc')
+    protected function populateState($ordering = 'username', $direction = 'asc'): void
     {
         $app = Factory::getApplication();
 

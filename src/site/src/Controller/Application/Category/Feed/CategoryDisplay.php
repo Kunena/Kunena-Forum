@@ -63,11 +63,10 @@ class CategoryDisplay extends KunenaControllerDisplay
     /**
      * Prepare the content of the feed.
      *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
-    protected function before()
+    protected function before(): void
     {
         $this->config = KunenaFactory::getConfig();
         $this->checkForumIsOpen();
@@ -159,11 +158,10 @@ class CategoryDisplay extends KunenaControllerDisplay
     }
 
     /**
-     * @return void
      *
      * @since   Kunena 6.0
      */
-    protected function prepareDocument()
+    protected function prepareDocument(): void
     {
         $title = Text::_('COM_KUNENA_THREADS_IN_FORUM') . ': ' . $this->category->name;
         $this->setTitle($title);

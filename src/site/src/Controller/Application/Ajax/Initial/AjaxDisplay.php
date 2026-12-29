@@ -103,7 +103,7 @@ class AjaxDisplay extends KunenaControllerDisplay
      *
      * @throws  Exception
      */
-    protected function before()
+    protected function before(): void
     {
         // Load language files.
         KunenaFactory::loadLanguage('com_kunena.sys', 'admin');

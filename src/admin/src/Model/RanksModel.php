@@ -71,12 +71,11 @@ class RanksModel extends ListModel
      * @param   string  $ordering   ordering
      * @param   string  $direction  direction
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function populateState($ordering = 'rankId', $direction = 'asc')
+    protected function populateState($ordering = 'rankId', $direction = 'asc'): void
     {
         $app = Factory::getApplication();
 

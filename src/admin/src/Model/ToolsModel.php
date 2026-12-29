@@ -341,11 +341,10 @@ class ToolsModel extends AdminModel
     /**
      * Check if php extensions needed by kunena are right loaded
      *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
-    protected function getPhpExtensions()
+    protected function getPhpExtensions(): void
     {
         if (\extension_loaded('mbstring')) {
             $this->mbstring = '[u]mbstring:[/u] Enabled';

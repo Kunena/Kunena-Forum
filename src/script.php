@@ -555,11 +555,10 @@ return new class () implements ServiceProviderInterface {
                  *
                  * @param   string  $installedVersion  version
                  *
-                 * @return  void
                  *
                  * @since   7.0.0
                  */
-                protected function deleteRemovedFolder(string $installedVersion)
+                protected function deleteRemovedFolder(string $installedVersion): void
                 {
                     if (version_compare($installedVersion, '6.3.0', '<') && version_compare($installedVersion, '6.0.0', '>=')) {
                         // Set and delete the following folders

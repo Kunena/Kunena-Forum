@@ -250,12 +250,11 @@ class CategoryManageDisplay extends KunenaControllerDisplay
     }
 
     /**
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 5.1
      */
-    protected function prepareDocument()
+    protected function prepareDocument(): void
     {
         $menu_item = $this->app->getMenu()->getActive();
 

@@ -48,12 +48,11 @@ class TopicUnsubscribeDisplay extends KunenaControllerDisplay
     /**
      * Check the link and find what it unsubscribes from.
      *
-     * @return  void
      *
      * @throws  KunenaExceptionAuthorise
      * @since   Kunena 8.0
      */
-    protected function before()
+    protected function before(): void
     {
         parent::before();
 
@@ -89,12 +88,11 @@ class TopicUnsubscribeDisplay extends KunenaControllerDisplay
     }
 
     /**
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 8.0
      */
-    protected function prepareDocument()
+    protected function prepareDocument(): void
     {
         $this->setTitle(Text::_('COM_KUNENA_EMAIL_UNSUBSCRIBE'));
         $this->setDescription(Text::_('COM_KUNENA_EMAIL_UNSUBSCRIBE'));

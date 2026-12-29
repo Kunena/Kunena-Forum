@@ -44,12 +44,11 @@ class TopicDraftsDisplay extends KunenaControllerDisplay
     /**
      * Load the drafts of the current user.
      *
-     * @return  void
      *
      * @throws  KunenaExceptionAuthorise
      * @since   Kunena 8.0
      */
-    protected function before()
+    protected function before(): void
     {
         parent::before();
 
@@ -69,12 +68,11 @@ class TopicDraftsDisplay extends KunenaControllerDisplay
     }
 
     /**
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 8.0
      */
-    protected function prepareDocument()
+    protected function prepareDocument(): void
     {
         $this->setTitle(Text::_('COM_KUNENA_DRAFTS'));
         $this->setDescription(Text::_('COM_KUNENA_DRAFTS'));

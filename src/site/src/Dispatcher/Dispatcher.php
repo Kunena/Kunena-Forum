@@ -229,12 +229,11 @@ class Dispatcher extends ComponentDispatcher
     /**
      * Method to check if component is compatible and is installed
      *
-     * @return  void
      *
      * @throws \Exception
      * @since   6.0.0
      */
-    protected function checkIfInstalled()
+    protected function checkIfInstalled(): void
     {
         // Display offline message if Kunena hasn't been fully installed.
         if (!KunenaForum::isCompatible('7.1') || !KunenaForum::installed()) {
@@ -268,12 +267,11 @@ class Dispatcher extends ComponentDispatcher
     /**
      * Method to check component access permission
      *
-     * @return  void
      *
      * @throws \Exception
      * @since   6.0.0
      */
-    protected function checkAccess()
+    protected function checkAccess(): void
     {
         // Prevent direct access to the component if the option has been disabled.
         // Not for the links to unsubscribe in the e-mails: they have no menu item, so every one of them ended in a 404.

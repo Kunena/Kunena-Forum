@@ -56,12 +56,11 @@ class TopicListingUnreadDisplay extends ListDisplay
     /**
      * Prepare topic list for moderators.
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function before()
+    protected function before(): void
     {
         parent::before();
 

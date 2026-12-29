@@ -55,12 +55,11 @@ class TopicListingUserDisplay extends ListDisplay
     /**
      * Prepare user's topic list.
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function before()
+    protected function before(): void
     {
         parent::before();
 
@@ -316,12 +315,11 @@ class TopicListingUserDisplay extends ListDisplay
     }
 
     /**
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function prepareDocument()
+    protected function prepareDocument(): void
     {
         $this->setMetaData('og:url', KunenaSocialMeta::pageUrl(), 'property');
 

@@ -94,12 +94,11 @@ class UserController extends FormController
      *
      * @param   string  $type  type
      *
-     * @return  void
      *
      * @throws Exception
      * @since   Kunena 6.0
      */
-    protected function saveInternal(string $type)
+    protected function saveInternal(string $type): void
     {
         $newView      = $this->app->getInput()->getString('newView');
         $newRank      = $this->app->getInput()->getString('newRank');

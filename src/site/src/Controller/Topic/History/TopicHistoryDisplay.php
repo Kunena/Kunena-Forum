@@ -82,12 +82,11 @@ class TopicHistoryDisplay extends KunenaControllerDisplay
     /**
      * Load the message and its history, for a user who may see it.
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 8.0
      */
-    protected function before()
+    protected function before(): void
     {
         parent::before();
 
@@ -174,11 +173,10 @@ class TopicHistoryDisplay extends KunenaControllerDisplay
     /**
      * The title of the page.
      *
-     * @return  void
      *
      * @since   Kunena 8.0
      */
-    protected function prepareDocument()
+    protected function prepareDocument(): void
     {
         // The subject as text: Joomla escapes the title (the HTML of displayField() showed "Q&amp;A").
         $this->setTitle(Text::sprintf('COM_KUNENA_HISTORY_TITLE', (string) $this->message->subject));

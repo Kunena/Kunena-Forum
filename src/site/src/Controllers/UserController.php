@@ -224,12 +224,11 @@ class UserController extends KunenaController
     /**
      * @param   integer  $karmaDelta  karma delta
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function karma($karmaDelta)
+    protected function karma($karmaDelta): void
     {
         // Read only mode: karma is hidden like thank yous, but a request with a token still changed it.
         if ($this->config->readOnly) {
@@ -693,12 +692,11 @@ class UserController extends KunenaController
     }
 
     /**
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function saveProfile()
+    protected function saveProfile(): void
     {
         $input  = $this->app->getInput();
         $method = $input->getMethod();
@@ -844,12 +842,11 @@ class UserController extends KunenaController
     }
 
     /**
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function saveSettings()
+    protected function saveSettings(): void
     {
         $this->user = KunenaFactory::getUser($this->app->getInput()->getInt('userid', 0));
 
@@ -1982,12 +1979,11 @@ class UserController extends KunenaController
      *
      * @param   KunenaUser   $user   KunenaUser object
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function deleteOldAvatars(KunenaUser $user)
+    protected function deleteOldAvatars(KunenaUser $user): void
     {
         if (!$user->exists()) {
             throw new RuntimeException('Delete avatar cannot be done, user not exist');

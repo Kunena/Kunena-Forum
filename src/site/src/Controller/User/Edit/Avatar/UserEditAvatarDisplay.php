@@ -79,11 +79,10 @@ class UserEditAvatarDisplay extends UserEditDisplay
     /**
      * Prepare avatar form.
      *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
-    protected function before()
+    protected function before(): void
     {
         parent::before();
 
@@ -161,12 +160,11 @@ class UserEditAvatarDisplay extends UserEditDisplay
     }
 
     /**
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function prepareDocument()
+    protected function prepareDocument(): void
     {
         $this->setTitle($this->headerText);
     }

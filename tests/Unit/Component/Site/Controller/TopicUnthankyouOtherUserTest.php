@@ -26,7 +26,7 @@ class TopicUnthankyouOtherUserTest extends UnitTestCase
     {
         $source = str_replace("\r\n", "\n", Files::read('src/site/src/Controllers/TopicController.php'));
 
-        $this->assertSame(1, preg_match('/protected function setThankyou\(\$type\)\s*\{(.*?)\n    \}\n/s', $source, $m));
+        $this->assertSame(1, preg_match('/protected function setThankyou\(\$type\): void\s*\{(.*?)\n    \}\n/s', $source, $m));
 
         $this->assertStringContainsString("\$other = \$this->app->getInput()->getInt('userid', 0);", $m[1]);
         $this->assertStringContainsString('if (!$this->me->isModerator($message->getCategory())) {', $m[1]);

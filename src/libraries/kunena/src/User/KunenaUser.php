@@ -912,7 +912,7 @@ class KunenaUser
                 $rels = '';
             }
 
-            if ($rels == 'rel="canonical"') {
+            if ($rels === 'rel="canonical"') {
                 $robots = Factory::getApplication()->get('robots');
 
                 if ($robots == 'noindex, follow' || $robots == 'noindex, nofollow') {

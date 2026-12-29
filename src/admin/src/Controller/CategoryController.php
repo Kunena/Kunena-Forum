@@ -770,7 +770,7 @@ class CategoryController extends KunenaController
             }
         }
 
-        if ($count == 1 && $name) {
+        if ($count === 1 && $name) {
             $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_A_CATEGORY_SAVED', $this->escape($name)), 'success');
         }
 

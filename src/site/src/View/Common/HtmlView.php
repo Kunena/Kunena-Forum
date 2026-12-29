@@ -354,7 +354,7 @@ class HtmlView extends KunenaView
 
         $who = '<strong>' . $members . ' </strong>';
 
-        if ($members == 1) {
+        if ($members === 1) {
             $who .= Text::_('COM_KUNENA_WHO_ONLINE_MEMBER') . '&nbsp;';
         } else {
             $who .= Text::_('COM_KUNENA_WHO_ONLINE_MEMBERS') . '&nbsp;';

@@ -1037,7 +1037,7 @@ document.addEventListener('DOMContentLoaded', function () {
         $success      = true;
         $userCategory = KunenaCategoryUserHelper::get($categoryId, $user);
 
-        if (($userCategory->role == 0 && $status) || ($userCategory->role == 1 && !$status)) {
+        if (($userCategory->role === 0 && $status) || ($userCategory->role === 1 && !$status)) {
             $userCategory->role = $status;
 
             $success = $userCategory->save();

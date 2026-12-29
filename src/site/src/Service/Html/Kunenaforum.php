@@ -130,7 +130,7 @@ class Kunenaforum
 
         if ($topleveltxt) {
             $me        = KunenaUserHelper::getMyself();
-            $disabled  = ($action == 'admin' && !$me->isAdmin());
+            $disabled  = ($action === 'admin' && !$me->isAdmin());
             $options[] = HTMLHelper::_('select.option', '0', Text::_($topleveltxt), 'value', 'text', $disabled);
 
             if ($preselect && empty($selected) && !$disabled) {

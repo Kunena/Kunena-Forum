@@ -205,7 +205,7 @@ abstract class KunenaTable extends Table
             throw new KunenaException($e->getMessage(), previous: $e);
         }
 
-        if (\count($tbl_keys) == 1 && $id) {
+        if (\count($tbl_keys) === 1 && $id) {
             $key          = reset($tbl_keys);
             $this->{$key} = $id;
         }

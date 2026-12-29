@@ -66,7 +66,7 @@ class plgPrivacyKunenaInstallerScript extends InstallerScript // phpcs:ignore PS
     {
         $type = strtolower($type);
 
-        if ($type == 'install' || $type == 'discover_install') {
+        if ($type === 'install' || $type === 'discover_install') {
             $this->enablePlugin('plg_privacy_kunena');
         }
     }

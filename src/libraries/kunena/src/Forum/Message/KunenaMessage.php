@@ -1124,7 +1124,7 @@ class KunenaMessage extends KunenaDatabaseObject
     {
         if ($this->_config->readOnly) {
             // Special case to ignore authorisation. ('none' asks for no right: the posts of the trash and of a user were not found.)
-            if ($action != 'read' && $action != 'none') {
+            if ($action !== 'read' && $action !== 'none') {
                 return false;
             }
         }
@@ -1439,7 +1439,7 @@ class KunenaMessage extends KunenaDatabaseObject
 
         // Did we change anything?
         if ($update) {
-            if ($isNew && trim($this->message) == '') {
+            if ($isNew && trim($this->message) === '') {
                 // Oops, no attachments remain and the message becomes empty.
                 // Let's delete the new message and fail on save.
                 $this->delete();

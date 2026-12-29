@@ -1160,7 +1160,7 @@ abstract class KunenaUserHelper
         $public = filter_var((string) ($data['ip'] ?? ''), FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) !== false
             || KunenaFactory::getConfig()->debug;
 
-        if ($type == 'add') {
+        if ($type === 'add') {
             if (!$public) {
                 throw new Exception(Text::_('COM_KUNENA_REPORTSPAM_PRIVATE_IP'));
             }
@@ -1168,7 +1168,7 @@ abstract class KunenaUserHelper
             $datatosend = ['username' => $data['username'], 'ip_addr' => $data['ip'], 'email' => $data['email'], 'api_key' => $data['stopForumSpamKey'], 'evidence' => $data['evidence']];
 
             $response = $http->post('https://www.stopforumspam.com/add', $datatosend);
-        } elseif ($type == 'api') {
+        } elseif ($type === 'api') {
             $datatosend = ['username' => $data['username'], 'ip_addr' => $data['ip'], 'email' => $data['email']];
 
             if (!$public) {

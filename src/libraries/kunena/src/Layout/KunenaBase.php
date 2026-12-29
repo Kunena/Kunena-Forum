@@ -416,7 +416,7 @@ class KunenaBase extends KunenaLayoutBase
             $ex      = explode('/', $path);
             $subpart = '';
 
-            if (\count($ex) == 3) {
+            if (\count($ex) === 3) {
                 $subpart = $ex[1] . '\\';
             }
 

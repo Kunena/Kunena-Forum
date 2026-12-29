@@ -949,7 +949,7 @@ class KunenaTemplate
             $type = $types[$type];
         }
 
-        if ($name == 'quickReply') {
+        if ($name === 'quickReply') {
             $type .= ' kqreply';
         }
 
@@ -1734,7 +1734,7 @@ HTML;
             $icon = $this->get_xml_icon($xml, $this->getUserTopicIconId($topic), $topicicontype);
 
             if ($topicicontype == 'svg') {
-                if ($categoryIconset != 'default') {
+                if ($categoryIconset !== 'default') {
                     return KunenaSvgIcons::loadsvg($icon->svg, 'usertopicIcons', $categoryIconset);
                 }
 

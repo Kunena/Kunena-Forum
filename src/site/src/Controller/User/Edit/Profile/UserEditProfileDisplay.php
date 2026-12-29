@@ -53,7 +53,7 @@ class UserEditProfileDisplay extends UserEditDisplay
 
         $bd = $this->profile->birthdate ? explode("-", $this->profile->birthdate) : [];
 
-        if (\count($bd) == 3) {
+        if (\count($bd) === 3) {
             $this->birthdate["year"]  = $bd[0];
             $this->birthdate["month"] = $bd[1];
             $this->birthdate["day"]   = $bd[2];

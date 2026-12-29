@@ -326,7 +326,7 @@ return new class () implements ServiceProviderInterface {
                     $state       = '';
                     $sampleData  = 0;
 
-                    if ($upgrade == 1) {
+                    if ($upgrade === 1) {
                         $sampleData = 1;
                     } else {
                         // In case of a clean install the ranks and smileys needs to be inserted in the table to avoid else emoticons/ranks not appears

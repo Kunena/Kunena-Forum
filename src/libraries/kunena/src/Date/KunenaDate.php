@@ -386,9 +386,9 @@ class KunenaDate extends Date
 
                 if ($weeks) {
                     $count %= 7;
-                    $output .= ($weeks == 1) ? " 1 {$chunks['w'][0]}" : " {$weeks} {$chunks['w'][1]}";
+                    $output .= ($weeks === 1) ? " 1 {$chunks['w'][0]}" : " {$weeks} {$chunks['w'][1]}";
 
-                    if (2 == ++$tick) {
+                    if (2 === ++$tick) {
                         break;
                     }
                 }
@@ -400,7 +400,7 @@ class KunenaDate extends Date
 
             $output .= ($count == 1) ? " 1 {$chunks[$name][0]}" : " {$count} {$chunks[$name][1]}";
 
-            if (2 == ++$tick) {
+            if (2 === ++$tick) {
                 break;
             }
         }

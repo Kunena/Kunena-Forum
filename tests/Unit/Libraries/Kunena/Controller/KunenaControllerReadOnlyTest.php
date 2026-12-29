@@ -83,7 +83,7 @@ class KunenaControllerReadOnlyTest extends UnitTestCase
         $name = strpos($m[1], "\$name = strtolower(\$dot ? substr((string) \$task, \$dot + 1) : (string) \$task);");
         $this->assertIsInt($name);
         $this->assertLessThan(strpos($m[1], '$this->config->readOnly'), $name);
-        $this->assertStringContainsString("if (\$name != 'display') {", $m[1]);
+        $this->assertStringContainsString("if (\$name !== 'display') {", $m[1]);
         $this->assertStringContainsString('!$this->isRegOnlyGuestTask($name)', $m[1]);
         $this->assertStringNotContainsString('strtolower($task), $this->readOnlyRefusedTasks', $m[1]);
     }

@@ -91,13 +91,13 @@ class TopicEditEditor extends KunenaLayout
         foreach ($bbcodes as $item) {
             $option = 0;
 
-            if ($item == 'video' || $item == 'ebay') {
+            if ($item === 'video' || $item === 'ebay') {
                 $tag = "show" . $item . "tag";
 
                 if ($this->config->{$tag} && $templatesettings->get($item)) {
                     $option = 1;
                 }
-            } elseif ($item == 'emoticons') {
+            } elseif ($item === 'emoticons') {
                 if (!$templatesettings->get('disableEmoticons', '0') && $templatesettings->get($item)) {
                     $option = 1;
                 }

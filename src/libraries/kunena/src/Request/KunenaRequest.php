@@ -70,7 +70,7 @@ class KunenaRequest
         $ex      = explode(' ', $words);
         $subpart = '';
 
-        if (\count($ex) == 4) {
+        if (\count($ex) === 4) {
             $subpart = $ex[2] . '\\';
         }
 

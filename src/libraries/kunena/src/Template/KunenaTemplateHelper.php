@@ -92,7 +92,7 @@ abstract class KunenaTemplateHelper
         // the folders) (psalm.xml, TaintedSSRF and TaintedFile).
         $xml = simplexml_load_string((string) file_get_contents($path));
 
-        if (!$xml || $xml->getName() != 'kinstall') {
+        if (!$xml || $xml->getName() !== 'kinstall') {
             return false;
         }
 

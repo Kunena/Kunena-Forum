@@ -856,7 +856,7 @@ class KunenaBBCode extends BBCode
             $itemid = '';
 
             if (!empty($path[1])) {
-                if ($path[1] == 'itm') {
+                if ($path[1] === 'itm') {
                     // An item number is digits (is_numeric() took 1e400 or a number beyond an int of PHP: renderEbayLayout() threw
                     // a TypeError and the post was an error for every reader).
                     if (isset($path[3]) && KunenaBBCodeLibrary::isEbayItemId($path[3])) {

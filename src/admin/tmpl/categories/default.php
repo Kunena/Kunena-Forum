@@ -33,7 +33,7 @@ $user   = $this->getCurrentUser();
 $userId = $user->id;
 $listOrder       = $this->escape($this->state->get('list.ordering'));
 $listDirn        = $this->escape($this->state->get('list.direction'));
-$saveOrder       = ($listOrder == 'ordering' && strtolower($listDirn) == 'asc');
+$saveOrder       = ($listOrder == 'ordering' && strtolower($listDirn) === 'asc');
 
 if ($saveOrder) {
     $saveOrderingUrl = 'index.php?option=com_kunena&view=categories&task=categories.saveorderajax';

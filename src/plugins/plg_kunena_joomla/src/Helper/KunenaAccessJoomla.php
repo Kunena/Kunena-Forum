@@ -130,10 +130,10 @@ class KunenaAccessJoomla extends KunenaAccessAbstract
             $query = $db->createQuery();
             $query->select('id, title');
 
-            if ($accesstype == 'joomla.group') {
+            if ($accesstype === 'joomla.group') {
                 $query->from($db->quoteName('#__usergroups'));
                 $db->setQuery($query);
-            } elseif ($accesstype == 'joomla.level') {
+            } elseif ($accesstype === 'joomla.level') {
                 $query->from($db->quoteName('#__viewlevels'));
                 $db->setQuery($query);
             } else {

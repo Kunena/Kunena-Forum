@@ -236,7 +236,7 @@ class KunenaAvatar
         // never more than its box: a stylesheet which makes the avatar or the icon smaller still wins.
         $style = 'width: ' . $size->x . 'px; height: ' . $size->y . 'px';
 
-        if ($topicicontype == 'fa') {
+        if ($topicicontype === 'fa') {
             return $span . ' style="' . $style . '; font-size: ' . $size->y . 'px" data-bs-toggle="tooltip" title="' . $title . '" role="img" aria-label="' . $title . '">'
                 . '<i class="fas fa-user-circle d-block mw-100 mh-100" aria-hidden="true"></i></span>';
         }

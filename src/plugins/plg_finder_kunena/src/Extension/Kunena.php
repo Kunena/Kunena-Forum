@@ -236,7 +236,7 @@ final class Kunena extends Adapter implements SubscriberInterface
         if (($row instanceof TableKunenaTopics) && !$isNew && $row->id) {
             $old_table = clone $row;
             $old_table->load();
-            $this->oldTopics[(int) $row->id] = [(int) $old_table->category_id, (int) $old_table->hold, (int) $old_table->moved_id, (int) $old_table->first_post_id];
+            $this->oldTopics[(int) $row->id] = [(int) $old_table->category_id, (int) $old_table->hold, (int) $old_table->moved_id, (int) $old_table->first_post_id, (string) $old_table->subject];
         }
     }
 
@@ -289,7 +289,7 @@ final class Kunena extends Adapter implements SubscriberInterface
         // new category (its access level) and state. They kept the old ones: the posts of a topic moved into a closed category or
         // deleted stayed in the results of the search of the site.
         if (($row instanceof TableKunenaTopics) && isset($this->oldTopics[(int) $row->id])) {
-            [$oldCategory, $oldHold, $oldMoved, $oldFirst] = $this->oldTopics[(int) $row->id];
+            [$oldCategory, $oldHold, $oldMoved, $oldFirst, $oldSubject] = $this->oldTopics[(int) $row->id];
             unset($this->oldTopics[(int) $row->id]);
 
             $topicIds = [];
@@ -312,6 +312,11 @@ final class Kunena extends Adapter implements SubscriberInterface
                         $this->reindex($id);
                     }
                 }
+            }
+
+            // The first post has the title of the topic: a moderator who renames a topic does not save its posts.
+            if (!$topicIds && $oldSubject !== (string) $row->subject && !(int) $row->moved_id && KunenaMessageHelper::get((int) $row->first_post_id, true)->exists()) {
+                $this->reindex((int) $row->first_post_id);
             }
 
             foreach ($topicIds as $topicId) {
@@ -678,6 +683,14 @@ final class Kunena extends Adapter implements SubscriberInterface
         // original post in the thread has one) — if the subject is empty, we use the subject of the entire
         // discussion (thread) so that the indexed record always has a title.
         $subject = $message->subject;
+
+        // The first post has the title of the topic, which the lists show: a moderator who renames a topic leaves the subjects of its posts as they
+        // are, and the topic was in the index with its old title only.
+        $topic = $message->getTopic();
+
+        if ((int) $topic->first_post_id === (int) $message->id && trim((string) $topic->subject) !== '') {
+            $subject = $topic->subject;
+        }
 
         if ($subject === \null || trim((string) $subject) === '') {
             $subject = $this->getThreadSubject($message->thread);

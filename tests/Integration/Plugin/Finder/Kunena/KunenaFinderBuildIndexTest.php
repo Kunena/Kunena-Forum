@@ -644,4 +644,44 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
 
         $this->assertSame(['* menu item', '*'], $routes);
     }
+    /**
+     * A moderator who renames a topic does not save its posts: the first one is indexed again, with the title which the lists show.
+     */
+    public function testARenamedTopicHasItsNewTitle(): void
+    {
+        $plugin = (new ReflectionClass(Kunena::class))->newInstanceWithoutConstructor();
+        $plugin->setDatabase($this->getDBDriver());
+        (new ReflectionProperty(Kunena::class, 'db'))->setValue($plugin, $this->getDBDriver());
+        (new ReflectionProperty(Kunena::class, 'viewLevels'))->setValue($plugin, []);
+
+        $titles  = [];
+        $indexer = $this->createStub(Indexer::class);
+        $indexer->method('index')->willReturnCallback(static function ($item) use (&$titles): int {
+            $titles[(int) $item->id] = (string) $item->title;
+
+            return 1;
+        });
+        (new ReflectionProperty(Kunena::class, 'indexer'))->setValue($plugin, $indexer);
+
+        // Joomla cleans the branches of its index after every item.
+        $db = $this->getDBDriver();
+        $db->setQuery('CREATE TABLE IF NOT EXISTS #__finder_taxonomy (id int unsigned NOT NULL AUTO_INCREMENT, parent_id int unsigned NOT NULL DEFAULT 0,'
+            . ' lft int NOT NULL DEFAULT 0, rgt int NOT NULL DEFAULT 0, level int unsigned NOT NULL DEFAULT 0, path varchar(400) NOT NULL DEFAULT \'\','
+            . ' title varchar(255) NOT NULL DEFAULT \'\', alias varchar(400) NOT NULL DEFAULT \'\', state tinyint unsigned NOT NULL DEFAULT 1,'
+            . ' access tinyint unsigned NOT NULL DEFAULT 1, language char(7) NOT NULL DEFAULT \'\', PRIMARY KEY (id))')->execute();
+        $db->setQuery('CREATE TABLE IF NOT EXISTS #__finder_taxonomy_map (link_id int unsigned NOT NULL, node_id int unsigned NOT NULL,'
+            . ' PRIMARY KEY (link_id, node_id))')->execute();
+
+        try {
+            $this->saveTopic($plugin, function () use ($db): void {
+                $db->setQuery("UPDATE #__kunena_topics SET subject = 'Printer jams' WHERE id = 1")->execute();
+                $this->replace(KunenaTopicHelper::class, '_instances', []);
+            });
+        } finally {
+            $db->setQuery('DROP TABLE IF EXISTS #__finder_taxonomy')->execute();
+            $db->setQuery('DROP TABLE IF EXISTS #__finder_taxonomy_map')->execute();
+        }
+
+        $this->assertSame([1 => 'Printer jams'], $titles);
+    }
 }

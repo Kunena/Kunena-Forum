@@ -56,4 +56,19 @@ class KunenaContentLimitsTest extends UnitTestCase
         $this->assertSame('ééé', T::shorten('éééé', 3));
         $this->assertSame('short', T::shorten('short', 10));
     }
+    /**
+     * The default file types have two with a dot in them: such a file was listed as not allowed, and the tool deletes what it lists.
+     */
+    public function testATypeWithADotIsAllowed(): void
+    {
+        $rows = [];
+
+        foreach (['backup.zip', 'backup.tar.gz', 'Backup.TAR.BZ2', 'old.gz', 'old.exe', 'targz'] as $i => $name) {
+            $rows[] = ['id' => $i + 1, 'mesid' => 1, 'userid' => 1, 'size' => 10, 'filetype' => 'application/octet-stream', 'filename' => $name];
+        }
+
+        $found = T::attachments($rows, ['jpg'], T::extensions('txt,rtf,pdf,zip,tar.gz,tgz,tar.bz2'), 0, 0);
+
+        $this->assertSame(['old.gz', 'old.exe', 'targz'], array_column($found, 'filename'));
+    }
 }

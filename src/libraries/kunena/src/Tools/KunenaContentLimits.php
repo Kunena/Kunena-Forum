@@ -78,11 +78,12 @@ class KunenaContentLimits
 
         foreach ($rows as $row) {
             $name    = (string) $row['filename'];
-            $ext     = strtolower(pathinfo($name, PATHINFO_EXTENSION));
             $image   = str_starts_with(strtolower((string) $row['filetype']), 'image/');
             $size    = (int) $row['size'];
             $limit   = $image ? $imageBytes : $fileBytes;
-            $allowed = \in_array($ext, $image ? $imageTypes : $fileTypes, true) || \in_array($ext, array_merge($imageTypes, $fileTypes), true);
+            // The end of the name, as the upload compares it: of "backup.tar.gz" only "gz" was compared with the allowed "tar.gz", and the button of
+            // the tool deleted the file for good.
+            $allowed = array_any([...$imageTypes, ...$fileTypes], static fn (string $type): bool => str_ends_with(strtolower($name), ".$type"));
 
             if (!$allowed) {
                 $problem = 'type';

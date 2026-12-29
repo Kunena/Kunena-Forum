@@ -2066,7 +2066,7 @@ abstract class KunenaDiagnostics
             $ids[] = $item->id;
         }
 
-        if (empty($ids)) {
+        if ($ids === []) {
             return '';
         }
 

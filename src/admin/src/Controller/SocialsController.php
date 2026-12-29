@@ -78,7 +78,7 @@ class SocialsController extends FormController
             $refused = [$e->getMessage()];
         }
 
-        if (!empty($refused)) {
+        if ($refused !== []) {
             $this->app->setUserState('com_kunena.edit.socials.data', $data);
 
             foreach ($refused as $message) {

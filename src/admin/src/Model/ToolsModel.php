@@ -478,7 +478,7 @@ class ToolsModel extends AdminModel
             }
         }
 
-        if (!empty($mod)) {
+        if ($mod !== []) {
             $this->modText = '[quote][b]Modules:[/b] ' . implode(' | ', $mod) . ' [/quote]';
         } else {
             $this->modText = '[quote][b]Modules:[/b] None [/quote]';
@@ -494,7 +494,7 @@ class ToolsModel extends AdminModel
             }
         }
 
-        if (!empty($thirdParty)) {
+        if ($thirdParty !== []) {
             $this->thirdPartyText = '[quote][b]Third-party components:[/b] ' . implode(' | ', $thirdParty) . ' [/quote]';
         } else {
             $this->thirdPartyText = '[quote][b]Third-party components:[/b] None [/quote]';
@@ -511,7 +511,7 @@ class ToolsModel extends AdminModel
             }
         }
 
-        if (!empty($sef)) {
+        if ($sef !== []) {
             $this->sefText = '[quote][b]Third-party SEF components:[/b] ' . implode(' | ', $sef) . ' [/quote]';
         } else {
             $this->sefText = '[quote][b]Third-party SEF components:[/b] None [/quote]';
@@ -611,7 +611,7 @@ class ToolsModel extends AdminModel
     {
         $items = KunenaMenuFix::getAll();
 
-        if (!empty($items)) {
+        if ($items !== []) {
             $joomlaMenuDetails = '[table][tr][td][u] ID [/u][/td][td][u] Name [/u][/td][td][u] Menutype [/u][/td][td][u] Link [/u][/td][td][u] Path [/u][/td][td][u] In trash [/u][/td][/tr] ';
 
             foreach ($items as $item) {

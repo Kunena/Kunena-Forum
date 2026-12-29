@@ -79,7 +79,7 @@ abstract class KunenaAttachmentHelper
             return false;
         }
 
-        if (empty($results)) {
+        if ($results === []) {
             return true;
         }
 
@@ -249,7 +249,7 @@ abstract class KunenaAttachmentHelper
             $ids = [$ids];
         }
 
-        if (empty($ids)) {
+        if ($ids === []) {
             return [];
         }
 
@@ -297,7 +297,7 @@ abstract class KunenaAttachmentHelper
             $ids = [$ids];
         }
 
-        if (empty($ids)) {
+        if ($ids === []) {
             return [];
         }
 
@@ -678,7 +678,7 @@ abstract class KunenaAttachmentHelper
             }
         }
 
-        if (empty($ids)) {
+        if ($ids === []) {
             return;
         }
 
@@ -778,7 +778,7 @@ abstract class KunenaAttachmentHelper
             }
         }
 
-        if (empty($ids)) {
+        if ($ids === []) {
             return;
         }
 

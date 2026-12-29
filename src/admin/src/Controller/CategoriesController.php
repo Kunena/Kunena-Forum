@@ -95,7 +95,7 @@ class CategoriesController extends KunenaController
             return;
         }
 
-        if (empty($cid)) {
+        if ($cid === []) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_A_NO_CATEGORIES_SELECTED'), 'notice');
 
             return;

@@ -424,7 +424,7 @@ abstract class KunenaTopicHelper
     {
         $user = KunenaUserHelper::get($user);
 
-        if (!KunenaFactory::getConfig()->showNew || empty($topics) || !$user->exists()) {
+        if (!KunenaFactory::getConfig()->showNew || $topics === [] || !$user->exists()) {
             return [];
         }
 
@@ -884,7 +884,7 @@ abstract class KunenaTopicHelper
             }
         }
 
-        if (empty($ids)) {
+        if ($ids === []) {
             return;
         }
 

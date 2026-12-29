@@ -565,7 +565,7 @@ abstract class KunenaMessageHelper
             }
         }
 
-        if (!empty($topicids)) {
+        if ($topicids !== []) {
             // Without a check: it kept the answer for the page (a category of another forum is refused), which a later question got too.
             KunenaTopicHelper::getTopics($topicids, 'none');
         }
@@ -638,7 +638,7 @@ abstract class KunenaMessageHelper
      */
     public static function getMessagesByTopics(array $ids)
     {
-        if (empty($ids)) {
+        if ($ids === []) {
             return false;
         }
 
@@ -688,7 +688,7 @@ abstract class KunenaMessageHelper
         }
 
         // No users: no topics (nothing was returned, and the list of the moderators went through null).
-        if (empty($list)) {
+        if ($list === []) {
             return [];
         }
 
@@ -748,7 +748,7 @@ abstract class KunenaMessageHelper
             }
         }
 
-        if (empty($ids)) {
+        if ($ids === []) {
             return;
         }
 
@@ -947,7 +947,7 @@ abstract class KunenaMessageHelper
             }
         }
 
-        if (empty($ids)) {
+        if ($ids === []) {
             return;
         }
 

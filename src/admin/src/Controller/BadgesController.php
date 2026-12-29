@@ -78,7 +78,7 @@ class BadgesController extends FormController
             $refused = [$e->getMessage()];
         }
 
-        if (!empty($refused)) {
+        if ($refused !== []) {
             $this->app->setUserState('com_kunena.edit.badges.data', $data);
 
             foreach ($refused as $message) {

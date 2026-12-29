@@ -195,7 +195,7 @@ abstract class KunenaMenuFix
 
         KunenaMenuHelper::cleanCache();
 
-        return !empty($errors) ? $errors : null;
+        return $errors !== [] ? $errors : null;
     }
 
     /**

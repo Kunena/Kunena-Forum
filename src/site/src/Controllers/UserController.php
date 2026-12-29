@@ -625,7 +625,7 @@ class UserController extends KunenaController
 
         $post = array_intersect_key($post, array_flip($allow));
 
-        if (empty($post)) {
+        if ($post === []) {
             return true;
         }
 

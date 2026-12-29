@@ -133,7 +133,7 @@ class KunenaTree implements Iterator
         }
 
         // Figure out tree levels if objects do not contain the information
-        if (empty($this->_levels)) {
+        if ($this->_levels === []) {
             $heap = [0];
 
             while (($parent = array_shift($heap)) !== null) {

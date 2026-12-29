@@ -478,7 +478,7 @@ class TopicsController extends KunenaController
         $messages     = [];
         $success      = null;
 
-        if (!empty($topics_ids)) {
+        if ($topics_ids !== []) {
             $topics_ids = ArrayHelper::toInteger($topics_ids);
             $topics     = KunenaTopicHelper::getTopics($topics_ids);
         } else {

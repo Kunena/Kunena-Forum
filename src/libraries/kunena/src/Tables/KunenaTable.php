@@ -414,7 +414,7 @@ abstract class KunenaTable extends Table
         }
 
         // We don't have any fields to update.
-        if (empty($fields)) {
+        if ($fields === []) {
             return true;
         }
 

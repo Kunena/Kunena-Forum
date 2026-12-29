@@ -494,7 +494,7 @@ class KunenaTopicFinder extends KunenaFinder
         $categories = array_map(intval(...), (array) $user->getAllowedCategories());
 
         // A user without any allowed category sees no topic: an empty list must not remove the filter.
-        if (empty($categories)) {
+        if ($categories === []) {
             $this->query->where('0');
 
             return $this;

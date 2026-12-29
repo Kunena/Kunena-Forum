@@ -223,7 +223,7 @@ abstract class KunenaUserHelper
         }
 
         // Check if there's anything to load.
-        if ((\is_array($groupIds) && empty($groupIds)) || (\is_array($userIds) && empty($userIds))) {
+        if ((\is_array($groupIds) && $groupIds === []) || (\is_array($userIds) && $userIds === [])) {
             return [];
         }
 
@@ -616,7 +616,7 @@ abstract class KunenaUserHelper
             }
         }
 
-        if (!empty($e_userids)) {
+        if ($e_userids !== []) {
             $userlist = implode(',', $e_userids);
 
             $db = Factory::getContainer()->get('DatabaseDriver');

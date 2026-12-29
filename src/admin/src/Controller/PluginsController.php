@@ -239,7 +239,7 @@ class PluginsController extends AdminController
         $extension    = $this->input->get('extension');
         $extensionURL = ($extension) ? '&extension=' . $extension : '';
 
-        if (empty($cids_exist)) {
+        if ($cids_exist === []) {
             $this->setMessage(Text::_('COM_KUNENA_PLUGINS_NO_THIRD_PARTIES_EXTENSIONS_FOUND'), 'error');
             $this->setRedirect(Route::_('index.php?option=' . $this->option . '&view=' . $this->viewList . $extensionURL, false));
 

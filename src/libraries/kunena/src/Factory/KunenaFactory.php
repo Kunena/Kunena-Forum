@@ -333,7 +333,7 @@ abstract class KunenaFactory
 
         $lang->_strings = array_merge($lang->_strings, $strings);
 
-        return !empty($strings);
+        return $strings !== [];
     }
 
     /**

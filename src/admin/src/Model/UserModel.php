@@ -74,7 +74,7 @@ class UserModel extends KunenaModel
 
         $topicList = [];
 
-        if (!empty($subsList)) {
+        if ($subsList !== []) {
             foreach ($subsList as $sub) {
                 $topicList[] = $sub->thread;
             }

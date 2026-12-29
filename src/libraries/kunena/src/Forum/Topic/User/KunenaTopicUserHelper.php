@@ -209,7 +209,7 @@ abstract class KunenaTopicUserHelper
             }
         }
 
-        if (empty($ids)) {
+        if ($ids === []) {
             return;
         }
 
@@ -234,7 +234,7 @@ abstract class KunenaTopicUserHelper
             if (isset($results[$id])) {
                 $instance = new KunenaTopicUser();
 
-                if (!empty($results)) {
+                if ($results !== []) {
                     $instance->bind($results[$id]);
                 }
 

@@ -1840,7 +1840,7 @@ class KunenaCategory extends KunenaDatabaseObject
                     $this->_channels['none'][$this->id] = $this;
                 }
 
-                if (!empty($ids)) {
+                if ($ids !== []) {
                     // More category channels
                     $this->_channels['none'] += KunenaCategoryHelper::getCategories(array_keys($ids), null, 'none');
                 }
@@ -2538,7 +2538,7 @@ class KunenaCategory extends KunenaDatabaseObject
             KunenaError::displayDatabaseError($e);
         }
 
-        if (empty($ids)) {
+        if ($ids === []) {
             return 0;
         }
 
@@ -2716,7 +2716,7 @@ class KunenaCategory extends KunenaDatabaseObject
             KunenaError::displayDatabaseError($e);
         }
 
-        if (empty($ids)) {
+        if ($ids === []) {
             return 0;
         }
 

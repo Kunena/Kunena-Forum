@@ -77,6 +77,12 @@ $topics   = $topicIds ? KunenaTopicHelper::getTopics(array_values(array_unique($
                             <div class="text-break"><?php echo nl2br($this->escape((string) $draft->message), false); ?></div>
                         </details>
                     <?php endif; ?>
+                    <?php if (trim((string) $draft->private) !== '') : ?>
+                        <details>
+                            <summary><?php echo Text::_('COM_KUNENA_MESSAGE_TAB_PRIVATE_MESSAGE'); ?></summary>
+                            <div class="text-break"><?php echo nl2br($this->escape((string) $draft->private), false); ?></div>
+                        </details>
+                    <?php endif; ?>
                 </td>
                 <?php // The name of a category which the user may still read (as the link of the topic): the name of a hidden one was shown. ?>
                 <td><?php echo $category->exists() && $category->isAuthorised('read') ? $category->displayField('name') : ''; ?></td>

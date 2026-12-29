@@ -247,15 +247,23 @@ abstract class KunenaDraftHelper
 
         $db    = Factory::getContainer()->get(DatabaseInterface::class);
         $query = $db->createQuery()
-            ->select($db->quoteName(['id', 'catid', 'parent_id', 'topic_id', 'message_id', 'subject', 'message', 'created_time', 'modified_time']))
+            ->select($db->quoteName(['id', 'catid', 'parent_id', 'topic_id', 'message_id', 'subject', 'message', 'fields', 'created_time', 'modified_time']))
             ->from($db->quoteName('#__kunena_drafts'))
             ->where($db->quoteName('user_id') . ' = :userid')
             ->order($db->quoteName('modified_time') . ' DESC')
             ->bind(':userid', $userid, ParameterType::INTEGER);
 
         $query->setLimit(static::MAX_DRAFTS, 0);
+        $drafts = (array) $db->setQuery($query)->loadObjectList();
 
-        return (array) $db->setQuery($query)->loadObjectList();
+        // The private text is one of the fields: the list shows it with the text, for a draft which cannot be opened any more.
+        foreach ($drafts as $draft) {
+            $private        = json_decode((string) $draft->fields, true)['private'] ?? '';
+            $draft->private = \is_string($private) ? $private : '';
+            unset($draft->fields);
+        }
+
+        return $drafts;
     }
 
     /**

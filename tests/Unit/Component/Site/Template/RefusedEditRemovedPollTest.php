@@ -80,4 +80,12 @@ class RefusedEditRemovedPollTest extends UnitTestCase
         $this->assertStringNotContainsString('poll_title"', $this->fields(null, false, true));
         $this->assertStringContainsString('name="polloptionsID[1]" value="Yes"', $this->fields(['poll_title' => 'Q', 'poll_options' => [1 => 'Yes']], false, false));
     }
+    /**
+     * The edit was kept as a draft: only its own mark says that the poll was removed.
+     */
+    public function testThePollWhichIsRemovedInADraftStaysRemoved(): void
+    {
+        $this->assertStringContainsString('name="poll_title" value=""', $this->fields(['poll_title' => '', 'poll_options' => [], 'poll_removed' => 1], false, true));
+        $this->assertStringNotContainsString('poll_title', $this->fields(['poll_title' => '', 'poll_options' => []], false, true));
+    }
 }

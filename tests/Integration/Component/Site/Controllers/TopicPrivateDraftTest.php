@@ -60,4 +60,22 @@ class TopicPrivateDraftTest extends ControllerTestCase
         $this->assertStringContainsString('Public text', $list);
         $this->assertStringContainsString('A long private text', $list);
     }
+    /**
+     * The draft of an edit says that its author removed the poll, and only then.
+     */
+    public function testTheDraftKnowsThatThePollWasRemoved(): void
+    {
+        $edit    = ['catid' => 2, 'mesid' => 1, 'subject' => 'Topic', 'message' => 'New text'];
+        $removed = function (int $draft): int {
+            $this->runTask('loaddraft', 21, ['draftid' => $draft], 'get', 'site');
+
+            return (int) ($this->userState['com_kunena.postfields']['poll_removed'] ?? 0);
+        };
+
+        $this->runTask('savedraft', 21, $edit + ['poll_title' => ''], 'post', 'site');
+        $this->assertSame(1, $removed(1), json_encode($this->messages));
+
+        $this->runTask('savedraft', 21, ['message' => 'Other text', 'draftid' => 1] + $edit, 'post', 'site');
+        $this->assertSame(0, $removed(1), json_encode($this->messages));
+    }
 }

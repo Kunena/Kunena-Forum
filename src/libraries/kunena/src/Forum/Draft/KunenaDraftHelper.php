@@ -63,6 +63,7 @@ abstract class KunenaDraftHelper
         'poll_title'        => '',
         'poll_options'      => [],
         'poll_time_to_live' => 0,
+        'poll_removed'      => 0,
         'subscribe'         => 0,
         'private'           => '',
         'rating'            => 0,

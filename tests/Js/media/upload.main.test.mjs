@@ -32,6 +32,10 @@ async function form({ options = {}, text = '', messageId = '', files = {}, serve
 
 			asks.push(asked);
 
+			if (files instanceof Promise && asked.url === '/preload') {
+				return files.then((all) => ({ files: all }));
+			}
+
 			const answer = asked.url === '/preload' ? { files } : { result: true, ...server(asked) };
 
 			return { ...answer, status: answer.refused ? 403 : 200 };
@@ -405,4 +409,15 @@ test('a file which is chosen while "Remove all" removes the others stays in the 
 	assert.deepEqual(page.names(), ['attachments[2]', 'attachment[2]']);
 	assert.match(page.byId('files').textContent, /new\.png/);
 	assert.equal(page.shown('remove-all'), true);
+});
+
+test('the files of an edited message which come late count with those which were chosen before', async () => {
+	const late = lateAnswer();
+	const page = await form({ messageId: 5, files: late.answer, options: { 'com_kunena.kunena_upload_files_maxfiles': 3 } });
+
+	page.upload(9, 'new.png');
+	late.send([1, 2].map((id) => ({ id, name: `${id}.png`, path: `/${id}` })));
+	await settle();
+	assert.equal(page.byId('files').children.length, 3);
+	assert.equal(page.choose('fourth.png'), false);
 });

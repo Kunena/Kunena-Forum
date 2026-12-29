@@ -645,7 +645,8 @@
 			return;
 		}
 
-		fileCount = files.length;
+		// With the files which were chosen before the answer came: they did not count against the limit.
+		fileCount += files.length;
 
 		let allPrivate = true;
 		let hasInlineAttachments = false;

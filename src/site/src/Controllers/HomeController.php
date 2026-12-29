@@ -152,17 +152,23 @@ class HomeController extends KunenaController
             KunenaError::warning(Text::sprintf('COM_KUNENA_WARNING_MENU_NOT_EXISTS'), 'menu');
 
             return false;
-        } elseif (isset($visited[$item->id])) {
+        }
+
+        if (isset($visited[$item->id])) {
             // Menu loop detected, abort
             KunenaError::warning(Text::sprintf('COM_KUNENA_WARNING_MENU_LOOP'), 'menu');
 
             return false;
-        } elseif (empty($item->component) || $item->component != 'com_kunena' || !isset($item->query['view'])) {
+        }
+
+        if (empty($item->component) || $item->component != 'com_kunena' || !isset($item->query['view'])) {
             // Menu item doesn't point to Kunena, abort
             KunenaError::warning(Text::sprintf('COM_KUNENA_WARNING_MENU_NOT_KUNENA'), 'menu');
 
             return false;
-        } elseif ($item->query['view'] == 'home') {
+        }
+
+        if ($item->query['view'] == 'home') {
             // Menu item is pointing to another Home Page, try to find default menu item from there
             $visited[$item->id] = 1;
             $item               = $this->_getDefaultMenuItem($menu, $item->query['defaultmenu'], $visited);

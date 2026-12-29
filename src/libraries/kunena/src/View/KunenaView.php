@@ -313,7 +313,9 @@ class KunenaView extends HtmlView
                 KunenaProfiler::enabled() ? $this->profiler->stop("display {$viewName}/{$layoutName}") : null;
 
                 return;
-            } elseif ($this->config->regOnly && !$this->me->exists() && !$this->teaser) {
+            }
+
+            if ($this->config->regOnly && !$this->me->exists() && !$this->teaser) {
                 // Forum is for registered users only
                 Factory::getApplication()->setHeader('Status', '403 Forbidden', true);
                 Factory::getApplication()->sendHeaders();
@@ -323,7 +325,9 @@ class KunenaView extends HtmlView
                 KunenaProfiler::enabled() ? $this->profiler->stop("display {$viewName}/{$layoutName}") : null;
 
                 return;
-            } elseif (!method_exists($this, $layoutFunction) && !is_file(KPATH_SITE . "/views/{$view}/{$layout}.php")) {
+            }
+
+            if (!method_exists($this, $layoutFunction) && !is_file(KPATH_SITE . "/views/{$view}/{$layout}.php")) {
                 // Layout was not found (don't allow Joomla to raise an error)
                 $this->displayError([Text::_('COM_KUNENA_NO_ACCESS')], 404);
                 KunenaProfiler::enabled() ? $this->profiler->stop("display {$viewName}/{$layoutName}") : null;

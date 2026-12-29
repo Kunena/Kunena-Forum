@@ -413,7 +413,9 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
             $this->logTask(Text::_('PLG_TASK_SENDNOTIFICATIONSKUNENA_NO_EMAIL'), 'error');
 
             return Status::KNOCKOUT;
-        } elseif (!MailHelper::isEmailAddress($config->email)) {
+        }
+
+        if (!MailHelper::isEmailAddress($config->email)) {
             KunenaError::warning(Text::_('COM_KUNENA_EMAIL_INVALID'));
             $this->logTask(Text::sprintf('PLG_TASK_SENDNOTIFICATIONSKUNENA_EMAIL_INVALID', $config->email), 'error');
 

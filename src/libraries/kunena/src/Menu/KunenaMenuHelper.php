@@ -252,11 +252,7 @@ abstract class KunenaMenuHelper
             'description' => Text::_('COM_KUNENA_MENU_TITLE_DESC'),
         ];
 
-        if (!$table->bind($data) || !$table->check()) {
-            // Menu already exists, do nothing
-            return true;
-        }
-
-        return false;
+        // Menu already exists, do nothing
+        return !$table->bind($data) || !$table->check();
     }
 }

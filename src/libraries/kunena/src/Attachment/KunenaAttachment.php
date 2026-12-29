@@ -991,11 +991,7 @@ class KunenaAttachment extends KunenaDatabaseObject
      */
     public function isInline(): bool
     {
-        if ($this->inline) {
-            return true;
-        }
-
-        return false;
+        return (bool) $this->inline;
     }
 
     /**

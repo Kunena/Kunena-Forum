@@ -775,11 +775,7 @@ class KunenaBan
 
         $expiration = new Date($this->expiration);
 
-        if ($expiration->toUnix() > self::$_now->toUnix()) {
-            return true;
-        }
-
-        return false;
+        return $expiration->toUnix() > self::$_now->toUnix();
     }
 
     /**

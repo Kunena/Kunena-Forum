@@ -82,7 +82,9 @@ class HtmlView extends BaseHtmlView
             parent::display($tpl);
 
             return;
-        } elseif ($this->getLayout() == "choosescss") {
+        }
+
+        if ($this->getLayout() == "choosescss") {
             $this->setToolBarChooseScss();
             $this->templatename = $app->getUserState('kunena.templatename');
 
@@ -93,7 +95,9 @@ class HtmlView extends BaseHtmlView
             parent::display($tpl);
 
             return;
-        } elseif ($this->getLayout() == "editscss") {
+        }
+
+        if ($this->getLayout() == "editscss") {
             $this->setToolBarEditScss();
             $this->templatename = $app->getUserState('kunena.templatename');
             $this->filename     = $app->getUserState('kunena.editscss.filename');
@@ -105,7 +109,9 @@ class HtmlView extends BaseHtmlView
             parent::display($tpl);
 
             return;
-        } elseif ($this->getLayout() == "editcss") {
+        }
+
+        if ($this->getLayout() == "editcss") {
             $this->setToolBarEditCss();
             $this->templatename = $app->getUserState('kunena.templatename');
             $this->filename     = $app->getUserState('kunena.editCss.filename');
@@ -116,7 +122,9 @@ class HtmlView extends BaseHtmlView
             parent::display($tpl);
 
             return;
-        } elseif ($this->getLayout() == "addnew") {
+        }
+
+        if ($this->getLayout() == "addnew") {
             $this->setToolBarAddnew();
 
             parent::display($tpl);

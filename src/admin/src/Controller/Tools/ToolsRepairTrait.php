@@ -349,11 +349,7 @@ trait ToolsRepairTrait
             return false;
         }
 
-        if ($time - $start < 14) {
-            return false;
-        }
-
-        return true;
+        return $time - $start >= 14;
     }
 
     /**

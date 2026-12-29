@@ -252,7 +252,9 @@ trait MessageNotificationTrait
     {
         if ($this->hold > 1) {
             return [[], false, []];
-        } elseif ($this->hold == 1) {
+        }
+
+        if ($this->hold == 1) {
             $mailsubs   = 0;
             $mailmods   = $this->_config->mailModerators >= 0;
             $mailadmins = $this->_config->mailAdministrators >= 0;

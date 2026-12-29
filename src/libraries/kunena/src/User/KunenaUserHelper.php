@@ -155,7 +155,9 @@ abstract class KunenaUserHelper
             $newUser->userid = $id;
 
             return $newUser;
-        } elseif ($reload || empty(self::$_instances[$id])) {
+        }
+
+        if ($reload || empty(self::$_instances[$id])) {
             self::$_instances[$id] = new KunenaUser($id);
 
             // Preload avatar if configured.

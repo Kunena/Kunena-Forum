@@ -1739,9 +1739,13 @@ HTML;
                 }
 
                 return KunenaSvgIcons::loadsvg($icon->svg, 'usertopicIcons');
-            } elseif ($topicicontype == 'fa') {
+            }
+
+            if ($topicicontype == 'fa') {
                 return '<i class="fa fa-' . $icon->fa . ' fa-2x"></i>';
-            } elseif ($topicicontype == 'image') {
+            }
+
+            if ($topicicontype == 'image') {
                 return '<img loading=lazy src="' . htmlspecialchars(Uri::root() . 'media/kunena/topic_icons/' . $categoryIconset . '/' . $icon->src, ENT_QUOTES, 'UTF-8') . '" alt="' . htmlspecialchars((string) $icon->fa, ENT_QUOTES, 'UTF-8') . '" />';
             }
             $iconurl = $this->getTopicIconPath("{$categoryIconset}/{$icon->src}", true);
@@ -1761,7 +1765,9 @@ HTML;
 
         if ($topicicontype == 'svg') {
             return KunenaSvgIcons::loadsvg($icon->svg, 'systemtopicIcons', $categoryIconset);
-        } elseif ($topicicontype == 'fa') {
+        }
+
+        if ($topicicontype == 'fa') {
             return '<i class="fa fa-' . $icon->fa . ' fa-2x"></i>';
         }
         $file = JPATH_ROOT . '/media/kunena/topic_icons/' . $categoryIconset . '/system/normal.png';

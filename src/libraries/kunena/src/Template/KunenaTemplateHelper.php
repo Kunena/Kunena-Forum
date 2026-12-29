@@ -225,10 +225,6 @@ abstract class KunenaTemplateHelper
         }
 
         // Validate that the template version is allowed
-        if (preg_match('/^' . $targetversion . '/', KunenaForum::version())) {
-            return true;
-        }
-
-        return false;
+        return (bool) preg_match('/^' . $targetversion . '/', KunenaForum::version());
     }
 }

@@ -709,11 +709,7 @@ class KunenaBBCode extends BBCode
             return $this->IsValidEmail(explode('?', substr($string, 7))[0]);
         }
 
-        if (preg_match($re, $string)) {
-            return true;
-        }
-
-        return false;
+        return (bool) preg_match($re, $string);
     }
 
     /**

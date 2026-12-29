@@ -1843,11 +1843,7 @@ class KunenaUser
      */
     public function isBlocked(): bool
     {
-        if ($this->blocked) {
-            return true;
-        }
-
-        return false;
+        return (bool) $this->blocked;
     }
 
     /**

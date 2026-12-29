@@ -140,4 +140,23 @@ class RefusedFormKeepsValuesTest extends ControllerTestCase
         $this->assertSame($id ? 'Category' : '', (string) $this->categoryForm($id)->getAdminCategory()->name);
         $this->assertSame([], $this->fetchAll("SELECT id FROM #__kunena_categories WHERE description = 'A long text'"));
     }
+    /**
+     * Another administrator has the category open: the form says nothing about it, and the save lost the text.
+     */
+    public function testACategoryWhichAnotherAdministratorHasOpenKeepsWhatWasTyped(): void
+    {
+        $this->class      = CategoryController::class;
+        $this->superUsers = [10];
+        $this->user(10);
+        $this->insertRow('#__kunena_user_categories', ['user_id' => 10, 'category_id' => 0, 'role' => 2, 'params' => '']);
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_categories SET checked_out = 20, checked_out_time = ' . $this->getDBDriver()->quote(gmdate('Y-m-d H:i:s')) . ' WHERE id = ' . self::CATEGORY)->execute();
+        $this->runTask('save', 10, ['task' => 'category.save', 'catid' => self::CATEGORY, 'parentid' => self::SECTION, 'name' => 'Typed', 'alias' => 'typed', 'description' => 'A long text', 'accesstype' => 'joomla.level'], 'post', 'administrator');
+
+        $this->assertSame([['COM_KUNENA_A_CATEGORY_X_CHECKED_OUT', 'notice']], $this->messages);
+        $this->assertStringContainsString('view=category&layout=edit&catid=2', (string) $this->redirect);
+        $category = $this->categoryForm(self::CATEGORY)->getAdminCategory();
+        $this->assertSame(['Typed', 'A long text'], [$category->name, $category->description]);
+        // The category of the other administrator is as it was.
+        $this->assertSame([['name' => 'Category', 'checked_out' => 20]], $this->fetchAll('SELECT name, checked_out FROM #__kunena_categories WHERE id = ' . self::CATEGORY));
+    }
 }

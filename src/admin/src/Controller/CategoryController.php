@@ -431,7 +431,9 @@ class CategoryController extends KunenaController
             // The readable categories are made again by the save of the category (KunenaAccess::clearCache()).
             $category->checkIn();
         } else {
-            // Category was checked out by someone else.
+            // Category was checked out by someone else. The form opens again with what was typed: it opened without a word about the other
+            // administrator, and everything was lost.
+            $this->refused = ['id' => (int) $category->id, 'translations' => $translations] + array_diff_key($post, array_flip(self::NOT_BY_FORM));
             $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_A_CATEGORY_X_CHECKED_OUT', $this->escape($category->name)), 'notice');
         }
 

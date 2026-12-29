@@ -23,6 +23,7 @@ use Joomla\CMS\Event\Finder\AfterSaveEvent;
 use Joomla\CMS\Event\Finder\BeforeSaveEvent;
 use Joomla\CMS\Language\Multilanguage;
 use Joomla\CMS\Log\Log;
+use Joomla\CMS\Table\ViewLevel;
 use Joomla\Component\Finder\Administrator\Indexer\Adapter;
 use Joomla\Component\Finder\Administrator\Indexer\Helper;
 use Joomla\Component\Finder\Administrator\Indexer\Indexer;
@@ -108,6 +109,13 @@ final class Kunena extends Adapter implements SubscriberInterface
      * @since  7.0.0
      */
     protected $old_cataccesstype;
+
+    /**
+     * The levels of the categories before an access level of Joomla is saved.
+     *
+     * @since  Kunena 8.0
+     */
+    private ?array $oldViewLevels = \null;
 
     /**
      * The view levels of the site (id => groups), read once.
@@ -231,6 +239,11 @@ final class Kunena extends Adapter implements SubscriberInterface
             $this->oldCategories[(int) $row->id] = $this->categoryIndexState($old_table);
         }
 
+        // The access level of Joomla in which the messages of each category are, before the groups of a level change. The levels are saved without Kunena too.
+        if ($row instanceof ViewLevel && !$isNew && class_exists(KunenaForum::class) && KunenaForum::installed()) {
+            $this->oldViewLevels = $this->levelsOfCategories();
+        }
+
         // The category and the state of a topic before it is saved: a topic is moved, deleted, restored or approved with its
         // messages changed in the database directly (KunenaTopic::move(), publish()), the messages are not saved one by one.
         if (($row instanceof TableKunenaTopics) && !$isNew && $row->id) {
@@ -278,6 +291,24 @@ final class Kunena extends Adapter implements SubscriberInterface
                     $this->reindex($id);
 
                     // The messages are not kept: a large category used all the memory of the page.
+                    if ($number % 500 === 499) {
+                        KunenaMessageHelper::cleanup();
+                    }
+                }
+            }
+        }
+
+        // The groups of an access level changed: a category of a user group was in the index with a level which only its readers had.
+        if ($row instanceof ViewLevel && $this->oldViewLevels !== \null) {
+            $catids              = array_keys(array_diff_assoc($this->oldViewLevels, $this->levelsOfCategories()));
+            $this->oldViewLevels = \null;
+
+            if ($catids) {
+                $this->hideMessagesOfCategories($catids);
+
+                foreach ($this->getMessageIdsByCategories($catids) as $number => $id) {
+                    $this->reindex($id);
+
                     if ($number % 500 === 499) {
                         KunenaMessageHelper::cleanup();
                     }
@@ -1026,6 +1057,33 @@ final class Kunena extends Adapter implements SubscriberInterface
         $config = KunenaFactory::getConfig();
 
         return isset($config->regOnly) && (bool) $config->regOnly;
+    }
+
+    /**
+     * The access level of the messages of each category, and the one of its replies when the guests may not read them.
+     *
+     * @return  string[]  id of the category => levels
+     *
+     * @since   Kunena 8.0
+     */
+    private function levelsOfCategories(): array
+    {
+        $this->viewLevels = \null;
+        $levels           = [];
+
+        foreach (KunenaCategoryHelper::getCategories(false, false, 'none') as $category) {
+            $level   = $this->getAccessLevel($category->id);
+            $members = self::forRegisteredOnly() || $category->hidesRepliesForGuests() ? KunenaFinderAccess::withoutGuests(
+                $level,
+                (array) $this->viewLevels,
+                (array) ($this->userGroups['parents'] ?? []),
+                (int) ComponentHelper::getParams('com_users')->get('guest_usergroup', 1)
+            ) : 0;
+
+            $levels[(int) $category->id] = $level . '|' . $members;
+        }
+
+        return $levels;
     }
 
     /**

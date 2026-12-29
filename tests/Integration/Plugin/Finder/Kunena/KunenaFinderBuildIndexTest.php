@@ -23,6 +23,7 @@ use Joomla\CMS\Language\Multilanguage;
 use Joomla\CMS\Menu\AbstractMenu;
 use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\CMS\Session\Session;
+use Joomla\CMS\Table\ViewLevel;
 use Joomla\CMS\Uri\Uri;
 use Joomla\Component\Finder\Administrator\Indexer\Indexer;
 use Joomla\Database\DatabaseInterface;
@@ -113,7 +114,7 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
         $language->method('_')->willReturnArgument(0);
         (new ReflectionProperty(AdministratorApplication::class, 'language'))->setValue($application, $language);
         $config = (new ReflectionClass(KunenaConfig::class))->newInstanceWithoutConstructor();
-        (new ReflectionProperty(KunenaConfig::class, 'config'))->setValue($config, ['messagesPerPage' => 20, 'readOnly' => 0, 'ratingEnabled' => 0, 'template' => 'aurelia', 'fallbackEnglish' => 0, 'debug' => 0, 'boardTitle' => 'Board', 'cache' => 0, 'cacheTime' => 60, 'teaser' => 0]);
+        (new ReflectionProperty(KunenaConfig::class, 'config'))->setValue($config, ['messagesPerPage' => 20, 'readOnly' => 0, 'ratingEnabled' => 0, 'template' => 'aurelia', 'fallbackEnglish' => 0, 'debug' => 0, 'profiler' => 0, 'boardTitle' => 'Board', 'cache' => 0, 'cacheTime' => 60, 'teaser' => 0]);
 
         // The BBCode parser reads the parameters of the template.
         $template = (new ReflectionClass(KunenaTemplate::class))->newInstanceWithoutConstructor();
@@ -285,6 +286,67 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
         $plugin->onBuildIndex();
 
         $this->assertSame([1 => 1, 4 => 2, 9 => 2], $items);
+    }
+
+    /**
+     * A category of the group Staff only is in the index with the access level "Special" (Staff). The administrator gives the group
+     * Registered that level too: the members have it now, and found and read the posts of Staff in Smart Search.
+     */
+    public function testAChangedAccessLevelDoesNotShowTheCategoryOfAGroup(): void
+    {
+        $db = $this->getDBDriver();
+        $db->setQuery('CREATE TEMPORARY TABLE IF NOT EXISTS #__viewlevels (id int primary key, title varchar(100), ordering int default 0, rules text)')->execute();
+        $db->setQuery('CREATE TEMPORARY TABLE IF NOT EXISTS #__finder_links (link_id int, url varchar(255), state int, access int, md5sum varchar(32))')->execute();
+        $db->setQuery('DELETE FROM #__viewlevels')->execute();
+        $db->setQuery("INSERT INTO #__viewlevels (id, title, rules) VALUES (1, 'Public', '[1]'), (3, 'Special', '[3]')")->execute();
+        $db->setQuery('CREATE TEMPORARY TABLE IF NOT EXISTS #__finder_taxonomy (id int primary key, parent_id int, lft int, rgt int, level int, path varchar(400), title varchar(255), alias varchar(400), state int, access int, language char(7))')->execute();
+        $db->setQuery('CREATE TEMPORARY TABLE IF NOT EXISTS #__finder_taxonomy_map (link_id int, node_id int, primary key (link_id, node_id))')->execute();
+
+        if (!\defined('KUNENA_LOADED')) {
+            \define('KUNENA_LOADED', 1);
+        }
+
+        $db->setQuery("UPDATE #__kunena_categories SET accesstype = 'joomla.group', pubAccess = 3, pubRecurse = 1 WHERE id = 2")->execute();
+
+        $plugin = (new ReflectionClass(Kunena::class))->newInstanceWithoutConstructor();
+        $plugin->setDatabase($db);
+        (new ReflectionProperty(Kunena::class, 'db'))->setValue($plugin, $db);
+        (new ReflectionProperty(Kunena::class, 'userGroups'))->setValue($plugin, ['parents' => [1 => 0, 2 => 1, 3 => 2], 'always' => []]);
+        KunenaCategoryHelper::initialize();
+
+        $stored  = [];
+        $indexer = $this->createStub(Indexer::class);
+        $indexer->method('index')->willReturnCallback(static function ($item) use (&$stored): int {
+            $stored[(int) $item->id] = (int) $item->access;
+
+            return 1;
+        });
+        (new ReflectionProperty(Kunena::class, 'indexer'))->setValue($plugin, $indexer);
+
+        $state              = new \stdClass();
+        $state->batchSize   = 10;
+        $state->batchOffset = 0;
+        $state->totalItems  = 3;
+        $state->pluginState = ['Kunena' => ['offset' => 0, 'total' => 3]];
+        $this->replace(Indexer::class, 'state', $state);
+        $plugin->onBuildIndex();
+        $this->assertSame([1 => 3, 4 => 3, 9 => 3], $stored);
+
+        try {
+            // Users > Access Levels > Special: Registered is ticked as well. The plugin Content - Smart Search passes both events on.
+            $table        = new ViewLevel($db);
+            $table->id    = 3;
+            $table->title = 'Special';
+            $table->rules = '[2,3]';
+            $plugin->onFinderBeforeSave(new BeforeSaveEvent('onFinderBeforeSave', ['context' => 'com_users.level', 'subject' => $table, 'isNew' => false]));
+            $db->setQuery("UPDATE #__viewlevels SET rules = '[2,3]' WHERE id = 3")->execute();
+            $plugin->onFinderAfterSave(new AfterSaveEvent('onFinderAfterSave', ['context' => 'com_users.level', 'subject' => $table, 'isNew' => false]));
+        } finally {
+            $db->setQuery('DROP TEMPORARY TABLE #__finder_links, #__viewlevels, #__finder_taxonomy, #__finder_taxonomy_map')->execute();
+        }
+
+        // The levels of a member of Registered now: 1 and 3.
+        $this->assertSame([], array_intersect($stored, [1, 3]), 'A member who may not read the category finds its posts.');
     }
 
     public function testAMessageWithoutTextDoesNotEndTheIndex(): void

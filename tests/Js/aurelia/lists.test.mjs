@@ -624,3 +624,23 @@ test('main: a spoiler opens and closes on every page', () => {
 	button.click();
 	assert.deepEqual(state(), ['Expand', false]);
 });
+
+test('modlog: Back just after a name was typed makes no new page', async () => {
+	const page = openPage(log('old'), { url: 'http://localhost/log', server: (request) => log(request.url) }).run(js('modlog'));
+
+	page.type(page.byId('q'), 'ab');
+	page.fire(page.window, 'popstate');
+	await page.wait(1000);
+	assert.deepEqual(page.history, []);
+});
+
+test('topiclist: Back just after a word was typed makes no new page', async () => {
+	const page = topicList([row(1, 10)], () => [row(5, 50)]);
+
+	page.type(page.byId('subject'), 'ab');
+	page.location.href = '/forum/recent?subject=back&catid=3';
+	page.fire(page.window, 'popstate');
+	await page.wait(1000);
+	assert.equal(page.requests.length, 1);
+	assert.deepEqual(page.history, []);
+});

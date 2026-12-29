@@ -139,6 +139,9 @@
 
 		// Back and forward: show the list of that address and the filters in the bar.
 		window.addEventListener('popstate', () => {
+			// The search of a name which was typed just before: it made a new page of the history, and "Forward" was gone.
+			window.clearTimeout(timer);
+
 			const params = new URL(window.location.href).searchParams;
 
 			form.querySelectorAll('[name]').forEach((field) => {

@@ -405,6 +405,7 @@
 				}
 
 				shownAddress = addressOf(window.location.href);
+				window.clearTimeout(timer);
 
 				const params = new URL(window.location.href).searchParams;
 

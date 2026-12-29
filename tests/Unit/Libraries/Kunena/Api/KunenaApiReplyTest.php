@@ -199,6 +199,7 @@ class KunenaApiReplyTest extends UnitTestCase
     public static function counted(): array
     {
         return [
+            'the site without a slash'  => ['[url=index.php?option=com_content&id=1]a[/url] [url]index.php[/url] [url=index.php.example/x]b[/url]', 1],
             'url tags without a scheme' => [str_repeat('[url=spam.example/x]x[/url] ', 3), 3],
             'www without a scheme'      => ['www.spam.example and www3.other.example', 2],
             'an address without scheme' => ['[url=//spam.example/a]a[/url]', 1],

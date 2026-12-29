@@ -230,8 +230,8 @@ abstract class KunenaApiReply
         $count = 0;
 
         foreach ($links as $link) {
-            // An address of the site itself (a path) is internal.
-            if ($link === '' || ($link[0] === '/' && !str_starts_with($link, '//'))) {
+            // An address of the site itself (a path, also index.php?option=... without a slash) is internal.
+            if ($link === '' || ($link[0] === '/' && !str_starts_with($link, '//')) || preg_match('~^index\.php(?:[?/#]|$)~i', $link)) {
                 continue;
             }
 

@@ -201,7 +201,8 @@ trait TopicTextChecksTrait
         // domain in other letters, so those links and images were posted. Then every address with a scheme.
         $before = (string) $text;
         $text   = self::removeLinkTags($before);
-        $text   = (string) preg_replace('#(?:https?|ftp)://\S+#iu', '', $text);
+        // Up to the next tag: a closing tag right behind an address went with it, and [confidential] hid the rest of the message.
+        $text   = (string) preg_replace('#(?:https?|ftp)://(?:(?!\[/?[a-z]+(?:\](?!=)|[=\s]))\S)*+#iu', '', $text);
 
         // Once more: what was around a tag can be a tag now.
         $text = self::removeLinkTags($text);

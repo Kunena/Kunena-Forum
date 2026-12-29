@@ -131,7 +131,7 @@ class TopicNewUserLinksTest extends UnitTestCase
         $source = Files::read('src/site/src/Controllers/UserController.php');
 
         $this->assertStringContainsString("\$signature = preg_replace('/\\[(url|img|email)\\b[^\\]]*\\].*?\\[\\/\\1\\s*\\]/isu', '', \$signature);", $source);
-        $this->assertStringContainsString("\$signature = preg_replace('#(?:https?|ftp)://\\S+#iu', '', \$signature);", $source);
+        $this->assertStringContainsString("\$signature = preg_replace('#(?:https?|ftp)://(?:(?!\\[/?[a-z]+(?:\\](?!=)|[=\\s]))\\S)*+#iu', '', \$signature);", $source);
     }
 
     public static function ordinaryTexts(): array
@@ -143,6 +143,12 @@ class TopicNewUserLinksTest extends UnitTestCase
             'the text behind a link'  => ['See www.example.org/a?b=c#d for more', 'See  for more', true],
             'a link behind dots'      => ['Look here...spam.com/x now', 'Look here... now', true],
             'dots without a space'    => ['Thanks...that solved it', 'Thanks...that solved it', false],
+            'the tag behind a link'   => ['[confidential]see https://a.example/x[/confidential] For all', '[confidential]see [/confidential] For all', true],
+            'tags of a link'          => ['[b]https://a.example/x[/b][i]kept[/i] rest', '[b][/b][i]kept[/i] rest', true],
+            'a tag after a link'      => ['https://a.example/x[confidential]a secret[/confidential]', '[confidential]a secret[/confidential]', true],
+            'brackets in a link'      => ['See https://a.example/?filter[name]=x&b[]=1 now', 'See  now', true],
+            'a tag in a link'         => ['https://[b]a.example/x[/b] now', '[b][/b] now', true],
+            'a tag and no scheme'     => ['[quote]see www.example.org/x[/quote] My answer', '[quote]see [/quote] My answer', true],
             'a long name of a domain' => ['See spam.photography now', 'See  now', true],
         ];
     }

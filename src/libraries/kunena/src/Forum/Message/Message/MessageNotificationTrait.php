@@ -925,6 +925,15 @@ trait MessageNotificationTrait
         // himself are left out as for his other posts (the ignore list of nobody was read). The notifications do not name him.
         $author = $this->_anonymousAuthor ?: (int) $this->userid;
 
+        // Nor those who blocked him in the inbox: it looks for the block of the author of the post, who is nobody in an anonymous one, and the
+        // blocked member still reached them that way.
+        $private = KunenaPrivate::getInstance();
+        $userids = array_filter($userids, static fn (int $userid): bool => !$private->isBlocked($userid, $author));
+
+        if (!$userids) {
+            return 0;
+        }
+
         $emailToList = [];
 
         // The users who get the e-mail of the new message (subscribers, moderators) do not need a second one.

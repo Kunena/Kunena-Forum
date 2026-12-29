@@ -13,12 +13,14 @@
 namespace Kunena\Tests\Integration\Component\Site\Controllers\Topic;
 
 use Joomla\Registry\Registry;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Integration\KunenaPrivate;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Plugin\Kunena\Inbox\Helper\InboxHelper;
 use Kunena\Forum\Plugin\Kunena\Inbox\Helper\KunenaPrivateInbox;
 use Kunena\Forum\Site\Controllers\TopicController;
 use Kunena\Tests\Integration\Component\ControllerTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * A report which only the inbox takes (the e-mail of the reports is off by default): the moderator reads what the member wrote. The inbox said only that a
@@ -101,5 +103,30 @@ class ReportInboxTextTest extends ControllerTestCase
         $this->report('Spam', 'One');
 
         $this->assertSame(['mention', 'report'], array_column($this->fetchAll('SELECT type FROM #__kunena_inbox ORDER BY id'), 'type'));
+    }
+    /**
+     * The block of the inbox "gives no notifications of mentions", for an anonymous post of the blocked member too.
+     */
+    #[DataProvider('posts')]
+    public function testABlockedMemberDoesNotMention(bool $anonymous): void
+    {
+        $this->setting(['mentionEmail' => 0]);
+        $this->runTask('bookmark', 21, ['mesid' => 99], 'get', 'site');
+        $message          = KunenaMessageHelper::get(1);
+        $message->message = 'Hello [mention userid=20]user20[/mention] and [mention userid=22]user22[/mention]';
+        InboxHelper::block(20, 21);
+
+        if ($anonymous) {
+            $message->makeAnonymous();
+        }
+
+        $message->sendMentionNotifications('', false);
+
+        $this->assertSame([22], array_map(intval(...), array_column($this->fetchAll('SELECT user_id FROM #__kunena_inbox'), 'user_id')));
+    }
+
+    public static function posts(): array
+    {
+        return ['with his name' => [false], 'anonymous' => [true]];
     }
 }

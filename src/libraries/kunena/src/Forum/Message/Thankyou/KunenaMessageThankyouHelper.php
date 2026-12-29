@@ -338,9 +338,7 @@ abstract class KunenaMessageThankyouHelper
                 $userids[(int) $result->userid] = (int) $result->userid;
             }
 
-            if ($userids !== []) {
-                KunenaUserHelper::loadUsers($userids);
-            }
+            KunenaUserHelper::loadUsers($userids);
         }
 
         unset($results);

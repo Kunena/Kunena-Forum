@@ -40,7 +40,7 @@ class Com_KunenaInstallerScript extends InstallerScript
      *
      * @since  Kunena 8.0
      */
-    private const DEVELOPMENT_VERSION = '7.99.0';
+    private const string DEVELOPMENT_VERSION = '7.99.0';
 
     /**
      * The extension name. This should be set in the installer script.

@@ -234,9 +234,7 @@ abstract class KunenaTopicUserHelper
             if (isset($results[$id])) {
                 $instance = new KunenaTopicUser();
 
-                if ($results !== []) {
-                    $instance->bind($results[$id]);
-                }
+                $instance->bind($results[$id]);
 
                 $instance->exists(true);
                 self::$_instances [$user->userid][$id] = self::$_topics [$id][$user->userid] = $instance;

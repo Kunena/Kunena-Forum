@@ -13,6 +13,7 @@
 namespace Kunena\Tests\Unit\Libraries\Kunena\BBCode;
 
 use DOMDocument;
+use DOMElement;
 use Kunena\Forum\Libraries\BBCode\KunenaBBCodeLibrary;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
@@ -62,7 +63,7 @@ class KunenaBBCodeEmailPlainTest extends UnitTestCase
         @$dom->loadHTML('<html><body>' . $html . '</body></html>');
         $link = $dom->getElementsByTagName('a')->item(0);
 
-        $this->assertNotNull($link, $html);
+        $this->assertInstanceOf(DOMElement::class, $link, $html);
         $this->assertFalse($link->hasAttribute('onmouseover'), $html);
     }
 }

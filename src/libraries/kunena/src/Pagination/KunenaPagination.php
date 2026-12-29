@@ -17,7 +17,6 @@ namespace Kunena\Forum\Libraries\Pagination;
 \defined('_JEXEC') or die();
 
 use Exception;
-use Joomla\CMS\Factory;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Pagination\PaginationObject;
@@ -324,7 +323,6 @@ class KunenaPagination
      */
     public function getLimitBox($all = false): string
     {
-        $app    = Factory::getApplication();
         $limits = [];
 
         // Make the option list.
@@ -342,18 +340,6 @@ class KunenaPagination
         $selected = $this->viewall ? 0 : $this->limit;
 
         // Build the select list.
-        if ($app->isClient('administrator')) {
-            return HTMLHelper::_(
-                'select.genericlist',
-                $limits,
-                $this->prefix . 'limit',
-                'class="inputbox input-mini form-control" size="1" data-kunena-submit',
-                'value',
-                'text',
-                $selected
-            );
-        }
-
         return HTMLHelper::_(
             'select.genericlist',
             $limits,
@@ -613,10 +599,10 @@ class KunenaPagination
     protected function setChrome(): void
     {
         $template                 = KunenaFactory::getTemplate();
-        $this->itemActiveChrome   = [$template, 'getPaginationItemActive'];
-        $this->itemInactiveChrome = [$template, 'getPaginationItemInactive'];
-        $this->listChrome         = [$template, 'getPaginationListRender'];
-        $this->footerChrome       = [$template, 'getPaginationListFooter'];
+        $this->itemActiveChrome   = $template->getPaginationItemActive(...);
+        $this->itemInactiveChrome = $template->getPaginationItemInactive(...);
+        $this->listChrome         = $template->getPaginationListRender(...);
+        $this->footerChrome       = $template->getPaginationListFooter(...);
     }
 
     /**

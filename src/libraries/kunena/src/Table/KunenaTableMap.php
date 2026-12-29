@@ -157,7 +157,7 @@ class KunenaTableMap
     public function add(int $id): self
     {
         if (!\in_array($id, $this->{$this->_tbl_mapped})) {
-            array_push($this->{$this->_tbl_mapped}, $id);
+            $this->{$this->_tbl_mapped}[] = $id;
         }
 
         return $this;

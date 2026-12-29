@@ -1345,11 +1345,11 @@ class KunenaTopic extends KunenaDatabaseObject
         $me = KunenaUserHelper::getMyself();
 
         if (($this->moved_id || !$me->isModerator($this->getCategory())) && !($me->exists() && $this->hasUnapprovedOf((int) $me->userid))) {
-            if ($mesid == 'first' || $mesid == $this->first_post_id) {
+            if ($mesid == $this->first_post_id) {
                 return $direction == 'asc' ? 0 : $this->posts - 1;
             }
 
-            if ($mesid == 'last' || $mesid == $this->last_post_id) {
+            if ($mesid == $this->last_post_id) {
                 return $direction == 'asc' ? $this->posts - 1 : 0;
             }
 
@@ -2314,7 +2314,7 @@ class KunenaTopic extends KunenaDatabaseObject
             if ($ids instanceof Date) {
                 $moved->where($this->_db->quoteName('time') . ' >= ' . (int) $ids->toUnix());
             } elseif ($ids) {
-                $moved->where($this->_db->quoteName('id') . ' IN (' . implode(',', array_map(intval(...), \is_array($ids) ? $ids : explode(',', (string) $ids))) . ')');
+                $moved->where($this->_db->quoteName('id') . ' IN (' . implode(',', array_map(intval(...), \is_array($ids) ? $ids : explode(',', $ids))) . ')');
             }
 
             KunenaMessageHelper::indexAgain((array) $this->_db->setQuery($moved)->loadColumn());

@@ -1669,6 +1669,15 @@ class UserController extends KunenaController
             }
         }
 
+        // The page of the option of the login plugin: a forum for members only sent the user back to a page he may no longer see.
+        $page = $login->getLogoutReturnURL();
+
+        if ($page !== '') {
+            $this->setRedirect($page);
+
+            return;
+        }
+
         $this->setRedirectBack();
     }
 

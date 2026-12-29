@@ -18,6 +18,7 @@ namespace Kunena\Forum\Plugin\Kunena\Joomla\Helper;
 use Exception;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Multilanguage;
 use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\CMS\Router\Route;
 use Kunena\Forum\Libraries\Login\KunenaLoginAbstract;
@@ -91,6 +92,26 @@ class KunenaLoginJoomla extends KunenaLoginAbstract
     public function getLogoutURL(): string
     {
         return Route::_('index.php?option=com_users&view=login');
+    }
+
+    /**
+     * The page after a logout: the menu item of the option "Page after logout", as the login module of Joomla has it. Empty without a
+     * menu item (none is chosen, or it is gone): the user stays on the page.
+     *
+     * @since   Kunena 8.0
+     */
+    public function getLogoutReturnURL(): string
+    {
+        $id   = (int) $this->params?->get('logout', 0);
+        $item = $id > 0 ? Factory::getApplication()->getMenu()?->getItem($id) : null;
+
+        if (!$item) {
+            return '';
+        }
+
+        $language = $item->language !== '*' && Multilanguage::isEnabled() ? '&lang=' . $item->language : '';
+
+        return (string) Route::_('index.php?Itemid=' . (int) $item->id . $language, false);
     }
 
     /**

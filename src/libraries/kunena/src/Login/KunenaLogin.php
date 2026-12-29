@@ -131,6 +131,22 @@ class KunenaLogin
     }
 
     /**
+     * The page which the login plugin has for the user after a logout: empty when it has none.
+     *
+     * @since   Kunena 8.0
+     */
+    public function getLogoutReturnURL(): string
+    {
+        foreach ($this->instances as $login) {
+            if (method_exists($login, 'getLogoutReturnURL')) {
+                return (string) $login->getLogoutReturnURL();
+            }
+        }
+
+        return '';
+    }
+
+    /**
      * The address of the registration: null when the registration of the users is off, false when no login plugin gives one.
      *
      * @return  string|false|null

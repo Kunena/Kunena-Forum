@@ -15,6 +15,7 @@ use Rector\CodeQuality\Rector\If_\ArrayExplicitBoolCompareRector;
 use Rector\CodeQuality\Rector\If_\ExplicitNullableObjectInstanceRector;
 use Rector\CodeQuality\Rector\Ternary\UnnecessaryTernaryExpressionRector;
 use Rector\CodingStyle\Rector\Assign\SplitDoubleAssignRector;
+use Rector\CodingStyle\Rector\FuncCall\StrictArraySearchRector;
 use Rector\CodingStyle\Rector\FuncCall\StrictInArrayRector;
 use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\Assign\RemoveUnusedVariableAssignRector;
@@ -61,6 +62,8 @@ return RectorConfig::configure()
         ],
         // A comment there refers to the variables of the cache.
         RemoveUnusedVariableAssignRector::class => [__DIR__ . '/src/site/src/View/Common/HtmlView.php'],
+        // The ids of the database can be strings, the searched one is a number.
+        StrictArraySearchRector::class => [__DIR__ . '/src/libraries/kunena/src/Table/KunenaTableMap.php'],
         // The tests name classes in strings on purpose.
         StringClassNameToClassConstantRector::class => [__DIR__ . '/tests'],
     ])
@@ -90,6 +93,7 @@ return RectorConfig::configure()
         SimplifyArraySearchRector::class,
         SimplifyEmptyCheckOnEmptyArrayRector::class,
         SplitDoubleAssignRector::class,
+        StrictArraySearchRector::class,
         StrictInArrayRector::class,
         ThrowWithPreviousExceptionRector::class,
         UnnecessaryTernaryExpressionRector::class,

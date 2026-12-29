@@ -64,7 +64,7 @@ function kunena_640_2025_02_11_clean_configuration($parent)
 
     foreach ($config as $param => $val) {
         if ($param != 'id') {
-            $keyFound = array_search($param, $listOldConfigParams);
+            $keyFound = array_search($param, $listOldConfigParams, true);
             if ($keyFound !== false) {
                 $configParam            = $listNewConfigParams[$keyFound];
                 $config->{$configParam} = $val;

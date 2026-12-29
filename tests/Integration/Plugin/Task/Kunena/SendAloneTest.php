@@ -18,7 +18,9 @@ use Joomla\Component\Scheduler\Administrator\Event\ExecuteTaskEvent;
 use Joomla\Component\Scheduler\Administrator\Task\Status;
 use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Plugin\Task\Kunena\Extension\Kunena;
+use Kunena\Tests\Integration\Component\FailingQueryDriver;
 use Kunena\Tests\Integration\DBTestHelper;
 use Kunena\Tests\Integration\LibraryTestCase;
 use mysqli;
@@ -104,5 +106,21 @@ class SendAloneTest extends LibraryTestCase
         $this->assertSame(Status::OK, $this->runTask('add.mailsqueue'));
         $this->assertSame(1, $this->sent());
         $this->assertSame('1', (string) $this->fetchAll("SELECT IS_FREE_LOCK('$name') AS free")[0]['free']);
+    }
+    /**
+     * The post of the entry is there, but could not be read in this run: the entry waits for the next run.
+     */
+    public function testAnEntryWhosePostCouldNotBeReadWaits(): void
+    {
+        $this->queue(1);
+        $this->insertRow('#__kunena_messages', ['id' => 999, 'thread' => 1, 'catid' => 2, 'time' => 1000, 'hold' => 0]);
+        $this->insertRow('#__kunena_messages_text', ['mesid' => 999, 'message' => 'Text']);
+        $this->replace(KunenaMessageHelper::class, '_instances', []);
+        $driver          = FailingQueryDriver::install($this->getDBDriver());
+        $driver->pattern = '/SELECT .*#__kunena_messages`/s';
+        $this->runTask('add.mailsqueue');
+
+        $this->assertGreaterThan(0, $driver->seen);
+        $this->assertSame(0, $this->sent());
     }
 }

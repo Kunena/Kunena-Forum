@@ -462,6 +462,20 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
                 $message = KunenaMessageHelper::get($mail->messageId);
 
                 if (!$message->exists()) {
+                    // Is it gone, or could it not be read now? The e-mail of a post which is there was marked as sent, and nobody got it. (An
+                    // error of this query ends the run: the entry waits for the next one.)
+                    $query = $db->createQuery()
+                        ->select('COUNT(*)')
+                        ->from($db->quoteName('#__kunena_messages', 'm'))
+                        ->innerJoin($db->quoteName('#__kunena_messages_text', 't') . ' ON ' . $db->quoteName('t.mesid') . ' = ' . $db->quoteName('m.id'))
+                        ->where($db->quoteName('m.id') . ' = ' . (int) $mail->messageId);
+
+                    if ((int) $db->setQuery($query)->loadResult() > 0) {
+                        $failedIds[] = (int) $mail->id;
+
+                        continue;
+                    }
+
                     // Message no longer exists: mark as processed so it doesn't loop forever
                     $processedIds[] = $mail->id;
                     continue;

@@ -351,11 +351,12 @@ class SearchModel extends KunenaModel
             // escape character of LIKE too: Joomla\CMS was searched as JoomlaCMS, and not found.
             $escapedSearchword = $db->escape(str_replace('\\', '\\\\', $searchword), true);
 
-            if (!$this->getState('query.titleonly')) {
-                $querystrings[] = "({$text} {$not} LIKE '%{$escapedSearchword}%' {$operator} m.subject {$not} LIKE '%{$escapedSearchword}%')";
-            } else {
-                $querystrings[] = "(m.subject {$not} LIKE '%{$escapedSearchword}%')";
-            }
+            // The title which the lists show is the one of the topic: a moderator who renames a topic leaves the subjects of its posts as they are, and
+            // the topic was not found by its new title.
+            $title = "m.subject {$not} LIKE '%{$escapedSearchword}%' {$operator} m.id {$not} IN "
+                . "(SELECT tt.first_post_id FROM #__kunena_topics AS tt WHERE tt.moved_id = 0 AND tt.subject LIKE '%{$escapedSearchword}%')";
+
+            $querystrings[] = $this->getState('query.titleonly') ? "({$title})" : "({$text} {$not} LIKE '%{$escapedSearchword}%' {$operator} {$title})";
         }
 
         // A guest gets no reply of a category which hides the replies from guests (the topic, the feeds and the quotes hide them): its

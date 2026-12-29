@@ -24,6 +24,7 @@ use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\Database\DatabaseDriver;
 use Joomla\Database\Exception\ExecutionFailureException;
+use Joomla\Database\ParameterType;
 use Kunena\Forum\Libraries\Access\KunenaAccess;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Error\KunenaError;
@@ -32,6 +33,7 @@ use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Html\KunenaParser;
+use Kunena\Forum\Libraries\Language\KunenaMultilanguage;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use RuntimeException;
 
@@ -471,6 +473,11 @@ class KunenaStatistics
 
             if ($own) {
                 $query->where($own);
+            }
+
+            // The polls of the language of the page and of all languages, as the top topics.
+            if (KunenaMultilanguage::isEnabled()) {
+                $query->whereIn($this->_db->quoteName('topic.language'), [KunenaMultilanguage::ALL, KunenaMultilanguage::getCurrent()], ParameterType::STRING);
             }
 
             $query->setLimit($limit);

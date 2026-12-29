@@ -77,6 +77,7 @@ abstract class LibraryTestCase extends IntegrationTestCase implements DBTestInte
         $language = $this->createStub(Language::class);
         $language->method('_')->willReturnArgument(0);
         $language->method('getTag')->willReturn('en-GB');
+        $application->method('getLanguage')->willReturn($language);
 
         $this->joomla         = [Factory::$container, Factory::$application, Factory::$language];
         Factory::$container   = $container;

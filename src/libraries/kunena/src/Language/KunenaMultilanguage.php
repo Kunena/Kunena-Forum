@@ -37,6 +37,13 @@ abstract class KunenaMultilanguage
     public const string ALL = '*';
 
     /**
+     * The answer of isEnabled(), asked once for a page.
+     *
+     * @since   Kunena 8.0
+     */
+    private static ?bool $enabled = null;
+
+    /**
      * The language code of the page.
      *
      * @since   Kunena 8.0
@@ -88,9 +95,7 @@ abstract class KunenaMultilanguage
      */
     public static function isEnabled(): bool
     {
-        static $enabled = null;
-
-        return $enabled ??= Factory::getApplication()->isClient('site') && Multilanguage::isEnabled();
+        return self::$enabled ??= Factory::getApplication()->isClient('site') && Multilanguage::isEnabled();
     }
 
     /**

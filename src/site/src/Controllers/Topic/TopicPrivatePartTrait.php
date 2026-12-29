@@ -153,7 +153,7 @@ trait TopicPrivatePartTrait
             KunenaDraftHelper::delete($draftId, $this->me->userid);
         }
 
-        $this->setRedirect($message->isAuthorised('read', null, false) ? $message->getUrl(null, false) : $message->getCategory()->getUrl(null, false));
+        $this->setRedirect($message->isAuthorised('read', null) ? $message->getUrl(null, false) : $message->getCategory()->getUrl(null, false));
     }
 
     /**

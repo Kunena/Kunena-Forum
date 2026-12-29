@@ -2518,7 +2518,7 @@ class KunenaTopic extends KunenaDatabaseObject
             $target->getCategory()->update($target, 0, $published ? $this->posts : 0);
         } else {
             // Both topics have changed and we have no idea how much: force full recount
-            $answer = $newTarget || KunenaTopicAnswer::getAnswer($target) ? 0 : (int) $this->answer_id;
+            $answer = $newTarget || KunenaTopicAnswer::getAnswer($target) instanceof KunenaMessage ? 0 : (int) $this->answer_id;
             $this->recount();
             $target->recount();
 

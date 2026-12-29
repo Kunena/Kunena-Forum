@@ -45,7 +45,7 @@ class BanAdministratorBlockTest extends ControllerTestCase
         $this->blockSaved = [];
         $this->runTask('ban', 10, ['userid' => 20, 'expiration' => '9999-12-31 23:59:59'] + $request, 'post', 'site');
 
-        foreach ($this->blockSaved as $id => $block) {
+        foreach ($this->blockSaved as $block) {
             $this->joomla($block);
         }
     }

@@ -86,7 +86,7 @@ class CategoryChangesTest extends ControllerTestCase
         $this->insertRow('#__kunena_messages', ['id' => 2, 'parent' => 1, 'thread' => 1, 'catid' => 2, 'userid' => 21, 'name' => 'y', 'subject' => 'Topic', 'time' => 1100, 'hold' => 1]);
         $this->insertRow('#__kunena_messages_text', ['mesid' => 2, 'message' => 'Waiting']);
         $this->set("params = '{\"ownTopicsOnly\":\"1\"}' WHERE id = 3");
-        $this->assertTrue($this->as(10, fn () => (bool) KunenaTopicHelper::get(1)->move(KunenaCategoryHelper::get(3))));
+        $this->assertTrue($this->as(10, fn (): bool => (bool) KunenaTopicHelper::get(1)->move(KunenaCategoryHelper::get(3))));
 
         $this->assertFalse($this->strangerReads());
         $this->assertSame(0, $this->as(21, fn () => KunenaTopicHelper::getLatestTopics(false, 0, 20)[0]));
@@ -94,7 +94,7 @@ class CategoryChangesTest extends ControllerTestCase
 
     private function sees(int $user, int $category): array
     {
-        return $this->as($user, function () use ($category) {
+        return $this->as($user, function () use ($category): array {
             $c = KunenaCategoryHelper::get($category);
 
             return ['listed' => KunenaTopicHelper::getLatestTopics($category, 0, 20)[0], 'mayPost' => $c->isAuthorised('topic.create'), 'button' => $c->getNewTopicCategory()->exists()];
@@ -116,7 +116,7 @@ class CategoryChangesTest extends ControllerTestCase
         // Category 4 shows category 2; 2 is merged into 3.
         $this->set("access = 1, channels = '2' WHERE id = 4");
         $this->assertSame(1, $this->sees(20, 4)['listed']);
-        $this->as(10, fn () => KunenaCategoryMerge::mergeOnSite(2, 3, 'delete'));
+        $this->as(10, fn (): array => KunenaCategoryMerge::mergeOnSite(2, 3, 'delete'));
 
         $this->assertSame(1, $this->sees(20, 4)['listed']);
     }
@@ -144,7 +144,7 @@ class CategoryChangesTest extends ControllerTestCase
         };
 
         $this->assertTrue($reads(1));
-        $this->assertTrue($this->as(10, fn () => (bool) KunenaTopicHelper::get(1)->move(KunenaCategoryHelper::get($category), $ids, $shadow)));
+        $this->assertTrue($this->as(10, fn (): bool => (bool) KunenaTopicHelper::get(1)->move(KunenaCategoryHelper::get($category), $ids, $shadow)));
         $this->assertTrue($reads((int) $this->fetchAll('SELECT thread FROM #__kunena_messages WHERE id = 1')[0]['thread']));
     }
 
@@ -157,7 +157,7 @@ class CategoryChangesTest extends ControllerTestCase
         $this->insertRow('#__kunena_messages', ['id' => 2, 'thread' => 2, 'catid' => 2, 'userid' => 21, 'name' => 'y', 'subject' => 'Topic', 'time' => 900, 'hold' => 1]);
         $this->insertRow('#__kunena_messages_text', ['mesid' => 2, 'message' => 'Waiting']);
         $this->set("params = '{\"ownTopicsOnly\":\"1\"}' WHERE id = 2");
-        $this->assertTrue($this->as(10, fn () => (bool) KunenaTopicHelper::get(2)->move(KunenaTopicHelper::get(1))));
+        $this->assertTrue($this->as(10, fn (): bool => (bool) KunenaTopicHelper::get(2)->move(KunenaTopicHelper::get(1))));
         // The next request.
         $this->replace(KunenaTopicHelper::class, '_unapprovedOf', []);
         $this->assertFalse($this->strangerReads());

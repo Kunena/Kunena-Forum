@@ -17,6 +17,7 @@ use Joomla\CMS\Extension\PluginInterface;
 use Joomla\CMS\Factory;
 use Joomla\CMS\User\User;
 use Joomla\CMS\User\UserFactoryInterface;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Joomla\Event\Dispatcher;
@@ -67,7 +68,7 @@ class KunenaUserExportWriteTest extends LibraryTestCase
         mkdir($folder);
 
         // The tool asks for the database for the data of the user, then for the attachments, with the ZIP open: the folder goes away there.
-        $container->set('DatabaseDriver', static function () use ($driver, $folder, &$asked) {
+        $container->set('DatabaseDriver', static function () use ($driver, $folder, &$asked): DatabaseDriver {
             if (++$asked === 2) {
                 rmdir($folder);
             }

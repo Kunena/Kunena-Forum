@@ -459,7 +459,7 @@ class TopicController extends KunenaController
         $sent                = $duplicate ? KunenaMessageHelper::get((int) $lastTopic->last_post_id) : null;
 
         // The request before it was stopped after the post was saved, and its private part is not there: it is added, after the checks of its text.
-        $unfinished = $sent && $this->lacksPrivatePart($sent, $fields['private']) ? $sent : null;
+        $unfinished = $sent instanceof KunenaMessage && $this->lacksPrivatePart($sent, $fields['private']) ? $sent : null;
 
         if ($duplicate && !$unfinished) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_POST_DUPLICATE_IGNORED'), 'error');
@@ -611,7 +611,7 @@ class TopicController extends KunenaController
             $message->hold = 1;
         }
 
-        if ($unfinished) {
+        if ($unfinished instanceof KunenaMessage) {
             $this->finishPrivatePart($unfinished, $private);
 
             return;

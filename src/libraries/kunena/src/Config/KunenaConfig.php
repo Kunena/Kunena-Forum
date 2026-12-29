@@ -485,11 +485,21 @@ class KunenaConfig
         /** @var CallbackController $cache */
         $cache ??= self::getConfigCacheController();
 
-        return $cache->get(
+        $config = $cache->get(
             fn (): array => self::buildConfig($path),
             [],
             $id
         );
+
+        // A file which was cut off (the disk was full when it was written) gives nothing: it practically never expires, so every page of the forum
+        // failed until somebody removed the cache.
+        if (!\is_array($config)) {
+            $cache->remove($id);
+
+            return self::buildConfig($path);
+        }
+
+        return $config;
     }
 
     /**

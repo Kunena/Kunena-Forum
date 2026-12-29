@@ -152,9 +152,9 @@ class KunenaPagination
     public function __construct(int $total, $limitstart, int $limit, $prefix = '')
     {
         // Value/type checking.
-        $this->total      = (int) $total;
+        $this->total      = $total;
         $this->limitstart = (int) max($limitstart, 0);
-        $this->limit      = (int) max($limit, 0);
+        $this->limit      = max($limit, 0);
         $this->prefix     = $prefix;
 
         if ($this->limit > $this->total) {

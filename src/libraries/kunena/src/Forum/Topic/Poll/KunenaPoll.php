@@ -151,7 +151,7 @@ class KunenaPoll
             $data = array_intersect_key($data, array_flip($allow));
         }
 
-        foreach ((array) $data as $property => $value) {
+        foreach ($data as $property => $value) {
             $this->{$property} = $value;
         }
     }

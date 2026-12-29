@@ -844,7 +844,7 @@ class TopicController extends KunenaController
     {
         $times  = [(int) $this->app->getUserState('com_kunena.lastposttime', 0)];
         $userid = (int) $this->me->userid;
-        $ip     = (string) KunenaUserHelper::getUserIp();
+        $ip     = KunenaUserHelper::getUserIp();
 
         if ($userid > 0 || $ip !== '') {
             $query = $this->db->createQuery()

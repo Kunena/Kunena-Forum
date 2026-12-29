@@ -157,7 +157,7 @@ class KunenaProfile
             $limit = KunenaFactory::getConfig()->popUserCount;
         }
 
-        return (array) $this->getTopHitsArray($limit);
+        return $this->getTopHitsArray($limit);
     }
 
     /**

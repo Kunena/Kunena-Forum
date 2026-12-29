@@ -71,7 +71,7 @@ class RankModel extends AdminModel
 
         $rankPath = $template->getRankPath();
         $files1   = (array) Folder::Files(JPATH_SITE . '/' . $rankPath, false, false, false, ['index.php', 'index.html']);
-        $files1   = (array) array_flip($files1);
+        $files1   = array_flip($files1);
 
         foreach ($files1 as $key => &$path) {
             $path = $rankPath . $key;
@@ -80,7 +80,7 @@ class RankModel extends AdminModel
 
         $rankPath = 'media/kunena/ranks/';
         $files2   = (array) Folder::Files(JPATH_SITE . '/' . $rankPath, false, false, false, ['index.php', 'index.html']);
-        $files2   = (array) array_flip($files2);
+        $files2   = array_flip($files2);
 
         foreach ($files2 as $key => &$path) {
             $path = $rankPath . $key;

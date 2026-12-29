@@ -141,7 +141,7 @@ abstract class KunenaMessageQuotes
                 (int) $message->id,
                 (int) $message->userid,
                 // As text: the quote is BBCode, not HTML (the editor had "Tom &amp; Jerry").
-                (string) $message->getAuthor()->getName('', false),
+                $message->getAuthor()->getName('', false),
                 (string) $message->message,
                 $guest
             ),

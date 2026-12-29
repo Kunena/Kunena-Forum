@@ -569,7 +569,7 @@ trait TopicAttachmentsTrait
 
                     // A picture whose pixels do not fit in the memory of PHP is not decoded (it ended the request in a fatal
                     // error, a picture of a few KB can have very many pixels): the file is removed.
-                    if (!KunenaImage::canDecode((int) $imageInfo->width, (int) $imageInfo->height, (string) $uploadFile)) {
+                    if (!KunenaImage::canDecode((int) $imageInfo->width, (int) $imageInfo->height, $uploadFile)) {
                         @unlink($uploadFile);
 
                         throw new RuntimeException(Text::_('COM_KUNENA_UPLOAD_ERROR_IMAGE_TOO_MANY_PIXELS'), 400);
@@ -581,7 +581,7 @@ trait TopicAttachmentsTrait
                     $maxHeight = (int) $this->config->imageHeight > 0 ? (int) $this->config->imageHeight : (int) $imageInfo->height;
 
                     // An animated picture stays as it is (its size in bytes was checked): made smaller it was a still one.
-                    if (($imageInfo->width > $maxWidth || $imageInfo->height > $maxHeight) && !KunenaImage::isAnimated((string) $uploadFile)) {
+                    if (($imageInfo->width > $maxWidth || $imageInfo->height > $maxHeight) && !KunenaImage::isAnimated($uploadFile)) {
                         // Calculate quality for both JPG and PNG.
                         $quality = $this->config->imageQuality;
 

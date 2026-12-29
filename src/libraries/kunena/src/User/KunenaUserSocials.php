@@ -539,8 +539,6 @@ JSON;
      * @param   string|null  $json      The socials of the user as the Kunena user already has them (loaded in its own
      *                                  query): no query is needed then. Null reads them from the database.
      *
-     * @return  KunenaUserSocials|mixed
-     *
      * @throws  Exception
      * @since   Kunena 6.4
      */

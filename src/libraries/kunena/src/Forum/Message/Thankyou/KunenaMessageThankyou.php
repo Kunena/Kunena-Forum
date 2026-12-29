@@ -58,7 +58,7 @@ class KunenaMessageThankyou
      */
     public function __construct(int $id)
     {
-        $this->id = (int) $id;
+        $this->id = $id;
     }
 
     /**
@@ -148,7 +148,7 @@ class KunenaMessageThankyou
      */
     public function exists(int $userid): bool
     {
-        return isset($this->users[(int) $userid]);
+        return isset($this->users[$userid]);
     }
 
     /**

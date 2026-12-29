@@ -1280,7 +1280,7 @@ class KunenaMessage extends KunenaDatabaseObject
                 (int) $useridfromparent,
                 // The author of the message, as Multi-quote names him: the name of the user (userid) was empty for the message of
                 // a visitor, and the quote was "anonymous wrote:". As text, not HTML.
-                (string) $this->getAuthor()->getName('', false),
+                $this->getAuthor()->getName('', false),
                 (string) $this->message,
                 !KunenaUserHelper::getMyself()->exists()
             );
@@ -1412,7 +1412,7 @@ class KunenaMessage extends KunenaDatabaseObject
         try {
             // One new message of the poster at a time, else messages which are sent together all pass the checks. The one who posts, not
             // the user of the message: an anonymous message has none.
-            $poster = (int) $user->userid ?: (string) KunenaUserHelper::getUserIp();
+            $poster = (int) $user->userid ?: KunenaUserHelper::getUserIp();
             $saved  = $isNew ? KunenaMessageLock::run($this->_db, (string) $poster, fn () => parent::save()) : parent::save();
         } catch (Exception $e) {
             if ($newTopic) {

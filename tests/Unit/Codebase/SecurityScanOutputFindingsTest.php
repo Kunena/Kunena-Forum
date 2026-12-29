@@ -45,7 +45,7 @@ class SecurityScanOutputFindingsTest extends UnitTestCase
 
         $template = Files::read('src/libraries/kunena/src/Template/KunenaTemplate.php');
         $this->assertStringContainsString("htmlspecialchars(Uri::root() . 'media/kunena/topic_icons/' . \$categoryIconset . '/' . \$icon->src, ENT_QUOTES, 'UTF-8')", $template);
-        $this->assertStringContainsString("htmlspecialchars((string) \$iconurl, ENT_QUOTES, 'UTF-8') . '\" alt=\"Topic-icon\" />'", $template);
+        $this->assertStringContainsString("htmlspecialchars(\$iconurl, ENT_QUOTES, 'UTF-8') . '\" alt=\"Topic-icon\" />'", $template);
     }
 
     /** F7: the credits of the template in the footer of every page are text and an http address. */

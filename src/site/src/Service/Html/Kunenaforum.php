@@ -51,7 +51,7 @@ class Kunenaforum
         // menu item "New topic" offered the sections. The flags are read as their text.
         $flag = static fn (string $name): bool => isset($params[$name]) && filter_var((string) $params[$name], FILTER_VALIDATE_BOOLEAN);
 
-        $preselect     = isset($params['preselect']) ? (bool) ($params['preselect'] && $params['preselect'] != 'false') : true;
+        $preselect     = isset($params['preselect']) ? $params['preselect'] && $params['preselect'] != 'false' : true;
         $unpublished   = $flag('unpublished');
         $sections      = $flag('sections');
         $ordering      = isset($params['ordering']) ? (string) $params['ordering'] : 'ordering';

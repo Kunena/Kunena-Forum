@@ -227,7 +227,7 @@ trait ToolsUsersTrait
                 // An account which is gone keeps the name of its posts.
                 if ((string) $user->username !== '') {
                     // Cut to the size of the columns, as the save of a post does (TableKunenaMessages): one long name stopped the tool.
-                    $names[$id] = mb_strcut((string) KunenaUserName::get($user), 0, 255, 'UTF-8');
+                    $names[$id] = mb_strcut(KunenaUserName::get($user), 0, 255, 'UTF-8');
                 }
             }
 

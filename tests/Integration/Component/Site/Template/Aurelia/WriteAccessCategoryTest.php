@@ -46,10 +46,10 @@ class WriteAccessCategoryTest extends LibraryTestCase
     {
         // The topic with the number of the category is in another category, where the visitor may do nothing.
         $this->insertRow('#__kunena_topics', ['id' => 7, 'category_id' => 8, 'subject' => 'Elsewhere']);
-        $this->replace(KunenaCategoryHelper::class, '_instances', [8 => $this->category(8, [])]);
+        $this->replace(KunenaCategoryHelper::class, '_instances', [8 => $this->category([])]);
 
         $this->siteWithTemplate();
-        $output = $this->render($this->category(7, ['topic.create', 'topic.reply', 'topic.post.attachment.createimage']));
+        $output = $this->render($this->category(['topic.create', 'topic.reply', 'topic.post.attachment.createimage']));
 
         $this->assertSame(
             [
@@ -101,7 +101,7 @@ class WriteAccessCategoryTest extends LibraryTestCase
         $posts        = $this->createStub(KunenaTopicUser::class);
         $posts->posts = 1;
         $topic        = $this->createStub(KunenaTopic::class);
-        $topic->method('getCategory')->willReturn($this->category(7, []));
+        $topic->method('getCategory')->willReturn($this->category([]));
         $topic->method('isAuthorised')->willReturnCallback(static fn ($action): bool => $action === 'post.edit' && !$locked);
         $topic->method('getUserTopic')->willReturn($posts);
         $topic->method('getReplies')->willReturn($replies);
@@ -119,7 +119,7 @@ class WriteAccessCategoryTest extends LibraryTestCase
         $this->assertStringContainsString("subLayout('Widget/Writeaccess')->set('category', \$this->category)", Files::read(self::LAYOUTS . 'category/item/default.php'));
     }
 
-    private function category(int $id, array $allowed): KunenaCategory
+    private function category(array $allowed): KunenaCategory
     {
         $category = $this->createStub(KunenaCategory::class);
         $category->method('isAuthorised')->willReturnCallback(static fn ($action): bool => \in_array($action, $allowed, true));

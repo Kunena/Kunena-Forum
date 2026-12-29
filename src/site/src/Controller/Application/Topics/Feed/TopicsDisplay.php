@@ -336,7 +336,7 @@ class TopicsDisplay extends KunenaControllerDisplay
             // The text of [private] is shown to nobody: without HTML the feed gives the stored text.
             $description = KunenaParser::removeBlocks((string) $description, ['confidential', 'hide', 'private']);
             // Also with a title or a language, and in capitals: [spoiler=The end]...[/spoiler] was given away.
-            $description = KunenaParser::removeBlocks((string) $description, ['spoiler', 'code']);
+            $description = KunenaParser::removeBlocks($description, ['spoiler', 'code']);
 
             if ((bool) $this->config->rssAllowHtml) {
                 $description = KunenaParser::parseBBCode($description, null, (int) $this->config->rssWordCount);
@@ -348,7 +348,7 @@ class TopicsDisplay extends KunenaControllerDisplay
             } else {
                 // The stored text: without the images and the files which the parser hides from a guest.
                 if (!KunenaUserHelper::getMyself()->exists()) {
-                    $description = KunenaGuestMedia::remove((string) $description);
+                    $description = KunenaGuestMedia::remove($description);
                 }
 
                 $description = KunenaParser::parseText($description, (int) $this->config->rssWordCount);

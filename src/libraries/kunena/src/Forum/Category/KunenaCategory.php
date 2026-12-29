@@ -1189,7 +1189,6 @@ class KunenaCategory extends KunenaDatabaseObject
 
     /**
      * @see     KunenaDatabaseObject::check()
-     * @return  mixed
      *
      * @since   Kunena 6.0
      *
@@ -2061,11 +2060,9 @@ class KunenaCategory extends KunenaDatabaseObject
 
         $categories = KunenaCategoryHelper::getChildren(\intval($this->id), -1, ['action' => 'topic.create']);
 
-        if ($categories !== []) {
-            foreach ($categories as $category) {
-                if ($category->isAuthorised('topic.create', null)) {
-                    return $category;
-                }
+        foreach ($categories as $category) {
+            if ($category->isAuthorised('topic.create', null)) {
+                return $category;
             }
         }
 
@@ -2669,7 +2666,7 @@ class KunenaCategory extends KunenaDatabaseObject
             KunenaError::displayDatabaseError($e);
         }
 
-        return (bool) $saved;
+        return $saved;
     }
 
     /**
@@ -2872,8 +2869,8 @@ class KunenaCategory extends KunenaDatabaseObject
 
         if ($topicdelta || $postdelta) {
             // Update topic and post count
-            $this->numTopics += (int) $topicdelta;
-            $this->numPosts += (int) $postdelta;
+            $this->numTopics += $topicdelta;
+            $this->numPosts += $postdelta;
             $update          = true;
         }
 

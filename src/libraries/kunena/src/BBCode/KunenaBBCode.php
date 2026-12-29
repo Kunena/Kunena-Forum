@@ -735,7 +735,7 @@ class KunenaBBCode extends BBCode
         $html     = isset($this->config->enableHtml) && $this->config->enableHtml;
 
         if (($markdown || $html) && !$this->converted) {
-            $string = KunenaMarkup::toBBCode((string) $string, (bool) $markdown, (bool) $html);
+            $string = KunenaMarkup::toBBCode((string) $string, $markdown, $html);
         }
 
         $this->converted = false;

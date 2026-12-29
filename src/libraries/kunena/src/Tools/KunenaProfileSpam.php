@@ -70,7 +70,7 @@ class KunenaProfileSpam
         $count = preg_match_all('#https?://|(?<![/\w.@])www\.[a-z0-9-]+\.[a-z]#i', $text);
         $count += preg_match_all('#\[url\](?!\s*(?:https?://|www\.))|\[url=(?!\s*["\']?(?:https?://|www\.))#i', $text);
 
-        return (int) $count;
+        return $count;
     }
 
     /**

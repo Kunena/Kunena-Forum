@@ -77,7 +77,7 @@ class KunenaAccessJoomla extends KunenaAccessAbstract
 
         if ($category->accesstype == 'joomla.group') {
             $groupname  = (string) $this->getGroupName($category->accesstype, $category->pubAccess);
-            $accessname = Text::sprintf($category->pubRecurse ? 'COM_KUNENA_A_GROUP_X_PLUS' : 'COM_KUNENA_A_GROUP_X_ONLY', $groupname ? Text::_((string) $groupname) : Text::_('COM_KUNENA_NOBODY'));
+            $accessname = Text::sprintf($category->pubRecurse ? 'COM_KUNENA_A_GROUP_X_PLUS' : 'COM_KUNENA_A_GROUP_X_ONLY', $groupname ? Text::_($groupname) : Text::_('COM_KUNENA_NOBODY'));
 
             $list["joomla.group.{$category->pubAccess}"] = [
                 'type'  => 'joomla.group',
@@ -89,7 +89,7 @@ class KunenaAccessJoomla extends KunenaAccessAbstract
             $groupname = (string) $this->getGroupName((string) $category->accesstype, (string) $category->adminAccess);
 
             if ($groupname && $category->pubAccess != $category->adminAccess) {
-                $accessname                                    = Text::sprintf($category->adminRecurse ? 'COM_KUNENA_A_GROUP_X_PLUS' : 'COM_KUNENA_A_GROUP_X_ONLY', Text::_((string) $groupname));
+                $accessname                                    = Text::sprintf($category->adminRecurse ? 'COM_KUNENA_A_GROUP_X_PLUS' : 'COM_KUNENA_A_GROUP_X_ONLY', Text::_($groupname));
                 $list["joomla.group.{$category->adminAccess}"] = [
                     'type'  => 'joomla.group',
                     'id'    => $category->adminAccess,

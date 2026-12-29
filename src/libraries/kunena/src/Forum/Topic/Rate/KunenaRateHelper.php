@@ -232,7 +232,7 @@ abstract class KunenaRateHelper
             ->where($db->quoteName('topic_id') . ' = ' . $db->quote($id));
         $db->setQuery($query);
 
-        return self::$_counts[$id] = (float) round((float) $db->loadResult());
+        return self::$_counts[$id] = round((float) $db->loadResult());
     }
 
     /**

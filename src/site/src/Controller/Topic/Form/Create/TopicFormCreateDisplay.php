@@ -16,7 +16,6 @@ namespace Kunena\Forum\Site\Controller\Topic\Form\Create;
 \defined('_JEXEC') or die();
 
 use Exception;
-use Joomla\CMS\Document\HtmlDocument;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Kunena\Forum\Libraries\Attachment\KunenaAttachmentHelper;
@@ -327,7 +326,6 @@ class TopicFormCreateDisplay extends KunenaControllerDisplay
 
         $this->UserCanPostImage = $this->me->checkUserAllowedLinksImages();
 
-        /** @var HtmlDocument $doc */
         $this->doc = $this->app->getDocument();
         $this->wa  = $this->doc->getWebAssetManager();
 

@@ -85,8 +85,6 @@ class KunenaLogin
     }
 
     /**
-     * @return  null
-     *
      * @since   Kunena 6.0
      */
     public function getLoginURL()
@@ -101,8 +99,6 @@ class KunenaLogin
     }
 
     /**
-     * @return  null
-     *
      * @since   Kunena 6.0
      */
     public function getLogoutURL()
@@ -167,8 +163,6 @@ class KunenaLogin
     }
 
     /**
-     * @return  null
-     *
      * @since   Kunena 6.0
      */
     public function getRemindURL()
@@ -183,8 +177,6 @@ class KunenaLogin
     }
 
     /**
-     * @return  null
-     *
      * @since   Kunena 6.0
      */
     public function getResetURL()

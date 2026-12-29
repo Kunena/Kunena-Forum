@@ -96,7 +96,7 @@ class KunenaBanLoadTest extends IntegrationTestCase implements DBTestInterface
         $ban = new KunenaBan(self::BAN);
 
         $this->assertTrue($ban->exists());
-        $this->assertSame(self::USER, (int) $ban->userid);
+        $this->assertSame(self::USER, $ban->userid);
     }
 
     public function testParametersWrittenAsAnObjectAreLoaded(): void

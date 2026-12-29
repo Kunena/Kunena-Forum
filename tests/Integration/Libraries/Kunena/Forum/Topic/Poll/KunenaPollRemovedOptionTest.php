@@ -144,4 +144,18 @@ class KunenaPollRemovedOptionTest extends IntegrationTestCase implements DBTestI
             Factory::$application = $application;
         }
     }
+    /**
+     * A member who changed his vote to the removed option has a row without a vote: the poll of no votes still named him as its voter.
+     */
+    public function testAMemberWithoutAVoteIsNoVoter(): void
+    {
+        $poll = (new ReflectionClass(KunenaPoll::class))->newInstanceWithoutConstructor();
+        (new ReflectionProperty(KunenaPoll::class, '_db'))->setValue($poll, $this->getDBDriver());
+        $poll->id = self::POLL;
+
+        (new ReflectionMethod(KunenaPoll::class, 'dropVotesOf'))->invoke($poll, self::REMOVED);
+
+        $this->assertSame(1, $poll->getUserCount());
+        $this->assertSame([103], array_keys($poll->getUsers()));
+    }
 }

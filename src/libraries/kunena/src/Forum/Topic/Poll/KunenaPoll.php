@@ -507,7 +507,9 @@ class KunenaPoll
             $query = $this->_db->createQuery();
             $query->select('COUNT(*)')
                 ->from($this->_db->quoteName('#__kunena_polls_users'))
-                ->where($this->_db->quoteName('pollid') . ' = ' . $this->_db->quote($this->id));
+                ->where($this->_db->quoteName('pollid') . ' = ' . $this->_db->quote($this->id))
+                // Not who has no vote any more, because the option of his last vote was removed: his row stays for the number of changes which he used.
+                ->where($this->_db->quoteName('lastvote') . ' > 0');
             $this->_db->setQuery($query);
 
             try {
@@ -536,6 +538,7 @@ class KunenaPoll
             $query->select('*')
                 ->from($this->_db->quoteName('#__kunena_polls_users'))
                 ->where($this->_db->quoteName('pollid') . ' = ' . $this->_db->quote($this->id))
+                ->where($this->_db->quoteName('lastvote') . ' > 0')
                 ->order($this->_db->quoteName('lasttime') . ' DESC');
             $query->setLimit($limit, $start);
             $this->_db->setQuery($query);

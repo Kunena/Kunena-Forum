@@ -21,6 +21,7 @@ use Joomla\CMS\Filter\InputFilter;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Controller\FormController;
 use Joomla\CMS\Session\Session;
+use Joomla\Database\ParameterType;
 use Joomla\String\StringHelper;
 use Joomla\Utilities\ArrayHelper;
 use Kunena\Forum\Libraries\Controller\KunenaController;
@@ -365,6 +366,7 @@ class CategoryController extends KunenaController
                 $ignore[] = 'parentid';
             }
 
+            $oldLanguage = (string) $category->language;
             $category->bind($post, $ignore);
 
             // A new category, or one moved to another parent, goes after the categories of its parent: a moved one kept its place
@@ -375,6 +377,10 @@ class CategoryController extends KunenaController
 
             try {
                 $success = $category->save();
+
+                if ($success && $category->exists()) {
+                    $this->moveTopicsToLanguage((int) $category->id, $oldLanguage, (string) $category->language);
+                }
 
                 if ($success && $category->exists() && $translations) {
                     KunenaCategoryTranslation::save((int) $category->id, $translations, array_keys(KunenaMultilanguage::getLanguages()));
@@ -815,5 +821,30 @@ class CategoryController extends KunenaController
         echo json_encode($response);
 
         jexit();
+    }
+
+    /**
+     * The topics of a category of one language have that language: with another language of the category they were in no list any more.
+     *
+     * @since   Kunena 8.0
+     */
+    private function moveTopicsToLanguage(int $category, string $old, string $new): void
+    {
+        if ($old === $new || array_intersect(['', KunenaMultilanguage::ALL], [$old, $new])) {
+            return;
+        }
+
+        // Not the links to topics which were moved out of the category: those topics keep their language.
+        $db    = Factory::getContainer()->get('DatabaseDriver');
+        $query = $db->createQuery()
+            ->update($db->quoteName('#__kunena_topics'))
+            ->set($db->quoteName('language') . ' = :new')
+            ->where($db->quoteName('category_id') . ' = :category')
+            ->where($db->quoteName('language') . ' = :old')
+            ->where($db->quoteName('moved_id') . ' = 0')
+            ->bind(':new', $new)
+            ->bind(':old', $old)
+            ->bind(':category', $category, ParameterType::INTEGER);
+        $db->setQuery($query)->execute();
     }
 }

@@ -1,0 +1,125 @@
+<?php
+
+/**
+ * Kunena Component
+ *
+ * @package         Kunena.Tests
+ *
+ * @copyright       Copyright (C) 2008 - @currentyear@ Kunena Team. All rights reserved.
+ * @license         https://www.gnu.org/copyleft/gpl.html GNU/GPL
+ * @link            https://www.kunena.org
+ **/
+
+namespace Kunena\Tests\Integration\Component\Site\Controllers;
+
+use Closure;
+use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Language;
+use Joomla\Registry\Registry;
+use Kunena\Forum\Administrator\Controller\CategoryController;
+use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
+use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
+use Kunena\Forum\Libraries\Language\KunenaMultilanguage;
+use Kunena\Forum\Libraries\Template\KunenaTemplate;
+use Kunena\Tests\Integration\Component\ControllerTestCase;
+
+/**
+ * The language of the categories and of their topics, on a site with three languages.
+ */
+class CategoryLanguageTest extends ControllerTestCase
+{
+    public static ?Closure $do = null;
+
+    protected function controller(): string
+    {
+        return (new class () {
+            protected ?string $redirect = null;
+
+            public function go(): void
+            {
+                (CategoryLanguageTest::$do)();
+            }
+        })::class;
+    }
+
+    protected function tearDown(): void
+    {
+        $this->getDBDriver()->setQuery('DROP TABLE IF EXISTS #__languages')->execute();
+
+        parent::tearDown();
+    }
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $db = $this->getDBDriver();
+        $db->setQuery('CREATE TABLE IF NOT EXISTS #__languages (lang_id int, lang_code varchar(7), title varchar(50), published int)')->execute();
+        $db->setQuery('DELETE FROM #__languages')->execute();
+        $db->setQuery("INSERT INTO #__languages VALUES (1, 'en-GB', 'English', 1), (2, 'nl-NL', 'Nederlands', 1), (3, 'fr-FR', 'Francais', 1)")->execute();
+        \defined('KPATH_FRAMEWORK') || \define('KPATH_FRAMEWORK', \dirname(__DIR__, 5) . '/src/libraries/kunena');
+        $template         = $this->createStub(KunenaTemplate::class);
+        $template->params = new Registry(['disableEmoticons' => '1']);
+        $this->replace(KunenaTemplate::class, '_instances', ['agora' => $template]);
+        $this->user(10);
+        $this->user(11);
+        $this->insertRow('#__kunena_user_categories', ['user_id' => 10, 'category_id' => 0, 'role' => 2, 'params' => '']);
+        $this->superUsers = [10];
+        $this->replace(KunenaMultilanguage::class, 'enabled', true);
+    }
+
+    private function on(string $tag, int $userid, Closure $do, array $request = []): void
+    {
+        $language = $this->createStub(Language::class);
+        $language->method('_')->willReturnArgument(0);
+        $language->method('transliterate')->willReturnArgument(0);
+        $language->method('getTag')->willReturn($tag);
+        Factory::$language = $language;
+        $this->replace(KunenaCategoryHelper::class, 'languageCounts', false);
+        self::$do = $do;
+        $this->runTask('go', $userid, $request, $request ? 'post' : '', 'site');
+    }
+
+    private function topic(int $id, int $category, string $language, int $posts = 1, array $more = []): void
+    {
+        $first = $id * 100;
+        $this->insertRow('#__kunena_topics', $more + [
+            'id' => $id, 'category_id' => $category, 'subject' => "Topic $id", 'hold' => 0, 'posts' => $posts, 'language' => $language,
+            'first_post_id' => $first, 'first_post_time' => time() - 5000 + $id, 'first_post_userid' => 10,
+            'last_post_id' => $first + $posts - 1, 'last_post_time' => time() - 5000 + $id + $posts - 1, 'last_post_userid' => 10,
+        ]);
+
+        for ($i = 0; $i < $posts; $i++) {
+            $this->insertRow('#__kunena_messages', ['id' => $first + $i, 'parent' => $i ? $first : 0, 'thread' => $id, 'catid' => $category, 'userid' => 10,
+                'subject' => "Topic $id", 'name' => 'Name', 'time' => time() - 5000 + $id + $i, 'hold' => $more['hold'] ?? 0, 'ip' => '', 'notified' => 1]);
+            $this->insertRow('#__kunena_messages_text', ['mesid' => $first + $i, 'message' => 'Text']);
+        }
+    }
+
+    private function language(int $category, string $language): void
+    {
+        $this->getDBDriver()->setQuery("UPDATE #__kunena_categories SET language = '$language' WHERE id = $category")->execute();
+    }
+
+    /**
+     * A category of one language gets another one (in the form of the category).
+     */
+    public function testTheTopicsOfACategoryWhichChangesItsLanguageStayInItsList(): void
+    {
+        $this->language(self::CATEGORY, 'nl-NL');
+        $this->topic(1, self::CATEGORY, 'nl-NL');
+        $this->on('nl-NL', 10, static function (): void {
+            (new CategoryController(['base_path' => JPATH_ROOT . '/administrator/components/com_kunena']))->saveCategory();
+        }, ['catid' => 2, 'parentid' => 1, 'name' => 'Category', 'alias' => '2-category', 'language' => 'en-GB']);
+        $this->assertSame('en-GB', $this->fetchAll('SELECT language FROM #__kunena_categories WHERE id = 2')[0]['language'], json_encode($this->messages));
+        $seen = [];
+
+        foreach (['en-GB', 'nl-NL', 'fr-FR'] as $tag) {
+            $this->on($tag, 11, static function () use (&$seen, $tag): void {
+                [$seen[$tag]] = KunenaTopicHelper::getLatestTopics(2, 0, 20);
+            });
+        }
+
+        $this->assertSame(1, array_sum($seen), json_encode($seen));
+    }
+}

@@ -16,11 +16,10 @@ use Joomla\CMS\Language\Text;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 
 /**
- * @return array
  * @throws Exception
  * @since Kunena 6.4.0
  */
-function kunena_640_2024_10_21_update_configuration($parent)
+function kunena_640_2024_10_21_update_configuration($parent): array
 {
     $config = KunenaFactory::getConfig();
 

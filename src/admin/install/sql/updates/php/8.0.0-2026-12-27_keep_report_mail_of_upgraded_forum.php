@@ -26,12 +26,10 @@ use Kunena\Forum\Libraries\Config\KunenaConfig;
  *
  * @param   mixed  $parent  The installer.
  *
- * @return  array
- *
  * @throws  Exception
  * @since   Kunena 8.0
  */
-function kunena_800_2026_12_27_keep_report_mail_of_upgraded_forum($parent)
+function kunena_800_2026_12_27_keep_report_mail_of_upgraded_forum($parent): array
 {
     $name = Text::_('COM_KUNENA_A_REPORT_MAIL');
     $db   = Factory::getContainer()->get('DatabaseDriver');

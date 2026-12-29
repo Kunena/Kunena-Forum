@@ -22,12 +22,10 @@ use Kunena\Forum\Libraries\Attachment\KunenaAttachmentHelper;
  *
  * @param   mixed  $parent  The installer.
  *
- * @return  array
- *
  * @throws  Exception
  * @since   Kunena 8.0
  */
-function kunena_800_2026_10_27_hide_private_attachments($parent)
+function kunena_800_2026_10_27_hide_private_attachments($parent): array
 {
     KunenaAttachmentHelper::hidePrivateFiles();
 

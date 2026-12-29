@@ -16,11 +16,10 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 
 /**
- * @return array
  * @throws Exception
  * @since Kunena 6.4.5
  */
-function kunena_645_2025_07_30_remove_columns_users_table($parent)
+function kunena_645_2025_07_30_remove_columns_users_table($parent): array
 {
     $db     = Factory::getContainer()->get('DatabaseDriver');
 

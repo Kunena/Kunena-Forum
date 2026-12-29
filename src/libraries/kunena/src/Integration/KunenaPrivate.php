@@ -130,12 +130,13 @@ class KunenaPrivate
      * @param   string         $type     subscription, moderation, follow, mention or thanks.
      * @param   int[]          $userids  The users who get the notification.
      * @param   int            $senderId The user who causes it (the author of the message by default, the user who says thanks for thanks).
+     * @param   string            $text      What the user wrote with it (a report).
      *
      * @return  int[]  The users who must not get the e-mail (all get it by default).
      *
      * @since   Kunena 8.0
      */
-    public function notify(KunenaMessage $message, string $type, array $userids, int $senderId = 0): array
+    public function notify(KunenaMessage $message, string $type, array $userids, int $senderId = 0, string $text = ''): array
     {
         return [];
     }

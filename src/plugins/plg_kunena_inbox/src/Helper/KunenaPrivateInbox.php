@@ -100,19 +100,20 @@ class KunenaPrivateInbox extends KunenaPrivate
      * @param   string         $type     subscription, moderation, follow, mention or thanks.
      * @param   int[]          $userids  The users who get the notification.
      * @param   int            $senderId The user who causes it.
+     * @param   string            $text      What the user wrote with it (a report).
      *
      * @return  int[]  The users who do not want the e-mail.
      *
      * @since   Kunena 8.0
      */
-    public function notify(KunenaMessage $message, string $type, array $userids, int $senderId = 0): array
+    public function notify(KunenaMessage $message, string $type, array $userids, int $senderId = 0, string $text = ''): array
     {
         // Without the notifications of the inbox the e-mails are for everybody, but a block still counts: its list is shown all the same, and the
         // blocked user's mentions were sent.
         $keeps = $this->keepsNotifications();
 
         if ($keeps) {
-            InboxHelper::addNotification($message, $type, $userids, $this->params, $senderId);
+            InboxHelper::addNotification($message, $type, $userids, $this->params, $senderId, $text);
         }
 
         // No e-mail either of a mention or a thank you of a user whom he blocked: the inbox left it out, the e-mail was sent all the

@@ -416,7 +416,8 @@ $e = static fn (string $text): string => htmlspecialchars($text, ENT_QUOTES, 'UT
             // A notification: its topic, then what happened in it.
             who = item.subject || S.note;
             pic = avatar(item.from, item.avatar, false, true);
-            lines = '<span class="kinbox-subject">' + esc(item.text) + '</span>';
+            lines = '<span class="kinbox-subject">' + esc(item.text) + '</span>'
+                + (item.report ? '<span class="kinbox-excerpt kinbox-report">' + esc(item.report) + '</span>' : '');
         } else {
             who = item.mine ? format(S.toName, item.to) : item.from;
             pic = item.mine ? avatar(item.to, item.to_avatar) : avatar(item.from, item.avatar);

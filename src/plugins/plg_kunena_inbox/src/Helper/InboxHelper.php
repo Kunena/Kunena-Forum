@@ -42,6 +42,13 @@ use RuntimeException;
 class InboxHelper
 {
     /**
+     * The longest text of a report in characters.
+     *
+     * @since   Kunena 8.0
+     */
+    private const int MAX_REPORT = 10000;
+
+    /**
      * The number of unread entries, by user: it is asked for several times on a page.
      *
      * @var     int[]
@@ -208,6 +215,40 @@ class InboxHelper
     }
 
     /**
+     * Add the text of a second report to the first one, which the moderator did not read yet.
+     *
+     * @param   int     $userid     The moderator.
+     * @param   int     $messageId  The reported message.
+     * @param   int     $senderId   The user who reports it.
+     * @param   string  $text       What he wrote.
+     *
+     * @since   Kunena 8.0
+     */
+    private static function addToReport(int $userid, int $messageId, int $senderId, string $text): void
+    {
+        $db    = self::db();
+        $query = $db->createQuery()
+            ->select($db->quoteName(['id', 'body']))
+            ->from($db->quoteName('#__kunena_inbox'))
+            ->where($db->quoteName('user_id') . ' = :user')
+            ->where($db->quoteName('message_id') . ' = :message')
+            ->where($db->quoteName('sender_id') . ' = :sender')
+            ->where($db->quoteName('type') . ' = ' . $db->quote('report'))
+            ->where($db->quoteName('read_time') . ' = 0')
+            ->order($db->quoteName('id') . ' DESC')
+            ->bind(':user', $userid, ParameterType::INTEGER)
+            ->bind(':message', $messageId, ParameterType::INTEGER)
+            ->bind(':sender', $senderId, ParameterType::INTEGER);
+        $row = $db->setQuery($query, 0, 1)->loadObject();
+
+        // The same text again (a second click) is not added.
+        if ($row && !str_contains((string) $row->body, $text)) {
+            $row->body = mb_substr(trim($row->body . "\n\n" . $text), 0, self::MAX_REPORT);
+            $db->updateObject('#__kunena_inbox', $row, 'id');
+        }
+    }
+
+    /**
      * Store a notification of a message for the users.
      *
      * @param   KunenaMessage  $message  The message.
@@ -215,10 +256,11 @@ class InboxHelper
      * @param   int[]          $userids  The users.
      * @param   Registry       $params   The parameters of the plugin.
      * @param   int            $senderId The user who causes the notification (the author of the message by default).
+     * @param   string         $text     What the user wrote with it: the reason and the text of a report.
      *
      * @since   Kunena 8.0
      */
-    public static function addNotification(KunenaMessage $message, string $type, array $userids, Registry $params, int $senderId = 0): void
+    public static function addNotification(KunenaMessage $message, string $type, array $userids, Registry $params, int $senderId = 0, string $text = ''): void
     {
         self::$unread = [];
 
@@ -259,7 +301,17 @@ class InboxHelper
                 $query->where($db->quoteName('read_time') . ' = 0');
             }
 
+            // Only another report stands for a report: a thank you of the same user for the post of the moderator took its place.
+            if ($type === 'report') {
+                $query->where($db->quoteName('type') . ' = ' . $db->quote('report'));
+            }
+
             if ((int) $db->setQuery($query)->loadResult()) {
+                // He reports the post once more before the moderator read the first report: what he wrote now is added to it.
+                if ($type === 'report' && $text !== '') {
+                    self::addToReport($userid, $messageId, $author, $text);
+                }
+
                 continue;
             }
 
@@ -269,7 +321,7 @@ class InboxHelper
                 'type'            => $type,
                 'conversation_id' => 0,
                 'subject'         => mb_substr($subject, 0, 255),
-                'body'            => '',
+                'body'            => mb_substr($text, 0, self::MAX_REPORT),
                 'topic_id'        => $topicId,
                 'message_id'      => $messageId,
                 'created_time'    => $now,
@@ -822,6 +874,7 @@ class InboxHelper
 
         $recipient = KunenaUserHelper::get((int) $row->user_id);
 
+        // The report is what the member wrote with it, only while the moderator may read the post (as its subject).
         // The stamp is the moment in UTC: the page writes "today", the hour or the day in the language and the time zone of the reader.
         return [
             'id'      => (int) $row->id,
@@ -833,6 +886,7 @@ class InboxHelper
             'mine'    => (int) $row->sender_id === $userid && $row->type === 'message',
             'subject' => (string) $row->subject,
             'text'    => $text,
+            'report'  => $row->type === 'report' && $url !== '' ? (string) $row->body : '',
             'url'     => $url,
             'time'    => HTMLHelper::_('date', (int) $row->created_time, Text::_('DATE_FORMAT_LC5')),
             'stamp'   => gmdate('c', (int) $row->created_time),

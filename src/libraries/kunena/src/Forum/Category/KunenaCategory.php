@@ -1422,6 +1422,12 @@ class KunenaCategory extends KunenaDatabaseObject
             ->select('MAX(' . $db->quoteName('ordering') . ') AS ' . $db->quoteName('last'))
             ->from($db->quoteName('#__kunena_categories'))
             ->where($db->quoteName('parentid') . ' = ' . $parentid);
+        $children = $db->setQuery(
+            $db->createQuery()
+                ->select($db->quoteName(['id', 'parentid', 'ordering']))
+                ->from($db->quoteName('#__kunena_categories'))
+                ->where($db->quoteName('parentid') . ' = ' . (int) $this->id)
+        )->loadObjectList();
         $query = $db->createQuery();
         $query->update($db->quoteName('#__kunena_categories'))
             ->set($db->quoteName('parentid') . ' = ' . $parentid)
@@ -1432,8 +1438,29 @@ class KunenaCategory extends KunenaDatabaseObject
             ->where($db->quoteName('parentid') . ' = ' . (int) $this->id);
         $db->setQuery($query)->execute();
 
-        if (!parent::delete()) {
-            return false;
+        // The subscriptions and read marks of topics which are in another category already belong to those topics: a merge of categories
+        // which was stopped while a topic moved, and run again, deleted them.
+        foreach (['#__kunena_user_topics', '#__kunena_user_read'] as $table) {
+            $db->setQuery(
+                'UPDATE ' . $db->quoteName($table, 'a')
+                . ' INNER JOIN ' . $db->quoteName('#__kunena_topics', 't') . ' ON ' . $db->quoteName('t.id') . ' = ' . $db->quoteName('a.topic_id')
+                . ' SET ' . $db->quoteName('a.category_id') . ' = ' . $db->quoteName('t.category_id')
+                . ' WHERE ' . $db->quoteName('a.category_id') . ' = ' . (int) $this->id
+                . ' AND ' . $db->quoteName('t.category_id') . ' <> ' . (int) $this->id
+            )->execute();
+        }
+
+        try {
+            if (!parent::delete()) {
+                return false;
+            }
+        } finally {
+            // Refused (a plugin, the database): the subcategories stay where they were, a hidden category still hides them.
+            if ($this->exists()) {
+                foreach ($children as $child) {
+                    $db->updateObject('#__kunena_categories', $child, 'id');
+                }
+            }
         }
 
         $access = KunenaAccess::getInstance();

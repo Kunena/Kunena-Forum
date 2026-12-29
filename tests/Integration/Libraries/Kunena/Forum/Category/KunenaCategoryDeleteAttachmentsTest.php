@@ -477,4 +477,23 @@ class KunenaCategoryDeleteAttachmentsTest extends IntegrationTestCase implements
             $db->setQuery('RENAME TABLE #__kunena_user_categories_away TO #__kunena_user_categories')->execute();
         }
     }
+    /**
+     * The merge of the category into another one was stopped while a topic moved: the topic is in the other category, the subscription and
+     * the read mark still name this one. They stay with the topic.
+     */
+    public function testTheSubscriptionsOfATopicWhichMovedStay(): void
+    {
+        $this->topic(60, 0, 0, 1, self::OTHER_CATEGORY);
+
+        foreach ([self::TARGET, 60] as $topic) {
+            $this->insertRow('#__kunena_user_topics', ['user_id' => 42, 'topic_id' => $topic, 'category_id' => self::CATEGORY, 'subscribed' => 1]);
+            $this->insertRow('#__kunena_user_read', ['user_id' => 42, 'topic_id' => $topic, 'category_id' => self::CATEGORY, 'message_id' => 1, 'time' => 1000]);
+        }
+
+        $this->deleteCategory();
+
+        foreach (['#__kunena_user_topics', '#__kunena_user_read'] as $table) {
+            $this->assertEquals([['topic_id' => 60, 'category_id' => self::OTHER_CATEGORY]], $this->fetchAll("SELECT topic_id, category_id FROM $table"));
+        }
+    }
 }

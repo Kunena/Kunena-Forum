@@ -1144,9 +1144,11 @@ trait MessageNotificationTrait
             }
 
             // The queue is sent later than the message was posted: who may not get it any more is taken off the list.
+            // So is a follower of an author who made the post anonymous meanwhile: the e-mail about a member whom he follows told who wrote it.
             if (
                 !empty($emailTo->id)
-                && !$this->mayGetNotification(KunenaUserHelper::get((int) $emailTo->id), !empty($emailTo->moderator) || !empty($emailTo->admin))
+                && ((!empty($emailTo->follower) && !(int) $this->userid)
+                    || !$this->mayGetNotification(KunenaUserHelper::get((int) $emailTo->id), !empty($emailTo->moderator) || !empty($emailTo->admin)))
             ) {
                 if ($onRecipientSent !== null) {
                     $onRecipientSent($recipientIndex);

@@ -1097,4 +1097,45 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
             }
         }
     }
+    /**
+     * The e-mails which the queue gives now: [address, subject].
+     */
+    private function runQueue(): array
+    {
+        $sent = [];
+
+        foreach ($this->fetchAll('SELECT * FROM #__kunena_notifications_mailsqueue ORDER BY id') as $mail) {
+            $message = new class () extends KunenaMessage {
+                public array $mailed = [];
+
+                protected function deliverNotification(Mail $mail, int $subscription, string $subject, string $url, bool $once, int $recipientId, bool $follower, string $email, string $language, bool $approvedAuthor = false): bool
+                {
+                    $this->mailed[] = [$email, $subject];
+
+                    return true;
+                }
+            };
+            $message->load((int) $mail['messageId']);
+            $message->sendNotificationNow(json_decode((string) $mail['emailListJson']), $mail['subject'], $mail['url'], $mail['once'], json_decode((string) $mail['sentusers']));
+            $sent = [...$sent, ...$message->mailed];
+        }
+
+        return $sent;
+    }
+
+    public function testAFollowerIsNotMailedOfATopicWhichItsAuthorMadeAnonymous(): void
+    {
+        $this->seed('A reply');
+        $this->subscribers([]);
+        $this->option('enableFollow', 1);
+        $this->insertRow('#__kunena_user_follow', ['user_id' => self::MENTIONED, 'followed_id' => self::AUTHOR]);
+        $first = KunenaMessageHelper::get(self::FIRST);
+        $first->processNotification();
+        $this->assertSame([['anna@forum.example', 'Topic (Category)']], $this->runQueue());
+
+        $this->replace(KunenaUserHelper::class, '_me', KunenaUserHelper::get(self::AUTHOR));
+        $first->makeAnonymous();
+        $this->assertTrue($first->save());
+        $this->assertSame([], $this->runQueue());
+    }
 }

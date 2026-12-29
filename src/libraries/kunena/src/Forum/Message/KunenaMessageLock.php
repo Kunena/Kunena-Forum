@@ -19,6 +19,7 @@ use Exception;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\Database\DatabaseInterface;
+use Kunena\Forum\Libraries\Forum\KunenaForum;
 use RuntimeException;
 
 /**
@@ -109,6 +110,13 @@ final class KunenaMessageLock
                 ->set($db->quoteName('hold') . ' = ' . $to)
                 ->where($db->quoteName('id') . ' = ' . $id)
                 ->where($db->quoteName('hold') . ' = ' . $from);
+
+            // With its time: a request which was stopped before the save left a post in the trash without one, and the task which empties
+            // the trash deleted it for good at its next run.
+            if ($table === '#__kunena_messages' && ($from >= KunenaForum::DELETED) !== ($to >= KunenaForum::DELETED)) {
+                $query->set($db->quoteName('deleted_time') . ' = ' . ($to >= KunenaForum::DELETED ? time() : 0));
+            }
+
             $db->setQuery($query)->execute();
 
             if ($db->getAffectedRows() > 0) {

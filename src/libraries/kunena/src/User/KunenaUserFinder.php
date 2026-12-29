@@ -162,13 +162,13 @@ class KunenaUserFinder extends KunenaFinder
         $dateNow = Factory::getDate()->toSql();
 
         // Select users banned
-        if ($usertype == 'banned') {
+        if ($usertype === 'banned') {
             // A ban which is running (the opposite of the condition of a user below). Without the brackets the OR undid the
             // other conditions of the query: the name which is searched, the users which the list hides.
             $this->query->where('(' . $this->db->quoteName('ku.banned') . ' != ' . $this->db->quote('1000-01-01 00:00:00') . ' AND ' . $this->db->quoteName('ku.banned') . ' > ' . $this->db->quote($dateNow) . ')');
-        } elseif ($usertype == 'globalmod') {
+        } elseif ($usertype === 'globalmod') {
             $this->query->where($this->db->quoteName('ku.moderator') . ' =1 ');
-        } elseif ($usertype == 'user') {
+        } elseif ($usertype === 'user') {
             // A user of Joomla who has no row of the forum yet (he never came to the forum) is a user too: the join gives him no
             // moderator and no ban (NULL), which the conditions left out.
             $this->query->where('COALESCE(' . $this->db->quoteName('ku.moderator') . ', 0) = 0');

@@ -375,7 +375,7 @@ abstract class KunenaMessageHelper
         }
 
         // Negative time means no time
-        if ($starttime == 0) {
+        if ($starttime === 0) {
             $starttime = KunenaFactory::getSession()->lasttime;
         } elseif ($starttime > 0) {
             $starttime = Factory::getDate()->toUnix() - ($starttime * 3600);
@@ -620,7 +620,7 @@ abstract class KunenaMessageHelper
 
         $ordering = strtoupper($ordering);
 
-        if ($ordering != 'DESC') {
+        if ($ordering !== 'DESC') {
             $ordering = 'ASC';
         }
 

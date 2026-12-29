@@ -66,7 +66,7 @@ class KunenaUploadHelper
             $filepath = Path::clean($uploadfolder . '/' . strtolower($file['name']));
 
             if (is_file($filepath)) {
-                if ($format == 'json') {
+                if ($format === 'json') {
                     header('HTTP/1.0 409 Conflict');
                     jexit('Error. File already exists');
                 } else {
@@ -83,14 +83,14 @@ class KunenaUploadHelper
             }
 
             if (!File::upload($file['tmp_name'], $filepath)) {
-                if ($format == 'json') {
+                if ($format === 'json') {
                     header('HTTP/1.0 400 Bad Request');
                     jexit('Error. Unable to upload file');
                 } else {
                     return false;
                 }
             } else {
-                if ($format == 'json') {
+                if ($format === 'json') {
                     jexit('Upload complete');
                 } else {
                     return true;

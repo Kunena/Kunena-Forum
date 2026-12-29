@@ -66,7 +66,7 @@ class plgSampledataKunenaInstallerScript extends InstallerScript // phpcs:ignore
     {
         $type = strtolower($type);
 
-        if ($type == 'install' || $type == 'discover_install') {
+        if ($type === 'install' || $type === 'discover_install') {
             $this->enablePlugin('plg_sampleData_kunena');
         }
     }

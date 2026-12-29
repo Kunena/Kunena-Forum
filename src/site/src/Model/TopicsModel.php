@@ -500,7 +500,7 @@ class TopicsModel extends KunenaModel
             $actionDropdown[] = HTMLHelper::_('select.option', 'restore', Text::_('COM_KUNENA_BUTTON_UNDELETE_LONG'));
         }
 
-        if (\count($actionDropdown) == 1) {
+        if (\count($actionDropdown) === 1) {
             return null;
         }
 
@@ -562,7 +562,7 @@ class TopicsModel extends KunenaModel
             $actionDropdown[] = HTMLHelper::_('select.option', 'restore_posts', Text::_('COM_KUNENA_BUTTON_UNDELETE_LONG'));
         }
 
-        if (\count($actionDropdown) == 1) {
+        if (\count($actionDropdown) === 1) {
             return null;
         }
 
@@ -666,7 +666,7 @@ class TopicsModel extends KunenaModel
                 $latestCategoryIn = $params->get('topics_catselection', -1);
 
                 if (\is_array($klatestCategory)) {
-                    if (\count($klatestCategory) == 1) {
+                    if (\count($klatestCategory) === 1) {
                         if ($klatestCategory[0] == '-1') {
                             $klatestCategory = [];
                         }
@@ -712,7 +712,7 @@ class TopicsModel extends KunenaModel
                     }
 
                     // Check if it selected show all, else show only the category(ies) selected in the list are shown
-                    if (\is_array($latestCategory) && \count($latestCategory) == 1 && $latestCategory[0] == 0) {
+                    if (\is_array($latestCategory) && \count($latestCategory) === 1 && $latestCategory[0] == 0) {
                         $latestCategory = false;
                     }
 

@@ -289,7 +289,7 @@ trait BBCodeTextTrait
         }
 
         // Support bbcode quote tag done in K5.1 and first versions of K5.2
-        if ($userid == 0 && $postid == 0) {
+        if ($userid === 0 && $postid === 0) {
             // $default was escaped at the start of the method: escaped again, "Tom & Jerry" showed as "Tom &amp; Jerry".
             $user  = $default ?: false;
 

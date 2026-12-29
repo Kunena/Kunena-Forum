@@ -320,12 +320,12 @@ class HtmlView extends KunenaView
 
                 $contents = $this->loadTemplateFile('row');
 
-                if ($usertype == 'guest') {
+                if ($usertype === 'guest') {
                     $contents = preg_replace_callback('|\[K=(\w\+)(?:\:([\w\_-]+))?\]|', $this->fillTopicInfo(...), $contents);
                 }
             }
 
-            if ($usertype != 'guest') {
+            if ($usertype !== 'guest') {
                 $contents = preg_replace_callback('|\[K=(\w\+)(?:\:([\w\_-]+))?\]|', $this->fillTopicInfo(...), $contents);
             }
 
@@ -394,12 +394,12 @@ class HtmlView extends KunenaView
 
                 $contents = $this->loadTemplateFile('row');
 
-                if ($usertype == 'guest') {
+                if ($usertype === 'guest') {
                     $contents = preg_replace_callback('|\[K=(\w\+)(?:\:([\w\_-]+))?\]|', $this->fillTopicInfo(...), $contents);
                 }
             }
 
-            if ($usertype != 'guest') {
+            if ($usertype !== 'guest') {
                 $contents = preg_replace_callback('|\[K=(\w\+)(?:\:([\w\_-]+))?\]|', $this->fillTopicInfo(...), $contents);
             }
 

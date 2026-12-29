@@ -177,7 +177,7 @@ class KunenaPrivate
         $my = Factory::getApplication()->getIdentity();
 
         // Don't send messages from/to anonymous and to yourself
-        if ($my->id == 0 || $userid == 0 || $userid == $my->id) {
+        if ($my->id == 0 || $userid === 0 || $userid == $my->id) {
             return '';
         }
 
@@ -224,7 +224,7 @@ class KunenaPrivate
         $onclick = $this->getOnClick($userid);
 
         // No PMS enabled or PM not allowed
-        if (empty($url) || $my->id == 0 || $userid == 0) {
+        if (empty($url) || $my->id == 0 || $userid === 0) {
             return '';
         }
 

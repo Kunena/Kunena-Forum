@@ -424,7 +424,7 @@ abstract class ListDisplay extends KunenaControllerDisplay
             return !empty($item);
         });
 
-        if (\count($actions) == 1) {
+        if (\count($actions) === 1) {
             return null;
         }
 
@@ -473,7 +473,7 @@ abstract class ListDisplay extends KunenaControllerDisplay
             return !empty($item);
         });
 
-        if (\count($actions) == 1) {
+        if (\count($actions) === 1) {
             return null;
         }
 

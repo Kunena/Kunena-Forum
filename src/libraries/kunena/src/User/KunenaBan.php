@@ -855,7 +855,7 @@ class KunenaBan
      */
     public function isLifetime(): bool
     {
-        return $this->expiration == '9999-12-31 23:59:59';
+        return $this->expiration === '9999-12-31 23:59:59';
     }
 
     /**

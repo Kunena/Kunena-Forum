@@ -147,7 +147,7 @@ class KunenaProfileKunena extends KunenaProfile
      */
     public function getProfileURL(int $userid, $task = '', bool $xhtml = true, string $avatarTab = ''): string|false
     {
-        if ($userid == 0) {
+        if ($userid === 0) {
             return false;
         }
 

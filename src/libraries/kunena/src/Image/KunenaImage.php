@@ -261,8 +261,8 @@ class KunenaImage extends Image
                 $this->rotate($angle, -1, false);
             }
 
-            if ($flip != 0) {
-                if ($flip == 1) {
+            if ($flip !== 0) {
+                if ($flip === 1) {
                     $this->flip(IMG_FLIP_HORIZONTAL, false);
                 } else {
                     $this->flip(IMG_FLIP_VERTICAL, false);

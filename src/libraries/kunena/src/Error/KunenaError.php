@@ -247,7 +247,7 @@ abstract class KunenaError
                 $parts    = explode('/', $file);
                 $dir      = (string) array_shift($parts);
 
-                if ($dir == 'administrator') {
+                if ($dir === 'administrator') {
                     $dir = (string) array_shift($parts);
                 }
 

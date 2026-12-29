@@ -579,13 +579,13 @@ class SearchModel extends KunenaModel
         foreach ($state as $param => $value) {
             $paramparts = explode('.', $param);
 
-            if ($paramparts[0] != 'query') {
+            if ($paramparts[0] !== 'query') {
                 continue;
             }
 
             $param = $paramparts[1];
 
-            if ($param == 'catids' || $param == 'ids') {
+            if ($param === 'catids' || $param === 'ids') {
                 $value = implode(' ', $value);
             }
 

@@ -664,7 +664,7 @@ class TopicItemDisplay extends KunenaControllerDisplay
             return $list;
         }
 
-        if (\count($indent) == 1 && $this->topic->getTotal() > $this->pagination->limitstart + $this->pagination->limit) {
+        if (\count($indent) === 1 && $this->topic->getTotal() > $this->pagination->limitstart + $this->pagination->limit) {
             $last = -1;
         } else {
             $last = end($this->threaded[$parent]);

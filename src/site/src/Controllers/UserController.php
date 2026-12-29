@@ -533,7 +533,7 @@ class UserController extends KunenaController
             // We don't allow white space inside passwords
             $valueTrim = trim($value);
 
-            if (\strlen($valueTrim) != $valueLength) {
+            if (\strlen($valueTrim) !== $valueLength) {
                 $this->app->enqueueMessage(
                     Text::_('JFIELD_PASSWORD_SPACES_IN_PASSWORD'),
                     'error'

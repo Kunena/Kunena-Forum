@@ -470,7 +470,7 @@ class CategoryModel extends CategoriesModel
             $actionDropdown[] = HTMLHelper::_('select.option', 'restore', Text::_('COM_KUNENA_BUTTON_UNDELETE_LONG'));
         }
 
-        if (\count($actionDropdown) == 1) {
+        if (\count($actionDropdown) === 1) {
             return null;
         }
 
@@ -510,7 +510,7 @@ class CategoryModel extends CategoriesModel
         $actionDropdown[] = HTMLHelper::_('select.option', 'none', Text::_('COM_KUNENA_BULK_CHOOSE_ACTION'));
         $actionDropdown[] = HTMLHelper::_('select.option', 'unsubscribe', Text::_('COM_KUNENA_UNSUBSCRIBE_SELECTED'));
 
-        if (\count($actionDropdown) == 1) {
+        if (\count($actionDropdown) === 1) {
             return null;
         }
 

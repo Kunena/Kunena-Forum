@@ -477,7 +477,7 @@ class KunenaUpload
      */
     protected function checkFileSizeImage(int $fileSize, string $image_type)
     {
-        if ($image_type == 'avatar') {
+        if ($image_type === 'avatar') {
             $config_size = KunenaConfig::getInstance()->avatarSize;
         } else {
             $config_size = KunenaConfig::getInstance()->imageSize;

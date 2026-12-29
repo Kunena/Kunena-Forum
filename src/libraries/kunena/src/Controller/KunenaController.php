@@ -303,7 +303,7 @@ class KunenaController extends BaseController
         $this->format = $this->input->getWord('format', 'html');
 
         try {
-            if ($name != 'display') {
+            if ($name !== 'display') {
                 // Make sure that Kunena is online before running any tasks (doesn't affect admins).
                 if (!KunenaForum::enabled(true)) {
                     throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_FORUM_IS_OFFLINE'), 503);

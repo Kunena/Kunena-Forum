@@ -45,7 +45,7 @@ class Kunenagrid
         if ($order != $selected) {
             $direction = $new_direction;
         } else {
-            $direction = ($direction == 'desc') ? 'asc' : 'desc';
+            $direction = ($direction === 'desc') ? 'asc' : 'desc';
         }
 
         $html = '<a href="#" data-kunena-sort="' . $order . '" data-kunena-direction="' . $direction . '" data-kunena-form="' . $form . '" data-bs-toggle="tooltip" title="' . Text::_('COM_KUNENA_LIB_CLICK_TO_SORT_THIS_COLUMN') . '">';
@@ -98,7 +98,7 @@ class Kunenagrid
         $task   = $value ? 'unpublish' : 'publish';
         $alt    = $value ? Text::_('COM_KUNENA_PUBLISHED') : Text::_('COM_KUNENA_UNPUBLISHED');
         $action = $value ? Text::_('COM_KUNENA_LIB_UNPUBLISH_ITEM') : Text::_('COM_KUNENA_LIB_PUBLISH_ITEM');
-        $class  = $task == 'unpublish' ? 'publish' : 'unpublish';
+        $class  = $task === 'unpublish' ? 'publish' : 'unpublish';
 
         $title = $alt . ': ' . $action;
 
@@ -133,7 +133,7 @@ class Kunenagrid
             $prefix         = \array_key_exists('prefix', $options) ? $options['prefix'] : '';
         }
 
-        $active        = $task == 'publish' ? 'active' : '';
+        $active        = $task === 'publish' ? 'active' : '';
         $ktemplate     = KunenaFactory::getTemplate();
         $topicicontype = $ktemplate->params->get('topicicontype');
 
@@ -162,19 +162,19 @@ class Kunenagrid
             $html[] = $icon;
             $html[] = '</a>';
         } else {
-            if ($task == 'publish') {
+            if ($task === 'publish') {
                 $img = '<img alt="" loading=lazy src="media/kunena/images/unpublish.png"/>';
             }
 
-            if ($task == 'unpublish') {
+            if ($task === 'unpublish') {
                 $img = '<img alt="" loading=lazy src="media/kunena/images/tick.png"/>';
             }
 
-            if ($task == 'edit') {
+            if ($task === 'edit') {
                 $img = '<img alt="" loading=lazy src="media/kunena/images/edit.png"/>';
             }
 
-            if ($task == 'delete') {
+            if ($task === 'delete') {
                 $img = '<img alt="" loading=lazy src="media/kunena/images/delete.png"/>';
             }
 

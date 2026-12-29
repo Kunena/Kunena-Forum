@@ -148,7 +148,7 @@ class CategoriesController extends KunenaController
             }
         }
 
-        if ($count == 1 && $name) {
+        if ($count === 1 && $name) {
             $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_A_CATEGORY_SAVED', $this->escape($name)), 'success');
         }
 
@@ -398,7 +398,7 @@ class CategoriesController extends KunenaController
             }
         }
 
-        if ($count == 1 && $name) {
+        if ($count === 1 && $name) {
             $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_A_CATEGORY_DELETED', $this->escape($name)), 'success');
         }
 
@@ -780,7 +780,7 @@ class CategoriesController extends KunenaController
             $count = 0;
 
             foreach (KunenaCategoryHelper::getCategories($cid) as $category) {
-                if ($category->accesstype == 'joomla.level' && (int) $category->access == $level) {
+                if ($category->accesstype == 'joomla.level' && (int) $category->access === $level) {
                     continue;
                 }
 

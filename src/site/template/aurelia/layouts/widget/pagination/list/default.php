@@ -21,9 +21,9 @@ $data = $this->pagination->getData();
 
 $count = count($data->pages);
 
-if ($count == 0) {
+if ($count === 0) {
     return;
-} elseif ($count == 1 && empty($display)) {
+} elseif ($count === 1 && empty($display)) {
     return;
 }
 

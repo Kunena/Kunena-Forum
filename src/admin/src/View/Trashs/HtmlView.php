@@ -113,7 +113,7 @@ class HtmlView extends BaseHtmlView
         ToolbarHelper::title(Text::_('COM_KUNENA') . ': ' . Text::_('COM_KUNENA_TRASH_MANAGER'), 'trash');
 
         $toggleLayout = $this->getLayout() == 'messages' ? 'topics' : 'messages';
-        $buttonText   = $toggleLayout == 'messages' ? 'COM_KUNENA_TRASH_DISPLAYMESSAGES' : 'COM_KUNENA_TRASH_DISPLAYTOPICS';
+        $buttonText   = $toggleLayout === 'messages' ? 'COM_KUNENA_TRASH_DISPLAYMESSAGES' : 'COM_KUNENA_TRASH_DISPLAYTOPICS';
         $link         = Route::_('index.php?option=com_kunena&view=trashs&layout=' . $toggleLayout, false);
         $toolbar->link(Text::_($buttonText), $link)
             ->icon('icon-refresh');

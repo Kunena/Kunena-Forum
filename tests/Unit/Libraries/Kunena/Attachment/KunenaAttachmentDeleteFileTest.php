@@ -23,6 +23,7 @@ function unlink(string $file): bool
 namespace Kunena\Tests\Unit\Libraries\Kunena\Attachment;
 
 use Kunena\Forum\Libraries\Attachment\KunenaAttachment;
+use Kunena\Tests\Unit\Support\EmptyDatabase;
 use Kunena\Tests\Unit\UnitTestCase;
 use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use Throwable;
@@ -37,6 +38,9 @@ class KunenaAttachmentDeleteFileTest extends UnitTestCase
     public function testAFileWhichCannotBeDeletedDoesNotKeepTheOtherOnes(): void
     {
         $this->requireJoomla();
+
+        // No other attachment has the files: without an answer of the database they stay.
+        EmptyDatabase::install();
 
         $folder = 'media/kunena/attachments/delete-test-' . bin2hex(random_bytes(4));
         $path   = JPATH_ROOT . '/' . $folder;

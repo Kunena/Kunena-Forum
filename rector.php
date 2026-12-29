@@ -7,6 +7,7 @@ use Rector\CodeQuality\Rector\BooleanAnd\RepeatedAndNotEqualToNotInArrayRector;
 use Rector\CodeQuality\Rector\BooleanOr\RepeatedOrEqualToInArrayRector;
 use Rector\CodeQuality\Rector\Catch_\ThrowWithPreviousExceptionRector;
 use Rector\CodeQuality\Rector\ClassMethod\ExplicitReturnNullRector;
+use Rector\CodeQuality\Rector\ClassMethod\InlineArrayReturnAssignRector;
 use Rector\CodeQuality\Rector\Empty_\SimplifyEmptyCheckOnEmptyArrayRector;
 use Rector\CodeQuality\Rector\Equal\UseIdenticalOverEqualWithSameTypeRector;
 use Rector\CodeQuality\Rector\FuncCall\ChangeArrayPushToArrayAssignRector;
@@ -90,6 +91,7 @@ return RectorConfig::configure()
         ExplicitMockExpectsCallRector::class,
         ExplicitNullableObjectInstanceRector::class,
         ExplicitReturnNullRector::class,
+        InlineArrayReturnAssignRector::class,
         OwnClassNameToSelfRector::class,
         OwnClassTypeToSelfRector::class,
         RemoveAlwaysElseRector::class,

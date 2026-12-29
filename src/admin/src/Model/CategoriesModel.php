@@ -436,10 +436,7 @@ class CategoriesModel extends KunenaModel
      */
     protected function getReorderConditions(Table $table): array
     {
-        $condition   = [];
-        $condition[] = 'parentid = ' . (int) $table->parentid;
-
-        return $condition;
+        return ['parentid = ' . (int) $table->parentid];
     }
 
     /**

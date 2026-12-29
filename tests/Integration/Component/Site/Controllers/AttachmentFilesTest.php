@@ -1,0 +1,111 @@
+<?php
+
+/**
+ * Kunena Component
+ *
+ * @package         Kunena.Tests
+ *
+ * @copyright       Copyright (C) 2008 - @currentyear@ Kunena Team. All rights reserved.
+ * @license         https://www.gnu.org/copyleft/gpl.html GNU/GPL
+ * @link            https://www.kunena.org
+ **/
+
+namespace Kunena\Tests\Integration\Component\Site\Controllers;
+
+use Joomla\Registry\Registry;
+use Kunena\Forum\Libraries\Attachment\KunenaAttachmentHelper;
+use Kunena\Forum\Libraries\Template\KunenaTemplate;
+use Kunena\Forum\Site\Controllers\TopicController;
+use Kunena\Forum\Site\Controllers\TopicsController;
+use Kunena\Tests\Integration\Component\ControllerTestCase;
+use PHPUnit\Framework\Attributes\TestWith;
+use ReflectionProperty;
+
+/**
+ * The files of the attachments on the disk, in a folder of the test, after the tasks of the forum.
+ */
+class AttachmentFilesTest extends ControllerTestCase
+{
+    protected array $superUsers = [10];
+
+    protected array $settings = ['pubWrite' => 1, 'userEdit' => 1, 'userEditTime' => 0, 'floodProtection' => 0, 'privateMessage' => 1, 'userDeleteMessage' => 2];
+
+    private string $class = TopicController::class;
+
+    private string $folder = '';
+
+    protected function controller(): string
+    {
+        return $this->class;
+    }
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        \defined('KPATH_FRAMEWORK') || \define('KPATH_FRAMEWORK', \dirname(__DIR__, 5) . '/src/libraries/kunena');
+        $template         = $this->createStub(KunenaTemplate::class);
+        $template->params = new Registry(['disableEmoticons' => '1']);
+        $this->replace(KunenaTemplate::class, '_instances', ['agora' => $template]);
+        array_map($this->user(...), [10, 20, 21]);
+        $this->insertRow('#__kunena_user_categories', ['user_id' => 10, 'category_id' => 0, 'role' => 2, 'params' => '']);
+        $this->insertRow('#__kunena_topics', ['id' => 1, 'category_id' => 2, 'subject' => 'T', 'posts' => 3, 'attachments' => 2, 'language' => '*', 'first_post_id' => 1, 'first_post_time' => 1001, 'first_post_userid' => 20, 'last_post_id' => 3, 'last_post_time' => 1003, 'last_post_userid' => 20]);
+
+        foreach ([1, 2, 3] as $id) {
+            $this->insertRow('#__kunena_messages', ['id' => $id, 'parent' => $id > 1 ? 1 : 0, 'thread' => 1, 'catid' => 2, 'userid' => 20, 'name' => 'N', 'subject' => 'T', 'time' => 1000 + $id, 'ip' => '', 'notified' => 1]);
+            $this->insertRow('#__kunena_messages_text', ['mesid' => $id, 'message' => "Message $id"]);
+        }
+
+        $this->folder = 'media/kunena/attachments/test-' . bin2hex(random_bytes(6));
+        mkdir(JPATH_ROOT . "/$this->folder/raw", 0777, true);
+    }
+
+    protected function tearDown(): void
+    {
+        $this->nextRequest();
+        array_map(unlink(...), array_filter(glob(JPATH_ROOT . "/$this->folder/{,raw/}*", GLOB_BRACE) ?: [], is_file(...)));
+        rmdir(JPATH_ROOT . "/$this->folder/raw");
+        rmdir(JPATH_ROOT . "/$this->folder");
+        parent::tearDown();
+    }
+
+    /**
+     * The end of the request: the attachments delete their files when PHP lets them go.
+     */
+    private function nextRequest(): void
+    {
+        foreach (['_instances', '_messages', '_messagesLoaded'] as $name) {
+            (new ReflectionProperty(KunenaAttachmentHelper::class, $name))->setValue(null, []);
+        }
+
+        gc_collect_cycles();
+    }
+
+    private function attachment(int $id, int $mesid, string $name, int $userid = 20): void
+    {
+        file_put_contents(JPATH_ROOT . "/$this->folder/$name", 'content');
+        $this->insertRow('#__kunena_attachments', ['id' => $id, 'mesid' => $mesid, 'userid' => $userid, 'folder' => $this->folder, 'filename' => $name, 'filename_real' => $name, 'filetype' => 'text/plain', 'size' => 7, 'hash' => '', 'caption' => '', 'protected' => 0]);
+    }
+
+    /**
+     * "Permanently delete" of a topic without a published post took the uploads of the members who were writing a post.
+     */
+    #[TestWith([0, 0])]
+    #[TestWith([2, 2])]
+    #[TestWith([1, 1])]
+    #[TestWith([0, 2])]
+    public function testThePermanentDeleteOfATopicTakesOnlyItsOwnFiles(int $topic, int $post): void
+    {
+        $this->getDBDriver()->setQuery("UPDATE #__kunena_topics SET hold = $topic")->execute();
+        $this->getDBDriver()->setQuery("UPDATE #__kunena_messages SET hold = $post")->execute();
+        $this->attachment(1, 0, 'being-written.txt', 21);
+        $this->attachment(2, 3, 'posted.txt');
+        $this->class = TopicsController::class;
+        $this->runTask('permdel', 10, ['topics' => [1 => '1']], 'post', 'site');
+        $this->nextRequest();
+
+        $this->assertOnlyMessage('COM_KUNENA_BULKMSG_DELETED', 'success');
+        $this->assertEquals([['id' => 1]], $this->fetchAll('SELECT id FROM #__kunena_attachments'));
+        $this->assertFileExists(JPATH_ROOT . "/$this->folder/being-written.txt");
+        $this->assertFileDoesNotExist(JPATH_ROOT . "/$this->folder/posted.txt");
+    }
+}

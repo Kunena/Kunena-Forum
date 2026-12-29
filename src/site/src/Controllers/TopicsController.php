@@ -18,11 +18,8 @@ namespace Kunena\Forum\Site\Controllers;
 use Exception;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Session\Session;
-use Joomla\Database\Exception\ExecutionFailureException;
 use Joomla\Utilities\ArrayHelper;
-use Kunena\Forum\Libraries\Attachment\KunenaAttachmentFinder;
 use Kunena\Forum\Libraries\Controller\KunenaController;
-use Kunena\Forum\Libraries\Error\KunenaError;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
@@ -93,12 +90,7 @@ class TopicsController extends KunenaController
             $this->app->enqueueMessage(Text::_('COM_KUNENA_NO_TOPICS_SELECTED'), 'notice');
             $this->setRedirectBack();
         } else {
-            // The files of the topics which the user may delete for good, read before they are deleted. They were read for all the
-            // ids of the request: the files of a topic whose delete was refused were deleted too (any member could delete the
-            // files of the posts of others).
-            $allowed  = array_filter($topics, static fn (KunenaTopic $topic): bool => !$topic->tryAuthorise('permdelete', null, false));
-            $messages = KunenaMessageHelper::getMessagesByTopics(array_map(static fn (KunenaTopic $topic): int => (int) $topic->id, array_values($allowed))) ?: [];
-
+            // The files of the posts go with their topic (KunenaTopic::delete()).
             foreach ($topics as $topic) {
                 try {
                     $topic->tryAuthorise('permdelete');
@@ -124,54 +116,6 @@ class TopicsController extends KunenaController
             if ($done) {
                 KunenaUserHelper::recount();
                 KunenaMessageThankyouHelper::recount();
-            }
-
-            // The files of the posts of the topics which were deleted.
-            $deleted  = array_map(static fn ($topic): int => (int) $topic->id, $done);
-            $messages = array_filter($messages, static fn (array $message): bool => \in_array((int) $message['thread'], $deleted, true));
-
-            // Delete attachments in each message
-            $finder = new KunenaAttachmentFinder();
-            $finder->where('mesid', 'IN', array_keys($messages) ?: [0]);
-            $attachments = $finder->find();
-
-            if ($finder->count() > 0) {
-                foreach ($attachments as $instance) {
-                    $instance->exists(false);
-                    unset($instance);
-                }
-
-                $query = $this->db->createQuery()->select(['a.id'])
-                    ->from($this->db->quoteName('#__kunena_attachments', 'a'))
-                    ->leftJoin($this->db->quoteName('#__kunena_messages', 'm') . ' ON ' . $this->db->quoteName('a.mesid') . '=' . $this->db->quoteName('m.id'))
-                    // Not the uploads which wait for their message (mesid 0), as KunenaAttachmentHelper::cleanup(): the pending
-                    // uploads of every user who was writing a post were removed.
-                    ->where($this->db->quoteName('a.mesid') . ' > 0')
-                    ->where($this->db->quoteName('m.id') . ' IS NULL');
-                $this->db->setQuery($query);
-
-                try {
-                    $list = $this->db->loadObjectList('id');
-                } catch (ExecutionFailureException $e) {
-                    KunenaError::displayDatabaseError($e);
-
-                    return false;
-                }
-
-                $orphanIds = array_keys($list);
-
-                if ($orphanIds) {
-                    $query = $this->db->createQuery()->delete($this->db->quoteName('#__kunena_attachments'))->where($this->db->quoteName('id') . ' IN (' . implode(',', array_map(intval(...), $orphanIds)) . ')');
-                    $this->db->setQuery($query);
-
-                    try {
-                        $this->db->execute();
-                    } catch (ExecutionFailureException $e) {
-                        KunenaError::displayDatabaseError($e);
-
-                        return false;
-                    }
-                }
             }
         }
 

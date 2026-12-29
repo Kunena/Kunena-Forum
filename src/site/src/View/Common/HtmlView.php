@@ -484,7 +484,9 @@ class HtmlView extends KunenaView
             }
 
             return $name;
-        } elseif ($my->userid == 0 && !KunenaFactory::getConfig()->userlistAllowed) {
+        }
+
+        if ($my->userid == 0 && !KunenaFactory::getConfig()->userlistAllowed) {
             return false;
         }
         $link = KunenaFactory::getProfile()->getUserListURL($action);

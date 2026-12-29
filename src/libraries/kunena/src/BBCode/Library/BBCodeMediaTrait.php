@@ -575,11 +575,11 @@ trait BBCodeMediaTrait
             }
 
             throw new Exception('Render ebay item: the eBay API answered with HTTP status ' . $response->getStatusCode());
-        } else {
-            $respOauthError = json_decode((string) $responseOauth->getBody());
-
-            throw new Exception($respOauthError->error_description);
         }
+
+        $respOauthError = json_decode((string) $responseOauth->getBody());
+
+        throw new Exception($respOauthError->error_description);
     }
 
     /**

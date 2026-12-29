@@ -1129,7 +1129,9 @@ class TopicController extends KunenaController
             $this->setRedirectBack();
 
             return;
-        } elseif (!$visible) {
+        }
+
+        if (!$visible) {
             if ($hasPrivate) {
                 // Allow empty message if private message part has been filled up.
                 $message->message = trim((string) $message->message) !== '' ? $message->message : "[PRIVATE={$message->userid}]";

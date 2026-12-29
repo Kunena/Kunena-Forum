@@ -168,9 +168,13 @@ trait BBCodeTextTrait
         if ($action == BBCode::BBCODE_CHECK) {
             if (!\is_string($default) || \strlen($default) === 0) {
                 return true;
-            } elseif (isset($list_styles[$default])) {
+            }
+
+            if (isset($list_styles[$default])) {
                 return true;
-            } elseif (isset($ci_list_styles[strtolower($default)])) {
+            }
+
+            if (isset($ci_list_styles[strtolower($default)])) {
                 return true;
             }
 

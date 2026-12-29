@@ -91,4 +91,13 @@ class MovedPostsStateTest extends ControllerTestCase
         $this->click('undelete', ['id' => 2]);
         $this->assertSame([3], array_keys($this->column('#__kunena_messages', 'hold', 'hold = 0')), 'after the restore of the target');
     }
+    public function testAScheduledReplyStillWaitsForItsDateAfterTheRestoreOfItsWaitingTopic(): void
+    {
+        $this->topic(1, 1, [1 => ['hold' => 1], 2 => ['hold' => 1, 'scheduled_time' => 4000000000, 'notified' => 0]]);
+
+        $this->click('delete', ['id' => 1]);
+        $this->click('undelete', ['id' => 1]);
+
+        $this->assertSame([2 => 1], $this->column('#__kunena_messages', 'hold', 'id = 2'));
+    }
 }

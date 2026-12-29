@@ -2711,6 +2711,17 @@ class KunenaTopic extends KunenaDatabaseObject
             )->loadColumn()
             : [];
 
+        // The delete of a topic which waits for approval leaves them too: the restore published them before their date. Only with a post for the
+        // moderators: a topic with nothing but such replies came back empty.
+        $keepsScheduled = (int) $this->_hold === KunenaForum::UNAPPROVED && $this->hold >= KunenaForum::DELETED && (int) $this->_db->setQuery(
+            $this->_db->createQuery()
+                ->select('COUNT(*)')
+                ->from($this->_db->quoteName('#__kunena_messages'))
+                ->where($this->_db->quoteName('thread') . ' = ' . (int) $this->id)
+                ->where($this->_db->quoteName('hold') . ' = ' . KunenaForum::UNAPPROVED)
+                ->where('(' . $this->_db->quoteName('scheduled_time') . ' = 0 OR ' . $this->_db->quoteName('scheduled_review') . ' <> 0)')
+        )->loadResult() > 0;
+
         $query      = $this->_db->createQuery();
         $query->update($this->_db->quoteName('#__kunena_messages'))
             ->set($this->_db->quoteName('hold') . ' = ' . $this->_db->quote($this->hold))
@@ -2719,7 +2730,7 @@ class KunenaTopic extends KunenaDatabaseObject
 
         // Not the replies which wait for their date (as in the approval of one reply): they were published with the topic at once, and
         // nobody was told.
-        if ((int) $this->_hold === KunenaForum::UNAPPROVED && $this->hold === KunenaForum::PUBLISHED) {
+        if ($keepsScheduled || ((int) $this->_hold === KunenaForum::UNAPPROVED && $this->hold === KunenaForum::PUBLISHED)) {
             $query->where('(' . $this->_db->quoteName('scheduled_time') . ' = 0 OR ' . $this->_db->quoteName('scheduled_review') . ' <> 0)');
         }
 

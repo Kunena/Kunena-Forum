@@ -379,8 +379,9 @@ class TopicsController extends KunenaController
                     $topic->tryAuthorise('approve');
                     $wasUnapproved = $topic->hold == 1;
 
-                    // Only a topic which waits for approval (a deleted one came back, an approved one notified again).
-                    if (!$wasUnapproved) {
+                    // Only a topic which waits for approval (a deleted one came back, an approved one notified again). One with only a reply which
+                    // waits for its date does not, as in the approval of one topic: it was in the category without a post.
+                    if (!$topic->waitsForApproval()) {
                         continue;
                     }
 

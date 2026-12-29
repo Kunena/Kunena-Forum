@@ -18,6 +18,7 @@ use Kunena\Forum\Administrator\Controller\ToolsController;
 use Kunena\Forum\Libraries\Log\KunenaLog;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Libraries\Tools\KunenaTopicManager;
+use Kunena\Forum\Site\Controllers\TopicController;
 use Kunena\Tests\Integration\Component\ControllerTestCase;
 use ReflectionProperty;
 
@@ -39,9 +40,11 @@ class ApproveNotifiesTest extends ControllerTestCase
 
     protected array $superUsers = [self::ADMIN];
 
+    private string $controller = ToolsController::class;
+
     protected function controller(): string
     {
-        return ToolsController::class;
+        return $this->controller;
     }
 
     protected function setUp(): void
@@ -125,5 +128,20 @@ class ApproveNotifiesTest extends ControllerTestCase
 
         $this->assertSame([KunenaLog::LOG_POST_APPROVE, KunenaLog::LOG_POST_DELETE], array_column($entries, 'operation'), json_encode($this->messages));
         $this->assertSame([self::ADMIN, self::ADMIN], array_map(intval(...), array_column($entries, 'user_id')));
+    }
+    /**
+     * The first post is a scheduled reply and the second one waits: the subscribers are told once about the one which is published.
+     */
+    public function testATopicOfTheSiteWhoseFirstPostIsScheduled(): void
+    {
+        $this->controller = TopicController::class;
+        $this->insertRow('#__kunena_user_categories', ['user_id' => self::ADMIN, 'category_id' => 0, 'role' => 2, 'params' => '']);
+        $this->topic(1);
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_messages SET scheduled_time = ' . (time() + 86400) . ' WHERE id = 1')->execute();
+
+        $this->runTask('approve', self::ADMIN, ['id' => 1, 'catid' => self::CATEGORY], 'get', 'site');
+
+        $this->assertSame([1 => 1, 2 => 0], array_map(intval(...), $this->column('#__kunena_messages', 'hold')), json_encode($this->messages));
+        $this->assertTold(2);
     }
 }

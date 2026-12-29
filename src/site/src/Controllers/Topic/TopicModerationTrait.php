@@ -888,7 +888,10 @@ trait TopicModerationTrait
         // and an approved one was approved again with its notifications. A reply which waits for its date (scheduled, not held
         // for review) does not wait for a moderator either: it was published at once, before the date which its author chose, and
         // the subscribers were told (the queue of the moderation leaves it out, KunenaModerationQueue).
-        if (!$wasUnapproved || ((int) $message->scheduled_time && !(int) $message->scheduled_review)) {
+        // A topic waits as long as one of its messages does: the first one can be a scheduled reply (the posts before it were deleted).
+        $scheduled = $target instanceof KunenaMessage ? (int) $message->scheduled_time && !(int) $message->scheduled_review : !$target->waitsForApproval();
+
+        if (!$wasUnapproved || $scheduled) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_MODERATE_APPROVE_NOT_WAITING'), 'notice');
             $this->setRedirect($target->getUrl($this->return, false));
 
@@ -920,6 +923,11 @@ trait TopicModerationTrait
             $this->setRedirect($target->getUrl($this->return, false));
 
             return;
+        }
+
+        // The first post which is published now: before it can be a scheduled reply, which still waits (the subscribers were told twice about the next one).
+        if ($target instanceof KunenaTopic) {
+            $message = KunenaMessageHelper::get($target->first_post_id, true);
         }
 
         if ($this->config->logModeration) {

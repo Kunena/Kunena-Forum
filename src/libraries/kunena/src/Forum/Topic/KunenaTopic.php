@@ -2595,6 +2595,29 @@ class KunenaTopic extends KunenaDatabaseObject
     }
 
     /**
+     * Does the topic wait for a moderator: not one where only replies which wait for their date (scheduled, not held for review) are left. One
+     * without a waiting message does (old data, where the topic and its messages differ): the approval is the only way to show it.
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    public function waitsForApproval(): bool
+    {
+        if ((int) $this->hold !== KunenaForum::UNAPPROVED) {
+            return false;
+        }
+
+        $db    = $this->_db;
+        $query = $db->createQuery()
+            ->select('MAX(' . $db->quoteName('scheduled_time') . ' = 0 OR ' . $db->quoteName('scheduled_review') . ' <> 0)')
+            ->from($db->quoteName('#__kunena_messages'))
+            ->where($db->quoteName('thread') . ' = ' . (int) $this->id)
+            ->where($db->quoteName('hold') . ' = ' . KunenaForum::UNAPPROVED);
+
+        return (bool) ($db->setQuery($query)->loadResult() ?? true);
+    }
+
+    /**
      * @param   int  $value  value
      *
      * @throws  Exception

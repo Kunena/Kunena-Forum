@@ -52,6 +52,7 @@ class ConfigDefinitionTest extends UnitTestCase
             'joomla mail templates'      => ['useMailTemplates', 'radio', '0'],
             'popup notifications'        => ['popupNotifications', 'radio', '1'],
             'popup interval'             => ['popupNotificationsInterval', 'number', '30'],
+            'popup hide after'           => ['popupNotificationsHideAfter', 'number', '10'],
             'link cards'                 => ['linkPreview', 'radio', '1'],
             'link cards in a message'    => ['linkPreviewMax', 'number', '3'],
             'sites without link cards'   => ['linkPreviewBlock', 'textarea', ''],
@@ -109,6 +110,7 @@ class ConfigDefinitionTest extends UnitTestCase
     {
         return [
             'popup interval'          => ['popupNotificationsInterval', '10', '300'],
+            'popup hide after'        => ['popupNotificationsHideAfter', '0', '300'],
             'link cards in a message' => ['linkPreviewMax', '1', '20'],
         ];
     }
@@ -126,6 +128,7 @@ class ConfigDefinitionTest extends UnitTestCase
     {
         return [
             'popup interval'        => ['popupNotificationsInterval', 'popupNotifications:1'],
+            'popup hide after'      => ['popupNotificationsHideAfter', 'popupNotifications:1'],
             'link cards in message' => ['linkPreviewMax', 'linkPreview:1'],
             'sites without cards'   => ['linkPreviewBlock', 'linkPreview:1'],
             'ban from'              => ['quickBanLevel', 'quickBan:1'],

@@ -22,6 +22,8 @@
 		}
 
 		const interval = Math.max(10, parseInt(options.interval, 10) || 30) * 1000;
+		// 0 is a value of its own: the popup stays until the user closes it. Anything which is no whole number is the default.
+		const hideAfter = (/^\d+$/.test(options.hideAfter) ? Number(options.hideAfter) : 10) * 1000;
 		const labels = options.labels || {};
 		// With the folder of the site: two forums of one host share the storage.
 		const key = 'kunena.notify.' + (options.userid || 0) + (Joomla.getOptions('system.paths')?.root || '');
@@ -148,8 +150,8 @@
 			const arm = () => {
 				window.clearTimeout(timer);
 
-				if (!hovered && !focused) {
-					timer = window.setTimeout(() => remove(toast), 10000);
+				if (hideAfter && !hovered && !focused) {
+					timer = window.setTimeout(() => remove(toast), hideAfter);
 				}
 			};
 
@@ -236,6 +238,7 @@
 					more.className = 'kunena-notify-more';
 					more.textContent = (labels.more || '+%d').replace('%d', data.more);
 					getContainer().append(more);
+					// It has no button to close it, so it always goes by itself.
 					window.setTimeout(() => more.remove(), 10000);
 				}
 			} catch (e) {

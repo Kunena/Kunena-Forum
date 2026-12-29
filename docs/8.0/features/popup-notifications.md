@@ -33,6 +33,7 @@ While a forum page is open, a small popup appears with a link to the message whe
 | --- | --- | --- |
 | Popup notifications | Kunena configuration, *E-mails and notifications* › *Notifications* | Yes |
 | Popup check (seconds) | same tab (minimum 10) | 30 |
+| Hide after (seconds) | same tab (0 to 300; 0 keeps the popup until the user closes it or opens the message) | 10 |
 
 ---
 

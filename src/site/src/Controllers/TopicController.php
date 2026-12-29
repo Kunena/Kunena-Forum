@@ -451,14 +451,17 @@ class TopicController extends KunenaController
         // another user who replied the same ("Thanks!") within the minute lost his reply. For a guest, also his name.
         $duplicatetimewindow = $dateNowUnix - 60;
         $lastTopic           = $topic->getCategory()->getLastTopic();
-
-        if (
-            $lastTopic->subject == $topic->subject && $lastTopic->last_post_time >= $duplicatetimewindow
+        $duplicate           = $lastTopic->subject == $topic->subject && $lastTopic->last_post_time >= $duplicatetimewindow
             && $lastTopic->category_id == $topic->category_id && $lastTopic->last_post_id == $topic->last_post_id
             && $lastTopic->id == $topic->id && $lastTopic->last_post_message == $message->message
             && (int) $lastTopic->last_post_userid === (int) $this->me->userid
-            && ($this->me->userid || (string) $lastTopic->last_post_guest_name === (string) $message->name)
-        ) {
+            && ($this->me->userid || (string) $lastTopic->last_post_guest_name === (string) $message->name);
+        $sent                = $duplicate ? KunenaMessageHelper::get((int) $lastTopic->last_post_id) : null;
+
+        // The request before it was stopped after the post was saved, and its private part is not there: it is added, after the checks of its text.
+        $unfinished = $sent && $this->lacksPrivatePart($sent, $fields['private']) ? $sent : null;
+
+        if ($duplicate && !$unfinished) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_POST_DUPLICATE_IGNORED'), 'error');
 
             // The text is posted: the next form of a reply in this topic had it again, in the place of its quote.
@@ -608,6 +611,12 @@ class TopicController extends KunenaController
             $message->hold = 1;
         }
 
+        if ($unfinished) {
+            $this->finishPrivatePart($unfinished, $private);
+
+            return;
+        }
+
         // A reply which waits for approval (or for its time) does not rename its topic: the post was hidden, and its new title was in all the lists.
         if (($message->hold || $scheduledTime > 0) && !$isNew && !$topic->hold) {
             $topic->subject = $topicSubject;
@@ -644,6 +653,14 @@ class TopicController extends KunenaController
             // Remembered for the flood protection: a message of an anonymous post keeps no user and no IP address.
             $this->app->setUserState('com_kunena.lastposttime', $dateNowUnix);
         } catch (Exception $e) {
+            $unfinished = KunenaMessageHelper::get($message->duplicateOf());
+
+            if ($this->lacksPrivatePart($unfinished, $private)) {
+                $this->finishPrivatePart($unfinished, $private);
+
+                return;
+            }
+
             $this->app->enqueueMessage($e->getMessage(), 'error');
             $this->setRedirectBack();
 
@@ -690,6 +707,7 @@ class TopicController extends KunenaController
         }
 
         // Message has been sent, we can now clear saved form
+        $posted = $this->app->getUserState('com_kunena.postfields');
         $this->app->setUserState('com_kunena.postfields', null);
 
         // Create Poll
@@ -756,6 +774,8 @@ class TopicController extends KunenaController
             $this->postPrivate($message, $private);
         } catch (Exception $e) {
             $this->app->enqueueMessage($e->getMessage(), 'error');
+            // The post is there. The form comes back with the private text: sent again, it is added to the post.
+            $this->app->setUserState('com_kunena.postfields', $posted);
             $this->setRedirectBack();
 
             return; // -- abort
@@ -1217,6 +1237,7 @@ class TopicController extends KunenaController
         }
 
         // Saved: the fields are not for a form any more.
+        $posted = $this->app->getUserState('com_kunena.postfields');
         $this->app->setUserState('com_kunena.postfields', null);
 
         // The uploads which the saved message took are active now. They were marked before the checks of the post: a refused post
@@ -1347,7 +1368,16 @@ class TopicController extends KunenaController
         $this->removeOrphanedAttachments();
 
         // Edit Private message.
-        $this->editPrivate($message, $private);
+        try {
+            $this->editPrivate($message, $private);
+        } catch (Exception $e) {
+            // The form comes back with the private text.
+            $this->app->enqueueMessage($e->getMessage(), 'error');
+            $this->app->setUserState('com_kunena.postfields', $posted);
+            $this->setRedirectBack();
+
+            return;
+        }
 
         $activity->onAfterEdit($message);
 

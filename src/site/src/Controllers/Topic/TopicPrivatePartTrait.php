@@ -19,7 +19,9 @@ use Exception;
 use Joomla\CMS\Language\Text;
 use Kunena\Forum\Libraries\Attachment\KunenaAttachmentHelper;
 use Kunena\Forum\Libraries\Controller\KunenaController;
+use Kunena\Forum\Libraries\Database\KunenaTransaction;
 use Kunena\Forum\Libraries\Error\KunenaError;
+use Kunena\Forum\Libraries\Forum\Draft\KunenaDraftHelper;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\KunenaPrivate\KunenaPrivateMessage;
 use Kunena\Forum\Libraries\KunenaPrivate\Message\KunenaPrivateMessageFinder;
@@ -82,7 +84,76 @@ trait TopicPrivatePartTrait
             ->order('id')
             ->limit(1);
 
-        return $finder->firstOrNew();
+        $private = $finder->firstOrNew();
+
+        if (!$private->exists()) {
+            // None, or could it not be read? A second one was made, and the first one stayed beside it. (An error of this query is thrown.)
+            $query = $this->db->createQuery()
+                ->select('COUNT(*)')
+                ->from($this->db->quoteName('#__kunena_private', 'p'))
+                ->innerJoin($this->db->quoteName('#__kunena_private_post_map', 'm') . ' ON ' . $this->db->quoteName('m.private_id') . ' = ' . $this->db->quoteName('p.id'))
+                ->where($this->db->quoteName('m.message_id') . ' = ' . (int) $message->id)
+                ->where($this->db->quoteName('p.parent_id') . ' = 0');
+
+            if ((int) $this->db->setQuery($query)->loadResult() > 0) {
+                throw new Exception(Text::_('COM_KUNENA_LIB_MESSAGE_ERROR_NOT_SAVED'));
+            }
+        }
+
+        return $private;
+    }
+
+    /**
+     * Is a message of the user saved without the private part which the form has? The request which posted it was stopped before the private part:
+     * the same post again was refused as a double one, and the private text was lost.
+     *
+     * @param   KunenaMessage  $message  The message which was saved.
+     * @param   string         $text     The private text of the form.
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    protected function lacksPrivatePart(KunenaMessage $message, string $text): bool
+    {
+        return $message->exists() && $this->me->userid && (int) $message->userid === (int) $this->me->userid && $this->config->privateMessage
+            && (trim($text) !== '' || $this->hasPrivateFile($message))
+            && !$this->savedPrivatePart($message)->exists();
+    }
+
+    /**
+     * Add the missing private part to a message, and tell those who were not told of the message yet (the private part comes before the e-mails).
+     *
+     * @param   KunenaMessage  $message  The message, see lacksPrivatePart().
+     * @param   string         $body     The text of the private part, checked as the text of the message is.
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    protected function finishPrivatePart(KunenaMessage $message, string $body): void
+    {
+        try {
+            $this->postPrivate($message, $body);
+        } catch (Exception $e) {
+            $this->app->enqueueMessage($e->getMessage(), 'error');
+            $this->setRedirectBack();
+
+            return;
+        }
+
+        $this->app->setUserState('com_kunena.postfields', null);
+
+        if (!$message->scheduled_time || $message->scheduled_review) {
+            $message->processNotification();
+        }
+
+        $message->sendMentionNotifications();
+        $this->app->enqueueMessage(Text::_((int) $message->hold === 1 ? 'COM_KUNENA_POST_SUCCES_REVIEW' : 'COM_KUNENA_POST_SUCCESS_POSTED'), 'success');
+
+        if ($draftId = $this->app->getInput()->post->getInt('draftid', 0)) {
+            KunenaDraftHelper::delete($draftId, $this->me->userid);
+        }
+
+        $this->setRedirect($message->isAuthorised('read', null, false) ? $message->getUrl(null, false) : $message->getCategory()->getUrl(null, false));
     }
 
     /**
@@ -145,12 +216,20 @@ trait TopicPrivatePartTrait
             $private->users()->add($pAuthor->userid);
         }
 
-        $private->attachments()->setMapped($attachIds);
+        // The text with its post and its readers, whole or not at all: the page said that all was posted, and the text was nowhere.
+        if (!KunenaTransaction::run($this->db, static fn (): bool => $private->save())) {
+            throw new Exception(Text::_('COM_KUNENA_LIB_MESSAGE_ERROR_NOT_SAVED'));
+        }
 
-        try {
-            $private->save();
-        } catch (Exception $e) {
-            KunenaError::displayDatabaseError($e);
+        // Then the files: one which is gone from the disk does not take the text.
+        if ($attachIds) {
+            $private->attachments()->setMapped($attachIds);
+
+            try {
+                $private->save();
+            } catch (Exception $e) {
+                KunenaError::displayDatabaseError($e);
+            }
         }
 
         // The entry has the user and his IP address, which an anonymous message does not keep.

@@ -381,6 +381,12 @@ class KunenaMessage extends KunenaDatabaseObject
     protected bool $_noFloodCheck = false;
 
     /**
+     * @var     integer  The message which has this text already, when the check refused this one (duplicateOf()).
+     * @since   Kunena 8.0
+     */
+    protected int $_duplicateOf = 0;
+
+    /**
      * @var     boolean  Its author is not there when it is published (publishWithoutAuthor()).
      * @since   Kunena 8.0
      */
@@ -674,11 +680,23 @@ class KunenaMessage extends KunenaDatabaseObject
             }
 
             if ($id) {
+                $this->_duplicateOf = (int) $id;
+
                 throw new Exception(Text::_('COM_KUNENA_POST_DUPLICATE_IGNORED'), 409);
             }
         }
 
         return true;
+    }
+
+    /**
+     * The message for which this new one was refused, as it has the same text (0: it was not refused for that).
+     *
+     * @since   Kunena 8.0
+     */
+    public function duplicateOf(): int
+    {
+        return $this->_duplicateOf;
     }
 
     /**

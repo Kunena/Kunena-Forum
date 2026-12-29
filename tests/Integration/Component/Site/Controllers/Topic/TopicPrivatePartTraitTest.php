@@ -74,6 +74,8 @@ class TopicPrivatePartTraitTest extends LibraryTestCase
 
             public mixed $input = null;
 
+            public mixed $db = null;
+
             public function edit(KunenaMessage $message, string $body): void
             {
                 $this->editPrivate($message, $body);
@@ -82,6 +84,7 @@ class TopicPrivatePartTraitTest extends LibraryTestCase
         $controller->me     = KunenaUserHelper::get(42);
         $controller->config = (object) $this->settings;
         $controller->input  = new Input(['attachment_private' => $files]);
+        $controller->db     = $this->getDBDriver();
         $controller->edit($message, $body);
     }
 

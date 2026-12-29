@@ -14,6 +14,7 @@ namespace Kunena\Tests\Integration\Component\Site\Controllers;
 
 use Closure;
 use Joomla\Registry\Registry;
+use Kunena\Forum\Administrator\Controller\CategoriesController;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
@@ -87,6 +88,25 @@ class CategoryChangesTest extends ControllerTestCase
 
         $this->assertFalse($this->strangerReads());
         $this->assertSame(0, $this->as(21, fn () => KunenaTopicHelper::getLatestTopics(false, 0, 20)[0]));
+    }
+
+    private function sees(int $user, int $category): array
+    {
+        return $this->as($user, function () use ($category) {
+            $c = KunenaCategoryHelper::get($category);
+
+            return ['listed' => KunenaTopicHelper::getLatestTopics($category, 0, 20)[0], 'mayPost' => $c->isAuthorised('topic.create'), 'button' => $c->getNewTopicCategory()->exists()];
+        });
+    }
+
+    public function testACategoryWhoseOnlyChannelIsDeletedShowsItsOwnTopicsAgain(): void
+    {
+        $this->set("channels = '3' WHERE id = 2");
+        $this->class = CategoriesController::class;
+        $this->runTask('delete', 10, ['cid' => [3]], 'post', 'administrator');
+        $this->assertOnlyMessage('COM_KUNENA_A_CATEGORY_DELETED', 'success');
+
+        $this->assertSame(['listed' => 1, 'mayPost' => true, 'button' => true], $this->sees(20, 2));
     }
 }
 

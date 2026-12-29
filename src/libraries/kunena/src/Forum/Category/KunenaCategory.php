@@ -1830,6 +1830,11 @@ class KunenaCategory extends KunenaDatabaseObject
                     // default (what the visitor may read) left out the children he may not read from the list of all the channels.
                     $this->_channels['none'] += KunenaCategoryHelper::getChildren($this->id, 1, ['action' => 'none']);
                 }
+
+                // The categories which it showed are deleted: it shows its own topics again. It had no topics and took no new ones.
+                if (!$this->_channels['none'] && !isset($ids['CHILDREN'])) {
+                    $this->_channels['none'][$this->id] = $this;
+                }
             }
         }
 

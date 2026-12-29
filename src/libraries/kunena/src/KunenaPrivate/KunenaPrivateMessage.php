@@ -239,16 +239,12 @@ class KunenaPrivateMessage extends KunenaDatabaseObject
      */
     public function displayField(string $field)
     {
-        switch ($field) {
-            case 'id':
-                return \intval($this->id);
-            case 'subject':
-                return KunenaParser::parseText($this->subject);
-            case 'body':
-                return KunenaParser::parseBBCode($this->body, $this);
-        }
-
-        return '';
+        return match ($field) {
+            'id'      => \intval($this->id),
+            'subject' => KunenaParser::parseText($this->subject),
+            'body'    => KunenaParser::parseBBCode($this->body, $this),
+            default   => '',
+        };
     }
 
     /**

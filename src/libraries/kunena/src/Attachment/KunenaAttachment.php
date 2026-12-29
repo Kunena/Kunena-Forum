@@ -347,40 +347,24 @@ class KunenaAttachment extends KunenaDatabaseObject
             $this->initialize();
         }
 
-        switch ($property) {
-            case 'width':
-                return $this->width;
-            case 'height':
-                return $this->height;
-            case 'filename':
-                return $this->filename;
-            case 'folder':
-                return $this->folder;
-            case 'userid':
-                return $this->userid;
-            case 'mesid':
-                return $this->mesid;
-            case 'protected':
-                return $this->protected;
-            case 'hash':
-                return $this->hash;
-            case 'size':
-                return $this->size;
-            case 'filetype':
-                return $this->filetype;
-            case 'filename_real':
-                return $this->filename_real;
-            case 'inline':
-                return $this->inline;
-            case 'status':
-                return $this->status;
-            case 'typeAlias':
-                return $this->typeAlias;
-            case 'caption':
-                return $this->caption;
-        }
-
-        throw new InvalidArgumentException(\sprintf('Property "%s" is not defined', $property));
+        return match ($property) {
+            'width'         => $this->width,
+            'height'        => $this->height,
+            'filename'      => $this->filename,
+            'folder'        => $this->folder,
+            'userid'        => $this->userid,
+            'mesid'         => $this->mesid,
+            'protected'     => $this->protected,
+            'hash'          => $this->hash,
+            'size'          => $this->size,
+            'filetype'      => $this->filetype,
+            'filename_real' => $this->filename_real,
+            'inline'        => $this->inline,
+            'status'        => $this->status,
+            'typeAlias'     => $this->typeAlias,
+            'caption'       => $this->caption,
+            default         => throw new InvalidArgumentException(\sprintf('Property "%s" is not defined', $property)),
+        };
     }
 
     /**

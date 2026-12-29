@@ -64,18 +64,13 @@ abstract class KunenaLightbox
     {
         $escape = static fn (string $value): string => htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
 
-        switch (self::mode()) {
-            case self::KUNENA:
-                return ' data-kunena-lightbox="' . $escape($group) . '"'
-                    . ($download ? ' data-kunena-download="' . $escape($download) . '"' : '')
-                    . ($filename ? ' data-kunena-filename="' . $escape($filename) . '"' : '');
-
-            case self::EXISTING:
-                return ' data-fancybox="' . $escape($group) . '" data-type="image"';
-
-            default:
-                return '';
-        }
+        return match (self::mode()) {
+            self::KUNENA => ' data-kunena-lightbox="' . $escape($group) . '"'
+                . ($download ? ' data-kunena-download="' . $escape($download) . '"' : '')
+                . ($filename ? ' data-kunena-filename="' . $escape($filename) . '"' : ''),
+            self::EXISTING => ' data-fancybox="' . $escape($group) . '" data-type="image"',
+            default        => '',
+        };
     }
 
     /**

@@ -19,7 +19,6 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Uri\Uri;
 use Joomla\CMS\WebAsset\WebAssetManager;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryIcon;
-use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryTranslation;
 use Kunena\Forum\Libraries\Language\KunenaMultilanguage;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\Version\KunenaVersion;
@@ -371,7 +370,7 @@ $this->document->addScript(Uri::root() . 'media/kunena/core/js/category-edit.js'
                                             </fieldset>
                                         </div>
                                         <?php if (KunenaMultilanguage::hasLanguages()) :
-                                            $translations = $this->category->id ? KunenaCategoryTranslation::getAll((int) $this->category->id) : [];
+                                            $translations = $this->getModel()->getAdminTranslations();
                                             ?>
                                             <div class="tab-pane fade" id="tab-translations" role="tabpanel"
                                                  aria-labelledby="tab-translations-tab">

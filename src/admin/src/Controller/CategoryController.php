@@ -42,6 +42,14 @@ use RuntimeException;
 class CategoryController extends KunenaController
 {
     /**
+     * The values of the request which are not saved in the category: nobody can change its id or its statistics.
+     *
+     * @since  Kunena 8.0
+     */
+    private const array NOT_BY_FORM = ['option', 'view', 'task', 'catid', 'id', 'id_last_msg', 'numTopics', 'numPosts', 'time_last_msg', 'last_topic_id',
+        'last_post_id', 'last_post_time', 'hits', 'checked_out', 'checked_out_time', 'aliases', 'aliasesAll', 'submit'];
+
+    /**
      * @var     string
      * @since   Kunena 6.0
      */
@@ -70,6 +78,32 @@ class CategoryController extends KunenaController
     }
 
     /**
+     * @var    array|null  The values of the form when the category could not be saved with them.
+     * @since  Kunena 8.0
+     */
+    private ?array $refused = null;
+
+    /**
+     * Back to the form with the values which were typed, when the category could not be saved with them (an alias which another category has,
+     * no title): "Save" went to the list, "Apply" to the form with the stored values, and everything had to be typed again.
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    private function backToRefused(): bool
+    {
+        if ($this->refused === null) {
+            return false;
+        }
+
+        $id = $this->refused['id'];
+        $this->app->setUserState('com_kunena.category.refused', $this->refused);
+        $this->setRedirect(KunenaRoute::_($this->basecategoryurl . ($id > 0 ? "&layout=edit&catid={$id}" : '&layout=create'), false));
+
+        return true;
+    }
+
+    /**
      * Save changes on the category
      *
      * @param   string|null  $key     key
@@ -84,6 +118,10 @@ class CategoryController extends KunenaController
     {
         $this->internalSave();
         $postCatid = $this->input->post->getInt('catid', 0);
+
+        if ($this->app->isClient('administrator') && $this->backToRefused()) {
+            return;
+        }
 
         if ($this->app->isClient('administrator')) {
             if ($this->task === 'apply') {
@@ -193,6 +231,13 @@ class CategoryController extends KunenaController
             }
 
             $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+            // The groups which may post and reply first: without them the form came back with all the members in both.
+            $this->refused = [
+                'id'     => max(0, $this->input->post->getInt('catid', 0)),
+                'name'   => '',
+                'params' => $this->input->get("params-{$accesstype}", [], 'array') + $this->input->get('params', [], 'array'),
+                'access' => $this->input->getInt("access-{$accesstype}", 1),
+            ] + array_diff_key($post, array_flip(self::NOT_BY_FORM));
 
             return false;
         }
@@ -257,9 +302,7 @@ class CategoryController extends KunenaController
             // The top level has no name.
             $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_A_CATEGORY_NO_ADMIN', $this->escape((string) ($parent->name ?: Text::_('COM_KUNENA_TOPLEVEL')))), 'error');
         } elseif (!$category->isCheckedOut($me->userid)) {
-            // Nobody can change id or statistics
-            $ignore = ['option', 'view', 'task', 'catid', 'id', 'id_last_msg', 'numTopics', 'numPosts', 'time_last_msg', 'last_topic_id', 'last_post_id',
-                'last_post_time', 'hits', 'checked_out', 'checked_out_time', 'aliases', 'aliasesAll', 'submit'];
+            $ignore = self::NOT_BY_FORM;
 
             // User needs to be admin in parent (both new and old) in order to move category, parentid=0 needs global admin rights
             if (!$me->isAdmin($parent) || ($category->exists() && !$me->isAdmin($category->getParent()))) {
@@ -365,6 +408,10 @@ class CategoryController extends KunenaController
                 }
             }
 
+            if (!$success) {
+                $this->refused = ['id' => max(0, $this->input->post->getInt('catid', 0)), 'translations' => $translations] + array_diff_key($post, array_flip($ignore));
+            }
+
             // The old aliases which the administrator unticked are removed (deleteAlias() keeps the alias of the category). The
             // ticked ones were read with getArray(['aliases' => []]), which gives an empty list: no alias was ever removed.
             if ($success) {
@@ -437,6 +484,10 @@ class CategoryController extends KunenaController
     public function apply(): void
     {
         $category = $this->internalSave();
+
+        if ($this->backToRefused()) {
+            return;
+        }
 
         // Nothing was saved (the token is not right, for example): back to the form, of the same category. It was the form of a new one after
         // an empty title, and the next save made a second category.
@@ -541,7 +592,10 @@ class CategoryController extends KunenaController
     public function save2newcategory(): void
     {
         $this->internalSave();
-        $this->setRedirect(KunenaRoute::_($this->basecategoryurl . "&layout=create", false));
+
+        if (!$this->backToRefused()) {
+            $this->setRedirect(KunenaRoute::_($this->basecategoryurl . "&layout=create", false));
+        }
     }
 
     /**

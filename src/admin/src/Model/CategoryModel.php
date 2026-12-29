@@ -19,6 +19,7 @@ use Exception;
 use Joomla\CMS\Factory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
+use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryTranslation;
 use RuntimeException;
 
 /**
@@ -28,6 +29,8 @@ use RuntimeException;
  */
 class CategoryModel extends CategoriesModel
 {
+    use RefusedFormTrait;
+
     /**
      * @var     KunenaCategory
      * @since   Kunena 6.0
@@ -86,10 +89,38 @@ class CategoryModel extends CategoriesModel
                 $category->adminAccess  = 8;
             }
 
+            // The values of a save which was refused, in a copy: the category itself stays as it is stored.
+            $refused = $this->getRefused('com_kunena.category.refused', (int) $category->id);
+
+            if ($refused) {
+                $category = clone $category;
+                $category->bind((array) $refused, ['id', 'translations']);
+            }
+
             $this->internalAdminCategory = $category;
         }
 
         return $this->internalAdminCategory;
+    }
+
+    /**
+     * The translations of the category for the form, by language code: the stored ones, or those of a save which was refused.
+     *
+     * @return  object[]
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    public function getAdminTranslations(): array
+    {
+        $category = $this->getAdminCategory();
+        $refused  = $category ? $this->getRefused('com_kunena.category.refused', (int) $category->id) : null;
+
+        if (isset($refused->translations)) {
+            return array_map(static fn ($row): object => (object) $row, $refused->translations);
+        }
+
+        return $category && $category->id ? KunenaCategoryTranslation::getAll((int) $category->id) : [];
     }
 
     /**

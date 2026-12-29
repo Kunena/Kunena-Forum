@@ -216,6 +216,13 @@ class KunenaUserMerge
         $columns  = self::COLUMNS + array_filter(self::PLUGIN_COLUMNS, $exists, ARRAY_FILTER_USE_KEY);
         $selfRows = $exists('#__kunena_inbox_blocks') ? array_merge(self::SELF_ROWS, [['#__kunena_inbox_blocks', 'user_id', 'blocked_id']]) : self::SELF_ROWS;
 
+        // An account which never opened the forum has no row of Kunena yet: the karma stayed with the merged account, and a moderator was none in his profile.
+        $target = KunenaUserHelper::get($into);
+
+        if (!$target->exists()) {
+            $target->save();
+        }
+
         $db->transactionStart();
 
         try {

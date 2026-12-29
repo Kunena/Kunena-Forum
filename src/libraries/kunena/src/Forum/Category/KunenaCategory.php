@@ -1413,6 +1413,25 @@ class KunenaCategory extends KunenaDatabaseObject
             )->loadColumn()), $shown, [(int) $this->id]);
         }
 
+        // The subcategories go to the parent of the deleted category. They kept the deleted one as their parent: they were in no
+        // list of the forum any more, and a post in one of them ended in an error.
+        // Before the category itself: when the delete was stopped halfway they had no parent, and Diagnostics could only delete them.
+        // They come after the categories which are there, in their own order: with their old numbers (1, 2...) they went above them. (The highest number
+        // is read in a query around it: MySQL does not read the table which it updates.)
+        $last = $db->createQuery()
+            ->select('MAX(' . $db->quoteName('ordering') . ') AS ' . $db->quoteName('last'))
+            ->from($db->quoteName('#__kunena_categories'))
+            ->where($db->quoteName('parentid') . ' = ' . $parentid);
+        $query = $db->createQuery();
+        $query->update($db->quoteName('#__kunena_categories'))
+            ->set($db->quoteName('parentid') . ' = ' . $parentid)
+            ->set(
+                $db->quoteName('ordering') . ' = ' . $db->quoteName('ordering')
+                . ' + COALESCE((SELECT ' . $db->quoteName('last') . ' FROM (' . $last . ') AS ' . $db->quoteName('siblings') . '), 0)'
+            )
+            ->where($db->quoteName('parentid') . ' = ' . (int) $this->id);
+        $db->setQuery($query)->execute();
+
         if (!parent::delete()) {
             return false;
         }
@@ -1544,24 +1563,6 @@ class KunenaCategory extends KunenaDatabaseObject
 
         // Delete the private messages of the posts (their text was left in the database for good, shown nowhere)
         $queries[] = KunenaPrivateMessage::deleteOfMessagesQuery((string) $messageIds);
-
-        // The subcategories go to the parent of the deleted category. They kept the deleted one as their parent: they were in no
-        // list of the forum any more, and a post in one of them ended in an error.
-        // They come after the categories which are there, in their own order: with their old numbers (1, 2...) they went above them. (The highest number
-        // is read in a query around it: MySQL does not read the table which it updates.)
-        $last = $db->createQuery()
-            ->select('MAX(' . $db->quoteName('ordering') . ') AS ' . $db->quoteName('last'))
-            ->from($db->quoteName('#__kunena_categories'))
-            ->where($db->quoteName('parentid') . ' = ' . $parentid);
-        $query = $db->createQuery();
-        $query->update($db->quoteName('#__kunena_categories'))
-            ->set($db->quoteName('parentid') . ' = ' . $parentid)
-            ->set(
-                $db->quoteName('ordering') . ' = ' . $db->quoteName('ordering')
-                . ' + COALESCE((SELECT ' . $db->quoteName('last') . ' FROM (' . $last . ') AS ' . $db->quoteName('siblings') . '), 0)'
-            )
-            ->where($db->quoteName('parentid') . ' = ' . $catid);
-        $queries[] = $query;
 
         // Delete message texts
         $query = $db->createQuery();

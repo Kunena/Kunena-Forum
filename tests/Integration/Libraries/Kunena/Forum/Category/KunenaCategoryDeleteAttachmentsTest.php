@@ -20,6 +20,7 @@ use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\CMS\User\User;
 use Joomla\CMS\User\UserFactoryInterface;
 use Joomla\Database\DatabaseInterface;
+use Joomla\Database\Exception\PrepareStatementFailureException;
 use Joomla\DI\Container;
 use Joomla\Event\Dispatcher;
 use Joomla\Event\DispatcherInterface;
@@ -453,6 +454,27 @@ class KunenaCategoryDeleteAttachmentsTest extends IntegrationTestCase implements
         } finally {
             $instance->setValue(null, $saved);
             $this->getDBDriver()->setQuery('DROP TABLE IF EXISTS #__contentitem_tag_map')->execute();
+        }
+    }
+    /**
+     * The delete is stopped after the category itself (here by an error of the database): its subcategory has a parent. It had none, and
+     * Diagnostics could only delete it, with its topics.
+     */
+    public function testAStoppedDeleteLeavesNoSubcategoryWithoutAParent(): void
+    {
+        $this->insertRow('#__kunena_categories', ['id' => 8, 'parentid' => self::CATEGORY, 'name' => 'Child', 'alias' => '8-child', 'published' => 1]);
+        $category = KunenaCategoryHelper::get(self::CATEGORY);
+        $db       = $this->getDBDriver();
+        $db->setQuery('RENAME TABLE #__kunena_user_categories TO #__kunena_user_categories_away')->execute();
+
+        try {
+            $category->delete();
+            $this->fail('The delete is stopped.');
+        } catch (PrepareStatementFailureException) {
+            $this->assertSame([], $this->fetchAll('SELECT id FROM #__kunena_categories WHERE id = ' . self::CATEGORY));
+            $this->assertSame(0, (int) $this->fetchAll('SELECT parentid FROM #__kunena_categories WHERE id = 8')[0]['parentid']);
+        } finally {
+            $db->setQuery('RENAME TABLE #__kunena_user_categories_away TO #__kunena_user_categories')->execute();
         }
     }
 }

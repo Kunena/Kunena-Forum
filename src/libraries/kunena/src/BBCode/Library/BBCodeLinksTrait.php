@@ -377,6 +377,11 @@ trait BBCodeLinksTrait
 
         if (!$default) {
             $bbcode->urlWithoutDefinition--;
+
+            // The address was cut at the limit of the text (an item of a feed, a long signature): half an address is another one, so no link.
+            if ($bbcode->wasLimited()) {
+                return $content;
+            }
         }
 
         $url      = $default ?: trim(strip_tags($bbcode->UnHTMLEncode($content)));

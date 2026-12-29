@@ -201,4 +201,29 @@ class KunenaBBCodeMailTest extends UnitTestCase
 
         $this->assertSame('<a href="' . $url . '" rel="nofollow noopener noreferrer" target="_blank">' . $url . '</a>', $this->mail('[tableau]' . $url . '[/tableau]'));
     }
+    /**
+     * An address which is cut at the limit of the text (an item of a feed) is no link: it went to half of the address.
+     */
+    public function testHalfAnAddressIsNoLink(): void
+    {
+        $post   = 'Read [url]https://example.org/docs/manuals/installation-guide.html[/url] first, then ask your question here, please.';
+        $parser = new class (self::bare(KunenaBBCodeLibrary::class)) extends BBCode {
+            public string $context = 'subscription';
+
+            public ?object $parent = null;
+
+            public int $autoLink_disable = 0;
+
+            public int $urlWithoutDefinition = 0;
+        };
+        $parser->SetDetectURLs(false);
+        $parser->SetEnableSmileys(false);
+        $parser->SetLimit(50);
+
+        $text = (string) $parser->Parse($post);
+
+        $this->assertStringStartsWith('Read https://example.org/docs/', $text);
+        $this->assertStringEndsWith('...', $text);
+        $this->assertStringNotContainsString('<a ', $text);
+    }
 }

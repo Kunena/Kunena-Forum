@@ -290,7 +290,8 @@ abstract class KunenaMessageHelper
         switch ($mode) {
             case 'unapproved':
                 $authorise = 'approve';
-                $hold      = $db->quoteName('m.hold') . '= 1';
+                // Not a reply which waits for its date only: no moderator has to approve it (as in the queue of the moderation).
+                $hold = $db->quoteName('m.hold') . ' = 1 AND (' . $db->quoteName('m.scheduled_time') . ' = 0 OR ' . $db->quoteName('m.scheduled_review') . ' <> 0)';
                 break;
             case 'deleted':
                 $authorise = 'undelete';

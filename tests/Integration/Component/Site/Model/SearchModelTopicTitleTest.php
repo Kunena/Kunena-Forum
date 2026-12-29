@@ -89,4 +89,11 @@ class SearchModelTopicTitleTest extends ControllerTestCase
         $this->assertSame([1, 2, 4], $this->search(self::MEMBER, 'Message x'));
         $this->assertSame([1, 2, 4], $this->search(self::MEMBER, 'Message -a'));
     }
+    public function testAScheduledReplyDoesNotWaitForApproval(): void
+    {
+        $this->assertSame([3], $this->search(self::MODERATOR, 'Message', ['show' => 1]));
+
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_messages SET scheduled_time = ' . (time() + 90000) . ' WHERE id = 3')->execute();
+        $this->assertSame([], $this->search(self::MODERATOR, 'Message', ['show' => 1]));
+    }
 }

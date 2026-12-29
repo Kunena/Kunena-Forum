@@ -36,4 +36,14 @@ class TopicHistoryButtonTest extends UnitTestCase
     {
         $this->assertStringContainsString('if ($count && $count < KunenaMessageHistory::MAX_VERSIONS) {', Files::read('src/site/src/Controller/Topic/History/TopicHistoryDisplay.php'));
     }
+    /**
+     * A paragraph ends at the first quote, list or table of a post: the rest of the post was outside of it and lost its look.
+     */
+    public function testAPostIsNotInAParagraph(): void
+    {
+        $source = Files::read('src/site/template/aurelia/layouts/topic/edit/history/default.php');
+
+        $this->assertDoesNotMatchRegularExpression('/<p\b[^>]*><\?php echo[^\n]*parseBBCode/', $source);
+        $this->assertMatchesRegularExpression('/<div class="kmsg"><\?php echo[^\n]*parseBBCode[^\n]*<\/div>/', $source);
+    }
 }

@@ -63,7 +63,7 @@ use Kunena\Forum\Libraries\Icons\KunenaIcons;
                         && (int) $this->message->id !== (int) $this->topic->first_post_id;
                     ?>
                     <div class="kmessage">
-                        <p class="kmsg"><?php echo $teaser ? Text::_('COM_KUNENA_TEASER_TEXT') : KunenaParser::parseBBCode($this->message->message, $this) ?></p>
+                        <div class="kmsg"><?php echo $teaser ? Text::_('COM_KUNENA_TEASER_TEXT') : KunenaParser::parseBBCode($this->message->message, $this) ?></div>
                     </div>
                     <?php
                     $attachments = $teaser ? [] : $this->message->getAttachments();

@@ -139,6 +139,13 @@ class KunenaAvatarKunena extends KunenaAvatar
                 } else {
                     $timestamp = '?' . round(microtime(true));
                 }
+
+                // GD can not read every picture which the upload takes (an animated WebP): its own file is shown, as for an SVG. Everybody saw a
+                // broken picture.
+                if (!is_file("{$path}/{$resized}/{$file}") && is_file("{$path}/{$avatar}")) {
+                    // The time of the file, not of now: the browser fetched the whole picture again on every page.
+                    return KURL_MEDIA . "avatars/{$avatar}?" . ($user->timestamp ?: (int) filemtime("{$path}/{$avatar}"));
+                }
             }
 
             return KURL_MEDIA . "avatars/{$resized}/{$file}{$timestamp}";

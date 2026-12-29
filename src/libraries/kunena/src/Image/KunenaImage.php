@@ -16,6 +16,7 @@ namespace Kunena\Forum\Libraries\Image;
 \defined('_JEXEC') or die;
 
 use Exception;
+use GdImage;
 use Joomla\CMS\Image\Image;
 use LogicException;
 use stdClass;
@@ -405,5 +406,68 @@ class KunenaImage extends Image
         $this->handle = $handle;
 
         return $this;
+    }
+
+    /**
+     * Write the picture into a file.
+     *
+     * @param   mixed    $path     The path of the file.
+     * @param   integer  $type     The type of the file (IMAGETYPE_...).
+     * @param   array    $options  The options of the type, as the quality.
+     *
+     * @return  boolean
+     *
+     * @throws  LogicException
+     * @since   Kunena 8.0
+     */
+    public function toFile($path, $type = IMAGETYPE_JPEG, array $options = [])
+    {
+        $handle = $this->getHandle();
+
+        // GD writes no WebP or AVIF of a picture with a palette (a PNG of 256 colours): it wrote an empty file and said that it went well, and
+        // "Save as WebP" of the tool "Optimize images" put that file in the place of the picture.
+        if (\in_array($type, [IMAGETYPE_WEBP, IMAGETYPE_AVIF], true) && !imageistruecolor($handle)) {
+            imagepalettetotruecolor($handle);
+        }
+
+        // The transparent parts of a picture which was not made smaller became black: only resize() asked to keep them. (A PNG can have one colour
+        // which is transparent instead: GD writes that colour only as long as it writes no alpha channel, and WebP and AVIF do not know it.)
+        if (\in_array($type, [IMAGETYPE_PNG, IMAGETYPE_WEBP, IMAGETYPE_AVIF], true) && imageistruecolor($handle)) {
+            $clear = imagecolortransparent($handle);
+
+            if ($clear < 0) {
+                imagesavealpha($handle, true);
+            } elseif ($type !== IMAGETYPE_PNG) {
+                self::clearColour($handle, $clear);
+                imagesavealpha($handle, true);
+            }
+        }
+
+        return parent::toFile($path, $type, $options);
+    }
+
+    /**
+     * Make the pixels of one colour transparent.
+     *
+     * @param   GdImage  $handle  The picture, in true colour.
+     * @param   int      $colour  The colour.
+     *
+     * @since   Kunena 8.0
+     */
+    private static function clearColour(GdImage $handle, int $colour): void
+    {
+        imagealphablending($handle, false);
+
+        $clear  = 127 << 24 | $colour & 0xFFFFFF;
+        $width  = imagesx($handle);
+        $height = imagesy($handle);
+
+        for ($y = 0; $y < $height; $y++) {
+            for ($x = 0; $x < $width; $x++) {
+                if (imagecolorat($handle, $x, $y) === $colour) {
+                    imagesetpixel($handle, $x, $y, $clear);
+                }
+            }
+        }
     }
 }

@@ -252,7 +252,8 @@ class KunenaImageOptimizer
 
             clearstatcache();
 
-            if (!$saved || !is_file($temp)) {
+            // A file which is no picture never takes the place of one.
+            if (!$saved || !is_file($temp) || !@getimagesize($temp)) {
                 @unlink($temp);
                 $result['failed']++;
                 $result['tried'][] = $id;

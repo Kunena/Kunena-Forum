@@ -127,4 +127,16 @@ class TopicsModelLatestModuleTest extends ControllerTestCase
     {
         $this->assertSame([11, 12], $this->authors($this->model(['layout' => $layout, 'mode' => $mode, 'topics_categories_klatest' => $none])));
     }
+    /**
+     * The only category of the global setting was deleted: nobody saw a topic any more. A category which is there still limits the list.
+     */
+    #[TestWith([[99], [11, 12]])]
+    #[TestWith([[99, self::CATEGORY], [11, 12]])]
+    #[TestWith([[99, self::OTHER_CATEGORY], []])]
+    public function testADeletedCategoryOfTheSettingsIsNoCategory(array $chosen, array $expected): void
+    {
+        $this->setting(['latestCategory' => $chosen, 'latestCategoryIn' => 1]);
+
+        $this->assertSame($expected, $this->authors($this->model(['layout' => 'default', 'mode' => 'topics', 'topics_catselection_klatest' => -1])));
+    }
 }

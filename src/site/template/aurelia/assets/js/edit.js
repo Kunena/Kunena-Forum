@@ -186,6 +186,13 @@
 		let categoryTemplate = '';
 		// The number of the last choice of a category: a late answer for an older one is not used
 		let lastChoice = 0;
+		// What the member chose in the box of the anonymous post (null: nothing yet): every category which allows it keeps the choice, also after
+		// one which does not allow it and cleared the box
+		let anonymousChosen = null;
+
+		byId('kanonymous')?.addEventListener('change', () => {
+			anonymousChosen = byId('kanonymous').checked;
+		});
 
 		/* "Recover the form" of the template: what is written in the form is kept in the browser until it is sent (form-recover.js) */
 		if (window.KunenaFormRecover !== undefined) {
@@ -267,8 +274,9 @@
 
 				// Checked where the category makes the messages anonymous by default (postAnonymous), as when the form is opened
 				// in it: a category which only allows them checked the box too.
+				// Not over the choice of the member: his post was made under his own name without a word.
 				if (byId('kanonymous')) {
-					byId('kanonymous').checked = Number(arrayanynomousbox[catid]) === 1;
+					byId('kanonymous').checked = shown && anonymousChosen !== null ? anonymousChosen : Number(arrayanynomousbox[catid]) === 1;
 				}
 			}
 

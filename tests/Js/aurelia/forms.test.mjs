@@ -84,6 +84,33 @@ test('edit: the box to post as anonymous comes with its title when another categ
 	assert.deepEqual([section.hidden, page.byId('kanonymous').checked], [true, false]);
 });
 
+test('edit: another category keeps the choice of the member to post as anonymous', async () => {
+	const page = await edit({ options: { 'com_kunena.arrayanynomousbox': '{"1":0,"2":1,"3":0}' } });
+	const box = page.byId('kanonymous');
+	const choose = (checked) => {
+		box.checked = checked;
+		page.fire(box, 'change');
+	};
+
+	choose(true);
+	await page.category('3');
+	assert.equal(box.checked, true);
+	choose(false);
+	await page.category('2');
+	assert.equal(box.checked, false);
+});
+
+test('edit: the choice to post as anonymous comes back after a category which does not allow it', async () => {
+	const page = await edit({ options: { 'com_kunena.arrayanynomousbox': '{"1":0,"2":1}' } });
+	const box = page.byId('kanonymous');
+
+	box.checked = true;
+	page.fire(box, 'change');
+	await page.category('3');
+	await page.category('2');
+	assert.equal(box.checked, true);
+});
+
 test('edit: the text of the quick reply goes into the message, once', async () => {
 	const page = await edit({ stored: { copyKunenaeditor: 'From the quick reply' } });
 

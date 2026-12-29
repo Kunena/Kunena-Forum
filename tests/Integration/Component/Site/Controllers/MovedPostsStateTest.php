@@ -100,4 +100,17 @@ class MovedPostsStateTest extends ControllerTestCase
 
         $this->assertSame([2 => 1], $this->column('#__kunena_messages', 'hold', 'id = 2'));
     }
+    public function testTheAcceptedAnswerGoesWithItsQuestionIntoAnotherTopic(): void
+    {
+        $this->topic(1, 0, [2 => [], 3 => [], 4 => []], ['answer_id' => 4, 'icon_id' => KunenaTopic::ICON_SOLVED]);
+        $this->insertRow('#__kunena_messages', ['id' => 1, 'parent' => 0, 'thread' => 1, 'catid' => self::CATEGORY, 'userid' => self::AUTHOR, 'subject' => 'x', 'name' => 'Author', 'time' => 900, 'hold' => 2, 'ip' => '', 'notified' => 1]);
+        $this->insertRow('#__kunena_messages_text', ['mesid' => 1, 'message' => 'Deleted']);
+        $this->topic(2, 0, [5 => []]);
+
+        // "This post and the newer ones" from the first shown post: only a deleted post stays behind.
+        $this->click('move', ['mesid' => 2, 'mode' => 'newer', 'targettopic' => 2]);
+
+        $this->assertSame([1 => 1, 2 => 2, 3 => 2, 4 => 2, 5 => 2], $this->column('#__kunena_messages', 'thread'));
+        $this->assertSame([2 => 4], $this->column('#__kunena_topics', 'answer_id', 'id = 2'));
+    }
 }

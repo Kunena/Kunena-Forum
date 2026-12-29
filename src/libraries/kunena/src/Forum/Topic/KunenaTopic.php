@@ -2469,8 +2469,15 @@ class KunenaTopic extends KunenaDatabaseObject
             $target->getCategory()->update($target, 0, $published ? $this->posts : 0);
         } else {
             // Both topics have changed and we have no idea how much: force full recount
+            $answer = $newTarget || KunenaTopicAnswer::getAnswer($target) ? 0 : (int) $this->answer_id;
             $this->recount();
             $target->recount();
+
+            // The accepted answer goes with its question, as in a merge.
+            if ($answer && $movesFirstPost && (int) KunenaMessageHelper::get($answer, true)->thread === (int) $target->id) {
+                $target->answer_id = $answer;
+                $target->save(false);
+            }
         }
 
         // The first post of a topic answers nothing, every other one answers a message of its topic: the first post of a merged topic still

@@ -202,7 +202,13 @@ abstract class KunenaDatabaseObject
 
         // Trigger the onKunenaAfterDelete event.
         $dispatcher = Factory::getContainer()->get(DispatcherInterface::class);
-        $dispatcher->dispatch('onKunenaAfterDelete', new KunenaAfterDeleteEvent('onKunenaAfterDelete', ['com_kunena.' . $this->_name, $table]));
+
+        // The row is gone: as after a save, a plugin which fails now does not stop the rest of the delete (the counters, the files).
+        try {
+            $dispatcher->dispatch('onKunenaAfterDelete', new KunenaAfterDeleteEvent('onKunenaAfterDelete', ['com_kunena.' . $this->_name, $table]));
+        } catch (Throwable $e) {
+            Log::add('onKunenaAfterDelete: ' . $e->getMessage(), Log::ERROR, 'kunena');
+        }
 
         // The parts of the pages in the cache show the forum as it was.
         KunenaLayoutCache::clear();

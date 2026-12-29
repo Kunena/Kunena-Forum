@@ -22,6 +22,7 @@ use Kunena\Forum\Libraries\Database\KunenaDatabaseObject;
 use Kunena\Forum\Libraries\Tables\KunenaTable;
 use Kunena\Tests\Unit\UnitTestCase;
 use ReflectionProperty;
+use RuntimeException;
 
 /**
  * A delete which the table refuses is no delete: Table::delete() of Joomla says it with false, not with an exception, and the
@@ -84,5 +85,39 @@ class KunenaDatabaseObjectDeleteTest extends UnitTestCase
 
         $this->assertFalse($object->delete());
         $this->assertTrue($object->exists(), 'The object is still in the database.');
+    }
+    /**
+     * The row is deleted already when a plugin fails (the index of Smart Search): the counters and the files after it are for the caller to do.
+     */
+    public function testAPluginWhichFailsDoesNotStopTheDelete(): void
+    {
+        $table = self::getStubBuilder(KunenaTable::class)->disableOriginalConstructor()->onlyMethods(['delete', 'bind'])->getStub();
+        $table->method('bind')->willReturn(true);
+        $table->method('delete')->willReturn(true);
+        $called = 0;
+
+        Factory::getContainer()->get(DispatcherInterface::class)->addListener('onKunenaAfterDelete', static function () use (&$called): void {
+            $called++;
+
+            throw new RuntimeException('Deadlock');
+        });
+
+        $object = new class ($table) extends KunenaDatabaseObject {
+            public $id = 5;
+
+            public function __construct(private readonly KunenaTable $deleting)
+            {
+                parent::__construct();
+            }
+
+            protected function getTable()
+            {
+                return $this->deleting;
+            }
+        };
+
+        $this->assertTrue($object->delete());
+        $this->assertSame(1, $called);
+        $this->assertFalse($object->exists());
     }
 }

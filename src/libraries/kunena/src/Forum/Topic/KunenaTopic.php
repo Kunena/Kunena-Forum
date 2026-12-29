@@ -3363,7 +3363,8 @@ class KunenaTopic extends KunenaDatabaseObject
 
         // The files of the visible posts: a post which went into the trash, came back or was approved left the old number (the paperclip
         // of the lists), and its delete for good took its files off twice.
-        if (($postdelta || !$exists) && !$this->moved_id) {
+        // In a topic which waits for approval the change of a post is no change of the number of posts (0): count there always.
+        if (($postdelta || !$exists || (int) $this->hold !== KunenaForum::PUBLISHED) && !$this->moved_id) {
             $this->attachments = $this->countAttachments();
             unset($this->_row['attachments']);
         }

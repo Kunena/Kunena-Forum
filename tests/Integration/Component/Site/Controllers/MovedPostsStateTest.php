@@ -113,4 +113,13 @@ class MovedPostsStateTest extends ControllerTestCase
         $this->assertSame([1 => 1, 2 => 2, 3 => 2, 4 => 2, 5 => 2], $this->column('#__kunena_messages', 'thread'));
         $this->assertSame([2 => 4], $this->column('#__kunena_topics', 'answer_id', 'id = 2'));
     }
+    public function testTheFilesOfADeletedPostOfAWaitingTopicAreNotCounted(): void
+    {
+        $this->topic(1, 1, [1 => ['hold' => 1], 2 => ['hold' => 1]], ['attachments' => 1]);
+        $this->insertRow('#__kunena_attachments', ['mesid' => 2, 'userid' => self::AUTHOR, 'folder' => 'f', 'filetype' => 'text/plain', 'filename' => 'a.txt']);
+
+        $this->click('delete', ['mesid' => 2]);
+
+        $this->assertSame([1 => 0], $this->column('#__kunena_topics', 'attachments'));
+    }
 }

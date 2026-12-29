@@ -19,6 +19,7 @@ use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Site\Controllers\TopicController;
 use Kunena\Forum\Site\Controllers\TopicsController;
 use Kunena\Tests\Integration\Component\ControllerTestCase;
+use Kunena\Tests\Integration\Component\FailingQueryDriver;
 use PHPUnit\Framework\Attributes\TestWith;
 use ReflectionProperty;
 
@@ -176,5 +177,23 @@ class AttachmentFilesTest extends ControllerTestCase
 
         $this->assertFileDoesNotExist(JPATH_ROOT . "/$this->folder/cafe.txt");
         $this->assertFileExists(JPATH_ROOT . "/$this->folder/café.txt");
+    }
+    /**
+     * The query which looks for the other post of the file fails: the file stays.
+     */
+    public function testAFileStaysWhenNobodyKnowsWhetherAnotherPostHasIt(): void
+    {
+        $this->attachment(101, 2, 'both.txt');
+        $this->attachment(102, 3, 'both.txt');
+        $this->runTask('undelete', 10, ['id' => 99999999], 'wrong', 'site');
+        $driver          = FailingQueryDriver::install($this->getDBDriver());
+        $driver->pattern = '/SELECT `folder`,`filename`.*kunena_attachments/s';
+        $attachment      = KunenaAttachmentHelper::get(101);
+        $attachment->delete();
+        unset($attachment);
+        $this->nextRequest();
+
+        $this->assertSame(1, $driver->seen);
+        $this->assertFileExists(JPATH_ROOT . "/$this->folder/both.txt");
     }
 }

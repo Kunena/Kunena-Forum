@@ -676,7 +676,10 @@ class KunenaAttachment extends KunenaDatabaseObject
                 return;
             }
         } catch (Throwable $e) {
+            // Nobody knows whether a live post has the same file: it stays (the tool for files without a row finds it).
             Log::add($e->getMessage(), Log::WARNING, 'kunena');
+
+            return;
         }
 
         foreach (['', 'raw/', 'thumb/'] as $folder) {

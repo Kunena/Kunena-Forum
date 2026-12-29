@@ -195,18 +195,20 @@ class KunenaPoll
      */
     protected function changeOptionVotes(int $option, int $delta): bool
     {
-        if (!isset($this->options[$option]->votes)) {
+        // The number of an old option can be empty (NULL): the vote was stored, and not counted.
+        if (!isset($this->options[$option])) {
             // Ignore non-existent options
             return true;
         }
 
-        $this->options[$option]->votes += $delta;
+        // Never below zero: a vote of before which was not counted can be changed.
+        $this->options[$option]->votes = max(0, (int) $this->options[$option]->votes + $delta);
 
         // Change votes in the option
         $delta = \intval($delta);
         $query = $this->_db->createQuery();
         $query->update($this->_db->quoteName('#__kunena_polls_options'))
-            ->set($this->_db->quoteName('votes') . ' = votes+' . $this->_db->quote($delta))
+            ->set($this->_db->quoteName('votes') . ' = GREATEST(COALESCE(' . $this->_db->quoteName('votes') . ', 0) + ' . $delta . ', 0)')
             ->where($this->_db->quoteName('id') . ' = ' . $this->_db->quote($option));
         $this->_db->setQuery($query);
 

@@ -158,4 +158,35 @@ class KunenaPollRemovedOptionTest extends IntegrationTestCase implements DBTestI
         $this->assertSame(1, $poll->getUserCount());
         $this->assertSame([103], array_keys($poll->getUsers()));
     }
+    /**
+     * The number of votes of an imported option can be empty: the vote was stored, and not counted.
+     */
+    public function testAVoteForAnOptionWithoutANumberCounts(): void
+    {
+        $this->insertRow('#__kunena_polls_options', ['id' => self::KEPT, 'pollid' => self::POLL, 'text' => 'Red', 'votes' => null]);
+        $poll = (new ReflectionClass(KunenaPoll::class))->newInstanceWithoutConstructor();
+        (new ReflectionProperty(KunenaPoll::class, '_db'))->setValue($poll, $this->getDBDriver());
+        (new ReflectionProperty(KunenaPoll::class, 'options'))->setValue($poll, [self::KEPT => (object) ['id' => self::KEPT, 'votes' => null]]);
+        $poll->id = self::POLL;
+
+        (new ReflectionMethod(KunenaPoll::class, 'changeOptionVotes'))->invoke($poll, self::KEPT, 1);
+
+        $this->assertSame([self::KEPT => 1], array_map(intval(...), array_column($this->fetchAll('SELECT id, votes FROM #__kunena_polls_options'), 'votes', 'id')));
+    }
+    /**
+     * The vote of before was not counted: its change took one from nothing.
+     */
+    public function testTheChangeOfAVoteWhichWasNotCountedIsNotNegative(): void
+    {
+        $this->insertRow('#__kunena_polls_options', ['id' => self::KEPT, 'pollid' => self::POLL, 'text' => 'Red', 'votes' => null]);
+        $option = (object) ['id' => self::KEPT, 'votes' => null];
+        $poll   = (new ReflectionClass(KunenaPoll::class))->newInstanceWithoutConstructor();
+        (new ReflectionProperty(KunenaPoll::class, '_db'))->setValue($poll, $this->getDBDriver());
+        (new ReflectionProperty(KunenaPoll::class, 'options'))->setValue($poll, [self::KEPT => $option]);
+        $poll->id = self::POLL;
+
+        (new ReflectionMethod(KunenaPoll::class, 'changeOptionVotes'))->invoke($poll, self::KEPT, -1);
+
+        $this->assertSame([0, 0], [$option->votes, (int) $this->fetchAll('SELECT votes FROM #__kunena_polls_options')[0]['votes']]);
+    }
 }

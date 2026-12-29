@@ -464,3 +464,14 @@ test('mentions: a name with a capital İ replaces only the text after the @', as
 	page.key(13);
 	assert.equal(page.inserted[0], '@İb');
 });
+
+test('mentions: a list which could not be loaded is asked again', async () => {
+	let answer = 503;
+	const page = mentions(() => answer);
+
+	await page.write('@a');
+	assert.equal(page.names(), null);
+	answer = USERS;
+	await page.write('@an');
+	assert.deepEqual(page.names(), ['Anna', 'Hans <b>']);
+});

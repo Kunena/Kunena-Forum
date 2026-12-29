@@ -1059,9 +1059,8 @@
 
 					cb(kunenaMentionUsers);
 				}).catch(function () {
-					// New topic: there are no users to mention yet.
-					kunenaMentionUsers = [];
-					cb(kunenaMentionUsers);
+					// Not kept: one failed request switched the mentions off until the page was loaded again.
+					cb([]);
 				});
 			};
 

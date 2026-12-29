@@ -624,6 +624,38 @@ class KunenaAttachment extends KunenaDatabaseObject
     }
 
     /**
+     * Is the file on the disk also the one of another attachment (the old upgrades gave one file to all rows with its name)?
+     *
+     * @param   string  $folder    The folder of the file.
+     * @param   string  $filename  The name of the file.
+     * @param   int     $id        The attachment itself.
+     *
+     * @since   Kunena 8.0
+     */
+    public static function isFileShared(string $folder, string $filename, int $id): bool
+    {
+        $db    = Factory::getContainer()->get(DatabaseInterface::class);
+        $query = $db->createQuery()
+            ->select($db->quoteName(['folder', 'filename']))
+            ->from($db->quoteName('#__kunena_attachments'))
+            ->where($db->quoteName('filename') . ' = ' . $db->quote($filename))
+            ->where($db->quoteName('folder') . ' = ' . $db->quote($folder))
+            ->where($db->quoteName('id') . ' <> ' . $id);
+        $path = JPATH_ROOT . "/$folder/$filename";
+
+        // The database finds names equal which differ in capitals or accents: those are other files, but where the disk finds them equal too.
+        foreach ((array) $db->setQuery($query)->loadObjectList() as $row) {
+            $other = JPATH_ROOT . "/$row->folder/$row->filename";
+
+            if ($other === $path || (is_file($path) && realpath($other) === realpath($path))) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
      * @internal
      *
      * @since   Kunena 4.0
@@ -636,6 +668,15 @@ class KunenaAttachment extends KunenaDatabaseObject
 
         if (self::$_directory != substr($this->folder, 0, \strlen(self::$_directory))) {
             return;
+        }
+
+        // It stays for the other attachment: the live post of that one lost its file.
+        try {
+            if (self::isFileShared((string) $this->folder, (string) $this->filename, (int) $this->id)) {
+                return;
+            }
+        } catch (Throwable $e) {
+            Log::add($e->getMessage(), Log::WARNING, 'kunena');
         }
 
         foreach (['', 'raw/', 'thumb/'] as $folder) {
@@ -1099,9 +1140,12 @@ class KunenaAttachment extends KunenaDatabaseObject
         if ((((int) $this->protected & self::PROTECTION_PRIVATE) || $this->isOfAnonymousMessage()) && $this->filename && !preg_match('/^[0-9a-f]{32}$/', (string) $this->filename) && is_file($folder . '/' . $this->filename)) {
             $new = KunenaAttachmentHelper::getAvailableFilename((string) $this->folder, '', '', true);
 
-            if (rename($folder . '/' . $this->filename, $folder . '/' . $new)) {
+            // A copy when it is the file of another attachment too.
+            $move = self::isFileShared((string) $this->folder, (string) $this->filename, (int) $this->id) ? File::copy(...) : rename(...);
+
+            if ($move($folder . '/' . $this->filename, $folder . '/' . $new)) {
                 if (is_file($folder . '/thumb/' . $this->filename)) {
-                    rename($folder . '/thumb/' . $this->filename, $folder . '/thumb/' . $new);
+                    $move($folder . '/thumb/' . $this->filename, $folder . '/thumb/' . $new);
                 }
 
                 $old = (string) $this->filename;

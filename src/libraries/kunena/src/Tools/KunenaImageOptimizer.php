@@ -17,6 +17,7 @@ namespace Kunena\Forum\Libraries\Tools;
 
 use Joomla\CMS\Factory;
 use Joomla\Database\ParameterType;
+use Kunena\Forum\Libraries\Attachment\KunenaAttachment;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Image\KunenaImage;
 use Throwable;
@@ -321,7 +322,8 @@ class KunenaImageOptimizer
                 continue;
             }
 
-            if ($target !== $path) {
+            // Not the file of another attachment too.
+            if ($target !== $path && !KunenaAttachment::isFileShared((string) $row['folder'], (string) $row['filename'], $id)) {
                 @unlink($path);
 
                 // And the copies of the old file, which keep its name (KunenaAttachment::deleteFile() has the same folders): the

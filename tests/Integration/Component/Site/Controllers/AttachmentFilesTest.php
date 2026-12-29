@@ -108,4 +108,33 @@ class AttachmentFilesTest extends ControllerTestCase
         $this->assertFileExists(JPATH_ROOT . "/$this->folder/being-written.txt");
         $this->assertFileDoesNotExist(JPATH_ROOT . "/$this->folder/posted.txt");
     }
+    /**
+     * Two attachments with one file, as the old upgrades made them: the other post keeps it, and it goes with the last one.
+     */
+    public function testAFileOfTwoPostsGoesWithTheLastOne(): void
+    {
+        $this->attachment(1, 2, 'a.txt');
+        $this->attachment(2, 3, 'a.txt');
+
+        foreach ([2 => true, 3 => false] as $post => $stays) {
+            $this->runTask('permdelete', 10, ['mesid' => $post], 'get', 'site');
+            $this->nextRequest();
+            $this->assertSame($stays, is_file(JPATH_ROOT . "/$this->folder/a.txt"), "post $post " . json_encode($this->messages));
+        }
+
+        $this->assertSame([], $this->fetchAll('SELECT id FROM #__kunena_attachments'));
+    }
+
+    public function testAFileOfTwoPostsWhichBecomesPrivateStaysForTheOther(): void
+    {
+        $this->attachment(1, 2, 'a.txt');
+        $this->attachment(2, 3, 'a.txt');
+        $this->runTask('edit', 20, ['catid' => 2, 'mesid' => 2, 'subject' => 'T', 'message' => 'Message 2', 'message_private' => 'p', 'attachments' => [1 => 1], 'attachment' => [1 => 1], 'attachment_private' => ['1']], 'post', 'site');
+        [$private, $public] = array_column($this->fetchAll('SELECT filename FROM #__kunena_attachments ORDER BY id'), 'filename');
+
+        $this->assertNotSame('a.txt', $private, json_encode($this->messages));
+        $this->assertSame('a.txt', $public);
+        $this->assertFileExists(JPATH_ROOT . "/$this->folder/$private");
+        $this->assertFileExists(JPATH_ROOT . "/$this->folder/a.txt");
+    }
 }

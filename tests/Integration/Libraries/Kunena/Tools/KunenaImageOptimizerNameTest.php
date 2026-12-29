@@ -382,4 +382,14 @@ class KunenaImageOptimizerNameTest extends IntegrationTestCase implements DBTest
         $this->assertSame([0, 1, [5]], [$result['done'], $result['kept'], $result['tried']]);
         $this->assertSame($size, (int) filesize($path));
     }
+    /**
+     * Another attachment has the same file (old upgrades): it keeps it.
+     */
+    public function testTheFileOfTwoAttachmentsStaysForTheOther(): void
+    {
+        $this->insertRow('#__kunena_attachments', ['id' => 5, 'mesid' => 12, 'userid' => 42, 'folder' => $this->folder, 'filetype' => 'image/png', 'filename' => 'holiday.png', 'filename_real' => 'holiday.png', 'size' => 1, 'hash' => '']);
+
+        $this->assertSame(1, KunenaImageOptimizer::optimizeOnSite([1], true)['done']);
+        $this->assertFileExists(JPATH_ROOT . '/' . $this->folder . '/holiday.png');
+    }
 }

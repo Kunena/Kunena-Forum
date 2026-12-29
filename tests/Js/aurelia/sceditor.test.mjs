@@ -455,3 +455,12 @@ test('the video dialog has no fields which do nothing', () => {
 
 	assert.deepEqual([...dialog.querySelectorAll('select, input')].map((field) => field.id).filter(Boolean), ['videotype', 'videourl']);
 });
+
+test('mentions: a name with a capital İ replaces only the text after the @', async () => {
+	const page = mentions(() => JSON.stringify([{ userid: 5, username: 'İbrahim' }]));
+
+	await page.write('hi @İb');
+	assert.deepEqual(page.names(), ['İbrahim']);
+	page.key(13);
+	assert.equal(page.inserted[0], '@İb');
+});

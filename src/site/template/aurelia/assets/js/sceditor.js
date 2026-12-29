@@ -1188,7 +1188,8 @@
 						kunenaMention.index = 0;
 						kunenaMention.node = node;
 						kunenaMention.end = selection.anchorOffset;
-						kunenaMention.start = selection.anchorOffset - query.length - 1;
+						// The length of what was typed: a capital İ is two characters in lower case, and the space before the @ was replaced too.
+						kunenaMention.start = selection.anchorOffset - found[2].length - 1;
 						kunenaMentionDraw();
 
 						// Under the cursor: the position of the cursor in the iframe, on the page.

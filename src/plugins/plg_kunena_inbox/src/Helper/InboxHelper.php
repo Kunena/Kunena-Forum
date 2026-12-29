@@ -301,6 +301,11 @@ class InboxHelper
                 $query->where($db->quoteName('read_time') . ' = 0');
             }
 
+            // Nor for a mention: the author added it to his post after the notice of that post was read.
+            if ($type === 'mention') {
+                $query->where('(' . $db->quoteName('type') . ' = ' . $db->quote('mention') . ' OR ' . $db->quoteName('read_time') . ' = 0)');
+            }
+
             // Only another report stands for a report: a thank you of the same user for the post of the moderator took its place.
             if ($type === 'report') {
                 $query->where($db->quoteName('type') . ' = ' . $db->quote('report'));

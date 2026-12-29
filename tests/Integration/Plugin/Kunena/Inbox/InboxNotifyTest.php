@@ -122,4 +122,21 @@ class InboxNotifyTest extends LibraryTestCase
         $this->assertSame([], $inbox->notify($this->message(0), 'report', [10, 12]));
         $this->assertSame([], $this->types());
     }
+    /**
+     * The author adds "@you, can you help?" to a reply whose notice was read. A second edit does not tell the mention again.
+     */
+    public function testAMentionAddedAfterTheNoticeOfThePostWasReadIsANewEntry(): void
+    {
+        $this->notify('subscription', 0);
+        $this->notify('mention', 0);
+        $this->assertSame(['subscription'], $this->types(), 'Not read yet: one entry.');
+
+        $this->read();
+        $this->notify('mention', 0);
+        $this->assertSame(['subscription', 'mention'], $this->types());
+
+        $this->read();
+        $this->notify('mention', 0);
+        $this->assertSame(['subscription', 'mention'], $this->types());
+    }
 }

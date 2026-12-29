@@ -26,7 +26,7 @@ class AppHomeRecentCategoriesTest extends UnitTestCase
     {
         $page = Files::read('src/site/template/agora/layoutsets/app/pages/category/list/default.php');
 
-        $this->assertStringContainsString('$recentCategories = \is_array($config->latestCategory) && !array_filter($config->latestCategory) ? false : $config->latestCategory;', $page);
+        $this->assertStringContainsString('$recentCategories = array_values(array_filter((array) $config->latestCategory, static fn (mixed $id): bool => $id && KunenaCategoryHelper::get((int) $id)->exists())) ?: false;', $page);
         $this->assertStringContainsString('$recentReverse    = !$config->latestCategoryIn;', $page);
         $this->assertSame(2, substr_count($page, 'KunenaTopicHelper::getLatestTopics($recentCategories, 0, '));
         $this->assertStringNotContainsString('KunenaTopicHelper::getLatestTopics(false, ', $page);

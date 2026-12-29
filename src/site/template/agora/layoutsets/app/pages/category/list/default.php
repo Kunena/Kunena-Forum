@@ -17,6 +17,7 @@ namespace Kunena\Forum\Site;
 
 use Joomla\CMS\Language\Text;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
+use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
@@ -46,7 +47,8 @@ $ignored    = array_filter(array_map(intval(...), KunenaUserIgnore::getIgnored((
 $ignoredOut = $ignored ? ' AND tt.first_post_userid NOT IN (' . implode(',', $ignored) . ')' : '';
 // The categories of the recent topics of the settings, as the list which the tile opens ("Categories in recent topics"): the tile
 // and the activity had the topics of the categories which the list leaves out (the tile counted 5, the list showed 3).
-$recentCategories = \is_array($config->latestCategory) && !array_filter($config->latestCategory) ? false : $config->latestCategory;
+// Without the categories which were deleted, as in that list: with only a deleted one both were empty.
+$recentCategories = array_values(array_filter((array) $config->latestCategory, static fn (mixed $id): bool => $id && KunenaCategoryHelper::get((int) $id)->exists())) ?: false;
 $recentReverse    = !$config->latestCategoryIn;
 [$newToday]       = KunenaTopicHelper::getLatestTopics($recentCategories, 0, 1, ['starttime' => time() - 86400, 'orderby' => 'tt.first_post_time DESC', 'where' => $ignoredOut, 'reverse' => $recentReverse]);
 [, $latest]       = KunenaTopicHelper::getLatestTopics($recentCategories, 0, 5, ['where' => $ignoredOut, 'reverse' => $recentReverse]);

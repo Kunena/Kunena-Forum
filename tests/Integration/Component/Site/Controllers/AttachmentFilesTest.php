@@ -14,6 +14,7 @@ namespace Kunena\Tests\Integration\Component\Site\Controllers;
 
 use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Attachment\KunenaAttachmentHelper;
+use Kunena\Forum\Libraries\Forum\KunenaDiagnostics;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Site\Controllers\TopicController;
 use Kunena\Forum\Site\Controllers\TopicsController;
@@ -149,5 +150,31 @@ class AttachmentFilesTest extends ControllerTestCase
 
         $this->assertFileDoesNotExist(JPATH_ROOT . "/$this->folder/raw/secret.txt");
         $this->assertFileExists(JPATH_ROOT . "/$this->folder/raw/$name");
+    }
+    public function testDiagnosticsDeletesTheFilesOfTheOrphans(): void
+    {
+        $this->attachment(1, 99, 'orphan.txt');
+        $this->attachment(2, 0, 'being-written.txt');
+        KunenaDiagnostics::delete('attachmentOrphaned');
+
+        // At once, not at the end of the request: one which was cut off left the files of the removed rows for good.
+        $this->assertFileDoesNotExist(JPATH_ROOT . "/$this->folder/orphan.txt");
+        $this->nextRequest();
+
+        $this->assertEquals([['id' => 2]], $this->fetchAll('SELECT id FROM #__kunena_attachments'));
+        $this->assertFileExists(JPATH_ROOT . "/$this->folder/being-written.txt");
+    }
+    /**
+     * The database finds "cafe.txt" and "café.txt" (and other capitals) equal, but they are two files.
+     */
+    public function testAFileWithAlmostTheSameNameIsAnotherFile(): void
+    {
+        $this->attachment(1, 2, 'cafe.txt');
+        $this->attachment(2, 3, 'café.txt');
+        $this->runTask('permdelete', 10, ['mesid' => 2], 'get', 'site');
+        $this->nextRequest();
+
+        $this->assertFileDoesNotExist(JPATH_ROOT . "/$this->folder/cafe.txt");
+        $this->assertFileExists(JPATH_ROOT . "/$this->folder/café.txt");
     }
 }

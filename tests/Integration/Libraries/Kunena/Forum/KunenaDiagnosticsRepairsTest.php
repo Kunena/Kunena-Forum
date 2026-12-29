@@ -89,7 +89,23 @@ class KunenaDiagnosticsRepairsTest extends IntegrationTestCase implements DBTest
 
         $this->assertSame(1, KunenaDiagnostics::count('attachmentOrphaned'));
 
-        KunenaDiagnostics::delete('attachmentOrphaned');
+        // The attachments go one by one, with the events of the application.
+        $plugins = new ReflectionProperty(PluginHelper::class, 'plugins');
+        $before  = $plugins->getValue();
+        $plugins->setValue(null, []);
+        $saved       = Factory::$application;
+        $application = $this->createStub(CMSApplicationInterface::class);
+        $dispatcher  = new Dispatcher();
+        $application->method('getDispatcher')->willReturn($dispatcher);
+        Factory::$application = $application;
+        Factory::$container->share(DispatcherInterface::class, static fn (): Dispatcher => $dispatcher);
+
+        try {
+            KunenaDiagnostics::delete('attachmentOrphaned');
+        } finally {
+            $plugins->setValue(null, $before);
+            Factory::$application = $saved;
+        }
 
         $this->assertSame([['id' => 1]], $this->fetchAll('SELECT id FROM #__kunena_attachments ORDER BY id'));
     }

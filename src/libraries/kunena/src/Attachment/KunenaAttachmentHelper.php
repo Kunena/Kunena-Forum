@@ -941,4 +941,26 @@ abstract class KunenaAttachmentHelper
             return $attachment->exists() ? $attachment->delete() : throw $e;
         }
     }
+
+    /**
+     * Deletes attachments with their files at once. The files go with their object, else at the end of the request: a request which is
+     * cut off left the files of the removed rows on the server, without a row which names them.
+     *
+     * @param   int[]  $ids  The ids of the attachments.
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    public static function deleteNow(array $ids): void
+    {
+        foreach (self::getById($ids, 'none') as $attachment) {
+            $attachment->delete();
+        }
+
+        // The last references to them.
+        unset($attachment);
+        self::$_instances      = array_diff_key(self::$_instances, array_flip($ids));
+        self::$_messages       = [];
+        self::$_messagesLoaded = [];
+    }
 }

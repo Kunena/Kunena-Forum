@@ -22,6 +22,7 @@ use Joomla\CMS\Factory;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\Exception\ExecutionFailureException;
 use Joomla\Database\QueryInterface;
+use Kunena\Forum\Libraries\Attachment\KunenaAttachmentHelper;
 use Kunena\Forum\Libraries\Error\KunenaError;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
@@ -147,6 +148,14 @@ abstract class KunenaDiagnostics
                 [$topics, $authors] = $function === 'messageMissingMessageBody'
                     ? [self::ids($function, 'a.thread'), array_filter(self::ids($function, 'a.userid'))]
                     : [[], []];
+
+                // With their files: without a row nothing protects the file of a removed post, and it stayed at its address.
+                if ($function === 'attachmentOrphaned') {
+                    foreach (array_chunk(self::ids($function, 'a.id'), 200) as $ids) {
+                        KunenaAttachmentHelper::deleteNow($ids);
+                    }
+                }
+
                 $deleted = (bool) $db->setQuery($query)->execute();
                 KunenaRateHelper::recountTopics($rated);
 

@@ -86,7 +86,7 @@ abstract class KunenaDatabaseObject
     public function __construct($properties = null)
     {
         if (!$this->_name) {
-            $this->_name = $this::class;
+            $this->_name = static::class;
         }
 
         // Load properties from database.

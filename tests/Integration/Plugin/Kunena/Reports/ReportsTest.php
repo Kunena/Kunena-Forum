@@ -211,8 +211,8 @@ class ReportsTest extends IntegrationTestCase implements DBTestInterface
     public function testTheReportOfAnotherUserAtTheSameMomentIsCounted(): void
     {
         $driver = $this->getDBDriver();
-        $driver->setMonitor(new class ($driver->getConnection(), $driver->replacePrefix('#__kunena_reports')) implements QueryMonitorInterface {
-            public function __construct(private readonly object $connection, private readonly string $table)
+        $driver->setMonitor(new readonly class ($driver->getConnection(), $driver->replacePrefix('#__kunena_reports')) implements QueryMonitorInterface {
+            public function __construct(private object $connection, private string $table)
             {
             }
 

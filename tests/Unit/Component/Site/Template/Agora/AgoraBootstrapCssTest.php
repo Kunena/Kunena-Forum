@@ -105,7 +105,7 @@ class AgoraBootstrapCssTest extends UnitTestCase
             {
             }
 
-            public function addScript(string $filename, $options = [], $attribs = [])
+            public function addScript(string $filename, $options = [], $attribs = []): never
             {
                 throw new RuntimeException($filename);
             }
@@ -123,7 +123,7 @@ class AgoraBootstrapCssTest extends UnitTestCase
             {
             }
 
-            public function addScript(string $filename, $options = [], $attribs = [])
+            public function addScript(string $filename, $options = [], $attribs = []): never
             {
                 throw new RuntimeException($filename);
             }

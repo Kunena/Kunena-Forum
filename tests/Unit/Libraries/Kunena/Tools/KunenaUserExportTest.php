@@ -25,8 +25,8 @@ class KunenaUserExportTest extends UnitTestCase
     public function testTheDomainsBecomePlainData(): void
     {
         $field = static fn (string $name, $value): \stdClass => (object) ['name' => $name, 'value' => $value];
-        $item  = new class ([$field('id', 5), $field('subject', 'Hello')]) {
-            public function __construct(private readonly array $fields)
+        $item  = new readonly class ([$field('id', 5), $field('subject', 'Hello')]) {
+            public function __construct(private array $fields)
             {
             }
 

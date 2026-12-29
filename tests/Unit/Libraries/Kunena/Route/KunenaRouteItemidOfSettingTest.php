@@ -64,8 +64,8 @@ class KunenaRouteItemidOfSettingTest extends UnitTestCase
     private function itemid(mixed $setting, bool $multilingual): int
     {
         Multilanguage::$enabled = false;
-        Factory::$application   = new class ($multilingual) {
-            public function __construct(private readonly bool $multilingual)
+        Factory::$application   = new readonly class ($multilingual) {
+            public function __construct(private bool $multilingual)
             {
             }
 

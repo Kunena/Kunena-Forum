@@ -32,8 +32,8 @@ class RefusedEditRemovedPollTest extends UnitTestCase
 
             public function __construct(public mixed $savedFields, public bool $unsentFields, bool $edit)
             {
-                $this->message = new class ($edit) {
-                    public function __construct(private readonly bool $edit)
+                $this->message = new readonly class ($edit) {
+                    public function __construct(private bool $edit)
                     {
                     }
 

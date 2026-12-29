@@ -105,8 +105,8 @@ class AttachmentItemThumbnailTest extends UnitTestCase
         $this->config($lightbox, $size);
 
         // The download address has download=1, as KunenaAttachment::getUrl() gives it when $inline is false.
-        $attachment = new class ($image, self::INLINE, self::DOWNLOAD) {
-            public function __construct(private readonly bool $image, private readonly string $inline, private readonly string $download)
+        $attachment = new readonly class ($image, self::INLINE, self::DOWNLOAD) {
+            public function __construct(private bool $image, private string $inline, private string $download)
             {
             }
 

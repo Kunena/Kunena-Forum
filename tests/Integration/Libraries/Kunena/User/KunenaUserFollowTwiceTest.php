@@ -45,8 +45,8 @@ class KunenaUserFollowTwiceTest extends LibraryTestCase
         $this->replace(KunenaUserIgnore::class, 'lists', []);
 
         $driver = $this->getDBDriver();
-        $driver->setMonitor(new class ($driver->getConnection(), $driver->replacePrefix($table), $column) implements QueryMonitorInterface {
-            public function __construct(private readonly object $connection, private readonly string $table, private readonly string $column)
+        $driver->setMonitor(new readonly class ($driver->getConnection(), $driver->replacePrefix($table), $column) implements QueryMonitorInterface {
+            public function __construct(private object $connection, private string $table, private string $column)
             {
             }
 

@@ -117,9 +117,7 @@ class KunenaMessageReactionsTest extends UnitTestCase
         $this->requireJoomla();
 
         // The category 3 of the topic, published and not locked (the helper keeps it as if it was loaded).
-        if ($this->savedCategories === null) {
-            $this->savedCategories = KunenaCategoryHelper::$_instances;
-        }
+        $this->savedCategories ??= KunenaCategoryHelper::$_instances;
 
         KunenaCategoryHelper::$_instances[3] = self::bare(KunenaCategory::class, $category + ['id' => 3, 'locked' => 0, 'published' => 1]);
 

@@ -35,8 +35,8 @@ class KunenaAccessAuthoriseActionsTest extends UnitTestCase
     private static function actions(array ...$lists): array
     {
         $plugins = array_map(
-            static fn (array $list): object => new class ($list) {
-                public function __construct(private readonly array $list)
+            static fn (array $list): object => new readonly class ($list) {
+                public function __construct(private array $list)
                 {
                 }
 

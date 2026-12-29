@@ -131,8 +131,8 @@ class KunenaMessageBookmarksTest extends IntegrationTestCase implements DBTestIn
     {
         $driver = $this->getDBDriver();
         $table  = $driver->replacePrefix('#__kunena_bookmarks');
-        $driver->setMonitor(new class ($driver->getConnection(), $table) implements QueryMonitorInterface {
-            public function __construct(private readonly object $connection, private readonly string $table)
+        $driver->setMonitor(new readonly class ($driver->getConnection(), $table) implements QueryMonitorInterface {
+            public function __construct(private object $connection, private string $table)
             {
             }
 

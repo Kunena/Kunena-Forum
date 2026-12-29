@@ -124,7 +124,7 @@ abstract class KunenaFinder
     public function __construct()
     {
         if (!$this->table) {
-            throw new DomainException('Table name missing from ' . $this::class);
+            throw new DomainException('Table name missing from ' . static::class);
         }
 
         $this->db    = Factory::getContainer()->get('DatabaseDriver');

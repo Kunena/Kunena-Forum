@@ -21,6 +21,7 @@ use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Exception\KunenaException;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryTranslation;
+use Kunena\Forum\Libraries\Language\KunenaMultilanguage;
 use Throwable;
 
 /**
@@ -383,6 +384,11 @@ class KunenaCategoryTransfer
 
             if ($unpublished) {
                 $values['published'] = 0;
+            }
+
+            // A language which this site does not have, as in the form of the category: no page showed the category.
+            if (isset($values['language']) && !\array_key_exists((string) $values['language'], KunenaMultilanguage::getLanguages())) {
+                $values['language'] = KunenaMultilanguage::ALL;
             }
 
             if (\is_array($values['params'] ?? null)) {

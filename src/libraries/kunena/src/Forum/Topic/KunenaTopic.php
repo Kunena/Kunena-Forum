@@ -2006,6 +2006,7 @@ class KunenaTopic extends KunenaDatabaseObject
 
         $categoryFrom = $this->getCategory();
         $newTarget    = false;
+        $starts       = null;
 
         // Find out where we are moving the messages
         if (!$target || !$target->exists()) {
@@ -2047,6 +2048,16 @@ class KunenaTopic extends KunenaDatabaseObject
             $movesFirstPost = !$ids || ($ids instanceof Date
                 ? $this->first_post_time >= $ids->toUnix()
                 : \in_array((int) $this->first_post_id, array_map(intval(...), explode(',', (string) $ids)), true));
+
+            // The posts which started the target and wait for approval again: only they stay its start (see repairParents()).
+            $starts = $this->_db->setQuery(
+                $this->_db->createQuery()
+                    ->select($this->_db->quoteName('id'))
+                    ->from($this->_db->quoteName('#__kunena_messages'))
+                    ->where($this->_db->quoteName('thread') . ' = ' . (int) $target->id)
+                    ->where($this->_db->quoteName('parent') . ' = 0')
+                    ->where($this->_db->quoteName('hold') . ' = ' . KunenaForum::UNAPPROVED)
+            )->loadColumn();
 
             if ($this->poll_id && $target->poll_id && $movesFirstPost) {
                 throw new Exception(Text::_('COM_KUNENA_MODERATION_CANNOT_MOVE_TOPIC_WITH_POLL_INTO_ANOTHER_WITH_POLL'));
@@ -2395,6 +2406,16 @@ class KunenaTopic extends KunenaDatabaseObject
                     ->where($this->_db->quoteName('category_id') . ' = ' . (int) $categoryTarget->id)
             )->execute();
 
+            // The older links to the topic too: they are shown on the pages of the language of the topic.
+            if ($categoryTarget->language && $categoryTarget->language !== KunenaMultilanguage::ALL) {
+                $this->_db->setQuery(
+                    $this->_db->createQuery()
+                        ->update($this->_db->quoteName('#__kunena_topics'))
+                        ->set($this->_db->quoteName('language') . ' = ' . $this->_db->quote($categoryTarget->language))
+                        ->where($this->_db->quoteName('moved_id') . ' = ' . (int) $target->id)
+                )->execute();
+            }
+
             // Update user topic information (topic, category)
             KunenaTopicUserHelper::move($this, $target);
 
@@ -2492,7 +2513,7 @@ class KunenaTopic extends KunenaDatabaseObject
         // answered nothing, so it was a new topic for the statistics of today, the popups, the moderation queue and the e-mails, and the
         // messages of a split answered messages of the other topic.
         if ($target !== $this) {
-            $this->repairParents($target);
+            $this->repairParents($target, $starts);
             $this->repairParents($this);
         }
 
@@ -2507,11 +2528,12 @@ class KunenaTopic extends KunenaDatabaseObject
      * After a split or a merge: the first post of the topic answers nothing, and a message which answers nothing, or a message of
      * another topic, answers the first post (as the repair of Diagnostics does).
      *
-     * @param   KunenaTopic  $topic  The topic, with its first post after the move.
+     * @param   KunenaTopic  $topic   The topic, with its first post after the move.
+     * @param   array|null   $starts  Merge: the waiting posts which started the topic before it (those of the other topic start nothing here).
      *
      * @since   Kunena 8.0
      */
-    private function repairParents(self $topic): void
+    private function repairParents(self $topic, ?array $starts = null): void
     {
         $first = (int) $topic->first_post_id;
 
@@ -2534,7 +2556,8 @@ class KunenaTopic extends KunenaDatabaseObject
             // in a category where the users only see their own ones (KunenaTopic::authoriseRead()).
             ->where(
                 'NOT (' . $this->_db->quoteName('a.parent') . ' = 0 AND ' . $this->_db->quoteName('a.hold') . ' = ' . KunenaForum::UNAPPROVED
-                . ' AND ' . $this->_db->quoteName('a.id') . ' <> ' . $first . ' AND ' . $this->_db->quoteName('a.time') . ' <= ' . (int) $topic->first_post_time . ')'
+                . ' AND ' . $this->_db->quoteName('a.id') . ' <> ' . $first . ' AND ' . $this->_db->quoteName('a.time') . ' <= ' . (int) $topic->first_post_time
+                . ($starts === null ? '' : ' AND ' . $this->_db->quoteName('a.id') . ' IN (' . implode(',', array_map(intval(...), $starts ?: [0])) . ')') . ')'
             );
         $this->_db->setQuery($query);
 

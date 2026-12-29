@@ -26,6 +26,21 @@ class KunenaCategoryTransferOrderTest extends ControllerTestCase
         return ToolsController::class;
     }
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // The content languages of Joomla, which the schema of the tests does not have: none.
+        $this->getDBDriver()->setQuery('CREATE TABLE IF NOT EXISTS #__languages (lang_id int, lang_code varchar(7), title varchar(50), published int, ordering int NOT NULL DEFAULT 0)')->execute();
+    }
+
+    protected function tearDown(): void
+    {
+        $this->getDBDriver()->setQuery('DROP TABLE IF EXISTS #__languages')->execute();
+
+        parent::tearDown();
+    }
+
     /**
      * @param   string[]  $names  The sections of a forum.
      */

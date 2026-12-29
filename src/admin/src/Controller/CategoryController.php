@@ -830,20 +830,31 @@ class CategoryController extends KunenaController
      */
     private function moveTopicsToLanguage(int $category, string $old, string $new): void
     {
-        if ($old === $new || array_intersect(['', KunenaMultilanguage::ALL], [$old, $new])) {
+        if ($old === $new || \in_array($new, ['', KunenaMultilanguage::ALL], true)) {
             return;
         }
 
-        // Not the links to topics which were moved out of the category: those topics keep their language.
+        // Every language: the category can have been for all languages in between. Not the links to topics which were moved out of the
+        // category: those topics keep their language.
         $db    = Factory::getContainer()->get('DatabaseDriver');
         $query = $db->createQuery()
             ->update($db->quoteName('#__kunena_topics'))
             ->set($db->quoteName('language') . ' = :new')
             ->where($db->quoteName('category_id') . ' = :category')
-            ->where($db->quoteName('language') . ' = :old')
+            ->whereNotIn($db->quoteName('language'), ['', KunenaMultilanguage::ALL], ParameterType::STRING)
             ->where($db->quoteName('moved_id') . ' = 0')
             ->bind(':new', $new)
-            ->bind(':old', $old)
+            ->bind(':category', $category, ParameterType::INTEGER);
+        $db->setQuery($query)->execute();
+
+        // The links in other categories which lead to these topics.
+        $query = $db->createQuery()
+            ->update($db->quoteName('#__kunena_topics', 'l'))
+            ->innerJoin($db->quoteName('#__kunena_topics', 't') . ' ON ' . $db->quoteName('t.id') . ' = ' . $db->quoteName('l.moved_id'))
+            ->set($db->quoteName('l.language') . ' = ' . $db->quoteName('t.language'))
+            ->where($db->quoteName('t.category_id') . ' = :category')
+            ->where($db->quoteName('t.language') . ' = :new')
+            ->bind(':new', $new)
             ->bind(':category', $category, ParameterType::INTEGER);
         $db->setQuery($query)->execute();
     }

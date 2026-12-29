@@ -21,6 +21,7 @@ use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Language\KunenaMultilanguage;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
+use Kunena\Forum\Libraries\Tools\KunenaCategoryTransfer;
 use Kunena\Tests\Integration\Component\ControllerTestCase;
 
 /**
@@ -158,5 +159,84 @@ class CategoryLanguageTest extends ControllerTestCase
         $row = $this->fetchAll('SELECT name, alias FROM #__kunena_categories WHERE id = 2')[0];
         $this->assertSame('Category', $row['name']);
         $this->assertStringNotContainsStringIgnoringCase('rubriek', (string) $row['alias']);
+    }
+    /**
+     * A file of another site, with a language which this site has not.
+     */
+    public function testAnImportedCategoryIsShownSomewhere(): void
+    {
+        $this->language(self::CATEGORY, 'de-DE');
+        $file = json_decode((string) json_encode(KunenaCategoryTransfer::export(KunenaCategoryTransfer::rowsOnSite(true), self::CATEGORY)), true);
+        $this->on('en-GB', 10, static function () use ($file): void {
+            KunenaCategoryTransfer::importOnSite($file, 0, false, false);
+        });
+        $row = $this->fetchAll('SELECT language FROM #__kunena_categories ORDER BY id DESC LIMIT 1')[0];
+        $this->assertContains($row['language'], ['*', 'en-GB', 'nl-NL', 'fr-FR']);
+    }
+
+    /**
+     * What a member sees of a category, on the pages of each language: the number of topics, and which of them open.
+     */
+    private function listed(int $category): array
+    {
+        $seen = [];
+
+        foreach (['en-GB', 'nl-NL', 'fr-FR'] as $tag) {
+            $this->on($tag, 11, static function () use (&$seen, $tag, $category): void {
+                [$total, $topics] = KunenaTopicHelper::getLatestTopics($category, 0, 20, ['moved' => 1]);
+                $seen[$tag]       = [$total, array_values(array_map(static fn ($t): bool => $t->getTopic()->isAuthorised('read'), $topics))];
+            });
+        }
+
+        return $seen;
+    }
+
+    /**
+     * The first link leads to the topic, which has the language of its last category.
+     */
+    public function testTheLinkOfATopicWhichMovesTwice(): void
+    {
+        $this->language(self::OTHER_CATEGORY, 'nl-NL');
+        $this->language(self::CLOSED_CATEGORY, 'fr-FR');
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_categories SET access = 1 WHERE id = 4')->execute();
+        $this->topic(1, self::CATEGORY, '*');
+        $this->on('nl-NL', 10, static function (): void {
+            KunenaTopicHelper::get(1)->move(KunenaCategoryHelper::get(3), false, true);
+        });
+        $this->assertSame([1, [true]], $this->listed(2)['nl-NL'], 'premise');
+        $id = (int) $this->fetchAll('SELECT moved_id FROM #__kunena_topics WHERE id = 1')[0]['moved_id'];
+        $this->on('nl-NL', 10, static function () use ($id): void {
+            KunenaTopicHelper::get($id)->move(KunenaCategoryHelper::get(4), false, false);
+        });
+        $this->assertSame(['en-GB' => [0, []], 'nl-NL' => [0, []], 'fr-FR' => [1, [true]]], $this->listed(2));
+    }
+
+    /**
+     * A link in another category, to a topic of the category which gets another language.
+     */
+    public function testTheLinkToACategoryWhichChangesItsLanguage(): void
+    {
+        $this->language(self::OTHER_CATEGORY, 'nl-NL');
+        $this->topic(1, self::CATEGORY, '*');
+        $this->on('nl-NL', 10, static function (): void {
+            KunenaTopicHelper::get(1)->move(KunenaCategoryHelper::get(3), false, true);
+        });
+        $this->on('nl-NL', 10, static function (): void {
+            (new CategoryController(['base_path' => JPATH_ROOT . '/administrator/components/com_kunena']))->saveCategory();
+        }, ['catid' => 3, 'parentid' => 1, 'name' => 'Other', 'alias' => '3-other', 'language' => 'fr-FR']);
+        $this->assertSame(['en-GB' => [0, []], 'nl-NL' => [0, []], 'fr-FR' => [1, [true]]], $this->listed(2));
+    }
+    /**
+     * First to all languages, then to another one: the topics still had the first language.
+     */
+    public function testTheTopicsFollowACategoryWhichWasForAllLanguagesInBetween(): void
+    {
+        $this->language(self::CATEGORY, '*');
+        $this->topic(1, self::CATEGORY, 'nl-NL');
+        $this->on('en-GB', 10, static function (): void {
+            (new CategoryController(['base_path' => JPATH_ROOT . '/administrator/components/com_kunena']))->saveCategory();
+        }, ['catid' => 2, 'parentid' => 1, 'name' => 'Category', 'alias' => '2-category', 'language' => 'en-GB']);
+
+        $this->assertSame([1, [true]], $this->listed(2)['en-GB']);
     }
 }

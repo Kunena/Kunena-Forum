@@ -147,6 +147,21 @@ class CategoryChangesTest extends ControllerTestCase
         $this->assertTrue($this->as(10, fn () => (bool) KunenaTopicHelper::get(1)->move(KunenaCategoryHelper::get($category), $ids, $shadow)));
         $this->assertTrue($reads((int) $this->fetchAll('SELECT thread FROM #__kunena_messages WHERE id = 1')[0]['thread']));
     }
+
+    /**
+     * A waiting topic of a member goes into the topic of another member: its post does not make him the starter there.
+     */
+    public function testTheAuthorOfAWaitingTopicDoesNotReadTheTopicItIsMergedInto(): void
+    {
+        $this->insertRow('#__kunena_topics', ['id' => 2, 'category_id' => 2, 'subject' => 'Topic', 'hold' => 1, 'posts' => 1, 'first_post_id' => 2, 'last_post_id' => 2, 'first_post_time' => 900, 'last_post_time' => 900, 'first_post_userid' => 21, 'last_post_userid' => 21, 'language' => '*']);
+        $this->insertRow('#__kunena_messages', ['id' => 2, 'thread' => 2, 'catid' => 2, 'userid' => 21, 'name' => 'y', 'subject' => 'Topic', 'time' => 900, 'hold' => 1]);
+        $this->insertRow('#__kunena_messages_text', ['mesid' => 2, 'message' => 'Waiting']);
+        $this->set("params = '{\"ownTopicsOnly\":\"1\"}' WHERE id = 2");
+        $this->assertTrue($this->as(10, fn () => (bool) KunenaTopicHelper::get(2)->move(KunenaTopicHelper::get(1))));
+        // The next request.
+        $this->replace(KunenaTopicHelper::class, '_unapprovedOf', []);
+        $this->assertFalse($this->strangerReads());
+    }
 }
 
 /**

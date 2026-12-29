@@ -89,4 +89,11 @@ class KunenaTopicManagerTest extends UnitTestCase
     {
         $this->assertSame(['done' => 0, 'failed' => 2], T::apply([1, 2], 'move', 0));
     }
+    public function testTheWordAllIsASearchAndAName(): void
+    {
+        $this->assertSame(
+            ['author' => 'all', 'search' => 'all', 'page' => 2],
+            T::active(T::filters(['state' => 'all', 'search' => 'all', 'author' => 'all', 'page' => '2']))
+        );
+    }
 }

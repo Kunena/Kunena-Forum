@@ -101,8 +101,9 @@ class KunenaTopicManager
      */
     public static function active(array $filters): array
     {
-        return array_filter($filters, static fn ($value, $key): bool => !\in_array($value, ['', 0, false, 'all'], true)
-            && !($key === 'page' && $value === 1) && !($key === 'limit' && $value === self::PAGE_SIZE), ARRAY_FILTER_USE_BOTH);
+        return array_filter($filters, static fn ($value, $key): bool => !\in_array($value, ['', 0, false], true)
+            // The default of the state only: a search for the word "all" was lost on the next page, and an action was offered for every topic.
+            && !($key === 'state' && $value === 'all') && !($key === 'page' && $value === 1) && !($key === 'limit' && $value === self::PAGE_SIZE), ARRAY_FILTER_USE_BOTH);
     }
 
     /**

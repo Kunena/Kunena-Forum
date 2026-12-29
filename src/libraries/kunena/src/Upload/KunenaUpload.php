@@ -415,7 +415,7 @@ class KunenaUpload
         $mod   = 1024;
 
         // Determine unit to use
-        if (($power = array_search((string) $force_unit, $units)) === false) {
+        if (($power = array_search((string) $force_unit, $units, true)) === false) {
             $power = ($bytes > 0) ? min((int) floor(log($bytes, $mod)), \count($units) - 1) : 0;
         }
 

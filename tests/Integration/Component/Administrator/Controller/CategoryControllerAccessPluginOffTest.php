@@ -71,4 +71,17 @@ class CategoryControllerAccessPluginOffTest extends ControllerTestCase
 
         $this->assertSame(5, (int) $this->fetchAll('SELECT access FROM #__kunena_categories WHERE id = ' . self::CATEGORY)[0]['access']);
     }
+    public function testACopyHasTheRankToo(): void
+    {
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_categories SET access = 5 WHERE id = ' . self::CATEGORY)->execute();
+        $this->runTask('save2copycategory', self::ADMIN, [
+            'catid' => self::CATEGORY, 'name' => 'Copy', 'alias' => 'copy', 'parentid' => (string) self::SECTION, 'task' => 'category.save2copycategory',
+            'accesstype' => 'kunena.rank', 'access' => '1', 'params' => ['teaser' => 'new'], 'icon' => '', 'description' => '', 'headerdesc' => '',
+            'class_sfx' => '', 'topictemplate' => '', 'channels' => 'THIS',
+        ], 'post', 'administrator');
+
+        $copy = $this->fetchAll('SELECT id, accesstype, access, params FROM #__kunena_categories ORDER BY id DESC')[0];
+        $this->assertGreaterThan(self::CLOSED_CATEGORY, (int) $copy['id']);
+        $this->assertSame(['kunena.rank', 5, 5], [$copy['accesstype'], (int) $copy['access'], json_decode((string) $copy['params'], true)['post_rank'] ?? null]);
+    }
 }

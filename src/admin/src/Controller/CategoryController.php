@@ -266,17 +266,25 @@ class CategoryController extends KunenaController
 
         // The plugin of the access type is switched off: its fields are not in the form. Its settings (who may post and reply) stay, they were
         // gone when the plugin was switched on again.
-        $ofPlugin = $category->exists() && strtr((string) $category->accesstype, '.', '-') === $accesstype
-            && !\in_array($category->accesstype, ['joomla.level', 'joomla.group'], true);
+        // "Save as Copy" takes them from the category which is copied: the copy was open to all the members.
+        $source = $category;
+
+        if (($post['task'] ?? '') === 'category.save2copycategory') {
+            $source = KunenaCategoryHelper::get($this->input->getInt('catid', 0));
+            $source = $source->exists() && $source->isAuthorised('admin') ? $source : $category;
+        }
+
+        $ofPlugin = $source->exists() && strtr((string) $source->accesstype, '.', '-') === $accesstype
+            && !\in_array($source->accesstype, ['joomla.level', 'joomla.group'], true);
 
         if ($ofPlugin && !$this->input->exists("params-{$accesstype}")) {
-            $post['params'] += $category->params->toArray();
+            $post['params'] += $source->params->toArray();
         }
 
         // A request without an access level keeps the level of the category (a new category is for everybody). The field "access" is the hidden list of
         // the access levels of Joomla, which every form has: for a category of a plugin which is switched off it was saved as the rank who may read (the
         // first one), and the category was open to all the members when the plugin was switched on again.
-        $access         = $category->exists() ? (int) $category->access : 1;
+        $access         = $source->exists() ? (int) $source->access : 1;
         $post['access'] = $this->input->getInt("access-{$accesstype}", $ofPlugin ? $access : $this->input->getInt('access', $access));
 
         unset($post['params-joomla-level'], $post['params-joomla-group']);

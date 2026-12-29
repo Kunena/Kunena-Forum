@@ -144,4 +144,15 @@ class ApproveNotifiesTest extends ControllerTestCase
         $this->assertSame([1 => 1, 2 => 0], array_map(intval(...), $this->column('#__kunena_messages', 'hold')), json_encode($this->messages));
         $this->assertTold(2);
     }
+    public function testATopicOfTheListWithOnlyAScheduledReplyStays(): void
+    {
+        $this->topic(1);
+        $this->getDBDriver()->setQuery('DELETE FROM #__kunena_messages WHERE id = 2')->execute();
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_messages SET scheduled_time = ' . (time() + 86400) . ' WHERE id = 1')->execute();
+        // The application and the administrator of a task.
+        $this->runTask('moderateQueue', self::ADMIN, ['ids' => []], 'post', 'administrator');
+
+        $this->assertSame(1, KunenaTopicManager::apply([1], 'approve')['failed']);
+        $this->assertSame([1 => 1], array_map(intval(...), $this->column('#__kunena_topics', 'hold')));
+    }
 }

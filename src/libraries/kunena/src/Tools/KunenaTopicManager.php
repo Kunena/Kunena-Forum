@@ -306,7 +306,9 @@ class KunenaTopicManager
                     // Approve: a topic which waits; restore: a topic in the trash.
                     $from = $action === 'approve' ? [KunenaForum::UNAPPROVED] : [KunenaForum::DELETED, KunenaForum::TOPIC_DELETED];
                     $hold = (int) $topic->hold;
-                    $ok   = $hold === KunenaForum::PUBLISHED || (\in_array($hold, $from, true) && $topic->publish(KunenaForum::PUBLISHED));
+                    // Not a topic with only scheduled replies, which wait for their date: it was published without a post to see.
+                    $ok = $hold === KunenaForum::PUBLISHED
+                        || (\in_array($hold, $from, true) && ($action !== 'approve' || $topic->waitsForApproval()) && $topic->publish(KunenaForum::PUBLISHED));
 
                     if ($ok && $action === 'approve' && $hold === KunenaForum::UNAPPROVED) {
                         KunenaModerationQueue::notifyApproved(KunenaMessageHelper::get((int) $topic->first_post_id, true));

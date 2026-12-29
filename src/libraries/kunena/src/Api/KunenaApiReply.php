@@ -76,7 +76,8 @@ abstract class KunenaApiReply
             'topic_id'  => self::id($body['topic_id'] ?? 0),
             'parent_id' => self::id($body['parent_id'] ?? 0),
             'message'   => \is_string($body['message'] ?? null) ? self::storedText($body['message']) : '',
-            'subscribe' => !empty($body['subscribe']),
+            // Also as a text: "false" is not empty, and subscribed the user.
+            'subscribe' => filter_var($body['subscribe'] ?? false, FILTER_VALIDATE_BOOLEAN),
         ];
 
         if (!$fields['topic_id'] && !$fields['parent_id']) {

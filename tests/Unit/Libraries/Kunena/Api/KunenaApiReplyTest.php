@@ -289,4 +289,13 @@ class KunenaApiReplyTest extends UnitTestCase
         $this->assertStringContainsString("Text::sprintf('COM_KUNENA_POST_TOPIC_FLOOD', KunenaFloodPolicy::secondsToWait(\$now, (int) \$config->floodProtection, [\$lastPost]))", $source);
         $this->assertStringNotContainsString("Text::sprintf('COM_KUNENA_POST_TOPIC_FLOOD', (int) \$config->floodProtection)", $source);
     }
+    /**
+     * A client which sends the choice as a text: "false" is not empty, and the user was subscribed.
+     */
+    public function testSubscribeAsAText(): void
+    {
+        foreach ([[true, true], [1, true], ['1', true], ['true', true], [false, false], ['false', false], ['0', false], [0, false], [null, false], [[], false]] as [$value, $subscribe]) {
+            $this->assertSame($subscribe, KunenaApiReply::fields(['topic_id' => 12, 'message' => 'Hello', 'subscribe' => $value])['subscribe'], json_encode($value));
+        }
+    }
 }

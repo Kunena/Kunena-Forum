@@ -1148,4 +1148,13 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
 
         $this->assertSame(['new@forum.example'], array_column($this->runQueue(), 0));
     }
+    public function testTheQueueUsesTheTitleOfNow(): void
+    {
+        $this->seed('A reply');
+        $this->subscribers([self::MENTIONED]);
+        KunenaMessageHelper::get(self::REPLY)->processNotification();
+        $this->getDBDriver()->setQuery("UPDATE #__kunena_messages SET subject = 'Cleaned' WHERE id = " . self::REPLY)->execute();
+
+        $this->assertSame(['Cleaned (Category)'], array_column($this->runQueue(), 1));
+    }
 }

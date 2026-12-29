@@ -1134,6 +1134,9 @@ trait MessageNotificationTrait
         KunenaFactory::loadLanguage('com_kunena', 'site');
         KunenaFactory::loadLanguage('com_kunena.libraries', 'admin');
 
+        // The title of now: a moderator can have cleaned it since the message was queued.
+        $subject = (string) $this->subject ?: ((string) $this->getTopic()->subject ?: $subject);
+
         // Send one email per recipient, in their own language.
         $success = true;
         $untold  = [];

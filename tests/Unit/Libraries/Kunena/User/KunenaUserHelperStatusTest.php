@@ -198,4 +198,19 @@ class KunenaUserHelperStatusTest extends UnitTestCase
         $this->assertFalse(KunenaUserHelper::getStatus(self::ME));
         $this->assertFalse(KunenaUserHelper::getStatus(self::OTHER));
     }
+    /**
+     * "Busy" is what the member chose: after half a minute without a page it was "Away" for the others.
+     */
+    public function testABusyMemberStaysBusyForTheOthers(): void
+    {
+        $this->forum(otherStatus: 2, ages: [self::OTHER => 5]);
+        $this->assertSame(2, KunenaUserHelper::getStatus(self::OTHER));
+
+        $this->forum(otherStatus: 2, ages: [self::OTHER => 120]);
+        $this->assertSame(2, KunenaUserHelper::getStatus(self::OTHER));
+
+        // Who is "Online" is still away after a pause.
+        $this->forum(ages: [self::OTHER => 120]);
+        $this->assertSame(1, KunenaUserHelper::getStatus(self::OTHER));
+    }
 }

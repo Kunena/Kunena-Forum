@@ -445,7 +445,9 @@ abstract class KunenaUserHelper
             return -1;
         }
 
-        if (self::$_online[$user->userid]->time < time() - 30) {
+        // Away by itself after a pause, only for who is "Online": a member who chose "Busy" was "Away" for the others half a minute
+        // after each page, so nobody saw what he had chosen.
+        if ((int) $user->status === 0 && self::$_online[$user->userid]->time < time() - 30) {
             return 1;
         }
 

@@ -1275,6 +1275,7 @@ class KunenaMessage extends KunenaDatabaseObject
 
         if ($fields['quote'] === true && !KunenaMessageQuotes::hiddenForGuest($this)) {
             // The [quote] block of the message, without its confidential and private parts (KunenaMessageQuotes::block).
+            // An empty line below the quote takes the reply (as Multi-quote has it): the cursor could not leave the quote on a phone.
             $message->message = KunenaMessageQuotes::block(
                 (int) $this->id,
                 (int) $useridfromparent,
@@ -1283,7 +1284,7 @@ class KunenaMessage extends KunenaDatabaseObject
                 $this->getAuthor()->getName('', false),
                 (string) $this->message,
                 !KunenaUserHelper::getMyself()->exists()
-            );
+            ) . "\n\n";
         } else {
             if (\is_array($safefields)) {
                 $message->bind($safefields);

@@ -2614,13 +2614,14 @@ class KunenaTopic extends KunenaDatabaseObject
             // The quote of the first post as the quotes of the messages make it: without the confidential and the private text, and
             // without the text of [hide] for a visitor (the topic hides it from him, the editor of the reply gave it to him).
             $author           = KunenaUserHelper::get($this->first_post_userid);
+            // An empty line below the quote takes the reply (as Multi-quote has it): the cursor could not leave the quote on a phone.
             $message->message = KunenaMessageQuotes::block(
                 (int) $this->first_post_id,
                 (int) $this->first_post_userid,
                 $author->getName($this->first_post_guest_name, false),
                 (string) $this->first_post_message,
                 !$message->userid
-            );
+            ) . "\n\n";
         } else {
             if ($safefields) {
                 $message->bind($safefields);

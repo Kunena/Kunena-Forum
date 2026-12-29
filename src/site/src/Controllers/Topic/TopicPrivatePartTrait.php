@@ -189,12 +189,25 @@ trait TopicPrivatePartTrait
         $own = [];
 
         foreach (KunenaAttachmentHelper::getById($ids, 'none') as $attachment) {
-            if ((int) $attachment->mesid === (int) $message->id || (!$attachment->mesid && (int) $attachment->userid === (int) $this->me->userid)) {
+            if ((int) $attachment->mesid ? (int) $attachment->mesid === (int) $message->id : (int) $attachment->userid === (int) $this->me->userid) {
                 $own[] = (int) $attachment->id;
             }
         }
 
         return $own;
+    }
+
+    /**
+     * Does the form have a file which goes into the private part of the message. Only the numbers in the form made an empty post: of a file
+     * which is gone, or which the first of two equal requests has taken already.
+     *
+     * @param   KunenaMessage  $message  The message.
+     *
+     * @since   Kunena 8.0
+     */
+    protected function hasPrivateFile(KunenaMessage $message): bool
+    {
+        return $this->me->userid && $this->config->privateMessage && $this->ownPrivateAttachments($this->postedPrivateFiles(), $message);
     }
 
     /**

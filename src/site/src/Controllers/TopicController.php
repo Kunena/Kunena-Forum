@@ -555,7 +555,7 @@ class TopicController extends KunenaController
                 $fields['private'] = (string) $this->removeLinksInMessage($fields['private']);
             }
 
-            if ((string) $message->message === '' && trim($fields['private']) === '') {
+            if ((string) $message->message === '' && trim($fields['private']) === '' && !$this->hasPrivateFile($message)) {
                 $this->app->enqueueMessage(Text::_('COM_KUNENA_TOPIC_MESSAGE_EMPTY_LINKS_IMAGES_REMOVED_NOT_ALLOWED'), 'error');
                 $this->setRedirectBack();
 
@@ -569,7 +569,8 @@ class TopicController extends KunenaController
         $html = KunenaParser::parseBBCode($message->message);
 
         if (!self::isVisible($html)) {
-            if (trim($private) !== '') {
+            // A private file is something too, as in edit(): the private part stays without its text.
+            if (trim($private) !== '' || $this->hasPrivateFile($message)) {
                 // Allow empty message if private message part has been filled up by setting a timestamp to avoid the identical message error.
                 $date             = new Date();
                 $message->message = trim((string) $message->message) !== '' ? $message->message : "[PRIVATE={$message->userid}{$date->getTimestamp()}]";
@@ -1079,7 +1080,7 @@ class TopicController extends KunenaController
                 $fields['private'] = (string) $this->removeLinksInMessage($fields['private']);
             }
 
-            if ((string) $message->message === '' && trim($fields['private']) === '') {
+            if ((string) $message->message === '' && trim($fields['private']) === '' && !$this->hasPrivateFile($message)) {
                 $this->app->enqueueMessage(Text::_('COM_KUNENA_TOPIC_MESSAGE_EMPTY_LINKS_IMAGES_REMOVED_NOT_ALLOWED'), 'error');
                 $this->setRedirectBack();
 

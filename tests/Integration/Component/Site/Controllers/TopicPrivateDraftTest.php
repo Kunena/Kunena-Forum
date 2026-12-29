@@ -13,6 +13,7 @@
 namespace Kunena\Tests\Integration\Component\Site\Controllers;
 
 use Joomla\Registry\Registry;
+use Kunena\Forum\Libraries\Attachment\KunenaAttachment;
 use Kunena\Forum\Libraries\Forum\Draft\KunenaDraftHelper;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Site\Controllers\TopicController;
@@ -89,5 +90,76 @@ class TopicPrivateDraftTest extends ControllerTestCase
 
         $this->assertEquals([['body' => 'Secret', 'message_id' => 3]], $this->fetchAll('SELECT p.body, m.message_id FROM #__kunena_private p LEFT JOIN #__kunena_private_post_map m ON m.private_id = p.id'), json_encode($this->messages));
         $this->assertEquals([['user_id' => 20], ['user_id' => 21]], $this->fetchAll('SELECT user_id FROM #__kunena_private_user_map ORDER BY user_id'));
+    }
+    /**
+     * A post with only a private file, as an edit allows it.
+     */
+    public function testAPostWithOnlyAPrivateFile(): void
+    {
+        $this->insertRow('#__kunena_attachments', ['id' => 9, 'mesid' => 0, 'userid' => 20, 'hash' => '', 'size' => 1, 'folder' => 'media/kunena/attachments/none', 'protected' => 0, 'filetype' => 'application/zip', 'filename' => 'p.zip', 'filename_real' => 'p.zip', 'caption' => '']);
+        $this->runTask('post', 20, ['catid' => 2, 'subject' => 'Topic', 'message' => '', 'message_private' => '', 'parentid' => 2, 'attachment_private' => ['9'], 'attachments' => [9 => 1], 'attachment' => [9 => 1]], 'post', 'site');
+        $this->assertNotContains(['COM_KUNENA_LIB_TABLE_MESSAGES_ERROR_NO_MESSAGE', 'error'], $this->messages);
+        $this->assertStringStartsWith('[PRIVATE=20', (string) ($this->fetchAll('SELECT message FROM #__kunena_messages_text WHERE mesid = 3')[0]['message'] ?? ''), json_encode($this->messages));
+    }
+    private function onlyFile(int $user = 20): void
+    {
+        $this->runTask('post', $user, ['catid' => 2, 'subject' => 'Topic', 'message' => '', 'message_private' => '', 'parentid' => 2, 'attachment_private' => ['9'], 'attachments' => [9 => 1], 'attachment' => [9 => 1]], 'post', 'site');
+    }
+
+    /**
+     * A second click: the first post has taken the file.
+     */
+    public function testTheSamePostWithAPrivateFileTwice(): void
+    {
+        $this->insertRow('#__kunena_attachments', ['id' => 9, 'mesid' => 0, 'userid' => 20, 'hash' => '', 'size' => 1, 'folder' => 'media/kunena/attachments/none', 'protected' => 0, 'filetype' => 'application/zip', 'filename' => 'p.zip', 'filename_real' => 'p.zip', 'caption' => '']);
+        $this->onlyFile();
+        sleep(1);
+        $this->onlyFile();
+        $this->assertCount(3, $this->fetchAll('SELECT id FROM #__kunena_messages'));
+    }
+
+    /**
+     * The clean-up has removed the upload: nothing is left to post.
+     */
+    public function testAPostWithAPrivateFileWhichIsGone(): void
+    {
+        $this->onlyFile();
+        $this->assertCount(2, $this->fetchAll('SELECT id FROM #__kunena_messages'));
+    }
+
+    /**
+     * The rule of the links in posts of new users is not about files.
+     */
+    public function testAPostOfANewUserWithOnlyAPrivateFile(): void
+    {
+        $this->insertRow('#__kunena_attachments', ['id' => 9, 'mesid' => 0, 'userid' => 20, 'hash' => '', 'size' => 1, 'folder' => 'media/kunena/attachments/none', 'protected' => 0, 'filetype' => 'application/zip', 'filename' => 'p.zip', 'filename_real' => 'p.zip', 'caption' => '']);
+        $this->setting(['newUsersPreventPostUrlImages' => 1, 'minimalUserPostsAddUrlImage' => 10]);
+        $this->onlyFile();
+        $this->assertCount(3, $this->fetchAll('SELECT id FROM #__kunena_messages'));
+    }
+    /**
+     * The first of two private files is gone from the disk: the second one is private all the same.
+     */
+    public function testTheFileAfterOneWhichIsGoneIsPrivateToo(): void
+    {
+        $this->runTask('post', 20, ['catid' => 2, 'subject' => 'Topic', 'message' => 'Answer', 'parentid' => 2], 'post', 'site');
+        $folder = 'tmp/kunena_private_' . bin2hex(random_bytes(4));
+        $path   = JPATH_ROOT . '/' . $folder;
+        mkdir($path, 0777, true);
+
+        try {
+            file_put_contents($path . '/good.zip', 'x');
+
+            foreach ([8 => 'gone.zip', 9 => 'good.zip'] as $id => $name) {
+                $this->insertRow('#__kunena_attachments', ['id' => $id, 'mesid' => 3, 'userid' => 20, 'hash' => '', 'size' => 1, 'folder' => $folder, 'protected' => 0, 'filetype' => 'application/zip', 'filename' => $name, 'filename_real' => $name, 'caption' => '']);
+            }
+
+            $this->runTask('edit', 20, ['catid' => 2, 'mesid' => 3, 'subject' => 'Topic', 'message' => 'Answer', 'message_private' => 'Secret', 'attachment_private' => ['8,9'], 'attachments' => [8 => 1, 9 => 1], 'attachment' => [8 => 1, 9 => 1]], 'post', 'site');
+        } finally {
+            array_map(unlink(...), glob($path . '/*') ?: []);
+            rmdir($path);
+        }
+
+        $this->assertSame(KunenaAttachment::PROTECTION_PRIVATE, (int) $this->fetchAll('SELECT protected FROM #__kunena_attachments WHERE id = 9')[0]['protected'], json_encode($this->messages));
     }
 }

@@ -717,7 +717,7 @@ class TopicController extends KunenaController
 
         // A poll is created, never changed here: the poll of the topic is edited with the first post (poll.edit). A reply which sent
         // the fields of a poll wrote them over the poll of the topic and its votes, with the right to create a poll only.
-        $pollAllowed = !empty($poll_options) && trim((string) $poll_title) !== '' && !(int) $topic->poll_id;
+        $pollAllowed = $poll_options !== [] && trim((string) $poll_title) !== '' && !(int) $topic->poll_id;
 
         if ($pollAllowed) {
             try {
@@ -1312,7 +1312,7 @@ class TopicController extends KunenaController
             $poll         = $topic->getPoll();
 
             // Not empty(): the title "0" deleted the poll with its votes.
-            if (!empty($poll_options) && trim((string) $poll_title) !== '') {
+            if ($poll_options !== [] && trim((string) $poll_title) !== '') {
                 $poll->title = $poll_title;
 
                 if ($fields['poll_time_to_live'] === '') {

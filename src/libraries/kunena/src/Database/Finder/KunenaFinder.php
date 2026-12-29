@@ -309,7 +309,7 @@ abstract class KunenaFinder
             case 'NOT IN':
                 $value = (array) $value;
 
-                if (empty($value)) {
+                if ($value === []) {
                     // IN (nothing) matches no row, NOT IN (nothing) matches every row.
                     if ($operation === 'IN') {
                         $this->query->where('0');

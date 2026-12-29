@@ -72,7 +72,7 @@ class KunenaPrivateMessageFinder extends KunenaFinder
      */
     public function filterByMessageIds(array $ids): self
     {
-        if (empty($ids)) {
+        if ($ids === []) {
             $this->skip = true;
         } else {
             $this->query->innerJoin('#__kunena_private_post_map AS pm ON a.id=pm.private_id');
@@ -137,7 +137,7 @@ class KunenaPrivateMessageFinder extends KunenaFinder
     {
         $ids = array_values(array_unique(array_filter(array_map(intval(...), $ids))));
 
-        if (empty($ids)) {
+        if ($ids === []) {
             return [];
         }
 

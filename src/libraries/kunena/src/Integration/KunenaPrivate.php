@@ -80,7 +80,7 @@ class KunenaPrivate
 
             if ($private instanceof self) {
                 self::$instance = $private;
-            } elseif (\is_array($private) && !empty($private) && $private[0] instanceof self) {
+            } elseif (\is_array($private) && $private !== [] && $private[0] instanceof self) {
                 self::$instance = $private[0];
             } else {
                 self::$instance = new self();

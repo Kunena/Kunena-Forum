@@ -675,7 +675,7 @@ trait TopicAttachmentsTrait
 
         $attachments = KunenaAttachmentHelper::getByUserid($this->me, $params);
 
-        if (!empty($attachments)) {
+        if ($attachments !== []) {
             $held = KunenaDraftHelper::getHeldAttachments((int) $this->me->userid);
 
             foreach ($attachments as $attachment) {

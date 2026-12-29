@@ -559,7 +559,7 @@ class KunenaAccessJoomla extends KunenaAccessAbstract
         $post             = array_intersect($groups, (array) $category->params->get('access_post', [2, 6, 8]));
         $reply            = array_intersect($groups, (array) $category->params->get('access_reply', [2, 6, 8]));
 
-        return ['topic.create' => !empty($post), 'topic.reply' => !empty($reply), 'topic.post.reply' => !empty($reply)];
+        return ['topic.create' => $post !== [], 'topic.reply' => $reply !== [], 'topic.post.reply' => $reply !== []];
     }
 
     // Internal functions
@@ -627,7 +627,7 @@ class KunenaAccessJoomla extends KunenaAccessAbstract
         $allow = [];
         $deny  = [];
 
-        if (empty($userids)) {
+        if ($userids === []) {
             return [$allow, $deny];
         }
 

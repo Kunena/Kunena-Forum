@@ -148,7 +148,7 @@ abstract class KunenaCategoryUserHelper
             }
         }
 
-        if (empty($ids)) {
+        if ($ids === []) {
             return;
         }
 

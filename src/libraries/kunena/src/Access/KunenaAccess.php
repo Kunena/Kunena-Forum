@@ -426,7 +426,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
 
             // Get external authorization
-            if (!empty($categories)) {
+            if ($categories !== []) {
                 // @var KunenaAccess $access
 
                 // A plugin gives the categories of the user among the ones it is given (they may take them out of the list): a
@@ -778,7 +778,7 @@ document.addEventListener('DOMContentLoaded', function () {
             $modlist = [];
         } else {
             // If category has no moderators, send email to admins instead
-            if (empty($modlist)) {
+            if ($modlist === []) {
                 $admins = true;
             }
         }
@@ -802,7 +802,7 @@ document.addEventListener('DOMContentLoaded', function () {
             $query->select("0 AS subscription");
         }
 
-        if (!empty($modlist)) {
+        if ($modlist !== []) {
             $userlist += $modlist;
             $modlist  = implode(',', array_keys($modlist));
             $query->select("IF( u.id IN ({$modlist}), 1, 0 ) AS moderator");
@@ -810,7 +810,7 @@ document.addEventListener('DOMContentLoaded', function () {
             $query->select("0 AS moderator");
         }
 
-        if (!empty($adminlist)) {
+        if ($adminlist !== []) {
             $userlist += $adminlist;
             $adminlist = implode(',', array_keys($adminlist));
             $query->select("IF( u.id IN ({$adminlist}), 1, 0 ) AS admin");
@@ -832,7 +832,7 @@ document.addEventListener('DOMContentLoaded', function () {
         $userlist = array_diff_key($userlist, $excludeList);
         $userids  = [];
 
-        if (!empty($userlist)) {
+        if ($userlist !== []) {
             $userlist = implode(',', array_keys($userlist));
             $query->where("u.id IN ({$userlist})");
 
@@ -1049,8 +1049,8 @@ document.addEventListener('DOMContentLoaded', function () {
             // Change user moderator status
             $moderator = $this->getModeratorStatus($user);
 
-            if ($user->moderator != !empty($moderator)) {
-                $user->moderator = \intval(!empty($moderator));
+            if ($user->moderator != ($moderator !== [])) {
+                $user->moderator = \intval($moderator !== []);
                 $success         = $user->save();
             }
         }

@@ -100,7 +100,7 @@ class KunenaAvatar
 
             if ($avatar instanceof self) {
                 self::$instance = $avatar;
-            } elseif (\is_array($avatar) && !empty($avatar) && $avatar[0] instanceof self) {
+            } elseif (\is_array($avatar) && $avatar !== [] && $avatar[0] instanceof self) {
                 self::$instance = $avatar[0];
             } else {
                 self::$instance = new self();

@@ -121,7 +121,7 @@ class TopicListingModeratorDisplay extends ListDisplay
             $categoryIds = explode(',', $categoryIds);
         }
 
-        if ((!$reverse && empty($categoryIds)) || \in_array(0, $categoryIds)) {
+        if ((!$reverse && $categoryIds === []) || \in_array(0, $categoryIds)) {
             $categoryIds = false;
         }
 

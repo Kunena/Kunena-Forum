@@ -159,7 +159,7 @@ class KunenaAccessBannedModeratorsTest extends IntegrationTestCase implements DB
 
         $this->assertStringContainsString('$modlist   = self::withoutBanned($modlist);', $body);
         $this->assertStringContainsString('$adminlist = self::withoutBanned($adminlist);', $body);
-        $this->assertLessThan(strpos($body, 'if (empty($modlist)) {'), strpos($body, 'self::withoutBanned($modlist)'));
+        $this->assertLessThan(strpos($body, 'if ($modlist === []) {'), strpos($body, 'self::withoutBanned($modlist)'));
     }
 
     /**

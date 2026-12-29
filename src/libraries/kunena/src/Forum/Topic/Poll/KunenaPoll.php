@@ -147,7 +147,7 @@ class KunenaPoll
      */
     public function bind(array $data, array $allow = []): void
     {
-        if (!empty($allow)) {
+        if ($allow !== []) {
             $data = array_intersect_key($data, array_flip($allow));
         }
 

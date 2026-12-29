@@ -355,7 +355,7 @@ class KunenaAccessAcl extends KunenaAccessAbstract
         $allow = [];
         $deny  = [];
 
-        if (empty($userids)) {
+        if ($userids === []) {
             return [$allow, $deny];
         }
 

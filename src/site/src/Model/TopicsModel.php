@@ -196,7 +196,7 @@ class TopicsModel extends KunenaModel
             }
 
             // Prefetch all users/avatars to avoid user by user queries during template iterations
-            if (!empty($userlist)) {
+            if ($userlist !== []) {
                 KunenaUserHelper::loadUsers($userlist);
             }
 
@@ -384,7 +384,7 @@ class TopicsModel extends KunenaModel
             case 'unapproved':
                 $allowed = KunenaCategoryHelper::getCategories(false, false, 'topic.approve');
 
-                if (empty($allowed)) {
+                if ($allowed === []) {
                     return;
                 }
 

@@ -142,7 +142,7 @@ abstract class KunenaTopicUserReadHelper
             }
         }
 
-        if (empty($ids)) {
+        if ($ids === []) {
             return;
         }
 

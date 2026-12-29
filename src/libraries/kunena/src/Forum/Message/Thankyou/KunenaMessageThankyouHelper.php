@@ -305,7 +305,7 @@ abstract class KunenaMessageThankyouHelper
             }
         }
 
-        if (empty($ids)) {
+        if ($ids === []) {
             return;
         }
 
@@ -330,7 +330,7 @@ abstract class KunenaMessageThankyouHelper
             self::$_instances [$id] = new KunenaMessageThankyou($id);
         }
 
-        if (!empty($results)) {
+        if ($results !== []) {
             $userids = [];
 
             foreach ($results as $result) {
@@ -338,7 +338,7 @@ abstract class KunenaMessageThankyouHelper
                 $userids[(int) $result->userid] = (int) $result->userid;
             }
 
-            if (!empty($userids)) {
+            if ($userids !== []) {
                 KunenaUserHelper::loadUsers($userids);
             }
         }

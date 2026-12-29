@@ -186,7 +186,7 @@ class SearchResults extends KunenaLayout
             }
         }
 
-        if (!empty($userIds)) {
+        if ($userIds !== []) {
             KunenaUserHelper::loadUsers($userIds);
         }
 

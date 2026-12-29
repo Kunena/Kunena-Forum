@@ -326,7 +326,7 @@ class KunenaMessageFinder extends KunenaFinder
         $categories = array_map(intval(...), (array) $user->getAllowedCategories());
 
         // A user without any allowed category sees no message: an empty list must not become "IN ()".
-        if (empty($categories)) {
+        if ($categories === []) {
             $this->query->where('0');
 
             return $this;

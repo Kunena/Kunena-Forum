@@ -240,7 +240,7 @@ class CategoryTopicsDisplay extends KunenaControllerDisplay
             }
 
             // Prefetch all users/avatars to avoid user by user queries during template iterations.
-            if (!empty($userlist)) {
+            if ($userlist !== []) {
                 KunenaUserHelper::loadUsers($userlist);
             }
 

@@ -141,7 +141,7 @@ class CategoryModel extends CategoriesModel
                 foreach ($allsubcats as $subcat) {
                     // Not a moderator who is banned (he may moderate no more).
                     $modUserids                   = array_keys(KunenaAccess::withoutBanned($access->getModerators($subcat->id)));
-                    $catModeratorMap[$subcat->id] = !empty($modUserids) ? array_combine($modUserids, $modUserids) : [];
+                    $catModeratorMap[$subcat->id] = $modUserids !== [] ? array_combine($modUserids, $modUserids) : [];
                 }
             }
 
@@ -352,7 +352,7 @@ class CategoryModel extends CategoriesModel
                 }
 
                 // Prefetch all users/avatars to avoid user by user queries during template iterations
-                if (!empty($userlist)) {
+                if ($userlist !== []) {
                     KunenaUserHelper::loadUsers($userlist);
                 }
 

@@ -74,7 +74,7 @@ use Kunena\Forum\Libraries\Icons\KunenaIcons;
                         return $attachment->protected != 32; // Exclude private attachments
                     });
 
-                    if (!empty($visibleAttachments)) :
+                    if ($visibleAttachments !== []) :
                         foreach ($visibleAttachments as $attachment) {
                             if (!$attachment->isInText()) {
                                 $hasVisibleAttachments = true;

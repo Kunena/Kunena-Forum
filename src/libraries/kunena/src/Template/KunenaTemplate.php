@@ -2039,7 +2039,7 @@ HTML;
             $cacheId = $this->getTemplateCacheId('labels', $xmlfile);
             $labels  = $this->getPersistentTemplateCache()->get($cacheId);
 
-            if (!\is_array($labels) || empty($labels)) {
+            if (!\is_array($labels) || $labels === []) {
                 $labels = [];
                 $xml    = $this->loadXmlFileCached($xmlfile);
 
@@ -2058,7 +2058,7 @@ HTML;
                     }
                 }
 
-                if (!empty($labels)) {
+                if ($labels !== []) {
                     $this->getPersistentTemplateCache()->store($labels, $cacheId);
                 }
             }

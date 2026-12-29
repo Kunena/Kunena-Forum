@@ -95,7 +95,7 @@ class Kunenaforum
                 if ($params['action'] == 'topic.create') {
                     $channels_local = $category->getChannels();
 
-                    if (empty($children) && !isset($channels_local[$category->id])) {
+                    if ($children === [] && !isset($channels_local[$category->id])) {
                         $category = KunenaCategoryHelper::get();
                     }
 
@@ -133,7 +133,7 @@ class Kunenaforum
             $disabled  = ($action === 'admin' && !$me->isAdmin());
             $options[] = HTMLHelper::_('select.option', '0', Text::_($topleveltxt), 'value', 'text', $disabled);
 
-            if ($preselect && empty($selected) && !$disabled) {
+            if ($preselect && $selected === [] && !$disabled) {
                 $selected[] = 0;
             }
 
@@ -147,7 +147,7 @@ class Kunenaforum
         foreach ($categories as $category) {
             $disabled = !$category->isAuthorised($action) || (!$sections && $category->isSection());
 
-            if ($preselect && empty($selected) && !$disabled) {
+            if ($preselect && $selected === [] && !$disabled) {
                 $selected[] = $category->id;
             }
 
@@ -155,7 +155,7 @@ class Kunenaforum
         }
 
         foreach ($channels as $category) {
-            if ($preselect && empty($selected)) {
+            if ($preselect && $selected === []) {
                 $selected[] = $category->id;
             }
 
@@ -183,7 +183,7 @@ class Kunenaforum
 
         $html = '';
 
-        if (!empty($options)) {
+        if ($options !== []) {
             $html .= '<select name="' . $name . '" id="' . $id . '" ' . $attribs . '>';
             $html .= HTMLHelper::_('select.options', $options, $key, $text, $selected, $translate);
             $html .= '</select>';

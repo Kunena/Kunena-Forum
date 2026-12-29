@@ -62,7 +62,7 @@ describe('Documentation: the forum as a user', () => {
     // The first request of the script gives the cursor to the browser: it is set to the start after that.
     cy.wait(2000);
     cy.window().then((win) => {
-      win.localStorage.setItem(`kunena.notify.${win.Joomla.getOptions('com_kunena.notifications').userid}`, '1');
+      win.localStorage.setItem(`kunena.notify.${win.Joomla.getOptions('com_kunena.notifications').userid}${win.Joomla.getOptions('system.paths').root}`, '1');
     });
     cy.reload();
     hideToolbar();

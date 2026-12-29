@@ -325,3 +325,18 @@ test('topic: a heading of the site template beside the forum stays', () => {
 	page.byId('more').click();
 	assert.equal(page.visible(page.byId('less')), true);
 });
+
+test('notifications: a cursor after the last message of the forum starts again', async () => {
+	const page = await notified([{ enabled: true, items: [], cursor: 50 }, { enabled: true, items: [item(51)], cursor: 51 }], { stored: { 'kunena.notify.4': '900' } });
+
+	await page.wait(10000);
+	assert.equal(page.requests[1].query.after, '50');
+	assert.deepEqual(page.texts('.kunena-notify-title'), ['Reply 51']);
+});
+
+test('notifications: another forum of the same host has its own cursor', async () => {
+	const options = { 'com_kunena.notifications': { url: '/notify?x=1', interval: 10, userid: 4 }, 'system.paths': { root: '/forum' } };
+	const page = await notified([{ enabled: true, items: [], cursor: 50 }], { options, stored: { 'kunena.notify.4': '900' } });
+
+	assert.deepEqual(page.localStorage.values(), { 'kunena.notify.4': '900', 'kunena.notify.4/forum': '50' });
+});

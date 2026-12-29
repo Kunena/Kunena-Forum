@@ -23,7 +23,8 @@
 
 		const interval = Math.max(10, parseInt(options.interval, 10) || 30) * 1000;
 		const labels = options.labels || {};
-		const key = 'kunena.notify.' + (options.userid || 0);
+		// With the folder of the site: two forums of one host share the storage.
+		const key = 'kunena.notify.' + (options.userid || 0) + (Joomla.getOptions('system.paths')?.root || '');
 		const symbols = {mention: '@', reply: '↩', subscribed: '↩', topic: '+'};
 		const shown = new Set();
 		let busy = false;
@@ -180,11 +181,13 @@
 
 			busy = true;
 
+			const asked = getCursor();
+
 			try {
 				// A poll in the background is no visit of the member (X-Kunena-Background): it kept his visit open for ever.
 				// The address has no "?" with the suffix of Joomla ("task-notifications.json"): the server never got the cursor then, and
 				// no notification was shown.
-				const response = await fetch(options.url + (options.url.includes('?') ? '&' : '?') + 'after=' + getCursor(), {
+				const response = await fetch(options.url + (options.url.includes('?') ? '&' : '?') + 'after=' + asked, {
 					credentials: 'same-origin',
 					headers: {Accept: 'application/json', 'X-Kunena-Background': '1'}
 				});
@@ -197,6 +200,18 @@
 
 				if (!data || !data.enabled) {
 					return;
+				}
+
+				// The last message of the forum is before the cursor (a backup was put back, the last messages were deleted): no popup came until the forum
+				// had as many messages again.
+				if (data.cursor > 0 && data.cursor < asked) {
+					cursor = 0;
+
+					try {
+						window.localStorage.removeItem(key);
+					} catch (e) {
+						// Without the storage the cursor of the page is enough.
+					}
 				}
 
 				// Another tab can have shown some of them already.

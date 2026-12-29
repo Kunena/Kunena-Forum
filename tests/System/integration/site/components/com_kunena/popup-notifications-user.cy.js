@@ -61,7 +61,7 @@ describe('Kunena popup notifications of a user', () => {
     cy.visit('/index.php?option=com_kunena&view=category&layout=list');
 
     cy.window().then((win) => {
-      const key = `kunena.notify.${win.Joomla.getOptions('com_kunena.notifications').userid}`;
+      const key = `kunena.notify.${win.Joomla.getOptions('com_kunena.notifications').userid}${win.Joomla.getOptions('system.paths').root}`;
 
       // The cursor is set to the start: every message of the last day for this user is new.
       win.localStorage.setItem(key, '1');

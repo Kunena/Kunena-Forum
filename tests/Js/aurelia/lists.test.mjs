@@ -375,6 +375,34 @@ test('topiclist: a list with boxes for a moderator comes with its actions, so wi
 	assert.deepEqual(page.location.visited, ['http://localhost/forum/recent?catid=3']);
 });
 
+test('topiclist: a list with boxes becomes empty, and an empty list gets its first topics', async () => {
+	const boxes = (...rows) => topics(rows).replace('<table>', '<input type="checkbox" class="kcheckall"><table>');
+	const empty = topics(['<tr><td>No topics</td></tr>']);
+	const open = (before, after) => openPage(before, { server: () => after, options: { 'com_kunena.topiclist': { interval: 30 } } }).run(js('topiclist'));
+
+	// The last topic was handled elsewhere.
+	let page = open(boxes(row(1, 10)), empty);
+	await page.wait(30000);
+	assert.deepEqual(page.texts('tbody tr'), ['No topics']);
+	assert.deepEqual(page.location.visited, []);
+
+	// A filter without results, and the next one with results.
+	const answers = [empty, boxes(row(2, 20))];
+	page = openPage(boxes(row(1, 10)), { server: () => answers.shift(), options: { 'com_kunena.topiclist': { interval: 30 } } }).run(js('topiclist'));
+	page.type(page.byId('subject'), 'instal');
+	await page.wait(400);
+	assert.deepEqual(page.texts('tbody tr'), ['No topics']);
+	page.type(page.byId('subject'), 'inst');
+	await page.wait(400);
+	assert.equal(page.find('tr').dataset.topicId, '2');
+	assert.deepEqual(page.location.visited, [], 'the page itself is not loaded again');
+
+	// The first topic of an empty list: its boxes and actions come with the page.
+	page = open(empty, boxes(row(7, 70)));
+	await page.wait(30000);
+	assert.deepEqual(page.location.visited, ['reload']);
+});
+
 test('topiclist, categorylist: a page without a list or without the option does nothing', async () => {
 	const pages = [
 		['topiclist', topics([row(1, 10)]), {}], ['topiclist', '<p>No list</p>', { 'com_kunena.topiclist': { interval: 30 } }],

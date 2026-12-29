@@ -111,8 +111,11 @@
 		};
 
 		// The boxes and the actions of a moderator are made with the page, for the topics which it has: a list with them does not fit into a
-		// page without them (boxes, and nothing to do with them), nor the other way round.
-		const sameActions = (doc) => !doc.querySelector('#ktopicsform input.kcheckall') === !document.querySelector('#ktopicsform input.kcheckall');
+		// page without them (boxes, and nothing to do with them), nor the other way round. A list without topics never has them and fits
+		// into every page: a filter without results loaded the whole page (the text being typed was cut off), and a list whose last topic
+		// was gone kept showing it.
+		const sameActions = (doc) => !doc.querySelector('tbody.topic-list tr[data-topic-id]')
+			|| !doc.querySelector('#ktopicsform input.kcheckall') === !document.querySelector('#ktopicsform input.kcheckall');
 
 		let loadNumber = 0;
 		// The address of the list which is shown, without its #part.
@@ -144,7 +147,17 @@
 				const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
 				const fresh = doc.querySelector('tbody.topic-list');
 
-				if (!fresh || !sameActions(doc) || inUse() || asked !== loadNumber) {
+				if (!fresh || inUse() || asked !== loadNumber) {
+					return;
+				}
+
+				if (!sameActions(doc)) {
+					// The first topics of an empty list, with boxes: the page has no actions for them, so it is loaded again (it stayed
+					// empty, whatever was posted).
+					if (!topicRows(list).size) {
+						window.location.reload();
+					}
+
 					return;
 				}
 

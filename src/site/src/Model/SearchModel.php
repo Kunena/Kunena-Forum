@@ -497,8 +497,8 @@ class SearchModel extends KunenaModel
             // A phrase of spaces only is no word: it has no condition, and every post was found.
             $word = StringHelper::trim((string) $word);
 
-            // Do not accept one letter strings
-            if (StringHelper::strlen($word) > 1 && !isset($result[StringHelper::strtolower($word)])) {
+            // Do not accept one letter strings, also not with the minus which leaves a word out: "-a" left out nearly every post.
+            if (StringHelper::strlen(ltrim($word, '-')) > 1 && !isset($result[StringHelper::strtolower($word)])) {
                 $result[StringHelper::strtolower($word)] = $word;
             }
 

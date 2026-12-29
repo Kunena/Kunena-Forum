@@ -84,4 +84,9 @@ class SearchModelTopicTitleTest extends ControllerTestCase
         $this->assertSame([1], $this->search(self::MEMBER, 'Printer'));
         $this->assertSame([2, 4], $this->search(self::MEMBER, 'Message -Printer'));
     }
+    public function testAMinusBeforeOneLetterLeavesNothingOut(): void
+    {
+        $this->assertSame([1, 2, 4], $this->search(self::MEMBER, 'Message x'));
+        $this->assertSame([1, 2, 4], $this->search(self::MEMBER, 'Message -a'));
+    }
 }

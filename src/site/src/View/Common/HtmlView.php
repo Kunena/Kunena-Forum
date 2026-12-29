@@ -230,7 +230,8 @@ class HtmlView extends KunenaView
         $view   = $this->app->getInput()->getWord('view', 'default');
         $layout = $this->app->getInput()->getWord('layout', 'default');
 
-        $this->breadcrumb = $pathway = $this->app->getPathway();
+        $this->breadcrumb = $this->app->getPathway();
+        $pathway          = $this->breadcrumb;
         $active           = $this->app->getMenu()->getActive();
 
         if (empty($this->pathway)) {

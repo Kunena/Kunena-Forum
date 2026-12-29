@@ -23,7 +23,8 @@ class ToolsEnterKeyTest extends UnitTestCase
 {
     public function testEnterDoesNotSendAFormWithoutItsTask(): void
     {
-        $checked = $wrong = [];
+        $checked = [];
+        $wrong = [];
 
         foreach (glob(\dirname(Files::path('src/admin/tmpl/tools/prune.php')) . '/*.php') as $file) {
             $code = (string) file_get_contents($file);

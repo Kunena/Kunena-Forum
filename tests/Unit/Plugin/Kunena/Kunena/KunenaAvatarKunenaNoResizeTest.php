@@ -63,7 +63,8 @@ class KunenaAvatarKunenaNoResizeTest extends UnitTestCase
     {
         $this->requireJoomla();
 
-        $this->media = $media = str_replace('\\', '/', sys_get_temp_dir()) . '/kunena-avatar-' . bin2hex(random_bytes(4));
+        $this->media = str_replace('\\', '/', sys_get_temp_dir()) . '/kunena-avatar-' . bin2hex(random_bytes(4));
+        $media = $this->media;
         \define('KPATH_MEDIA', $media);
         \define('KURL_MEDIA', '/media/kunena/');
         mkdir("$media/avatars/users", 0777, true);

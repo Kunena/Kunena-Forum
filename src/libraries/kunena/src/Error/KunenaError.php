@@ -272,7 +272,8 @@ abstract class KunenaError
                 }
             } else {
                 $errorMsg  = 'Internal Server Error';
-                $extension = $file = '';
+                $extension = '';
+                $file      = '';
             }
 
             while (@ob_end_clean()) {

@@ -503,7 +503,8 @@ abstract class KunenaParser
 
                 // The closing tag of another block: the blocks around it are never closed.
                 if ($start === null) {
-                    $open = $groups = [];
+                    $open   = [];
+                    $groups = [];
 
                     continue;
                 }

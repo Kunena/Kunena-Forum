@@ -163,7 +163,8 @@ if ($this->config->orderingSystem == 'mesid') {
     <?php endif; ?>
 
     <?php if ($message->modified_by && $this->config->editMarkup) :
-        $dateshown = $datehover = '';
+        $dateshown = '';
+        $datehover = '';
 
         if ($message->modified_time) {
             $datehover = 'data-bs-toggle="tooltip" title="' . KunenaDate::getInstance($message->modified_time)->toKunena('config_postDateFormatHover') . '"';

@@ -661,11 +661,13 @@ trait TopicReaderTrait
 
         // Get target object for the report
         if ($this->mesid) {
-            $message = $target = KunenaMessageHelper::get($this->mesid);
+            $message = KunenaMessageHelper::get($this->mesid);
+            $target  = $message;
             $topic   = $target->getTopic();
             $log     = KunenaLog::LOG_POST_REPORT;
         } else {
-            $topic   = $target = KunenaTopicHelper::get($this->id);
+            $topic   = KunenaTopicHelper::get($this->id);
+            $target  = $topic;
             $message = KunenaMessageHelper::get($topic->first_post_id);
             $log     = KunenaLog::LOG_TOPIC_REPORT;
         }
@@ -716,7 +718,8 @@ trait TopicReaderTrait
         }
 
         // A report which is not sent: what he wrote is in the form of the report again. It was lost, and he had to write it once more.
-        $floodCache = $floodKey = null;
+        $floodCache = null;
+        $floodKey   = null;
         $keepReport = function () use (&$floodCache, &$floodKey, $topic, $reason, $text): void {
             // No report was made, so the next try does not wait.
             $floodCache?->remove($floodKey);

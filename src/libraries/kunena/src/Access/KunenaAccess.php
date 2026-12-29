@@ -734,7 +734,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if ($type) {
             $subscribers = $this->loadSubscribers($topic, $type);
-            $allow       = $deny = [];
+            $allow       = [];
+            $deny        = [];
 
             if (!empty($subscribers)) {
                 // @var KunenaAccess $access

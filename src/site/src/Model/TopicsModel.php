@@ -146,7 +146,8 @@ class TopicsModel extends KunenaModel
 
         $this->topics = KunenaTopicHelper::getTopics($topicids, $authorise);
 
-        $userlist = $postlist = [];
+        $userlist = [];
+        $postlist = [];
 
         foreach ($this->messages as $message) {
             $userlist[\intval($message->userid)] = \intval($message->userid);
@@ -442,7 +443,11 @@ class TopicsModel extends KunenaModel
             $this->getTopics();
         }
 
-        $delete = $approve = $undelete = $move = $permdelete = false;
+        $delete     = false;
+        $approve    = false;
+        $undelete   = false;
+        $move       = false;
+        $permdelete = false;
 
         foreach ($this->topics as $topic) {
             if (!$delete && $topic->isAuthorised('delete')) {
@@ -458,7 +463,8 @@ class TopicsModel extends KunenaModel
             }
 
             if (!$move && $topic->isAuthorised('move')) {
-                $move = $this->actionMove = true;
+                $move             = true;
+                $this->actionMove = true;
             }
 
             if (!$permdelete && $topic->isAuthorised('permdelete')) {
@@ -520,7 +526,10 @@ class TopicsModel extends KunenaModel
             $this->getPosts();
         }
 
-        $delete = $approve = $undelete = $permdelete = false;
+        $delete     = false;
+        $approve    = false;
+        $undelete   = false;
+        $permdelete = false;
 
         foreach ($this->messages as $message) {
             if (!$delete && $message->isAuthorised('delete')) {

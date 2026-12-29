@@ -1096,6 +1096,12 @@ class KunenaBan
                 }
             }
 
+            // The block of the forum has ended, the ban goes on: the next block can be one of an administrator, which the end of this ban
+            // took away.
+            if (!$blocks && $blockedBy && $this->isEnabled()) {
+                unset($this->params['blockedByForum']);
+            }
+
             $table->params = json_encode($this->params);
 
             // Change user state also in #__kunena_users

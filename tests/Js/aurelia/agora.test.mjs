@@ -165,6 +165,69 @@ test('inbox: a card goes by itself, never while the pointer or the keyboard is o
 	assert.equal(page.all('.kinbox-toast').length, 0);
 });
 
+/** A page with this time of the option "Hide after", at its first poll. */
+const hiddenAfter = async (hideAfter, answers = [{ items: [message(6)], latest: 6 }]) => {
+	const page = inbox(answers, {
+		options: { 'plg_kunena_inbox.toast': { ajax: '/inbox?x=1', interval: 30000, hideAfter, user: 4, latest: 5, unread: 0, inbox: '/inbox', strings: { message: 'From %s', more: '%d more' } } },
+	});
+
+	await page.wait(30000);
+
+	return page;
+};
+
+test('inbox: without a valid time a card goes after 9 seconds', async () => {
+	for (const value of [undefined, null, '', 'x', -5]) {
+		const page = await hiddenAfter(value);
+
+		await page.wait(8999);
+		assert.equal(page.cards().length, 1, String(value));
+		await page.wait(251);
+		assert.equal(page.all('.kinbox-toast').length, 0, String(value));
+	}
+});
+
+test('inbox: a card goes after the time of the option', async () => {
+	const page = await hiddenAfter(20000);
+
+	await page.wait(15000);
+	assert.equal(page.cards().length, 1);
+	await page.wait(5250);
+	assert.equal(page.all('.kinbox-toast').length, 0);
+});
+
+test('inbox: with 0 a card stays until it is closed', async () => {
+	for (const value of [0, '0']) {
+		const page = await hiddenAfter(value);
+		const card = page.find('.kinbox-toast');
+
+		await page.wait(600000);
+		assert.equal(page.cards().length, 1);
+		page.fire(card, 'mouseenter');
+		page.fire(card, 'mouseleave');
+		page.find('.kinbox-toast__link').focus();
+		page.find('.kinbox-toast__link').blur();
+		await page.wait(600000);
+		assert.equal(page.cards().length, 1);
+		page.find('.kinbox-toast__close').click();
+		await page.wait(250);
+		assert.equal(card.isConnected, false);
+	}
+});
+
+test('inbox: with 0 the number of the others stays too, and the oldest cards still go above three', async () => {
+	const answers = [{ items: [6, 7, 8, 9].map((id) => message(id)), latest: 9 }];
+	const page = await hiddenAfter(0, answers);
+	const titles = () => page.cards().map((card) => card.querySelector('.kinbox-toast__subject')?.textContent ?? card.querySelector('strong').textContent);
+
+	await page.wait(600000);
+	assert.deepEqual(titles(), ['Subject 8', 'Subject 9', '2 more']);
+	answers.push({ items: [message(10), message(11)], latest: 11 });
+	await page.wait(30250);
+	assert.deepEqual(titles(), ['2 more', 'Subject 10', 'Subject 11']);
+	assert.equal(page.all('.kinbox-toast').length, 3);
+});
+
 test('inbox: a notification opens its page, and the inbox page tells the number itself', async () => {
 	const page = inbox([{ items: [{ id: 6, type: 'reply', text: 'A reply', url: '/topic' }], latest: 6, unread: 1 }]);
 

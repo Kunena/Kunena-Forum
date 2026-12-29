@@ -79,13 +79,14 @@ abstract class InboxToast
         $interval = max(20, min(600, (int) $params->get('toastInterval', 60)));
 
         $document->addScriptOptions('plg_kunena_inbox.toast', [
-            'ajax'     => InboxHelper::ajaxUrl(),
-            'inbox'    => KunenaRoute::_('index.php?option=com_kunena&view=inbox', false),
-            'user'     => $userid,
-            'latest'   => InboxHelper::latestId($userid),
-            'unread'   => InboxHelper::unreadCount($userid),
-            'interval' => $interval * 1000,
-            'strings'  => [
+            'ajax'      => InboxHelper::ajaxUrl(),
+            'inbox'     => KunenaRoute::_('index.php?option=com_kunena&view=inbox', false),
+            'user'      => $userid,
+            'latest'    => InboxHelper::latestId($userid),
+            'unread'    => InboxHelper::unreadCount($userid),
+            'interval'  => $interval * 1000,
+            'hideAfter' => self::hideAfter($params),
+            'strings'   => [
                 'message'      => Text::_('PLG_KUNENA_INBOX_TOAST_MESSAGE'),
                 'notification' => Text::_('PLG_KUNENA_INBOX_TOAST_NOTIFICATION'),
                 'more'         => Text::_('PLG_KUNENA_INBOX_TOAST_MORE'),
@@ -102,5 +103,21 @@ abstract class InboxToast
         $wa->addInlineScript((string) file_get_contents(__DIR__ . '/../../tmpl/toast.js'), ['name' => 'plg_kunena_inbox.toast'], [], ['core']);
 
         return true;
+    }
+
+    /**
+     * How long a card is shown, as the script gets it. 0 keeps the card until the user closes it, so only a number can give it.
+     *
+     * @param   Registry  $params  The parameters of the plugin.
+     *
+     * @return  integer  The time in milliseconds.
+     *
+     * @since   Kunena 8.0
+     */
+    public static function hideAfter(Registry $params): int
+    {
+        $seconds = $params->get('toastHideAfter', 9);
+
+        return max(0, min(300, is_numeric($seconds) ? (int) $seconds : 9)) * 1000;
     }
 }

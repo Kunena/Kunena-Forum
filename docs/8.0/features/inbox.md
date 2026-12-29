@@ -33,6 +33,7 @@ forum in one inbox.
 | E-mail as well, by default | Yes |
 | Attachments in private messages / Files for a message | Yes / 3 |
 | Delete read entries after (days) | 0 (never) |
+| Hide after (seconds), of the live notices | 9 (0 keeps a notice until the user closes it or opens the message) |
 
 ---
 

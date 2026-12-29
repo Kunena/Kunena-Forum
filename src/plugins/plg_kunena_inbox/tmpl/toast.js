@@ -24,7 +24,8 @@
 
     const S = options.strings || {};
     const MAX_CARDS = 3;
-    const SHOW_MS = 9000;
+    // 0 is a value of its own: the card stays until the user closes it. Anything which is no whole number is the default.
+    const SHOW_MS = /^\d+$/.test(options.hideAfter) ? Number(options.hideAfter) : 9000;
     const storageKey = 'kunena.inbox.seen.' + options.user;
     // As the server sends it: a number in it is of the subject, "(2024) Report".
     const baseTitle = document.title;
@@ -99,6 +100,10 @@
 
     // The card hides itself after a while, but not while the pointer or the focus of the keyboard is on it.
     const autoClose = (card) => {
+        if (!SHOW_MS) {
+            return;
+        }
+
         let left = SHOW_MS;
         let started = 0;
         let handle = 0;

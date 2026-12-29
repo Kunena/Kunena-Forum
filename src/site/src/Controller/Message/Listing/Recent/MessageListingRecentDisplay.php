@@ -253,7 +253,8 @@ class MessageListingRecentDisplay extends ListDisplay
 
         $this->topics = KunenaTopicHelper::getTopics($topicIds, 'none');
 
-        $userIds = $mesIds = [];
+        $userIds = [];
+        $mesIds  = [];
 
         foreach ($this->messages as $message) {
             $userIds[(int) $message->userid] = (int) $message->userid;

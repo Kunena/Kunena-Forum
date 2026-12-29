@@ -184,7 +184,8 @@ class KunenaPoll
             KunenaError::displayDatabaseError($e);
         }
 
-        $this->myvotes = $this->mytime = [];
+        $this->myvotes = [];
+        $this->mytime  = [];
     }
 
     /**

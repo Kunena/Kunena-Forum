@@ -130,7 +130,8 @@ trait BBCodeLinksTrait
             }
         }
 
-        $html = $link = '';
+        $html = '';
+        $link = '';
 
         if (!$article || (!$article->cat_pub && $article->catid) || (!$article->sec_pub && $article->sectionid)) {
             $html = Text::_('COM_KUNENA_LIB_BBCODE_ARTICLE_ERROR_UNPUBLISHED');

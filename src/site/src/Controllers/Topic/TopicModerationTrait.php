@@ -601,17 +601,19 @@ trait TopicModerationTrait
 
         if ($this->mesid) {
             // Delete message
-            $message = $target = KunenaMessageHelper::get($this->mesid);
+            $message = KunenaMessageHelper::get($this->mesid);
+            $target  = $message;
             $topic   = $message->getTopic();
             $log     = KunenaLog::LOG_POST_DELETE;
             $hold    = KunenaForum::DELETED;
             $msg     = Text::_('COM_KUNENA_POST_SUCCESS_DELETE');
         } else {
             // Delete topic
-            $topic = $target = KunenaTopicHelper::get($this->id);
-            $log   = KunenaLog::LOG_TOPIC_DELETE;
-            $hold  = KunenaForum::TOPIC_DELETED;
-            $msg   = Text::_('COM_KUNENA_TOPIC_SUCCESS_DELETE');
+            $topic  = KunenaTopicHelper::get($this->id);
+            $target = $topic;
+            $log    = KunenaLog::LOG_TOPIC_DELETE;
+            $hold   = KunenaForum::TOPIC_DELETED;
+            $msg    = Text::_('COM_KUNENA_TOPIC_SUCCESS_DELETE');
 
             if ($this->movedMeanwhile($topic)) {
                 return;
@@ -700,15 +702,17 @@ trait TopicModerationTrait
 
         if ($this->mesid) {
             // Undelete message
-            $message = $target = KunenaMessageHelper::get($this->mesid);
+            $message = KunenaMessageHelper::get($this->mesid);
+            $target  = $message;
             $topic   = $message->getTopic();
             $log     = KunenaLog::LOG_POST_UNDELETE;
             $msg     = Text::_('COM_KUNENA_POST_SUCCESS_UNDELETE');
         } else {
             // Undelete topic
-            $topic = $target = KunenaTopicHelper::get($this->id);
-            $log   = KunenaLog::LOG_TOPIC_UNDELETE;
-            $msg   = Text::_('COM_KUNENA_TOPIC_SUCCESS_UNDELETE');
+            $topic  = KunenaTopicHelper::get($this->id);
+            $target = $topic;
+            $log    = KunenaLog::LOG_TOPIC_UNDELETE;
+            $msg    = Text::_('COM_KUNENA_TOPIC_SUCCESS_UNDELETE');
         }
 
         $category = $topic->getCategory();
@@ -787,13 +791,15 @@ trait TopicModerationTrait
 
         if ($this->mesid) {
             // Delete message
-            $message = $target = KunenaMessageHelper::get($this->mesid);
+            $message = KunenaMessageHelper::get($this->mesid);
+            $target  = $message;
             $log     = KunenaLog::LOG_POST_DESTROY;
             $topic   = KunenaTopicHelper::get($target->getTopic());
         } else {
             // Delete topic
-            $topic = $target = KunenaTopicHelper::get($this->id);
-            $log   = KunenaLog::LOG_TOPIC_DESTROY;
+            $topic  = KunenaTopicHelper::get($this->id);
+            $target = $topic;
+            $log    = KunenaLog::LOG_TOPIC_DESTROY;
 
             if ($this->movedMeanwhile($topic)) {
                 return;
@@ -994,10 +1000,12 @@ trait TopicModerationTrait
         $targetTopic    = $this->app->getInput()->getInt('targettopic', 0);
 
         if ($messageId) {
-            $message = $object = KunenaMessageHelper::get($messageId);
+            $message = KunenaMessageHelper::get($messageId);
+            $object  = $message;
             $topic   = $message->getTopic();
         } else {
-            $topic   = $object = KunenaTopicHelper::get($topicId);
+            $topic   = KunenaTopicHelper::get($topicId);
+            $object  = $topic;
             $message = KunenaMessageHelper::get($topic->first_post_id);
 
             // Moved meanwhile: this is the link which stays in the old category. The link was moved, the topic was not, and the page told that

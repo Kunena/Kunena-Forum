@@ -199,7 +199,8 @@ abstract class KunenaUserHelper
             return self::$_instances_name[$name];
         }
 
-        $user->username               = $user->name = $name;
+        $user->username               = $name;
+        $user->name                   = $name;
         self::$_instances_name[$name] = $user;
 
         return $user;

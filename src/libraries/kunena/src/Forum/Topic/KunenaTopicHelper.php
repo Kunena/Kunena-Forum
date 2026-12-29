@@ -951,7 +951,8 @@ abstract class KunenaTopicHelper
             $threads = [$db->quoteName('m.thread') . ' = ' . $db->quote((int) $ids)];
             $empty   = [$db->quoteName('tt.id') . ' = ' . $db->quote((int) $ids)];
         } else {
-            $threads = $empty = [];
+            $threads = [];
+            $empty   = [];
         }
 
         if ($end) {

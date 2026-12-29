@@ -1404,7 +1404,9 @@ class KunenaUser
     {
         $view                  = clone $layout;
         $view->config          = $this->_config;
-        $view->userkarma_title = $view->userkarma_minus = $view->userkarma_plus = '';
+        $view->userkarma_title = '';
+        $view->userkarma_minus = '';
+        $view->userkarma_plus  = '';
 
         if ($view->config->showKarma && $this->userid) {
             $view->userkarma_title = Text::_('COM_KUNENA_KARMA') . ': ' . $this->karma;

@@ -937,7 +937,8 @@ class KunenaAttachment extends KunenaDatabaseObject
             $this->width     = $imageProperties->width;
             $this->height    = $imageProperties->height;
         } else {
-            $this->width = $this->height = 0;
+            $this->width  = 0;
+            $this->height = 0;
         }
     }
 

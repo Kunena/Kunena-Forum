@@ -762,7 +762,8 @@ return new class () implements ServiceProviderInterface {
                 {
                     $app = Factory::getApplication();
 
-                    $major = $minor = 0;
+                    $major = 0;
+                    $minor = 0;
 
                     foreach ($this->versions[$name] as $major => $minor) {
                         if (!$major || version_compare($version, $major, '<')) {

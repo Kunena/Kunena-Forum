@@ -412,7 +412,12 @@ class CategoryModel extends CategoriesModel
             $this->getTopics();
         }
 
-        $delete = $approve = $undelete = $move = $permdelete = $status = false;
+        $delete     = false;
+        $approve    = false;
+        $undelete   = false;
+        $move       = false;
+        $permdelete = false;
+        $status     = false;
 
         foreach ($this->topics as $topic) {
             if (!$delete && $topic->isAuthorised('delete')) {
@@ -428,7 +433,8 @@ class CategoryModel extends CategoriesModel
             }
 
             if (!$move && $topic->isAuthorised('move')) {
-                $move = $this->actionMove = true;
+                $move             = true;
+                $this->actionMove = true;
             }
 
             if (!$permdelete && $topic->isAuthorised('permdelete')) {

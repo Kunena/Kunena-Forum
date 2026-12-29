@@ -624,7 +624,8 @@ class KunenaAccessJoomla extends KunenaAccessAbstract
      */
     public function authoriseUsers(KunenaDatabaseObject $topic, array $userids): array
     {
-        $allow = $deny = [];
+        $allow = [];
+        $deny  = [];
 
         if (empty($userids)) {
             return [$allow, $deny];

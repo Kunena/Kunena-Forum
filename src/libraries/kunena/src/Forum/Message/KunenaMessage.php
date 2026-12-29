@@ -1329,7 +1329,8 @@ class KunenaMessage extends KunenaDatabaseObject
             $now   = (int) $this->_db->setQuery($query)->loadResult();
 
             if ($now >= KunenaForum::DELETED) {
-                $this->hold = $this->_hold = $now;
+                $this->hold  = $now;
+                $this->_hold = $now;
 
                 return true;
             }
@@ -1392,7 +1393,8 @@ class KunenaMessage extends KunenaDatabaseObject
                 throw new Exception($e->getMessage(), previous: $e);
             }
 
-            $this->_thread = $this->thread = $topic->id;
+            $this->_thread = $topic->id;
+            $this->thread  = $topic->id;
         } elseif ($isNew) {
             // A moderator deleted the topic or merged it into another one while the reply was sent (its uploads, the spam check): the reply was
             // stored where nobody sees it, counted in the category, and its author read that it was posted.

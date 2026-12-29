@@ -278,7 +278,8 @@ class KunenaMessageQueuedRecipientTest extends UnitTestCase
             '_topic'  => $this->bare(KunenaTopic::class, ['id' => 1, 'category_id' => self::CATEGORY, 'hold' => $topicHold ?? $hold, '_exists' => true]),
         ]);
 
-        $list = $taken = [];
+        $list = [];
+        $taken = [];
 
         foreach ([self::MEMBER, self::NO_PROFILE, self::BLOCKED, self::DELETED, self::MODERATOR] as $id) {
             $list[] = (object) ['id' => $id, 'email' => "u$id@example.test", 'subscription' => 1, 'moderator' => (int) \in_array($id, $moderators, true), 'admin' => 0];

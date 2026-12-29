@@ -852,7 +852,9 @@ class KunenaTopic extends KunenaDatabaseObject
         }
 
         // Clear authentication cache
-        $this->_authfcache = $this->_authccache = $this->_authcache = [];
+        $this->_authfcache = [];
+        $this->_authccache = [];
+        $this->_authcache  = [];
 
         // NOTE: shadow topic doesn't exist, DO NOT DELETE OR CHANGE ANY EXTERNAL INFORMATION
         if ($this->moved_id == 0) {
@@ -1998,7 +2000,9 @@ class KunenaTopic extends KunenaDatabaseObject
         // Warning: logic in this function is very complicated and even with full understanding its easy to miss some details!
 
         // Clear authentication cache
-        $this->_authfcache = $this->_authccache = $this->_authcache = [];
+        $this->_authfcache = [];
+        $this->_authccache = [];
+        $this->_authcache  = [];
 
         // The categories count the topics which are published only (see save()): a topic which waits for approval or is deleted
         // changes no count when it is moved. It took its topic and posts from the old category and gave them to the new one.
@@ -2976,7 +2980,8 @@ class KunenaTopic extends KunenaDatabaseObject
         // A shadow of a moved topic counts nothing in its category (the recount leaves the shadows out, move() took the topic and its
         // posts from it), but it keeps the posts of the topic: its restore or its delete added or took a topic and those posts.
         if ($this->moved_id) {
-            $topicDelta = $postDelta = 0;
+            $topicDelta = 0;
+            $postDelta  = 0;
         }
 
         $holdBefore = (int) $this->_hold;
@@ -2995,7 +3000,9 @@ class KunenaTopic extends KunenaDatabaseObject
         $this->_loaded = $this->moderated();
 
         // Clear authentication cache
-        $this->_authfcache = $this->_authccache = $this->_authcache = [];
+        $this->_authfcache = [];
+        $this->_authccache = [];
+        $this->_authcache  = [];
 
         if ($cascade) {
             $category = $this->getCategory();
@@ -3104,7 +3111,9 @@ class KunenaTopic extends KunenaDatabaseObject
         }
 
         // Clear authentication cache
-        $this->_authfcache = $this->_authccache = $this->_authcache = [];
+        $this->_authfcache = [];
+        $this->_authccache = [];
+        $this->_authcache  = [];
 
         $db        = Factory::getContainer()->get('DatabaseDriver');
         $queries   = [];

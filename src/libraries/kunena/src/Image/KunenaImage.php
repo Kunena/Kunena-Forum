@@ -312,7 +312,8 @@ class KunenaImage extends Image
 
         // Instantiate offset.
         $offset    = new stdClass();
-        $offset->x = $offset->y = 0;
+        $offset->x = 0;
+        $offset->y = 0;
 
         // Get true color handle
         $handle = imagecreatetruecolor($dimensions->width, $dimensions->height);

@@ -391,7 +391,8 @@ trait BBCodeTextTrait
         $layout = KunenaLayout::factory('BBCode/Spoiler');
 
         if ($layout->getPath()) {
-            $content = preg_replace('#<script(.*?)>(.*?)</script(.*?)>#is', '', $content);
+            // Not the script of a Tableau view, which draws it: the view in a spoiler was empty.
+            $content = preg_replace('#<script(?! type="module" src="https://public\.tableau\.com/)(.*?)>(.*?)</script(.*?)>#is', '', $content);
 
             return (string) $layout
                 ->set('title', htmlspecialchars($title, ENT_COMPAT, 'UTF-8'))
@@ -429,6 +430,11 @@ trait BBCodeTextTrait
         // Display tag in activity streams etc..
         if (!empty($bbcode->parent->forceMinimal)) {
             return '[tableau]';
+        }
+
+        // A mail program runs no script: the view was an empty box.
+        if (!empty($bbcode->context)) {
+            return self::minimalLink((string) $content);
         }
 
         // The width is always 100%. A height can be given in the tag, 0 means automatic.

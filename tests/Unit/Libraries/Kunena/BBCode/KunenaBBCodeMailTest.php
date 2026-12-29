@@ -195,4 +195,10 @@ class KunenaBBCodeMailTest extends UnitTestCase
             HTMLHelper::unregister('email.cloak');
         }
     }
+    public function testATableauViewIsALink(): void
+    {
+        $url = 'https://public.tableau.com/views/A/B';
+
+        $this->assertSame('<a href="' . $url . '" rel="nofollow noopener noreferrer" target="_blank">' . $url . '</a>', $this->mail('[tableau]' . $url . '[/tableau]'));
+    }
 }

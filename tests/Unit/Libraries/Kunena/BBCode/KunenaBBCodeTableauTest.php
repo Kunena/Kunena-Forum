@@ -176,4 +176,16 @@ class KunenaBBCodeTableauTest extends UnitTestCase
         $this->assertTrue($library->doTableau($bbcode, BBCode::BBCODE_CHECK, 'tableau', '', [], ''));
         $this->assertSame(0, $bbcode->autoLink_disable);
     }
+    /**
+     * A spoiler takes the scripts out of its content: not the one which draws the view. (The spoiler needs a whole site: its rule is read.)
+     */
+    public function testASpoilerKeepsTheScriptOfAView(): void
+    {
+        $view = $this->layout('src/site/template/aurelia/layouts/bbcode/tableau/default.php', ['vizualization' => 'A', 'vizualizationTab' => 'B', 'height' => 0]);
+        $this->assertSame(1, preg_match("/preg_replace\\('(#<script.*?#is)'/", Files::read('src/libraries/kunena/src/BBCode/Library/BBCodeTextTrait.php'), $rule));
+        $rule = stripslashes(str_replace('\\.', '\\\\.', $rule[1]));
+
+        $this->assertSame($view, preg_replace($rule, '', $view));
+        $this->assertSame('ab', preg_replace($rule, '', 'a<script>alert(1)</script><script src="https://example.org/x.js"></script>b'));
+    }
 }

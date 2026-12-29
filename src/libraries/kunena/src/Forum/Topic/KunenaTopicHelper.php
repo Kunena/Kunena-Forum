@@ -94,28 +94,31 @@ abstract class KunenaTopicHelper
      * Has the user messages in the topic which wait for approval? The topics of the request which are not known yet are looked up
      * with it in one query: a list of topics asks it for each of its topics (the link to the last message), with one query each.
      *
-     * @param   int  $topicId  The topic.
-     * @param   int  $userid   The user.
+     * @param   int   $topicId    The topic.
+     * @param   int   $userid     The user.
+     * @param   bool  $firstPost  Only the post which started the topic: it answers no other.
      *
      * @since   Kunena 8.0
      */
-    public static function hasUnapprovedOf(int $topicId, int $userid): bool
+    public static function hasUnapprovedOf(int $topicId, int $userid, bool $firstPost = false): bool
     {
         if ($topicId <= 0 || $userid <= 0) {
             return false;
         }
 
-        if (!isset(self::$_unapprovedOf[$topicId . ':' . $userid])) {
+        $key = ':' . $userid . ($firstPost ? ':first' : '');
+
+        if (!isset(self::$_unapprovedOf[$topicId . $key])) {
             $ids = [$topicId => $topicId];
 
             foreach (array_keys(self::$_instances) as $id) {
-                if ($id > 0 && !isset(self::$_unapprovedOf[$id . ':' . $userid])) {
+                if ($id > 0 && !isset(self::$_unapprovedOf[$id . $key])) {
                     $ids[(int) $id] = (int) $id;
                 }
             }
 
             foreach ($ids as $id) {
-                self::$_unapprovedOf[$id . ':' . $userid] = false;
+                self::$_unapprovedOf[$id . $key] = false;
             }
 
             $db    = Factory::getContainer()->get('DatabaseDriver');
@@ -126,16 +129,20 @@ abstract class KunenaTopicHelper
                 ->where($db->quoteName('hold') . ' = 1')
                 ->where($db->quoteName('userid') . ' = ' . $userid);
 
+            if ($firstPost) {
+                $query->where($db->quoteName('parent') . ' = 0');
+            }
+
             try {
                 foreach ((array) $db->setQuery($query)->loadColumn() as $id) {
-                    self::$_unapprovedOf[(int) $id . ':' . $userid] = true;
+                    self::$_unapprovedOf[(int) $id . $key] = true;
                 }
             } catch (Exception) {
                 // None is known: the topics stay without messages which wait for approval.
             }
         }
 
-        return self::$_unapprovedOf[$topicId . ':' . $userid];
+        return self::$_unapprovedOf[$topicId . $key];
     }
 
     /**

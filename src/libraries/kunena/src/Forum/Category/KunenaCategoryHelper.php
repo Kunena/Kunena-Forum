@@ -1080,7 +1080,7 @@ abstract class KunenaCategoryHelper
 
             // Also while his first post waits for approval again (KunenaTopic::authoriseRead()).
             $owner .= ' OR ' . $topic . ' IN (SELECT ' . $db->quoteName('thread') . ' FROM ' . $db->quoteName('#__kunena_messages')
-                . ' WHERE ' . $db->quoteName('userid') . ' = ' . (int) $user->userid . ' AND ' . $db->quoteName('hold') . ' = 1)';
+                . ' WHERE ' . $db->quoteName('userid') . ' = ' . (int) $user->userid . ' AND ' . $db->quoteName('hold') . ' = 1 AND ' . $db->quoteName('parent') . ' = 0)';
         }
 
         return '(' . $catField . ' NOT IN (' . implode(',', $ids) . ') OR ' . $owner . ')';

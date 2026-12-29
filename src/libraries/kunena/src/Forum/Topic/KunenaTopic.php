@@ -717,9 +717,10 @@ class KunenaTopic extends KunenaDatabaseObject
 
         // In a category where the users only see their own topics, only the starter of the topic and the moderators can read it. His first
         // post can wait for approval again (an edit): the answer of a moderator is the first post then, and he was shut out of his topic.
+        // Not a reply of his which waits: it opened the topic of another member which a moderator had moved here.
         if (
             $this->getCategory()->params->get('ownTopicsOnly') && !$user->isModerator($this->getCategory())
-            && (!$user->exists() || ($this->first_post_userid != $user->userid && !$this->hasUnapprovedOf((int) $user->userid)))
+            && (!$user->exists() || ($this->first_post_userid != $user->userid && !KunenaTopicHelper::hasUnapprovedOf((int) $this->id, (int) $user->userid, true)))
         ) {
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_NO_ACCESS'), $user->exists() ? 403 : 401);
         }
@@ -2521,6 +2522,12 @@ class KunenaTopic extends KunenaDatabaseObject
                 '(' . $this->_db->quoteName('a.id') . ' = ' . $first
                 . ' OR ' . $this->_db->quoteName('p.id') . ' IS NULL'
                 . ' OR ' . $this->_db->quoteName('p.thread') . ' <> ' . (int) $topic->id . ')'
+            )
+            // The post which started the topic can wait for approval again (an edit): it stays the start, by which its author keeps his topic
+            // in a category where the users only see their own ones (KunenaTopic::authoriseRead()).
+            ->where(
+                'NOT (' . $this->_db->quoteName('a.parent') . ' = 0 AND ' . $this->_db->quoteName('a.hold') . ' = ' . KunenaForum::UNAPPROVED
+                . ' AND ' . $this->_db->quoteName('a.id') . ' <> ' . $first . ' AND ' . $this->_db->quoteName('a.time') . ' <= ' . (int) $topic->first_post_time . ')'
             );
         $this->_db->setQuery($query);
 

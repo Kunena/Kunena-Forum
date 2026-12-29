@@ -133,7 +133,7 @@ final class Kunena extends Adapter implements SubscriberInterface
     protected ?array $userGroups = \null;
 
     /**
-     * The category and the state of the topics which are being saved (id => [category, hold]), from onFinderBeforeSave().
+     * The category and the state of the topics which are being saved (id => a list of [category, hold...]), from onFinderBeforeSave().
      *
      * @since  Kunena 8.0
      */
@@ -249,7 +249,8 @@ final class Kunena extends Adapter implements SubscriberInterface
         if (($row instanceof TableKunenaTopics) && !$isNew && $row->id) {
             $old_table = clone $row;
             $old_table->load();
-            $this->oldTopics[(int) $row->id] = [(int) $old_table->category_id, (int) $old_table->hold, (int) $old_table->moved_id, (int) $old_table->first_post_id, (string) $old_table->subject];
+            // One for each save: of a move, the plugins hear of the saves when all of it is stored.
+            $this->oldTopics[(int) $row->id][] = [(int) $old_table->category_id, (int) $old_table->hold, (int) $old_table->moved_id, (int) $old_table->first_post_id, (string) $old_table->subject];
         }
     }
 
@@ -319,9 +320,8 @@ final class Kunena extends Adapter implements SubscriberInterface
         // A topic which moved to another category or was deleted, restored or approved: its messages are indexed again with their
         // new category (its access level) and state. They kept the old ones: the posts of a topic moved into a closed category or
         // deleted stayed in the results of the search of the site.
-        if (($row instanceof TableKunenaTopics) && isset($this->oldTopics[(int) $row->id])) {
-            [$oldCategory, $oldHold, $oldMoved, $oldFirst, $oldSubject] = $this->oldTopics[(int) $row->id];
-            unset($this->oldTopics[(int) $row->id]);
+        if (($row instanceof TableKunenaTopics) && !empty($this->oldTopics[(int) $row->id])) {
+            [$oldCategory, $oldHold, $oldMoved, $oldFirst, $oldSubject] = array_shift($this->oldTopics[(int) $row->id]);
 
             $topicIds = [];
 

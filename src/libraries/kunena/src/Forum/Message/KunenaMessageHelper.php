@@ -23,6 +23,7 @@ use Joomla\Database\DatabaseInterface;
 use Joomla\Database\Exception\ExecutionFailureException;
 use Joomla\Event\DispatcherInterface;
 use Kunena\Forum\Libraries\Access\KunenaAccess;
+use Kunena\Forum\Libraries\Database\KunenaTransaction;
 use Kunena\Forum\Libraries\Error\KunenaError;
 use Kunena\Forum\Libraries\Event\KunenaAfterSaveEvent;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
@@ -81,6 +82,13 @@ abstract class KunenaMessageHelper
      */
     public static function indexAgain(array $ids): void
     {
+        // Not in the middle of a transaction: the index empties tables, which stores the changes made so far.
+        if (KunenaTransaction::isOpen()) {
+            KunenaTransaction::after(static fn () => self::indexAgain($ids));
+
+            return;
+        }
+
         PluginHelper::importPlugin('kunena');
 
         $db         = Factory::getContainer()->get('DatabaseDriver');

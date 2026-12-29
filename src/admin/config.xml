@@ -627,7 +627,7 @@
                 validate="number"
                 min="1"
                 max="9999"
-                default="560"
+                default="315"
                 label="COM_KUNENA_EMAIL_HEADER_SIZEY"
                 description="COM_KUNENA_EMAIL_HEADER_SIZEY_DESC" />
             <field

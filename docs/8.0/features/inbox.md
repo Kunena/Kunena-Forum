@@ -19,6 +19,7 @@ forum in one inbox.
   and the recipient) and blocking of users.
 - **Notifications** of subscriptions, followed users, moderation, mentions and thanks. Every user chooses whether the e-mail is sent as well.
 - The inbox is a **tab of the own profile** and a **page for the Inbox menu item**. The message buttons and the *Inbox (N new)* link use it.
+- **Live notices**: a card tells of a new message or notification while a page of the forum is open, or on the next page the user opens.
 - Optional deletion of read notifications after a number of days.
 - A guest who opens the inbox is sent to the login and comes back to the inbox.
 

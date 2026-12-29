@@ -41,6 +41,11 @@ class FailingQueryDriver extends MysqliDriver
     public int $seen = 0;
 
     /**
+     * As after a real deadlock: the server has undone the whole transaction, and what is stored after it is stored on its own.
+     */
+    public bool $undone = false;
+
+    /**
      * A driver of the same database, in the container of Joomla.
      */
     public static function install(DatabaseDriver $driver): self
@@ -62,6 +67,10 @@ class FailingQueryDriver extends MysqliDriver
             $this->seen++;
 
             if ($this->seen >= $this->at && $this->seen < $this->at + $this->times) {
+                if ($this->undone) {
+                    $this->connection->rollback();
+                }
+
                 throw new ExecutionFailureException((string) $this->sql, 'Deadlock found when trying to get lock', 1213);
             }
         }

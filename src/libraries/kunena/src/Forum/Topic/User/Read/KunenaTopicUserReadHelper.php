@@ -361,7 +361,7 @@ abstract class KunenaTopicUserReadHelper
      *
      * @throws Exception
      */
-    protected static function reloadTopic(int $id): void
+    public static function reloadTopic(int $id): void
     {
         if (empty(self::$_topics [$id])) {
             return;

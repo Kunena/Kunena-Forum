@@ -18,6 +18,8 @@ use Kunena\Forum\Libraries\Forum\Draft\KunenaDraftHelper;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Site\Controllers\TopicController;
 use Kunena\Tests\Integration\Component\ControllerTestCase;
+use Kunena\Tests\Integration\Component\FailingQueryDriver;
+use PHPUnit\Framework\Attributes\TestWith;
 
 /**
  * The private part of a post and the drafts, through the tasks of the forms.
@@ -161,5 +163,78 @@ class TopicPrivateDraftTest extends ControllerTestCase
         }
 
         $this->assertSame(KunenaAttachment::PROTECTION_PRIVATE, (int) $this->fetchAll('SELECT protected FROM #__kunena_attachments WHERE id = 9')[0]['protected'], json_encode($this->messages));
+    }
+
+    private function privateParts(): array
+    {
+        return $this->fetchAll('SELECT p.body, m.message_id, GROUP_CONCAT(u.user_id ORDER BY u.user_id) AS readers FROM #__kunena_private p'
+            . ' LEFT JOIN #__kunena_private_post_map m ON m.private_id = p.id LEFT JOIN #__kunena_private_user_map u ON u.private_id = p.id GROUP BY p.id, m.message_id');
+    }
+
+    /**
+     * The request is stopped, or a query fails, after the reply was saved and before its private part: sent again it was a double post, and the
+     * private text was lost.
+     */
+    #[TestWith(['/INSERT INTO `#__kunena_private`/', 1])]
+    #[TestWith(['/INSERT INTO `#__kunena_private_post_map`/', 1])]
+    #[TestWith(['/INSERT INTO `#__kunena_private_user_map`/', 1])]
+    #[TestWith(['/INSERT INTO `#__kunena_private`/', 1000000])]
+    public function testThePrivateTextIsAddedWhenTheReplyIsSentAgain(string $query, int $times): void
+    {
+        $driver          = FailingQueryDriver::install($this->getDBDriver());
+        $reply           = ['catid' => 2, 'subject' => 'Topic', 'message' => 'Answer', 'message_private' => 'Secret', 'parentid' => 2];
+        $driver->pattern = $query;
+        $driver->times   = $times;
+        $this->runTask('post', 20, $reply, 'post', 'site');
+        $this->assertGreaterThan(0, $driver->seen);
+        $this->assertSame([], $this->privateParts());
+        $this->assertContains('error', array_column($this->messages, 1));
+        $this->assertSame('Secret', $this->userState['com_kunena.postfields']['private'] ?? null, 'The form comes back with the private text.');
+
+        $driver->pattern = '';
+        $this->messages  = [];
+        $this->runTask('post', 20, $reply, 'post', 'site');
+        $this->assertEquals([['body' => 'Secret', 'message_id' => 3, 'readers' => '20,21']], $this->privateParts(), json_encode($this->messages));
+        $this->assertCount(3, $this->fetchAll('SELECT id FROM #__kunena_messages'));
+        $this->assertNotContains('error', array_column($this->messages, 1), json_encode($this->messages));
+
+        // Once more: now it is a double post.
+        $this->messages = [];
+        $this->runTask('post', 20, $reply, 'post', 'site');
+        $this->assertCount(1, $this->privateParts());
+        $this->assertContains(['COM_KUNENA_POST_DUPLICATE_IGNORED', 'error'], $this->messages);
+    }
+
+    /**
+     * Stopped before the topic has its new last post: the check of the save finds the double post.
+     */
+    public function testThePrivateTextIsAddedToAPostWhichItsTopicDoesNotKnow(): void
+    {
+        $this->insertRow('#__kunena_messages', ['id' => 3, 'parent' => 2, 'thread' => 1, 'catid' => 2, 'userid' => 20, 'name' => 'N', 'subject' => 'Topic', 'ip' => '', 'time' => time() - 5, 'hold' => 0]);
+        $this->insertRow('#__kunena_messages_text', ['mesid' => 3, 'message' => 'Answer']);
+        $this->setting(['ipTracking' => 0]);
+
+        $this->runTask('post', 20, ['catid' => 2, 'subject' => 'Topic', 'message' => 'Answer', 'message_private' => 'Secret', 'parentid' => 2], 'post', 'site');
+
+        $this->assertEquals([['body' => 'Secret', 'message_id' => 3, 'readers' => '20,21']], $this->privateParts(), json_encode($this->messages));
+        $this->assertCount(3, $this->fetchAll('SELECT id FROM #__kunena_messages'));
+    }
+
+    /**
+     * An edit whose read of the private part fails: a second private part was made, and the old text stayed beside it.
+     */
+    public function testAnEditMakesNoSecondPrivatePart(): void
+    {
+        $this->runTask('post', 20, ['catid' => 2, 'subject' => 'Topic', 'message' => 'Answer', 'message_private' => 'Secret', 'parentid' => 2], 'post', 'site');
+        $edit            = ['catid' => 2, 'mesid' => 3, 'subject' => 'Topic', 'message' => 'Answer 2', 'message_private' => 'New secret'];
+        $driver          = FailingQueryDriver::install($this->getDBDriver());
+        $driver->pattern = '/SELECT .*kunena_private_post_map AS pm/s';
+        $this->runTask('edit', 20, $edit, 'post', 'site');
+        $this->assertGreaterThan(0, $driver->seen);
+        $this->assertCount(1, $this->privateParts());
+
+        $driver->pattern = '';
+        $this->runTask('edit', 20, $edit, 'post', 'site');
+        $this->assertSame(['New secret'], array_column($this->privateParts(), 'body'), json_encode($this->messages));
     }
 }

@@ -89,7 +89,7 @@ abstract class KunenaTable extends Table
 
         // Check for a database error.
         try {
-            $this->getDatabase()->transactionStart();
+            $this->getDatabase()->transactionStart(true);
 
             // Delete the row by primary key.
             $query = $this->getDatabase()->createQuery()
@@ -103,10 +103,10 @@ abstract class KunenaTable extends Table
 
             $this->getDatabase()->execute();
 
-            $this->getDatabase()->transactionCommit();
+            $this->getDatabase()->transactionCommit(true);
         } catch (Exception $e) {
             // Catch any database errors.
-            $this->getDatabase()->transactionRollback();
+            $this->undo();
 
             throw new KunenaException($e->getMessage(), previous: $e);
         }
@@ -128,6 +128,21 @@ abstract class KunenaTable extends Table
         }
 
         return $return;
+    }
+
+    /**
+     * Undo the change of this table: a part of a larger transaction (KunenaTransaction) only to its own start. After a deadlock the server has undone everything, and
+     * that start is gone: the error which is told is the deadlock.
+     *
+     * @since   Kunena 8.0
+     */
+    private function undo(): void
+    {
+        try {
+            $this->getDatabase()->transactionRollback(true);
+        } catch (Exception) {
+            // Undone already.
+        }
     }
 
     /**
@@ -164,7 +179,7 @@ abstract class KunenaTable extends Table
         }
 
         try {
-            $this->getDatabase()->transactionStart();
+            $this->getDatabase()->transactionStart(true);
 
             // Create the base insert statement.
             $query = $this->getDatabase()->createQuery()
@@ -182,10 +197,10 @@ abstract class KunenaTable extends Table
             // Update the primary key if it exists.
             $id = $this->getDatabase()->insertid();
 
-            $this->getDatabase()->transactionCommit();
+            $this->getDatabase()->transactionCommit(true);
         } catch (Exception $e) {
             // Catch any database errors.
-            $this->getDatabase()->transactionRollback();
+            $this->undo();
 
             throw new KunenaException($e->getMessage(), previous: $e);
         }
@@ -404,17 +419,17 @@ abstract class KunenaTable extends Table
         }
 
         try {
-            $this->getDatabase()->transactionStart();
+            $this->getDatabase()->transactionStart(true);
 
             // Set the query and execute the update.
             $this->getDatabase()->setQuery(\sprintf($statement, implode(",", $fields), implode(' AND ', $where)));
 
             $this->getDatabase()->execute();
 
-            $this->getDatabase()->transactionCommit();
+            $this->getDatabase()->transactionCommit(true);
         } catch (Exception $e) {
             // Catch any database errors.
-            $this->getDatabase()->transactionRollback();
+            $this->undo();
 
             throw new KunenaException($e->getMessage(), previous: $e);
         }

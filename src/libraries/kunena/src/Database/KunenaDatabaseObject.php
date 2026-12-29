@@ -204,11 +204,13 @@ abstract class KunenaDatabaseObject
         $dispatcher = Factory::getContainer()->get(DispatcherInterface::class);
 
         // The row is gone: as after a save, a plugin which fails now does not stop the rest of the delete (the counters, the files).
-        try {
-            $dispatcher->dispatch('onKunenaAfterDelete', new KunenaAfterDeleteEvent('onKunenaAfterDelete', ['com_kunena.' . $this->_name, $table]));
-        } catch (Throwable $e) {
-            Log::add('onKunenaAfterDelete: ' . $e->getMessage(), Log::ERROR, 'kunena');
-        }
+        KunenaTransaction::after(function () use ($dispatcher, $table): void {
+            try {
+                $dispatcher->dispatch('onKunenaAfterDelete', new KunenaAfterDeleteEvent('onKunenaAfterDelete', ['com_kunena.' . $this->_name, $table]));
+            } catch (Throwable $e) {
+                Log::add('onKunenaAfterDelete: ' . $e->getMessage(), Log::ERROR, 'kunena');
+            }
+        });
 
         // The parts of the pages in the cache show the forum as it was.
         KunenaLayoutCache::clear();
@@ -399,11 +401,13 @@ abstract class KunenaDatabaseObject
 
         // The item is stored: a plugin which fails now (a deadlock in the index of Smart Search) does not stop the rest of the save. A reply was
         // in the topic then, but not in its counts and last post, and its author read an error and posted it again.
-        try {
-            $dispatcher->dispatch('onKunenaAfterSave', new KunenaAfterSaveEvent('onKunenaAfterSave', ['com_kunena.' . $this->_name, &$table, $isNew]));
-        } catch (Throwable $e) {
-            Log::add('onKunenaAfterSave: ' . $e->getMessage(), Log::ERROR, 'kunena');
-        }
+        KunenaTransaction::after(function () use ($dispatcher, &$table, $isNew): void {
+            try {
+                $dispatcher->dispatch('onKunenaAfterSave', new KunenaAfterSaveEvent('onKunenaAfterSave', ['com_kunena.' . $this->_name, &$table, $isNew]));
+            } catch (Throwable $e) {
+                Log::add('onKunenaAfterSave: ' . $e->getMessage(), Log::ERROR, 'kunena');
+            }
+        });
 
         $this->_saving = false;
 

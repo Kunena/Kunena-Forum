@@ -28,8 +28,10 @@ use Joomla\Database\Exception\ExecutionFailureException;
 use Joomla\Database\ParameterType;
 use Kunena\Forum\Libraries\Access\KunenaAccess;
 use Kunena\Forum\Libraries\Attachment\KunenaAttachmentHelper;
+use Kunena\Forum\Libraries\Cache\KunenaCacheHelper;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Database\KunenaDatabaseObject;
+use Kunena\Forum\Libraries\Database\KunenaTransaction;
 use Kunena\Forum\Libraries\Date\KunenaDate;
 use Kunena\Forum\Libraries\Error\KunenaError;
 use Kunena\Forum\Libraries\Exception\KunenaExceptionAuthorise;
@@ -57,6 +59,7 @@ use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use RuntimeException;
+use Throwable;
 
 /**
  * Class \Kunena\Forum\Libraries\Forum\Topic\Topic
@@ -1861,10 +1864,16 @@ class KunenaTopic extends KunenaDatabaseObject
     {
         // A reply is counted under the same lock: the move writes the counts of the topics, and one posted meanwhile was not in them. In
         // the order of the ids, so that two merges never wait for each other.
-        $locks = array_unique([(int) $this->id, $target instanceof self ? (int) $target->id : (int) $this->id]);
-        sort($locks);
+        $topics = array_unique([(int) $this->id, $target instanceof self ? (int) $target->id : (int) $this->id]);
+        sort($topics);
 
-        $move = function () use ($target, $ids, $shadow, $subject, $subjectall, $topic_iconid, $keep_poll) {
+        // And the categories: their counts are written in the transaction, and a post of the same moment read the numbers of before it.
+        $from       = $this->getCategory();
+        $into       = $target instanceof self ? $target->getCategory() : $target;
+        $categories = array_unique([(int) $from->id, (int) $into->id]);
+        sort($categories);
+
+        $changes = function () use ($target, $ids, $shadow, $subject, $subjectall, $topic_iconid, $keep_poll) {
             $this->stopWhenMoved($ids);
             $this->refreshCounts();
 
@@ -1875,11 +1884,61 @@ class KunenaTopic extends KunenaDatabaseObject
             return $this->moveMessages($target, $ids, $shadow, $subject, $subjectall, $topic_iconid, $keep_poll);
         };
 
-        foreach ($locks as $id) {
-            $move = fn () => KunenaMessageLock::run($this->_db, 'topic.' . $id, $move, false);
+        // All or nothing: a merge which was stopped halfway left the poll with its votes, the ratings and the subscriptions at the emptied topic.
+        $move = fn () => KunenaTransaction::run($this->_db, $changes);
+
+        // The last one is taken first: the topics, then the categories, as a new post does.
+        $locks = array_merge(
+            array_map(static fn (int $id): string => 'category.' . $id, array_reverse($categories)),
+            array_map(static fn (int $id): string => 'topic.' . $id, array_reverse($topics))
+        );
+
+        foreach ($locks as $lock) {
+            $move = fn () => KunenaMessageLock::run($this->_db, $lock, $move, false);
         }
 
-        return $move();
+        $done = false;
+
+        try {
+            $result = $move();
+            $done   = $result !== false;
+        } finally {
+            if (!$done) {
+                $this->readAgain($target, $from, $into);
+            }
+        }
+
+        // The copies of the pages which another request made while the topic was moved show the forum of before.
+        KunenaCacheHelper::clear();
+
+        return $result;
+    }
+
+    /**
+     * After a move which was undone: the objects of this request have the numbers of the move, and the next topic of the same request stored them.
+     *
+     * @param   object          $target  The category or the topic.
+     * @param   KunenaCategory  $from    The category of this topic.
+     * @param   KunenaCategory  $into    The category of the target.
+     *
+     * @since   Kunena 8.0
+     */
+    private function readAgain(object $target, KunenaCategory $from, KunenaCategory $into): void
+    {
+        try {
+            foreach ([$this, $target, $from, $into] as $object) {
+                if ($object->exists()) {
+                    $object->load($object->id);
+                }
+            }
+
+            foreach (array_filter([$this, $target], static fn (object $object): bool => $object instanceof self) as $topic) {
+                KunenaTopicUserHelper::reloadTopic((int) $topic->id);
+                KunenaTopicUserReadHelper::reloadTopic((int) $topic->id);
+            }
+        } catch (Throwable) {
+            // The database is gone: the error of the move is told.
+        }
     }
 
     /**
@@ -2264,28 +2323,14 @@ class KunenaTopic extends KunenaDatabaseObject
 
         // Make sure that all messages in topic have unique time (deterministic without ORDER BY time, id)
         $query = "SET @ktime:=0";
-        $this->_db->setQuery($query);
-
-        try {
-            $this->_db->execute();
-        } catch (RuntimeException $e) {
-            $app = Factory::getApplication();
-            $app->enqueueMessage($e->getMessage(), 'error');
-        }
+        $this->_db->setQuery($query)->execute();
 
         // Plain SQL: the query builder drops ORDER BY from UPDATE queries, but the row order is essential here
         $query = 'UPDATE ' . $this->_db->quoteName('#__kunena_messages')
             . ' SET ' . $this->_db->quoteName('time') . ' = IF(' . $this->_db->quoteName('time') . ' <= @ktime, @ktime:=@ktime+1, @ktime:=' . $this->_db->quoteName('time') . ')'
             . ' WHERE ' . $this->_db->quoteName('thread') . ' = ' . (int) $target->id
             . ' ORDER BY ' . $this->_db->quoteName('time') . ' ASC, ' . $this->_db->quoteName('id') . ' ASC';
-        $this->_db->setQuery($query);
-
-        try {
-            $this->_db->execute();
-        } catch (RuntimeException $e) {
-            $app = Factory::getApplication();
-            $app->enqueueMessage($e->getMessage(), 'error');
-        }
+        $this->_db->setQuery($query)->execute();
 
         // Keep the poll with the old topic: for a split into a new topic only (the copy has the poll of the old topic). It emptied the
         // poll of the target in any move: a topic moved alone lost its poll, a merge the poll of the target topic.
@@ -2303,14 +2348,7 @@ class KunenaTopic extends KunenaDatabaseObject
                     ->set($this->_db->quoteName('threadid') . ' = ' . $this->_db->quote($target->id))
                     ->where($this->_db->quoteName('threadid') . ' = ' . $this->_db->quote($this->id));
 
-                $this->_db->setQuery($query);
-
-                try {
-                    $this->_db->execute();
-                } catch (RuntimeException $e) {
-                    $app = Factory::getApplication();
-                    $app->enqueueMessage($e->getMessage(), 'error');
-                }
+                $this->_db->setQuery($query)->execute();
             }
 
             // When moving only first message keep poll only on target topic
@@ -2331,13 +2369,7 @@ class KunenaTopic extends KunenaDatabaseObject
                     $query->update($this->_db->quoteName('#__kunena_polls'))
                         ->set($this->_db->quoteName('threadid') . ' = ' . (int) $target->id)
                         ->where($this->_db->quoteName('id') . ' = ' . (int) $target->poll_id);
-                    $this->_db->setQuery($query);
-
-                    try {
-                        $this->_db->execute();
-                    } catch (RuntimeException $e) {
-                        Factory::getApplication()->enqueueMessage($e->getMessage(), 'error');
-                    }
+                    $this->_db->setQuery($query)->execute();
                 } elseif ($newTarget) {
                     // The first message stays here, so the poll must stay here as well (the target is a clone of this topic).
                     $target->poll_id = 0;
@@ -2378,13 +2410,7 @@ class KunenaTopic extends KunenaDatabaseObject
                 ->where($this->_db->quoteName('moved_id') . ' = :topic')
                 ->bind(':target', $this->moved_id, ParameterType::INTEGER)
                 ->bind(':topic', $this->id, ParameterType::INTEGER);
-            $this->_db->setQuery($query);
-
-            try {
-                $this->_db->execute();
-            } catch (RuntimeException $e) {
-                Factory::getApplication()->enqueueMessage($e->getMessage(), 'error');
-            }
+            $this->_db->setQuery($query)->execute();
         }
 
         if (!$ids && !empty($categoryTarget)) {
@@ -2514,7 +2540,7 @@ class KunenaTopic extends KunenaDatabaseObject
 
         // The activity streams keep a copy of the posts with the access of the category at that time: after a move into a closed
         // category, everybody could still read them there.
-        KunenaFactory::getActivityIntegration()->onAfterMove($this, $categoryFrom, $target);
+        KunenaTransaction::after(fn () => KunenaFactory::getActivityIntegration()->onAfterMove($this, $categoryFrom, $target));
 
         return $target;
     }
@@ -2554,13 +2580,7 @@ class KunenaTopic extends KunenaDatabaseObject
                 . ' AND ' . $this->_db->quoteName('a.id') . ' <> ' . $first . ' AND ' . $this->_db->quoteName('a.time') . ' <= ' . (int) $topic->first_post_time
                 . ($starts === null ? '' : ' AND ' . $this->_db->quoteName('a.id') . ' IN (' . implode(',', array_map(intval(...), $starts ?: [0])) . ')') . ')'
             );
-        $this->_db->setQuery($query);
-
-        try {
-            $this->_db->execute();
-        } catch (RuntimeException $e) {
-            Factory::getApplication()->enqueueMessage($e->getMessage(), 'error');
-        }
+        $this->_db->setQuery($query)->execute();
     }
 
     /**

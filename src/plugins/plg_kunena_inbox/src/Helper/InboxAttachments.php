@@ -151,7 +151,11 @@ class InboxAttachments
                 throw new RuntimeException(Text::sprintf('PLG_KUNENA_INBOX_ERROR_FILE_UPLOAD', $name));
             }
 
-            if (!\in_array($extension, $allowed, true)) {
+            // The end of the name, as the attachments of the forum: of backup.tar.gz only "gz" was compared, which is no type of the list
+            // (it has tar.gz), so the message was refused.
+            $isAllowed = array_any($allowed, static fn (string $type): bool => \strlen($name) > \strlen($type) + 1 && str_ends_with(strtolower($name), '.' . $type));
+
+            if (!$isAllowed || \in_array($extension, self::FORBIDDEN, true)) {
                 throw new RuntimeException(Text::sprintf('PLG_KUNENA_INBOX_ERROR_FILE_TYPE', $name));
             }
 

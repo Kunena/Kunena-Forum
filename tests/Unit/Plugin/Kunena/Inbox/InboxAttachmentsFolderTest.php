@@ -47,6 +47,40 @@ use RuntimeException;
  */
 class InboxAttachmentsFolderTest extends UnitTestCase
 {
+    private function check(string $name, string $types): string
+    {
+        $this->requireJoomla();
+
+        Factory::$language = $this->createStub(Language::class);
+        Factory::$language->method('_')->willReturnArgument(0);
+        $config = self::bare(KunenaConfig::class, ['config' => ['imageTypes' => 'png', 'fileTypes' => $types, 'imageSize' => 100, 'fileSize' => 100]]);
+        (new ReflectionProperty(KunenaConfig::class, 'instance'))->setValue(null, $config);
+
+        try {
+            InboxAttachments::check([['name' => $name, 'tmp_name' => 'upload', 'error' => UPLOAD_ERR_OK, 'size' => 10]], new Registry());
+        } catch (RuntimeException $e) {
+            return $e->getMessage();
+        }
+
+        return '';
+    }
+
+    /**
+     * A type of two parts, as the list of the forum has them. (Behind the check of the type comes the one of the folder, which fails here.)
+     */
+    #[RunInSeparateProcess]
+    public function testATypeOfTwoPartsIsAllowed(): void
+    {
+        $folder = 'PLG_KUNENA_INBOX_ERROR';
+        $type   = 'PLG_KUNENA_INBOX_ERROR_FILE_TYPE';
+
+        $this->assertSame($folder, $this->check('Backup.TAR.GZ', 'txt, tar.gz'));
+        $this->assertSame($folder, $this->check('note.txt', 'txt,tar.gz'));
+        $this->assertSame($type, $this->check('backup.gz', 'txt,tar.gz'));
+        $this->assertSame($type, $this->check('mytar.gz', 'txt,tar.gz'));
+        $this->assertSame($type, $this->check('note.txt.php', 'txt,php,txt.php'));
+    }
+
     #[RunInSeparateProcess]
     public function testAFolderWhichCannotBeWrittenRefusesTheMessage(): void
     {

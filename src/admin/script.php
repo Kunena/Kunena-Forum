@@ -59,6 +59,13 @@ class Com_KunenaInstallerScript extends InstallerScript
     protected string $installedVersion = '';
 
     /**
+     * The update before this one stopped before its end.
+     *
+     * @since   Kunena 8.0
+     */
+    private bool $unfinishedUpdate = false;
+
+    /**
      * The updates of the database which the earlier versions left open: the version before and after each of these updates
      *
      * @var    array<array{from:string,to:string}>
@@ -118,7 +125,12 @@ class Com_KunenaInstallerScript extends InstallerScript
         $version  = (string) ($manifest['version'] ?? '');
 
         if (preg_match('/^\d+\.\d+/', $version)) {
-            return $version;
+            // Joomla writes the new version before the steps of the database run, the package its own row after them: an older row beside a version of 8.0
+            // or later is an update which stopped halfway. Its steps were never run, also not when the same version was installed again.
+            $recorded               = version_compare($version, self::DEVELOPMENT_VERSION, '>') ? $this->readRecordedVersion() : '';
+            $this->unfinishedUpdate = $recorded !== '' && version_compare(strtolower($recorded), strtolower($version), '<');
+
+            return $this->unfinishedUpdate ? $recorded : $version;
         }
 
         // A development site (a git checkout) has the placeholder of the source: it says nothing about the history of its
@@ -127,6 +139,16 @@ class Com_KunenaInstallerScript extends InstallerScript
             return self::DEVELOPMENT_VERSION;
         }
 
+        return $this->readRecordedVersion() ?: self::DEVELOPMENT_VERSION;
+    }
+
+    /**
+     * The version of the last update which came to its end (the package writes it then), empty when it is unknown.
+     *
+     * @since   Kunena 8.0
+     */
+    private function readRecordedVersion(): string
+    {
         try {
             /** @var DatabaseDriver  $db */
             $db    = Factory::getContainer()->get('DatabaseDriver');
@@ -140,11 +162,19 @@ class Com_KunenaInstallerScript extends InstallerScript
             $recorded = '';
         }
 
-        if (preg_match('/^\d+\.\d+/', $recorded)) {
-            return $recorded;
-        }
+        return preg_match('/^\d+\.\d+/', $recorded) ? $recorded : '';
+    }
 
-        return self::DEVELOPMENT_VERSION;
+    /**
+     * Is the configuration of Kunena 6 converted: not again by the update which finishes one that stopped, the settings which were saved since
+     * were lost.
+     *
+     * @since   Kunena 8.0
+     */
+    private function convertsConfiguration(): bool
+    {
+        return version_compare($this->installedVersion, '7.0.0', '<')
+            && !($this->unfinishedUpdate && \array_key_exists('boardTitle', (array) $this->getItemArray('params', '#__extensions', 'name', $this->extension)));
     }
 
     /**
@@ -257,7 +287,7 @@ class Com_KunenaInstallerScript extends InstallerScript
     {
         // Convert Config settings to com_kunena component parameters on update and when installed version is < 7.0.0
         if ($type === 'update') {
-            if (version_compare($this->installedVersion, '7.0.0', '<')) {
+            if ($this->convertsConfiguration()) {
                 try {
                     // Get the configuration settings
                     /** @var DatabaseDriver  $db */

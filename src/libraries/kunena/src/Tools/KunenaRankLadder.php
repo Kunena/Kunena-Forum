@@ -51,13 +51,7 @@ class KunenaRankLadder
      */
     public static function isAutomatic(string $image): bool
     {
-        foreach (self::AUTOMATIC as $word) {
-            if (str_contains($image, $word)) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any(self::AUTOMATIC, fn (string $word): bool => str_contains($image, $word));
     }
 
     /**
@@ -143,13 +137,7 @@ class KunenaRankLadder
                 return false;
             }
 
-            foreach ($folders as $folder) {
-                if (is_file($folder . '/' . $image)) {
-                    return true;
-                }
-            }
-
-            return false;
+            return array_any($folders, fn ($folder): bool => is_file($folder . '/' . $image));
         };
 
         $result = self::check($ranks, $given, $exists);

@@ -570,16 +570,8 @@ class Com_KunenaInstallerScript extends InstallerScript
      */
     private function isBlockOfOpenUpdate(string $blockVersion): bool
     {
-        foreach ($this->openUpdates as $update) {
-            if (
-                version_compare(strtolower($blockVersion), strtolower($update['from']), '>')
-                && version_compare(strtolower($blockVersion), strtolower($update['to']), '<=')
-            ) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any($this->openUpdates, fn (array $update): bool => version_compare(strtolower($blockVersion), strtolower($update['from']), '>')
+            && version_compare(strtolower($blockVersion), strtolower($update['to']), '<='));
     }
 
     /**

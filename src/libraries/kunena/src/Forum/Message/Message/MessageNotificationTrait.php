@@ -1139,6 +1139,11 @@ trait MessageNotificationTrait
         $untold  = [];
 
         foreach ($emailToList as $recipientIndex => $emailTo) {
+            // The address of now: the queue can wait for days, and an e-mail to the old address of a member failed again and again.
+            if (!empty($emailTo->id)) {
+                $emailTo->email = (string) KunenaUserHelper::get((int) $emailTo->id)->email ?: $emailTo->email;
+            }
+
             if (!$emailTo->email || !MailHelper::isEmailAddress($emailTo->email)) {
                 continue;
             }

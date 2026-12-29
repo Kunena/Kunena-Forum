@@ -1138,4 +1138,14 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
         $this->assertTrue($first->save());
         $this->assertSame([], $this->runQueue());
     }
+    public function testTheQueueUsesTheAddressOfNow(): void
+    {
+        $this->seed('A reply');
+        $this->subscribers([self::MENTIONED]);
+        KunenaMessageHelper::get(self::REPLY)->processNotification();
+        $this->getDBDriver()->setQuery("UPDATE #__users SET email = 'new@forum.example' WHERE id = " . self::MENTIONED)->execute();
+        $this->replace(KunenaUserHelper::class, '_instances', []);
+
+        $this->assertSame(['new@forum.example'], array_column($this->runQueue(), 0));
+    }
 }

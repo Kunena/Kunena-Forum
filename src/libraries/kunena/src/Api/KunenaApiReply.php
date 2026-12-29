@@ -118,7 +118,12 @@ abstract class KunenaApiReply
      */
     public static function hasText(string $message): bool
     {
-        if (preg_match('/\[(img|video|attachment|ebay|map|tweet|instagram|soundcloud)\b/i', $message)) {
+        // Not the no-break spaces and the characters without a width, which show nothing (as in the form of the site): a reply of only
+        // those was posted, with its mails.
+        $message = (string) preg_replace('/[\x{A0}\x{200B}-\x{200D}\x{FEFF}]+/u', '', $message);
+
+        // An object with something in it: [video][/video] shows nothing.
+        if (preg_match('/\[(img|video|attachment|ebay|map|tweet|instagram|soundcloud)\b(?:=[^\]]*+\]|[^\]]*+\]\s*+(?!\[\/\1\s*\]))/i', $message)) {
             return true;
         }
 

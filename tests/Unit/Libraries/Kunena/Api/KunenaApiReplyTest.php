@@ -115,6 +115,13 @@ class KunenaApiReplyTest extends UnitTestCase
             'nothing'              => ['', false],
             'a word in brackets'   => ['[Solved]', true],
             'a tag with a value'   => ['[size=4][/size][*]', false],
+            'a character without a width' => ["\u{200B}", false],
+            'a no-break space'     => ["[b]\u{A0}[/b]\u{FEFF}", false],
+            'a video without address' => ['[video][/video]', false],
+            'an attachment without a name' => ["[attachment] \n[/ATTACHMENT]", false],
+            'a video with a type'  => ['[video type=youtube]abc[/video]', true],
+            'an attachment by id'  => ['[attachment=12][/attachment]', true],
+            'an emoji with a joiner' => ["\u{1F468}\u{200D}\u{1F469}", true],
         ];
     }
 

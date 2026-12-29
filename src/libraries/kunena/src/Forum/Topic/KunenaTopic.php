@@ -2143,6 +2143,27 @@ class KunenaTopic extends KunenaDatabaseObject
 
                 // The votes stay with the old topic, so the new topic has no rating.
                 $target->rating = 0;
+
+                // The poll stays too, unless the first message goes (below). The stored one of the old topic was kept when the recount had nothing
+                // to save, and the delete of the new topic for good took the poll of the old one.
+                $target->poll_id = 0;
+
+                // A reply which waits for approval, moved out of a topic of the trash: the new topic had the state of the old one, without a post
+                // of that state. It was in the trash, empty, and nobody saw that the reply waits.
+                if ((int) $target->hold >= KunenaForum::DELETED) {
+                    $query = $this->_db->createQuery()
+                        ->select('DISTINCT ' . $this->_db->quoteName('hold'))
+                        ->from($this->_db->quoteName('#__kunena_messages'))
+                        ->where($this->_db->quoteName('thread') . ' = ' . (int) $this->id)
+                        ->where($ids instanceof Date
+                            ? $this->_db->quoteName('time') . ' >= ' . (int) $ids->toUnix()
+                            : $this->_db->quoteName('id') . ' IN (' . $ids . ')');
+                    $holds = array_map(intval(...), $this->_db->setQuery($query)->loadColumn());
+
+                    if ($holds && !\in_array((int) $target->hold, $holds, true)) {
+                        $target->hold = min($holds);
+                    }
+                }
             }
 
             try {

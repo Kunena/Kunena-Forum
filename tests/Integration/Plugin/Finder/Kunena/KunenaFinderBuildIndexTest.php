@@ -433,6 +433,29 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
             });
             $this->assertSame([[1, 3, 1], [4, 3, 1], [9, 3, 1]], $items);
 
+            // It moves back, saved twice in one transaction: the plugin hears of both saves at the end (KunenaTransaction).
+            $items = [];
+            $event = static fn (TableKunenaTopics $table): array => ['context' => 'com_kunena.topic', 'subject' => $table, 'isNew' => false];
+            $saves = [new TableKunenaTopics($db), new TableKunenaTopics($db)];
+
+            foreach ($saves as $table) {
+                $table->load(1);
+                $plugin->onFinderBeforeSave(new BeforeSaveEvent('onFinderBeforeSave', $event($table)));
+                $db->setQuery('UPDATE #__kunena_messages SET catid = 2 WHERE thread = 1')->execute();
+                $db->setQuery('UPDATE #__kunena_topics SET category_id = 2 WHERE id = 1')->execute();
+                $table->load(1);
+            }
+
+            foreach ($saves as $table) {
+                $plugin->onFinderAfterSave(new AfterSaveEvent('onFinderAfterSave', $event($table)));
+            }
+
+            $this->assertSame([[1, 1, 1], [4, 1, 1], [9, 1, 1]], $items);
+            $this->saveTopic($plugin, static function () use ($db): void {
+                $db->setQuery('UPDATE #__kunena_messages SET catid = 3 WHERE thread = 1')->execute();
+                $db->setQuery('UPDATE #__kunena_topics SET category_id = 3 WHERE id = 1')->execute();
+            });
+
             // The topic is deleted (as KunenaTopic::publish() does it).
             $items = [];
             $this->saveTopic($plugin, static function () use ($db): void {

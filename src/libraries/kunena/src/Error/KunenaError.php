@@ -17,6 +17,7 @@ namespace Kunena\Forum\Libraries\Error;
 use Exception;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
+use Kunena\Forum\Libraries\Database\KunenaTransaction;
 use Kunena\Forum\Libraries\Email\KunenaEmail;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
@@ -83,6 +84,11 @@ abstract class KunenaError
      */
     public static function displayDatabaseError($exception): void
     {
+        // Shown by who started the transaction: nothing of it is stored.
+        if (KunenaTransaction::isOpen()) {
+            throw $exception;
+        }
+
         $app = Factory::getApplication();
 
         if (Factory::getApplication()->isClient('administrator')) {

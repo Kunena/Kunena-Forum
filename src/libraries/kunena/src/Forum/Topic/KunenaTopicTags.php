@@ -18,7 +18,9 @@ namespace Kunena\Forum\Libraries\Forum\Topic;
 use Exception;
 use Joomla\CMS\Factory;
 use Joomla\Database\DatabaseInterface;
+use Joomla\Database\Exception\ExecutionFailureException;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
+use Kunena\Forum\Libraries\Database\KunenaTransaction;
 use Kunena\Forum\Libraries\Language\KunenaMultilanguage;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 
@@ -177,8 +179,11 @@ abstract class KunenaTopicTags
                     ->where($db->quoteName('type_alias') . ' = ' . $db->quote(self::TYPE_ALIAS))
                     ->where($db->quoteName('content_item_id') . ' = ' . $from)
             )->execute();
-        } catch (Exception) {
-            // The tags are an extra: a failure must not stop the move.
+        } catch (Exception $e) {
+            // The tags are an extra: a failure must not stop the move. But an error of a query (a deadlock) has undone what was moved.
+            if ($e instanceof ExecutionFailureException && KunenaTransaction::isOpen()) {
+                throw $e;
+            }
         }
 
         unset(self::$topicTags[$from], self::$topicTags[$to]);

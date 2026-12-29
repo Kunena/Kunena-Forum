@@ -329,6 +329,24 @@ class KunenaCategoryTransfer
     }
 
     /**
+     * The place of the last category below a parent.
+     *
+     * @param   int  $parent  The parent (0: the sections).
+     *
+     * @since   Kunena 8.0
+     */
+    private static function lastPlace(int $parent): int
+    {
+        $db    = Factory::getContainer()->get('DatabaseDriver');
+        $query = $db->createQuery()
+            ->select('MAX(' . $db->quoteName('ordering') . ')')
+            ->from($db->quoteName('#__kunena_categories'))
+            ->where($db->quoteName('parentid') . ' = ' . $parent);
+
+        return (int) $db->setQuery($query)->loadResult();
+    }
+
+    /**
      * Imports a file on this site: the categories below a parent (unpublished when asked), the configuration when asked.
      *
      * @param   array  $data         The file (validate() passed).
@@ -358,6 +376,10 @@ class KunenaCategoryTransfer
             $values             = array_intersect_key($row, array_flip(self::FIELDS));
             $values['parentid'] = $map[(int) $row['parentid']];
             unset($values['id']);
+
+            // After the categories which are there, in the order of the file: with the numbers of the other forum the two lists were mixed. Asked for
+            // each category, as each save numbers them again.
+            $values['ordering'] = self::lastPlace($values['parentid']) + 1;
 
             if ($unpublished) {
                 $values['published'] = 0;

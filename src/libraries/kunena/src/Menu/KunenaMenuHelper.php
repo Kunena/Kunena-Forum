@@ -122,7 +122,8 @@ abstract class KunenaMenuHelper
         $user   = Factory::getApplication()->getIdentity();
         $levels = $user->getAuthorisedViewLevels();
         asort($levels);
-        $key     = 'menuinternalItems' . $params . implode(',', $levels) . '.' . $base->id;
+        // With the language: Joomla gives the items of the language of the page, and the first visitor's menu was shown to the readers of the others.
+        $key     = 'menuinternalItems' . $params . implode(',', $levels) . '.' . $base->id . '.' . $app->getLanguage()->getTag();
         $options = ['defaultgroup' => 'mod_menu'];
         $cache   = Factory::getContainer()->get(CacheControllerFactoryInterface::class)->createCacheController('', $options);
         $items   = $cache->contains($key) ? $cache->get($key) : false;

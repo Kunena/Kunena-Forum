@@ -115,4 +115,9 @@ class KunenaMenuHelperCacheTest extends UnitTestCase
         $this->assertSame(1, $this->cutFiles());
         $this->assertSame(['Forum', 'Rules'], $this->titles('en-GB', 'Rules'));
     }
+    public function testAnotherLanguageHasItsOwnMenu(): void
+    {
+        $this->assertSame(['Forum', 'Rules'], $this->titles('en-GB', 'Rules'));
+        $this->assertSame(['Forum', 'Regeln'], $this->titles('de-DE', 'Regeln'));
+    }
 }

@@ -16,6 +16,7 @@ use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Cache\CacheController;
 use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Language;
 use Joomla\CMS\Menu\AbstractMenu;
 use Joomla\CMS\Menu\MenuItem;
 use Joomla\CMS\User\User;
@@ -71,6 +72,7 @@ class KunenaMenuHelperListTest extends UnitTestCase
         $app = $this->createStub(CMSApplication::class);
         $app->method('getMenu')->willReturn($menu);
         $app->method('getIdentity')->willReturn($identity);
+        $app->method('getLanguage')->willReturn($this->createStub(Language::class));
         Factory::$application = $app;
 
         $cache = $this->createStub(CacheController::class);

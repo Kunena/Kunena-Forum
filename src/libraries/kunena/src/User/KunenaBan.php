@@ -1084,7 +1084,7 @@ class KunenaBan
                 }
 
                 $this->params['blockedByForum'] = 1;
-            } elseif ($blocks && !isset($this->params['blockedByForum'])) {
+            } elseif ($blocks && !$blockedBy && !isset($this->params['blockedByForum'])) {
                 // Not by an administrator when a ban which ended blocked it, and the task has not lifted the block yet: the account stayed
                 // blocked for good after the end of this ban.
                 $this->params['blockedByForum'] = $this->isBlockedByEndedBan() ? 1 : 0;

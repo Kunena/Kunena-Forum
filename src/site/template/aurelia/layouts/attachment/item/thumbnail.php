@@ -26,7 +26,11 @@ echo $this->subLayout('Widget/Lightbox');
 $config = KunenaConfig::getInstance();
 
 $attributesLink = $attachment->isImage() ? KunenaLightbox::attributes('gallery', $attachment->getUrl(false, false, false), $attachment->getFilename(false)) : '';
-$attributesImg  = ' style="max-height: ' . (int) $config->thumbHeight . 'px;"';
+$attributesImg  = (int) $config->thumbHeight > 0 ? ' style="max-height: ' . (int) $config->thumbHeight . 'px;"' : '';
+
+// No size for 0, which is no limit: the picture was 0 pixels high, nobody saw it.
+$attributesSize = ((int) $config->thumbWidth > 0 ? ' width="' . (int) $config->thumbWidth . '"' : '')
+    . ((int) $config->thumbHeight > 0 ? ' height="' . (int) $config->thumbHeight . '"' : '');
 
 $name = $attachment->getUrl();
 
@@ -37,9 +41,7 @@ if ($attachment->isImage()) {
         <a href="<?php echo $name; ?>" class="kattach-imagelink"
            data-bs-toggle="tooltip" title="<?php echo $attachment->getShortName($config->attachStart, $config->attachEnd); ?>"<?php echo $attributesLink; ?>>
             <?php echo $config->displayFilenameAttachment ? $attachment->getShortName($config->attachStart, $config->attachEnd) : ''; ?>
-            <img loading=lazy src="<?php echo $name; ?>"<?php echo $attributesImg; ?>
-                 width="<?php echo $config->thumbWidth; ?>"
-                 height="<?php echo $config->thumbHeight; ?>" alt="<?php echo $attachment->getFilename(); ?>"/>
+            <img loading=lazy src="<?php echo $name; ?>"<?php echo $attributesImg; ?><?php echo $attributesSize; ?> alt="<?php echo $attachment->getFilename(); ?>"/>
         </a>
         <?php
     else :

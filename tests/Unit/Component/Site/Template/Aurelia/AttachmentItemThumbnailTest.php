@@ -86,23 +86,23 @@ class AttachmentItemThumbnailTest extends UnitTestCase
     /**
      * The configuration of the forum, with the protection of the attachments on and the lightbox on or off.
      */
-    private function config(bool $lightbox): void
+    private function config(bool $lightbox, int $size = 32): void
     {
         (new ReflectionProperty(KunenaConfig::class, 'instance'))->setValue(null, $this->bare(KunenaConfig::class, ['config' => [
             'template'                  => self::TEMPLATE,
             'attachmentProtection'      => 1,
             'lightbox'                  => (int) $lightbox,
-            'thumbHeight'               => 32,
-            'thumbWidth'                => 32,
+            'thumbHeight'               => $size,
+            'thumbWidth'                => $size,
             'attachStart'               => 10,
             'attachEnd'                 => 14,
             'displayFilenameAttachment' => 0,
         ]]));
     }
 
-    private function render(string $layoutFile, bool $image, bool $lightbox): string
+    private function render(string $layoutFile, bool $image, bool $lightbox, int $size = 32): string
     {
-        $this->config($lightbox);
+        $this->config($lightbox, $size);
 
         // The download address has download=1, as KunenaAttachment::getUrl() gives it when $inline is false.
         $attachment = new class ($image, self::INLINE, self::DOWNLOAD) {
@@ -203,5 +203,20 @@ class AttachmentItemThumbnailTest extends UnitTestCase
 
         $this->assertStringNotContainsString('data-kunena-lightbox', $output);
         $this->assertStringNotContainsString('data-fancybox', $output);
+    }
+    /**
+     * The form allows 0 for the size of the thumbnails: the picture was 0 pixels high (max-height: 0px), so nobody saw it.
+     */
+    #[DataProvider('layouts')]
+    public function testASizeOfZeroIsNoLimit(string $layoutFile): void
+    {
+        $output = $this->render($layoutFile, true, false, 0);
+
+        $this->assertDoesNotMatchRegularExpression('/max-height|width=|height=/', $output);
+        $this->assertStringContainsString('width="32" height="32"', $this->render($layoutFile, true, false));
+
+        // The picture in the text without the lightbox of Kunena has the same size.
+        $picture = Files::read(str_replace('thumbnail.php', 'image.php', $layoutFile));
+        $this->assertStringNotContainsString('height="<?php echo $config->thumbHeight', $picture);
     }
 }

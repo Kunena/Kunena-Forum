@@ -28,6 +28,10 @@ if (!$attachment->isImage()) {
 
 $config = KunenaConfig::getInstance();
 
+// No size for 0, which is no limit: the picture was 0 pixels high, nobody saw it.
+$attributesSize = ((int) $config->thumbWidth > 0 ? ' width="' . (int) $config->thumbWidth . '"' : '')
+    . ((int) $config->thumbHeight > 0 ? ' height="' . (int) $config->thumbHeight . '"' : '');
+
 // The lightbox of Kunena, when the configuration enables it
 if ($config->lightbox == 1) {
     echo $this->subLayout('Widget/Lightbox');
@@ -53,9 +57,7 @@ if ($config->lightbox == 1) {
     ?>
     <a href="<?php echo $name; ?>" class="kattach-imagelink"
        data-bs-toggle="tooltip" title="<?php echo $attachment->getShortName($config->attachStart, $config->attachEnd); ?>"<?php echo $attributesLink; ?>>
-        <img loading=lazy class="kmsimage" src="<?php echo $name; ?>"
-             width="<?php echo $config->thumbWidth; ?>"
-             height="<?php echo $config->thumbHeight; ?>" alt="<?php echo $attachment->getFilename(); ?>"/>
+        <img loading=lazy class="kmsimage" src="<?php echo $name; ?>"<?php echo $attributesSize; ?> alt="<?php echo $attachment->getFilename(); ?>"/>
     </a>
     <?php
 }

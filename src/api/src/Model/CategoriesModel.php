@@ -43,7 +43,13 @@ class CategoriesModel extends ApiListModel
         }
 
         // Only the categories which are published.
-        $categories = array_values(array_filter($categories, static fn ($category): bool => (int) $category->published === 1));
+        $categories = array_filter($categories, static fn ($category): bool => (int) $category->published === 1);
+
+        // In the order of the forum, each category below its parent: the list of the query has the order of all levels together, so the
+        // categories of a section were between those of another one. The tree gives the order only: a category below one which the
+        // user may not read stays in the list.
+        $order = array_flip(array_keys(KunenaCategoryHelper::getChildren(0, 100, ['action' => 'none', 'unpublished' => 1])));
+        usort($categories, static fn ($a, $b): int => ($order[(int) $a->id] ?? PHP_INT_MAX) <=> ($order[(int) $b->id] ?? PHP_INT_MAX));
 
         return [array_map(KunenaApi::category(...), \array_slice($categories, $start, $limit)), \count($categories)];
     }

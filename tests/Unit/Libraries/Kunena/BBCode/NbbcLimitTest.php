@@ -144,6 +144,7 @@ class NbbcLimitTest extends UnitTestCase
         $this->assertSame('Hello...', $parser->Parse('Hello [pic]https://example.org/abc/def/ghi/jkl/a.png[/pic] and more'));
         $this->assertStringContainsString('<img src="a.png">', $parser->Parse('Hello [pic]a.png[/pic] and more words than the limit allows'));
     }
+
     /**
      * The limit is a number of characters, as the check of a signature when it is saved counts: a text in Cyrillic, two bytes a character, was
      * cut at half of it.
@@ -158,5 +159,24 @@ class NbbcLimitTest extends UnitTestCase
         $length = static fn (string $text): int => mb_strlen(self::plain(str_repeat($text, 40), 60));
 
         $this->assertEqualsWithDelta($length($latin), $length($word), 5);
+    }
+    /**
+     * An address which is typed without a tag and does not fit: the first half of it was a link to a page which is not there.
+     */
+    public function testAnAddressWhichIsCutIsNoLink(): void
+    {
+        $parser = new BBCode();
+        $parser->SetDetectURLs(true);
+        $parser->SetEnableSmileys(false);
+        $parser->SetLimit(40);
+
+        $cut = $parser->Parse("Read this:\nhttps://example.org/docs/manuals/installation-guide.html and ask your question here, please.");
+        $this->assertStringContainsString('https://example.org/docs', $cut);
+        $this->assertStringNotContainsString('<a ', $cut);
+        $this->assertStringContainsString('<a ', $parser->Parse("Read this:\nhttps://example.org/docs and ask your question here, please, all of you."));
+
+        // Typed without http, and cut inside its domain: "example.community" was a link to example.com.
+        $parser->SetLimit(11);
+        $this->assertStringNotContainsString('<a ', $parser->Parse('example.community and ask your question here.'));
     }
 }

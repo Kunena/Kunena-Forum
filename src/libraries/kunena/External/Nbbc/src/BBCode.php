@@ -2788,12 +2788,19 @@ REGEX;
                         $text = $this->limitText($this->lexer->text, $this->output_limit - $this->text_length);
                         if (strlen($text) > 0) {
                             $this->text_length += mb_strlen($text, 'UTF-8');
+                            // Change made by Kunena: an address which is cut is text, a link of its first half leads to a page which is not there.
+                            $detect = $this->detect_urls;
+                            if (preg_match('/^\S/', substr($this->lexer->text, strlen($text))) && preg_match('~(?:://|www\.|\.[a-z]{2,}|@)\S*$~i', $text)) {
+                                $this->detect_urls = false;
+                            }
                             $this->stack[] = Array(
                                 self::BBCODE_STACK_TOKEN => self::BBCODE_TEXT,
                                 self::BBCODE_STACK_TEXT => $this->fixupOutput($text),
                                 self::BBCODE_STACK_TAG => false,
                                 self::BBCODE_STACK_CLASS => $this->current_class,
                             );
+                            $this->detect_urls = $detect;
+                            // End of change made by Kunena
                         }
                         $this->doLimit();
                         break 2;

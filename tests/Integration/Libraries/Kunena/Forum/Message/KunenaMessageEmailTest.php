@@ -1072,4 +1072,29 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
 
         $this->assertSame([['subscribed' => 1]], $this->fetchAll('SELECT subscribed FROM #__kunena_user_topics WHERE user_id = 44'));
     }
+    /**
+     * A longer title in another alphabet (and any long title with the mail function of PHP) stopped the mails to all subscribers: the header
+     * was encoded over several lines, which the mailer refuses. The mail has the title, encoded once.
+     */
+    public function testALongTitleInAnotherAlphabetIsSent(): void
+    {
+        $this->option('emailForumHeaders', 1);
+        $this->seed('A reply');
+
+        foreach ([str_repeat('Καλημέρα κόσμε ', 5) . 'τέλος', str_repeat('论坛的问题', 8), str_repeat('A long title of a topic ', 6) . 'end'] as $subject) {
+            $this->getDBDriver()->setQuery('UPDATE #__kunena_topics SET subject = ' . $this->getDBDriver()->quote($subject) . ' WHERE id = ' . self::TOPIC)->execute();
+            KunenaTopicHelper::get(self::TOPIC, true);
+
+            foreach (['smtp', 'mail'] as $mailer) {
+                $mail          = new Mail();
+                $mail->CharSet = 'utf-8';
+                $mail->Mailer  = $mailer;
+                (new ReflectionMethod(KunenaMessage::class, 'addForumHeaders'))->invoke(KunenaMessageHelper::get(self::REPLY, true), $mail);
+
+                $this->assertSame($subject, array_column($mail->getCustomHeaders(), 1, 0)['X-Forum-Topic'] ?? null);
+                $this->assertSame(1, preg_match('/^X-Forum-Topic: (.*(?:\R[ \t].*)*)/m', $mail->createHeader(), $header));
+                $this->assertSame($subject, iconv_mime_decode(trim($header[1]), 0, 'UTF-8'));
+            }
+        }
+    }
 }

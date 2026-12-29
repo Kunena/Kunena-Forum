@@ -82,13 +82,10 @@ trait MessageNotificationTrait
         $topic    = $this->getTopic();
         $category = $this->getCategory();
 
-        // A header is one line, and a value with other characters than ASCII is encoded. It is text: the name of the author is not
-        // escaped for HTML ("Tom &amp; Jerry"), and a "<" is a part of it (strip_tags() cut the subject "I <3 this forum").
-        $clean = static function ($value) use ($mail): string {
-            $value = trim(preg_replace('/\s+/', ' ', (string) $value));
-
-            return $mail->encodeHeader(MailHelper::cleanLine($value));
-        };
+        // A header is one line. It is text: the name of the author is not escaped for HTML ("Tom &amp; Jerry"), and a "<" is a part of it
+        // (strip_tags() cut the subject "I <3 this forum"). The mailer encodes the value itself when it makes the mail: encoded here, a
+        // longer title with other characters than ASCII had line breaks, which addCustomHeader() refuses, and nobody got the mail.
+        $clean = static fn ($value): string => MailHelper::cleanLine(trim((string) preg_replace('/\s+/', ' ', (string) $value)));
 
         $headers = [
             'X-Forum'             => 'kunena',

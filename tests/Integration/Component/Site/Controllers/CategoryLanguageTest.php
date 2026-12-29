@@ -143,4 +143,20 @@ class CategoryLanguageTest extends ControllerTestCase
 
         $this->assertSame(['en-GB' => [0, []], 'nl-NL' => [1, [true]]], $seen);
     }
+    /**
+     * The category without an alias: its alias is made from its own name, whatever page saved it.
+     */
+    public function testTheAliasIsNotMadeFromTheTranslation(): void
+    {
+        $this->getDBDriver()->setQuery("UPDATE #__kunena_categories SET alias = '' WHERE id = 2")->execute();
+        $this->getDBDriver()->setQuery('DELETE FROM #__kunena_aliases WHERE item = 2')->execute();
+        $this->insertRow('#__kunena_categories_translations', ['category_id' => 2, 'language' => 'nl-NL', 'name' => 'Rubriek', 'description' => '', 'headerdesc' => '']);
+        $this->topic(1, self::CATEGORY, '*');
+        $this->on('nl-NL', 10, static function (): void {
+            KunenaCategoryHelper::get(2)->update(KunenaTopicHelper::get(1), 1, 1);
+        });
+        $row = $this->fetchAll('SELECT name, alias FROM #__kunena_categories WHERE id = 2')[0];
+        $this->assertSame('Category', $row['name']);
+        $this->assertStringNotContainsStringIgnoringCase('rubriek', (string) $row['alias']);
+    }
 }

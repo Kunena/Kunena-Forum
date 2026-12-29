@@ -1203,7 +1203,8 @@ class KunenaCategory extends KunenaDatabaseObject
         $this->autoAlias = empty($this->alias);
 
         if (empty($this->alias)) {
-            $this->alias = $this->name;
+            // Not the translation of the page which saves it first (a new post does).
+            $this->alias = $this->getOriginalName();
         }
 
         if ($this->alias != $this->_alias) {

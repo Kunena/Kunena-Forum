@@ -117,6 +117,9 @@ $this->doc->addScriptOptions(
 // A new topic has no users to mention yet: the editor searches the users while the name is typed.
 $this->doc->addScriptOptions('com_kunena.mentions_search', !$this->topic->exists());
 $this->doc->addScriptOptions('com_kunena.kunena_upload_files_maxfiles', $this->config->attachmentLimit);
+// The uploads of a guest are remembered in his session: of several requests at once only the last one was, and the other files were missing from the
+// message without a word.
+$this->doc->addScriptOptions('com_kunena.uploadOneByOne', !$this->me->exists());
 $this->doc->addScriptOptions('com_kunena.kunena_upload_files_action', $this->action);
 $this->doc->addScriptOptions('com_kunena.icons.upload', KunenaIcons::upload());
 $this->doc->addScriptOptions('com_kunena.icons.trash', KunenaIcons::delete());

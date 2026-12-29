@@ -157,6 +157,8 @@
 
 		const field = input.name || 'file';
 		const sizes = new Map();
+		// The end of the last upload, for oneByOne (one request at a time).
+		let last = Promise.resolve();
 		const call = (name, ...args) => (typeof options[name] === 'function' ? options[name](...args) : undefined);
 
 		// The progress of all the files which are sent now.
@@ -199,7 +201,18 @@
 			data.append(field, file, file.name);
 			sizes.set(file, { loaded: 0, total: file.size });
 
+			const turn = last;
+			let free;
+
+			last = new Promise((resolve) => {
+				free = resolve;
+			});
+
 			try {
+				if (options.oneByOne) {
+					await turn;
+				}
+
 				const url = typeof options.url === 'function' ? options.url() : options.url;
 				const answer = await send(url, data, (loaded, total) => {
 					sizes.set(file, { loaded, total });
@@ -212,6 +225,7 @@
 			} catch (error) {
 				call('fail', error.message, item, file);
 			} finally {
+				free();
 				sizes.delete(file);
 			}
 		};

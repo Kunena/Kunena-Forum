@@ -2,6 +2,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { openPage, settle } from '../support/page.mjs';
 
 /** A page with the uploader, whose requests (page.sent) the test answers. The images have the size of `image`. */
@@ -352,4 +353,26 @@ test('a new avatar takes the place of the picture of the gallery which was chose
 	await page.sent[0].answer({ success: true });
 	assert.equal(page.all('#files button').length, 1);
 	assert.equal(page.byId('g').checked, false, 'Save sends the picture of the gallery, which deletes the upload');
+});
+
+for (const oneByOne of [false, true]) {
+	test(`the files are sent ${oneByOne ? 'one after the other (a guest), also after a failed one' : 'at once'}`, async () => {
+		const page = attached({ oneByOne });
+
+		page.uploader.add([page.file('a.txt'), page.file('b.txt'), page.file('c.txt')]);
+		await settle();
+		assert.equal(called(page, 'add').length, 3, 'all are in the list');
+		assert.equal(page.sent.length, oneByOne ? 1 : 3);
+		await page.sent[0].answer('<html>', 500);
+		assert.equal(page.sent.length, oneByOne ? 2 : 3);
+		await page.sent[1].answer({ success: true });
+		assert.deepEqual(page.sent.map((request) => request.fields.filename), ['a.txt', 'b.txt', 'c.txt']);
+	});
+}
+
+test('the form of a guest sends one file at a time', () => {
+	const read = (file) => readFileSync(new URL('../../../src/' + file, import.meta.url), 'utf8');
+
+	assert.match(read('site/template/aurelia/layouts/topic/edit/default.php'), /addScriptOptions\('com_kunena\.uploadOneByOne', !\$this->me->exists\(\)\)/);
+	assert.match(read('media/kunena/core/js/upload.main.js'), /oneByOne: Boolean\(Joomla\.getOptions\('com_kunena\.uploadOneByOne'\)\)/);
 });

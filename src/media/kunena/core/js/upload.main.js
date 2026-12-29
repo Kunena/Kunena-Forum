@@ -769,6 +769,7 @@
 				size: file.size,
 				mime: file.type
 			}),
+			oneByOne: Boolean(Joomla.getOptions('com_kunena.uploadOneByOne')),
 			// An image larger than the images of the forum is made smaller before it is sent.
 			resize: {
 				maxWidth: Joomla.getOptions('com_kunena.imageWidth'),

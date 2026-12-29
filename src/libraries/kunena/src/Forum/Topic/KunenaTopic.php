@@ -1834,8 +1834,10 @@ class KunenaTopic extends KunenaDatabaseObject
             return false;
         }
 
+        // Read up to the last post which the page shows, not up to now: a reply which waited for approval, or which was being sent, has an
+        // earlier time, so it never became new for who had opened the topic in between.
         $read             = KunenaTopicUserReadHelper::get($this, $user);
-        $read->time       = Factory::getDate()->toUnix();
+        $read->time       = max((int) $read->time, (int) $this->last_post_time);
         $read->message_id = $this->last_post_id;
         $read->save();
 

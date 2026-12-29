@@ -1140,7 +1140,7 @@ class KunenaMessage extends KunenaDatabaseObject
 
         $read = KunenaTopicUserReadHelper::get($this->getTopic(), $user);
 
-        if ($this->id == $read->message_id || $this->time < $read->time) {
+        if ($this->id == $read->message_id || $this->time <= $read->time) {
             return false;
         }
 
@@ -1573,8 +1573,9 @@ class KunenaMessage extends KunenaDatabaseObject
             }
         }
 
-        $postDelta = $this->delta();
-        $topic     = $this->getTopic();
+        $postDelta    = $this->delta();
+        $topic        = $this->getTopic();
+        $lastPostTime = (int) $topic->last_post_time;
 
         // New topic
         if ($newTopic) {
@@ -1619,6 +1620,17 @@ class KunenaMessage extends KunenaDatabaseObject
             // topic) got the whole topic marked read, also the other replies which he never saw.
             if (!$this->_authorAbsent && (int) $this->userid > 0 && (int) $this->userid === (int) KunenaUserHelper::getMyself()->userid) {
                 $topic->markRead();
+            } elseif (!$newTopic && (int) $this->userid > 0 && (int) $this->time > $lastPostTime) {
+                // Somebody else approved it: its author who had read the posts before it does not get his own post as a new one.
+                $query = $this->_db->createQuery()
+                    ->update($this->_db->quoteName('#__kunena_user_read'))
+                    ->set($this->_db->quoteName('time') . ' = ' . (int) $this->time)
+                    ->set($this->_db->quoteName('message_id') . ' = ' . (int) $this->id)
+                    ->where($this->_db->quoteName('user_id') . ' = ' . (int) $this->userid)
+                    ->where($this->_db->quoteName('topic_id') . ' = ' . (int) $topic->id)
+                    ->where($this->_db->quoteName('time') . ' >= ' . $lastPostTime)
+                    ->where($this->_db->quoteName('time') . ' < ' . (int) $this->time);
+                $this->_db->setQuery($query)->execute();
             }
 
             // A message which comes back from the trash was posted already: the integrations gave its points, its entry of the

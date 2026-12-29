@@ -122,4 +122,25 @@ class CategoryLanguageTest extends ControllerTestCase
 
         $this->assertSame(1, array_sum($seen), json_encode($seen));
     }
+    /**
+     * The "moved" link left by a move into a category of one language.
+     */
+    public function testTheLinkOfAMovedTopicIsShownWhereItOpens(): void
+    {
+        $this->language(self::OTHER_CATEGORY, 'nl-NL');
+        $this->topic(1, self::CATEGORY, '*');
+        $this->on('nl-NL', 10, static function (): void {
+            KunenaTopicHelper::get(1)->move(KunenaCategoryHelper::get(3), false, true);
+        });
+        $seen = [];
+
+        foreach (['en-GB', 'nl-NL'] as $tag) {
+            $this->on($tag, 11, static function () use (&$seen, $tag): void {
+                [$total, $topics] = KunenaTopicHelper::getLatestTopics(2, 0, 20, ['moved' => 1]);
+                $seen[$tag]       = [$total, array_values(array_map(static fn ($t): bool => $t->getTopic()->isAuthorised('read'), $topics))];
+            });
+        }
+
+        $this->assertSame(['en-GB' => [0, []], 'nl-NL' => [1, [true]]], $seen);
+    }
 }

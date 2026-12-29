@@ -2345,6 +2345,13 @@ class KunenaTopic extends KunenaDatabaseObject
             // The topic (the target) stays sticky, its shadow not: it kept the ordering and stayed pinned at the top of the old category.
             $this->ordering = 0;
 
+            // The link is on the pages where the topic opens: the topic got the language of its new category, and the others were refused behind the link.
+            $language = (string) $target->getCategory()->language;
+
+            if ($language !== '' && $language !== KunenaMultilanguage::ALL) {
+                $this->language = $language;
+            }
+
             if (!$shadow) {
                 // Mark shadow topic as deleted
                 $this->hold = 2;

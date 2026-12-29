@@ -16,6 +16,8 @@ use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Site\Controllers\TopicController;
 use Kunena\Tests\Integration\Component\ControllerTestCase;
+use Kunena\Tests\Integration\Component\FailingQueryDriver;
+use PHPUnit\Framework\Attributes\TestWith;
 
 /**
  * The vote for the option which the user has chosen already: it took one of his votes, and the waiting time started again.
@@ -59,6 +61,23 @@ class TopicControllerSameVoteTest extends ControllerTestCase
             $this->assertSame('success', $this->messages[0][1] ?? null, json_encode($this->messages));
             $this->assertSame([self::VOTER => $votes], $this->column('#__kunena_polls_users', 'votes', '1', 'userid'));
             $this->assertSame($options, $this->column('#__kunena_polls_options', 'votes'));
+        }
+    }
+    /**
+     * The number of the option could not be stored: the vote is not there either, and the next one counts. The voter was told that he voted,
+     * and his vote was never counted.
+     */
+    #[TestWith([1])]
+    #[TestWith([2])]
+    public function testAVoteWhichWasNotCountedCanBeGivenAgain(int $option): void
+    {
+        $driver          = FailingQueryDriver::install($this->getDBDriver());
+        $driver->pattern = '/UPDATE `#__kunena_polls_options`/';
+
+        foreach ([0, 1] as $votes) {
+            $this->runTask('vote', self::VOTER, ['id' => 1, 'kpollradio' => $option], 'post', 'site');
+            $this->assertSame($votes ? [self::VOTER => 1] : [], $this->column('#__kunena_polls_users', 'votes', '1', 'userid'));
+            $this->assertSame($votes, $this->column('#__kunena_polls_options', 'votes')[$option]);
         }
     }
 }

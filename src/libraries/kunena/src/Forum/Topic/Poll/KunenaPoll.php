@@ -27,6 +27,7 @@ use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Tables\KunenaTable;
 use Kunena\Forum\Libraries\Tables\TableKunenaPolls;
+use Throwable;
 
 /**
  * Class \Kunena\Forum\Libraries\Forum\Topic\TopicPoll
@@ -342,11 +343,8 @@ class KunenaPoll
             ->andWhere($this->_db->quoteName('userid') . ' = ' . $this->_db->quote($user->userid));
         $this->_db->setQuery($query);
 
-        try {
-            $this->mylastvoteId = $this->_db->loadResult();
-        } catch (ExecutionFailureException $e) {
-            KunenaError::displayDatabaseError($e);
-        }
+        // An error of the database is no "not voted yet": the change of a vote was then counted for the old option too.
+        $this->mylastvoteId = $this->_db->loadResult();
 
         return $this->mylastvoteId;
     }
@@ -739,6 +737,32 @@ class KunenaPoll
      * @since   Kunena 7.0.6
      */
     public function saveVote(int $option, KunenaTopic $topic, $change = false, $user = null): bool
+    {
+        // The row of the voter and the number of the option together: a vote which was stopped in between was never counted, and the same
+        // vote again is no change.
+        $this->_db->transactionStart(true);
+
+        try {
+            $saved = $this->storeVote($option, $topic, $change, $user);
+            $this->_db->transactionCommit(true);
+        } catch (Throwable $e) {
+            $this->_db->transactionRollback(true);
+            // Read again: the numbers of the options in this object count the vote.
+            $this->options = false;
+
+            throw $e;
+        }
+
+        return $saved;
+    }
+
+    /**
+     * Store the vote, see saveVote().
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    private function storeVote(int $option, KunenaTopic $topic, mixed $change, mixed $user): bool
     {
         if (!$this->exists()) {
             throw new Exception(Text::_('COM_KUNENA_LIB_POLL_VOTE_ERROR_DOES_NOT_EXIST'));

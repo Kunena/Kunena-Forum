@@ -69,7 +69,7 @@ class KunenaPollVoteLimitTest extends UnitTestCase
     {
         $this->requireJoomla();
 
-        $method = new ReflectionMethod(KunenaPoll::class, 'saveVote');
+        $method = new ReflectionMethod(KunenaPoll::class, 'storeVote');
         $lines  = file($method->getFileName());
         $code   = implode('', \array_slice($lines, $method->getStartLine() - 1, $method->getEndLine() - $method->getStartLine() + 1));
 

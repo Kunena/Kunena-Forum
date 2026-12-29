@@ -47,6 +47,7 @@ use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
 use PHPUnit\Framework\MockObject\Stub;
 use ReflectionClass;
+use ReflectionMethod;
 use ReflectionProperty;
 
 /**
@@ -141,8 +142,8 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
         Factory::$language    = $language;
 
         $this->insertRows('#__kunena_categories', [
-            ['id' => 1, 'parentid' => 0, 'name' => 'Section', 'alias' => '1-section', 'published' => 1],
-            ['id' => 2, 'parentid' => 1, 'name' => 'Category', 'alias' => '2-category', 'published' => 1],
+            ['id' => 1, 'parentid' => 0, 'name' => 'Section', 'alias' => '1-section', 'published' => 1, 'access' => 1],
+            ['id' => 2, 'parentid' => 1, 'name' => 'Category', 'alias' => '2-category', 'published' => 1, 'access' => 1],
         ]);
         $this->insertRow('#__kunena_topics', ['id' => 1, 'category_id' => 2, 'subject' => 'Topic', 'hold' => 0, 'posts' => 3,
             'first_post_id' => 1, 'last_post_id' => 9]);
@@ -745,5 +746,23 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
         }
 
         $this->assertSame([1 => 'Printer jams'], $titles);
+    }
+    /**
+     * The access level 0 (an old or an imported row) is one which nobody has: the forum refused the category, and the search had it as public.
+     */
+    public function testACategoryWithoutAnAccessLevelIsNotPublic(): void
+    {
+        $db     = $this->getDBDriver();
+        $plugin = (new ReflectionClass(Kunena::class))->newInstanceWithoutConstructor();
+        $plugin->setDatabase($db);
+        (new ReflectionProperty(Kunena::class, 'viewLevels'))->setValue($plugin, [1 => [1], 2 => [2]]);
+        $level = new ReflectionMethod(Kunena::class, 'getAccessLevel');
+        KunenaCategoryHelper::initialize();
+        $this->assertSame(1, $level->invoke($plugin, 2));
+
+        $db->setQuery("UPDATE #__kunena_categories SET accesstype = 'joomla.level', access = 0 WHERE id = 2")->execute();
+        $this->replace(KunenaCategoryHelper::class, '_instances', []);
+        KunenaCategoryHelper::initialize();
+        $this->assertNotContains($level->invoke($plugin, 2), [1, 2]);
     }
 }

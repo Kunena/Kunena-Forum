@@ -1129,11 +1129,11 @@ final class Kunena extends Adapter implements SubscriberInterface
             }
         }
 
-        // A category of a view level has the level of the category (0 is a level which nobody has: Public, as before); a category of
+        // A category of a view level has the level of the category (0 is a level which nobody has: the forum shows it to nobody, and the search showed it to all); a category of
         // a user group a level which only its readers have (KunenaFinderAccess::groupLevel()), else nobody.
         return KunenaFinderAccess::viewLevel(
             (string) $category->accesstype,
-            (int) $category->access ?: 1,
+            (int) $category->access,
             (int) $category->pubAccess,
             $this->viewLevels,
             ($this->userGroups ?? []) + [

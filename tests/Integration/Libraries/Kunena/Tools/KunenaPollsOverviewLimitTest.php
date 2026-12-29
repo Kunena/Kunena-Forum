@@ -71,4 +71,14 @@ class KunenaPollsOverviewLimitTest extends IntegrationTestCase implements DBTest
         $this->assertCount(KunenaPollsOverview::LIST_LIMIT, $open);
         $this->assertSame(KunenaPollsOverview::LIST_LIMIT + 2, (int) $open[0]['id']);
     }
+    public function testAMemberWithoutAVoteIsNoVoter(): void
+    {
+        $this->insertRow('#__kunena_polls', ['id' => 1, 'title' => 'Colour', 'threadid' => 1, 'polltimetolive' => '1000-01-01 00:00:00']);
+        $this->insertRows('#__kunena_polls_users', [
+            ['pollid' => 1, 'userid' => 10, 'votes' => 1, 'lasttime' => '2026-01-01 00:00:00', 'lastvote' => 1],
+            ['pollid' => 1, 'userid' => 20, 'votes' => 1, 'lasttime' => '2026-01-01 00:00:00', 'lastvote' => 0],
+        ]);
+
+        $this->assertSame(1, (int) KunenaPollsOverview::listOnSite('open', time())[0]['voters']);
+    }
 }

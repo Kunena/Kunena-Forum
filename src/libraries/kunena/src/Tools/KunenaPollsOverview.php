@@ -100,6 +100,8 @@ class KunenaPollsOverview
             ->select($db->quoteName('pollid'))
             ->select('COUNT(*) AS ' . $db->quoteName('voters'))
             ->from($db->quoteName('#__kunena_polls_users'))
+            // Not who took his vote back, or whose option was removed: his row stays, without a vote.
+            ->where($db->quoteName('lastvote') . ' > 0')
             ->group($db->quoteName('pollid'));
         $query = $db->createQuery()
             ->select($db->quoteName(['p.id', 'p.title', 'p.threadid', 'p.polltimetolive', 't.subject', 't.category_id', 't.hold', 'c.name']))

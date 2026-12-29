@@ -12,6 +12,8 @@
 
 namespace Kunena\Tests\Integration\Plugin\Privacy\Kunena;
 
+use Joomla\CMS\Cache\CacheController;
+use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Event\Privacy\RemoveDataEvent;
 use Joomla\CMS\Factory;
 use Joomla\CMS\User\User;
@@ -99,5 +101,37 @@ class NicknameAfterRemovalTest extends IntegrationTestCase implements DBTestInte
         [$member->userid, $member->name, $member->username] = [50, 'User ID 50', 'f00d'];
         $this->assertSame('User ID 50', KunenaUserName::get($member));
         $this->assertSame([], $this->fetchAll("SELECT value FROM #__fields_values WHERE item_id = '50'"));
+    }
+    /**
+     * The cache of Joomla keeps the social accounts (KunenaUserSocials): the data of Kunena in it goes with the removal.
+     */
+    public function testTheCacheOfTheForumIsCleared(): void
+    {
+        $cache = new class () extends CacheController {
+            public array $cleaned = [];
+
+            public function __construct()
+            {
+            }
+
+            public function __call($name, $arguments)
+            {
+                if ($name === 'clean') {
+                    $this->cleaned[] = $arguments[0] ?? '';
+                }
+
+                return true;
+            }
+        };
+        $factory = $this->createStub(CacheControllerFactoryInterface::class);
+        $factory->method('createCacheController')->willReturn($cache);
+        Factory::$container->share(CacheControllerFactoryInterface::class, static fn (): CacheControllerFactoryInterface => $factory);
+        $user     = new User();
+        $user->id = 50;
+        $event    = $this->createStub(RemoveDataEvent::class);
+        $event->method('getUser')->willReturn($user);
+        (new ReflectionClass(Kunena::class))->newInstanceWithoutConstructor()->onPrivacyRemoveData($event);
+
+        $this->assertContains('com_kunena', $cache->cleaned);
     }
 }

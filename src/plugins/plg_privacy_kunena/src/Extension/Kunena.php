@@ -30,6 +30,7 @@ use Joomla\Database\DatabaseAwareInterface;
 use Joomla\Database\DatabaseAwareTrait;
 use Joomla\Database\ParameterType;
 use Joomla\Event\SubscriberInterface;
+use Kunena\Forum\Libraries\Cache\KunenaCacheHelper;
 use Kunena\Forum\Libraries\Cache\KunenaLayoutCache;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageReporters;
 use Kunena\Forum\Libraries\Forum\Message\Thankyou\KunenaMessageThankyouHelper;
@@ -39,6 +40,7 @@ use Kunena\Forum\Libraries\Log\KunenaLog;
 use Kunena\Forum\Libraries\User\KunenaUserName;
 use Kunena\Forum\Plugin\Kunena\Inbox\Helper\InboxHelper;
 use Kunena\Forum\Plugin\Privacy\Kunena\Helper\KunenaHelper;
+use Throwable;
 
 /**
  * Plug-in to prevent Registering with Disposable Email Addresses
@@ -313,6 +315,13 @@ class Kunena extends PrivacyPlugin implements SubscriberInterface, DatabaseAware
 
         // The copies of the widgets showed his name until their time ended (as the plugin System - Kunena, when a user is deleted).
         KunenaLayoutCache::clear();
+
+        // And his social accounts, which the cache of Joomla keeps (KunenaUserSocials).
+        try {
+            KunenaCacheHelper::clearKunena();
+        } catch (Throwable) {
+            // No cache.
+        }
     }
 
     /**

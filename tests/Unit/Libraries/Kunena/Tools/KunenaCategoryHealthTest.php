@@ -22,6 +22,9 @@ class KunenaCategoryHealthTest extends UnitTestCase
 {
     private const int NOW = 1_800_000_000;
 
+    /**
+     * @return  array<string, int|string>
+     */
     private static function row(int $id, int $parent, string $name, int $published, int $topics, int $last): array
     {
         return ['id' => $id, 'parentid' => $parent, 'name' => $name, 'published' => $published, 'numTopics' => $topics, 'last_post_time' => $last];

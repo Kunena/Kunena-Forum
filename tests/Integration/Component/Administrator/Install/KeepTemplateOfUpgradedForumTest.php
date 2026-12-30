@@ -84,6 +84,8 @@ class KeepTemplateOfUpgradedForumTest extends IntegrationTestCase implements DBT
      * The settings of Kunena after the step, for a forum with these settings and these versions in its history.
      *
      * @param   string[]  $versions
+     *
+     * @return  array<string, mixed>
      */
     private function afterStep(string $params, array $versions): array
     {

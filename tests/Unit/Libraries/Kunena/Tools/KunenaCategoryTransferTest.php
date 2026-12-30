@@ -21,6 +21,9 @@ use Kunena\Tests\Unit\UnitTestCase;
  */
 class KunenaCategoryTransferTest extends UnitTestCase
 {
+    /**
+     * @return  array<int, array<string, int|string>>
+     */
     private static function rows(): array
     {
         return [

@@ -81,6 +81,8 @@ class KeepReportMailOfUpgradedForumTest extends IntegrationTestCase implements D
 
     /**
      * The settings of Kunena after the step.
+     *
+     * @return  array<string, mixed>
      */
     private function runStep(): array
     {

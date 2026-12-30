@@ -22,6 +22,9 @@ class KunenaBanReviewTest extends UnitTestCase
 {
     private const int NOW = 1_800_000_000;
 
+    /**
+     * @return  array<string, int|string>
+     */
     private static function ban(int $id, int $user, string $expiration, string $reason = 'spam'): array
     {
         return ['id' => $id, 'userid' => $user, 'ip' => '', 'expiration' => $expiration, 'reason_private' => $reason, 'reason_public' => ''];

@@ -202,6 +202,8 @@ class KunenaMessageApproveCountTest extends IntegrationTestCase implements DBTes
     /**
      * The category, the topic (its first and last posts are its messages in its state) and its messages by the author ([id, parent,
      * hold, time] each), and the author with the posts which are published.
+     *
+     * @param   int[][]  $messages
      */
     private function seed(int $topicHold, int $topicPosts, int $numTopics, int $numPosts, array $messages): void
     {

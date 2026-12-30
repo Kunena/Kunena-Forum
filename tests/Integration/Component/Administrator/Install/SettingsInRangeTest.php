@@ -82,6 +82,8 @@ class SettingsInRangeTest extends IntegrationTestCase implements DBTestInterface
 
     /**
      * The settings of Kunena after the step, for a forum with these settings.
+     *
+     * @return  array<string, mixed>
      */
     private function afterStep(string $params): array
     {

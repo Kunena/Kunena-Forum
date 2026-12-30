@@ -50,6 +50,8 @@ class KunenaBBCodeSiteLinkTest extends UnitTestCase
 
     /**
      * The cases with the same result at the root of the domain and in a subfolder.
+     *
+     * @return  array<string, array{string, string, bool}>
      */
     private static function sameForEveryBase(): array
     {

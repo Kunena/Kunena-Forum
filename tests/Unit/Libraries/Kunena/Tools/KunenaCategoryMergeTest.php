@@ -21,6 +21,9 @@ use Kunena\Tests\Unit\UnitTestCase;
  */
 class KunenaCategoryMergeTest extends UnitTestCase
 {
+    /**
+     * @return  array<int, array<string, int>>
+     */
     private static function tree(): array
     {
         return [

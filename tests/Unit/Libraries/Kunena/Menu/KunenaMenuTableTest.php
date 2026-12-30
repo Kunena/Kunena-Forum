@@ -69,7 +69,7 @@ class KunenaMenuTableTest extends UnitTestCase
             ->onlyMethods(['bind', 'check', 'store'])
             ->getStub();
         $table->method('bind')->willReturn(true);
-        $table->method('check')->willReturnOnConsecutiveCalls(true, true);
+        $table->method('check')->willReturn(true);
         $table->method('store')->willReturnCallback(static function () use ($table): bool {
             static $calls = 0;
 

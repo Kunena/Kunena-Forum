@@ -885,7 +885,7 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
         $access->method('getAllowedCategories')->willReturn([self::CATEGORY => self::CATEGORY]);
         $access->method('getAllowedHold')->willReturn([0]);
         $access->method('hasAccessType')->willReturn(true);
-        $access->method('getSubscribers')->willReturnCallback(static function () use (&$lists) {
+        $access->method('getSubscribers')->willReturnCallback(static function () use (&$lists): array {
             return \count($lists) > 1 ? array_shift($lists) : $lists[0];
         });
         $access->method('loadSubscribers')->willReturn([]);
@@ -977,7 +977,7 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
         $this->getDBDriver()->setQuery('UPDATE #__users SET params = ' . $this->getDBDriver()->quote(json_encode([KunenaDigest::PARAM => KunenaDigest::WEEKLY])) . ' WHERE id = ' . self::MENTIONED)->execute();
         $available = $this->replace(KunenaDigest::class, 'available', true);
         $inbox     = $this->createStub(KunenaPrivate::class);
-        $inbox->method('notify')->willReturnCallback(static fn ($message, $type, array $userids): array => array_values(array_intersect($userids, [self::MENTIONED])));
+        $inbox->method('notify')->willReturnCallback(static fn (KunenaMessage $message, string $type, array $userids): array => array_values(array_intersect($userids, [self::MENTIONED])));
         $private = $this->replace(KunenaPrivate::class, 'instance', $inbox);
 
         try {

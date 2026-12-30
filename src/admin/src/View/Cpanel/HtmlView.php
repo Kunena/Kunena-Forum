@@ -156,7 +156,6 @@ class HtmlView extends BaseHtmlView
      */
     public function getLanguagePack()
     {
-        $lang  = false;
         $db    = Factory::getContainer()->get('DatabaseDriver');
         $query = $db->createQuery()
             ->select('*')
@@ -164,12 +163,7 @@ class HtmlView extends BaseHtmlView
             ->where($db->quoteName('type') . ' = ' . $db->quote('package'))
             ->andwhere($db->quoteName('name') . ' = ' . $db->quote('Kunena Language Pack'));
         $db->setQuery($query);
-        $list = (array) $db->loadObjectList();
 
-        if ($list !== []) {
-            $lang = true;
-        }
-
-        return $lang;
+        return (array) $db->loadObjectList() !== [];
     }
 }

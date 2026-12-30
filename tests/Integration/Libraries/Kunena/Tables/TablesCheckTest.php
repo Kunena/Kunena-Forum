@@ -131,6 +131,7 @@ class TablesCheckTest extends LibraryTestCase
     {
         foreach ([str_repeat('a', 300) => 255, str_repeat('ж', 200) => 254] as $title => $bytes) {
             $table = $this->check(TableKunenaAnnouncements::class, ['created_by' => 20, 'title' => $title, 'sdescription' => 'Short', 'description' => '', 'published' => 1, 'publish_up' => '1000-01-01 00:00:00', 'publish_down' => '1000-01-01 00:00:00', 'ordering' => 0, 'showdate' => 1]);
+            $this->assertInstanceOf(KunenaTable::class, $table);
 
             $this->assertTrue($table->store());
 

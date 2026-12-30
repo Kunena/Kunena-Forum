@@ -81,11 +81,11 @@ class KunenaBBCodeEbayCacheTest extends UnitTestCase
                 return true;
             }
 
-            public function setCaching($enabled)
+            public function setCaching($enabled): void
             {
             }
 
-            public function setLifeTime($lt)
+            public function setLifeTime($lt): void
             {
             }
         };

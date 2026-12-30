@@ -138,7 +138,7 @@ class PackageScriptTemporaryFolderTest extends UnitTestCase
                 return $name === 'tmp_path' ? $this->temporary : $default;
             }
 
-            public function enqueueMessage($msg, $type = self::MSG_INFO)
+            public function enqueueMessage($msg, $type = self::MSG_INFO): void
             {
             }
         };

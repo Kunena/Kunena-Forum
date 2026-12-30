@@ -78,7 +78,7 @@ class KunenaDatabaseObjectSaveTest extends UnitTestCase
                 parent::__construct();
             }
 
-            protected function getTable()
+            protected function getTable(): KunenaTable
             {
                 return $this->refusing;
             }

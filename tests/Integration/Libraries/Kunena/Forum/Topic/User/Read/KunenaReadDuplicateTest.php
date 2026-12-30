@@ -100,7 +100,7 @@ class KunenaReadDuplicateTest extends IntegrationTestCase implements DBTestInter
  */
 class UncheckedRead extends KunenaRead
 {
-    public function getTable($type = 'Kunena\\Forum\\Libraries\\Tables\\', $prefix = 'KunenaUserRead')
+    public function getTable($type = 'Kunena\\Forum\\Libraries\\Tables\\', $prefix = 'KunenaUserRead'): KunenaUserRead
     {
         return new class (Factory::getContainer()->get(DatabaseInterface::class)) extends KunenaUserRead {
             public function check(): bool

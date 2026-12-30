@@ -75,7 +75,7 @@ class PackageScriptLinkedFoldersTest extends UnitTestCase
                 return $this->texts;
             }
 
-            public function enqueueMessage($msg, $type = self::MSG_INFO)
+            public function enqueueMessage($msg, $type = self::MSG_INFO): void
             {
                 $this->messages[] = [$msg, $type];
             }

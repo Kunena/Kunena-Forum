@@ -48,11 +48,11 @@ class KunenaUserExportWriteTest extends LibraryTestCase
         $app->method('getDispatcher')->willReturn(new Dispatcher());
         // The privacy plugin, with no data.
         $app->method('bootPlugin')->willReturn(new class () implements PluginInterface {
-            public function registerListeners()
+            public function registerListeners(): void
             {
             }
 
-            public function setDispatcher(DispatcherInterface $dispatcher)
+            public function setDispatcher(DispatcherInterface $dispatcher): self
             {
                 return $this;
             }

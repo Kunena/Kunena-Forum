@@ -105,7 +105,7 @@ class KunenaAvatarDefaultTest extends UnitTestCase
      * The avatar of a user of an integration which has no picture for them, at the size "thumb" (36 x 48) of the template, or
      * the address $url of their picture when $default is false.
      */
-    private function link(int $userid, string $name, string $class, $sizex, $sizey = 90, string $online = '', bool $default = true): string
+    private function link(int $userid, string $name, string $class, $sizex, int $sizey = 90, string $online = '', bool $default = true): string
     {
         $this->requireJoomla();
 

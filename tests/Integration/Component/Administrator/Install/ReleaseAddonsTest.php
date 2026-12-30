@@ -68,7 +68,7 @@ class ReleaseAddonsTest extends IntegrationTestCase implements DBTestInterface
                 return $this->texts;
             }
 
-            public function enqueueMessage($msg, $type = self::MSG_INFO)
+            public function enqueueMessage($msg, $type = self::MSG_INFO): void
             {
                 $this->messages[] = [$msg, $type];
             }

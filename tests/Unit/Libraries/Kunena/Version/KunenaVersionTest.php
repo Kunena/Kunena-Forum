@@ -45,7 +45,7 @@ class KunenaVersionTest extends UnitTestCase
                 {
                 }
 
-                public function getDBVersion($prefix = 'kunena_')
+                public function getDBVersion($prefix = 'kunena_'): \stdClass
                 {
                     return $this->row;
                 }

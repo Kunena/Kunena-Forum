@@ -29,7 +29,7 @@ trait DBTestTrait
      *
      * @return  void
      */
-    public function setDBDriver(DatabaseDriver $driver)
+    public function setDBDriver(DatabaseDriver $driver): void
     {
         $this->driver = $driver;
     }

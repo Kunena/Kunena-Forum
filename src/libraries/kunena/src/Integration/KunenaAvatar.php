@@ -47,13 +47,11 @@ class KunenaAvatar
     protected static ?self $instance = \null;
 
     /**
-     * @var     boolean
      * @since   Kunena 6.0
      */
     public bool $css = \false;
 
     /**
-     * @var     boolean
      * @since   Kunena 6.0
      */
     protected bool $resize = \false;

@@ -35,7 +35,6 @@ abstract class ApiListModel extends ListModel
     /**
      * The number of all the items.
      *
-     * @var    integer
      * @since  Kunena 8.0
      */
     protected int $apiTotal = 0;

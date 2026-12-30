@@ -103,7 +103,6 @@ abstract class KunenaDigest
     /**
      * Can the digests be sent on this site (null: not checked yet in this request)?
      *
-     * @var     boolean|null
      * @since   Kunena 8.0
      */
     protected static ?bool $available = null;

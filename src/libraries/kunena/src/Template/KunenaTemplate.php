@@ -166,7 +166,6 @@ class KunenaTemplate
     protected array $paths = [];
 
     /**
-     * @var     boolean
      * @since   Kunena 6.0
      */
     protected bool $css_compile = true;

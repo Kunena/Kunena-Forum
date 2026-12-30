@@ -38,7 +38,6 @@ class Com_KunenaInstallerScript extends InstallerScript
      * The version which is assumed when the installed version can not be read: newer than every released version, older than
      * the version in development (8.0.0-DEV), so that only the updates of the version in development run.
      *
-     * @var    string
      * @since  Kunena 8.0
      */
     private const DEVELOPMENT_VERSION = '7.99.0';

@@ -54,7 +54,6 @@ class TemplatesModel extends AdminModel
     private ?string $context = null;
 
     /**
-     * @var string
      * @since Kunena 2.0
      */
     private ?array $cache = null;

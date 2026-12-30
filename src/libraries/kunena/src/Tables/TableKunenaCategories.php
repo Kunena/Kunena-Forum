@@ -81,7 +81,6 @@ class TableKunenaCategories extends KunenaTable
     public mixed $accesstype = null;
 
     /**
-     * @var     integer
      * @since   Kunena 6.0
      */
     public int $access;

@@ -49,7 +49,6 @@ class KunenaMessageFinder extends KunenaFinder
     /**
      * The user whose own unapproved messages are found besides the holds of $hold, or 0 for nobody.
      *
-     * @var     integer
      * @since   Kunena 8.0
      */
     protected int $unapprovedOf = 0;

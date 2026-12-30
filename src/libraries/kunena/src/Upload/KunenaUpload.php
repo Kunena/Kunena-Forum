@@ -40,7 +40,6 @@ class KunenaUpload
     /**
      * The number of uploads which a user may have started and not finished.
      *
-     * @var     integer
      * @since   Kunena 8.0
      */
     public const int MAX_UNFINISHED = 10;
@@ -48,7 +47,6 @@ class KunenaUpload
     /**
      * The number of uploads which all the guests together may have started and not finished.
      *
-     * @var     integer
      * @since   Kunena 8.0
      */
     public const int MAX_UNFINISHED_GUESTS = 40;

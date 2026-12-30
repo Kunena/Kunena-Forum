@@ -70,7 +70,6 @@ class KunenaSession
     public mixed $allowedcats = null;
 
     /**
-     * @var     mixed
      * @since   Kunena 6.0
      */
     private static ?self $_instance = null;

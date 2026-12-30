@@ -42,7 +42,6 @@ class KunenaProfile
     protected static ?self $instance = \null;
 
     /**
-     * @var   boolean
      * @since Kunena 5.2
      */
     public bool $enabled = \true;

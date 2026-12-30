@@ -175,6 +175,8 @@ class KunenaAccessBannedModeratorsTest extends IntegrationTestCase implements DB
 
     /**
      * The ids of the users who get a report of a topic, with these moderators of its category and the user 44 as administrator.
+     *
+     * @param   int[]  $moderators
      */
     private function receivers(array $moderators): array
     {

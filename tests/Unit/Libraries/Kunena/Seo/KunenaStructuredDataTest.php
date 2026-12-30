@@ -151,6 +151,8 @@ class KunenaStructuredDataTest extends UnitTestCase
 
     /**
      * A reply of the page.
+     *
+     * @param   string[]  $thankyou
      */
     private function reply(int $id, string $text, int $hold = 0, array $thankyou = []): KunenaMessage
     {
@@ -367,6 +369,9 @@ class KunenaStructuredDataTest extends UnitTestCase
         $this->assertSame($text, $this->data(null, $this->message($text))['text']);
     }
 
+    /**
+     * @param   array<string, string>  $values
+     */
     private function profile(array $values = []): KunenaUser
     {
         $values += ['name' => 'Jane Doe', 'username' => 'jdoe', 'personalText' => '', 'signature' => '', 'posts' => 12, 'registerDate' => '2020-01-02 03:04:05'];

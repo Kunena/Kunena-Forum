@@ -26,6 +26,10 @@ class SmiliesControllerOrderingTest extends UnitTestCase
         return \dirname(__DIR__, 5) . '/src/';
     }
 
+    /**
+     * @param   int[]  $current
+     * @param   int[]  $posted
+     */
     private function positions(array $current, array $posted): array
     {
         $this->requireJoomla();

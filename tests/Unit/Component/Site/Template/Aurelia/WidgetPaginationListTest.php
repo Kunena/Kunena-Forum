@@ -87,6 +87,9 @@ class WidgetPaginationListTest extends UnitTestCase
         $this->assertStringContainsString('<li class="page-item">page 1</li>', $output);
     }
 
+    /**
+     * @param   int[]  $pageNumbers
+     */
     private function render(array $pageNumbers, bool $display = false): string
     {
         if (!\defined('_JEXEC')) {

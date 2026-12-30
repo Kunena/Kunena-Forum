@@ -87,6 +87,8 @@ class KunenaConfigTest extends UnitTestCase
 
     /**
      * The params of com_kunena without the database: the stored options of the site.
+     *
+     * @param   array<string, string>  $params
      */
     private function seedParams(array $params): void
     {

@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 class KunenaTreeTest extends UnitTestCase
 {
     /**
-     * @param   array  $parents  id => id of the parent.
+     * @param   int[]  $parents  id => id of the parent.
      */
     private function tree(array $parents): KunenaTree
     {

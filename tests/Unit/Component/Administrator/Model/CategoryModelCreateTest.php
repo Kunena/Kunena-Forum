@@ -44,6 +44,9 @@ class CategoryModelCreateTest extends UnitTestCase
         parent::tearDown();
     }
 
+    /**
+     * @param   array<string, string>  $request
+     */
     private function model(array $request): CategoryModel
     {
         $app = $this->createStub(CMSApplication::class);

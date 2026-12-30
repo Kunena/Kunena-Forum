@@ -24,6 +24,9 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 class KunenaMessageBookmarksTest extends UnitTestCase
 {
+    /**
+     * @param   array<string, bool|int>  $properties
+     */
     private function user(array $properties = []): KunenaUser
     {
         // The class of the user needs the framework of Joomla.

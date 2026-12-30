@@ -194,6 +194,8 @@ class KunenaUserBirthdateTest extends UnitTestCase
 
     /**
      * The option of the configuration for new users.
+     *
+     * @param   array<string, mixed>  $config
      */
     private function option(array $config): void
     {

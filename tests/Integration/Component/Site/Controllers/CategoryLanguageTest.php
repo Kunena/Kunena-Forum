@@ -69,6 +69,9 @@ class CategoryLanguageTest extends ControllerTestCase
         $this->replace(KunenaMultilanguage::class, 'enabled', true);
     }
 
+    /**
+     * @param   array<string, int|string>  $request
+     */
     private function on(string $tag, int $userid, Closure $do, array $request = []): void
     {
         $language = $this->createStub(Language::class);

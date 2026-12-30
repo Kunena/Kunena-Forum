@@ -146,6 +146,8 @@ Sold"]));
 
     /**
      * The logged-in author of an unlocked, approved topic.
+     *
+     * @param   array<string, bool|int|string>  $user
      */
     private function author(array $topic = [], array $user = []): array
     {

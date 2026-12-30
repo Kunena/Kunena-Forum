@@ -127,6 +127,9 @@ class KunenaFeedCacheTest extends UnitTestCase
         parent::tearDown();
     }
 
+    /**
+     * @param   array<string, string>  $values
+     */
     private function configure(array $values = []): void
     {
         $config = self::bare(KunenaConfig::class, ['config' => $values + [

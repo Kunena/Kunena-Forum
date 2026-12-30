@@ -69,6 +69,8 @@ class KunenaBBCodeUrlTargetTest extends UnitTestCase
 
     /**
      * The layout of the template with its variables (the contract of KunenaLayout: properties, and escape()).
+     *
+     * @param   array<string, bool|string>  $properties
      */
     private function layout(array $properties): string
     {

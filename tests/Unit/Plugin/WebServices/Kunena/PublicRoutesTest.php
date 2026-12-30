@@ -29,6 +29,8 @@ class PublicRoutesTest extends UnitTestCase
 {
     /**
      * Are the routes to read public for a request with these headers?
+     *
+     * @param   array<string, string>  $server
      */
     private function isPublic(array $server, int $option = 1): bool
     {

@@ -26,6 +26,9 @@ class TemplateControllerEditorButtonsTest extends UnitTestCase
         $this->requireJoomla();
     }
 
+    /**
+     * @param   array<string, string>  $params
+     */
     private function buttons(array $params): array
     {
         return $this->invoke($this->bare(TemplateController::class), 'saveSCeditorParamFile', $params);

@@ -102,7 +102,7 @@ class KunenaAvatarTest extends UnitTestCase
     /**
      * The link of the avatar of Jane Doe, whose avatar integration gives the address $url.
      */
-    private function link(string $topicicontype, string $url, string $class, $sizex, $sizey, string $online = ''): string
+    private function link(string $topicicontype, string $url, string $class, $sizex, int $sizey, string $online = ''): string
     {
         $this->template($topicicontype);
 

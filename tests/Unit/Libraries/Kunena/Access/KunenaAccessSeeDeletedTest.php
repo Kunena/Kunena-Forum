@@ -32,7 +32,7 @@ class KunenaAccessSeeDeletedTest extends UnitTestCase
             {
             }
 
-            public function getAllowedHold($user, int $catid, $string = true)
+            public function getAllowedHold($user, int $catid, $string = true): array
             {
                 return $catid === 2 ? [0, 1, 2, 3] : [0, 1];
             }

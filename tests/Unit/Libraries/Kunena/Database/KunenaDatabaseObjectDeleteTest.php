@@ -77,7 +77,7 @@ class KunenaDatabaseObjectDeleteTest extends UnitTestCase
                 parent::__construct();
             }
 
-            protected function getTable()
+            protected function getTable(): KunenaTable
             {
                 return $this->refusing;
             }
@@ -110,7 +110,7 @@ class KunenaDatabaseObjectDeleteTest extends UnitTestCase
                 parent::__construct();
             }
 
-            protected function getTable()
+            protected function getTable(): KunenaTable
             {
                 return $this->deleting;
             }

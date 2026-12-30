@@ -38,7 +38,7 @@ class KunenaAttachmentHelperTest extends UnitTestCase
                 return $this->name;
             }
 
-            public function getPath($thumb = false)
+            public function getPath($thumb = false): bool
             {
                 return false;
             }

@@ -68,7 +68,7 @@ class KunenaBBCodeTableauTest extends UnitTestCase
     private function layout(string $file, array $properties): string
     {
         $view = new #[\AllowDynamicProperties] class () {
-            public function escape($text)
+            public function escape($text): string
             {
                 return htmlspecialchars((string) $text, ENT_COMPAT, 'UTF-8');
             }

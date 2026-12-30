@@ -35,7 +35,7 @@ class KunenaControllerDisplayPrepareTest extends UnitTestCase
             {
             }
 
-            protected function before()
+            protected function before(): bool
             {
                 $this->befores++;
 
@@ -46,7 +46,7 @@ class KunenaControllerDisplayPrepareTest extends UnitTestCase
                 return true;
             }
 
-            protected function display()
+            protected function display(): string
             {
                 return 'view';
             }

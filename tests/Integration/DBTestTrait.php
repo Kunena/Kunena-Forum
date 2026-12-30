@@ -26,10 +26,8 @@ trait DBTestTrait
 
     /**
      * @param   DatabaseDriver  $driver  The driver of the database of the tests.
-     *
-     * @return  void
      */
-    public function setDBDriver(DatabaseDriver $driver)
+    public function setDBDriver(DatabaseDriver $driver): void
     {
         $this->driver = $driver;
     }

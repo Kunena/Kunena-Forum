@@ -232,7 +232,7 @@ class KunenaBBCodeCodeTest extends UnitTestCase
     }
 
     #[DataProvider('codeLanguages')]
-    public function testCodeLanguage($value, string $expected): void
+    public function testCodeLanguage(string|array|null $value, string $expected): void
     {
         $this->assertSame($expected, KunenaBBCodeLibrary::codeLanguage($value));
     }

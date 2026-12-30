@@ -125,7 +125,7 @@ class KunenaBBCodeTweetLoadTest extends UnitTestCase
             {
             }
 
-            protected function getTweet(int $tweetid)
+            protected function getTweet(int $tweetid): object
             {
                 return (object) ['error' => 'Invalid consumer key/secret in configuration'];
             }

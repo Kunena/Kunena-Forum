@@ -147,7 +147,7 @@ class KunenaParserStripBBCodeTest extends UnitTestCase
         $parser = KunenaBBCode::getInstance((new ReflectionProperty(KunenaParser::class, 'relative'))->getValue());
 
         $database = new class () extends EmptyDatabase {
-            public function loadObjectList($key = '', $class = stdClass::class)
+            public function loadObjectList($key = '', $class = stdClass::class): array
             {
                 return array_map(
                     static fn (string $code): \stdClass => (object) ['code' => $code, 'location' => 'emoticon.png'],

@@ -55,7 +55,7 @@ class KunenaCategorySubscribableChildrenTest extends UnitTestCase
             {
             }
 
-            public function tryAuthorise($action = 'read', ?KunenaUser $user = null, $throw = true)
+            public function tryAuthorise($action = 'read', ?KunenaUser $user = null, $throw = true): ?KunenaExceptionAuthorise
             {
                 return $action == 'subscribe' && !$this->subscribable ? new KunenaExceptionAuthorise('No access', 403) : null;
             }

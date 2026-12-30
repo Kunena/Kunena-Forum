@@ -32,7 +32,7 @@ class QuickiconUpdateStaysOffTest extends UnitTestCase
             {
             }
 
-            public function enablePlugin($pluginName)
+            public function enablePlugin($pluginName): bool
             {
                 $this->enabled++;
 

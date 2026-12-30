@@ -206,14 +206,14 @@ class KunenaTemplateTest extends UnitTestCase
         $db = new class () extends EmptyDatabase {
             public string $asked = '';
 
-            public function setQuery($query, $offset = 0, $limit = 0)
+            public function setQuery($query, $offset = 0, $limit = 0): static
             {
                 $this->asked = (string) $query;
 
                 return $this;
             }
 
-            public function loadResult()
+            public function loadResult(): string
             {
                 return 'cassiopeia';
             }

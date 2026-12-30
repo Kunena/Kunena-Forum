@@ -666,7 +666,7 @@ class ToolsModel extends AdminModel
                     $tmp = strpos($row->Type, '(');
 
                     if ($tmp) {
-                        if (\in_array(substr($row->Type, 0, $tmp), $fieldTypes)) {
+                        if (\in_array(substr($row->Type, 0, $tmp), $fieldTypes, true)) {
                             if (!empty($row->Collation) && !preg_match('`utf8mb4`', $row->Collation)) {
                                 $collation .= $table . ' [color=#FF0000]have wrong collation of type ' . $row->Collation . ' [/color] on field ' . $row->Field . '  ';
                             }

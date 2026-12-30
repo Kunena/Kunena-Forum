@@ -322,7 +322,7 @@ class Com_KunenaInstallerScript extends InstallerScript
                     $arrayConversions = ['latestCategory', 'rssExcludedCategories', 'rssIncludedCategories'];
 
                     foreach ($processConfig as $param => $value) {
-                        if (\in_array($param, $arrayConversions) && \is_string($value)) {
+                        if (\in_array($param, $arrayConversions, true) && \is_string($value)) {
                             $processConfig[$param] = explode(',', $value);
                         }
                     }

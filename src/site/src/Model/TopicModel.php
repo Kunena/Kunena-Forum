@@ -87,7 +87,7 @@ class TopicModel extends KunenaModel
                 $this->getState('list.limit'),
                 $this->getState('list.direction'),
                 $this->getState('hold'),
-                $threaded
+                $threaded,
             );
 
             // Get thankyous for all messages in the page

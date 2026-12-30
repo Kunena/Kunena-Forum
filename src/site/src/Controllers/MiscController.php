@@ -73,7 +73,7 @@ class MiscController extends KunenaController
 
         $name = $this->input->getString(
             'name',
-            $this->input->cookie->getString('kunena_template', '')
+            $this->input->cookie->getString('kunena_template', ''),
         );
 
         if ($name) {

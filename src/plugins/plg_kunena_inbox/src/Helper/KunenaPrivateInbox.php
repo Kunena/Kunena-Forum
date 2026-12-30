@@ -123,7 +123,7 @@ class KunenaPrivateInbox extends KunenaPrivate
         return array_values(array_filter(
             array_map(intval(...), $userids),
             fn (int $userid): bool => ($keeps && !InboxHelper::wantsEmail($userid, $this->params))
-                || (\in_array($type, ['mention', 'thanks'], true) && InboxHelper::isBlocked($userid, $author))
+                || (\in_array($type, ['mention', 'thanks'], true) && InboxHelper::isBlocked($userid, $author)),
         ));
     }
 

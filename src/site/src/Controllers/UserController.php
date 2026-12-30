@@ -290,7 +290,7 @@ class UserController extends KunenaController
                     $karma->save();
 
                     return $target->addTo('karma', (int) $karmaDelta);
-                }
+                },
             );
         } catch (Exception $e) {
             $this->app->enqueueMessage($e->getMessage(), 'error');
@@ -450,7 +450,7 @@ class UserController extends KunenaController
                 ],
                 null,
                 null,
-                $this->user
+                $this->user,
             );
         }
     }
@@ -536,7 +536,7 @@ class UserController extends KunenaController
             if (\strlen($valueTrim) !== $valueLength) {
                 $this->app->enqueueMessage(
                     Text::_('JFIELD_PASSWORD_SPACES_IN_PASSWORD'),
-                    'error'
+                    'error',
                 );
 
                 $validPassword = false;
@@ -549,7 +549,7 @@ class UserController extends KunenaController
                 if ($nInts < $minimumIntegers) {
                     $this->app->enqueueMessage(
                         Text::plural('JFIELD_PASSWORD_NOT_ENOUGH_INTEGERS_N', $minimumIntegers),
-                        'error'
+                        'error',
                     );
 
                     $validPassword = false;
@@ -563,7 +563,7 @@ class UserController extends KunenaController
                 if ($nsymbols < $minimumSymbols) {
                     $this->app->enqueueMessage(
                         Text::plural('JFIELD_PASSWORD_NOT_ENOUGH_SYMBOLS_N', $minimumSymbols),
-                        'error'
+                        'error',
                     );
 
                     $validPassword = false;
@@ -577,7 +577,7 @@ class UserController extends KunenaController
                 if ($nUppercase < $minimumUppercase) {
                     $this->app->enqueueMessage(
                         Text::plural('JFIELD_PASSWORD_NOT_ENOUGH_UPPERCASE_LETTERS_N', $minimumUppercase),
-                        'error'
+                        'error',
                     );
 
                     $validPassword = false;
@@ -592,7 +592,7 @@ class UserController extends KunenaController
                 if ($nLowercase < $minimumLowercase) {
                     $this->app->enqueueMessage(
                         Text::plural('JFIELD_PASSWORD_NOT_ENOUGH_LOWERCASE_LETTERS_N', $minimumLowercase),
-                        'error'
+                        'error',
                     );
 
                     $validPassword = false;
@@ -604,7 +604,7 @@ class UserController extends KunenaController
                 if (\strlen((string) $value) < $minimumLength) {
                     $this->app->enqueueMessage(
                         Text::plural('JFIELD_PASSWORD_TOO_SHORT_N', $minimumLength),
-                        'error'
+                        'error',
                     );
 
                     $validPassword = false;
@@ -929,7 +929,7 @@ class UserController extends KunenaController
             $user->exists(),
             $user->isAdmin(),
             $rank,
-            $allowed
+            $allowed,
         );
 
         if ($refusal !== null) {
@@ -1112,7 +1112,7 @@ class UserController extends KunenaController
                     ],
                     null,
                     null,
-                    $user
+                    $user,
                 );
             }
 
@@ -1318,7 +1318,7 @@ class UserController extends KunenaController
             $user->isAdmin(),
             // A moderator or administrator of any category, not only a global one: a moderator of one category warned (and so banned) the others.
             $user->isModeratorAnywhere(),
-            $this->me->isAdmin()
+            $this->me->isAdmin(),
         );
 
         if (!$mayWarn) {
@@ -1369,7 +1369,7 @@ class UserController extends KunenaController
                 ['mesid' => (int) $message->id, 'points' => $points, 'reason' => $reason, 'active' => $active],
                 $message->getCategory(),
                 $message->getTopic(),
-                $user
+                $user,
             );
         }
 
@@ -1435,7 +1435,7 @@ class UserController extends KunenaController
             $user->isAdmin(),
             // A moderator or administrator of any category, not only a global one: a moderator of one category warned (and so banned) the others.
             $user->isModeratorAnywhere(),
-            $this->me->isAdmin()
+            $this->me->isAdmin(),
         );
 
         if (!$mayWarn) {
@@ -1453,7 +1453,7 @@ class UserController extends KunenaController
                 ['points' => (int) $warning->points, 'reason' => (string) $warning->reason],
                 null,
                 null,
-                $user
+                $user,
             );
         }
 
@@ -1500,7 +1500,7 @@ class UserController extends KunenaController
                 (string) $this->config->boardTitle,
                 $user->getName('', false),
                 (string) $mailBody,
-                rtrim(KunenaRoute::siteHost(), '/') . KunenaRoute::_('index.php?option=com_kunena&view=home', false)
+                rtrim(KunenaRoute::siteHost(), '/') . KunenaRoute::_('index.php?option=com_kunena&view=home', false),
             );
 
             return KunenaMailTemplate::send($templateId, KunenaUserHelper::getMailLanguage($user), $mail, $values['html'], $values['plain'], $values['unsafe'], (string) $user->email);

@@ -104,7 +104,7 @@ class KunenaMessageRemoveAttachmentTextTest extends UnitTestCase
     {
         $this->assertSame(
             'My holiday.',
-            $this->removeFile('photo(1.jpg', 'My holiday. [attachment]photo(1.jpg[/attachment]')
+            $this->removeFile('photo(1.jpg', 'My holiday. [attachment]photo(1.jpg[/attachment]'),
         );
     }
 
@@ -113,7 +113,7 @@ class KunenaMessageRemoveAttachmentTextTest extends UnitTestCase
         // The brackets were a group of the expression: it looked for "photo1.jpg", and the tag of the removed file stayed.
         $this->assertSame(
             'My holiday.',
-            $this->removeFile('photo(1).jpg', 'My holiday. [attachment]photo(1).jpg[/attachment]')
+            $this->removeFile('photo(1).jpg', 'My holiday. [attachment]photo(1).jpg[/attachment]'),
         );
     }
 
@@ -122,7 +122,7 @@ class KunenaMessageRemoveAttachmentTextTest extends UnitTestCase
         // The dot and the plus of the name are no pattern: the tag of another file which they would match stays.
         $this->assertSame(
             'A [attachment]axb++.txt[/attachment]',
-            $this->removeFile('a.b++.txt', 'A [attachment]axb++.txt[/attachment] [attachment]a.b++.txt[/attachment]')
+            $this->removeFile('a.b++.txt', 'A [attachment]axb++.txt[/attachment] [attachment]a.b++.txt[/attachment]'),
         );
     }
 }

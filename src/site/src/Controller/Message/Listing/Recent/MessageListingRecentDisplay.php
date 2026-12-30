@@ -334,7 +334,7 @@ class MessageListingRecentDisplay extends ListDisplay
         return new Uri(
             'index.php?option=com_kunena&view=topics&layout=posts&mode=' . $this->state->get('list.mode')
             . '&userid=' . $this->state->get('user') . '&limit=' . $this->state->get('list.limit')
-            . '&sel=' . $this->state->get('list.time')
+            . '&sel=' . $this->state->get('list.time'),
         );
     }
 

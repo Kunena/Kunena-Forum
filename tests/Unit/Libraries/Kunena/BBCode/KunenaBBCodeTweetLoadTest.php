@@ -90,7 +90,7 @@ class KunenaBBCodeTweetLoadTest extends UnitTestCase
         $this->assertStringContainsString('href="https://x.com/i/status/1234567890"', $html);
         $this->assertStringContainsString(
             'task=tweet&amp;format=raw&amp;id=1234567890&amp;key=' . KunenaBBCodeLibrary::tweetKey('1234567890') . '"',
-            $html
+            $html,
         );
     }
 

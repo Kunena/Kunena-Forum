@@ -456,13 +456,13 @@ class ToolsControllerPostsToolsTest extends IntegrationTestCase implements DBTes
         $this->assertTrue(KunenaDiagnostics::fix('movedAndMessages'));
         $this->assertSame(
             [['id' => 70, 'hold' => 0], ['id' => 80, 'hold' => 1], ['id' => 90, 'hold' => 2]],
-            $this->fetchAll('SELECT id, hold FROM #__kunena_topics WHERE moved_id = 0 ORDER BY id')
+            $this->fetchAll('SELECT id, hold FROM #__kunena_topics WHERE moved_id = 0 ORDER BY id'),
         );
         // The replies which wait for approval stay so; the visible ones are as their topic, with the time of the delete for the clean-up of the trash.
         $this->assertSame(
             [['id' => 701, 'hold' => 0, 'timed' => 0], ['id' => 702, 'hold' => 1, 'timed' => 0], ['id' => 801, 'hold' => 1, 'timed' => 0],
                 ['id' => 802, 'hold' => 1, 'timed' => 0], ['id' => 901, 'hold' => 2, 'timed' => 1], ['id' => 902, 'hold' => 1, 'timed' => 0]],
-            $this->fetchAll('SELECT id, hold, deleted_time > 0 AS timed FROM #__kunena_messages WHERE id % 10 > 0 ORDER BY id')
+            $this->fetchAll('SELECT id, hold, deleted_time > 0 AS timed FROM #__kunena_messages WHERE id % 10 > 0 ORDER BY id'),
         );
         // Two visible posts, both in topic 70.
         $this->assertSame([['posts' => 2]], $this->fetchAll('SELECT CAST(SUM(posts) AS SIGNED) AS posts FROM #__kunena_user_topics WHERE user_id = 4545'));

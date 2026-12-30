@@ -35,7 +35,7 @@ class MailTemplateRowsTest extends UnitTestCase
             "/INSERT IGNORE INTO `#__mail_templates` \([^)]*\)\s*VALUES \('(com_kunena\.\w+)', 'com_kunena', '', '(\w+)', '(\w+)', '([^']*)', '', '(\{.*?\})'\);/s",
             $sql,
             $matches,
-            PREG_SET_ORDER
+            PREG_SET_ORDER,
         );
 
         $rows = [];
@@ -58,7 +58,7 @@ class MailTemplateRowsTest extends UnitTestCase
     {
         $this->assertSame(
             ['com_kunena.subscription', 'com_kunena.moderator', 'com_kunena.mention', 'com_kunena.reportmessage', 'com_kunena.digest', 'com_kunena.ban', 'com_kunena.unban'],
-            array_keys(self::rows())
+            array_keys(self::rows()),
         );
     }
 
@@ -229,7 +229,7 @@ class MailTemplateRowsTest extends UnitTestCase
             $this->assertMatchesRegularExpression(
                 "/UPDATE `#__mail_templates` SET `htmlbody` = '' WHERE `htmlbody` IN \('COM_KUNENA_MAILTPL_NOTIFICATION_HTMLBODY', 'COM_KUNENA_MAILTPL_MENTION_HTMLBODY', 'COM_KUNENA_MAILTPL_REPORT_HTMLBODY'\)/",
                 Files::read($file),
-                $file
+                $file,
             );
         }
     }
@@ -251,7 +251,7 @@ class MailTemplateRowsTest extends UnitTestCase
             $this->assertStringContainsString(
                 "DELETE FROM `#__mail_templates` WHERE `template_id` IN ('com_kunena.reply', 'com_kunena.replymoderator', 'com_kunena.report')",
                 Files::read($file),
-                $file
+                $file,
             );
         }
 

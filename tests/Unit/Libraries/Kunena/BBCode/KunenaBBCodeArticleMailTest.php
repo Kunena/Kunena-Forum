@@ -90,7 +90,7 @@ class KunenaBBCodeArticleMailTest extends UnitTestCase
     {
         $this->assertStringContainsString(
             'RouteHelper::getArticleRoute($article->slug, $article->catslug, (string) $article->language)',
-            Files::read('src/libraries/kunena/src/BBCode/Library/BBCodeLinksTrait.php')
+            Files::read('src/libraries/kunena/src/BBCode/Library/BBCodeLinksTrait.php'),
         );
     }
 }

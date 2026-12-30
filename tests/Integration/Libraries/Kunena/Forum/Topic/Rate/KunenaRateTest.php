@@ -73,7 +73,7 @@ class KunenaRateTest extends LibraryTestCase
         $this->assertSame('COM_KUNENA_RATE_ALLREADY', $this->refusal($this->rate(self::USER, 5)));
         $this->assertSame([['topic_id' => '1', 'userid' => '20', 'rate' => '4']], array_map(
             static fn (array $row): array => array_map(strval(...), $row),
-            $this->fetchAll('SELECT topic_id, userid, rate FROM #__kunena_rate')
+            $this->fetchAll('SELECT topic_id, userid, rate FROM #__kunena_rate'),
         ));
     }
 

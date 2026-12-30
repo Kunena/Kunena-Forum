@@ -172,7 +172,7 @@ trait TopicModerationTrait
                     KunenaLog::LOG_TOPIC_STICKY,
                     [],
                     $topic->getCategory(),
-                    $topic
+                    $topic,
                 );
             }
 
@@ -222,7 +222,7 @@ trait TopicModerationTrait
                     KunenaLog::LOG_TOPIC_UNSTICKY,
                     [],
                     $topic->getCategory(),
-                    $topic
+                    $topic,
                 );
             }
 
@@ -314,7 +314,7 @@ trait TopicModerationTrait
                 KunenaLog::LOG_TOPIC_ICON,
                 ['icon_id' => (int) $topic->icon_id],
                 $category,
-                $topic
+                $topic,
             );
         }
 
@@ -396,7 +396,7 @@ trait TopicModerationTrait
                 ['mesid' => (int) $message->id],
                 $category,
                 $topic,
-                $message->getAuthor()
+                $message->getAuthor(),
             );
         }
 
@@ -488,7 +488,7 @@ trait TopicModerationTrait
                     KunenaLog::LOG_TOPIC_LOCK,
                     ['reason' => $reason],
                     $topic->getCategory(),
-                    $topic
+                    $topic,
                 );
             }
 
@@ -538,7 +538,7 @@ trait TopicModerationTrait
                     KunenaLog::LOG_TOPIC_UNLOCK,
                     [],
                     $topic->getCategory(),
-                    $topic
+                    $topic,
                 );
             }
 
@@ -650,7 +650,7 @@ trait TopicModerationTrait
                     $log,
                     isset($message) ? ['mesid' => $message->id] : [],
                     $category,
-                    $topic
+                    $topic,
                 );
             }
 
@@ -762,7 +762,7 @@ trait TopicModerationTrait
                     $log,
                     isset($message) ? ['mesid' => $message->id] : [],
                     $category,
-                    $topic
+                    $topic,
                 );
             }
 
@@ -828,7 +828,7 @@ trait TopicModerationTrait
                     $log,
                     isset($message) ? ['mesid' => $message->id] : [],
                     $category,
-                    $topic
+                    $topic,
                 );
             }
 
@@ -945,7 +945,7 @@ trait TopicModerationTrait
                 ['mesid' => $message->id],
                 $category,
                 $topic,
-                $message->getAuthor()
+                $message->getAuthor(),
             );
         }
 
@@ -1142,7 +1142,7 @@ trait TopicModerationTrait
                 // and the move was found in the logs of no source category.
                 $sourceCategory,
                 $topic,
-                $message->getAuthor()
+                $message->getAuthor(),
             );
         }
 
@@ -1197,7 +1197,7 @@ trait TopicModerationTrait
                 [],
                 $topic->getCategory(),
                 $topic,
-                null
+                null,
             );
         }
 

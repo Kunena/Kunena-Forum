@@ -196,7 +196,7 @@ class TopicItemDisplay extends KunenaControllerDisplay
         $this->categorylist = HTMLHelper::_(
             'kunenaforum.jumplist',
             0,
-            'class="form-select" data-bs-toggle="tooltip" title="' . Text::_('COM_KUNENA_FORUM_TOP') . '" size="1" aria-label="' . Text::_('COM_KUNENA_CATEGORY') . '"'
+            'class="form-select" data-bs-toggle="tooltip" title="' . Text::_('COM_KUNENA_FORUM_TOP') . '" size="1" aria-label="' . Text::_('COM_KUNENA_CATEGORY') . '"',
         );
 
         // Load topic and message.
@@ -604,7 +604,7 @@ class TopicItemDisplay extends KunenaControllerDisplay
         if ($category->isAuthorised('admin') || ($category->isAuthorised('moderate') && !$this->config->hideIp)) {
             KunenaMessageHelper::getUsersByIp(
                 Factory::getContainer()->get(DatabaseInterface::class),
-                array_map(static fn ($message): string => (string) $message->ip, $batch)
+                array_map(static fn ($message): string => (string) $message->ip, $batch),
             );
         }
 

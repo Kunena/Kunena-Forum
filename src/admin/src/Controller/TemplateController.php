@@ -106,7 +106,7 @@ class TemplateController extends FormController
             $this->app->enqueueMessage(
                 Text::_('COM_KUNENA_A_TEMPLATE_MANAGER_OPERATION_FAILED') . ': ' .
                     Text::_('COM_KUNENA_A_TEMPLATE_MANAGER_TEMPLATE_NOT_SPECIFIED'),
-                'error'
+                'error',
             );
 
             $this->setRedirect(KunenaRoute::_($this->baseurl, false));
@@ -488,7 +488,7 @@ class TemplateController extends FormController
             $this->app->enqueueMessage(
                 Text::_('COM_KUNENA_A_TEMPLATE_MANAGER_OPERATION_FAILED') . ': ' .
                     Text::_('COM_KUNENA_A_TEMPLATE_MANAGER_TEMPLATE_NOT_SPECIFIED'),
-                'error'
+                'error',
             );
 
             $this->setRedirect(KunenaRoute::_($this->baseurl, false));
@@ -769,7 +769,7 @@ class TemplateController extends FormController
             $this->app->enqueueMessage(
                 Text::_('COM_KUNENA_A_TEMPLATE_MANAGER_OPERATION_FAILED') . ': '
                     . Text::_('COM_KUNENA_A_TEMPLATE_MANAGER_TEMPLATE_NOT_SPECIFIED'),
-                'error'
+                'error',
             );
             $this->setRedirect(KunenaRoute::_($this->baseurl, false));
 
@@ -801,7 +801,7 @@ class TemplateController extends FormController
             $this->app->enqueueMessage(
                 Text::_('COM_KUNENA_A_TEMPLATE_MANAGER_OPERATION_FAILED') . ': '
                     . Text::sprintf('COM_KUNENA_A_TEMPLATE_MANAGER_FAILED_OPEN_FILE', $file),
-                'error'
+                'error',
             );
             $this->setRedirect(KunenaRoute::_($this->baseurlTemplate . '&layout=choosescss', false));
         } elseif ($return && $task == 'saveScss') {
@@ -811,7 +811,7 @@ class TemplateController extends FormController
             $this->app->enqueueMessage(
                 Text::_('COM_KUNENA_A_TEMPLATE_MANAGER_OPERATION_FAILED') . ': '
                     . Text::sprintf('COM_KUNENA_A_TEMPLATE_MANAGER_FAILED_OPEN_FILE', $file),
-                'error'
+                'error',
             );
             $this->setRedirect(KunenaRoute::_($this->baseurl, false));
         }

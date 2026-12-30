@@ -137,7 +137,7 @@ final class KunenaExtensionCatalog
         usort(
             $entries,
             static fn (array $a, array $b): int => [self::TYPE_ORDER[$a['type']] ?? 9, strtolower($a['title'])]
-                <=> [self::TYPE_ORDER[$b['type']] ?? 9, strtolower($b['title'])]
+                <=> [self::TYPE_ORDER[$b['type']] ?? 9, strtolower($b['title'])],
         );
 
         return $entries;

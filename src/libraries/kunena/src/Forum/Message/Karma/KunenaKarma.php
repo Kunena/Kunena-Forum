@@ -222,7 +222,7 @@ class KunenaKarma
                     $this->_db->quoteName('userid'),
                     $this->_db->quoteName('target_userid'),
                     $this->_db->quoteName('time'),
-                ]
+                ],
             )
             ->values(implode(', ', $values));
         // An error is for the caller: the karma was given then, without a waiting time.

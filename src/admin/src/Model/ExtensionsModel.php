@@ -77,7 +77,7 @@ class ExtensionsModel extends BaseDatabaseModel
     {
         $items = array_values(array_filter(
             $this->catalog($refresh),
-            static fn (array $item): bool => \in_array($item['type'], KunenaExtensionCatalog::INSTALLABLE, true)
+            static fn (array $item): bool => \in_array($item['type'], KunenaExtensionCatalog::INSTALLABLE, true),
         ));
 
         $installed = $this->installedVersions($items);

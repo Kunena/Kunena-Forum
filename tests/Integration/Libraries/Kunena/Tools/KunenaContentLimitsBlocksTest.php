@@ -35,7 +35,7 @@ class KunenaContentLimitsBlocksTest extends LibraryTestCase
             "INSERT INTO #__kunena_attachments (id, mesid, userid, size, folder, filetype, filename, filename_real)
             SELECT nr, 1, 42, 10, 'media/kunena/attachments/42', 'application/octet-stream', CONCAT('a-long-name-of-a-file-', nr, IF(nr % 3 = 0, '.exe', '.zip')), ''
             FROM (SELECT 1 + a.n + 10 * b.n + 100 * c.n + 1000 * d.n + 10000 * e.n AS nr FROM $digits a, $digits b, $digits c, $digits d, (SELECT 0 n UNION SELECT 1) e) numbers
-            WHERE nr <= 12000"
+            WHERE nr <= 12000",
         )->execute();
 
         gc_collect_cycles();

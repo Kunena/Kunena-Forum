@@ -142,7 +142,7 @@ class CategoryItem extends KunenaLayout
             $actions['create'] = $this->subLayout('Widget/Button')
                 ->setProperties(
                     ['url'  => $url, 'name' => 'create', 'scope' => 'topic', 'type' => 'communication', 'success' => true,
-                     'icon' => KunenaIcons::pencil(), ]
+                     'icon' => KunenaIcons::pencil(), ],
                 );
         }
 
@@ -154,7 +154,7 @@ class CategoryItem extends KunenaLayout
                 $actions['markread'] = $this->subLayout('Widget/Button')
                     ->setProperties(
                         ['url'              => $url, 'name' => 'markread', 'scope' => 'category', 'type' => 'user',
-                                     'icon' => KunenaIcons::bookmark(), ]
+                                     'icon' => KunenaIcons::bookmark(), ],
                     );
             }
         }
@@ -168,14 +168,14 @@ class CategoryItem extends KunenaLayout
                 $actions['subscribe'] = $this->subLayout('Widget/Button')
                     ->setProperties(
                         ['url'  => $url, 'name' => 'subscribe', 'scope' => 'category', 'type' => 'user',
-                         'icon' => KunenaIcons::email(), ]
+                         'icon' => KunenaIcons::email(), ],
                     );
             } else {
                 $url                    = KunenaRoute::_('index.php?option=com_kunena&view=category&task=unsubscribe&catid=' . $category->id . $token);
                 $actions['unsubscribe'] = $this->subLayout('Widget/Button')
                     ->setProperties(
                         ['url'  => $url, 'name' => 'unsubscribe', 'scope' => 'category', 'type' => 'user',
-                         'icon' => KunenaIcons::emailOpen(), ]
+                         'icon' => KunenaIcons::emailOpen(), ],
                     );
             }
         }

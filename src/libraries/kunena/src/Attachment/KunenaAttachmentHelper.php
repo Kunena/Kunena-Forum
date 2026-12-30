@@ -884,7 +884,7 @@ abstract class KunenaAttachmentHelper
 
                 // The id keeps equal attachments in the order they were uploaded.
                 return $result ?: ((int) $a->id <=> (int) $b->id);
-            }
+            },
         );
 
         return strtolower($direction) === 'desc' ? array_reverse($attachments, true) : $attachments;

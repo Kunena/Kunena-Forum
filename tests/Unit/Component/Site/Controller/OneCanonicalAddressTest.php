@@ -42,7 +42,7 @@ class OneCanonicalAddressTest extends UnitTestCase
     {
         $this->assertStringContainsString(
             'KunenaRoute::getItemID("index.php?option=com_kunena&view=user&userid={$userid}")',
-            Files::read('src/site/src/Controller/User/Item/UserItemDisplay.php')
+            Files::read('src/site/src/Controller/User/Item/UserItemDisplay.php'),
         );
     }
 }

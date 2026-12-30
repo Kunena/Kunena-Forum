@@ -78,7 +78,7 @@ abstract class KunenaSocialMeta
         $url  = $uri->toString(['scheme', 'host', 'port', 'path']);
         $keep = array_intersect_key(
             $uri->getQuery(true),
-            array_flip(['option', 'view', 'layout', 'mode', 'catid', 'id', 'userid', 'Itemid', 'lang'])
+            array_flip(['option', 'view', 'layout', 'mode', 'catid', 'id', 'userid', 'Itemid', 'lang']),
         );
         $keep = array_filter($keep, is_scalar(...));
 

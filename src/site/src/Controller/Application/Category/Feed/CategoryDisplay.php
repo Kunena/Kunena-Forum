@@ -111,7 +111,7 @@ class CategoryDisplay extends KunenaControllerDisplay
             KunenaFeedCache::items(
                 $this->document,
                 ['category', ...array_map(KunenaFeedCache::topic(...), array_values((array) $this->topics))],
-                $this->displayTopicRows(...)
+                $this->displayTopicRows(...),
             );
         }
 

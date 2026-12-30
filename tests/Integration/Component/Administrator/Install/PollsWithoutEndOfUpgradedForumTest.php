@@ -39,7 +39,7 @@ class PollsWithoutEndOfUpgradedForumTest extends IntegrationTestCase implements 
 
         $this->assertSame(
             ['1000-01-01 00:00:00', '1000-01-01 00:00:00', '2015-05-05 12:00:00'],
-            array_column($this->fetchAll('SELECT polltimetolive FROM #__kunena_polls ORDER BY id'), 'polltimetolive')
+            array_column($this->fetchAll('SELECT polltimetolive FROM #__kunena_polls ORDER BY id'), 'polltimetolive'),
         );
     }
 

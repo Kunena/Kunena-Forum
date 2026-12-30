@@ -90,7 +90,7 @@ abstract class KunenaLinkPreview
         try {
             $controller = Factory::getContainer()->get(CacheControllerFactoryInterface::class)->createCacheController(
                 'output',
-                ['defaultgroup' => 'com_kunena_linkpreview', 'caching' => true, 'lifetime' => 60 * 24 * 30]
+                ['defaultgroup' => 'com_kunena_linkpreview', 'caching' => true, 'lifetime' => 60 * 24 * 30],
             );
 
             return $controller->cache;

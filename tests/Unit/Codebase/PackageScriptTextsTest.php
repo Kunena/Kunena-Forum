@@ -37,7 +37,7 @@ class PackageScriptTextsTest extends UnitTestCase
 
     public function testNoNoticeOfTheChecksIsATextInTheCode(): void
     {
-        preg_match_all('/enqueueMessage\(([^;]*)\'notice\'\s*\);/', Files::read('src/script.php'), $found);
+        preg_match_all('/enqueueMessage\(([^;]*)\'notice\',?\s*\);/', Files::read('src/script.php'), $found);
 
         $this->assertGreaterThan(5, \count($found[1]));
 
@@ -71,7 +71,7 @@ class PackageScriptTextsTest extends UnitTestCase
     {
         $this->assertMatchesRegularExpression(
             '~todir="\$\{build_dir\}/distribution/language"\s+overwrite="true">\s*<fileset dir="src/language" />~',
-            Files::read('build.xml')
+            Files::read('build.xml'),
         );
     }
 }

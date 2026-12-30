@@ -83,7 +83,7 @@ class KunenaMessageHelperLocationSameTimeTest extends IntegrationTestCase implem
                 3 => ['oldest first' => 2, 'newest first' => 1],
                 4 => ['oldest first' => 3, 'newest first' => 0],
             ],
-            $places
+            $places,
         );
     }
 }

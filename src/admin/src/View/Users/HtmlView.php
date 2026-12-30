@@ -83,7 +83,7 @@ class HtmlView extends BaseHtmlView
         $toolbar->standardButton(
             'cancel',
             'COM_KUNENA_LOGOUT',
-            'users.logout'
+            'users.logout',
         )
             ->listCheck(true);
 

@@ -319,14 +319,14 @@ class KunenaTopicDeleteAttachmentsTest extends IntegrationTestCase implements DB
     public function testAShownTopicDeletedForGoodLeavesTheCountersOfItsCategory(): void
     {
         $this->getDBDriver()->setQuery(
-            'UPDATE #__kunena_categories SET numTopics = 1, numPosts = 1, last_topic_id = ' . self::TARGET . ', last_post_id = 1, last_post_time = 1000 WHERE id = ' . self::CATEGORY
+            'UPDATE #__kunena_categories SET numTopics = 1, numPosts = 1, last_topic_id = ' . self::TARGET . ', last_post_id = 1, last_post_time = 1000 WHERE id = ' . self::CATEGORY,
         )->execute();
 
         $this->assertTrue(KunenaTopicHelper::get(self::TARGET)->delete());
 
         $this->assertEquals(
             [['numTopics' => 0, 'numPosts' => 0, 'last_topic_id' => 0, 'last_post_id' => 0]],
-            $this->fetchAll('SELECT numTopics, numPosts, last_topic_id, last_post_id FROM #__kunena_categories WHERE id = ' . self::CATEGORY)
+            $this->fetchAll('SELECT numTopics, numPosts, last_topic_id, last_post_id FROM #__kunena_categories WHERE id = ' . self::CATEGORY),
         );
     }
 }

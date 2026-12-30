@@ -50,7 +50,7 @@ class UserModelPageTest extends LibraryTestCase
         $application->method('getInput')->willReturn(new Input($request));
         // The visitor was on the third page of ten members.
         $application->method('getUserStateFromRequest')->willReturnCallback(
-            static fn ($key, $name, $default = null) => $request[$name] ?? ['limitstart' => 20, 'limit' => 10][$name] ?? $default
+            static fn ($key, $name, $default = null) => $request[$name] ?? ['limitstart' => 20, 'limit' => 10][$name] ?? $default,
         );
         Factory::$application = $application;
 

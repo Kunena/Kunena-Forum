@@ -129,7 +129,7 @@ class TopicStopForumSpamCacheTest extends UnitTestCase
     {
         $this->assertSame(
             ['listed' => true, 'kept' => ['1'], 'minutes' => 10],
-            ['listed' => $this->check(true), 'kept' => array_values($this->stored), 'minutes' => $this->options['lifetime']]
+            ['listed' => $this->check(true), 'kept' => array_values($this->stored), 'minutes' => $this->options['lifetime']],
         );
     }
 

@@ -73,7 +73,7 @@ class TopicFormHistoryDisplay extends KunenaControllerDisplay
             $this->topic,
             0,
             (int) $this->config->historyLimit,
-            'DESC'
+            'DESC',
         );
 
         $this->replycount   = $this->topic->getReplies();

@@ -82,7 +82,7 @@ class KunenaLanguageOverridesTest extends UnitTestCase
         $this->assertSame([], T::check(['COM_KUNENA_N_POSTS_2' => '%d posty', 'COM_KUNENA_N_POSTS_FEW' => '%d posty'], $english));
         $this->assertSame(
             ['COM_KUNENA_N_POSTS_3' => 'dropped', 'COM_KUNENA_OLD_2' => T::UNKNOWN],
-            array_column(T::check(['COM_KUNENA_N_POSTS_3' => 'posty', 'COM_KUNENA_OLD_2' => 'x'], $english), 'kind', 'key')
+            array_column(T::check(['COM_KUNENA_N_POSTS_3' => 'posty', 'COM_KUNENA_OLD_2' => 'x'], $english), 'kind', 'key'),
         );
     }
 

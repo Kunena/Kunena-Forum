@@ -92,7 +92,7 @@ class KunenaBBCodeTableauTest extends UnitTestCase
     {
         $this->assertSame(
             ['VGContest_InteractiveFiscalCalendar', 'FYCalendar'],
-            KunenaBBCodeLibrary::tableauNames('https://public.tableau.com/views/VGContest_InteractiveFiscalCalendar/FYCalendar?:embed=y&amp;publish=yes')
+            KunenaBBCodeLibrary::tableauNames('https://public.tableau.com/views/VGContest_InteractiveFiscalCalendar/FYCalendar?:embed=y&amp;publish=yes'),
         );
         $this->assertSame(['Book-1.2', 'Sheet_1'], KunenaBBCodeLibrary::tableauNames(' https://public.tableau.com/views/Book-1.2/Sheet_1 '));
     }
@@ -124,7 +124,7 @@ class KunenaBBCodeTableauTest extends UnitTestCase
     {
         $html = $this->layout(
             'src/site/template/aurelia/layouts/bbcode/tableau/default.php',
-            ['vizualization' => "x' onerror='alert(1)", 'vizualizationTab' => 'y"z<b>']
+            ['vizualization' => "x' onerror='alert(1)", 'vizualizationTab' => 'y"z<b>'],
         );
 
         $this->assertStringNotContainsString("' onerror='", $html);
@@ -142,7 +142,7 @@ class KunenaBBCodeTableauTest extends UnitTestCase
     {
         $html = $this->layout(
             'src/site/template/aurelia/layouts/bbcode/tableau/default.php',
-            ['vizualization' => 'Book', 'vizualizationTab' => 'Sheet', 'height' => 0]
+            ['vizualization' => 'Book', 'vizualizationTab' => 'Sheet', 'height' => 0],
         );
 
         $this->assertStringNotContainsString('<param', $html);
@@ -153,7 +153,7 @@ class KunenaBBCodeTableauTest extends UnitTestCase
 
         $high = $this->layout(
             'src/site/template/aurelia/layouts/bbcode/tableau/default.php',
-            ['vizualization' => 'Book', 'vizualizationTab' => 'Sheet', 'height' => 900]
+            ['vizualization' => 'Book', 'vizualizationTab' => 'Sheet', 'height' => 900],
         );
 
         $this->assertStringContainsString('height="900px"', $high);

@@ -307,7 +307,7 @@ document.addEventListener('DOMContentLoaded', function () {
 			kShowAccessType('kaccess', select);
 		});
 	}
-});"
+});",
             );
         }
 
@@ -463,7 +463,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             $byLanguage[$key] ??= array_filter(
                 $read[$user->userid],
-                static fn ($categoryId): bool => KunenaMultilanguage::isVisible(KunenaCategoryHelper::get((int) $categoryId)->language)
+                static fn ($categoryId): bool => KunenaMultilanguage::isVisible(KunenaCategoryHelper::get((int) $categoryId)->language),
             );
 
             $allowed = $byLanguage[$key];

@@ -42,7 +42,7 @@ class KunenaTranslationCheckTest extends UnitTestCase
         $result = T::compare(
             ['A' => 'Last edit: %s by %s.', 'B' => '%d posts', 'C' => 'The file %s'],
             ['A' => 'Laatst bewerkt %s.', 'B' => '%s berichten', 'C' => "Het bestand '\$file'"],
-            'nl-NL'
+            'nl-NL',
         );
 
         // A placeholder more makes sprintf() fail: it comes first. A placeholder less only drops the value.

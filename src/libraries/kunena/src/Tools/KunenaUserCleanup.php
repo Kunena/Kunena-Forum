@@ -410,7 +410,7 @@ class KunenaUserCleanup
 
             $messages += array_filter(
                 KunenaMessageHelper::getMessages($db->setQuery($query)->loadColumn(), 'none'),
-                static fn (KunenaMessage $message): bool => !self::refusalAnywhere($message, $right)
+                static fn (KunenaMessage $message): bool => !self::refusalAnywhere($message, $right),
             );
         }
 

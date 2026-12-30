@@ -90,7 +90,7 @@ class SvgFilesTest extends UnitTestCase
                     $this->assertMatchesRegularExpression(
                         '/url\(\s*#' . preg_quote($id->value, '/') . '\s*\)|href="#' . preg_quote($id->value, '/') . '"/',
                         $source,
-                        $file . ': the id ' . $id->value . ' is used'
+                        $file . ': the id ' . $id->value . ' is used',
                     );
                 }
             }

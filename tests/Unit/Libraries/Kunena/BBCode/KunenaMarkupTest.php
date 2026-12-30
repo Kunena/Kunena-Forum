@@ -146,8 +146,8 @@ class KunenaMarkupTest extends UnitTestCase
             KunenaMarkup::toBBCode(
                 '<table><thead class="x"><tr><th>a</th></tr></thead><tbody><tr><td>b</td></tr></tbody><tfoot><tr><td>c</td></tr></tfoot></table>',
                 false,
-                true
-            )
+                true,
+            ),
         );
     }
 
@@ -303,7 +303,7 @@ class KunenaMarkupTest extends UnitTestCase
     {
         $this->assertSame(
             "[quote=\"Jane\"]\n[code]echo 1;[/code]\nDoes it work?[/quote]\n\nTry:\n[code]ls -l[/code]\nBye",
-            KunenaMarkup::toBBCode("[quote=\"Jane\"]```\necho 1;\n```\nDoes it work?[/quote]\n\nTry:\n```\nls -l\n```\nBye", true, false)
+            KunenaMarkup::toBBCode("[quote=\"Jane\"]```\necho 1;\n```\nDoes it work?[/quote]\n\nTry:\n```\nls -l\n```\nBye", true, false),
         );
         $this->assertSame("[quote]\na\n[code]b[/code]\n[/quote]\nc", KunenaMarkup::toBBCode("[quote]\na\n```\nb\n```[/quote]\nc", true, false));
         $this->assertSame("[quote]\n[size=6][b]Title[/b][/size]\n[/quote]", KunenaMarkup::toBBCode('[quote]# Title[/quote]', true, false));
@@ -317,7 +317,7 @@ class KunenaMarkupTest extends UnitTestCase
     {
         $this->assertSame(
             "[spoiler]\n[code]a[/code]\n[/spoiler]\nanswer\n[code]b[/code]\nend",
-            KunenaMarkup::toBBCode("[spoiler]```\na\n```[/spoiler]\nanswer\n```\nb\n```\nend", true, false)
+            KunenaMarkup::toBBCode("[spoiler]```\na\n```[/spoiler]\nanswer\n```\nb\n```\nend", true, false),
         );
         $this->assertSame("[spoiler=x]\n[ul][li]a\n[/li][li]b\n[/li][/ul]\n[/spoiler]", KunenaMarkup::toBBCode("[spoiler=x]- a\n- b[/spoiler]", true, false));
         $this->assertSame("[center]\n[size=6][b]Title[/b][/size]\n[/center]", KunenaMarkup::toBBCode('[center]# Title[/center]', true, false));
@@ -340,11 +340,11 @@ class KunenaMarkupTest extends UnitTestCase
     {
         $this->assertSame(
             "[table][tr][th][/th][th]Jan[/th][th]Feb[/th][/tr]\n[tr][td]Tom[/td][td]1[/td][td]2[/td][/tr][/table]",
-            KunenaMarkup::toBBCode("||Jan|Feb|\n|---|---|---|\n|Tom|1|2|", true, false)
+            KunenaMarkup::toBBCode("||Jan|Feb|\n|---|---|---|\n|Tom|1|2|", true, false),
         );
         $this->assertSame(
             "[table][tr][th]a | x[/th][th]b[/th][/tr]\n[tr][td][font=monospace]c|d[/font][/td][td]e[/td][/tr][/table]",
-            KunenaMarkup::toBBCode("| a \\| x | b |\n|---|---|\n| `c\\|d` | e |", true, false)
+            KunenaMarkup::toBBCode("| a \\| x | b |\n|---|---|\n| `c\\|d` | e |", true, false),
         );
     }
 
@@ -365,7 +365,7 @@ class KunenaMarkupTest extends UnitTestCase
     {
         $this->assertSame(
             "[ol][li][quote]one[/quote] a\n[/li][li][quote]two[/quote] b\n[/li][/ol]",
-            KunenaMarkup::toBBCode("1. [quote]one[/quote] a\n2. [quote]two[/quote] b", true, false)
+            KunenaMarkup::toBBCode("1. [quote]one[/quote] a\n2. [quote]two[/quote] b", true, false),
         );
         $this->assertStringContainsString('[quote]x[/quote][/td][td]y', KunenaMarkup::toBBCode("|a|b|\n|---|---|\n| [quote]x[/quote] | y |", true, false));
     }
@@ -423,7 +423,7 @@ class KunenaMarkupTest extends UnitTestCase
         foreach (['hide', 'hidetext', 'confidential', 'private'] as $tag) {
             $this->assertSame(
                 "[ul][li][$tag]a\n[ul][li]b\n[/li][/ul]\n[/$tag]\n[/li][li]c\n[/li][/ul]",
-                KunenaMarkup::toBBCode("- [$tag]a\n- b[/$tag]\n- c", true, false)
+                KunenaMarkup::toBBCode("- [$tag]a\n- b[/$tag]\n- c", true, false),
             );
             $this->assertStringContainsString("[/$tag]\nc[/quote]", KunenaMarkup::toBBCode("> [$tag]a\n> b[/$tag]\n> c\nd", true, false));
         }

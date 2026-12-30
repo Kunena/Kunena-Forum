@@ -199,7 +199,7 @@ class UserControllerBanPostsTest extends ControllerTestCase
 
         $this->assertSame(
             ['userid' => self::SPAMMER, 'fields' => ['level' => 1, 'end' => '2020-01-01 00:00:00', 'public' => 'Spam <3', 'private' => 'Third time', 'comment' => 'See topic 1']],
-            $this->userState['com_kunena.ban.refused'] ?? null
+            $this->userState['com_kunena.ban.refused'] ?? null,
         );
 
         // The box of a message has no such form.

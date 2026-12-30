@@ -178,7 +178,7 @@ class KunenaTopicHelperTrashTest extends IntegrationTestCase implements DBTestIn
 
         $this->assertSame(
             [['id' => 1, 'hold' => 0], ['id' => 2, 'hold' => 1], ['id' => 3, 'hold' => 2]],
-            array_map(static fn (array $row): array => ['id' => (int) $row['id'], 'hold' => (int) $row['hold']], $this->fetchAll('SELECT id, hold FROM #__kunena_messages WHERE thread = ' . self::TARGET . ' ORDER BY id'))
+            array_map(static fn (array $row): array => ['id' => (int) $row['id'], 'hold' => (int) $row['hold']], $this->fetchAll('SELECT id, hold FROM #__kunena_messages WHERE thread = ' . self::TARGET . ' ORDER BY id')),
         );
     }
 }

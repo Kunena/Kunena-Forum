@@ -216,7 +216,7 @@ class KunenaStructuredDataTest extends UnitTestCase
 
         $this->assertSame(
             ['@type' => 'InteractionCounter', 'interactionType' => 'https://schema.org/CommentAction', 'userInteractionCount' => 7],
-            $data['interactionStatistic']
+            $data['interactionStatistic'],
         );
         $this->assertSame(7, $data['commentCount']);
     }
@@ -224,7 +224,7 @@ class KunenaStructuredDataTest extends UnitTestCase
     public function testTheHiddenTextIsLeftOut(): void
     {
         $data = $this->data(null, $this->message(
-            "Visible [hide]secret-hide[/hide] [confidential]secret-conf[/confidential]\n\n [private]secret-priv[/private] end"
+            "Visible [hide]secret-hide[/hide] [confidential]secret-conf[/confidential]\n\n [private]secret-priv[/private] end",
         ));
 
         $this->assertStringContainsString('Visible', $data['text']);

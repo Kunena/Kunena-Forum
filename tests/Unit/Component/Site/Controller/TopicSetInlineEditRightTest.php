@@ -41,7 +41,7 @@ class TopicSetInlineEditRightTest extends UnitTestCase
         // Both tasks which change the inline state check it before the change.
         $this->assertLessThan(
             strpos($this->method($source, '    public function setinline()'), '$this->changeinline('),
-            strpos($this->method($source, '    public function setinline()'), '$this->checkpermissions(')
+            strpos($this->method($source, '    public function setinline()'), '$this->checkpermissions('),
         );
         $remove = $this->method($source, '    public function removeinlineonattachment()');
         $this->assertLessThan(strpos($remove, '->setInline(0)'), strpos($remove, '$this->checkpermissions('));

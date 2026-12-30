@@ -269,7 +269,7 @@ class KunenaDiagnosticsRepairsTest extends IntegrationTestCase implements DBTest
 
         $queries = array_filter(
             array_map(trim(...), preg_split('/\R/', file_get_contents(\dirname(__DIR__, 5) . '/src/admin/sql/updates/mysql/8.0.0-DEV.sql'))),
-            static fn (string $line): bool => str_starts_with($line, 'DELETE a FROM `#__kunena_private')
+            static fn (string $line): bool => str_starts_with($line, 'DELETE a FROM `#__kunena_private'),
         );
 
         $this->assertCount(4, $queries);
@@ -357,7 +357,7 @@ class KunenaDiagnosticsRepairsTest extends IntegrationTestCase implements DBTest
                 ['topic_id' => 70, 'posts' => 1, 'last_post_id' => 700, 'owner' => 1],
                 ['topic_id' => 71, 'posts' => 0, 'last_post_id' => 0, 'owner' => 1],
             ],
-            $this->fetchAll('SELECT topic_id, posts, last_post_id, owner FROM #__kunena_user_topics WHERE user_id = 4444 ORDER BY topic_id')
+            $this->fetchAll('SELECT topic_id, posts, last_post_id, owner FROM #__kunena_user_topics WHERE user_id = 4444 ORDER BY topic_id'),
         );
         $this->assertSame(0, KunenaDiagnostics::count('topicsOwnersOrphaned'));
     }
@@ -383,7 +383,7 @@ class KunenaDiagnosticsRepairsTest extends IntegrationTestCase implements DBTest
         $this->assertTrue(KunenaDiagnostics::fix('movedAndMessages'));
         $this->assertSame(
             [['id' => 900, 'thread' => 90, 'catid' => 3], ['id' => 901, 'thread' => 90, 'catid' => 3], ['id' => 902, 'thread' => 92, 'catid' => 2]],
-            $this->fetchAll('SELECT id, thread, catid FROM #__kunena_messages ORDER BY id')
+            $this->fetchAll('SELECT id, thread, catid FROM #__kunena_messages ORDER BY id'),
         );
         $this->assertSame([['posts' => 2, 'last_post_id' => 901]], $this->fetchAll('SELECT posts, last_post_id FROM #__kunena_topics WHERE id = 90'));
     }

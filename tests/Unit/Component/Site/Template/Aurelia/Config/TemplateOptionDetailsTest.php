@@ -194,7 +194,7 @@ class TemplateOptionDetailsTest extends UnitTestCase
         $this->assertMatchesRegularExpression(
             '/^(#[0-9a-fA-F]{3,8}|inherit|transparent|currentcolor|[a-z]+)$/',
             (string) $field['default'],
-            "The start value of the colour $name is no colour."
+            "The start value of the colour $name is no colour.",
         );
     }
 
@@ -205,7 +205,7 @@ class TemplateOptionDetailsTest extends UnitTestCase
             $this->assertDoesNotMatchRegularExpression(
                 '/[\'"]' . preg_quote($name, '/') . '[\'"]/',
                 self::code(),
-                "The option $name is read by the code now: take it out of KNOWN_UNUSED."
+                "The option $name is read by the code now: take it out of KNOWN_UNUSED.",
             );
 
             return;
@@ -229,7 +229,7 @@ class TemplateOptionDetailsTest extends UnitTestCase
         preg_match_all(
             '/(?:getTemplate\(\)|KunenaTemplate::getInstance\(\)|ktemplate|templateParams|\$template)->(?:params->)?get\(\s*[\'"](\w+)[\'"]/',
             self::code(),
-            $matches
+            $matches,
         );
 
         $missing = array_values(array_diff(array_unique($matches[1]), array_keys(self::fields())));
@@ -244,7 +244,7 @@ class TemplateOptionDetailsTest extends UnitTestCase
         preg_match_all(
             '/(?:getTemplate\(\)|KunenaTemplate::getInstance\(\)|ktemplate|templateParams|\$template)->(?:params->)?get\(\s*[\'"](\w+)[\'"]/',
             self::code(),
-            $matches
+            $matches,
         );
 
         foreach (self::KNOWN_UNDEFINED as $name) {

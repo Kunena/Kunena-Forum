@@ -135,8 +135,8 @@ class MailsqueuesModel extends ListModel
         $query->select(
             $this->getState(
                 'list.select',
-                'a.id, a.subject, a.messageId, a.url, a.emailListJson, a.categoryName, a.once, a.send'
-            )
+                'a.id, a.subject, a.messageId, a.url, a.emailListJson, a.categoryName, a.once, a.send',
+            ),
         );
 
         $query->from($db->quoteName('#__kunena_notifications_mailsqueue', 'a'));

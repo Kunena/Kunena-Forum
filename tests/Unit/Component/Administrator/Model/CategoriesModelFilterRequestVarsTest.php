@@ -28,11 +28,11 @@ class CategoriesModelFilterRequestVarsTest extends UnitTestCase
 
         $this->assertStringContainsString(
             "getUserStateFromRequest(\$this->context . '.filter.anonymous', 'filter_anonymous')",
-            $source
+            $source,
         );
         $this->assertStringContainsString(
             "getUserStateFromRequest(\$this->context . '.filter.levels', 'filter_levels')",
-            $source
+            $source,
         );
         $this->assertStringNotContainsString("'.filter.anonymous', 'anonymous')", $source);
         $this->assertStringNotContainsString("'.filter.level', 'level')", $source);

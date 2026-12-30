@@ -89,7 +89,7 @@ class KunenaTopicUserReadMergeTest extends IntegrationTestCase implements DBTest
 
         $marks = array_map(
             intval(...),
-            array_column($this->fetchAll('SELECT user_id, time FROM #__kunena_user_read WHERE topic_id = ' . self::TARGET . ' ORDER BY user_id'), 'time', 'user_id')
+            array_column($this->fetchAll('SELECT user_id, time FROM #__kunena_user_read WHERE topic_id = ' . self::TARGET . ' ORDER BY user_id'), 'time', 'user_id'),
         );
 
         // Before the first message of the topic which he did not read; the earlier of the two marks for the user who read both.

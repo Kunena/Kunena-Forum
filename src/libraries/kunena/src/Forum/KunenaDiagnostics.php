@@ -1899,7 +1899,7 @@ abstract class KunenaDiagnostics
         if ($ids !== []) {
             Factory::getContainer()->get('DatabaseDriver')->setQuery(
                 'UPDATE #__kunena_topics AS a INNER JOIN (SELECT thread, MIN(hold) AS hold FROM #__kunena_messages WHERE moved=0 GROUP BY thread) AS c'
-                . ' ON c.thread=a.id SET a.hold=c.hold WHERE a.id IN (' . implode(',', $ids) . ')'
+                . ' ON c.thread=a.id SET a.hold=c.hold WHERE a.id IN (' . implode(',', $ids) . ')',
             )->execute();
         }
 
@@ -2740,7 +2740,7 @@ abstract class KunenaDiagnostics
         $db->setQuery(
             'UPDATE ' . $from . ' SET m.thread=t.id, m.catid=t.category_id,'
             . ' m.deleted_time=IF(t.hold IN (2,3) AND m.hold!=1 AND m.deleted_time=0, ' . time() . ', m.deleted_time),'
-            . ' m.hold=IF(m.hold=0 AND t.hold IN (1,2,3), t.hold, m.hold)' . $where
+            . ' m.hold=IF(m.hold=0 AND t.hold IN (1,2,3), t.hold, m.hold)' . $where,
         )->execute();
 
         // The links too: the author has the post in one topic.

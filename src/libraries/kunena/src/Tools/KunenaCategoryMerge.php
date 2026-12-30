@@ -187,7 +187,7 @@ class KunenaCategoryMerge
                             ->set($db->quoteName('hold') . ' = ' . KunenaForum::DELETED)
                             ->set($db->quoteName('category_id') . ' = ' . $into)
                             ->where($db->quoteName('category_id') . ' = ' . $from)
-                            ->where($db->quoteName('moved_id') . ' > 0')
+                            ->where($db->quoteName('moved_id') . ' > 0'),
                     )->execute();
                     $result['closed'] = $category->delete();
                 } else {

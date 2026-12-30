@@ -68,7 +68,7 @@ class KunenaBBCodeDoubleBracketsTest extends UnitTestCase
     {
         $this->assertSame(
             ['Matrix [[1,2],[3,4]] done', 'See [[Main Page]].'],
-            [$this->parse('Matrix [[1,2],[3,4]] done'), $this->parse('See [[Main Page]].')]
+            [$this->parse('Matrix [[1,2],[3,4]] done'), $this->parse('See [[Main Page]].')],
         );
     }
 }

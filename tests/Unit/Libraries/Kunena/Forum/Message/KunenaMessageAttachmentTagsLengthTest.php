@@ -52,7 +52,7 @@ class KunenaMessageAttachmentTagsLengthTest extends UnitTestCase
     {
         $this->assertSame(
             'See [attachment=12345]photo.jpg[/attachment] and [attachment=12346]map.png[/attachment]',
-            $this->attach('See [attachment:1]photo.jpg[/attachment] and [attachment:2][/attachment]', [1 => [12345, 'photo.jpg'], 2 => [12346, 'map.png']])
+            $this->attach('See [attachment:1]photo.jpg[/attachment] and [attachment:2][/attachment]', [1 => [12345, 'photo.jpg'], 2 => [12346, 'map.png']]),
         );
     }
 
@@ -62,7 +62,7 @@ class KunenaMessageAttachmentTagsLengthTest extends UnitTestCase
 
         $this->assertSame(
             $text . '[attachment=12345][/attachment]',
-            $this->attach($text . '[attachment:1]photo.jpg[/attachment]', [1 => [12345, str_repeat('n', 186) . '.jpg']])
+            $this->attach($text . '[attachment:1]photo.jpg[/attachment]', [1 => [12345, str_repeat('n', 186) . '.jpg']]),
         );
     }
 

@@ -89,7 +89,7 @@ class KunenaConfigBrokenCacheTest extends UnitTestCase
 
         // Each request has its own controller.
         $settings = fn () => @self::invoke(KunenaConfig::class, 'getCachedConfig', $path, new CallbackController(
-            ['storage' => 'file', 'cachebase' => $this->folder, 'defaultgroup' => 'com_kunena_configuration', 'caching' => true, 'lifetime' => 5259600]
+            ['storage' => 'file', 'cachebase' => $this->folder, 'defaultgroup' => 'com_kunena_configuration', 'caching' => true, 'lifetime' => 5259600],
         ));
 
         try {

@@ -305,7 +305,7 @@ abstract class KunenaDraftHelper
 
         $fields['poll_options'] = array_map(
             static fn ($option): string => mb_substr(\is_scalar($option) ? (string) $option : '', 0, 255),
-            \array_slice((array) $fields['poll_options'], 0, 100, true)
+            \array_slice((array) $fields['poll_options'], 0, 100, true),
         );
 
         // The uploads of the form, also those which are not inserted in the text: the draft did not have them, and the post was sent without.

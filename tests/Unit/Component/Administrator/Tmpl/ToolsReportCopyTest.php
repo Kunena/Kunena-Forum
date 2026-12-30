@@ -29,7 +29,7 @@ class ToolsReportCopyTest extends UnitTestCase
         $this->assertLessThan(
             strpos($source, 'navigator.clipboard.writeText('),
             (int) strpos($source, 'if (navigator.clipboard && window.isSecureContext)') ?: PHP_INT_MAX,
-            'Asked for before it is used.'
+            'Asked for before it is used.',
         );
         $this->assertLessThan(strpos($source, 'navigator.clipboard.writeText('), strpos($source, 'input.select()'), 'Selected in any case.');
     }

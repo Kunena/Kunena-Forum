@@ -67,7 +67,7 @@ class KunenaSettingsSnapshotTest extends UnitTestCase
         $this->assertSame([], S::changed(['latestCategory' => ['0']], ['latestCategory' => '0']));
         $this->assertSame(
             ['latestCategory' => ['from' => ['0'], 'to' => ['3', '5']]],
-            S::preview(['latestCategory' => ['3', '5']], ['latestCategory' => ['0']])['changes']
+            S::preview(['latestCategory' => ['3', '5']], ['latestCategory' => ['0']])['changes'],
         );
     }
 
@@ -86,7 +86,7 @@ class KunenaSettingsSnapshotTest extends UnitTestCase
         $preview = S::preview(
             ['thankYouMax' => 'abc', 'messagesPerPage' => [5], 'userEditTimeGrace' => '-5', 'boardTitle' => 'New'],
             $current,
-            $ranges
+            $ranges,
         );
 
         $this->assertSame(['boardTitle' => ['from' => 'Forum', 'to' => 'New']], $preview['changes']);

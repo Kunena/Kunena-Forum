@@ -66,7 +66,7 @@ abstract class KunenaParser
         return (string) preg_replace_callback(
             '/(\s(?:href|src)=")(\/(?!\/))/i',
             static fn ($matches): string => $matches[1] . $host . $matches[2],
-            $html
+            $html,
         );
     }
 

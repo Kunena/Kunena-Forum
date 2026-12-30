@@ -103,7 +103,7 @@ trait TopicFormDataTrait
             // The words of the subject, without the very short ones (the, a, is, ...).
             $words = array_unique(array_filter(
                 preg_split('/[\s\p{P}]+/u', mb_strtolower($subject), -1, PREG_SPLIT_NO_EMPTY),
-                static fn ($word): bool => mb_strlen($word) >= 3
+                static fn ($word): bool => mb_strlen($word) >= 3,
             ));
             $words = \array_slice($words, 0, 6);
 

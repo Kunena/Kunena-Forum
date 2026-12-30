@@ -90,7 +90,7 @@ class KunenaMessageQueuedRecipientTest extends UnitTestCase
 
         $user = fn (int $id, string $username, bool $profile, int $blocked = 0): KunenaUser => $this->bare(
             KunenaUser::class,
-            ['userid' => $id, 'username' => $username, '_exists' => $profile, 'blocked' => $blocked, 'banned' => null]
+            ['userid' => $id, 'username' => $username, '_exists' => $profile, 'blocked' => $blocked, 'banned' => null],
         );
 
         $this->replace(PluginHelper::class, 'plugins', []);

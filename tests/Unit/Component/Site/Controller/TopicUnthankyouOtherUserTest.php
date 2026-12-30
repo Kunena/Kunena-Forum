@@ -37,7 +37,7 @@ class TopicUnthankyouOtherUserTest extends UnitTestCase
         // The link which sends the user.
         $this->assertStringContainsString(
             'unthankyou&userid={$userid}',
-            Files::read('src/site/src/Controller/Topic/Item/Message/TopicItemMessageDisplay.php')
+            Files::read('src/site/src/Controller/Topic/Item/Message/TopicItemMessageDisplay.php'),
         );
     }
 }

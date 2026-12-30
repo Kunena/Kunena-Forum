@@ -108,7 +108,7 @@ class TopicParamsOfUpgradedForumTest extends IntegrationTestCase implements DBTe
         $block   = simplexml_load_string(Files::read('src/admin/install/kunena.install.upgrade.xml'))->xpath('//version[@version="8.0.0-RC2-DEV"]/query');
         $queries = array_filter(
             array_map(static fn ($query): string => trim((string) $query), $block),
-            static fn (string $query): bool => str_contains($query, '`#__kunena_topics`') && str_contains($query, '`params`')
+            static fn (string $query): bool => str_contains($query, '`#__kunena_topics`') && str_contains($query, '`params`'),
         );
 
         $this->assertCount(2, $queries);

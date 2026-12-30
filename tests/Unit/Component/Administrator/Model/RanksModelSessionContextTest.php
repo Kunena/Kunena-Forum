@@ -31,7 +31,7 @@ class RanksModelSessionContextTest extends UnitTestCase
             '/getUserStateFromRequest\(\$this->context \. \'([^\']+)\'/',
             $m[0],
             $keys,
-            PREG_SET_ORDER
+            PREG_SET_ORDER,
         );
 
         $this->assertCount(4, $keys);

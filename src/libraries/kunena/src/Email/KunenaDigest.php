@@ -303,7 +303,7 @@ abstract class KunenaDigest
 
         $db->setQuery(
             'INSERT IGNORE INTO ' . $db->quoteName('#__kunena_digest')
-            . ' (' . implode(', ', $db->quoteName(['user_id', 'message_id', 'created_time'])) . ') VALUES (' . implode('), (', $rows) . ')'
+            . ' (' . implode(', ', $db->quoteName(['user_id', 'message_id', 'created_time'])) . ') VALUES (' . implode('), (', $rows) . ')',
         )->execute();
     }
 
@@ -489,7 +489,7 @@ abstract class KunenaDigest
                 $subscribed = self::subscriptions(
                     (int) $user->userid,
                     array_map(static fn (KunenaMessage $message): int => (int) $message->thread, $messages),
-                    array_map(static fn (KunenaMessage $message): int => (int) $message->catid, $messages)
+                    array_map(static fn (KunenaMessage $message): int => (int) $message->catid, $messages),
                 );
             }
 
@@ -559,14 +559,14 @@ abstract class KunenaDigest
                         $message->getTime()->toKunena('datetime', $timezone),
                         KunenaEmail::utm($base . $message->getPermaUrl(null, false)),
                         $excerpt,
-                        Text::_('COM_KUNENA_DIGEST_READ')
+                        Text::_('COM_KUNENA_DIGEST_READ'),
                     );
                 }
 
                 $part = self::topicList(
                     (string) $list[0]->getTopic()->subject,
                     KunenaEmail::utm($base . $list[0]->getPermaUrl(null, false)),
-                    $items
+                    $items,
                 );
                 $posts['html'] .= $part['html'];
                 $posts['text'] .= $part['text'];
@@ -577,7 +577,7 @@ abstract class KunenaDigest
             $settings   = $base . KunenaRoute::_('index.php?option=com_kunena&view=user&layout=edit', false);
             $footerHtml = Text::sprintf(
                 'COM_KUNENA_DIGEST_FOOTER',
-                '<a href="' . self::escape($settings) . '">' . Text::_('COM_KUNENA_DIGEST_SETTINGS') . '</a>'
+                '<a href="' . self::escape($settings) . '">' . Text::_('COM_KUNENA_DIGEST_SETTINGS') . '</a>',
             );
             $footerText = Text::sprintf('COM_KUNENA_DIGEST_FOOTER', Text::_('COM_KUNENA_DIGEST_SETTINGS')) . "\n" . $settings;
             $subject    = MailHelper::cleanSubject(KunenaMailTemplate::plural($texts, 'COM_KUNENA_DIGEST_SUBJECT', $count, (string) $config->boardTitle));

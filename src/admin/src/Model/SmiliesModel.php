@@ -126,8 +126,8 @@ class SmiliesModel extends ListModel
         $query->select(
             $this->getState(
                 'list.select',
-                'a.id, a.code, a.location, a.emoticonbar, a.ordering'
-            )
+                'a.id, a.code, a.location, a.emoticonbar, a.ordering',
+            ),
         );
 
         $query->from($db->quoteName('#__kunena_smileys', 'a'));

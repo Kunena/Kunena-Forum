@@ -234,7 +234,7 @@ class KunenaBBCodeUrlWithoutDefinitionTest extends UnitTestCase
 
         $this->assertGreaterThan(
             $config['trimLongUrlsFront'] + $config['trimLongUrlsBack'] + 4,
-            \strlen(preg_replace('#^https?://#', '', self::addresses()['longer than the shortening'][0]))
+            \strlen(preg_replace('#^https?://#', '', self::addresses()['longer than the shortening'][0])),
         );
     }
 

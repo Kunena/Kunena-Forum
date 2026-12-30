@@ -68,8 +68,8 @@ class KunenaPollRemovedOptionTest extends IntegrationTestCase implements DBTestI
             [[4, 102, 1, 0], [4, 103, 1, self::KEPT], [5, 101, 1, self::REMOVED]],
             array_map(
                 static fn ($row): array => array_map(intval(...), array_values($row)),
-                $this->fetchAll('SELECT pollid, userid, votes, lastvote FROM #__kunena_polls_users ORDER BY pollid, userid')
-            )
+                $this->fetchAll('SELECT pollid, userid, votes, lastvote FROM #__kunena_polls_users ORDER BY pollid, userid'),
+            ),
         );
     }
 

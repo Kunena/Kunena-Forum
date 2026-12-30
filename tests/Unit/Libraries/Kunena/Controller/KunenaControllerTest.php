@@ -76,7 +76,7 @@ class KunenaControllerTest extends UnitTestCase
         $this->assertStringContainsString(
             "if (\$this->config->regOnly && !\$this->me->exists() && !\$this->isRegOnlyGuestTask(\$name)) {\n"
             . "                    throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_LOGIN_NOTIFICATION'), 403);",
-            $source
+            $source,
         );
     }
 }

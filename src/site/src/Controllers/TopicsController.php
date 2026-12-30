@@ -128,7 +128,7 @@ class TopicsController extends KunenaController
                         ['topic_ids' => array_map(static fn ($topic): int => (int) $topic->id, $done)],
                         $topic->getCategory(),
                         $topic,
-                        null
+                        null,
                     );
                 }
             }
@@ -201,7 +201,7 @@ class TopicsController extends KunenaController
                         ['topic_ids' => array_map(static fn ($topic): int => (int) $topic->id, $done)],
                         $topic->getCategory(),
                         $topic,
-                        null
+                        null,
                     );
                 }
             }
@@ -275,7 +275,7 @@ class TopicsController extends KunenaController
                         ['topic_ids' => array_map(static fn ($topic): int => (int) $topic->id, $done)],
                         $topic->getCategory(),
                         $topic,
-                        null
+                        null,
                     );
                 }
             }
@@ -364,7 +364,7 @@ class TopicsController extends KunenaController
                         ['topic_ids' => array_map(static fn ($topic): int => (int) $topic->id, $done)],
                         $topic->getCategory(),
                         $topic,
-                        null
+                        null,
                     );
                 }
             }
@@ -437,7 +437,7 @@ class TopicsController extends KunenaController
                         KunenaLog::LOG_TOPIC_ICON,
                         ['icon_id' => $iconId],
                         $topic->getCategory(),
-                        $topic
+                        $topic,
                     );
                 }
             } catch (Exception $e) {
@@ -588,7 +588,7 @@ class TopicsController extends KunenaController
                             ],
                             $source,
                             $topic,
-                            $message->getAuthor()
+                            $message->getAuthor(),
                         );
                     }
                 }
@@ -607,7 +607,7 @@ class TopicsController extends KunenaController
                         ],
                         $source,
                         $topic,
-                        null
+                        null,
                     );
                 }
             }
@@ -649,7 +649,7 @@ class TopicsController extends KunenaController
                         ['topic_ids' => $ids],
                         $topic->getCategory(),
                         $topic,
-                        null
+                        null,
                     );
                 }
             }
@@ -1001,7 +1001,7 @@ class TopicsController extends KunenaController
             $log,
             ['mesid' => $message->id],
             $category,
-            $message->getTopic()
+            $message->getTopic(),
         );
     }
 }

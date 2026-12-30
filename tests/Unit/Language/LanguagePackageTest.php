@@ -46,7 +46,7 @@ class LanguagePackageTest extends UnitTestCase
                 "admin to administrator/language/$language" => $this->files("src/admin/language/$language"),
                 "site to language/$language"                => $this->files("src/site/language/$language"),
             ],
-            $named
+            $named,
         );
     }
 

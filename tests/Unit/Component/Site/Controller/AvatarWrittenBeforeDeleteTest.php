@@ -52,7 +52,7 @@ class AvatarWrittenBeforeDeleteTest extends UnitTestCase
         $this->assertSame(1, preg_match('/\n    protected function storeNewAvatar\(.*?\n    \}\n/s', $source, $store));
         $this->assertGreaterThan(
             (int) strpos($store[0], '$written = $write($temp);'),
-            (int) strpos($store[0], "\$this->deleteResizedAvatars('users/' . basename(\$target));")
+            (int) strpos($store[0], "\$this->deleteResizedAvatars('users/' . basename(\$target));"),
         );
     }
 }

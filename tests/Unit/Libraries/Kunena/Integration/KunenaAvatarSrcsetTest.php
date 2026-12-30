@@ -29,7 +29,7 @@ class KunenaAvatarSrcsetTest extends UnitTestCase
     {
         $this->assertSame(
             ' srcset="a/36.png?1 1x, a/72.png?1 2x, a/108.png?1 3x"',
-            KunenaAvatar::srcset([1 => 'a/36.png?1', 2 => 'a/72.png?1', 3 => 'a/108.png?1'])
+            KunenaAvatar::srcset([1 => 'a/36.png?1', 2 => 'a/72.png?1', 3 => 'a/108.png?1']),
         );
     }
 

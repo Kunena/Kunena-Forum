@@ -24,7 +24,7 @@ class KunenaModerationQueueTest extends UnitTestCase
     {
         $this->assertSame(
             ['mesid' => 12, 'reason' => 'Spam', 'text' => 'Links'],
-            KunenaModerationQueue::parseReport(['data' => json_encode(['mesid' => '12', 'reason' => 'Spam', 'message' => 'Links'])])
+            KunenaModerationQueue::parseReport(['data' => json_encode(['mesid' => '12', 'reason' => 'Spam', 'message' => 'Links'])]),
         );
         $this->assertSame(['mesid' => 0, 'reason' => '', 'text' => ''], KunenaModerationQueue::parseReport(['data' => 'not json']));
     }

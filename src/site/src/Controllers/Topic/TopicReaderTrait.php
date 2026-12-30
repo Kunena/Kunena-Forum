@@ -251,7 +251,7 @@ trait TopicReaderTrait
                     ['mesid' => $message->id],
                     $category,
                     $message->getTopic(),
-                    $message->getAuthor()
+                    $message->getAuthor(),
                 );
             }
 
@@ -302,7 +302,7 @@ trait TopicReaderTrait
                     ['mesid' => $message->id, 'userid' => (int) $whose->userid],
                     $category,
                     $message->getTopic(),
-                    $message->getAuthor()
+                    $message->getAuthor(),
                 );
             }
 
@@ -726,7 +726,7 @@ trait TopicReaderTrait
             $this->app->setUserState('com_kunena.reportfields', ['mesid' => (int) $this->mesid, 'id' => (int) $topic->id, 'reason' => $reason, 'text' => $text]);
             $this->setRedirect(KunenaRoute::_(
                 "index.php?option=com_kunena&view=topic&layout=report&catid={$topic->category_id}&id={$topic->id}" . ($this->mesid ? '&mesid=' . (int) $this->mesid : ''),
-                false
+                false,
             ));
         };
 
@@ -737,7 +737,7 @@ trait TopicReaderTrait
         if ($flood > 0 && !$this->me->isModerator($topic->getCategory())) {
             $reportCache = Factory::getContainer()->get(CacheControllerFactoryInterface::class)->createCacheController(
                 'output',
-                ['defaultgroup' => 'kunena_report_flood', 'caching' => true, 'lifetime' => (int) ceil($flood / 60) + 1]
+                ['defaultgroup' => 'kunena_report_flood', 'caching' => true, 'lifetime' => (int) ceil($flood / 60) + 1],
             );
             $floodKey    = 'user' . (int) $this->me->userid;
 
@@ -761,7 +761,7 @@ trait TopicReaderTrait
 
         $reportEvent = new GenericEvent(
             'onKunenaReportMessage',
-            ['message' => $message, 'topic' => $topic, 'target' => $target, 'reporter' => $this->me, 'reason' => (string) $reason, 'text' => (string) $text, 'url' => $msglink, 'handled' => false]
+            ['message' => $message, 'topic' => $topic, 'target' => $target, 'reporter' => $this->me, 'reason' => (string) $reason, 'text' => (string) $text, 'url' => $msglink, 'handled' => false],
         );
         $this->app->getDispatcher()->dispatch('onKunenaReportMessage', $reportEvent);
         $handled = (bool) $reportEvent->getArgument('handled', false);
@@ -920,7 +920,7 @@ trait TopicReaderTrait
                     ],
                     $topic->getCategory(),
                     $topic,
-                    $message->getAuthor()
+                    $message->getAuthor(),
                 );
             }
 

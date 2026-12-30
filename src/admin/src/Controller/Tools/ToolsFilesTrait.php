@@ -108,7 +108,7 @@ trait ToolsFilesTrait
 
         $this->app->enqueueMessage(
             Text::plural('COM_KUNENA_TOOLS_ORPHANS_N_DELETED', $result['deleted'], HTMLHelper::_('number.bytes', $result['bytes'])),
-            $result['deleted'] ? 'success' : 'info'
+            $result['deleted'] ? 'success' : 'info',
         );
 
         if ($result['failed']) {
@@ -161,7 +161,7 @@ trait ToolsFilesTrait
 
         $this->app->enqueueMessage(
             Text::plural('COM_KUNENA_TOOLS_CACHES_N_EMPTIED', $result['files'], HTMLHelper::_('number.bytes', $result['bytes'])),
-            'success'
+            'success',
         );
     }
 
@@ -210,7 +210,7 @@ trait ToolsFilesTrait
 
         $this->app->enqueueMessage(
             Text::plural('COM_KUNENA_TOOLS_IMAGES_N_DONE', $result['done'], HTMLHelper::_('number.bytes', $result['saved'])),
-            $result['done'] ? 'success' : 'info'
+            $result['done'] ? 'success' : 'info',
         );
 
         if ($result['kept']) {

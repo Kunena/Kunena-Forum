@@ -150,13 +150,13 @@ trait ToolsPostsTrait
             $this->app->enqueueMessage(
                 Text::_('COM_KUNENA_FORUMPRUNEDFOR') . " " . $pruneDays . " "
                     . Text::_('COM_KUNENA_PRUNEDAYS') . "; " . Text::_('COM_KUNENA_PRUNEDELETED') . " {$count} " . Text::_('COM_KUNENA_PRUNETHREADS'),
-                'success'
+                'success',
             );
         } else {
             $this->app->enqueueMessage(
                 Text::_('COM_KUNENA_FORUMPRUNEDFOR') . " " . $pruneDays . " "
                     . Text::_('COM_KUNENA_PRUNEDAYS') . "; " . Text::_('COM_KUNENA_PRUNETRASHED') . " {$count} " . Text::_('COM_KUNENA_PRUNETHREADS'),
-                'success'
+                'success',
             );
         }
 
@@ -530,7 +530,7 @@ trait ToolsPostsTrait
 
         $this->app->enqueueMessage(
             $removed ? Text::plural('COM_KUNENA_TOOLS_GONE_N_REMOVED', $removed) : Text::_('COM_KUNENA_TOOLS_GONE_NONE_CHOSEN'),
-            $removed ? 'success' : 'warning'
+            $removed ? 'success' : 'warning',
         );
     }
 
@@ -549,7 +549,7 @@ trait ToolsPostsTrait
 
         $changed = KunenaGoneTopics::redirectOnSite(
             ArrayHelper::toInteger((array) $this->input->post->get('ids', [], 'array')),
-            $this->input->post->getString('target', '')
+            $this->input->post->getString('target', ''),
         );
 
         if ($changed < 0) {
@@ -582,7 +582,7 @@ trait ToolsPostsTrait
         // A chosen draft which its user changed or deleted meanwhile is left out: "Choose one or more first" was said when it was the only one.
         $this->app->enqueueMessage(
             $ids ? Text::plural('COM_KUNENA_TOOLS_DRAFTS_N_DELETED', $deleted) : Text::_('COM_KUNENA_TOOLS_DRAFTS_NONE_CHOSEN'),
-            $deleted ? 'success' : 'warning'
+            $deleted ? 'success' : 'warning',
         );
     }
 
@@ -613,7 +613,7 @@ trait ToolsPostsTrait
         if ($config->readOnly || $config->boardOffline) {
             $this->app->enqueueMessage(
                 Text::_($config->boardOffline ? 'COM_KUNENA_A_BOARD_OFFLINE' : 'COM_KUNENA_A_BOARD_READONLY') . ': ' . Text::plural('COM_KUNENA_TOOLS_DRAFTS_N_PUBLISHED', 0),
-                'warning'
+                'warning',
             );
 
             return;

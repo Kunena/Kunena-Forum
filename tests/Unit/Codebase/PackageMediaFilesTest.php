@@ -37,7 +37,7 @@ class PackageMediaFilesTest extends UnitTestCase
     {
         $files = new \RecursiveIteratorIterator(
             new \RecursiveDirectoryIterator($this->folder, \FilesystemIterator::SKIP_DOTS),
-            \RecursiveIteratorIterator::CHILD_FIRST
+            \RecursiveIteratorIterator::CHILD_FIRST,
         );
 
         foreach ($files as $file) {

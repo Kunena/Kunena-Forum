@@ -60,7 +60,7 @@ class KunenaUserMergeTest extends UnitTestCase
             foreach ($columns[1] as $column) {
                 $this->assertTrue(
                     \in_array($column, $handled[$table] ?? [], true) || \in_array($column, $kept[$table] ?? [], true),
-                    "$table.$column is not moved by the merge"
+                    "$table.$column is not moved by the merge",
                 );
             }
         }

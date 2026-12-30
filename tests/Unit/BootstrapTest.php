@@ -33,7 +33,7 @@ class BootstrapTest extends UnitTestCase
 
         $this->assertSame(
             str_replace('\\', '/', realpath(\dirname(__DIR__, 2) . '/src/libraries/kunena/src/Forum/KunenaForum.php')),
-            str_replace('\\', '/', realpath($file))
+            str_replace('\\', '/', realpath($file)),
         );
     }
 

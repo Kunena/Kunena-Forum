@@ -174,7 +174,7 @@ class KunenaUserNameSearchConditionTest extends IntegrationTestCase implements D
         // The list gives the option to the finder.
         $this->assertStringContainsString(
             "->filterByName((string) \$this->state->get('list.search'), (bool) \$this->config->userlistSearchFromStart)",
-            Files::read('src/site/src/Controller/User/Listing/UserListingDisplay.php')
+            Files::read('src/site/src/Controller/User/Listing/UserListingDisplay.php'),
         );
     }
 

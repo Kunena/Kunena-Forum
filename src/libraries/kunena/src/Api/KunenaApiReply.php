@@ -220,7 +220,7 @@ abstract class KunenaApiReply
 
                 return ' ';
             },
-            $text
+            $text,
         );
 
         preg_match_all('#(?<![\w/@.\-])(?:(?:https?|ftp)://|www\d{0,3}\.)[^\s\[\]"\'<>]+#i', $text, $matches);
@@ -379,7 +379,7 @@ abstract class KunenaApiReply
             $fields['message'],
             (string) Uri::getInstance(Uri::root())->getHost(),
             !$me->checkUserAllowedLinksImages(),
-            $moderator || $me->isAdmin() || $topic->isAuthorised('approve', $me) ? null : (int) $config->maxLinks
+            $moderator || $me->isAdmin() || $topic->isAuthorised('approve', $me) ? null : (int) $config->maxLinks,
         );
 
         if (!$config->ipTracking) {

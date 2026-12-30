@@ -168,7 +168,7 @@ class PackageScriptLinkedFoldersTest extends UnitTestCase
     {
         $this->assertMatchesRegularExpression(
             '/function preflight\([^{]*\{\s*if \(!\$this->checkLinkedFolders\(\$type, \$this->packageFolders\(\$parent->manifest\)\)\) \{\s*return false;/',
-            Files::read('src/script.php')
+            Files::read('src/script.php'),
         );
     }
 

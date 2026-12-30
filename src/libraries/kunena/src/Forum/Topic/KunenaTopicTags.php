@@ -61,7 +61,7 @@ abstract class KunenaTopicTags
                 $db->createQuery()
                     ->delete($db->quoteName('#__contentitem_tag_map'))
                     ->where($db->quoteName('type_alias') . ' = ' . $db->quote(self::TYPE_ALIAS))
-                    ->where($db->quoteName('content_item_id') . ' = ' . $topicId)
+                    ->where($db->quoteName('content_item_id') . ' = ' . $topicId),
             )->execute();
             unset(self::$topicTags[$topicId]);
         } catch (Exception) {
@@ -171,13 +171,13 @@ abstract class KunenaTopicTags
                 'UPDATE IGNORE ' . $db->quoteName('#__contentitem_tag_map')
                 . ' SET ' . $db->quoteName('content_item_id') . ' = ' . $to
                 . ' WHERE ' . $db->quoteName('type_alias') . ' = ' . $db->quote(self::TYPE_ALIAS)
-                . ' AND ' . $db->quoteName('content_item_id') . ' = ' . $from
+                . ' AND ' . $db->quoteName('content_item_id') . ' = ' . $from,
             )->execute();
             $db->setQuery(
                 $db->createQuery()
                     ->delete($db->quoteName('#__contentitem_tag_map'))
                     ->where($db->quoteName('type_alias') . ' = ' . $db->quote(self::TYPE_ALIAS))
-                    ->where($db->quoteName('content_item_id') . ' = ' . $from)
+                    ->where($db->quoteName('content_item_id') . ' = ' . $from),
             )->execute();
         } catch (Exception $e) {
             // The tags are an extra: a failure must not stop the move. But an error of a query (a deadlock) has undone what was moved.
@@ -324,7 +324,7 @@ abstract class KunenaTopicTags
                         ->delete($db->quoteName('#__contentitem_tag_map'))
                         ->where($db->quoteName('type_alias') . ' = ' . $db->quote(self::TYPE_ALIAS))
                         ->where($db->quoteName('content_item_id') . ' = ' . $topicId)
-                        ->where($db->quoteName('tag_id') . ' IN (' . implode(',', array_map(intval(...), $remove)) . ')')
+                        ->where($db->quoteName('tag_id') . ' IN (' . implode(',', array_map(intval(...), $remove)) . ')'),
                 )->execute();
             }
 
@@ -333,7 +333,7 @@ abstract class KunenaTopicTags
                     $db->createQuery()
                         ->insert($db->quoteName('#__contentitem_tag_map'))
                         ->columns($db->quoteName(['type_alias', 'core_content_id', 'content_item_id', 'tag_id', 'tag_date', 'type_id']))
-                        ->values($db->quote(self::TYPE_ALIAS) . ', 0, ' . $topicId . ', ' . (int) $tagId . ', ' . $db->quote(Factory::getDate()->toSql()) . ', 0')
+                        ->values($db->quote(self::TYPE_ALIAS) . ', 0, ' . $topicId . ', ' . (int) $tagId . ', ' . $db->quote(Factory::getDate()->toSql()) . ', 0'),
                 )->execute();
             }
 

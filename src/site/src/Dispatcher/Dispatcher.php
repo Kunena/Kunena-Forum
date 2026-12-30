@@ -191,8 +191,8 @@ class Dispatcher extends ComponentDispatcher
             new KunenaBeforeRenderEvent(
                 'onKunenaBeforeRender',
                 ['context' => "com_kunena.{$view}",
-                'content'  => &$contents]
-            )
+                'content'  => &$contents],
+            ),
         );
         $contents = (string) $contents;
         $dispatcher->dispatch(
@@ -200,8 +200,8 @@ class Dispatcher extends ComponentDispatcher
             new KunenaAfterRenderEvent(
                 'onKunenaAfterRender',
                 ['context' => "com_kunena.{$view}",
-                'content'  => &$contents]
-            )
+                'content'  => &$contents],
+            ),
         );
         // The icons which are on the page more than once are defined once (see KunenaSvgIcons::spritesPage()).
         if (KunenaSvgIcons::spritesPage($app->getDocument()->getType(), $app->getInput()->server->getString('HTTP_X_REQUESTED_WITH', ''))) {

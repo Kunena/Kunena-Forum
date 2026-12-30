@@ -320,7 +320,7 @@ abstract class KunenaFinder
                         $value,
                         function (&$item) use ($db): void {
                             $item = $db->quote($item);
-                        }
+                        },
                     );
                     $list = implode(',', $value);
                     $this->query->where("{$this->db->quoteName($field)} {$operation} ({$list})");

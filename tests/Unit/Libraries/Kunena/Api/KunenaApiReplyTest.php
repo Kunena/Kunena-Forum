@@ -45,7 +45,7 @@ class KunenaApiReplyTest extends UnitTestCase
     {
         $this->assertSame(
             ['topic_id' => 12, 'parent_id' => 0, 'message' => 'Hello', 'subscribe' => true],
-            KunenaApiReply::fields(['topic_id' => 12, 'message' => '  Hello ', 'subscribe' => 1])
+            KunenaApiReply::fields(['topic_id' => 12, 'message' => '  Hello ', 'subscribe' => 1]),
         );
     }
 
@@ -53,7 +53,7 @@ class KunenaApiReplyTest extends UnitTestCase
     {
         $this->assertSame(
             ['topic_id' => 0, 'parent_id' => 7, 'message' => 'Hi', 'subscribe' => false],
-            KunenaApiReply::fields(['data' => ['type' => 'posts', 'attributes' => ['parent_id' => '7', 'message' => 'Hi']]])
+            KunenaApiReply::fields(['data' => ['type' => 'posts', 'attributes' => ['parent_id' => '7', 'message' => 'Hi']]]),
         );
     }
 

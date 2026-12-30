@@ -158,7 +158,7 @@ class TopicModerationTraitTest extends ControllerTestCase
     {
         return array_map(
             fn (string $table): array => $this->fetchAll("SELECT * FROM #__kunena_$table ORDER BY 1, 2"),
-            ['topics', 'messages', 'messages_text', 'categories', 'polls_options', 'polls_users']
+            ['topics', 'messages', 'messages_text', 'categories', 'polls_options', 'polls_users'],
         );
     }
 

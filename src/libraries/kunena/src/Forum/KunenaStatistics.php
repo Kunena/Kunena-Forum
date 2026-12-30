@@ -346,19 +346,19 @@ class KunenaStatistics
                     $isTopic . ' = 1 ) AS ' . $this->_db->quote('yesterdayTopicCount') . ',
 				SUM(' . $this->_db->quoteName('m.time') . ' >= ' . $this->_db->quote($yesterdaystart) . '  AND ' .
                     $this->_db->quoteName('m.time') . '< ' . $this->_db->quote($todaystart) . '  AND ' .
-                    $isTopic . ' = 0) AS ' . $this->_db->quote('yesterdayReplyCount')
+                    $isTopic . ' = 0) AS ' . $this->_db->quote('yesterdayReplyCount'),
             )
                 ->from($this->_db->quoteName('#__kunena_messages', 'm'))
                 ->leftJoin($this->_db->quoteName('#__kunena_topics', 't') . ' ON ' . $this->_db->quoteName('t.id') . ' = ' . $this->_db->quoteName('m.thread'))
                 ->where(
                     $this->_db->quoteName('m.time') . ' >= ' . $this->_db->quote($yesterdaystart) . ' AND ' .
-                        $this->_db->quoteName('m.hold') . ' = 0'
+                        $this->_db->quoteName('m.hold') . ' = 0',
                 )
                 // The categories of the totals (loadCategoryCount()): the posts of today in a category which was unpublished were counted
                 // here and not there, so the page had more topics today than topics.
                 ->where(
                     $this->_db->quoteName('m.catid') . ' IN (SELECT ' . $this->_db->quoteName('id') . ' FROM ' . $this->_db->quoteName('#__kunena_categories')
-                        . ' WHERE ' . $this->_db->quoteName('published') . ' = 1 AND ' . $this->_db->quoteName('parentid') . ' > 0)'
+                        . ' WHERE ' . $this->_db->quoteName('published') . ' = 1 AND ' . $this->_db->quoteName('parentid') . ' > 0)',
                 );
             $this->_db->setQuery($query);
 
@@ -455,16 +455,16 @@ class KunenaStatistics
             $query
                 ->select(
                     $this->_db->quoteName('poll.threadid', 'id') . ', SUM(' .
-                        $this->_db->quoteName('opt.votes') . ') AS ' . $this->_db->quoteName('count')
+                        $this->_db->quoteName('opt.votes') . ') AS ' . $this->_db->quoteName('count'),
                 )
                 ->from($db->quoteName('#__kunena_polls_options', 'opt'))
                 ->innerJoin(
                     $db->quoteName('#__kunena_polls', 'poll') . ' ON ' .
-                        $this->_db->quoteName('poll.id') . ' = ' . $this->_db->quoteName('opt.pollid')
+                        $this->_db->quoteName('poll.id') . ' = ' . $this->_db->quoteName('opt.pollid'),
                 )
                 ->innerJoin(
                     $db->quoteName('#__kunena_topics', 'topic') . ' ON ' .
-                        $this->_db->quoteName('topic.id') . ' = ' . $this->_db->quoteName('poll.threadid')
+                        $this->_db->quoteName('topic.id') . ' = ' . $this->_db->quoteName('poll.threadid'),
                 )
                 ->where($this->_db->quoteName('topic.hold') . ' = 0')
                 ->whereIn($this->_db->quoteName('topic.category_id'), $categories)
@@ -614,13 +614,13 @@ class KunenaStatistics
                     [
                         $this->_db->quoteName('t.targetuserid'),
                         $this->_db->quoteName('id'),
-                    ]
+                    ],
                 )
                 ->select('COUNT(' . $this->_db->quoteName('t.targetuserid') . ') AS ' . $this->_db->quoteName('count'))
                 ->from($this->_db->quoteName('#__kunena_thankyou', 't'))
                 ->innerJoin(
                     $this->_db->quoteName('#__users', 'u') . ' ON ' .
-                        $this->_db->quoteName('u.id') . ' = ' . $this->_db->quoteName('t.targetuserid')
+                        $this->_db->quoteName('u.id') . ' = ' . $this->_db->quoteName('t.targetuserid'),
                 )
                 // // Not a user who is blocked in Joomla, as the top posters (a blocked spammer stayed in the list with a link to his profile).
                 ->where($this->_db->quoteName('u.block') . ' = 0')

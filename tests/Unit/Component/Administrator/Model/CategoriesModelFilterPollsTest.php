@@ -33,7 +33,7 @@ class CategoriesModelFilterPollsTest extends UnitTestCase
             '/\$(\w+)\s*= \$this->getUserStateFromRequest\(\$this->context \. \'\.filter\.(\w+)\', \'(\w+)\'\);\s*\$this->setState\(\'filter\.(\w+)\', \$(\w+)\);/',
             $m[0],
             $filters,
-            PREG_SET_ORDER
+            PREG_SET_ORDER,
         );
 
         $this->assertGreaterThan(6, \count($filters));

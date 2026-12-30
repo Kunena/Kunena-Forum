@@ -307,7 +307,7 @@ class PluginsController extends AdminController
             $this->setRedirect(
                 Route::_('index.php?option=' . $this->option . '&view=' . $this->viewList, false),
                 $message,
-                'error'
+                'error',
             );
 
             return false;
@@ -373,7 +373,7 @@ class PluginsController extends AdminController
             $this->setRedirect(
                 Route::_('index.php?option=' . $this->option . '&view=' . $this->viewList, false),
                 $message,
-                'error'
+                'error',
             );
 
             return false;
@@ -412,7 +412,7 @@ class PluginsController extends AdminController
             $this->setRedirect(
                 Route::_('index.php?option=' . $this->option . '&view=' . $this->viewList, false),
                 $message,
-                'error'
+                'error',
             );
 
             return false;

@@ -62,7 +62,7 @@ class KunenaImageResizePaletteTest extends UnitTestCase
 
         $this->assertSame(
             ['top left' => ['red' => 255, 'green' => 0, 'opaque' => true], 'right' => ['red' => 255, 'green' => 0, 'opaque' => true]],
-            ['top left' => $pixel(25, 20), 'right' => $pixel(75, 35)]
+            ['top left' => $pixel(25, 20), 'right' => $pixel(75, 35)],
         );
     }
 }

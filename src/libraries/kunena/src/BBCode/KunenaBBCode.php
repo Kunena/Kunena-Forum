@@ -273,7 +273,7 @@ class KunenaBBCode extends BBCode
                 $chunks[$index] = preg_replace_callback(
                     $this->smiley_regex,
                     fn ($match): string => isset($this->defaults->emoticons[$match[0]]) ? '' : $match[0],
-                    $chunk
+                    $chunk,
                 );
             }
         }
@@ -884,7 +884,7 @@ class KunenaBBCode extends BBCode
                         'kunena.bluesky-embed',
                         Uri::root() . 'media/kunena/core/js/bluesky-embed.js',
                         [],
-                        ['defer' => true]
+                        ['defer' => true],
                     );
                 }
 

@@ -52,7 +52,7 @@ class KunenaMediaEmbedYoutubeTest extends UnitTestCase
 
         $this->assertSame(
             $video ? self::ID : null,
-            KunenaMediaEmbed::youtube($parts['host'], $parts['path'] ?? '', $parts['query'] ?? '')
+            KunenaMediaEmbed::youtube($parts['host'], $parts['path'] ?? '', $parts['query'] ?? ''),
         );
     }
 

@@ -93,7 +93,7 @@ class KunenaBBCodeSubscriptionContextTest extends UnitTestCase
             self::bare(KunenaBBCodeLibrary::class),
             'renderAttachment',
             self::bare(KunenaAttachment::class),
-            $this->subscription()
+            $this->subscription(),
         );
 
         $this->assertSame('', $html);

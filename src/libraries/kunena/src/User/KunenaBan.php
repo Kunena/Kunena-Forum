@@ -972,7 +972,7 @@ class KunenaBan
 
                 return $this->store(false, $byRule);
             },
-            false
+            false,
         );
     }
 

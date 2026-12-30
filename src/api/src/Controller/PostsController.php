@@ -98,7 +98,7 @@ class PostsController extends ApiController
         try {
             $message = KunenaApiReply::reply(
                 KunenaUserHelper::getMyself(),
-                KunenaApiReply::fields(json_decode((string) $this->input->json->getRaw(), true))
+                KunenaApiReply::fields(json_decode((string) $this->input->json->getRaw(), true)),
             );
         } catch (RuntimeException $e) {
             // A refusal keeps its reason (captcha, read only, banned, locked, links): the handler of NotAllowed of Joomla answers

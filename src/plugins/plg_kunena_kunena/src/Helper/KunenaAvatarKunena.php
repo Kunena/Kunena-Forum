@@ -127,7 +127,7 @@ class KunenaAvatarKunena extends KunenaAvatar
                         $sizey,
                         \intval($config->avatarQuality),
                         KunenaImage::SCALE_INSIDE,
-                        \intval($config->avatarCrop)
+                        \intval($config->avatarCrop),
                     );
                 } catch (Exception $e) {
                     KunenaError::error($e->getMessage());

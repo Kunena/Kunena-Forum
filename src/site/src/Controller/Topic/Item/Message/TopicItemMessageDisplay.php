@@ -216,7 +216,7 @@ class TopicItemMessageDisplay extends KunenaControllerDisplay
                         . \intval($this->category->id) . '&id=' . \intval($this->message->thread)
                         . '&mesid=' . \intval($this->message->id),
                     Text::_('COM_KUNENA_REPORT'),
-                    Text::_('COM_KUNENA_REPORT')
+                    Text::_('COM_KUNENA_REPORT'),
                 );
             }
         }

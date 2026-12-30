@@ -697,7 +697,7 @@ class TopicsModel extends KunenaModel
                         // left: all of them, as without a choice.
                         $latestCategory = array_values(array_filter(
                             (array) $this->config->latestCategory,
-                            static fn (mixed $id): bool => KunenaCategoryHelper::get((int) $id)->exists()
+                            static fn (mixed $id): bool => KunenaCategoryHelper::get((int) $id)->exists(),
                         )) ?: false;
                     }
 
@@ -779,7 +779,7 @@ class TopicsModel extends KunenaModel
                     "com_kunena.topics_{$active}_{$layout}_{$mode}_{$userid}_{$catid}_list_time",
                     'sel',
                     $params->get('topics_time', $bookmarks ? -1 : $this->config->showListTime),
-                    'int'
+                    'int',
                 );
                 $this->setState('list.time', min((int) $value, 876000));
             } else {

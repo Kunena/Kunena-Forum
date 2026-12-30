@@ -79,7 +79,7 @@ class TemplatesControllerInstallTest extends UnitTestCase
     {
         $this->assertStringContainsString(
             "\\in_array(strtolower((string) \$template->directory), array_map(strtolower(...), \$this->locked), true)",
-            $this->install()
+            $this->install(),
         );
     }
 }

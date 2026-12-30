@@ -100,7 +100,7 @@ class KunenaBBCodeMailTest extends UnitTestCase
         $this->assertSame(BBCode::BBCODE_VERBATIM, self::bare(KunenaBBCodeLibrary::class)->default_tag_rules['instagram']['content']);
         $this->assertSame(
             '<a href="' . htmlspecialchars($url) . '" rel="nofollow noopener noreferrer" target="_blank">' . htmlspecialchars($url) . '</a>',
-            $this->mail('[instagram]' . $url . '[/instagram]')
+            $this->mail('[instagram]' . $url . '[/instagram]'),
         );
     }
 
@@ -175,8 +175,8 @@ class KunenaBBCodeMailTest extends UnitTestCase
                     'email',
                     null,
                     ['_tag' => '[email]', '_endtag' => '[/email]'],
-                    'write joe@example.org or <b title="a@example.org">ann@example.org</b>.'
-                )
+                    'write joe@example.org or <b title="a@example.org">ann@example.org</b>.',
+                ),
             );
 
             // The address in the tag itself too, and the text of a link stays: a link in a link is none.
@@ -188,8 +188,8 @@ class KunenaBBCodeMailTest extends UnitTestCase
                     'email',
                     'mailto:joe@example.org',
                     ['_tag' => '[email=mailto:joe@example.org]', '_endtag' => '[/email]'],
-                    '<a href="http://e.org/joe@example.org">e.org/joe@example.org</a>'
-                )
+                    '<a href="http://e.org/joe@example.org">e.org/joe@example.org</a>',
+                ),
             );
         } finally {
             HTMLHelper::unregister('email.cloak');

@@ -346,7 +346,7 @@ class Kunena extends PrivacyPlugin implements SubscriberInterface, DatabaseAware
                     Text::_('PLG_PRIVACY_KUNENA_CAPABILITY_LOGS'),
                     Text::_('PLG_PRIVACY_KUNENA_CAPABILITY_SOCIAL'),
                 ],
-            ]
+            ],
         );
     }
 

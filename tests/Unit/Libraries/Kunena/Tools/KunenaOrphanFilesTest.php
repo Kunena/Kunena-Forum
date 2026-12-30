@@ -78,7 +78,7 @@ class KunenaOrphanFilesTest extends UnitTestCase
     {
         $this->assertSame(
             ['media/kunena/attachments/62/used.jpg', 'media/kunena/attachments/62/thumb/used.jpg', 'media/kunena/attachments/62/raw/used.jpg'],
-            O::attachmentPaths([['folder' => 'media/kunena/attachments/62/', 'filename' => 'used.jpg'], ['folder' => '', 'filename' => 'x.jpg']])
+            O::attachmentPaths([['folder' => 'media/kunena/attachments/62/', 'filename' => 'used.jpg'], ['folder' => '', 'filename' => 'x.jpg']]),
         );
     }
 
@@ -86,7 +86,7 @@ class KunenaOrphanFilesTest extends UnitTestCase
     {
         $this->assertSame(
             ['media/kunena/avatars/users/avatar62.png'],
-            O::avatarPaths(['users/avatar62.png', 'gallery/cat.png', '', 'nophoto.png'])
+            O::avatarPaths(['users/avatar62.png', 'gallery/cat.png', '', 'nophoto.png']),
         );
     }
 

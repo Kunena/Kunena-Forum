@@ -53,7 +53,7 @@ class SearchWidgetWrapperTest extends UnitTestCase
     {
         $this->assertMatchesRegularExpression(
             '/\.kunena-search-widget\s*\{[^}]*margin-bottom:\s*0\.5rem;/',
-            Files::read('src/site/template/aurelia/assets/scss/general.scss')
+            Files::read('src/site/template/aurelia/assets/scss/general.scss'),
         );
     }
 

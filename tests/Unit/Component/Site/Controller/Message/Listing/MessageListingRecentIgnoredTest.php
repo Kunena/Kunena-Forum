@@ -28,7 +28,7 @@ class MessageListingRecentIgnoredTest extends UnitTestCase
 
         $this->assertMatchesRegularExpression(
             '/default:\n\s*\$finder\n\s*->filterByUser\(\$user, \'author\'\)\n\s*->filterByHold\(\[0\]\);\n(?:\s*\/\/[^\n]*\n)*\s*if \(!\$user instanceof KunenaUser\) \{\n\s*\$finder->filterOutAuthors\(KunenaUserIgnore::getIgnored\(/',
-            $source
+            $source,
         );
         // Before the count of the pages.
         $this->assertLessThan(strpos($source, '$finder->count()'), strpos($source, '$finder->filterOutAuthors('));

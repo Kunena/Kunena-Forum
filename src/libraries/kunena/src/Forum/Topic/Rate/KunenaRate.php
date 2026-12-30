@@ -321,7 +321,7 @@ class KunenaRate
                     $this->_db->quoteName('userid'),
                     $this->_db->quoteName('rate'),
                     $this->_db->quoteName('time'),
-                ]
+                ],
             )
             ->values(implode(', ', $values));
         $this->_db->setQuery($query);
@@ -341,7 +341,7 @@ class KunenaRate
             // Two requests at the same time: the key of the table (topic_id, userid) keeps one rating, the second one is a
             // rating which is already there.
             $response = new KunenaResponseJson(
-                stripos($e->getMessage(), 'Duplicate') !== false ? new RuntimeException('COM_KUNENA_RATE_ALLREADY', 500) : $e
+                stripos($e->getMessage(), 'Duplicate') !== false ? new RuntimeException('COM_KUNENA_RATE_ALLREADY', 500) : $e,
             );
         }
 

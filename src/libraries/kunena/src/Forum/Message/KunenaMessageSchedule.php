@@ -226,7 +226,7 @@ abstract class KunenaMessageSchedule
                     ->where($db->quoteName('user_id') . ' = ' . (int) $message->userid)
                     ->where($db->quoteName('topic_id') . ' = ' . (int) $topic->id)
                     ->where($db->quoteName('time') . ' >= ' . $lastPostTime)
-                    ->where($db->quoteName('time') . ' < ' . (int) $message->time)
+                    ->where($db->quoteName('time') . ' < ' . (int) $message->time),
             )->execute();
 
             // The reply is published: an e-mail which cannot be queued does not make it unpublished.

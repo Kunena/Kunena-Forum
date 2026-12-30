@@ -55,7 +55,7 @@ return new class () implements ServiceProviderInterface {
                 $component->setRouterFactory($container->get(RouterFactoryInterface::class));
 
                 return $component;
-            }
+            },
         );
     }
 };

@@ -364,7 +364,7 @@ class KunenaTopicFinder extends KunenaFinder
             $this->query->where(
                 $this->db->quoteName('a.id') . ' IN (SELECT ' . $this->db->quoteName('content_item_id') . ' FROM '
                 . $this->db->quoteName('#__contentitem_tag_map') . ' WHERE ' . $this->db->quoteName('type_alias') . ' = '
-                . $this->db->quote(KunenaTopicTags::TYPE_ALIAS) . ' AND ' . $this->db->quoteName('tag_id') . ' = ' . $tagId . ')'
+                . $this->db->quote(KunenaTopicTags::TYPE_ALIAS) . ' AND ' . $this->db->quoteName('tag_id') . ' = ' . $tagId . ')',
             );
         }
 
@@ -542,7 +542,7 @@ class KunenaTopicFinder extends KunenaFinder
             'NOT EXISTS (SELECT 1 FROM ' . $this->db->quoteName('#__kunena_user_categories', 'uc')
             . ' WHERE ' . $this->db->quoteName('uc.user_id') . ' = ' . $userid
             . ' AND ' . $this->db->quoteName('uc.category_id') . ' = ' . $this->db->quoteName('a.category_id')
-            . ' AND ' . $this->db->quoteName('uc.allreadtime') . ' > ' . $this->db->quoteName('a.last_post_time') . ')'
+            . ' AND ' . $this->db->quoteName('uc.allreadtime') . ' > ' . $this->db->quoteName('a.last_post_time') . ')',
         );
 
         // A published message which the user has not seen yet.
@@ -555,7 +555,7 @@ class KunenaTopicFinder extends KunenaFinder
             . ' AND NOT EXISTS (SELECT 1 FROM ' . $this->db->quoteName('#__kunena_user_read', 'ur')
             . ' WHERE ' . $this->db->quoteName('ur.user_id') . ' = ' . $userid
             . ' AND ' . $this->db->quoteName('ur.topic_id') . ' = ' . $this->db->quoteName('a.id')
-            . ' AND ' . $this->db->quoteName('ur.time') . ' >= ' . $this->db->quoteName('m.time') . '))'
+            . ' AND ' . $this->db->quoteName('ur.time') . ' >= ' . $this->db->quoteName('m.time') . '))',
         );
 
         return $this;

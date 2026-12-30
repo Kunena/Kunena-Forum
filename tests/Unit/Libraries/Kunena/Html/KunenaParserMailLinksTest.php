@@ -32,7 +32,7 @@ class KunenaParserMailLinksTest extends UnitTestCase
 
         $this->assertMatchesRegularExpression(
             "/if \\(\\\$context === 'subscription'\\) \\{\\s*\\\$txt = self::absoluteUrls\\(/",
-            $body
+            $body,
         );
         $this->assertLessThan(strpos($body, 'self::absoluteUrls('), strpos($body, '$bbcode->Parse($txt)'));
     }

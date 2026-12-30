@@ -109,7 +109,7 @@ class KunenaDiagnosticsTest extends UnitTestCase
                 $limits[] = [$offset, $limit];
 
                 return $db;
-            }
+            },
         );
         $db->method('loadAssocList')->willReturn([['id' => 1, 'mesid' => 999999901]]);
 

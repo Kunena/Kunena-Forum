@@ -380,13 +380,13 @@ class KunenaImage extends Image
                 $dimensions->width,
                 $dimensions->height,
                 $this->getWidth(),
-                $this->getHeight()
+                $this->getHeight(),
             );
         } else {
             \call_user_func_array(
                 $resizemethod,
                 [&$handle, &$this->handle, $offset->x, $offset->y, 0, 0,
-                $dimensions->width, $dimensions->height, $this->getWidth(), $this->getHeight(), ]
+                $dimensions->width, $dimensions->height, $this->getWidth(), $this->getHeight(), ],
             );
         }
 

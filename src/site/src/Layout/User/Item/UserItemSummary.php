@@ -63,7 +63,7 @@ class UserItemSummary extends KunenaLayout
             $this->profile->exists(),
             $this->profile->isAdmin(),
             0,
-            [0]
+            [0],
         );
 
         if ($refusal !== null) {

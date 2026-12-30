@@ -128,7 +128,7 @@ class KunenaUserHelperRecountBannedTest extends IntegrationTestCase implements D
 
         $this->assertSame(
             [self::BANNED_USER => '2031-06-15 12:00:00', self::OTHER_USER => self::OTHER_BANNED, self::FOREVER_USER => null],
-            $users
+            $users,
         );
 
         // A second recount changes nothing.

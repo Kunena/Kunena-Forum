@@ -96,7 +96,7 @@ abstract class KunenaError
         } elseif (!JDEBUG && !KunenaFactory::getConfig()->debug && !self::$admin) {
             $app->enqueueMessage('Kunena ' . Text::sprintf(
                 'COM_KUNENA_INTERNAL_ERROR_ADMIN',
-                '<a href="https://www.kunena.org/">www.kunena.org</a>'
+                '<a href="https://www.kunena.org/">www.kunena.org</a>',
             ), 'error');
         } elseif (KunenaFactory::getUser()->isAdmin() && $app->isClient('site')) {
             $app->enqueueMessage(Text::sprintf('COM_KUNENA_INTERNAL_ERROR_DETAILS', $exception->getLine(), $exception->getFile(), $exception->getMessage()), 'error');
@@ -242,7 +242,7 @@ abstract class KunenaError
                     "<p><b>Fatal Error</b>: %s in <b>%s</b> on line <b>%d</b></p>",
                     $error['message'],
                     $file,
-                    $error['line']
+                    $error['line'],
                 );
                 $parts    = explode('/', $file);
                 $dir      = array_shift($parts);

@@ -66,7 +66,7 @@ class KunenaTopicLockReasonTest extends UnitTestCase
         $this->assertCount(1, $fields);
         $this->assertSame(
             ['COM_KUNENA_TOPIC_LOCK_REASON_CLOSED', 'COM_KUNENA_TOPIC_LOCK_REASON_SOLVED', 'COM_KUNENA_TOPIC_LOCK_REASON_SOLD'],
-            KunenaTopicLockReason::parse((string) $fields[0]['default'])
+            KunenaTopicLockReason::parse((string) $fields[0]['default']),
         );
     }
 
@@ -262,7 +262,7 @@ Sold"]));
     {
         $this->assertMatchesRegularExpression(
             "/CREATE TABLE IF NOT EXISTS `#__kunena_topics`[^;]*`locked`\s+tinyint\(4\)\s+NOT NULL default '0',\s+`lock_reason`\s+varchar\(255\)\s+NOT NULL default ''/i",
-            Files::read('src/admin/sql/install/mysql/create_tables.utf8.sql')
+            Files::read('src/admin/sql/install/mysql/create_tables.utf8.sql'),
         );
 
         $xml    = simplexml_load_file(Files::path('src/admin/sql/install/schema/install.xml'));
@@ -291,7 +291,7 @@ Sold"]));
         $this->assertContains(
             "ALTER TABLE `#__kunena_topics` ADD `lock_reason` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL default '' AFTER `locked`",
             $queries,
-            'The block 8.0.0-DEV does not add the reason of a lock.'
+            'The block 8.0.0-DEV does not add the reason of a lock.',
         );
     }
 
@@ -299,7 +299,7 @@ Sold"]));
     {
         $this->assertStringContainsString(
             "ALTER TABLE `#__kunena_topics` ADD COLUMN `lock_reason` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL default '' AFTER `locked`;",
-            Files::read('src/admin/sql/updates/mysql/8.0.0-DEV.sql')
+            Files::read('src/admin/sql/updates/mysql/8.0.0-DEV.sql'),
         );
     }
 }

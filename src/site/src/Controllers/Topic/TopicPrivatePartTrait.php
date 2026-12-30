@@ -242,7 +242,7 @@ trait TopicPrivatePartTrait
             ['id' => $private->id, 'mesid' => $message->id],
             $message->getCategory(),
             $message->getTopic(),
-            $pAuthor
+            $pAuthor,
         );
     }
 

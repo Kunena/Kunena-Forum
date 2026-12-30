@@ -34,7 +34,7 @@ class TaskMessagesLanguageTest extends UnitTestCase
         $controllers = array_merge(
             glob(Files::path('src/site/src/Controllers') . '/*.php'),
             glob(Files::path('src/site/src/Controllers') . '/*/*.php'),
-            [Files::path('src/libraries/kunena/src/Controller/KunenaController.php')]
+            [Files::path('src/libraries/kunena/src/Controller/KunenaController.php')],
         );
         $missing = [];
 

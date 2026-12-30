@@ -195,7 +195,7 @@ class KunenaSchemaUpdate
         $db->setQuery($db->createQuery()->delete($db->quoteName('#__schemas'))->where($db->quoteName('extension_id') . ' = :id')->bind(':id', $id, ParameterType::INTEGER))->execute();
         $db->setQuery(
             $db->createQuery()->insert($db->quoteName('#__schemas'))->columns($db->quoteName(['extension_id', 'version_id']))
-                ->values(':id, :version')->bind(':id', $id, ParameterType::INTEGER)->bind(':version', $version)
+                ->values(':id, :version')->bind(':id', $id, ParameterType::INTEGER)->bind(':version', $version),
         )->execute();
     }
 }

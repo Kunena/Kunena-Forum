@@ -257,7 +257,7 @@ class KunenaUploadTest extends UnitTestCase
 
         $this->assertNotSame(
             $this->protectedName('a|42|b.png', token: 'c'),
-            $this->protectedName('a.png', token: 'b|42|c')
+            $this->protectedName('a.png', token: 'b|42|c'),
         );
     }
 }

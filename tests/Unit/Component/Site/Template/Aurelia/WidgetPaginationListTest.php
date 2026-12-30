@@ -65,7 +65,7 @@ class WidgetPaginationListTest extends UnitTestCase
 
         $this->assertSame(
             ['Start', 'Prev', 'page 1', 'page 2', 'page 3', '<a class="">...</a>', 'page 7', 'Next', 'End'],
-            $matches[1]
+            $matches[1],
         );
     }
 

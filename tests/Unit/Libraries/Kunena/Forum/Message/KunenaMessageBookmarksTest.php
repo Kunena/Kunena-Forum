@@ -71,7 +71,7 @@ class KunenaMessageBookmarksTest extends UnitTestCase
     {
         $this->assertMatchesRegularExpression(
             "/case 'bookmarker':.*?#__kunena_bookmarks.*?bm\.user_id.*?\(int\) \\\$user->userid/s",
-            Files::read('src/libraries/kunena/src/Forum/Message/KunenaMessageFinder.php')
+            Files::read('src/libraries/kunena/src/Forum/Message/KunenaMessageFinder.php'),
         );
     }
 
@@ -118,7 +118,7 @@ class KunenaMessageBookmarksTest extends UnitTestCase
     {
         $this->assertMatchesRegularExpression(
             '/CREATE TABLE IF NOT EXISTS `#__kunena_bookmarks`[^;]*PRIMARY KEY \(`user_id`, `message_id`\)/i',
-            Files::read('src/admin/sql/install/mysql/create_tables.utf8.sql')
+            Files::read('src/admin/sql/install/mysql/create_tables.utf8.sql'),
         );
 
         $xml = simplexml_load_file(Files::path('src/admin/sql/install/schema/install.xml'));

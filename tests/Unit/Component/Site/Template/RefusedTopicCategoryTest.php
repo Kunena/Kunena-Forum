@@ -27,7 +27,7 @@ class RefusedTopicCategoryTest extends UnitTestCase
 
         $this->assertMatchesRegularExpression(
             '/\$chosen = KunenaCategoryHelper::get\(\(int\) \(\$saved\[\'catid\'\] \?\? 0\)\);\s+if \(\$chosen->exists\(\) && \$chosen->isAuthorised\(\'topic\.create\'\)\) \{\s+\$this->category = \$chosen;\s+\}\s+\[\$this->topic, \$this->message\] = \$this->category->newTopic\(\$saved\);/',
-            $source
+            $source,
         );
     }
 }

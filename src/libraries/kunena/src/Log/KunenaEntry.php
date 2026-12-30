@@ -61,7 +61,7 @@ class KunenaEntry
         $data,
         ?KunenaCategory $category = null,
         ?KunenaTopic $topic = null,
-        ?KunenaUser $user = null
+        ?KunenaUser $user = null,
     ) {
         $now    = new Date();
         $myself = KunenaUserHelper::getMyself();

@@ -178,7 +178,7 @@ class KunenaPoll
             $db->setQuery(
                 $voters()->update($db->quoteName('#__kunena_polls_users'))
                     ->set($db->quoteName('votes') . ' = ' . $db->quoteName('votes') . ' - 1')
-                    ->set($db->quoteName('lastvote') . ' = 0')
+                    ->set($db->quoteName('lastvote') . ' = 0'),
             )->execute();
         } catch (ExecutionFailureException $e) {
             KunenaError::displayDatabaseError($e);

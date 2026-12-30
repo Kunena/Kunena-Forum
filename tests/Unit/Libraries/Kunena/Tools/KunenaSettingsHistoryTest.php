@@ -24,7 +24,7 @@ class KunenaSettingsHistoryTest extends UnitTestCase
     {
         $changes = T::diff(
             ['board_title' => 'Forum', 'enabled' => true, 'apiKey' => 'old', 'same' => ' x ', 'badges' => ['badges0' => ['group' => '2']], 'gone' => '1'],
-            ['board_title' => 'My forum', 'enabled' => '1', 'apiKey' => 'new', 'same' => 'x', 'badges' => ['badges0' => ['group' => '3']], 'added' => '2']
+            ['board_title' => 'My forum', 'enabled' => '1', 'apiKey' => 'new', 'same' => 'x', 'badges' => ['badges0' => ['group' => '3']], 'added' => '2'],
         );
 
         $this->assertSame([
@@ -43,7 +43,7 @@ class KunenaSettingsHistoryTest extends UnitTestCase
     {
         $changes = T::diff(
             ['latestCategory' => ['0'], 'rssIncludedCategories' => '0', 'rssExcludedCategories' => ['2']],
-            ['latestCategory' => ['3', '4'], 'rssIncludedCategories' => ['5'], 'rssExcludedCategories' => ['2']]
+            ['latestCategory' => ['3', '4'], 'rssIncludedCategories' => ['5'], 'rssExcludedCategories' => ['2']],
         );
 
         $this->assertSame([

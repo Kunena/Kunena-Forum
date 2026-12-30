@@ -81,7 +81,7 @@ class TemplatesController extends KunenaController
         if (empty($file['tmp_name']) || !is_uploaded_file($file['tmp_name']) || !empty($file['error'])) {
             $this->app->enqueueMessage(
                 Text::sprintf('COM_KUNENA_A_TEMPLATE_MANAGER_INSTALL_EXTRACT_MISSING', $this->escape($file['name'] ?? '')),
-                'error'
+                'error',
             );
             $this->setRedirect(KunenaRoute::_($this->baseurl, false));
 
@@ -202,7 +202,7 @@ class TemplatesController extends KunenaController
         } catch (Exception) {
             $this->app->enqueueMessage(
                 Text::sprintf('COM_KUNENA_A_TEMPLATE_MANAGER_INSTALL_EXTRACT_FAILED', $this->escape($name)),
-                'error'
+                'error',
             );
             $result = false;
         }

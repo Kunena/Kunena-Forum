@@ -86,7 +86,7 @@ class KunenaSpamToolsStaffTest extends LibraryTestCase
         $this->assertSame(['cleared' => 1, 'skipped' => 1], KunenaProfileSpam::clearOnSite([self::MODERATOR, self::MEMBER]));
         $this->assertSame(
             [self::MODERATOR => self::SIGNATURE, self::MEMBER => ''],
-            array_column($this->fetchAll('SELECT userid, signature FROM #__kunena_users ORDER BY userid'), 'signature', 'userid')
+            array_column($this->fetchAll('SELECT userid, signature FROM #__kunena_users ORDER BY userid'), 'signature', 'userid'),
         );
     }
     /**

@@ -59,7 +59,7 @@ class KunenaCategoryTransferConfigTest extends LibraryTestCase
         $this->created = true;
         $driver->setQuery(
             "INSERT INTO #__extensions (name, type, element, params) VALUES ('com_kunena', 'component', 'com_kunena', "
-            . $driver->quote((string) json_encode($this->settings)) . ')'
+            . $driver->quote((string) json_encode($this->settings)) . ')',
         )->execute();
         DBTestHelper::markDirty('#__kunena_logs');
     }

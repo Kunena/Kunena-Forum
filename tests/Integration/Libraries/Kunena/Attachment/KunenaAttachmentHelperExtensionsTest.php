@@ -72,7 +72,7 @@ class KunenaAttachmentHelperExtensionsTest extends ControllerTestCase
         $this->assertFalse(KunenaAttachmentHelper::getExtensionsForNewTopic(self::OTHER_CATEGORY, 11));
         $this->assertStringContainsString(
             'KunenaAttachmentHelper::getExtensionsForNewTopic($this->category)',
-            Files::read('src/site/src/Controller/Topic/Form/Create/TopicFormCreateDisplay.php')
+            Files::read('src/site/src/Controller/Topic/Form/Create/TopicFormCreateDisplay.php'),
         );
     }
 }

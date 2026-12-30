@@ -407,7 +407,7 @@ class KunenaCategoryTransfer
             $translations = array_filter(
                 (array) ($row['translations'] ?? []),
                 static fn ($texts, $language): bool => \is_array($texts) && !array_filter($texts, is_array(...)) && preg_match('/^[a-z]{2,3}-[A-Z]{2}$/D', (string) $language),
-                ARRAY_FILTER_USE_BOTH
+                ARRAY_FILTER_USE_BOTH,
             );
 
             if ($translations !== []) {

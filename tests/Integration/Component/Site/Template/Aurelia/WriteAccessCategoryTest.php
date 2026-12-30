@@ -58,7 +58,7 @@ class WriteAccessCategoryTest extends LibraryTestCase
                 'COM_KUNENA_ACCESS_ALLOWED COM_KUNENA_ACCESS_ALLOWED_IMAGE_ADDATTACH',
                 'COM_KUNENA_ACCESS_NOTALLOWED COM_KUNENA_ACCESS_ALLOWED_ADDATTACH',
             ],
-            $output
+            $output,
         );
     }
 

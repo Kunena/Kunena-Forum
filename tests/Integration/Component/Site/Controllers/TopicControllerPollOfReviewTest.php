@@ -97,7 +97,7 @@ class TopicControllerPollOfReviewTest extends ControllerTestCase
 
         $this->assertSame([['userid' => '0', 'title' => 'Which?']], array_map(
             static fn (array $row): array => array_map(strval(...), $row),
-            $this->fetchAll('SELECT m.userid, p.title FROM #__kunena_messages AS m LEFT JOIN #__kunena_topics AS t ON t.id = m.thread LEFT JOIN #__kunena_polls AS p ON p.id = t.poll_id')
+            $this->fetchAll('SELECT m.userid, p.title FROM #__kunena_messages AS m LEFT JOIN #__kunena_topics AS t ON t.id = m.thread LEFT JOIN #__kunena_polls AS p ON p.id = t.poll_id'),
         ), json_encode($this->messages));
     }
 

@@ -101,7 +101,7 @@ abstract class KunenaTemplateChecksums
         $folder    = rtrim(str_replace('\\', '/', $folder), '/');
         $checksums = [];
         $files     = new RecursiveIteratorIterator(
-            new RecursiveDirectoryIterator($folder, FilesystemIterator::SKIP_DOTS | FilesystemIterator::UNIX_PATHS)
+            new RecursiveDirectoryIterator($folder, FilesystemIterator::SKIP_DOTS | FilesystemIterator::UNIX_PATHS),
         );
 
         foreach ($files as $file) {
@@ -127,7 +127,7 @@ abstract class KunenaTemplateChecksums
 
         file_put_contents(
             $folder . '/' . self::listName($list, $algorithm),
-            json_encode((object) $checksums, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) . "\n"
+            json_encode((object) $checksums, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) . "\n",
         );
 
         return $checksums;

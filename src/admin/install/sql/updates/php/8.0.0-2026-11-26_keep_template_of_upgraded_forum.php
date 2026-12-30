@@ -40,12 +40,12 @@ function kunena_800_2026_11_26_keep_template_of_upgraded_forum($parent): array
     // forum has Agora as its default. The versions which the site had are in #__kunena_version (the package writes the new one
     // after this step); a site which runs from a git checkout has the placeholder of the version there.
     $versions = (array) $db->setQuery(
-        $db->createQuery()->select($db->quoteName('version'))->from($db->quoteName('#__kunena_version'))
+        $db->createQuery()->select($db->quoteName('version'))->from($db->quoteName('#__kunena_version')),
     )->loadColumn();
 
     $kunena8 = array_filter(
         $versions,
-        static fn ($version): bool => !preg_match('/^\d/', (string) $version) || version_compare(strtolower((string) $version), '8.0.0-dev', '>=')
+        static fn ($version): bool => !preg_match('/^\d/', (string) $version) || version_compare(strtolower((string) $version), '8.0.0-dev', '>='),
     );
 
     if (!$versions || $kunena8) {

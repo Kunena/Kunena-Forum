@@ -63,7 +63,7 @@ class ColumnDefaultsOfUpgradedForumTest extends IntegrationTestCase implements D
 
             $this->assertSame(
                 ['', '', '10 days off', str_repeat('é', 191)],
-                array_column($this->fetchAll('SELECT status_text FROM #__kunena_users ORDER BY userid'), 'status_text')
+                array_column($this->fetchAll('SELECT status_text FROM #__kunena_users ORDER BY userid'), 'status_text'),
             );
             $this->assertSame($new, $this->columnOf('#__kunena_users', 'status_text'));
         } finally {

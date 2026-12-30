@@ -331,7 +331,7 @@ class HtmlView extends BaseHtmlView
                     $id,
                     KunenaAccess::CATEGORY_SUBSCRIPTION | KunenaAccess::TOPIC_SUBSCRIPTION,
                     1,
-                    1
+                    1,
                 );
             }
 
@@ -374,7 +374,7 @@ class HtmlView extends BaseHtmlView
             Uri::base() . 'components/com_kunena/media/js/kunena-tools.js',
             ['version' => 'auto'],
             ['defer' => true],
-            ['core']
+            ['core'],
         );
     }
 
@@ -824,7 +824,7 @@ class HtmlView extends BaseHtmlView
         $title = $this->escape(Text::_('COM_KUNENA_A_TRASH_MENU'));
         $this->getDocument()->getToolbar()->customButton('trashmenu')->html(
             '<joomla-toolbar-button><button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#trashmenuconfirmationModal">'
-            . '<span class="icon-apply" aria-hidden="true"></span> ' . $title . '</button></joomla-toolbar-button>'
+            . '<span class="icon-apply" aria-hidden="true"></span> ' . $title . '</button></joomla-toolbar-button>',
         );
         ToolbarHelper::spacer();
         ToolbarHelper::cancel();

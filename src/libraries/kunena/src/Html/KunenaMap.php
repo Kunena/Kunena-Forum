@@ -82,7 +82,7 @@ abstract class KunenaMap
         try {
             $controller = Factory::getContainer()->get(CacheControllerFactoryInterface::class)->createCacheController(
                 'output',
-                ['defaultgroup' => 'com_kunena_geocode', 'caching' => true, 'lifetime' => 60 * 24 * 365]
+                ['defaultgroup' => 'com_kunena_geocode', 'caching' => true, 'lifetime' => 60 * 24 * 365],
             );
 
             return $controller->cache;
@@ -240,7 +240,7 @@ abstract class KunenaMap
             $response = $http->get(
                 $url . (str_contains($url, '?') ? '&' : '?') . http_build_query(['q' => $address, 'format' => 'jsonv2', 'limit' => 1]),
                 ['User-Agent' => $agent, 'Accept' => 'application/json'],
-                self::TIMEOUT
+                self::TIMEOUT,
             );
 
             if ($response->getStatusCode() !== 200) {

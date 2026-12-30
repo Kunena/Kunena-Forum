@@ -85,7 +85,7 @@ class AccessibleMarkupTest extends UnitTestCase
     {
         $this->assertMatchesRegularExpression(
             '~<thead class="visually-hidden">.*<th scope="col"~s',
-            Files::read('src/site/template/agora/layouts/category/index/default.php')
+            Files::read('src/site/template/agora/layouts/category/index/default.php'),
         );
     }
     /**

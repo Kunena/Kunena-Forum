@@ -185,8 +185,8 @@ class TrashsModel extends ListModel
                 $this->getState(
                     'list.select',
                     'km.id AS id, km.subject AS title, kt.subject AS topic, kc.name AS category, COALESCE(u.name, km.name) AS author, km.ip AS ip, km.time AS time,
-                    km.catid AS category_id, km.thread AS topic_id, km.deleted_time as deleted_time'
-                )
+                    km.catid AS category_id, km.thread AS topic_id, km.deleted_time as deleted_time',
+                ),
             );
             $query->from($db->quoteName('#__kunena_messages', 'km'));
 
@@ -207,8 +207,8 @@ class TrashsModel extends ListModel
                 $this->getState(
                     'list.select',
                     'kt.id AS id, kt.subject AS title, kc.name AS category, COALESCE(u.name, km.name) AS author, km.ip AS ip, kt.first_post_time AS time,
-                    kt.category_id AS category_id, kt.id AS topic_id'
-                )
+                    kt.category_id AS category_id, kt.id AS topic_id',
+                ),
             );
             $query->from($db->quoteName('#__kunena_topics', 'kt'));
 

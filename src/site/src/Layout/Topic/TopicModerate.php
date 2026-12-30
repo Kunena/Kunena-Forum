@@ -140,7 +140,7 @@ class TopicModerate extends KunenaLayout
             'value',
             'text',
             $this->category->id,
-            'kmod_categories'
+            'kmod_categories',
         );
     }
 }

@@ -62,7 +62,7 @@ class TrashsControllerPurgeTest extends ControllerTestCase
                 if ($event->getArgument(0) === "com_kunena.$class" && (int) $event->getArgument(1)->id === $id) {
                     throw new Exception('Refused');
                 }
-            }
+            },
         );
     }
 

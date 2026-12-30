@@ -103,7 +103,7 @@ class KunenaSvgSanitizerTest extends UnitTestCase
     public function testEventAttributesAreRemoved(): void
     {
         $clean = KunenaSvgSanitizer::clean(
-            '<svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)"><circle cx="50" cy="50" r="40" onclick="alert(2)"/></svg>'
+            '<svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)"><circle cx="50" cy="50" r="40" onclick="alert(2)"/></svg>',
         );
 
         $this->assertNotNull($clean);
@@ -116,7 +116,7 @@ class KunenaSvgSanitizerTest extends UnitTestCase
     {
         $clean = KunenaSvgSanitizer::clean(
             self::SVG_OPEN . '<a href="javascript:alert(1)"><circle cx="50" cy="50" r="40"/></a>'
-            . '<a xlink:href="javascript:alert(2)"><rect width="10" height="10"/></a></svg>'
+            . '<a xlink:href="javascript:alert(2)"><rect width="10" height="10"/></a></svg>',
         );
 
         $this->assertNotNull($clean);
@@ -127,7 +127,7 @@ class KunenaSvgSanitizerTest extends UnitTestCase
     {
         $clean = KunenaSvgSanitizer::clean(
             self::SVG_OPEN . '<foreignObject width="100" height="100"><body xmlns="http://www.w3.org/1999/xhtml">'
-            . '<iframe src="https://example.org/"></iframe></body></foreignObject><circle cx="50" cy="50" r="40"/></svg>'
+            . '<iframe src="https://example.org/"></iframe></body></foreignObject><circle cx="50" cy="50" r="40"/></svg>',
         );
 
         $this->assertNotNull($clean);
@@ -139,7 +139,7 @@ class KunenaSvgSanitizerTest extends UnitTestCase
     {
         $clean = KunenaSvgSanitizer::clean(
             self::SVG_OPEN . '<image href="https://example.com/x.png" width="10" height="10"/>'
-            . '<use xlink:href="http://example.com/a.svg#b"/><circle cx="50" cy="50" r="40"/></svg>'
+            . '<use xlink:href="http://example.com/a.svg#b"/><circle cx="50" cy="50" r="40"/></svg>',
         );
 
         $this->assertNotNull($clean);
@@ -150,10 +150,10 @@ class KunenaSvgSanitizerTest extends UnitTestCase
     {
         $this->assertNull(KunenaSvgSanitizer::clean(
             '<?xml version="1.0"?><!DOCTYPE svg [<!ENTITY xxe SYSTEM "file:///etc/passwd">]>'
-            . '<svg xmlns="http://www.w3.org/2000/svg"><text>&xxe;</text></svg>'
+            . '<svg xmlns="http://www.w3.org/2000/svg"><text>&xxe;</text></svg>',
         ));
         $this->assertNull(KunenaSvgSanitizer::clean(
-            '<!DOCTYPE svg [<!entity a "aaaaaaaaaa">]><svg xmlns="http://www.w3.org/2000/svg"><text>&a;</text></svg>'
+            '<!DOCTYPE svg [<!entity a "aaaaaaaaaa">]><svg xmlns="http://www.w3.org/2000/svg"><text>&a;</text></svg>',
         ));
     }
 

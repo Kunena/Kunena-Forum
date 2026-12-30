@@ -38,7 +38,7 @@ class KunenaAttachmentPlainUploadTest extends UnitTestCase
     {
         $this->assertStringContainsString(
             'KunenaUpload::mimeRefused($fileNameWithExt, (string) $type, (bool) $config->checkMimeTypes, (string) $config->imageMimeTypes, (string) $config->imageTypes)',
-            $this->upload()
+            $this->upload(),
         );
     }
 
@@ -69,7 +69,7 @@ class KunenaAttachmentPlainUploadTest extends UnitTestCase
     {
         $this->assertMatchesRegularExpression(
             '/\$image = new KunenaImage\(\$uploadBasePath \. \$fileNameWithExt\);\s*(\/\/[^\n]*\s*)*\$image->correctImageOrientation\(\);\s*\$image = \$image->resize\(/',
-            $this->upload()
+            $this->upload(),
         );
     }
 

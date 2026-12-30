@@ -64,7 +64,7 @@ class KunenaBBCodeStreamLinkSchemeTest extends UnitTestCase
         // An address of the web stays a link.
         $this->assertSame(
             '<a href="https://soundcloud.com/x" rel="nofollow noopener noreferrer" target="_blank">https://soundcloud.com/x</a>',
-            $library->DoSoundcloud(self::stream(), BBCode::BBCODE_OUTPUT, 'soundcloud', null, [], 'https://soundcloud.com/x')
+            $library->DoSoundcloud(self::stream(), BBCode::BBCODE_OUTPUT, 'soundcloud', null, [], 'https://soundcloud.com/x'),
         );
     }
 }

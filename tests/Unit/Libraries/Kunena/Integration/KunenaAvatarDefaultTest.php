@@ -111,7 +111,7 @@ class KunenaAvatarDefaultTest extends UnitTestCase
 
         $language = $this->createStub(Language::class);
         $language->method('_')->willReturnCallback(
-            static fn ($string) => $string === 'COM_KUNENA_LIB_AVATAR_TITLE' ? "%s's Avatar" : $string
+            static fn ($string) => $string === 'COM_KUNENA_LIB_AVATAR_TITLE' ? "%s's Avatar" : $string,
         );
 
         $this->saved = [
@@ -163,7 +163,7 @@ class KunenaAvatarDefaultTest extends UnitTestCase
         $this->assertSame(
             '<span class="rounded kavatar kavatar-default" style="--kavatar-hue:' . $hue . ';width:36px;height:48px" data-bs-toggle="tooltip"'
                 . ' title="Demo Person1&#039;s Avatar" role="img" aria-label="Demo Person1&#039;s Avatar"><span>' . KunenaAvatar::DEFAULT_SVG . '</span></span>',
-            $this->link(47, 'Demo Person1', 'rounded', 'thumb')
+            $this->link(47, 'Demo Person1', 'rounded', 'thumb'),
         );
     }
 
@@ -183,7 +183,7 @@ class KunenaAvatarDefaultTest extends UnitTestCase
     {
         $this->assertStringStartsWith(
             '<span class="kavatar kavatar-default kavatar-default-guest" style="--kavatar-hue:0;width:90px;height:90px"',
-            $this->link(0, 'Anonymous', 'kavatar', 90, 90)
+            $this->link(0, 'Anonymous', 'kavatar', 90, 90),
         );
     }
 
@@ -191,7 +191,7 @@ class KunenaAvatarDefaultTest extends UnitTestCase
     {
         $this->assertStringStartsWith(
             '<span class="rounded-circle green kavatar kavatar-default status-green"',
-            $this->link(5, 'Jane Doe', 'rounded-circle green', 20, 20, 'green')
+            $this->link(5, 'Jane Doe', 'rounded-circle green', 20, 20, 'green'),
         );
     }
 

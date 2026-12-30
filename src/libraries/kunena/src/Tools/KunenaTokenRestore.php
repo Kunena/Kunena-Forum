@@ -214,7 +214,7 @@ class KunenaTokenRestore
                 new RecursiveDirectoryIterator($folder, FilesystemIterator::SKIP_DOTS | FilesystemIterator::UNIX_PATHS),
                 static fn (SplFileInfo $file): bool => $file->isDir()
                     ? !$file->isLink() && !\in_array($file->getFilename(), self::SKIP_FOLDERS, true)
-                    : \in_array(strtolower($file->getExtension()), self::EXTENSIONS, true)
+                    : \in_array(strtolower($file->getExtension()), self::EXTENSIONS, true),
             );
 
             foreach (new RecursiveIteratorIterator($filter) as $file) {

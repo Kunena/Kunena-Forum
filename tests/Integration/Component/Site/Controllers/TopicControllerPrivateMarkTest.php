@@ -72,7 +72,7 @@ class TopicControllerPrivateMarkTest extends ControllerTestCase
         $this->assertEquals(
             [['message' => $text, 'hold' => $hold]],
             $this->fetchAll('SELECT t.message, m.hold FROM #__kunena_messages AS m INNER JOIN #__kunena_messages_text AS t ON t.mesid = m.id WHERE m.id = 2'),
-            json_encode($this->messages)
+            json_encode($this->messages),
         );
     }
 }

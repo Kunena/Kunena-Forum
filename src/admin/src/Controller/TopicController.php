@@ -122,7 +122,7 @@ class TopicController extends BaseController
 
         $this->app->enqueueMessage(
             Text::_('COM_KUNENA_TOPIC_EDIT_SAVED') . ($result['saved'] ? ' ' . Text::plural('COM_KUNENA_TOPIC_EDIT_N_SAVED', $result['saved']) : ''),
-            'success'
+            'success',
         );
 
         if ($result['empty']) {

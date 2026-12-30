@@ -94,7 +94,7 @@ class AgoraStyleTest extends UnitTestCase
     {
         $this->assertSame(
             ' data-agora-style="soft" data-agora-layout="dense" data-agora-scheme="light" data-bs-theme="light"',
-            self::agora(['style' => 'soft', 'layoutSet' => 'dense', 'colorScheme' => 'light'])->getSchemeAttributes()
+            self::agora(['style' => 'soft', 'layoutSet' => 'dense', 'colorScheme' => 'light'])->getSchemeAttributes(),
         );
     }
 
@@ -105,7 +105,7 @@ class AgoraStyleTest extends UnitTestCase
         $this->assertSame('dark', $agora->getColorScheme());
         $this->assertSame(
             ' data-agora-style="midnight" data-agora-layout="default" data-agora-scheme="dark" data-bs-theme="dark"',
-            $agora->getSchemeAttributes()
+            $agora->getSchemeAttributes(),
         );
         $this->assertSame('', self::agora(['style' => 'midnight', 'colorScheme' => 'auto'])->getSchemeScript());
     }
@@ -148,7 +148,7 @@ class AgoraStyleTest extends UnitTestCase
         // The last folder is searched first: the site template, then the layout, then Agora. The style does not change the paths.
         $this->assertSame(
             array_merge(\array_slice($paths, 0, 5), ['/root/agora/layoutsets/dense' . $path], \array_slice($paths, 5)),
-            self::agora(['style' => 'soft', 'layoutSet' => 'dense'])->addLayoutSetPath($paths, 'layouts/topic/row', '/root')
+            self::agora(['style' => 'soft', 'layoutSet' => 'dense'])->addLayoutSetPath($paths, 'layouts/topic/row', '/root'),
         );
         $this->assertSame($paths, self::agora(['style' => 'compact'])->addLayoutSetPath($paths, 'layouts/topic/row', '/root'));
     }
@@ -165,7 +165,7 @@ class AgoraStyleTest extends UnitTestCase
             $this->assertMatchesRegularExpression('#^(layouts|pages)/.+\.php$#', $path, "layoutsets/$relative is not a layout or a page.");
             $this->assertTrue(
                 is_file(Files::path(self::AGORA . "/$path")) || is_file(Files::path("src/site/template/aurelia/$path")),
-                "The file layoutsets/$relative has no layout of Agora or Aurelia to replace (a wrong name?)."
+                "The file layoutsets/$relative has no layout of Agora or Aurelia to replace (a wrong name?).",
             );
         }
     }

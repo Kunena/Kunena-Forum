@@ -24,7 +24,7 @@ class InboxOlderEntriesTest extends UnitTestCase
     {
         $this->assertMatchesRegularExpression(
             '/data\.items\.filter\(function \(item\) \{\s*return !append \|\| !list\.querySelector\(\'\.kinbox-row\[data-id="\' \+ Number\(item\.id\) \+ \'"\]\'\);\s*\}\)\.map\(row\)/',
-            Files::read('src/plugins/plg_kunena_inbox/tmpl/inbox.php')
+            Files::read('src/plugins/plg_kunena_inbox/tmpl/inbox.php'),
         );
     }
 }

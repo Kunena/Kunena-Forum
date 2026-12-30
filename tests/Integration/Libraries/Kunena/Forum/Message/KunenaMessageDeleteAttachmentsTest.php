@@ -279,7 +279,7 @@ class KunenaMessageDeleteAttachmentsTest extends IntegrationTestCase implements 
                 'messages'    => $this->fetchAll('SELECT id FROM #__kunena_messages WHERE id = 11'),
                 'texts'       => $this->fetchAll('SELECT mesid FROM #__kunena_messages_text WHERE mesid = 11'),
                 'attachments' => $this->fetchAll('SELECT id FROM #__kunena_attachments WHERE mesid = 11'),
-            ]
+            ],
         );
     }
 

@@ -560,7 +560,7 @@ trait TopicAttachmentsTrait
                         'filename_real' => KunenaAttachmentHelper::getClientFilename($response->filename),
                         'caption'       => $caption,
                         'inline'        => null,
-                    ]
+                    ],
                 );
 
                 // Resize image if needed.

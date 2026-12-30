@@ -42,7 +42,7 @@ function kunena_800_2026_12_20_keep_birthdate_display_of_upgraded_forum($parent)
     // The versions which the site had are in #__kunena_version (the package writes the new one after this step); a site which runs
     // from a git checkout has the placeholder of the version there, which is no version.
     $versions = (array) $db->setQuery(
-        $db->createQuery()->select($db->quoteName('version'))->from($db->quoteName('#__kunena_version'))
+        $db->createQuery()->select($db->quoteName('version'))->from($db->quoteName('#__kunena_version')),
     )->loadColumn();
 
     $versions = array_filter($versions, static fn ($version): bool => (bool) preg_match('/^\d/', (string) $version));

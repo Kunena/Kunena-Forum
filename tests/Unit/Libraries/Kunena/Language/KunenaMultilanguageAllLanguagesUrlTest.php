@@ -33,7 +33,7 @@ class KunenaMultilanguageAllLanguagesUrlTest extends UnitTestCase
     {
         $this->assertSame(
             'http://localhost/nl/forum/recent?sel=720&fq=test&flang=all',
-            KunenaMultilanguage::getAllLanguagesUrl('http://localhost/nl/forum/recent?sel=720&fq=test&start=20&limitstart=20')
+            KunenaMultilanguage::getAllLanguagesUrl('http://localhost/nl/forum/recent?sel=720&fq=test&start=20&limitstart=20'),
         );
         $this->assertSame('http://localhost/recent?flang=all', KunenaMultilanguage::getAllLanguagesUrl('http://localhost/recent?flang=nl-NL'));
     }
@@ -52,7 +52,7 @@ class KunenaMultilanguageAllLanguagesUrlTest extends UnitTestCase
             $this->assertStringContainsString(
                 "\$this->subLayout('Topic/List')->setLayout('languages')",
                 Files::read('src/site/template/' . $layout . '/default.php'),
-                $layout
+                $layout,
             );
         }
     }
@@ -66,7 +66,7 @@ class KunenaMultilanguageAllLanguagesUrlTest extends UnitTestCase
             $this->assertStringContainsString(
                 "\$this->embedded ? '' : \$this->subLayout('Topic/List')->setLayout('languages')",
                 Files::read('src/site/template/' . $template . '/layouts/topic/list/default.php'),
-                $template
+                $template,
             );
         }
     }

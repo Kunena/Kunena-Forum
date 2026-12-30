@@ -269,7 +269,7 @@ class UserItemDisplay extends KunenaControllerDisplay
                 $name,
                 $this->config->boardTitle,
                 $name,
-                $this->config->boardTitle
+                $this->config->boardTitle,
             );
             $this->setDescription($description);
         }

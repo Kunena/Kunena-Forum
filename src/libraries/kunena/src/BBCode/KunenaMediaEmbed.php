@@ -233,7 +233,7 @@ abstract class KunenaMediaEmbed
             $response = (new HttpFactory())->getHttp()->get(
                 'https://public.api.bsky.app/xrpc/com.atproto.identity.resolveHandle?handle=' . rawurlencode($handle),
                 [],
-                5
+                5,
             );
 
             if ($response->getStatusCode() === 200) {

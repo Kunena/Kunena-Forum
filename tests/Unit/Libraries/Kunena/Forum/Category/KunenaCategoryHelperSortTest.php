@@ -97,7 +97,7 @@ class KunenaCategoryHelperSortTest extends UnitTestCase
             [1],
             0,
             ['ordering' => 'id', 'direction' => 1, 'selected' => 0, 'action' => 'none', 'search' => $text, 'parents' => true],
-            false
+            false,
         ));
 
         $this->assertSame([], $search('10 wheels'));

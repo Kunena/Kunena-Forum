@@ -77,7 +77,7 @@ class KunenaUserSocialsTest extends UnitTestCase
             '{
                 "facebook": {"value": "fbuser", "url": "https://www.facebook.com/##VALUE##", "title": "Facebook", "nourl": 0, "fa": "fa-brands fa-facebook"},
                 "signal": {"value": "signaluser.01", "url": "##VALUE##", "title": "Signal", "nourl": 1, "fa": "fa-brands fa-signal-messenger"}
-            }'
+            }',
         );
 
         $this->assertSame('signaluser.01', $socials->signal->value);
@@ -99,7 +99,7 @@ class KunenaUserSocialsTest extends UnitTestCase
         $socials = $this->normalizeWithProviders(
             [['key' => 'mastodon', 'title' => 'Mastodon', 'url' => 'https://mastodon.social/@##VALUE##', 'fa' => 'fa-brands fa-mastodon', 'nourl' => 0]],
             '{"mastodon": {"value": "tootuser", "url": "##VALUE##", "title": "Mastodon", "nourl": 0, "fa": ""}}',
-            $providers
+            $providers,
         );
 
         $this->assertSame(1, $providers->mastodon->enabled);
@@ -142,7 +142,7 @@ class KunenaUserSocialsTest extends UnitTestCase
 
         $socials = $this->normalizeWithProviders(
             [['key' => 'facebook', 'title' => 'Facebook', 'url' => 'https://www.facebook.com/##VALUE##', 'fa' => 'fa-brands fa-facebook', 'nourl' => 0, 'enabled' => 1]],
-            '{"facebook": {"value": "fbuser"}}'
+            '{"facebook": {"value": "fbuser"}}',
         );
 
         $socials->facebook->value = str_repeat('é', 500);

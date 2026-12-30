@@ -378,7 +378,7 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
             'Topic',
             'http://forum.example/topic',
             0,
-            []
+            [],
         );
 
         $this->assertSame(['anna@forum.example', 'noprofile@forum.example'], $message->mailed);
@@ -421,7 +421,7 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
                 'Topic',
                 'http://forum.example/topic',
                 false,
-                []
+                [],
             );
         } finally {
             Multilanguage::$enabled = $multilingual;
@@ -460,7 +460,7 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
             'Topic',
             'http://forum.example/topic',
             true,
-            []
+            [],
         );
 
         $this->assertSame(['anna@forum.example' => true, 'moderator@forum.example' => false], $message->told);
@@ -641,7 +641,7 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
 
         $this->assertSame(
             '<' . KunenaEmailUnsubscribe::getPostUrl(KunenaEmailUnsubscribe::CATEGORY, self::CATEGORY, self::MENTIONED) . '>',
-            $this->notificationHeaders()['List-Unsubscribe'] ?? null
+            $this->notificationHeaders()['List-Unsubscribe'] ?? null,
         );
     }
 
@@ -653,7 +653,7 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
 
         $this->assertSame(
             '<' . KunenaEmailUnsubscribe::getPostUrl(KunenaEmailUnsubscribe::TOPIC, self::TOPIC, self::MENTIONED) . '>',
-            $this->notificationHeaders()['List-Unsubscribe'] ?? null
+            $this->notificationHeaders()['List-Unsubscribe'] ?? null,
         );
     }
 
@@ -672,7 +672,7 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
 
         $this->assertSame(
             [['topic_id' => self::TOPIC, 'subscribed' => 0]],
-            $this->fetchAll('SELECT topic_id, subscribed FROM #__kunena_user_topics WHERE user_id = ' . self::MENTIONED . ' ORDER BY topic_id')
+            $this->fetchAll('SELECT topic_id, subscribed FROM #__kunena_user_topics WHERE user_id = ' . self::MENTIONED . ' ORDER BY topic_id'),
         );
     }
 

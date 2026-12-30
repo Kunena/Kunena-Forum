@@ -46,7 +46,7 @@ class KunenaControllerFactoryTest extends UnitTestCase
 
         $app = $this->createStub(CMSApplicationInterface::class);
         $app->method('bootComponent')->willReturnCallback(
-            fn (string $name): Stub => $name === 'com_kunena' ? $component : throw new RuntimeException("Unexpected component {$name}")
+            fn (string $name): Stub => $name === 'com_kunena' ? $component : throw new RuntimeException("Unexpected component {$name}"),
         );
 
         Factory::$application = $app;
@@ -82,11 +82,11 @@ class KunenaControllerFactoryTest extends UnitTestCase
 
         $this->assertSame(
             'Kunena\\Forum\\Site\\View\\Topics\\HtmlView',
-            $this->invoke($factory, 'getClassName', 'View\\Topics\\HtmlView', 'site')
+            $this->invoke($factory, 'getClassName', 'View\\Topics\\HtmlView', 'site'),
         );
         $this->assertSame(
             'Kunena\\Forum\\Site\\Model\\CategoryModel',
-            $this->invoke($factory, 'getClassName', 'Model\\CategoryModel', 'site')
+            $this->invoke($factory, 'getClassName', 'Model\\CategoryModel', 'site'),
         );
     }
 }

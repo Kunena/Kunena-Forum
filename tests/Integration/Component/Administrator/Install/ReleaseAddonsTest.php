@@ -78,7 +78,7 @@ class ReleaseAddonsTest extends IntegrationTestCase implements DBTestInterface
         $driver->setQuery('DROP TABLE IF EXISTS #__extensions')->execute();
         $driver->setQuery(
             'CREATE TABLE #__extensions (extension_id int NOT NULL PRIMARY KEY, package_id int NOT NULL DEFAULT 0, name varchar(100) NOT NULL,
-            type varchar(20) NOT NULL, element varchar(100) NOT NULL, folder varchar(100) NOT NULL, enabled tinyint NOT NULL DEFAULT 0, manifest_cache text NULL)'
+            type varchar(20) NOT NULL, element varchar(100) NOT NULL, folder varchar(100) NOT NULL, enabled tinyint NOT NULL DEFAULT 0, manifest_cache text NULL)',
         )->execute();
 
         $container = new Container();
@@ -116,7 +116,7 @@ class ReleaseAddonsTest extends IntegrationTestCase implements DBTestInterface
         // A component which every Joomla has, as the one of the plugin.
         new ReflectionProperty($this->script, 'addons')->setValue(
             $this->script,
-            ['comprofiler' => 'com_content', 'uddeim' => 'com_content', 'easyblog' => 'com_content', 'easysocial' => 'com_content']
+            ['comprofiler' => 'com_content', 'uddeim' => 'com_content', 'easyblog' => 'com_content', 'easysocial' => 'com_content'],
         );
         new ReflectionProperty($this->script, 'installedVersion')->setValue($this->script, '7.1.3');
         new ReflectionMethod($this->script, 'releaseAddons')->invoke($this->script);
@@ -125,8 +125,8 @@ class ReleaseAddonsTest extends IntegrationTestCase implements DBTestInterface
             ['1' => ['0', '0'], '2' => ['0', '1'], '3' => ['1', '1'], '4' => ['0', '0'], '5' => ['9', '0'], '6' => ['0', '1']],
             array_map(
                 static fn (array $row): array => [(string) $row['package_id'], (string) $row['enabled']],
-                array_column($this->fetchAll('SELECT * FROM #__extensions ORDER BY extension_id'), null, 'extension_id')
-            )
+                array_column($this->fetchAll('SELECT * FROM #__extensions ORDER BY extension_id'), null, 'extension_id'),
+            ),
         );
         $this->assertSame([['PKG_KUNENA_ADDON', 'notice']], $this->app->messages);
     }
@@ -187,7 +187,7 @@ class ReleaseAddonsTest extends IntegrationTestCase implements DBTestInterface
                 ['PLG_KUNENA_COMPROFILER: COM_PLUGINS_N_ITEMS_UNPUBLISHED_1', 'warning'], ['PKG_KUNENA_ADDON', 'notice'],
                 ['PLG_KUNENA_UDDEIM: COM_PLUGINS_N_ITEMS_UNPUBLISHED_1', 'warning'], ['PKG_KUNENA_ADDON', 'notice'],
             ],
-            $this->app->messages
+            $this->app->messages,
         );
     }
 
@@ -209,7 +209,7 @@ class ReleaseAddonsTest extends IntegrationTestCase implements DBTestInterface
         $this->assertSame([1 => 0, 2 => 0, 3 => 0, 4 => 1, 5 => 0], array_map(intval(...), array_column($this->fetchAll('SELECT extension_id, enabled FROM #__extensions'), 'enabled', 'extension_id')));
         $this->assertSame(
             [['PLG_KUNENA_EASYBLOG: COM_PLUGINS_N_ITEMS_UNPUBLISHED_1', 'warning'], ['PLG_KUNENA_EASYPROFILE: COM_PLUGINS_N_ITEMS_UNPUBLISHED_1', 'warning']],
-            $this->app->messages
+            $this->app->messages,
         );
     }
 }

@@ -70,7 +70,7 @@ abstract class KunenaAccountActionPolicy
         bool $targetIsSuperUser,
         bool $targetIsForumAdmin,
         bool $actorIsSuperUser,
-        callable $can
+        callable $can,
     ): ?string {
         if (!isset(self::RIGHTS[$action])) {
             // An unknown task is never allowed.

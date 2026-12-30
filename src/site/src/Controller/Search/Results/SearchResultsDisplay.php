@@ -114,7 +114,7 @@ class SearchResultsDisplay extends KunenaControllerDisplay
         $this->pagination = new KunenaPagination(
             $this->total,
             $this->state->get('list.start'),
-            $this->state->get('list.limit')
+            $this->state->get('list.limit'),
         );
 
         // The words as they are: the links to the next pages searched "R" for "R&D".

@@ -57,7 +57,7 @@ abstract class KunenaUserRankPolicy
         bool $targetExists,
         bool $targetIsAdmin,
         int $rankId,
-        array $allowedRankIds
+        array $allowedRankIds,
     ): ?string {
         if (!$actorIsAdmin && !$actorIsGlobalModerator) {
             return self::PERMISSION;

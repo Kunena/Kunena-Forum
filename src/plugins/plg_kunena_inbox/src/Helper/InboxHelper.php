@@ -601,7 +601,7 @@ class InboxHelper
         // The names as text: the script of the page escapes every value (escaped here too, "&" read "&amp;").
         return array_map(
             static fn ($id): array => ['id' => (int) $id, 'name' => KunenaUserHelper::get((int) $id)->getName('', false)],
-            $db->setQuery($query)->loadColumn()
+            $db->setQuery($query)->loadColumn(),
         );
     }
 

@@ -347,7 +347,7 @@ class KunenaPagination
             'class="inputbox input-mini form-control" size="1" data-kunena-submit',
             'value',
             'text',
-            $selected
+            $selected,
         );
     }
 

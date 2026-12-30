@@ -99,7 +99,7 @@ class HomeDisplay extends KunenaControllerDisplay
             $this->input->getCmd('layout', 'default'),
             $this->input->getCmd('task', 'display'),
             $this->input,
-            $this->app
+            $this->app,
         );
 
         if (!$controller) {

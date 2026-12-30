@@ -74,7 +74,7 @@ class KunenaBBCodeSoundcloudTest extends UnitTestCase
         $this->assertFalse($iframes->item(0)->hasAttribute('onload'));
         $this->assertSame(
             'https://w.soundcloud.com/player/?url=https://soundcloud.com/x"onload=alert(1)//&auto_play=false&visual=true',
-            $iframes->item(0)->getAttribute('src')
+            $iframes->item(0)->getAttribute('src'),
         );
     }
 

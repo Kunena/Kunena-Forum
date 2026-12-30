@@ -50,7 +50,7 @@ class TopicControllerScheduledSubjectTest extends ControllerTestCase
 
         return array_map(array_values(...), array_merge(
             $this->fetchAll('SELECT subject FROM #__kunena_topics'),
-            array_map(static fn (array $row): array => [(int) $row['hold']], $this->fetchAll('SELECT hold FROM #__kunena_messages WHERE id > 1'))
+            array_map(static fn (array $row): array => [(int) $row['hold']], $this->fetchAll('SELECT hold FROM #__kunena_messages WHERE id > 1')),
         ));
     }
 

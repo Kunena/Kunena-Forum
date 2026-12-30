@@ -68,7 +68,7 @@ class UserEditSettingsDisplay extends UserEditDisplay
             'value',
             'text',
             $this->escape($this->profile->ordering),
-            'kmessageordering'
+            'kmessageordering',
         );
         $this->settings[] = $item;
 
@@ -87,7 +87,7 @@ class UserEditSettingsDisplay extends UserEditDisplay
             'value',
             'text',
             $this->escape($this->profile->hideEmail),
-            'khidemail'
+            'khidemail',
         );
 
         $this->settings[] = $item;
@@ -108,7 +108,7 @@ class UserEditSettingsDisplay extends UserEditDisplay
             'value',
             'text',
             $this->escape($this->profile->displayAgeBirthdate ?? 1),
-            'kdisplayagebirthdate'
+            'kdisplayagebirthdate',
         );
 
         $this->settings[] = $item;
@@ -127,7 +127,7 @@ class UserEditSettingsDisplay extends UserEditDisplay
             'value',
             'text',
             $this->escape($this->profile->showOnline),
-            'kshowonline'
+            'kshowonline',
         );
         $this->settings[] = $item;
 
@@ -146,7 +146,7 @@ class UserEditSettingsDisplay extends UserEditDisplay
             'value',
             'text',
             $this->escape($this->profile->canSubscribe),
-            'kcansubscribe'
+            'kcansubscribe',
         );
         $this->settings[] = $item;
 
@@ -168,7 +168,7 @@ class UserEditSettingsDisplay extends UserEditDisplay
                 'value',
                 'text',
                 KunenaDigest::clean(KunenaUserHelper::getJoomlaParam((int) $this->profile->userid, KunenaDigest::PARAM, KunenaDigest::EACH)),
-                'kdigest'
+                'kdigest',
             );
             $this->settings[] = $item;
         }
@@ -196,7 +196,7 @@ class UserEditSettingsDisplay extends UserEditDisplay
             'value',
             'text',
             $this->escape($this->profile->userListtime),
-            'kuserlisttime'
+            'kuserlisttime',
         );
         $this->settings[] = $item;
 
@@ -216,7 +216,7 @@ class UserEditSettingsDisplay extends UserEditDisplay
                 'value',
                 'text',
                 (int) KunenaUserHelper::getJoomlaParam((int) $this->profile->userid, 'kunena_mention_email', 1),
-                'kmentionemail'
+                'kmentionemail',
             );
             $this->settings[] = $item;
         }
@@ -237,7 +237,7 @@ class UserEditSettingsDisplay extends UserEditDisplay
                 'value',
                 'text',
                 (int) KunenaUserHelper::getJoomlaParam((int) $this->profile->userid, 'kunena_popup_notifications', 1),
-                'kpopupnotifications'
+                'kpopupnotifications',
             );
             $this->settings[] = $item;
         }
@@ -264,7 +264,7 @@ class UserEditSettingsDisplay extends UserEditDisplay
                 'value',
                 'text',
                 KunenaUserName::getChoice((int) $this->profile->userid) ?? -1,
-                'knamechoice'
+                'knamechoice',
             );
             $this->settings[] = $item;
         }

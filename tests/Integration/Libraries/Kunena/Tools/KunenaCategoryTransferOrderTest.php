@@ -63,7 +63,7 @@ class KunenaCategoryTransferOrderTest extends ControllerTestCase
         $this->assertSame(4, KunenaCategoryTransfer::importOnSite($file, 0, false, false)['categories']);
         $this->assertSame(
             ['Rules', 'News', 'Help', 'Welcome', 'Zebra', 'Cars', 'Bikes'],
-            array_column($this->fetchAll('SELECT name FROM #__kunena_categories WHERE parentid = 0 ORDER BY ordering, id'), 'name')
+            array_column($this->fetchAll('SELECT name FROM #__kunena_categories WHERE parentid = 0 ORDER BY ordering, id'), 'name'),
         );
     }
     /**
@@ -79,7 +79,7 @@ class KunenaCategoryTransferOrderTest extends ControllerTestCase
         $this->assertSame(4, KunenaCategoryTransfer::importOnSite($file, 0, false, false)['categories']);
         $this->assertSame(
             ['Help', 'News', 'Rules', 'Welcome', 'Zebra', 'Cars', 'Bikes'],
-            array_column($this->fetchAll('SELECT name FROM #__kunena_categories WHERE parentid = 0 ORDER BY ordering, id'), 'name')
+            array_column($this->fetchAll('SELECT name FROM #__kunena_categories WHERE parentid = 0 ORDER BY ordering, id'), 'name'),
         );
     }
 }

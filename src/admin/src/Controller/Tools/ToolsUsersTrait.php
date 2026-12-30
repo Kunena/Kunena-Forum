@@ -118,7 +118,7 @@ trait ToolsUsersTrait
             $db->setQuery(
                 $db->createQuery()
                     ->delete($db->quoteName('#__kunena_users'))
-                    ->where($db->quoteName('userid') . ' NOT IN (' . $users . ')')
+                    ->where($db->quoteName('userid') . ' NOT IN (' . $users . ')'),
             );
 
             try {
@@ -303,7 +303,7 @@ trait ToolsUsersTrait
         if ($options['profile']) {
             $this->app->enqueueMessage(
                 Text::_($done['profile'] ? 'COM_KUNENA_TOOLS_USERCLEANUP_PROFILE_DONE' : 'COM_KUNENA_TOOLS_USERCLEANUP_PROFILE_FAILED'),
-                $done['profile'] ? 'success' : 'warning'
+                $done['profile'] ? 'success' : 'warning',
             );
         }
 
@@ -311,7 +311,7 @@ trait ToolsUsersTrait
             $ok = $done['account'] === $options['account'];
             $this->app->enqueueMessage(
                 Text::_($ok ? ($options['account'] === KunenaUserCleanup::ACCOUNT_BLOCK ? 'COM_KUNENA_USER_BLOCKED_DONE' : 'COM_KUNENA_USER_BANNED_DONE') : 'COM_KUNENA_TOOLS_USERCLEANUP_ACCOUNT_FAILED'),
-                $ok ? 'success' : 'warning'
+                $ok ? 'success' : 'warning',
             );
         }
     }
@@ -368,7 +368,7 @@ trait ToolsUsersTrait
             $done = KunenaUserCleanup::apply($from, KunenaUserCleanup::options(['account' => KunenaUserCleanup::ACCOUNT_BLOCK]));
             $this->app->enqueueMessage(
                 Text::_($done['account'] === KunenaUserCleanup::ACCOUNT_BLOCK ? 'COM_KUNENA_USER_BLOCKED_DONE' : 'COM_KUNENA_TOOLS_USERCLEANUP_ACCOUNT_FAILED'),
-                $done['account'] === KunenaUserCleanup::ACCOUNT_BLOCK ? 'success' : 'warning'
+                $done['account'] === KunenaUserCleanup::ACCOUNT_BLOCK ? 'success' : 'warning',
             );
         }
 
@@ -643,7 +643,7 @@ trait ToolsUsersTrait
         $result = KunenaInactiveUsers::applyOnSite(
             $criteria,
             $action,
-            fn (int $id): bool => $policy === null || $this->accountActionRefusal($policy, $id) === null
+            fn (int $id): bool => $policy === null || $this->accountActionRefusal($policy, $id) === null,
         );
 
         $this->app->enqueueMessage(Text::plural('COM_KUNENA_TOOLS_INACTIVE_N_' . strtoupper($action), $result['done']), $result['done'] ? 'success' : 'info');
@@ -729,7 +729,7 @@ trait ToolsUsersTrait
             (bool) $target->authorise('core.admin'),
             KunenaUserHelper::get($targetId)->isAdmin(),
             (bool) $me->authorise('core.admin'),
-            static fn (string $right): bool => (bool) $me->authorise($right, 'com_users')
+            static fn (string $right): bool => (bool) $me->authorise($right, 'com_users'),
         );
     }
 }

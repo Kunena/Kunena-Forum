@@ -178,8 +178,8 @@ class AttachmentsModel extends ListModel
         $query->select(
             $this->getState(
                 'list.select',
-                'a.id'
-            )
+                'a.id',
+            ),
         );
 
         $query->from('#__kunena_attachments AS a');
@@ -260,7 +260,7 @@ class AttachmentsModel extends ListModel
         if ($this->state->get('list.ordering') === 'filename') {
             $query->order(
                 'CASE WHEN ' . $db->quoteName('a.protected') . ' > 0 OR (' . $db->quoteName('a.filename_real') . " <> '' AND " . $db->quoteName('a.filename') . " REGEXP '^[0-9a-f]{32}$')"
-                . ' THEN ' . $db->quoteName('a.filename_real') . ' ELSE ' . $db->quoteName('a.filename') . ' END ' . $direction
+                . ' THEN ' . $db->quoteName('a.filename_real') . ' ELSE ' . $db->quoteName('a.filename') . ' END ' . $direction,
             );
         }
 

@@ -56,7 +56,7 @@ class DisplayController extends BaseController
             Uri::root() . 'media/kunena/core/js/actions.js',
             ['version' => 'auto'],
             ['defer' => true],
-            ['core']
+            ['core'],
         );
 
         // The views of Kunena in the menu on the left get an icon: the manifest of a component can not give icons to the
@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded', function () {
         link.insertBefore(icon, link.firstChild);
     });
 });
-JS
+JS,
         );
 
         // A table wider than the page scrolls in its own box: the page itself keeps the width of the window (kunena-admin.css).
@@ -116,7 +116,7 @@ document.addEventListener('DOMContentLoaded', function () {
         tools.appendChild(chooser);
     }
 });
-JS
+JS,
         );
 
         if ($view !== 'ranks') {
@@ -135,7 +135,7 @@ JS
         $document->getWebAssetManager()->registerAndUseStyle(
             'kunena_admin',
             Uri::base() . 'components/com_kunena/media/css/kunena-admin.css',
-            ['version' => 'auto']
+            ['version' => 'auto'],
         );
 
         return parent::display($cachable, $urlparams);

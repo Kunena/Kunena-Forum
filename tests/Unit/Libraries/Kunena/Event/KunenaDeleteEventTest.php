@@ -37,7 +37,7 @@ class KunenaDeleteEventTest extends UnitTestCase
         // As KunenaDatabaseObject::delete() makes it.
         $this->assertSame(
             ['com_kunena.message', $table],
-            $listener(new KunenaBeforeDeleteEvent('onKunenaBeforeDelete', ['com_kunena.message', $table]))
+            $listener(new KunenaBeforeDeleteEvent('onKunenaBeforeDelete', ['com_kunena.message', $table])),
         );
     }
 
@@ -50,7 +50,7 @@ class KunenaDeleteEventTest extends UnitTestCase
 
         $this->assertSame(
             ['com_kunena.message', $table],
-            $listener(new KunenaAfterDeleteEvent('onKunenaAfterDelete', ['com_kunena.message', $table]))
+            $listener(new KunenaAfterDeleteEvent('onKunenaAfterDelete', ['com_kunena.message', $table])),
         );
     }
 }

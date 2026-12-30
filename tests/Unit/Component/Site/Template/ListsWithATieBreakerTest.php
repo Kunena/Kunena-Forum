@@ -27,7 +27,7 @@ class ListsWithATieBreakerTest extends UnitTestCase
             $this->assertMatchesRegularExpression(
                 '/->order\((?:\$order|\'last_post_time\'), -1\)\s+(?:\/\/[^\n]*\s+)*->order\(\'id\', -1\)\s+->start\(/',
                 Files::read('src/site/src/Controller/' . $file . '.php'),
-                $file
+                $file,
             );
         }
     }

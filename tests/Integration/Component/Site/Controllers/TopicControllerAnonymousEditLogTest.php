@@ -208,7 +208,7 @@ class TopicControllerAnonymousEditLogTest extends ControllerTestCase
         $rows = $this->fetchAll('SELECT user_id, target_user, ip FROM #__kunena_logs ORDER BY id');
         $this->assertSame(
             [[0, 0, ''], [42, 0, '192.0.2.1'], [7, 0, '192.0.2.7'], [42, 0, '192.0.2.1']],
-            array_map(static fn (array $row): array => [(int) $row['user_id'], (int) $row['target_user'], $row['ip']], $rows)
+            array_map(static fn (array $row): array => [(int) $row['user_id'], (int) $row['target_user'], $row['ip']], $rows),
         );
     }
 }

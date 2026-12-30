@@ -24,7 +24,7 @@ class KunenaTopicManagerTest extends UnitTestCase
     {
         $this->assertSame(
             ['category' => 0, 'state' => 'all', 'age' => 0, 'author' => '', 'noreplies' => false, 'search' => '', 'page' => 1, 'limit' => 50],
-            T::filters([])
+            T::filters([]),
         );
     }
 
@@ -70,7 +70,7 @@ class KunenaTopicManagerTest extends UnitTestCase
         $this->assertSame([], T::active(T::filters([])));
         $this->assertSame(
             ['category' => 4, 'state' => 'locked', 'noreplies' => true, 'page' => 3],
-            T::active(T::filters(['category' => '4', 'state' => 'locked', 'noreplies' => '1', 'page' => '3']))
+            T::active(T::filters(['category' => '4', 'state' => 'locked', 'noreplies' => '1', 'page' => '3'])),
         );
     }
 
@@ -93,7 +93,7 @@ class KunenaTopicManagerTest extends UnitTestCase
     {
         $this->assertSame(
             ['author' => 'all', 'search' => 'all', 'page' => 2],
-            T::active(T::filters(['state' => 'all', 'search' => 'all', 'author' => 'all', 'page' => '2']))
+            T::active(T::filters(['state' => 'all', 'search' => 'all', 'author' => 'all', 'page' => '2'])),
         );
     }
 }

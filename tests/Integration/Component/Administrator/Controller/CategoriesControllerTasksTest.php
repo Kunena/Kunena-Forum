@@ -309,7 +309,7 @@ class CategoriesControllerTasksTest extends ControllerTestCase
         $this->assertOnlyMessage('COM_KUNENA_CATEGORIES_LABEL_BATCH_MOVE_SUCCESS', 'success');
         $this->assertSame(
             [self::SECTION => 0, self::CATEGORY => 1, self::OTHER_CATEGORY => self::SECOND_SECTION, self::CLOSED_CATEGORY => 1, self::CHILD => self::OTHER_CATEGORY, self::SECOND_SECTION => 0],
-            $this->values('parentid')
+            $this->values('parentid'),
         );
     }
 

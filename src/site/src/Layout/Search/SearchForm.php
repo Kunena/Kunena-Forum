@@ -184,8 +184,8 @@ class SearchForm extends KunenaLayout
                 $this->config->messagesPerPageSearch,
                 Text::sprintf(
                     'COM_KUNENA_SEARCH_LIMIT',
-                    $this->config->messagesPerPageSearch
-                )
+                    $this->config->messagesPerPageSearch,
+                ),
             );
         }
 
@@ -225,7 +225,7 @@ class SearchForm extends KunenaLayout
             'value',
             'text',
             $this->state->get('query.catids'),
-            $id
+            $id,
         );
     }
 

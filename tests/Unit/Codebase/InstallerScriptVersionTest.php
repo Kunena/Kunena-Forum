@@ -174,7 +174,7 @@ class InstallerScriptVersionTest extends UnitTestCase
                 $run[] = (string) $action;
 
                 return null;
-            }
+            },
         );
 
         $script   = self::bare(Com_KunenaInstallerScript::class, ['installedVersion' => '7.99.0']);

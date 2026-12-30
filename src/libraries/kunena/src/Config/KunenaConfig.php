@@ -471,7 +471,7 @@ class KunenaConfig
      */
     private static function getCachedConfig(
         string $path = JPATH_ADMINISTRATOR . '/components/' . self::COMPONENT . '/config.xml',
-        ?CacheController $cache = \null
+        ?CacheController $cache = \null,
     ): array {
         // The id carries the mark of config.xml, so a list built from another config.xml is never read. It is taken before the build.
         $id = self::configCacheId($path);
@@ -487,7 +487,7 @@ class KunenaConfig
         $config = $cache->get(
             fn (): array => self::buildConfig($path),
             [],
-            $id
+            $id,
         );
 
         // A file which was cut off (the disk was full when it was written) gives nothing: it practically never expires, so every page of the forum

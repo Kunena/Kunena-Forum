@@ -190,7 +190,7 @@ class HtmlView extends BaseHtmlView
             Uri::base() . 'components/com_kunena/media/js/kunena-topic-edit.js',
             ['version' => 'auto'],
             ['defer' => true],
-            ['kunena.editor']
+            ['kunena.editor'],
         );
 
         $document->addScriptOptions('com_kunena.ckeditor_config', 'ckeditor5');

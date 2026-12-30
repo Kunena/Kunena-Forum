@@ -53,7 +53,7 @@ class KunenaAvatarTest extends UnitTestCase
 
         $language = $this->createStub(Language::class);
         $language->method('_')->willReturnCallback(
-            static fn ($string) => $string === 'COM_KUNENA_LIB_AVATAR_TITLE' ? "%s's Avatar" : $string
+            static fn ($string) => $string === 'COM_KUNENA_LIB_AVATAR_TITLE' ? "%s's Avatar" : $string,
         );
 
         $this->saved = [
@@ -193,7 +193,7 @@ class KunenaAvatarTest extends UnitTestCase
 
         $this->assertSame(
             '<img loading=lazy class="kavatar" src="' . self::PERSON . '" width="20" height="20"' . "\n\t\t\t  alt=\"Jane Doe's Avatar\" />",
-            $html
+            $html,
         );
     }
 
@@ -213,12 +213,12 @@ class KunenaAvatarTest extends UnitTestCase
     {
         $this->assertSame(
             '<img loading=lazy class="kavatar" src="' . self::UPLOADED . '" width="20" height="20"' . "\n\t\t\t  alt=\"Jane Doe's Avatar\" />",
-            $this->link('fa', self::UPLOADED, 'kavatar', 20, 20)
+            $this->link('fa', self::UPLOADED, 'kavatar', 20, 20),
         );
         $this->assertSame(
             '<span class="kavatar" data-bs-toggle="tooltip" title="Jane Doe\'s Avatar">' . "\n\t\t\t\t"
                 . '<img alt="" loading=lazy src="' . self::UPLOADED . '" width="36" height="48"></span>',
-            $this->link('svg', self::UPLOADED, 'kavatar', 'thumb', 90)
+            $this->link('svg', self::UPLOADED, 'kavatar', 'thumb', 90),
         );
     }
 }

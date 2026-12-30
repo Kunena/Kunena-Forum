@@ -28,7 +28,7 @@ class UserEditSettingsTabTest extends UnitTestCase
 
         $this->assertMatchesRegularExpression(
             "/if \(\\\$this->profile->isMyself\(\) \|\| KunenaUserHelper::getMyself\(\)->isAdmin\(\)\) \{\n\s*\\\$tab\s*= new stdClass\(\);\n\s*\\\$tab->title\s*= Text::_\('COM_KUNENA_PROFILE_EDIT_SETTINGS'\);/",
-            $layout
+            $layout,
         );
 
         // The rule of the save, which the tab follows.

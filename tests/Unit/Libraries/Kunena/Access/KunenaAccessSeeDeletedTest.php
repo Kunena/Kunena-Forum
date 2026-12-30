@@ -58,13 +58,13 @@ class KunenaAccessSeeDeletedTest extends UnitTestCase
             $this->assertMatchesRegularExpression(
                 "/if \(\\\$this->state->get\('list.mode'\) === 'deleted'\) \{\n\s*\\\$categories = KunenaAccess::getInstance\(\)->filterSeeDeleted\(\\\$categories, \\\$this->me\);\n\s*\}\n\n\s*\\\$finder->filterByCategories\(\\\$categories\);/",
                 $source,
-                $file
+                $file,
             );
         }
 
         $this->assertStringContainsString(
             "KunenaAccess::getInstance()->filterSeeDeleted(KunenaCategoryHelper::getCategories(false, false, 'topic.undelete'), KunenaUserHelper::getMyself());",
-            Files::read('src/site/src/Model/TopicsModel.php')
+            Files::read('src/site/src/Model/TopicsModel.php'),
         );
     }
 }

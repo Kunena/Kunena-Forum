@@ -515,7 +515,7 @@ abstract class KunenaMessageHelper
         $query = $db->createQuery()
             ->select(
                 'SUM(mm.time < m.time OR (mm.time = m.time AND mm.id < m.id)) AS before_count,'
-                . ' SUM(mm.time > m.time OR (mm.time = m.time AND mm.id > m.id)) AS after_count'
+                . ' SUM(mm.time > m.time OR (mm.time = m.time AND mm.id > m.id)) AS after_count',
             )
             ->from($db->quoteName('#__kunena_messages', 'm'))
             ->innerJoin($db->quoteName('#__kunena_messages', 'mm') . ' ON ' . $db->quoteName('m.thread') . ' = ' . $db->quoteName('mm.thread'))

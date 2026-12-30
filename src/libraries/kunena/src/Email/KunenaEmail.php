@@ -49,7 +49,7 @@ abstract class KunenaEmail
                 $errno,
                 Log::ERROR,
                 $errfile,
-                $errline
+                $errline,
             );
 
             Log::add(static::$mailer_error_status->errorMessage(), Log::ERROR, 'kunena');
@@ -155,13 +155,13 @@ abstract class KunenaEmail
             KunenaLog::log(
                 KunenaLog::TYPE_ACTION,
                 KunenaLog::LOG_EMAIL_NOTIFICATION_SENT,
-                ['mail_subject' => $mail->Subject, 'emailsent' => $emailsSent]
+                ['mail_subject' => $mail->Subject, 'emailsent' => $emailsSent],
             );
         } elseif (!$success) {
             KunenaLog::log(
                 KunenaLog::TYPE_ACTION,
                 KunenaLog::LOG_EMAIL_NOTIFICATION_NOTSENT,
-                ['mail_subject' => $mail->Subject, 'totalEmailsAttempted' => $totalEmails]
+                ['mail_subject' => $mail->Subject, 'totalEmailsAttempted' => $totalEmails],
             );
         }
 

@@ -209,7 +209,7 @@ class KunenaModerationQueue
                         ['mesid' => $message->id],
                         $message->getCategory(),
                         $message->getTopic(),
-                        $message->getAuthor()
+                        $message->getAuthor(),
                     );
                 }
 

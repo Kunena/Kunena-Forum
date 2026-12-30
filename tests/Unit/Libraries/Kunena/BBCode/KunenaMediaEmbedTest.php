@@ -155,7 +155,7 @@ class KunenaMediaEmbedTest extends UnitTestCase
         $this->assertNotNull($html);
         $this->assertMatchesRegularExpression(
             '#src="https://embed\.bsky\.app/embed/' . self::DID . '/app\.bsky\.feed\.post/3l6oveex3ii2l\?id=([0-9a-f]{12})"#',
-            $html
+            $html,
         );
         preg_match('#\?id=([0-9a-f]{12})"#', $html, $id);
         $this->assertStringContainsString('data-bluesky-id="' . $id[1] . '"', $html, 'The frame has the id which it sends with its height.');

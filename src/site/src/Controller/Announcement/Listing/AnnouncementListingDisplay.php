@@ -99,7 +99,7 @@ class AnnouncementListingDisplay extends KunenaControllerDisplay
         $this->announcements = KunenaAnnouncementHelper::getAnnouncements(
             $this->pagination->limitstart,
             $this->pagination->limit,
-            !$moderator
+            !$moderator,
         );
     }
 

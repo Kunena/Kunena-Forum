@@ -93,7 +93,7 @@ class RemoveDataKarmaTest extends IntegrationTestCase implements DBTestInterface
 
         $this->assertEquals(
             [['userid' => 7, 'target_userid' => 8]],
-            $this->fetchAll('SELECT userid, target_userid FROM #__kunena_karma ORDER BY id')
+            $this->fetchAll('SELECT userid, target_userid FROM #__kunena_karma ORDER BY id'),
         );
     }
 
@@ -182,7 +182,7 @@ class RemoveDataKarmaTest extends IntegrationTestCase implements DBTestInterface
 
         $this->assertSame(
             ['1' => 1, '2' => 1],
-            array_map(intval(...), array_column($this->fetchAll('SELECT id, votes FROM #__kunena_polls_options ORDER BY id'), 'votes', 'id'))
+            array_map(intval(...), array_column($this->fetchAll('SELECT id, votes FROM #__kunena_polls_options ORDER BY id'), 'votes', 'id')),
         );
     }
 

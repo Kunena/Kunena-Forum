@@ -84,7 +84,7 @@ class WidgetLoginLoginTest extends UnitTestCase
         $this->assertStringContainsString('$showHeading = $this->showHeading ?? true;', $source);
         $this->assertMatchesRegularExpression(
             "/<\\?php if \\(\\\$showHeading\\) :\\s*\\?>\\s*<h1[^>]*><\\?php echo Text::_\\('COM_KUNENA_LOGIN_FORUM'\\); \\?><\\/h1>\\s*<\\?php endif; \\?>/",
-            $source
+            $source,
         );
     }
 }

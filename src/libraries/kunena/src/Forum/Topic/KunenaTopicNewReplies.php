@@ -75,7 +75,7 @@ abstract class KunenaTopicNewReplies
                 ->select($db->quoteName('time'))
                 ->from($db->quoteName('#__kunena_messages'))
                 ->where($db->quoteName('id') . ' = :id')
-                ->bind(':id', $afterId, ParameterType::INTEGER)
+                ->bind(':id', $afterId, ParameterType::INTEGER),
         )->loadResult();
 
         $query = $db->createQuery()

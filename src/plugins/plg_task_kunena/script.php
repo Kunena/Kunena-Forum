@@ -101,7 +101,7 @@ class plgTaskKunenaInstallerScript extends InstallerScript // phpcs:ignore PSR1.
 
         $this->addTasks(array_keys(array_filter(
             $since,
-            fn (string $version): bool => $type !== 'update' || version_compare($this->previousVersion, $version, '<')
+            fn (string $version): bool => $type !== 'update' || version_compare($this->previousVersion, $version, '<'),
         )));
     }
 

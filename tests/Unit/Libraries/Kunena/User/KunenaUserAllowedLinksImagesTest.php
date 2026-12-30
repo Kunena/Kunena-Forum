@@ -46,7 +46,7 @@ class KunenaUserAllowedLinksImagesTest extends UnitTestCase
         $user->posts = $posts;
         (new ReflectionProperty(KunenaUser::class, '_config'))->setValue(
             $user,
-            self::bare(KunenaConfig::class, ['config' => ['newUsersPreventPostUrlImages' => 1, 'minimalUserPostsAddUrlImage' => $minimum]])
+            self::bare(KunenaConfig::class, ['config' => ['newUsersPreventPostUrlImages' => 1, 'minimalUserPostsAddUrlImage' => $minimum]]),
         );
 
         $this->assertSame($allowed, $user->checkUserAllowedLinksImages());

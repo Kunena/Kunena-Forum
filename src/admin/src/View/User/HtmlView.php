@@ -167,7 +167,7 @@ class HtmlView extends BaseHtmlView
             'value',
             'text',
             $this->escape($this->user->hideEmail),
-            'khidemail'
+            'khidemail',
         );
         $this->settings[] = $item;
 
@@ -187,7 +187,7 @@ class HtmlView extends BaseHtmlView
             'value',
             'text',
             $this->escape($this->user->displayAgeBirthdate ?? 1),
-            'kdisplayagebirthdate'
+            'kdisplayagebirthdate',
         );
         $this->settings[] = $item;
 
@@ -205,7 +205,7 @@ class HtmlView extends BaseHtmlView
             'value',
             'text',
             $this->escape($this->user->showOnline),
-            'kshowonline'
+            'kshowonline',
         );
         $this->settings[] = $item;
 
@@ -224,7 +224,7 @@ class HtmlView extends BaseHtmlView
             'value',
             'text',
             $this->escape($this->user->canSubscribe),
-            'kcansubscribe'
+            'kcansubscribe',
         );
         $this->settings[] = $item;
 
@@ -251,7 +251,7 @@ class HtmlView extends BaseHtmlView
             'value',
             'text',
             $this->escape($this->user->userListtime),
-            'kuserlisttime'
+            'kuserlisttime',
         );
         $this->settings[] = $item;
 

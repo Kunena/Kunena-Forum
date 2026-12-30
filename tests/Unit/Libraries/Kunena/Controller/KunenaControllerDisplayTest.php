@@ -37,7 +37,7 @@ class KunenaControllerDisplayTest extends UnitTestCase
 
         $this->current        = KunenaRoute::$current;
         KunenaRoute::$current = new Uri(
-            'index.php?option=com_kunena&view=topic&catid=3&id=12&mesid=345&us=search&utm_source=x&layout=threaded&limit=5&Itemid=101'
+            'index.php?option=com_kunena&view=topic&catid=3&id=12&mesid=345&us=search&utm_source=x&layout=threaded&limit=5&Itemid=101',
         );
     }
 

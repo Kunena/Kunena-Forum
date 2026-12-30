@@ -219,7 +219,7 @@ class UserDeleteKarmaTest extends IntegrationTestCase implements DBTestInterface
 
         $this->assertSame(
             ['1' => 0, '2' => 5],
-            array_map(intval(...), array_column($this->fetchAll('SELECT id, rating FROM #__kunena_topics ORDER BY id'), 'rating', 'id'))
+            array_map(intval(...), array_column($this->fetchAll('SELECT id, rating FROM #__kunena_topics ORDER BY id'), 'rating', 'id')),
         );
     }
 
@@ -240,7 +240,7 @@ class UserDeleteKarmaTest extends IntegrationTestCase implements DBTestInterface
 
         $this->assertEquals(
             [['userid' => 7, 'target_userid' => 8]],
-            $this->fetchAll('SELECT userid, target_userid FROM #__kunena_karma ORDER BY id')
+            $this->fetchAll('SELECT userid, target_userid FROM #__kunena_karma ORDER BY id'),
         );
     }
 
@@ -292,7 +292,7 @@ class UserDeleteKarmaTest extends IntegrationTestCase implements DBTestInterface
 
         $this->assertEquals(
             [['id' => 1, 'edited_by' => 0], ['id' => 3, 'edited_by' => 7]],
-            $this->fetchAll('SELECT id, edited_by FROM #__kunena_messages_history ORDER BY id')
+            $this->fetchAll('SELECT id, edited_by FROM #__kunena_messages_history ORDER BY id'),
         );
     }
 
@@ -322,7 +322,7 @@ class UserDeleteKarmaTest extends IntegrationTestCase implements DBTestInterface
 
         $this->assertSame(
             ['1' => 1, '2' => 1],
-            array_map(intval(...), array_column($this->fetchAll('SELECT id, votes FROM #__kunena_polls_options ORDER BY id'), 'votes', 'id'))
+            array_map(intval(...), array_column($this->fetchAll('SELECT id, votes FROM #__kunena_polls_options ORDER BY id'), 'votes', 'id')),
         );
     }
 
@@ -376,7 +376,7 @@ class UserDeleteKarmaTest extends IntegrationTestCase implements DBTestInterface
 
         $this->assertEquals(
             [['postid' => 2, 'userid' => 8], ['postid' => 3, 'userid' => 8]],
-            $this->fetchAll('SELECT postid, userid FROM #__kunena_thankyou ORDER BY postid')
+            $this->fetchAll('SELECT postid, userid FROM #__kunena_thankyou ORDER BY postid'),
         );
         $this->assertSame(1, (int) $this->fetchAll('SELECT thankyou FROM #__kunena_users WHERE userid = 7')[0]['thankyou']);
     }

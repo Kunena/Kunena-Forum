@@ -212,7 +212,7 @@ class KunenaMessageReactionsTest extends UnitTestCase
         $this->assertMatchesRegularExpression(
             '/CREATE TABLE IF NOT EXISTS `#__kunena_reactions`\s*\(\s*`message_id`\s+int\(11\)\s+NOT NULL,\s*`user_id`\s+int\(11\)\s+NOT NULL,'
             . '\s*`reaction`\s+varbinary\(64\)\s+NOT NULL,[^;]*PRIMARY KEY \(`message_id`, `user_id`\)/i',
-            Files::read('src/admin/sql/install/mysql/create_tables.utf8.sql')
+            Files::read('src/admin/sql/install/mysql/create_tables.utf8.sql'),
         );
 
         $xml    = simplexml_load_file(Files::path('src/admin/sql/install/schema/install.xml'));
@@ -227,11 +227,11 @@ class KunenaMessageReactionsTest extends UnitTestCase
     {
         $this->assertStringContainsString(
             'CREATE TABLE IF NOT EXISTS `#__kunena_reactions`',
-            Files::read('src/admin/sql/updates/mysql/8.0.0-DEV.sql')
+            Files::read('src/admin/sql/updates/mysql/8.0.0-DEV.sql'),
         );
         $this->assertStringContainsString(
             'DROP TABLE IF EXISTS `#__kunena_reactions`;',
-            Files::read('src/admin/sql/uninstall/mysql/uninstall.mysql.utf8.sql')
+            Files::read('src/admin/sql/uninstall/mysql/uninstall.mysql.utf8.sql'),
         );
     }
 

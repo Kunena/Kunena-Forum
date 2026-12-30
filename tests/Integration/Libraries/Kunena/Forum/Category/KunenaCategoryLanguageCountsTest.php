@@ -103,7 +103,7 @@ class KunenaCategoryLanguageCountsTest extends ControllerTestCase
     {
         $this->assertStringContainsString(
             '(int) $this->category->numTopics, (int) $this->category->numPosts',
-            Files::read('src/site/template/aurelia/layouts/category/manage/default.php')
+            Files::read('src/site/template/aurelia/layouts/category/manage/default.php'),
         );
     }
 

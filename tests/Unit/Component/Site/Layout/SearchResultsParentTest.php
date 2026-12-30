@@ -26,11 +26,11 @@ class SearchResultsParentTest extends UnitTestCase
     {
         $this->assertStringContainsString(
             'KunenaParser::parseBBCode($this->message->message, $this->message, 500);',
-            Files::read('src/site/src/Layout/Search/SearchResults.php')
+            Files::read('src/site/src/Layout/Search/SearchResults.php'),
         );
         $this->assertStringContainsString(
             'public static function parseBBCode($txt, $parent = null, $len = 0,',
-            Files::read('src/libraries/kunena/src/Html/KunenaParser.php')
+            Files::read('src/libraries/kunena/src/Html/KunenaParser.php'),
         );
     }
 }

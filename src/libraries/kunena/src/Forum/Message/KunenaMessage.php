@@ -1283,7 +1283,7 @@ class KunenaMessage extends KunenaDatabaseObject
                 // a visitor, and the quote was "anonymous wrote:". As text, not HTML.
                 $this->getAuthor()->getName('', false),
                 (string) $this->message,
-                !KunenaUserHelper::getMyself()->exists()
+                !KunenaUserHelper::getMyself()->exists(),
             ) . "\n\n";
         } else {
             if (\is_array($safefields)) {
@@ -1501,7 +1501,7 @@ class KunenaMessage extends KunenaDatabaseObject
             // Nor does a warning which he got for it: it stays, without the link to the post.
             $this->_db->setQuery(
                 'UPDATE ' . $this->_db->quoteName('#__kunena_warnings') . ' SET message_id = 0 WHERE message_id = ' . (int) $this->id
-                . ' AND user_id = ' . (int) $this->_anonymousAuthor
+                . ' AND user_id = ' . (int) $this->_anonymousAuthor,
             )->execute();
 
             // Nor do the notices of it in the inbox of others ("... wrote in the topic", with his name, avatar and id). The thanks of others keep
@@ -1510,11 +1510,11 @@ class KunenaMessage extends KunenaDatabaseObject
                 // "..., whom you follow, started the topic": told who it was without a name, to a member who follows one user.
                 $this->_db->setQuery(
                     'DELETE FROM ' . $this->_db->quoteName('#__kunena_inbox') . ' WHERE message_id = ' . (int) $this->id
-                    . ' AND sender_id = ' . (int) $this->_anonymousAuthor . ' AND type = ' . $this->_db->quote('follow')
+                    . ' AND sender_id = ' . (int) $this->_anonymousAuthor . ' AND type = ' . $this->_db->quote('follow'),
                 )->execute();
                 $this->_db->setQuery(
                     'UPDATE ' . $this->_db->quoteName('#__kunena_inbox') . ' SET sender_id = 0 WHERE message_id = ' . (int) $this->id
-                    . ' AND sender_id = ' . (int) $this->_anonymousAuthor . ' AND type <> ' . $this->_db->quote('message')
+                    . ' AND sender_id = ' . (int) $this->_anonymousAuthor . ' AND type <> ' . $this->_db->quote('message'),
                 )->execute();
             } catch (RuntimeException) {
                 // No inbox. (A table which is not there fails when the query is prepared, not when it is executed: the save ended there.)
@@ -1717,7 +1717,7 @@ class KunenaMessage extends KunenaDatabaseObject
     {
         $event = new KunenaCheckSpamEvent(
             'onKunenaCheckSpam',
-            ['message' => $this, 'topic' => $topic, 'category' => $category, 'user' => $user, 'isNewTopic' => $isNewTopic, 'ip' => $ip, 'private' => $private]
+            ['message' => $this, 'topic' => $topic, 'category' => $category, 'user' => $user, 'isNewTopic' => $isNewTopic, 'ip' => $ip, 'private' => $private],
         );
 
         try {

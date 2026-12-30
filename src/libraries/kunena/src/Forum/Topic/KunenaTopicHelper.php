@@ -294,7 +294,7 @@ abstract class KunenaTopicHelper
                 $db->createQuery()
                     ->select($db->quoteName('id'))
                     ->from($db->quoteName('#__kunena_messages'))
-                    ->where($db->quoteName('thread') . ' IN (' . $idlist . ')')
+                    ->where($db->quoteName('thread') . ' IN (' . $idlist . ')'),
             )->loadColumn();
         } catch (ExecutionFailureException $e) {
             KunenaError::displayDatabaseError($e);
@@ -357,7 +357,7 @@ abstract class KunenaTopicHelper
     public static function withoutShadows(DatabaseInterface $db, string $where): array
     {
         return array_map(intval(...), $db->setQuery(
-            $db->createQuery()->select($db->quoteName('id'))->from($db->quoteName('#__kunena_topics'))->where($where)->where($db->quoteName('moved_id') . ' = 0')
+            $db->createQuery()->select($db->quoteName('id'))->from($db->quoteName('#__kunena_topics'))->where($where)->where($db->quoteName('moved_id') . ' = 0'),
         )->loadColumn());
     }
 
@@ -1033,7 +1033,7 @@ abstract class KunenaTopicHelper
             [
                 $db->quoteName('m.thread'),
                 'MIN(' . $db->quoteName('m.hold') . ') AS ' . $db->quoteName('hold'),
-            ]
+            ],
         )
             ->from($db->quoteName('#__kunena_messages', 'm'))
             ->where(array_merge([$db->quoteName('m.hold') . ' IN (0,1)'], $threads))
@@ -1069,7 +1069,7 @@ abstract class KunenaTopicHelper
                 'COUNT(' . $db->quoteName('a.id') . ') AS ' . $db->quoteName('attachments'),
                 'MIN(' . $db->quoteName('m.time') . ') AS ' . $db->quoteName('mintime'),
                 'MAX(' . $db->quoteName('m.time') . ') AS ' . $db->quoteName('maxtime'),
-            ]
+            ],
         )
             ->from($db->quoteName('#__kunena_messages', 'm'))
             ->leftJoin($db->quoteName('#__kunena_attachments', 'a') . ' ON ' . $db->quoteName('m.id') . ' = ' . $db->quoteName('a.mesid'))
@@ -1272,7 +1272,7 @@ abstract class KunenaTopicHelper
                 ->update($db->quoteName('#__kunena_topics'))
                 ->set($db->quoteName('hold') . ' = ' . KunenaForum::TOPIC_DELETED)
                 ->where($db->quoteName('moved_id') . ' IN (' . $idlist . ')')
-                ->where($db->quoteName('hold') . ' < ' . KunenaForum::DELETED)
+                ->where($db->quoteName('hold') . ' < ' . KunenaForum::DELETED),
         )->execute();
 
         array_map(KunenaTopicRedirect::add(...), $goneUrls);

@@ -298,7 +298,7 @@ class TableKunenaMessages extends KunenaTable
             ->from($this->getDatabase()->quoteName('#__kunena_messages', 'm'))
             ->innerJoin(
                 $this->getDatabase()->quoteName('#__kunena_messages_text', 't') .
-                    ' ON ' . $this->getDatabase()->quoteName('m.id') . ' = ' . $this->getDatabase()->quoteName('t.mesid')
+                    ' ON ' . $this->getDatabase()->quoteName('m.id') . ' = ' . $this->getDatabase()->quoteName('t.mesid'),
             )
             ->where($this->getDatabase()->quoteName('m.id') . ' = ' . (int) $this->{$k});
         $this->getDatabase()->setQuery($query);
@@ -375,7 +375,7 @@ class TableKunenaMessages extends KunenaTable
                     [
                         $this->getDatabase()->quoteName('mesid'),
                         $this->getDatabase()->quoteName('message'),
-                    ]
+                    ],
                 )
                 ->values((int) $this->{$k} . ', ' . $this->getDatabase()->quote($this->message));
         }

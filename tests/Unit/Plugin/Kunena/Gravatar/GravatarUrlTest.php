@@ -36,7 +36,7 @@ class GravatarUrlTest extends UnitTestCase
     {
         $this->assertSame(
             'https://www.gravatar.com/avatar/' . hash('sha256', 'jane.doe@example.com') . '?s=80&r=g&d=identicon',
-            GravatarUrl::build('  Jane.Doe@Example.com ', 80, 'identicon')
+            GravatarUrl::build('  Jane.Doe@Example.com ', 80, 'identicon'),
         );
     }
 

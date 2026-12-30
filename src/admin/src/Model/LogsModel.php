@@ -273,8 +273,8 @@ class LogsModel extends ListModel
             $this->getState(
                 'list.select',
                 'kl.*, u.name AS user_name, u.username AS user_username, tu.name AS targetuser_name, tu.username AS targetuser_username,
-                kc.name AS category_name, kt.subject AS topic_subject'
-            )
+                kc.name AS category_name, kt.subject AS topic_subject',
+            ),
         );
         $query->from($db->quoteName('#__kunena_logs', 'kl'));
 

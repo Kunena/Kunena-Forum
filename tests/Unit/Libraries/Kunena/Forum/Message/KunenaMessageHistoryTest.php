@@ -69,7 +69,7 @@ class KunenaMessageHistoryTest extends UnitTestCase
     {
         $this->assertSame(
             'The quick <del>brown</del><ins>red</ins> fox.',
-            KunenaMessageHistory::diff('The quick brown fox.', 'The quick red fox.')
+            KunenaMessageHistory::diff('The quick brown fox.', 'The quick red fox.'),
         );
     }
 
@@ -154,7 +154,7 @@ class KunenaMessageHistoryTest extends UnitTestCase
     {
         $this->assertMatchesRegularExpression(
             '/CREATE TABLE IF NOT EXISTS `#__kunena_messages_history`[^;]*`message_id`\s+int\(11\)\s+NOT NULL,[^;]*`message`\s+mediumtext\s+NOT NULL,[^;]*KEY `message_id` \(`message_id`\)/i',
-            Files::read('src/admin/sql/install/mysql/create_tables.utf8.sql')
+            Files::read('src/admin/sql/install/mysql/create_tables.utf8.sql'),
         );
 
         $xml = simplexml_load_file(Files::path('src/admin/sql/install/schema/install.xml'));
@@ -167,11 +167,11 @@ class KunenaMessageHistoryTest extends UnitTestCase
     {
         $this->assertStringContainsString(
             'CREATE TABLE IF NOT EXISTS `#__kunena_messages_history`',
-            Files::read('src/admin/sql/updates/mysql/8.0.0-DEV.sql')
+            Files::read('src/admin/sql/updates/mysql/8.0.0-DEV.sql'),
         );
         $this->assertStringContainsString(
             'DROP TABLE IF EXISTS `#__kunena_messages_history`;',
-            Files::read('src/admin/sql/uninstall/mysql/uninstall.mysql.utf8.sql')
+            Files::read('src/admin/sql/uninstall/mysql/uninstall.mysql.utf8.sql'),
         );
     }
 

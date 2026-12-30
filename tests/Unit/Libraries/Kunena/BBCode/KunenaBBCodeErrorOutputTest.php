@@ -74,7 +74,7 @@ class KunenaBBCodeErrorOutputTest extends UnitTestCase
 
         $this->assertStringContainsString(
             'COM_KUNENA_LIB_BBCODE_MAP_ERROR_CITY_MISSING',
-            (string) $library->DoMap($bbcode, BBCode::BBCODE_OUTPUT, 'map', null, [], '  ')
+            (string) $library->DoMap($bbcode, BBCode::BBCODE_OUTPUT, 'map', null, [], '  '),
         );
 
         // The [ebay] (its handler needs the template of the site first: its code is read).

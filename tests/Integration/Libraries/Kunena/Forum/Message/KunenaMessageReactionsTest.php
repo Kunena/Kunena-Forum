@@ -147,7 +147,7 @@ class KunenaMessageReactionsTest extends IntegrationTestCase implements DBTestIn
         $this->assertTrue(KunenaDiagnostics::delete('reactionOrphaned'));
         $this->assertSame(
             [6],
-            array_map(intval(...), $this->getDBDriver()->setQuery('SELECT message_id FROM #__kunena_reactions')->loadColumn())
+            array_map(intval(...), $this->getDBDriver()->setQuery('SELECT message_id FROM #__kunena_reactions')->loadColumn()),
         );
     }
 

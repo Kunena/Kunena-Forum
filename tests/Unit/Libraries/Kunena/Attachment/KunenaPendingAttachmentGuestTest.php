@@ -146,7 +146,7 @@ class KunenaPendingAttachmentGuestTest extends UnitTestCase
         $this->assertStringContainsString('KunenaPendingAttachment::rememberGuestUpload((int) $attachment->id);', $controller);
         $this->assertStringContainsString(
             'KunenaPendingAttachment::mayAttach((int) $attachment->id, (int) $attachment->userid, (int) $me->userid, $guestUploads)',
-            $message
+            $message,
         );
     }
 

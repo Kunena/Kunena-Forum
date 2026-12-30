@@ -239,8 +239,8 @@ class UsersModel extends ListModel
         $query->select(
             $this->getState(
                 'list.select',
-                'a.id, ku.banned AS composedBanned'
-            )
+                'a.id, ku.banned AS composedBanned',
+            ),
         );
         $query->from($db->quoteName('#__users', 'a'));
 

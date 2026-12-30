@@ -94,13 +94,13 @@ class TopicItemActionsDisplay extends KunenaControllerDisplay
         if ($this->topic->isAuthorised('reply')) {
             $this->topicButtons->set(
                 'reply',
-                $this->getButton(\sprintf($layout, 'reply'), 'reply', 'topic', 'communication', false, $button, KunenaIcons::undo())
+                $this->getButton(\sprintf($layout, 'reply'), 'reply', 'topic', 'communication', false, $button, KunenaIcons::undo()),
             );
 
             // Dropdown Item version
             $this->topicButtons->set(
                 'reply_dropdown',
-                $this->getButton(\sprintf($layout, 'reply'), 'reply', 'topic', 'communication', false, true, KunenaIcons::undo())
+                $this->getButton(\sprintf($layout, 'reply'), 'reply', 'topic', 'communication', false, true, KunenaIcons::undo()),
             );
         }
 
@@ -108,23 +108,23 @@ class TopicItemActionsDisplay extends KunenaControllerDisplay
             // User can always remove existing subscription.
             $this->topicButtons->set(
                 'subscribe',
-                $this->getButton(\sprintf($task, 'unsubscribe'), 'unsubscribe', 'topic', 'user', false, $button, KunenaIcons::emailOpen())
+                $this->getButton(\sprintf($task, 'unsubscribe'), 'unsubscribe', 'topic', 'user', false, $button, KunenaIcons::emailOpen()),
             );
             // Dropdown Item version
             $this->topicButtons->set(
                 'subscribe_dropdown',
-                $this->getButton(\sprintf($task, 'unsubscribe'), 'unsubscribe', 'topic', 'user', false, true, KunenaIcons::emailOpen())
+                $this->getButton(\sprintf($task, 'unsubscribe'), 'unsubscribe', 'topic', 'user', false, true, KunenaIcons::emailOpen()),
             );
         } elseif ($this->topic->isAuthorised('subscribe')) {
             // Add subscribe topic button.
             $this->topicButtons->set(
                 'subscribe',
-                $this->getButton(\sprintf($task, 'subscribe'), 'subscribe', 'topic', 'user', false, $button, KunenaIcons::email())
+                $this->getButton(\sprintf($task, 'subscribe'), 'subscribe', 'topic', 'user', false, $button, KunenaIcons::email()),
             );
             // Dropdown Item version
             $this->topicButtons->set(
                 'subscribe_dropdown',
-                $this->getButton(\sprintf($task, 'subscribe'), 'subscribe', 'topic', 'user', false, true, KunenaIcons::email())
+                $this->getButton(\sprintf($task, 'subscribe'), 'subscribe', 'topic', 'user', false, true, KunenaIcons::email()),
             );
         }
 
@@ -138,12 +138,12 @@ class TopicItemActionsDisplay extends KunenaControllerDisplay
 
             $this->topicButtons->set(
                 'solved',
-                $this->getButton(\sprintf($task, 'solved') . '&on=' . (int) ($solvedName === 'solved'), $solvedName, 'topic', 'user', false, $button, KunenaIcons::check())
+                $this->getButton(\sprintf($task, 'solved') . '&on=' . (int) ($solvedName === 'solved'), $solvedName, 'topic', 'user', false, $button, KunenaIcons::check()),
             );
             // Dropdown Item version
             $this->topicButtons->set(
                 'solved_dropdown',
-                $this->getButton(\sprintf($task, 'solved') . '&on=' . (int) ($solvedName === 'solved'), $solvedName, 'topic', 'user', false, true, KunenaIcons::check())
+                $this->getButton(\sprintf($task, 'solved') . '&on=' . (int) ($solvedName === 'solved'), $solvedName, 'topic', 'user', false, true, KunenaIcons::check()),
             );
         }
 
@@ -159,23 +159,23 @@ class TopicItemActionsDisplay extends KunenaControllerDisplay
             // User can always remove existing favorite.
             $this->topicButtons->set(
                 'favorite',
-                $this->getButton(\sprintf($task, 'unfavorite'), 'unfavorite', 'topic', 'user', false, $button, KunenaIcons::star())
+                $this->getButton(\sprintf($task, 'unfavorite'), 'unfavorite', 'topic', 'user', false, $button, KunenaIcons::star()),
             );
             // Dropdown Item version
             $this->topicButtons->set(
                 'favorite_dropdown',
-                $this->getButton(\sprintf($task, 'unfavorite'), 'unfavorite', 'topic', 'user', false, true, KunenaIcons::star())
+                $this->getButton(\sprintf($task, 'unfavorite'), 'unfavorite', 'topic', 'user', false, true, KunenaIcons::star()),
             );
         } elseif ($this->topic->isAuthorised('favorite')) {
             // Add favorite topic button.
             $this->topicButtons->set(
                 'favorite',
-                $this->getButton(\sprintf($task, 'favorite'), 'favorite', 'topic', 'user', false, $button, KunenaIcons::starOpen())
+                $this->getButton(\sprintf($task, 'favorite'), 'favorite', 'topic', 'user', false, $button, KunenaIcons::starOpen()),
             );
             // Dropdown Item version
             $this->topicButtons->set(
                 'favorite_dropdown',
-                $this->getButton(\sprintf($task, 'favorite'), 'favorite', 'topic', 'user', false, true, KunenaIcons::starOpen())
+                $this->getButton(\sprintf($task, 'favorite'), 'favorite', 'topic', 'user', false, true, KunenaIcons::starOpen()),
             );
         }
 
@@ -186,24 +186,24 @@ class TopicItemActionsDisplay extends KunenaControllerDisplay
 
             $this->topicButtons->set(
                 'sticky',
-                $this->getButton(\sprintf($task, $sticky), $sticky, 'topic', 'moderation', false, $button, KunenaIcons::sticky())
+                $this->getButton(\sprintf($task, $sticky), $sticky, 'topic', 'moderation', false, $button, KunenaIcons::sticky()),
             );
 
             // Dropdown Item version
             $this->topicButtons->set(
                 'sticky_dropdown',
-                $this->getButton(\sprintf($task, $sticky), $sticky, 'topic', 'moderation', false, true, KunenaIcons::sticky())
+                $this->getButton(\sprintf($task, $sticky), $sticky, 'topic', 'moderation', false, true, KunenaIcons::sticky()),
             );
 
             $this->topicButtons->set(
                 'lock',
-                $this->getButton(\sprintf($task, $lock), $lock, 'topic', 'moderation', false, $button, KunenaIcons::lock())
+                $this->getButton(\sprintf($task, $lock), $lock, 'topic', 'moderation', false, $button, KunenaIcons::lock()),
             );
 
             // Dropdown Item version
             $this->topicButtons->set(
                 'lock_dropdown',
-                $this->getButton(\sprintf($task, $lock), $lock, 'topic', 'moderation', false, true, KunenaIcons::lock())
+                $this->getButton(\sprintf($task, $lock), $lock, 'topic', 'moderation', false, true, KunenaIcons::lock()),
             );
 
             // One more item per reason of the list, after the lock without a reason.
@@ -213,63 +213,63 @@ class TopicItemActionsDisplay extends KunenaControllerDisplay
 
             $this->topicButtons->set(
                 'moderate',
-                $this->getButton(\sprintf($layout, 'moderate'), 'moderate', 'topic', 'moderation', false, $button, KunenaIcons::shield())
+                $this->getButton(\sprintf($layout, 'moderate'), 'moderate', 'topic', 'moderation', false, $button, KunenaIcons::shield()),
             );
 
             // Dropdown Item version
             $this->topicButtons->set(
                 'moderate_dropdown',
-                $this->getButton(\sprintf($layout, 'moderate'), 'moderate', 'topic', 'moderation', false, true, KunenaIcons::shield())
+                $this->getButton(\sprintf($layout, 'moderate'), 'moderate', 'topic', 'moderation', false, true, KunenaIcons::shield()),
             );
 
             if ($this->topic->hold == 1) {
                 $this->topicButtons->set(
                     'approve',
-                    $this->getButton(\sprintf($task, 'approve'), 'moderate', 'topic', 'moderation', false, $button, KunenaIcons::poll_add())
+                    $this->getButton(\sprintf($task, 'approve'), 'moderate', 'topic', 'moderation', false, $button, KunenaIcons::poll_add()),
                 );
 
                 // Dropdown Item version
                 $this->topicButtons->set(
                     'approve_dropdown',
-                    $this->getButton(\sprintf($task, 'approve'), 'moderate', 'topic', 'moderation', false, true, KunenaIcons::poll_add())
+                    $this->getButton(\sprintf($task, 'approve'), 'moderate', 'topic', 'moderation', false, true, KunenaIcons::poll_add()),
                 );
             }
 
             if ($this->topic->hold == 1 || $this->topic->hold == 0) {
                 $this->topicButtons->set(
                     'delete',
-                    $this->getButton(\sprintf($task, 'delete'), 'delete', 'topic', 'moderation', false, $button, KunenaIcons::delete())->set('confirm', Text::_('COM_KUNENA_TOPIC_DELETE_CONFIRM'))
+                    $this->getButton(\sprintf($task, 'delete'), 'delete', 'topic', 'moderation', false, $button, KunenaIcons::delete())->set('confirm', Text::_('COM_KUNENA_TOPIC_DELETE_CONFIRM')),
                 );
 
                 // Dropdown Item version
                 $this->topicButtons->set(
                     'delete_dropdown',
-                    $this->getButton(\sprintf($task, 'delete'), 'delete', 'topic', 'moderation', false, true, KunenaIcons::delete())->set('confirm', Text::_('COM_KUNENA_TOPIC_DELETE_CONFIRM'))
+                    $this->getButton(\sprintf($task, 'delete'), 'delete', 'topic', 'moderation', false, true, KunenaIcons::delete())->set('confirm', Text::_('COM_KUNENA_TOPIC_DELETE_CONFIRM')),
                 );
             } elseif ($this->topic->hold == 2 || $this->topic->hold == 3) {
                 if ($this->topic->isAuthorised('permdelete')) {
                     $this->topicButtons->set(
                         'permdelete',
-                        $this->getButton(\sprintf($task, 'permdelete'), 'permdelete', 'topic', 'moderation', false, $button)->set('confirm', Text::_('COM_KUNENA_TOPIC_PERMDELETE_CONFIRM'))
+                        $this->getButton(\sprintf($task, 'permdelete'), 'permdelete', 'topic', 'moderation', false, $button)->set('confirm', Text::_('COM_KUNENA_TOPIC_PERMDELETE_CONFIRM')),
                     );
 
                     // Dropdown Item version
                     $this->topicButtons->set(
                         'permdelete_dropdown',
-                        $this->getButton(\sprintf($task, 'permdelete'), 'permdelete', 'topic', 'moderation', false, true)->set('confirm', Text::_('COM_KUNENA_TOPIC_PERMDELETE_CONFIRM'))
+                        $this->getButton(\sprintf($task, 'permdelete'), 'permdelete', 'topic', 'moderation', false, true)->set('confirm', Text::_('COM_KUNENA_TOPIC_PERMDELETE_CONFIRM')),
                     );
                 }
 
                 if ($this->topic->isAuthorised('undelete')) {
                     $this->topicButtons->set(
                         'undelete',
-                        $this->getButton(\sprintf($task, 'undelete'), 'undelete', 'topic', 'moderation', false, $button)
+                        $this->getButton(\sprintf($task, 'undelete'), 'undelete', 'topic', 'moderation', false, $button),
                     );
 
                     // Dropdown Item version
                     $this->topicButtons->set(
                         'undelete_dropdown',
-                        $this->getButton(\sprintf($task, 'undelete'), 'undelete', 'topic', 'moderation', false, true)
+                        $this->getButton(\sprintf($task, 'undelete'), 'undelete', 'topic', 'moderation', false, true),
                     );
                 }
             }
@@ -285,7 +285,7 @@ class TopicItemActionsDisplay extends KunenaControllerDisplay
                 if ($topicLayout != $current) {
                     $this->topicButtons->set(
                         $topicLayout,
-                        $this->getButton(\sprintf($url, $topicLayout), $topicLayout, 'layout', 'user', false, true)
+                        $this->getButton(\sprintf($url, $topicLayout), $topicLayout, 'layout', 'user', false, true),
                     );
                 }
             }
@@ -298,8 +298,8 @@ class TopicItemActionsDisplay extends KunenaControllerDisplay
             'onKunenaGetButtons',
             new KunenaGetButtonsEvent(
                 'onKunenaGetButtons',
-                ['context' => 'topic.action', 'buttons' => $this->topicButtons, 'object' => $this]
-            )
+                ['context' => 'topic.action', 'buttons' => $this->topicButtons, 'object' => $this],
+            ),
         );
     }
 
@@ -329,7 +329,7 @@ class TopicItemActionsDisplay extends KunenaControllerDisplay
                     'primary' => $primary,
                     'normal'  => $normal,
                     'icon'    => $icon,
-                ]
+                ],
             );
     }
 

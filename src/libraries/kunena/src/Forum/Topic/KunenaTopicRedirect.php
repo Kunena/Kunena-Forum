@@ -227,7 +227,7 @@ abstract class KunenaTopicRedirect
                     $db->createQuery()
                         ->update($db->quoteName('#__redirect_links'))
                         ->set($db->quoteName('hits') . ' = ' . $db->quoteName('hits') . ' + 1')
-                        ->where($db->quoteName('id') . ' = ' . (int) $entry['id'])
+                        ->where($db->quoteName('id') . ' = ' . (int) $entry['id']),
                 )->execute();
 
                 $entries[$urls[0]] = $entry;

@@ -181,7 +181,7 @@ class KunenaTemplateTest extends UnitTestCase
                 "{$override}/agora{$path}",
                 "{$override}{$path}",
             ],
-            $template->getTemplatePaths('layouts/topic/item', true)
+            $template->getTemplatePaths('layouts/topic/item', true),
         );
     }
 

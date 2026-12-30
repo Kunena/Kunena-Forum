@@ -702,7 +702,7 @@ class TopicController extends KunenaController
                 $isNew ? KunenaLog::LOG_TOPIC_CREATE : KunenaLog::LOG_POST_CREATE,
                 ['mesid' => $message->id, 'parentid' => $this->id],
                 $category,
-                $topic
+                $topic,
             );
         }
 
@@ -1156,7 +1156,7 @@ class TopicController extends KunenaController
                             KunenaLog::LOG_POST_DELETE,
                             ['mesid' => $message->id],
                             $category,
-                            $topic
+                            $topic,
                         );
                     }
 
@@ -1282,7 +1282,7 @@ class TopicController extends KunenaController
                 ['mesid' => $message->id, 'reason' => $fields['modified_reason']],
                 $topic->getCategory(),
                 $topic,
-                !$isMine ? $message->getAuthor() : null
+                !$isMine ? $message->getAuthor() : null,
             );
         }
 

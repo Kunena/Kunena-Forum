@@ -98,7 +98,7 @@ class KunenaMessageThankyouHelperRecountTest extends IntegrationTestCase impleme
 
         $this->assertEquals(
             [['userid' => 42, 'thankyou' => 2], ['userid' => 43, 'thankyou' => 0]],
-            $this->fetchAll('SELECT userid, thankyou FROM #__kunena_users WHERE userid IN (42, 43) ORDER BY userid')
+            $this->fetchAll('SELECT userid, thankyou FROM #__kunena_users WHERE userid IN (42, 43) ORDER BY userid'),
         );
     }
 
@@ -116,7 +116,7 @@ class KunenaMessageThankyouHelperRecountTest extends IntegrationTestCase impleme
 
         $this->assertEquals(
             [['userid' => 42, 'thankyou' => 1, 'displayAgeBirthdate' => 1], ['userid' => 44, 'thankyou' => 1, 'displayAgeBirthdate' => 3]],
-            $this->fetchAll('SELECT userid, thankyou, displayAgeBirthdate FROM #__kunena_users WHERE userid IN (42, 44) ORDER BY userid')
+            $this->fetchAll('SELECT userid, thankyou, displayAgeBirthdate FROM #__kunena_users WHERE userid IN (42, 44) ORDER BY userid'),
         );
     }
 }

@@ -320,7 +320,7 @@ class KunenaUpload
 
                     throw new RuntimeException(
                         Text::_($over === 'image' ? 'COM_KUNENA_UPLOAD_ERROR_IMAGE_EXCEED_LIMIT_IN_CONFIGURATION' : 'COM_KUNENA_UPLOAD_ERROR_FILE_EXCEED_LIMIT_IN_CONFIGURATION'),
-                        500
+                        500,
                     );
                 }
 
@@ -808,7 +808,7 @@ class KunenaUpload
 
         throw new RuntimeException(
             Text::sprintf('COM_KUNENA_UPLOAD_ERROR_EXTENSION_FILE', implode(', ', $this->validExtensions)),
-            400
+            400,
         );
     }
 
@@ -924,7 +924,7 @@ class KunenaUpload
                 if ($name === '') {
                     throw new RuntimeException(
                         Text::sprintf('COM_KUNENA_UPLOAD_ERROR_EXTENSION_FILE', implode(', ', $this->validExtensions)),
-                        400
+                        400,
                     );
                 }
             }

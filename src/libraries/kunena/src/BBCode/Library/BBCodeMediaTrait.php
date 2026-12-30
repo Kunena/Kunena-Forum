@@ -323,7 +323,7 @@ trait BBCodeMediaTrait
                 'kunena.tweet-load',
                 Uri::root() . 'media/kunena/core/js/tweet-load.js',
                 [],
-                ['defer' => true]
+                ['defer' => true],
             );
         }
 

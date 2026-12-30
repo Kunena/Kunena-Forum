@@ -170,7 +170,7 @@ class KunenaAvatarGalleryNameTest extends UnitTestCase
         if ($this->galleries !== '') {
             $items = new RecursiveIteratorIterator(
                 new RecursiveDirectoryIterator($this->galleries, FilesystemIterator::SKIP_DOTS),
-                RecursiveIteratorIterator::CHILD_FIRST
+                RecursiveIteratorIterator::CHILD_FIRST,
             );
 
             foreach ($items as $item) {

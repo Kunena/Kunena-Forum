@@ -169,7 +169,7 @@ class KunenaUserWarningsTest extends UnitTestCase
     {
         $this->assertMatchesRegularExpression(
             '/CREATE TABLE IF NOT EXISTS `#__kunena_warnings`[^;]*`points`\s+tinyint\(4\)[^;]*`expires_time`\s+int\(11\)[^;]*KEY `user_id` \(`user_id`\)/i',
-            Files::read('src/admin/sql/install/mysql/create_tables.utf8.sql')
+            Files::read('src/admin/sql/install/mysql/create_tables.utf8.sql'),
         );
 
         $xml = simplexml_load_file(Files::path('src/admin/sql/install/schema/install.xml'));

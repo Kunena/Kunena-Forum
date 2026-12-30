@@ -1377,7 +1377,7 @@ class KunenaCategory extends KunenaDatabaseObject
             $db->createQuery()
                 ->select($db->quoteName('parentid'))
                 ->from($db->quoteName('#__kunena_categories'))
-                ->where($db->quoteName('id') . ' = ' . (int) $this->id)
+                ->where($db->quoteName('id') . ' = ' . (int) $this->id),
         )->loadResult();
         $parentid = $parentid === null ? (int) $this->parentid : (int) $parentid;
 
@@ -1389,7 +1389,7 @@ class KunenaCategory extends KunenaDatabaseObject
                 $db->createQuery()
                     ->select($db->quoteName('id'))
                     ->from($db->quoteName('#__kunena_categories'))
-                    ->whereIn($db->quoteName('parentid'), $below)
+                    ->whereIn($db->quoteName('parentid'), $below),
             )->loadColumn()), $shown, [(int) $this->id]);
         }
 
@@ -1406,14 +1406,14 @@ class KunenaCategory extends KunenaDatabaseObject
             $db->createQuery()
                 ->select($db->quoteName(['id', 'parentid', 'ordering']))
                 ->from($db->quoteName('#__kunena_categories'))
-                ->where($db->quoteName('parentid') . ' = ' . (int) $this->id)
+                ->where($db->quoteName('parentid') . ' = ' . (int) $this->id),
         )->loadObjectList();
         $query = $db->createQuery();
         $query->update($db->quoteName('#__kunena_categories'))
             ->set($db->quoteName('parentid') . ' = ' . $parentid)
             ->set(
                 $db->quoteName('ordering') . ' = ' . $db->quoteName('ordering')
-                . ' + COALESCE((SELECT ' . $db->quoteName('last') . ' FROM (' . $last . ') AS ' . $db->quoteName('siblings') . '), 0)'
+                . ' + COALESCE((SELECT ' . $db->quoteName('last') . ' FROM (' . $last . ') AS ' . $db->quoteName('siblings') . '), 0)',
             )
             ->where($db->quoteName('parentid') . ' = ' . (int) $this->id);
         $db->setQuery($query)->execute();
@@ -1426,7 +1426,7 @@ class KunenaCategory extends KunenaDatabaseObject
                 . ' INNER JOIN ' . $db->quoteName('#__kunena_topics', 't') . ' ON ' . $db->quoteName('t.id') . ' = ' . $db->quoteName('a.topic_id')
                 . ' SET ' . $db->quoteName('a.category_id') . ' = ' . $db->quoteName('t.category_id')
                 . ' WHERE ' . $db->quoteName('a.category_id') . ' = ' . (int) $this->id
-                . ' AND ' . $db->quoteName('t.category_id') . ' <> ' . (int) $this->id
+                . ' AND ' . $db->quoteName('t.category_id') . ' <> ' . (int) $this->id,
             )->execute();
         }
 
@@ -1455,7 +1455,7 @@ class KunenaCategory extends KunenaDatabaseObject
                 ->select($db->quoteName('user_id'))
                 ->from($db->quoteName('#__kunena_user_categories'))
                 ->where($db->quoteName('category_id') . ' = ' . $catid)
-                ->where($db->quoteName('role') . ' = 1')
+                ->where($db->quoteName('role') . ' = 1'),
         )->loadColumn());
 
         $simple = [
@@ -1475,7 +1475,7 @@ class KunenaCategory extends KunenaDatabaseObject
             $db->createQuery()
                 ->select($db->quoteName('id'))
                 ->from($db->quoteName('#__kunena_messages'))
-                ->where($db->quoteName('catid') . ' = ' . $catid)
+                ->where($db->quoteName('catid') . ' = ' . $catid),
         )->loadColumn();
 
         foreach (KunenaAttachmentHelper::getByMessage(array_map(intval(...), $mesids), 'none') as $attachment) {
@@ -1643,7 +1643,7 @@ class KunenaCategory extends KunenaDatabaseObject
                     $db->createQuery()
                         ->select($db->quoteName('id'))
                         ->from($db->quoteName('#__kunena_messages'))
-                        ->whereIn($db->quoteName('catid'), $shown)
+                        ->whereIn($db->quoteName('catid'), $shown),
                 )->loadColumn());
             } catch (Throwable) {
                 // The category is deleted: the index of the search can be made again in Smart Search.

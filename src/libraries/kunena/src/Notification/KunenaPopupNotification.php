@@ -95,12 +95,12 @@ abstract class KunenaPopupNotification
             ->join(
                 'LEFT',
                 $db->quoteName('#__kunena_user_topics', 'ut') . ' ON ' . $db->quoteName('ut.topic_id') . ' = ' . $db->quoteName('m.thread')
-                . ' AND ' . $db->quoteName('ut.user_id') . ' = ' . $userid
+                . ' AND ' . $db->quoteName('ut.user_id') . ' = ' . $userid,
             )
             ->join(
                 'LEFT',
                 $db->quoteName('#__kunena_user_categories', 'uc') . ' ON ' . $db->quoteName('uc.category_id') . ' = ' . $db->quoteName('m.catid')
-                . ' AND ' . $db->quoteName('uc.user_id') . ' = ' . $userid
+                . ' AND ' . $db->quoteName('uc.user_id') . ' = ' . $userid,
             )
             ->where($db->quoteName('m.id') . ' > ' . $after)
             ->where($db->quoteName('m.id') . ' <= ' . $cursor)
@@ -110,7 +110,7 @@ abstract class KunenaPopupNotification
             ->where(
                 '(' . $db->quoteName('t.first_post_userid') . ' = ' . $userid
                 . $follow
-                . ' OR ' . $db->quoteName('mt.message') . ' LIKE ' . $db->quote($mention) . ')'
+                . ' OR ' . $db->quoteName('mt.message') . ' LIKE ' . $db->quote($mention) . ')',
             )
             // The newest ones, given the oldest first: with the oldest 100 the popups showed the newest of those, and the messages
             // after them were never shown (the cursor of the browser moves past them).

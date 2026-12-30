@@ -34,7 +34,7 @@ class TopicReportMailLanguageTest extends UnitTestCase
         // The layout is rendered in the loop of the languages, after the switch.
         $this->assertLessThan(
             strpos($method[0], "KunenaLayout::factory('Email/Report')"),
-            strpos($method[0], "KunenaFactory::loadLanguageMail('com_kunena', 'site', \$language);")
+            strpos($method[0], "KunenaFactory::loadLanguageMail('com_kunena', 'site', \$language);"),
         );
     }
 }

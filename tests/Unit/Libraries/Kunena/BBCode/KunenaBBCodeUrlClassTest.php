@@ -101,7 +101,7 @@ class KunenaBBCodeUrlClassTest extends UnitTestCase
     {
         $html = $this->layout(
             'src/site/template/aurelia/layouts/bbcode/url/default.php',
-            ['internal' => false, 'target' => '_blank', 'url' => 'http://example.com', 'content' => 'link', 'class' => $class]
+            ['internal' => false, 'target' => '_blank', 'url' => 'http://example.com', 'content' => 'link', 'class' => $class],
         );
 
         $links = $this->links($html);

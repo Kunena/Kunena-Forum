@@ -58,7 +58,7 @@ class TopicControllerOwnerTest extends ControllerTestCase
     {
         return array_map(
             static fn (array $row): array => array_map(intval(...), array_values($row)),
-            $this->fetchAll('SELECT user_id, posts, owner FROM #__kunena_user_topics WHERE topic_id = 1 ORDER BY user_id')
+            $this->fetchAll('SELECT user_id, posts, owner FROM #__kunena_user_topics WHERE topic_id = 1 ORDER BY user_id'),
         );
     }
 }

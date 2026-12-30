@@ -123,7 +123,7 @@ class KeepReportMailOfUpgradedForumTest extends IntegrationTestCase implements D
         $db->setQuery(
             'INSERT INTO #__extensions (extension_id, type, element, params) VALUES (10, ' . $db->quote('component') . ', '
             . $db->quote('com_kunena') . ', ' . $db->quote(json_encode($settings($before))) . '), (11, ' . $db->quote('module') . ', '
-            . $db->quote('com_kunena') . ", '{}')"
+            . $db->quote('com_kunena') . ", '{}')",
         )->execute();
 
         foreach ($versions as $version) {

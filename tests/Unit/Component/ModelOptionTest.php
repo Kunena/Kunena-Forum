@@ -55,7 +55,7 @@ class ModelOptionTest extends UnitTestCase
         if (is_subclass_of($class, KunenaModel::class)) {
             $this->assertStringContainsString(
                 "\$this->option = 'com_kunena';\n        parent::__construct(",
-                str_replace("\r\n", "\n", file_get_contents((new ReflectionClass(KunenaModel::class))->getFileName()))
+                str_replace("\r\n", "\n", file_get_contents((new ReflectionClass(KunenaModel::class))->getFileName())),
             );
 
             return;

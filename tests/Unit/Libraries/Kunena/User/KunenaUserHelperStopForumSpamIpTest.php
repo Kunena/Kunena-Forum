@@ -123,7 +123,7 @@ class KunenaUserHelperStopForumSpamIpTest extends UnitTestCase
 
         KunenaUserHelper::storeCheckStopforumspam(
             ['username' => 'spammer', 'ip' => $ip, 'email' => 'spammer@example.com', 'stopForumSpamKey' => 'key', 'evidence' => 'Spam'],
-            'add'
+            'add',
         );
     }
     /**

@@ -112,7 +112,7 @@ class KunenaSampleDataTest extends IntegrationTestCase implements DBTestInterfac
 
         $this->assertSame(
             [1, 2, 3],
-            array_map(intval(...), array_column($this->fetchAll('SELECT id FROM #__kunena_categories ORDER BY id'), 'id'))
+            array_map(intval(...), array_column($this->fetchAll('SELECT id FROM #__kunena_categories ORDER BY id'), 'id')),
         );
     }
 
@@ -126,7 +126,7 @@ class KunenaSampleDataTest extends IntegrationTestCase implements DBTestInterfac
 
         $this->assertEquals(
             [['user_id' => 42, 'topic_id' => 1, 'category_id' => 2, 'posts' => 1, 'owner' => 1]],
-            $this->fetchAll('SELECT user_id, topic_id, category_id, posts, owner FROM #__kunena_user_topics')
+            $this->fetchAll('SELECT user_id, topic_id, category_id, posts, owner FROM #__kunena_user_topics'),
         );
     }
 
@@ -166,7 +166,7 @@ class KunenaSampleDataTest extends IntegrationTestCase implements DBTestInterfac
 
         $this->assertEquals(
             [42 => 1, 43 => 3],
-            array_column($this->fetchAll('SELECT userid, displayAgeBirthdate FROM #__kunena_users WHERE userid IN (42, 43)'), 'displayAgeBirthdate', 'userid')
+            array_column($this->fetchAll('SELECT userid, displayAgeBirthdate FROM #__kunena_users WHERE userid IN (42, 43)'), 'displayAgeBirthdate', 'userid'),
         );
     }
 }

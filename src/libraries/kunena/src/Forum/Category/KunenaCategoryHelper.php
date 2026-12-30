@@ -135,7 +135,7 @@ abstract class KunenaCategoryHelper
 
         return array_map(
             static fn (array $row): array => ['topics' => (int) $row['topics'], 'posts' => (int) $row['posts']],
-            (array) $db->setQuery($query)->loadAssocList('category_id')
+            (array) $db->setQuery($query)->loadAssocList('category_id'),
         );
     }
 

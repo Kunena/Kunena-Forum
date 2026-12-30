@@ -59,7 +59,7 @@ class KunenaTopicIconsTest extends UnitTestCase
     {
         $usage = T::usage(
             [0 => ['name' => 'default', 'published' => true], 1 => ['name' => 'question', 'published' => false], 2 => ['name' => 'idea', 'published' => true]],
-            [0 => 10, 1 => 2, 7 => 3]
+            [0 => 10, 1 => 2, 7 => 3],
         );
 
         $this->assertSame([10, 2, 0], array_column($usage['icons'], 'topics'));

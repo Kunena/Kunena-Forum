@@ -181,7 +181,7 @@ class KunenaAccessJoomla extends KunenaAccessAbstract
                         'params-joomla-level[access_post][]',
                         $category->params->get('access_post', [2, 6, 8]),
                         'multiple="multiple" class="inputbox form-select" size="10"',
-                        false
+                        false,
                     ),
                 ];
                 $html['joomla-level']['reply'] = [
@@ -194,7 +194,7 @@ class KunenaAccessJoomla extends KunenaAccessAbstract
                         'params-joomla-level[access_reply][]',
                         $category->params->get('access_reply', [2, 6, 8]),
                         'multiple="multiple" class="inputbox form-select" size="10"',
-                        false
+                        false,
                     ),
                 ];
             }
@@ -245,7 +245,7 @@ class KunenaAccessJoomla extends KunenaAccessAbstract
                         'params-joomla-group[access_post][]',
                         $category->params->get('access_post', [2, 6, 8]),
                         'multiple="multiple" class="form-select" multiple size="10"',
-                        false
+                        false,
                     ),
                 ];
                 $html['joomla-group']['reply'] = [
@@ -258,7 +258,7 @@ class KunenaAccessJoomla extends KunenaAccessAbstract
                         'params-joomla-group[access_reply][]',
                         $category->params->get('access_reply', [2, 6, 8]),
                         'multiple="multiple" class="form-select" multiple size="10"',
-                        false
+                        false,
                     ),
                 ];
             }
@@ -647,7 +647,7 @@ class KunenaAccessJoomla extends KunenaAccessAbstract
             $admin  = $category->adminAccess && $category->adminAccess != $category->pubAccess ? $this->getUsersByGroup(
                 $category->adminAccess,
                 $category->adminRecurse,
-                $userids
+                $userids,
             ) : [];
             $allow  = array_merge($public, $admin);
         }

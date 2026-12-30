@@ -42,7 +42,7 @@ class KunenaAccessJoomlaFormTest extends UnitTestCase
                 $this->assertStringContainsString(
                     "'input' => '<input type=\"hidden\" name=\"{$name}\" value=\"\">' . HTMLHelper::_(\n                        'access.usergroup',\n                        '{$name}',",
                     str_replace("\r\n", "\n", $source),
-                    $name
+                    $name,
                 );
             }
         }

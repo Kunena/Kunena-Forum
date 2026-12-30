@@ -141,9 +141,9 @@ class CpanelController extends FormController
                 Text::_(
                     'Kunena Update Found.
                 <a class="btn btn-sm btn-outline-danger" href="index.php?option=com_installer&view=update&filter_search=kunena">
-                 Update Now</a><br/> Please backup before updating.'
+                 Update Now</a><br/> Please backup before updating.',
                 ),
-                'Notice'
+                'Notice',
             );
 
             $icon = 'media/kunena/images/icons/icon-48-kupdate-update-white.png';
@@ -154,9 +154,9 @@ class CpanelController extends FormController
                 Text::_(
                     'Kunena Update Found.
                 <a class="btn btn-sm btn-outline-danger" href="index.php?option=com_installer&view=update&filter_search=kunena">
-                 Update Now</a><br/> Please backup before updating.'
+                 Update Now</a><br/> Please backup before updating.',
                 ),
-                'Notice'
+                'Notice',
             );
 
             $icon = 'media/kunena/images/icons/icon-48-kupdate-update-white.png';

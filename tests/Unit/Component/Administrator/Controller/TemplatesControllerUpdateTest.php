@@ -92,7 +92,7 @@ class TemplatesControllerUpdateTest extends UnitTestCase
         $zip->addFromString(
             'mytemplate/config/template.xml',
             '<?xml version="1.0"?><kinstall type="kunena-template" version="8.0"><name>mytemplate</name><creationDate>2026</creationDate>'
-            . '<author>A</author><version>2.0</version><targetversion version="." /></kinstall>'
+            . '<author>A</author><version>2.0</version><targetversion version="." /></kinstall>',
         );
         $zip->addFromString('mytemplate/new.php', 'new');
         $zip->close();

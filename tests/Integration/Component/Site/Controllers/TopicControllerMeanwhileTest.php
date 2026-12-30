@@ -85,7 +85,7 @@ class TopicControllerMeanwhileTest extends ControllerTestCase
     {
         $this->replyWhile(
             'UPDATE #__kunena_topics SET posts = 2 WHERE id = 1',
-            'UPDATE #__kunena_categories SET numPosts = 2 WHERE id = ' . self::CATEGORY
+            'UPDATE #__kunena_categories SET numPosts = 2 WHERE id = ' . self::CATEGORY,
         );
 
         $this->assertSame([1 => 3], array_map(intval(...), $this->column('#__kunena_topics', 'posts')));
@@ -101,7 +101,7 @@ class TopicControllerMeanwhileTest extends ControllerTestCase
         $this->sql('UPDATE #__kunena_categories SET numPosts = 2 WHERE id = ' . self::CATEGORY);
         $this->replyWhile(
             'UPDATE #__kunena_topics SET posts = 1 WHERE id = 1',
-            'UPDATE #__kunena_categories SET numPosts = 1 WHERE id = ' . self::CATEGORY
+            'UPDATE #__kunena_categories SET numPosts = 1 WHERE id = ' . self::CATEGORY,
         );
 
         $this->assertSame([1 => 2], array_map(intval(...), $this->column('#__kunena_topics', 'posts')));
@@ -118,7 +118,7 @@ class TopicControllerMeanwhileTest extends ControllerTestCase
 
         $this->assertEquals(
             ['banned' => '9999-12-31 23:59:59', 'posts' => 7, 'thankyou' => 2, 'karma' => 2],
-            $this->fetchAll('SELECT banned, posts, thankyou, karma FROM #__kunena_users WHERE userid = ' . self::AUTHOR)[0]
+            $this->fetchAll('SELECT banned, posts, thankyou, karma FROM #__kunena_users WHERE userid = ' . self::AUTHOR)[0],
         );
     }
 
@@ -147,7 +147,7 @@ class TopicControllerMeanwhileTest extends ControllerTestCase
             'UPDATE #__kunena_topics SET category_id = ' . self::OTHER_CATEGORY,
             'UPDATE #__kunena_messages SET catid = ' . self::OTHER_CATEGORY . ' WHERE id = 1',
             'UPDATE #__kunena_categories SET numTopics = 0, numPosts = 0 WHERE id = ' . self::CATEGORY,
-            'UPDATE #__kunena_categories SET numTopics = 1, numPosts = 1 WHERE id = ' . self::OTHER_CATEGORY
+            'UPDATE #__kunena_categories SET numTopics = 1, numPosts = 1 WHERE id = ' . self::OTHER_CATEGORY,
         );
 
         $this->assertSame([1 => self::OTHER_CATEGORY], array_map(intval(...), $this->column('#__kunena_topics', 'category_id')));
@@ -198,7 +198,7 @@ class TopicControllerMeanwhileTest extends ControllerTestCase
         $this->assertTrue($table);
         $this->assertEquals(
             ['hold' => 0, 'modified_time' => 6000, 'subject' => 'Edited', 'message' => 'Edited'],
-            $this->fetchAll('SELECT m.hold, m.modified_time, m.subject, t.message FROM #__kunena_messages AS m INNER JOIN #__kunena_messages_text AS t ON t.mesid = m.id WHERE m.id = 1')[0]
+            $this->fetchAll('SELECT m.hold, m.modified_time, m.subject, t.message FROM #__kunena_messages AS m INNER JOIN #__kunena_messages_text AS t ON t.mesid = m.id WHERE m.id = 1')[0],
         );
     }
 
@@ -209,16 +209,16 @@ class TopicControllerMeanwhileTest extends ControllerTestCase
     {
         $this->replyWhile(
             "UPDATE #__kunena_topics SET answer_id = 1, icon_id = 8, lock_reason = 'Done', hits = 50 WHERE id = 1",
-            "UPDATE #__kunena_categories SET name = 'Renamed', locked = 1, access = 3 WHERE id = " . self::CATEGORY
+            "UPDATE #__kunena_categories SET name = 'Renamed', locked = 1, access = 3 WHERE id = " . self::CATEGORY,
         );
 
         $this->assertEquals(
             ['answer_id' => 1, 'icon_id' => 8, 'lock_reason' => 'Done', 'hits' => 50, 'posts' => 2],
-            $this->fetchAll('SELECT answer_id, icon_id, lock_reason, hits, posts FROM #__kunena_topics WHERE id = 1')[0]
+            $this->fetchAll('SELECT answer_id, icon_id, lock_reason, hits, posts FROM #__kunena_topics WHERE id = 1')[0],
         );
         $this->assertEquals(
             ['name' => 'Renamed', 'locked' => 1, 'access' => 3, 'numPosts' => 2],
-            $this->fetchAll('SELECT name, locked, access, numPosts FROM #__kunena_categories WHERE id = ' . self::CATEGORY)[0]
+            $this->fetchAll('SELECT name, locked, access, numPosts FROM #__kunena_categories WHERE id = ' . self::CATEGORY)[0],
         );
     }
 
@@ -258,7 +258,7 @@ class TopicControllerMeanwhileTest extends ControllerTestCase
             $this->assertEquals(
                 ['hold' => 0, 'message' => $text],
                 $this->fetchAll('SELECT m.hold, t.message FROM #__kunena_messages AS m INNER JOIN #__kunena_messages_text AS t ON t.mesid = m.id WHERE m.id = 1')[0],
-                json_encode($this->messages)
+                json_encode($this->messages),
             );
         }
     }

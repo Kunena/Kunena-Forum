@@ -25,7 +25,7 @@ class KunenaAccessAclNoSpecialRankTest extends UnitTestCase
     {
         $this->assertMatchesRegularExpression(
             '/\'<input type="hidden" name="params-kunena-rank\[special_ranks\]\[\]" value="">\' \. HTMLHelper::_\(\s*\'select\.genericlist\',\s*\$special,/',
-            Files::read('src/plugins/plg_kunena_acl/src/Helper/KunenaAccessAcl.php')
+            Files::read('src/plugins/plg_kunena_acl/src/Helper/KunenaAccessAcl.php'),
         );
     }
 }

@@ -89,7 +89,7 @@ abstract class KunenaUserIgnore
 
             self::$lists[$userid] = array_values(array_filter(
                 $ids,
-                static fn (int $id): bool => !self::isStaff($id)
+                static fn (int $id): bool => !self::isStaff($id),
             ));
         }
 

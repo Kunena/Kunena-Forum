@@ -34,7 +34,7 @@ class UserBanMailTest extends UnitTestCase
 
         $this->assertStringContainsString(
             "\$this->config->sendMailUserBanned && \$this->config->sendEmails\n                && \$wasBanned !== \$ban->isEnabled() && MailHelper::isEmailAddress((string) \$user->email)",
-            $source
+            $source,
         );
     }
 }

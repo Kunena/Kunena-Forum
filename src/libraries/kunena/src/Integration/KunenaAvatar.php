@@ -252,7 +252,7 @@ class KunenaAvatar
                 return '<svg width="' . $size->x . '" height="' . $size->y . '"' . substr($tag, 4);
             },
             KunenaSvgIcons::loadsvg('person'),
-            1
+            1,
         );
 
         return $span . ' style="' . $style . '" data-bs-toggle="tooltip" title="' . $title . '" role="img" aria-label="' . $title . '">' . $svg . '</span>';

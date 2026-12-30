@@ -151,7 +151,7 @@ class KunenaParserStripBBCodeTest extends UnitTestCase
             {
                 return array_map(
                     static fn (string $code): \stdClass => (object) ['code' => $code, 'location' => 'emoticon.png'],
-                    [':)', ':D', ':rolleyes:', ':neutral:']
+                    [':)', ':D', ':rolleyes:', ':neutral:'],
                 );
             }
         };

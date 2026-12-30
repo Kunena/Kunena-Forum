@@ -25,7 +25,7 @@ class KunenaUserNameOrderSuggestionsTest extends UnitTestCase
     {
         $this->assertSame(
             ['Matias', 'mattie', 'Admata', 'Aftermath', 'amateur'],
-            KunenaUserName::orderSuggestions(['Admata', 'Aftermath', 'amateur', 'Matias', 'mattie'], 'mat')
+            KunenaUserName::orderSuggestions(['Admata', 'Aftermath', 'amateur', 'Matias', 'mattie'], 'mat'),
         );
     }
 
@@ -38,7 +38,7 @@ class KunenaUserNameOrderSuggestionsTest extends UnitTestCase
     {
         $this->assertSame(
             ['ab', 'Ac', 'bAx', 'Bay', 'zab'],
-            KunenaUserName::orderSuggestions(['zab', 'Bay', 'Ac', 'bAx', 'ab'], 'a')
+            KunenaUserName::orderSuggestions(['zab', 'Bay', 'Ac', 'bAx', 'ab'], 'a'),
         );
     }
 

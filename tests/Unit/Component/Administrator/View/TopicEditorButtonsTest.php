@@ -25,7 +25,7 @@ class TopicEditorButtonsTest extends UnitTestCase
     {
         $this->assertMatchesRegularExpression(
             '/\$buttons = \$params->get\(\'editorType\'\) === \'sceditor\' \? \'\' : \(string\) \$params->get\(\'editorButtons\', \'\'\);/',
-            Files::read('src/admin/src/View/Topic/HtmlView.php')
+            Files::read('src/admin/src/View/Topic/HtmlView.php'),
         );
     }
     /**

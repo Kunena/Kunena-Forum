@@ -60,7 +60,7 @@ class TopicControllerRefusedTextTest extends ControllerTestCase
                 900 => ['subject' => '', 'message' => 'A long new text', 'opened' => KunenaTopicEditor::hash('Topic', 'Text 900')],
                 901 => ['subject' => 'Topic', 'message' => 'My edit', 'opened' => $changed],
             ]],
-            $this->userState[TopicController::REFUSED]
+            $this->userState[TopicController::REFUSED],
         );
         $this->assertSame([['message' => 'Text 900'], ['message' => 'Text 901']], $this->fetchAll('SELECT message FROM #__kunena_messages_text ORDER BY mesid'));
 
@@ -75,8 +75,8 @@ class TopicControllerRefusedTextTest extends ControllerTestCase
             [900 => ['subject' => '', 'message' => 'A long new text', 'opened' => 'x', 'name' => 'Ann'], 902 => ['subject' => 'S']],
             KunenaTopicEditor::withRefused(
                 [900 => ['subject' => 'Topic', 'message' => 'Text 900', 'name' => 'Ann'], 902 => ['subject' => 'S']],
-                [900 => ['subject' => '', 'message' => 'A long new text', 'opened' => 'x'], 77 => ['subject' => 'Of another page']]
-            )
+                [900 => ['subject' => '', 'message' => 'A long new text', 'opened' => 'x'], 77 => ['subject' => 'Of another page']],
+            ),
         );
         $this->assertStringContainsString('KunenaTopicEditor::withRefused($this->data[\'messages\']', Files::read('src/admin/src/View/Topic/HtmlView.php'));
 

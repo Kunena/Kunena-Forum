@@ -56,7 +56,7 @@ class KunenaBBCodeTableTest extends UnitTestCase
     {
         $this->assertSame(
             '<table><tr><th>Name</th><th>Age</th></tr><tr><td><b>Ann</b></td><td></td></tr></table>',
-            $this->html("[table]\n[tr][th]Name[/th][th]Age[/th][/tr]\n[tr][td][b]Ann[/b][/td][td][/td][/tr]\n[/table]")
+            $this->html("[table]\n[tr][th]Name[/th][th]Age[/th][/tr]\n[tr][td][b]Ann[/b][/td][td][/td][/tr]\n[/table]"),
         );
     }
 

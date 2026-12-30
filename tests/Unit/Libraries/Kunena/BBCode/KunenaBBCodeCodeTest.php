@@ -132,7 +132,7 @@ class KunenaBBCodeCodeTest extends UnitTestCase
 
         $this->assertStringContainsString(
             '&lt;script&gt;alert(1)&lt;/script&gt;&lt;b onclick=&quot;x&quot;&gt;b&lt;/b&gt; &amp; &#039;q&#039;',
-            $html
+            $html,
         );
         $this->assertStringNotContainsString('&amp;lt;', $html);
 

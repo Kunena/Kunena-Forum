@@ -73,7 +73,7 @@ class HtmlView extends BaseHtmlView
                 'sample-data',
                 [
                     'icon' => Uri::root(true) . '/media/system/images/ajax-loader.gif',
-                ]
+                ],
             );
         }
 

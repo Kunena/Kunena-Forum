@@ -85,7 +85,7 @@ class SmiliesControllerOrderingTest extends UnitTestCase
 
         $this->assertMatchesRegularExpression(
             "/CREATE TABLE IF NOT EXISTS `#__kunena_smileys`[^;]*`ordering`\s+int\(11\)\s+NOT NULL default '0'/i",
-            $sql
+            $sql,
         );
 
         $xml    = simplexml_load_file($this->root() . 'admin/sql/install/schema/install.xml');

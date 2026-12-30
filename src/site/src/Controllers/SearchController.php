@@ -53,8 +53,8 @@ class SearchController extends KunenaController
                 $model->getState('list.start'),
                 $model->getState('list.limit'),
                 $model->getUrlParams(),
-                false
-            )
+                false,
+            ),
         );
     }
 

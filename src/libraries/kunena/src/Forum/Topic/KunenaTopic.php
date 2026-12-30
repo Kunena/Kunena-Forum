@@ -669,7 +669,7 @@ class KunenaTopic extends KunenaDatabaseObject
                     ->where($this->_db->quoteName('hold') . ' < ' . KunenaForum::DELETED)
                     ->order($this->_db->quoteName('time') . ', ' . $this->_db->quoteName('id')),
                 0,
-                1
+                1,
             )->loadObject();
 
             if ($first && (int) $first->hold === KunenaForum::UNAPPROVED && (!$user->exists() || (int) $first->userid !== (int) $user->userid)) {
@@ -853,7 +853,7 @@ class KunenaTopic extends KunenaDatabaseObject
                 $db->createQuery()
                     ->select($db->quoteName('id'))
                     ->from($db->quoteName('#__kunena_messages'))
-                    ->where($db->quoteName('thread') . ' = ' . (int) $this->id)
+                    ->where($db->quoteName('thread') . ' = ' . (int) $this->id),
             )->loadColumn();
 
             foreach (KunenaAttachmentHelper::getByMessage(array_map(intval(...), $mesids), 'none') as $attachment) {
@@ -949,7 +949,7 @@ class KunenaTopic extends KunenaDatabaseObject
 
             // Delete the private messages of the posts (their text was left in the database for good, shown nowhere)
             $queries[] = KunenaPrivateMessage::deleteOfMessagesQuery(
-                'SELECT ' . $db->quoteName('id') . ' FROM ' . $db->quoteName('#__kunena_messages') . ' WHERE ' . $db->quoteName('thread') . ' = ' . (int) $this->id
+                'SELECT ' . $db->quoteName('id') . ' FROM ' . $db->quoteName('#__kunena_messages') . ' WHERE ' . $db->quoteName('thread') . ' = ' . (int) $this->id,
             );
 
             // Delete all messages text (first: the texts are found by their messages, which are deleted next)
@@ -1596,7 +1596,7 @@ class KunenaTopic extends KunenaDatabaseObject
             $xhtml,
             $action,
             $category ? KunenaCategoryHelper::get($category) : $this->getCategory(),
-            $itemid
+            $itemid,
         );
     }
 
@@ -1872,7 +1872,7 @@ class KunenaTopic extends KunenaDatabaseObject
         // The last one is taken first: the topics, then the categories, as a new post does.
         $locks = array_merge(
             array_map(static fn (int $id): string => 'category.' . $id, array_reverse($categories)),
-            array_map(static fn (int $id): string => 'topic.' . $id, array_reverse($topics))
+            array_map(static fn (int $id): string => 'topic.' . $id, array_reverse($topics)),
         );
 
         foreach ($locks as $lock) {
@@ -2096,7 +2096,7 @@ class KunenaTopic extends KunenaDatabaseObject
                     ->from($this->_db->quoteName('#__kunena_messages'))
                     ->where($this->_db->quoteName('thread') . ' = ' . (int) $target->id)
                     ->where($this->_db->quoteName('parent') . ' = 0')
-                    ->where($this->_db->quoteName('hold') . ' = ' . KunenaForum::UNAPPROVED)
+                    ->where($this->_db->quoteName('hold') . ' = ' . KunenaForum::UNAPPROVED),
             )->loadColumn();
 
             if ($this->poll_id && $target->poll_id && $movesFirstPost) {
@@ -2284,7 +2284,7 @@ class KunenaTopic extends KunenaDatabaseObject
                     ->update($this->_db->quoteName('#__kunena_messages'))
                     ->set($this->_db->quoteName('hold') . ' = ' . KunenaForum::DELETED)
                     ->where($this->_db->quoteName('thread') . ' = ' . (int) $target->id)
-                    ->where($this->_db->quoteName('hold') . ' = ' . KunenaForum::TOPIC_DELETED)
+                    ->where($this->_db->quoteName('hold') . ' = ' . KunenaForum::TOPIC_DELETED),
             )->execute();
         }
 
@@ -2410,7 +2410,7 @@ class KunenaTopic extends KunenaDatabaseObject
                     ->set($this->_db->quoteName('hold') . ' = ' . KunenaForum::DELETED)
                     ->set($this->_db->quoteName('params') . ' = ' . $this->_db->quote(''))
                     ->where($this->_db->quoteName('moved_id') . ' = ' . (int) $target->id)
-                    ->where($this->_db->quoteName('category_id') . ' = ' . (int) $categoryTarget->id)
+                    ->where($this->_db->quoteName('category_id') . ' = ' . (int) $categoryTarget->id),
             )->execute();
 
             // The older links to the topic too: they are shown on the pages of the language of the topic.
@@ -2419,7 +2419,7 @@ class KunenaTopic extends KunenaDatabaseObject
                     $this->_db->createQuery()
                         ->update($this->_db->quoteName('#__kunena_topics'))
                         ->set($this->_db->quoteName('language') . ' = ' . $this->_db->quote($categoryTarget->language))
-                        ->where($this->_db->quoteName('moved_id') . ' = ' . (int) $target->id)
+                        ->where($this->_db->quoteName('moved_id') . ' = ' . (int) $target->id),
                 )->execute();
             }
 
@@ -2466,14 +2466,14 @@ class KunenaTopic extends KunenaDatabaseObject
                     $this->first_post_time,
                     $this->first_post_userid,
                     $this->first_post_message,
-                    $this->first_post_guest_name
+                    $this->first_post_guest_name,
                 );
                 $target->updatePostInfo(
                     $this->last_post_id,
                     $this->last_post_time,
                     $this->last_post_userid,
                     $this->last_post_message,
-                    $this->last_post_guest_name
+                    $this->last_post_guest_name,
                 );
             }
 
@@ -2557,14 +2557,14 @@ class KunenaTopic extends KunenaDatabaseObject
             ->where(
                 '(' . $this->_db->quoteName('a.id') . ' = ' . $first
                 . ' OR ' . $this->_db->quoteName('p.id') . ' IS NULL'
-                . ' OR ' . $this->_db->quoteName('p.thread') . ' <> ' . (int) $topic->id . ')'
+                . ' OR ' . $this->_db->quoteName('p.thread') . ' <> ' . (int) $topic->id . ')',
             )
             // The post which started the topic can wait for approval again (an edit): it stays the start, by which its author keeps his topic
             // in a category where the users only see their own ones (KunenaTopic::authoriseRead()).
             ->where(
                 'NOT (' . $this->_db->quoteName('a.parent') . ' = 0 AND ' . $this->_db->quoteName('a.hold') . ' = ' . KunenaForum::UNAPPROVED
                 . ' AND ' . $this->_db->quoteName('a.id') . ' <> ' . $first . ' AND ' . $this->_db->quoteName('a.time') . ' <= ' . (int) $topic->first_post_time
-                . ($starts === null ? '' : ' AND ' . $this->_db->quoteName('a.id') . ' IN (' . implode(',', array_map(intval(...), $starts ?: [0])) . ')') . ')'
+                . ($starts === null ? '' : ' AND ' . $this->_db->quoteName('a.id') . ' IN (' . implode(',', array_map(intval(...), $starts ?: [0])) . ')') . ')',
             );
         $this->_db->setQuery($query)->execute();
     }
@@ -2609,7 +2609,7 @@ class KunenaTopic extends KunenaDatabaseObject
                 (int) $this->first_post_userid,
                 $author->getName($this->first_post_guest_name, false),
                 (string) $this->first_post_message,
-                !$message->userid
+                !$message->userid,
             ) . "\n\n";
         } else {
             if ($safefields) {
@@ -2753,7 +2753,7 @@ class KunenaTopic extends KunenaDatabaseObject
                     ->where($this->_db->quoteName('hold') . ' = ' . KunenaForum::UNAPPROVED)
                     ->where($this->_db->quoteName('notified') . ' = 0')
                     ->where('(' . $this->_db->quoteName('scheduled_time') . ' = 0 OR ' . $this->_db->quoteName('scheduled_review') . ' <> 0)')
-                    ->order($this->_db->quoteName('id'))
+                    ->order($this->_db->quoteName('id')),
             )->loadColumn()
             : [];
 
@@ -2765,7 +2765,7 @@ class KunenaTopic extends KunenaDatabaseObject
                 ->from($this->_db->quoteName('#__kunena_messages'))
                 ->where($this->_db->quoteName('thread') . ' = ' . (int) $this->id)
                 ->where($this->_db->quoteName('hold') . ' = ' . KunenaForum::UNAPPROVED)
-                ->where('(' . $this->_db->quoteName('scheduled_time') . ' = 0 OR ' . $this->_db->quoteName('scheduled_review') . ' <> 0)')
+                ->where('(' . $this->_db->quoteName('scheduled_time') . ' = 0 OR ' . $this->_db->quoteName('scheduled_review') . ' <> 0)'),
         )->loadResult() > 0;
 
         $query      = $this->_db->createQuery();
@@ -2823,7 +2823,7 @@ class KunenaTopic extends KunenaDatabaseObject
                     $this->_db->createQuery()
                         ->update($this->_db->quoteName('#__kunena_messages'))
                         ->set($this->_db->quoteName('notified') . ' = 1')
-                        ->where($this->_db->quoteName('id') . ' = ' . (int) $id)
+                        ->where($this->_db->quoteName('id') . ' = ' . (int) $id),
                 )->execute();
             }
         }
@@ -2841,7 +2841,7 @@ class KunenaTopic extends KunenaDatabaseObject
         $this->_row = array_filter(
             $this->_row,
             static fn (string $column): bool => !\in_array($column, ['posts', 'attachments'], true) && !preg_match('/^(first|last)_post_/', $column),
-            ARRAY_FILTER_USE_KEY
+            ARRAY_FILTER_USE_KEY,
         );
 
         if (!$this->moved_id) {
@@ -3026,7 +3026,7 @@ class KunenaTopic extends KunenaDatabaseObject
                 ->update($this->_db->quoteName('#__kunena_topics'))
                 ->set($this->_db->quoteName('hold') . ' = ' . $after)
                 ->where($this->_db->quoteName('moved_id') . ' = ' . (int) $this->id)
-                ->where($this->_db->quoteName('hold') . ' = ' . $before)
+                ->where($this->_db->quoteName('hold') . ' = ' . $before),
         )->execute();
     }
 
@@ -3346,7 +3346,7 @@ class KunenaTopic extends KunenaDatabaseObject
                     ->select('COUNT(*)')
                     ->from($this->_db->quoteName('#__kunena_messages'))
                     ->where($this->_db->quoteName('thread') . ' = ' . (int) $this->id)
-                    ->where($this->_db->quoteName('hold') . ' = ' . (int) $this->hold)
+                    ->where($this->_db->quoteName('hold') . ' = ' . (int) $this->hold),
             )->loadResult();
         }
 
@@ -3403,7 +3403,7 @@ class KunenaTopic extends KunenaDatabaseObject
                     $this->_db->createQuery()
                         ->update($this->_db->quoteName('#__kunena_messages'))
                         ->set($this->_db->quoteName('hold') . ' = ' . KunenaForum::TOPIC_DELETED)
-                        ->where($this->_db->quoteName('id') . ' = ' . (int) $message->id)
+                        ->where($this->_db->quoteName('id') . ' = ' . (int) $message->id),
                 )->execute();
             }
 

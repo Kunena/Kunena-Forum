@@ -1099,7 +1099,7 @@ class KunenaUser
                 $this->_pm = $private->getInboxLink(
                     $count
                         ? Text::sprintf('COM_KUNENA_PMS_INBOX_NEW', $count)
-                        : Text::_('COM_KUNENA_PMS_INBOX')
+                        : Text::_('COM_KUNENA_PMS_INBOX'),
                 );
             } else {
                 $this->_pm = $private->getInboxLink(Text::_('COM_KUNENA_PM_WRITE'));
@@ -1711,7 +1711,7 @@ class KunenaUser
 
         $titles = array_map(
             static fn ($title): string => htmlspecialchars((string) $title, ENT_QUOTES, 'UTF-8'),
-            (array) $db->setQuery($query)->loadColumn()
+            (array) $db->setQuery($query)->loadColumn(),
         );
 
         return implode('<br/>', $titles) . '<br/>';
@@ -2089,7 +2089,7 @@ class KunenaUser
             $db->createQuery()
                 ->update($db->quoteName('#__kunena_users'))
                 ->set($db->quoteName($field) . ' = COALESCE(' . $db->quoteName($field) . ', 0) + (' . $delta . ')')
-                ->where($where)
+                ->where($where),
         )->execute();
 
         $this->{$field}        = (int) $db->setQuery($db->createQuery()->select($db->quoteName($field))->from($db->quoteName('#__kunena_users'))->where($where))->loadResult();

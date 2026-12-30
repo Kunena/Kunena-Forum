@@ -195,7 +195,7 @@ class KunenaUserHelperRecountTest extends IntegrationTestCase implements DBTestI
         $this->assertSame([101 => 5, 102 => 4, 103 => 0, 104 => 1], $this->posts());
         $this->assertEquals(
             [101 => 1, 102 => 1, 103 => 1, 104 => 3],
-            array_column($this->fetchAll('SELECT userid, displayAgeBirthdate FROM #__kunena_users'), 'displayAgeBirthdate', 'userid')
+            array_column($this->fetchAll('SELECT userid, displayAgeBirthdate FROM #__kunena_users'), 'displayAgeBirthdate', 'userid'),
         );
     }
 

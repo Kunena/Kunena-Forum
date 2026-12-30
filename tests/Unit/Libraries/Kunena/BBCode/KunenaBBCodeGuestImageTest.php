@@ -28,7 +28,7 @@ class KunenaBBCodeGuestImageTest extends UnitTestCase
 
         $this->assertStringContainsString(
             'if (Factory::getApplication()->getIdentity()->id == 0 && $this->config->showImgForGuest == 0 && $emoticonUrl === null) {',
-            $source
+            $source,
         );
         $this->assertStringNotContainsString("!preg_match('@media\\/kunena\\/emoticons@', \$fileurl)", $source);
 

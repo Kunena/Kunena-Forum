@@ -355,8 +355,8 @@ class CategoryTopicsDisplay extends KunenaControllerDisplay
                 (int) $this->category->id,
                 !empty($categorydesc) ? (string) KunenaParser::stripBBCode((string) $categorydesc, 0, false) : '',
                 "{$parentText}{$categoryText}{$pagesText} - {$this->config->boardTitle}",
-                $pagesText
-            )
+                $pagesText,
+            ),
         );
 
         if ($menu_item) {

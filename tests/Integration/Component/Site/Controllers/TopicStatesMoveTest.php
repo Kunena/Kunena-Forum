@@ -106,7 +106,7 @@ class TopicStatesMoveTest extends ControllerTestCase
 
         $this->assertEquals(
             [['hold' => 1, 'posts' => 2, 'first_post_id' => 1, 'last_post_id' => 2]],
-            $this->fetchAll('SELECT hold, posts, first_post_id, last_post_id FROM #__kunena_topics WHERE id = 2')
+            $this->fetchAll('SELECT hold, posts, first_post_id, last_post_id FROM #__kunena_topics WHERE id = 2'),
         );
         $this->assertSame(0, array_sum(array_map(intval(...), $this->column('#__kunena_categories', 'numPosts'))));
     }

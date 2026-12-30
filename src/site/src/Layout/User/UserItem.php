@@ -385,7 +385,7 @@ class UserItem extends KunenaLayout
                 $profileUser->exists(),
                 $profileUser->isAdmin(),
                 $profileUser->isModeratorAnywhere(),
-                $this->me->isAdmin()
+                $this->me->isAdmin(),
             );
             $warnings = ($myProfile || $canWarn) ? KunenaUserWarnings::getWarnings((int) $profileUser->userid) : [];
 
@@ -417,8 +417,8 @@ class UserItem extends KunenaLayout
             'onKunenaUserTabs',
             new KunenaUserTabsEvent(
                 'onKunenaUserTabs',
-                ['tabs' => $tabs, 'profile' => $this->profile, 'me' => $this->me]
-            )
+                ['tabs' => $tabs, 'profile' => $this->profile, 'me' => $this->me],
+            ),
         );
 
         // A plugin can add tabs (and change the active tab): it sets the argument tabs of the event.

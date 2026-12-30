@@ -88,7 +88,7 @@ class KunenaLightboxTest extends UnitTestCase
 
         $this->assertSame(
             ' data-kunena-lightbox="gallery" data-kunena-download="/index.php?view=attachment&amp;id=7&amp;download=1" data-kunena-filename="my &quot;photo&quot;.png"',
-            KunenaLightbox::attributes('gallery', '/index.php?view=attachment&id=7&download=1', 'my "photo".png')
+            KunenaLightbox::attributes('gallery', '/index.php?view=attachment&id=7&download=1', 'my "photo".png'),
         );
     }
 

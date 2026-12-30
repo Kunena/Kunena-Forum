@@ -51,7 +51,7 @@ class TopicFormSubscriptionDefaultTest extends UnitTestCase
 
         $this->assertMatchesRegularExpression(
             "/subscribed > 0 \\|\\|.*?\\}\\s*(?:\\/\\/[^\\n]*\\s*)?if \\(isset\\(\\\$saved\\['subscribe'\\]\\)\\) \\{\\s*\\\$this->subscriptionsChecked = \\(bool\\) \\\$saved\\['subscribe'\\];/s",
-            $source
+            $source,
         );
     }
 }

@@ -43,7 +43,7 @@ class KunenaProfileSpamTest extends UnitTestCase
     {
         $this->assertSame(
             ['signature' => 2, 'websiteurl' => 1],
-            P::linksOf(['signature' => 'https://a.example https://b.example', 'personalText' => 'Hi', 'websiteurl' => 'https://c.example', 'location' => 'Paris'])
+            P::linksOf(['signature' => 'https://a.example https://b.example', 'personalText' => 'Hi', 'websiteurl' => 'https://c.example', 'location' => 'Paris']),
         );
     }
 }

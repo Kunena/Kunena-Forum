@@ -88,7 +88,7 @@ abstract class KunenaFeedCache
         // The setting is in seconds, the cache of Joomla counts in minutes.
         $cache = Factory::getContainer()->get(CacheControllerFactoryInterface::class)->createCacheController(
             'output',
-            ['defaultgroup' => KunenaLayoutCache::GROUP, 'caching' => true, 'lifetime' => (int) ceil($seconds / 60)]
+            ['defaultgroup' => KunenaLayoutCache::GROUP, 'caching' => true, 'lifetime' => (int) ceil($seconds / 60)],
         );
 
         $key   = KunenaLayoutCache::key('Feed', [

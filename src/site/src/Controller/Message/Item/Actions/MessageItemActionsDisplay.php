@@ -172,8 +172,8 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
                     'communication',
                     'reply',
                     $button,
-                    KunenaIcons::pencil()
-                )
+                    KunenaIcons::pencil(),
+                ),
             );
 
             // Dropdown Item version
@@ -186,8 +186,8 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
                     'communication',
                     'reply',
                     true,
-                    KunenaIcons::pencil()
-                )
+                    KunenaIcons::pencil(),
+                ),
             );
 
             if ($me->exists() && $this->config->quickReply) {
@@ -200,8 +200,8 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
                         'communication',
                         "kreply{$mesid}",
                         $button,
-                        KunenaIcons::pencil()
-                    )
+                        KunenaIcons::pencil(),
+                    ),
                 );
 
                 // Dropdown Item version
@@ -214,8 +214,8 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
                         'communication',
                         "kreply{$mesid}",
                         true,
-                        KunenaIcons::pencil()
-                    )
+                        KunenaIcons::pencil(),
+                    ),
                 );
             }
 
@@ -228,8 +228,8 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
                     'communication',
                     'quote',
                     $button,
-                    KunenaIcons::quote()
-                )
+                    KunenaIcons::quote(),
+                ),
             );
 
             // Dropdown Item version
@@ -242,8 +242,8 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
                     'communication',
                     'quote',
                     true,
-                    KunenaIcons::quote()
-                )
+                    KunenaIcons::quote(),
+                ),
             );
         } elseif (!$me->isModerator($this->topic->getCategory())) {
             // User is not allowed to write a post.
@@ -283,8 +283,8 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
                         'user',
                         'thankyou',
                         false,
-                        KunenaIcons::thumbsup()
-                    )
+                        KunenaIcons::thumbsup(),
+                    ),
                 );
 
                 // Dropdown Item version
@@ -297,8 +297,8 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
                         'user',
                         'thankyou',
                         true,
-                        KunenaIcons::thumbsup()
-                    )
+                        KunenaIcons::thumbsup(),
+                    ),
                 );
             }
         }
@@ -316,8 +316,8 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
                         'user',
                         'unthankyou',
                         false,
-                        KunenaIcons::thumbsdown()
-                    )
+                        KunenaIcons::thumbsdown(),
+                    ),
                 );
 
                 // Dropdown Item version
@@ -330,8 +330,8 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
                         'user',
                         'unthankyou',
                         true,
-                        KunenaIcons::thumbsdown()
-                    )
+                        KunenaIcons::thumbsdown(),
+                    ),
                 );
             }
         }
@@ -345,13 +345,13 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
 
             $this->messageButtons->set(
                 'answer',
-                $this->getButton(\sprintf($task, 'answer') . '&on=' . (int) ($answerName === 'answer'), $answerName, 'message', 'user', $answerName, false, KunenaIcons::check())
+                $this->getButton(\sprintf($task, 'answer') . '&on=' . (int) ($answerName === 'answer'), $answerName, 'message', 'user', $answerName, false, KunenaIcons::check()),
             );
 
             // Dropdown Item version
             $this->messageButtons->set(
                 'answer_dropdown',
-                $this->getButton(\sprintf($task, 'answer') . '&on=' . (int) ($answerName === 'answer'), $answerName, 'message', 'user', $answerName, true, KunenaIcons::check())
+                $this->getButton(\sprintf($task, 'answer') . '&on=' . (int) ($answerName === 'answer'), $answerName, 'message', 'user', $answerName, true, KunenaIcons::check()),
             );
         }
 
@@ -361,11 +361,11 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
 
             $this->messageButtons->set(
                 'bookmark',
-                $this->getButton(\sprintf($task, 'bookmark') . '&on=' . (int) ($bookmarkName === 'bookmark'), $bookmarkName, 'message', 'user', $bookmarkName, false, KunenaIcons::bookmark())
+                $this->getButton(\sprintf($task, 'bookmark') . '&on=' . (int) ($bookmarkName === 'bookmark'), $bookmarkName, 'message', 'user', $bookmarkName, false, KunenaIcons::bookmark()),
             );
             $this->messageButtons->set(
                 'bookmark_dropdown',
-                $this->getButton(\sprintf($task, 'bookmark') . '&on=' . (int) ($bookmarkName === 'bookmark'), $bookmarkName, 'message', 'user', $bookmarkName, true, KunenaIcons::bookmark())
+                $this->getButton(\sprintf($task, 'bookmark') . '&on=' . (int) ($bookmarkName === 'bookmark'), $bookmarkName, 'message', 'user', $bookmarkName, true, KunenaIcons::bookmark()),
             );
         }
 
@@ -384,8 +384,8 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
                         'user',
                         'btn_report',
                         $button,
-                        KunenaIcons::report()
-                    )
+                        KunenaIcons::report(),
+                    ),
                 );
 
                 // Dropdown Item version
@@ -398,8 +398,8 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
                         'user',
                         'btn_report',
                         true,
-                        KunenaIcons::report()
-                    )
+                        KunenaIcons::report(),
+                    ),
                 );
             }
         }
@@ -420,8 +420,8 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
                     'moderation',
                     'edit',
                     $button,
-                    KunenaIcons::edit()
-                )
+                    KunenaIcons::edit(),
+                ),
             );
 
             // Dropdown Item version
@@ -434,8 +434,8 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
                     'moderation',
                     'edit',
                     true,
-                    KunenaIcons::edit()
-                )
+                    KunenaIcons::edit(),
+                ),
             );
         }
 
@@ -449,8 +449,8 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
                     'moderation',
                     'edit',
                     $button,
-                    KunenaIcons::shield()
-                )
+                    KunenaIcons::shield(),
+                ),
             );
 
             // Dropdown Item version
@@ -463,8 +463,8 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
                     'moderation',
                     'edit',
                     true,
-                    KunenaIcons::shield()
-                )
+                    KunenaIcons::shield(),
+                ),
             );
         }
 
@@ -483,8 +483,8 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
                         'moderation',
                         'approve',
                         $button,
-                        KunenaIcons::check()
-                    )
+                        KunenaIcons::check(),
+                    ),
                 );
 
                 // Dropdown Item version
@@ -497,8 +497,8 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
                         'moderation',
                         'approve',
                         true,
-                        KunenaIcons::check()
-                    )
+                        KunenaIcons::check(),
+                    ),
                 );
             }
 
@@ -514,8 +514,8 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
                         'moderation',
                         'delete',
                         $button,
-                        KunenaIcons::delete()
-                    )->set('confirm', Text::_('COM_KUNENA_MESSAGE_DELETE_CONFIRM'))
+                        KunenaIcons::delete(),
+                    )->set('confirm', Text::_('COM_KUNENA_MESSAGE_DELETE_CONFIRM')),
                 );
 
                 // Dropdown Item version
@@ -528,8 +528,8 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
                         'moderation',
                         'delete',
                         true,
-                        KunenaIcons::delete()
-                    )->set('confirm', Text::_('COM_KUNENA_MESSAGE_DELETE_CONFIRM'))
+                        KunenaIcons::delete(),
+                    )->set('confirm', Text::_('COM_KUNENA_MESSAGE_DELETE_CONFIRM')),
                 );
             }
         } elseif ($this->message->hold == 2 || $this->message->hold == 3) {
@@ -544,8 +544,8 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
                         'moderation',
                         'undelete',
                         $button,
-                        KunenaIcons::back()
-                    )
+                        KunenaIcons::back(),
+                    ),
                 );
 
                 // Dropdown Item version
@@ -558,8 +558,8 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
                         'moderation',
                         'undelete',
                         true,
-                        KunenaIcons::back()
-                    )
+                        KunenaIcons::back(),
+                    ),
                 );
             }
 
@@ -573,8 +573,8 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
                         'moderation',
                         'permdelete',
                         $button,
-                        KunenaIcons::delete()
-                    )->set('confirm', Text::_('COM_KUNENA_MESSAGE_PERMDELETE_CONFIRM'))
+                        KunenaIcons::delete(),
+                    )->set('confirm', Text::_('COM_KUNENA_MESSAGE_PERMDELETE_CONFIRM')),
                 );
 
                 // Dropdown Item version
@@ -587,8 +587,8 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
                         'moderation',
                         'permdelete',
                         true,
-                        KunenaIcons::delete()
-                    )->set('confirm', Text::_('COM_KUNENA_MESSAGE_PERMDELETE_CONFIRM'))
+                        KunenaIcons::delete(),
+                    )->set('confirm', Text::_('COM_KUNENA_MESSAGE_PERMDELETE_CONFIRM')),
                 );
             }
         } elseif ($this->message->isAuthorised('delete')) {
@@ -601,8 +601,8 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
                     'moderation',
                     'delete',
                     $button,
-                    KunenaIcons::delete()
-                )->set('confirm', Text::_('COM_KUNENA_MESSAGE_DELETE_CONFIRM'))
+                    KunenaIcons::delete(),
+                )->set('confirm', Text::_('COM_KUNENA_MESSAGE_DELETE_CONFIRM')),
             );
 
             // Dropdown Item version
@@ -615,8 +615,8 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
                     'moderation',
                     'delete',
                     true,
-                    KunenaIcons::delete()
-                )->set('confirm', Text::_('COM_KUNENA_MESSAGE_DELETE_CONFIRM'))
+                    KunenaIcons::delete(),
+                )->set('confirm', Text::_('COM_KUNENA_MESSAGE_DELETE_CONFIRM')),
             );
         }
 
@@ -634,13 +634,13 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
                 $author->exists(),
                 $author->isAdmin(),
                 $author->isModeratorAnywhere(),
-                $me->isAdmin()
+                $me->isAdmin(),
             )
         ) {
             foreach (['warn' => false, 'warn_dropdown' => true] as $key => $dropdown) {
                 $this->messageButtons->set(
                     $key,
-                    $this->getButton('#warn' . (int) $this->message->id, 'warn', 'message', 'moderation', $key, $dropdown, KunenaIcons::flag())->set('modal', 'modal')
+                    $this->getButton('#warn' . (int) $this->message->id, 'warn', 'message', 'moderation', $key, $dropdown, KunenaIcons::flag())->set('modal', 'modal'),
                 );
             }
         }
@@ -659,7 +659,7 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
                 foreach (['ban' => false, 'ban_dropdown' => true] as $key => $dropdown) {
                     $this->messageButtons->set(
                         $key,
-                        $this->getButton('#ban' . (int) $this->message->id, 'ban', 'message', 'moderation', $key, $dropdown, KunenaIcons::shield())->set('modal', 'modal')
+                        $this->getButton('#ban' . (int) $this->message->id, 'ban', 'message', 'moderation', $key, $dropdown, KunenaIcons::shield())->set('modal', 'modal'),
                     );
                 }
             }
@@ -681,8 +681,8 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
                         'moderation',
                         $key,
                         $dropdown,
-                        KunenaIcons::report()
-                    )->set('confirm', Text::_('COM_KUNENA_REPORTSPAM_CONFIRM'))
+                        KunenaIcons::report(),
+                    )->set('confirm', Text::_('COM_KUNENA_REPORTSPAM_CONFIRM')),
                 );
             }
         }
@@ -707,8 +707,8 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
             'onKunenaGetButtons',
             new KunenaGetButtonsEvent(
                 'onKunenaGetButtons',
-                ['context' => 'message.action', 'buttons' => $this->messageButtons, 'object' => $this]
-            )
+                ['context' => 'message.action', 'buttons' => $this->messageButtons, 'object' => $this],
+            ),
         );
 
         return null;
@@ -734,7 +734,7 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
         return KunenaLayout::factory('Widget/Button')
             ->setProperties(
                 ['url'  => $url, 'name' => $name, 'scope' => $scope,
-                 'type' => $type, 'id' => 'btn_' . $id, 'normal' => $normal, 'icon' => $icon, ]
+                 'type' => $type, 'id' => 'btn_' . $id, 'normal' => $normal, 'icon' => $icon, ],
             );
     }
 }

@@ -71,7 +71,7 @@ class HtmlView extends BaseHtmlView
         $toolbar->confirmButton(
             'delete',
             'COM_KUNENA_GEN_DELETE',
-            'attachments.delete'
+            'attachments.delete',
         )
             ->message('JGLOBAL_CONFIRM_DELETE')
             ->listCheck(true);

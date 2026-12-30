@@ -91,7 +91,7 @@ class SettingsInRangeTest extends IntegrationTestCase implements DBTestInterface
         $db = $this->getDBDriver();
         $db->setQuery(
             'REPLACE INTO #__extensions (extension_id, type, element, params) VALUES (10, ' . $db->quote('component') . ', '
-            . $db->quote('com_kunena') . ', ' . $db->quote($params) . ')'
+            . $db->quote('com_kunena') . ', ' . $db->quote($params) . ')',
         )->execute();
 
         $result = kunena_800_2026_11_29_settings_in_range(null);
@@ -105,7 +105,7 @@ class SettingsInRangeTest extends IntegrationTestCase implements DBTestInterface
         // The grace time has 0 to 86400, the messages per page 1 to 999 (config.xml).
         $this->assertSame(
             ['userEditTimeGrace' => '86400', 'messagesPerPage' => '1', 'boardTitle' => 'Forum', 'threadsPerPage' => '20', 'badges' => ['badges0' => ['group' => '2']]],
-            $this->afterStep('{"userEditTimeGrace":"999999","messagesPerPage":"0","thankYouMax":"abc","boardTitle":"Forum","threadsPerPage":"20","badges":{"badges0":{"group":"2"}}}')
+            $this->afterStep('{"userEditTimeGrace":"999999","messagesPerPage":"0","thankYouMax":"abc","boardTitle":"Forum","threadsPerPage":"20","badges":{"badges0":{"group":"2"}}}'),
         );
     }
 

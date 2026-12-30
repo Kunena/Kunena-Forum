@@ -63,7 +63,7 @@ class KunenaCategoryPermissionsTest extends UnitTestCase
         $rank = ['accesstype' => 'kunena.rank'] + $row;
         $this->assertSame(
             ['params.special_ranks' => ['from' => '[]', 'to' => '[11]'], 'params.post_rank' => ['from' => '0', 'to' => '3']],
-            P::differences($rank + ['params' => '{"special_ranks":["11"],"post_rank":"3","access_post":["8"]}'], $rank + ['params' => ''])
+            P::differences($rank + ['params' => '{"special_ranks":["11"],"post_rank":"3","access_post":["8"]}'], $rank + ['params' => '']),
         );
 
         $names = ['groups' => [8 => 'Super Users'], 'ranks' => [3 => 'Expert']];

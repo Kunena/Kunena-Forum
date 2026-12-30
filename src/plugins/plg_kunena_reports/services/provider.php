@@ -43,7 +43,7 @@ return new class () implements ServiceProviderInterface {
                 $plugin->setDatabase($container->get('DatabaseDriver'));
 
                 return $plugin;
-            }
+            },
         );
     }
 };

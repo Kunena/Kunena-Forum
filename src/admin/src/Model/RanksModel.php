@@ -182,8 +182,8 @@ class RanksModel extends ListModel
         $query->select(
             $this->getState(
                 'list.select',
-                'a.rankId, a.rankTitle, a.rankMin, a.rankSpecial, a.rankImage'
-            )
+                'a.rankId, a.rankTitle, a.rankMin, a.rankSpecial, a.rankImage',
+            ),
         );
 
         $query->from($db->quoteName('#__kunena_ranks', 'a'));

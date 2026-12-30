@@ -91,7 +91,7 @@ class CategoryDisplay extends KunenaControllerDisplay
         $document->setMimeEncoding('application/json');
         Factory::getApplication()->setHeader(
             'Content-Disposition',
-            'attachment; filename=categorydisplayraw.json'
+            'attachment; filename=categorydisplayraw.json',
         );
         Factory::getApplication()->sendHeaders();
 

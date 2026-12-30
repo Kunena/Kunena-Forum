@@ -298,7 +298,7 @@ trait MessageNotificationTrait
             $mailsubs,
             $mailmods,
             $mailadmins,
-            self::notificationExcludeList((int) KunenaUserHelper::getMyself()->userid, (int) $this->userid)
+            self::notificationExcludeList((int) KunenaUserHelper::getMyself()->userid, (int) $this->userid),
         );
 
         if ($markCategorySubscribers && $emailToList) {
@@ -364,7 +364,7 @@ trait MessageNotificationTrait
         if ($emailToList && $this->getCategory()->params->get('ownTopicsOnly')) {
             $emailToList = array_values(array_filter(
                 $emailToList,
-                fn ($emailTo): bool => !empty($emailTo->id) && $this->isAuthorised('read', KunenaUserHelper::get((int) $emailTo->id))
+                fn ($emailTo): bool => !empty($emailTo->id) && $this->isAuthorised('read', KunenaUserHelper::get((int) $emailTo->id)),
             ));
         }
 
@@ -693,7 +693,7 @@ trait MessageNotificationTrait
                 '|[\xC2-\xDF]((?![\x80-\xBF])|[\x80-\xBF]{2,})' .
                 '|[\xE0-\xEF](([\x80-\xBF](?![\x80-\xBF]))|(?![\x80-\xBF]{2})|[\x80-\xBF]{3,})/S',
             '',
-            $title2
+            $title2,
         );
     }
 
@@ -723,7 +723,7 @@ trait MessageNotificationTrait
                 $this->_db->createQuery()
                     ->update($this->_db->quoteName('#__kunena_messages'))
                     ->set($this->_db->quoteName('notified') . ' = 1')
-                    ->where($this->_db->quoteName('id') . ' = ' . (int) $this->id)
+                    ->where($this->_db->quoteName('id') . ' = ' . (int) $this->id),
             )->execute();
 
             $this->notified = 1;
@@ -1185,13 +1185,13 @@ trait MessageNotificationTrait
             KunenaFactory::loadLanguageMail(
                 'com_kunena',
                 'site',
-                $recipientLanguage
+                $recipientLanguage,
             );
 
             KunenaFactory::loadLanguageMail(
                 'com_kunena.libraries',
                 'admin',
-                $recipientLanguage
+                $recipientLanguage,
             );
 
             KunenaCategoryTranslation::show($this->getCategory(), $recipientLanguage ?: $currentLanguage);

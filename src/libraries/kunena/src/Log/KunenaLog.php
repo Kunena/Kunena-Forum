@@ -483,7 +483,7 @@ class KunenaLog
         $data,
         ?KunenaCategory $category = null,
         ?KunenaTopic $topic = null,
-        ?KunenaUser $user = null
+        ?KunenaUser $user = null,
     ): void {
         static::$entries[] = new KunenaEntry($type, $operation, $data, $category, $topic, $user);
         static::registerFlush();

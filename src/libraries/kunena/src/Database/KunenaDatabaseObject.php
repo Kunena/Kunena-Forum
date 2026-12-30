@@ -132,7 +132,7 @@ abstract class KunenaDatabaseObject
         $src = array_filter(
             $src,
             fn ($key): bool => \is_string($key) && $key !== '' && $key[0] !== '_' && property_exists($this, $key),
-            ARRAY_FILTER_USE_KEY
+            ARRAY_FILTER_USE_KEY,
         );
 
         $this->setProperties($src);

@@ -118,7 +118,7 @@ class RouterTest extends UnitTestCase
     {
         $this->assertStringContainsString(
             "public static array \$sefviews = ['' => 1, 'home' => 1, 'category' => 1, 'topic' => 1];",
-            Files::read('src/libraries/kunena/src/Route/KunenaRoute.php')
+            Files::read('src/libraries/kunena/src/Route/KunenaRoute.php'),
         );
     }
 
@@ -143,7 +143,7 @@ class RouterTest extends UnitTestCase
     {
         $this->assertSame(
             ['catid' => 3, 'view' => 'topic', 'id' => 123, 'layout' => 'reply', 'mesid' => 124],
-            $this->parse(['main-forum', 'subcategory2', '123-topicname', 'reply', '124'])
+            $this->parse(['main-forum', 'subcategory2', '123-topicname', 'reply', '124']),
         );
         $this->assertSame(['catid' => 3, 'view' => 'category', 'layout' => 'create'], $this->parse(['main-forum', 'subcategory2', 'create']));
     }
@@ -170,7 +170,7 @@ class RouterTest extends UnitTestCase
     {
         $this->assertSame(
             ['catid' => 1, 'view' => 'topic', 'id' => 123, 'welcome' => 'mat'],
-            $this->parse(['main-forum', '123-topicname', 'welcome-mat'])
+            $this->parse(['main-forum', '123-topicname', 'welcome-mat']),
         );
         $this->assertSame(2, $this->router->lookups);
     }
@@ -216,7 +216,7 @@ class RouterTest extends UnitTestCase
     {
         $this->assertEquals(
             ['catid' => 3, 'view' => 'category', 'layout' => 'manage'],
-            $this->parse(['subcategory2'], ['view' => 'category', 'layout' => 'manage'])
+            $this->parse(['subcategory2'], ['view' => 'category', 'layout' => 'manage']),
         );
     }
 

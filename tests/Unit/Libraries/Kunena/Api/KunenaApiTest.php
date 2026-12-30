@@ -27,7 +27,7 @@ class KunenaApiTest extends UnitTestCase
     {
         $text = KunenaApi::safeMessage(
             'Visible [confidential]secret[/confidential] and [private]for a user[/private] and [hide]for members[/hide] end',
-            false
+            false,
         );
 
         $this->assertStringNotContainsString('secret', $text);
@@ -75,7 +75,7 @@ class KunenaApiTest extends UnitTestCase
         // The one route which writes: a reply, never public (only with the API token of a user).
         $this->assertStringContainsString(
             "new Route(['POST'], 'v1/kunena/posts', 'posts.add', [], ['component' => 'com_kunena', 'public' => false]);",
-            $source
+            $source,
         );
         $this->assertStringNotContainsString("'PATCH'", $source);
         $this->assertStringNotContainsString("'DELETE'", $source);
@@ -153,13 +153,13 @@ class KunenaApiTest extends UnitTestCase
         // Without the access control of the plugin Kunena - Joomla, nobody may read anything (the lists of the API are empty).
         $this->assertStringContainsString(
             "if (\$app->isClient('cli') || \$app->isClient('api')) {",
-            Files::read('src/plugins/plg_kunena_joomla/src/Extension/Joomla.php')
+            Files::read('src/plugins/plg_kunena_joomla/src/Extension/Joomla.php'),
         );
 
         // The application of the API is an application of Kunena too.
         $this->assertStringContainsString(
             'public static function getApplication(string $client = \'\'): SiteApplication|AdministratorApplication|ApiApplication',
-            Files::read('src/libraries/kunena/src/Factory/KunenaFactory.php')
+            Files::read('src/libraries/kunena/src/Factory/KunenaFactory.php'),
         );
     }
 

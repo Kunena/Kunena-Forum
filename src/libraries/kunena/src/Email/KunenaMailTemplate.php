@@ -145,7 +145,7 @@ abstract class KunenaMailTemplate
                 static function (array $match) use ($names, &$next): string {
                     return $names[isset($match[1]) ? (int) $match[1] - 1 : $next++] ?? '';
                 },
-                $text
+                $text,
             );
         }
 
@@ -325,7 +325,7 @@ abstract class KunenaMailTemplate
                 $language,
                 $mail,
                 Factory::getContainer()->get(LanguageFactoryInterface::class),
-                Factory::getContainer()->get(DatabaseInterface::class)
+                Factory::getContainer()->get(DatabaseInterface::class),
             );
             $template->addTemplateData($html);
             $template->addTemplateData($plain, true);
@@ -340,7 +340,7 @@ abstract class KunenaMailTemplate
         KunenaLog::log(
             KunenaLog::TYPE_ACTION,
             $success ? KunenaLog::LOG_EMAIL_NOTIFICATION_SENT : KunenaLog::LOG_EMAIL_NOTIFICATION_NOTSENT,
-            $success ? ['mail_subject' => $mail->Subject, 'emailsent' => 1] : ['mail_subject' => $mail->Subject, 'totalEmailsAttempted' => 1]
+            $success ? ['mail_subject' => $mail->Subject, 'emailsent' => 1] : ['mail_subject' => $mail->Subject, 'totalEmailsAttempted' => 1],
         );
 
         return $success;

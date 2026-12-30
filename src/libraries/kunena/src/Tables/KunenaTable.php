@@ -231,7 +231,7 @@ abstract class KunenaTable extends Table
                 'subject' => $this,
                 'keys'    => $keys,
                 'reset'   => $reset,
-            ]
+            ],
         );
         $this->getDispatcher()->dispatch('onTableBeforeLoad', $event);
 
@@ -303,7 +303,7 @@ abstract class KunenaTable extends Table
                 'subject' => $this,
                 'result'  => &$result,
                 'row'     => $row,
-            ]
+            ],
         );
         $this->getDispatcher()->dispatch('onTableAfterLoad', $event);
 

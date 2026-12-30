@@ -46,7 +46,7 @@ class KunenaTokenRestoreTest extends UnitTestCase
     {
         $this->assertSame(
             " * @copyright Copyright (C) 2008 - @currentyear@ Kunena Team. All rights reserved.\n (C) 2023 - @currentyear@ Kunena Team",
-            R::restore(" * @copyright Copyright (C) 2008 - 2026 Kunena Team. All rights reserved.\n (C) 2023 - 2026 Kunena Team", 'php')
+            R::restore(" * @copyright Copyright (C) 2008 - 2026 Kunena Team. All rights reserved.\n (C) 2023 - 2026 Kunena Team", 'php'),
         );
     }
 
@@ -60,7 +60,7 @@ class KunenaTokenRestoreTest extends UnitTestCase
             "<version>@kunenaversion@</version>\n<creationDate>@kunenaversiondate@</creationDate>\n<build>@kunenaversionbuild@</build>\n"
             . "<changelogurl>@kunenachangelog@</changelogurl>\n<versionname>@kunenaversionname@</versionname>\n"
             . "<copyright>(C) 2008 - @currentyear@ Kunena Team. All rights reserved.</copyright>\n<file id=\"kunena\">lib_kunena_v@kunenaversion@.zip</file>",
-            R::restore($built, 'xml')
+            R::restore($built, 'xml'),
         );
     }
 
@@ -86,8 +86,8 @@ class KunenaTokenRestoreTest extends UnitTestCase
             R::restore(
                 "self::\$version_name = ('INTERNAL' == '@' . 'kunenaversionname' . '@') ? 'Git Repository' : 'INTERNAL';\n"
                 . "if (\$data->version == '8.0.0-ALPHA1-DEV') {\nif (\$data->creationdate == '2026-11-25') {",
-                'php'
-            )
+                'php',
+            ),
         );
     }
 

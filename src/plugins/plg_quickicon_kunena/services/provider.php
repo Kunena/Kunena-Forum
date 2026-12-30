@@ -36,13 +36,13 @@ return new class () implements ServiceProviderInterface {
             PluginInterface::class,
             function (Container $container): Kunena {
                 $plugin     = new Kunena(
-                    (array) PluginHelper::getPlugin('quickicon', 'kunena')
+                    (array) PluginHelper::getPlugin('quickicon', 'kunena'),
                 );
                 $plugin->setApplication(Factory::getApplication());
                 $plugin->setDatabase($container->get('DatabaseDriver'));
 
                 return $plugin;
-            }
+            },
         );
     }
 };

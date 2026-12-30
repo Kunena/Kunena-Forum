@@ -26,7 +26,7 @@ class TopicPostSubscribeRightTest extends UnitTestCase
     {
         $this->assertStringContainsString(
             "if (\$fields['subscribe'] && !\$usertopic->subscribed && \$topic->isAuthorised('subscribe')) {",
-            Files::read('src/site/src/Controllers/TopicController.php')
+            Files::read('src/site/src/Controllers/TopicController.php'),
         );
     }
 }

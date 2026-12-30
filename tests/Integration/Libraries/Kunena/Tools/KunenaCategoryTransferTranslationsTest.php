@@ -41,7 +41,7 @@ class KunenaCategoryTransferTranslationsTest extends ControllerTestCase
 
         $this->assertSame(
             [['language' => 'nl-NL', 'name' => 'Nieuws', 'description' => 'Tekst']],
-            $this->fetchAll('SELECT language, name, description FROM #__kunena_categories_translations WHERE category_id <> ' . self::CATEGORY)
+            $this->fetchAll('SELECT language, name, description FROM #__kunena_categories_translations WHERE category_id <> ' . self::CATEGORY),
         );
     }
 }

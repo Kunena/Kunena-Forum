@@ -82,7 +82,7 @@ class CategoryListFieldTest extends ControllerTestCase
             (new ReflectionProperty($field, 'value'))->setValue($field, ['2', '3', '99999999', '0']);
             $options = array_merge(
                 (new ReflectionMethod($field, 'getOptions'))->invoke($field),
-                method_exists($field, 'getHiddenChoices') ? (new ReflectionMethod($field, 'getHiddenChoices'))->invoke($field) : []
+                method_exists($field, 'getHiddenChoices') ? (new ReflectionMethod($field, 'getHiddenChoices'))->invoke($field) : [],
             );
         } finally {
             HTMLHelper::unregister('kunenaforum.categorylist');

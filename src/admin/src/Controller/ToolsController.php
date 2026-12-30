@@ -156,7 +156,7 @@ class ToolsController extends FormController
         } else {
             $this->app->enqueueMessage(
                 $result['code'] === null ? Text::_('COM_KUNENA_TOOLS_TASKS_RUN_NOT_FOUND') : Text::sprintf('COM_KUNENA_TOOLS_TASKS_RUN_FAILED', $result['code']),
-                'error'
+                'error',
             );
         }
     }

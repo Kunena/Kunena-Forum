@@ -130,7 +130,7 @@ class RefusedFormKeepsValuesTest extends ControllerTestCase
         $category = $form->getAdminCategory();
         $this->assertSame(
             [$id, $name, $alias, 'A long text', '1', 'Getypt'],
-            [(int) $category->id, $category->name, $category->alias, $category->description, $category->params->get('teaser'), $form->getAdminTranslations()['nl-NL']->name ?? null]
+            [(int) $category->id, $category->name, $category->alias, $category->description, $category->params->get('teaser'), $form->getAdminTranslations()['nl-NL']->name ?? null],
         );
 
         // Not all the members, as for a category without a choice.

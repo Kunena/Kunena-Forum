@@ -26,13 +26,13 @@ class UpgradePrivateOrphansTest extends UnitTestCase
     {
         $sql = array_values(array_filter(
             array_map(static fn (string $line): string => rtrim(trim($line), ';'), preg_split('/\R/', Files::read('src/admin/sql/updates/mysql/8.0.0-DEV.sql'))),
-            static fn (string $line): bool => str_starts_with($line, 'DELETE a FROM `#__kunena_private')
+            static fn (string $line): bool => str_starts_with($line, 'DELETE a FROM `#__kunena_private'),
         ));
 
         $xml     = simplexml_load_string(Files::read('src/admin/install/kunena.install.upgrade.xml'));
         $upgrade = array_values(array_filter(
             array_map(strval(...), $xml->xpath('//version[@version="8.0.0-DEV"]/query')),
-            static fn (string $query): bool => str_starts_with($query, 'DELETE a FROM `#__kunena_private')
+            static fn (string $query): bool => str_starts_with($query, 'DELETE a FROM `#__kunena_private'),
         ));
 
         $this->assertCount(4, $sql);

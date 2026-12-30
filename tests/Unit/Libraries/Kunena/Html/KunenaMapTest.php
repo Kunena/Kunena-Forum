@@ -125,7 +125,7 @@ class KunenaMapTest extends UnitTestCase
                 $entries[] = $entry->message;
             }],
             Log::ERROR,
-            ['kunena']
+            ['kunena'],
         );
 
         $this->withService($url, function (): void {

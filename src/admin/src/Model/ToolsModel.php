@@ -926,8 +926,8 @@ class ToolsModel extends AdminModel
         return array_values(
             array_filter(
                 array_keys($socialsData),
-                static fn (int|string $socialName): bool => \is_string($socialName) && $socialName !== ''
-            )
+                static fn (int|string $socialName): bool => \is_string($socialName) && $socialName !== '',
+            ),
         );
     }
 }

@@ -143,7 +143,7 @@ class KunenaBBCodeMentionTest extends UnitTestCase
     {
         $this->assertSame(
             '<a href="/u?a=1&amp;b=2" data-bs-toggle="tooltip" title="Tom &amp; Jerry &lt;3">@Tom &amp; Jerry &lt;3</a>',
-            KunenaBBCodeLibrary::renderMention('/u?a=1&amp;b=2', 'Tom &amp; Jerry &lt;3')
+            KunenaBBCodeLibrary::renderMention('/u?a=1&amp;b=2', 'Tom &amp; Jerry &lt;3'),
         );
         $this->assertSame('@Some Member', KunenaBBCodeLibrary::renderMention(false, 'Some <i>Member</i>'));
         $this->assertStringNotContainsString('" onclick="', KunenaBBCodeLibrary::renderMention('/u" onclick="alert(1)', 'x'));

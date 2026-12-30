@@ -128,7 +128,7 @@ class GravatarPrivacyTest extends UnitTestCase
         $this->assertSame([], $found, implode("\n", $found));
         $this->assertStringContainsString(
             'GravatarUrl::build(',
-            Files::read('src/plugins/plg_kunena_gravatar/src/Helper/KunenaAvatarGravatar.php')
+            Files::read('src/plugins/plg_kunena_gravatar/src/Helper/KunenaAvatarGravatar.php'),
         );
     }
 }

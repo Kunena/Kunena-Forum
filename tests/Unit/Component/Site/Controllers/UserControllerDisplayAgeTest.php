@@ -37,7 +37,7 @@ class UserControllerDisplayAgeTest extends UnitTestCase
     {
         $this->assertStringContainsString(
             "\$choice('displayagebirthdate', [0, 1, 2, 3], 1)",
-            Files::read('src/site/src/Controllers/UserController.php')
+            Files::read('src/site/src/Controllers/UserController.php'),
         );
     }
 }

@@ -52,7 +52,7 @@ class KunenaMessageQuotesTest extends UnitTestCase
     {
         $this->assertSame(
             '[quote="Alice post=12 userid=7"]Hello[/quote]',
-            KunenaMessageQuotes::block(12, 7, 'Alice', 'Hello')
+            KunenaMessageQuotes::block(12, 7, 'Alice', 'Hello'),
         );
     }
 

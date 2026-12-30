@@ -47,7 +47,7 @@ final class NoInlineStyleTest extends UnitTestCase
     {
         $found = array_filter(
             $this->filesWithStyle(),
-            static fn (string $file): bool => !array_filter(array_keys(self::ALLOWED), static fn (string $allowed): bool => str_starts_with($file, $allowed))
+            static fn (string $file): bool => !array_filter(array_keys(self::ALLOWED), static fn (string $allowed): bool => str_starts_with($file, $allowed)),
         );
 
         $this->assertSame([], array_values($found));
@@ -60,7 +60,7 @@ final class NoInlineStyleTest extends UnitTestCase
         foreach (self::ALLOWED as $allowed => $reason) {
             $this->assertNotEmpty(
                 array_filter($found, static fn (string $file): bool => str_starts_with($file, $allowed)),
-                "{$allowed} has no style attribute any more: remove it from the list ({$reason})"
+                "{$allowed} has no style attribute any more: remove it from the list ({$reason})",
             );
         }
     }

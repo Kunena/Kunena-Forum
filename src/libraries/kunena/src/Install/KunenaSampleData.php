@@ -158,7 +158,7 @@ class KunenaSampleData
         $query->insert($db->quoteName('#__kunena_categories'))
         ->columns($categoriesColumns)
             ->values(
-                '1, 0, ' . $db->quote($section) . ', ' . $db->quote($section_alias) . ', ' . $db->quote('') . ', 0, 0, ' . $db->quote('joomla.group') . ', 1, 1, 1, 8, 1, 1, 1, ' . $db->quote('THIS') . ', 0, ' . $db->quote('0000-00-00 00:00:00') . ', 0, 0, 0, 0, ' . $db->quote(Text::_('COM_KUNENA_SAMPLEDATA_SECTION_DESC')) . ', ' . $db->quote(Text::_('COM_KUNENA_SAMPLEDATA_SECTION_HEADER')) . ', ' . $db->quote('') . ', ' . $db->quote('') . ', 0, ' . $db->quote('lastpost') . ', ' . $db->quote('default') . ', 0, 0, 0, 0, 0, ' . $db->quote('{"display":{"index":{"parent":"3","children":"3"}}}') . ', 0'
+                '1, 0, ' . $db->quote($section) . ', ' . $db->quote($section_alias) . ', ' . $db->quote('') . ', 0, 0, ' . $db->quote('joomla.group') . ', 1, 1, 1, 8, 1, 1, 1, ' . $db->quote('THIS') . ', 0, ' . $db->quote('0000-00-00 00:00:00') . ', 0, 0, 0, 0, ' . $db->quote(Text::_('COM_KUNENA_SAMPLEDATA_SECTION_DESC')) . ', ' . $db->quote(Text::_('COM_KUNENA_SAMPLEDATA_SECTION_HEADER')) . ', ' . $db->quote('') . ', ' . $db->quote('') . ', 0, ' . $db->quote('lastpost') . ', ' . $db->quote('default') . ', 0, 0, 0, 0, 0, ' . $db->quote('{"display":{"index":{"parent":"3","children":"3"}}}') . ', 0',
             );
 
         $queries[] = ['kunena_categories', $query];
@@ -168,7 +168,7 @@ class KunenaSampleData
         $query->insert($db->quoteName('#__kunena_categories'))
         ->columns($categoriesColumns)
             ->values(
-                '2, 1, ' . $db->quote($cat1) . ', ' . $db->quote($cat1_alias) . ', ' . $db->quote('') . ', 0, 0, ' . $db->quote('joomla.group') . ', 1, 1, 1, 8, 1, 1, 1, ' . $db->quote('THIS') . ', 0, ' . $db->quote('0000-00-00 00:00:00') . ', 0, 0, 0, 0, ' . $db->quote(Text::_('COM_KUNENA_SAMPLEDATA_CATEGORY1_DESC')) . ', ' . $db->quote(Text::_('COM_KUNENA_SAMPLEDATA_CATEGORY1_HEADER')) . ', ' . $db->quote('') . ', ' . $db->quote('') . ', 0, ' . $db->quote('lastpost') . ', ' . $db->quote('default') . ', 1, 1, 1, 1, ' . $posttime->toUnix() . ', ' . $db->quote('{"display":{"index":{"parent":"3","children":"3"}}}') . ', 0'
+                '2, 1, ' . $db->quote($cat1) . ', ' . $db->quote($cat1_alias) . ', ' . $db->quote('') . ', 0, 0, ' . $db->quote('joomla.group') . ', 1, 1, 1, 8, 1, 1, 1, ' . $db->quote('THIS') . ', 0, ' . $db->quote('0000-00-00 00:00:00') . ', 0, 0, 0, 0, ' . $db->quote(Text::_('COM_KUNENA_SAMPLEDATA_CATEGORY1_DESC')) . ', ' . $db->quote(Text::_('COM_KUNENA_SAMPLEDATA_CATEGORY1_HEADER')) . ', ' . $db->quote('') . ', ' . $db->quote('') . ', 0, ' . $db->quote('lastpost') . ', ' . $db->quote('default') . ', 1, 1, 1, 1, ' . $posttime->toUnix() . ', ' . $db->quote('{"display":{"index":{"parent":"3","children":"3"}}}') . ', 0',
             );
 
         $queries[] = ['kunena_categories', $query];
@@ -178,7 +178,7 @@ class KunenaSampleData
         $query->insert($db->quoteName('#__kunena_categories'))
         ->columns($categoriesColumns)
             ->values(
-                '3, 1, ' . $db->quote($cat2) . ', ' . $db->quote($cat2_alias) . ', ' . $db->quote('') . ', 0, 0, ' . $db->quote('joomla.group') . ', 1, 1, 1, 8, 1, 2, 1, ' . $db->quote('THIS') . ', 0, ' . $db->quote('0000-00-00 00:00:00') . ', 0, 0, 0, 0, ' . $db->quote(Text::_('COM_KUNENA_SAMPLEDATA_CATEGORY2_DESC')) . ', ' . $db->quote(Text::_('COM_KUNENA_SAMPLEDATA_CATEGORY2_HEADER')) . ', ' . $db->quote('') . ', ' . $db->quote('') . ', 1, ' . $db->quote('lastpost') . ', ' . $db->quote('default') . ', 0, 0, 0, 0, 0, ' . $db->quote('{"display":{"index":{"parent":"3","children":"3"}}}') . ', 0'
+                '3, 1, ' . $db->quote($cat2) . ', ' . $db->quote($cat2_alias) . ', ' . $db->quote('') . ', 0, 0, ' . $db->quote('joomla.group') . ', 1, 1, 1, 8, 1, 2, 1, ' . $db->quote('THIS') . ', 0, ' . $db->quote('0000-00-00 00:00:00') . ', 0, 0, 0, 0, ' . $db->quote(Text::_('COM_KUNENA_SAMPLEDATA_CATEGORY2_DESC')) . ', ' . $db->quote(Text::_('COM_KUNENA_SAMPLEDATA_CATEGORY2_HEADER')) . ', ' . $db->quote('') . ', ' . $db->quote('') . ', 1, ' . $db->quote('lastpost') . ', ' . $db->quote('default') . ', 0, 0, 0, 0, 0, ' . $db->quote('{"display":{"index":{"parent":"3","children":"3"}}}') . ', 0',
             );
 
         $queries[] = ['kunena_categories', $query];
@@ -197,7 +197,7 @@ class KunenaSampleData
                 $db->quoteName('ip'),
             ])
             ->values(
-                '1, 0, 1, 2, ' . $db->quote($my->id) . ', ' . $db->quote('Kunena') . ', ' . $db->quote(Text::_('COM_KUNENA_SAMPLEDATA_POST_WELCOME_SUBJECT')) . ', ' . $posttime->toUnix() . ', ' . $db->quote('127.0.0.1')
+                '1, 0, 1, 2, ' . $db->quote($my->id) . ', ' . $db->quote('Kunena') . ', ' . $db->quote(Text::_('COM_KUNENA_SAMPLEDATA_POST_WELCOME_SUBJECT')) . ', ' . $posttime->toUnix() . ', ' . $db->quote('127.0.0.1'),
             );
 
         $queries[] = ['kunena_messages', $query];
@@ -230,7 +230,7 @@ class KunenaSampleData
                 $db->quoteName('params'),
             ])
             ->values(
-                '1, 2, ' . $db->quote(Text::_('COM_KUNENA_SAMPLEDATA_POST_WELCOME_SUBJECT')) . ', 1, 1, ' . $posttime->toUnix() . ', ' . $db->quote($my->id) . ', ' . $db->quote(Text::_('COM_KUNENA_SAMPLEDATA_POST_WELCOME_TEXT_CONTENT')) . ', ' . $db->quote('Kunena') . ', 1, ' . $posttime->toUnix() . ', ' . $db->quote($my->id) . ', ' . $db->quote(Text::_('COM_KUNENA_SAMPLEDATA_POST_WELCOME_TEXT_CONTENT')) . ', ' . $db->quote('Kunena') . ', 1, ' . $db->quote('')
+                '1, 2, ' . $db->quote(Text::_('COM_KUNENA_SAMPLEDATA_POST_WELCOME_SUBJECT')) . ', 1, 1, ' . $posttime->toUnix() . ', ' . $db->quote($my->id) . ', ' . $db->quote(Text::_('COM_KUNENA_SAMPLEDATA_POST_WELCOME_TEXT_CONTENT')) . ', ' . $db->quote('Kunena') . ', 1, ' . $posttime->toUnix() . ', ' . $db->quote($my->id) . ', ' . $db->quote(Text::_('COM_KUNENA_SAMPLEDATA_POST_WELCOME_TEXT_CONTENT')) . ', ' . $db->quote('Kunena') . ', 1, ' . $db->quote(''),
             );
 
         $queries[] = ['kunena_topics', $query];

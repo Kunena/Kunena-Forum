@@ -187,8 +187,8 @@ trait BBCodeLinksTrait
                     'onContentPrepare',
                     new ContentPrepareEvent(
                         'onContentPrepare',
-                        ['context' => 'com_kunena.bbcode', 'subject' => &$article, 'params' => &$params, 'page' => 0]
-                    )
+                        ['context' => 'com_kunena.bbcode', 'subject' => &$article, 'params' => &$params, 'page' => 0],
+                    ),
                 );
                 $article->text       = HTMLHelper::_('string.truncate', $article->text, $bbcode->output_limit - $bbcode->text_length);
                 $bbcode->text_length += mb_strlen($article->text, 'UTF-8');
@@ -237,9 +237,9 @@ trait BBCodeLinksTrait
                     static fn (string $text): string => (string) preg_replace_callback(
                         '/<a\b[^>]*>.*?<\/a>(*SKIP)(*F)|<[^>]*>(*SKIP)(*F)|[\w.+-]+@[\w-]+(?:\.[\w-]+)+/us',
                         static fn (array $address): string => HTMLHelper::_('email.cloak', $address[0]),
-                        $text
+                        $text,
                     ),
-                    [$tag, (string) $content]
+                    [$tag, (string) $content],
                 );
             }
 

@@ -62,7 +62,7 @@ class KunenaUserMergeModeratorTest extends LibraryTestCase
         $this->assertEquals([['user_id' => self::INTO, 'role' => 1]], $this->fetchAll('SELECT user_id, role FROM #__kunena_user_categories'));
         $this->assertEquals(
             [['userid' => self::FROM, 'moderator' => 0], ['userid' => self::INTO, 'moderator' => 1]],
-            $this->fetchAll('SELECT userid, moderator FROM #__kunena_users WHERE userid > 100 ORDER BY userid')
+            $this->fetchAll('SELECT userid, moderator FROM #__kunena_users WHERE userid > 100 ORDER BY userid'),
         );
     }
 }

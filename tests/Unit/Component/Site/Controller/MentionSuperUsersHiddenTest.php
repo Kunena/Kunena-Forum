@@ -29,7 +29,7 @@ class MentionSuperUsersHiddenTest extends UnitTestCase
         $this->assertSame(1, preg_match('/\n    protected function searchUsersToMention\(.*?\n    \}\n/s', $source, $m));
         $this->assertStringContainsString(
             "if (\$this->config->superAdminUserlist) {\n            \$query->where(\$db->quoteName('a.id') . ' NOT IN (SELECT '",
-            $m[0]
+            $m[0],
         );
     }
 }

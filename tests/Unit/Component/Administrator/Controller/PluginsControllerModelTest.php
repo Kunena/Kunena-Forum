@@ -48,7 +48,7 @@ class PluginsControllerModelTest extends UnitTestCase
                 $booted[] = $name;
 
                 return $component;
-            }
+            },
         );
 
         $controller = (new ReflectionClass(PluginsController::class))->newInstanceWithoutConstructor();

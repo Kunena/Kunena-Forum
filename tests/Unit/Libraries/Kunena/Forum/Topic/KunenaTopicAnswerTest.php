@@ -278,7 +278,7 @@ class KunenaTopicAnswerTest extends UnitTestCase
     {
         $this->assertMatchesRegularExpression(
             "/CREATE TABLE IF NOT EXISTS `#__kunena_topics`[^;]*`lock_reason`\s+varchar\(255\)\s+NOT NULL default '',\s+`answer_id`\s+int\(11\)\s+NOT NULL default '0'/i",
-            Files::read('src/admin/sql/install/mysql/create_tables.utf8.sql')
+            Files::read('src/admin/sql/install/mysql/create_tables.utf8.sql'),
         );
 
         $xml    = simplexml_load_file(Files::path('src/admin/sql/install/schema/install.xml'));
@@ -306,7 +306,7 @@ class KunenaTopicAnswerTest extends UnitTestCase
         $this->assertContains(
             "ALTER TABLE `#__kunena_topics` ADD `answer_id` int(11) NOT NULL default '0' AFTER `lock_reason`",
             $queries,
-            'The block 8.0.0-DEV does not add the accepted answer.'
+            'The block 8.0.0-DEV does not add the accepted answer.',
         );
     }
 
@@ -314,7 +314,7 @@ class KunenaTopicAnswerTest extends UnitTestCase
     {
         $this->assertStringContainsString(
             "ALTER TABLE `#__kunena_topics` ADD COLUMN `answer_id` int(11) NOT NULL default '0' AFTER `lock_reason`;",
-            Files::read('src/admin/sql/updates/mysql/8.0.0-DEV.sql')
+            Files::read('src/admin/sql/updates/mysql/8.0.0-DEV.sql'),
         );
     }
 
@@ -323,7 +323,7 @@ class KunenaTopicAnswerTest extends UnitTestCase
         $this->assertStringContainsString(
             "'answer_id'             => \$this->answer_id,",
             Files::read('src/libraries/kunena/src/Forum/Topic/KunenaTopic.php'),
-            'The answer is not stored.'
+            'The answer is not stored.',
         );
     }
 

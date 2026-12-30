@@ -294,7 +294,7 @@ class UsersController extends KunenaController
             (bool) $target->authorise('core.admin'),
             KunenaUserHelper::get($targetId)->isAdmin(),
             (bool) $me->authorise('core.admin'),
-            static fn (string $right): bool => (bool) $me->authorise($right, 'com_users')
+            static fn (string $right): bool => (bool) $me->authorise($right, 'com_users'),
         );
 
         if ($reason === null) {

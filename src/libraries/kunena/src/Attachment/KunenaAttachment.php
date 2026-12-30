@@ -313,7 +313,7 @@ class KunenaAttachment extends KunenaDatabaseObject
                 $db->setQuery(
                     $db->createQuery()
                         ->delete($db->quoteName('#__kunena_private_attachment_map'))
-                        ->where($db->quoteName('attachment_id') . ' = ' . $id)
+                        ->where($db->quoteName('attachment_id') . ' = ' . $id),
                 )->execute();
 
                 $count = $db->createQuery()
@@ -324,7 +324,7 @@ class KunenaAttachment extends KunenaDatabaseObject
                     $db->createQuery()
                         ->update($db->quoteName('#__kunena_private'))
                         ->set($db->quoteName('attachments') . ' = (' . $count . ')')
-                        ->whereIn($db->quoteName('id'), $privates)
+                        ->whereIn($db->quoteName('id'), $privates),
                 )->execute();
             }
         }
@@ -1228,7 +1228,7 @@ class KunenaAttachment extends KunenaDatabaseObject
                 $this->folder,
                 $basename,
                 $extension,
-                $this->protected
+                $this->protected,
             );
         }
 

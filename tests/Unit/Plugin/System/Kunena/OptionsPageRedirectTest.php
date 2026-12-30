@@ -98,7 +98,7 @@ class OptionsPageRedirectTest extends UnitTestCase
 
         $user = $this->createStub(User::class);
         $user->method('authorise')->willReturnCallback(
-            static fn ($action, $asset = null): bool => $mayOpenKunena && $action === 'core.manage' && $asset === 'com_kunena'
+            static fn ($action, $asset = null): bool => $mayOpenKunena && $action === 'core.manage' && $asset === 'com_kunena',
         );
 
         $target      = null;

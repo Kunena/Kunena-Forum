@@ -124,7 +124,7 @@ class KunenaSecurityAudit
             // The details: "modified:path" and "missing:path", the page names them.
             $changed = array_merge(
                 array_map(static fn ($p): string => 'modified:' . $p, (array) ($integrity['modified'] ?? [])),
-                array_map(static fn ($p): string => 'missing:' . $p, (array) ($integrity['missing'] ?? []))
+                array_map(static fn ($p): string => 'missing:' . $p, (array) ($integrity['missing'] ?? [])),
             );
             // The value: the number of the files which differ, or the algorithms which were checked ("SHA-256, SHA-512").
             $algorithms = implode(', ', array_map(static fn ($a): string => strtoupper(substr($a, 0, 3)) . '-' . substr($a, 3), (array) ($integrity['algorithms'] ?? ['sha256'])));

@@ -496,7 +496,7 @@ class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
             $body,
             static fn (int $count): string => Text::plural('COM_INSTALLER_MSG_DATABASE_ERRORS', $count),
             Text::_('COM_INSTALLER_MSG_DATABASE_CORE_ERRORS'),
-            Text::_('COM_INSTALLER_MSG_DATABASE_CORE_OK')
+            Text::_('COM_INSTALLER_MSG_DATABASE_CORE_OK'),
         ));
     }
 
@@ -559,7 +559,7 @@ class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
 
                 return $row;
             },
-            $html
+            $html,
         ) ?? $html;
 
         // The message above the page counts the problems of all extensions: when none is left it says so.
@@ -568,7 +568,7 @@ class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
                 $html = str_replace(
                     '{"warning":[' . json_encode($errorsText, $flags) . ']}',
                     '{"info":[' . json_encode($okText, $flags) . ']}',
-                    $html
+                    $html,
                 );
             }
         }

@@ -67,7 +67,7 @@ class AgoraDateFormatNoneTest extends UnitTestCase
                 $this->assertGreaterThan(
                     (int) strrpos($before, 'endif;'),
                     (int) strrpos($before, "postDateFormat != 'none'"),
-                    $date . ' at ' . $position . ' is not inside a check of the date format'
+                    $date . ' at ' . $position . ' is not inside a check of the date format',
                 );
                 $offset = $position + 1;
             }

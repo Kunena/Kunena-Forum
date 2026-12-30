@@ -942,7 +942,7 @@ abstract class KunenaUserHelper
         // left him with all the posts he no longer had.
         $cached = array_filter(
             $userids !== [] ? array_intersect_key(self::$_instances, array_flip($userids)) : self::$_instances,
-            static fn ($user): bool => $user instanceof KunenaUser && (int) $user->userid > 0
+            static fn ($user): bool => $user instanceof KunenaUser && (int) $user->userid > 0,
         );
 
         if ($cached !== []) {
@@ -1198,7 +1198,7 @@ abstract class KunenaUserHelper
                     null,
                     null,
                     // Whom the entry is of: the removal of his data (the privacy tools) deletes it.
-                    empty($data['userid']) ? null : self::get((int) $data['userid'])
+                    empty($data['userid']) ? null : self::get((int) $data['userid']),
                 );
             }
         }

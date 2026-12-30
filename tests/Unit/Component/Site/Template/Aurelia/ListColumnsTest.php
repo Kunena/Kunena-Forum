@@ -66,7 +66,7 @@ class ListColumnsTest extends UnitTestCase
             $this->assertStringContainsString(
                 '<th scope="col"<?php echo empty($this->' . $actions . ') ? \' class="d-none d-md-table-cell"\' : \'\'; ?>><?php echo Text::_(\'COM_KUNENA_GEN_SUBJECT\')',
                 $source,
-                $layout
+                $layout,
             );
         }
     }

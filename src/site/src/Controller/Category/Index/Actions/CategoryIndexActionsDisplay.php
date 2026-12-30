@@ -87,7 +87,7 @@ class CategoryIndexActionsDisplay extends KunenaControllerDisplay
         if ($this->category->isAuthorised('topic.create')) {
             $this->categoryButtons->set(
                 'create',
-                $this->getButton(\sprintf($layout, 'create'), 'create', 'topic', 'communication', true)
+                $this->getButton(\sprintf($layout, 'create'), 'create', 'topic', 'communication', true),
             );
         }
 
@@ -95,7 +95,7 @@ class CategoryIndexActionsDisplay extends KunenaControllerDisplay
         if ($me->exists()) {
             $this->categoryButtons->set(
                 'markread',
-                $this->getButton(\sprintf($task, 'markread'), 'markread', 'category', 'user', true)
+                $this->getButton(\sprintf($task, 'markread'), 'markread', 'category', 'user', true),
             );
         }
 
@@ -106,12 +106,12 @@ class CategoryIndexActionsDisplay extends KunenaControllerDisplay
             if (!$subscribed) {
                 $this->categoryButtons->set(
                     'subscribe',
-                    $this->getButton(\sprintf($task, 'subscribe'), 'subscribe', 'category', 'user', true)
+                    $this->getButton(\sprintf($task, 'subscribe'), 'subscribe', 'category', 'user', true),
                 );
             } else {
                 $this->categoryButtons->set(
                     'unsubscribe',
-                    $this->getButton(\sprintf($task, 'unsubscribe'), 'unsubscribe', 'category', 'user', true)
+                    $this->getButton(\sprintf($task, 'unsubscribe'), 'unsubscribe', 'category', 'user', true),
                 );
             }
         }
@@ -123,8 +123,8 @@ class CategoryIndexActionsDisplay extends KunenaControllerDisplay
             'onKunenaGetButtons',
             new KunenaGetButtonsEvent(
                 'onKunenaGetButtons',
-                ['context' => 'category.action', 'buttons' => $this->categoryButtons, 'object' => $this]
-            )
+                ['context' => 'category.action', 'buttons' => $this->categoryButtons, 'object' => $this],
+            ),
         );
     }
 

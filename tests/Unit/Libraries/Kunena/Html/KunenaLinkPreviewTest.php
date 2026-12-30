@@ -225,11 +225,11 @@ class KunenaLinkPreviewTest extends UnitTestCase
     {
         $this->assertSame(
             ['https://93.184.215.14/a/b?c=1', 'example.com'],
-            $this->call('pinned', parse_url('https://example.com/a/b?c=1#frag'), '93.184.215.14')
+            $this->call('pinned', parse_url('https://example.com/a/b?c=1#frag'), '93.184.215.14'),
         );
         $this->assertSame(
             ['http://[2606:2800:21f:cb07:6820:80da:af6b:8b2c]:8080/', 'example.com:8080'],
-            $this->call('pinned', parse_url('http://user:pass@example.com:8080'), '2606:2800:21f:cb07:6820:80da:af6b:8b2c')
+            $this->call('pinned', parse_url('http://user:pass@example.com:8080'), '2606:2800:21f:cb07:6820:80da:af6b:8b2c'),
         );
     }
 }

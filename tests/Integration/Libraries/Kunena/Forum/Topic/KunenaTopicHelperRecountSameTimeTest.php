@@ -104,7 +104,7 @@ class KunenaTopicHelperRecountSameTimeTest extends IntegrationTestCase implement
 
         $this->assertSame(
             [['hold' => 0, 'posts' => 2, 'first_post_id' => 1, 'last_post_id' => 2]],
-            array_map(static fn ($row): array => array_map(intval(...), $row), $this->fetchAll('SELECT hold, posts, first_post_id, last_post_id FROM #__kunena_topics WHERE id = ' . self::TOPIC))
+            array_map(static fn ($row): array => array_map(intval(...), $row), $this->fetchAll('SELECT hold, posts, first_post_id, last_post_id FROM #__kunena_topics WHERE id = ' . self::TOPIC)),
         );
     }
 }

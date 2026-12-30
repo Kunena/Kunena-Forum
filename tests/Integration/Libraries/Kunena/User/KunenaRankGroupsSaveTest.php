@@ -61,7 +61,7 @@ class KunenaRankGroupsSaveTest extends IntegrationTestCase implements DBTestInte
         $driver->setQuery('DROP TABLE IF EXISTS #__extensions')->execute();
         $driver->setQuery(
             'CREATE TABLE #__extensions (extension_id int NOT NULL AUTO_INCREMENT, element varchar(100) NOT NULL, type varchar(20) NOT NULL,'
-            . ' params text NOT NULL, PRIMARY KEY (extension_id)) DEFAULT CHARSET=utf8mb4'
+            . ' params text NOT NULL, PRIMARY KEY (extension_id)) DEFAULT CHARSET=utf8mb4',
         )->execute();
         $driver->setQuery("INSERT INTO #__extensions (element, type, params) VALUES ('com_kunena', 'component', '{\"boardTitle\":\"Forum\"}')")->execute();
 

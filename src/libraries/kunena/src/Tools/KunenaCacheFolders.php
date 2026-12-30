@@ -183,7 +183,7 @@ class KunenaCacheFolders
     {
         return new RecursiveIteratorIterator(
             new RecursiveDirectoryIterator($dir, FilesystemIterator::SKIP_DOTS | FilesystemIterator::UNIX_PATHS),
-            $mode
+            $mode,
         );
     }
 

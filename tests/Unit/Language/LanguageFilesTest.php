@@ -51,7 +51,7 @@ class LanguageFilesTest extends UnitTestCase
             $this->assertMatchesRegularExpression(
                 '/^[A-Za-z0-9_.]+\s*=\s*".*"$/',
                 $line,
-                $file . ' line ' . ($number + 1) . ' is not a string of a language file.'
+                $file . ' line ' . ($number + 1) . ' is not a string of a language file.',
             );
 
             // A double quote inside the text must be escaped (\").
@@ -149,7 +149,7 @@ class LanguageFilesTest extends UnitTestCase
 
         $shared = array_filter(
             array_keys(array_intersect_key($admin, $site)),
-            static fn (string $key): bool => str_starts_with($key, 'COM_KUNENA_TEMPLATE_')
+            static fn (string $key): bool => str_starts_with($key, 'COM_KUNENA_TEMPLATE_'),
         );
 
         $this->assertSame([], array_values($shared), 'Template settings which are in both com_kunena.views.ini and com_kunena.templates.ini.');
@@ -175,7 +175,7 @@ class LanguageFilesTest extends UnitTestCase
             preg_match_all(
                 '#(?:label|description)="(COM_KUNENA_TEMPLATE_[A-Z0-9_]+)"|<option[^>]*>\s*(COM_KUNENA_TEMPLATE_[A-Z0-9_]+)\s*</option>#',
                 (string) file_get_contents($file),
-                $matches
+                $matches,
             );
 
             foreach (array_filter(array_merge($matches[1], $matches[2])) as $key) {

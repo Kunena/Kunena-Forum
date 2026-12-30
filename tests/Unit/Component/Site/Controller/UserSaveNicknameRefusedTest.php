@@ -28,7 +28,7 @@ class UserSaveNicknameRefusedTest extends UnitTestCase
 
         $this->assertMatchesRegularExpression(
             '/if \(!KunenaUserName::setDisplayName\(\(int\) \$this->user->id, \$nickname\)\) \{\s*(\/\/[^\n]*\s*)*\$errors\+\+;\s*\$this->app->enqueueMessage\(Text::_\(\'COM_KUNENA_PROFILE_NICKNAME_NOT_SAVED\'\), \'error\'\);/',
-            $source
+            $source,
         );
         $this->assertStringContainsString('COM_KUNENA_PROFILE_NICKNAME_NOT_SAVED = ', Files::read('src/site/language/en-GB/com_kunena.ini'));
     }

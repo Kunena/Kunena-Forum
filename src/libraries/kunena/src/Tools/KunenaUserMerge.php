@@ -273,7 +273,7 @@ class KunenaUserMerge
             $db->setQuery(
                 'DELETE ' . $db->quoteName('r') . ' FROM ' . $db->quoteName('#__kunena_reactions', 'r')
                 . ' INNER JOIN ' . $db->quoteName('#__kunena_messages', 'm') . ' ON ' . $db->quoteName('m.id') . ' = ' . $db->quoteName('r.message_id')
-                . ' WHERE ' . $db->quoteName('r.user_id') . ' = ' . (int) $into . ' AND ' . $db->quoteName('m.userid') . ' = ' . (int) $into
+                . ' WHERE ' . $db->quoteName('r.user_id') . ' = ' . (int) $into . ' AND ' . $db->quoteName('m.userid') . ' = ' . (int) $into,
             )->execute();
 
             // The name of the author kept on his messages, cut to the size of the column as the save of a post does (a longer one undid the merge).

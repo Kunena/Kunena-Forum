@@ -244,7 +244,7 @@ final class KunenaMarkup
             '~\[(url|img|video|file|attachment|email|map|ebay|mention)\b~i',
             ']',
             '[/%s]',
-            fn (string $block): string => $this->stash($block)
+            fn (string $block): string => $this->stash($block),
         );
 
         // The name in a quote and the title of a box are no Markdown: a quote of the user "_john_" had a tag in its name. A link with
@@ -260,7 +260,7 @@ final class KunenaMarkup
 
                 return $this->stash(substr($m[0], 0, \strlen($m[0]) - \strlen($marks))) . $marks;
             },
-            $text
+            $text,
         );
 
         if ($markdown) {
@@ -271,7 +271,7 @@ final class KunenaMarkup
                 ']',
                 '[/%s]',
                 fn (string $block, string $tag, string $inner, int $begin): string
-                    => $this->stash($tag . $this->hiddenText($inner, self::quoteLevels($text, $begin)) . '[/' . strtolower(preg_replace('/\W.*/s', '', substr($tag, 1))) . ']')
+                    => $this->stash($tag . $this->hiddenText($inner, self::quoteLevels($text, $begin)) . '[/' . strtolower(preg_replace('/\W.*/s', '', substr($tag, 1))) . ']'),
             );
             $text = $this->markdown($text);
         }
@@ -393,7 +393,7 @@ final class KunenaMarkup
                 }
 
                 return $this->codeBlock(htmlspecialchars_decode(strip_tags($code), ENT_QUOTES), $language);
-            }
+            },
         );
 
         // Code in a line.
@@ -402,7 +402,7 @@ final class KunenaMarkup
             '~<(code)\b~i',
             '>',
             '</%s>',
-            fn (string $block, string $tag, string $code): string => $this->codeInLine(htmlspecialchars_decode(strip_tags($code), ENT_QUOTES))
+            fn (string $block, string $tag, string $code): string => $this->codeInLine(htmlspecialchars_decode(strip_tags($code), ENT_QUOTES)),
         );
 
         // An editor can store the characters of a tag as entities: they are the tag again before it is converted.
@@ -419,7 +419,7 @@ final class KunenaMarkup
 
                 return $url === null ? $label : '[url=' . $url . ']' . $label . '[/url]';
             },
-            static fn (string $tag): bool => self::attribute($tag, 'href') !== null
+            static fn (string $tag): bool => self::attribute($tag, 'href') !== null,
         );
         $text = self::blocks(
             $text,
@@ -431,7 +431,7 @@ final class KunenaMarkup
 
                 return $url === null ? '' : '[img]' . $url . '[/img]';
             },
-            static fn (string $tag): bool => self::attribute($tag, 'src') !== null
+            static fn (string $tag): bool => self::attribute($tag, 'src') !== null,
         );
 
         // Headings.
@@ -441,7 +441,7 @@ final class KunenaMarkup
             '~<(h[1-6])\b~i',
             '>',
             '</%s>',
-            static fn (string $block, string $tag, string $title): string => "\n[size=" . $sizes[strtolower(substr($tag, 1, 2))] . '][b]' . $title . "[/b][/size]\n"
+            static fn (string $block, string $tag, string $title): string => "\n[size=" . $sizes[strtolower(substr($tag, 1, 2))] . '][b]' . $title . "[/b][/size]\n",
         );
 
         // Tags with the same meaning in BBCode. The attributes of these tags are dropped.
@@ -498,7 +498,7 @@ final class KunenaMarkup
 
                 return $url === null ? $m[0] : $this->stash('[img]' . $url . '[/img]');
             },
-            $text
+            $text,
         );
         $text = self::replace(
             '/\[([^\]\n]++)(*SKIP)\]\(\s*<?(' . self::ADDRESS . ')>?(?:\s+"[^"\n]*")?\s*\)/',
@@ -507,7 +507,7 @@ final class KunenaMarkup
 
                 return $url === null ? $m[0] : $this->stash('[url=' . $url . ']' . $this->inline($m[1]) . '[/url]');
             },
-            $text
+            $text,
         );
         $text = self::replace(
             '/<((?:https?:\/\/|mailto:)[^\s<>]+)>/i',
@@ -516,7 +516,7 @@ final class KunenaMarkup
 
                 return $url === null ? $m[0] : $this->stash('[url]' . $url . '[/url]');
             },
-            $text
+            $text,
         );
 
         // Bold, italic and strikethrough. An underscore inside a word is not a mark.

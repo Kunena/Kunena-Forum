@@ -42,7 +42,7 @@ class UserSaveDisplayAgeTest extends UnitTestCase
         $this->assertStringContainsString("getInt('displayagebirthdate', -1);", $controller);
         $this->assertStringContainsString(
             'in_array($displayAgeBirthdate, [0, 1, 2, 3], true) ? $displayAgeBirthdate : ($user->displayAgeBirthdate ?? 1);',
-            $controller
+            $controller,
         );
     }
 }

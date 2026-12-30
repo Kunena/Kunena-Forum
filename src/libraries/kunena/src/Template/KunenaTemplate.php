@@ -384,7 +384,7 @@ class KunenaTemplate
 							activeMenuItem.classList.add('active');
 						}
 					});
-				"
+				",
                 );
             } else {
                 $Itemid = KunenaRoute::fixMissingItemID();
@@ -400,7 +400,7 @@ class KunenaTemplate
 								activeMenuItem.classList.add('active');
 							}
 						});
-					"
+					",
                     );
                 }
             }
@@ -1196,7 +1196,7 @@ HTML;
             $xml = preg_replace(
                 ['|<params|', '|</params>|', '|<param\s+|', '|</param>|'],
                 ['<config', '</config>', '<field ', '</field>'],
-                $xml
+                $xml,
             );
         }
 
@@ -1365,7 +1365,7 @@ HTML;
         return self::headingFrom(
             $menuItem ? (string) $menuItem->getParams()->get('page_heading', '') : '',
             $menuItem ? (string) $menuItem->title : '',
-            (string) KunenaFactory::getConfig()->boardTitle
+            (string) KunenaFactory::getConfig()->boardTitle,
         );
     }
 
@@ -2172,7 +2172,7 @@ HTML;
 						parentMenuItem.classList.add("alias-parent-active");
 					}
 				});
-			'
+			',
             );
         }
     }

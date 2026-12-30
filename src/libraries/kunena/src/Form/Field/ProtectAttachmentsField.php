@@ -42,7 +42,7 @@ class ProtectAttachmentsField extends RadioField
         $data                = parent::getLayoutData();
         $data['description'] = \sprintf(
             $data['description'],
-            Uri::root(\false) . 'media/kunena/attachments/image.png'
+            Uri::root(\false) . 'media/kunena/attachments/image.png',
         );
 
         return $data;

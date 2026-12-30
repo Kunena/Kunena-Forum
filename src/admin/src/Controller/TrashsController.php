@@ -244,7 +244,7 @@ class TrashsController extends AdminController
                 $db->createQuery()
                     ->select('DISTINCT ' . $db->quoteName('userid'))
                     ->from($db->quoteName('#__kunena_messages'))
-                    ->whereIn($db->quoteName('thread'), array_values($topicIds))
+                    ->whereIn($db->quoteName('thread'), array_values($topicIds)),
             )->loadColumn());
 
             KunenaUserHelper::recount(array_values(array_unique(array_merge(array_values($userIds), $authors))));

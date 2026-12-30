@@ -129,7 +129,7 @@ class CreditsDisplay extends KunenaControllerDisplay
             'https://www.kunena.org/team#special_thanks',
             'https://crowdin.com/project/kunena-forum',
             'https://www.kunena.org',
-            'https://github.com/Kunena/Kunena-Forum/graphs/contributors'
+            'https://github.com/Kunena/Kunena-Forum/graphs/contributors',
         );
     }
 

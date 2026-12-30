@@ -69,7 +69,7 @@ class ForumJumpListTest extends UnitTestCase
         // The list of .fbs is as wide as its longest option: "Go" moved when the options were loaded. (Agora imports this file.)
         $this->assertMatchesRegularExpression(
             '/#jumpto \.selector > select \{\s*flex: 1 1 auto;\s*min-width: 0;\s*\}/',
-            Files::read('src/site/template/aurelia/assets/scss/general.scss')
+            Files::read('src/site/template/aurelia/assets/scss/general.scss'),
         );
     }
 }

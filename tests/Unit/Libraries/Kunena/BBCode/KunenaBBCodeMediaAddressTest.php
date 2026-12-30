@@ -168,7 +168,7 @@ class KunenaBBCodeMediaAddressTest extends UnitTestCase
 
         $this->assertStringContainsString(
             'www.ebay.com/itm/some-title',
-            (string) $this->parser()->parseUrl(['url' => $url, 'text' => $url, 'host' => 'www.ebay.com', 'path' => '/itm/some-title'])
+            (string) $this->parser()->parseUrl(['url' => $url, 'text' => $url, 'host' => 'www.ebay.com', 'path' => '/itm/some-title']),
         );
     }
 
@@ -240,7 +240,7 @@ class KunenaBBCodeMediaAddressTest extends UnitTestCase
     {
         $this->assertSame(
             '<a href="https://www.instagram.com" rel="nofollow noopener noreferrer" target="_blank">https://www.instagram.com</a>',
-            $this->library()->DoInstagram($this->parser(), BBCode::BBCODE_OUTPUT, 'instagram', '', [], 'https://www.instagram.com')
+            $this->library()->DoInstagram($this->parser(), BBCode::BBCODE_OUTPUT, 'instagram', '', [], 'https://www.instagram.com'),
         );
     }
 

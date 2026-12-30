@@ -115,8 +115,8 @@ class KunenaTopicHelperRecountLongPostTest extends IntegrationTestCase implement
             [['mesid' => 1, 'length' => \strlen($this->first)], ['mesid' => 2, 'length' => \strlen($this->last)]],
             array_map(
                 static fn (array $row): array => ['mesid' => (int) $row['mesid'], 'length' => (int) $row['length']],
-                $this->fetchAll('SELECT mesid, LENGTH(message) AS length FROM #__kunena_messages_text ORDER BY mesid')
-            )
+                $this->fetchAll('SELECT mesid, LENGTH(message) AS length FROM #__kunena_messages_text ORDER BY mesid'),
+            ),
         );
 
         // In the strict mode a value which does not fit fails ("Data too long for column 'first_post_message'") instead of

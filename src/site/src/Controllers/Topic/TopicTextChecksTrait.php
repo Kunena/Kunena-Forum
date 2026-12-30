@@ -299,7 +299,7 @@ trait TopicTextChecksTrait
         $text = (string) preg_replace(
             ['/<div class=\"kunena_ebay_widget\"(.*?)>(.*?)<\/div>/s', '/<div id=\"kunena_x_widget\"(.*?)>(.*?)<\/div>/s', '/<a data-kunena-media [^>]*>[^<]*<\/a>/'],
             '',
-            (string) $text
+            (string) $text,
         );
         $read = preg_last_error() === PREG_NO_ERROR;
 
@@ -314,7 +314,7 @@ trait TopicTextChecksTrait
             $found = preg_match_all(
                 '@\(((?:https?://)?[-\w]++(?:\.++[-\w]++)++(?::\d++)?(?:[/?\#][^\s()]*+(?:\([^\s()]*+\)[^\s()]*+)*+(?:(?=[()])|(?<=\)))|(?=\))))@',
                 $text,
-                $matches
+                $matches,
             );
         }
 

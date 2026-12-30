@@ -193,7 +193,7 @@ abstract class KunenaApi
             'message'       => $text,
             'text'          => $text !== '' ? trim(preg_replace('/\s+/', ' ', (string) KunenaParser::stripBBCode($text, 0, false))) : '',
             'url'           => self::siteUrl(
-                'index.php?option=com_kunena&view=topic&catid=' . (int) $message->catid . '&id=' . (int) $message->thread . '&mesid=' . (int) $message->id
+                'index.php?option=com_kunena&view=topic&catid=' . (int) $message->catid . '&id=' . (int) $message->thread . '&mesid=' . (int) $message->id,
             ),
         ];
     }

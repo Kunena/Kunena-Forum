@@ -38,14 +38,14 @@ class DraftsTextTest extends UnitTestCase
     {
         $this->assertStringContainsString(
             '<?php echo nl2br($this->escape((string) $draft->message), false); ?>',
-            Files::read('src/site/template/aurelia/layouts/topic/drafts/default.php')
+            Files::read('src/site/template/aurelia/layouts/topic/drafts/default.php'),
         );
     }
     public function testTheListShowsThePrivateTextOfADraft(): void
     {
         $this->assertStringContainsString(
             '<?php echo nl2br($this->escape((string) $draft->private), false); ?>',
-            Files::read('src/site/template/aurelia/layouts/topic/drafts/default.php')
+            Files::read('src/site/template/aurelia/layouts/topic/drafts/default.php'),
         );
     }
 }

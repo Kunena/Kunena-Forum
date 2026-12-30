@@ -26,7 +26,7 @@ class KunenaDatabaseTablesTest extends UnitTestCase
 
         $this->assertSame(
             ['jos_kunena_logs'],
-            KunenaDatabaseTables::filterNames(['jos_kunena_logs', 'jos_users', 'jos_kunena_logs`; DROP TABLE x; --', 5, 'jos_kunena_logs'], $known)
+            KunenaDatabaseTables::filterNames(['jos_kunena_logs', 'jos_users', 'jos_kunena_logs`; DROP TABLE x; --', 5, 'jos_kunena_logs'], $known),
         );
     }
 }

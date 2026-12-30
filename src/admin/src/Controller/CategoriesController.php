@@ -114,7 +114,7 @@ class CategoriesController extends KunenaController
             if (!$category->isAuthorised('admin')) {
                 $this->app->enqueueMessage(
                     Text::sprintf('COM_KUNENA_A_CATEGORY_NO_ADMIN', $this->escape($category->name)),
-                    'notice'
+                    'notice',
                 );
             } elseif (!$category->isCheckedOut($this->me->userid)) {
                 $category->{$variable} = $value;
@@ -125,12 +125,12 @@ class CategoriesController extends KunenaController
                     if (!empty($e->getMessage())) {
                         $this->app->enqueueMessage(
                             Text::sprintf('COM_KUNENA_A_CATEGORY_SAVE_FAILED', $category->id, $this->escape($e->getMessage())),
-                            'error'
+                            'error',
                         );
                     } else {
                         $this->app->enqueueMessage(
                             Text::sprintf('COM_KUNENA_A_CATEGORY_SAVE_FAILED_WITH_NO_ERROR_REPORTED', $category->id),
-                            'error'
+                            'error',
                         );
                     }
 
@@ -143,7 +143,7 @@ class CategoriesController extends KunenaController
             } else {
                 $this->app->enqueueMessage(
                     Text::sprintf('COM_KUNENA_A_CATEGORY_X_CHECKED_OUT', $this->escape($category->name)),
-                    'notice'
+                    'notice',
                 );
             }
         }
@@ -510,19 +510,19 @@ class CategoriesController extends KunenaController
                     if (!empty($e->getMessage())) {
                         $this->app->enqueueMessage(
                             Text::sprintf('COM_KUNENA_A_CATEGORY_SAVE_FAILED', $category->id, $this->escape($e->getMessage())),
-                            'error'
+                            'error',
                         );
                     } else {
                         $this->app->enqueueMessage(
                             Text::sprintf('COM_KUNENA_A_CATEGORY_SAVE_FAILED_WITH_NO_ERROR_REPORTED', $category->id),
-                            'error'
+                            'error',
                         );
                     }
                 }
             } else {
                 $this->app->enqueueMessage(
                     Text::sprintf('COM_KUNENA_A_CATEGORY_X_CHECKED_OUT', $this->escape($category->name)),
-                    'notice'
+                    'notice',
                 );
             }
         }
@@ -787,7 +787,7 @@ class CategoriesController extends KunenaController
                 if ($category->isCheckedOut($this->me->userid)) {
                     $this->app->enqueueMessage(
                         Text::sprintf('COM_KUNENA_A_CATEGORY_X_CHECKED_OUT', $this->escape($category->name)),
-                        'notice'
+                        'notice',
                     );
 
                     continue;
@@ -802,12 +802,12 @@ class CategoriesController extends KunenaController
                     if (!empty($e->getMessage())) {
                         $this->app->enqueueMessage(
                             Text::sprintf('COM_KUNENA_A_CATEGORY_SAVE_FAILED', $category->id, $this->escape($e->getMessage())),
-                            'error'
+                            'error',
                         );
                     } else {
                         $this->app->enqueueMessage(
                             Text::sprintf('COM_KUNENA_A_CATEGORY_SAVE_FAILED_WITH_NO_ERROR_REPORTED', $category->id),
-                            'error'
+                            'error',
                         );
                     }
 

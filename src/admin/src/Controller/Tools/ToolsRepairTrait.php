@@ -67,7 +67,7 @@ trait ToolsRepairTrait
                     'message' => 'Please see more details below.',
                     'error'   => Text::_('COM_KUNENA_ERROR_TOKEN'),
                 ],
-                $ajax
+                $ajax,
             );
             $this->setRedirect(KunenaRoute::_($this->baseurl, false));
 
@@ -109,7 +109,7 @@ trait ToolsRepairTrait
                 'message' => $msg,
                 'href'    => $redirect,
             ],
-            $ajax
+            $ajax,
         );
     }
 
@@ -162,7 +162,7 @@ trait ToolsRepairTrait
                     'message' => Text::_('COM_KUNENA_AJAX_DETAILS_BELOW'),
                     'error'   => Text::_('COM_KUNENA_ERROR_TOKEN'),
                 ],
-                $ajax
+                $ajax,
             );
             $this->setRedirect(KunenaRoute::_($this->baseurl, false));
 
@@ -180,7 +180,7 @@ trait ToolsRepairTrait
                     'message' => Text::_('COM_KUNENA_AJAX_DETAILS_BELOW'),
                     'error'   => Text::_('COM_KUNENA_AJAX_ERROR'),
                 ],
-                $ajax
+                $ajax,
             );
             $this->setRedirect(KunenaRoute::_($this->baseurl, false));
 
@@ -206,7 +206,7 @@ trait ToolsRepairTrait
                             $state->start = $end + 1;
                             $msg          = Text::sprintf(
                                 'COM_KUNENA_ADMIN_RECOUNT_TOPICS_X',
-                                round(min(100 * $state->start / ($state->maxId + 1), 100)) . '%'
+                                round(min(100 * $state->start / ($state->maxId + 1), 100)) . '%',
                             );
                         }
                         break;
@@ -217,7 +217,7 @@ trait ToolsRepairTrait
                             $state->start = $end + 1;
                             $msg          = Text::sprintf(
                                 'COM_KUNENA_ADMIN_RECOUNT_USERTOPICS_X',
-                                round(min(100 * $state->start / ($state->maxId + 1), 100)) . '%'
+                                round(min(100 * $state->start / ($state->maxId + 1), 100)) . '%',
                             );
                         }
                         break;
@@ -256,7 +256,7 @@ trait ToolsRepairTrait
                                 'header'  => $header,
                                 'message' => $msg,
                             ],
-                            $ajax
+                            $ajax,
                         );
                         $this->setRedirect(KunenaRoute::_($this->baseurl, false), $header);
 
@@ -290,7 +290,7 @@ trait ToolsRepairTrait
                     'message' => Text::_('COM_KUNENA_AJAX_DETAILS_BELOW'),
                     'error'   => $e->getMessage(),
                 ],
-                true
+                true,
             );
         }
 
@@ -304,7 +304,7 @@ trait ToolsRepairTrait
                 'message' => $msg,
                 'href'    => $redirect,
             ],
-            $ajax
+            $ajax,
         );
     }
 
@@ -708,8 +708,8 @@ trait ToolsRepairTrait
                 'onKunenaBeforeModifySocials',
                 [
                     'socials' => $socials,
-                ]
-            )
+                ],
+            ),
         )->getArgument('result', []);
 
         // The answer of the plugin is its own text (a change, or why it could not make it: a language file which is not
@@ -771,8 +771,8 @@ trait ToolsRepairTrait
                 'onKunenaBeforeDeleteSocials',
                 [
                     'socials' => $socials,
-                ]
-            )
+                ],
+            ),
         )->getArgument('result', []);
 
         // The answer of the plugin is its own text (a change, or why it could not make it: a language file which is not

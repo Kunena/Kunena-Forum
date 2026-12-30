@@ -61,14 +61,14 @@ class KunenaUserMergePollVotesTest extends IntegrationTestCase implements DBTest
             [[4, self::INTO, 12], [4, 103, 11], [5, self::INTO, 21]],
             array_map(
                 static fn ($row): array => array_map(intval(...), array_values($row)),
-                $this->fetchAll('SELECT pollid, userid, lastvote FROM #__kunena_polls_users ORDER BY pollid, userid')
-            )
+                $this->fetchAll('SELECT pollid, userid, lastvote FROM #__kunena_polls_users ORDER BY pollid, userid'),
+            ),
         );
 
         // The options have the votes of the voters who are left: the moved vote is still counted, the dropped one is not.
         $this->assertSame(
             ['11' => 1, '12' => 1, '21' => 1, '22' => 3],
-            array_map(intval(...), array_column($this->fetchAll('SELECT id, votes FROM #__kunena_polls_options ORDER BY id'), 'votes', 'id'))
+            array_map(intval(...), array_column($this->fetchAll('SELECT id, votes FROM #__kunena_polls_options ORDER BY id'), 'votes', 'id')),
         );
     }
 }

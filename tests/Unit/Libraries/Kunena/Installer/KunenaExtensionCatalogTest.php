@@ -210,7 +210,7 @@ class KunenaExtensionCatalogTest extends UnitTestCase
         $entries = KunenaExtensionCatalog::parse(
             json_encode(['releases' => ['x', ['version' => '1.0.0'], self::release(14, 'plugin', 'ok', '1.0.0', '8.0')]]),
             '8.0',
-            self::FEED
+            self::FEED,
         );
 
         $this->assertSame(['ok'], array_column($entries, 'element'));

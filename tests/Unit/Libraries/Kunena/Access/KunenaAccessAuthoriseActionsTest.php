@@ -45,7 +45,7 @@ class KunenaAccessAuthoriseActionsTest extends UnitTestCase
                     return $this->list;
                 }
             },
-            $lists
+            $lists,
         );
 
         $access   = self::bare(KunenaAccess::class, ['accesstypes' => ['all' => [], 'joomla.level' => $plugins]]);

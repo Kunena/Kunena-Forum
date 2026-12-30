@@ -45,7 +45,7 @@ return new class () implements ServiceProviderInterface {
             InstallerScriptInterface::class,
             new class (
                 $container->get(AdministratorApplication::class),
-                $container->get(DatabaseInterface::class)
+                $container->get(DatabaseInterface::class),
             ) implements InstallerScriptInterface {
                 private readonly AdministratorApplication $app;
                 private readonly DatabaseInterface $db;
@@ -423,7 +423,7 @@ return new class () implements ServiceProviderInterface {
                                 $db->quoteName('sampleData'),
                                 $db->quoteName('installdate'),
                                 $db->quoteName('state'),
-                            ]
+                            ],
                         )
                         ->values(implode(', ', $values));
                     $db->setQuery($query);
@@ -541,7 +541,7 @@ return new class () implements ServiceProviderInterface {
                             $db->createQuery()
                                 ->update($db->quoteName('#__extensions'))
                                 ->set($db->quoteName('enabled') . ' = 0')
-                                ->where($db->quoteName('extension_id') . ' = ' . (int) $plugin->extension_id)
+                                ->where($db->quoteName('extension_id') . ' = ' . (int) $plugin->extension_id),
                         )->execute();
 
                         $this->app->getLanguage()->load('plg_kunena_' . $plugin->element . '.sys', JPATH_PLUGINS . '/kunena/' . $plugin->element);
@@ -786,12 +786,12 @@ return new class () implements ServiceProviderInterface {
                     if (version_compare($version, next($this->versions[$name]), '<=')) {
                         $app->enqueueMessage(
                             Text::sprintf('PKG_KUNENA_CHECK_VERSION_RECOMMENDED', $name, $version, $minor, $recommended),
-                            'notice'
+                            'notice',
                         );
                     } else {
                         $app->enqueueMessage(
                             Text::sprintf('PKG_KUNENA_CHECK_VERSION', $name, $version, $minor),
-                            'notice'
+                            'notice',
                         );
                     }
 
@@ -893,7 +893,7 @@ return new class () implements ServiceProviderInterface {
                         $db->createQuery()
                             ->select('version')
                             ->from('#__kunena_version')->order('id DESC')
-                            ->setLimit(1)
+                            ->setLimit(1),
                     )->loadResult();
 
                     if (!$installed) {
@@ -946,7 +946,7 @@ return new class () implements ServiceProviderInterface {
 
                     return false;
                 }
-            }
+            },
         );
     }
 };

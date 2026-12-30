@@ -97,7 +97,7 @@ class BackendFieldNamesTest extends UnitTestCase
         }
 
         // The other settings have the id k + name.
-        preg_match_all("/->name\s+= '(\w+)';.*?'(\w+)'\n\s+\);/s", Files::read('src/admin/src/View/User/HtmlView.php'), $lists, PREG_SET_ORDER);
+        preg_match_all("/->name\s+= '(\w+)';.*?'(\w+)',?\n\s+\);/s", Files::read('src/admin/src/View/User/HtmlView.php'), $lists, PREG_SET_ORDER);
         $this->assertCount(5, $lists);
 
         foreach ($lists as [, $name, $id]) {

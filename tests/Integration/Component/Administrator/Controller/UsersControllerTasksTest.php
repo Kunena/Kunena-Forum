@@ -241,7 +241,7 @@ class UsersControllerTasksTest extends ControllerTestCase
         $this->assertSame([self::SPAMMER], $this->deleted);
         $this->assertEqualsCanonicalizing(
             ['COM_KUNENA_USER_ERROR_CANNOT_DELETE_YOURSELF', 'COM_KUNENA_USER_ERROR_CANNOT_DELETE_ADMINS', 'COM_KUNENA_USER_DELETE_DONE_SUCCESSFULLY'],
-            array_column($this->messages, 0)
+            array_column($this->messages, 0),
         );
     }
 
@@ -439,7 +439,7 @@ class UsersControllerTasksTest extends ControllerTestCase
         $this->assertOnlyMessage('COM_KUNENA_USERS_SET_MODERATORS_DONE', 'success');
         $this->assertSame(
             [self::SPAMMER . ':' . self::CATEGORY => 1, self::SPAMMER . ':' . self::OTHER_CATEGORY => 1, self::MEMBER . ':' . self::CATEGORY => 1],
-            $this->categories('role')
+            $this->categories('role'),
         );
     }
 

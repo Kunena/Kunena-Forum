@@ -162,9 +162,9 @@ class Display extends KunenaControllerDisplay
                 $this->app->enqueueMessage(
                     Text::sprintf(
                         'COM_KUNENA_POST_ERROR_USER_BANNED_NOACCESS_EXPIRY',
-                        KunenaDate::getInstance($banned->expiration)->toKunena('date_today')
+                        KunenaDate::getInstance($banned->expiration)->toKunena('date_today'),
                     ),
-                    'error'
+                    'error',
                 );
             } else {
                 $this->app->enqueueMessage(Text::_('COM_KUNENA_POST_ERROR_USER_BANNED_NOACCESS'), 'error');
@@ -257,7 +257,7 @@ class Display extends KunenaControllerDisplay
                 ->set(
                     'body',
                     '<p>' . Text::_('COM_KUNENA_LOGIN_FORUM') . '</p>'
-                    . KunenaLayout::factory('Widget/Login/Login')->setLayout('login')->set('showHeading', false)->render()
+                    . KunenaLayout::factory('Widget/Login/Login')->setLayout('login')->set('showHeading', false)->render(),
                 );
         } else {
             // Display real content. A guest who may see only this page of a forum for registered users gets no menu of the forum.
@@ -293,8 +293,8 @@ class Display extends KunenaControllerDisplay
                             'body',
                             $bannedtime->isLifetime() ? '' : Text::sprintf(
                                 'COM_KUNENA_POST_ERROR_USER_BANNED_NOACCESS_EXPIRY',
-                                KunenaDate::getInstance($bannedtime->getExpirationDate())->toKunena('date_today')
-                            )
+                                KunenaDate::getInstance($bannedtime->getExpirationDate())->toKunena('date_today'),
+                            ),
                         );
                     $this->document->setMetaData('robots', 'noindex, follow');
                 } elseif (!KunenaUserHelper::get($userid)->exists()) {
@@ -382,7 +382,7 @@ class Display extends KunenaControllerDisplay
             '',
             '',
             '',
-            ['style' => 'display: inline !important; visibility: visible !important; text-decoration: none !important;']
+            ['style' => 'display: inline !important; visibility: visible !important; text-decoration: none !important;'],
         );
         $credits .= ' <a href="https://www.kunena.org"
 			target="_blank" rel="noopener noreferrer" style="display: inline !important; visibility: visible !important; text-decoration: none !important;">'

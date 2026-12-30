@@ -99,7 +99,7 @@ class LanguagePlaceholdersTest extends UnitTestCase
         $this->assertSame([], $this->differences(
             static fn (string $key, string $english, string $text): ?string => $variables($english) === $variables($text)
                 ? null
-                : implode(' ', $variables($text)) . ' instead of ' . implode(' ', $variables($english))
+                : implode(' ', $variables($text)) . ' instead of ' . implode(' ', $variables($english)),
         ));
     }
 

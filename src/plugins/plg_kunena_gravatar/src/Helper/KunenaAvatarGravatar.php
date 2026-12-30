@@ -61,7 +61,7 @@ class KunenaAvatarGravatar extends KunenaAvatar
             GravatarPrivacy::emailForHash($user->email, $user->hideEmail),
             min($sizex, $sizey),
             (string) $this->params->get('default_image', ''),
-            'g'
+            'g',
         );
     }
 }

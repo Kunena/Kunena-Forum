@@ -236,7 +236,7 @@ class ExportDataOfOthersTest extends IntegrationTestCase implements DBTestInterf
 
         $this->assertEquals(
             [['id' => 1, 'edited_by' => self::OTHER], ['id' => 2, 'edited_by' => 0]],
-            $this->fetchAll('SELECT id, edited_by FROM #__kunena_messages_history ORDER BY id')
+            $this->fetchAll('SELECT id, edited_by FROM #__kunena_messages_history ORDER BY id'),
         );
     }
 

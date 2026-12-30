@@ -60,7 +60,7 @@ class LogsTypeOfSettingsTest extends UnitTestCase
     {
         $this->assertMatchesRegularExpression(
             '/\$type = \$this->getState\(\'filter\.type\'\);\s+if \(is_numeric\(\$type\)\) \{\s+\$query->where\(\$db->quoteName\(\'kl\.type\'\) \. \' = \' \. \(int\) \$type\);/',
-            Files::read('src/admin/src/Model/LogsModel.php')
+            Files::read('src/admin/src/Model/LogsModel.php'),
         );
     }
 }

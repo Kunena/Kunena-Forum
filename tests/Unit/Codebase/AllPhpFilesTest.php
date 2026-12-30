@@ -139,7 +139,7 @@ class AllPhpFilesTest extends UnitTestCase
         $this->assertMatchesRegularExpression(
             '/defined\(\s*[\'"](?:_JEXEC|JPATH_BASE)[\'"]\s*\)/',
             Files::read($file),
-            "$file has no guard against direct access (defined('_JEXEC') or die)."
+            "$file has no guard against direct access (defined('_JEXEC') or die).",
         );
     }
 

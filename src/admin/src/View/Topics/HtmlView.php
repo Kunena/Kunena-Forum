@@ -120,7 +120,7 @@ class HtmlView extends BaseHtmlView
             Uri::base() . 'components/com_kunena/media/js/kunena-tools.js',
             ['version' => 'auto'],
             ['defer' => true],
-            ['core']
+            ['core'],
         );
     }
 

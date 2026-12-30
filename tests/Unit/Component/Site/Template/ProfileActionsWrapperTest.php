@@ -46,7 +46,7 @@ class ProfileActionsWrapperTest extends UnitTestCase
     {
         $this->assertMatchesRegularExpression(
             '/\.kunena-profile-actions\s*\{[^}]*font-size:\s*20px;/',
-            Files::read('src/site/template/aurelia/assets/scss/general.scss')
+            Files::read('src/site/template/aurelia/assets/scss/general.scss'),
         );
     }
 
@@ -54,7 +54,7 @@ class ProfileActionsWrapperTest extends UnitTestCase
     {
         $this->assertMatchesRegularExpression(
             '/\.agora-profile-actions\s*\{[^}]*font-weight:\s*650;/',
-            Files::read('src/site/template/agora/assets/scss/profile.scss')
+            Files::read('src/site/template/agora/assets/scss/profile.scss'),
         );
     }
 

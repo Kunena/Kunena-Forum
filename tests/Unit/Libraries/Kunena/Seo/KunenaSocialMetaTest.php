@@ -235,7 +235,7 @@ class KunenaSocialMetaTest extends UnitTestCase
         $this->assertSame('', KunenaSocialMeta::canonicalUrl(null));
         $this->assertSame(
             '/index.php?option=com_kunena&amp;view=topic&amp;catid=3&amp;id=12&amp;Itemid=101',
-            KunenaSocialMeta::canonicalUrl('/index.php?option=com_kunena&amp;view=topic&amp;catid=3&amp;id=12&amp;utm_source=x&amp;Itemid=101')
+            KunenaSocialMeta::canonicalUrl('/index.php?option=com_kunena&amp;view=topic&amp;catid=3&amp;id=12&amp;utm_source=x&amp;Itemid=101'),
         );
     }
 }

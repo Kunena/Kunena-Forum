@@ -28,7 +28,7 @@ class MailQueueMarkFailedTest extends UnitTestCase
 
         $this->assertMatchesRegularExpression(
             '/PLG_TASK_SENDNOTIFICATIONSKUNENA_ERROR_UPDATING[^\n]*\n(\s*\n|\s*\/\/[^\n]*\n)*\s*\$failedIds\s*= array_merge\(\$failedIds, array_map\(intval\(\.\.\.\), \$processedIds\)\);\s*\$processedIds\s*= \[\];/',
-            $source
+            $source,
         );
     }
 }

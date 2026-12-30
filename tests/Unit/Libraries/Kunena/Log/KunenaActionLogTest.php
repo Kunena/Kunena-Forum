@@ -86,7 +86,7 @@ class KunenaActionLogTest extends UnitTestCase
     {
         $result = KunenaActionLog::buildMessage(
             self::data(['category_id' => $categoryId, 'topic_id' => $topicId, 'target_user' => $targetUser]),
-            self::names()
+            self::names(),
         );
 
         $this->assertSame($key, $result['key']);
@@ -113,7 +113,7 @@ class KunenaActionLogTest extends UnitTestCase
                 'category'       => 'A category',
                 'targetusername' => 'member',
             ],
-            $result['message']
+            $result['message'],
         );
     }
 
@@ -121,7 +121,7 @@ class KunenaActionLogTest extends UnitTestCase
     {
         $result = KunenaActionLog::buildMessage(
             self::data(['category_id' => 0, 'topic_id' => 0]),
-            self::names(['topic' => '', 'category' => ''])
+            self::names(['topic' => '', 'category' => '']),
         );
 
         $this->assertSame('0', $result['message']['id']);
@@ -157,7 +157,7 @@ class KunenaActionLogTest extends UnitTestCase
                 'topic'       => '{accountlink}<b>',
                 'category'    => '<script>alert(1)</script>{x}',
                 'target_user' => 'a}b{c',
-            ]
+            ],
         );
 
         $this->assertSame('(targetlink)', $result['message']['username']);

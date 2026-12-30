@@ -149,7 +149,7 @@ class KunenaDigestTest extends UnitTestCase
         $this->assertStringContainsString('KunenaDigest::sendDue(', $source);
         $this->assertStringContainsString(
             'PLG_TASK_KUNENA_SENDDIGESTS_TITLE=',
-            Files::read('src/plugins/plg_task_kunena/language/en-GB/plg_task_kunena.ini')
+            Files::read('src/plugins/plg_task_kunena/language/en-GB/plg_task_kunena.ini'),
         );
     }
 
@@ -157,7 +157,7 @@ class KunenaDigestTest extends UnitTestCase
     {
         $this->assertStringContainsString(
             'KunenaUserHelper::setJoomlaParam((int) $this->user->userid, KunenaDigest::PARAM,',
-            Files::read('src/site/src/Controllers/UserController.php')
+            Files::read('src/site/src/Controllers/UserController.php'),
         );
     }
 
@@ -165,7 +165,7 @@ class KunenaDigestTest extends UnitTestCase
     {
         $this->assertMatchesRegularExpression(
             '/CREATE TABLE IF NOT EXISTS `#__kunena_digest`\s*\(\s*`user_id`\s+int\(11\)\s+NOT NULL,\s*`message_id`\s+int\(11\)\s+NOT NULL,[^;]*PRIMARY KEY \(`user_id`, `message_id`\)/i',
-            Files::read('src/admin/sql/install/mysql/create_tables.utf8.sql')
+            Files::read('src/admin/sql/install/mysql/create_tables.utf8.sql'),
         );
 
         $xml = simplexml_load_file(Files::path('src/admin/sql/install/schema/install.xml'));

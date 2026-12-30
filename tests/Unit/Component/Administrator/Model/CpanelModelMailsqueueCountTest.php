@@ -40,7 +40,7 @@ class CpanelModelMailsqueueCountTest extends UnitTestCase
                 $where[] = implode(' AND ', (array) $condition);
 
                 return $query;
-            }
+            },
         );
 
         $db = $this->createStub(DatabaseDriver::class);

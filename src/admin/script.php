@@ -207,8 +207,8 @@ class Com_KunenaInstallerScript extends InstallerScript
             array_filter(
                 $updates,
                 static fn (array $update): bool => preg_match('/^\d+\.\d+/', (string) $update['from'])
-                    && preg_match('/^\d+\.\d+/', (string) $update['to'])
-            )
+                    && preg_match('/^\d+\.\d+/', (string) $update['to']),
+            ),
         );
     }
 

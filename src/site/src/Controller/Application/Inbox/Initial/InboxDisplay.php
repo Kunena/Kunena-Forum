@@ -92,7 +92,7 @@ class InboxDisplay extends Display
         if (!$me->exists()) {
             $this->app->enqueueMessage(Text::_('JGLOBAL_YOU_MUST_LOGIN_FIRST'), 'notice');
             $this->app->redirect(
-                Route::_('index.php?option=com_users&view=login&return=' . base64_encode(Uri::getInstance()->toString(['path', 'query'])), false)
+                Route::_('index.php?option=com_users&view=login&return=' . base64_encode(Uri::getInstance()->toString(['path', 'query'])), false),
             );
         }
 

@@ -65,7 +65,7 @@ class DeleteButtonsConfirmTest extends UnitTestCase
             $this->assertStringContainsString(
                 "->set('confirm', Text::_('" . $expected[$key] . "'))",
                 $code,
-                'The button ' . $key . ' in ' . $file . ' does not ask to confirm.'
+                'The button ' . $key . ' in ' . $file . ' does not ask to confirm.',
             );
         }
 

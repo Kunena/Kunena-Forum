@@ -253,7 +253,7 @@ class AnnouncementController extends KunenaController
 
         $this->app->enqueueMessage(
             $same ? Text::_('COM_KUNENA_ANN_BANNER_NEWEST') : Text::sprintf('COM_KUNENA_ANN_BANNER_SET', $this->escape($announcement->title)),
-            'success'
+            'success',
         );
         $this->setRedirectBack();
     }
@@ -302,7 +302,7 @@ class AnnouncementController extends KunenaController
                     KunenaLog::log(
                         KunenaLog::TYPE_MODERATION,
                         KunenaLog::LOG_ANNOUNCEMENT_DELETE,
-                        ['id' => $announcement->id]
+                        ['id' => $announcement->id],
                     );
                 }
 
@@ -390,7 +390,7 @@ class AnnouncementController extends KunenaController
                 KunenaLog::TYPE_MODERATION,
                 $id ? KunenaLog::LOG_ANNOUNCEMENT_EDIT :
                     KunenaLog::LOG_ANNOUNCEMENT_CREATE,
-                ['id' => $announcement->id]
+                ['id' => $announcement->id],
             );
         }
 

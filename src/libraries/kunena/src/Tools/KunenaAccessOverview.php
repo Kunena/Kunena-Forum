@@ -136,7 +136,7 @@ class KunenaAccessOverview
                 'readers'   => array_map(
                     static fn ($group, $children): array => ['title' => (string) ($groups[$group]['title'] ?? '#' . $group), 'children' => $children],
                     array_keys($readers),
-                    array_values($readers)
+                    array_values($readers),
                 ),
                 'everybody'  => self::everybody($readers, $tree),
                 'nobody'     => !$readers && \in_array((string) $row['accesstype'], ['joomla.level', 'joomla.group'], true),

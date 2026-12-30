@@ -105,7 +105,7 @@ class KunenaDigestTest extends IntegrationTestCase implements DBTestInterface
 
         $this->assertSame(
             [20 => KunenaDigest::DAILY, 21 => KunenaDigest::WEEKLY, 22 => KunenaDigest::EACH, 23 => KunenaDigest::EACH],
-            KunenaDigest::frequencies([20, 21, 22, 23, 99])
+            KunenaDigest::frequencies([20, 21, 22, 23, 99]),
         );
     }
 

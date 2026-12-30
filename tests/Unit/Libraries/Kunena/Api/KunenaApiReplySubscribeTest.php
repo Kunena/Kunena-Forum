@@ -25,7 +25,7 @@ class KunenaApiReplySubscribeTest extends UnitTestCase
     {
         $this->assertStringContainsString(
             "if (\$fields['subscribe'] && !\$topic->getUserTopic(\$me)->subscribed && \$topic->isAuthorised('subscribe', \$me)) {",
-            Files::read('src/libraries/kunena/src/Api/KunenaApiReply.php')
+            Files::read('src/libraries/kunena/src/Api/KunenaApiReply.php'),
         );
     }
 }

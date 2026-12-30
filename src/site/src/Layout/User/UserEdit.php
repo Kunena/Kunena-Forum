@@ -114,8 +114,8 @@ class UserEdit extends KunenaLayout
             'onKunenaUserTabsEdit',
             new KunenaUserTabsEditEvent(
                 'onKunenaUserTabsEdit',
-                ['tabs' => $tabs]
-            )
+                ['tabs' => $tabs],
+            ),
         );
 
         return $tabs;

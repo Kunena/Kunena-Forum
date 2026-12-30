@@ -88,7 +88,7 @@ class KunenaCategoryTransferTest extends UnitTestCase
     {
         $changes = T::configChanges(
             ['boardTitle' => 'Old', 'email' => 'forum@two.example', 'threadsPerPage' => 20, 'stopForumSpamKey' => 'mine'],
-            ['boardTitle' => 'New', 'email' => 'forum@one.example', 'threadsPerPage' => '20', 'stopForumSpamKey' => 'theirs', 'unknown' => 1, 'boardOffline' => ['x']]
+            ['boardTitle' => 'New', 'email' => 'forum@one.example', 'threadsPerPage' => '20', 'stopForumSpamKey' => 'theirs', 'unknown' => 1, 'boardOffline' => ['x']],
         );
 
         $this->assertSame(['boardTitle' => 'New'], $changes);

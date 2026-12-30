@@ -296,7 +296,7 @@ class ToolsControllerSyncUsersTest extends IntegrationTestCase implements DBTest
 
         $this->assertEquals(
             [50 => 1, 51 => 1, 52 => 1, 53 => 3],
-            array_column($this->fetchAll('SELECT userid, displayAgeBirthdate FROM #__kunena_users'), 'displayAgeBirthdate', 'userid')
+            array_column($this->fetchAll('SELECT userid, displayAgeBirthdate FROM #__kunena_users'), 'displayAgeBirthdate', 'userid'),
         );
         $this->assertSame(1, (int) $this->fetchAll('SELECT showOnline FROM #__kunena_users WHERE userid = 53')[0]['showOnline']);
     }

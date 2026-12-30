@@ -131,7 +131,7 @@ abstract class KunenaMessageQuotes
         $quoted = array_filter(
             $messages,
             static fn ($message): bool => $message instanceof KunenaMessage && $message->exists() && (int) $message->thread === $topicId
-                && $message->isAuthorised('read') && !self::hiddenForGuest($message)
+                && $message->isAuthorised('read') && !self::hiddenForGuest($message),
         );
 
         usort($quoted, static fn (KunenaMessage $a, KunenaMessage $b): int => (int) $a->id <=> (int) $b->id);
@@ -143,9 +143,9 @@ abstract class KunenaMessageQuotes
                 // As text: the quote is BBCode, not HTML (the editor had "Tom &amp; Jerry").
                 $message->getAuthor()->getName('', false),
                 (string) $message->message,
-                $guest
+                $guest,
             ),
-            $quoted
+            $quoted,
         );
 
         return $blocks !== [] ? implode("\n\n", $blocks) . "\n\n" : '';

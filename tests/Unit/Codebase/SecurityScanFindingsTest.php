@@ -265,7 +265,7 @@ class SecurityScanFindingsTest extends UnitTestCase
         foreach ([true, false] as $allowed) {
             $user = $this->createStub(User::class);
             $user->method('authorise')->willReturnCallback(
-                static fn ($action, $asset = null): bool => $action === 'core.manage' && $asset === 'com_plugins' ? $allowed : true
+                static fn ($action, $asset = null): bool => $action === 'core.manage' && $asset === 'com_plugins' ? $allowed : true,
             );
             $this->assertSame($allowed, PluginsController::mayManagePlugins($user));
         }
@@ -273,7 +273,7 @@ class SecurityScanFindingsTest extends UnitTestCase
         $this->assertFalse(PluginsController::mayManagePlugins(null));
         $this->assertStringContainsString(
             'if (!self::mayManagePlugins($this->app->getIdentity())) {',
-            Files::read('src/admin/src/Controller/PluginsController.php')
+            Files::read('src/admin/src/Controller/PluginsController.php'),
         );
     }
 

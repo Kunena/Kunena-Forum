@@ -26,7 +26,7 @@ class KunenaforumCategoryListIndentTest extends UnitTestCase
     {
         $this->assertStringContainsString(
             '$toplevel = -KunenaCategoryHelper::get(\is_array($parent) ? (int) reset($parent) : (int) $parent)->level;',
-            Files::read('src/site/src/Service/Html/Kunenaforum.php')
+            Files::read('src/site/src/Service/Html/Kunenaforum.php'),
         );
     }
 }

@@ -50,7 +50,7 @@ class CategoryControllerTextsTest extends ControllerTestCase
     {
         $this->assertSame(
             ['name' => 'Category', 'description' => $text, 'headerdesc' => $text, 'topictemplate' => $text],
-            $this->save(['description' => $text, 'headerdesc' => $text, 'topictemplate' => $text])
+            $this->save(['description' => $text, 'headerdesc' => $text, 'topictemplate' => $text]),
         );
     }
 

@@ -58,7 +58,7 @@ class KunenaUserSocialsUnlistedTest extends LibraryTestCase
         $record = new ComponentRecord(['option' => 'com_kunena', 'enabled' => 1]);
         $record->setParams(new Registry(['socials' => array_map(
             static fn (string $key): array => ['key' => $key, 'title' => $key, 'url' => '##VALUE##', 'fa' => '', 'nourl' => 1, 'enabled' => 1],
-            $keys
+            $keys,
         )]));
         (new ReflectionProperty(ComponentHelper::class, 'components'))->setValue(null, ['com_kunena' => $record] + (array) $this->components);
         (new ReflectionProperty(KunenaUserSocials::class, 'providers'))->setValue(null, null);

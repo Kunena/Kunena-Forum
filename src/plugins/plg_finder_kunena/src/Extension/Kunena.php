@@ -786,7 +786,7 @@ final class Kunena extends Adapter implements SubscriberInterface
                 (int) $item->access,
                 (array) $this->viewLevels,
                 (array) ($this->userGroups['parents'] ?? []),
-                (int) ComponentHelper::getParams('com_users')->get('guest_usergroup', 1)
+                (int) ComponentHelper::getParams('com_users')->get('guest_usergroup', 1),
             );
         }
 
@@ -997,7 +997,7 @@ final class Kunena extends Adapter implements SubscriberInterface
             ->update($db->quoteName('#__finder_links', 'l'))
             ->innerJoin(
                 $db->quoteName('#__kunena_messages', 'm'),
-                $db->quoteName('l.url') . ' = CONCAT(' . $key . ', ' . $db->quoteName('m.id') . ')'
+                $db->quoteName('l.url') . ' = CONCAT(' . $key . ', ' . $db->quoteName('m.id') . ')',
             )
             ->set($db->quoteName('l.state') . ' = 0')
             ->set($db->quoteName('l.md5sum') . ' = ' . $db->quote(''))
@@ -1077,7 +1077,7 @@ final class Kunena extends Adapter implements SubscriberInterface
                 $level,
                 (array) $this->viewLevels,
                 (array) ($this->userGroups['parents'] ?? []),
-                (int) ComponentHelper::getParams('com_users')->get('guest_usergroup', 1)
+                (int) ComponentHelper::getParams('com_users')->get('guest_usergroup', 1),
             ) : 0;
 
             $levels[(int) $category->id] = $level . '|' . $members;
@@ -1142,7 +1142,7 @@ final class Kunena extends Adapter implements SubscriberInterface
                 // reads it): with its own "child groups" it gave the category to the groups under it.
                 'adminAccess'  => (int) $category->adminAccess === (int) $category->pubAccess ? 0 : (int) $category->adminAccess,
                 'adminRecurse' => (bool) $category->adminRecurse,
-            ]
+            ],
         );
     }
 }

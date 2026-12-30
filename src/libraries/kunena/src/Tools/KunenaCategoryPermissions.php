@@ -191,7 +191,7 @@ class KunenaCategoryPermissions
 
         $ranks = array_map(
             static fn ($title) => Text::_((string) $title),
-            (array) $db->setQuery($db->createQuery()->select($db->quoteName(['rankId', 'rankTitle']))->from($db->quoteName('#__kunena_ranks')))->loadAssocList('rankId', 'rankTitle')
+            (array) $db->setQuery($db->createQuery()->select($db->quoteName(['rankId', 'rankTitle']))->from($db->quoteName('#__kunena_ranks')))->loadAssocList('rankId', 'rankTitle'),
         );
 
         return ['levels' => $levels, 'groups' => $groups, 'users' => $names, 'ranks' => $ranks];

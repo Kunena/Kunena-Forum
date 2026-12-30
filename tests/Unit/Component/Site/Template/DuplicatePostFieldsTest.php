@@ -24,7 +24,7 @@ class DuplicatePostFieldsTest extends UnitTestCase
     {
         $this->assertMatchesRegularExpression(
             '/COM_KUNENA_POST_DUPLICATE_IGNORED[^}]*setUserState\(\'com_kunena\.postfields\', null\);[^}]*\{\$category->id\}/',
-            Files::read('src/site/src/Controllers/TopicController.php')
+            Files::read('src/site/src/Controllers/TopicController.php'),
         );
     }
 }

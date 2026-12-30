@@ -120,7 +120,7 @@ class KunenaConfigTest extends UnitTestCase
                 $entries[$id] = $callback(...$args);
 
                 return $entries[$id];
-            }
+            },
         );
 
         return $cache;

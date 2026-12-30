@@ -269,9 +269,9 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
                             $this->logTask(
                                 Text::sprintf(
                                     'PLG_TASK_KUNENA_REMOVE_EXPIRED_BANS_ERROR',
-                                    Text::_('COM_KUNENA_LIB_USER_BAN_ERROR_UNBLOCK_ACCOUNT') . ' (ID ' . (int) $ban->userid . ')' . $reason
+                                    Text::_('COM_KUNENA_LIB_USER_BAN_ERROR_UNBLOCK_ACCOUNT') . ' (ID ' . (int) $ban->userid . ')' . $reason,
                                 ),
-                                'warning'
+                                'warning',
                             );
                             $refused++;
 
@@ -302,7 +302,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
                         ->where($db->quoteName('id') . ' = :id')
                         ->bind(':handled', $handledAt)
                         ->bind(':comments', $comments)
-                        ->bind(':id', $banId, ParameterType::INTEGER)
+                        ->bind(':id', $banId, ParameterType::INTEGER),
                 )->execute();
             }
 
@@ -496,7 +496,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
                         ->update($db->quoteName('#__kunena_notifications_mailsqueue'))
                         ->set(
                             $db->quoteName('emailListJson') . ' = '
-                            . $db->quote(json_encode(array_values($pendingRecipients)))
+                            . $db->quote(json_encode(array_values($pendingRecipients))),
                         )
                         ->where($db->quoteName('id') . ' = ' . (int) $mail->id);
 
@@ -519,7 +519,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
                         $mail->url,
                         $mail->once,
                         $sentusers,
-                        $persistRecipientSent
+                        $persistRecipientSent,
                     );
                 } catch (Throwable $e) {
                     $sent = false;

@@ -237,7 +237,7 @@ class KunenaAccessAcl extends KunenaAccessAbstract
                     'value',
                     'text',
                     array_map(intval(...), (array) $params->get('special_ranks', [])),
-                    'params-kunena-rank-special'
+                    'params-kunena-rank-special',
                 ),
             ];
         }

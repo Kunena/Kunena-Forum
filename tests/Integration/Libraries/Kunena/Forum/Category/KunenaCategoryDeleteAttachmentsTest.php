@@ -328,7 +328,7 @@ class KunenaCategoryDeleteAttachmentsTest extends IntegrationTestCase implements
 
         $this->assertEquals(
             [self::OTHER_CATEGORY => 0, 8 => self::OTHER_CATEGORY, 9 => 8],
-            array_column($this->fetchAll('SELECT id, parentid FROM #__kunena_categories ORDER BY id'), 'parentid', 'id')
+            array_column($this->fetchAll('SELECT id, parentid FROM #__kunena_categories ORDER BY id'), 'parentid', 'id'),
         );
     }
 
@@ -361,7 +361,7 @@ class KunenaCategoryDeleteAttachmentsTest extends IntegrationTestCase implements
 
         $this->assertEquals(
             [self::OTHER_CATEGORY => 0, 9 => self::OTHER_CATEGORY],
-            array_column($this->fetchAll('SELECT id, parentid FROM #__kunena_categories ORDER BY id'), 'parentid', 'id')
+            array_column($this->fetchAll('SELECT id, parentid FROM #__kunena_categories ORDER BY id'), 'parentid', 'id'),
         );
     }
 

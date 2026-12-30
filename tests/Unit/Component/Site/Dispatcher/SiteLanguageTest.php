@@ -29,7 +29,7 @@ class SiteLanguageTest extends UnitTestCase
 
         $this->assertMatchesRegularExpression(
             "/protected function loadLanguage\\(\\): void\\s*\\{\\s*KunenaFactory::loadLanguage\\('com_kunena', 'site'\\);\\s*\\}/",
-            $source
+            $source,
         );
     }
 }

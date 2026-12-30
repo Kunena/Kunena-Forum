@@ -39,7 +39,7 @@ class ListPageLinksTest extends UnitTestCase
     {
         $this->assertStringContainsString(
             "->setAdditionalUrlParam('fuser', \$this->logFilters['user'])",
-            Files::read('src/site/src/Controller/Topic/Modlog/TopicModlogDisplay.php')
+            Files::read('src/site/src/Controller/Topic/Modlog/TopicModlogDisplay.php'),
         );
     }
 }

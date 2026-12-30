@@ -462,7 +462,7 @@ abstract class KunenaTopicUserHelper
             ->leftJoin(
                 $db->quoteName('#__kunena_messages', 'm') . ' ON ' . $db->quoteName('ut.last_post_id') . ' = ' . $db->quoteName('m.id')
                 . ' AND ' . $db->quoteName('m.hold') . ' = 0 AND ' . $db->quoteName('m.userid') . ' = ' . $db->quoteName('ut.user_id')
-                . ' AND ' . $db->quoteName('m.thread') . ' = ' . $db->quoteName('ut.topic_id')
+                . ' AND ' . $db->quoteName('m.thread') . ' = ' . $db->quoteName('ut.topic_id'),
             )
             ->set($db->quoteName('posts') . ' = 0')
             ->set($db->quoteName('last_post_id') . ' = 0')

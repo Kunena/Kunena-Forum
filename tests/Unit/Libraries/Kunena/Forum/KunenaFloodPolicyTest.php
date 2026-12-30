@@ -75,7 +75,7 @@ class KunenaFloodPolicyTest extends UnitTestCase
         $this->assertSame(1, preg_match('/public function post\(\)\s*\{(.*?)\n    \}\n/s', $source, $m));
         $this->assertStringContainsString(
             'if ($this->config->floodProtection && !$this->me->isModerator($category)) {',
-            $m[1]
+            $m[1],
         );
         $this->assertStringNotContainsString('floodProtection && !$this->me->isModerator($category) && $isNew', $m[1]);
         $this->assertStringContainsString('KunenaFloodPolicy::secondsToWait(', $m[1]);
@@ -87,7 +87,7 @@ class KunenaFloodPolicyTest extends UnitTestCase
     {
         $this->assertStringContainsString(
             'KunenaFloodPolicy::secondsToWait($now, $seconds, [$lastPostTime])',
-            Files::read('src/libraries/kunena/src/Api/KunenaApiReply.php')
+            Files::read('src/libraries/kunena/src/Api/KunenaApiReply.php'),
         );
     }
 }

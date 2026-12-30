@@ -96,7 +96,7 @@ class KunenaOrphanFiles
         }
 
         $files = new RecursiveIteratorIterator(
-            new RecursiveDirectoryIterator($base, FilesystemIterator::SKIP_DOTS | FilesystemIterator::UNIX_PATHS)
+            new RecursiveDirectoryIterator($base, FilesystemIterator::SKIP_DOTS | FilesystemIterator::UNIX_PATHS),
         );
 
         foreach ($files as $file) {

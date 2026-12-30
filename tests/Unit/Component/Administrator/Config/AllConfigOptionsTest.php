@@ -266,7 +266,7 @@ class AllConfigOptionsTest extends UnitTestCase
         $this->assertMatchesRegularExpression(
             '/@property\s+\S+\s+\$' . preg_quote($name, '/') . '\s/',
             Files::read('src/libraries/kunena/src/Config/KunenaConfig.php'),
-            "The option $name has no @property line in KunenaConfig."
+            "The option $name has no @property line in KunenaConfig.",
         );
     }
 
@@ -308,7 +308,7 @@ class AllConfigOptionsTest extends UnitTestCase
         $this->assertSame(
             'The Forum is currently offline for maintenance.' . "
 " . 'Check back soon!',
-            $document->documentElement->textContent
+            $document->documentElement->textContent,
         );
     }
 

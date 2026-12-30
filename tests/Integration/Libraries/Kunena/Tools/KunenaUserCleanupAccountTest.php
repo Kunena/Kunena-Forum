@@ -75,7 +75,7 @@ class KunenaUserCleanupAccountTest extends ControllerTestCase
 
         $this->assertEquals(
             [['blocked' => 1, 'expiration' => '9999-12-31 23:59:59']],
-            $this->fetchAll('SELECT blocked, expiration FROM #__kunena_users_banned WHERE userid = ' . self::MEMBER)
+            $this->fetchAll('SELECT blocked, expiration FROM #__kunena_users_banned WHERE userid = ' . self::MEMBER),
         );
     }
 

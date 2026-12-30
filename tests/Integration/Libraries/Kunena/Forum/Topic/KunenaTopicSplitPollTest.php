@@ -187,7 +187,7 @@ class KunenaTopicSplitPollTest extends IntegrationTestCase implements DBTestInte
         $this->assertSame([['threadid' => (int) $new->id]], array_map(static fn (array $row): array => ['threadid' => (int) $row['threadid']], $this->fetchAll('SELECT threadid FROM #__kunena_polls')));
         $this->assertSame(
             [self::TARGET => 0, (int) $new->id => 4],
-            array_map(intval(...), array_column($this->fetchAll('SELECT id, poll_id FROM #__kunena_topics WHERE id IN (' . self::TARGET . ', ' . (int) $new->id . ')'), 'poll_id', 'id'))
+            array_map(intval(...), array_column($this->fetchAll('SELECT id, poll_id FROM #__kunena_topics WHERE id IN (' . self::TARGET . ', ' . (int) $new->id . ')'), 'poll_id', 'id')),
         );
     }
 
@@ -223,7 +223,7 @@ class KunenaTopicSplitPollTest extends IntegrationTestCase implements DBTestInte
 
         $this->assertSame(
             [self::TARGET => 0, (int) $new->id => 1],
-            array_map(intval(...), array_column($this->fetchAll('SELECT id, ordering FROM #__kunena_topics WHERE id IN (' . self::TARGET . ', ' . (int) $new->id . ')'), 'ordering', 'id'))
+            array_map(intval(...), array_column($this->fetchAll('SELECT id, ordering FROM #__kunena_topics WHERE id IN (' . self::TARGET . ', ' . (int) $new->id . ')'), 'ordering', 'id')),
         );
     }
 
@@ -393,7 +393,7 @@ class KunenaTopicSplitPollTest extends IntegrationTestCase implements DBTestInte
 
         $this->assertSame(
             ['7' => 1, '8' => 1, '9' => 2],
-            array_map(intval(...), array_column($this->fetchAll('SELECT user_id, subscribed FROM #__kunena_user_topics WHERE topic_id = 9 ORDER BY user_id'), 'subscribed', 'user_id'))
+            array_map(intval(...), array_column($this->fetchAll('SELECT user_id, subscribed FROM #__kunena_user_topics WHERE topic_id = 9 ORDER BY user_id'), 'subscribed', 'user_id')),
         );
     }
 
@@ -447,7 +447,7 @@ class KunenaTopicSplitPollTest extends IntegrationTestCase implements DBTestInte
 
         $this->assertEquals(
             [['category_id' => self::OTHER_CATEGORY, 'posts' => 3, 'last_post_id' => 20]],
-            $this->fetchAll('SELECT category_id, posts, last_post_id FROM #__kunena_topics WHERE id = ' . self::TARGET)
+            $this->fetchAll('SELECT category_id, posts, last_post_id FROM #__kunena_topics WHERE id = ' . self::TARGET),
         );
     }
 
@@ -466,7 +466,7 @@ class KunenaTopicSplitPollTest extends IntegrationTestCase implements DBTestInte
 
             $this->assertEquals(
                 [['ordering' => 0, 'answer_id' => $expected[0], 'icon_id' => $expected[1]]],
-                $this->fetchAll('SELECT ordering, answer_id, icon_id FROM #__kunena_topics WHERE id = ' . (int) $new->id)
+                $this->fetchAll('SELECT ordering, answer_id, icon_id FROM #__kunena_topics WHERE id = ' . (int) $new->id),
             );
         }
     }

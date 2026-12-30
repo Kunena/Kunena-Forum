@@ -41,7 +41,7 @@ class KunenaMailPreviewTest extends UnitTestCase
 
         $this->assertSame(
             ['com_kunena.subscription', 'com_kunena.moderator', 'com_kunena.mention', 'com_kunena.reportmessage', 'com_kunena.digest', 'com_kunena.ban', 'com_kunena.unban'],
-            array_keys(P::TEMPLATES)
+            array_keys(P::TEMPLATES),
         );
 
         foreach (array_keys(P::TEMPLATES) as $id) {
@@ -64,7 +64,7 @@ class KunenaMailPreviewTest extends UnitTestCase
 
         $this->assertStringContainsString(
             '<a href="https://example.org/index.php?option=com_kunena&amp;view=topic&amp;layout=unsubscribe&amp;type=topic&amp;id=1&amp;userid=2&amp;hash=abc"',
-            $values['html']['unsubscribe']
+            $values['html']['unsubscribe'],
         );
         $this->assertStringContainsString('>Unsubscribe</a>', $values['html']['unsubscribe']);
         $this->assertSame("Stop the e-mails:\n" . $samples['unsubscribe'], $values['plain']['unsubscribe']);

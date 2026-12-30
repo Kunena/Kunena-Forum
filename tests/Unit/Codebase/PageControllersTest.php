@@ -239,7 +239,7 @@ class PageControllersTest extends UnitTestCase
             // have none: they show the content which they get. The lists of topics are in the folder of the topic.
             $this->assertTrue(
                 \in_array($view, ['inbox', 'misc'], true) || is_dir(Files::path('src/site/src/Controller/' . ($view === 'topics' ? 'Topic' : ucfirst($view)))),
-                "The view $view has no controller."
+                "The view $view has no controller.",
             );
         }
     }

@@ -44,7 +44,7 @@ class KunenaTemplateChecksumsTest extends UnitTestCase
             $root  = \dirname($this->templates);
             $items = new RecursiveIteratorIterator(
                 new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS),
-                RecursiveIteratorIterator::CHILD_FIRST
+                RecursiveIteratorIterator::CHILD_FIRST,
             );
 
             foreach ($items as $item) {
@@ -107,7 +107,7 @@ class KunenaTemplateChecksumsTest extends UnitTestCase
 
         $this->assertSame(
             ['modified' => ['layouts/topic/default.php'], 'missing' => []],
-            KunenaTemplateChecksums::compare($this->templates, 'demo')
+            KunenaTemplateChecksums::compare($this->templates, 'demo'),
         );
     }
 

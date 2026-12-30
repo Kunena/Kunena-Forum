@@ -110,7 +110,7 @@ trait ToolsTransferTrait
             $data,
             $parent,
             (bool) $this->input->post->getInt('unpublished', 0),
-            (bool) $this->input->post->getInt('with_config', 0)
+            (bool) $this->input->post->getInt('with_config', 0),
         );
 
         $this->app->enqueueMessage(Text::plural('COM_KUNENA_TOOLS_TRANSFER_N_IMPORTED', $result['categories']), 'success');

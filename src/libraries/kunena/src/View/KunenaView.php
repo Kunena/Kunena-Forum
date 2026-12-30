@@ -544,7 +544,7 @@ class KunenaView extends HtmlView
             $this->_path['template'] = str_replace(
                 JPATH_THEMES . DIRECTORY_SEPARATOR . $template->template,
                 JPATH_THEMES . DIRECTORY_SEPARATOR . $layoutTemplate,
-                $this->_path['template']
+                $this->_path['template'],
             );
         }
 

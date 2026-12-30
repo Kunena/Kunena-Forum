@@ -299,7 +299,7 @@ trait MessageAttachmentsTrait
                 $denied = $this->getCategory()->tryAuthorise(
                     $attachment->IsImage() ? 'topic.post.attachment.createimage' : 'topic.post.attachment.createfile',
                     null,
-                    false
+                    false,
                 );
 
                 if ($denied) {
@@ -357,7 +357,7 @@ trait MessageAttachmentsTrait
 
                     return $tag;
                 },
-                $this->message
+                $this->message,
             );
         }
 

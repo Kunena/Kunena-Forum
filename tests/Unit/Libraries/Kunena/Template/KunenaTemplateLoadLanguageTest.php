@@ -95,7 +95,7 @@ class KunenaTemplateLoadLanguageTest extends UnitTestCase
                 ['kunena_tmpl_aurelia', KPATH_SITE . '/template/aurelia', false],
                 ['kunena_tmpl_aurelia', JPATH_SITE, true],
             ],
-            $calls
+            $calls,
         );
     }
 }

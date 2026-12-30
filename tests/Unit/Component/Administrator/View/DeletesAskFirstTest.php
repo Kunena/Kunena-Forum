@@ -36,7 +36,7 @@ class DeletesAskFirstTest extends UnitTestCase
     {
         $this->assertMatchesRegularExpression(
             "/confirmButton\\([^;]*'" . preg_quote($task) . "'[^;]*->message\\('\\w+'\\)|deleteList\\('\\w+', '" . preg_quote($task) . "'/",
-            Files::read("src/admin/src/View/$view/HtmlView.php")
+            Files::read("src/admin/src/View/$view/HtmlView.php"),
         );
     }
 }

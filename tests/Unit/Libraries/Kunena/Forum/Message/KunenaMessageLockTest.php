@@ -117,7 +117,7 @@ class KunenaMessageLockTest extends UnitTestCase
     {
         $this->assertStringContainsString(
             '$isNew ? KunenaMessageLock::run($this->_db, (string) $poster, fn () => parent::save()) : parent::save();',
-            Files::read('src/libraries/kunena/src/Forum/Message/KunenaMessage.php')
+            Files::read('src/libraries/kunena/src/Forum/Message/KunenaMessage.php'),
         );
     }
 }

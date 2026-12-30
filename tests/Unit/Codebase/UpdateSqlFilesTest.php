@@ -37,7 +37,7 @@ class UpdateSqlFilesTest extends UnitTestCase
 
         $newest = array_reduce(
             $matches[1],
-            static fn (?string $carry, string $version): string => $carry === null || version_compare(strtolower($version), strtolower($carry), '>') ? $version : $carry
+            static fn (?string $carry, string $version): string => $carry === null || version_compare(strtolower($version), strtolower($carry), '>') ? $version : $carry,
         );
 
         $this->assertFileExists(Files::path(self::UPDATES . $newest . '.sql'), 'The newest version of the upgrade is ' . $newest . ': its update file is missing.');
@@ -167,7 +167,7 @@ class UpdateSqlFilesTest extends UnitTestCase
         $this->assertSame([], $wrong, 'A collation utf8mb4_0900 is used in: ' . implode(', ', $wrong));
         $this->assertStringContainsString(
             'ALTER TABLE `#__kunena_topics` CHANGE `params` `params` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL;',
-            Files::read(self::UPDATES . '6.0.0-BETA1-DEV.sql')
+            Files::read(self::UPDATES . '6.0.0-BETA1-DEV.sql'),
         );
     }
 

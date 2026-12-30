@@ -101,7 +101,7 @@ class KunenaFeedCacheTest extends UnitTestCase
         };
 
         $factory = $this->createStub(CacheControllerFactoryInterface::class);
-        $factory->method('createCacheController')->willReturnCallback(function ($type, $options) use ($cache) {
+        $factory->method('createCacheController')->willReturnCallback(function ($type, $options) use ($cache): object {
             $this->options = $options;
 
             return $cache;

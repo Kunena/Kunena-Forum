@@ -173,6 +173,6 @@ class WriteAccessCategoryTest extends LibraryTestCase
 
         preg_match_all('/<li>(.*?)<\/li>/s', $output, $lines);
 
-        return array_map(static fn ($line): string => trim(preg_replace('/\s+/', ' ', strip_tags($line))), $lines[1]);
+        return array_map(static fn (string $line): string => trim(preg_replace('/\s+/', ' ', strip_tags($line))), $lines[1]);
     }
 }

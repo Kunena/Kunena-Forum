@@ -103,7 +103,7 @@ class KunenaRankLadder
 
         return [
             'ladder'  => $ladder,
-            'same'    => array_filter($byMin, static fn ($ids): bool => \count($ids) > 1),
+            'same'    => array_filter($byMin, static fn (array $ids): bool => \count($ids) > 1),
             'noStart' => $ladder !== [] && (int) $ladder[0]['rankMin'] > 0,
             'unused'  => $unused,
             'images'  => $images,

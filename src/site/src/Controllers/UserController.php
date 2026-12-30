@@ -1833,7 +1833,7 @@ class UserController extends KunenaController
             $upload->addExtensions(explode(',', $this->config->avatarTypes));
 
             // addExtensions() refuses svg: an SVG avatar is allowed only when it is configured, and it is cleaned below.
-            $avatarTypes = array_map(static fn ($type): string => strtolower(ltrim(trim($type), '.')), explode(',', $this->config->avatarTypes));
+            $avatarTypes = array_map(static fn (string $type): string => strtolower(ltrim(trim($type), '.')), explode(',', $this->config->avatarTypes));
 
             if (\in_array('svg', $avatarTypes, true)) {
                 $upload->allowSvgAvatar();

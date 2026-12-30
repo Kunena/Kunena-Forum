@@ -870,7 +870,7 @@ class KunenaMessage extends KunenaDatabaseObject
             return true;
         }
 
-        return \in_array($subject, array_map(static fn ($version): string => (string) $version->subject, KunenaMessageHistory::getVersions((int) $this->id)), true);
+        return \in_array($subject, array_map(static fn (object $version): string => (string) $version->subject, KunenaMessageHistory::getVersions((int) $this->id)), true);
     }
 
     /**

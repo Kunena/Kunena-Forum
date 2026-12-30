@@ -118,7 +118,7 @@ class AllTemplateOptionsTest extends UnitTestCase
             }
         }
 
-        $twice = array_keys(array_filter($names, static fn ($times): bool => $times > 1));
+        $twice = array_keys(array_filter($names, static fn (int $times): bool => $times > 1));
 
         $this->assertSame([], $twice, 'These options are defined twice: ' . implode(', ', $twice));
     }

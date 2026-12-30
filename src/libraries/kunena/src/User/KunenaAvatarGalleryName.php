@@ -131,6 +131,6 @@ abstract class KunenaAvatarGalleryName
 
         sort($files, SORT_STRING);
 
-        return $gallery === '' ? $files : array_map(static fn ($file): string => $gallery . '/' . $file, $files);
+        return $gallery === '' ? $files : array_map(static fn (string|false $file): string => $gallery . '/' . $file, $files);
     }
 }

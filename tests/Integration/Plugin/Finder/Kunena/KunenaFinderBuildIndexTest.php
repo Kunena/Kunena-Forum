@@ -26,6 +26,7 @@ use Joomla\CMS\Session\Session;
 use Joomla\CMS\Table\ViewLevel;
 use Joomla\CMS\Uri\Uri;
 use Joomla\Component\Finder\Administrator\Indexer\Indexer;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Joomla\Event\Dispatcher;
@@ -95,9 +96,9 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
         $driver->setQuery('CREATE TEMPORARY TABLE IF NOT EXISTS #__extensions (type varchar(20), folder varchar(100), element varchar(100), enabled tinyint)')->execute();
         $dispatcher = new Dispatcher();
         $container  = new Container();
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(DatabaseInterface::class, static fn () => $driver);
-        $container->share(DispatcherInterface::class, static fn () => $dispatcher);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
+        $container->share(DispatcherInterface::class, static fn (): Dispatcher => $dispatcher);
         $container->share(CacheControllerFactoryInterface::class, fn (): Stub => $this->createStub(CacheControllerFactoryInterface::class));
 
         $menu = $this->createStub(AbstractMenu::class);

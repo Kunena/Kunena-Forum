@@ -104,7 +104,7 @@ class BBCodeImageTest extends UnitTestCase
         $document = new DOMDocument();
         @$document->loadHTML('<!doctype html><html><body>' . $html . '</body></html>');
 
-        return array_map(static fn (DOMElement $element) => $element->tagName, iterator_to_array($document->getElementsByTagName('body')->item(0)->getElementsByTagName('*')));
+        return array_map(static fn (DOMElement $element): string => $element->tagName, iterator_to_array($document->getElementsByTagName('body')->item(0)->getElementsByTagName('*')));
     }
 
     #[DataProvider('layouts')]

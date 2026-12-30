@@ -47,7 +47,10 @@ return RectorConfig::configure()
         // Code of other projects, kept as they wrote it.
         __DIR__ . '/src/libraries/kunena/External',
         // The closure checks the type of the value itself.
-        AddArrayFunctionClosureParamTypeRector::class => [__DIR__ . '/src/libraries/kunena/src/Forum/Message/KunenaMessageQuotes.php'],
+        AddArrayFunctionClosureParamTypeRector::class => [
+            __DIR__ . '/src/libraries/kunena/src/Forum/Message/KunenaMessageQuotes.php',
+            __DIR__ . '/src/libraries/kunena/src/User/KunenaUserHelper.php',
+        ],
         ArrayToFirstClassCallableRector::class => [
             // Nbbc takes an array as a callback and any other value as a template.
             __DIR__ . '/src/libraries/kunena/src/BBCode/KunenaBBCode.php',

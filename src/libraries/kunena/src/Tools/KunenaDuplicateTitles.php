@@ -82,7 +82,7 @@ class KunenaDuplicateTitles
             }
         }
 
-        $groups = array_values(array_filter($groups, static fn ($group): bool => \count($group) > 1));
+        $groups = array_values(array_filter($groups, static fn (array $group): bool => \count($group) > 1));
 
         foreach ($groups as &$group) {
             usort($group, static fn (array $a, array $b): int => [(int) $a['first_post_time'], (int) $a['id']] <=> [(int) $b['first_post_time'], (int) $b['id']]);

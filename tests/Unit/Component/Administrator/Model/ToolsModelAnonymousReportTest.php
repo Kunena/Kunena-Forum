@@ -49,7 +49,7 @@ class ToolsModelAnonymousReportTest extends UnitTestCase
     {
         $full = Files::read('src/admin/src/Model/ToolsModel.php');
 
-        $this->assertStringContainsString('[b]Base URL:[/b]\' . Uri::root()', $full);
+        $this->assertStringContainsString("[b]Base URL:[/b]' . Uri::root()", $full);
         $this->assertStringContainsString('[b]SMTP User:[/b] \' . $this->jconfigSmtpUser', $full);
     }
 

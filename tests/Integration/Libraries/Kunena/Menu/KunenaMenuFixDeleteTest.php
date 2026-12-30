@@ -38,7 +38,7 @@ class KunenaMenuFixDeleteTest extends LibraryTestCase
         $db = $this->getDBDriver();
         $db->setQuery('DROP TABLE IF EXISTS #__menu')->execute();
         $db->setQuery('CREATE TABLE #__menu (id int unsigned NOT NULL PRIMARY KEY, alias varchar(400) NOT NULL, parent_id int unsigned NOT NULL, level int unsigned NOT NULL,'
-            . ' lft int NOT NULL, rgt int NOT NULL, client_id tinyint NOT NULL DEFAULT 0, language char(7) NOT NULL DEFAULT \'*\', UNIQUE KEY one (client_id, parent_id, alias(100), language))')->execute();
+            . " lft int NOT NULL, rgt int NOT NULL, client_id tinyint NOT NULL DEFAULT 0, language char(7) NOT NULL DEFAULT '*', UNIQUE KEY one (client_id, parent_id, alias(100), language))")->execute();
 
         $items = KunenaMenuFix::$items;
 

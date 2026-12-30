@@ -169,7 +169,7 @@ $wa->useScript('showon');
                                                                  <td class="paramlist_value"><?php echo $field->input; ?></td> <td class="paramlist_key"><?php echo $field->description; ?></td> 
                                                                  </tr> 
                                                              <?php else :
-                                                                    ?> <tr<?php echo $field->showon ? ' data-showon=\'' . htmlspecialchars((string) json_encode(FormHelper::parseShowOnConditions($field->showon, $field->formControl, $field->group)), ENT_QUOTES, 'UTF-8') . '\'' : ''; ?>> <td style="width: 40%" class="paramlist_key"><?php echo $field->label; ?></td>
+                                                                    ?> <tr<?php echo $field->showon ? " data-showon='" . htmlspecialchars((string) json_encode(FormHelper::parseShowOnConditions($field->showon, $field->formControl, $field->group)), ENT_QUOTES, 'UTF-8') . "'" : ''; ?>> <td style="width: 40%" class="paramlist_key"><?php echo $field->label; ?></td>
                                                                  <td class="paramlist_value"><?php echo $field->input; ?></td> <td class="paramlist_key"<?php echo $field->description ? ' id="' . $field->id . '-desc"' : ''; ?>><?php echo Text::_($field->description); ?></td> </tr>
                                                              <?php endif; ?>
                                                         <?php endforeach; ?>

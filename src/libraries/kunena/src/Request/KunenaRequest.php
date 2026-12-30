@@ -80,7 +80,7 @@ class KunenaRequest
             // With the debug mode of Joomla and the one of Kunena on, the developer sees which class is missing. The name has only
             // letters, digits and _ (the request is cleaned above).
             if (JDEBUG && KunenaConfig::getInstance()->debug && KunenaForum::isDebugViewer()) {
-                throw new InvalidArgumentException(\sprintf('In the KunenaRequest class the controller %s doesn\'t exist.', $classnamespaced), 404);
+                throw new InvalidArgumentException(\sprintf("In the KunenaRequest class the controller %s doesn't exist.", $classnamespaced), 404);
             }
 
             // The name of the class is built from the request: it is not said back to the visitor.

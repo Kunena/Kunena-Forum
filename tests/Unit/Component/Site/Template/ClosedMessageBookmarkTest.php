@@ -29,7 +29,7 @@ class ClosedMessageBookmarkTest extends UnitTestCase
 
         foreach ($blocks[1] as $block) {
             foreach (['bookmark', 'thankyou', 'unthankyou', 'answer', 'delete'] as $button) {
-                $this->assertStringContainsString('$this->messageButtons->get(\'' . $button . '\')', $block);
+                $this->assertStringContainsString('$this->messageButtons->get(\'' . $button . "')", $block);
             }
         }
     }

@@ -96,7 +96,7 @@ $requiredFiles = [
                                 ],
                             );
                             if (!empty($item->note)) {
-                                $linkModal .= "<div class=\"small\">" . Text::sprintf('JGLOBAL_LIST_NOTE', $this->escape($item->note)) . "</div>";
+                                $linkModal .= '<div class="small">' . Text::sprintf('JGLOBAL_LIST_NOTE', $this->escape($item->note)) . "</div>";
                             }
                             ?>
                             <tr class="row<?php echo $i % 2; ?>" data-dragable-group="<?php echo $item->folder; ?>">

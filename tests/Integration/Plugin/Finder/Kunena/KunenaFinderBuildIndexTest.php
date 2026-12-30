@@ -403,9 +403,9 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
         $this->insertRow('#__kunena_categories', ['id' => 3, 'parentid' => 1, 'name' => 'Staff', 'alias' => '3-staff', 'published' => 1,
             'accesstype' => 'joomla.level', 'access' => 3]);
         $db->setQuery('CREATE TABLE IF NOT EXISTS #__finder_taxonomy (id int unsigned NOT NULL AUTO_INCREMENT, parent_id int unsigned NOT NULL DEFAULT 0,'
-            . ' lft int NOT NULL DEFAULT 0, rgt int NOT NULL DEFAULT 0, level int unsigned NOT NULL DEFAULT 0, path varchar(400) NOT NULL DEFAULT \'\','
-            . ' title varchar(255) NOT NULL DEFAULT \'\', alias varchar(400) NOT NULL DEFAULT \'\', state tinyint unsigned NOT NULL DEFAULT 1,'
-            . ' access tinyint unsigned NOT NULL DEFAULT 1, language char(7) NOT NULL DEFAULT \'\', PRIMARY KEY (id))')->execute();
+            . " lft int NOT NULL DEFAULT 0, rgt int NOT NULL DEFAULT 0, level int unsigned NOT NULL DEFAULT 0, path varchar(400) NOT NULL DEFAULT '',"
+            . " title varchar(255) NOT NULL DEFAULT '', alias varchar(400) NOT NULL DEFAULT '', state tinyint unsigned NOT NULL DEFAULT 1,"
+            . " access tinyint unsigned NOT NULL DEFAULT 1, language char(7) NOT NULL DEFAULT '', PRIMARY KEY (id))")->execute();
         $db->setQuery('CREATE TABLE IF NOT EXISTS #__finder_taxonomy_map (link_id int unsigned NOT NULL, node_id int unsigned NOT NULL,'
             . ' PRIMARY KEY (link_id, node_id))')->execute();
 
@@ -514,9 +514,9 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
         }
 
         $db->setQuery('CREATE TABLE IF NOT EXISTS #__finder_taxonomy (id int unsigned NOT NULL AUTO_INCREMENT, parent_id int unsigned NOT NULL DEFAULT 0,'
-            . ' lft int NOT NULL DEFAULT 0, rgt int NOT NULL DEFAULT 0, level int unsigned NOT NULL DEFAULT 0, path varchar(400) NOT NULL DEFAULT \'\','
-            . ' title varchar(255) NOT NULL DEFAULT \'\', alias varchar(400) NOT NULL DEFAULT \'\', state tinyint unsigned NOT NULL DEFAULT 1,'
-            . ' access tinyint unsigned NOT NULL DEFAULT 1, language char(7) NOT NULL DEFAULT \'\', PRIMARY KEY (id))')->execute();
+            . " lft int NOT NULL DEFAULT 0, rgt int NOT NULL DEFAULT 0, level int unsigned NOT NULL DEFAULT 0, path varchar(400) NOT NULL DEFAULT '',"
+            . " title varchar(255) NOT NULL DEFAULT '', alias varchar(400) NOT NULL DEFAULT '', state tinyint unsigned NOT NULL DEFAULT 1,"
+            . " access tinyint unsigned NOT NULL DEFAULT 1, language char(7) NOT NULL DEFAULT '', PRIMARY KEY (id))")->execute();
         $db->setQuery('CREATE TABLE IF NOT EXISTS #__finder_taxonomy_map (link_id int unsigned NOT NULL, node_id int unsigned NOT NULL,'
             . ' PRIMARY KEY (link_id, node_id))')->execute();
         $db->setQuery('CREATE TABLE IF NOT EXISTS #__finder_links (link_id int NOT NULL, url varchar(255) NOT NULL, state int NOT NULL DEFAULT 1, md5sum varchar(32))')->execute();
@@ -753,9 +753,9 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
         // Joomla cleans the branches of its index after every item.
         $db = $this->getDBDriver();
         $db->setQuery('CREATE TABLE IF NOT EXISTS #__finder_taxonomy (id int unsigned NOT NULL AUTO_INCREMENT, parent_id int unsigned NOT NULL DEFAULT 0,'
-            . ' lft int NOT NULL DEFAULT 0, rgt int NOT NULL DEFAULT 0, level int unsigned NOT NULL DEFAULT 0, path varchar(400) NOT NULL DEFAULT \'\','
-            . ' title varchar(255) NOT NULL DEFAULT \'\', alias varchar(400) NOT NULL DEFAULT \'\', state tinyint unsigned NOT NULL DEFAULT 1,'
-            . ' access tinyint unsigned NOT NULL DEFAULT 1, language char(7) NOT NULL DEFAULT \'\', PRIMARY KEY (id))')->execute();
+            . " lft int NOT NULL DEFAULT 0, rgt int NOT NULL DEFAULT 0, level int unsigned NOT NULL DEFAULT 0, path varchar(400) NOT NULL DEFAULT '',"
+            . " title varchar(255) NOT NULL DEFAULT '', alias varchar(400) NOT NULL DEFAULT '', state tinyint unsigned NOT NULL DEFAULT 1,"
+            . " access tinyint unsigned NOT NULL DEFAULT 1, language char(7) NOT NULL DEFAULT '', PRIMARY KEY (id))")->execute();
         $db->setQuery('CREATE TABLE IF NOT EXISTS #__finder_taxonomy_map (link_id int unsigned NOT NULL, node_id int unsigned NOT NULL,'
             . ' PRIMARY KEY (link_id, node_id))')->execute();
 

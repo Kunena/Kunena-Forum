@@ -39,7 +39,7 @@ class KunenaModelInstallTest extends UnitTestCase
 
     public function testAFailingQueryIsReported(): void
     {
-        $query  = 'ALTER TABLE `#__kunena_messages` ADD `scheduled_time` int(11) NOT NULL default \'0\'';
+        $query  = "ALTER TABLE `#__kunena_messages` ADD `scheduled_time` int(11) NOT NULL default '0'";
         $result = $this->model()->processUpgradeXMLNode(new SimpleXMLElement('<query>' . $query . '</query>'));
 
         $this->assertIsArray($result);

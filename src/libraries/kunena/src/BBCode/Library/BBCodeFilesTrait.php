@@ -131,7 +131,7 @@ trait BBCodeFilesTrait
                 $hide = $this->config->showFileForGuest == 0 && Factory::getApplication()->getIdentity()->id == 0;
 
                 if (!$hide) {
-                    return "<div class=\"kmsgattach\"><h4>" . Text::_('COM_KUNENA_FILEATTACH') . "</h4>" . Text::_('COM_KUNENA_FILENAME') . " <a href=\"" . $attachment->getUrl() . "\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">" . $attachment->getFilename() . "</a><br />" . Text::_('COM_KUNENA_FILESIZE') . ' ' . number_format(\intval($attachment->size) / 1024, 0, '', ',') . ' KB' . "</div>";
+                    return '<div class="kmsgattach"><h4>' . Text::_('COM_KUNENA_FILEATTACH') . "</h4>" . Text::_('COM_KUNENA_FILENAME') . ' <a href="' . $attachment->getUrl() . '" target="_blank" rel="nofollow noopener noreferrer">' . $attachment->getFilename() . "</a><br />" . Text::_('COM_KUNENA_FILESIZE') . ' ' . number_format(\intval($attachment->size) / 1024, 0, '', ',') . ' KB' . "</div>";
                 }
             }
         }
@@ -294,7 +294,7 @@ trait BBCodeFilesTrait
 
         // Display tag in activity streams etc..
         if (!empty($bbcode->parent->forceMinimal)) {
-            return "<a href=\"" . $bbcode->HTMLEncode($fileurl) . "\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">" . $bbcode->HTMLEncode($filename) . '</a>';
+            return '<a href="' . $bbcode->HTMLEncode($fileurl) . '" rel="nofollow noopener noreferrer" target="_blank">' . $bbcode->HTMLEncode($filename) . '</a>';
         }
 
         // Legacy attachments support (a list only, see DoAttachment()).
@@ -355,7 +355,7 @@ trait BBCodeFilesTrait
                             ->set('ownDomain', !$internal && KunenaBBCode::isOwnDomain($fileurl, (string) $this->config->ownDomains));
                     }
 
-                    return "<a href=\"" . $bbcode->HTMLEncode($fileurl) . "\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">" . $bbcode->HTMLEncode($fileurl) . '</a>';
+                    return '<a href="' . $bbcode->HTMLEncode($fileurl) . '" rel="nofollow noopener noreferrer" target="_blank">' . $bbcode->HTMLEncode($fileurl) . '</a>';
                 }
 
                 return $bbcode->HTMLEncode($fileurl);

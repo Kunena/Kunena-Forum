@@ -29,7 +29,7 @@ class ListColumnsTest extends UnitTestCase
         $heading = Files::read('src/site/template/aurelia/layouts/announcement/listing/default.php');
 
         foreach (['created' => 'COM_KUNENA_ANN_DATE', 'id' => 'COM_KUNENA_ANN_ID'] as $field => $key) {
-            $this->assertMatchesRegularExpression('/<td class="[^"]*d-none d-md-table-cell">\s*<\?php echo \$announcement->displayField\(\'' . $field . '\'/', $row);
+            $this->assertMatchesRegularExpression('/<td class="[^"]*d-none d-md-table-cell">\s*<\?php echo \$announcement->displayField\(\'' . $field . "'/", $row);
             $this->assertMatchesRegularExpression('/<th scope="col" class="[^"]*d-none d-md-table-cell">\s*<\?php echo Text::_\(\'' . $key . '\'\)/', $heading);
         }
     }

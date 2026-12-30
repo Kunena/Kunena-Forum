@@ -26,6 +26,8 @@ $templates = ['*/tmpl/*', '*/layouts/*', '*/site/template/*'];
 
 return ECSConfig::configure()
     ->withPaths([__DIR__ . '/src', __DIR__ . '/tests'])
+    // LF on every computer (.gitattributes): the default is the one of the system, CRLF on Windows.
+    ->withSpacing(lineEnding: "\n")
     ->withPreparedSets(psr12: true, cleanCode: true)
     ->withRules([
         CamelCapsMethodNameSniff::class,
@@ -63,5 +65,6 @@ return ECSConfig::configure()
         CamelCapsMethodNameSniff::class => ['*/src/BBCode/*', '*/KunenaDiagnostics.php', '*/KunenaIcons.php', '*/KunenaTemplate.php', '*/site/src/Controllers/TopicsController.php'],
         // Joomla and Kunena load the installer scripts and the template classes by these names; the others have a small second class.
         ClassDeclarationSniff::class => ['*script.php', '*/template.php', '*/KunenaBBCode.php', '*/KunenaProfiler.php', '*/tests/*'],
-        ValidClassNameSniff::class   => ['*/admin/script.php', '*/install.script.php'],
+        // The class of a template has the name of its folder (KunenaTemplateBlue_Eagle5).
+        ValidClassNameSniff::class => ['*/admin/script.php', '*/install.script.php', '*/site/template/*/template.php'],
     ]);

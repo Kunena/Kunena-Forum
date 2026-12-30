@@ -32,6 +32,7 @@ grep -rnE "kunenagrid\.(boolean|behavior|order|orderUp|orderDown|checkedOut)|kun
 grep -rnE "plugins\.resync|layout=galleryimages|Application/attachment\.php|Pedrollo\\\\GravatarLib" .
 grep -rnE "socials->(google|skype|yim)\b" .
 grep -rnE "Site.+View.+(Category|Credits|Default|Home|Inbox|Misc|Search|Statistics|Topic|User).+HtmlView|KunenaModelSchema|KunenaTableObject" .
+grep -rnE "extends +[A-Za-z\\]*(Kunena(Attachment|Announcement|Category|Message|Topic|Upload|BBCodeLibrary)|Display|TopicController|UserController|Model)\b" .
 ```
 
 ## Removed classes
@@ -87,6 +88,27 @@ Return types that are more exact now, which matters for a strict comparison such
 - `KunenaTree::getLevel()`: `int|false`, the level (it returned a boolean).
 - `KunenaMessageFinder::filterByCategories()`: `KunenaMessageFinder`, for chaining.
 - `KunenaFactory::getApplication()`: can also be the `ApiApplication` of Joomla, for the REST API.
+
+### Protected methods with a return type
+
+About 170 protected methods which had no return type in 7.1 have one now. A class which extends a class of Kunena and overrides
+such a method without the type stops with the fatal error "Declaration of ... must be compatible with ...". The methods which an
+extension is most likely to override:
+
+| Methods | Return type |
+| --- | --- |
+| `before()` of the display controllers of the pages and their parts (`site/src/Controller`) | `void`; `bool` in `AnnouncementEditDisplay`, `TopicFormCreateDisplay`, `WidgetAnnouncementDisplay`, `WidgetLoginDisplay`, `WidgetMenuDisplay` and `WidgetStatisticsDisplay` |
+| `prepareDocument()` of the same controllers | `void` |
+| `authorise...()` of `KunenaAttachment`, `KunenaAnnouncement`, `KunenaCategory`, `KunenaMessage` and `KunenaTopic` | `?KunenaExceptionAuthorise`; `false\|KunenaExceptionAuthorise\|null` for `authorisePermdelete()` and `KunenaMessage::authoriseEditTime()` |
+| `saveInternal()` of `KunenaAnnouncement` and `KunenaCategory` | `bool` |
+| `checkFileSize...()` of `KunenaUpload` | `false\|int` |
+| `KunenaBBCodeLibrary::renderAttachment()`, `TopicController::removeLinksInMessage()` | `string` |
+| `canSubscribe()` of the forms of a topic, `TopicController::checkMaxLinks()` | `bool` |
+| `populateState()` of the models | `void` |
+
+Add the same type to your method. That works on 7.1 too: a method may have a return type which the method of its parent class does
+not have. The base class `KunenaControllerDisplay` has no return types on `before()`, `after()` and `prepareDocument()`, so a
+controller which extends it directly needs no change.
 
 ## Removed properties
 

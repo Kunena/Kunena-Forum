@@ -198,7 +198,7 @@ abstract class KunenaPopupNotification
             ) {
                 $row->mentioned = 0;
 
-                if (!$row->own && !($row->topicsub > 0) && !(!$row->parent && (int) ($row->catsub ?? 0) === 1)) {
+                if (!$row->own && !($row->topicsub > 0) && ($row->parent || (int) ($row->catsub ?? 0) !== 1)) {
                     continue;
                 }
             }

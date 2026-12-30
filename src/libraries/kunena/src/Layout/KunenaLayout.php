@@ -489,7 +489,7 @@ class KunenaLayout extends KunenaBase
             // The text of the first post, or of the last one for a link to the last (or unread) post. A guest gets the first post
             // in a category which hides the replies from the guests. The excerpt is made when it is used, once in a request.
             $last = !$action instanceof KunenaMessage && ($action === 'unread' || $action === 'last')
-                && !(!KunenaUserHelper::getMyself()->userid && $topic->getCategory()->hidesRepliesForGuests())
+                && (KunenaUserHelper::getMyself()->userid || !$topic->getCategory()->hidesRepliesForGuests())
                 && !empty($topic->first_post_message);
 
             $title = self::excerpt((string) ($last ? $topic->last_post_message : $topic->first_post_message));

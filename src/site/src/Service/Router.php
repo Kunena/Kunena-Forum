@@ -187,7 +187,7 @@ class Router extends RouterView
 
         if (
             isset($pages[$view], $query['layout']) && $query['layout'] === $pages[$view]
-            && !($view === 'user' && !empty($query['userid'])) && !($view === 'category' && !empty($query['catid']))
+            && ($view !== 'user' || empty($query['userid'])) && ($view !== 'category' || empty($query['catid']))
         ) {
             unset($menuQuery['layout']);
         }

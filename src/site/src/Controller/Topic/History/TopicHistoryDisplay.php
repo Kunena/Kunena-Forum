@@ -119,7 +119,7 @@ class TopicHistoryDisplay extends KunenaControllerDisplay
         // [hide] for the members who are logged in; the history showed them to every reader who may see it.
         $hidden = [];
 
-        if (!$moderator && !($me->exists() && (int) $me->userid === (int) $this->message->userid)) {
+        if (!$moderator && (!$me->exists() || (int) $me->userid !== (int) $this->message->userid)) {
             $hidden = ['confidential', 'private'];
         }
 

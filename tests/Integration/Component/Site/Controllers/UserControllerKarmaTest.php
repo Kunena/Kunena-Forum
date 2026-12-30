@@ -12,7 +12,6 @@
 
 namespace Kunena\Tests\Integration\Component\Site\Controllers;
 
-use Joomla\CMS\Factory;
 use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Site\Controllers\UserController;

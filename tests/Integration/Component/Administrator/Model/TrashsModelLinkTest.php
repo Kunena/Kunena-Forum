@@ -12,7 +12,6 @@
 
 namespace Kunena\Tests\Integration\Component\Administrator\Model;
 
-use Joomla\CMS\Factory;
 use Joomla\CMS\MVC\Model\State;
 use Kunena\Forum\Administrator\Controller\TrashsController;
 use Kunena\Forum\Administrator\Model\TrashsModel;

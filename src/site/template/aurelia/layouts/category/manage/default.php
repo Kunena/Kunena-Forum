@@ -166,7 +166,7 @@ Factory::getApplication()->getDocument()->addScript(Uri::root() . 'media/kunena/
                                                         </p>
                                                     <?php endif; ?>
                                                     <input id="kcatm-icon-image" class="form-control" type="file" name="icon_image" accept="image/png,image/jpeg,image/gif,image/webp"/>
-                                                    <p><?php echo Text::sprintf('COM_KUNENA_CATEGORY_ICON_IMAGE_DESC', (int) (KunenaCategoryIcon::MAX_SIZE / 1024)); ?></p>
+                                                    <p><?php echo Text::sprintf('COM_KUNENA_CATEGORY_ICON_IMAGE_DESC', KunenaCategoryIcon::MAX_SIZE / 1024); ?></p>
                                                 </td>
                                             </tr>
                                             <tr>

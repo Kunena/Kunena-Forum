@@ -61,6 +61,12 @@ return RectorConfig::configure()
             __DIR__ . '/src/admin/src/Model/LogsModel.php',
             __DIR__ . '/src/libraries/kunena/src/Tools/KunenaUserMerge.php',
             __DIR__ . '/src/libraries/kunena/src/User/KunenaBan.php',
+            // Only a docblock gives the type of the value.
+            __DIR__ . '/src/libraries/kunena/src/Forum/Topic/KunenaTopic.php',
+            __DIR__ . '/src/libraries/kunena/src/Install/KunenaSchemaUpdate.php',
+            __DIR__ . '/src/libraries/kunena/src/Tools/KunenaFindReplace.php',
+            __DIR__ . '/src/libraries/kunena/src/Tools/KunenaMailPreview.php',
+            __DIR__ . '/src/libraries/kunena/src/Tools/KunenaPermissionCheck.php',
         ],
         // A comment there refers to the variables of the cache.
         RemoveUnusedVariableAssignRector::class => [__DIR__ . '/src/site/src/View/Common/HtmlView.php'],

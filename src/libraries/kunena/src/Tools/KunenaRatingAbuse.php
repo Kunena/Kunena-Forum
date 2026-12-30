@@ -76,7 +76,7 @@ class KunenaRatingAbuse
             }
 
             arsort($scores);
-            $score = (int) array_key_first($scores);
+            $score = array_key_first($scores);
             $share = $scores[$score] / $total;
 
             if ($share >= self::SAME_SHARE) {

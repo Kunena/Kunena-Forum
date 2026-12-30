@@ -172,7 +172,7 @@ abstract class KunenaCategoryIcon
         }
 
         if ((int) $file['size'] > self::MAX_SIZE) {
-            throw new RuntimeException(Text::sprintf('COM_KUNENA_CATEGORY_ICON_IMAGE_TOO_BIG', (int) (self::MAX_SIZE / 1024)));
+            throw new RuntimeException(Text::sprintf('COM_KUNENA_CATEGORY_ICON_IMAGE_TOO_BIG', self::MAX_SIZE / 1024));
         }
 
         /**

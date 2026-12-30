@@ -10,7 +10,7 @@
     defines while a request runs.
 -->
 <psalm
-    errorLevel="8"
+    errorLevel="7"
     resolveFromConfigFile="true"
     findUnusedCode="false"
     findUnusedBaselineEntry="false"
@@ -43,6 +43,10 @@
     <issueHandlers>
         <!-- The #[\Override] attribute of PHP 8.3 on every method which overrides one: a convention, not an error. -->
         <MissingOverrideAttribute errorLevel="suppress" />
+
+        <!-- A parameter with another name than in the parent, most of them of Joomla: a new name would break a call with named
+             arguments. -->
+        <ParamNameMismatch errorLevel="suppress" />
 
         <!-- The layout files run inside a layout or a view object ($this), with the variables which it gives them. -->
         <InvalidScope>

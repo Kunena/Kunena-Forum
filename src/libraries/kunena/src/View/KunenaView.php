@@ -349,8 +349,11 @@ class KunenaView extends HtmlView
                 return;
             }
         } else {
+            // It prints the layout and returns nothing.
+            $contents = null;
+
             try {
-                $contents = $this->display($tpl);
+                $this->display($tpl);
             } catch (Exception $e) {
                 Factory::getApplication()->enqueueMessage($e->getMessage(), 'error');
 

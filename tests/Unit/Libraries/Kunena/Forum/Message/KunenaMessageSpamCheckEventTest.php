@@ -94,6 +94,9 @@ class KunenaMessageSpamCheckEventTest extends UnitTestCase
         return $this->message->dispatchSpamCheck($this->topic, $this->category, $this->user, true, '203.0.113.5');
     }
 
+    /**
+     * @return  array<string, bool|KunenaCategory|KunenaMessage|KunenaTopic|KunenaUser|string>
+     */
     private function arguments(): array
     {
         return [

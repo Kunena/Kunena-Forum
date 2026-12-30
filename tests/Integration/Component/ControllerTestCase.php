@@ -251,6 +251,9 @@ abstract class ControllerTestCase extends LibraryTestCase
     {
         $access = new KunenaAccess();
         $plugin = new class () {
+            /**
+             * @param   KunenaCategory[]  $categories
+             */
             public function authoriseCategories(int $userid, array &$categories): array
             {
                 return array_filter(array_map(static fn (KunenaCategory $category): int => (int) $category->access === 1 ? (int) $category->id : 0, $categories));

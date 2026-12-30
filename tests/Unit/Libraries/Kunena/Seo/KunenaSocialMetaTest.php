@@ -78,6 +78,8 @@ class KunenaSocialMetaTest extends UnitTestCase
 
     /**
      * The tags as name => [content, attribute], each name once.
+     *
+     * @param   array<int, array{string, string, string}>  $tags
      */
     private static function byName(array $tags): array
     {

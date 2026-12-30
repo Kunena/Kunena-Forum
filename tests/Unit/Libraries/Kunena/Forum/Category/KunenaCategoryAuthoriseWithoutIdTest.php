@@ -47,6 +47,9 @@ class KunenaCategoryAuthoriseWithoutIdTest extends UnitTestCase
         $plugin = new class () {
             public array $asked = [];
 
+            /**
+             * @return  array<string, bool>
+             */
             public function getAuthoriseActions(KunenaCategory $category, int $userid): array
             {
                 $this->asked[] = $userid;

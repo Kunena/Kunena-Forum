@@ -129,10 +129,9 @@ class KunenaTemplateAurelia extends KunenaTemplate
         $this->addScript('assets/js/main.js');
         $this->addScript('assets/js/tooltips.js');
 
-        // Recompile here SCSS and create cache dir only if doesnt exist
-        if (!file_exists(JPATH_SITE . '/media/kunena/cache/')) {
-            $this->createCacheDir();
-        }
+        // Compile the SCSS when the style sheet is missing or older than its SCSS (compileScss() compares the times). It was compiled
+        // only when the folder of the cache was missing, so an updated forum kept its old style sheet.
+        $this->createCacheDir();
 
         if ($bootstrap) {
             $this->addScript('assets/js/offcanvas.js');

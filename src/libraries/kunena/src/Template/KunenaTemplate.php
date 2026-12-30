@@ -214,6 +214,14 @@ class KunenaTemplate
     protected static $scssDirectoryMtimeCache = [];
 
     /**
+     * The error of the last SCSS source which did not compile.
+     *
+     * @var     string
+     * @since   Kunena 7.1
+     */
+    protected string $scssError = '';
+
+    /**
      * @var     array
      * @since   Kunena 6.0
      */
@@ -979,8 +987,8 @@ HTML;
         $filenamescss = JPATH_SITE . "/components/com_kunena/template/{$this->name}/assets/scss/custom.scss";
 
         if (file_exists($filenamescss) && 0 != fileSize($filenamescss)) {
+            // The template adds it to the page, after kunena.css: added here, it was before it and the own styles of the site lost.
             $this->compileScss('assets/scss/custom.scss', 'kunena-custom.css');
-            $this->addStyleSheet('kunena-custom.css');
         }
     }
 
@@ -1757,7 +1765,6 @@ HTML;
      * @return  void
      *
      * @since   Kunena 6.0
-     * @throws \ScssPhp\ScssPhp\Exception\SassException
      * @throws Exception
      */
     public function compileScss(string $inputFile, string $outputFile): void
@@ -1789,9 +1796,35 @@ HTML;
         $scss->addImportPath(\dirname($inputFile));
         $scss->setOutputStyle(OutputStyle::COMPRESSED);
         $scssContent = file_get_contents($inputFile);
-        $style = $scss->compileString($scssContent, $inputFile);
 
-        file_put_contents($outputPath, $style->getCss());
+        // A source which does not compile (an error in the custom.scss of the site) keeps the style sheet compiled before, made newer
+        // than the sources so that it is not compiled again at every page until the next change: every page of the forum would be an
+        // error. Not only the exceptions of the compiler: a part of its classes is not found (a PHP Error). The backend tells it.
+        try {
+            $css = $scss->compileString($scssContent, $inputFile)->getCss();
+        } catch (\Throwable $e) {
+            $this->scssError = $e->getMessage();
+
+            if (is_file($outputPath)) {
+                touch($outputPath);
+            }
+
+            return;
+        }
+
+        file_put_contents($outputPath, $css);
+    }
+
+    /**
+     * The error of the last SCSS source which did not compile, empty when all of them did.
+     *
+     * @return  string
+     *
+     * @since   Kunena 7.1
+     */
+    public function getScssError(): string
+    {
+        return $this->scssError;
     }
 
     /**

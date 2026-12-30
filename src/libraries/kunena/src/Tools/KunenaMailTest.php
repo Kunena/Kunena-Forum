@@ -35,7 +35,7 @@ class KunenaMailTest
     /**
      * The problems of the settings: language keys of warnings.
      *
-     * @param   array  $settings  The settings (settings()).
+     * @param   array<string, mixed>  $settings  The settings (settings()).
      *
      * @return  string[]
      *

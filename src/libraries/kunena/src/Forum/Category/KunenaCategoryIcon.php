@@ -153,8 +153,8 @@ abstract class KunenaCategoryIcon
     /**
      * Save the uploaded image as the icon of the category.
      *
-     * @param   int    $id    The category id.
-     * @param   array  $file  The entry of the uploaded file in $_FILES.
+     * @param   int                   $id    The category id.
+     * @param   array<string, mixed>  $file  The entry of the uploaded file in $_FILES.
      *
      * @throws  RuntimeException  When the file is not an image which can be used.
      * @since   Kunena 8.0

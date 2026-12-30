@@ -208,10 +208,10 @@ class KunenaTopicEditor
     /**
      * Saves a topic of this site: its settings, then the changed messages, each as an edit of the current user.
      *
-     * @param   int     $id       The topic.
-     * @param   array   $fields   The topic: category, locked, sticky, and in opened the same when the form was opened.
-     * @param   array   $posted   The messages of the form: id => ['subject' => ..., 'message' => ..., 'opened' => ...].
-     * @param   string  $reason   The reason of the edit, shown under the edited messages.
+     * @param   int                   $id       The topic.
+     * @param   array<string, mixed>  $fields   The topic: category, locked, sticky, and in opened the same when the form was opened.
+     * @param   array                 $posted   The messages of the form: id => ['subject' => ..., 'message' => ..., 'opened' => ...].
+     * @param   string                $reason   The reason of the edit, shown under the edited messages.
      *
      * @return  array{saved: int, empty: int, failed: int, changed: int[], moved: bool|null, topic: bool, refused: array<int, array{subject: string, message: string, opened: string}>}
      *          changed: the messages which somebody else changed meanwhile; moved: null when it stays; refused: the messages which were not saved, as they were typed.

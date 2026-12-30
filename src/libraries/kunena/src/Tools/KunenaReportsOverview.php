@@ -74,7 +74,7 @@ class KunenaReportsOverview
     /**
      * A report as it is shown: its reason, its text and its post from the data of the log.
      *
-     * @param   array  $row  id, time, user_id, target_user, topic_id, data.
+     * @param   array<string, mixed>  $row  id, time, user_id, target_user, topic_id, data.
      *
      * @return  array{id: int, time: int, reporter: int, author: int, topic: int, message: int, reason: string, text: string}
      *

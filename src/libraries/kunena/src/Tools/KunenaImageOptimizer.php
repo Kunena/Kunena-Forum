@@ -345,7 +345,7 @@ class KunenaImageOptimizer
      * Does its message show the image by its name or its address (old posts: [attachment]photo.jpg[/attachment], a pasted link)? As WebP
      * it gets another name: the message showed the name instead of the image.
      *
-     * @param   array  $row  The row of the attachment.
+     * @param   array<string, mixed>  $row  The row of the attachment.
      *
      * @since   Kunena 8.0
      */

@@ -200,9 +200,9 @@ class KunenaCategoryPermissions
     /**
      * The value of a field of the access as people read it.
      *
-     * @param   string  $field  The field (FIELDS).
-     * @param   string  $value  The value.
-     * @param   array   $names  namesOnSite().
+     * @param   string                             $field  The field (FIELDS).
+     * @param   string                             $value  The value.
+     * @param   array<string, array<int, string>>  $names  namesOnSite().
      *
      * @since   Kunena 8.0
      */

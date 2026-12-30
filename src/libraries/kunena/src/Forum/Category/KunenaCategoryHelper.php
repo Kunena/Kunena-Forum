@@ -140,11 +140,11 @@ abstract class KunenaCategoryHelper
     }
 
     /**
-     * @param   array  $parents   parents
-     * @param   int    $levels    levels
-     * @param   array  $params    params
-     * @param   bool   $optimize  optimize
-     * @param   array  $authoriseCache  authorise cache, filled by reference
+     * @param   array                 $parents   parents
+     * @param   int                   $levels    levels
+     * @param   array<string, mixed>  $params    params
+     * @param   bool                  $optimize  optimize
+     * @param   array                 $authoriseCache  authorise cache, filled by reference
      *
      * @throws Exception
      * @since   Kunena 6.0

@@ -69,7 +69,7 @@ class KunenaTopicManager
     /**
      * The filters from a request: only known values.
      *
-     * @param   array  $input  The request.
+     * @param   array<string, mixed>  $input  The request.
      *
      * @return  array{category: int, state: string, age: int, author: string, noreplies: bool, search: string, page: int, limit: int}
      *
@@ -144,8 +144,8 @@ class KunenaTopicManager
     /**
      * The topics of this site which match the filters: their number and the topics of the page.
      *
-     * @param   array  $filters  The filters (filters()).
-     * @param   int    $now      The current time.
+     * @param   array<string, mixed>  $filters  The filters (filters()).
+     * @param   int                   $now      The current time.
      *
      * @return  array{total: int, items: array, page: int, pages: int, limit: int}
      *

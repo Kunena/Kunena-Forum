@@ -508,7 +508,7 @@ class KunenaUpload
     /**
      * Check for upload errors.
      *
-     * @param   array  $file  Entry from $_FILES array.
+     * @param   array<string, mixed>  $file  Entry from $_FILES array.
      *
      * @since   Kunena 6.0
      */
@@ -849,9 +849,9 @@ class KunenaUpload
     /**
      * Upload file by passing it by HTML input
      *
-     * @param   array   $fileInput    The file object returned by Joomla\Input\Input
-     * @param   string  $destination  The path of destination of file uploaded
-     * @param   string  $type         The type of file uploaded: attachment or avatar
+     * @param   array<string, mixed>  $fileInput    The file object returned by Joomla\Input\Input
+     * @param   string                $destination  The path of destination of file uploaded
+     * @param   string                $type         The type of file uploaded: attachment or avatar
      *
      * @return  object
      *

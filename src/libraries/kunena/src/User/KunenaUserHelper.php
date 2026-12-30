@@ -1135,8 +1135,8 @@ abstract class KunenaUserHelper
     /**
      * Method to send data about spammer or to check if user is blacklisted in stopforumspam database
      *
-     * @param   array   $data  With username, ip, email, api key, evidence
-     * @param   string  $type  Add ou just call api
+     * @param   array<string, mixed>  $data  With username, ip, email, api key, evidence
+     * @param   string                $type  Add ou just call api
      *
      * @return  boolean|Response  The answer of the service (check its code), false if the type is unknown.
      *

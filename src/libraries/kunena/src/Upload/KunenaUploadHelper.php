@@ -141,8 +141,8 @@ class KunenaUploadHelper
      * Stores an uploaded file in a folder under a name which is not taken (uniqueName()). The file is not checked here: the
      * caller checks its type first.
      *
-     * @param   array   $file    The uploaded file ($_FILES).
-     * @param   string  $folder  The folder.
+     * @param   array<string, mixed>  $file    The uploaded file ($_FILES).
+     * @param   string                $folder  The folder.
      *
      * @return  string|null  The name it got, null when it was not stored.
      *

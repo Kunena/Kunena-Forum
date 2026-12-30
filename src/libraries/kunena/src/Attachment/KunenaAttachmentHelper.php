@@ -319,8 +319,8 @@ abstract class KunenaAttachmentHelper
     }
 
     /**
-     * @param   mixed  $user    user
-     * @param   array  $params  params
+     * @param   mixed                 $user    user
+     * @param   array<string, mixed>  $params  params
      *
      * @return  KunenaAttachment[]
      *

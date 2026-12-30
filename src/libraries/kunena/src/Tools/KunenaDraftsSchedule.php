@@ -45,7 +45,7 @@ class KunenaDraftsSchedule
     /**
      * The moment a draft was last changed.
      *
-     * @param   array  $draft  created_time, modified_time.
+     * @param   array<string, mixed>  $draft  created_time, modified_time.
      *
      * @since   Kunena 8.0
      */

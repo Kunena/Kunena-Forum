@@ -165,8 +165,8 @@ abstract class KunenaMap
      * Whether a row of the cache answers for its address: coordinates always; "not found" for NOT_FOUND_TTL; "the service did not
      * answer" for FAILED_TTL. Otherwise the address is looked up again.
      *
-     * @param   array  $row  The row of the cache: coords, time and, for a service which did not answer, failed.
-     * @param   int    $now  The time now.
+     * @param   array<string, mixed>  $row  The row of the cache: coords, time and, for a service which did not answer, failed.
+     * @param   int                   $now  The time now.
      *
      * @since   Kunena 8.0
      */

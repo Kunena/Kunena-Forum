@@ -315,8 +315,8 @@ abstract class KunenaApiReply
     /**
      * Posts the reply of the user.
      *
-     * @param   KunenaUser  $me      The user of the API token.
-     * @param   array       $fields  The fields (see fields()).
+     * @param   KunenaUser            $me      The user of the API token.
+     * @param   array<string, mixed>  $fields  The fields (see fields()).
      *
      * @return  KunenaMessage  The saved message; its hold is 1 when it waits for a moderator.
      *

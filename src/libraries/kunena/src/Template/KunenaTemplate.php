@@ -515,7 +515,7 @@ class KunenaTemplate
      * page is parsed, before DOMContentLoaded, in the order of the page: the scripts of the forum wait for DOMContentLoaded, and the
      * inline scripts of the page only set variables or wait for it too.
      *
-     * @param   array  $attribs  The attributes which the caller gave.
+     * @param   array<string, mixed>  $attribs  The attributes which the caller gave.
      *
      * @since   Kunena 8.0
      */

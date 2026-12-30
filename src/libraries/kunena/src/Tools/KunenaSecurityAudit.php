@@ -44,12 +44,12 @@ class KunenaSecurityAudit
     /**
      * The checks of the settings.
      *
-     * @param   array  $config  The settings of Kunena: fileTypes, imageTypes, avatarTypes, pubWrite, captcha, imageUpload,
-     *                          fileUpload, showEmail, checkMimeTypes.
-     * @param   array  $env     The site: forbidden (extensions which Kunena refuses), protected (folder => has .htaccess),
-     *                          apache (bool), debug (bool), errorReporting, registration (bool), activation (int),
-     *                          https (bool), forceSsl (int), integrity (lists: the lists of SHA-256 found, modified and
-     *                          missing: the files which differ from them).
+     * @param   array                 $config  The settings of Kunena: fileTypes, imageTypes, avatarTypes, pubWrite, captcha, imageUpload,
+     *                                         fileUpload, showEmail, checkMimeTypes.
+     * @param   array<string, mixed>  $env     The site: forbidden (extensions which Kunena refuses), protected (folder => has .htaccess),
+     *                                         apache (bool), debug (bool), errorReporting, registration (bool), activation (int),
+     *                                         https (bool), forceSsl (int), integrity (lists: the lists of SHA-256 found, modified and
+     *                                         missing: the files which differ from them).
      *
      * @return  array<int, array{0: string, 1: string, 2: string, 3: string[], 4: string}>  [key, status, value, details, where: kunena, com_users, com_config].
      *

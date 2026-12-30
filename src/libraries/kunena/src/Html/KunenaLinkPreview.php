@@ -345,8 +345,8 @@ abstract class KunenaLinkPreview
     /**
      * The address of the page with the checked IP address in place of the name, and the Host header with the name.
      *
-     * @param   array   $parts  The parts of the address of the page (parse_url).
-     * @param   string  $ip     The checked IP address of the name.
+     * @param   array<string, mixed>  $parts  The parts of the address of the page (parse_url).
+     * @param   string                $ip     The checked IP address of the name.
      *
      * @return  array  The address to read, the Host header.
      *

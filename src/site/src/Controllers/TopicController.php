@@ -555,7 +555,7 @@ class TopicController extends KunenaController
             // Also in the private part, which the rules of the text did not look at: a new user sent any link to the author of the
             // post he replied to.
             if (trim($fields['private']) !== '') {
-                $fields['private'] = (string) $this->removeLinksInMessage($fields['private']);
+                $fields['private'] = $this->removeLinksInMessage($fields['private']);
             }
 
             if ((string) $message->message === '' && trim($fields['private']) === '' && !$this->hasPrivateFile($message)) {
@@ -1097,7 +1097,7 @@ class TopicController extends KunenaController
             // Also in the private part, which the rules of the text did not look at: a new user sent any link to the author of the
             // post he replied to.
             if (trim($fields['private']) !== '') {
-                $fields['private'] = (string) $this->removeLinksInMessage($fields['private']);
+                $fields['private'] = $this->removeLinksInMessage($fields['private']);
             }
 
             if ((string) $message->message === '' && trim($fields['private']) === '' && !$this->hasPrivateFile($message)) {

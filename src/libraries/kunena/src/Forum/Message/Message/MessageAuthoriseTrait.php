@@ -173,8 +173,6 @@ trait MessageAuthoriseTrait
      *
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|boolean|null
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
@@ -293,8 +291,6 @@ trait MessageAuthoriseTrait
      * Check if user has the right to perm delete the message
      *
      * @param   KunenaUser  $user  user
-     *
-     * @return  KunenaExceptionAuthorise|bool|null
      *
      * @throws  Exception
      * @since   Kunena 6.0

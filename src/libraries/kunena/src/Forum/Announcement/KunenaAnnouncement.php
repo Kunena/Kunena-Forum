@@ -444,8 +444,6 @@ class KunenaAnnouncement extends KunenaDatabaseObject
     }
 
     /**
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     protected function saveInternal(): bool

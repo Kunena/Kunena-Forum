@@ -282,8 +282,6 @@ trait TopicTextChecksTrait
      * @param   string  $text   text
      * @param   object  $topic  topic
      *
-     * @return  boolean
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */

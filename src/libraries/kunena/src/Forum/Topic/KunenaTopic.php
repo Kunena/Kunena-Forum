@@ -623,8 +623,6 @@ class KunenaTopic extends KunenaDatabaseObject
      *
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|bool|null
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */

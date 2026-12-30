@@ -335,8 +335,6 @@ class TopicFormCreateDisplay extends KunenaControllerDisplay
     /**
      * Can user subscribe to the topic?
      *
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
     protected function canSubscribe(): bool

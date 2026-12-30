@@ -2553,7 +2553,6 @@ class KunenaCategory extends KunenaDatabaseObject
 
     /**
      * @see     KunenaDatabaseObject::saveInternal()
-     * @return  boolean
      *
      * @since   Kunena 6.0
      *
@@ -2738,7 +2737,7 @@ class KunenaCategory extends KunenaDatabaseObject
         if ($action == 'read') {
             $exception = $this->authoriseRead($user);
 
-            if ($throw && $exception) {
+            if ($throw && $exception instanceof KunenaExceptionAuthorise) {
                 throw $exception;
             }
 

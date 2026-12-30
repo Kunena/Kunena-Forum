@@ -753,8 +753,6 @@ return new class () implements ServiceProviderInterface {
                  * @param   string  $name     name
                  * @param   string  $version  version
                  *
-                 * @return boolean
-                 *
                  * @throws Exception
                  * @since Kunena 2.0
                  */
@@ -833,8 +831,6 @@ return new class () implements ServiceProviderInterface {
                  * @param   string  $name   name
                  * @param   array   $types  types
                  *
-                 * @return boolean
-                 *
                  * @throws Exception
                  * @since version 2.0
                  */
@@ -853,8 +849,6 @@ return new class () implements ServiceProviderInterface {
 
                 /**
                  * @param   array  $extensions  extensions
-                 *
-                 * @return integer
                  *
                  * @throws Exception
                  * @since version 2.0
@@ -877,8 +871,6 @@ return new class () implements ServiceProviderInterface {
 
                 /**
                  * @param   string  $version  version
-                 *
-                 * @return boolean
                  *
                  * @throws Exception
                  * @since version 2.0

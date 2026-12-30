@@ -27,7 +27,6 @@ class KunenaBBCodeLostHiddenTagTest extends UnitTestCase
 {
     private const string BBCODE = 'src/libraries/kunena/src/BBCode/KunenaBBCode.php';
 
-
     protected function setUp(): void
     {
         // The parser is in the folder External of the library, and the library of the tags is in the file of KunenaBBCode.

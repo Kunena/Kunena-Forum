@@ -12,7 +12,6 @@
 
 namespace Kunena\Tests\Integration\Libraries\Kunena\Tools;
 
-use Joomla\CMS\Factory;
 use Kunena\Forum\Libraries\Access\KunenaAccess;
 use Kunena\Forum\Libraries\Tools\KunenaProfileSpam;
 use Kunena\Forum\Libraries\Tools\KunenaSpamFinder;

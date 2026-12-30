@@ -111,7 +111,6 @@ class KunenaTopicSplitPollTest extends IntegrationTestCase implements DBTestInte
         Factory::$application = $application;
         Factory::$language    = $language;
 
-
         $this->insertRows('#__kunena_categories', [
             ['id' => 1, 'parentid' => 0, 'name' => 'Section', 'alias' => '1-section', 'published' => 1],
             ['id' => self::CATEGORY, 'parentid' => 1, 'name' => 'Category', 'alias' => '2-category', 'published' => 1, 'numTopics' => 1, 'numPosts' => 2],

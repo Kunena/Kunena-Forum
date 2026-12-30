@@ -118,7 +118,6 @@ trait MessageAuthoriseTrait
      */
     protected function authoriseDelete(KunenaUser $user): ?KunenaExceptionAuthorise
     {
-
         if (!$user->isModerator($this->getCategory()) && $this->_config->userDeleteMessage != '2') {
             // Never
             if ($this->_config->userDeleteMessage == '0') {

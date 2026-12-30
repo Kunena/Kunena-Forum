@@ -14,10 +14,7 @@ namespace Kunena\Tests\Integration\Component\Administrator\Controller;
 
 use Exception;
 use Joomla\CMS\Factory;
-use Joomla\CMS\MVC\Model\BaseDatabaseModel;
 use Joomla\Event\DispatcherInterface;
-use Kunena\Forum\Administrator\Controller\TrashsController;
-use Kunena\Forum\Administrator\Model\TrashsModel;
 use Kunena\Forum\Libraries\Event\KunenaBeforeDeleteEvent;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
@@ -132,16 +129,5 @@ class TrashsControllerPurgeTest extends ControllerTestCase
 
         $this->assertSame([1], array_keys($this->column('#__kunena_messages', 'hold')));
         $this->assertOnlyMessage('COM_KUNENA_TRASH_DELETE_MESSAGES_DONE', 'success');
-    }
-}
-
-/**
- * The controller with its model: the factory of the component is not there in the tests.
- */
-class PurgeTestController extends TrashsController
-{
-    public function getModel($name = '', $prefix = '', $config = []): BaseDatabaseModel
-    {
-        return new TrashsModel();
     }
 }

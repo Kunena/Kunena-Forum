@@ -14,20 +14,8 @@ namespace Kunena\Tests\Unit\Libraries\Kunena\Controller;
 
 use Joomla\CMS\Document\HtmlDocument;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
-use Kunena\Forum\Libraries\Controller\KunenaControllerDisplay;
 use Kunena\Tests\Unit\UnitTestCase;
 use ReflectionProperty;
-
-/**
- * A display controller of the tests: the methods of the head of the page without a request.
- */
-class SocialTagsDisplay extends KunenaControllerDisplay
-{
-    protected function display()
-    {
-        return null;
-    }
-}
 
 /**
  * The option "Open Graph and X card tags" of the configuration: off, the page gets none of these tags (og:, twitter:, article:,

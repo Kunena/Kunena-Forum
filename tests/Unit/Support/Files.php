@@ -41,7 +41,14 @@ abstract class Files
     {
         $content = file_get_contents(self::path($relative));
 
-        foreach (isset(self::PARTS[$relative]) ? glob(self::path(self::PARTS[$relative]) . '/*Trait.php') : [] as $part) {
+        $parts = isset(self::PARTS[$relative]) ? glob(self::path(self::PARTS[$relative]) . '/*Trait.php') : [];
+
+        // The tags of the parser are in a class of their own.
+        if ($relative === 'src/libraries/kunena/src/BBCode/KunenaBBCode.php') {
+            array_unshift($parts, self::path('src/libraries/kunena/src/BBCode/KunenaBBCodeLibrary.php'));
+        }
+
+        foreach ($parts as $part) {
             $content .= substr((string) file_get_contents($part), \strlen('<?php'));
         }
 

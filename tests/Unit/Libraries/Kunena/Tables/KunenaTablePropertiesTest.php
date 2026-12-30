@@ -12,7 +12,6 @@
 
 namespace Kunena\Tests\Unit\Libraries\Kunena\Tables;
 
-use Kunena\Forum\Libraries\Tables\KunenaTable;
 use Kunena\Tests\Unit\UnitTestCase;
 use ReflectionClass;
 
@@ -39,18 +38,4 @@ class KunenaTablePropertiesTest extends UnitTestCase
         $this->assertArrayHasKey('secret', $table->getProperties(false));
         $this->assertArrayHasKey('_internal', $table->getProperties(false));
     }
-}
-
-/**
- * A table of the test with a public column, an internal property and a protected one.
- */
-class PropertiesTable extends KunenaTable
-{
-    public $id = 7;
-
-    public $subject = 'A subject';
-
-    public $_internal = 'internal';
-
-    protected $secret = 'secret';
 }

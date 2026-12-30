@@ -50,6 +50,7 @@ base="$(sed -n 's/.*"base_branch": *"\([^"]*\)".*/\1/p' "$FACTORY/config.json")"
 testing=""
 psalm=""
 held=""
+rector_tmp=""
 if [ -f "$FACTORY/jobs/$(basename "$PWD")/job.json" ]; then
   testing="$FACTORY/jobs/$(basename "$PWD")/.testing"
   date +%s > "$testing"
@@ -59,6 +60,7 @@ finish() {
   [ -z "$testing" ] || rm -f "$testing" || true
   [ -z "$held" ] || rmdir "$held" 2>/dev/null || true
   [ -z "$psalm" ] || kill "$psalm" 2>/dev/null || true
+  [ -z "$rector_tmp" ] || rm -rf "$rector_tmp" || true
 }
 trap finish EXIT
 
@@ -158,6 +160,18 @@ if [ "${#changed[@]}" -gt 0 ]; then
     vendor/bin/phpcs -q -- "${styled[@]}"
   fi
 fi
+
+# All files, not only the changed ones: a type which changes in one file can make a rule report another. Each run has an empty
+# cache of its own, as in the CI: the default one is shared by all the runs on the computer, and of the other files it knows
+# only the parents, interfaces and traits.
+echo "== rector (the rules of rector.php, dry run)"
+rector_tmp="$(mktemp -d)"
+TMPDIR="$rector_tmp" TMP="$rector_tmp" TEMP="$rector_tmp" vendor/bin/rector process --dry-run --no-progress-bar || {
+  echo "rector: make the changes above, or skip the rule for the file in rector.php with the reason." >&2
+  exit 1
+}
+rm -rf "$rector_tmp"
+rector_tmp=""
 
 echo "== psalm (static and taint analysis)"
 if ! wait "$psalm"; then

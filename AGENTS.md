@@ -53,11 +53,12 @@ composer validate --no-check-all --strict
 KUNENA_TEST_JOOMLA=/path/to/joomla vendor/bin/phpunit --testsuite Unit
 vendor/bin/php-cs-fixer fix --dry-run --diff path/to/changed/File.php
 vendor/bin/phpcs path/to/changed/File.php
+vendor/bin/rector process --dry-run
 ```
 
 - The unit tests need the framework of a Joomla installation in `KUNENA_TEST_JOOMLA`; without it some tests fail.
 - `bash factory/checks.sh` runs these checks the way the software factory does (it reads `KUNENA_TEST_JOOMLA` from the
-  environment or from `factory/checks.env`), plus `php -l` and phpcs on the PHP files the branch changed, Psalm, ESLint, Stylelint, the JavaScript tests and the `Integration` suite
+  environment or from `factory/checks.env`), plus `php -l` and phpcs on the PHP files the branch changed, Psalm, Rector, ESLint, Stylelint, the JavaScript tests and the `Integration` suite
   on the database `<database of that Joomla>_phpunit` (a skipped integration test fails the checks). A mistake in
   the code style fails the checks, as in the CI.
 - The Cypress tests need a Joomla site. `bash factory/checks.sh` does not run them; the gate of the software factory does
@@ -83,6 +84,9 @@ vendor/bin/phpcs path/to/changed/File.php
 - `npm run lint:css` runs Stylelint on the SCSS and CSS (two seconds): mistakes only, no style (`stylelint.config.mjs`). It does
   not know variables and mixins: `TemplateStylesCompileTest` compiles Agora and Aurelia with the compiler of the forum.
 - Never run `php-cs-fixer fix` without `--dry-run` on files you did not change.
+- Rector (`rector.php`, half a minute) only reports: the CI and `factory/checks.sh` fail when one of its rules would still change
+  a file. Make that change by hand, or skip the rule for the file in `rector.php` with the reason. Never run it without
+  `--dry-run`. A checkout with `src/site/template/blue_eagle5` (not in git) gets reports about that template too.
 - `phpcs.xml` is the ruleset of PHP_CodeSniffer (PSR-12 without the rules Joomla's names and files break); PhpStorm uses it as
   its "Custom" coding standard. `vendor/bin/phpcs` without a path checks `src` and `tests`; run `phpcbf` only on files you changed.
 

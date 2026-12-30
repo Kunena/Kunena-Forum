@@ -68,7 +68,7 @@ class StopTest(unittest.TestCase):
 class TestingTest(unittest.TestCase):
     """While checks.sh runs for a job, the file .testing in the folder of the job says so, for the dashboard."""
 
-    TOOLS = ("composer", "npm", "node", "vendor/bin/phpunit", "vendor/bin/psalm")
+    TOOLS = ("composer", "npm", "node", "vendor/bin/phpunit", "vendor/bin/psalm", "vendor/bin/rector")
 
     def setUp(self):
         tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)

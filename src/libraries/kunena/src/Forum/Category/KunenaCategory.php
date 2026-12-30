@@ -691,12 +691,11 @@ class KunenaCategory extends KunenaDatabaseObject
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 6.0
      * @throws  Exception
      */
-    protected function authoriseAdmin(KunenaUser $user)
+    protected function authoriseAdmin(KunenaUser $user): ?KunenaExceptionAuthorise
     {
         // Check that user is admin
         if (!$user->userid) {
@@ -713,12 +712,11 @@ class KunenaCategory extends KunenaDatabaseObject
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 6.0
      * @throws  Exception
      */
-    protected function authoriseCatSubscribe(KunenaUser $user)
+    protected function authoriseCatSubscribe(KunenaUser $user): ?KunenaExceptionAuthorise
     {
         // Check if user is guest and they can create or reply topics
         $config = KunenaFactory::getConfig();
@@ -737,12 +735,11 @@ class KunenaCategory extends KunenaDatabaseObject
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 6.0
      * @throws  Exception
      */
-    protected function authoriseChannel(KunenaUser $user)
+    protected function authoriseChannel(KunenaUser $user): ?KunenaExceptionAuthorise
     {
         // Check if category is alias
         $channels = $this->getChannels('none');
@@ -757,12 +754,11 @@ class KunenaCategory extends KunenaDatabaseObject
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 6.0
      * @throws  Exception
      */
-    protected function authoriseFavorite(KunenaUser $user)
+    protected function authoriseFavorite(KunenaUser $user): ?KunenaExceptionAuthorise
     {
         // Check if user is guest and they can create or reply topics
         if (!KunenaFactory::getConfig()->allowFavorites) {
@@ -779,12 +775,11 @@ class KunenaCategory extends KunenaDatabaseObject
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 6.0
      * @throws  Exception
      */
-    protected function authoriseGlobalModerate(KunenaUser $user)
+    protected function authoriseGlobalModerate(KunenaUser $user): ?KunenaExceptionAuthorise
     {
         // Check that user is a global moderator
         if (!$user->userid) {
@@ -801,12 +796,11 @@ class KunenaCategory extends KunenaDatabaseObject
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 6.0
      * @throws  Exception
      */
-    protected function authoriseGuestWrite(KunenaUser $user)
+    protected function authoriseGuestWrite(KunenaUser $user): ?KunenaExceptionAuthorise
     {
         // Check if user is guest and they can create or reply topics
         if ($user->userid == 0 && !KunenaFactory::getConfig()->pubWrite) {
@@ -819,12 +813,11 @@ class KunenaCategory extends KunenaDatabaseObject
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 6.0
      * @throws  Exception
      */
-    protected function authoriseModerate(KunenaUser $user)
+    protected function authoriseModerate(KunenaUser $user): ?KunenaExceptionAuthorise
     {
         // Check that user is moderator
         if (!$user->userid) {
@@ -841,12 +834,11 @@ class KunenaCategory extends KunenaDatabaseObject
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 6.0
      * @throws  Exception
      */
-    protected function authoriseNotBanned(KunenaUser $user)
+    protected function authoriseNotBanned(KunenaUser $user): ?KunenaExceptionAuthorise
     {
         $banned = $user->isBanned();
 
@@ -869,12 +861,11 @@ class KunenaCategory extends KunenaDatabaseObject
      *
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 8.0
      * @throws  Exception
      */
-    protected function authoriseNotIpBanned(KunenaUser $user)
+    protected function authoriseNotIpBanned(KunenaUser $user): ?KunenaExceptionAuthorise
     {
         // Only the guests: such a ban comes from an old version, is not in the list of the banned users, and would stop all the members
         // behind the address of a provider.
@@ -898,12 +889,11 @@ class KunenaCategory extends KunenaDatabaseObject
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 6.0
      * @throws  Exception
      */
-    protected function authoriseNotSection(KunenaUser $user)
+    protected function authoriseNotSection(KunenaUser $user): ?KunenaExceptionAuthorise
     {
         // Check if category is not a section
         if ($this->isSection()) {
@@ -916,12 +906,11 @@ class KunenaCategory extends KunenaDatabaseObject
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 6.0
      * @throws  Exception
      */
-    protected function authorisePoll(KunenaUser $user)
+    protected function authorisePoll(KunenaUser $user): ?KunenaExceptionAuthorise
     {
         // Check if polls are enabled at all
         if (!KunenaFactory::getConfig()->pollEnabled) {
@@ -939,12 +928,11 @@ class KunenaCategory extends KunenaDatabaseObject
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 6.0
      * @throws  Exception
      */
-    protected function authoriseRead(KunenaUser $user)
+    protected function authoriseRead(KunenaUser $user): ?KunenaExceptionAuthorise
     {
         // The categories are those of this user (a notification asks for a subscriber, not for the user who is logged in).
         $catids = KunenaAccess::getInstance()->getAllowedCategories($user);
@@ -983,12 +971,11 @@ class KunenaCategory extends KunenaDatabaseObject
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 6.0
      * @throws  Exception
      */
-    protected function authoriseSubscribe(KunenaUser $user)
+    protected function authoriseSubscribe(KunenaUser $user): ?KunenaExceptionAuthorise
     {
         // Check if user is guest and they can create or reply topics
         $config = KunenaFactory::getConfig();
@@ -1007,12 +994,11 @@ class KunenaCategory extends KunenaDatabaseObject
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 6.0
      * @throws  Exception
      */
-    protected function authoriseUnlocked(KunenaUser $user)
+    protected function authoriseUnlocked(KunenaUser $user): ?KunenaExceptionAuthorise
     {
         // Check that category is not locked or that user is a moderator
         if ($this->locked && (!$user->userid || !$user->isModerator($this))) {
@@ -1025,12 +1011,11 @@ class KunenaCategory extends KunenaDatabaseObject
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 6.0
      * @throws  Exception
      */
-    protected function authoriseUpload(KunenaUser $user)
+    protected function authoriseUpload(KunenaUser $user): ?KunenaExceptionAuthorise
     {
         // Check if attachments are allowed
         if (KunenaAttachmentHelper::getExtensions($this, $user) === false) {
@@ -1047,12 +1032,11 @@ class KunenaCategory extends KunenaDatabaseObject
      *
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 8.0
      * @throws  Exception
      */
-    protected function authoriseUploadImage(KunenaUser $user)
+    protected function authoriseUploadImage(KunenaUser $user): ?KunenaExceptionAuthorise
     {
         if (KunenaAttachmentHelper::getImageExtensions($this, $user) === false) {
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_LIB_CATEGORY_AUTHORISE_FAILED_UPLOAD_NOT_ALLOWED'), 403);
@@ -1066,12 +1050,11 @@ class KunenaCategory extends KunenaDatabaseObject
      *
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 8.0
      * @throws  Exception
      */
-    protected function authoriseUploadFile(KunenaUser $user)
+    protected function authoriseUploadFile(KunenaUser $user): ?KunenaExceptionAuthorise
     {
         if (KunenaAttachmentHelper::getFileExtensions($this, $user) === false) {
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_LIB_CATEGORY_AUTHORISE_FAILED_UPLOAD_NOT_ALLOWED'), 403);
@@ -1083,11 +1066,10 @@ class KunenaCategory extends KunenaDatabaseObject
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 6.0
      */
-    protected function authoriseVote(KunenaUser $user)
+    protected function authoriseVote(KunenaUser $user): ?KunenaExceptionAuthorise
     {
         // Check if user is guest
         if ($user->userid == 0) {
@@ -2577,7 +2559,7 @@ class KunenaCategory extends KunenaDatabaseObject
      *
      * @throws  Exception
      */
-    protected function saveInternal()
+    protected function saveInternal(): bool
     {
         // Reorder categories
         $table = $this->getTable();

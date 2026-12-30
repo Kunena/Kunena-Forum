@@ -44,12 +44,10 @@ class AnnouncementEditDisplay extends KunenaControllerDisplay
     /**
      * Prepare announcement form display.
      *
-     * @return  mixed
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function before()
+    protected function before(): bool
     {
         parent::before();
 

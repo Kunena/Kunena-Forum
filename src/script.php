@@ -758,7 +758,7 @@ return new class () implements ServiceProviderInterface {
                  * @throws Exception
                  * @since Kunena 2.0
                  */
-                protected function checkVersion($name, $version)
+                protected function checkVersion($name, $version): bool
                 {
                     $app = Factory::getApplication();
 
@@ -821,11 +821,10 @@ return new class () implements ServiceProviderInterface {
                 /**
                  *  On some hosting the PHP version given with the version of the packet in the distribution
                  *
-                 * @return string
                  *
                  * @since Kunena 6.0
                  */
-                protected function getCleanPhpVersion()
+                protected function getCleanPhpVersion(): string
                 {
                     return PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION . '.' . PHP_RELEASE_VERSION;
                 }
@@ -839,7 +838,7 @@ return new class () implements ServiceProviderInterface {
                  * @throws Exception
                  * @since version 2.0
                  */
-                protected function checkDbo($name, $types)
+                protected function checkDbo($name, $types): bool
                 {
                     $app = Factory::getApplication();
 
@@ -860,7 +859,7 @@ return new class () implements ServiceProviderInterface {
                  * @throws Exception
                  * @since version 2.0
                  */
-                protected function checkPhpExtensions($extensions)
+                protected function checkPhpExtensions($extensions): int
                 {
                     $app = Factory::getApplication();
 
@@ -884,7 +883,7 @@ return new class () implements ServiceProviderInterface {
                  * @throws Exception
                  * @since version 2.0
                  */
-                protected function checkKunena($version)
+                protected function checkKunena($version): bool
                 {
                     $app = Factory::getApplication();
                     $db  = $this->db;

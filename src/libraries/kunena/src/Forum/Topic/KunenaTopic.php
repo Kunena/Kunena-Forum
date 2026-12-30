@@ -493,12 +493,11 @@ class KunenaTopic extends KunenaDatabaseObject
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function authoriseGuestWrite(KunenaUser $user)
+    protected function authoriseGuestWrite(KunenaUser $user): ?KunenaExceptionAuthorise
     {
         // Check if user is guest and they can create or reply topics
         if ($user->userid == 0 && !KunenaFactory::getConfig()->pubWrite) {
@@ -511,11 +510,10 @@ class KunenaTopic extends KunenaDatabaseObject
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 6.0
      */
-    protected function authoriseNotExists(KunenaUser $user)
+    protected function authoriseNotExists(KunenaUser $user): ?KunenaExceptionAuthorise
     {
         // Check that topic does not exist
         if ($this->_exists) {
@@ -528,11 +526,10 @@ class KunenaTopic extends KunenaDatabaseObject
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 6.0
      */
-    protected function authoriseNotHold(KunenaUser $user)
+    protected function authoriseNotHold(KunenaUser $user): ?KunenaExceptionAuthorise
     {
         // Check that topic is not unapproved or deleted
         if ($this->hold) {
@@ -547,12 +544,11 @@ class KunenaTopic extends KunenaDatabaseObject
      *
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @throws  Exception
      * @since   Kunena 8.0
      */
-    protected function authoriseNotInactive(KunenaUser $user)
+    protected function authoriseNotInactive(KunenaUser $user): ?KunenaExceptionAuthorise
     {
         if ($this->isInactive() && !$user->isModerator($this->getCategory())) {
             return new KunenaExceptionAuthorise(Text::sprintf('COM_KUNENA_POST_ERROR_TOPIC_INACTIVE', $this->getInactiveLockDays()), 403);
@@ -564,11 +560,10 @@ class KunenaTopic extends KunenaDatabaseObject
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 6.0
      */
-    protected function authoriseNotMoved(KunenaUser $user)
+    protected function authoriseNotMoved(KunenaUser $user): ?KunenaExceptionAuthorise
     {
         // Check that topic is not moved
         if ($this->moved_id) {
@@ -581,12 +576,11 @@ class KunenaTopic extends KunenaDatabaseObject
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function authoriseNoVotes(KunenaUser $user)
+    protected function authoriseNoVotes(KunenaUser $user): ?KunenaExceptionAuthorise
     {
         $poll   = $this->getPoll();
         $config = KunenaFactory::getConfig();
@@ -601,12 +595,11 @@ class KunenaTopic extends KunenaDatabaseObject
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function authoriseOwn(KunenaUser $user)
+    protected function authoriseOwn(KunenaUser $user): ?KunenaExceptionAuthorise
     {
         // Guests cannot own a topic.
         if (!$user->exists()) {
@@ -635,7 +628,7 @@ class KunenaTopic extends KunenaDatabaseObject
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function authorisePermdelete(KunenaUser $user)
+    protected function authorisePermdelete(KunenaUser $user): false|KunenaExceptionAuthorise|null
     {
         $config = KunenaFactory::getConfig();
 
@@ -654,12 +647,11 @@ class KunenaTopic extends KunenaDatabaseObject
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function authorisePoll(KunenaUser $user)
+    protected function authorisePoll(KunenaUser $user): ?KunenaExceptionAuthorise
     {
         // Check that user can vote
         $poll = $this->getPoll();
@@ -706,12 +698,11 @@ class KunenaTopic extends KunenaDatabaseObject
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function authoriseRead(KunenaUser $user)
+    protected function authoriseRead(KunenaUser $user): ?KunenaExceptionAuthorise
     {
         // Check that user can read topic
         if (!$this->exists()) {
@@ -752,12 +743,11 @@ class KunenaTopic extends KunenaDatabaseObject
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function authoriseUnlocked(KunenaUser $user)
+    protected function authoriseUnlocked(KunenaUser $user): ?KunenaExceptionAuthorise
     {
         // Check that topic is not locked or user is a moderator
         if ($this->locked && !$user->isModerator($this->getCategory())) {
@@ -770,12 +760,11 @@ class KunenaTopic extends KunenaDatabaseObject
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function authoriseVote(KunenaUser $user)
+    protected function authoriseVote(KunenaUser $user): ?KunenaExceptionAuthorise
     {
         // Check that user can vote
         $config = KunenaFactory::getConfig();

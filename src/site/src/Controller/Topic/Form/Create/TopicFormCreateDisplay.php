@@ -119,7 +119,7 @@ class TopicFormCreateDisplay extends KunenaControllerDisplay
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function before()
+    protected function before(): bool
     {
         parent::before();
 
@@ -339,7 +339,7 @@ class TopicFormCreateDisplay extends KunenaControllerDisplay
      *
      * @since   Kunena 6.0
      */
-    protected function canSubscribe()
+    protected function canSubscribe(): bool
     {
         if (
             !$this->me->userid || !$this->config->allowSubscriptions

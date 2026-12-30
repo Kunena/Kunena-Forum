@@ -152,7 +152,7 @@ class UserControllerBanPostsTest extends ControllerTestCase
 
         // Refused to the current user, as KunenaCategory::authoriseRead() does for a category of another forum.
         $category = new class ($this->fetchAll('SELECT * FROM #__kunena_categories WHERE id = ' . self::CATEGORY)[0]) extends KunenaCategory {
-            protected function authoriseRead(KunenaUser $user)
+            protected function authoriseRead(KunenaUser $user): ?KunenaExceptionAuthorise
             {
                 return (int) $user->userid === (int) KunenaUserHelper::getMyself()->userid ? new KunenaExceptionAuthorise('Of another forum', 404) : null;
             }

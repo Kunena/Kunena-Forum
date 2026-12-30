@@ -309,7 +309,7 @@ class TopicFormReplyDisplay extends KunenaControllerDisplay
      * @throws Exception
      * @since   Kunena 6.0
      */
-    protected function canSubscribe()
+    protected function canSubscribe(): bool
     {
         if (
             !$this->me->userid || !$this->config->allowSubscriptions

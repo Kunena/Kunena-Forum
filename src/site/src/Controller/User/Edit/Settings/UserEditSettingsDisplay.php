@@ -277,11 +277,10 @@ class UserEditSettingsDisplay extends UserEditDisplay
      *
      * @param   string  $string  String to be escaped.
      *
-     * @return  string
      *
      * @since   Kunena 6.0
      */
-    protected function escape($string)
+    protected function escape($string): string
     {
         return htmlentities((string) $string, ENT_COMPAT, 'UTF-8');
     }

@@ -370,12 +370,10 @@ trait BBCodeFilesTrait
      * @param   object            $bbcode        bbcode
      * @param   bool              $displayImage  display image
      *
-     * @return  string|void
-     *
      * @since   Kunena 6.0
      * @throws Exception
      */
-    protected function renderAttachment(KunenaAttachment $attachment, object $bbcode, $displayImage = true)
+    protected function renderAttachment(KunenaAttachment $attachment, object $bbcode, $displayImage = true): string
     {
         // Display nothing in subscription mails
         if (!empty($bbcode->context)) {

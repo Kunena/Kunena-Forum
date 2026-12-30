@@ -51,7 +51,7 @@ class WidgetAnnouncementDisplay extends KunenaControllerDisplay
      *
      * @throws  Exception
      */
-    protected function before()
+    protected function before(): bool
     {
         parent::before();
 

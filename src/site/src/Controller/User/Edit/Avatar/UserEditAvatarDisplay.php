@@ -111,7 +111,7 @@ class UserEditAvatarDisplay extends UserEditDisplay
      *
      * @since   Kunena 6.0
      */
-    protected function getGalleries($path)
+    protected function getGalleries($path): array
     {
         $files  = [];
         $images = KunenaAvatarGalleryName::pictures($path, '');
@@ -147,7 +147,7 @@ class UserEditAvatarDisplay extends UserEditDisplay
      *
      * @since   Kunena 6.0
      */
-    protected function getGalleryOptions()
+    protected function getGalleryOptions(): array
     {
         $options = [];
 

@@ -79,6 +79,8 @@ return RectorConfig::configure()
         ],
         // The methods are not called for each data set.
         ExplicitMockExpectsCallRector::class => [__DIR__ . '/tests/Unit/Libraries/Kunena/Forum/Message/KunenaMessageNotificationDeletedTest.php'],
+        // The parameters are declared in the plugin class of Joomla, which Rector does not load.
+        IssetOnPropertyObjectToPropertyExistsRector::class => [__DIR__ . '/src/plugins'],
         RecastingRemovalRector::class => [
             // The start has no native type, the cast makes it a number.
             __DIR__ . '/src/libraries/kunena/src/Pagination/KunenaPagination.php',

@@ -135,7 +135,7 @@ class TopicModerateDisplay extends KunenaControllerDisplay
         $this->topicIcons = $template->getTopicIcons(false, (int) $this->topic->icon_id);
 
         // Have a link to moderate user as well.
-        if (isset($this->message)) {
+        if ($this->message !== null) {
             $user = $this->message->getAuthor();
 
             if ($user->exists()) {

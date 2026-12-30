@@ -177,7 +177,7 @@ $this->document->addScript(Uri::root() . 'media/kunena/core/js/category-edit.js'
                                                                 </p>
                                                             <?php endif; ?>
                                                             <input id="kcat-icon-image" class="form-control w-100" type="file" name="icon_image" accept="image/png,image/jpeg,image/gif,image/webp"/>
-                                                            <p><?php echo Text::sprintf('COM_KUNENA_CATEGORY_ICON_IMAGE_DESC', (int) (KunenaCategoryIcon::MAX_SIZE / 1024)); ?></p>
+                                                            <p><?php echo Text::sprintf('COM_KUNENA_CATEGORY_ICON_IMAGE_DESC', KunenaCategoryIcon::MAX_SIZE / 1024); ?></p>
                                                         </td>
                                                     </tr>
                                                     <tr>

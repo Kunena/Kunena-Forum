@@ -176,7 +176,7 @@ class KunenaUpdateCheck
 
         usort($versions, version_compare(...));
 
-        return $versions !== [] ? (string) end($versions) : '';
+        return $versions !== [] ? end($versions) : '';
     }
 
     /**

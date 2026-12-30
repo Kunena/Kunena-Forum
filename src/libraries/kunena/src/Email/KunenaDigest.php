@@ -556,8 +556,8 @@ abstract class KunenaDigest
                     $excerpt = $config->mailFull ? mb_substr(trim(preg_replace('/\s+/', ' ', (string) KunenaParser::stripBBCode((string) $message->message, 0, false))), 0, 200, 'UTF-8') : '';
 
                     $items[] = self::postItem(
-                        (string) $message->getAuthor()->getName('', false),
-                        (string) $message->getTime()->toKunena('datetime', $timezone),
+                        $message->getAuthor()->getName('', false),
+                        $message->getTime()->toKunena('datetime', $timezone),
                         KunenaEmail::utm($base . $message->getPermaUrl(null, false)),
                         $excerpt,
                         Text::_('COM_KUNENA_DIGEST_READ')

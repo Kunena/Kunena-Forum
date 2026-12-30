@@ -314,7 +314,7 @@ trait MessageNotificationTrait
         // The followers of the author get an e-mail about a new topic of him (if they may read the category and do not
         // get the e-mail already as subscribers of the category).
         if (!$this->parent && !$this->hold && KunenaUserFollow::isEnabled()) {
-            $known    = array_map(static fn ($recipient): int => (int) $recipient->id, (array) $emailToList);
+            $known    = array_map(static fn ($recipient): int => (int) $recipient->id, $emailToList);
             $category = $this->getCategory();
 
             foreach (KunenaUserFollow::getRecipients((int) $this->userid) as $follower) {

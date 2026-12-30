@@ -77,7 +77,7 @@ class TemplateStylesCompileTest extends UnitTestCase
             $this->assertMatchesRegularExpression('/\[data-agora-layout="?chat"?\] \.agora-chat \.agora-chat-bubble\.message-deleted\{background:color-mix/', $css);
             // The main button stays readable under the pointer in the dark scheme: its background was the accent mixed with white.
             $this->assertMatchesRegularExpression('/--agora-accent-hover: ?color-mix\(in srgb, ?var\(--agora-accent\) 82%, ?#000\)/', $css);
-            $this->assertStringNotContainsString('var(--agora-accent-strong)', implode('', (array) (preg_match_all('/--bs-btn-hover-bg:[^;}]*/', $css, $found) ? $found[0] : [])));
+            $this->assertStringNotContainsString('var(--agora-accent-strong)', implode('', preg_match_all('/--bs-btn-hover-bg:[^;}]*/', $css, $found) ? $found[0] : []));
             $this->assertMatchesRegularExpression('/--bs-btn-hover-bg: ?var\(--agora-accent-hover\)/', $css);
             $this->assertMatchesRegularExpression('/\[data-bs-theme="?dark"?\] \.btn-danger\{--bs-btn-color: ?#1c0b0b\}/', $css);
             // A link or a title under the pointer stays readable in the dark scheme.

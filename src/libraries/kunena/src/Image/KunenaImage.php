@@ -52,7 +52,7 @@ class KunenaImage extends Image
         // (a fatal error), and every page which showed the avatar failed for every visitor, again on each visit.
         $perPixel = $file !== null && self::isTurned($file) ? 12.0 : 5.0;
 
-        $limit = trim((string) \ini_get('memory_limit'));
+        $limit = trim(\ini_get('memory_limit'));
         $bytes = (float) $limit;
 
         switch (strtolower(substr($limit, -1))) {

@@ -202,6 +202,8 @@ class KunenaParserStripBBCodeTest extends UnitTestCase
             'a map in capitals'       => ['Meet at [MAP type=roadmap zoom=10]Eindhoven[/MAP] today', 'Meet at today'],
             'an item of eBay'         => ['Buy [ebay]123456789[/ebay] now', 'Buy now'],
             'eBay in capitals'        => ['Buy [EBAY]123456789[/EBAY] now', 'Buy now'],
+            'a file'                  => ['Read [file name=a.pdf size=100]https://x.test/a.pdf[/file] first', 'Read first'],
+            'a chart of Tableau'      => ['Look at [tableau]https://x.test/views/a[/tableau] today', 'Look at today'],
             // The template has the emoticons turned off: the page shows the codes too.
             'emoticons turned off'    => ['Hello :) :rolleyes:', 'Hello :) :rolleyes:'],
             // The text for some readers only.

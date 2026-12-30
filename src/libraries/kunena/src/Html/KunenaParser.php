@@ -650,7 +650,7 @@ abstract class KunenaParser
         // whole block out left the tooltip and the description of a topic empty when the post was in colour or started with a
         // link. removeBlocks() takes the names in any case and a block in a block of the same tag (the regular expressions here
         // left the text of [QUOTE] and [SPOILER], and the text after a quote in a quote).
-        $txt = self::removeBlocks($txt, ['spoiler', 'code', 'attachment', 'article', 'video', 'img', 'quote', 'tweet', 'instagram', 'soundcloud', 'map', 'ebay']);
+        $txt = self::removeBlocks($txt, ['spoiler', 'code', 'attachment', 'file', 'article', 'video', 'img', 'quote', 'tweet', 'instagram', 'soundcloud', 'map', 'ebay', 'tableau']);
         $txt = preg_replace('/\[(?:attachment|image)\]/i', '', $txt);
         $txt = preg_replace('/\[PRIVATE(.*?)\]/s', '', $txt);
 

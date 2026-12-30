@@ -650,7 +650,7 @@ class KunenaAttachment extends KunenaDatabaseObject
             return;
         }
 
-        if (self::$_directory != substr($this->folder, 0, \strlen(self::$_directory))) {
+        if (!str_starts_with($this->folder, self::$_directory)) {
             return;
         }
 

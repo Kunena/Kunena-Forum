@@ -74,7 +74,7 @@ class KunenaUserExportWriteTest extends LibraryTestCase
 
             return $driver;
         });
-        $container->share(DatabaseInterface::class, static fn () => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
         $container->share(UserFactoryInterface::class, static fn (): Stub => $users);
         Factory::$container   = $container;
         Factory::$application = $app;

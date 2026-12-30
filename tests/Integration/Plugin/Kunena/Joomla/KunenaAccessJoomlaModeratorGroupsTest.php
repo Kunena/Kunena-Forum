@@ -13,6 +13,7 @@
 namespace Kunena\Tests\Integration\Plugin\Kunena\Joomla;
 
 use Joomla\CMS\Factory;
+use Joomla\Database\DatabaseDriver;
 use Joomla\DI\Container;
 use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
@@ -48,7 +49,7 @@ class KunenaAccessJoomlaModeratorGroupsTest extends IntegrationTestCase implemen
         $driver             = $this->getDBDriver();
         $this->container    = Factory::$container;
         Factory::$container = new Container();
-        Factory::$container->share('DatabaseDriver', static fn () => $driver);
+        Factory::$container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
 
         $this->insertRows('#__usergroups', [
             ['id' => 1, 'parent_id' => 0, 'lft' => 1, 'rgt' => 10, 'title' => 'Public'],

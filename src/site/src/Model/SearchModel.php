@@ -252,7 +252,7 @@ class SearchModel extends KunenaModel
         $counts = [];
 
         foreach (explode('|', $tags) as $tag) {
-            if (!array_filter(explode('|', $tags), static fn ($other): bool => $other !== $tag && str_starts_with($tag, $other))) {
+            if (!array_filter(explode('|', $tags), static fn (string $other): bool => $other !== $tag && str_starts_with($tag, $other))) {
                 $counts[] = '(LENGTH(' . $lower . ') - LENGTH(REPLACE(' . $lower . ', ' . $db->quote('[' . $tag) . ", ''))) DIV " . (\strlen($tag) + 1);
             }
         }

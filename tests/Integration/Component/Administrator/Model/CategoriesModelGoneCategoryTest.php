@@ -15,6 +15,7 @@ namespace Kunena\Tests\Integration\Component\Administrator\Model;
 use Joomla\CMS\Factory;
 use Kunena\Forum\Administrator\Controller\CategoriesController;
 use Kunena\Forum\Administrator\Model\CategoriesModel;
+use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Tests\Integration\Component\ControllerTestCase;
 use ReflectionClass;
@@ -50,7 +51,7 @@ class CategoriesModelGoneCategoryTest extends ControllerTestCase
         $model->setState('list.start', $start);
         $model->setState('list.limit', $limit);
 
-        $ids = array_map(static fn ($row): int => (int) $row->id, array_values($model->getAdminCategories()));
+        $ids = array_map(static fn (KunenaCategory $row): int => (int) $row->id, array_values($model->getAdminCategories()));
 
         return [$ids, $model->getState('filter.category')];
     }

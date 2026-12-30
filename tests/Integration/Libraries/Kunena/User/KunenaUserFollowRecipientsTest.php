@@ -97,7 +97,7 @@ class KunenaUserFollowRecipientsTest extends IntegrationTestCase implements DBTe
 
     public function testABannedFollowerGetsNoMail(): void
     {
-        $ids = array_map(static fn ($row): int => (int) $row->id, KunenaUserFollow::getRecipients(42));
+        $ids = array_map(static fn (object $row): int => (int) $row->id, KunenaUserFollow::getRecipients(42));
         sort($ids);
 
         $this->assertSame([101, 103], $ids);

@@ -17,6 +17,7 @@ use Joomla\CMS\Event\Privacy\RemoveDataEvent;
 use Joomla\CMS\Factory;
 use Joomla\CMS\User\User;
 use Joomla\Component\Privacy\Administrator\Table\RequestTable;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
@@ -58,8 +59,8 @@ class ExportDataOfOthersTest extends IntegrationTestCase implements DBTestInterf
 
         $driver    = $this->getDBDriver();
         $container = new Container();
-        $container->share(DatabaseInterface::class, static fn () => $driver);
-        $container->share('DatabaseDriver', static fn () => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
 
         $this->savedContainer = Factory::$container;
         Factory::$container   = $container;

@@ -210,7 +210,7 @@ abstract class KunenaRoute
         }
 
         $db    = Factory::getContainer()->get('DatabaseDriver');
-        $likes = array_map(static fn ($alias): string => $db->quoteName('alias') . ' LIKE ' . $db->quote($alias . '%'), array_values($wanted));
+        $likes = array_map(static fn (string $alias): string => $db->quoteName('alias') . ' LIKE ' . $db->quote($alias . '%'), array_values($wanted));
         $query = $db->createQuery()
             ->select('*')
             ->from($db->quoteName('#__kunena_aliases'))

@@ -18,6 +18,7 @@ namespace Kunena\Tests\Unit\Codebase;
 use DOMDocument;
 use FilesystemIterator;
 use Kunena\Tests\Unit\UnitTestCase;
+use LibXMLError;
 use PHPUnit\Framework\Attributes\DataProvider;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
@@ -50,7 +51,7 @@ final class AllXmlFilesTest extends UnitTestCase
         try {
             $document = new DOMDocument();
             $document->load($file, LIBXML_NONET);
-            $errors = array_map(static fn ($error): string => "line {$error->line}: " . trim($error->message), libxml_get_errors());
+            $errors = array_map(static fn (LibXMLError $error): string => "line {$error->line}: " . trim($error->message), libxml_get_errors());
         } finally {
             libxml_clear_errors();
             libxml_use_internal_errors($before);

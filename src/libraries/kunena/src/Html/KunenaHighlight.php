@@ -55,7 +55,7 @@ class KunenaHighlight
 
         // The longest first: "forum" before "for".
         usort($words, static fn ($a, $b): int => mb_strlen($b) <=> mb_strlen($a));
-        $pattern = '/(' . implode('|', array_map(static fn ($word): string => preg_quote($word, '/'), $words)) . ')/iu';
+        $pattern = '/(' . implode('|', array_map(static fn (string $word): string => preg_quote($word, '/'), $words)) . ')/iu';
 
         $document = new DOMDocument();
         $previous = libxml_use_internal_errors(true);

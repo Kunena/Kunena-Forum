@@ -141,7 +141,7 @@ class KunenaTopicRedirectTest extends LibraryTestCase
             $this->insertRow('#__kunena_topics', ['id' => $id, 'category_id' => 3, 'subject' => 'Topic', 'hold' => $hold, 'moved_id' => $moved, 'language' => '*']);
         }
 
-        $gone = fn (): array => array_map(static fn ($row): string => basename($row[0]), $this->rows());
+        $gone = fn (): array => array_map(static fn (array $row): string => basename($row[0]), $this->rows());
 
         KunenaTopicHelper::trash([12, 13, 14]);
         $this->assertSame(['12'], $gone());

@@ -14,6 +14,7 @@ namespace Kunena\Tests\Integration\Component\Administrator\Install;
 
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Language;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Kunena\Tests\Integration\DBTestInterface;
@@ -93,8 +94,8 @@ class UpdateConfigurationOf52Test extends IntegrationTestCase implements DBTestI
 
         $driver    = $this->getDBDriver();
         $container = new Container();
-        $container->share(DatabaseInterface::class, static fn () => $driver);
-        $container->share('DatabaseDriver', static fn () => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
 
         $language = $this->createStub(Language::class);
         $language->method('_')->willReturnArgument(0);

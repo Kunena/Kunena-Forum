@@ -144,8 +144,8 @@ class PackageScriptTemporaryFolderTest extends UnitTestCase
         };
 
         $container = new Container();
-        $container->share(DatabaseInterface::class, static fn () => $db);
-        $container->share(AdministratorApplication::class, static fn () => $app);
+        $container->share(DatabaseInterface::class, static fn (): object => $db);
+        $container->share(AdministratorApplication::class, static fn (): object => $app);
         Factory::$container   = $container;
         Factory::$application = $app;
 

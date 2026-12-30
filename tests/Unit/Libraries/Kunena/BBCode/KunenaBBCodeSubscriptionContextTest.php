@@ -106,7 +106,7 @@ class KunenaBBCodeSubscriptionContextTest extends UnitTestCase
 
             preg_match_all("/displayField\\('message'[^)]*\\)/", $source, $calls);
 
-            $html = array_values(array_filter($calls[0], static fn ($call): bool => !str_contains($call, 'false')));
+            $html = array_values(array_filter($calls[0], static fn (string $call): bool => !str_contains($call, 'false')));
 
             $this->assertNotEmpty($html, $layout . ' renders the message in HTML.');
 

@@ -17,6 +17,7 @@ use Joomla\CMS\Application\AdministratorApplication;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Installer\InstallerScriptInterface;
 use Joomla\CMS\Language\Language;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Kunena\Tests\Integration\DBTestInterface;
@@ -55,7 +56,7 @@ class OpenUpdatesTest extends IntegrationTestCase implements DBTestInterface
 
         $driver    = $this->getDBDriver();
         $container = new Container();
-        $container->share('DatabaseDriver', static fn () => $driver);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
 
         $this->savedContainer   = Factory::$container;
         $this->savedApplication = Factory::$application;
@@ -169,8 +170,8 @@ class OpenUpdatesTest extends IntegrationTestCase implements DBTestInterface
         $driver->setQuery('CREATE TABLE IF NOT EXISTS #__extensions (type varchar(20) NOT NULL, element varchar(100) NOT NULL, manifest_cache text NOT NULL)')->execute();
 
         $container = new Container();
-        $container->share(DatabaseInterface::class, static fn () => $driver);
-        $container->share(AdministratorApplication::class, static fn () => $app);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
+        $container->share(AdministratorApplication::class, static fn (): object => $app);
         Factory::$application = $app;
 
         // Joomla loads the texts of the script from the folder of the unpacked package, before the script runs.

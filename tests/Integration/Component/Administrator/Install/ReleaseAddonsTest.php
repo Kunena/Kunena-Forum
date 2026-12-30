@@ -16,6 +16,7 @@ use Joomla\CMS\Application\AdministratorApplication;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Installer\InstallerScriptInterface;
 use Joomla\CMS\Language\Language;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Kunena\Forum\Libraries\Install\KunenaObsoleteFiles;
@@ -81,7 +82,7 @@ class ReleaseAddonsTest extends IntegrationTestCase implements DBTestInterface
         )->execute();
 
         $container = new Container();
-        $container->share(DatabaseInterface::class, static fn () => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
         $container->share(AdministratorApplication::class, $this->app);
         Factory::$container   = $container;
         Factory::$application = $this->app;

@@ -13,6 +13,7 @@
 namespace Kunena\Tests\Integration\Libraries\Kunena\Forum\Announcement;
 
 use Joomla\CMS\Factory;
+use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Forum\Announcement\KunenaAnnouncement;
 use Kunena\Forum\Libraries\Forum\Announcement\KunenaAnnouncementHelper;
 use Kunena\Forum\Libraries\User\KunenaUser;
@@ -25,6 +26,8 @@ use PHPUnit\Framework\Attributes\DataProvider;
 class KunenaAnnouncementDatesTest extends LibraryTestCase
 {
     private const string NONE = '1000-01-01 00:00:00';
+
+    protected array $settings = ['bannerAnnouncement' => 0];
 
     protected function setUp(): void
     {
@@ -58,6 +61,32 @@ class KunenaAnnouncementDatesTest extends LibraryTestCase
         $ids = array_map(static fn (KunenaAnnouncement $announcement): int => (int) $announcement->id, array_values(KunenaAnnouncementHelper::getAnnouncements(0, 10)));
 
         $this->assertSame([2, 1], $ids);
+    }
+
+    /**
+     * The announcement which the admin chose for the banner is found however many newer ones there are: only the newest hundred were looked at.
+     */
+    public function testTheBannerIsTheChosenOneBehindAHundredNewerOnes(): void
+    {
+        for ($id = 6; $id <= 106; $id++) {
+            $this->insertRow('#__kunena_announcement', [
+                'id'        => $id, 'title' => "Announcement $id", 'created_by' => 10, 'sdescription' => '', 'description' => '', 'created' => self::NONE,
+                'published' => 1, 'publish_up' => self::NONE, 'publish_down' => self::NONE, 'ordering' => 0, 'showdate' => 1,
+            ]);
+        }
+
+        // One which cannot be seen (3 starts later, 99999999 is deleted) gives the newest.
+        foreach ([0 => 106, 1 => 1, 2 => 2, 3 => 106, 4 => 106, 5 => 106, 50 => 50, 99999999 => 106] as $chosen => $shown) {
+            KunenaConfig::getInstance()->bannerAnnouncement = $chosen;
+
+            $this->assertSame($shown, (int) KunenaAnnouncementHelper::getBanner()?->id, "Chosen: $chosen");
+        }
+    }
+
+    #[DataProvider('announcements')]
+    public function testIsVisible(int $id, bool $public): void
+    {
+        $this->assertSame($public, KunenaAnnouncementHelper::isVisible($id));
     }
 
     public static function announcements(): array

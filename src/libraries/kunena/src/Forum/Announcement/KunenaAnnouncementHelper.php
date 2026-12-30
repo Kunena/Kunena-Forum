@@ -165,19 +165,15 @@ abstract class KunenaAnnouncementHelper
     public static function getBanner(): ?KunenaAnnouncement
     {
         $chosen = (int) KunenaConfig::getInstance()->bannerAnnouncement;
-        $items  = self::getAnnouncements(0, $chosen ? 100 : 1);
 
-        if ($items === []) {
-            return null;
+        // By its id: it was looked for in the newest hundred, and an older one was never shown.
+        if ($chosen && self::isVisible($chosen)) {
+            return self::get($chosen);
         }
 
-        foreach ($chosen ? $items : [] as $item) {
-            if ((int) $item->id === $chosen) {
-                return $item;
-            }
-        }
+        $items = self::getAnnouncements(0, 1);
 
-        return reset($items);
+        return reset($items) ?: null;
     }
 
     /**
@@ -260,6 +256,8 @@ abstract class KunenaAnnouncementHelper
      */
     public static function isVisible(int $id): bool
     {
-        return array_any(self::getAnnouncements(0, 100), fn (KunenaAnnouncement $item): bool => (int) $item->id === $id);
+        $announcement = self::get($id);
+
+        return $announcement->exists() && (int) $announcement->published === 1 && $announcement->isPublishedNow();
     }
 }

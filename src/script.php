@@ -274,7 +274,6 @@ return new class () implements ServiceProviderInterface {
                  */
                 public function postflight(string $type, InstallerAdapter $parent): bool
                 {
-
                     if ($type === 'uninstall') {
                         // Joomla leaves the folder of the plugins of the group: it goes unless a plugin of somebody else is in it.
                         $folder = JPATH_PLUGINS . '/kunena';

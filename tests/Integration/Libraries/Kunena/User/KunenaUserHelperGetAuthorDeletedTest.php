@@ -46,7 +46,6 @@ class KunenaUserHelperGetAuthorDeletedTest extends IntegrationTestCase implement
      */
     private array $saved = [];
 
-
     public function getSchemasToLoad(): array
     {
         return ['kunena', 'fields', 'joomla'];

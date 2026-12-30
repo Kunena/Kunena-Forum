@@ -12,14 +12,14 @@
 
 namespace Kunena\Tests\Unit\Libraries\Kunena\BBCode;
 
+use AllowDynamicProperties;
+use DOMDocument;
+use DOMNodeList;
 use Kunena\Forum\Libraries\BBCode\KunenaBBCodeLibrary;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use Nbbc\BBCode;
 use PHPUnit\Framework\Attributes\DataProvider;
-use AllowDynamicProperties;
-use DOMDocument;
-use DOMNodeList;
 
 /**
  * [url class=...]: the parameter was printed into the class attribute as the member wrote it, so a quote left the attribute

@@ -12,6 +12,7 @@
 
 namespace Kunena\Tests\Integration\Component\Administrator\Controller;
 
+use Closure;
 use Joomla\CMS\Application\AdministratorApplication;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Language;
@@ -40,7 +41,6 @@ use Kunena\Tests\Integration\IntegrationTestCase;
 use PHPUnit\Framework\MockObject\Stub;
 use ReflectionClass;
 use ReflectionProperty;
-use Closure;
 
 /**
  * Tools > Synchronize users > "Delete lifetime ban users": the Joomla accounts of the members banned for life which are blocked are

@@ -12,6 +12,7 @@
 
 namespace Kunena\Tests\Unit\Libraries\Kunena\Forum\Message;
 
+use Exception;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Language;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
@@ -21,7 +22,6 @@ use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Tests\Unit\UnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
-use Exception;
 use ReflectionMethod;
 use ReflectionProperty;
 

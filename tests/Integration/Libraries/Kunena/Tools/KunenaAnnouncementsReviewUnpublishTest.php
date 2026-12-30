@@ -12,6 +12,7 @@
 
 namespace Kunena\Tests\Integration\Libraries\Kunena\Tools;
 
+use Closure;
 use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Cache\Controller\OutputController;
 use Joomla\CMS\Factory;
@@ -25,7 +26,6 @@ use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
 use PHPUnit\Framework\MockObject\Stub;
 use ReflectionProperty;
-use Closure;
 
 /**
  * The tool "Announcements review" empties the cache of the layouts when it unpublishes announcements, as a save of an announcement

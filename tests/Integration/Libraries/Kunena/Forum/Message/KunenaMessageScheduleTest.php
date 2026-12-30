@@ -43,9 +43,9 @@ use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
 use PHPUnit\Framework\MockObject\Stub;
 use ReflectionClass;
+use ReflectionMethod;
 use ReflectionProperty;
 use RuntimeException;
-use ReflectionMethod;
 
 /**
  * A scheduled reply (issue #9830) is published by the scheduler task when its time has come, as if its author posted it then: it is

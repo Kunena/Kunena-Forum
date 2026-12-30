@@ -12,6 +12,7 @@
 
 namespace Kunena\Tests\Integration\Libraries\Kunena\Forum\Message;
 
+use Exception;
 use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Factory;
@@ -45,7 +46,6 @@ use Kunena\Tests\Unit\Support\Files;
 use PHPUnit\Framework\MockObject\Stub;
 use ReflectionClass;
 use ReflectionProperty;
-use Exception;
 
 /**
  * Approving a message counts it once (issue #9619): the first post of an unapproved topic, which publishes the topic, and a reply in

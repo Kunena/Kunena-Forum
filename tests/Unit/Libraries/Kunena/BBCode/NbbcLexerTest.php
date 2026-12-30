@@ -12,12 +12,12 @@
 
 namespace Kunena\Tests\Unit\Libraries\Kunena\BBCode;
 
+use Exception;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use Nbbc\BBCode;
 use Nbbc\BBCodeException;
 use Nbbc\BBCodeLexer;
-use Exception;
 
 /**
  * The lexer of the parser Nbbc (Kunena 7.1): an unclosed [ followed by many quotes made the pattern of a tag backtrack until PCRE

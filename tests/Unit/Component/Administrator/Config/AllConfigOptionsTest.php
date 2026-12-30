@@ -12,15 +12,15 @@
 
 namespace Kunena\Tests\Unit\Component\Administrator\Config;
 
+use DOMDocument;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
-use ReflectionMethod;
-use SimpleXMLElement;
-use DOMDocument;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
+use ReflectionMethod;
+use SimpleXMLElement;
 
 /**
  * Every option of the configuration of the forum (src/admin/config.xml): one test case for each option. A new option which has

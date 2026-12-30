@@ -15,6 +15,8 @@ namespace Kunena\Tests\Integration\Plugin\System\Kunena;
 use Joomla\CMS\Application\AdministratorApplication;
 use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Component\ComponentHelper;
+use Joomla\CMS\Event\User\AfterDeleteEvent;
+use Joomla\CMS\Event\User\AfterSaveEvent;
 use Joomla\CMS\Extension\ComponentInterface;
 use Joomla\CMS\Extension\ExtensionHelper;
 use Joomla\CMS\Factory;
@@ -23,8 +25,6 @@ use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\CMS\Session\Session;
 use Joomla\CMS\User\User;
 use Joomla\CMS\User\UserFactoryInterface;
-use Joomla\CMS\Event\User\AfterDeleteEvent;
-use Joomla\CMS\Event\User\AfterSaveEvent;
 use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
@@ -45,9 +45,9 @@ use Kunena\Forum\Plugin\System\Kunena\Extension\Kunena;
 use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
+use PHPUnit\Framework\MockObject\Stub;
 use ReflectionClass;
 use ReflectionProperty;
-use PHPUnit\Framework\MockObject\Stub;
 
 /**
  * A user who is deleted in Joomla loses the karma he gave and the karma he got. The karma which other users gave him stayed, as

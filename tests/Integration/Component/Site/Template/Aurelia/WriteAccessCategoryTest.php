@@ -13,6 +13,7 @@
 namespace Kunena\Tests\Integration\Component\Site\Template\Aurelia;
 
 use Closure;
+use Exception;
 use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Factory;
 use Joomla\Input\Input;
@@ -31,7 +32,6 @@ use Kunena\Tests\Unit\Support\Files;
 use PHPUnit\Framework\Attributes\DataProvider;
 use ReflectionClass;
 use ReflectionProperty;
-use Exception;
 
 /**
  * The box "Forum Access" (the template option "Write Access") of the page of a category: the layout took the id of the category as

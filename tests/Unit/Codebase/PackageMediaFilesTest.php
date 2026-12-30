@@ -12,14 +12,14 @@
 
 namespace Kunena\Tests\Unit\Codebase;
 
+use FilesystemIterator;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use Phing\Io\DirectoryScanner;
 use Phing\Phing;
-use SimpleXMLElement;
-use FilesystemIterator;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
+use SimpleXMLElement;
 
 /**
  * The media folder of a checkout which a test site is linked to has the uploads of that site: the build put the attachments and the

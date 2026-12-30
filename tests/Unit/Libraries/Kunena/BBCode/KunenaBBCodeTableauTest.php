@@ -12,14 +12,14 @@
 
 namespace Kunena\Tests\Unit\Libraries\Kunena\BBCode;
 
+use AllowDynamicProperties;
+use DOMDocument;
+use DOMNodeList;
 use Kunena\Forum\Libraries\BBCode\KunenaBBCodeLibrary;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use Nbbc\BBCode;
 use PHPUnit\Framework\Attributes\DataProvider;
-use AllowDynamicProperties;
-use DOMDocument;
-use DOMNodeList;
 
 /**
  * [tableau]: two parts of the address were printed into attributes with single quotes, and a single quote is not always encoded

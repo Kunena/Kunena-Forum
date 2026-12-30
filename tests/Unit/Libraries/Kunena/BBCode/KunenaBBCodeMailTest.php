@@ -22,8 +22,8 @@ use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use Nbbc\BBCode;
 use PHPUnit\Framework\Attributes\DataProvider;
-use Throwable;
 use ReflectionProperty;
+use Throwable;
 
 /**
  * The tags of a post in the e-mails to the subscribers (the context "subscription"): a mail program runs no script and shows no frame.

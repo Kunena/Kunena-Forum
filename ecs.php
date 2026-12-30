@@ -13,7 +13,6 @@ use PhpCsFixer\Fixer\ControlStructure\TrailingCommaInMultilineFixer;
 use PhpCsFixer\Fixer\FunctionNotation\NativeFunctionInvocationFixer;
 use PhpCsFixer\Fixer\Import\FullyQualifiedStrictTypesFixer;
 use PhpCsFixer\Fixer\Import\GlobalNamespaceImportFixer;
-use PhpCsFixer\Fixer\Import\OrderedImportsFixer;
 use PhpCsFixer\Fixer\LanguageConstruct\CombineConsecutiveIssetsFixer;
 use PhpCsFixer\Fixer\LanguageConstruct\CombineConsecutiveUnsetsFixer;
 use PhpCsFixer\Fixer\Operator\BinaryOperatorSpacesFixer;
@@ -58,8 +57,6 @@ return ECSConfig::configure()
             '*/KunenaAttachmentDeleteFileTest.php',
             '*/InboxAttachmentsFolderTest.php',
         ],
-        // The tests do not follow these rules yet.
-        OrderedImportsFixer::class        => ['*/tests/*'],
         // These methods are called by their names: by NBBC, the diagnostics, the layouts and the tasks of the requests.
         CamelCapsMethodNameSniff::class => ['*/src/BBCode/*', '*/KunenaDiagnostics.php', '*/KunenaIcons.php', '*/KunenaTemplate.php', '*/site/src/Controllers/TopicsController.php'],
         // Joomla and Kunena load the installer scripts and the template classes by these names.

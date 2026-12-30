@@ -12,6 +12,7 @@
 
 namespace Kunena\Tests\Integration\Plugin\Task\Kunena;
 
+use Closure;
 use Joomla\CMS\Application\AdministratorApplication;
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Cache\CacheControllerFactoryInterface;
@@ -49,7 +50,6 @@ use PHPUnit\Framework\MockObject\Stub;
 use ReflectionClass;
 use ReflectionMethod;
 use ReflectionProperty;
-use Closure;
 use RuntimeException;
 
 /**

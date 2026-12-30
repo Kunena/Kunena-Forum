@@ -12,6 +12,7 @@
 
 namespace Kunena\Tests\Unit\Codebase;
 
+use FilesystemIterator;
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Document\HtmlDocument;
 use Joomla\CMS\Menu\AbstractMenu;
@@ -20,7 +21,6 @@ use Joomla\Registry\Registry;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use PHPUnit\Framework\Attributes\TestWith;
-use FilesystemIterator;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 use ReflectionMethod;

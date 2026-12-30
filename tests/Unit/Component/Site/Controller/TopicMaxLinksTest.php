@@ -24,9 +24,9 @@ use Kunena\Forum\Site\Controllers\TopicController;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
-use ReflectionProperty;
 use ReflectionClass;
 use ReflectionMethod;
+use ReflectionProperty;
 use stdClass;
 
 /**

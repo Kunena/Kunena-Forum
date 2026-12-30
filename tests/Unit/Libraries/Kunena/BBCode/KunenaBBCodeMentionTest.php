@@ -12,14 +12,14 @@
 
 namespace Kunena\Tests\Unit\Libraries\Kunena\BBCode;
 
+use AllowDynamicProperties;
+use DOMDocument;
+use DOMNodeList;
 use Kunena\Forum\Libraries\BBCode\KunenaBBCodeLibrary;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use Nbbc\BBCode;
 use PHPUnit\Framework\Attributes\DataProvider;
-use AllowDynamicProperties;
-use DOMDocument;
-use DOMNodeList;
 
 /**
  * [mention]: the parsed content of the tag was printed into the title attribute of the link. Text is encoded by the parser, but

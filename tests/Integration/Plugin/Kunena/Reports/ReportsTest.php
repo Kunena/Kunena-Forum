@@ -12,6 +12,7 @@
 
 namespace Kunena\Tests\Integration\Plugin\Kunena\Reports;
 
+use Closure;
 use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Event\GenericEvent;
 use Joomla\CMS\Factory;
@@ -37,7 +38,6 @@ use Kunena\Tests\Integration\IntegrationTestCase;
 use PHPUnit\Framework\MockObject\Stub;
 use ReflectionClass;
 use ReflectionProperty;
-use Closure;
 
 /**
  * The plugin Kunena - Reports, which makes a topic of the reports of a post in a category of the moderators.

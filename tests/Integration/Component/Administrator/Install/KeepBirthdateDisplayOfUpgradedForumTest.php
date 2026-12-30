@@ -62,7 +62,7 @@ class KeepBirthdateDisplayOfUpgradedForumTest extends IntegrationTestCase implem
         $config->setValue(null, $this->createStub(KunenaConfig::class));
 
         // The table of the extensions of Joomla is not in the schema of the tests: it is there for this test only.
-        $driver->setQuery('CREATE TABLE IF NOT EXISTS #__extensions (extension_id int NOT NULL AUTO_INCREMENT PRIMARY KEY, type varchar(20) NOT NULL DEFAULT \'\', element varchar(100) NOT NULL DEFAULT \'\', params text NOT NULL)')->execute();
+        $driver->setQuery("CREATE TABLE IF NOT EXISTS #__extensions (extension_id int NOT NULL AUTO_INCREMENT PRIMARY KEY, type varchar(20) NOT NULL DEFAULT '', element varchar(100) NOT NULL DEFAULT '', params text NOT NULL)")->execute();
 
         require_once Files::path('src/admin/install/sql/updates/php/8.0.0-2026-12-20_keep_birthdate_display_of_upgraded_forum.php');
     }

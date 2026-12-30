@@ -268,7 +268,7 @@ trait BBCodeMediaTrait
 
         // Display tag in activity streams etc.. And with the button of the editor turned off: the tweets which are in posts already were gone too.
         if (!empty($bbcode->parent->forceMinimal) || (KunenaFactory::getTemplate()->isHmvc() && !$this->templateParams->get('X_Social'))) {
-            return "<a data-kunena-media href=\"https://x.com/kunena/status/" . $tweetid . "\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">" . Text::_('COM_KUNENA_LIB_BBCODE_TWEET_STATUS_LINK') . "</a>";
+            return '<a data-kunena-media href="https://x.com/kunena/status/' . $tweetid . '" rel="nofollow noopener noreferrer" target="_blank">' . Text::_('COM_KUNENA_LIB_BBCODE_TWEET_STATUS_LINK') . "</a>";
         }
 
         // A tweet which was read before is shown at once. Another one is read from X after the page (two requests to X, of up to

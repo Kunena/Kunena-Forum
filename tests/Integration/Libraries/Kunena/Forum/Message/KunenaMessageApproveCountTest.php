@@ -392,7 +392,7 @@ class KunenaMessageApproveCountTest extends IntegrationTestCase implements DBTes
                 $this->seed(KunenaForum::PUBLISHED, 1, 1, 1, [[10, 0, KunenaForum::PUBLISHED, time()]]);
             }
 
-            $this->getDBDriver()->setQuery('UPDATE #__kunena_messages SET ip = \'\', hold = ' . $hold . ' WHERE id = 10')->execute();
+            $this->getDBDriver()->setQuery("UPDATE #__kunena_messages SET ip = '', hold = " . $hold . ' WHERE id = 10')->execute();
             $first = $this->fetchAll('SELECT m.ip, t.message FROM #__kunena_messages AS m INNER JOIN #__kunena_messages_text AS t ON t.mesid = m.id WHERE m.id = 10')[0];
 
             $message          = new KunenaMessage();

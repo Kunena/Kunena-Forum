@@ -724,7 +724,7 @@ class ToolsModel extends AdminModel
 
             $kconfigSettings .= '[/table]';
         } else {
-            $kconfigSettings = 'Your configuration settings aren\'t yet recorded in the database';
+            $kconfigSettings = "Your configuration settings aren't yet recorded in the database";
         }
 
         return $kconfigSettings;

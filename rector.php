@@ -19,6 +19,7 @@ use Rector\CodeQuality\Rector\Ternary\UnnecessaryTernaryExpressionRector;
 use Rector\CodingStyle\Rector\Assign\SplitDoubleAssignRector;
 use Rector\CodingStyle\Rector\FuncCall\StrictArraySearchRector;
 use Rector\CodingStyle\Rector\FuncCall\StrictInArrayRector;
+use Rector\CodingStyle\Rector\String_\SimplifyQuoteEscapeRector;
 use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\Assign\RemoveUnusedVariableAssignRector;
 use Rector\DeadCode\Rector\Cast\RecastingRemovalRector;
@@ -142,6 +143,7 @@ return RectorConfig::configure()
         SimplifyArraySearchRector::class,
         SimplifyEmptyCheckOnEmptyArrayRector::class,
         SimplifyIfReturnBoolRector::class,
+        SimplifyQuoteEscapeRector::class,
         SplitDoubleAssignRector::class,
         StrictArraySearchRector::class,
         StrictInArrayRector::class,

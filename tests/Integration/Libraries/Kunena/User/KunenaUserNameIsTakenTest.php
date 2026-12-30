@@ -105,7 +105,7 @@ class KunenaUserNameIsTakenTest extends IntegrationTestCase implements DBTestInt
 
     public function testANicknameWhichIsCutToTheNicknameOfAnotherMemberIsTaken(): void
     {
-        $this->assertTrue(KunenaUserName::isTaken($this->long . 'x', self::ANN), 'saved as the 100 characters of Joe\'s nickname');
+        $this->assertTrue(KunenaUserName::isTaken($this->long . 'x', self::ANN), "saved as the 100 characters of Joe's nickname");
         $this->assertTrue(KunenaUserName::isTaken('R' . str_repeat('e', 99) . 'ee', self::ANN), 'saved as the real name of Joe');
     }
 

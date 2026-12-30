@@ -26,7 +26,7 @@ class UploadMainPrivateStateTest extends UnitTestCase
     {
         $script = str_replace("\r\n", "\n", Files::read('src/media/kunena/core/js/upload.main.js'));
 
-        $this->assertStringContainsString('const isPrivateFile = (id) => fileButtons(\'private\')', $script);
+        $this->assertStringContainsString("const isPrivateFile = (id) => fileButtons('private')", $script);
 
         $this->assertSame(1, preg_match('/const insertAll = \(e\) => \{.*?\n\t\};\n/s', $script, $insert));
         $this->assertStringContainsString('|| isPrivateFile(file.id)) {', $insert[0]);

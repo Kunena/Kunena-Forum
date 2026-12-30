@@ -105,7 +105,7 @@ class pkg_kunena_languagesInstallerScript
         }
 
         if (empty($files)) {
-            $app->enqueueMessage('Your site is English only. There\'s no need to install Kunena language pack.', 'notice');
+            $app->enqueueMessage("Your site is English only. There's no need to install Kunena language pack.", 'notice');
 
             return false;
         }

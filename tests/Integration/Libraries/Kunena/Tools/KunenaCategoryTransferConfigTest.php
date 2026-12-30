@@ -55,7 +55,7 @@ class KunenaCategoryTransferConfigTest extends LibraryTestCase
         $this->replace(ComponentHelper::class, 'components', ['com_kunena' => $record]);
 
         // The table of the extensions of Joomla is not in the schema of the tests: it is there for this test only.
-        $driver->setQuery('CREATE TABLE IF NOT EXISTS #__extensions (extension_id int NOT NULL AUTO_INCREMENT PRIMARY KEY, name varchar(100) NOT NULL DEFAULT \'\', type varchar(20) NOT NULL DEFAULT \'\', element varchar(100) NOT NULL DEFAULT \'\', params text NOT NULL)')->execute();
+        $driver->setQuery("CREATE TABLE IF NOT EXISTS #__extensions (extension_id int NOT NULL AUTO_INCREMENT PRIMARY KEY, name varchar(100) NOT NULL DEFAULT '', type varchar(20) NOT NULL DEFAULT '', element varchar(100) NOT NULL DEFAULT '', params text NOT NULL)")->execute();
         $this->created = true;
         $driver->setQuery(
             "INSERT INTO #__extensions (name, type, element, params) VALUES ('com_kunena', 'component', 'com_kunena', "

@@ -1005,13 +1005,13 @@ abstract class KunenaTopicHelper
             ->set($db->quoteName('tt.first_post_id') . ' = 0')
             ->set($db->quoteName('tt.first_post_time') . ' = 0')
             ->set($db->quoteName('tt.first_post_userid') . ' = 0')
-            ->set($db->quoteName('tt.first_post_message') . ' =  \'\'')
-            ->set($db->quoteName('tt.first_post_guest_name') . ' =  \'\'')
+            ->set($db->quoteName('tt.first_post_message') . " =  ''")
+            ->set($db->quoteName('tt.first_post_guest_name') . " =  ''")
             ->set($db->quoteName('tt.last_post_id') . ' = 0')
             ->set($db->quoteName('tt.last_post_time') . ' = 0')
             ->set($db->quoteName('tt.last_post_userid') . ' = 0')
-            ->set($db->quoteName('tt.last_post_message') . ' =  \'\'')
-            ->set($db->quoteName('tt.last_post_guest_name') . ' =  \'\'')
+            ->set($db->quoteName('tt.last_post_message') . " =  ''")
+            ->set($db->quoteName('tt.last_post_guest_name') . " =  ''")
             // The topics by their own id: a topic without messages has no m.thread, so the condition on m.thread found none of
             // them when the recount had a list of topics (the purge of the trash), and they kept their old posts and last post.
             ->where(array_merge([$db->quoteName('tt.moved_id') . '=0', $db->quoteName('tt.hold') . '!=4', $db->quoteName('m.id') . ' IS NULL'], $topics, $empty));

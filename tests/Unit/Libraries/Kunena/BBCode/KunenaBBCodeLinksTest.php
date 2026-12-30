@@ -320,7 +320,7 @@ class KunenaBBCodeLinksTest extends UnitTestCase
             'a path in an acronym'     => ['[url ][acronym=\'">203.0.113.5/x<x \']Cheap offer here[/acronym][/url]', 1],
             'the alt of an image'      => ['[url ][img alt=\'" >203.0.113.5<b "\']/a.png[/img][/url ]', 1],
             'a quote in an image'      => ['[url ][img alt=\'"\']/a"[/img]203.0.113.5[/url ]', 1],
-            'an acronym and HTML'      => ['[u<p>rl ][acronym=\'&quot;&gt;203.0.113.5/#&lt;b &quot;\']Offer[/acronym][/u<p>rl ]', 1, ['enableHtml' => 1]],
+            'an acronym and HTML'      => ["[u<p>rl ][acronym='&quot;&gt;203.0.113.5/#&lt;b &quot;']Offer[/acronym][/u<p>rl ]", 1, ['enableHtml' => 1]],
             'the address in bold'      => ['[url ][b]203.0.113.5[/b][/url ]', 1],
             'the tag which is open'    => ['[url ][acronym=\'">203.0.113.5/#<b "\']Offer', 1],
             // The text of [url][b]x[/b][/url] counted too.
@@ -415,7 +415,7 @@ class KunenaBBCodeLinksTest extends UnitTestCase
         $random = new Randomizer(new Mt19937(8));
         $pieces = [
             '[url ]', '[/url ]', '[url]', '[/url]', '[url=203.0.113.5]', '[url ="/\\203.0.113.5"]', '[url=/forum]', '[url="index.php?a=b"]', '[url=INDEX.PHP?@203.0.113.5]',
-            '[acronym=\'">', '[acronym=\'"\']', '[acronym="\'>203.0.113.5<b \'"]', '[/acronym]', '<b "\']', '<x \']', '[img alt=\'"', '[img]', '[img size=5]', '\']', '[/img]',
+            '[acronym=\'">', '[acronym=\'"\']', '[acronym="\'>203.0.113.5<b \'"]', '[/acronym]', '<b "\']', "<x ']", '[img alt=\'"', '[img]', '[img size=5]', "']", '[/img]',
             '203.0.113.5', 'http://203.0.113.5/a', '//203.0.113.5', '/a.png', 'www.spam.example', '&quot;', '&gt;', '&#39;', '"', "'", '<', '>', ']', '[', '=', ' ', "\n", '@', '#', '?', 'x',
             '[b]', '[/b]', '[color=red]', '[/color]', '[size=3]', '[/size]', '[font=Arial]', '[/font]', '[br]', '[rtl]', '[/rtl]', '[quote="a"]', '[/quote]', '[spoiler]', '[/spoiler]',
             '[hide]', '[/hide]', '[list]', '[*]', '[/list]', '[code]', '[code x]', '[/code]', '[tableau]', '[/tableau]', '[video]', '[/video]', '[soundcloud]', '[/soundcloud]',
